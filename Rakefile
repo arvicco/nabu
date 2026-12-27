@@ -1856,6 +1856,9 @@ namespace :builders do
                                                   scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century terms")
     puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
     summary = Nabu::Store::CenturyTermWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+    # A build that could not count leaves the table as it was: no ledger
+    # row (it priced nothing) and a failing exit.
+    abort Nabu::Store::CenturyTermWords.report_line(summary) if summary.problem
     Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century terms",
                                               seconds: summary.seconds, rows: summary.rows)

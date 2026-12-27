@@ -65,8 +65,8 @@ module Store
       Nabu::Store::SourceAggregates.index_rebuilt!(@catalog)
     end
 
-    def build!(catalog = @catalog, **)
-      Nabu::Store::CenturyTermWords.rebuild!(catalog: catalog, fulltext_path: @fulltext_path, floor: 1,
+    def build!(catalog = @catalog, floor: 1, **)
+      Nabu::Store::CenturyTermWords.rebuild!(catalog: catalog, fulltext_path: @fulltext_path, floor: floor,
                                              sample_step: 1, **)
     end
 
@@ -195,12 +195,62 @@ module Store
       refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "lat")
     end
 
-    def test_a_build_with_a_source_behind_counts_nothing
+    # A source whose index is behind at the build is left out of the
+    # count and stamped as moved: the table answers a language that
+    # source never held, and a language it holds is counted when asked —
+    # the question-time answer either way.
+    def test_a_build_with_a_source_behind_leaves_that_source_to_the_reader
+      corpus
+      seed("urn:x", ["et et strategus"], 300, 320, language: "lat", source: @other)
+      index!
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, @source.id)
+      summary = build!
+      assert_nil summary.problem
+      assert_operator summary.terms, :>, 3
+      refute Nabu::Store::CenturyTermWords.current?(@catalog)
+      refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "grc")
+      refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "lat")
+      ahead = answers
+      assert_equal asked, ahead
+    end
+
+    # Only the behind source's language is held off: another source's
+    # language keeps answering from the table.
+    def test_a_behind_source_without_the_language_keeps_the_table_answering
       corpus
       index!
-      Nabu::Store::SourceAggregates.mark_behind!(@catalog, @other.id)
-      assert_equal 0, build!.terms
-      refute Nabu::Store::CenturyTermWords.current?(@catalog)
+      akkadian = Nabu::Store::Source.create(slug: "r", name: "R", adapter_class: "T", license_class: "open")
+      seed("urn:akk", ["šarru καὶ"], -700, -650, language: "akk", source: akkadian)
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, akkadian.id)
+      Nabu::Store::CenturyWords.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path)
+      assert_operator build!.terms, :>, 3
+      assert Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "grc")
+      refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "akk")
+      assert_equal asked, answers
+    end
+
+    # A build that cannot run, or finds no term, leaves the table as it
+    # was and says what is missing.
+    def test_a_build_that_cannot_count_leaves_the_table_as_it_was
+      corpus
+      index!
+      build!
+      before = @catalog[Nabu::Store::CenturyTermWords::TABLE].count
+      assert_operator before, :>, 0
+
+      none = build!(floor: 1_000_000)
+      assert_match(/no term/, none.problem)
+      assert_match(/NOT BUILT/, Nabu::Store::CenturyTermWords.report_line(none))
+      assert_equal before, @catalog[Nabu::Store::CenturyTermWords::TABLE].count
+
+      @catalog[:century_words].delete
+      missing = build!
+      assert_match(/century words/, missing.problem)
+      assert_equal before, @catalog[Nabu::Store::CenturyTermWords::TABLE].count
+
+      gone = Nabu::Store::CenturyTermWords.rebuild!(catalog: @catalog, fulltext_path: File.join(@dir, "none"))
+      assert_match(/full-text index/, gone.problem)
+      assert_equal before, @catalog[Nabu::Store::CenturyTermWords::TABLE].count
     end
 
     # Forked counting writes the rows one process writes.

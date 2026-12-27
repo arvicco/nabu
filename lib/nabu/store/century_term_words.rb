@@ -87,7 +87,15 @@ module Nabu
       # Between a stamp's century-words digest and its document languages.
       STAMP_SEPARATOR = "|"
 
-      Summary = Data.define(:terms, :rows, :seconds)
+      # A source left out of a build because its index was behind: its
+      # stamp's digest (it held no language in the rows).
+      BEHIND_STAMP = "behind"
+
+      Summary = Data.define(:terms, :rows, :seconds, :problem) do
+        def initialize(terms:, rows:, seconds:, problem: nil)
+          super
+        end
+      end
 
       module_function
 
@@ -203,42 +211,59 @@ module Nabu
       end
 
       # Wholesale re-derivation. +fulltext_path+ names fulltext.sqlite3.
+      #
+      # The rows are counted first and replace the old ones in one
+      # transaction at the end, so the table is never empty on the way. A
+      # source whose index is behind (or unrecorded) is left out of the
+      # count and stamped as such: the reader treats it as moved, by its
+      # rule (it held no language at the build). A build that cannot run
+      # (+problem+ names what is missing) or that finds no term leaves the
+      # table as it was.
       def rebuild!(catalog:, fulltext_path:, floor: FLOOR, sample_step: SAMPLE_STEP, workers: WORKERS)
         started = clock
-        return Summary.new(terms: 0, rows: 0, seconds: 0.0) unless available?(catalog)
-
+        problem = missing(catalog, fulltext_path)
         catalog.synchronize do
-          clear!(catalog)
-          if buildable?(catalog, fulltext_path)
-            states = source_states(catalog)
-            unless states.values.any? { |state| state.first.nil? }
-              terms = sample_terms(catalog, fulltext_path, floor: floor, sample_step: sample_step)
-              counted = count_terms(catalog, fulltext_path, terms, workers: workers)
-              write!(catalog, counted, states)
-            end
+          next if problem
+
+          states = source_states(catalog)
+          behind = states.select { |_, state| state.first.nil? }.keys
+          terms = sample_terms(catalog, fulltext_path, floor: floor, sample_step: sample_step)
+          if terms.empty?
+            problem = "no term of the index sampled in #{floor} passages or more"
+          else
+            counted = count_terms(catalog, fulltext_path, terms, workers: workers, excluded: behind)
+            write!(catalog, counted, states)
           end
         end
-        Summary.new(terms: catalog[TERMS_TABLE].count, rows: catalog[TABLE].count, seconds: clock - started)
+        terms, rows = problem ? [0, 0] : [catalog[TERMS_TABLE].count, catalog[TABLE].count]
+        Summary.new(terms: terms, rows: rows, seconds: clock - started, problem: problem)
       end
 
       def report_line(summary)
+        problem = summary.problem
+        return "century terms NOT BUILT — #{problem}; the table is left as it was" if problem
+
         "century terms #{summary.terms} terms · #{summary.rows} rows (#{summary.seconds.round(1)}s)"
       end
 
-      def clear!(catalog)
-        catalog.transaction { [TABLE, TERMS_TABLE, SOURCES_TABLE].each { |table| catalog[table].delete } }
-      end
-
-      def buildable?(catalog, fulltext_path)
-        return false unless fulltext_path && File.file?(fulltext_path.to_s)
-        return false unless SourceAggregates.available?(catalog) && catalog.table_exists?(CenturyWords::TABLE)
+      # What a build lacks, in one line, or nil when it can run.
+      def missing(catalog, fulltext_path)
+        return "the century terms tables (migration 074)" unless available?(catalog)
+        return "the full-text index (#{fulltext_path})" unless fulltext_path && File.file?(fulltext_path.to_s)
+        return "the index-state record (migration 054)" unless SourceAggregates.available?(catalog)
+        return "the century words (run rake builders:century_words)" unless CenturyWords.built?(catalog)
 
         names = catalog.indexes(:passages).keys
-        return false unless names.include?(LANGUAGE_INDEX) && names.include?(DOCUMENT_INDEX)
-
-        with_fulltext(catalog, fulltext_path) do
-          !catalog[Sequel[FULLTEXT_ALIAS][Indexer::TABLE]].columns.include?(:passage_id)
+        unless names.include?(LANGUAGE_INDEX) && names.include?(DOCUMENT_INDEX)
+          return "the passage indexes #{LANGUAGE_INDEX} and #{DOCUMENT_INDEX}"
         end
+
+        contentless = catalog.synchronize do
+          with_fulltext(catalog, fulltext_path) do
+            !catalog[Sequel[FULLTEXT_ALIAS][Indexer::TABLE]].columns.include?(:passage_id)
+          end
+        end
+        contentless ? nil : "a full-text index keyed by passage id (this one predates it)"
       end
 
       # ATTACH cannot run inside a transaction, so it brackets the reads.
@@ -281,16 +306,16 @@ module Nabu
       # { term => [passages, rows] }, counted in forked shares of about
       # equal sampled weight (one share here when fork is unavailable or
       # the catalog is in memory).
-      def count_terms(catalog, fulltext_path, terms, workers:)
+      def count_terms(catalog, fulltext_path, terms, workers:, excluded: [])
         return {} if terms.empty?
 
         file = catalog.opts[:database].to_s
         forkable = workers > 1 && Query::ForkMap.available? && !file.empty? && File.file?(file)
         shares = forkable ? shares(terms, workers) : [terms.map(&:first)]
-        return count_share(catalog, fulltext_path, shares.first) unless forkable
+        return count_share(catalog, fulltext_path, shares.first, excluded) unless forkable
 
         pending = Query::ForkMap.start(shares) do |share|
-          count_share(Store.connect(file, readonly: true), fulltext_path, share).to_a
+          count_share(Store.connect(file, readonly: true), fulltext_path, share, excluded).to_a
         end
         pending.finish.each_with_object({}) { |share, counted| share.each { |term, value| counted[term] = value } }
       end
@@ -308,12 +333,12 @@ module Nabu
       end
 
       # One share's { term => [passages, rows] } on +catalog+.
-      def count_share(catalog, fulltext_path, terms)
+      def count_share(catalog, fulltext_path, terms, excluded = [])
         catalog.synchronize do
           with_fulltext(catalog, fulltext_path) do
             catalog.run("CREATE VIRTUAL TABLE IF NOT EXISTS temp.#{VOCAB_TABLE} " \
                         "USING fts5vocab(#{FULLTEXT_ALIAS}, #{Indexer::TABLE}, instance)")
-            with_dates(catalog) { terms.to_h { |term| [term, count_term(catalog, term)] } }
+            with_dates(catalog, excluded) { terms.to_h { |term| [term, count_term(catalog, term)] } }
           end
         end
       end
@@ -321,7 +346,7 @@ module Nabu
       # The dated documents (their language, licence class and whether
       # their dates span centuries) and their (document, century) pairs,
       # as Query::Century buckets them.
-      def with_dates(catalog)
+      def with_dates(catalog, excluded = [])
         drop_dates(catalog)
         catalog.create_table(DOCS_TABLE, temp: true) do
           Integer :document_id, primary_key: true
@@ -337,6 +362,7 @@ module Nabu
         axes = Sequel[:document_axes]
         year = Sequel.function(:coalesce, axes[:not_before], axes[:not_after])
         dated = CenturyWords.dated_dataset(catalog).exclude(year => nil).exclude(year => 0)
+        dated = dated.exclude(Sequel[:documents][:source_id] => excluded) unless excluded.empty?
         catalog[CENTURIES_TABLE].import(%i[document_id century],
                                         dated.select(axes[:document_id], CenturyWords.century_expr(year)).distinct)
         spans = Sequel.case([[Sequel.&(Sequel.~(axes[:not_before] => nil), Sequel.~(axes[:not_after] => nil),
@@ -419,11 +445,13 @@ module Nabu
       def write!(catalog, counted, states)
         columns = %i[term same_language document_language license_class century documents words spanning]
         catalog.transaction do
+          [TABLE, TERMS_TABLE, SOURCES_TABLE].each { |table| catalog[table].delete }
           counted.each do |term, (passages, rows)|
             catalog[TERMS_TABLE].insert(term: term, passages: passages)
             catalog[TABLE].import(columns, rows.map { |row| [term, *row] })
           end
           states.each do |source_id, (refreshed, members, digest)|
+            digest ||= "#{BEHIND_STAMP}#{STAMP_SEPARATOR}"
             catalog[SOURCES_TABLE].insert(source_id: source_id, refreshed_at: refreshed, members: members,
                                           century_words: digest)
           end
@@ -432,7 +460,7 @@ module Nabu
 
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-      private_class_method :clear!, :buildable?, :with_fulltext, :sample_terms, :count_terms, :shares,
+      private_class_method :missing, :with_fulltext, :sample_terms, :count_terms, :shares,
                            :count_share, :with_dates, :drop_dates, :count_term, :per_document, :scope_rows,
                            :write!, :clock, :century_words_digests, :source_states, :stamp_languages
     end
