@@ -88,7 +88,7 @@ module Nabu
                                              lect: lect)
         render_cognates(result, limit: limit, catalog: catalog)
       rescue Query::Cognates::Error => e
-        tool_error(e.message)
+        tool_error(align_refusal(e.message))
       end
 
       # nabu_cognates (P15-3): bounded groups, the meet SHELF on every root,

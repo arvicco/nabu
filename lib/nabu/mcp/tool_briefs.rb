@@ -140,14 +140,19 @@ module Nabu
             "Latin, Gothic, Classical Armenian, and Old Church Slavonic at once. `ref` is a verse, chapter, " \
             "verse range or a passage urn; witnesses with nothing at the ref are folded into " \
             "absent_witnesses. Each witness carries its language and license_class — PRESERVE them when " \
-            "quoting. E.g. {\"ref\": \"MARK 2.3\"}; {\"ref\": \"JON 1.1-1.16\", \"collate\": true}. #{HELP_HINT}",
+            "quoting. `renderings` (no ref) gives how every witness renders one lemma of the base across the " \
+            "work. E.g. {\"ref\": \"MARK 2.3\"}; {\"ref\": \"JON 1.1-1.16\", \"collate\": true}; " \
+            "{\"renderings\": \"λόγος\", \"work\": \"nt\"}. #{HELP_HINT}",
           params: {
             ref: "Verse (\"MARK 2.3\"), chapter (\"JON 1\"), range (\"JON 1.1-1.16\") or a passage urn.",
             work: "Registered work id (when several exist).",
             collate: "Diff the witnesses into an apparatus instead of listing them.",
-            base: "With collate: the base witness.",
+            base: "With collate or renderings: the base witness.",
             orthography: "With collate: also the spelling-only differences.",
-            long: "List every registered witness in full, absent ones included.",
+            long: "List every registered witness in full, absent ones included; with renderings, 20 rows each.",
+            renderings: "Instead of a ref: a lemma of the base witness; each witness's lemmas in the same verses, " \
+                        "ranked by Dice score.",
+            witnesses: "With renderings: only these witnesses beside the base.",
             include_restricted: RESTRICTED
           }
         },

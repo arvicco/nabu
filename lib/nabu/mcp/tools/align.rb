@@ -120,7 +120,7 @@ module Nabu
       rescue Query::Align::Error => e
         # Caller-fixable (unknown work, unaligned urn): isError so the model
         # self-corrects (SEP-1303), same stance as bad arguments.
-        tool_error(e.message)
+        tool_error(align_refusal(e.message))
       end
 
       # `collate: true` on nabu_align (P15-4): the witness DIFF apparatus. Same

@@ -136,6 +136,13 @@ module Nabu
           "not in the catalogue, or none of these verses held)#{uncounted}."
       end
 
+      # A refusal of the alignment queries, said for a page and an
+      # assistant: the queries word it for the command line ("pick one with
+      # --work"), and the tools take the work as the `work` argument.
+      def align_refusal(message)
+        message.gsub(/pick (?:one|a work) with --work(?: KEY)?/, "name the work")
+      end
+
       # -- cognates ------------------------------------------------------------------
 
       # The cognate groups with each witness word's language by name (and

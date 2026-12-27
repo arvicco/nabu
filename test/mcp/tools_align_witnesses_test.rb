@@ -124,6 +124,29 @@ module MCP
       refute_includes Array(schema[:required]), "ref", "a renderings question has no ref"
     end
 
+    # A reference two works hold is refused in words a page can show: the
+    # works named, no command-line switch.
+    def test_a_reference_several_works_hold_names_them_without_a_switch
+      seed_logos
+      registry = Dir.mktmpdir do |dir|
+        path = File.join(dir, "alignments.yml")
+        File.write(path, "nt:\n  title: \"New Testament\"\n  witnesses:\n    - document: urn:nabu:proiel:greek-nt\n" \
+                         "gospels:\n  title: \"Gospels\"\n  witnesses:\n    - document: urn:nabu:proiel:gothic-nt\n")
+        Nabu::AlignmentRegistry.load(path)
+      end
+      Nabu::Store::AlignmentIndexer.rebuild!(catalog: @catalog, fulltext: @fulltext, registry: registry)
+      tool = tools(registry)
+      [["nabu_align", { "ref" => "MARK 4.14" }], ["nabu_cognates", { "target" => "MARK 4.14" }]].each do |name, args|
+        result = tool.call(name, args)
+        next unless result[:isError]
+
+        text = result[:content].first[:text]
+        assert_match(/gospels/, text, "#{name} names the works")
+        refute_match(/--/, text, "#{name} names no switch")
+      end
+      assert tool.call("nabu_align", { "ref" => "MARK 4.14" })[:isError], "the align refusal is checked"
+    end
+
     # -- the command, run ------------------------------------------------------------
 
     def test_the_renderings_command_prints_the_same_rows
