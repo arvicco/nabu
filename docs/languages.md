@@ -30,7 +30,7 @@ Derge, Lhasa and Lithang canons), Middle English (`enm` 1.36M), Persian (`fa` 2.
 Chinese (`zho` 1.30M — modern Mandarin, the modern side of the classical–modern
 parallel corpus, now past the million line), Tamil (`ta` 1.39M),
 German (`de` 3.1M — the DTA print era whole, the Baltic German newspapers of Riga and Libau, and the German of the mixed print libraries), and Akkadian (`akk`
-1.11M); just under it sit IAST Sanskrit (0.87M) and historical
+1.49M); just under it sit IAST Sanskrit (0.87M) and historical
 Slovenian (0.86M, doubled by the Slovene Wikisource shelf), both as
 measured 2026-10-11.
 
