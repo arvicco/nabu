@@ -539,7 +539,10 @@ class DerivabilityWritersTest < Minitest::Test
   # the corpus_thomisticum law kind. adapters/bardic writes canonical/
   # bardic/map/ (the index, the about page) and poems/<id>.html
   # (tmp+rename, never deleted) inside Adapter#fetch and its paced crawl —
-  # the gutorglyn law kind.
+  # the gutorglyn law kind. adapters/pramana_jaina writes canonical/
+  # pramana-jaina/pages/<path>.md (one Markdown page each, tmp+rename,
+  # never deleted) inside its paced crawl and its crawl-list hook — the
+  # gutorglyn law kind.
   # the corpus_thomisticum law kind. adapters/ebl writes canonical/ebl/
   # refresh/batches/skip-<NNNNNN>.json (one retrieve-all answer each,
   # byte-verbatim, tmp+rename, never deleted) inside its paced crawl and
@@ -547,7 +550,7 @@ class DerivabilityWritersTest < Minitest::Test
   WRITER_ALLOWLIST = %w[
     nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb nabu/adapters/ebl.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
-    nabu/adapters/rhyddiaith.rb nabu/adapters/bardic.rb
+    nabu/adapters/rhyddiaith.rb nabu/adapters/bardic.rb nabu/adapters/pramana_jaina.rb
     nabu/adapters/corpus_thomisticum.rb
     nabu/adapters/celt.rb nabu/dpd_forms_build.rb
     nabu/cli/query/concord.rb

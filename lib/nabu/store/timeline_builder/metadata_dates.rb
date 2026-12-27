@@ -689,6 +689,9 @@ module Nabu
           #                                         (sourceDesc → source_edition.date: Pischel
           #                                         1880, Jacobi 1962), class edition; its
           #                                         imprint city is lineage, no place claim
+          "pramana-jaina" => :structured, # each work page's Date ("100 BCE – 466 CE": the
+          #                                 work's composition span as Pramāṇa states it,
+          #                                 class composition); no place claim
           "prilit" => :year_range,
           "pta" => :structured, # P154: the work's dct:created span (class composition); the
           #                       catalog's unfilled 0030–0800 default mints none; place =

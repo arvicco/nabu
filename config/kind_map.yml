@@ -7996,3 +7996,17 @@ sources:
       "(50) Epigram": literary/poetry
       "(51) Aisling": literary/poetry            # the vision poem
       "(52) Dán Leath-aoire": literary/poetry    # the half-satire
+  pramana-jaina:      # the canon's divisions by the section a work sits in on Pramāṇa (metadata category,
+    #                   set by the adapter from the page path, read 2026-12-27). Every work taken is a
+    #                   text of the Śvetāmbara canon — the 45 of the Mūrtipūjaka count, the Paiṇṇayas
+    #                   included — so every division folds to scripture: canon membership wins over form
+    #                   (the Chedasūtras are monastic law, the Ohanijjutti a verse niryukti, the
+    #                   Paiṇṇayas devotional and didactic verse; all are canon).
+    metadata: category
+    map:
+      "Aṅga": scripture
+      "Upāṅga": scripture
+      "Chedasūtra": scripture
+      "Mūlasūtra": scripture
+      "Cūlikāsūtra": scripture
+      "Paiṇṇaya": scripture
