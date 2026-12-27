@@ -93,7 +93,7 @@ module MCP
                    "the research_private hit is excluded by default"
       hit = body.fetch("matches").first
       assert_equal %w[grc open pap], hit.values_at("language", "license_class", "source")
-      assert_match(/\[ρατηγ\]/, hit.fetch("snippet"), "the fragment is bracketed in the folded snippet")
+      assert_match(/⟪ρατηγ⟫/, hit.fetch("snippet"), "the fragment is bracketed in the folded snippet")
       assert_equal %w[adhoc pap], body.fetch("coverage")
       assert_match(/fuzzy substring/, body.fetch("note"))
 
@@ -207,7 +207,7 @@ module MCP
       assert_equal "urn:nabu:coptic-scriptorium:ap.100.monbeg:1.1", hit.fetch("urn")
       assert_equal %w[cop attribution coptic-scriptorium translation],
                    hit.values_at("language", "license_class", "source", "layer")
-      assert_match(/\[brothers\] according to the flesh/, hit.fetch("snippet"))
+      assert_match(/⟪brothers according to the flesh⟫/, hit.fetch("snippet"))
       refute_empty hit.fetch("text"), "the original passage rides along"
       assert_equal "coptic-scriptorium", body.fetch("coverage").first.fetch("source")
     end
@@ -262,7 +262,7 @@ module MCP
                    hit.values_at("translation_urn", "translation_language")
       assert_equal %w[1.1 2.19], hit.values_at("covers_first", "covers_last")
       assert_equal "Samuel Butler", hit.fetch("translator"), "which English translation matched"
-      assert_match(/the \[anger\]/, hit.fetch("snippet"))
+      assert_match(/the ⟪anger⟫/, hit.fetch("snippet"))
       assert_match(/\Aμῆνιν/, hit.fetch("text"))
       assert_equal [{ "source" => "perseus-greek", "translation_documents" => 3 }], body.fetch("edition_coverage")
       assert_match(/1 matches.*sibling translation editions/, body.fetch("edition_note"))
@@ -306,7 +306,7 @@ module MCP
       hit = body.fetch("matches").first
       assert_equal "urn:nabu:cantus:455843:1", hit.fetch("urn")
       assert_equal %w[lat open cantus standardized], hit.values_at("language", "license_class", "source", "layer")
-      assert_match(/\[praesul\]/, hit.fetch("snippet"))
+      assert_match(/⟪praesul⟫/, hit.fetch("snippet"))
       assert_includes hit.fetch("text"), "presul", "the passage's own spelling rides along"
       assert_equal(%w[cantus korpus16], body.fetch("coverage").map { |row| row.fetch("source") })
       assert_match(/declared annotation layers/, body.fetch("note"))

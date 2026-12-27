@@ -93,8 +93,8 @@ module Query
       assert_equal 1, results.size
       assert_equal "θεὸς ἦν ὁ λόγος", results.first.text, "pristine text for display"
       snippet = results.first.snippet
-      assert_includes snippet, "[θεὸς]", "the near term is bracketed in its stored spelling"
-      assert_includes snippet, "[λόγος]", "the anchor term is bracketed too, as stored"
+      assert_includes snippet, "⟪θεὸς⟫", "the near term is bracketed in its stored spelling"
+      assert_includes snippet, "⟪λόγος⟫", "the anchor term is bracketed too, as stored"
       refute_includes snippet, "θεοσ", "the folded search skeleton is never shown"
     end
 

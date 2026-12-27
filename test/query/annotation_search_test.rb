@@ -37,7 +37,7 @@ module Query
       hit = results.first
       assert_equal "lat", hit.language
       assert_equal "standardized", hit.layer
-      assert_match(/\[praesul\]/, hit.snippet)
+      assert_match(/⟪praesul⟫/, hit.snippet)
       assert_includes hit.text, "presul", "the manuscript's own spelling rides along"
     end
 
@@ -58,7 +58,7 @@ module Query
       assert_equal BIBLE_PAGE, hit.urn
       assert_equal "sl", hit.language
       assert_equal "notes", hit.layer
-      assert_match(/Sobbota ali \[prasnik\]/, hit.snippet, "the matching note, not the page's first one")
+      assert_match(/Sobbota ali ⟪prasnik⟫/, hit.snippet, "the matching note, not the page's first one")
     end
 
     def test_words_are_anded_and_prefixable

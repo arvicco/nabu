@@ -150,14 +150,14 @@ urn:nabu:riig:ahp-01-01:HRD-a:1 [xtg-Grek]
 
 **Sign search** (`search --sign GLYPH|NAME`, August 2026) is the inverse
 of the [sign desk](#the-reference-desk): one cuneiform sign
-expands into an OR over its OSL reading values, each hit bracketing the
+expands into an OR over its OSL reading values, each hit marking the
 value that matched:
 
 ```
 $ bin/nabu search --sign 𒊬 --lang sux --limit 3
 sign: 𒊬  SAR — 26 reading values: e₁₄ kiri₆ ma₄ mu₂ mud₆ … and 14 more
 urn:nabu:etcsl:0.2.06:31 [sux]
-  cubur-e cu [mu2]
+  cubur-e cu ⟪mu2⟫
 ```
 
 **Geo-radius search** (`search --within LAT,LON,KM`, August 2026) keeps
@@ -174,12 +174,12 @@ search:
 ```
 $ bin/nabu search λόγος --near θεός --window 5 --lang grc --limit 3
 urn:nabu:glaux:2042-005:1090084 [grc]
-  οὐ γὰρ ἐν τῇ ἐπινοίᾳ τῇ [λόγος] ἐστὶν ἡ [θεός], οὐ -δὲ ἐν τῇ θεὸς ἡ λόγος.
+  οὐ γὰρ ἐν τῇ ἐπινοίᾳ τῇ ⟪λόγος⟫ ἐστὶν ἡ ⟪θεός⟫, οὐ -δὲ ἐν τῇ θεὸς ἡ λόγος.
 urn:nabu:glaux:2042-005:1090947 [grc]
-  …τηρήκαμεν ἐξετάζοντες τί διαφέρει τὸ" ὁ [θεός]" τοῦ" θεός" καὶ" ὁ [λόγος]" τοῦ" λόγος".
+  …τηρήκαμεν ἐξετάζοντες τί διαφέρει τὸ" ὁ ⟪θεός⟫" τοῦ" θεός" καὶ" ὁ ⟪λόγος⟫" τοῦ" λόγος".
 urn:cts:greekLit:tlg2934.tlg007.cllg-grc1:73 [grc]
-  Εἰ ὁ [θεὸς] [λόγος] καὶ ὁ πατὴρ κατά τί εἰσι δύο, ἡ δὲ σὰρξ…
-3 hits (both terms bracketed; snippet shows the text as stored)
+  Εἰ ὁ ⟪θεὸς⟫ ⟪λόγος⟫ καὶ ὁ πατὴρ κατά τί εἰσι δύο, ἡ δὲ σὰρξ…
+3 hits (both terms marked; snippet shows the text as stored)
 ```
 
 (live run of 24 December 2026) — Origen's commentary on John weighing
@@ -214,7 +214,7 @@ Babylonian, German in Egyptian and Hittite):
 ```
 $ bin/nabu search Tonyukuk --source tr-wikisource --translations --limit 1
 urn:nabu:tr-wikisource:tonyukuk:2-D8 [otk]  — Tonyukuk yazıtı (the Tonyukuk inscription)
-  translation: …Bilge Kağan ilinde yazdırdım. Ben Bilge [Tonyukuk].
+  translation: …Bilge Kağan ilinde yazdırdım. Ben Bilge ⟪Tonyukuk⟫.
   original: [...]: 𐱅𐰇𐰼𐰝: 𐰋𐰃𐰠𐰏𐰀: 𐰴𐰍𐰣: 𐰃𐰠𐰭𐰀: 𐰋𐰃𐱅𐰃𐱅𐰓𐰢: 𐰋𐰤: 𐰋𐰃𐰠𐰏𐰀: 𐱃𐰆𐰣𐰪𐰸𐰸:
 1 hit in annotation-held translations (the urn is the original passage — nabu show <urn>)
 ```
@@ -229,7 +229,7 @@ inside a set you give — the characters a student has learned so far:
 ```
 $ bin/nabu search arma --meter H --lang lat --limit 1
 urn:cts:latinLit:phi0550.phi001.perseus-lat1:5.1076 [lat]
-  et fremitum patulis sub naribus edit ad [arma],
+  et fremitum patulis sub naribus edit ad ⟪arma⟫,
 $ bin/nabu search --charset 天地玄黃宇宙洪荒日月盈昃辰宿列張 --lang lzh --min-chars 3 --limit 1
 urn:nabu:cbeta:X70n1397:0599b07  [lzh]  3 chars
   地玄黃。
@@ -242,9 +242,9 @@ the edition with its editorial brackets:
 ```
 $ bin/nabu search --fuzzy ']ανδρα μοι εν['
 urn:nabu:ddbdp:bgu:6:1470:ctr:6 [grc]
-  μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο
+  μαρτυροι. ⟪ανδρα μοι εν⟫νεπε μουσα πολυτρο
 urn:nabu:elephantine:016317:concave.6 [grc]
-  μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο-
+  μαρτυροι. ⟪ανδρα μοι εν⟫νεπε μουσα πολυτρο-
 2 hits (fuzzy substring; highlights are diacritic-folded)
 fuzzy index covers: edb, edcs, edh, edr, elephantine, latinnow, open-etruscan, oracc, papyri-ddbdp
 ```

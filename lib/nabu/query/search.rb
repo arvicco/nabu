@@ -1756,10 +1756,34 @@ module Nabu
       end
 
       def stored_snippet(row, query, exact:, word:)
+        terms, ranked = snippet_locators(query, exact: exact)
         Nabu::Query::StoredSnippet.build(text: row.fetch(:text), language: row.fetch(:language),
-                                         terms: word_terms(query, exact: exact), exact: exact, word: word,
-                                         preferred: exact ? [] : phrase_terms(query))
+                                         terms: terms, exact: exact, word: word,
+                                         preferred: exact ? [] : phrase_terms(query), rarest_first: ranked)
       end
+
+      # The snippet's locators for +query+ — [terms, ranked]: its words (a
+      # trailing prefix-* kept, so the mark runs to the word's end), rarest
+      # first by the index's own document frequencies when it has two or
+      # more, so the window opens at the rarest word and not at the
+      # earliest ("of" before "wrath"). Once per query: a handful of
+      # vocabulary seeks. Unranked (query order) when the vocabulary cannot
+      # be read.
+      def snippet_locators(query, exact:)
+        (@snippet_locators ||= {})[[query, exact]] ||= begin
+          terms = exact ? query.to_s.split : query.to_s.tr('"', " ").split.reject { |token| token.delete("*").empty? }
+          frequencies = terms.size > 1 && @term_frequency.respond_to?(:document_frequencies) &&
+                        @term_frequency.document_frequencies(terms.map { |term| locator_form(term) }.uniq)
+          if frequencies
+            [terms.each_with_index.sort_by { |term, i| [frequencies.fetch(locator_form(term), 0), i] }.map(&:first),
+             true]
+          else
+            [terms, false]
+          end
+        end
+      end
+
+      def locator_form(term) = Nabu::Normalize.search_form(term.sub(/\*+\z/, ""), language: nil)
 
       # -- the Tibetan word-grain post-filter (P54-4) -------------------------
       # WHERE it hooks: the assembled page, after the folded/verified paths

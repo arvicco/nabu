@@ -107,12 +107,12 @@ turn up on stelae now in Cairo, Geneva and London:
 ```
 $ bin/nabu search "jmj-rꜣ ḫtmt jj-ẖr-nfrt" --source pnm --limit 10
 urn:nabu:pnm:452:21779 [egy]
-  [jmj-rꜣ] ḫtmt jj-ẖr-nfrt
+  ⟪jmj-rꜣ⟫ ⟪ḫtmt⟫ ⟪jj-ẖr-nfrt⟫
 urn:nabu:pnm:597:21780 [egy]
-  [jmj-rꜣ] ḫtmt jj-ẖr-nfrt
+  ⟪jmj-rꜣ⟫ ⟪ḫtmt⟫ ⟪jj-ẖr-nfrt⟫
 …
 urn:nabu:pnm:192:7665 [egy]
-  jrj-pꜥt; ḥꜣtj-ꜥ; ḫtmw-bjtj; smr-wꜥtj; [jmj-rꜣ] prwj nbw; jmj-rꜣ prwj-ḥḏ; ḥrj-sštꜣ n md…
+  jrj-pꜥt; ḥꜣtj-ꜥ; ḫtmw-bjtj; smr-wꜥtj; ⟪jmj-rꜣ⟫ prwj nbw; ⟪jmj-rꜣ⟫ prwj-ḥḏ; ḥrj-sštꜣ n md…
 …
 7 hits (snippet shows the text as stored; matching is fold-aware)
 $ bin/nabu show urn:nabu:pnm:192:7665
@@ -129,5 +129,5 @@ the hand will perish, the writing will remain":
 ```
 $ bin/nabu search "ⲛⲁⲧⲁⲕⲟ" --source paths-colophons
 urn:nabu:paths-colophons:colophon.67:1 [cop]
-  …ⲁⲛⲟⲕ ϫⲉϣⲁⲣⲉ|ⲟⲩⲟⲉⲓ ϣⲱⲡⲉ ⲛϯϣⲟⲟⲡ ⲁⲛ | ⲧϭⲓϫ [ⲛⲁⲧⲁⲕⲟ] ⲡⲉⲥϩⲁⲓ̈ | ⲛⲁⲙⲟⲩⲛ ⲉⲃⲟⲗ. |(35) ⲁⲩⲱ ⲛⲧϥϫⲱⲕ…
+  …ⲁⲛⲟⲕ ϫⲉϣⲁⲣⲉ|ⲟⲩⲟⲉⲓ ϣⲱⲡⲉ ⲛϯϣⲟⲟⲡ ⲁⲛ | ⲧϭⲓϫ ⟪ⲛⲁⲧⲁⲕⲟ⟫ ⲡⲉⲥϩⲁⲓ̈ | ⲛⲁⲙⲟⲩⲛ ⲉⲃⲟⲗ. |(35) ⲁⲩⲱ ⲛⲧϥϫⲱⲕ…
 ```

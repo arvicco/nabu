@@ -2,6 +2,7 @@
 
 require_relative "../normalize"
 require_relative "catalog_join"
+require_relative "match_mark"
 
 module Nabu
   module Query
@@ -67,9 +68,9 @@ module Nabu
       end
 
       # One fuzzy hit. `snippet` is a window of the FOLDED text with the
-      # matched fragment in [brackets] (the search form, like Search's FTS
-      # snippets); `folded_marked` is the same without the window — the whole
-      # folded passage, match bracketed — for --long. `text` is the pristine
+      # matched fragment marked ⟪so⟫ (MatchMark; the search form);
+      # `folded_marked` is the same without the window — the whole
+      # folded passage, match marked — for --long. `text` is the pristine
       # passage for anyone rendering the edition instead.
       Result = Data.define(:urn, :language, :text, :snippet, :folded_marked, :document_title, :license_class)
 
@@ -231,7 +232,7 @@ module Nabu
       end
 
       def build_result(row, folded, (start, length))
-        marked = "#{folded[0...start]}[#{folded[start, length]}]#{folded[(start + length)..]}"
+        marked = "#{folded[0...start]}#{MatchMark.wrap(folded[start, length])}#{folded[(start + length)..]}"
         Result.new(
           urn: row.fetch(:urn), language: row.fetch(:language), text: row.fetch(:text),
           snippet: snippet(folded, start, length), folded_marked: marked,
@@ -239,13 +240,13 @@ module Nabu
         )
       end
 
-      # Windowed folded snippet: match bracketed, up to SNIPPET_CONTEXT chars
+      # Windowed folded snippet: match marked, up to SNIPPET_CONTEXT chars
       # of context per side, truncation marked with … (the --long form is
       # Result#folded_marked, untruncated).
       def snippet(folded, start, length)
         left = [start - SNIPPET_CONTEXT, 0].max
         right = [start + length + SNIPPET_CONTEXT, folded.length].min
-        "#{'…' if left.positive?}#{folded[left...start]}[#{folded[start, length]}]" \
+        "#{'…' if left.positive?}#{folded[left...start]}#{MatchMark.wrap(folded[start, length])}" \
           "#{folded[(start + length)...right]}#{'…' if right < folded.length}"
       end
     end

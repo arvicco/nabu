@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
+require_relative "match_mark"
+
 module Nabu
   module Query
     # The snippet of a lemma hit: a window of the stored (pristine) text
     # around the token that carries the lemma, every surface form of the
-    # hit inside the window bracketed — the plain search's marking. The
+    # hit inside the window marked ⟪so⟫ — the plain search's MatchMark. The
     # passage's opening is no snippet for a lemma hit: in a long passage
     # (a Kangyur folio side) the word may stand far from it.
     #
@@ -33,7 +35,7 @@ module Nabu
         marked = +""
         cursor = start
         inside.each do |from, to|
-          marked << line[cursor...from] << "[" << line[from...to] << "]"
+          marked << line[cursor...from] << MatchMark.wrap(line[from...to])
           cursor = to
         end
         marked << line[cursor...stop]

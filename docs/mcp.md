@@ -180,7 +180,7 @@ search forms — order-independent (`A … B` and `B … A` both count), the win
 counting folded tokens (so a cuneiform sign-joined word, folded to several
 tokens, reads tighter). With a `lemma` anchor the lemma first expands to its
 attested surface forms, so `lemma: "λέγω", near: "κύριος"` finds `τάδε λέγει
-κύριος`. Both matched terms are bracketed in the returned snippet.
+κύριος`. Both matched terms are marked ⟪so⟫ in the returned snippet.
 Cross-passage adjacency is out (the passage is the unit); `near` does not
 compose with `morph`. The document filters below compose with `near` too;
 when they thin a `lemma` anchor's first window, its matches are walked on in
@@ -252,7 +252,7 @@ composition sets; any other arg is refused naming the clash):
   fragment (editorial `[ ]` stripped, diacritics folded, at least 3
   characters after folding — a shorter one is a usage error) matched over
   the documentary trigram index. Each hit adds a folded `snippet` with the
-  match bracketed; the payload's `coverage` lists the sources the index
+  match marked ⟪so⟫; the payload's `coverage` lists the sources the index
   covers (those flagged `fuzzy_index`). Composes with lang/license/from/to/
   century/date_basis/place/kind/facets/limit. An index-less fulltext is a
   note, never an error. A `*` anchors the fragment (`*λογια` = at a word
@@ -265,14 +265,14 @@ composition sets; any other arg is refused naming the clash):
   `query` (words AND, "phrase", prefix*) over the translations held in
   passage annotations (coptic, cdli/ebl `#tr`, the glossed `trans_de`,
   corph, …). Hits are the ORIGINAL passages, each naming the matched `layer`
-  (its annotation key path) with a bracketed `snippet` of it; `coverage`
+  (its annotation key path) with a `snippet` of it, matches marked ⟪so⟫; `coverage`
   lists `{source, passages}` per indexed source. Composes with lang (the
   original's language)/license/limit. An unbuilt lane answers the build hint
   (`rake index:translations`). The same call searches the translations held
   as SIBLING EDITIONS (`Query::SiblingTranslationSearch`, added 2026-12-24,
   additive keys): `edition_matches` are the ORIGINAL passages each matching
   translation line aligns to — the pairing nabu_show `parallel` draws — each
-  with `translation_urn`, `translation_language`, a bracketed `snippet` of
+  with `translation_urn`, `translation_language`, a marked `snippet` of
   the line and `covers_first`/`covers_last` (the span of the original the
   line covers; `covers_last` null when the bounded look-ahead was cut) and,
   present-only, `translator` (who made that translation, as its document
@@ -291,7 +291,7 @@ composition sets; any other arg is refused naming the clash):
   spellings; margin notes, footnotes and editors' notes — each layer
   folded by its passage's language or its own declared one). Hits are the
   layer-bearing passages, each naming the matched `layer` (its annotation
-  key) with a bracketed `snippet` of the matching layer; `coverage` lists
+  key) with a marked `snippet` of the matching layer; `coverage` lists
   `{source, passages}` per indexed source. Composes with lang (the
   passage's language)/license/limit. An unbuilt lane answers the build hint
   (`rake index:annotations`).
@@ -1244,7 +1244,7 @@ A realistic search → show → quote-with-citation flow (paraphrased):
 > *(model calls `nabu_search` with `query: "μηνιν"`, `lang: "grc"`)*
 > → one hit: `urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1`, language `grc`,
 >   license_class `attribution`, source `perseus`, snippet
->   `[μηνιν] αειδε θεα…`
+>   `⟪μηνιν⟫ αειδε θεα…`
 >
 > *(model calls `nabu_show` with that urn)*
 > → passage: `μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος`, document *Iliad*, license_class

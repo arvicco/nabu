@@ -90,6 +90,7 @@ module Nabu
         page = ids.filter_map { |id| rows[id] }.first(limit)
         note_page_completeness(window_exhausted: ids.size >= inner_limit, filters_active: !license.nil?,
                                page_size: page.size, limit: limit)
+        @phrases = StoredSnippet.phrases(query)
         build_results(page, words(query))
       end
 
@@ -173,7 +174,7 @@ module Nabu
           label, text, spec = matched_layer(layers, terms, language)
           Result.new(urn: row.fetch(:urn), language: language, text: row.fetch(:text), layer: label,
                      snippet: StoredSnippet.build(text: text, language: AnnotationKeys.fold_language(spec, language),
-                                                  terms: terms),
+                                                  terms: terms, preferred: @phrases),
                      document_title: row.fetch(:document_title), license_class: row.fetch(:license_class),
                      credit: row.fetch(:credit))
         end

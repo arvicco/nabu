@@ -29,10 +29,10 @@ bairgen [sga] — Wiktionary — Old Irish (kaikki.org extract) [attribution]  u
 $ bin/nabu search bairgen --axis celtic
 …
 urn:nabu:early-irish-glossaries:Irsan:45 [sga]  · Old Irish · ≥ 600 CE (composition) · lexical/glossary · attribution
-  [Bairgen] a nomine bargos .i. saturitas.
+  ⟪Bairgen⟫ a nomine bargos .i. saturitas.
 …
 urn:nabu:wurzburg-glosses:6b:10 [sga]  · Old Irish · 700–800 CE (artifact) · scholarly/commentary · Ireland (?) · attribution
-  .i. [bairgen] tantum etis ferr són lessom ut fuit dán…
+  .i. ⟪bairgen⟫ tantum etis ferr són lessom ut fuit dán…
 ```
 
 The glossator's Irish runs into his Latin in the same line: "bread only,
@@ -45,13 +45,13 @@ Prayer and in the Life of St David, who ate nothing but bread and water:
 ```
 $ bin/nabu search bara --source llyfr-ancr --limit 4
 urn:nabu:llyfr-ancr:pader:utt-61 [wlm]  · Middle Welsh · 1346 CE (artifact) · exegesis · Llanddewi Brefi · attribution
-  Dyro ti yn [bara] peunydyawl .
+  Dyro ti yn ⟪bara⟫ peunydyawl .
 urn:nabu:llyfr-ancr:dewi:utt-228 [wlm]  · Middle Welsh · 1346 CE (artifact) · hagiography/vita · Llanddewi Brefi · attribution
-  Ac yna y kymerth dewi y [bara] gwennwynic
+  Ac yna y kymerth dewi y ⟪bara⟫ gwennwynic
 urn:nabu:llyfr-ancr:lucidar:utt-676 [wlm]  · Middle Welsh · 1346 CE (artifact) · theology/erotapokriseis · Llanddewi Brefi · attribution
-  na rodwchwi y [bara] benndigeit y r kwn .
+  na rodwchwi y ⟪bara⟫ benndigeit y r kwn .
 urn:nabu:llyfr-ancr:dewi:utt-48 [wlm]  · Middle Welsh · 1346 CE (artifact) · hagiography/vita · Llanddewi Brefi · attribution
-  Ac ny lewas dewi vwyt namyn [bara] a dwfuyr .
+  Ac ny lewas dewi vwyt namyn ⟪bara⟫ a dwfuyr .
 4 hits (snippet shows the text as stored; matching is fold-aware)
 $ bin/nabu define bara --lang cy
 5 entries in 4 dictionaries:

@@ -76,7 +76,7 @@ module Query
 
       results = fuzzy_run("]μηνιν αει[")
       assert_equal %w[urn:d:pap:1], results.map(&:urn)
-      assert_match(/\[μηνιν αει\]/, results.first.snippet, "the fragment is bracketed in the folded snippet")
+      assert_match(/⟪μηνιν αει⟫/, results.first.snippet, "the fragment is bracketed in the folded snippet")
     end
 
     # Determinative-stripped Akkadian: the stored akk fold opens {d} and the
@@ -254,7 +254,7 @@ module Query
       result = fuzzy_run("ρατηγ").first
       assert_match(/…/, result.snippet, "clipped context is marked")
       assert_operator result.snippet.length, :<, result.folded_marked.length
-      assert_match(/\A#{'α' * 60} στ\[ρατηγ\]οσ #{'ω' * 60}\z/, result.folded_marked,
+      assert_match(/\A#{'α' * 60} στ⟪ρατηγ⟫οσ #{'ω' * 60}\z/, result.folded_marked,
                    "--long form is the whole folded passage, match bracketed")
     end
     # -- the exhausted-inner-window honesty hint (P35-6, dev-loop §6b) --------

@@ -74,9 +74,10 @@ module Nabu
       and become ordinary search terms.
 
       Each hit prints the passage urn, its language, and a folded snippet
-      with the match in [brackets] (on an interactive terminal, RTL scripts
-      highlight the match in reverse video instead — bracket glyphs do not
-      survive bidi reordering; piped output keeps the brackets). The snippet is the SEARCH form, not the
+      with every query word marked ⟪so⟫ — a mark no edition uses, so the
+      text's own [brackets] stay the editor's (on a colour terminal the marks
+      become a reverse-video highlight; piped output keeps them). The snippet
+      opens at the query's rarest word. The snippet is the SEARCH form, not the
       edition text — `nabu show <urn>` gives the pristine passage. DDbDP
       papyri render lost text as the […] gap marker.
 
@@ -189,7 +190,7 @@ module Nabu
       --lang/--license/--limit and every document filter (dates, place,
       kind, facets, lect, script). Cross-passage adjacency is OUT — the passage
       is the unit. --morph does not compose with --near (out of scope). Both
-      matched terms are bracketed in the snippet, shown in the stored text
+      matched terms are marked ⟪so⟫ in the snippet, shown in the stored text
       (the pristine spelling, not the folded search form).
 
       FUZZY (--fuzzy): substring/fragment search for damaged texts — matches
@@ -1606,7 +1607,7 @@ module Nabu
       # clause: "…; term too common to rank — corpus-wide sample".
       def search_snippet_label(exact:, word: false, proximity: false, rank_note: nil, browse: false)
         return "filtered browse — corpus order, no ranking" if browse
-        return "both terms bracketed; snippet shows the text as stored" if proximity
+        return "both terms marked; snippet shows the text as stored" if proximity
 
         stored = "snippet shows the text as stored"
         # A filtered path (--exact and/or --word) leads with what the match means;
@@ -2399,7 +2400,7 @@ module Nabu
         say "no matches" if results.empty?
         silver = results.count { |result| result.tier == "silver" }
         footer = "#{results.size} #{results.size == 1 ? 'hit' : 'hits'} (morphology match, every lemma, " \
-                 "in passage order; the matching words bracketed; text is pristine)"
+                 "in passage order; the matching words marked; text is pristine)"
         footer += " — #{silver} silver (automatic annotation)" if silver.positive?
         say footer unless results.empty?
         say "note: #{incomplete}" if incomplete

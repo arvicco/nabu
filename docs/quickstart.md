@@ -114,17 +114,19 @@ the labeled long form.)
 ```
 $ bin/nabu search "λογος" --limit 3
 urn:nabu:ddbdp:o.krok:2:228:b2:3 [grc]
-  […] [λόγος] μοι λόγος ἐστὶν
+  […] ⟪λόγος⟫ μοι ⟪λόγος⟫ ἐστὶν
 urn:nabu:ddbdp:p.oxy:8:1151:16 [grc]
-  ὁ [λόγος] καὶ ὁ λόγος
+  ὁ ⟪λόγος⟫ καὶ ὁ ⟪λόγος⟫
 urn:nabu:glaux:2042-005:1090034 [grc]
-  εἰ γὰρ" [λόγος]" μὲν ἀναγέγραπτο" λόγος δὲ θεοῦ" μὴ εἴρ…
+  εἰ γὰρ" ⟪λόγος⟫" μὲν ἀναγέγραπτο" ⟪λόγος⟫ δὲ θεοῦ" μὴ εἴρ…
 3 hits (snippet shows the text as stored; matching is fold-aware)
 ```
 
 Search is diacritic-insensitive (type `λογος` bare and still hit the
 polytonic editions), FTS5 under the hood, bm25-ranked; the snippet shows
-the text as stored — pristine accents, the match in [brackets] — while
+the text as stored — pristine accents, every query word marked ⟪so⟫ (a
+mark no edition uses, so the text's own [brackets] stay the editor's;
+a colour terminal shows the marks as a highlight) — while
 the matching stays fold-aware. With only sblgnt synced your top hits
 land in John's prologue instead: the papyri and the Origen line above
 come from this box's fuller library.

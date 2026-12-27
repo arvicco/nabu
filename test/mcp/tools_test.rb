@@ -493,7 +493,7 @@ module MCP
       assert_equal "λέγω", hits.first.fetch("lemma")
       assert_equal "εἶπας", hits.first.fetch("surface_forms")
       assert_equal "open", hits.first.fetch("license_class")
-      assert_equal "σὺ δὲ [εἶπας].", hits.first.fetch("snippet"), "the token carrying the lemma, bracketed"
+      assert_equal "σὺ δὲ ⟪εἶπας⟫.", hits.first.fetch("snippet"), "the token carrying the lemma, bracketed"
     end
 
     # A lemma layer's row (Store::LemmaLayers) carries the licence of the
@@ -827,8 +827,8 @@ module MCP
       snippet = hits.first.fetch("snippet")
       # P40-w: the proximity snippet brackets both terms in the STORED (accented)
       # text now, not the folded θεοσ/λογοσ search skeleton the FTS snippet gave.
-      assert_includes snippet, "[θεὸς]"
-      assert_includes snippet, "[λόγος]", "both proximity terms are bracketed in the stored-text snippet"
+      assert_includes snippet, "⟪θεὸς⟫"
+      assert_includes snippet, "⟪λόγος⟫", "both proximity terms are bracketed in the stored-text snippet"
     end
 
     def test_search_near_expands_a_lemma_anchor_to_surface_forms

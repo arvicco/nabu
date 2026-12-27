@@ -1,0 +1,59 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Query
+  # Nabu::Query::StoredSnippet's marks: a mark that is no editorial sign,
+  # every query word marked, a one-letter word never marked inside another
+  # word, and the window opened at the rarest word when the caller ranks
+  # the words.
+  class StoredSnippetTest < Minitest::Test
+    def build(text, terms, language: "grc", **)
+      Nabu::Query::StoredSnippet.build(text: text, language: language, terms: terms, **)
+    end
+
+    def test_the_mark_is_not_an_editorial_bracket
+      snippet = build("ὁ δὲ [λόγος] ἦν", ["λογος"])
+      assert_equal "ὁ δὲ [⟪λόγος⟫] ἦν", snippet, "the editor's brackets stay, the match is marked apart"
+      assert_equal "⟪", Nabu::Query::MatchMark::OPEN
+    end
+
+    def test_every_query_word_in_the_window_is_marked
+      snippet = build("the wrath of Achilles and the anger of the gods", %w[of wrath], language: "eng")
+      assert_equal "the ⟪wrath⟫ ⟪of⟫ Achilles and the anger ⟪of⟫ the gods", snippet
+    end
+
+    def test_a_one_letter_word_is_never_marked_inside_another_word
+      assert_equal "⟪a⟫ thighearna ⟪a⟫ fhir", build("a thighearna a fhir", ["a"], language: "sga"),
+                   "only where it stands alone"
+      assert_equal "thighearna", build("thighearna", ["a"], language: "sga"),
+                   "standing nowhere alone, it is not marked at all"
+    end
+
+    def test_a_short_word_inside_another_word_is_not_marked_when_it_stands_alone
+      assert_equal "thighearna ⟪ar⟫ an", build("thighearna ar an", ["ar"], language: "sga")
+    end
+
+    def test_a_script_written_without_word_breaks_marks_inside_the_run
+      assert_equal "學而時⟪習⟫之", build("學而時習之", ["習"], language: "lzh")
+    end
+
+    def test_a_prefix_word_is_marked_to_the_end_of_the_word
+      assert_equal "τὰ ⟪λόγιά⟫ σου", build("τὰ λόγιά σου", ["λόγι*"])
+    end
+
+    def test_a_ranked_caller_opens_the_window_at_its_rarest_word
+      text = "of #{'and so the story goes ' * 6}the wrath came"
+      snippet = build(text, %w[wrath of], language: "eng", rarest_first: true)
+      assert_includes snippet, "⟪wrath⟫", "the window holds the rare word"
+      unranked = build(text, %w[of wrath], language: "eng")
+      assert unranked.start_with?("⟪of⟫"), "an unranked caller opens at the earliest word, as before"
+    end
+
+    def test_a_quoted_phrase_is_marked_whole_and_its_words_are_not_marked_inside_it
+      snippet = build("he conjured up a miraculous city", %w[conjured up a miraculous city],
+                      language: "eng", preferred: ["conjured up a miraculous city"])
+      assert_equal "he ⟪conjured up a miraculous city⟫", snippet
+    end
+  end
+end

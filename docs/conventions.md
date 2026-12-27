@@ -712,7 +712,7 @@ way — to the union. Unscoped it never does, since any Latin query read
 as Buckwalter grows an Arabic variant (English *man* → من) that would
 match the Arabic shelves library-wide (the P79-1 noise genus). Known
 limit: the snippet highlight folds the stored Buckwalter as Latin, so a
-hit on this shelf is returned with its snippet unbracketed.
+hit on this shelf is returned with its snippet unmarked.
 
 Changing any rule here changes every `text_normalized` and therefore every
 passage `content_sha256`: plan a full `nabu rebuild` (drop + re-derive), not

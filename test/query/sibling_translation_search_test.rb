@@ -71,7 +71,8 @@ module Query
       assert_match(/\Aμῆνιν ἄειδε/, hit.text, "the original's own text rides along")
       assert_equal "#{ILIAD_ENG}:1.1", hit.translation_urn
       assert_equal "eng", hit.translation_language
-      assert_match(/the \[anger\] \[mênis\] of Achilles/, hit.snippet)
+      assert_match(/the ⟪anger⟫ \[mênis\] of Achilles/, hit.snippet,
+                   "the match is marked, the translator's own [mênis] stays a bracket")
       assert_equal "attribution", hit.license_class
     end
 

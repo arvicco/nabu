@@ -17,7 +17,7 @@ module Nabu
         "attestations with that morphology, each hit showing the decoded evidence). Add `near` " \
         "for PROXIMITY — keep only hits where that term sits within `window` words (default " \
         "#{SEARCH_DEFAULT_WINDOW}, 0=adjacent) of query (or lemma, expanded to its surface " \
-        "forms) in the SAME passage, order-independent; both matched terms are bracketed in the " \
+        "forms) in the SAME passage, order-independent; both matched terms are marked ⟪so⟫ in the " \
         "snippet (near does not compose with morph). The date, place, kind, facet, lect and script " \
         "filters compose with query, lemma and near alike; `sort: \"date\"` serves lemma hits " \
         "oldest first, each with its document's `date`. Hits are " \
@@ -225,7 +225,7 @@ module Nabu
                                 "present-only `pattern` key says how a starred fragment was read. " \
                                 "Plain (non-fuzzy) text search refuses a leading/inner * or a ? " \
                                 "wildcard as a usage error. Hits carry a folded `snippet` " \
-                                "with the match bracketed; `coverage` lists the sources the index " \
+                                "with the match marked ⟪so⟫; `coverage` lists the sources the index " \
                                 "covers. Composes with lang/license/from/to/century/date_basis/" \
                                 "place/kind/facets/limit only." },
           translations: { type: "boolean", default: false,
@@ -234,13 +234,13 @@ module Nabu
                                        "against the translations held in passage ANNOTATIONS " \
                                        "(coptic, cdli/ebl #tr, hittite-glossed trans_de, corph, …); " \
                                        "hits are the ORIGINAL passages, each naming the matched " \
-                                       "`layer` with a bracketed `snippet` of it — AND against the " \
+                                       "`layer` with a `snippet` of it, the match marked ⟪so⟫ — AND against the " \
                                        "translations held as SIBLING EDITIONS (the Perseus English " \
                                        "beside the Greek/Latin, the -en editions of the inscription " \
                                        "and papyrus corpora): `edition_matches` are the ORIGINAL " \
                                        "passages each matching translation line aligns to (the " \
                                        "pairing nabu_show `parallel` draws), with `translation_urn`, " \
-                                       "`translation_language`, a bracketed `snippet` of the line and " \
+                                       "`translation_language`, a `snippet` of the line (matches marked ⟪so⟫) and " \
                                        "`covers_first`/`covers_last` (the span of the original it " \
                                        "covers); `edition_coverage` lists the sources searched. Give " \
                                        "lang (the original's language). Composes with lang/license/" \
@@ -253,7 +253,7 @@ module Nabu
                                       "spellings, regularized/normalized/diplomatic spellings, " \
                                       "margin notes, footnotes, editors' notes — each folded by " \
                                       "its own language); hits are the passages, each naming the " \
-                                      "matched `layer` with a bracketed `snippet` of it. Composes " \
+                                      "matched `layer` with a `snippet` of it, matches marked ⟪so⟫. Composes " \
                                       "with lang (the passage's language)/license/limit only." },
           sense: { type: "string",
                    description: "Sense desk (the CLI's `nabu sense TERM`): a sense id (59344, or " \

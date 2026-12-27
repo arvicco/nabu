@@ -102,7 +102,7 @@ module CLI
         out, err, status = with_config(config) { run_cli(%w[search --lemma ཆོས --lang xct]) }
         assert_nil status, err
         hit = out.lines.drop_while { |line| !line.start_with?("urn:s:xct:1") }
-        assert_match(/\[ཆོས་\]དང་ལྡན་པ་/, hit[1], "the snippet line shows the token, bracketed")
+        assert_match(/⟪ཆོས་⟫དང་ལྡན་པ་/, hit[1], "the snippet line shows the token, marked")
         assert_operator hit[1].length, :<=, 110
       end
     end

@@ -177,6 +177,7 @@ module Nabu
         note_page_completeness(window_exhausted: ids.size >= inner_limit, filters_active: true,
                                page_size: page.size, limit: limit)
         terms = query.to_s.scan(WORD)
+        @phrases = StoredSnippet.phrases(query)
         page.map { |pairing| build_result(pairing, terms) }
       end
 
@@ -360,7 +361,8 @@ module Nabu
         first = anchor(line)
         Result.new(urn: original.fetch(:urn), language: original.fetch(:language), text: original.fetch(:text),
                    translation_urn: line.fetch(:urn), translation_language: line.fetch(:language),
-                   snippet: StoredSnippet.build(text: line.fetch(:text), language: nil, terms: terms),
+                   snippet: StoredSnippet.build(text: line.fetch(:text), language: nil, terms: terms,
+                                                preferred: @phrases),
                    covers_first: first, covers_last: covers_last(line, pairing.fetch(:edition), original),
                    document_title: original.fetch(:document_title), license_class: original.fetch(:license_class),
                    credit: original.fetch(:credit),

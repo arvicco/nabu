@@ -23,7 +23,7 @@ the dictionary shelf in the same script:
 ```
 $ bin/nabu search "Tonyukuk" --source tr-wikisource --translations
 urn:nabu:tr-wikisource:tonyukuk:2-D8 [otk]  — Tonyukuk yazıtı (the Tonyukuk inscription)
-  translation: …Bilge Kağan ilinde yazdırdım. Ben Bilge [Tonyukuk].
+  translation: …Bilge Kağan ilinde yazdırdım. Ben Bilge ⟪Tonyukuk⟫.
 …
 $ bin/nabu define 𐱅𐰭𐰼𐰃
 𐱅𐰭𐰼𐰃 [otk] — Wiktionary — Old Turkic (kaikki.org extract) [attribution]
@@ -39,7 +39,7 @@ uncorrected OCR of the scan):
 ```
 $ bin/nabu search "tengri" --source turkic-pd
 urn:nabu:turkic-pd:kuun-codex-cumanicus-1880:360 [lat]
-  … Inanirmen' barcaga erkli bir ata [tengri]ga (,) kokni jerni barca korunur korumes…
+  … Inanirmen' barcaga erkli bir ata ⟪tengri⟫ga (,) kokni jerni barca korunur korumes…
 ```
 
 The Ottoman shelf is held in its own Arabic script. The *Envârü'l-Âşıkîn*,
