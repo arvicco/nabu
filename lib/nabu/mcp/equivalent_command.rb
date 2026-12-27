@@ -137,6 +137,16 @@ module Nabu
         "nabu_lemma" => {
           command: "lemma", positional: "lemma",
           options: [option("language", "--lang"), option("earliest")]
+        },
+        "nabu_align" => {
+          command: "align", positional: "ref",
+          options: [option("renderings"), option("work"), option("base"),
+                    option("witnesses", "--witness", kind: :list), option("collate", kind: :flag),
+                    option("orthography", kind: :flag), option("long", kind: :flag)]
+        },
+        "nabu_cognates" => {
+          command: "cognates", positional: "target",
+          options: [option("work"), option("langs", kind: :list), option("all", kind: :flag), option("lect")]
         }
       }.freeze
 
@@ -206,6 +216,7 @@ module Nabu
         case opt[:kind]
         when :flag then value == true ? [[opt[:switch]]] : []
         when :facets then facet_words(opt[:switch], value)
+        when :list then list_words(opt[:switch], value)
         else
           # A size the request named is always written (the reader sees
           # every field asked as its option); one it left to the tool is
@@ -231,6 +242,13 @@ module Nabu
         return [] unless facets.is_a?(Hash)
 
         facets.map { |name, pattern| switch(switch, "#{name.to_s.strip}=#{pattern.to_s.strip}") }
+      end
+
+      # A list argument as the command takes it: one switch, the values
+      # comma-joined (--langs got,chu).
+      def list_words(switch, values)
+        values = Array(values).map { |value| text(value) }.compact
+        values.empty? ? [] : [switch(switch, values.join(","))]
       end
 
       # [--switch, value]; a value that starts with a dash is joined with
@@ -335,6 +353,19 @@ module Nabu
       def refine_collocates(positional, options) = [positional, options]
 
       def refine_keywords(positional, options) = [positional, options]
+
+      def refine_align(positional, options) = [positional, options]
+
+      # The groups shown: the tool shows a page of them, the command line
+      # every one up to its own ceiling.
+      def refine_cognates(positional, options)
+        shown = Array(@payload["groups"]).size
+        if @payload["total"].to_i > shown
+          note("The command line prints every verse and root found, up to #{Query::Cognates::MAX_GROUPS} at " \
+               "once; the page shows the first #{shown}.")
+        end
+        [positional, options]
+      end
 
       def refine_etym(positional, options)
         if text(@args["entry"])

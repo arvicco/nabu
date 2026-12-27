@@ -564,6 +564,26 @@ license gate applies as everywhere: an excluded witness is `withheld` from the
 diff bodily (listed in `missing`, never leaking through an `edits` line) unless
 `include_restricted`. Ranges collate per ref (`refs` array, same 200-ref cap).
 
+Each witness column (single ref and range alike) also carries the label
+fields every text record carries, each present only when held:
+`language_name`, `lect`/`lect_name`, `family`/`branch`, `kind`, `place`
+and `date` (`{span, basis, century, not_before, not_after}`, the search
+hit's shape) — what the aligned-witnesses screen of Nabu Server prints.
+
+`renderings: "LEMMA"` (no `ref`) answers `nabu align --renderings LEMMA`
+(`type: "renderings"`): how every witness of the work renders one lemma of
+the base witness (`base`, default the first in registry order; `witnesses`
+narrows the others, in the order given). Read off the stored gold lemmas:
+in the verses where the base has the lemma, the lemmas each other witness
+writes, each `{lemma, verses, dice}` — `verses` shared with the base lemma,
+`dice` = 2 × shared / (verses with the lemma + verses with the other) —
+ranked by Dice, 5 rows per witness (`long: true`: 20). A witness with
+nothing to give (no lemmas stored, not in the catalogue, none of these
+verses held) is counted in `absent_counts` and named in `absent_witnesses`
+(the first 12 unless `long`); a witness under an excluded licence is
+`withheld` (no rows) unless `include_restricted`, and an excluded base is
+refused.
+
 ### `nabu_define`
 
 The dictionary shelf (P11-4, architecture §11): look a lemma up in the
@@ -720,7 +740,10 @@ language's gold passages)) are suppressed with an honest count; `all: true`
 lifts. Recall is bounded by Wiktionary descendants coverage and by gold
 lemmatization (~10% of the corpus): **no hit is absence of evidence**. Bounded
 (default 10 groups, max 50); the restricted-exclusion stance applies to
-witness documents (a private witness's words never join).
+witness documents (a private witness's words never join). Each witness word
+also carries its language by name (`language_name`, with `family`/`branch`
+where the lect registry places it) and the root its shelf by name
+(`shelf_name`, "Proto-Indo-European"), each present only when held.
 
 ### `nabu_links`
 

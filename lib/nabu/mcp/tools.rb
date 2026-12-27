@@ -261,6 +261,7 @@ module Nabu
       require_relative "tools/show"
       require_relative "tools/concord"
       require_relative "tools/align"
+      require_relative "tools/align_witnesses"
       require_relative "tools/define"
       require_relative "tools/etym"
       require_relative "tools/cognates"

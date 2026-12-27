@@ -4231,7 +4231,7 @@ module MCP
     def test_align_schema_declares_long_as_an_optional_boolean
       schema = Nabu::MCP::Tools::ALIGN_SCHEMA
       assert_equal({ type: "boolean", default: false }, schema.dig(:properties, :long).slice(:type, :default))
-      refute_includes schema[:required], "long"
+      refute_includes Array(schema[:required]), "long"
     end
 
     def test_align_missing_ref_is_invalid_arguments
