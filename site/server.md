@@ -116,10 +116,13 @@ source yet — in which case an empty list proves nothing.
 A word in every dictionary the library holds, grouped. Your word comes
 first; then each similar word the lookup also reached (a Sanskrit form
 read as the dictionary word it belongs to: *arhat* reaches *arha*,
-*arhant* and *arh*), each named with the reason it was reached. Inside a
-word the languages follow, labelled in the label strip's colours, the
-language the reason applies to first and the same letters in other
-languages after it, marked as such. Inside a language, rows that say the
+*arhant* and *arh*), each named with the reason it was reached; a
+Sanskrit form reaches Sanskrit dictionaries only. Inside a word the
+languages follow, labelled in the label strip's colours. A lookup
+narrowed to one language also reads the dictionaries of the language
+it descends from and of the languages descended from it, each marked
+with whose dictionaries they are and set after the language asked for.
+Inside a language, rows that say the
 same thing are one row with the dictionaries that give it ("every month
 — 3 oracc dictionaries"); every row names the headword it matched in its
 own script, and an entry with no short gloss shows its opening words.

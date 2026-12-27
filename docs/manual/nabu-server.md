@@ -134,7 +134,11 @@ your word's languages, and the similar words. Then:
   dictionaries, never the same letters in another language.
 - Inside each word, its **languages**, labelled and coloured like the
   label strip; one family's languages and a language's stages stand
-  together.
+  together. A lookup narrowed to one language ("Only this language")
+  also reads its kin's dictionaries — the language it descends from and
+  those descended from it — each marked with a chip naming whose
+  dictionaries they are ("from the Gaulish dictionaries — the language
+  Transalpine Gaulish descends from"), after the language asked for.
 - Inside a language, its **senses**: glosses equal or contained in one
   another (case, marks, punctuation and remarks in parentheses aside)
   are one row listing the dictionaries that give it; a sense bank's
