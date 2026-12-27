@@ -60,9 +60,9 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 75 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 78 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
 | `alim` | ALIM — Archivio della Latinità Italiana del Medioevo | texts | nc | 7,405 docs / 343,592 passages |
 | `analecta-hymnica` | Analecta Hymnica Medii Aevi, Bd. 1–55 | texts | open | 55 docs / 17,211 passages |
@@ -71,8 +71,11 @@ A source wears every desk it serves — these 75 answer this desk. Holdings are 
 | `bfm` | Base de français médiéval | texts | attribution | 219 docs / 333,819 passages |
 | `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | texts | attribution | 456 docs / 215,662 passages |
 | `bim-sahcoba` | BIM/SAHCOBA — Syntactically Annotated Historical Corpus in Basque (HiTZ, University of the Basque Country) | texts | attribution | 15 docs / 19,361 passages |
+| `bomm` | BOMM — the accounts of the consuls of Montferrand (1273–1319), lemmatised Old Occitan | texts | attribution | 8 docs / 2,298 passages |
+| `ca-wikisource` | Catalan Wikisource | texts | attribution | not yet synchronized |
 | `cantigas` | Cantigas Medievais Galego-Portuguesas | texts | attribution | 1,682 docs / 34,162 passages |
 | `cantus` | Cantus Database | texts | nc | 156,519 docs / 156,519 passages |
+| `cao` | CAO — Corpus dell'antico occitano: diplomatic editions of the troubadour chansonniers | texts | attribution | 25 docs / 9,082 passages |
 | `capitularia` | Capitularia — the edition of the Frankish capitularies (Cologne): the Boretius–Krause text and the manuscript transcriptions | texts | nc | 414 docs / 18,645 passages |
 | `castilian-htr` | Late medieval Castilian HTR ground truth | texts | nc | 31 docs / 29,075 passages |
 | `ciham-fabliaux` | CIHAM-HTR Fabliaux | texts | attribution | 5 docs / 2,070 passages |
@@ -140,9 +143,9 @@ A source wears every desk it serves — these 75 answer this desk. Holdings are 
 | `wiktionary-osp` | Wiktionary Old Spanish | dictionary | attribution | 1,501 entries |
 | `wiktionary-pro` | Wiktionary Old Occitan | dictionary | attribution | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `lat` 332,367 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `lat` 332,367 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 
 ---
 

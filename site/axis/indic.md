@@ -9,7 +9,7 @@ description: >-
 
 The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-Williams, the Vedic UD treebank, and SuttaCentral's canon.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 28 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -58,9 +58,9 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 58 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 60 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
 | `ambuda` | Ambuda — the online Sanskrit library (TEI export) | texts | attribution | 342 docs / 111,972 passages |
 | `ap90` | Apte | dictionary | nc | 34,882 entries |
@@ -69,7 +69,7 @@ A source wears every desk it serves — these 58 answer this desk. Holdings are 
 | `dcs` | Digital Corpus of Sanskrit | treebank | attribution | 15,943 docs / 770,401 passages / 300,763 entries |
 | `dharma-deccan` | DHARMA Task Force B | texts | attribution | 1,714 docs / 28,427 passages |
 | `dharma-mdt` | DHARMA text metadata | texts | attribution | 734 docs |
-| `dharma-tamil` | DHARMA Tamil-country epigraphy | texts | attribution | 1,329 docs / 19,046 passages |
+| `dharma-tamil` | DHARMA Tamil-country epigraphy | texts | attribution | 1,335 docs / 19,065 passages |
 | `dpd` | Digital Pāḷi Dictionary | dictionary | nc | 89,860 entries |
 | `dsbc` | Digital Sanskrit Buddhist Canon | texts | nc | 427 docs / 162,308 passages |
 | `gra` | Grassmann | dictionary | nc | 12,783 entries |
@@ -83,10 +83,12 @@ A source wears every desk it serves — these 58 answer this desk. Holdings are 
 | `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | texts | nc | 16,172 docs / 3,381,310 passages |
 | `mw` | Monier-Williams | dictionary | nc | 193,890 entries |
 | `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
+| `newar-wikisource` | Multilingual Wikisource | texts | attribution | 37 docs / 1,632 passages |
 | `osbct` | Sixth Buddhist Council Tipiṭaka | texts | nc | 118 docs / 89,512 passages |
 | `pali-canon-lemmas` | Pāli canon lemmatized | feature module | nc | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
 | `paramara` | Paramāra epigraphy | texts | attribution | 114 docs / 2,373 passages |
 | `polyglotta-tlb` | Thesaurus Literaturae Buddhicae | texts | attribution | 238 docs / 134,739 passages |
+| `pracalit-htr-gt` | Pracalit HTR ground truth | texts | attribution | 1 docs / 213 passages |
 | `prakrit-lexicons` | Prakrit Lexicons (A. Ollett) — Bollée's Bṛhatkalpabhāṣya glossary and Trivikrama's dēśya words | dictionary | attribution | 5,932 entries |
 | `prakrit-texts` | Prakrit Digital Texts Project | texts | attribution | 31 docs / 36,391 passages |
 | `pramana-jaina` | Pramāṇa | texts | research_private | 38 docs / 9,428 passages |
@@ -96,9 +98,9 @@ A source wears every desk it serves — these 58 answer this desk. Holdings are 
 | `sarit` | SARIT — Search and Retrieval of Indic Texts (scholarly TEI editions) | texts | attribution | 83 docs / 346,313 passages |
 | `shabados` | Shabad OS — Gurbāṇī and Panthic texts (Gurmukhī primary text) | texts | open | 127 docs / 141,264 passages |
 | `siddham` | Siddham Epigraphic Archive | texts | attribution | 427 docs / 6,334 passages |
-| `sii-clean` | South Indian Inscriptions | texts | attribution | 18,891 docs / 318,847 passages |
+| `sii-clean` | South Indian Inscriptions | texts | attribution | 18,857 docs / 318,813 passages |
 | `skd` | Rādhākāntadeva | dictionary | nc | 42,531 entries |
-| `suttacentral` | SuttaCentral — bilara-data segmented canon (Pali Tipiṭaka + Chinese Āgamas + aligned English) | texts | open | 12,409 docs / 700,022 passages |
+| `suttacentral` | SuttaCentral — bilara-data segmented canon (Pali Tipiṭaka + Chinese Āgamas + aligned English) | texts | open | 12,410 docs / 700,072 passages |
 | `tamilex` | TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg) | texts | nc | 7,982 docs / 15,808 passages |
 | `tamilex-lexicon` | TAMILEX lexicon — the dictionary in progress of the classical Tamil corpus | dictionary | attribution | 3,250 entries |
 | `te-wikisource` | Telugu Wikisource | texts | attribution | 453 docs / 208,794 passages |
@@ -121,9 +123,9 @@ A source wears every desk it serves — these 58 answer this desk. Holdings are 
 | `wiktionary-ta` | Wiktionary Tamil | dictionary | attribution | 13,855 entries |
 | `wiktionary-te` | Wiktionary Telugu | dictionary | attribution | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `san` 982,838 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,986 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 38 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `san` 982,846 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,985 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 39 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 
 ## Terminal setup
 

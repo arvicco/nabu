@@ -1,6 +1,6 @@
 # Nabu
 
-> Nabu is a local, license-honest library of the ancient world: 4,058,689 documents and 166,678,507 citable passages in 366 language codes from 748 live public sources, with 8,419,965 dictionary entries, 34.8 million gold-standard lemma annotations in 89 languages (70.4 million more machine-suggested), and 32 research desks; 86% of documents are public-domain or attribution-class (census of 27 December 2026). It is a pipeline and SQLite store that runs on the researcher's own disk — this site describes it; it does not serve the texts.
+> Nabu is a local, license-honest library of the ancient world: 4,058,785 documents and 166,720,660 citable passages in 367 language codes from 753 live public sources, with 8,466,901 dictionary entries, 34.8 million gold-standard lemma annotations in 89 languages (70.4 million more machine-suggested), and 32 research desks; 86% of documents are public-domain or attribution-class (census of 28 December 2026). It is a pipeline and SQLite store that runs on the researcher's own disk — this site describes it; it does not serve the texts.
 
 Do not crawl this site page by page to inventory the library — use the lookup files below: the source and language indexes and the desk dossiers answer what is held, and the source registry answers it machine-readably.
 
@@ -26,6 +26,8 @@ Do not crawl this site page by page to inventory the library — use the lookup 
 - [Assistant](https://arvicco.github.io/nabu/mcp/): what an AI assistant can answer, the demo server, connecting a full library, the skill
 - [Cite and reuse](https://arvicco.github.io/nabu/cite/): citing the library, a source and a passage; what each license class allows
 - [FAQ](https://arvicco.github.io/nabu/faq/): scope, licensing and citation
+- [How Nabu compares](https://arvicco.github.io/nabu/compare/): what Perseus and Scaife, Oracc, the TLG, Sketch Engine, CLTK and Logeion do that Nabu does not, and the reverse
+- [Glossary](https://arvicco.github.io/nabu/glossary/): lemma, gold and silver, lect, URN, witness, desk, licence class
 - [Lect registry](https://arvicco.github.io/nabu-lects): the language-stage registry the library's lect claims resolve against
 - [Place registry](https://arvicco.github.io/nabu-places): the place-matching decisions registry
 

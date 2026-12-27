@@ -72,7 +72,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 72 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
 | `abbott-smith` | Abbott-Smith, A Manual Greek Lexicon of the New Testament | dictionary | open | 5,896 entries |
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | inscriptions | attribution | 4,002 docs / 67,429 passages |
@@ -104,7 +104,7 @@ A source wears every desk it serves — these 72 answer this desk. Holdings are 
 | `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | texts | research_private | 19,068 docs / 3,446,025 passages |
 | `ennius` | Quintus Ennius opera omnia | texts | nc | 6 docs / 750 passages |
 | `etrulab` | EtruLab Pilot Corpus | texts | attribution | 425 docs / 721 passages |
-| `first1k-greek` | Open Greek and Latin | texts | attribution | 1,160 docs / 263,002 passages |
+| `first1k-greek` | Open Greek and Latin | texts | attribution | 1,161 docs / 263,003 passages |
 | `formulae-open` | Formulae | texts | attribution | 5,170 docs / 5,287 passages |
 | `georges` | Georges, Ausführliches lateinisch-deutsches Handwörterbuch | dictionary | open | 54,831 entries |
 | `glaux` | GLAUx — the Greek Language Automated (Keersmaekers) | texts | attribution | 1,421 docs / 968,578 passages |
@@ -131,8 +131,8 @@ A source wears every desk it serves — these 72 answer this desk. Holdings are 
 | `papyri-wl` | Papyri-Wörterlisten | dictionary | attribution | 38,606 entries |
 | `pdlrefwk` | Perseus reference works | dictionary | attribution | 70,080 entries |
 | `pedecerto` | Pedecerto — Digital Latin Metre (Udine/Ca' Foscari): hexameter + verse scansions | feature module | nc | Latin metrical scansion annotated onto held verse |
-| `perseus-greek` | Perseus Digital Library | texts | attribution | 1,560 docs / 415,746 passages |
-| `perseus-latin` | Perseus Digital Library | texts | attribution | 614 docs / 478,766 passages |
+| `perseus-greek` | Perseus Digital Library | texts | attribution | 1,561 docs / 416,026 passages |
+| `perseus-latin` | Perseus Digital Library | texts | attribution | 664 docs / 507,378 passages |
 | `perseus-latin-treebank` | Latin Dependency Treebank 2.1 | texts | attribution | 12 docs / 4,935 passages |
 | `proiel` | PROIEL Treebank | treebank | nc | 12 docs / 51,621 passages |
 | `pta` | Patristic Text Archive | texts | attribution | 113 docs / 8,778 passages |
@@ -147,9 +147,9 @@ A source wears every desk it serves — these 72 answer this desk. Holdings are 
 | `wiktionary-grk-pro` | Wiktionary Proto-Hellenic | dictionary | attribution | 253 entries |
 | `wiktionary-la` | Wiktionary Latin | dictionary | attribution | 54,642 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `grc` 567,513 · `lat` 390,068 · `eng` 55,472 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `lab` 787 … and 36 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `grc` 567,514 · `lat` 390,068 · `eng` 55,523 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `lab` 787 … and 36 more (`nabu axis classical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
 
 ## Terminal setup
 
