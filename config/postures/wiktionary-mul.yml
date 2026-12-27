@@ -1,0 +1,10 @@
+sources:
+  wiktionary-mul:
+    kind: {posture: unclassified}
+    lect: {posture: identity, note: "mul, ISO 639's code for multiple languages: Wiktionary's
+        Translingual section, sign entries that belong to no one language; no lect is claimed"}
+    dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
+        attestation dates as fields; a letter's history rides its descent paragraph"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place"}
+    script: {posture: implied, note: "the headword is the sign itself, in its own script (Han,
+        Latin, Cyrillic, Runic, Ogham, Old Italic and the rest)"}

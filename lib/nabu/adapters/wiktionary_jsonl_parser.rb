@@ -129,9 +129,17 @@ module Nabu
       # .count_form_of_only as skipped by rule. Their entry ids are still
       # reserved in file order, so every kept entry carries exactly the id
       # it carries with the rule off.
+      # +keep_pos+ (nil = every record) mints only the records whose `pos`
+      # is listed; the others are not this shelf's grain (their ids are
+      # never reserved — an id's base carries its pos, so no kept id moves).
+      # +annotate+ (nil = the romanization keys) is a callable from the raw
+      # record to the entry's annotations, in place of the romanization
+      # keys.
       def initialize(language: "chu", reflexes: false, historical_sounds: false, crossrefs: false,
-                     etymons: false, skip_form_of: false)
+                     etymons: false, skip_form_of: false, keep_pos: nil, annotate: nil)
         @language = language
+        @keep_pos = keep_pos
+        @annotate = annotate
         @reflexes = reflexes
         @crossrefs = crossrefs
         @historical_sounds = historical_sounds
@@ -143,6 +151,7 @@ module Nabu
         minted = { occurrences: Hash.new(0), taken: {} }
         each_record(path).filter_map do |record, line_number|
           next if headwordless?(record)
+          next if @keep_pos && !@keep_pos.include?(record["pos"])
 
           if @skip_form_of && self.class.form_of_only?(record)
             mint_entry_id(record, minted) # reserved, never minted
@@ -227,7 +236,7 @@ module Nabu
           citations: [],
           reflexes: (@reflexes ? reflexes(record) : []) + (@etymons ? etymons(record) : []),
           crossrefs: @crossrefs ? crossrefs(record) : [],
-          annotations: romanization_annotations(record, headword)
+          annotations: @annotate ? @annotate.call(record) : romanization_annotations(record, headword)
         )
       rescue Nabu::ValidationError, Nabu::Normalize::EncodingError => e
         raise Nabu::ParseError, "wiktionary-jsonl: record at line #{line_number} " \

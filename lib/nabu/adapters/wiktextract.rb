@@ -87,7 +87,7 @@ module Nabu
         dv elx enm et ett eu euq-pro fa frm fro ga gd gem-pro gez ghc gmh gmq-osw gmq-pro gmw-pro gmy goh
         got grc grk-pro gv hai hit hu iir-pro ine-bsl-pro ine-pro ine-toc-pro inm ira-pro itc-pro itl izh
         jpx-pro jpx-ryu-pro kaw kca-pro ket kho kn ko koi kpv krl kw la lud map-pro mdf mga mhr mkh-vie-pro
-        ml mnc mns-cen mns-nor mrj mxi myv myz nai-mus-pro nci new nio niv non obm obr oc oco odt ofs oge
+        ml mnc mns-cen mns-nor mrj mul mxi myv myz nai-mus-pro nci new nio niv non obm obr oc oco odt ofs oge
         ojp okm okz olo omq-mxt-pro omx onw orv os osc osn osp osx ota otk oty oui pa peo pgl phn pi pox
         poz-mly-pro poz-oce-pro poz-pol-pro poz-pro pra pro pyx qfa-yen-pro qwc ryu sa sco se sem-amm
         sem-pro sem-srb sga sh si sit-bdi-pro sit-nas-pro sit-pro sjd sje sju sla-pro sma smi-pro smj smn

@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 508, lect.size,
+    assert_equal 509, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -764,7 +764,8 @@ class PosturesTest < Minitest::Test
                  "their new anchors, sem-srb codemap onto sem-osa: 503→509; " \
                  "ginza ADDED — identity myz (the Left Ginza, the critical text): 509→510; " \
                  "pramana-jaina ADDED — identity pka/pmh (the Śvetāmbara canon): 510→511; " \
-                 "calfa-inscriptions, madurai and tamilex left for machine-postured rules: 511→508"
+                 "calfa-inscriptions, madurai and tamilex left for machine-postured rules: 511→508; " \
+                 "wiktionary-mul ADDED — identity mul (the Translingual sign entries, no lect): 508→509"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1124,6 +1125,8 @@ class PosturesTest < Minitest::Test
     # (machine-postured): 336→334.
     # pramana-jaina joins identity (pka-Latn / pmh-Latn by each work's label,
     # the Śvetāmbara canon from Pramāṇa): 334→335, with ginza 336.
-    assert_equal({ "dates" => 78, "codemap" => 93, "identity" => 336, "pending" => 1 }, by_posture)
+    # wiktionary-mul joins identity (mul, the Translingual sign entries;
+    # no lect claimed): 336→337.
+    assert_equal({ "dates" => 78, "codemap" => 93, "identity" => 337, "pending" => 1 }, by_posture)
   end
 end

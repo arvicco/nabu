@@ -3800,6 +3800,14 @@ extinct Slavic languages of the southern Baltic, Polabian and
 Slovincian (`wiktionary-pox`, `wiktionary-zlw-slv`). From some thirty
 to about a thousand entries each. CC BY-SA and GFDL.
 
+**The Translingual sign entries (`wiktionary-mul`).** English
+Wiktionary's entries for characters as such, belonging to no one
+language: every Han character, and the letters of the Latin, Cyrillic,
+Greek, Runic, Ogham, Old Italic, Brahmic and other scripts, with a
+letter's names in its traditions, its value and its descent ("from the
+Etruscan 𐌅, from the Phoenician waw"). The sign card shows them beside
+the character database. CC BY-SA and GFDL.
+
 ## 8bs. Isolates and small families
 
 Languages with no relatives, or only a few, and little or no written
