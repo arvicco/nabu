@@ -247,6 +247,16 @@ module Query
                    "Galen's 'ἄειδε, θεὰ, Πηληϊάδεω' holds the words as one phrase too, later"
     end
 
+    # The same words typed without the quotes keep their comma (a reader
+    # pasting a line from an edition): a comma, a full stop or a question
+    # mark between plain words is no search syntax, so the page is ordered
+    # as for the quoted phrase.
+    def test_sentence_punctuation_between_unquoted_words_still_orders_the_page
+      assert_equal [ILIAD, GALEN], order([GALEN, ILIAD], "ἄειδε θεὰ, Πηληϊάδεω"),
+                   "Catilina, patientia nostra: the comma does not turn the rule off"
+      assert_equal [ILIAD, GALEN], order([GALEN, ILIAD], "ἄειδε θεὰ; Πηληϊάδεω")
+    end
+
     # The Greek fold stores final sigma as σ; the generic query form keeps
     # ς. Any fold of the query that the index reads counts as the phrase
     # ("Ἐν ἀρχῇ ἦν ὁ λόγος" found no holder and reordered nothing).

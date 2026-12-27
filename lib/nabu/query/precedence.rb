@@ -72,6 +72,10 @@ module Nabu
       PHRASE_QUOTE = '"'
       QUOTED = /"([^"]*)"/
       QUOTED_PUNCTUATION = /[\p{P}\p{S}]/
+      # The sentence marks that are no search syntax between unquoted
+      # words: comma, full stop, semicolon, the exclamation and question
+      # marks, and the Greek question mark and raised dot.
+      SENTENCE_PUNCTUATION = /[,.;!?;··]/
       # const: the holders past the ranked page are looked up only when the
       # page's match selects at most this many passages — an index-read
       # bound (ids only; measured 2026-12-26 on the live library: 2,242
@@ -299,9 +303,11 @@ module Nabu
 
       # +form+ with its phrase quotes dropped, or nil when they do not pair.
       # Inside a pair, punctuation is part of the quoted text, which the
-      # index drops ("Catilina, patientia nostra"); outside, it is syntax.
+      # index drops ("Catilina, patientia nostra"); outside, it is syntax —
+      # except the sentence marks between unquoted words (a line pasted
+      # from an edition), which are no search syntax and drop alike.
       def unquoted(form)
-        return form unless form.include?(PHRASE_QUOTE)
+        return form.gsub(SENTENCE_PUNCTUATION, " ") unless form.include?(PHRASE_QUOTE)
         return nil if form.count(PHRASE_QUOTE).odd?
 
         form.gsub(QUOTED) { " #{Regexp.last_match(1).gsub(QUOTED_PUNCTUATION, ' ')} " }
