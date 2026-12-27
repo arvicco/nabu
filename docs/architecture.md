@@ -613,14 +613,21 @@ passage_strata_stamps(key, value)
    -- and from them the quota lowest by sha256(seed:urn) — uniform, so the
    -- rows' weights stay exact; a cell under the cap is held whole and
    -- draws exactly what the full scan draws. passage_strata_documents
-   -- holds the document counts of the manifest notes. The stamps (each
-   -- source's last sync and replay, the passage high-water mark, a
-   -- checksum of the document-grain dates, the builder's code digest, the
-   -- cap) are compared before every draw; any difference, an absent
-   -- build, or a quota above the cap sends the command to its full scan,
-   -- and it says why. Wholesale in the full rebuild behind the century
-   -- words; per moved source in the incremental (on the century words'
-   -- trigger) and in `rake builders:passage_strata` (FULL=1 wholesale).
+   -- holds the document counts of the manifest notes. The stamps (per
+   -- source what it holds — live document and passage counts from
+   -- source_aggregates and its last replay, never its sync time; the
+   -- passage high-water mark, a checksum of the document-grain dates, the
+   -- builder's code digest, the cap) are compared before every draw. A
+   -- sync whose load changed anything the strata read drops that source's
+   -- stamp (the sync runner calls PassageStrata.source_changed!); a sync
+   -- that changed nothing leaves the build current. Any difference, an
+   -- absent build, or a quota above the cap sends the command to its full
+   -- scan, and it says why, naming the stale sources and how many of all.
+   -- Wholesale in the full rebuild behind the century words; per moved
+   -- source in the incremental (on the century words' trigger) and in
+   -- `rake builders:passage_strata` (FULL=1 wholesale, WORKERS=n). The
+   -- sources are read in forked workers (Nabu::ReusePool, cores − 1, at
+   -- most 8), largest first, with this process the one writer.
 same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemmas,
                     linked, counted)   -- index (language, group_key)
    -- Migration 057, written by Store::SameSentenceLinks: the "same

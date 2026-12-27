@@ -2,6 +2,7 @@
 
 require "test_helper"
 require "json"
+require "tmpdir"
 
 module Store
   # Store::PassageStrata (migration 073): the prepared strata a stratified
@@ -102,19 +103,82 @@ module Store
       assert_equal Strata::CAP, state.cap
     end
 
-    def test_a_sync_stales_the_build_and_a_refresh_rereads_that_source_only
+    # A sync that changed nothing (its time moves, its content does not)
+    # leaves the build current.
+    def test_a_sync_that_changed_nothing_keeps_the_build_current
+      seed
+      Strata.rebuild!(catalog: @catalog)
+      @scan.update(last_sync_at: Time.utc(2026, 12, 27))
+      @alpha.update(last_sync_at: Time.utc(2026, 12, 27))
+      assert Strata.state(@catalog).ready, Strata.state(@catalog).reason
+      assert_equal 0, Strata.refresh!(catalog: @catalog).sources
+    end
+
+    def test_load_reports_that_change_passages_or_metadata_count_as_changes
+      report = ->(**counts) { Nabu::Store::LoadReport.new(added: 0, updated: 0, skipped: 5, withdrawn: 0, errored: 0, **counts) }
+      refute Strata.changes?(report.call)
+      refute Strata.changes?(nil)
+      assert Strata.changes?(report.call(updated: 1)), "a metadata or licence reconcile"
+      assert Strata.changes?(report.call(revised: 1))
+      assert Strata.changes?(report.call(withdrawn: 1))
+      assert Strata.changes?(report.call(added: 1))
+    end
+
+    # A sync whose load changed the source marks that source alone; the
+    # note names it and the count, and a refresh re-reads only it.
+    def test_a_changing_sync_stales_that_source_and_a_refresh_rereads_it_only
       seed
       Strata.rebuild!(catalog: @catalog)
       document(@scan, "urn:s:more", language: "lat", passages: 2)
-      @scan.update(last_sync_at: Time.utc(2026, 12, 27))
+      Strata.source_changed!(@catalog, @scan.id)
       state = Strata.state(@catalog)
       refute state.ready
-      assert_equal "the prepared strata predate the last sync of scan", state.reason
+      assert_equal "the prepared strata predate changes to 1 of 2 sources (scan)", state.reason
       summary = Strata.refresh!(catalog: @catalog)
       assert_equal 1, summary.sources
       assert_equal 5, summary.passages, "only the synced source is read again, its new passages included"
       assert_equal 11, @catalog[Strata::CELLS].sum(:population)
       assert Strata.state(@catalog).ready
+    end
+
+    # A writer that is not a sync still moves the source's live counts.
+    def test_moved_source_counts_stale_that_source
+      seed
+      @catalog[:source_aggregates].insert(source_id: @alpha.id, documents_count: 1, passages_count: 6,
+                                          updated_at: Time.now)
+      Strata.rebuild!(catalog: @catalog)
+      @catalog[:source_aggregates].where(source_id: @alpha.id).update(passages_count: 7)
+      assert_equal "the prepared strata predate changes to 1 of 2 sources (alpha)", Strata.state(@catalog).reason
+    end
+
+    # The forked read (one writer) builds exactly what the in-process
+    # read builds.
+    def test_forked_workers_build_the_same_rows
+      Dir.mktmpdir("nabu-strata") do |dir|
+        path = File.join(dir, "catalog.sqlite3")
+        file = Nabu::Store.connect(path)
+        Nabu::Store.migrate!(file)
+        [[@alpha, "alpha"], [@scan, "scan"]].each do |src, slug|
+          file[:sources].insert(id: src.id, slug: slug, name: slug, adapter_class: "T", license_class: "open")
+        end
+        seed
+        %i[documents passages document_axes].each do |table|
+          columns = @catalog[table].columns - (table == :passages ? %i[text_search content_sha256] : [])
+          file[table].import(columns, @catalog[table].select_map(columns))
+        end
+        snapshot = lambda do
+          cells = file[Strata::CELLS].all.to_h { |row| [row[:id], row.except(:id)] }
+          [cells.values.sort_by(&:to_s),
+           file[Strata::POOL].order(:urn).all.map { |row| [cells.fetch(row[:cell_id]), row[:pool_rank], row[:urn]] }]
+        end
+        Strata.rebuild!(catalog: file, workers: 1)
+        serial = snapshot.call
+        Strata.rebuild!(catalog: file, workers: 3)
+        forked = snapshot.call
+        file.disconnect
+        assert_equal 9, serial.last.size
+        assert_equal serial, forked
+      end
     end
 
     def test_new_passages_and_new_dates_stale_the_build

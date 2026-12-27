@@ -5,6 +5,7 @@ require "json"
 
 require_relative "../script_check"
 require_relative "../query/date_basis"
+require_relative "../reuse_pool"
 
 module Nabu
   module Store
@@ -53,15 +54,19 @@ module Nabu
     #
     # == Staleness
     #
-    # The stamps record what the build read: each source's last sync time
-    # and last replay stamp, the highest passage id, a checksum of the
+    # The stamps record what the build read: per source what it holds (its
+    # live document and passage counts, kept at write time in
+    # source_aggregates, and its last replay stamp), never when it was
+    # last synced; globally the highest passage id, a checksum of the
     # timeline's document-grain dates, the code that computes the keys, and
-    # CAP. The command compares them before drawing (a few small reads and
-    # one pass over the date rows); any difference — a sync of any source,
-    # a replay, a new passage, a re-dated document, an edit to this code —
-    # reads as stale, and the command draws by its full scan and says why.
-    # Conservative by design: a sync that changed nothing still stales the
-    # table until the next build.
+    # CAP. A sync whose load changed anything the strata read (added,
+    # revised or withdrawn passages, a metadata or licence reconcile)
+    # drops that source's stamp (source_changed!, called by the sync
+    # runner); a sync that changed nothing leaves the build current. The
+    # command compares the stamps before drawing (a few small reads and one
+    # pass over the date rows); any difference reads as stale, and the
+    # command draws by its full scan and says why — naming the stale
+    # sources and how many of all.
     #
     # == Placement and cost
     #
@@ -70,9 +75,12 @@ module Nabu
     # builders:passage_strata` re-reads only the sources whose stamps
     # moved — everything when the dates, the code or the cap moved, or new
     # passages appeared with no source's stamp moving. The build reads
-    # every live passage's text once (the script key), source by source;
-    # ScriptCheck.dominant_tag keeps that to 4–50 microseconds a passage
-    # (short lines to long scanned pages; measured on the live library).
+    # every live passage's text once (the script key), source by source,
+    # in forked workers (Nabu::ReusePool: cores − 1, at most 8; largest
+    # sources first) with this process the one writer;
+    # ScriptCheck.dominant_tag keeps the read to 4–50 microseconds a
+    # passage (short lines to long scanned pages; measured on the live
+    # library).
     # The pool is about 2,000 × the cells over the cap plus the smaller
     # cells whole — a few million rows, not one per passage.
     module PassageStrata
@@ -91,6 +99,8 @@ module Nabu
       PAGE_QUALITY_SOURCES = %w[ban-wikisource].freeze
       # const: documents per batched axis read, well under SQLite's variable cap
       SLICE = 1_000
+      # const: below this many passages to read, forking costs more than it saves (one process reads)
+      FORK_FLOOR = 1_000_000
       # const: rows per pool insert batch
       INSERT_BATCH = 10_000
 
@@ -110,8 +120,11 @@ module Nabu
       end
 
       # Wholesale re-derivation. +progress+ (callable) receives
-      # (slug, passages, seconds) after each source.
-      def rebuild!(catalog:, cap: CAP, progress: nil)
+      # (slug, passages, seconds) after each source. +workers+ forked
+      # readers (ReusePool; one writer, this process) read the sources from
+      # +read_path+ — the catalog's own file by default; 1, or a catalog
+      # with no file, reads in-process.
+      def rebuild!(catalog:, cap: CAP, progress: nil, workers: nil, read_path: nil)
         started = clock
         return Summary.new(sources: 0, cells: 0, pooled: 0, passages: 0, seconds: 0.0) unless available?(catalog)
 
@@ -119,8 +132,8 @@ module Nabu
           catalog[STAMPS].delete
           [POOL, CELLS, DOCUMENTS].each { |table| catalog[table].delete }
         end
-        sources = catalog[:sources].order(:id).select_map(%i[id slug])
-        passages = sources.sum { |id, slug| build_source(catalog, id, slug, cap, progress) }
+        sources = catalog[:sources].select_map(%i[id slug])
+        passages = build_sources(catalog, sources, cap, progress, workers, read_path)
         write_stamps!(catalog, cap)
         summary(catalog, sources.size, passages, started)
       end
@@ -128,8 +141,9 @@ module Nabu
       # Re-read only what moved: the sources whose stamps differ, the rows of
       # vanished sources dropped. Wholesale when nothing is built yet, when
       # the dates, the code or the cap moved, or when new passages appeared
-      # with no source's stamp moving (a writer that is not a sync).
-      def refresh!(catalog:, cap: CAP, progress: nil)
+      # with no source's stamp moving (a writer that is neither a sync nor
+      # a replay).
+      def refresh!(catalog:, cap: CAP, progress: nil, workers: nil, read_path: nil)
         started = clock
         return Summary.new(sources: 0, cells: 0, pooled: 0, passages: 0, seconds: 0.0) unless available?(catalog)
 
@@ -139,18 +153,34 @@ module Nabu
         moved = now.reject { |key, value| stored[key] == value }.keys
         wholesale = %w[cap code dates].any? { |key| stored[key] != current[key] } ||
                     (moved.empty? && stored["passages"] != current["passages"])
-        return rebuild!(catalog: catalog, cap: cap, progress: progress) if wholesale
+        if wholesale
+          return rebuild!(catalog: catalog, cap: cap, progress: progress, workers: workers, read_path: read_path)
+        end
 
         gone = stored.keys.grep(/\Asource:/) - now.keys
         (moved + gone).each { |key| catalog[STAMPS].where(key: key).delete }
         gone.each { |key| clear_source(catalog, Integer(key.delete_prefix("source:"))) }
-        slugs = catalog[:sources].to_hash(:id, :slug)
-        passages = moved.sum do |key|
-          id = Integer(key.delete_prefix("source:"))
-          build_source(catalog, id, slugs.fetch(id), cap, progress)
-        end
+        ids = moved.map { |key| Integer(key.delete_prefix("source:")) }
+        sources = catalog[:sources].where(id: ids).select_map(%i[id slug])
+        passages = build_sources(catalog, sources, cap, progress, workers, read_path)
         write_stamps!(catalog, cap)
         summary(catalog, moved.size, passages, started)
+      end
+
+      # Did a sync's load change what the strata read? Any added, revised
+      # or withdrawn passage, or a metadata or licence reconcile (updated).
+      def changes?(report)
+        return false unless report
+
+        (report.added + report.updated + report.revised + report.withdrawn + report.parse_withdrawn).positive?
+      end
+
+      # The sync seam: a load that changed the source (changes?) drops its
+      # stamp, so that source alone reads stale until the next build.
+      def source_changed!(catalog, source_id)
+        return unless catalog.table_exists?(STAMPS)
+
+        catalog[STAMPS].where(key: "source:#{source_id}").delete
       end
 
       # Whether the table can answer now: State(ready, reason, cap).
@@ -177,9 +207,45 @@ module Nabu
 
       # -- the build ---------------------------------------------------------
 
-      # One source's cells, pool and document counts; returns its passages.
-      def build_source(catalog, source_id, slug, cap, progress)
-        started = clock
+      # Read +sources+ ([id, slug] pairs), largest first, in forked
+      # workers or in-process, and write each source's rows here as its
+      # result arrives. Returns the passages read.
+      def build_sources(catalog, sources, cap, progress, workers, read_path)
+        sizes = source_sizes(catalog)
+        tasks = sources.sort_by { |id, _slug| [-sizes.fetch(id, 0).to_i, id] }
+        path = read_path || catalog_file(catalog)
+        workers ||= tasks.sum { |id, _slug| sizes.fetch(id, 0).to_i } >= FORK_FLOOR ? ReusePool.default_workers : 1
+        workers = 1 unless path
+        setup = ->(_index) { workers > 1 ? Sequel.connect(adapter: "sqlite", database: path, readonly: true) : catalog }
+        work = lambda do |db, (id, slug)|
+          started = clock
+          [id, slug, scan_source(db, id, slug, cap), clock - started]
+        end
+        finish = ->(db) { db.disconnect unless db.equal?(catalog) }
+        total = 0
+        pool = ReusePool.new(workers: workers, setup: setup, work: work, finish: finish)
+        pool.map(tasks) do |id, slug, scan, seconds|
+          write_source(catalog, id, *scan)
+          passages = scan.first.values.sum
+          total += passages
+          progress&.call(slug, passages, seconds)
+        end
+        total
+      end
+
+      def source_sizes(catalog)
+        return {} unless catalog.table_exists?(:source_aggregates)
+
+        catalog[:source_aggregates].to_hash(:source_id, :passages_count)
+      end
+
+      def catalog_file(catalog)
+        file = catalog.opts[:database].to_s
+        file.empty? || file.include?(":memory:") || !File.file?(file) ? nil : file
+      end
+
+      # One source's [cell counts, pools, document keys].
+      def scan_source(catalog, source_id, slug, cap)
         documents = document_keys(catalog, source_id)
         counts = Hash.new(0)
         pools = Hash.new { |hash, key| hash[key] = [] }
@@ -190,10 +256,7 @@ module Nabu
           counts[key] += 1
           offer(pools[key], [pool_rank(row[:urn]), row[:urn]], cap)
         end
-        write_source(catalog, source_id, counts, pools, documents)
-        total = counts.values.sum
-        progress&.call(slug, total, clock - started)
-        total
+        [{}.merge(counts), {}.merge(pools), documents]
       end
 
       # { document_id => keys } for the source's live documents.
@@ -288,7 +351,10 @@ module Nabu
           "dates" => dates_checksum(catalog) }
       end
 
-      # "source:<id>" => "<last sync>|<last replay stamp>" for every source.
+      # "source:<id>" => "<live documents>|<live passages>|<last replay>"
+      # for every source: what the source holds, never when it was last
+      # synced — a sync that changed nothing moves none of it (a changing
+      # sync drops the stamp itself: source_changed!).
       def source_stamps(catalog)
         replays = if catalog.table_exists?(:derivation_stamps)
                     catalog[:derivation_stamps].to_hash(:slug,
@@ -296,8 +362,14 @@ module Nabu
                   else
                     {}
                   end
-        catalog[:sources].select(:id, :slug, :last_sync_at).to_h do |row|
-          ["source:#{row[:id]}", "#{moment(row[:last_sync_at])}|#{moment(replays[row[:slug]])}"]
+        counts = if catalog.table_exists?(:source_aggregates)
+                   catalog[:source_aggregates].to_hash(:source_id, %i[documents_count passages_count])
+                 else
+                   {}
+                 end
+        catalog[:sources].select(:id, :slug).to_h do |row|
+          held = Array(counts[row[:id]]).join("|")
+          ["source:#{row[:id]}", "#{held}|#{moment(replays[row[:slug]])}"]
         end
       end
 
@@ -328,12 +400,14 @@ module Nabu
         global = global_stamps(catalog, cap)
         return "the prepared strata were built by other code" if stored["code"] != global["code"]
 
-        moved = source_stamps(catalog).reject { |key, value| stored[key] == value }.keys
+        now = source_stamps(catalog)
+        moved = now.reject { |key, value| stored[key] == value }.keys
         unless moved.empty?
           slugs = catalog[:sources].where(id: moved.map { |key| Integer(key.delete_prefix("source:")) })
                                    .order(:slug).select_map(:slug)
-          more = slugs.size > 3 ? " and #{slugs.size - 3} more" : ""
-          return "the prepared strata predate the last sync of #{slugs.first(3).join(', ')}#{more}"
+          more = slugs.size > 5 ? ", and #{slugs.size - 5} more" : ""
+          return "the prepared strata predate changes to #{slugs.size} of #{now.size} sources " \
+                 "(#{slugs.first(5).join(', ')}#{more})"
         end
         return "the prepared strata predate new passages" if stored["passages"] != global["passages"]
         return "the prepared strata predate a change of document dates" if stored["dates"] != global["dates"]
@@ -348,9 +422,10 @@ module Nabu
 
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-      private_class_method :build_source, :document_keys, :live_passages, :passage_key, :page_quality, :offer,
-                           :write_source, :clear_source, :write_stamps!, :global_stamps, :source_stamps, :moment,
-                           :dates_checksum, :code_digest, :stale_reason, :summary, :clock
+      private_class_method :build_sources, :source_sizes, :catalog_file, :scan_source, :document_keys,
+                           :live_passages, :passage_key, :page_quality, :offer, :write_source, :clear_source,
+                           :write_stamps!, :global_stamps, :source_stamps, :moment, :dates_checksum, :code_digest,
+                           :stale_reason, :summary, :clock
     end
   end
 end

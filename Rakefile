@@ -1840,11 +1840,11 @@ namespace :builders do
 
   # The prepared sample strata alone (Store::PassageStrata): what `export
   # passages --stratum` draws from in seconds. Re-reads only the sources
-  # whose sync or replay stamps moved since the last build (everything when
-  # nothing is built yet, or the passages, the timeline's dates or the
-  # builder's code moved); FULL=1 re-reads everything. Applies pending
-  # migrations first (073 creates the tables). Timed into the ledger like a
-  # builder stage.
+  # whose content changed since the last build (everything when nothing is
+  # built yet, or the timeline's dates or the builder's code moved);
+  # FULL=1 re-reads everything; WORKERS=n sets the forked readers (default
+  # cores − 1, at most 8). Applies pending migrations first (073 creates
+  # the tables). Timed into the ledger like a builder stage.
   desc "Re-derive the prepared sample strata (what export passages --stratum draws from)"
   task :passage_strata do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
@@ -1861,10 +1861,11 @@ namespace :builders do
       puts "  #{slug}: #{passages} passages (#{seconds.round(1)}s)" if seconds >= 10
     end
     builder = Nabu::Store::PassageStrata
+    workers = ENV.fetch("WORKERS", nil) && Integer(ENV.fetch("WORKERS", nil))
     summary = if ENV["FULL"] == "1"
-                builder.rebuild!(catalog: catalog, progress: progress)
+                builder.rebuild!(catalog: catalog, progress: progress, workers: workers)
               else
-                builder.refresh!(catalog: catalog, progress: progress)
+                builder.refresh!(catalog: catalog, progress: progress, workers: workers)
               end
     Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "passage strata",

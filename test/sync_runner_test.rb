@@ -1617,6 +1617,24 @@ class SyncRunnerTest < Minitest::Test
     assert_nil outcome.indexed
   end
 
+  # The prepared sample strata: a re-sync that changed nothing keeps them
+  # current; one that loads a new document stales that source alone.
+  def test_only_a_changing_sync_stales_the_prepared_strata
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker")
+    db = Nabu::Store::Source.db
+    Nabu::Store::PassageStrata.rebuild!(catalog: db)
+    assert Nabu::Store::PassageStrata.state(db).ready
+
+    runner.sync("breaker")
+    assert Nabu::Store::PassageStrata.state(db).ready, Nabu::Store::PassageStrata.state(db).reason
+
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
+    runner.sync("breaker")
+    assert_match(/predate changes to 1 of \d+ sources \(breaker\)/, Nabu::Store::PassageStrata.state(db).reason)
+  end
+
   # alignment_refs = f(catalog, config/alignments.yml): wiring a held
   # document as a new witness changes no passage byte, so the next sync's
   # P110-1 skip used to leave the registry edit unmaterialized forever. The

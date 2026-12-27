@@ -322,9 +322,12 @@ module Export
       table, = sample(strata: %w[language])
       assert_match(/\Adrawn from the prepared strata/, table.draw_note)
       @beta.update(last_sync_at: Time.utc(2026, 12, 27))
+      table, = sample(strata: %w[language])
+      assert_equal "prepared strata", table.notes["draw"], "a sync that changed nothing keeps the strata current"
+      Nabu::Store::PassageStrata.source_changed!(@catalog, @beta.id)
       table, rows, = sample(strata: %w[language])
       assert_equal "full scan", table.notes["draw"]
-      assert_match(/predate the last sync of beta/, table.draw_note)
+      assert_match(/predate changes to 1 of 3 sources \(beta\)/, table.draw_note)
       assert_equal 11, rows.size
     end
 
