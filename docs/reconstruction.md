@@ -168,6 +168,7 @@ These are the layers `bin/nabu rebuild` deliberately does not regenerate (the co
 | `reuse_postings` | time_heavy | enrichment | `nabu reuse build SCOPE` | `local/reuse/<build>/ (manifest + gram-hash shards)` |
 | `vectors` | time_heavy | enrichment | `nabu embed` | `local/vectors.sqlite3` |
 | `notes_shelf` | ruled | write_through | `nabu note URN\|CODE TEXT` | `local/shelves/local-notes/` |
+| `saved_sets` | ruled | write_through | `nabu search\|concord\|lemma ... --save NAME` | `local/saved-sets/` |
 | `language_dossiers` | ruled | write_through | `nabu ingest --shelf language CODE \| nabu language --export-dossiers \| nabu lect dossiers` | `local/shelves/local-language/` |
 | `source_dossiers` | ruled | write_through | `nabu ingest --shelf source SLUG \| nabu list --export-source-dossiers` | `local/shelves/local-source/` |
 | `place_dossiers` | ruled | curated | `hand-authored essays, read at desk time` | `local/shelves/local-place/` |
