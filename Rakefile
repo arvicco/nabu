@@ -1944,7 +1944,7 @@ namespace :builders do
   # component|sense|cantonese|…`, the sign tool and the sign screen read.
   # Counts first and replaces the index in one step, waiting on a locked
   # catalogue; a build that finds nothing to file fails and leaves the
-  # index as it was. Applies pending migrations first (077 creates the
+  # index as it was. Applies pending migrations first (076 creates the
   # tables). Timed into the ledger like a builder stage.
   desc "Re-derive the sign search index (signs by component, sense and reading: nabu char --as)"
   task :sign_search do

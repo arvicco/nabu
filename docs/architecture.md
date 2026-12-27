@@ -714,7 +714,7 @@ sign_concordances(oid, scheme, key, value, asset, via)   -- index (oid)
    -- `concordances` key of the frozen sign-card contract.
 sign_search(script, kind, key, sign, glyph, field, text, depth, weight)   -- index (kind, key)
 sign_search_stamps(key, value)
-   -- Migration 077: every held sign filed under what it is made of
+   -- Migration 076: every held sign filed under what it is made of
    -- (kind component: the BabelStone description sequences followed
    -- through component-of-a-component with KRADFILE beside them; the
    -- atoms of every OSL compound name; the hieroglyph codes a Unikemet

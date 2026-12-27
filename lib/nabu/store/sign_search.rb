@@ -9,7 +9,7 @@ require_relative "indexer"
 
 module Nabu
   module Store
-    # The sign search index (migration 077): every sign the library holds,
+    # The sign search index (migration 076): every sign the library holds,
     # filed under what it is made of, what it means and how it is read, so
     # the sign lookup finds "every Han character containing 氵 and 青",
     # "every cuneiform compound with AN", "signs meaning water" or "the
@@ -148,7 +148,7 @@ module Nabu
         started = clock
         unless available?(catalog)
           return Summary.new(rows: 0, parts: {}, seconds: 0.0,
-                             problem: "the catalogue predates the sign search tables (migration 077)")
+                             problem: "the catalogue predates the sign search tables (migration 076)")
         end
 
         weights = glyph_weights(fulltext_path)
