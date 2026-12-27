@@ -384,7 +384,7 @@ module Nabu
           term = code.to_s.strip
           raise Thor::Error, "language --curve: give a code (lat, grc…)" if term.empty?
 
-          print_language_curve(census.curve(term))
+          print_language_curve(census.curve(term, lects: Nabu::Lects.load_default(config: config)))
         end
       ensure
         catalog&.disconnect
@@ -1191,7 +1191,7 @@ module Nabu
         extras = languages.extra_notes(code)
         extras = overlay.extras.merge(extras) if overlay
         fallback = languages.family_fallback(code)
-        relevance = info&.relevance(code)
+        relevance = info&.relevance(code, lects: lects)
         held = relevance && !relevance.empty?
         stages = lects&.stages_of(code) || []
         # P67-2: a registered lect anchor is never an unknown code —
@@ -1217,7 +1217,6 @@ module Nabu
         print_language_witnesses(code, languages)
         print_language_notes(notes)
         print_language_relevance(code, relevance, info) if relevance
-        print_language_stage_holding(code, info, lects) if info
         print_language_dictionary_group(code, info, lects) if info
         print_language_axes(code, info, registry)
         print_language_stage_ladder(code, stages, lects, info)
@@ -1485,19 +1484,6 @@ module Nabu
         say "  etymology: #{commas(rel.reflex_edges)} reflex #{rel.reflex_edges == 1 ? 'edge' : 'edges'}" \
           if rel.reflex_edges.positive?
         print_language_long(code, rel) if options[:long]
-      end
-
-      # A stage's (or a stage-naming code's) own holdings: the documents
-      # resolved onto the node — by a date band, a rule, an override or a
-      # ruling — with their passages (LanguageInfo#stage_holding). Silent
-      # when nothing is held there.
-      def print_language_stage_holding(code, info, lects)
-        holding = info.stage_holding(code, lects: lects)
-        return unless holding&.documents&.positive?
-
-        where = holding.lect == code.to_s ? "on this stage" : "on the stage #{holding.lect}"
-        say "  #{where}: #{plural(holding.documents, 'document')} · #{commas(holding.passages)} passages " \
-            "(placed by date, rule or ruling)"
       end
 
       # P106-3 (owner ruling, generalization 2): the dictionary GROUP — every shelf whose lect

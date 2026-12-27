@@ -24,7 +24,10 @@ module Nabu
     # them twice. Indexed reads only (the facet's value index, passages
     # by document) — the node's own documents, never a library scan.
     module LectHoldings
-      Holding = Data.define(:lect, :documents, :passages)
+      # +sources+: {source slug => documents}, largest first.
+      Holding = Data.define(:lect, :documents, :passages, :sources) do
+        def initialize(sources: {}, **) = super
+      end
       FACET = "lect"
       # const: the lect id grammar's joints after an anchor or stage (Lects::ID_PATTERN)
       JOINTS = %w[: / ~ @].freeze
@@ -47,7 +50,50 @@ module Nabu
                               .where(Sequel[:passages][:language] => Sequel[:documents][:language])
                               .count
           end
-        Holding.new(lect: lect, documents: total, passages: passages)
+        sources = total.zero? ? {} : by_source(catalog, docs)
+        Holding.new(lect: lect, documents: total, passages: passages, sources: sources)
+      end
+
+      # The node a language CODE names on the card and the curve, with the
+      # stored codes whose documents the code's own counts already hold —
+      # [node, exclude_codes], or nil. A stage or variety id (hu:old) is its
+      # own node; a code the registry resolves onto a stage or variety of
+      # an anchor (ohu → hu:old) names that node; a bare anchor (axm) is its
+      # own node, its own spellings (every held code resolving to the same
+      # anchor: tam and tam-Latn for ta) left to their stored counts — so
+      # an anchor card gains only what a rule moved onto it from ANOTHER
+      # anchor's code (Calfa's xcl notices ruled onto axm). +lects+: the
+      # registry the caller already holds.
+      def node_for(catalog, code, lects:)
+        return nil unless lects
+
+        code = code.to_s
+        own = lects.lect(code)
+        id = own ? code : lects.resolve(code)
+        match = id && Nabu::Lects.parse_id(id)
+        return nil unless match && lects.lect(id)
+
+        staged = match[:stage] || match[:variety]
+        return [id, [code]] if staged
+        return nil unless own
+
+        [id, ([code] + own_spellings(catalog, id, lects)).uniq]
+      end
+
+      def own_spellings(catalog, anchor, lects)
+        return [] unless catalog.table_exists?(:source_stats_languages)
+
+        catalog[:source_stats_languages].distinct.select_map(:language).select do |stored|
+          resolved = Nabu::Lects.parse_id(lects.resolve(stored).to_s)
+          resolved && resolved[:anchor] == anchor
+        end
+      end
+
+      def by_source(_catalog, docs)
+        docs.join(:sources, id: Sequel[:documents][:source_id])
+            .group_and_count(Sequel[:sources][:slug].as(:slug))
+            .order(Sequel.desc(:count), :slug)
+            .to_h { |row| [row[:slug], row[:count]] }
       end
 
       def documents(catalog, lect, exclude_codes)

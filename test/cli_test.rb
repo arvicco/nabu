@@ -1417,7 +1417,8 @@ class CLITest < Minitest::Test
 
   # A stage's own card counts what the library holds ON it: the documents
   # resolved onto it (date band, rule or ruling — the materialized facet)
-  # with their passages, never "nothing" while the ladder above shows them.
+  # with their passages and sources, never nothing while the ladder above
+  # shows them.
   def test_a_stage_card_counts_the_documents_held_on_the_stage
     with_lect_ladder_corpus do |config, db|
       texts = Nabu::Store::Source.create(slug: "texts", name: "Texts",
@@ -1438,11 +1439,12 @@ class CLITest < Minitest::Test
       Nabu::Store::LectFacets.rebuild!(catalog: db, registry: Nabu::Lects.load_default(config: config))
       db.disconnect
 
-      out, _err, status = with_config(config) { run_cli(%w[language lat:cla]) }
+      out, _err, status = with_config(config) { run_cli(%w[language lat:cla --long]) }
       assert_nil status
-      assert_match(/on this stage: 1 document · 3 passages/, out)
+      assert_match(/corpus: 1 document · 3 passages/, out)
+      assert_match(/by source: texts 1/, out)
       out, = with_config(config) { run_cli(%w[language lat:med]) }
-      refute_match(/on this stage/, out, "a stage nothing resolves to prints no holdings line")
+      refute_match(/corpus:/, out, "a stage nothing resolves to prints no corpus line")
     end
   end
 
