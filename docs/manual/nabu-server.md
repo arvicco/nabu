@@ -33,7 +33,7 @@ port is the same.
 
 ## The screens
 
-The bar at the top of the page names seven screens. Each screen's address
+The bar at the top of the page names eight screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -301,6 +301,68 @@ looked up on the Dictionary screen has a *Lemma* link to the same page.
 The command under the form, `nabu lemma WORD --lang CODE`, prints the
 same curve in a terminal; `nabu lemma WORD --lang CODE --earliest 10`
 prints the earliest passages instead.
+### Witnesses
+
+One reference of a work the library holds in several witnesses — the
+New Testament in Greek, Latin, Gothic, Classical Armenian, Old Church
+Slavonic and Old English, the Hebrew Bible and its versions, the Psalms
+in their two numberings, the Avesta, the Kokinshū — shown as a synopsis
+table. Type a reference in the work's own form: a verse (`MARK 4.14`), a
+psalm (`PSA 22.1`), a poem (`KOKIN 2`), a whole chapter (`JON 1`) or a
+range of verses in one book (`JON 1.1-1.16`). When more than one work
+holds the reference, name the work in the second box (`nt` for the New
+Testament, `ot`, `psalms`, `avesta`, `kokinshu`); the page's error
+message names the works that hold it.
+
+- **One row per witness that has the reference.** The row header is the
+  witness's name (with its document's title beneath); the next cell is
+  its label strip — the language or language stage by name, the date of
+  the text where the library holds one, the kind of text, the place and
+  the licence; the last cell is the text, each sentence with a *Read*
+  link to it in context. At Mark 4.14 the rows read ὁ σπείρων τὸν λόγον
+  σπείρει, qui seminat verbum seminat, sa saijands waurd saijiþ, сѣѩи
+  слово сѣатъ, Se þe sæwð, word he sæwð, and the rest.
+- **The witnesses with nothing there are counted, never listed.** The
+  New Testament names over a thousand witnesses, most of them papyri and
+  manuscripts that hold a few verses each; the sentence under the table
+  says how many do not have the verse and how many are named but not yet
+  in the library.
+- **A sentence is not a verse.** A treebank's sentence that runs on into
+  the next verse says so beside its text; a psalm numbered differently in
+  a witness gives its own number beside the text.
+- **A chapter or range** gives one table per verse, in order, at most
+  200 verses.
+- **Withheld witnesses** (held under a licence for private research) keep
+  their row, with the reason in words instead of the text.
+- A narrow window turns each row into a block, the cells one under
+  another; a screen reader reads a real table, the witness's name as the
+  header of its row.
+
+**Cognates in this verse.** Under the synopsis, the words of different
+witnesses that descend from one reconstructed root, as an etymological
+dictionary the library holds gives it: at Mark 4.14 Gothic waurd, Old
+English word and Latin verbum under Proto-Indo-European \*werdʰom, and
+Gothic saian beside Old English sāwan under \*seh₁-. Each root carries
+its language by name and its gloss; each word its language label, the
+forms the text writes, and a *borrowed* mark where the dictionary calls
+it a loan. A root of a Germanic proto-language met by a Slavic word is
+likely a borrowing, not shared descent. Matches on very common words are
+left out and counted. Few words are traced to a root so far: an empty
+list is no sign that the words are unrelated.
+
+**How each witness renders a word.** The last form takes a dictionary
+form (lemma) of the base witness — the first witness of the work unless
+you name another in the second box, which offers the witnesses of the
+synopsis — and reads the whole work: for Greek λόγος in the New
+Testament, Gothic waurd, Old Church Slavonic слово, Latin verbum and
+sermo. For each witness that stores lemmas, its lemmas standing in the
+same verses, each with the number of verses it shares and the Dice score
+(1.00 = exactly the same verses). The witnesses are aligned verse by
+verse, not word by word, so the first rows are the renderings and the
+rest are the company they keep. Each lemma opens its passages in the
+Concordance; the witnesses that give nothing (no lemmas stored, not in
+the library, none of the verses held) are counted. A whole-work read
+takes a few seconds.
 
 ## From the page to the command line
 
@@ -348,6 +410,7 @@ command, and the command shown is the nearest that gives the same texts:
 | A document or translation cut short | prints every line |
 | A page of a long Han reading list | lists every character at once |
 | A Descent node opened (*+N more*) or *Draw from this entry* | prints the line of descent as text, from every entry that names the word |
+| The first cognate sets of a long list (Witnesses) | prints every verse and root found, up to 200 at once |
 
 ## Stop it
 
@@ -415,7 +478,8 @@ The pages ask the same read-only tools an AI assistant uses when it is
 connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
 prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
-`concord`, `etym` and `lemma` are the commands behind the seven screens.
+`concord`, `etym`, `lemma`, `align` and `cognates` are the commands behind
+the eight screens.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a

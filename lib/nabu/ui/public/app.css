@@ -263,3 +263,28 @@ ul.lem-form-list { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: no
 ul.lem-form-list li { color: var(--mute); }
 ol.lem-early-list { list-style: none; padding: 0; }
 @media print { .lem-fig { overflow: visible; } }
+/* Witnesses — the synopsis of one reference across the witnesses of an
+   aligned work, its cognates and the renderings of a lemma: plain tables
+   with a caption, the witness named in the row header; theme tokens only. */
+table.syn { border-collapse: collapse; width: 100%; font-size: .95em; margin: 8px 0 16px; }
+table.syn caption { text-align: left; color: var(--mute); font-size: .9em; padding: 4px 0; caption-side: top; }
+table.syn th, table.syn td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+table.syn thead th { color: var(--mute); font-weight: 600; font-size: .85em; border-bottom: 2px solid var(--line); }
+table.syn tbody th { font-weight: 600; white-space: nowrap; }
+table.syn td.labels-cell { white-space: normal; width: 26%; }
+table.syn td.syn-text { width: 56%; }
+.syn-title { display: block; color: var(--mute); font-weight: 400; font-size: .85em; white-space: normal; }
+.syn-text .syn-line { margin: 0 0 4px; }
+.syn-text .syn-line:last-child { margin-bottom: 0; }
+ul.syn-words, ol.syn-words { margin: 0; padding-left: 18px; }
+ul.syn-words li, ol.syn-words li { margin: 2px 0; }
+table.syn .it { font-style: italic; }
+.aln-section { margin-top: 20px; }
+.aln-section h2 { font-size: 1.05em; margin: 0 0 6px; }
+@media (max-width: 760px) {
+  table.syn tbody th { white-space: normal; }
+  table.syn, table.syn tbody, table.syn tr, table.syn th, table.syn td { display: block; width: 100%; }
+  table.syn thead { position: absolute; left: -9999px; }
+  table.syn tr { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  table.syn th, table.syn td { border-bottom: 0; padding: 2px 4px; }
+}

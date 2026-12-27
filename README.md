@@ -98,7 +98,7 @@ Nabu Server <version> — http://127.0.0.1:8790/
 Read-only. Stop it with Ctrl-C.
 ```
 
-Seven screens:
+Eight screens:
 
 - **Search** — words, a phrase in quotes or a prefix, across every text
   held; accents optional; narrow by language, source and years.
@@ -144,6 +144,14 @@ Seven screens:
   spellings, its earliest attestations with their dates, each opening in
   Read, and the dictionaries that hold it, each opening in Dictionary. A
   form typed in its place (tulit) opens its lemma (fero).
+- **Witnesses** — one reference of a work held in several witnesses
+  (`MARK 4.14`, a psalm, a poem of the Kokinshū, a chapter) as a synopsis
+  table: one row per witness with its language, date and text, the
+  witnesses with nothing there counted, not listed; under it the verse's
+  cognates (Gothic waurd, Old English word, Latin verbum under
+  Proto-Indo-European \*werdʰom) and how every witness renders a word
+  across the work (Greek λόγος: Gothic waurd, Slavonic слово, Latin
+  verbum and sermo).
 
 On Search and Concordance the **Language** box takes a code (`lat`) or a
 language with its stage (`lat:med`, Medieval Latin): a stage keeps the

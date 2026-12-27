@@ -4,8 +4,8 @@ permalink: /server/
 description: >-
   Read your Nabu library in your web browser: one command opens pages for
   search, reading a passage, the dictionaries, the sign cards, the
-  concordance, a word's descent and a lemma's attestation over time,
-  served from your own computer and read-only.
+  concordance, a word's descent, a lemma's attestation over time and a
+  verse across its witnesses, served from your own computer and read-only.
 ---
 
 Nabu Server is the way into your library for readers who would rather
@@ -49,7 +49,7 @@ Three things hold on every page:
 
 ## The screens
 
-The bar at the top names seven screens. The address in the browser
+The bar at the top names eight screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search
@@ -176,6 +176,33 @@ list. A word looked up on the Dictionary screen has a *Descent* link.
 
 ![The Descent screen: English father drawn as a tree, the command that gives the same answer in a terminal under the form, a legend of the line styles, then the line Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic \*fader, Old English fæder, Middle English fader, English father down the left, each step's related words beside it with their passage counts, and each language's registry dates in the strip on the left]({{ '/assets/img/server/descent.png' | relative_url }})
 
+### Witnesses
+
+One reference of a work the library holds in several witnesses, as a
+synopsis table: a verse of the New Testament (`MARK 4.14`) in Greek,
+Latin, Gothic, Old Church Slavonic, Old English and the rest, a psalm in
+its two numberings (`PSA 22.1`), a stanza of the Avesta, a poem of the
+Kokinshū (`KOKIN 2`), or a whole chapter (`JON 1`). Each witness that
+has the reference is one row: its name, its label strip (the language by
+name, the date of the text where it is known, the licence) and its text,
+each sentence linked to its place in Read. At Mark 4.14 the rows read ὁ
+σπείρων τὸν λόγον σπείρει, qui seminat verbum seminat, sa saijands waurd
+saijiþ, сѣѩи слово сѣатъ, Se þe sæwð, word he sæwð. The witnesses with
+nothing at the reference — most of the New Testament's papyri and
+manuscripts at any one verse — are counted in a sentence, never listed.
+
+Under the table, **the verse's cognates**: words of different witnesses
+that descend from one reconstructed root, as the etymological
+dictionaries the library holds give it — Gothic waurd, Old English word
+and Latin verbum under Proto-Indo-European \*werdʰom — each word with
+its language, the forms the text writes and a mark where the dictionary
+calls it a borrowing. Last, **how each witness renders a word**: give a
+word of the first witness (Greek λόγος) and every other witness's words
+in the same verses across the whole work are ranked by how closely their
+verses match — Gothic waurd, Old Church Slavonic слово, Latin verbum and
+sermo — each with the verses it shares and a link to its passages in
+the Concordance.
+
 Every card on these screens, and every concordance line, carries a
 strip of labels: the text's language or language stage named in words
 ("Classical Latin", "Old Babylonian Akkadian"), coloured by its branch
@@ -238,9 +265,10 @@ says so in a sentence under the command instead of showing one that
 gives something else: a Concordance page after the first (the command
 prints from the first line), a document cut short on the page (the
 command prints every line), a page of a long Han reading list (the
-command lists every character at once), and a Descent drawing opened
+command lists every character at once), a Descent drawing opened
 further at one word or started from one chosen entry (the command prints
-the line of descent as text).
+the line of descent as text), and the first cognate sets of a long list
+on the Witnesses screen (the command prints them all).
 
 ## Where the answers come from
 

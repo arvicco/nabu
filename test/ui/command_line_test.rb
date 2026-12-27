@@ -15,7 +15,8 @@ module UI
     APP_JS = File.read(File.join(PUBLIC, "app.js"), encoding: Encoding::UTF_8)
     APP_CSS = File.read(File.join(PUBLIC, "app.css"), encoding: Encoding::UTF_8)
     README = File.read(File.expand_path("../../README.md", __dir__), encoding: Encoding::UTF_8)
-    SCREENS = %w[searchScreen readScreen defineScreen signScreen concordScreen descentScreen lemmaScreen].freeze
+    SCREENS = %w[searchScreen readScreen defineScreen signScreen concordScreen descentScreen lemmaScreen
+                 alignScreen].freeze
     Request = Nabu::MCP::HttpTransport::Request
 
     def body_of(function)
