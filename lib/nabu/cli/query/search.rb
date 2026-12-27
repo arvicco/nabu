@@ -90,8 +90,9 @@ module Nabu
 
       Every licence class prints here, private-research and restricted
       shelves included: the command line reads the library on your own
-      machine. The assistant tools and Nabu Server withhold those two
-      classes (architecture §9); --license narrows this command to one.
+      machine. The assistant tools withhold those two classes unless a
+      call asks for them explicitly, and Nabu Server never shows them
+      (architecture §9); --license narrows this command to one.
 
       LEMMA SEARCH (--lemma FORM): exact dictionary-form lookup over the
       gold treebank annotations (UD, PROIEL, TOROT — the sources that carry
