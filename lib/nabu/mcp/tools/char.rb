@@ -35,7 +35,10 @@ module Nabu
         "aliases, numeric value, decomposition), the code charts' aliases, notes and " \
         "cross-references, related signs (case pairs, the same letter's other encoded forms), " \
         "direction where right to left, and attestation (held passages carrying it, by " \
-        "language). A word of a Unicode name (fehu) or words several signs share (`matches`, " \
+        "language); where held, `translingual` (English Wiktionary's Translingual entry for " \
+        "the sign: definition, the letter's names, values and descent) and `texts` (held texts " \
+        "about the script — In Lebor Ogaim for ogham, the Old English Rune Poem at the rune's " \
+        "stanza). A word of a Unicode name (fehu) or words several signs share (`matches`, " \
         "`total`) answer under `as` unicode-name, and also when no other lens answers. " \
         "Any other input that is no held sign answers a miss: card null, " \
         "`note` (\"No sign is held under …\"), `nearest` (the sign names nearest a mistyped " \
@@ -158,7 +161,7 @@ module Nabu
         when "han-reading"
           shelves = group.result[:matches].map { |m| m.kind == "pinyin" ? "unihan" : "kanjidic2" }.uniq
           han_envelope(group.payload, shelves.empty? ? ["unihan"] : shelves)
-        when "unicode" then char_envelope(group.payload, "ucd")
+        when "unicode" then char_envelope(group.payload, "ucd", extra: translingual_attribution(group.payload))
         else group.payload
         end
       end
@@ -356,6 +359,15 @@ module Nabu
                                     .select(Sequel[:sources][:slug], Sequel[:sources][:license_class],
                                             Sequel[:sources][:license]).first
         row && { "source" => row[:slug], "license_class" => row[:license_class], "license" => row[:license] }
+      end
+
+      # The Translingual shelf among a Unicode card's sources, when its
+      # entry is on the card.
+      def translingual_attribution(payload)
+        return [] if Array(payload.dig("unicode", "translingual")).empty?
+
+        shelf = dictionary_shelf_envelope(Query::SignNotes::SHELF) or return []
+        [shelf.merge("role" => "letter names, values and descent")]
       end
 
       def sign_card_query(list)

@@ -137,6 +137,18 @@ word several signs share lists them to choose from (the choice "Unicode
 code point or name"; with "Any" a word of a name is tried only when
 nothing else answers, so `AN` stays the cuneiform sign).
 
+Under the card, two notes from the library itself. Where English
+Wiktionary has a Translingual entry for the sign (the `wiktionary-mul`
+shelf), the entry's definition is shown with the letter's names, value
+and descent where the definition states them, and the shelf is named
+(ᚠ: name \*fehu "cattle", value /ɸ/ or /f/, descent "Probably from the
+Etruscan 𐌅 (v), from the Phoenician character waw"). And where the
+library holds a text about the sign's writing system, it is linked into
+the reader: In Lebor Ogaim (the Ogam Tract, in the Auraicept na n-Éces)
+from every Ogham card, the Old English Rune Poem from every runic card,
+opened at the rune's own stanza where the poem has one. The same notes
+are printed by `nabu char` and given by the assistants' sign tool.
+
 Something that is not a sign gets a plain answer saying so; a mistyped
 sign name or Unicode name gets the nearest names, each a link.
 

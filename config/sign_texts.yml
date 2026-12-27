@@ -1,0 +1,64 @@
+# Held texts ABOUT a writing system's signs, linked from the generic sign
+# card (Query::SignNotes): the medieval treatises and poems that name and
+# explain the letters, keyed by the ISO 15924 script code the card's
+# identity carries. A text is linked only when the catalogue holds it (its
+# document, and the stanza's passage, looked up at the card); a box
+# without the source shows nothing.
+#
+# Per text: title (what the card says), urn (the document, or the
+# passage where the text opens inside a larger document), note (one line
+# on what it is), and optionally stanzas: { sign: line } — the passage
+# number, inside the document, where the sign's own stanza begins.
+scripts:
+  Ogam:
+    # The Ogam Tract (In Lebor Ogaim) of the Book of Ballymote, as the
+    # Auraicept edition carries it: division 1.3 ("OGAM", 98 passages)
+    # opens "Caide loc ⁊ aimser ⁊ persu ⁊ fath airic in ogaim?" — the
+    # tract's own first question (where, when, by whom and why ogham was
+    # invented). The letter names it explains (beithe, luis, fern …)
+    # run through the division.
+    - title: "In Lebor Ogaim (the Ogam Tract), in the Auraicept na n-Éces"
+      urn: "urn:nabu:celt:G502003:1.3.1"
+      note: "the medieval Irish treatise on ogham: its letters, their names and the secret ogams"
+  Runr:
+    # The Old English Rune Poem (ASPR VI, Dobbie): twenty-nine stanzas,
+    # one per rune of the Anglo-Saxon fuþorc, each opening with the rune
+    # (the edition writes it as its letter value: "F byþ frofur fira
+    # gehwylcum"). The line where each stanza opens, read from the held
+    # text; the runes by their Unicode names (FEHU FEOH, URUZ UR, THURISAZ
+    # THORN, OS, RAD, CEN, GYFU, WYNN, HAEGL, NYD, IS, GER, EOH, PEORTH,
+    # EOLHX, SIGEL, TIR, BEORC, EH, MAN, LAGU, ING, ETHEL, DAEG, AC, AESC,
+    # YR, IOR, EAR).
+    - title: "The Rune Poem (Old English)"
+      urn: "urn:nabu:aspr:A12"
+      note: "a stanza on each rune of the Anglo-Saxon fuþorc, naming it and saying what it is"
+      stanzas:
+        ᚠ: 1
+        ᚢ: 4
+        ᚦ: 7
+        ᚩ: 10
+        ᚱ: 13
+        ᚳ: 16
+        ᚷ: 19
+        ᚹ: 22
+        ᚻ: 25
+        ᚾ: 27
+        ᛁ: 29
+        ᛄ: 32
+        ᛇ: 35
+        ᛈ: 38
+        ᛉ: 41
+        ᛋ: 45
+        ᛏ: 48
+        ᛒ: 51
+        ᛖ: 55
+        ᛗ: 59
+        ᛚ: 63
+        ᛝ: 67
+        ᛟ: 71
+        ᛞ: 74
+        ᚪ: 77
+        ᚫ: 81
+        ᚣ: 84
+        ᛡ: 87
+        ᛠ: 90

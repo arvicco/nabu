@@ -753,8 +753,16 @@ module Nabu
         print_universal_charts(card)
         print_universal_extras(card)
         print_ambiguity_panels(input, panels)
+        print_sign_notes(lens) if lens
         say ""
         say "search: nabu search #{card.glyph}"
+      end
+
+      # The library's own notes on the sign (Query::SignNotes): the
+      # Translingual Wiktionary entry and the held texts about the script.
+      def print_sign_notes(lens)
+        Nabu::Query::SignNotes.text_lines(translingual: lens.translingual, texts: lens.texts)
+                              .each { |line| say line }
       end
 
       # The Unicode card's own lines (Query::UnicodeCard) on the glyph's
@@ -775,7 +783,8 @@ module Nabu
         catalog = open_catalog(config)
         fulltext = open_fulltext(config)
         yield Nabu::Query::UnicodeCard.new(ucd: ucd, fulltext: fulltext,
-                                           languages: catalog && Nabu::Languages.new(catalog: catalog))
+                                           languages: catalog && Nabu::Languages.new(catalog: catalog),
+                                           catalog: catalog)
       ensure
         fulltext&.disconnect
         catalog&.disconnect

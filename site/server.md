@@ -130,7 +130,13 @@ related letters (case pairs and the same letter's other forms, each a
 link) and how many passages in the library carry it, by language. It can
 also be typed as a code point (U+10900) or a Unicode name or a word of
 one (PHOENICIAN LETTER ALF, fehu); a word that names several signs lists
-them to choose from. Something that is not a sign gets a plain "no sign
+them to choose from. Where English Wiktionary has a Translingual entry
+for the sign, the card adds it, with the letter's names, value and
+descent where the entry states them (ᚠ: the reconstructed name fehu
+"cattle", /f/, probably from the Etruscan 𐌅 and the Phoenician waw);
+an Ogham card links In Lebor Ogaim, the medieval Irish treatise on the
+ogham letters, and a runic card the Old English Rune Poem, opened at the
+rune's own stanza. Something that is not a sign gets a plain "no sign
 is held" answer; a mistyped name gets the nearest names. Where your computer lacks a font for a sign, a box shows
 beside the codes; the screen names the fonts that help (Noto Sans
 Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
