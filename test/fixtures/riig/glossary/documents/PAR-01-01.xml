@@ -1,0 +1,983 @@
+<?xml-model href="http://epidoc.stoa.org/schema/latest/tei-epidoc.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="R295">
+	<!--Résumé de la division : 
+	L-14 = Pilier
+		L-14-J (MsPart) = Dé de Jupiter
+			L14-J1 (layout) =  légende latine
+			L14-J2 (layout) =  légende gauloise : dieu à la serpe (A, a)
+			L14-J3 (layout) =  légende gauloise : taureau aux trois grues (A, b)
+		L14-D (MsPart) = Dé des Dioscures
+			L14-D1 (layout) =  légende latine
+			L14-D2 (layout) =  légende gauloise : dieu à andouillers (A, c)
+			L14-D3 (layout) =  légende gauloise : dieu à la massue (A, d)
+		L14-N (MsPart) = Dé des Nautes
+			L14-N1 (layout) =  dédicace latine
+			L14-N2 (layout) =  légende gauloise : deux scènes de défilé (B, e)
+			L14-N3 (layout) =  légende gauloise : scène de sacrifice (B, f)
+		L14-CD (MsPart) = Dé des Couples Divins
+			L14-CD1 =  légende latine 
+	-->
+	<teiHeader>
+		<fileDesc>
+			<titleStmt>
+				<title>Pilier des Nautes</title>
+				<title type="corpus">RIIG</title>
+			</titleStmt>
+			<editionStmt>
+				<edition>RIIG</edition>
+				<respStmt>
+                    <resp>First editor</resp>
+                    <persName key="MLE">Michel Lejeune</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Project coordinator and contributor</resp>
+                    <persName key="CRD">Coline Ruiz Darasse</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Contributor</resp>
+                    <persName key="HBT">Hugo Blanchet</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Contributor</resp>
+                    <persName key="MEN">María José Estarán Tolosa</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Contributor</resp>
+                    <persName key="AMN">Alex Mullen</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Metadata</resp>
+                    <resp>TEI encoding</resp>
+                    <persName key="NCR">Nolwenn Chevalier</persName>
+                </respStmt>
+			</editionStmt>
+			<publicationStmt>
+				<authority>UMR 5607 - Ausonius</authority>
+				<idno type="filename">PAR-01-01</idno>
+				<idno type="corpus-number">0</idno>
+				<date when="2022">2022</date>
+				<availability>
+					<licence target="http://creativecommons.org/licenses/by/4.0/">Cette œuvre est mise à disposition selon les termes de la <ref target="http://creativecommons.org/licenses/by/4.0/">Licence Creative Commons Attribution 4.0 International</ref>. </licence>
+				</availability>
+			</publicationStmt>
+			<notesStmt>
+				<note/>
+			</notesStmt>
+			<sourceDesc>
+				<msDesc>
+					<msIdentifier>
+						<country>
+                            <placeName type="modern" ref="https://sws.geonames.org/3017382/">France</placeName>
+                        </country>
+						<region>
+                            <placeName type="modern" ref="https://sws.geonames.org/3012874/">Île-de-France</placeName>
+                        </region>
+						<settlement>
+                            <placeName type="modern" ref="https://sws.geonames.org/2988507/">Paris</placeName>
+                        </settlement>
+						<repository ref="www.trismegistos.org/collection/2999">Musée de Cluny</repository>
+						<collection/>
+						<idno type="invNo"/>
+						<tei:idno xmlns:tei="http://www.tei-c.org/ns/1.0" type="TM">488330</tei:idno>
+						<idno type="localID">L14</idno>
+						<altIdentifier>
+                            <idno type="localID">L-14</idno>
+                        </altIdentifier>
+					</msIdentifier>
+					<msContents>
+						<summary corresp="https://www.eagle-network.eu/voc/typeins/lod/81" resp="#RIIG">Inscription religieuse / cultuelle </summary>
+						<textLang mainLang="xtg-Latn" otherLangs="la"/>
+					</msContents>
+					<physDesc>
+						<!-- Description globale -->
+						<objectDesc>
+							<supportDesc>
+								<support>
+									<desc resp="#MLE">Il s'agit d'un monument cultuel consistant en un haut <objectType ref="https://ark.frantiq.fr/ark:/26678/pcrtUR3VSyzS1r">pilier</objectType> à section carrée. Il était composé de plusieurs assises (que nous appellerons conventionnellement <hi rend="italic">dés</hi>, bien que la seule qui soit entièrement conservée ne soit pas cubique mais nettement plus haute que large). Chaque dé est constitué de deux blocs superposés dont les hauteurs ne sont pas nécessairement égales, soit qu'il s'agisse d'un dispositif originel, soit que les dés, primitivement monolithes, aient été sciés horizontalement lors de leur remploi. Peut-être les dés étaient-ils autrefois séparés par des corniches (dont rien ne subsiste) ; sans doute, de plus, le dé inférieur reposait-il sur un socle ; l'ensemble était probablement sommé d'une statue de Jupiter (que nous n'avons pas). Le matériau employé est un <material ref="https://opentheso.huma-num.fr/api/ark:/76609/genepic18m2m26h2lknpnp88sn-g">calcaire</material> local tendre, dont la surface est salpétrée et noircie. Cet ensemble architectural nous est parvenu en pièces détachées ; les positions relatives des blocs subsistants sont incertaines, et, de plus, il y a des blocs manquants. Tous les descripteurs donnent aux pierres des numéros conventionnels ; mais cette numérotation varie d'un auteur à l'autre, voire parfois d'un travail à l'autre d'un même auteur (ainsi entre <bibl corresp="http://zotero.org/groups/2657791/items/K92FKX2W"><!--Duval 1954--></bibl> et <bibl corresp="http://zotero.org/groups/2657791/items/VSFNAYRH"><!--Duval 1960--></bibl>) d'où un risque de confusion que nous nous proposons de pallier en donnant aux assises du pilier non point avec des désignations chiffrées mais des noms : noms choisis pour chacune en fonction de son contenu figuré le plus notable. 
+									</desc>
+								</support>
+								<condition resp="#MLE">
+									<p>La pierre a mal résisté aux injures du temps : reliefs et inscriptions ont, par endroits, beaucoup souffert. </p>
+								</condition>
+							</supportDesc>
+							<layoutDesc>
+								<layout/>
+							</layoutDesc>
+						</objectDesc>
+						<handDesc>
+							<handNote/>
+						</handDesc>
+						<scriptDesc>
+							<scriptNote/>
+						</scriptDesc>
+					</physDesc>
+					<history>
+						<origin>
+							<origDate notBefore="0015" notAfter="0050" corresp="http://n2t.net/ark:/99152/p09hq4nh5ps" cert="high" evidence="context" resp="#MLE">première moitié du I<hi rend="superscript">er</hi> siècle</origDate>
+							<origPlace type="found">
+								<country ref="https://www.trismegistos.org/place/693">France</country>
+								<region ref="https://sws.geonames.org/3012874/">Île-de-France</region>
+								<district/>
+								<settlement ref="https://riig.huma-num.fr/places/174" corresp="https://www.trismegistos.org/place/3278">
+                                    <placeName type="modern" xml:lang="fr">Paris</placeName>
+                                </settlement>
+								<placeName type="provinceItalicRegion"/>
+								<placeName type="ethnic">Parisii</placeName>
+								<placeName ref="https://riig.huma-num.fr/places/175">Cathédrale Notre-Dame</placeName>
+								<location cert="medium" resp="#MLE">
+									<geo decls="#WGS84">48,852981 2,349991</geo>
+								</location>
+							</origPlace>
+						</origin>
+						<provenance type="found" resp="#MLE">
+							<rs type="circumstances">Le <date type="found" when="1711-03-16">16 mars 1711</date>, en creusant un caveau sous le chœur de la cathédrale Notre-Dame de <placeName type="ancientFindspot">Paris</placeName>, on rencontra des murs épais dans la base desquels étaient remployés des blocs gallo-romains sculptés et inscrits, au nombre de cinq au moins (qui subsistent), peut-être de six (le sixième, alors, très tôt perdu). Leur provenance première (île même de la Cité ? rive gauche ?) reste incertaine. </rs>
+							<rs type="context"/>
+							<rs type="micro-context"/>
+							<rs type="datation">Dédicace du monument en date l'érection du règne de Tibère (<date notBefore="0014" notAfter="0037">14-37</date>). </rs>
+						</provenance>
+						<provenance type="transferred" resp="#MLE">
+							<p>Pierres mises en dépôt : dans le petit cloître de Notre-Dame, dit de Saint-Denis-du-Paris à <placeName>Paris</placeName>. </p>
+						</provenance>
+						<provenance type="transferred" resp="#MLE">
+							<p>Puis mises en dépôt : dans les locaux de l'Académie des Inscriptions au Louvre à <placeName>Paris</placeName>. </p>
+						</provenance>
+						<provenance type="transferred" resp="#MLE">
+							<p>Déplacées au Musée des Monuments français des Petits-Augustin à <placeName>Paris</placeName>. </p>
+						</provenance>
+						<provenance type="transferred" resp="#MLE">
+							<p>Déplacées au Musée royal du Louvre à <placeName>Paris</placeName>. </p>
+						</provenance>
+						<provenance type="transferred" resp="#MLE">
+							<p>Déplacées à nouveau au musée des Petits-Augustins à <placeName>Paris</placeName>. </p>
+						</provenance>
+						<provenance type="transferred" resp="#MLE">
+							<p>Depuis <date when="1843">1843</date>, à l'Hôtel de Cluny (actuellement dans le frigidarium des Thermes, avec une nouvelle présentation datant de <date when="1984">1984</date>) à <placeName>Paris</placeName>. </p>
+						</provenance>
+						<provenance type="observed" subtype="reported" resp="#MLE">
+							<p>On a vu là pendant deux siècles un groupe d'« autels » (et c'est encore l'étiquette qui leur est donnée dans les recueils épigraphiques de <bibl corresp="http://zotero.org/groups/2657791/items/9AEYU4SM"><!--Rhys 1906--></bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/N35QEJQ3"><!--Dottin 1918--></bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/RS6R4TJ8"><!--Whatmough 1970--></bibl>). </p>
+							<p>Il s'agit, en réalité, d'éléments épars d'un seul et même pilier votif. L'avaient reconnu : en <date when="1896">1896</date>, Lehner ; en <date when="1911">1911</date>, <persName key="EEU">Espérandieu</persName> (mais avec hésitation) ; en <date when="1913">1913</date>, <persName key="EKR">Krüger</persName> ; bibliographie chez <persName key="RLR">R. Lantier</persName> (<bibl corresp="http://zotero.org/groups/2657791/items/IDCIQQXV"><!--Lantier 1943-->
+                                    <citedRange unit="page">224</citedRange>
+                                </bibl>). En <date when="1952">1952</date>, <persName key="JHT">J.-J. Hatt</persName> tente une esquisse architecturale du monument primitif (<bibl corresp="http://zotero.org/groups/2657791/items/RBNQGUF4"><!--Hatt 1952-->
+                                    <citedRange unit="page">68 sv.</citedRange>
+                                </bibl>). </p>
+							<p>C'est à <persName key="PDL">P.-M. Duval</persName> qu'on doit, sur le pilier et sur ses inscriptions, des études décisives : en <date when="1954">1954</date>, <bibl corresp="http://zotero.org/groups/2657791/items/K92FKX2W"><!--Duval 1954-->
+                                    <citedRange unit="page">63-90</citedRange>
+                                </bibl> et <bibl corresp="http://zotero.org/groups/2657791/items/K92FKX2W"><!--Duval 1954-->
+                                    <citedRange unit="figure">1-14</citedRange>
+                                </bibl> ; en <date when="1960">1960</date>, <bibl corresp="http://zotero.org/groups/2657791/items/VSFNAYRH"><!--Duval 1960-->
+                                    <citedRange unit="page">1-26</citedRange>
+                                </bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/VSFNAYRH"><!--Duval 1960-->
+                                    <citedRange unit="figure">3-9</citedRange>
+                                </bibl> et <bibl corresp="http://zotero.org/groups/2657791/items/VSFNAYRH"><!--Duval 1960-->
+                                    <citedRange unit="plate">I-II<hi rend="superscript">A</hi>
+                                    </citedRange>
+                                </bibl>. Ajouter, sur l'épigraphie, notre article (<bibl corresp="http://zotero.org/groups/2657791/items/JBSMWDYQ"><!--Lejeune 1979, EC XVI 1979-->
+                                    <citedRange unit="page">102-111</citedRange>
+                                </bibl>, avec <bibl corresp="http://zotero.org/groups/2657791/items/JBSMWDYQ"><!--Lejeune 1979, EC XVI 1979-->
+                                    <citedRange unit="figure">114-116</citedRange>
+                                </bibl>) de <date when="1979">1979</date>. Une nouvelle étude de <persName key="PDL">P.-M. Duval</persName> figure dans l'ouvrage sur Paris antique. </p>
+							<p>Les contributions de <persName key="HLE">H. Lavagne</persName> et de <persName key="JAM">J.-P. Adam</persName> (<bibl corresp="http://zotero.org/groups/2657791/items/KF9EDPHC"><!--Adam 1984-->
+                                    <citedRange unit="page">275-298, 299-307</citedRange>
+                                </bibl>) ont le tort d'admettre comme établi un certain montage, arbitraire, du pilier. </p>
+						</provenance>
+					</history>
+					<msPart xml:id="L14-CD">
+						<msIdentifier>
+							<country>
+                                <placeName type="modern" ref="https://sws.geonames.org/3017382/">France</placeName>
+                            </country>
+							<region>
+                                <placeName type="modern" ref="https://sws.geonames.org/3012874/">Île-de-France</placeName>
+                            </region>
+							<collection/>
+							<idno type="invNo"/>
+							
+							<altIdentifier>
+                                <idno type="localID">L-14</idno>
+                            </altIdentifier>
+							<msName>Dé des Couples Divins</msName>
+						</msIdentifier>
+						<msContents>
+							<textLang mainLang="xtg-Latn"/>
+						</msContents>
+						<physDesc>
+							<objectDesc>
+								<supportDesc>
+									<support>
+										<desc resp="#MLE">Nous appellerons <hi rend="italic">dé des Couples Divins</hi>, le dé (dont seul le bloc supérieur subsiste) présentant côte à côte sur chacune des quatre faces deux personnages divins d'identification, une fois sur deux, incertaine : deux déesses, dont Fortuna ; Mars et une déesse ; Vénus et une autre déesse ; Mercure et une déesse. Bloc inférieur perdu ; bloc supérieur : env. <dimensions unit="cm">
+                                                <depth>95</depth>
+                                            </dimensions> cm d'épaisseur × <dimensions unit="cm">
+                                                <width>95</width>
+                                            </dimensions> cm de large × <dimensions unit="cm">
+                                                <height>45</height>
+                                            </dimensions> cm de haut. </desc>
+									</support>
+									<condition>Bloc supérieur en <rs type="statPreserv" corresp="https://www.eagle-network.eu/voc/statepreserv/lod/1">bon</rs> état ; bloc inférieur <rs type="statPreserv" corresp="https://www.eagle-network.eu/voc/statepreserv/lod/10">perdu mais connu</rs>. </condition>
+								</supportDesc>
+								<layoutDesc>
+									<layout xml:id="L14-CD1">
+										<desc resp="#MLE">La légende latine est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs>. </desc>
+									</layout>
+								</layoutDesc>
+							</objectDesc>
+							<handDesc>
+								<handNote scribe="unknown" corresp="#L14-CD1">
+									<desc resp="#MLE">Légende latine en <rs type="execution" key="capital">lettres capitales</rs>. </desc>
+								</handNote>
+							</handDesc>
+							<scriptDesc>
+								<scriptNote/>
+							</scriptDesc>
+						</physDesc>
+						
+					</msPart>
+					<msPart xml:id="L14-N">
+						<msIdentifier>
+							<country>
+                                <placeName type="modern" ref="https://sws.geonames.org/3017382/">France</placeName>
+                            </country>
+							<region>
+                                <placeName type="modern" ref="https://sws.geonames.org/3012874/">Île-de-France</placeName>
+                            </region>
+							<collection/>
+							<idno type="invNo"/>
+							
+							<altIdentifier>
+                                <idno type="localID">L-14</idno>
+                            </altIdentifier>
+							<msName>Dé des Nautes</msName>
+						</msIdentifier>
+						<msContents>
+							<textLang mainLang="xtg-Latn"/>
+						</msContents>
+						<physDesc>
+							<objectDesc>
+								<supportDesc>
+									<support>
+										<desc resp="#MLE">Nous appellerons <hi rend="italic">dé des Nautes</hi>, le dé (dont seul le bloc supérieur subsiste) présentant sur l'une de ses faces le texte de dédicace des nautae parisiaci ; sur les trois autres, des scènes de la vie politique et religieuse de Lutèce, vie apparemment dominée par la puissante corporation batelière. Bloc inférieur perdu ; bloc supérieur : env. <dimensions unit="cm">
+                                                <depth>75</depth>
+                                            </dimensions> cm d'épaisseur × <dimensions unit="cm">
+                                                <width>75</width>
+                                            </dimensions> cm de large × <dimensions unit="cm">
+                                                <height>45</height>
+                                            </dimensions> cm de haut. </desc>
+									</support>
+									<condition>Bloc supérieur <rs type="statPreserv" corresp="https://www.eagle-network.eu/voc/statepreserv/lod/5">incomplet</rs> ; bloc inférieur <rs type="statPreserv" corresp="https://www.eagle-network.eu/voc/statepreserv/lod/10">perdu mais connu</rs>. </condition>
+								</supportDesc>
+								<layoutDesc>
+									<layout xml:id="L14-N1">
+										<desc resp="#MLE">La dédicace latine est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs>. </desc>
+									</layout>
+									<layout xml:id="L14-N2">
+										<desc resp="#MLE">La légende gauloise des deux scènes de défilé est au-dessus des Barbus est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs>, aucune légende n'est aujourd'hui visible au-dessus des Imberbes. La légende au-dessus des Barbus occupe <dimensions unit="cm">
+                                                <width>25</width>
+                                            </dimensions> cm, elle laisse à gauche un blanc de <dimensions unit="cm">
+                                                <dim type="length">30</dim>
+                                            </dimensions> cm, à droite un blanc de <dimensions unit="cm">
+                                                <width>20</width>
+                                            </dimensions> cm seulement, pour une largeur totale de panneau de <dimensions unit="cm">
+                                                <width>75</width>
+                                            </dimensions> cm ; elle est donc sensiblement déportée vers la droite. La légende sur le panneau des Imberbes pourrait occuper <dimensions unit="cm">
+                                                <width>13</width>
+                                            </dimensions> cm, laissant à gauche un blanc de <dimensions unit="cm">
+                                                <width>27</width>
+                                            </dimensions> cm, à droite un blanc de <dimensions unit="cm">
+                                                <width>35</width>
+                                            </dimensions> cm, pour une largeur totale de <dimensions unit="cm">
+                                                <width>75</width>
+                                            </dimensions> cm, avec un sensible déport du texte sur la gauche. Toute la gauche de ce bandeau est ruinée, et la partie droite subsistante, lisse. </desc>
+									</layout>
+									<layout xml:id="L14-N3">
+										<desc resp="#MLE">La légende gauloise de la scène du sacrifice est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs> : le lapicide a commencé tout à gauche du bandeau une légende qui s'annonçait longue, et il a, de plus, fort serré les lettres du premier mot, <mentioned xml:lang="xtg-Latn">SENANT</mentioned> ; que la sixième lettre, dont le haut manque, soit un <emph>t</emph> non un <emph>i</emph> (à cause de la distance de cette haste au <emph>n</emph> qui précède) est une constatation importante due à <persName key="PDL">P.-M. Duval</persName> (mais dont il n'a sans doute pas tiré tout le parti possible, y méconnaissant un verbe). Après ce premier mot, blanc net (mais pas d'interponction visible, comme on en a une après <mentioned xml:lang="xtg-Latn">TARVOS</mentioned>). Puis un second mot à finale qui a chance d'être complet. De ce mot de six lettres, la seconde (lue <emph>S</emph> par certains) est d'identification incertaine ; les autres, sauf <emph>u</emph> et <emph>l</emph>, sont mutilées plus ou moins gravement (le <emph>l</emph> a perdu sa barrette transversale, comme dans <mentioned xml:lang="xtg">senant</mentioned>), mais demeurent reconnaissables. Après ce second mot, ruine totale du bandeau ; il est plausible de supposer là un mot perdu (de quatre lettres environ) : sans cela pourquoi, commençant l'inscription, le graveur aurait-il eu une telle crainte de manquer de place ? </desc>
+									</layout>
+								</layoutDesc>
+							</objectDesc>
+							<handDesc>
+								<handNote scribe="unknown" corresp="#L14-N1">
+									<desc resp="#MLE">Dédicace latine en <rs type="execution" key="capital">lettres capitales</rs>. </desc>
+								</handNote>
+								<handNote scribe="unknown" corresp="#L14-N2">
+									<desc resp="#MLE">Légende gauloise des deux scènes de défilé en <rs type="execution" key="capital">lettres capitales</rs>. </desc>
+								</handNote>
+								<handNote scribe="unknown" corresp="#L14-N3">
+									<desc resp="#MLE">Légende gauloise de la scène de sacrifice (?) en <rs type="execution" key="capital">lettres capitales</rs>. Sa lecture est confuse à cause de l'érosion. </desc>
+								</handNote>
+							</handDesc>
+							<scriptDesc>
+								<scriptNote/>
+							</scriptDesc>
+						</physDesc>
+					</msPart>
+					<msPart xml:id="L14-D">
+						<msIdentifier>
+							<country>
+                                <placeName type="modern" ref="https://sws.geonames.org/3017382/">France</placeName>
+                            </country>
+							<region>
+                                <placeName type="modern" ref="https://sws.geonames.org/3012874/">Île-de-France</placeName>
+                            </region>
+							<collection/>
+							<idno type="invNo"/>
+							<altIdentifier>
+                                <idno type="localID">L-14</idno>
+                            </altIdentifier>
+							<msName>Dé des Dioscures</msName>
+						</msIdentifier>
+						<msContents>
+							<textLang mainLang="xtg-Latn"/>
+						</msContents>
+						<physDesc>
+							<objectDesc>
+								<supportDesc>
+									<support>
+										<desc resp="#MLE">Nous appellerons <hi rend="italic">dé des Dioscures</hi>, le dé (dont seul le bloc supérieur subsiste) où sont figurés Castor, Pollux, un dieu indigène à andouillers, un dieu indigène à massue. Bloc inférieur perdu ; bloc supérieur : env. <dimensions unit="cm">
+                                                <depth>75</depth>
+                                            </dimensions> cm d'épaisseur × <dimensions unit="cm">
+                                                <width>75</width>
+                                            </dimensions> cm de large × <dimensions unit="cm">
+                                                <height>45</height>
+                                            </dimensions> cm de haut. </desc>
+									</support>
+									<condition>Bloc supérieur <rs type="statPreserv" corresp="https://www.eagle-network.eu/voc/statepreserv/lod/4">endommagé</rs> ; bloc inférieur <rs type="statPreserv" corresp="https://www.eagle-network.eu/voc/statepreserv/lod/10">perdu mais connu</rs>. </condition>
+								</supportDesc>
+								<layoutDesc>
+									<layout xml:id="L14-D1">
+										<desc resp="#MLE">La légende latine est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs>. </desc>
+									</layout>
+									<layout xml:id="L14-D2">
+										<desc resp="#MLE">La légende gauloise du dieu à andouillers est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs>. Bandeau du dieu à andouillers intact, sauf sur la gauche. La légende l'occupe jusqu'au coin droit, mais ne commençait pas nécessairement juste au coin gauche. L'exact centrage des textes n'était pas une préoccupation majeure du lapicide et l'on ne doit pas accorder à la symétrie dans la restitution des légendes, autant d'importance que le fait parfois <persName key="PDL">P.-M. Duval</persName>. En l'espèce, il devrait, en rigoureuse symétrie, manquer deux lettres en début de légende ; mais il peut n'en manquer qu'une, voire aucune. </desc>
+									</layout>
+									<layout xml:id="L14-D3">
+										<desc resp="#MLE">La légende gauloise du dieu à la massue est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs>. </desc>
+									</layout>
+								</layoutDesc>
+							</objectDesc>
+							<handDesc>
+								<handNote scribe="unknown" corresp="#L14-D1">
+									<desc resp="#MLE">Légende latine en <rs type="execution" key="capital">lettres capitales</rs>. </desc>
+								</handNote>
+								<handNote scribe="unknown" corresp="#L14-D2">
+									<desc resp="#MLE">Légende gauloise du dieu à andouillers en <rs type="execution" key="capital">lettres capitales</rs>. Les lettres conservées, au moins partiellement, mais toutes identifiables, sont <emph>...]ẹrṇụṇnoṣ</emph>̣. Dès <date when="1711">1711</date>, les éditeurs ont restitué en début de texte un <emph>c</emph>, appelé par la figuration du personnage qui est cornue. </desc>
+								</handNote>
+								<handNote scribe="unknown" corresp="#L14-D3">
+									<desc resp="#MLE">Légende gauloise du dieu à la massue en <rs type="execution" key="capital">lettres capitales</rs>. Seules subsistent (plus ou moins mutilées, sauf le <emph>r</emph>, mais identifiables) les lettres <emph>smer[</emph>. À gauche de <emph>s</emph>, sur <dimensions unit="cm">
+                                            <dim type="length">17</dim>
+                                        </dimensions> cm de bandeau, rien de visible, alors que l'usure de la pierre n'est pas telle que la gravure n'eût pas laissé de traces. À droite de <emph>r</emph>, reste d'une haste verticale (dont le bas et le haut sont perdus) ; l'intervalle qui la sépare de <emph>r</emph> laisse également plausibles d'une part un <emph>t</emph>, d'autre part un <emph>i</emph> ou la portion gauche de quelque autre lettre (<emph>d</emph>, <emph>l</emph>, etc.). Après cette haste, bandeau complètement ruiné vers la droite (sur <dimensions unit="cm">
+                                            <dim type="length">35</dim>
+                                        </dimensions> cm). </desc>
+								</handNote>
+							</handDesc>
+							<scriptDesc>
+								<scriptNote/>
+							</scriptDesc>
+						</physDesc>
+					</msPart>
+					<msPart xml:id="L14-J">
+						<msIdentifier>
+							<country>
+                                <placeName type="modern" ref="https://sws.geonames.org/3017382/">France</placeName>
+                            </country>
+							<region>
+                                <placeName type="modern" ref="https://sws.geonames.org/3012874/">Île-de-France</placeName>
+                            </region>
+							<collection/>
+							<idno type="invNo"/>
+							
+							<altIdentifier>
+                                <idno type="localID">L-14</idno>
+                            </altIdentifier>
+							<msName>Dé de Jupiter</msName>
+						</msIdentifier>
+						<msContents>
+							<textLang mainLang="xtg-Latn"/>
+						</msContents>
+						<physDesc>
+							<objectDesc>
+								<supportDesc>
+									<support>
+										<desc resp="#MLE">Nous appellerons enfin <hi rend="italic">dé de Jupiter</hi>, le dé (que nous possédons au complet avec ses deux blocs, rejointoyés au musée en <date when="1924">1924</date>) où sont figurés Jupiter, un dieu indigène à la serpe, le taureau aux trois grues, Vulcain. Base : env. <dimensions unit="cm">
+                                                <width>75</width>
+                                            </dimensions> cm de large × <dimensions unit="cm">
+                                                <depth>75</depth>
+                                            </dimensions> cm de profondeur. Sommet : env. <dimensions unit="cm">
+                                                <width>80</width>
+                                            </dimensions> cm de large × <dimensions unit="cm">
+                                                <depth>80</depth>
+                                            </dimensions> cm de profondeur. Hauteur sous moulure : env. <dimensions unit="cm">
+                                                <height>100</height>
+                                            </dimensions> cm (<dimensions unit="cm">
+                                                <height>55</height>
+                                            </dimensions> cm + <dimensions unit="cm">
+                                                <height>45</height>
+                                            </dimensions> cm) ; hauteur totale : env. <dimensions unit="cm">
+                                                <height>110</height>
+                                            </dimensions> cm. </desc>
+									</support>
+									<condition>Inscription <rs type="statPreserv" corresp="https://www.eagle-network.eu/voc/statepreserv/lod/2">complète</rs>. </condition>
+								</supportDesc>
+								<layoutDesc>
+									<layout xml:id="L14-J1">
+										<desc resp="#MLE">La légende latine est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs>. </desc>
+									</layout>
+									<layout xml:id="L14-J2">
+										<desc resp="#MLE">La légende gauloise du dieu à la serpe est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs> en milieu de bandeau, au-dessus de la tête du personnage. </desc>
+									</layout>
+									<layout xml:id="L14-J3">
+										<desc resp="#MLE">Légende gauloise du taureau aux trois grues est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs> en deux mots, séparés, à la romaine, par une interponction (triangle, pointe à droite, à mi-hauteur du champ), la légende occupe tout le bandeau supérieur. </desc>
+									</layout>
+								</layoutDesc>
+							</objectDesc>
+							<handDesc>
+								<handNote scribe="unknown" corresp="#L14-J1">
+									<desc resp="#MLE">Légende latine en <rs type="execution" key="capital">lettres capitales</rs>. </desc>
+								</handNote>
+								<handNote scribe="unknown" corresp="#L14-J2">
+									<desc resp="#MLE">Légende gauloise du dieu à la serpe en <rs type="execution" key="capital">lettres capitales</rs>. </desc>
+								</handNote>
+								<handNote scribe="unknown" corresp="#L14-J3">
+									<desc resp="#MLE">Légende gauloise du taureau aux trois grues en <rs type="execution" key="capital">lettres capitales</rs>. </desc>
+								</handNote>
+							</handDesc>
+							<scriptDesc>
+								<scriptNote/>
+							</scriptDesc>
+						</physDesc>
+					</msPart>
+				</msDesc>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<editorialDecl>
+				<p/>
+			</editorialDecl>
+			<classDecl>
+				<taxonomy>
+					<category/>
+				</taxonomy>
+			</classDecl>
+		</encodingDesc>
+		<profileDesc>
+			<langUsage>
+				<language ident="xtg-Grek">gaulois écrit en alphabet grec</language>
+				<language ident="xtg-Latn">gaulois écrit en alphabet latin</language>
+				<language ident="fr">français</language>
+				<language ident="la">latin</language>
+				<language ident="ine">indo-européen</language>
+				<language ident="grc">grec ancien</language>
+				<language ident="xve">vénète</language>
+				<language ident="xtg">gaulois transalpin</language>
+				<language ident="cel">celtique</language>
+				<language ident="ga">irlandais</language>
+				<language ident="cy">gallois</language>
+				<language ident="sa">sanskrit</language>
+				<language ident="xga">galate</language>
+				<language ident="sga">vieil-irlandais</language>
+				<language ident="obt">vieux-breton</language>
+				<language ident="owl">vieux-gallois</language>
+			</langUsage>
+			<textClass>
+				<keywords>
+					<list>
+						<item>Histoire -- Protohistoire -- Antiquité</item>
+					</list>
+				</keywords>
+			</textClass>
+			<particDesc>
+				<listPerson type="editorial">
+					<person xml:id="CRD" corresp="http://ausonius.u-bordeaux-montaigne.fr/annuaire?coline.ruiz-darasse">
+						<persName key="">
+                            <forename>Coline</forename>
+							<surname>Ruiz Darasse</surname> (Chargée de recherches au CNRS)
+						</persName>
+					</person>
+					<person xml:id="NPT" corresp="http://ausonius.u-bordeaux-montaigne.fr/annuaire?nathalie.prevot">
+						<persName key="">
+                            <forename>Nathalie</forename>
+							<surname>Prévôt</surname> (Ingénieur CNRS en Humanités Numériques et responsable AusoHNum)
+						</persName>
+					</person>
+					<person xml:id="NCR" corresp="http://ausonius.u-bordeaux-montaigne.fr/annuaire?nolwenn.chevalier">
+						<persName key="">
+                            <forename>Nolwenn</forename>
+							<surname>Chevalier</surname> (AI ANR RIIG)
+						</persName>
+					</person>
+				</listPerson>
+			</particDesc>
+		</profileDesc>
+		<revisionDesc status="high">
+			<listChange>
+				<change who="#NPT" when="2020-01-08">XML File programmatically created from CSV file</change>
+				<change who="#NCR" when="2020-05-13">Addition of the RIG data in the XML file</change>
+				<change who="#NCR" when="2020-07-02">Revision of the indentation</change>
+				<change who="#CRD" when="2020-08-16">First global revision by Coline Ruiz Darasse</change>
+				<change who="#NCR" when="2020-09-02">Addition of new markups to manage paragraphs problems in the document provenance</change>
+				<change who="#NCR" when="2020-09-18">Addition of glyphs</change>
+				<change who="#NCR" when="2020-09-22">Replacement of the old RIG numbering by the new RIIG identifiers</change>
+				<change who="#NCR" when="2020-10-01">Added RIG page numbers for figures</change>
+				<change who="#NCR" when="2020-10-08">Addition of provinces</change>
+				<change who="#CRD" when="2022-06-20">Global revision</change>
+				<change who="#CRD" when="2022-07-17">Addition of sociolinguistic comments</change>
+				<change who="#CRD" when="2023-04-07">Global revision</change>
+				<change who="#HBT" when="2023-05-25">Addition of linguistic comments</change>
+			</listChange>
+		</revisionDesc>
+	</teiHeader>
+	
+	<text>
+		<body> 
+			<div type="edition">
+				<div type="textpart" corresp="#L14-J1">
+					<ab>
+						<seg resp="#MLE" xml:lang="la" xml:id="MLE-J1-a" cert="medium">
+							<lb n="1"/>
+							<w pos="NOM">
+								<choice>
+									<orig>IOVIS</orig>
+									<reg>Iouis</reg>
+								</choice>
+							</w>
+							<w pos="NOM">
+								<choice>
+									<orig>VOLCANVS</orig>
+									<reg>Volcanus</reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+				<div type="textpart" corresp="#L14-J2">
+					<ab>
+						<seg resp="#MLE" xml:lang="xtg-Latn" xml:id="MLE-J2-a" cert="medium">
+							<lb n="1"/>
+							<w pos="NOM" msd="sg m 4" type="theonym">
+								<choice>
+									<orig>ESVS</orig>
+									<reg>esus</reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+				<div type="textpart" corresp="#L14-J3">
+					<ab>
+						<seg resp="#MLE" xml:lang="xtg-Latn" xml:id="MLE-J3-a" cert="medium">
+							<lb n="1"/>
+							<w pos="NOM" msd="sg m 2" type="theonym">
+								<choice>
+									<orig>TARVOS</orig>
+									<reg>tarvos</reg>
+								</choice>
+							</w>
+							<w>							
+								<g type="interpunct"/>
+							</w>
+							<w pos="NOM" msd="sg m 4" type="adjective" subtype="epiclesis">
+								<choice>
+									<orig>TRIGARANVS</orig>
+									<reg>trigaranus</reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+				<div type="textpart" corresp="#L14-D1">
+					<ab>
+						<seg resp="#MLE" xml:lang="la" xml:id="MLE-D1-a" cert="medium">
+							<lb n="1"/>
+							<w>
+								<choice>
+									<orig>CASTOR</orig>
+									<reg>Castor</reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+				<div type="textpart" corresp="#L14-D2">
+					<ab>
+						<seg resp="#MLE" xml:lang="xtg-Latn" xml:id="MLE-D2-a" cert="medium">
+							<lb n="1"/>
+							<w>
+								<choice>
+									<orig>
+                                        <gap reason="lost" unit="character" quantity="1" cert="medium"/>
+                                        <unclear reason="illegible" cert="high">E</unclear>R<unclear reason="illegible" cert="high">N</unclear>
+                                        <unclear reason="illegible" cert="high">VN</unclear>NO<unclear reason="illegible" cert="high">S</unclear>
+                                    </orig>
+									<reg>
+                                        <supplied reason="lost" cert="medium">c</supplied>
+                                        <unclear reason="illegible" cert="high">e</unclear>r<unclear reason="illegible" cert="high">n</unclear>
+                                        <unclear reason="illegible" cert="high">un</unclear>no<unclear reason="illegible" cert="high">s</unclear>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+				<div type="textpart" corresp="#L14-D3">
+					<ab>
+						<seg resp="#MLE" xml:lang="xtg-Latn" xml:id="MLE-D3-a" cert="medium">
+							<lb n="1"/>
+							<w>
+								<choice>
+									<orig>
+                                        <unclear reason="illegible" cert="high">SME</unclear>R<gap extent="unknown" unit="character" reason="lost"/>
+                                    </orig>
+									<reg>
+                                        <unclear reason="illegible" cert="high">sme</unclear>r<gap extent="unknown" unit="character" reason="lost"/>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+						<seg resp="#MLE" xml:lang="xtg-Latn" xml:id="PDL-D3-a" cert="medium">
+							<lb n="1"/>
+							<w>
+								<choice>
+									<orig>
+                                        <unclear reason="illegible" cert="high">SMER</unclear>
+                                        <gap extent="unknown" unit="character" reason="lost"/>
+                                    </orig>
+									<reg>
+                                        <unclear reason="illegible" cert="high">smert</unclear>
+                                        <supplied reason="lost" cert="medium">rios</supplied>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+				<div type="textpart" corresp="#L14-N1">
+					<ab>
+						<seg resp="#MLE" xml:lang="la" xml:id="MLE-N1-a" cert="medium">
+							<lb n="1"/>
+							<w>
+								<choice>
+									<orig>
+                                        <expan>
+                                            <abbr>TIB</abbr>
+                                            <ex cert="medium">ERIO</ex>
+                                        </expan>
+                                    </orig>
+									<reg>
+                                        <expan>
+                                            <abbr>Tib</abbr>
+                                            <ex cert="medium">erio</ex>
+                                        </expan>
+                                    </reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<w>
+								<choice>
+									<orig>CAESARE</orig>
+									<reg>Caesare</reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<lb n="2"/>
+							<w>
+								<choice>
+									<orig>
+                                        <expan>
+                                            <abbr>AUG</abbr>
+                                            <ex cert="medium">USTO</ex>
+                                        </expan>
+                                    </orig>
+									<reg>
+                                        <expan>
+                                            <abbr>Aug</abbr>
+                                            <ex cert="medium">usto</ex>
+                                        </expan>
+                                    </reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<w>
+								<choice>
+									<orig>IOVI</orig>
+									<reg>ioui</reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<w>
+								<choice>
+									<orig>OPTVM</orig>
+									<reg>
+                                        <expan>
+                                            <abbr>Optum</abbr>
+                                            <ex cert="medium">o</ex>
+                                        </expan>
+                                    </reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<lb n="3"/>
+							<w>
+								<choice>
+									<orig>MAXSVMO</orig>
+									<reg>Maxsumo</reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<w>
+								<choice>
+									<orig>S</orig>
+									<reg>
+                                        <expan>
+                                            <abbr>s</abbr>
+                                            <ex cert="medium">acrum</ex>
+                                        </expan>
+                                    </reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<lb n="4"/>
+							<w>
+								<choice>
+									<orig>NAVTAE</orig>
+									<reg>nautae</reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<w>
+								<choice>
+									<orig>PARISIACI</orig>
+									<reg>Parisiaci</reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<lb n="5"/>
+							<w>
+								<choice>
+									<orig>PVBLICE</orig>
+									<reg>publice</reg>
+								</choice>
+							</w>
+							<g type="interpunct"/>
+							<w>
+								<choice>
+									<orig>POSIERVN<gap unit="character" quantity="1" reason="lost"/>
+                                    </orig>
+									<reg>posierun<supplied reason="lost">t</supplied>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+				<div type="textpart" corresp="#L14-N2">
+					<ab>
+						<seg resp="#MLE" xml:lang="xtg-Latn" xml:id="MLE-N2-a" cert="medium">
+							<lb n="1"/>
+							<w pos="NOM" msd="pl">
+								<choice>
+									<orig>EVRISES</orig>
+									<reg>eurises</reg>
+								</choice>
+							</w>
+						</seg>
+						<seg resp="#PDL" xml:lang="xtg-Latn" xml:id="PDL-N2-a" cert="medium">
+							<lb n="1"/>
+							<w pos="verb" msd="P3 pl" cert="low">
+								<choice>
+									<orig>EVRISES</orig>
+									<reg>eurises</reg>
+								</choice>
+							</w>
+						</seg>
+						<seg resp="#PDL" xml:lang="xtg-Latn" xml:id="PDL-N2-b" cert="medium">
+							<lb n="1"/>
+							<w pos="NOM" msd="pl" cert="low">
+								<choice>
+									<orig>EVRISES</orig>
+									<reg>eurises</reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+				<div type="textpart" corresp="#L14-N3">
+					<ab>
+						<seg resp="#PDL" xml:lang="xtg-Latn" xml:id="PDL-N3-a" cert="medium">
+							<lb n="1"/>
+							<w pos="verb">
+								<choice>
+									<orig>SENAN<unclear reason="illegible" cert="medium">T</unclear>
+                                    </orig>
+									<reg>senan<unclear reason="illegible" cert="medium">t</unclear>
+                                    </reg>
+								</choice>
+							</w>
+							<w>
+								<choice>
+									<orig>V<gap quantity="1" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">ET</unclear>L<unclear reason="illegible" cert="medium">ON</unclear>
+                                    </orig>
+									<reg>u<gap quantity="1" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">et</unclear>l<unclear reason="illegible" cert="medium">on</unclear>
+                                    </reg>
+								</choice>
+							</w>
+							<w>
+								<choice>
+									<orig>
+                                        <gap quantity="4" unit="character" reason="lost" cert="medium"/>
+                                    </orig>
+									<reg>
+                                        <gap quantity="4" unit="character" reason="lost" cert="medium"/>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+						<seg resp="#MLE" xml:lang="xtg-Latn" xml:id="MLE-N3-a" cert="medium">
+							<lb n="1"/>
+							<w pos="verb" msd="P3 pl IND PRS">
+								<choice>
+									<orig>SENAN<unclear reason="illegible" cert="high">T</unclear>
+                                    </orig>
+									<reg>senan<unclear reason="illegible" cert="high">t</unclear>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="ACC" msd="sg">
+									<choice>
+										<orig>V<gap quantity="1" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">ET</unclear>L<unclear reason="illegible" cert="medium">ON</unclear>
+                                    </orig>
+										<reg>u<gap quantity="1" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">et</unclear>l<unclear reason="illegible" cert="medium">on</unclear>
+                                    </reg>
+									</choice>
+							</w>
+							<w pos="DAT" type="theonym" cert="low">
+								<choice>
+									<orig>
+                                        <gap quantity="4" unit="character" reason="lost" cert="medium"/>
+                                    </orig>
+									<reg>
+                                        <gap quantity="4" unit="character" reason="lost" cert="medium"/>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+						<seg resp="#MLE" xml:lang="xtg-Latn" xml:id="MLE-N3-b" cert="medium">
+							<lb n="1"/>
+							<w pos="verb" msd="P3 pl IND PRS">
+								<choice>
+									<orig>SENAN<unclear reason="illegible" cert="high">T</unclear>
+                                    </orig>
+									<reg>senan<unclear reason="illegible" cert="high">t</unclear>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="ACC" msd="sg">
+								<choice>
+									<orig>V<gap quantity="1" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">ET</unclear>L<unclear reason="illegible" cert="medium">ON</unclear>
+                                    </orig>
+									<reg>u<gap quantity="1" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">et</unclear>l<unclear reason="illegible" cert="medium">on</unclear>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="ABL" cert="low">
+								<choice>
+									<orig>
+                                        <gap quantity="4" unit="character" reason="lost" cert="medium"/>
+                                    </orig>
+									<reg>
+                                        <gap quantity="4" unit="character" reason="lost" cert="medium"/>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+				<div type="textpart" corresp="#L14-CD1">
+					<ab>
+						<seg resp="#MLE" xml:lang="xtg-Latn" xml:id="MLE-CD1-a" cert="medium">
+							<lb n="1"/>
+							<w>
+								<choice>
+									<orig>FOR<supplied reason="lost" cert="medium">TVNA</supplied>
+                                    </orig>
+									<reg>for<supplied reason="lost" cert="medium">tuna</supplied>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+					</ab>
+				</div>
+			</div>
+
+			<!-- Commentaire : -->
+			<div type="apparatus" resp="#MLE">
+				<p>
+                    <label>Les deux scènes de défilé.</label> Sur les deux panneaux qui font suite à la dédicace latine, on voit respectivement trois hommes armés imberbes puis trois hommes armés barbus, tenant de la main droite une lance, et de la gauche (masquée) un bouclier ; boucliers de formes différentes pour les Imberbes (ovale allongé) et les Barbus (polygone allongé), et, de plus, de décors différents ; mais c'est le même vêtement pour les uns et les autres (manteau dégageant épaule et bras), et la même (bizarre) coiffure (« casque à rebord », écrit <persName key="PDL">P.-M. Duval</persName> ; alors, étrangement plat). Les visages font face au spectateur ; mais les personnages, en file indienne, sont en mouvement de trois quarts vers la droite du spectateur, l'épaule droite de chacun masquant en partie le bouclier du suivant. Le bloc inférieur étant perdu, le bas des deux panneaux nous manque ; la restitution dessinée par <persName key="PDL">P.-M. Duval</persName> minimise sûrement la hauteur du bloc perdu, et confère aux personnages une silhouette (indûment ?) trapue. </p>
+				<div type="apparatus" corresp="#L14-N2" resp="#MLE">
+					<p>Au-dessus des Barbus, légende : EVRISES. Aucune légende n'est aujourd'hui visible au-dessus des Imberbes. </p>
+				</div>
+				<div type="apparatus" corresp="#MLE-N2-a #MLE-N2-b" resp="#MLE">
+					<p>On rappellera le schéma explicatif adopté par <persName key="PDL">P.-M. Duval</persName> (et dont l'idée première remonte à <persName key="RMT">R. Mowat</persName>, <bibl corresp="http://zotero.org/groups/2657791/items/22UZFXGI"><!--Mowat 1881-->
+                            <citedRange unit="page">25 sv., 49 sv.</citedRange>
+                        </bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/ZXANGA3G"><!--Mowat 1883-->
+                            <citedRange unit="page">134 sv., 162 sv.</citedRange>
+                        </bibl>). « Il est vraisemblable de reconnaître dans ces six personnages des <hi rend="italic">sēuirī</hi>, prêtres-magistrats municipaux qui seront plus tard, sous le surnom d'<hi rend="italic">augustālēs</hi> chargés d'assurer le culte de l'empereur, et dont on sait qu'ils se divisaient parfois en deux groupes de trois, <hi rend="italic">seniōrēs</hi> et <hi rend="italic">iūniōrēs</hi>. Ils participent ici à une cérémonie en rapport avec la consécration du monument comme le premier trio n'est surmonté d'aucune inscription sur le bandeau supérieur à moitié conservé (un mot, centré comme tous les autres, eût laissé des traces de ses dernières lettres : or la partie subsistante du bandeau est parfaitement lisse), il s'ensuit que le mot <mentioned xml:lang="xtg">eurises</mentioned> inscrit au-dessus des trois barbus désigne la suite de six personnes dont ils forment la partie de tête » (<bibl corresp="http://zotero.org/groups/2657791/items/K92FKX2W"><!--Duval 1954-->
+                            <citedRange unit="page">11</citedRange>
+                        </bibl>). </p>
+					<p>D'où a tentation de considérer les six hommes comme des « consacrants », en invoquant la ressemblance entre <mentioned xml:lang="xtg">eurises</mentioned> et le prétérit 3<hi rend="superscript">e</hi> <mentioned ana="verb" xml:lang="xtg">ieuru</mentioned> « a consacré ». Mais qu'on fasse de <mentioned ana="verb" xml:lang="xtg">ieuru</mentioned> un nomin. pl. ou qu'on en fasse un verbe 3<hi rend="superscript">e</hi> pl. (alors, à quel temps ? futur ?), surgissent de sérieuses difficultés formelles, que ne discute pas <persName key="PDL">P.-M. Duval</persName>, dont le propos n'est pas philologique. Nous ne les aborderons pas non plus, parce qu'à notre vis le principe même du rapprochement doit être mis en doute. </p>
+					<p>Le dispositif iconographique du pilier obéit à un parti parfaitement clair : une image / une légende. Pourquoi la figuration des Imberbes ferait-elle seule exception ? Même si Imberbes et Barbus participent à un commun défilé, le sculpteur a tenu à différencier très nettement les premiers des seconds, et par le visage, qui est glabre, et par un détail précis de l'équipement (bouclier ovale) : à cette individualisation figurée n'a pu que correspondre une individualisation dans le lemme descriptif. </p>
+					<p>S'il apparaît matériellement possible qu'ait été gravée une légende pour les Imberbes (nous essaierons de le montrer un peu plus loin), on sera donc tenu de supposer qu'elle l'a été, en fonction du parti général plus haut formulé. Du coup, <mentioned xml:lang="xtg">eurises</mentioned> ne sera plus une description commune des Imberbes et des Barbus (dans leur nature ou dans leur activité), mais une description différentielle distinguant les seconds des premiers ; or, par quoi s'opposent-ils, dont la barbe n'est qu'un signe ? par l'âge. Il faut donc que <mentioned xml:lang="xtg">eurises</mentioned> signifie « seniōrēs ». Cette conclusion, à quoi conduit le contexte, est celle aussi à quoi conduit la forme même du mot : nominatif pluriel en <mentioned ana="flexional_ending" xml:lang="xtg">-ĕs</mentioned> de ce qui se manifeste comme un thème en <mentioned ana="thematic_vowel" xml:lang="xtg">-is-</mentioned> ; mais pas d'explication pour une telle suffixation, sinon dans la structure d'une formation comparative en <mentioned ana="suffix comparatif" xml:lang="xtg">*-yes-</mentioned>/<mentioned ana="suffix comparatif" xml:lang="xtg">*-yos-</mentioned>/<mentioned ana="suffix comparatif" xml:lang="xtg">-is-</mentioned>. </p>
+					<p>Or c'est bien un comparatif qu'on attend. Dans une opposition binaire, il signale celui des deux termes qui est « marqué ». Ainsi a-t-on, par exemple, dans l'<bibl>Iliade</bibl>, des couplages du type <mentioned xml:lang="grc">νεώτεροι</mentioned>/<mentioned xml:lang="grc">γέροντες</mentioned> (p. ex. <bibl>Iliade<citedRange unit="page">△ 324-325</citedRange>
+                        </bibl>, etc.) lorsque le contexte donne primauté à l'ardeur combattante, mais du type <mentioned xml:lang="grc">νέος</mentioned>/<mentioned xml:lang="grc">γεραίτερος</mentioned> (p. ex. <bibl>Iliade<citedRange unit="page">I 57-60</citedRange>
+                        </bibl>, etc.) lorsqu'il donne primauté à l'expérience et à la sagesse. C'est ici, s'il s'agit de <hi rend="italic">sēuirī</hi>, aux trois Anciens du collège qu'on peut prévoir conférée la préséance. </p>
+					<p>À titre accessoire, signalons que l'existence de « seniores » dans les collèges municipaux de Gaule reçoit peut-être confirmation de l'inscription <bibl corresp="https://riig.huma-num.fr/documents/CDO-01-02">CDO-01-02</bibl> d'<placeName>Alise-Sainte-Reine</placeName>. On y distingue les débris d'une dédicace (probablement publique), d'une signature de sculpteur (un certain <mentioned ana="idionym" xml:lang="xtg">Samotalos</mentioned>), et d'une liste de notables associés, de quelque façon, à l'offrande de la statue. Ce catalogue de personnages municipaux a pour tout intitulé un mot bref, mutilé, dont il ne reste que la fin : <mentioned xml:lang="grc">...]σες</mentioned>. Nous avons suggéré une restitution <mentioned xml:lang="grc">[ευρι]σες</mentioned> ou <mentioned xml:lang="grc">[εουρι]σες</mentioned>. </p>
+					<p>L'argumentation ci-dessus, reposant sur contexte et morphologie, demeure valide même si l'interprétation résultante ne débouche pas pour nous sur une étymologie. Mais peut-être, en celtique insulaire, un radical <mentioned ana="stem" xml:lang="cel">eur-</mentioned> « vieux », associé de façon redondante à <mentioned xml:lang="cel">sen-</mentioned>, est-il à déceler dans v. irl. <mentioned xml:lang="sga">senόir</mentioned>, v. gall. <mentioned xml:lang="owl">henuriad</mentioned>, cf. <bibl corresp="http://zotero.org/groups/2657791/items/JBSMWDYQ"><!--Lejeune 1979, EC XVI-->
+                            <citedRange unit="page">107</citedRange>
+                        </bibl>. </p>
+					<p>Reste à montrer la possibilité d'une légende propre aux Imberbes. </p>
+					<p>
+                        <persName key="PDL">P.-M. Duval</persName> la rejette : <list>
+						<item n="1">parce qu'il raisonne, implicitement sur un mot de même corpulence que <mentioned xml:lang="xtg">eurises</mentioned> ; </item>
+						<item n="2">parce qu'il pose en principe, explicitement, que toute légende devait être centrée (c'est-à-dire ménager à gauche et à droite des blancs égaux). </item>
+					</list>
+                    </p>
+					<p>Commençons par le centrage : il n'est jamais qu'approximatif. La légende <mentioned xml:lang="xtg">eurises</mentioned> est donc sensiblement déportée sur la droite. En quoi serait plus scandaleuse, sur le panneau des Imberbes, avec le sensible déport de son texte sur la gauche ? Or toute la gauche de ce bandeau est ruinée, et la partie droite subsistante, lisse, dont <persName key="PDL">P.-M. Duval</persName> tire argument, mesure très exactement 35 cm. Tout revient, dès lors, à se demander si une légende longue de <dimensions unit="cm">
+                            <dim type="length">13</dim>
+                        </dimensions> cm, c'est-à-dire une légende de quatre lettres, décrivant les Imberbes, est imaginable. Or elle l'est. Il suffit de songer à l'adjectif <mentioned ana="adjectif" xml:lang="xtg">novios</mentioned>, dont le nomin. masc. pl. serait <mentioned ana="adjectif" xml:lang="xtg">*novī</mentioned>. Le diptyque <mentioned ana="adjectif" xml:lang="xtg-Latn">*NOVI</mentioned>/<mentioned xml:lang="xtg-Latn">EVRISES</mentioned> serait conforme au type <mentioned ana="adjectif" xml:lang="grc">νέοι</mentioned>/<mentioned xml:lang="grc">γεραίτεροι</mentioned>. </p>
+				</div>
+				<div type="apparatus" resp="#MLE">
+					<p>
+                        <label>La scène de sacrifice (?).</label> Ce quatrième haut de panneau du dé des Nautes, est, par malchance, extrêmement meurtri. Une scène y groupe trois personnages ou quatre ou cinq (dont probablement des femmes), engagés dans une action pour nous confuse que, traditionnellement, on suppose être un sacrifice ; il faut noter, en tout cas, que les acteurs de la scène ne sont pas les hommes en armes des panneaux précédents. Légende : SENANṬ V[-]ẸṬLỌṆ</p>
+                </div>
+			<div type="apparatus" corresp="#PDL-N3-a #MLE-N3-a #MLE-N3-b" resp="#MLE">
+				<p>Nous résumons ici la discussion de <bibl corresp="http://zotero.org/groups/2657791/items/JBSMWDYQ"><!--Lejeune 1979, EC XVI--></bibl> et ses conclusions. Analyse proposée : <list>
+					<item n="1">(sujet implicite : ce sont les personnages figurés)</item>
+					<item n="2">
+                                <mentioned ana="verb" xml:lang="xtg-Latn">SENANT</mentioned> : verbe 3<hi rend="superscript">e</hi> pl. (en position, donc, seulement apparemment initiale) </item>
+					<item n="3">
+                                <mentioned xml:lang="xtg-Latn">V[-]ETLON</mentioned> : acc. sg. objet</item>
+					<item n="4">(mot possiblement manquant)</item>
+				</list>
+                    </p>
+				<p>« (Ceux que vous voyez) sont en train de ...  » : indicatif présent de description. La finale gauloise -ant de 3<hi rend="superscript">e</hi> pl. de première conjugaison est désormais confirmée par l'épitaphe (collective) <bibl corresp="https://riig.huma-num.fr/documents/GAR-02-03">GAR-02-03</bibl> de <placeName>Beaucaire</placeName>. Probablement présent en <mentioned ana="thematic_vowel" xml:lang="xtg">-ā-</mentioned> (de même structure que lat. <mentioned xml:lang="la">secāre</mentioned> sur <mentioned ana="root" xml:lang="ine">*sek-</mentioned>, etc.) de racine <mentioned ana="root" xml:lang="ine">*sen-</mentioned> « accomplir » (<bibl corresp="http://zotero.org/groups/2657791/items/X4FFQK8V"><!--IEW-->
+                            <citedRange unit="page">906</citedRange>
+                        </bibl>). </p>
+				<p>« Vous les voyez accomplir ...  » appelle un objet : nom d'instrument en <mentioned xml:lang="xtg">-<mentioned ana="anthroponymic_element" xml:lang="xtg">e</mentioned>-<mentioned ana="anthroponymic_element" xml:lang="xtg">tlo</mentioned>-</mentioned> qui désigne apparemment quelque rite ; incertitude sur la lecture de la portion radicale, laissant le choix entre <mentioned xml:lang="ine">*eus-</mentioned>/<mentioned xml:lang="ine">*us-</mentioned>, <bibl corresp="http://zotero.org/groups/2657791/items/X4FFQK8V"><!--IEW-->
+                            <citedRange unit="page">347</citedRange>
+                        </bibl>, « brûler » (alors, sacrifice igné) et (moins probablement ?) <mentioned ana="root" xml:lang="ine">*weg<hi rend="superscript">w</hi>h-</mentioned>/<mentioned ana="root" xml:lang="ine">*ug<hi rend="superscript">w</hi>h-</mentioned>, <bibl corresp="http://zotero.org/groups/2657791/items/X4FFQK8V"><!--IEW-->
+                            <citedRange unit="page">348</citedRange>
+                        </bibl>, « vouer » (on ignore ce que devient <emph>g<hi rend="superscript">w</hi>h</emph> intervocalique en gaulois). </p>
+				<p>« Ils accomplissent un sacrifice ...  », le dernier mot pouvant être détermination de l'objet, ou datif de destinataire, ou complément circonstanciel ; en tout cas, mot très bref (comme serait, par exemple, le datif d'un théonyme tel que <mentioned xml:lang="xtg">Esus</mentioned>). </p>
+			</div>
+			</div>
+
+			<!-- Description détaillée du document : -->
+
+			<!-- Description détaillée de l'origine document : -->
+			
+			<!-- Bibliographie : -->
+		</body>
+	</text>
+</TEI>

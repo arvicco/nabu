@@ -66,6 +66,16 @@ sources:
     # liturgical register (lat/ecc) is not claimed — a refinement for a
     # ruling, not a transcription.
     lat: { lect: "lat:med", tier: approximation }
+  pmh:
+    # Portugaliae Monumenta Historica, Leges et Consuetudines I: the Forum
+    # Iudicum (654), the councils, the laws of Afonso II and III and the
+    # forais of the 11th–13th centuries — the registry's lat:med node,
+    # transcribed from the volume's own scope (the openmgh shape). Tier
+    # APPROXIMATION: the laws of Afonso II and III, the vernacular forais and
+    # the Costumes are Old Portuguese (roa-opt) inside the same scan, coarse
+    # at volume grain. The row also keeps date-band inference off the print
+    # year (1856).
+    lat: { lect: "lat:med", tier: approximation }
   capitularia:
     # The edition of the Frankish capitularies: royal decrees of 507 to the
     # late ninth century and the manuscripts of the 8th–12th c. that carry

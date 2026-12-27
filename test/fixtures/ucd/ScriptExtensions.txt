@@ -30,3 +30,4 @@
 1DC0..1DC1    ; Grek                           # Mn  [2] COMBINING DOTTED GRAVE ACCENT..COMBINING DOTTED ACUTE ACCENT
 3006          ; Hani                           # Lo      IDEOGRAPHIC CLOSING MARK
 30FC          ; Hira Kana                      # Lm      KATAKANA-HIRAGANA PROLONGED SOUND MARK
+10FB          ; Geor Glag Latn                 # Po      GEORGIAN PARAGRAPH SEPARATOR

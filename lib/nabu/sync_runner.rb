@@ -690,6 +690,9 @@ module Nabu
       # Its Latin twin joins perseus-latin to mqdq's author dates through
       # the ruled config/phi_concordance.yml.
       Store::TimelineBuilder::PhiConcordanceDates.refresh_source!(catalog: @db, slug: entry.slug)
+      # The cited work-level composition dates (config/work_dates.yml):
+      # a sync of any source holding CTS urns re-derives the lane.
+      Store::TimelineBuilder::WorkDates.refresh_source!(catalog: @db, slug: entry.slug)
       # P122-1: a load may have minted documents an armed shelf estimates
       # (or withdrawn some) — re-project the silver-date lane wholesale (a
       # shelf-sized pass; an unarmed or absent shelf touches nothing).
@@ -789,6 +792,12 @@ module Nabu
       started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       Store::LemmaRollup.refresh_source!(catalog: @db, fulltext_path: @config.fulltext_path, slug: entry.slug)
       Store::StageTimings.record!(@ledger, kind: "sync", scope: entry.slug, stage: "lemma_rollups",
+                                           seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started)
+      # The century word counts (vocab --by-century's denominator) read the
+      # same index and timeline slice: re-derived for this source alike.
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      Store::CenturyWords.refresh_source!(catalog: @db, fulltext_path: @config.fulltext_path, slug: entry.slug)
+      Store::StageTimings.record!(@ledger, kind: "sync", scope: entry.slug, stage: "century_words",
                                            seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started)
     end
 

@@ -309,6 +309,10 @@ module Nabu
       original passage it aligns to — the pairing `show --parallel` draws —
       and shown with its urn and the span of the original it covers (a
       prose card covers many lines; a verse translation its own verse).
+      Every translator's version answers (Murray's Iliad beside Butler's),
+      the "from:" line naming the translator; the hits come by work — the
+      works whose translation uses the term most first, each from its
+      first use, then round by round.
       Each hit is the ORIGINAL passage (its urn and language), with the
       matched rendering and the original text under it — `nabu show <urn>`
       opens the text itself. Words AND together, "double quotes" make a
@@ -416,7 +420,9 @@ module Nabu
       word across six corpora at once; checking which sources attest a term
       (and under what license) before an export.
     HELP
-    option :lang, type: :string, desc: "Restrict to a passage language (e.g. grc, lat)"
+    option :lang, type: :string, banner: "CODE[:STAGE]",
+                  desc: "Restrict to a passage language (e.g. grc, lat); with a stage (lat:med) also to that " \
+                        "stage, as --lect applies it"
     option :license, type: :string,
                      desc: "Restrict to an exact license class (open, attribution, nc, …); with --lemma, " \
                            "the class of the lemma row — a lemma another source lays on a passage " \
@@ -430,7 +436,8 @@ module Nabu
     option :lemma, type: :string, banner: "FORM",
                    desc: "Exact-lemma search over the gold treebanks (replaces the text query)"
     option :morph, type: :string, banner: "FACETS",
-                   desc: "Morphology facets (with --lemma), e.g. case=dat,number=pl"
+                   desc: "Morphology facets (with --lemma), e.g. case=dat,number=pl; alone with --lang or " \
+                         "--source: every passage holding such a token, whatever its lemma"
     option :gloss, type: :string, banner: "WORD",
                    desc: "Token-gloss filter (with --lemma): keep attestations whose upstream gloss " \
                          "contains WORD (bhsa/aes/achemenet/tlhdig/ceipom); alone (no query): every word " \
@@ -594,6 +601,7 @@ module Nabu
       # (#say_window_left_out) after any mode that read the date window.
       def search_page(query)
         query = query.to_s.strip
+        staged_lane_refused! if Nabu::Query::LanguageStage.staged?(options[:lang])
         by_work_conflicts!(query) if options[:by_work]
         if options[:similar]
           similar_lane_conflicts!(query)
@@ -698,15 +706,13 @@ module Nabu
           return withdrawn_search(query)
         end
         refuse_word_patterns!(query)
+        return morph_walk_search(query) if options[:morph] && !options[:lemma]
         return count_search(query) if options[:count]
         return sign_search(query) if options[:sign]
         return scan_search(query) if options[:scan]
         return fuzzy_search(query) if options[:fuzzy]
         return proximity_search(query) if options[:near]
         return lemma_search(query) if options[:lemma]
-        if options[:morph]
-          raise Thor::Error, "search: --morph requires --lemma (bare morphology search is out of scope)"
-        end
         return browse_search if query.empty?
 
         validate_license!(options[:license])
@@ -765,6 +771,24 @@ module Nabu
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+    end
+
+    # The search lanes that read the language alone: a stage in --lang is
+    # refused there in a sentence (#staged_lane_refused!), never dropped.
+    # Text search, --count, --scan, --near, --lemma, --sign and the browse
+    # take it (Query::LanguageStage).
+    STAGELESS_LANES = %i[similar translations annotations gloss_lines fuzzy charset signset withdrawn
+                         radical strokes char_component].freeze
+
+    no_commands do
+      def staged_lane_refused!
+        lanes = STAGELESS_LANES.select { |key| options[key] }
+        lanes << :gloss if options[:gloss] && !options[:lemma]
+        return if lanes.empty?
+
+        raise Thor::Error, "search: #{Nabu::Query::LanguageStage.refusal(options[:lang])} " \
+                           "(--#{lanes.first.to_s.tr('_', '-')} reads the language alone)"
       end
     end
 
@@ -1240,7 +1264,7 @@ module Nabu
         if options[:gloss] && !options[:lemma]
           raise Thor::Error, "search: --count totals plain text search or --lemma — not the --gloss lane"
         end
-        return unless query.to_s.strip.empty? && !options[:lemma]
+        return unless query.to_s.strip.empty? && !options[:lemma] && !options[:morph]
 
         raise Thor::Error, "search: --count needs a query term or --lemma (a term-less browse has no match total)"
       end
@@ -1284,9 +1308,14 @@ module Nabu
                                       source: options[:source], sources: axis_slugs, loans: loans_filter,
                                       meter: options[:meter], meter_pattern: options[:meter_pattern],
                                       lect: options[:lect], script: options[:script], within: within_filter)
-        say "#{total} #{total == 1 ? 'passage matches' : 'passages match'} " \
-            "(every match counted under the filters)#{facet_footer(facets, loans: loans_filter, axis: axis_names)}"
+        stage = searcher.language_stage
+        counted = searcher.count_bounded ? "a floor" : "every match counted under the filters"
+        say "#{'at least ' if searcher.count_bounded}#{total} #{total == 1 ? 'passage matches' : 'passages match'}" \
+            "#{" in #{stage.name} (#{stage.lect})" if stage} " \
+            "(#{counted})#{facet_footer(facets, loans: loans_filter, axis: axis_names)}"
+        say "note: #{searcher.count_note}" if searcher.count_note
         say "note: #{searcher.place_note}" if searcher.place_note
+        say "note: #{searcher.copies_note}" if searcher.copies_note
       rescue Nabu::Error => e
         raise Thor::Error, e.message
       ensure
@@ -1418,9 +1447,11 @@ module Nabu
 
         folded = groups.to_a.to_h { |group| [group.hit.urn, group] }
         labels = hit_label_lines(catalog, results)
+        works = hit_work_lines(catalog, results)
         results.each do |result|
           tail = labels[result.urn] ? "  · #{labels[result.urn]}" : ""
           say "#{result.urn}#{" [#{result.language}]" if result.language}#{tail}"
+          say "  from: #{works[result.urn]}" if works[result.urn]
           say "  #{display_snippet(result.snippet, result.language)}"
           print_parra_reading(result)
           print_by_work_fold(folded[result.urn])
@@ -1453,6 +1484,28 @@ module Nabu
           [result.urn, Nabu::Query::RecordLabels.line(names: labels.names(result.language, lect: fact[:lect]),
                                                       facts: fact, license_class: result.license_class)]
         end
+      end
+
+      # urn => "title — author", the work a hit comes from: the document's
+      # title (already on the hit) and its author facet (one read for the
+      # page, the show card's author line); the parts held, the author left
+      # out where the title already opens with it. No entry when neither
+      # (a title that is only the document's address is none:
+      # Query::Search.held_title).
+      def hit_work_lines(catalog, results)
+        authors = catalog ? Nabu::Query::Show.authors_by_passage_urn(catalog, results.map(&:urn)) : {}
+        results.each_with_object({}) do |result, lines|
+          line = work_line(Nabu::Query::Search.held_title(result.document_title, result.urn), authors[result.urn])
+          lines[result.urn] = line if line
+        end
+      end
+
+      def work_line(title, author)
+        title = title.to_s.strip
+        author = author.to_s.strip
+        author = "" if !title.empty? && !author.empty? && title.start_with?(author)
+        parts = [title, author].reject(&:empty?)
+        parts.empty? ? nil : parts.join(" — ")
       end
 
       # --by-work: the plain text path's hits folded one per passage held
@@ -1974,7 +2027,8 @@ module Nabu
         results.each do |result|
           say "#{result.urn} [#{result.language}]#{"  — #{result.document_title}" if result.document_title}"
           say "  #{result.translation_language}: #{display_layer(result.snippet, nil)}"
-          say "  from: #{result.translation_urn} · covers #{edition_span(result)}"
+          say "  from: #{result.translation_urn}#{" (#{result.translator})" if result.translator} " \
+              "· covers #{edition_span(result)}"
           say "  original: #{display_snippet(truncate_line(result.text), result.language)}"
         end
         unless results.empty?
@@ -2275,6 +2329,75 @@ module Nabu
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+
+      # search --morph FACETS --lang L (or --source S), no lemma: every
+      # passage of one language or source holding a token with that
+      # morphology, whatever its lemma (Query::LemmaSearch#morph_scan — the
+      # assistant's search walks the same code). The scope bounds the walk;
+      # --count walks all of it; a page that stops early says so.
+      def morph_walk_conflicts
+        %i[near fuzzy scan sign gloss exact word words sort from to century place kind facet lect script axis
+           gold_only loans translations annotations]
+      end
+
+      def morph_walk_search(query)
+        unless query.empty?
+          raise Thor::Error, "search: --morph goes with --lemma, or alone with --lang or --source " \
+                             "(a morphology walk) — not with a text query"
+        end
+        others = morph_walk_conflicts.select { |name| options[name] }
+        unless others.empty?
+          raise Thor::Error, "search: --morph without --lemma composes with --lang, --source, --license, " \
+                             "--limit and --count only (not --#{others.first.to_s.tr('_', '-')})"
+        end
+        unless options[:lang] || options[:source]
+          raise Thor::Error, "search: --morph without --lemma needs --lang or --source (the walk reads one " \
+                             "language's or one source's annotated passages)"
+        end
+
+        validate_license!(options[:license])
+        config = Nabu::Config.load
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        raise Thor::Error, "no index — run nabu sync or nabu rebuild" unless catalog && fulltext
+
+        validate_source!(catalog, options[:source])
+        searcher = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+        scope = { lang: options[:lang], source: options[:source], license: options[:license] }
+        morph = options[:morph]
+        if options[:count]
+          total = searcher.morph_scan_count(morph, **scope)
+          say "#{total} #{total == 1 ? 'passage holds' : 'passages hold'} a token with #{morph} " \
+              "(every annotated passage of the scope walked)"
+          return
+        end
+
+        results = searcher.morph_scan(morph, limit: options[:limit].to_i, **scope)
+        print_morph_walk_results(results, incomplete: searcher.incomplete_hint)
+      rescue Nabu::Query::MorphFacets::Error, Nabu::Error => e
+        raise Thor::Error, "search: #{e.message}"
+      ensure
+        catalog&.disconnect
+        fulltext&.disconnect
+      end
+
+      def print_morph_walk_results(results, incomplete:)
+        results.each do |result|
+          tier = result.tier == "gold" ? "" : " [#{result.tier}]"
+          say "#{result.urn}#{" [#{result.language}]" if result.language}#{tier}  " \
+              "#{result.surface_forms}#{"  {#{result.morph}}" if result.morph}"
+          say "  #{display_snippet(Nabu::Query::LemmaSnippet.render(result.text, result.surface_forms),
+                                   result.language)}"
+        end
+        say "no matches" if results.empty?
+        silver = results.count { |result| result.tier == "silver" }
+        footer = "#{results.size} #{results.size == 1 ? 'hit' : 'hits'} (morphology match, every lemma, " \
+                 "in passage order; the matching words bracketed; text is pristine)"
+        footer += " — #{silver} silver (automatic annotation)" if silver.positive?
+        say footer unless results.empty?
+        say "note: #{incomplete}" if incomplete
+        print_display_footer
       end
 
       # search A --near B [--window N] (P14-8): proximity search over the FTS

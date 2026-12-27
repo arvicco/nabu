@@ -1,0 +1,918 @@
+<?xml-model href="http://epidoc.stoa.org/schema/latest/tei-epidoc.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="R326">
+	<teiHeader>
+		<fileDesc>
+			<titleStmt>
+				<title>Blocs votifs de la Villa Roma</title>
+				<title type="corpus">RIIG</title>
+			</titleStmt>
+			<editionStmt>
+				<edition>RIIG</edition>
+				<respStmt>
+                    <resp>First editor</resp>
+                    <persName key="MLE">Michel Lejeune</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Project coordinator and contributor</resp>
+                    <persName key="CRD">Coline Ruiz Darasse</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Contributor</resp>
+                    <persName key="HBT">Hugo Blanchet</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Contributor</resp>
+                    <persName key="CaJN">Carlos Jordán Cólera</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Contributor</resp>
+                    <persName key="DSR">David Stifter</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Contributor</resp>
+                    <persName key="DWO">Dagmar Wodtko</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Contributor</resp>
+                    <persName key="MEN">María José Estarán Tolosa</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Contributor</resp>
+                    <persName key="AMN">Alex Mullen</persName>
+                </respStmt>
+				<respStmt>
+                    <resp>Metadata</resp>
+                    <resp>TEI encoding</resp>
+                    <persName key="NCR">Nolwenn Chevalier</persName>
+                </respStmt>
+			</editionStmt>
+			<publicationStmt>
+				<authority>UMR 5607 - Ausonius</authority>
+				<idno type="filename">GAR-10-12</idno>
+				<idno type="corpus-number">0</idno>
+				<date when="2022">2022</date>
+				<availability>
+					<licence target="http://creativecommons.org/licenses/by/4.0/">Cette œuvre est mise à disposition selon les termes de la <ref target="http://creativecommons.org/licenses/by/4.0/">Licence Creative Commons Attribution 4.0 International</ref>. </licence>
+				</availability>
+			</publicationStmt>
+			<notesStmt>
+				<note/>
+			</notesStmt>
+			<sourceDesc>
+				<msDesc>
+					<msIdentifier>
+						<country>
+                            <placeName type="modern" ref="https://sws.geonames.org/3017382/">France</placeName>
+                        </country>
+						<region>
+                            <placeName type="modern" ref="https://sws.geonames.org/11071623/">Occitanie</placeName>
+                        </region>
+						<settlement>
+                            <placeName type="modern" ref="https://sws.geonames.org/2990363/">Nîmes</placeName>
+                        </settlement>
+						<repository>Musée de la Romanité</repository>
+						<collection/>
+						<idno type="invNo">992.1.4.1 et 992.1.4.2</idno>
+                        <tei:idno xmlns:tei="http://www.tei-c.org/ns/1.0" type="TM">979029</tei:idno>
+						
+						<idno type="localID">G528</idno>
+						<altIdentifier>
+                            <idno type="localID">G-528</idno>
+                        </altIdentifier>
+					</msIdentifier>
+					<msContents>
+						<summary corresp="https://www.eagle-network.eu/voc/typeins/lod/81" resp="#RIIG">Inscription religieuse / cultuelle </summary>
+						<textLang mainLang="xtg-Grek"/>
+					</msContents>
+					<physDesc>
+						<objectDesc>
+							<supportDesc>
+								<support>
+									<desc resp="#MLE">Chaque <objectType ref="https://ark.frantiq.fr/ark:/26678/pcrtEklsyTYoVi">Bloc</objectType> (A, B), non jointifs, constitue ce qui reste d'une assise en <material ref="https://opentheso.huma-num.fr/api/ark:/76609/genepic18m2m26h2lknpnp88sn-g">calcaire</material> tendre dit « de Beaucaire », de forme parallélépipédique, haute d'environ <dimensions unit="cm">
+                                            <height>35</height>
+                                        </dimensions> cm × env. <dimensions unit="cm">
+                                            <depth>58</depth>
+                                        </dimensions> cm de profondeur, de largeur non constatable (à cause des mutilations ultérieures), mais conjecturable (de l'ordre de <dimensions unit="cm">
+                                            <width>90</width>
+                                        </dimensions> cm). </desc>
+								</support>
+								<condition>Inscription <rs type="statPreserv" corresp="https://www.eagle-network.eu/voc/statepreserv/lod/5">incomplète</rs> : le <objectType ref="https://ark.frantiq.fr/ark:/26678/pcrtEklsyTYoVi">bloc</objectType> est endommagé. </condition>
+							</supportDesc>
+							<layoutDesc>
+								<summary>
+									<desc resp="#MLE">L'inscription est <rs type="writing" corresp="https://www.eagle-network.eu/voc/writing/lod/3">gravée</rs> profondément dans la pierre tendre en graphie continue, elle occupait une des grandes faces verticales (et peut-être, on le verra, se poursuivait-elle, peu ou prou, sur l'assise inférieure). Inscription ne respectant pas en fin de ligne les limites de mots ou de syllabes. </desc>
+								</summary>
+								<layout xml:id="G528-A">
+									<desc resp="#MLE">Nous avons en A cinq débuts de lignes. </desc>
+								</layout>
+								<layout xml:id="G528-B">
+									<desc resp="#MLE">Nous avons en B cinq fins de lignes, la correspondance horizontale de A. </desc>
+								</layout>
+							</layoutDesc>
+						</objectDesc>
+						<handDesc>
+							<handNote>
+								<desc resp="#MLE">
+									<rs type="execution" key="capital">Lettres capitales</rs> de <dimensions unit="mm">
+                                        <height min="3">3</height>
+                                    </dimensions> mm à <dimensions unit="mm">
+                                        <height max="7">7</height>
+                                    </dimensions> mm de hauteur ; <emph>ο</emph>, <emph>σ</emph>, <emph>ω</emph> toujours petits et le plus souvent en position haute. Alignement horizontal sans rigueur, avec des chevauchements d'une ligne sur l'autre.
+									Écriture caractérisée par <emph>ε</emph> angulaire, <emph>σ</emph> lunaire, <emph>ω</emph> cursif, <emph>μ</emph> à quatre jambages obliques, <emph>ν</emph> à hastes latérales verticales (la droite plus haut logée que la gauche), <emph>ρ</emph> à longue tige et petite boucle. Style lapidaire qu'on pourrait dire « familier », à mi-chemin de la calligraphie de <bibl corresp="https://riig.huma-num.fr/documents/GAR-10-01">GAR-10-01</bibl> (chapiteau des Mères) et du tracé négligé de <bibl corresp="https://riig.huma-num.fr/documents/GAR-10-06">GAR-10-06</bibl> (pilier de la Lampèze) ; assez semblable à celui de la base d'<placeName>Alise</placeName> <bibl corresp="https://riig.huma-num.fr/documents/CDO-01-02">CDO-01-02</bibl> qui est, cependant, postérieure d'un siècle et demi.
+									<list>
+									<item>En A1, jambage oblique gauche soit d'un <emph>α</emph>, soit d'un <emph>μ</emph>.</item>
+									<item>En bloc A2, de la lettre précédant <emph>ο</emph>, on croit apercevoir un faible vestige, évoquant l'angle inférieur droit d'un <emph>ν</emph>. Après <emph>σ</emph>, soit <emph>ν</emph>, soit (moins probablement) ligature (mais pas d'autres ligatures dans le texte).</item>
+									<item>En bloc A3, après <emph>υ</emph>, soit <emph>σ</emph>, soit moitié gauche d'un <emph>o</emph> mutilé par le sciage.</item>
+									<item>En bloc A4, entre <emph>ω</emph> et <emph>α</emph>, zone confuse, peut-être à cause d'un repentir (<emph>ρ</emph> oublié puis réinséré ?).</item>
+									<item>En bloc A5, très endommagé, <emph>ε</emph> et <emph>ο</emph> sont seuls lisibles.</item>
+									<item>En bloc B4, lire plutôt <emph>ιαι</emph> que <emph>ιλι</emph>.</item>
+									<item>En bloc B5 avant <emph>κ</emph>, haut d'une haste verticale : soit <emph>ι</emph>, soit vestige supérieur droit d'un <emph>η</emph> ou d'un <emph>ν</emph>.</item>
+									</list>
+								</desc>
+							</handNote>
+							</handDesc>
+						<scriptDesc>
+							<scriptNote/>
+						</scriptDesc>
+					</physDesc>
+					<history>
+						<origin>
+							<origDate notBefore="-0125" notAfter="-0101" corresp="http://n2t.net/ark:/99152/p09hq4n6svx" cert="high" evidence="context" resp="#MLE">fin du -II<hi rend="superscript">e</hi> siècle</origDate>
+							<origPlace type="found">
+								<country ref="http://www.trismegistos.org/place/8881">France</country>
+								<region>Occitanie</region>
+								<district>Gard</district>
+								<settlement ref="https://riig.huma-num.fr/places/3" corresp="https://www.trismegistos.org/place/19905">
+                                    <placeName type="modern" xml:lang="fr">Nîmes</placeName>
+                                    <placeName type="ancient" xml:lang="xtg">*Ναμαυσος</placeName>
+                                    <placeName type="ancient" xml:lang="la">Nemausus</placeName>
+                                </settlement>
+								<placeName type="provinceItalicRegion" ref="https://www.trismegistos.org/place/19860">Narbonensis</placeName>
+								<placeName type="ethnic" ref="https://www.trismegistos.org/place/11402">Volcae Arecomici</placeName>
+								<placeName ref="https://riig.huma-num.fr/places/242">ZAC « Villa Roma »</placeName>
+								<location cert="medium">
+									<geo decls="#WGS84">43,840143 4,345107</geo>
+								</location>
+							</origPlace>
+						</origin>
+						<provenance type="found" resp="#MLE">
+							<rs type="circumstances">Découvert en <date type="found" when="1991-12">décembre 1991</date> par <persName key="MPZ">Michel Piskorz</persName> à <placeName type="ancientFindspot">Nîmes</placeName>. </rs>
+							<rs type="context">De l'<date notBefore="1991-09" notAfter="1992-05">automne 1991 au printemps 1992</date>, une fouille de sauvetage avant urbanisation (ZAC « Villa Roma ») a été menée en ville au Nord des jardins de la Fontaine, dirigée par <persName key="MPZ">Michel Piskorz</persName>, sur les dernières pentes du Mont Cavalier et aux abords immédiats du « Temple de Diane » ; ce dernier secteur a livré des vestiges d'un ensemble culturel pré-augustéen, dont deux blocs inscrits. </rs>
+							<rs type="micro-context">Contexte <date notBefore="-0050" notAfter="-0027">pré-augustéen</date>. </rs>
+							<rs type="datation">
+                                <date notBefore="-0130" notAfter="-0100">Fin du -II<hi rend="superscript">e</hi> siècle</date>. </rs>
+						</provenance>
+						<provenance type="observed" subtype="autopsied" resp="#MLE">
+							<p>Rapport préliminaire par plusieurs archéologues dans <bibl corresp="http://zotero.org/groups/2657791/items/YXIZMGUB"><!--Guillet et al. 1992-->
+                                    <citedRange unit="page">57-59</citedRange>
+                                </bibl> ; les blocs sont étudiés par l'architecte <persName key="JPT">J.-L. Paillet</persName> (IRAA, Aix-en-Provence), <bibl corresp="http://zotero.org/groups/2657791/items/YXIZMGUB"><!--Guillet et al. 1992-->
+                                    <citedRange unit="page">92-95</citedRange>
+                                </bibl> ; le texte, par <persName key="MLE">M. Lejeune</persName>, <bibl corresp="http://zotero.org/groups/2657791/items/YXIZMGUB"><!--Guillet et al. 1992-->
+                                    <citedRange unit="page">90-92</citedRange>
+                                </bibl> ; de cette dernière étude nous reprenons ci-dessous l'essentiel. </p>
+						</provenance>
+						<provenance type="observed" subtype="autopsied" resp="#MLE">
+							<p>Le directeur de la fouille, <persName key="MPZ">Michel Piskorz</persName>, a alerté Lejeune au lendemain de la découverte de l'inscription et a accueilli ce dernier, pour son examen, au dépôt archéologique St. Césaire le <date when="1992-02-25">25/02/92</date> et le <date when="1992-04-14">14/04/92</date> (la seconde fois en compagnie de <persName key="JPT">J.-L. Paillet</persName>). </p>
+						</provenance>
+						<provenance type="transferred" resp="#CRD">
+							<p>Conservée au dépôt archéologique St. Césaire en <date when="1991">1991</date>. </p>
+						</provenance>
+						<provenance type="transferred" resp="#CRD">
+							<p>Conservée au Musée de la Romanité de <placeName>Nîmes</placeName> (inv. 992.1.4.1 et 992.1.4.2). </p>
+						</provenance>
+					</history>
+				</msDesc>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<editorialDecl>
+				<p/>
+			</editorialDecl>
+			<classDecl>
+				<taxonomy>
+					<category/>
+				</taxonomy>
+			</classDecl>
+		</encodingDesc>
+		<profileDesc>
+			<langUsage>
+				<language ident="xtg-Grek">gaulois écrit en alphabet grec</language>
+				<language ident="xtg">gaulois transalpin</language>
+				<language ident="fr">français</language>
+				<language ident="ga">irlandais</language>
+				<language ident="xce">celtibère</language>
+				<language ident="cel">celtique commun</language>
+				<language ident="wlm">moyen gallois</language>
+				<language ident="ine">indo-européen</language>
+				<language ident="sga">vieil irlandais</language>
+				<language ident="obt">vieux breton</language>
+				<language ident="br">breton</language>
+			</langUsage>
+			<textClass>
+				<keywords>
+					<list>
+						<item>Histoire -- Protohistoire -- Antiquité</item>
+					</list>
+				</keywords>
+			</textClass>
+			<particDesc>
+				<listPerson type="editorial">
+					<person xml:id="CRD" corresp="http://ausonius.u-bordeaux-montaigne.fr/annuaire?coline.ruiz-darasse">
+						<persName>
+							<forename>Coline</forename>
+							<surname>Ruiz Darasse</surname> (Chargée de recherches au CNRS)
+						</persName>
+					</person>
+					<person xml:id="NPT" corresp="http://ausonius.u-bordeaux-montaigne.fr/annuaire?nathalie.prevot">
+						<persName>
+							<forename>Nathalie</forename>
+							<surname>Prévôt</surname> (Ingénieur CNRS en Humanités Numériques et responsable AusoHNum)</persName>
+					</person>
+					<person xml:id="NCT">
+						<persName>
+							<forename>Nolwenn</forename>
+							<surname>Chevalier</surname> (AI ANR RIIG)</persName>
+					</person>
+				</listPerson>
+			</particDesc>
+		</profileDesc>
+		<revisionDesc status="high">
+			<listChange>
+				<change who="#NPT" when="2020-01-08">XML File programmatically created from CSV file</change>
+				<change who="#NCR" when="2020-10-08">Addition of the RIG data in the XML file</change>
+				<change who="#NCR" when="2020-10-08">Addition of provinces</change>
+				<change who="#NCR" when="2020-10-28">Addition of the bibliography</change>
+				<change who="#CRD" when="2020-11-11">First global revision</change>
+				<change who="#CRD" when="2021-10-19">Addition of commentary</change>
+				<change who="#CRD" when="2022-02-03">Addition of commentaries</change>
+				<change who="#HBT" when="2022-02-11">Revision of the layout</change>
+				<change who="#CRD" when="2022-02-16">Revision of the reading</change>
+				<change who="#CRD" when="2022-06-09">Global revision</change>
+				<change who="#CRD" when="2022-07-17">Addition of sociolinguistic comments</change>
+				<change who="#HBT" when="2023-03-10">Revision of the readings</change>
+				<change who="#CRD" when="2024-04-12">Addition of the palaeography</change>
+				<change who="#CRD" when="2024-11-26">Addition of the palaeography</change>
+				<change who="#CRD" when="2024-12-03">Addition of the palaeography</change>
+			</listChange>
+		</revisionDesc>
+	</teiHeader>
+	<facsimile>
+		
+		
+		<surface>
+            <graphic url="https://www.nakala.fr/iiif/11280/6feca1a3">
+			<desc type="view">Dédicace nîmoise (MRM du bloc A)</desc>
+			<desc type="copyright">RIIG (ANR 19-CE27-0003) </desc>
+			<desc type="author">Florent Comte - Ausonius UMR 5607</desc>
+			<desc type="licence">
+				<ref target="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</ref>
+			</desc>
+		</graphic>
+			<zone xml:id="R326-Ε_1" ulx="1184" uly="432" lrx="1537" lry="853"/>
+			<zone xml:id="R326-Ρ_1" ulx="1536" uly="452" lrx="1756" lry="905"/>
+			<zone xml:id="R326-Τ_1" ulx="1764" uly="436" lrx="2120" lry="857"/>
+			<zone xml:id="R326-Ο_1" ulx="2104" uly="456" lrx="2461" lry="773"/>
+			
+			<zone xml:id="R326-Ο_4" ulx="1560" uly="936" lrx="1844" lry="1253"/>
+			<zone xml:id="R326-Σ_2" ulx="1820" uly="900" lrx="2141" lry="1241"/>
+			<zone xml:id="R326-N_1" ulx="2140" uly="860" lrx="2552" lry="1228"/>
+			
+			<zone xml:id="R326-N_2" ulx="1217" uly="1293" lrx="1604" lry="1660"/>
+			<zone xml:id="R326-Δ_2" ulx="1584" uly="1296" lrx="1969" lry="1589"/>
+			<zone xml:id="R326-Ο_6" ulx="1940" uly="1304" lrx="2209" lry="1561"/>
+			<zone xml:id="R326-Υ_2" ulx="2145" uly="1273" lrx="2516" lry="1716"/>
+			<zone xml:id="R326-Σ_3" ulx="2400" uly="1340" lrx="2684" lry="1600"/>
+			
+			<zone xml:id="R326-Ε_3" ulx="1129" uly="1649" lrx="1408" lry="2000"/>
+			<zone xml:id="R326-Ι_2" ulx="1400" uly="1668" lrx="1505" lry="1985"/>
+			<zone xml:id="R326-Ω_1" ulx="1616" uly="1612" lrx="1973" lry="1877"/>
+			<zone xml:id="R326-Ρ_4" ulx="1964" uly="1572" lrx="2172" lry="1989"/>
+			<zone xml:id="R326-Α_4" ulx="2016" uly="1572" lrx="2481" lry="2024"/>
+			<zone xml:id="R326-Ι_3" ulx="2360" uly="1576" lrx="2601" lry="1961"/>
+		
+			<zone xml:id="R326-Ε_4" ulx="1480" uly="1968" lrx="1689" lry="2293"/>
+			<zone xml:id="R326-Ο_7" ulx="2228" uly="2000" lrx="2457" lry="2225"/>
+		</surface>
+		
+		<surface>
+            <graphic url="https://www.nakala.fr/iiif/11280/87daecb6">
+			<desc type="view">Dédicace nîmoise (MRM du bloc B)</desc>
+			<desc type="copyright">RIIG (ANR 19-CE27-0003) </desc>
+			<desc type="author">Florent Comte - Ausonius UMR 5607</desc>
+			<desc type="licence">
+				<ref target="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</ref>
+			</desc>
+		</graphic>
+			<zone xml:id="R326-Β_1" ulx="693" uly="353" lrx="1036" lry="988"/>
+			<zone xml:id="R326-Ο_2" ulx="1057" uly="473" lrx="1396" lry="804"/>
+			<zone xml:id="R326-Ι_1" ulx="1364" uly="436" lrx="1509" lry="913"/>
+			<zone xml:id="R326-Ο_3" ulx="1536" uly="472" lrx="1861" lry="793"/>
+			<zone xml:id="R326-Υ_1" ulx="1789" uly="421" lrx="2328" lry="1036"/>
+			
+			<zone xml:id="R326-Α_1" ulx="784" uly="745" lrx="1352" lry="1300"/>
+			<zone xml:id="R326-Ρ_2" ulx="1416" uly="804" lrx="1728" lry="1260"/>
+			<zone xml:id="R326-Ο_5" ulx="1684" uly="876" lrx="1984" lry="1164"/>
+			<zone xml:id="R326-Σ_1" ulx="2028" uly="956" lrx="2381" lry="1281"/>
+			
+			<zone xml:id="R326-Μ_1" ulx="577" uly="1285" lrx="1044" lry="1664"/>
+			<zone xml:id="R326-Α_2" ulx="956" uly="1276" lrx="1457" lry="1741"/>
+			<zone xml:id="R326-Δ_1" ulx="1340" uly="1260" lrx="1772" lry="1656"/>
+			<zone xml:id="R326-Ε_2" ulx="1728" uly="1180" lrx="2012" lry="1705"/>
+			<zone xml:id="R326-Ρ_3" ulx="1956" uly="1212" lrx="2152" lry="1717"/>
+			<zone xml:id="R326-Α_3" ulx="2008" uly="1252" lrx="2425" lry="1741"/>
+			
+			<zone xml:id="R326-Ι_4" ulx="620" uly="1632" lrx="749" lry="2049"/>
+			<zone xml:id="R326-Κ_1" ulx="768" uly="1608" lrx="1117" lry="2113"/>
+			<zone xml:id="R326-Ι_5" ulx="1477" uly="1665" lrx="1608" lry="2168"/>
+			<zone xml:id="R326-Α_5" ulx="1608" uly="1708" lrx="2069" lry="2149"/>
+			<zone xml:id="R326-Ι_6" ulx="2044" uly="1708" lrx="2197" lry="2133"/>
+						
+		</surface>
+		
+		<graphic url="https://www.nakala.fr/iiif/11280/5db0f7ce">
+			<desc type="view">Dédicace nîmoise (aperçu 3D du bloc A)</desc>
+			<desc type="copyright">RIIG (ANR 19-CE27-0003) </desc>
+			<desc type="author">Florent Comte - Ausonius UMR 5607</desc>
+			<desc type="licence">
+				<ref target="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</ref>
+			</desc>
+		</graphic>
+        <graphic url="https://www.nakala.fr/iiif/11280/6a4dc6c7">
+			<desc type="view">Dédicace nîmoise (aperçu 3D du bloc B)</desc>
+			<desc type="copyright">RIIG (ANR 19-CE27-0003) </desc>
+			<desc type="author">Florent Comte - Ausonius UMR 5607</desc>
+			<desc type="licence">
+				<ref target="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</ref>
+			</desc>
+		</graphic>
+        <graphic url="https://www.nakala.fr/iiif/11280/7ce1c935">
+			<desc type="view">Dédicace nîmoise (lumière rasante du bloc A)</desc>
+			<desc type="copyright">RIIG (ANR 19-CE27-0003) </desc>
+			<desc type="author">Florent Comte - Ausonius UMR 5607</desc>
+			<desc type="licence">
+				<ref target="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</ref>
+			</desc>
+		</graphic>
+        <graphic url="https://www.nakala.fr/iiif/11280/d774f1ca">
+			<desc type="view">Dédicace nîmoise (lumière rasante du bloc B)</desc>
+			<desc type="copyright">RIIG (ANR 19-CE27-0003) </desc>
+			<desc type="author">Florent Comte - Ausonius UMR 5607</desc>
+			<desc type="licence">
+				<ref target="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</ref>
+			</desc>
+		</graphic>
+        <graphic url="https://www.nakala.fr/iiif/11280/a5d4600b">
+			<desc type="view">Compléments gallo-grecs (Lejeune 1994), fig. 4 : Le bloc inscrit A</desc>
+			<desc type="copyright">NR</desc>
+			<desc type="author"/>
+			<desc type="licence">
+				<ref target="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</ref>
+			</desc>
+		</graphic>
+		<graphic url="https://www.nakala.fr/iiif/11280/e34bcaf7">
+			<desc type="view">Compléments gallo-grecs (Lejeune 1994), fig. 5 : Le bloc inscrit B</desc>
+			<desc type="copyright">NR</desc>
+			<desc type="author"/>
+			<desc type="licence">
+				<ref target="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</ref>
+			</desc>
+		</graphic>
+        <graphic url="https://www.nakala.fr/iiif/11280/825ddfcd">
+			<desc type="view">Compléments gallo-grecs (Lejeune 1994), fig. 3 : Dédicace nîmoise G-528 : hypothèse de mise en pace des blocs subsistants (J.-L. Paillet)</desc>
+			<desc type="copyright">Jean-Louis Paillet</desc>
+			<desc type="author"/>
+			<desc type="licence">
+				<ref target="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</ref>
+			</desc>
+		</graphic>
+		<surface>
+			<media url="GAR-10-12-A.json" mimeType="model/obj">
+				<desc type="view">3D</desc>
+				<desc type="copyright">à compléter</desc>
+				<desc type="author">Florent Comte - Ausonius UMR 5607</desc>
+				<desc type="licence">
+					<ref target="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref>
+				</desc>
+			</media>
+		</surface>
+	</facsimile>
+	<text>
+		<body>
+			<div type="edition">
+				<div type="textpart" corresp="#G528-1 #G528-2">
+					<ab>
+						<seg resp="#MLE" xml:lang="xtg-Grek" xml:id="MLE-a" cert="medium">
+							<lb n="1"/>
+							<w pos="NOM" msd="sg m" type="idionym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <gap reason="lost" unit="character" quantity="1"/>
+                                        <unclear reason="illegible" cert="medium">
+                                            <g ref="#Ε3" facs="#R326-Ε_1">ε</g>
+                                            <g ref="#Ρ3" facs="#R326-Ρ_1">ρ</g>
+                                            <g ref="#Τ1" facs="#R326-Τ_1" cert="high">τ</g>
+                                        </unclear>
+                                        <g ref="#Ο1" facs="#R326-Ο_1">ο</g>
+                                        <unclear reason="illegible" cert="medium">μ</unclear>
+                                        <gap reason="lost" unit="character" quantity="4"/>
+                                    </orig>
+									<reg>
+                                        <rs type="anthroponymic_element">
+                                            <supplied reason="lost" cert="medium">ν</supplied>
+                                            <unclear reason="illegible" cert="medium">ερτ</unclear>ο</rs>
+                                        <rs type="anthroponymic_element">
+                                            <unclear reason="illegible" cert="medium">μ</unclear>
+                                            <supplied reason="lost" cert="medium">αρος</supplied>
+                                        </rs>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="NOM" msd="sg m 2" type="patronym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <g ref="#Β2" facs="#R326-Β_1">ϐ</g>
+                                        <g ref="#Ο1" facs="#R326-Ο_2">ο</g>
+                                        <g ref="#Ι1" facs="#R326-Ι_1">ι</g>
+                                        <g ref="#Ο1" facs="#R326-Ο_3">ο</g>
+                                        <g ref="#Υ11" facs="#R326-Υ_1">υ</g>
+                                        <lb n="2" break="no"/>
+                                        <gap unit="character" quantity="2" reason="lost" cert="medium"/>
+                                        <g ref="#Ο1" facs="#R326-Ο_4">ο</g>
+                                        <g ref="#Σ4" facs="#R326-Σ_1">ϲ</g>
+                                    </orig>
+									<reg>ϐοιου<lb n="2" break="no"/>
+                                        <supplied reason="lost" cert="medium">
+                                            <rs type="suffix" subtype="patronymic">κν</rs>
+                                        </supplied>ος</reg>
+								</choice>
+							</w>
+							<w pos="NOM" msd="sg m 2" type="substantive" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <g ref="#Ν11" facs="#R326-N_1">ν</g>
+                                        <gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">μ</unclear>
+                                        <g ref="#Α1" facs="#R326-Α_1">α</g>
+                                        <g ref="#Ρ12" facs="#R326-Ρ_2">ρ</g>
+                                        <g ref="#Ο1" facs="#R326-Ο_5">ο</g>
+                                        <g ref="#Σ4" facs="#R326-Σ_2" cert="medium">ϲ</g>
+                                    </orig>
+									<reg>ν<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <rs type="anthroponymic_element">
+                                            <unclear reason="illegible" cert="medium">μ</unclear>αρ</rs>ος</reg>
+								</choice>
+							</w>
+							<lb n="3"/>
+							<w pos="NOM" msd="sg m 5" type="ethnonym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <unclear reason="illegible" cert="medium">α</unclear>
+                                        <g ref="#Ν11" facs="#R326-N_2">ν</g>
+                                        <g ref="#Δ2" facs="#R326-Δ_1">δ</g>
+                                        <g ref="#Ο1" facs="#R326-Ο_6">ο</g>
+                                        <g ref="#Υ13" facs="#R326-Υ_2">υ</g>
+                                        <g ref="#Σ4" facs="#R326-Σ_3">ϲ</g>
+                                        <gap unit="character" atLeast="5" atMost="6" reason="lost" cert="medium"/>
+                                    </orig>
+									<reg>
+                                        <unclear reason="illegible" cert="medium">α</unclear>νδουσ<supplied reason="lost" cert="medium">ιατις</supplied>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="ACC" msd="sg" type="substantive">
+								<choice>
+									<orig>
+                                        <g ref="#Μ3" facs="#R326-Μ_1">μ</g>
+                                        <g ref="#Α1" facs="#R326-Α_2" cert="medium">α</g>
+                                        <g ref="#Δ2" facs="#R326-Δ_2">δ</g>
+                                        <g ref="#Ε3" facs="#R326-Ε_2">ε</g>
+                                        <g ref="#Ρ3" facs="#R326-Ρ_3">ρ</g>
+                                        <g ref="#Α5" facs="#R326-Α_3">α</g>
+                                        <lb n="4" break="no"/>
+                                        <gap unit="character" quantity="1" reason="lost" cert="medium"/>
+                                    </orig>
+									<reg>μαδερα<lb n="4" break="no"/>
+                                        <supplied reason="lost" cert="medium">ν</supplied>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="verb" msd="sg 3 PRT">
+								<choice>
+									<orig>
+                                        <g ref="#Ε3" facs="#R326-Ε_3">ε</g>
+                                        <g ref="#Ι1" facs="#R326-Ι_2">ι</g>
+                                        <g ref="#Ω6" facs="#R326-Ω_1" cert="low">ⲱ</g>
+                                        <unclear reason="illegible" cert="medium">
+                                            <g ref="#Ρ3" facs="#R326-Ρ_3">ρ</g>
+                                        </unclear>
+                                        <g ref="#Α1" facs="#R326-Α_4">α</g>
+                                        <g ref="#Ι1" facs="#R326-Ι_3">ι</g>
+                                    </orig>
+									<reg>ειω<unclear reason="illegible" cert="medium">ρ</unclear>αι</reg>
+								</choice>
+							</w>
+							<w pos="DAT" msd="sg f 1">
+								<choice>
+									<orig>
+                                        <gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">
+                                            <g ref="#Ι1" facs="#R326-Ι_5">ι</g>κ</unclear>ν<g ref="#Ι1" facs="#R326-Ι_6">ι</g>
+                                        <g ref="#Α1" facs="#R326-Α_5">α</g>
+                                        <g ref="#Ι1" facs="#R326-Ι_7">ι</g>
+                                    </orig>
+									<reg>
+                                        <gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <rs type="suffix">
+                                            <unclear reason="illegible" cert="medium">ικ</unclear>ν</rs>
+                                        <rs type="suffix">ια</rs>ι</reg>
+								</choice>
+							</w>
+							<lb n="5"/>
+							<w pos="DAT" msd="sg f 1" type="theonym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <gap quantity="2" unit="character" reason="lost"/>
+                                        <g ref="#Ε3" facs="#R326-Ε_4">ε</g>
+                                        <gap quantity="3" unit="character" reason="lost"/>
+                                        <g ref="#Ο1" facs="#R326-Ο_7">ο</g>
+                                        <gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">ι</unclear>
+                                    </orig>
+									<reg>
+                                        <gap quantity="2" unit="character" reason="lost"/>ε<gap quantity="3" unit="character" reason="lost"/>ο<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <supplied reason="lost" cert="medium">α</supplied>
+                                        <unclear reason="illegible" cert="medium">ι</unclear>
+                                    </reg>
+								</choice>
+							</w>
+							<w msd="sg" type="idionym" subtype="uncomplete">
+								<choice>
+									<orig>καϲϲι<lb n="6" break="no"/>
+                                        <gap extent="2" unit="character" reason="lost"/>
+                                        <gap reason="lost" unit="character" extent="unknown" cert="low"/>
+                                    </orig>
+									<reg>
+                                        <rs type="anthroponymic_element">κασσι</rs>
+                                        <lb n="6" break="no"/>
+                                        <gap extent="2" unit="character" reason="lost"/>
+                                        <gap reason="lost" unit="character" extent="unknown" cert="low"/>
+                                        <supplied reason="lost" cert="medium">ος</supplied>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="verb" msd="sg 3 PRT">		
+								<choice>
+									<orig>
+                                        <gap reason="lost" unit="character" cert="low"/>
+                                    </orig>
+									<reg>
+                                        <supplied reason="lost">ανουωτ</supplied>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+						<seg resp="#MLE" xml:lang="xtg-Grek" xml:id="MLE-b" cert="medium">
+							<lb n="1"/>
+							<w pos="NOM" msd="sg m" type="idionym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <gap reason="lost" unit="character" quantity="1"/>
+                                        <unclear reason="illegible" cert="medium">ερτ</unclear>ο<unclear reason="illegible" cert="medium">μ</unclear>
+                                        <gap reason="lost" unit="character" quantity="4"/>
+                                    </orig>
+									<reg>
+                                        <rs type="anthroponymic_element">
+                                            <supplied reason="lost" cert="medium">ν</supplied>
+                                            <unclear reason="illegible" cert="medium">ερτ</unclear>ο</rs>
+                                        <rs type="anthroponymic_element">
+                                            <unclear reason="illegible" cert="medium">μ</unclear>
+                                            <supplied reason="lost" cert="medium">αρος</supplied>
+                                        </rs>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="NOM" msd="sg m 2" type="patronym" subtype="uncomplete">
+								<choice>
+									<orig>ϐοιου<lb n="2" break="no"/>
+                                        <gap unit="character" quantity="2" reason="lost" cert="medium"/>οϲ</orig>
+									<reg>ϐοιου<lb n="2" break="no"/>
+                                        <supplied reason="lost" cert="medium">
+                                            <rs type="suffix" subtype="patronymic">κν</rs>
+                                        </supplied>ος</reg>
+								</choice>
+							</w>
+							<w pos="NOM" msd="sg m 2" type="idionym" subtype="uncomplete">
+								<choice>
+									<orig>ν<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">μ</unclear>αροϲ</orig>
+									<reg>ν<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <rs type="anthroponymic_element">
+                                            <unclear reason="illegible" cert="medium">μ</unclear>αρ</rs>ος</reg>
+								</choice>
+							</w>
+							<lb n="3"/>
+							<w pos="NOM" msd="pl m 5" type="ethnonym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <unclear reason="illegible" cert="medium">α</unclear>νδουϲ<gap unit="character" atLeast="5" atMost="6" reason="lost" cert="medium"/>
+                                    </orig>
+									<reg>
+                                        <unclear reason="illegible" cert="medium">α</unclear>νδουσ<supplied reason="lost" cert="medium">ιατεις</supplied>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="ACC" msd="sg 1 f" type="substantive">
+								<choice>
+									<orig>μαδερα<lb n="4" break="no"/>
+                                        <gap unit="character" quantity="1" reason="lost" cert="medium"/>
+                                    </orig>
+									<reg>μαδερα<lb n="4" break="no"/>
+                                        <supplied reason="lost" cert="medium">ν</supplied>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="verb" msd="pl 3 PRT">
+								<choice>
+									<orig>ειⲱ<unclear reason="illegible" cert="medium">ρ</unclear>αι</orig>
+									<reg>ειω<unclear reason="illegible" cert="medium">ρ</unclear>αι</reg>
+								</choice>
+							</w>
+							<w pos="DAT" msd="sg f 1">
+								<choice>
+									<orig>
+                                        <gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">ικ</unclear>νιαι</orig>
+									<reg>
+                                        <gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <rs type="suffix">
+                                            <unclear reason="illegible" cert="medium">ικ</unclear>ν</rs>
+                                        <rs type="suffix">ια</rs>ι</reg>
+								</choice>
+							</w>
+							<lb n="5"/>
+							<w pos="DAT" msd="sg f 1" type="theonym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <gap quantity="2" unit="character" reason="lost"/>ε<gap quantity="3" unit="character" reason="lost"/>ο<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">ι</unclear>
+                                    </orig>
+									<reg>
+                                        <gap quantity="2" unit="character" reason="lost"/>ε<gap quantity="3" unit="character" reason="lost"/>ο<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <supplied reason="lost" cert="medium">α</supplied>
+                                        <unclear reason="illegible" cert="medium">ι</unclear>
+                                    </reg>
+								</choice>
+							</w>
+							<w msd="sg" type="idionym" subtype="uncomplete">
+								<choice>
+									<orig>καϲϲι<lb n="6" break="no"/>
+                                        <gap extent="2" unit="character" reason="lost"/>
+                                        <gap reason="lost" unit="character" extent="unknown" cert="low"/>
+                                    </orig>
+									<reg>
+                                        <rs type="anthroponymic_element">κασσι</rs>
+                                        <lb n="6" break="no"/>
+                                        <gap extent="2" unit="character" reason="lost"/>
+                                        <gap reason="lost" unit="character" extent="unknown" cert="low"/>
+                                        <supplied reason="lost" cert="medium">ος</supplied>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="verb" msd="sg 3 PRT">		
+								<choice>
+									<orig>
+                                        <gap reason="lost" unit="character" cert="low"/>
+                                    </orig>
+									<reg>
+                                        <supplied reason="lost">ανουωτ</supplied>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+						<seg resp="#DSR" xml:lang="xtg-Grek" xml:id="DSR-a" cert="medium">
+							<lb n="1"/>
+							<w pos="NOM" msd="sg m" type="idionym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <gap reason="lost" unit="character" quantity="1"/>
+                                        <unclear reason="illegible" cert="medium">ερτ</unclear>ο<unclear reason="illegible" cert="medium">μ</unclear>
+                                        <gap reason="lost" unit="character" quantity="4"/>
+                                    </orig>
+									<reg>
+                                        <rs type="anthroponymic_element">
+                                            <supplied reason="lost" cert="medium">ν</supplied>
+                                            <unclear reason="illegible" cert="medium">ερτ</unclear>ο</rs>
+                                        <rs type="anthroponymic_element">
+                                            <unclear reason="illegible" cert="medium">μ</unclear>
+                                            <supplied reason="lost" cert="medium">αρος</supplied>
+                                        </rs>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="NOM" msd="sg m 2" type="patronym" subtype="uncomplete">
+								<choice>
+									<orig>ϐοιου<lb n="2" break="no"/>
+                                        <gap unit="character" quantity="2" reason="lost" cert="medium"/>οϲ</orig>
+									<reg>ϐοιου<lb n="2" break="no"/>
+                                        <supplied reason="lost" cert="medium">
+                                            <rs type="suffix" subtype="patronymic">κν</rs>
+                                        </supplied>ος</reg>
+								</choice>
+							</w>
+							<w pos="NOM" msd="sg m 2" type="idionym" subtype="uncomplete">
+								<choice>
+									<orig>ν<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">μ</unclear>αροϲ</orig>
+									<reg>ν<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <rs type="anthroponymic_element">
+                                            <unclear reason="illegible" cert="medium">μ</unclear>αρ</rs>ος</reg>
+								</choice>
+							</w>
+							<lb n="3"/>
+							<w pos="NOM" msd="pl m 5" type="ethnonym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <unclear reason="illegible" cert="medium">α</unclear>νδουϲ<gap unit="character" atLeast="5" atMost="6" reason="lost" cert="medium"/>
+                                    </orig>
+									<reg>
+                                        <unclear reason="illegible" cert="medium">α</unclear>νδουσ<supplied reason="lost" cert="medium">ιατ<rs type="flexional_ending">εις</rs>
+                                        </supplied>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="ACC" msd="sg 1 f" type="substantive">
+								<choice>
+									<orig>μαδερα<lb n="4" break="no"/>
+                                        <gap unit="character" quantity="1" reason="lost" cert="medium"/>
+                                    </orig>
+									<reg>μαδερα<lb n="4" break="no"/>
+                                        <supplied reason="lost" cert="medium">ν</supplied>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="verb" msd="duel PRT">
+								<choice>
+									<orig>ειⲱ<unclear reason="illegible" cert="medium">ρ</unclear>αι</orig>
+									<reg>ειω<unclear reason="illegible" cert="medium">ρ</unclear>αι</reg>
+								</choice>
+							</w>
+							<w pos="DAT" msd="sg f 1">
+								<choice>
+									<orig>
+                                        <gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">ικ</unclear>νιαι</orig>
+									<reg>
+                                        <gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <rs type="suffix">
+                                            <unclear reason="illegible" cert="medium">ικ</unclear>ν</rs>
+                                        <rs type="suffix">ια</rs>ι</reg>
+								</choice>
+							</w>
+							<lb n="5"/>
+							<w pos="DAT" msd="f" type="theonym" subtype="uncomplete">
+								<choice>
+									<orig>
+                                        <gap quantity="2" unit="character" reason="lost"/>ε<unclear reason="illegible">νν</unclear>ο<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <unclear reason="illegible" cert="medium">ι</unclear>
+                                    </orig>
+									<reg>
+                                        <gap quantity="2" unit="character" reason="lost"/>ε<unclear reason="illegible">νν</unclear>ο<gap atLeast="5" atMost="6" unit="character" reason="lost"/>
+                                        <supplied reason="lost" cert="medium">α</supplied>
+                                        <unclear reason="illegible" cert="medium">ι</unclear>
+                                    </reg>
+								</choice>
+							</w>
+							<w msd="sg" type="idionym" subtype="uncomplete">
+								<choice>
+									<orig>καϲϲι<lb n="6" break="no"/>
+                                        <gap extent="2" unit="character" reason="lost"/>
+                                        <gap reason="lost" unit="character" extent="unknown" cert="low"/>
+                                    </orig>
+									<reg>
+                                        <rs type="anthroponymic_element">κασσι</rs>
+                                        <lb n="6" break="no"/>
+                                        <gap extent="2" unit="character" reason="lost"/>
+                                        <gap reason="lost" unit="character" extent="unknown" cert="low"/>
+                                        <supplied reason="lost" cert="medium">ος</supplied>
+                                    </reg>
+								</choice>
+							</w>
+							<w pos="verb" msd="sg 3 PRT">		
+								<choice>
+									<orig>
+                                        <gap reason="lost" cert="low"/>
+                                    </orig>
+									<reg>
+                                        <supplied reason="lost">ανουωτ</supplied>
+                                    </reg>
+								</choice>
+							</w>
+						</seg>
+						
+						<!--<seg resp="#XXX" xml:lang="xtg-Grek" xml:id="XXX-1"><w><choice><orig>BIS</orig><reg/></choice></w></seg>-->
+					</ab>
+				</div>
+			</div>
+			
+			<!-- Commentaire : -->
+			<div type="apparatus" corresp="#MLE-a #MLE-b" resp="#MLE">
+				<p>En tête d'énoncé, on attend le sujet, ou mieux le groupe-sujet ; en fait (le nominatif de bloc B, l.2, le montre), il occupe au moins les deux premières lignes, peut-être davantage. </p>
+				<p>Restitution envisagée (inspirée par le début de la dédicace de <placeName>Vaison</placeName> <bibl corresp="https://riig.huma-num.fr/documents/VAU-13-01">VAU-13-01</bibl>, et supposant en X des lacunes de l'ordre de 5 à 6 lettres selon la corpulence de celles-ci). </p>
+				<p>Le dédicant serait donc un <mentioned ana="idionym" xml:lang="xtg">Nertomaros</mentioned>, fils de <mentioned ana="patronym" xml:lang="xtg">Boios</mentioned>, originaire et personnage officiel d'<mentioned ana="toponym" xml:lang="xtg">Anduze</mentioned>. Difficulté : trouver dans le troisième mot un nom de fonction plausible : <list>
+					<item n="1">Restitution quasi certaine de <mentioned ana="idionym" xml:lang="xtg">Nertomaros</mentioned> ; nombreux exemples (<bibl corresp="http://zotero.org/groups/2657791/items/9LE83Y7L"><!--Holder 1962-->
+                                <biblScope unit="volume">II</biblScope>
+                                <citedRange unit="entry">725</citedRange>
+                            </bibl>) ; cf. <bibl corresp="http://zotero.org/groups/2657791/items/8K27V2SR"><!--Schmidt 1957-->
+                                <citedRange unit="page">249</citedRange>
+                            </bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/U6JHNX2D"><!--Evans 1967-->
+                                <citedRange unit="page">239</citedRange>
+                            </bibl>. </item>
+					<item n="2">Sur le nom du père, <bibl corresp="http://zotero.org/groups/2657791/items/9LE83Y7L"><!--Holder 1962-->
+                                <biblScope unit="volume">I</biblScope>
+                                <citedRange unit="entry">473</citedRange>
+                            </bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/9LE83Y7L"><!--Holder 1962-->
+                                <biblScope unit="volume">III</biblScope>
+                                <citedRange unit="entry">901</citedRange>
+                            </bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/8K27V2SR"><!--Schmidt 1957-->
+                                <citedRange unit="page">153</citedRange>
+                            </bibl>. Reconnaître ici le (rare) doublet <mentioned ana="suffix" xml:lang="xtg">-ucno-</mentioned> du suffixe patronymique <mentioned ana="suffix" xml:lang="xtg">-icno-</mentioned> cf. à <placeName>Cavaillon</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/VAU-05-03">VAU-05-03</bibl>) <mentioned ana="idionym" xml:lang="xtg-Grek">σιλουκνος</mentioned> « fils de Silos » (nom de deuxième déclinaison : <bibl corresp="http://zotero.org/groups/2657791/items/9LE83Y7L"><!--Holder 1962-->
+                                <biblScope unit="volume">II</biblScope>
+                                <citedRange unit="entry">1554</citedRange>
+                            </bibl> ; c'est se fourvoyer que de poser un fantomatique thème en <mentioned ana="thematic_vowel" xml:lang="xtg">-u-</mentioned>, comme nous avions accepté en RIG I, de le faire à la suite d'<persName key="DES">Ellis Evans</persName>, <bibl corresp="http://zotero.org/groups/2657791/items/U6JHNX2D"><!--Evans 1967-->
+                                <citedRange unit="page">112</citedRange>
+                            </bibl>). </item>
+					<item n="3">
+                            <mentioned ana="ethnonym" xml:lang="xtg">Andusia</mentioned>, localité du territoire nîmois, la première mentionnée dans l'inscription « géographique » <bibl corresp="http://zotero.org/groups/2657791/items/34W5PCBI"><!--CIL-->
+                                <biblScope unit="volume">XII</biblScope>
+                                <citedRange unit="entry">3362</citedRange>
+                            </bibl>. Nous posons ici un ethnique en <mentioned ana="anthroponymic_element" xml:lang="xtg">-ati-</mentioned> ; mais <mentioned ana="anthroponymic_element" xml:lang="xtg">-ico-</mentioned> serait possible aussi ; cf. <mentioned xml:lang="xtg-Grek">ναμαυσατις</mentioned> (<bibl corresp="https://riig.huma-num.fr/documents/VAU-13-01">VAU-13-01</bibl>) / <mentioned xml:lang="xtg-Grek">ναμαυσικαϐο</mentioned> (<bibl corresp="https://riig.huma-num.fr/documents/GAR-10-01">GAR-10-01</bibl>). </item>
+				</list>
+                </p>
+				<p>Si on la considérait comme dirimante, le recours serait de reconnaître comme dédicants (mentionnés en asyndète) deux frères : <mentioned ana="idionym" xml:lang="xtg">Nertomaros</mentioned>, fils de <mentioned ana="patronym" xml:lang="xtg">Boios</mentioned> et (lui-même fils de <mentioned ana="patronym" xml:lang="xtg">Boios</mentioned>) un certain <mentioned ana="idionym" xml:lang="xtg">N....maros</mentioned> (de nom nécessairement autre que celui de son frère). L'ethnique (n'indiquant alors rien de plus que leur origine) serait à restituer au pluriel <mentioned ana="ethnonym" xml:lang="xtg-Grek">ανδουσ[ιατεις]</mentioned>. Au pluriel aussi, plus loin dans le texte, le verbe de dédicace. <list>
+					<item n="1">Sur les premiers termes à initiale <mentioned xml:lang="xtg">N-</mentioned> (qui sont rares), voir <bibl corresp="http://zotero.org/groups/2657791/items/8K27V2SR"><!--Schmidt 1957-->
+                                <citedRange unit="page">246-250</citedRange>
+                            </bibl>. </item>
+					<item n="2">Sur le nomin. pl. en <mentioned ana="flexional_ending" xml:lang="xtg-Grek">-εις</mentioned> des thèmes en <mentioned ana="thematic_vowel" xml:lang="xtg">-i-</mentioned>, voir <bibl corresp="http://zotero.org/groups/2657791/items/4T8X6DPC"><!--Lejeune 1985 (RIG I)-->
+                                <citedRange unit="page">450</citedRange>
+                            </bibl>. </item>
+				</list>
+                </p>
+				<p>Après le sujet sont attendus verbe de dédicace, objet désignant l'offrande à l'accusatif, indication de dédicataire au datif qu'on devra donc chercher dans la portion de texte qui va du bloc B, l.3 (inclus) au bloc X, l.5 (inclus), en réservant le bloc B, l.5. Quête ardue et incertaine, vu la mutilation du texte. Aussi ne donnerons-nous ce qui suit que comme une des approches (à la rigueur) possibles. Cette approche implique elle-même deux postulats : <list>
+					<item n="1">Elle suppose que, dans la langue du texte, pour la première déclinaison (voir <bibl corresp="http://zotero.org/groups/2657791/items/4T8X6DPC"><!--Lejeune 1985 (RIG I)-->
+                                <citedRange unit="page">44</citedRange>
+                            </bibl>), l'acc. sg. était encore en <mentioned ana="flexional_ending" xml:lang="xtg">-αν</mentioned> (non déjà en <mentioned ana="flexional_ending" xml:lang="xtg">-ιν</mentioned>), le dat. sg. encore en <mentioned ana="flexional_ending" xml:lang="xtg">-αι</mentioned> (non déjà en <mentioned ana="flexional_ending" xml:lang="xtg">-ι</mentioned>, comme en <bibl corresp="https://riig.huma-num.fr/documents/VAU-13-01">VAU-13-01</bibl> à <placeName>Vaison</placeName> dans <mentioned xml:lang="xtg-Grek">βηλησαμι</mentioned>), ce qui invite à ne pas dater trop bas notre document. </item>
+					<item n="2">Elle suppose que l'ordre sujet-verbe-dédicataire-objet, s'il est le plus fréquent dans les énoncés <mentioned ana="verb" xml:lang="xtg">ieuru</mentioned>, n'y est pas contraignant et y admet des variantes. </item>
+				</list>
+                </p>
+				<p>Ordre sujet-verbe-dédicataire-objet à <placeName>Vaison</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/VAU-13-01">VAU-13-01</bibl>), à <placeName>Auxey</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/CDO-04-01">CDO-04-01</bibl>), à <placeName>Autun</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/SEL-02-01">SEL-02-01</bibl>), à <placeName>Alise</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/CDO-01-19">CDO-01-19</bibl>). Sont compatibles avec cet ordre les énoncés à trois termes sujet-verbe-...-objet à <placeName>Arrènes-Sazeirat</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/CRE-01-01">CRE-01-01</bibl>), à <placeName>Lezoux</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/PDD-01-01">PDD-01-01</bibl>), et l'énoncé à deux termes sujet-verbe-... à <placeName>Nevers</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/NIE-01-01">NIE-01-01</bibl>). Mais divergent les énoncés à objet initial (objet-sujet-verbe à <placeName>Naintré-Vieux-Poitiers</placeName>, <bibl corresp="https://riig.huma-num.fr/documents/VIE-01-01">VIE-01-01</bibl> ; sujet-verbe-objet à <placeName>Lezoux</placeName>, <bibl corresp="http://zotero.org/groups/2657791/items/3ASSM357"><!--Lejeune et Marichal 1977-->
+                        <citedRange unit="page">151</citedRange>
+                    </bibl>) ou à datif initial (dédicataire-sujet-verbe à <placeName>Genouilly</placeName>, <bibl corresp="https://riig.huma-num.fr/documents/CHE-01-01">CHE-01-01</bibl>), <placeName>Nîmes</placeName> apporterait une variante sujet-objet-verbe-dédicataire de sujet-verbe-dédicataire-objet. </p>
+				<p>L'approche tentée est celle-ci : <list>
+					<item n="1">Verbe. Pas trace ici du formulaire <mentioned ana="votive_formula" xml:lang="xtg-Grek">...δεδε...βρατουδεκαντεμ...</mentioned>, largement majoritaire dans les dédicaces de Narbonnaise. En revanche, la séquence <emph>...ειωραι...</emph> du bloc A, l.4, évoque de trop près le verbe <mentioned ana="verb" xml:lang="xtg-Grek">ειωρου</mentioned> « consecrauit » de <placeName>Vaison</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/VAU-13-01">VAU-13-01</bibl>) pour que la ressemblance soit fortuite. Ce qui nous livrerait, avec une finale autre qu'à <placeName>Vaison</placeName> (voir discussion <bibl corresp="http://zotero.org/groups/2657791/items/4T8X6DPC"><!--Lejeune 1985 (RIG I)-->
+                                <citedRange unit="page">178-179</citedRange>
+                            </bibl>), le verbe attendu. </item>
+					<item n="2">Datif de dédicataire. Le chercher en bloc X, l.4-bloc B, l.4, et bloc A, l.5-bloc X, l.5, avec une double épiclèse de première déclinaison. De la seconde (de l'ordre d'une dizaine de lettres) on ne peut rien dire. La première, un peu plus courte, se présente comme dérivé en <emph>-yo-</emph>/<emph>-yā-</emph> d'un mot à suffixe <mentioned ana="suffix" xml:lang="xtg">-icno-</mentioned> ; celui-ci ne relèverait pas de l'anthroponymie mais serait soit un toponyme soit un appellatif de même structure, par exemple, que le <mentioned xml:lang="xtg">celicnon</mentioned> d'<placeName>Alise</placeName> (<bibl corresp="https://riig.huma-num.fr/documents/CDO-01-19">CDO-01-19</bibl>). </item>
+					<item n="3">Objet. Résiduellement, il ne subsiste pour le mot de bloc B, l.3, d'autre fonction (en admettant un ordre sujet-verbe-dédicataire-objet) ; restituer alors une désinence d'accusatif dans la lacune d'une lettre au début de bloc A, l.4. Même si la signification nous en demeure opaque ; ce serait un terme obscur de plus (avec <mentioned xml:lang="xtg">canecosedlon</mentioned>, <mentioned xml:lang="xtg">cantaton</mentioned>, etc.) à ajouter au lexique gaulois de l'offrande. </item>
+				</list>
+                </p>
+				<p>Resterait enfin à disposer de bloc B, l.5 : mot mutilé <mentioned xml:lang="xtg-Grek">κασσι[ ]</mentioned>. Il est gravé en lettres serrées comme si le lapicide avait craint qu'il ne tînt pas en entier dans la ligne : cela d'ailleurs ne signifie pas nécessairement que ce fût le dernier mot du texte : le graveur s'étant trouvé pris en bloc B, l.3, d'un scrupule analogue et, resserrant <emph>ερα</emph>, n'avait pu pour autant achever dans la ligne le <emph>μαδεραν</emph> que nous avons été conduit à restituer. </p>
+				<p>On connaît <mentioned ana="anthroponymic_element" xml:lang="xtg-Grek">κασσι-</mentioned> (avec sifflante géminée probablement issue d'une ancienne affriquée : <bibl corresp="http://zotero.org/groups/2657791/items/4T8X6DPC"><!--Lejeune 1985 (RIG I)-->
+                        <citedRange unit="page">444</citedRange>
+                    </bibl>) comme premier terme : d'une part, de divers anthroponymes (dont un <mentioned ana="anthroponym" xml:lang="xtg-Grek">κασσιταλος</mentioned> à <placeName>Nîmes</placeName> même : <bibl corresp="https://riig.huma-num.fr/documents/GAR-10-04">GAR-10-04</bibl> ; <mentioned ana="anthroponym" xml:lang="xtg">
+                        <mentioned ana="anthroponymic_element" xml:lang="xtg">Cassi</mentioned>-<mentioned ana="anthroponymic_element" xml:lang="xtg">gnatos</mentioned>
+                    </mentioned>, <mentioned ana="anthroponym" xml:lang="xtg">
+                        <mentioned ana="anthroponymic_element" xml:lang="xtg">Cassi</mentioned>-<mentioned ana="anthroponymic_element" xml:lang="xtg">maros</mentioned>
+                    </mentioned>, <mentioned ana="anthroponym" xml:lang="xtg">
+                        <mentioned ana="anthroponymic_element" xml:lang="xtg">Cassi</mentioned>-<mentioned ana="anthroponymic_element" xml:lang="xtg">talos</mentioned>
+                    </mentioned>, <mentioned ana="anthroponym" xml:lang="xtg">
+                        <mentioned ana="anthroponymic_element" xml:lang="xtg">Cassi</mentioned>-<mentioned ana="anthroponymic_element" xml:lang="xtg">vellaunos</mentioned>
+                    </mentioned>, etc. : <bibl corresp="http://zotero.org/groups/2657791/items/9LE83Y7L"><!--Holder 1962-->
+                        <biblScope unit="volume">I</biblScope>
+                        <citedRange unit="entry">826</citedRange>
+                    </bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/9LE83Y7L"><!--Holder 1962-->
+                        <biblScope unit="volume">III</biblScope>
+                        <citedRange unit="entry">1135</citedRange>
+                    </bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/8K27V2SR"><!--Schmidt 1957-->
+                        <citedRange unit="page">165</citedRange>
+                    </bibl>, <bibl corresp="http://zotero.org/groups/2657791/items/U6JHNX2D"><!--Evans 1967-->
+                        <citedRange unit="page">167</citedRange>
+                    </bibl>) ; d'autre part, du nom de fonction <mentioned ana="function" xml:lang="xtg">cassidanos</mentioned> dans la communauté des céramistes de la Graufesenque (Cf. <bibl corresp="http://zotero.org/groups/2657791/items/XC5YMU5D"><!--Marichal 1988-->
+                        <citedRange unit="page">98</citedRange>
+                    </bibl>, cette institution est, à notre connaissance, propre aux potiers rutènes, et on ne s'attend pas à la retrouver à <placeName>Nîmes</placeName>). On aperçoit mal comment cet élément supplémentaire pourrait s'intégrer à la formule de dédicace si l'on en accepte l'analyse sujet-verbe-dédicataire-objet donnée plus haut. </p>
+				<p>Il convient alors d'évoquer le document <bibl corresp="https://riig.huma-num.fr/documents/CDO-01-02">CDO-01-02</bibl> d'<placeName>Alise</placeName>, tel que nous avons été en mesure de le reconstituer, comme inscription étagée sur deux assises et comprenant : <list>
+					<item n="1">la dédicace proprement dite du monument ; </item>
+					<item n="2">la signature du sculpteur (<mentioned ana="idionym" xml:lang="xtg-Grek">σαμοταλος</mentioned> <mentioned ana="verb" xml:lang="xtg-Grek">αυουωτ</mentioned>) ; </item>
+					<item n="3">un catalogue de noms d'hommes (notables initiateurs ou garants de la dédicace) introduit par un appellatif au nomin. pl. <mentioned ana="flexional_ending" xml:lang="xtg-Grek">...σες</mentioned> (qui fait penser au <mentioned xml:lang="xtg">eurises</mentioned> « seniores » de <placeName>Paris</placeName>, <bibl corresp="https://riig.huma-num.fr/documents/PAR-01-01">PAR-01-01</bibl>). </item>
+				</list>
+                </p>
+				<p>Nous suggérons : que l'inscription de <placeName>Nîmes</placeName>, elle aussi, comprenait plus que la seule dédicace ; qu'elle débordait, par suite, sur l'assise inférieure ; que le premier élément additionnel était une signature de sculpteur <mentioned ana="idionym" xml:lang="xtg-Grek">κασσι[-ος]</mentioned> <mentioned ana="patronym" xml:lang="xtg-Grek">[αυουωτ]</mentioned>, distribuée entre les lignes 5 et 6 ; que rien enfin ne permet de savoir si la signature était elle-même suivie (comme à <placeName>Alise</placeName>) ou non d'un catalogue de notables. </p>
+			</div>
+			
+			<!-- Description détaillée du document : -->
+	
+			<!-- Description détaillée de l'origine document : -->
+			
+			<!-- Bibliographie : -->
+		</body>
+	</text>
+</TEI>

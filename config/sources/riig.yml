@@ -23,3 +23,8 @@ riig:
   # records carry them (partial coverage upstream — the per-file peek, not
   # a blanket flag, decides). Same CC BY grant, no license override.
   translations: true
+  # The editors' commentary word mentions (<mentioned xml:lang="xtg…">) are
+  # also read by the dictionary lane as the shelf riig-glossary (xtg):
+  # 1,599 entries over the held records (2026-12-26) — the edition's
+  # commentary glosses, not a dictionary; entries only, no passage or
+  # document added.

@@ -154,6 +154,8 @@ class CLITest < Minitest::Test
 
   def test_help_show_documents_parallel_with_an_example
     out, _err, _status = run_cli(%w[help show])
+    assert_match(/STATED PARALLELS/, out, "must explain the parallels a source states")
+    assert_match(/sn56\.11:2\.1 --parallel xct/, out, "must show the stated-parallel example")
     assert_match(/--parallel/, out)
     assert_match(/citation suffix/, out, "must explain the alignment rule")
     assert_match(/--parallel\b.*\n?.*eng/, out, "must show a worked --parallel example")
@@ -625,7 +627,7 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[define 棄]) }
       assert_nil status
       refute_match(/urn:nabu:dict:tls-words:/, out, "the entry cap truncates tls-words' body out")
-      assert_match(/^ {2}tls-words /, out, "the overview still names every dictionary holding the headword")
+      assert_match(/^ {4}\d\. .* · tls-words$/, out, "the overview still names every dictionary holding the headword")
       assert_match(/… 1 more entry matches \(--long shows all; --limit raises the cap\)/, out,
                    "silent truncation is the defect under test")
 
@@ -676,13 +678,34 @@ class CLITest < Minitest::Test
     with_ranked_shelf do |config|
       out, _err, status = with_config(config) { run_cli(%w[define aqua --lang lat --limit 8]) }
       assert_nil status
-      overview = "6 entries in 2 dictionaries:\n  lewis-short  ăqua  —\n  ducange      AQUA  sense 1  (5 entries)\n"
+      # The grouped overview leads: the count in words, your word, its
+      # language, the senses — the standard dictionary's first (Lewis &
+      # Short holds no short gloss here, so its entry's opening words
+      # stand), each with the headword it matched; the rest counted.
+      overview = "6 entries in 2 dictionaries: your word aqua in lat (6 entries).\n\n" \
+                 "Your word: aqua\n  lat [lat] — 6 entries, 2 dictionaries\n    " \
+                 "1. (from the entry) body of n3259 — ăqua · lewis-short\n    " \
+                 "2. sense 1 — AQUA · ducange\n    3. sense 2 — AQUA · ducange\n    " \
+                 "4. sense 3 — AQUA · ducange\n    … 2 more senses (--long prints them)\n\n"
       assert out.start_with?(overview), "the overview leads, standard dictionary first:\n#{out}"
       urns = out.scan(/urn:nabu:dict:[\w-]+:\w+/)
       assert_equal(%w[lewis-short:n3259 ducange:AQUA1 ducange:AQUA2 ducange:AQUA3],
                    urns.map { |urn| urn.delete_prefix("urn:nabu:dict:") })
       assert_match(/… 2 more entries match/, out)
       assert_match(/homographs capped at 3 per dictionary: ducange \+2/, out)
+
+      # --limit bounds the overview as it bounds the entries: the first
+      # row in rank order, the rest counted with the way to see them.
+      one, = with_config(config) { run_cli(%w[define aqua --lang lat --limit 1]) }
+      overview_part = one.split("\n\năqua [lat]").first
+      assert_match(/body of n3259 — ăqua · lewis-short/, overview_part)
+      refute_match(/AQUA/, overview_part, "Du Cange's rows are past the limit")
+      assert_match(/^… 5 more entries are not in this overview \(raise --limit, or leave it out, to group them all\)$/,
+                   overview_part)
+
+      long, = with_config(config) { run_cli(%w[define aqua --lang lat --long]) }
+      assert_match(/^ {4}6\. sense 5 — AQUA · ducange$/, long, "--long prints every sense")
+      refute_match(/more senses/, long)
 
       whole, = with_config(config) { run_cli(%w[define aqua --lang lat --dictionary ducange]) }
       assert_match(/urn:nabu:dict:ducange:AQUA5/, whole, "--dictionary lifts the homograph cap")
@@ -696,6 +719,32 @@ class CLITest < Minitest::Test
       assert_match(/\Acyning \[ang\] — bosworth-toller \[attribution\]  urn:nabu:dict:bosworth-toller:7147\n/, out,
                    "one main entry: no overview, the supplement is not a homograph")
       assert_match(/body of 7147\n\nsupplement — urn:nabu:dict:bosworth-toller:42433\nbody of 42433/, out)
+    end
+  end
+
+  # The attestations of ONE sense: an entry whose dictionary numbers its
+  # senses prints them sense by sense — numeral, opening words, and under
+  # each the held passages its citations resolve to, before the next
+  # numeral; a sense's list is capped and --long lifts the cap.
+  def test_define_prints_held_citations_under_their_own_sense
+    with_lexica_shelf do |config|
+      out, _err, status = with_config(config) { run_cli(%w[define λόγος --lang grc]) }
+      assert_nil status
+      assert_match(/^attestations by sense \(held passages — nabu show <urn>\):$/, out)
+      assert_match(/computation, reckoning(?:(?!\n\s*(?:II|III|IV|V|VI)\b[ .])[\s\S])*?tlg0016\.tlg001[\w.-]*:3\.142\b/,
+                   out)
+      assert_match(/verbal expression(?:(?!\n\s*(?:VII|VIII|IX|X)\b[ .])[\s\S])*?tlg0012\.tlg001[\w.-]*:15\.393\b/,
+                   out)
+      assert_match(/^ {2}I\. computation, reckoning$/, out)
+      assert_match(/^ {4}1\. account of money handled$/, out)
+      assert_match(/^ {6}· Hdt\. 3\.142 → urn:cts:greekLit:tlg0016\.tlg001\.perseus-grc2:3\.142$/, out)
+      refute_match(/^resolved citations/, out, "a sense-numbered entry is not listed flat")
+      assert_match(/^ {6}· … and 1 more \(--long shows all\)$/, out, "4 held citations of I.1, 3 shown")
+
+      long_out, _err2, long_status = with_config(config) { run_cli(%w[define λόγος --lang grc --long]) }
+      assert_nil long_status
+      assert_match(/^ {6}· Ev\.Matt\. 18\.23 → urn:cts:greekLit:tlg0031\.tlg001\.perseus-grc2:18\.23$/, long_out)
+      refute_match(/… and \d+ more \(--long shows all\)$/, long_out)
     end
   end
 
@@ -798,6 +847,27 @@ class CLITest < Minitest::Test
       assert_match(/lemma tier: silver \(automatic lemmatization/, out)
       refute_match(/gold lemmas:/, out, "a silver profile must never render under the gold name")
     end
+  end
+
+  # A layer profile (lemmas an automatic layer lays on unannotated passages)
+  # says its unit and its comparison corpus, and never reads as tokens.
+  def test_vocab_renders_a_layer_profile_by_passage
+    entry = Nabu::Query::Vocab::Entry.new(lemma: "བདེན་པ", doc_count: 3, corpus_freq: 3, score: 2.5)
+    profile = Nabu::Query::Vocab::Profile.new(
+      urn: "urn:x:bo", kind: :document, title: "Sermon", language: "xct", passages: 5, annotated_passages: 4,
+      total_tokens: 8, distinct_lemmas: 3, distinctive: [entry], hapax: ["ཆོས"], hapax_count: 1,
+      gold_languages: nil, lemma_tier: "silver", unit: :passage, reference: %w[xct silver]
+    )
+    out, = capture_io { Nabu::CLI.new([], { limit: 20 }).print_vocab(profile) }
+
+    assert_match(/automatic lemmas from a lemma layer: 3 distinct lemmas · 8 lemma-passage pairs/, out)
+    assert_match(/\(4 of 5 passages lemmatized\)/, out)
+    assert_match(/counted once per passage/, out)
+    assert_match(/not checked by hand/, out)
+    assert_match(/compared with: xct passages/, out)
+    assert_match(/བདེན་པ\s+in 3 passages here · 3 in the library/, out)
+    assert_match(/in one passage only \(1\): ཆོས/, out)
+    refute_match(/tokens|not linguistically annotated/, out)
   end
 
   def test_vocab_keeps_the_pre_tier_render_for_gold_documents
@@ -7367,6 +7437,37 @@ class CLITest < Minitest::Test
     end
   end
 
+  # Per million words: a prefix counts every word it begins; the rate
+  # divides by every word of the century's dated documents.
+  def test_vocab_by_century_gives_words_per_million
+    with_dated_corpus(century_words: true) do |config|
+      out, _err, status = with_config(config) { run_cli(["vocab", "--by-century", "στρατηγ*", "--lang", "grc"]) }
+      assert_nil status
+      assert_match(/with words per million/, out)
+      assert_match(/^  2nd c\. BCE\s+1 document\s+1 word\s+500,000\.0 per million$/, out)
+      assert_match(/^  6th c\. CE\s+1 document\s+1 word\s+500,000\.0 per million$/, out)
+      assert_match(/per million = the words beginning with στρατηγ in those documents ÷ every word of the dated /, out)
+      assert_match(/dated (?:.+ \(grc\)|grc) documents of the same century × 1,000,000/, out)
+    end
+  end
+
+  def test_vocab_by_century_says_when_word_counts_are_not_built
+    with_dated_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(["vocab", "--by-century", "στρατηγ*", "--lang", "grc"]) }
+      assert_nil status
+      assert_match(/2nd c\. BCE\s+1 document$/, out)
+      assert_match(/per million: not shown — the word counts per century are not built in this library yet/, out)
+    end
+  end
+
+  def test_vocab_by_century_names_the_whole_word_rule
+    with_dated_corpus(century_words: true) do |config|
+      out, _err, status = with_config(config) { run_cli(%w[vocab --by-century στρατηγ --lang grc]) }
+      assert_nil status
+      assert_match(/στρατηγ counts that whole word only; στρατηγ\* counts every word beginning with it/, out)
+    end
+  end
+
   # -- search --lemma (P7-5) -------------------------------------------------
 
   # Real UD Ancient Greek PROIEL fixture synced through the real pipeline:
@@ -7380,6 +7481,26 @@ class CLITest < Minitest::Test
       assert_match(/λέγω → εἶπας/, out, "the hit names the matched surface form")
       assert_match(/λέγειν, εἰπεῖν/, out, "multiple forms in one passage aggregate on one hit")
       assert_match(/exact lemma match/, out, "the footer labels the match kind")
+    end
+  end
+
+  # Morphology with no lemma walks one language: every dative plural of the
+  # treebank, whatever its lemma; it needs a scope, and a text query beside
+  # it stays a usage error.
+  def test_search_morph_without_lemma_walks_one_language
+    with_treebank_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[search --morph case=dat,number=pl --lang grc --limit 3]) }
+      assert_nil status
+      assert_equal 3, out.scan(/^urn:nabu:ud:greek-proiel:\S+ \[grc\]/).size
+      assert_match(/case=dat/, out, "each hit shows its decoded evidence")
+      count, = with_config(config) { run_cli(%w[search --morph case=dat,number=pl --lang grc --count]) }
+      assert_match(/\A\d+ passages? hold/, count)
+      _out, err, status = with_config(config) { run_cli(%w[search --morph case=dat]) }
+      assert_equal 1, status
+      assert_match(/needs --lang or --source/, err)
+      _out, err, status = with_config(config) { run_cli(%w[search λόγος --morph case=dat]) }
+      assert_equal 1, status
+      assert_match(/--morph goes with --lemma/, err)
     end
   end
 
@@ -8673,7 +8794,7 @@ class CLITest < Minitest::Test
       assert_nil status, "stderr: #{err}"
       assert_match(/parallel: #{Regexp.escape("#{POLYGLOTTA}-san3")}/, out)
       assert_match(/rūpaṃ śūnyatā/, out)
-      assert_match(/no eng edition of this work is held; showing san-Latn — also held: xct-Latn/, out)
+      assert_match(/also held: xct-Latn; --parallel LANG shows one/, out)
     end
   end
 
@@ -9201,7 +9322,7 @@ class CLITest < Minitest::Test
     with_collation_corpus do |config|
       _out, err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--base", "ccmh-marianus"]) }
       assert_equal 1, status
-      assert_match(/--base only applies with --collate/, err)
+      assert_match(/--base only applies with --collate or --renderings/, err)
     end
   end
 
@@ -11032,7 +11153,7 @@ class CLITest < Minitest::Test
 
   # A dated corpus (P15-2): three papyri with document_axes rows spanning BCE→CE,
   # indexed through the real Indexer, for the CLI date/place surfaces.
-  def with_dated_corpus
+  def with_dated_corpus(century_words: false)
     Dir.mktmpdir("nabu-cli-dated") do |root|
       sources = File.join(root, "sources.yml")
       File.write(sources, "# none\n")
@@ -11061,6 +11182,7 @@ class CLITest < Minitest::Test
       # composition fixture — the "p" shelf is documentary by construction.
       Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, alignments: nil, fuzzy_slugs: ["p"])
       fulltext.disconnect
+      Nabu::Store::CenturyWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path) if century_words
       catalog.disconnect
       yield config
     end
@@ -11807,6 +11929,45 @@ class CLITest < Minitest::Test
   # passage, 孟子 as a document only — so `define 棄` exercises every
   # resolution grain: page hit, document-grain fallback, and the honest
   # unresolved CH-text rows.
+  # The Perseus lexica fixtures (LSJ λόγος among them) with the passages
+  # some of λόγος's citations resolve to held.
+  def with_lexica_shelf
+    Dir.mktmpdir("nabu-cli-lexica") do |root|
+      config = Nabu::Config.new(
+        canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+        sources_path: File.join(root, "sources.yml"),
+        config_path: File.join(root, "config", "nabu.yml")
+      )
+      FileUtils.mkdir_p(config.db_dir)
+      db = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store.migrate!(db)
+      Nabu::Store.setup!(db)
+      source = Nabu::Store::Source.create(
+        slug: "lexica", name: "Perseus Lexica", adapter_class: "Nabu::Adapters::Lexica", license_class: "attribution"
+      )
+      Nabu::Store::DictionaryLoader.new(db: db, source: source)
+                                   .load_from(Nabu::Adapters::Lexica.new, workdir: Nabu::TestSupport.fixtures("lexica"))
+      texts = Nabu::Store::Source.create(
+        slug: "perseus", name: "Perseus", adapter_class: "Nabu::Adapters::Perseus", license_class: "attribution"
+      )
+      { "tlg0016.tlg001" => %w[3.142 143 8.100 3.99], "tlg0540.tlg024" => %w[26],
+        "tlg0012.tlg001" => %w[15.393], "tlg0031.tlg001" => %w[18.23] }.each do |work, citations|
+        document = Nabu::Store::Document.create(
+          source_id: texts.id, urn: "urn:cts:greekLit:#{work}.perseus-grc2", title: work, language: "grc",
+          content_sha256: "x", revision: 1, withdrawn: false
+        )
+        citations.each_with_index do |citation, sequence|
+          Nabu::Store::Passage.create(
+            document_id: document.id, urn: "#{document.urn}:#{citation}", sequence: sequence,
+            language: "grc", text: "λόγος", text_normalized: "λογοσ", content_sha_raw: "x", revision: 1
+          )
+        end
+      end
+      db.disconnect
+      yield config
+    end
+  end
+
   def with_tls_shelf
     Dir.mktmpdir("nabu-cli-tls") do |root|
       config = Nabu::Config.new(

@@ -22,3 +22,13 @@
 	x (alef symbol - 2135)
 16A0	RUNIC LETTER FEHU FEOH FE F
 3068	HIRAGANA LETTER TO
+10A0	GEORGIAN CAPITAL LETTER AN
+	x (georgian small letter an - 2D00)
+10D0	GEORGIAN LETTER AN
+	x (georgian mtavruli capital letter an - 1C90)
+1C90	GEORGIAN MTAVRULI CAPITAL LETTER AN
+	x (georgian letter an - 10D0)
+2D00	GEORGIAN SMALL LETTER AN
+	x (georgian capital letter an - 10A0)
+10900	PHOENICIAN LETTER ALF
+	x (hebrew letter alef - 05D0)

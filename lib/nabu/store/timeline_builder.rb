@@ -81,7 +81,7 @@ module Nabu
                             :iip_undated, :iip_invalid, :cdli_undated, :cdli_invalid,
                             :rundata_undated, :openiti_undated, :nikh_entries,
                             :tlg_concordance, :phi_concordance, :openmgh_charters, :ud_sentences, :itkc_authors,
-                            :litopys_annals, :passage_dates) do
+                            :litopys_annals, :passage_dates, :work_dates) do
         def initialize(coptic: 0, coptic_invalid: 0, edh: 0, edh_undated: 0, edh_invalid: 0,
                        damaskini: 0, corph: 0, corph_undated: 0,
                        riig: 0, riig_undated: 0, riig_invalid: 0,
@@ -99,7 +99,7 @@ module Nabu
                        openmgh_charters: {},
                        ud_sentences: { documents: 0, runs: 0, undated: 0 }, itkc_authors: {},
                        litopys_annals: { annals: 0, carried: 0, unkeyed: 0, invalid: 0 },
-                       passage_dates: {}, **)
+                       passage_dates: {}, work_dates: {}, **)
           super
         end
 
@@ -107,7 +107,7 @@ module Nabu
           hgv + goo300k + imp + oracc + torot + coptic + edh + damaskini + corph + riig +
             tla_hf + aes + ceipom + isicily + open_etruscan + lexlep + tir + iip + cdli +
             rundata + openiti + kanripo + metadata_dates.values.sum + tlg_concordance.values.sum +
-            phi_concordance.values.sum +
+            phi_concordance.values.sum + work_dates.values.sum +
             # the leaf-grain lane's DOCUMENT contribution: envelopes minted
             # for documents the metadata lane left undated (runs are
             # passage grain and never double-count a document)
@@ -169,6 +169,9 @@ module Nabu
         nikh = NikhEntryDates.build(catalog: catalog)
         tlg = TlgConcordanceDates.build(catalog: catalog)
         phi = PhiConcordanceDates.build(catalog: catalog)
+        # The cited work-level composition dates (config/work_dates.yml),
+        # ranked ahead of the author-era rows the two concordances mint.
+        work_dates = WorkDates.build(catalog: catalog)
         charters = OpenmghCharterDates.build(catalog: catalog)
         ud = UdSentenceDates.build(catalog: catalog)
         litopys = LitopysAnnalDates.build(catalog: catalog)
@@ -182,6 +185,7 @@ module Nabu
         Summary.new(hgv: hgv[:rows], goo300k: goo, imp: imp, ud_sentences: ud, litopys_annals: litopys,
                     metadata_dates: metadata, nikh_entries: nikh, tlg_concordance: tlg, phi_concordance: phi,
                     openmgh_charters: charters, itkc_authors: itkc, passage_dates: passage_dates,
+                    work_dates: work_dates,
                     oracc: oracc[:documents], torot: torot[:documents],
                     coptic: coptic[:documents], edh: edh[:documents],
                     damaskini: damaskini[:documents], corph: corph[:documents],
@@ -388,6 +392,7 @@ require_relative "timeline_builder/kanripo_dates"
 require_relative "timeline_builder/metadata_dates"
 require_relative "timeline_builder/tlg_concordance_dates"
 require_relative "timeline_builder/phi_concordance_dates"
+require_relative "timeline_builder/work_dates"
 require_relative "timeline_builder/nikh_entry_dates"
 require_relative "timeline_builder/openmgh_charter_dates"
 require_relative "timeline_builder/passage_dates"

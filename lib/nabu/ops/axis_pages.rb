@@ -62,7 +62,7 @@ module Nabu
 
       # +fulltext_path+ (P105-5a) feeds the lemma shelf's holdings cell
       # (tier-silver rows live in the fulltext db); nil or absent file
-      # degrades that one cell to "nothing held yet", honestly.
+      # degrades that one cell to its honest sync status.
       # +module_functions+ (ModuleFunctions): each feature module's
       # declared function phrase, printed in its holdings cell.
       # +examples_dir+: the hand-written walk-throughs, one include per desk
@@ -316,9 +316,9 @@ module Nabu
       end
 
       def shelves_table(members, census)
-        header = "| Source | Holds | License | Holdings " \
+        header = "| Source | Name | Holds | License | Holdings " \
                  "<span title=\"read live from the catalog\">(as of #{as_of_human})</span> |\n" \
-                 "|---|---|---|---|"
+                 "|---|---|---|---|---|"
         rows = members.map { |slug| shelf_row(slug, census) }
         ([header] + rows).join("\n")
       end
@@ -336,7 +336,27 @@ module Nabu
         holds = holds_label(slug, entry)
         license = entry ? entry.manifest.license_class : "?"
         holdings = entry&.feature_module? ? module_cell(census, slug) : holdings_cell(census, slug)
-        "| `#{slug}` | #{holds} | #{license} | #{holdings} |"
+        "| `#{slug}` | #{row_name(slug, entry)} | #{holds} | #{license} | #{holdings} |"
+      end
+
+      # What the source IS, by its manifest's own short name — no row reads
+      # as a bare id.
+      # A short name that only re-cases the slug ("LANGAS" for `langas`)
+      # gives way to the manifest's full name; a manifest whose full name is
+      # the slug fails the generation by name — the cell is never an echo.
+      def row_name(slug, entry)
+        raise Error, "desk page: #{slug} is not in the registry" unless entry
+
+        full = entry.manifest.name.to_s.strip
+        name = [self.class.short_name(full), full].find { |candidate| !echo?(candidate, slug) }
+        raise Error, "desk page: the manifest name of #{slug} only repeats its slug — give it a real name" unless name
+
+        name.gsub(/([|\[\]])/) { "\\#{::Regexp.last_match(1)}" }
+      end
+
+      def echo?(name, slug)
+        folded = name.downcase.gsub(/[^\p{Alnum}]/, "")
+        folded.empty? || folded == slug.downcase.gsub(/[^\p{Alnum}]/, "")
       end
 
       # The desk's main holdings by the sources' own names (the newcomer
@@ -416,18 +436,17 @@ module Nabu
         return "not built in this checkout" if census.nil?
 
         row = census[slug]
-        return "not synced yet" if row.nil?
-
-        parts = holdings_parts(row)
-        parts.empty? ? "nothing held yet" : parts.join(" / ")
+        parts = row ? holdings_parts(row) : []
+        parts.empty? ? "not yet synchronized" : parts.join(" / ")
       end
 
       # A feature module mints no documents by design: its cell states what
       # the module DOES (the registry's function: phrase), with any live
-      # counts the catalog does hold appended — never "nothing held yet",
-      # which reads as an empty corpus.
+      # counts the catalog does hold appended — never an absence, which
+      # reads as an empty corpus. A module with no phrase fails the
+      # generation by name.
       def module_cell(census, slug)
-        phrase = @module_functions[slug] || "feature module (function not declared)"
+        phrase = @module_functions[slug] || raise(Error, "feature module #{slug} has no function: phrase")
         row = census && census[slug]
         parts = row ? holdings_parts(row) : []
         parts.empty? ? phrase : "#{phrase} — #{parts.join(' / ')}"
@@ -461,7 +480,7 @@ module Nabu
 
       def languages_cell(axis, holdings, desk)
         return "— not built in this checkout." if holdings.nil?
-        return "— nothing held yet." if desk.nil? || desk.list.empty?
+        return "— no source on this desk is synchronized yet." if desk.nil? || desk.list.empty?
 
         proper = desk.desk_proper
         return "— none beyond the multilingual packs below." if proper.empty?

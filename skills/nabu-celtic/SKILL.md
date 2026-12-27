@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "br-wikisource celt corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic rhyddiaith riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-cnx wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-ghc wiktionary-gv wiktionary-kw wiktionary-oco wiktionary-pgl wiktionary-recon wiktionary-xce wiktionary-xlp wiktionary-xpi wurzburg-glosses"
+  sources: "bardic br-wikisource celt corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic rhyddiaith riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-gau wiktionary-cel-pro wiktionary-cnx wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-ghc wiktionary-gv wiktionary-kw wiktionary-oco wiktionary-pgl wiktionary-recon wiktionary-xce wiktionary-xlp wiktionary-xpi wurzburg-glosses"
 ---
 
 # The Celticist — the `celtic` desk
@@ -23,6 +23,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `bardic` | Bardic Poetry Database — the catalogue and texts of Classical Irish bardic poetry | research_private |
 | `br-wikisource` | Breton Wikisource — the dated 19th-century cone (prints to 1900: Buez ar Saent · Luzel · Barzaz Breiz) | attribution |
 | `celt` | CELT — Corpus of Electronic Texts (University College Cork), the texts composed before 1700 | research_private |
 | `corph` | CorPH — Corpus PalaeoHibernicum (ChronHib, Maynooth) | attribution |
@@ -46,6 +47,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-br` | Wiktionary Breton — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cel-bry-pro` | Wiktionary Proto-Brythonic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-cel-gau` | Wiktionary Gaulish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cel-pro` | Wiktionary Proto-Celtic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cnx` | Wiktionary Middle Cornish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-cy` | Wiktionary Welsh — kaikki.org machine-readable extract | attribution |

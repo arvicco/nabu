@@ -411,6 +411,13 @@ module Nabu
       profile.measure(scope: RebuildProfile::CORPUS, stage: :lemma_rollups) do
         Store::LemmaRollup.rebuild!(catalog: db, fulltext_path: fulltext_path)
       end
+      # The words of the dated library per century (Store::CenturyWords):
+      # the index's size record joined to the timeline just settled — the
+      # denominator of `vocab --by-century`'s rate per million.
+      progress&.stage("century words")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :century_words) do
+        Store::CenturyWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
+      end
       # P70-3b (the derivability contract): the links instrument is DERIVED —
       # every slug-scoped reference producer (the sync-time lane replayed
       # over the re-minted catalog) re-runs, and every CHEAP batch scope

@@ -1,0 +1,15 @@
+sources:
+  pmh:
+    # kind: machine-postured — kind_map.yml source_kind legal.
+    # lect: machine-postured — lect_overrides.yml lat → lat:med (approximation).
+    dating: {posture: dated, note: "the volume's title-page year (1856), labeled date class
+        'edition' — the laws and charters themselves are 7th–13th-century; each charter's year
+        is printed in its heading, but the OCR breaks the display type of the headings (126
+        heading lines read cleanly across the forais pages, many others garbled), so no
+        per-charter date is mined (declared coarse) — :structured lane"}
+    places: {posture: unplaced, note: "the imprint (Lisbon) rides metadata 'imprint' — the
+        printing place; the towns the forais are granted to are named in the charter headings
+        and texts, which the uncorrected OCR does not keep reliably (VIANA reads 'VIAM'), so no
+        place claim is minted at volume grain"}
+    script: {posture: implied, note: "Latin script (Antiqua) throughout; the editor's sigla and
+        abbreviation marks are OCR noise"}

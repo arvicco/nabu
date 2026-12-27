@@ -17,8 +17,17 @@ module Nabu
     TLS_CONCEPT_LINE = /\Aentry \d+ — concept: (?<concept>.+?) →/
     # Other lines kept on the compact card before the rest is counted.
     TLS_COMPACT_OTHER_LINES = 6
+    # What a narrowed sign lookup that found nothing names.
+    CHAR_LENS_MISSES = {
+      "cuneiform-value" => "cuneiform value", "sign-name" => "cuneiform sign name or sign-list number",
+      "hieroglyph" => "hieroglyph or Gardiner code", "unicode-name" => "Unicode character named"
+    }.freeze
+    # Han reading characters shown in a group beside other lenses (a render
+    # cap; --as han-reading lists them all).
+    READING_GROUP_CAP = 30
 
-    desc "char CHAR", "The character/sign desk card: Han, Cuneiform, or Egyptian Hieroglyphs"
+    desc "char CHAR", "The character/sign card for any script: Han, Cuneiform, Egyptian Hieroglyphs, and every " \
+                      "other encoded character"
     long_desc <<~HELP, wrap: false
       The character card (P37-4; sign legs P65): one glyph in, the full held
       identity out — dispatched by script. A Han character gets the P37-4
@@ -36,17 +45,60 @@ module Nabu
       subscript: idx → idₓ), then a sign-list concordance number — MZL535
       qualified, or bare 535/852 matched across every held list (MZL, LAK,
       ABZL, HZL, ŠL, …), each hit naming the token that matched — then a
-      Gardiner-style code (G5, N35). A name that is both (F10: the OSL sign
-      F₁₀ and the hieroglyph F10) gets the cuneiform card, whose last line
-      names the hieroglyph's glyph — char that glyph for its card. The sign
-      cards need their modules synced: nabu sync osl / nabu sync unikemet.
-      A Han READING also resolves: pinyin (wen · wén — toneless input folds tones) via Unihan
-      kMandarin, and Japanese via KANJIDIC2 on/kun — as kana (ひと · タイ,
-      hiragana/katakana fold together, okurigana dots are notation) or as
-      ROMAJI on the dictionary-caps convention, no kana keyboard needed:
-      ALL-CAPS is an on'yomi (TAI · KOKU), lowercase a kun'yomi (hito ·
-      kuni; lowercase also answers as pinyin, each hit labeled). Every
-      lane lists every character that carries the reading.
+      Gardiner-style code (G5, N35). The sign cards need their modules
+      synced: nabu sync osl / nabu sync unikemet.
+      A Han READING also resolves: pinyin (wen · wén — toneless input folds
+      tones; a tone digit keeps one tone: qi4) via Unihan kMandarin, and
+      Japanese via KANJIDIC2 on/kun — as kana (ひと · タイ, hiragana/katakana
+      fold together, okurigana dots are notation) or as ROMAJI on the
+      dictionary-caps convention, no kana keyboard needed: ALL-CAPS is an
+      on'yomi (TAI · KOKU), lowercase a kun'yomi (hito · kuni; lowercase
+      also answers as pinyin, each hit labeled). Every lane lists every
+      character that carries the reading. The other readings the Han card
+      shows (Cantonese, Korean, Vietnamese, Middle and Old Chinese) are not
+      yet searchable by reading.
+
+      EVERY LENS THAT ANSWERS IS SHOWN. An input may mean several things:
+      qi is a value of the cuneiform sign KIN and the Mandarin reading of
+      氣, 七, 其 …; F10 is the OSL sign F₁₀ and the hieroglyph F10. When
+      more than one lens answers, the card prints each as a group under a
+      one-line header ("== cuneiform value: KIN ==", "== Han reading: 75
+      Han characters read qi =="), and the first line says how to narrow.
+      --as LENS reads the input in one lens only — the same words the sign
+      tool and the sign screen of nabu server use:
+
+        any              every lens that answers (the default)
+        cuneiform-value  a cuneiform sign value (qi, szesz, idx)
+        sign-name        a cuneiform sign name or sign-list number
+                         (KIN, |ŠEŠ.AB|, MZL815, 852)
+        hieroglyph       an Egyptian hieroglyph or its Gardiner code (𓅃, G5)
+        han              one Han character (水)
+        han-reading      a Han reading: pinyin with or without the tone
+                         (qi, qì, qi4) or a Japanese on/kun reading
+                         (タイ, ひと, TAI, hito); `reading` is the older word
+        identity         the glyph itself: code point and Unicode identity
+        unicode-name     a Unicode code point or name, whole or by its
+                         words (U+10900, PHOENICIAN LETTER ALF, fehu)
+        sign             any sign lens (cuneiform or hieroglyph)
+
+      EVERY OTHER ENCODED CHARACTER (Phoenician 𐤀, Georgian ა/Ⴀ, runic ᚠ,
+      Old Persian 𐎠, Ogham ᚁ, Linear B 𐀀, Glagolitic Ⰰ, Greek, Latin…)
+      gets the Unicode card from the character database (nabu sync ucd):
+      Unicode name · category in words · numeric value · script and the
+      other scripts that use it · block · the Unicode version that encoded
+      it · formal aliases · decomposition · the code charts' aliases, notes
+      and cross-references, each resolved to its sign · direction, for
+      right-to-left letters · related signs (case pairs and the same
+      letter's other encoded forms: ა ↔ Ა ↔ Ⴀ ↔ ⴀ) · the held passages that
+      carry it, by language. A code point (U+10900) or a whole Unicode name
+      reaches the same card in every lens; a word of a name (fehu), words
+      several signs share (georgian an, listed) and the nearest names on a
+      miss are the unicode-name lens, tried when no other lens answers.
+
+      A single glyph outside the sign blocks (a, と, 水) keeps its
+      identity-first card, whose panels name its readings. With --json a
+      grouped answer is the first lens's record (its keys unchanged) plus
+      "groups": every answer with its lens, label, count and summary.
 
       --json emits the frozen machine contract the Edubba downstream
       consumes — the cuneiform/hieroglyph sign cards (P65) and the Han
@@ -97,19 +149,26 @@ module Nabu
         nabu char idₓ      # an ambiguous value — every candidate listed
         nabu char 𓅃       # the falcon — Unikemet card
         nabu char G5       # the same sign by Gardiner-style code
+        nabu char 𐤀       # Phoenician ALF — the Unicode card
+        nabu char U+10D0   # Georgian AN by code point
+        nabu char fehu     # the rune by a word of its Unicode name
         nabu char wen      # every Han character read wén/wěn/wèn…
         nabu char ひと     # every kanji with the kun reading ひと
         nabu char TAI      # CAPS romaji = on'yomi タイ
         nabu char kuni     # lowercase romaji = kun'yomi くに
+        nabu char qi       # the cuneiform value AND the Han readings, grouped
+        nabu char qi --as han-reading    # only the Han characters read qi
+        nabu char qi4 --as han-reading   # only those read in the fourth tone
     HELP
     option :json, type: :boolean, default: false,
                   desc: "Sign cards only: emit the frozen machine-readable contract"
     option :long, type: :boolean, default: false,
                   desc: "Han cards: print every TLS entry, sense and note in full (the default card " \
                         "names TLS's concepts on one line and counts what it leaves out)"
-    option :as, type: :string,
-                desc: "Narrow an ambiguous input to ONE lens: identity · reading · sign · han " \
-                      "(P86-5 — `char a` is a Latin letter AND a reading AND a sign value)"
+    option :as, type: :string, banner: "LENS",
+                desc: "Read the input in ONE lens: " \
+                      "#{Nabu::Query::SignLookup::QUALIFIERS.keys.join(' · ')} " \
+                      "(reading = han-reading; default any: every lens that answers, grouped)"
     def char(glyph = nil)
       input = Nabu::Normalize.nfc(glyph.to_s.strip)
       if input.empty?
@@ -118,14 +177,20 @@ module Nabu
       end
 
       config = Nabu::Config.load
-      return char_as_lens(config, input) if options[:as]
+      qualifier = char_qualifier(options[:as])
+      return char_as_lens(config, input, qualifier) unless qualifier == "any"
 
-      case Nabu::CharDispatch.lane(input)
+      lane = Nabu::CharDispatch.lane(input)
+      # One glyph outside the sign blocks keeps its identity-first card,
+      # whose panels already compose the other lenses (P86-5).
+      return editorial_marks_char_card(config, input) if lane == :marks
+      return han_char_card(config, input) if lane == :han
+      return if char_lookup_answered?(config, input, qualifier)
+
+      case lane
       when :cuneiform then cuneiform_char_card(config, input)
       when :hieroglyphic then hieroglyphic_char_card(config, input)
-      when :marks then editorial_marks_char_card(config, input)
-      when :name then name_char_card(config, input)
-      else han_char_card(config, input)
+      else name_char_card(config, input)
       end
     end
 
@@ -374,10 +439,12 @@ module Nabu
       # module law). Pure Unicode either way, so no catalog is opened.
       def non_han_char_card(config, input, panels: nil)
         panels ||= char_ambiguity_panels(config, input)
-        universal = Nabu::Ucd.load_default(config: config)&.then do |ucd|
-          Nabu::Query::Char.universal(input, ucd)
+        ucd = Nabu::Ucd.load_default(config: config)
+        universal = ucd && Nabu::Query::Char.universal(input, ucd)
+        if universal
+          lens = unicode_lens(config, ucd) { |query| query.card_for(input.each_char.first.ord) }
+          return print_universal_char_card(input, universal, panels: panels, lens: lens)
         end
-        return print_universal_char_card(input, universal, panels: panels) if universal
 
         reduced = Nabu::Query::Char.reduced(input)
         if options[:json]
@@ -407,15 +474,118 @@ module Nabu
       # IDENTITY and composes every other lens as a labeled, capped panel;
       # `--as <lens>` narrows to one.
 
-      def char_as_lens(config, input)
-        case options[:as]
+      def char_qualifier(word)
+        Nabu::Query::SignLookup.qualifier(word)
+      rescue Nabu::Query::SignLookup::Error => e
+        raise Thor::Error, "char --as: #{e.message}"
+      end
+
+      def char_as_lens(config, input, qualifier)
+        case qualifier
         when "identity" then identity_char_card(config, input)
-        when "reading" then reading_lens_card(config, input)
-        when "sign" then sign_lens_card(config, input)
         when "han" then han_char_card(config, input)
         else
-          raise Thor::Error, "char --as: one of identity · reading · sign · han (got #{options[:as]})"
+          return if char_lookup_answered?(config, input, qualifier)
+          return reading_lens_card(config, input) if qualifier == "han-reading"
+          return sign_lens_card(config, input) if qualifier == "sign"
+
+          say "No #{CHAR_LENS_MISSES.fetch(qualifier, qualifier)} \"#{input}\" is held — " \
+              "nabu char #{input} reads it in every lens."
         end
+      end
+
+      # -- the shared lookup (Query::SignLookup) ------------------------------
+      # The dispatch the sign tool and the sign screen use: every lens the
+      # qualifier names is asked; one answer prints that lens's card as it
+      # always did, several print as groups, each under a one-line header.
+      # False when no lens answered, so the caller's own miss runs.
+
+      def char_lookup_answered?(config, input, qualifier)
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        sources = Nabu::Query::SignLookup::Sources.new(
+          sign_list: Nabu::SignList.load_default(config: config),
+          readings: Nabu::CdliSignReadings.load_default(config: config),
+          fulltext: fulltext, catalog: catalog,
+          overlay: Nabu::EdubbaOverlay.load_default(config: config),
+          hieroglyphs: -> { Nabu::Hieroglyphs.load_default(config: config) },
+          jsesh: -> { Nabu::JseshSigns.load_default(config: config) },
+          ucd: -> { Nabu::Ucd.load_default(config: config) }
+        )
+        answer = Nabu::Query::SignLookup.new(sources).run(input, as: qualifier)
+        return false if answer.groups.empty?
+
+        emit_sign_answer(answer)
+        true
+      ensure
+        fulltext&.disconnect
+        catalog&.disconnect
+      end
+
+      def emit_sign_answer(answer)
+        return say(JSON.pretty_generate(Nabu::Query::SignLookup.json_payload(answer))) if options[:json]
+        return print_sign_group(answer, answer.groups.first, grouped: false) if answer.groups.one?
+
+        narrow = answer.groups.map(&:as).uniq.map { |word| "--as #{word}" }
+        say "#{answer.input} answers in #{answer.groups.size} ways: " \
+            "#{answer.groups.map(&:label).join(' · ')}. Narrow with #{narrow.join(' or ')}."
+        answer.groups.each do |group|
+          say ""
+          say "== #{group.label}: #{group.summary} =="
+          print_sign_group(answer, group, grouped: true)
+        end
+      end
+
+      def print_sign_group(answer, group, grouped:)
+        case group.lens
+        when "cuneiform" then print_sign_card(group.result)
+        when "hieroglyph" then print_hiero_card(group.result)
+        when "han" then print_char_card(group.result[:card], held_cjk: group.result[:held_cjk])
+        when "han-reading" then print_reading_group(answer.input, group, grouped: grouped)
+        else print_other_lens(group)
+        end
+      end
+
+      # A lens registered after these (Query::SignLookup::LENSES) prints
+      # its own lines when it defines .id and .text_lines(group), else its
+      # one-line summary.
+      def print_other_lens(group)
+        lens = Nabu::Query::SignLookup.lenses.find do |candidate|
+          candidate.respond_to?(:text_lines) && candidate.respond_to?(:id) && candidate.id == group.lens
+        end
+        return say("#{group.label}: #{group.summary}") unless lens
+
+        lens.text_lines(group).each { |line| say line }
+      end
+
+      # A reading list: alone or narrowed, every character (the classic
+      # reading lane's lines); beside other groups, the first
+      # READING_GROUP_CAP and the way to list them all. Then the tones
+      # held, when there are several, with the way to keep one.
+      def print_reading_group(input, group, grouped:)
+        matches = group.result[:matches]
+        if grouped
+          shown = matches.first(READING_GROUP_CAP)
+          labels = shown.map do |match|
+            "#{match.glyph} #{match.reading}#{" (#{match.kind})" unless match.kind == 'pinyin'}"
+          end
+          labels.each_slice(6) { |slice| say "  #{slice.join('   ')}" }
+          if matches.size > shown.size
+            say "  … #{matches.size - shown.size} more — nabu char #{input} --as han-reading lists them all"
+          end
+        else
+          print_reading_matches(input, matches)
+        end
+        say "(the characters the library's texts carry most come first)" if group.payload["order"] == "attestation"
+        print_reading_tones(input, group.payload["tones"] || {})
+      end
+
+      def print_reading_tones(input, tones)
+        return unless tones.size > 1
+
+        base = input.sub(/[1-5]\z/, "")
+        say "by tone: #{tones.map { |tone, count| "#{base}#{tone} #{count}" }.join(' · ')} " \
+            "(5 = neutral) — nabu char #{base}4 --as han-reading keeps one tone"
       end
 
       # The pure identity lens: the universal card with no panels — works for
@@ -566,15 +736,17 @@ module Nabu
       # The universal char card (P85-B2): the UCD identity layer, rendered.
       # Absent layers stay absent (binding-honesty) — numeric value, combining
       # class and decomposition print only when the character carries them.
-      def print_universal_char_card(input, card, panels: {})
+      def print_universal_char_card(input, card, panels: {}, lens: nil)
         payload = Nabu::Query::Char.universal_json_payload(input, card)
                                    .merge(char_panels_json(panels))
+        payload = payload.merge("kind" => "unicode", "unicode" => Nabu::Query::Char.serialize(lens)) if lens
         return say(JSON.pretty_generate(payload)) if options[:json]
 
         say "#{card.glyph}  #{card.codepoint}#{"  ·  #{card.script}" if card.script}"
         say ""
         say "#{card.name} — #{card.category}"
         print_universal_context(card)
+        print_unicode_lens(lens) if lens
         say "numeric value: #{card.numeric}" if card.numeric
         say "combining class: #{card.combining_class}" if card.combining_class.positive?
         print_universal_decomposition(card.decomposition) if card.decomposition
@@ -583,6 +755,30 @@ module Nabu
         print_ambiguity_panels(input, panels)
         say ""
         say "search: nabu search #{card.glyph}"
+      end
+
+      # The Unicode card's own lines (Query::UnicodeCard) on the glyph's
+      # identity-first card: the other scripts that use the sign, its
+      # direction where it is right to left, and its related signs.
+      def print_unicode_lens(lens)
+        say "also used in: #{lens.script_extensions.join(' · ')}" if lens.script_extensions.any?
+        say "direction: #{lens.bidi[:label]}" if lens.bidi
+        return if lens.related.empty?
+
+        pieces = lens.related.map { |row| "#{row.glyph} #{row.codepoint} (#{row.relation})" }
+        say "related: #{pieces.join(' · ')}"
+      end
+
+      # The Unicode card lens over the character database, with the search
+      # index (attestation) and the language names when the box holds them.
+      def unicode_lens(config, ucd)
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        yield Nabu::Query::UnicodeCard.new(ucd: ucd, fulltext: fulltext,
+                                           languages: catalog && Nabu::Languages.new(catalog: catalog))
+      ensure
+        fulltext&.disconnect
+        catalog&.disconnect
       end
 
       # The member-context tier (P86-1): block, script identity, age, formal
@@ -682,10 +878,7 @@ module Nabu
         if name_shaped
           if Nabu::SignList.load_default(config: config)
             result = run_sign_card(config, input)
-            if result.card || result.candidates.any?
-              emit_sign_card(result)
-              return print_hieroglyph_namesake(config, input)
-            end
+            return emit_sign_card(result) if result.card || result.candidates.any?
           end
           if (hieroglyphs = Nabu::Hieroglyphs.load_default(config: config)) &&
              Nabu::Query::HieroCard.code?(input, hieroglyphs: hieroglyphs,
@@ -695,6 +888,7 @@ module Nabu
           end
         end
         return if (kana || reading_shaped) && reading_char_card(config, input)
+        return if name_shaped && char_lookup_answered?(config, input, "unicode-name")
 
         print_sign_miss(config, input)
       end
@@ -707,6 +901,12 @@ module Nabu
         list = Nabu::SignList.load_default(config: config)
         nearest = list ? Nabu::Query::SignCard.new(sign_list: list).nearest(input) : []
         miss = Nabu::Query::SignCard.miss_payload(input, nearest: nearest)
+        if Nabu::Query::UnicodeLens.latin_start?(input) && Nabu::Ucd.load_default(config: config)
+          miss = miss.merge("hint" => Nabu::Query::UnicodeLens.latin_hint(input, choice: "--as unicode-name"))
+        elsif nearest.empty? && (ucd = Nabu::Ucd.load_default(config: config))
+          rows = Nabu::Query::UnicodeCard.new(ucd: ucd).run(input).nearest
+          miss = miss.merge("nearest" => Nabu::Query::UnicodeCard.nearest_records(rows))
+        end
         return say(JSON.pretty_generate(miss)) if options[:json]
 
         say miss.fetch("note")
@@ -714,24 +914,8 @@ module Nabu
           names = miss.fetch("nearest").map { |row| [row["name"], row["glyph"]].compact.join(" ") }
           say "Nearest sign names: #{names.join(' · ')}"
         end
+        say miss["hint"] if miss["hint"]
         say "#{miss.fetch('takes')} A Han reading (wen, ひと) finds its characters too."
-      end
-
-      # A sign name that is also an Egyptian sign code (F10: the OSL sign
-      # F₁₀ and the Gardiner/JSesh F10). The name lane tries the OSL first,
-      # so the cuneiform card keeps the name; one line after it names the
-      # hieroglyph reading and the glyph that reaches its card. Text card
-      # only — the JSON contract is unchanged — and only for an input of the
-      # Gardiner code shape, so an ordinary sign name (SAR) loads no
-      # Egyptian module; a Unikemet sign, the one kind with a glyph to name.
-      def print_hieroglyph_namesake(config, input)
-        return if options[:json] || !input.match?(Nabu::Query::HieroCard::CODE)
-
-        sign = Nabu::Hieroglyphs.load_default(config: config)&.sign_for_code(input)
-        return unless sign&.glyph
-
-        say "also an Egyptian hieroglyph code: #{input} (Gardiner/JSesh) is #{sign.glyph} #{sign.codepoint} " \
-            "— nabu char #{sign.glyph} for its card"
       end
 
       # The reading→character lane (P65 gate feedback): pinyin against

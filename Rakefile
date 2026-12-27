@@ -708,7 +708,7 @@ end
 # transitively). Presence/mention check, never verbatim equality — the rule
 # is journaled in Nabu::Ops::DossierDrift. Never generates; exit 1 on drift.
 namespace :site do
-  desc "Gate check: source-dossier descriptions vs docs/library.md (drift = exit 1)"
+  desc "Gate check: source-dossier descriptions vs docs/library.md, and no site placeholder (exit 1 on either)"
   task :check do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
@@ -722,10 +722,14 @@ namespace :site do
     )
     findings = check.findings
     findings.each { |finding| puts "DRIFT #{finding.slug} — #{finding.message}" }
-    if findings.empty?
-      puts "site:check clean — dossier descriptions and docs/library.md cover each other"
+    # The placeholder scan (the suite's test/site/site_placeholders_test.rb):
+    # a half-made page fails the gate.
+    placeholders = Nabu::Ops::SitePlaceholders.new(site_dir: File.expand_path("site", __dir__)).findings
+    placeholders.each { |f| puts "PLACEHOLDER site/#{f.path}:#{f.line} #{f.reason} — #{f.text[0, 120]}" }
+    if findings.empty? && placeholders.empty?
+      puts "site:check clean — dossier descriptions and docs/library.md cover each other; no site placeholder"
     else
-      abort "site:check found #{findings.size} drift finding(s)"
+      abort "site:check found #{findings.size} drift finding(s) and #{placeholders.size} placeholder(s)"
     end
   end
 
@@ -1550,12 +1554,32 @@ namespace :site do
     require "nabu"
 
     config = Nabu::Config.load
-    table = Nabu::Ops::SourcesTable.load(registry: Nabu::SourceRegistry.load(config.sources_path),
-                                         site_dir: File.expand_path("site", __dir__),
+    registry = Nabu::SourceRegistry.load(config.sources_path)
+    site_dir = File.expand_path("site", __dir__)
+    # The dossier descriptions are projected into tracked site data where
+    # the local-source shelf exists (NABU_SITE_SOURCE_SHELF points a
+    # worktree run at the main checkout's shelf); a public clone keeps the
+    # committed projection.
+    # Only the rows no hand note covers are projected: nothing reaches the
+    # public tree that the page does not print.
+    shelf_dir = ENV.fetch("NABU_SITE_SOURCE_SHELF", Nabu::SourceShelf.dir(config))
+    if File.directory?(shelf_dir)
+      needed = Nabu::Ops::SourcesTable.load(registry: registry, site_dir: site_dir).from_dossiers
+      projection = Nabu::Ops::SourceDescriptions.project(slugs: needed, shelf: Nabu::SourceShelf.new(dir: shelf_dir))
+      puts "site:sources wrote #{Nabu::Ops::SourceDescriptions.write!(site_dir, projection.cells)} — " \
+           "#{projection.cells.size} dossier descriptions"
+      unless projection.refused.empty?
+        warn "site:sources: dossiers left unpublished for workflow text (rewrite them): " \
+             "#{projection.refused.join('; ')}"
+      end
+    else
+      puts "site:sources: no local-source shelf at #{shelf_dir} — keeping the committed descriptions"
+    end
+    table = Nabu::Ops::SourcesTable.load(registry: registry, site_dir: site_dir,
                                          module_functions: Nabu::Ops::ModuleFunctions.load(config.sources_path))
     path = table.write!
     puts "site:sources wrote #{path} — #{table.slugs.size} live public sources, " \
-         "#{table.pending.size} description(s) pending"
+         "#{table.from_dossiers.size} described from their dossiers"
     puts "site:sources wrote #{table.write_modules!} — #{table.module_slugs.size} feature modules"
     warn "site:sources: notes for sources not live and public: #{table.orphans.join(', ')}" unless table.orphans.empty?
   end
@@ -1746,7 +1770,8 @@ namespace :builders do
   # Verbose (Ops::StageGuide — the intro + one green line per stage):
   # `rake builders:refresh[verbose]` or `rake --verbose builders:refresh`.
   desc "Re-project timeline + places + facets + kind axis + lect facets + " \
-       "dictionary stats + derge titles + works + lemma rollups over the live catalog ([verbose] explains each stage)"
+       "dictionary stats + derge titles + works + lemma rollups + century words over the live catalog " \
+       "([verbose] explains each stage)"
   task :refresh, [:verbose] do |_task, args|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
@@ -1781,6 +1806,33 @@ namespace :builders do
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
     puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
+    puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The words of the dated library per century alone (Store::CenturyWords):
+  # the denominator of `vocab --by-century`'s rate per million, re-derived
+  # from the live index's size record and the timeline without the whole
+  # builder pass. Applies pending migrations first (072 creates the table).
+  # The run is timed into the ledger like a builder stage.
+  desc "Re-derive the words per century of the dated library (the denominator of vocab --by-century's per million)"
+  task :century_words do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century words")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    summary = Nabu::Store::CenturyWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century words",
+                                              seconds: summary.seconds, rows: summary.rows)
+    puts Nabu::Store::CenturyWords.report_line(summary)
   ensure
     catalog&.disconnect
     ledger&.disconnect

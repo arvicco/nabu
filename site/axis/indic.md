@@ -9,7 +9,7 @@ description: >-
 
 The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-Williams, the Vedic UD treebank, and SuttaCentral's canon.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -60,69 +60,69 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 57 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `ambuda` | texts | attribution | 342 docs / 111,972 passages |
-| `ap90` | dictionary | nc | 34,882 entries |
-| `bhsd` | dictionary | nc | 17,839 entries |
-| `dacon` | texts | attribution | 4 docs / 977 passages |
-| `dcs` | treebank | attribution | 15,943 docs / 770,401 passages / 300,763 entries |
-| `dharma-deccan` | texts | attribution | 1,714 docs / 28,427 passages |
-| `dharma-mdt` | texts | attribution | 734 docs |
-| `dharma-tamil` | texts | attribution | 1,329 docs / 19,046 passages |
-| `dpd` | dictionary | nc | 89,860 entries |
-| `dsbc` | texts | nc | 427 docs / 162,308 passages |
-| `gra` | dictionary | nc | 12,783 entries |
-| `gretil` | texts | nc | 784 docs / 714,263 passages |
-| `gretil-legacy` | texts | nc | 22 docs / 83,383 passages |
-| `gretil-lemmas` | feature module | nc | lemma layer — automatic lemmas on the GRETIL Sanskrit texts |
-| `gu-wikisource` | texts | attribution | 207 docs / 1,462 passages |
-| `kannada-texts` | texts | attribution | 20 docs / 19,616 passages |
-| `madurai` | texts | attribution | 755 docs / 1,214,683 passages |
-| `mahan-kosh` | dictionary | attribution | 64,218 entries |
-| `mitra-parallel` | texts | nc | 16,172 docs / 3,381,310 passages |
-| `mw` | dictionary | nc | 193,890 entries |
-| `nabu-data` | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
-| `osbct` | texts | nc | 118 docs / 89,512 passages |
-| `pali-canon-lemmas` | feature module | nc | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
-| `paramara` | texts | attribution | 114 docs / 2,373 passages |
-| `polyglotta-tlb` | texts | attribution | 238 docs / 134,739 passages |
-| `prakrit-lexicons` | dictionary | attribution | 5,932 entries |
-| `prakrit-texts` | texts | attribution | 31 docs / 36,391 passages |
-| `pts-ped` | dictionary | nc | 15,654 entries |
-| `pw` | dictionary | nc | 170,556 entries |
-| `pwg` | dictionary | nc | 123,366 entries |
-| `sarit` | texts | attribution | 83 docs / 346,313 passages |
-| `shabados` | texts | open | 127 docs / 141,264 passages |
-| `siddham` | texts | attribution | 427 docs / 6,334 passages |
-| `sii-clean` | texts | attribution | 18,917 docs / 318,873 passages |
-| `skd` | dictionary | nc | 42,531 entries |
-| `suttacentral` | texts | open | 12,409 docs / 700,022 passages |
-| `tamilex` | texts | nc | 7,979 docs / 15,695 passages |
-| `tamilex-lexicon` | dictionary | attribution | 3,250 entries |
-| `te-wikisource` | texts | attribution | 453 docs / 208,794 passages |
-| `tipitaka-lk` | texts | research_private | 563 docs / 456,965 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `vcp` | dictionary | nc | 50,135 entries |
-| `vedaweb` | texts | attribution | 1,028 docs / 10,552 passages |
-| `vedic-prose-corpus` | texts | nc | 115 docs / 411,325 passages |
-| `wiktionary-dra-pro` | dictionary | attribution | 389 entries |
-| `wiktionary-dv` | dictionary | attribution | 2,047 entries |
-| `wiktionary-kn` | dictionary | attribution | 2,741 entries |
-| `wiktionary-ml` | dictionary | attribution | 11,505 entries |
-| `wiktionary-new` | dictionary | attribution | 434 entries |
-| `wiktionary-oty` | dictionary | attribution | 140 entries |
-| `wiktionary-pa` | dictionary | attribution | 10,749 entries |
-| `wiktionary-pi` | dictionary | attribution | 10,706 entries |
-| `wiktionary-pra` | dictionary | attribution | 2,712 entries |
-| `wiktionary-sa` | dictionary | attribution | 15,065 entries |
-| `wiktionary-si` | dictionary | attribution | 1,281 entries |
-| `wiktionary-ta` | dictionary | attribution | 13,855 entries |
-| `wiktionary-te` | dictionary | attribution | 23,325 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+|---|---|---|---|---|
+| `ambuda` | Ambuda — the online Sanskrit library (TEI export) | texts | attribution | 342 docs / 111,972 passages |
+| `ap90` | Apte | dictionary | nc | 34,882 entries |
+| `bhsd` | Edgerton | dictionary | nc | 17,839 entries |
+| `dacon` | DACON — Diachronic Annotated Corpus of Newar (O'Neill & Meelen) | texts | attribution | 4 docs / 977 passages |
+| `dcs` | Digital Corpus of Sanskrit | treebank | attribution | 15,943 docs / 770,401 passages / 300,763 entries |
+| `dharma-deccan` | DHARMA Task Force B | texts | attribution | 1,714 docs / 28,427 passages |
+| `dharma-mdt` | DHARMA text metadata | texts | attribution | 734 docs |
+| `dharma-tamil` | DHARMA Tamil-country epigraphy | texts | attribution | 1,329 docs / 19,046 passages |
+| `dpd` | Digital Pāḷi Dictionary | dictionary | nc | 89,860 entries |
+| `dsbc` | Digital Sanskrit Buddhist Canon | texts | nc | 427 docs / 162,308 passages |
+| `gra` | Grassmann | dictionary | nc | 12,783 entries |
+| `gretil` | GRETIL — Göttingen Register of Electronic Texts in Indian Languages (TEI corpus) | texts | nc | 784 docs / 714,263 passages |
+| `gretil-legacy` | GRETIL legacy e-texts | texts | nc | 22 docs / 83,383 passages |
+| `gretil-lemmas` | GRETIL lemmatized | feature module | nc | lemma layer — automatic lemmas on the GRETIL Sanskrit texts |
+| `gu-wikisource` | Gujarati Wikisource | texts | attribution | 207 docs / 1,462 passages |
+| `kannada-texts` | Kannada Digital Texts Project | texts | attribution | 20 docs / 19,616 passages |
+| `madurai` | Project Madurai | texts | attribution | 755 docs / 1,214,683 passages |
+| `mahan-kosh` | Mahan Kosh (Bhai Kahan Singh Nabha, 1930) — the Gurmukhi text, Sikhi.io JSON packaging | dictionary | attribution | 64,218 entries |
+| `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | texts | nc | 16,172 docs / 3,381,310 passages |
+| `mw` | Monier-Williams | dictionary | nc | 193,890 entries |
+| `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
+| `osbct` | Sixth Buddhist Council Tipiṭaka | texts | nc | 118 docs / 89,512 passages |
+| `pali-canon-lemmas` | Pāli canon lemmatized | feature module | nc | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
+| `paramara` | Paramāra epigraphy | texts | attribution | 114 docs / 2,373 passages |
+| `polyglotta-tlb` | Thesaurus Literaturae Buddhicae | texts | attribution | 238 docs / 134,739 passages |
+| `prakrit-lexicons` | Prakrit Lexicons (A. Ollett) — Bollée's Bṛhatkalpabhāṣya glossary and Trivikrama's dēśya words | dictionary | attribution | 5,932 entries |
+| `prakrit-texts` | Prakrit Digital Texts Project | texts | attribution | 31 docs / 36,391 passages |
+| `pts-ped` | PTS Pāli-English Dictionary | dictionary | nc | 15,654 entries |
+| `pw` | Böhtlingk | dictionary | nc | 170,556 entries |
+| `pwg` | Böhtlingk–Roth | dictionary | nc | 123,366 entries |
+| `sarit` | SARIT — Search and Retrieval of Indic Texts (scholarly TEI editions) | texts | attribution | 83 docs / 346,313 passages |
+| `shabados` | Shabad OS — Gurbāṇī and Panthic texts (Gurmukhī primary text) | texts | open | 127 docs / 141,264 passages |
+| `siddham` | Siddham Epigraphic Archive | texts | attribution | 427 docs / 6,334 passages |
+| `sii-clean` | South Indian Inscriptions | texts | attribution | 18,891 docs / 318,847 passages |
+| `skd` | Rādhākāntadeva | dictionary | nc | 42,531 entries |
+| `suttacentral` | SuttaCentral — bilara-data segmented canon (Pali Tipiṭaka + Chinese Āgamas + aligned English) | texts | open | 12,409 docs / 700,022 passages |
+| `tamilex` | TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg) | texts | nc | 7,982 docs / 15,808 passages |
+| `tamilex-lexicon` | TAMILEX lexicon — the dictionary in progress of the classical Tamil corpus | dictionary | attribution | 3,250 entries |
+| `te-wikisource` | Telugu Wikisource | texts | attribution | 453 docs / 208,794 passages |
+| `tipitaka-lk` | tipitaka.lk — Buddha Jayanthi Tripiṭaka and aṭṭhakathā, Pāli and Sinhala (Path Nirvana) | texts | research_private | 563 docs / 456,965 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `vcp` | Tārānātha Tarkavācaspati | dictionary | nc | 50,135 entries |
+| `vedaweb` | VedaWeb — the Rigveda with the University of Zurich morphological annotation (Cologne Center for eHumanities) | texts | attribution | 1,028 docs / 10,552 passages |
+| `vedic-prose-corpus` | Vedic Prose Corpus — Hellwig, Sellmer and Amano, with automatic lemmas | texts | nc | 115 docs / 411,325 passages |
+| `wiktionary-dra-pro` | Wiktionary Proto-Dravidian | dictionary | attribution | 389 entries |
+| `wiktionary-dv` | Wiktionary Dhivehi | dictionary | attribution | 2,047 entries |
+| `wiktionary-kn` | Wiktionary Kannada | dictionary | attribution | 2,741 entries |
+| `wiktionary-ml` | Wiktionary Malayalam | dictionary | attribution | 11,505 entries |
+| `wiktionary-new` | Wiktionary Newar | dictionary | attribution | 434 entries |
+| `wiktionary-oty` | Wiktionary Old Tamil | dictionary | attribution | 140 entries |
+| `wiktionary-pa` | Wiktionary Punjabi | dictionary | attribution | 10,749 entries |
+| `wiktionary-pi` | Wiktionary Pali | dictionary | attribution | 10,706 entries |
+| `wiktionary-pra` | Wiktionary Prakrit | dictionary | attribution | 2,712 entries |
+| `wiktionary-sa` | Wiktionary Sanskrit | dictionary | attribution | 15,065 entries |
+| `wiktionary-si` | Wiktionary Sinhala | dictionary | attribution | 1,281 entries |
+| `wiktionary-ta` | Wiktionary Tamil | dictionary | attribution | 13,855 entries |
+| `wiktionary-te` | Wiktionary Telugu | dictionary | attribution | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `san` 982,838 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,983 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 37 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `san` 982,838 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,986 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 37 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 
 ## Terminal setup
 

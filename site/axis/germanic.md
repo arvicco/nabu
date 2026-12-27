@@ -93,97 +93,97 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 83 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `adl` | texts | open | 161 docs / 520,701 passages |
-| `aspr` | texts | attribution | 349 docs / 30,550 passages |
-| `blbooks` | texts | open | 2,497 docs / 230,206 passages |
-| `bokselskap` | texts | research_private | 460 docs / 659,851 passages |
-| `bosworth-toller` | dictionary | attribution | 62,815 entries |
-| `clark-hall` | dictionary | open | 36,700 entries |
-| `cleasby-vigfusson` | dictionary | attribution | 35,207 entries |
-| `cme` | texts | open | 297 docs / 1,355,279 passages |
-| `corpus-gysseling` | texts | research_private | 2,226 docs / 207,793 passages |
-| `corpus-oudfries` | texts | research_private | 177 docs / 14,136 passages |
-| `corpus-oudnederlands` | texts | research_private | 89 docs / 5,745 passages |
-| `dbnl` | texts | attribution | 3,653 docs / 950,870 passages |
-| `delpher-newspapers` | texts | attribution | 8,559 docs / 68,690 passages |
-| `dio-epidoc` | inscriptions | attribution | 978 docs / 2,699 passages |
-| `doec` | texts | research_private | 3,037 docs / 202,251 passages |
-| `dta` | texts | attribution | 5,478 docs / 729,090 passages |
-| `ecco-tcp` | texts | open | 3,101 docs / 2,697,714 passages |
-| `eebo-tcp` | texts | open | 60,325 docs / 25,065,921 passages |
-| `emmo` | texts | attribution | 100 docs / 196 passages |
-| `evans-tcp` | texts | open | 5,012 docs / 1,724,124 passages |
-| `farpahc` | texts | attribution | 3 docs / 3,713 passages |
-| `fornsvenska` | texts | attribution | 155 docs / 170,872 passages |
-| `fritzner` | dictionary | attribution | 42,021 entries |
-| `fsv-lexica` | dictionary | attribution | 51,811 entries |
-| `grand-tour` | texts | attribution | 4 docs / 515 passages |
-| `hab-edoc` | texts | attribution | 1,050 docs / 37,229 passages |
-| `helipad` | treebank | attribution | 1 docs / 3,549 passages |
-| `helsinki` | texts | research_private | 432 docs / 24,065 passages |
-| `ibsen-skrifter` | texts | nc | 2,728 docs / 97,098 passages |
-| `icepahc` | treebank | attribution | 61 docs / 73,029 passages |
-| `ipchg` | treebank | attribution | 145 docs / 59,229 passages |
-| `iswoc` | texts | nc | 5 docs / 2,536 passages |
-| `kalkar` | dictionary | attribution | 45,204 entries |
-| `koenigsfelden` | texts | attribution | 1,099 docs / 59,414 passages |
-| `leme` | dictionary | attribution | 943,211 entries |
-| `lnb-newspapers` | texts | attribution | 56,999 docs / 1,196,901 passages |
-| `luebben-walther` | dictionary | open | 31,398 entries |
-| `mayhew-skeat` | dictionary | open | 11,249 entries |
-| `med-headwords` | dictionary | nc | 57,094 entries |
-| `memo` | texts | open | 858 docs / 269,728 passages |
-| `menota` | texts | attribution | 91 docs / 229,501 passages |
-| `menotec` | texts | nc | 7 docs / 20,308 passages |
-| `mhdbdb` | texts | nc | 658 docs / 1,500,502 passages |
-| `nb-no` | texts | open | 9 docs / 3,940 passages |
-| `nysvenska` | texts | attribution | 59 docs / 222,049 passages |
-| `oedt` | texts | attribution | 9 docs / 2,813 passages |
-| `oic-htr` | texts | attribution | 373 docs / 25,792 passages |
-| `pceec2` | treebank | nc | 4,969 docs / 105,382 passages |
-| `pcmep` | treebank | research_private | 57 docs / 21,693 passages |
-| `perseus-anglit` | texts | attribution | 2 docs / 86 passages |
-| `ppchy` | treebank | nc | 63 docs / 17,861 passages |
-| `proiel` | treebank | nc | 12 docs / 51,621 passages |
-| `rea` | texts | nc | 127 docs / 43,489 passages |
-| `ref` | texts | attribution | 190 docs / 447,115 passages |
-| `rem` | texts | attribution | 406 docs / 355,449 passages |
-| `ren` | texts | attribution | 235 docs / 297,504 passages |
-| `rundata` | inscriptions | odbl | 30,647 docs / 30,645 passages |
-| `runesdb` | texts | attribution | 983 docs / 1,981 passages |
-| `saga-corpus` | texts | attribution | 49 docs / 101,308 passages |
-| `sdhk` | texts | attribution | 12,169 docs / 150,522 passages |
-| `sks` | texts | open | 211 docs / 44,242 passages |
-| `stationers-register` | texts | attribution | 10,453 docs / 26,047 passages |
-| `statutes-realm` | texts | open | 661 docs / 8,053 passages |
-| `transcriboquest-2025` | texts | attribution | 7 docs / 1,272 passages |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `wellcome` | texts | open | 26,014 docs / 5,939,759 passages |
-| `wiktionary-ang` | dictionary | attribution | 68,904 entries |
-| `wiktionary-dum` | dictionary | attribution | 2,342 entries |
-| `wiktionary-enm` | dictionary | attribution | 56,687 entries |
-| `wiktionary-gmh` | dictionary | attribution | 2,142 entries |
-| `wiktionary-gmq-osw` | dictionary | attribution | 1,440 entries |
-| `wiktionary-gmq-pro` | dictionary | attribution | 397 entries |
-| `wiktionary-goh` | dictionary | attribution | 3,744 entries |
-| `wiktionary-got` | dictionary | attribution | 23,034 entries |
-| `wiktionary-non` | dictionary | attribution | 11,403 entries |
-| `wiktionary-odt` | dictionary | attribution | 1,876 entries |
-| `wiktionary-ofs` | dictionary | attribution | 654 entries |
-| `wiktionary-osx` | dictionary | attribution | 2,337 entries |
-| `wiktionary-sco` | dictionary | attribution | 6,042 entries |
-| `wulfila` | texts | nc | 21 docs / 4,340 passages |
-| `ycoe` | texts | research_private | 100 docs / 109,657 passages |
-| `ycoep` | texts | research_private | 14 docs / 6,333 passages |
-| `zoega` | dictionary | attribution | 29,951 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+|---|---|---|---|---|
+| `adl` | Arkiv for Dansk Litteratur | texts | open | 161 docs / 520,701 passages |
+| `aspr` | ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009) | texts | attribution | 349 docs / 30,550 passages |
+| `blbooks` | British Library Digitised Books c.1510–c.1900 | texts | open | 2,497 docs / 230,206 passages |
+| `bokselskap` | Bokselskap — digital editions of Norwegian literature (Det norske språk- og litteraturselskap) | texts | research_private | 460 docs / 659,851 passages |
+| `bosworth-toller` | Bosworth-Toller — An Anglo-Saxon Dictionary (LINDAT dump) | dictionary | attribution | 62,815 entries |
+| `clark-hall` | Clark Hall — A Concise Anglo-Saxon Dictionary (2nd ed., 1916), Project Gutenberg | dictionary | open | 36,700 entries |
+| `cleasby-vigfusson` | Cleasby-Vigfusson, An Icelandic-English Dictionary | dictionary | attribution | 35,207 entries |
+| `cme` | Corpus of Middle English Prose and Verse | texts | open | 297 docs / 1,355,279 passages |
+| `corpus-gysseling` | Corpus Gysseling — 13th-c. Early Middle Dutch, lemma+POS (INT/IvdNT) | texts | research_private | 2,226 docs / 207,793 passages |
+| `corpus-oudfries` | Corpus Oudfries — Old Frisian text witnesses c. 1200–1550, lemma+POS (INT/IvdNT) | texts | research_private | 177 docs / 14,136 passages |
+| `corpus-oudnederlands` | Corpus Oudnederlands — Old Dutch word material 475–1200 (INT/IvdNT) | texts | research_private | 89 docs / 5,745 passages |
+| `dbnl` | DBNL — Digitale Bibliotheek voor de Nederlandse Letteren, public-domain collection (KB) | texts | attribution | 3,653 docs / 950,870 passages |
+| `delpher-newspapers` | Delpher open newspaper archive 1618–1879 | texts | attribution | 8,559 docs / 68,690 passages |
+| `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | inscriptions | attribution | 978 docs / 2,699 passages |
+| `doec` | DOEC — Dictionary of Old English Corpus in Electronic Form (2000) | texts | research_private | 3,037 docs / 202,251 passages |
+| `dta` | Deutsches Textarchiv | texts | attribution | 5,478 docs / 729,090 passages |
+| `ecco-tcp` | ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership | texts | open | 3,101 docs / 2,697,714 passages |
+| `eebo-tcp` | EEBO-TCP — Early English Books Online, Text Creation Partnership (Phases I–II) | texts | open | 60,325 docs / 25,065,921 passages |
+| `emmo` | EMMO — Early Modern Manuscripts Online (Folger Shakespeare Library) | texts | attribution | 100 docs / 196 passages |
+| `evans-tcp` | Evans-TCP — Early American Imprints, Text Creation Partnership | texts | open | 5,012 docs / 1,724,124 passages |
+| `farpahc` | FarPaHC — Faroese Parsed Historical Corpus 0.1 | texts | attribution | 3 docs / 3,713 passages |
+| `fornsvenska` | Fornsvenska textbanken | texts | attribution | 155 docs / 170,872 passages |
+| `fritzner` | Fritzner, Ordbog over det gamle norske Sprog | dictionary | attribution | 42,021 entries |
+| `fsv-lexica` | Språkbanken Old Swedish dictionaries | dictionary | attribution | 51,811 entries |
+| `grand-tour` | Grand Tour digital | texts | attribution | 4 docs / 515 passages |
+| `hab-edoc` | Herzog August Bibliothek Wolfenbüttel | texts | attribution | 1,050 docs / 37,229 passages |
+| `helipad` | HeliPaD — the Heliand Parsed Database (Walkden; Zenodo 4395040, v0.9) | treebank | attribution | 1 docs / 3,549 passages |
+| `helsinki` | Helsinki Corpus of English Texts | texts | research_private | 432 docs / 24,065 passages |
+| `ibsen-skrifter` | Henrik Ibsens skrifter | texts | nc | 2,728 docs / 97,098 passages |
+| `icepahc` | IcePaHC — Icelandic Parsed Historical Corpus (release 2024.03) | treebank | attribution | 61 docs / 73,029 passages |
+| `ipchg` | IPCHG — Indiana Parsed Corpus of Historical (High) German | treebank | attribution | 145 docs / 59,229 passages |
+| `iswoc` | ISWOC Treebank | texts | nc | 5 docs / 2,536 passages |
+| `kalkar` | Kalkar, Ordbog til det ældre danske Sprog | dictionary | attribution | 45,204 entries |
+| `koenigsfelden` | Königsfelden | texts | attribution | 1,099 docs / 59,414 passages |
+| `leme` | LEME — Lexicons of Early Modern English (University of Toronto), the LEME-XML texts on TSpace | dictionary | attribution | 943,211 entries |
+| `lnb-newspapers` | Baltic German newspapers of Riga and Libau, 1802–1939 | texts | attribution | 56,999 docs / 1,196,901 passages |
+| `luebben-walther` | Lübben & Walther | dictionary | open | 31,398 entries |
+| `mayhew-skeat` | Mayhew & Skeat — A Concise Dictionary of Middle English (1888), Project Gutenberg | dictionary | open | 11,249 entries |
+| `med-headwords` | Middle English Dictionary | dictionary | nc | 57,094 entries |
+| `memo` | MeMo corpus v1.1 | texts | open | 858 docs / 269,728 passages |
+| `menota` | Menota — the Medieval Nordic Text Archive (clarino.uib.no) | texts | attribution | 91 docs / 229,501 passages |
+| `menotec` | Menotec — Old Norwegian treebanks + the Poetic Edda (Codex Regius), PROIEL scheme | texts | nc | 7 docs / 20,308 passages |
+| `mhdbdb` | MHDBDB — Mittelhochdeutsche Begriffsdatenbank (Salzburg), TEI-XML repository v1.1.0 | texts | nc | 658 docs / 1,500,502 passages |
+| `nb-no` | Nasjonalbiblioteket | texts | open | 9 docs / 3,940 passages |
+| `nysvenska` | Early Modern Swedish | texts | attribution | 59 docs / 222,049 passages |
+| `oedt` | Old English Dependency Treebank | texts | attribution | 9 docs / 2,813 passages |
+| `oic-htr` | OICEN corpus | texts | attribution | 373 docs / 25,792 passages |
+| `pceec2` | PCEEC2 — Parsed Corpus of Early English Correspondence, second edition | treebank | nc | 4,969 docs / 105,382 passages |
+| `pcmep` | PCMEP — Parsed Corpus of Middle English Poetry (Zimmermann) | treebank | research_private | 57 docs / 21,693 passages |
+| `perseus-anglit` | Perseus Digital Library | texts | attribution | 2 docs / 86 passages |
+| `ppchy` | PPCHY — Penn Parsed Corpus of Historical Yiddish (Santorini) | treebank | nc | 63 docs / 17,861 passages |
+| `proiel` | PROIEL Treebank | treebank | nc | 12 docs / 51,621 passages |
+| `rea` | ReA — Referenzkorpus Altdeutsch 1.2 (Old High German and Old Saxon, Deutsch Diachron Digital) | texts | nc | 127 docs / 43,489 passages |
+| `ref` | ReF — Referenzkorpus Frühneuhochdeutsch (1350–1650), v1.0.2 | texts | attribution | 190 docs / 447,115 passages |
+| `rem` | ReM — Referenzkorpus Mittelhochdeutsch (1050–1350), v2.1 | texts | attribution | 406 docs / 355,449 passages |
+| `ren` | ReN — Referenzkorpus Mittelniederdeutsch/Niederrheinisch (1200–1650), v1.1 | texts | attribution | 235 docs / 297,504 passages |
+| `rundata` | Rundata — Scandinavian Runic-text Database (SRDB, via rundata.info) | inscriptions | odbl | 30,647 docs / 30,645 passages |
+| `runesdb` | RuneS-DB — runic inscriptions of the Göttingen Academy project RuneS (TEI) | texts | attribution | 983 docs / 1,981 passages |
+| `saga-corpus` | The Saga Corpus | texts | attribution | 49 docs / 101,308 passages |
+| `sdhk` | SDHK medieval charters | texts | attribution | 12,169 docs / 150,522 passages |
+| `sks` | Søren Kierkegaards Skrifter | texts | open | 211 docs / 44,242 passages |
+| `stationers-register` | Stationers' Register Online | texts | attribution | 10,453 docs / 26,047 passages |
+| `statutes-realm` | Statutes of the Realm, vols 5–7 | texts | open | 661 docs / 8,053 passages |
+| `transcriboquest-2025` | TranscriboQuest 2025 — medieval vernacular religious manuscripts, 11th–15th c. | texts | attribution | 7 docs / 1,272 passages |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `wellcome` | Wellcome Collection | texts | open | 26,014 docs / 5,939,759 passages |
+| `wiktionary-ang` | Wiktionary Old English | dictionary | attribution | 68,904 entries |
+| `wiktionary-dum` | Wiktionary Middle Dutch | dictionary | attribution | 2,342 entries |
+| `wiktionary-enm` | Wiktionary Middle English | dictionary | attribution | 56,687 entries |
+| `wiktionary-gmh` | Wiktionary Middle High German | dictionary | attribution | 2,142 entries |
+| `wiktionary-gmq-osw` | Wiktionary Old Swedish | dictionary | attribution | 1,440 entries |
+| `wiktionary-gmq-pro` | Wiktionary Proto-Norse | dictionary | attribution | 397 entries |
+| `wiktionary-goh` | Wiktionary Old High German | dictionary | attribution | 3,744 entries |
+| `wiktionary-got` | Wiktionary Gothic | dictionary | attribution | 23,034 entries |
+| `wiktionary-non` | Wiktionary Old Norse | dictionary | attribution | 11,403 entries |
+| `wiktionary-odt` | Wiktionary Old Dutch | dictionary | attribution | 1,876 entries |
+| `wiktionary-ofs` | Wiktionary Old Frisian | dictionary | attribution | 654 entries |
+| `wiktionary-osx` | Wiktionary Old Saxon | dictionary | attribution | 2,337 entries |
+| `wiktionary-sco` | Wiktionary Scots | dictionary | attribution | 6,042 entries |
+| `wulfila` | Project Wulfila | texts | nc | 21 docs / 4,340 passages |
+| `ycoe` | YCOE — York-Toronto-Helsinki Parsed Corpus of Old English Prose | texts | research_private | 100 docs / 109,657 passages |
+| `ycoep` | YCOEP — York-Helsinki Parsed Corpus of Old English Poetry | texts | research_private | 14 docs / 6,333 passages |
+| `zoega` | Zoëga, A Concise Dictionary of Old Icelandic | dictionary | attribution | 29,951 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 60 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 60 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 26 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 27 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 
 ## Terminal setup
 

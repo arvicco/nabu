@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: tibetan
   origin: hand-tuned
-  sources: "actib bdrc-transcriptions bialek-annals classical-tibetan derge-kangyur derge-tengyur e84000 hill-verb-stems jaschke-1881 lotsawa-house mitra-parallel monlam-lexicon mvp nabu-data old-tibetan otdo polyglotta-tlb rkts-kanjur soas-tibetan tibetan-verbs wiktionary-bo wiktionary-sit-bdi-pro"
+  sources: "actib bdrc-transcriptions bialek-annals classical-tibetan derge-kangyur derge-tengyur e84000 hill-verb-stems jaschke-1881 lotsawa-house mitra-parallel monlam-lexicon mvp nabu-data old-tibetan otdo polyglotta-tlb rkts-kanjur soas-tibetan tibetan-verbs wiktionary-bo wiktionary-sit-bdi-pro wiktionary-xzh"
 ---
 
 # The Tibetologist — the `tibetan` desk
@@ -45,6 +45,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `tibetan-verbs` | Tibetan Verbs Database (tibetan-nlp TVD) | open |
 | `wiktionary-bo` | Wiktionary Tibetan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sit-bdi-pro` | Wiktionary Proto-Bodish — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xzh` | Wiktionary Zhang-Zhung — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

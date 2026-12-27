@@ -88,7 +88,12 @@ module Store
     # document metadata (the Perseus-family fixture documents' metadata
     # changes; no loader change — the commit before it yields the previous
     # digest, and both grains still agree byte for byte).
-    FIXTURE_DIGEST = "7aeca48418728a1faffd3372c7fa3377b19c5cccfde5d2a5146d1e75eb6f8e57"
+    # Re-taken again when the Perseus reader began recording a translation's
+    # translator: the three fixture translation documents (Iliad eng4,
+    # Hymn 13 eng2, 2 John eng2) gain a "translator" metadata key; the
+    # originals, every passage and every id are unchanged, and both grains
+    # still agree byte for byte.
+    FIXTURE_DIGEST = "9dc6a589ec3b3bca0149f76882f7bd93994336b07a30d21d65001f3dd52a478b"
     WALK_DIGEST = "1829fe2ffc6de3b33c14cd34a909bad6964d17c3c781f40bde5477685d3ba2cf"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains

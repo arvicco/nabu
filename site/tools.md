@@ -24,22 +24,24 @@ run on the live library on 25 December 2026 and answered as described.
 | Read a passage | `nabu show URN` | `nabu_show` | `nabu show urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the line, its licence and date, the work's other holdings |
 | Mend a reference | `nabu clarify QUERY` | `nabu_clarify` | `nabu clarify "Aenied 1.1"` — Aeneid 1.1, the misspelling named as a guess |
 | One verse in every witness | `nabu align REF` | `nabu_align` | `nabu align "MARK 2.3"` — Greek, Latin, Gothic, Armenian, Slavonic … |
+| How each version renders a word | `nabu align --renderings LEMMA --work ID` | command line only | `nabu align --renderings λόγος --work nt` — Gothic *waurd*, Slavonic *слово*, Latin *verbum* and *sermo*, each with its verses |
 | Who quotes this passage | `nabu parallels URN` | `nabu_parallels` | `nabu parallels urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the texts that quote μῆνιν ἄειδε |
 | The mined cross-references | `nabu links URN` | `nabu_links` | `nabu links urn:nabu:sblgnt:matt:4.4` — the verse's other editions and the patristic echoes |
-| Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | — | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
+| Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | command line only | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
 | Cite a passage | `nabu cite URN` · `nabu changelog SOURCE` | `nabu_show` (its `citation`) | `nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — licence, revision, text hash, library state |
 | Look a word up | `nabu define LEMMA` | `nabu_define` | `nabu define μῆνις` — LSJ first, its citations resolved to held passages |
 | Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
 | Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
 | A word's history | `nabu lemma FORM` | `nabu_lemma` | `nabu lemma tulit --lang lat` — a form of *fero*, with the card's command |
+| A word's company · a period's words | `nabu collocates LEMMA` · `nabu keywords` | `nabu_collocates` · `nabu_keywords` | `nabu keywords --lang grc --century -4 --against 2` — *nomos*, *dikaios*, *dikastes* mark fourth-century BCE Greek off from the second century CE |
 | Names of people and places | `nabu entity NAME` · `nabu person NAME` | `nabu_entity` | `nabu entity Κροῖσος` — every passage naming Croesus, counted exactly |
-| Word senses | `nabu sense TERM` | — | `nabu sense finger` — the finger of the hand apart from the measure |
+| Word senses | `nabu sense TERM` | command line only | `nabu sense finger` — the finger of the hand apart from the measure |
 | Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
 | An ancient place | `nabu place NAME` | `nabu_place` | `nabu place Segesta` — Pleiades 462487 and the holdings found there |
-| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | — | `nabu language gkm` — Medieval Greek, its family and holdings |
+| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | command line only | `nabu language gkm` — Medieval Greek, its family and holdings |
 | What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
-| Take data out | `nabu export` | — | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
-| Read in the browser | `nabu server` | — | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card, the concordance; for local installs only |
+| Take data out | `nabu export` | command line only | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
+| Read in the browser | `nabu server` | the browser pages themselves | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card, the concordance; for local installs only |
 | Ask an assistant | `nabu mcp` | every tool above | `nabu mcp` — the read-only server an assistant connects to ([Assistant]({{ '/mcp/' | relative_url }})) |
 
 Growing, syncing, backing up and rebuilding a copy of the library are
@@ -335,7 +337,11 @@ honesty rules are written up in
 [lemma enrichment](https://github.com/arvicco/nabu/blob/main/docs/lemma-enrichment.md).
 A morphology filter (`--morph case=gen,number=pl`, in Universal
 Dependencies vocabulary) restricts hits to attestations with the stated
-gold morphology, and where a corpus glosses its words, `--gloss WORD`
+gold morphology; given alone with a language or a source
+(`search --morph case=dat,number=pl --lang got`) it lists every passage
+holding a word of that morphology, whatever its lemma, walking that
+language's annotated passages in order (a walk that stops early says so).
+Where a corpus glosses its words, `--gloss WORD`
 keeps the attestations whose gloss carries the word — the Hebrew מלך
 where the gloss says *king*:
 
@@ -459,6 +465,29 @@ Cyrillic and a Latin-transliteration witness can be mechanically collated.
 
 ```
 $ bin/nabu align "MARK 2.3" --collate --base zographensis
+```
+
+**Renderings** (`nabu align --renderings LEMMA --work ID`) answers a
+translator's question over a whole aligned work: how does each version
+render one word of the base? In the verses where the base witness has the
+lemma, it lists the lemmas each other witness writes, from the gold
+lemmas the treebanks store, each with the number of verses it shares and
+a Dice score over verses (1.00 = exactly the same verses). The alignment
+is by verse, not word by word, so the first rows are the renderings and
+the rest are their company; a witness that stores no lemmas says so.
+`--witness` narrows the versions read, `--base` reads the lemma in
+another witness, and `nabu export align --renderings LEMMA` prints the
+same answer beside the verse pairs it writes.
+
+```
+$ bin/nabu align --renderings λόγος --work nt --witness gothic-nt,marianus
+gothic-nt — Gothic [got]   license: nc   137 of the 300 verses attested
+    lemma    verses   Dice
+    waurd       127   0.84
+    …
+marianus — Old Church Slavonic [chu]   license: nc   118 of the 300 verses attested
+    lemma    verses   Dice
+    слово       117   0.98
 ```
 
 **Citation** (`nabu cite URN`) prints a passage or a whole document as a
@@ -725,7 +754,10 @@ cognates, translations), or none.
 profile of a document or range against the gold-lemma corpus: distinctive
 vocabulary by log-odds (Caesar surfaces *legio* and *proelium*; Cicero's
 *De officiis* surfaces *officium*, *honestas*, *decorum*) and the
-in-document hapax legomena. With `--by-century` it plots the shape of the
+in-document hapax legomena. A text lemmatized only by an automatic layer
+(the Derge Kangyur's Tibetan, the Pali canon) profiles too, counted per
+passage and compared with the same language across the library, and says
+so on the card. With `--by-century` it plots the shape of the
 dated corpus, or one word's fortunes, across historical centuries:
 
 ```
@@ -733,6 +765,29 @@ $ bin/nabu vocab --by-century 'στρατηγ*' --lang grc
 ```
 
 peaks in the second century CE.
+
+**Collocates and keywords** (December 2026). `nabu collocates LEMMA
+--lang CODE` ranks the lemmas found together with a lemma by logDice
+(Rychlý 2008), each with the passages they share and its own passages;
+together means the same passage, not a window of words, and the answer
+says so. A lemma in more than 10,000 passages is read through an evenly
+spread sample, and the answer says that too. `--with LEMMA` opens the
+passages holding both. `nabu keywords` sets one subcorpus against
+another — a language narrowed by century and source, against another
+century, language or source — and ranks the lemmas commoner in the first
+by log-likelihood among the lemmas at least twice as frequent there by
+log ratio, comparing like for like by lemmatizing source and leaving
+closed-class words out (`--all-words` keeps them); every rule is printed
+under the list:
+
+```
+$ bin/nabu keywords --lang grc --century -4 --against 2
+$ bin/nabu keywords --lang goh --against-lang gmh
+```
+
+Both read only precompiled data (the lemma index and its frequency
+table; the lemma rollup). The assistant reads them as
+`nabu_collocates` and `nabu_keywords`.
 
 ## Ask your model
 

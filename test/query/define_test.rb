@@ -188,6 +188,36 @@ module Query
       assert_equal "urn:cts:latinLit:phi0474.phi055.perseus-lat1:1.4", cite.resolved_urn
     end
 
+    # -- senses: the attestations of ONE sense ---------------------------------
+
+    def test_an_entry_reads_sense_by_sense_with_each_citation_under_its_own_sense
+      hdt = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", language: "grc")
+      make_passage(hdt, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:3.142")
+      iliad = make_document(urn: "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2", language: "grc")
+      make_passage(iliad, urn: "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:15.393")
+
+      logos = define("λόγος", lang: "grc").first
+      first = logos.senses.first
+      assert_equal ["I", "I", 2, "computation, reckoning"], [first.label, first.path, first.level, first.gloss]
+      reckoning = logos.senses.find { |sense| sense.path == "I.1" }
+      assert_equal "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:3.142",
+                   reckoning.citations.find { |c| c.label == "Hdt. 3.142" }.resolved_urn
+      talk = logos.senses.find { |sense| sense.path == "VI.a" }
+      assert_equal "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:15.393",
+                   talk.citations.find { |c| c.label == "Il. 15.393" }.resolved_urn
+      assert_equal "VI.a", logos.citations.find { |c| c.label == "Il. 15.393" }.sense
+      assert_equal(logos.citations.count(&:sense), logos.senses.sum { |sense| sense.citations.size })
+    end
+
+    def test_a_catalog_without_the_sense_table_reads_no_senses
+      @catalog.alter_table(:dictionary_citations) { drop_column :sense_seq }
+      @catalog.drop_table(:dictionary_senses)
+      logos = define("λόγος", lang: "grc").first
+      assert_equal [], logos.senses
+      refute_empty logos.citations
+      assert(logos.citations.all? { |c| c.sense.nil? })
+    end
+
     def test_citations_of_works_not_in_catalog_stay_unresolved_text
       citations = define("μῆνις").first.citations
       plato = citations.find { |c| c.label.start_with?("Pl. R.") }

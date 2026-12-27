@@ -90,6 +90,22 @@ module MCP
       assert_equal "artifact", letter.dig("date", "basis"), "the date is unchanged beside them"
     end
 
+    # The work a hit comes from: its document's title and author, each
+    # present only when held (the page's search rows read them).
+    def test_a_search_hit_names_its_work_title_and_author
+      @catalog[:document_facets].insert(document_id: @catalog[:documents].where(urn: LETTER).get(:id),
+                                        facet: "author", value: "Abi-ili")
+      letter = hit("belija")
+      assert_equal "Letter", letter.fetch("title")
+      assert_equal "Abi-ili", letter.fetch("author")
+      @catalog[:documents].where(urn: AENEID).update(title: nil)
+      aeneid = hit("virumque")
+      refute aeneid.key?("title"), "no title held, no title key"
+      refute aeneid.key?("author"), "no author held, no author key"
+      @catalog[:documents].where(urn: AENEID).update(title: AENEID)
+      refute hit("virumque").key?("title"), "the document's own address is no title"
+    end
+
     def test_a_hit_carries_the_tier_of_the_ruling_behind_its_lect_below_certain
       @catalog[:document_facets].where(facet: "lect").update(raw: "override:oracc")
       tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, lects: LabelRegistry.lects,

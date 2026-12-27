@@ -57,6 +57,38 @@ class SearchHitLabelsCliTest < Minitest::Test
     catalog[:document_facets].insert(document_id: document, facet: "kind", value: "letter")
     catalog[:document_axes].insert(document_id: document, not_before: -1800, not_after: -1750,
                                    date_class: "artifact", axis_source: "test", place_name: "Sippar")
+    catalog[:document_facets].insert(document_id: document, facet: "author", value: "Abi-ili")
+    bare = catalog[:documents].insert(source_id: source, urn: "urn:nabu:oracc:bare", title: nil,
+                                      language: "akk", content_sha256: "y", revision: 1, withdrawn: false)
+    catalog[:passages].insert(document_id: bare, urn: "urn:nabu:oracc:bare:1", sequence: 0, language: "akk",
+                              text: "belija ul idi", text_normalized: "belija ul idi",
+                              content_sha_raw: "y", revision: 1, withdrawn: false, annotations_json: "{}")
+    addressed = catalog[:documents].insert(source_id: source, urn: "urn:nabu:oracc:addr", title: "urn:nabu:oracc:addr",
+                                           language: "akk", content_sha256: "z", revision: 1, withdrawn: false)
+    catalog[:passages].insert(document_id: addressed, urn: "urn:nabu:oracc:addr:1", sequence: 0, language: "akk",
+                              text: "belija addi", text_normalized: "belija addi",
+                              content_sha_raw: "z", revision: 1, withdrawn: false, annotations_json: "{}")
+  end
+
+  # A title that is only the document's own address is no title.
+  def test_an_address_standing_as_title_prints_no_work_line
+    with_library do
+      lines = run_cli(%w[search belija]).lines.map(&:chomp)
+      at = lines.index { |text| text.start_with?("urn:nabu:oracc:addr:1 ") }
+      refute lines[at + 1].start_with?("  from:"), lines[at + 1]
+    end
+  end
+
+  # Under the hit's header, the work it comes from: title — author, the
+  # parts held; no line when the document holds neither.
+  def test_a_hit_names_the_work_it_comes_from
+    with_library do
+      lines = run_cli(%w[search belija]).lines.map(&:chomp)
+      at = lines.index { |text| text.start_with?("urn:nabu:oracc:letter:1 ") }
+      assert_equal "  from: Letter — Abi-ili", lines[at + 1]
+      bare = lines.index { |text| text.start_with?("urn:nabu:oracc:bare:1 ") }
+      refute lines[bare + 1].start_with?("  from:"), "no title, no author: no line"
+    end
   end
 
   def test_the_hit_line_names_the_lect_date_kind_place_and_licence

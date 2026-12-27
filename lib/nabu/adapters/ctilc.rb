@@ -3,6 +3,7 @@
 require "fileutils"
 
 require_relative "../fetch/file_fetch"
+require_relative "../redirect_follow"
 
 module Nabu
   module Adapters
@@ -354,19 +355,25 @@ module Nabu
         tail.rstrip.end_with?("</DOCUMENT>")
       end
 
+      # One work. Whether a failed request is asked again is the shared
+      # rule (Nabu::DroppedWire, through RedirectFollow's bounded retry):
+      # a dropped wire is, a certificate failure or a refusal never is.
       def get_work(name)
         url = "#{WORK_URL}?fitxer=#{name}"
-        response = FileFetch.default_http.get(url)
-        raise Nabu::FetchError, "ctilc work crawl: HTTP #{response.status} for #{url}" unless response.status == 200
-
-        body = response.body.to_s
+        body = work_body(url)
         unless body.rstrip.end_with?("</DOCUMENT>")
           raise Nabu::FetchError, "ctilc work crawl: body for #{url} does not end with </DOCUMENT> " \
                                   "(an error page is never persisted as a work)"
         end
         body
-      rescue Faraday::Error => e
-        raise Nabu::FetchError, "ctilc work crawl: transport error for #{url}: #{e.message}"
+      end
+
+      def work_body(url)
+        response, = RedirectFollow.get(url, http: FileFetch.default_http, error: Nabu::FetchError,
+                                            tries: RedirectFollow::TRANSIENT_TRIES)
+        response.body.to_s
+      rescue Nabu::FetchError => e
+        raise Nabu::FetchError, "ctilc work crawl: #{e.message}"
       end
 
       # Non-destructive replacement (the house retention contract): the

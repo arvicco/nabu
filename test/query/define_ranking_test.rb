@@ -21,7 +21,7 @@ module Query
     def test_every_line_of_the_rule_file_carries_a_reason
       data = YAML.safe_load_file(Nabu::Query::DefineRanking::DEFAULT_PATH)
       lines = data.fetch("dictionary_order") + data.fetch("entry_order") + data.fetch("names") +
-              data.fetch("supplements") + data.fetch("languages").values.flatten
+              data.fetch("supplements") + data.fetch("sense_shelves") + data.fetch("languages").values.flatten
       lines.each { |line| refute line["reason"].to_s.strip.empty?, "no reason on #{line.inspect}" }
     end
 
@@ -122,6 +122,20 @@ module Query
       group = ranking.rank(rows, term: "cyning").first
       assert_equal([2], group.rows.map { |r| r[:entry_row_id] })
       assert_empty group.supplements
+    end
+
+    # -- sense shelves (the grouped overview's sense banks) ---------------------
+
+    def test_the_sense_bank_is_declared_and_others_are_not
+      assert ranking.sense_shelf?("dcs-senses")
+      refute ranking.sense_shelf?("dcs-lexicon")
+      refute ranking.sense_shelf?("mw")
+    end
+
+    def test_a_sense_shelf_line_without_a_reason_is_a_load_error
+      data = YAML.safe_load_file(Nabu::Query::DefineRanking::DEFAULT_PATH)
+      data["sense_shelves"] << { "dictionary" => "new-bank" }
+      assert_raises(Nabu::Error) { Nabu::Query::DefineRanking.new(data) }
     end
 
     def test_a_names_only_dictionary_follows_the_common_nouns

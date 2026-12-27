@@ -1,0 +1,20 @@
+pmh:   # 02-sources row 838
+  adapter: Nabu::Adapters::Pmh
+  adopted: "2026-12-26"
+  # romance: Portuguese laws, town charters and customaries (the Latin-to-vernacular
+  # continuum, the iforal precedent).
+  axes: [romance]
+  wired: true   # first sync verified 2026-12-26
+  # EXPECT (dry parse of the full real pair, 2026-12-26): 1 document / 976 passages
+  # (982 hOCR pages, 6 blank); the pair is about 1.6 MB (searchtext 1,613,961 B,
+  # pageindex 12,606 B). Measured OCR wordlike share 0.80. Probe: nabu search Viana
+  # --source pmh → urn:nabu:pmh:leges-1:725 (the Viana foral of 1258).
+  sync_policy: manual
+  # Portugaliae Monumenta Historica, Leges et Consuetudines vol. I (Lisbon: Academia
+  # Real das Sciencias, 1856; ed. Alexandre Herculano): the Forum Iudicum and the
+  # councils, the general laws of Afonso II, Sancho II and Afonso III, the forais (town
+  # charters) from the 11th century to the end of Afonso III's reign, and the Costumes e
+  # foros — as the archive.org scan (ARLIMA's upload of a Google scan, Public Domain
+  # Mark), page grain over the hOCR derivative pair (IaScanShelf), UNCORRECTED OCR
+  # declared. The census (25 title-query items) and the rejected grains are reconciled
+  # in the adapter.

@@ -815,6 +815,98 @@ class EpidocParserTest < Minitest::Test
     refute(texts.any? { |text| text.include?("παραλείπωμεν") })
   end
 
+  # --- <choice>: one reading in the text, the other kept beside it ------------
+  #
+  # A TEI <choice> holds two readings of one place; the text carries the
+  # edition's intended one by the house preference corr > reg > lem > expan
+  # > first child (CelticLeiden), and every reading not shown rides the
+  # "choices" annotation. Real samples under perseus/choice/ (see the
+  # fixture README): Livy (Weissenborn–Müller), whose transcription keeps
+  # the print's misprints as <sic> beside the editor's <corr>, and the
+  # Aeneid's <orig>/<reg> spelling pair.
+
+  CHOICE_FIXTURES = File.join(FIXTURES, "choice/data")
+  LIVY_CHOICE_PATH = File.join(CHOICE_FIXTURES, "phi0914/phi001/phi0914.phi001.perseus-lat2.xml")
+  LIVY_CHOICE_URN = "urn:cts:latinLit:phi0914.phi001.perseus-lat2"
+  AENEID_CHOICE_PATH = File.join(CHOICE_FIXTURES, "phi0690/phi003/phi0690.phi003.perseus-lat2.xml")
+  AENEID_CHOICE_URN = "urn:cts:latinLit:phi0690.phi003.perseus-lat2"
+
+  def parse_livy_choice
+    parser.parse(LIVY_CHOICE_PATH, urn: LIVY_CHOICE_URN, language: "lat")
+  end
+
+  def test_choice_text_reads_the_correction_never_the_misprint
+    section = passage_at(parse_livy_choice, LIVY_CHOICE_URN, "21.1.1")
+
+    assert_includes section.text, "Hannibale duce Carthaginienses cum populo Romano gessere."
+    refute_includes section.text, "Uarthagmienses"
+    refute_includes section.text, "nomano"
+  end
+
+  def test_choice_keeps_the_reading_not_shown_as_an_annotation
+    section = passage_at(parse_livy_choice, LIVY_CHOICE_URN, "21.1.1")
+
+    assert_equal [{ "shown" => "corr", "sic" => "Uarthagmienses", "corr" => "Carthaginienses" },
+                  { "shown" => "corr", "sic" => "nomano", "corr" => "Romano" }],
+                 section.annotations["choices"]
+  end
+
+  def test_choice_prefers_the_correction_whichever_order_upstream_wrote
+    section = passage_at(parse_livy_choice, LIVY_CHOICE_URN, "22.2.1")
+
+    assert_includes section.text, "pervenisse fama erat"
+    assert_equal [{ "shown" => "corr", "corr" => "fama", "sic" => "falna" }], section.annotations["choices"]
+  end
+
+  def test_choice_inside_other_markup_reads_one_reading_without_fusing_words
+    doc = parse_livy_choice
+
+    assert_includes passage_at(doc, LIVY_CHOICE_URN, "4.17.1").text, "Tolumnium Ueientium regem ac Veientes"
+    assert_includes passage_at(doc, LIVY_CHOICE_URN, "1.8.3").text, "putant; me haud paenitet"
+  end
+
+  def test_passages_without_a_choice_are_unchanged
+    section = passage_at(parse_livy_choice, LIVY_CHOICE_URN, "1.1.1")
+
+    assert section.text.start_with?("iam primum omnium satis constat Troia capta"), section.text
+    refute section.annotations.key?("choices")
+  end
+
+  def test_choice_reads_the_regularized_spelling_and_keeps_the_original
+    doc = parser.parse(AENEID_CHOICE_PATH, urn: AENEID_CHOICE_URN, language: "lat")
+    line = passage_at(doc, AENEID_CHOICE_URN, "2.197")
+
+    assert_equal "quos neque Tydides, nec Larisaeus Achilles,", line.text
+    assert_equal [{ "shown" => "reg", "orig" => "Larissaeus", "reg" => "Larisaeus" }], line.annotations["choices"]
+    assert_equal "inclusit patribusque dedit gestare Latinis.", passage_at(doc, AENEID_CHOICE_URN, "12.211").text
+  end
+
+  def test_choice_reads_the_expansion_of_an_abbreviation
+    doc = parser.parse(CYPRIA_PATH, urn: CYPRIA_URN, language: "grc")
+    choices = doc.passages.flat_map { |p| p.annotations.fetch("choices", []) }.select { |c| c.key?("abbr") }
+
+    assert_includes choices, { "shown" => "expan", "abbr" => "κτὰ", "expan" => "κατὰ" }
+    assert(choices.all? { |choice| choice["shown"] == "expan" }, choices.inspect)
+    choices.each do |choice|
+      passage = doc.passages.find { |p| p.annotations.fetch("choices", []).include?(choice) }
+      assert_includes passage.text, choice["expan"]
+    end
+  end
+
+  def test_an_apparatus_branch_never_competes_for_the_text
+    # Formulae's per-source policy mutes <expan>: the printed <abbr> stays.
+    path = File.expand_path("../fixtures/formulae-open/data/freising/bitterauf1019/" \
+                            "freising.bitterauf1019.lat001.xml", __dir__)
+    with_apparatus = parser.parse(path, urn: "urn:cts:formulae:freising.bitterauf1019.lat001",
+                                        language: "lat", apparatus: %w[expan])
+    text = with_apparatus.passages.map(&:text).join(" ")
+
+    assert_includes text, "Unde —possideat aevis temporibus (= 748)"
+    refute_includes text, "commutationes"
+    assert(with_apparatus.passages.none? { |p| p.annotations.key?("choices") },
+           "a muted branch is apparatus, not a reading: one reading left, nothing to annotate")
+  end
+
   # --- Streaming proof --------------------------------------------------------
 
   def test_implementation_streams_and_never_builds_a_full_document_dom

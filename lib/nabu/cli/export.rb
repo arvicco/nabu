@@ -332,9 +332,15 @@ module Nabu
       Token arrays need --format jsonl (the default here). A pair draws on
       both sides: under --license-class both classes must be allowed.
 
+      --renderings LEMMA also prints, after the file lines, the read answer
+      the pairs hold for one lemma of the base over the whole work: the
+      lemmas each witness writes in the verses where the base has it, with
+      the verses they share (`nabu align --renderings`, the same answer).
+
       Examples:
         nabu export align MARK 2 --with-morph
         nabu export align --work nt --base greek-nt --witness gothic-nt,marianus --with-morph
+        nabu export align --work nt --with-morph --renderings λόγος
         nabu export align "MATT 5.1-5.12" --format csv --license-class open,attribution
     HELP
     table_options
@@ -344,6 +350,9 @@ module Nabu
     option :witness, type: :string, banner: "LABEL[,LABEL...]", desc: "Pair the base only with these witnesses"
     option :with_morph, type: :boolean, default: false,
                         desc: "Add each side's gold tokens: form, lemma, decoded morphology"
+    option :renderings, type: :string, banner: "LEMMA",
+                        desc: "Also print how each witness renders this lemma of the base across the work " \
+                              "(`nabu align --renderings`: the lemmas in the same verses, with their counts)"
     def align(*ref_parts)
       if options[:with_morph] && options[:format] == "csv"
         raise Thor::Error, "export align: --with-morph carries token arrays — use --format jsonl"
@@ -356,6 +365,7 @@ module Nabu
                                                base: options[:base], witnesses: list(options[:witness]),
                                                with_morph: options[:with_morph])
           report(writer.write(table))
+          print_renderings(catalog, fulltext, registry, table) if options[:renderings]
         end
       end
     end
@@ -437,6 +447,21 @@ module Nabu
       end
     rescue Nabu::ValidationError => e
       raise Thor::Error, e.message
+    end
+
+    # The renderings of --renderings LEMMA over the exported work, with the
+    # export's own base and witnesses: the answer `nabu align --renderings`
+    # prints, after the file lines.
+    def print_renderings(catalog, fulltext, registry, table)
+      result = Nabu::Query::AlignRenderings.new(catalog: catalog, fulltext: fulltext, registry: registry)
+                                           .run(options[:renderings], work: table.work_id, base: options[:base],
+                                                                      witnesses: list(options[:witness]))
+      languages = Nabu::Languages.new(catalog: catalog)
+      say ""
+      Nabu::Query::AlignRenderings.lines(result, name: ->(code) { code && languages.name(code) })
+                                  .each { |line| say line }
+    rescue Nabu::Query::AlignRenderings::Error => e
+      raise Thor::Error, "export align: #{e.message}"
     end
 
     def list(value) = value.to_s.split(",").map(&:strip).reject(&:empty?)

@@ -1,0 +1,450 @@
+---
+sources:
+- source: dcs
+  source_name: Digital Corpus of Sanskrit (DCS) — gold lemmatized CoNLL-U
+  license: 'CC BY 4.0 (verbatim, dcs/data/conllu/readme.md: "The data in this directory
+    are licensed …'
+  license_class: attribution
+- source: monlam-lexicon
+  source_name: Monlam Tibetan headword lists (MonlamIT/Tibetan-Lexicon)
+  license: Apache-2.0 (in-repo LICENSE.txt, © 2024 Monlam IT, verified 2026-08-29;
+    the repo holds on…
+  license_class: attribution
+- source: oracc
+  source_name: ORACC — Open Richly Annotated Cuneiform Corpus
+  license: CC0 (read per-project from metadata.json)
+  license_class: open
+- source: ptg
+  source_name: Pentaglot Dictionary of Buddhist Terms — Sanskrit–Manchu–Mongolian–Chinese
+    (DILA TEI edit…
+  license: 'CC BY-SA 3.0 TW — verbatim (glossaries.dila.edu.tw/glossaries/PTG): "We
+    believe this text…'
+  license_class: attribution
+- source: sl-lexica
+  source_name: sl-lexica — Slovenian historical dictionary shelf (ZRC SAZU / CLARIN.SI)
+  license: CC BY 4.0 (verbatim dc.rights of all three CLARIN.SI records — hdl 11356/1114
+    Pleteršnik,…
+  license_class: attribution
+- source: starling
+  source_name: StarLing / Tower of Babel — etymological databases (Pokorny IEW + PIET
+    + Vasmer + Germani…
+  license: 'Free for any use with acknowledgment (G. Starostin, e-mail 2026-07-15:
+    "all etymological …'
+  license_class: attribution
+- source: wiktionary-sa
+  source_name: Wiktionary Sanskrit — kaikki.org machine-readable extract
+  license: 'CC-BY-SA + GFDL (verbatim kaikki.org/dictionary/: "This data is made available
+    under the …'
+  license_class: attribution
+- source: wilkens-oui
+  source_name: Wilkens — Handwörterbuch des Altuigurischen (Old Uyghur–German–Turkish,
+    2021)
+  license: CC BY-SA 4.0 — the Universitätsverlag Göttingen handle page (read 2026-10-22)
+    and the boo…
+  license_class: attribution
+dictionaries:
+- dictionary: dcs-lexicon
+  title: DCS lexicon — the Digital Corpus of Sanskrit's lemma list (meanings)
+  language: san
+  source: dcs
+- dictionary: dcs-senses
+  title: DCS senses — the Digital Corpus of Sanskrit's WordNet-shaped sense bank
+  language: san
+  source: dcs
+- dictionary: monlam-lexicon
+  title: Monlam Tibetan headword lists (MonlamIT/Tibetan-Lexicon)
+  language: bod
+  source: monlam-lexicon
+- dictionary: oracc-dcclt-sux
+  title: ORACC glossary — dcclt (sux)
+  language: sux
+  source: oracc
+- dictionary: oracc-epsd2-admin-ur3-sux
+  title: ORACC glossary — epsd2/admin/ur3 (sux)
+  language: sux
+  source: oracc
+- dictionary: ptg-san
+  title: Pentaglot (DILA) — Sanskrit
+  language: san
+  source: ptg
+- dictionary: besedje16
+  title: Besedje slovenskega knjižnega jezika 16. stoletja (Words of the 16th-Century
+    Slovenian Literary Language, 1550–1603)
+  language: sl
+  source: sl-lexica
+- dictionary: starling-koret
+  title: Korean etymology (the Korean database of the Altaic Etymological Dictionary
+    package; StarLing database)
+  language: qfa-kor-pro
+  source: starling
+- dictionary: starling-lexstat-alt
+  title: 'Altaic (all five branches: Turkic, Mongolian, Tungus-Manchu, Korean, Japanese
+    — the package''s union table) lexicostatistical wordlist (StarLing Altaic package
+    LEXSTAT/alt; cognation numbers into the Altaic database altet)'
+  language: tut
+  source: starling
+- dictionary: starling-lexstat-kor
+  title: Korean dialect lexicostatistical wordlist (StarLing Altaic package LEXSTAT/kor;
+    cognation numbers into the Korean database koret)
+  language: qfa-kor
+  source: starling
+- dictionary: wiktionary-sa
+  title: Wiktionary — Sanskrit (kaikki.org extract)
+  language: san
+  source: wiktionary-sa
+- dictionary: wilkens-oui
+  title: Wilkens 2021 — Handwörterbuch des Altuigurischen (Altuigurisch–Deutsch–Türkisch)
+  language: oui
+  source: wilkens-oui
+- dictionary: oracc-babcity-akk-x-neobab
+  title: ORACC glossary — babcity (akk-x-neobab)
+  language: akk-x-neobab
+  source: oracc
+- dictionary: oracc-balt-akk-x-neobab
+  title: ORACC glossary — balt (akk-x-neobab)
+  language: akk-x-neobab
+  source: oracc
+- dictionary: oracc-borsippa-akk-x-neobab
+  title: ORACC glossary — borsippa (akk-x-neobab)
+  language: akk-x-neobab
+  source: oracc
+- dictionary: oracc-epsd2-admin-oakk-sux
+  title: ORACC glossary — epsd2/admin/oakk (sux)
+  language: sux
+  source: oracc
+labels:
+  dcs-lexicon:
+    language_name: Sanskrit
+    family: ine
+    branch: iir
+  dcs-senses:
+    language_name: Sanskrit
+    family: ine
+    branch: iir
+  monlam-lexicon:
+    language_name: Tibetan
+    family: sit
+    branch: tbq
+  oracc-dcclt-sux:
+    language_name: Sumerian
+    family: sux
+  oracc-epsd2-admin-ur3-sux:
+    language_name: Sumerian
+    family: sux
+  ptg-san:
+    language_name: Sanskrit
+    family: ine
+    branch: iir
+  besedje16:
+    language_name: Slovene
+    family: ine
+    branch: ine-bsl
+  starling-koret:
+    lect: qfa-kor:pro
+    language_name: Proto-Koreanic
+    lect_name: Proto-Koreanic
+    family: qfa-kor
+  starling-lexstat-alt:
+    language_name: Altaic
+    family: tut
+  starling-lexstat-kor:
+    language_name: Koreanic
+    family: qfa-kor
+  wiktionary-sa:
+    language_name: Sanskrit
+    family: ine
+    branch: iir
+  wilkens-oui:
+    language_name: Old Uyghur
+    family: trk
+  oracc-babcity-akk-x-neobab:
+    lect: akk:nb
+    language_name: Akkadian
+    lect_name: Neo-Babylonian Akkadian
+    family: afa
+    branch: sem
+  oracc-balt-akk-x-neobab:
+    lect: akk:nb
+    language_name: Akkadian
+    lect_name: Neo-Babylonian Akkadian
+    family: afa
+    branch: sem
+  oracc-borsippa-akk-x-neobab:
+    lect: akk:nb
+    language_name: Akkadian
+    lect_name: Neo-Babylonian Akkadian
+    family: afa
+    branch: sem
+  oracc-epsd2-admin-oakk-sux:
+    language_name: Sumerian
+    family: sux
+entries:
+- dictionary: dcs-lexicon
+  urn: urn:nabu:dict:dcs-lexicon:53599
+  entry_id: '53599'
+  key_raw: arhat
+  headword: arhat
+  headword_folded: arhat
+  gloss: deserving; entitled to (acc.); used in a respectful address (acc.); worthy;
+    venerable; respectable; praised; celebrated
+  body: |-
+    arhat (adj)
+    deserving; entitled to (acc.); used in a respectful address (acc.); worthy; venerable; respectable; praised; celebrated
+- dictionary: dcs-lexicon
+  urn: urn:nabu:dict:dcs-lexicon:53600
+  entry_id: '53600'
+  key_raw: arhant
+  headword: arhant
+  headword_folded: arhant
+  gloss: a Buddha who is still a candidate for; a Jaina; an Arhat or superior divinity
+    with the Jainas; the highest rank in the Buddhist hierarchy
+  body: |-
+    arhant (m)
+    a Buddha who is still a candidate for; a Jaina; an Arhat or superior divinity with the Jainas; the highest rank in the Buddhist hierarchy
+- dictionary: dcs-lexicon
+  urn: urn:nabu:dict:dcs-lexicon:156118
+  entry_id: '156118'
+  key_raw: arh
+  headword: arh
+  headword_folded: arh
+  gloss: to deserve; to merit; to be worthy of; to be allowed to; to be able; to counterbalance
+  body: |-
+    arh (1. Ā.)
+    to deserve; to merit; to be worthy of; to be allowed to; to be able; to counterbalance
+- dictionary: dcs-lexicon
+  urn: urn:nabu:dict:dcs-lexicon:167592
+  entry_id: '167592'
+  key_raw: arha
+  headword: arha
+  headword_folded: arha
+  gloss: meriting; deserving; worthy of; being entitled to; becoming ; proper; fit;
+    costing
+  body: |-
+    arha (adj)
+    meriting; deserving; worthy of; being entitled to; becoming ; proper; fit; costing
+- dictionary: dcs-lexicon
+  urn: urn:nabu:dict:dcs-lexicon:215395
+  entry_id: '215395'
+  key_raw: arh
+  headword: arh
+  headword_folded: arh
+  gloss: "[gramm.] root arh"
+  body: |-
+    arh (m)
+    [gramm.] root arh
+- dictionary: dcs-lexicon
+  urn: urn:nabu:dict:dcs-lexicon:215650
+  entry_id: '215650'
+  key_raw: arha
+  headword: arha
+  headword_folded: arha
+  gloss: "[gramm.] root arh"
+  body: |-
+    arha (m)
+    [gramm.] root arh
+- dictionary: dcs-senses
+  urn: urn:nabu:dict:dcs-senses:43021
+  entry_id: '43021'
+  key_raw: Arhat
+  headword: Arhat
+  headword_folded: arhat
+  gloss: a Buddhist who has attained nirvana
+  body: |-
+    Arhat — a Buddhist who has attained nirvana
+    WordNet 2.1: 09396
+    supersense: person (18)
+- dictionary: dcs-senses
+  urn: urn:nabu:dict:dcs-senses:127948
+  entry_id: '127948'
+  key_raw: Arhat
+  headword: Arhat
+  headword_folded: arhat
+  gloss: a Jaina Arhat
+  body: Arhat — a Jaina Arhat
+- dictionary: dcs-senses
+  urn: urn:nabu:dict:dcs-senses:133297
+  entry_id: '133297'
+  key_raw: arh
+  headword: arh
+  headword_folded: arh
+  gloss: "[gramm.] root arh"
+  body: arh — [gramm.] root arh
+- dictionary: monlam-lexicon
+  urn: urn:nabu:dict:monlam-lexicon:grand:ཨཱརཿ
+  entry_id: grand:ཨཱརཿ
+  key_raw: ཨཱརཿ
+  headword: ཨཱརཿ
+  headword_folded: arh
+  gloss:
+  body: Listed in the Monlam Grand Dictionary (MonlamIT/Tibetan-Lexicon headword list
+    — upstream publishes headwords only; no definition is licensed)
+- dictionary: oracc-dcclt-sux
+  urn: urn:nabu:dict:oracc-dcclt-sux:o0024436
+  entry_id: o0024436
+  key_raw: arha[half brick]N
+  headword: arha
+  headword_folded: arha
+  gloss: half brick
+  body: |-
+    arha — half brick (N)
+    1. half brick
+    forms: ar-hu-um, SIG₄-AB₂
+- dictionary: oracc-epsd2-admin-ur3-sux
+  urn: urn:nabu:dict:oracc-epsd2-admin-ur3-sux:o0024436
+  entry_id: o0024436
+  key_raw: arha[half brick]N
+  headword: arha
+  headword_folded: arha
+  gloss: half brick
+  body: |-
+    arha — half brick (N)
+    1. half brick
+    forms: ar-ha, ar-ha-še₃, ar-ha-ta
+- dictionary: ptg-san
+  urn: urn:nabu:dict:ptg-san:p006.2
+  entry_id: p006.2
+  key_raw: p006.2
+  headword: arhat
+  headword_folded: arhat
+  gloss: 應供
+  body: |-
+    Sanskrit: arhat
+    Manchu: bata be etehe
+    Mongolian: daiin ig darugsan
+    Chinese: 應供
+- dictionary: besedje16
+  urn: urn:nabu:dict:besedje16:000366
+  entry_id: '000366'
+  key_raw: arha
+  headword: arha
+  headword_folded: arha
+  gloss:
+  body: 'arha sam. ž ♦ P: 2 (TO 1564, TC 1575)'
+- dictionary: starling-koret
+  urn: urn:nabu:dict:starling-koret:26
+  entry_id: '26'
+  key_raw: "*árh"
+  headword: árh
+  headword_folded: arh
+  gloss: egg
+  body: |-
+    Russian meaning: яйцо
+    Modern Korean: al
+    Middle Korean: ár (árh-)
+    Comments: Nam 346, KED 1088.
+- dictionary: starling-lexstat-alt
+  urn: urn:nabu:dict:starling-lexstat-alt:24.ako
+  entry_id: 24.ako
+  key_raw: ár(h)
+  headword: ár(h)
+  headword_folded: arh
+  gloss: egg
+  body: |-
+    Language: Middle Korean
+    Wordlist item: #24 egg
+    Altaic etymology: #411
+    Century (header row): 15
+- dictionary: starling-lexstat-kor
+  urn: urn:nabu:dict:starling-lexstat-kor:24.ako
+  entry_id: 24.ako
+  key_raw: ár(h)
+  headword: ár(h)
+  headword_folded: arh
+  gloss: egg
+  body: |-
+    Language: Middle Korean
+    Wordlist item: #24 egg
+    Korean etymology: #26
+    Century (header row): 15
+- dictionary: wiktionary-sa
+  urn: urn:nabu:dict:wiktionary-sa:अर्हत्:adj
+  entry_id: अर्हत्:adj
+  key_raw: अर्हत्
+  headword: अर्हत्
+  headword_folded: arhat
+  gloss: deserving, entitled to (+ accusative) (RV.)
+  body: |-
+    From the present participle of अर्हति (arhati, “to deserve”). From the root अर्ह् (arh) + -अत् (-at).
+    1. deserving, entitled to (+ accusative) (RV.)
+    2. (used in a respectful address for अर्हसि (arhasi) Pāṇ. 3-2, 133) able, allowed to (+accusative) (RV.)
+    3. worthy, venerable, respectable (ŚBr., AitBr. etc.)
+- dictionary: wiktionary-sa
+  urn: urn:nabu:dict:wiktionary-sa:अर्हत्:noun
+  entry_id: अर्हत्:noun
+  key_raw: अर्हत्
+  headword: अर्हत्
+  headword_folded: arhat
+  gloss: arhat; a buddha who is still a candidate for nirvana
+  body: |-
+    From the present participle of अर्हति (arhati, “to deserve”). From the root अर्ह् (arh) + -अत् (-at).
+    1. arhat; a buddha who is still a candidate for nirvana
+    2. (= क्षपणक (kṣapaṇaka)) a Jain
+    3. an arhat or superior divinity with the Jains
+- dictionary: wiktionary-sa
+  urn: urn:nabu:dict:wiktionary-sa:अर्ह्:root
+  entry_id: अर्ह्:root
+  key_raw: अर्ह्
+  headword: अर्ह्
+  headword_folded: arh
+  gloss: to deserve, merit, be worthy of
+  body: |-
+    From Proto-Indo-European *h₂elgʷʰ- (“to be worth; value; gain”). See अर्हति (árhati) and अर्घ (arghá, “price, value”) for more.
+    1. to deserve, merit, be worthy of
+    2. to have a claim to
+    3. to be entitled to (accusative case)
+- dictionary: wilkens-oui
+  urn: urn:nabu:dict:wilkens-oui:arhant
+  entry_id: arhant
+  key_raw: arhant
+  headword: arhant
+  headword_folded: arhant
+  gloss: Ehrwürdiger
+  body: |-
+    arhant < Sogd. ʾrxʾnt < Skt. arhat Ehrwürdiger || saygıdeğer (kişi); j-d, der sich auf der vierten Stufe des Heilsweges befindet || kurtuluş yolunun dördüncü aşamasında olan rahip; Heiliger || evliya, kutsal; (c, m) Mönch, Apostel || rahip ,seçkin‘, peygamber (vgl./krş. Sogd. rxʾnt, Man.-Sogd. rhnd, TochA ārānt, TochB arhānte, arahānte, Khotansak. arahanda-, Prakrit arahaṃta-, Mo. arqand, arqad)
+    German: Ehrwürdiger; j-d, der sich auf der vierten Stufe des Heilsweges befindet; Heiliger; (c, m) Mönch, Apostel
+    Turkish: saygıdeğer (kişi); kurtuluş yolunun dördüncü aşamasında olan rahip; evliya, ku
+- dictionary: oracc-babcity-akk-x-neobab
+  urn: urn:nabu:dict:oracc-babcity-akk-x-neobab:x000000830
+  entry_id: x000000830
+  key_raw: arhā[every month]AV
+  headword: arhā
+  headword_folded: arha
+  gloss: every month
+  body: |-
+    arhā — every month (AV)
+    1. monthly
+    forms: ITI.A.TA.A₄, ITI-AM₃
+- dictionary: oracc-balt-akk-x-neobab
+  urn: urn:nabu:dict:oracc-balt-akk-x-neobab:x000002590
+  entry_id: x000002590
+  key_raw: arhā[every month]AV
+  headword: arhā
+  headword_folded: arha
+  gloss: every month
+  body: |-
+    arhā — every month (AV)
+    1. every month
+    forms: ITI
+- dictionary: oracc-borsippa-akk-x-neobab
+  urn: urn:nabu:dict:oracc-borsippa-akk-x-neobab:x000000980
+  entry_id: x000000980
+  key_raw: arhā[every month]AV
+  headword: arhā
+  headword_folded: arha
+  gloss: every month
+  body: |-
+    arhā — every month (AV)
+    1. every month
+    2. monthly
+    forms: ITI, ITI-us-su
+- dictionary: oracc-epsd2-admin-oakk-sux
+  urn: urn:nabu:dict:oracc-epsd2-admin-oakk-sux:o0024436
+  entry_id: o0024436
+  key_raw: arha[half brick]N
+  headword: arha
+  headword_folded: arha
+  gloss: half brick
+  body: |-
+    arha — half brick (N)
+    1. half brick
+    forms: ar-hu

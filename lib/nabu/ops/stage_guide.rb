@@ -312,6 +312,9 @@ module Nabu
       stage :lemma_rollups, "lemma rollups",
             "Re-aggregates lemma attestations by language, century, grade and source — the precompiled " \
             "tables behind `nabu lemma` and `language --curve/--mixing`."
+      stage :century_words, "century words",
+            "Counts the words of the dated library century by century, from the search index's own count of " \
+            "each passage — the denominator of the rate per million words in `vocab --by-century`."
       stage :form_tables, "form tables",
             "Parses the Sanskrit form-to-lemma file and the LiLa Latin lemma bank into indexed lookup tables, " \
             "so `define` answers an inflected Sanskrit form or a Latin spelling variant without reading either " \

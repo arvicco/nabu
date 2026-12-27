@@ -14,7 +14,7 @@ files:
   - path: UnicodeData.txt
     url: https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt
     whole: false
-    trim: 21 of 40,575 lines — representative code points across scripts (Latin, Greek, Hebrew, Runic, Old Italic, Egyptian), a control, combining mark, canonical/compat/fraction decompositions, numeric values, and the CJK/Hangul First/Last range pairs; recipe in README.md
+    trim: 40 of 40,575 lines — representative code points across scripts (Latin, Greek, Hebrew, Runic, Old Italic, Egyptian, and the generic-card cast — Phoenician, the four Georgian forms of AN, Old Persian, Ogham, Linear B, Glagolitic), a control, combining mark, canonical/compat/fraction decompositions, numeric values, and the CJK/Hangul First/Last range pairs; recipe in README.md
   # P86-1 (owner ruling 2026-08-28): the member-context tier. All members ride the ONE
   # UCD.zip artifact (the adapter's actual fetch); per-member URLs below
   # name the same content's standalone form for reference. confusables.txt
@@ -22,7 +22,7 @@ files:
   - path: Blocks.txt
     url: https://www.unicode.org/Public/17.0.0/ucd/Blocks.txt
     whole: false
-    trim: 18 real block rows of ~400, covering the identity cast; README.md
+    trim: 27 real block rows of ~400, covering the identity cast; README.md
   - path: Scripts.txt
     url: https://www.unicode.org/Public/17.0.0/ucd/Scripts.txt
     whole: false
@@ -30,7 +30,7 @@ files:
   - path: ScriptExtensions.txt
     url: https://www.unicode.org/Public/17.0.0/ucd/ScriptExtensions.txt
     whole: false
-    trim: a handful of real rows incl. 30FC (Hira Kana); README.md
+    trim: a handful of real rows incl. 30FC (Hira Kana) and 10FB (Geor Glag Latn); README.md
   - path: NameAliases.txt
     url: https://www.unicode.org/Public/17.0.0/ucd/NameAliases.txt
     whole: false
@@ -56,7 +56,7 @@ files:
   - path: NamesList.txt
     url: https://www.unicode.org/Public/17.0.0/ucd/NamesList.txt
     whole: false
-    trim: chart entries for the cast (05D0 aleph alias + crossref shapes); README.md
+    trim: chart entries for the cast (05D0 aleph alias + crossref shapes; 10900 and the Georgian AN cross-references); README.md
   - path: NamedSequences.txt
     url: https://www.unicode.org/Public/17.0.0/ucd/NamedSequences.txt
     whole: false

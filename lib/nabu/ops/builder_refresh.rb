@@ -16,7 +16,7 @@ module Nabu
                             :entry_facets, :lect_rows,
                             :dictionary_stats, :derge_titles,
                             :aes_titles,
-                            :lemma_rollups, :works, :form_tables)
+                            :lemma_rollups, :works, :form_tables, :century_words)
 
       # The builders in run order — each one's wall time is a stage_timings
       # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
@@ -39,6 +39,7 @@ module Nabu
         "aes titles",
         "works",
         "lemma rollups",
+        "century words",
         "form tables"
       ].freeze
       KIND = "builders"
@@ -160,6 +161,10 @@ module Nabu
         # `lemma` / `language --curve/--mixing` desks follow every refresh.
         timer.stage("lemma rollups")
         lemma_rollups = Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+        # The words of the dated library per century (Store::CenturyWords),
+        # off the same live index and the timeline just re-projected.
+        timer.stage("century words")
+        century_words = Store::CenturyWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
         # The precompiled form tables behind define's Sanskrit and Latin
         # fallbacks (Query::FormTables): f(canonical) only, self-stamped —
         # rebuilt when a canonical file or the shaping code moved, kept
@@ -172,7 +177,8 @@ module Nabu
                     lect_rows: lect_rows,
                     dictionary_stats: dictionary_stats, derge_titles: derge_titles,
                     aes_titles: aes_titles,
-                    lemma_rollups: lemma_rollups, works: works, form_tables: form_tables)
+                    lemma_rollups: lemma_rollups, works: works, form_tables: form_tables,
+                    century_words: century_words)
       end
     end
   end

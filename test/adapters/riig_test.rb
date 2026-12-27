@@ -10,6 +10,11 @@ require "tmpdir"
 # records (test/fixtures/riig/README.md).
 class RiigTest < Minitest::Test
   include AdapterConformance
+  include RecordCrawlWireLaw
+
+  def wire_law_url = "#{Nabu::Adapters::Riig::DOCUMENT_BASE_URL}#{RECORD_IDS.first}.xml"
+  def wire_law_body = File.binread(File.join(FIXTURES, "documents", "#{RECORD_IDS.first}.xml"))
+  def wire_law_get = Nabu::Adapters::Riig.new(crawl_delay: 0).send(:get_record, RECORD_IDS.first)
 
   FIXTURES = Nabu::TestSupport.fixtures("riig")
 

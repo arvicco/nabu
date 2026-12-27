@@ -302,6 +302,69 @@ class CharCommandTest < Minitest::Test
     end
   end
 
+  # --- the generic card's own lines and entry points (Query::UnicodeCard) ---
+
+  def test_a_georgian_letter_names_its_case_pair_and_its_other_forms
+    with_char_catalog do |config|
+      seed_ucd(config)
+      out, = with_config(config) { run_cli(%w[char ა]) }
+      assert_match(/GEORGIAN LETTER AN — Lowercase Letter/, out)
+      assert_match(/related: Ა U\+1C90 \(uppercase\) · Ⴀ U\+10A0 \(same letter\) · ⴀ U\+2D00 \(same letter\)/, out)
+    end
+  end
+
+  def test_a_phoenician_letter_states_its_direction_and_its_hebrew_cross_reference
+    with_char_catalog do |config|
+      seed_ucd(config)
+      out, = with_config(config) { run_cli(%w[char 𐤀]) }
+      assert_match(/PHOENICIAN LETTER ALF — Other Letter/, out)
+      assert_match(/direction: right to left/, out)
+      assert_match(/see also: א U\+05D0 hebrew letter alef/, out)
+      payload = JSON.parse(with_config(config) { run_cli(%w[char 𐤀 --json]) }.first)
+      assert_equal "unicode", payload.fetch("kind")
+      assert_equal "PHOENICIAN LETTER ALF", payload.dig("unicode", "identity", "name")
+      assert_equal "PHOENICIAN LETTER ALF", payload.dig("universal", "name"), "the earlier key stays"
+    end
+  end
+
+  def test_script_extensions_are_named_on_the_card
+    with_char_catalog do |config|
+      seed_ucd(config)
+      out, = with_config(config) { run_cli(%w[char ჻]) }
+      assert_match(/also used in: Georgian · Glagolitic · Latin/, out)
+    end
+  end
+
+  def test_a_code_point_or_a_unicode_name_reaches_the_card
+    with_char_catalog do |config|
+      seed_ucd(config)
+      ["U+10900", "PHOENICIAN LETTER ALF", "phoenician letter alf"].each do |input|
+        out, = with_config(config) { run_cli(["char", input]) }
+        assert_match(/𐤀\s+U\+10900\s+·\s+Phoenician/, out, input)
+      end
+      fehu, = with_config(config) { run_cli(%w[char fehu]) }
+      assert_match(/RUNIC LETTER FEHU FEOH FE F — Other Letter/, fehu)
+    end
+  end
+
+  def test_a_name_shared_by_several_signs_lists_them
+    with_char_catalog do |config|
+      seed_ucd(config)
+      out, = with_config(config) { run_cli(["char", "georgian an"]) }
+      assert_match(/georgian an: 4 Unicode characters carry this in their name/, out)
+      assert_match(/Ⴀ\s+U\+10A0\s+GEORGIAN CAPITAL LETTER AN\s+·\s+Georgian/, out)
+    end
+  end
+
+  def test_a_mistyped_unicode_name_answers_the_nearest_names
+    with_char_catalog do |config|
+      seed_ucd(config)
+      out, = with_config(config) { run_cli(["char", "PHOENICIAN LETTER ALEF"]) }
+      assert_match(/No sign is held under "PHOENICIAN LETTER ALEF"/, out)
+      assert_match(/PHOENICIAN LETTER ALF 𐤀/, out)
+    end
+  end
+
   def test_universal_card_without_member_files_stays_the_p85_floor
     with_char_catalog do |config|
       seed_ucd(config, members: false)

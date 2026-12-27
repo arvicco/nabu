@@ -310,6 +310,7 @@ module Nabu
         return "module" if entry.feature_module?
         return "grant-gated — nabu sync #{entry.slug} to acknowledge" if entry.grant_required? || entry.blocked?
 
+        Nabu::Adapters.load_all!
         klass = Object.const_get(entry.adapter_class_name)
         return unless klass.respond_to?(:manual_acquisition)
 

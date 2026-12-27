@@ -12,6 +12,11 @@ require "tmpdir"
 class IgCyprusTest < Minitest::Test
   include AdapterConformance
   include StoreTestDB
+  include RecordCrawlWireLaw
+
+  def wire_law_url = record_url(RECORD_IDS.first)
+  def wire_law_body = File.binread(File.join(FIXTURES, "documents", "#{STEMS.first}.xml"))
+  def wire_law_get = Nabu::Adapters::IgCyprus.new(crawl_delay: 0).send(:get_record, RECORD_IDS.first)
 
   FIXTURES = Nabu::TestSupport.fixtures("ig-cyprus")
 

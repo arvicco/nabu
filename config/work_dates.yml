@@ -1,0 +1,323 @@
+# config/work_dates.yml — the work-level composition dates of classical works
+# (Nabu::WorkDates; consumer: Store::TimelineBuilder::WorkDates).
+#
+# Perseus and First1KGreek date an edition only by its print (the edition
+# class), and the concordance lanes date a Latin or Greek edition by its
+# AUTHOR (MQDQ's life span, the TLG canon's century) — so the First
+# Catilinarian read "106–43 BCE" and the Aeneid "70–19 BCE". A work's own
+# composition date is a different claim: the year a speech was delivered,
+# a play first produced, a poem written or published. No open bulk table
+# joins these to CTS work numbers (Wikidata carries TLG and Perseus AUTHOR
+# ids but no work-level CTS, TLG or PHI property, read 2026-12-26), so this
+# table states them one work at a time, each from a standard handbook.
+#
+# One row per CTS work urn (textgroup.work, no edition part). The lane
+# dates every original-language document whose urn names the work — any
+# edition, any source (perseus-latin, perseus-greek, first1k-greek, the
+# treebanks, cllg, csel) — with class "composition", axis_source
+# "work-dates", ranked ahead of the author-era composition rows.
+# Translations are never dated here.
+#
+#   not_before / not_after: signed historical years (negative = BCE, no 0)
+#   basis:    what the date is OF — delivered | performed | composed |
+#             published | written
+#   citation: the handbook (and, for a production year, the ancient
+#             witness) the date is read from — REQUIRED on every row
+#   note:     optional; a contested date's envelope is declared here
+#
+# Handbooks cited: OCD4 = S. Hornblower, A. Spawforth, E. Eidinow (eds.),
+# The Oxford Classical Dictionary, 4th ed. (Oxford 2012); Conte = G. B.
+# Conte, Latin Literature: A History, tr. J. B. Solodow (Baltimore 1994);
+# CHCL = P. E. Easterling, B. M. W. Knox (eds.), The Cambridge History of
+# Classical Literature I (1985) and E. J. Kenney, W. V. Clausen (eds.) II
+# (1982). Didascaliae and hypotheses are the ancient production notices
+# the handbooks read the play years from.
+works:
+  # -- Plautus and Terence (production years from the didascaliae) -------
+  urn:cts:latinLit:phi0119.phi016:
+    {not_before: -191, not_after: -191, basis: performed, citation: "didascalia (Megalesia, 191 BC); Conte"}
+  urn:cts:latinLit:phi0119.phi018:
+    {not_before: -200, not_after: -200, basis: performed, citation: "didascalia (Plebeian Games, 200 BC); Conte"}
+  urn:cts:latinLit:phi0134.phi001:
+    {not_before: -166, not_after: -166, basis: performed, citation: "didascalia (Megalesia, 166 BC); OCD4 s.v. Terence"}
+  urn:cts:latinLit:phi0134.phi002:
+    {not_before: -163, not_after: -163, basis: performed, citation: "didascalia (163 BC); OCD4 s.v. Terence"}
+  urn:cts:latinLit:phi0134.phi003:
+    {not_before: -161, not_after: -161, basis: performed, citation: "didascalia (Megalesia, 161 BC); OCD4 s.v. Terence"}
+  urn:cts:latinLit:phi0134.phi004:
+    {not_before: -161, not_after: -161, basis: performed, citation: "didascalia (Roman Games, 161 BC); OCD4 s.v. Terence"}
+  urn:cts:latinLit:phi0134.phi005:
+    {not_before: -165, not_after: -160, basis: performed, citation: "didascalia (failed 165, staged 160 BC); OCD4 s.v. Terence",
+     note: "first attempted 165 BC, completed at the third staging in 160 BC: the envelope of both"}
+  urn:cts:latinLit:phi0134.phi006:
+    {not_before: -160, not_after: -160, basis: performed, citation: "didascalia (funeral games of Aemilius Paullus, 160 BC); OCD4 s.v. Terence"}
+  # -- Cicero -------------------------------------------------------------
+  urn:cts:latinLit:phi0474.phi001:
+    {not_before: -81, not_after: -81, basis: delivered, citation: "OCD4 s.v. Tullius Cicero, Marcus"}
+  urn:cts:latinLit:phi0474.phi002:
+    {not_before: -80, not_after: -80, basis: delivered, citation: "OCD4 s.v. Tullius Cicero, Marcus"}
+  urn:cts:latinLit:phi0474.phi005:
+    {not_before: -70, not_after: -70, basis: delivered, citation: "OCD4 s.v. Tullius Cicero, Marcus (the Verrines, 70 BC)",
+     note: "the actio prima delivered and the actio secunda written for publication in the same year"}
+  urn:cts:latinLit:phi0474.phi009:
+    {not_before: -66, not_after: -66, basis: delivered, citation: "OCD4 s.v. Tullius Cicero, Marcus"}
+  urn:cts:latinLit:phi0474.phi013:
+    {not_before: -63, not_after: -63, basis: delivered, citation: "OCD4 s.v. Tullius Cicero, Marcus; Sallust, Cat. 31 (November–December 63 BC)"}
+  urn:cts:latinLit:phi0474.phi014:
+    {not_before: -63, not_after: -63, basis: delivered, citation: "OCD4 s.v. Tullius Cicero, Marcus"}
+  urn:cts:latinLit:phi0474.phi016:
+    {not_before: -62, not_after: -62, basis: delivered, citation: "OCD4 s.v. Tullius Cicero, Marcus"}
+  urn:cts:latinLit:phi0474.phi024:
+    {not_before: -56, not_after: -56, basis: delivered, citation: "OCD4 s.v. Tullius Cicero, Marcus"}
+  urn:cts:latinLit:phi0474.phi031:
+    {not_before: -52, not_after: -52, basis: published, citation: "OCD4 s.v. Tullius Cicero, Marcus; Asconius, In Milonianam",
+     note: "the speech held is the version Cicero wrote up after the trial of 52 BC"}
+  urn:cts:latinLit:phi0474.phi035:
+    {not_before: -44, not_after: -43, basis: delivered, citation: "OCD4 s.v. Tullius Cicero, Marcus (September 44 – April 43 BC)"}
+  urn:cts:latinLit:phi0474.phi037:
+    {not_before: -55, not_after: -55, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi039:
+    {not_before: -46, not_after: -46, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi040:
+    {not_before: -46, not_after: -46, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi043:
+    {not_before: -54, not_after: -51, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi048:
+    {not_before: -45, not_after: -45, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi049:
+    {not_before: -45, not_after: -45, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi050:
+    {not_before: -45, not_after: -44, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi051:
+    {not_before: -44, not_after: -44, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi052:
+    {not_before: -44, not_after: -44, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi055:
+    {not_before: -44, not_after: -44, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus; Conte"}
+  urn:cts:latinLit:phi0474.phi056:
+    {not_before: -62, not_after: -43, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus (the letters ad familiares, 62–43 BC)"}
+  urn:cts:latinLit:phi0474.phi057:
+    {not_before: -68, not_after: -44, basis: written, citation: "OCD4 s.v. Tullius Cicero, Marcus (the letters to Atticus, 68–44 BC)"}
+  # -- Caesar, Lucretius, Catullus, Sallust ---------------------------------
+  urn:cts:latinLit:phi0448.phi001:
+    {not_before: -52, not_after: -51, basis: published, citation: "OCD4 s.v. Iulius Caesar, Gaius; Conte",
+     note: "year-by-year or all at once after Alesia is debated; the books end with 52 BC and Hirtius' eighth book follows"}
+  urn:cts:latinLit:phi0448.phi002:
+    {not_before: -48, not_after: -44, basis: written, citation: "OCD4 s.v. Iulius Caesar, Gaius; Conte",
+     note: "unfinished at Caesar's death; the envelope runs from the events to 44 BC"}
+  urn:cts:latinLit:phi0550.phi001:
+    {not_before: -60, not_after: -54, basis: written, citation: "OCD4 s.v. Lucretius; Cicero, Q. fr. 2.10.3 (February 54 BC)"}
+  urn:cts:latinLit:phi0472.phi001:
+    {not_before: -61, not_after: -54, basis: written, citation: "OCD4 s.v. Valerius Catullus, Gaius; Conte"}
+  urn:cts:latinLit:phi0631.phi001:
+    {not_before: -43, not_after: -41, basis: written, citation: "OCD4 s.v. Sallust; Conte"}
+  urn:cts:latinLit:phi0631.phi002:
+    {not_before: -41, not_after: -39, basis: written, citation: "OCD4 s.v. Sallust; Conte"}
+  # -- Augustan poets and prose ---------------------------------------------
+  urn:cts:latinLit:phi0690.phi001:
+    {not_before: -42, not_after: -39, basis: composed, citation: "OCD4 s.v. Virgil; Conte"}
+  urn:cts:latinLit:phi0690.phi002:
+    {not_before: -37, not_after: -29, basis: composed, citation: "OCD4 s.v. Virgil; Conte"}
+  urn:cts:latinLit:phi0690.phi003:
+    {not_before: -29, not_after: -19, basis: composed, citation: "OCD4 s.v. Virgil; Conte; Donatus, Vita Vergilii 35",
+     note: "begun after the Georgics, unfinished at Virgil's death in 19 BC"}
+  urn:cts:latinLit:phi0893.phi001:
+    {not_before: -30, not_after: -13, basis: published, citation: "OCD4 s.v. Horace; Conte",
+     note: "books 1–3 published 23 BC, book 4 c. 13 BC: the envelope of the whole collection"}
+  urn:cts:latinLit:phi0893.phi002:
+    {not_before: -17, not_after: -17, basis: performed, citation: "OCD4 s.v. Horace; the Acta of the Secular Games (17 BC)"}
+  urn:cts:latinLit:phi0893.phi003:
+    {not_before: -41, not_after: -30, basis: composed, citation: "OCD4 s.v. Horace; Conte"}
+  urn:cts:latinLit:phi0893.phi004:
+    {not_before: -35, not_after: -30, basis: published, citation: "OCD4 s.v. Horace; Conte"}
+  urn:cts:latinLit:phi0893.phi005:
+    {not_before: -20, not_after: -12, basis: published, citation: "OCD4 s.v. Horace; Conte",
+     note: "book 1 published 20 BC, book 2 c. 19–12 BC"}
+  urn:cts:latinLit:phi0893.phi006:
+    {not_before: -23, not_after: -8, basis: composed, citation: "OCD4 s.v. Horace; Conte",
+     note: "contested (between the later 20s and Horace's death): the envelope, declared coarse"}
+  urn:cts:latinLit:phi1056.phi001:
+    {not_before: -35, not_after: -20, basis: written, citation: "OCD4 s.v. Vitruvius"}
+  urn:cts:latinLit:phi0914.phi001:
+    {not_before: -29, not_after: 17, basis: written, citation: "OCD4 s.v. Livy; Conte",
+     note: "begun c. 29–27 BC and continued to Livy's death in AD 17"}
+  urn:cts:latinLit:phi0959.phi001:
+    {not_before: -25, not_after: -1, basis: published, citation: "OCD4 s.v. Ovid; Conte",
+     note: "a first edition in five books, the held three-book second edition by c. 1 BC"}
+  urn:cts:latinLit:phi0959.phi004:
+    {not_before: -2, not_after: 2, basis: published, citation: "OCD4 s.v. Ovid; Conte"}
+  urn:cts:latinLit:phi0959.phi006:
+    {not_before: 2, not_after: 8, basis: composed, citation: "OCD4 s.v. Ovid; Conte"}
+  urn:cts:latinLit:phi0959.phi007:
+    {not_before: 2, not_after: 17, basis: composed, citation: "OCD4 s.v. Ovid; Conte",
+     note: "written before the exile of AD 8 and revised in exile"}
+  urn:cts:latinLit:phi0959.phi008:
+    {not_before: 9, not_after: 12, basis: written, citation: "OCD4 s.v. Ovid; Conte"}
+  urn:cts:latinLit:phi0959.phi009:
+    {not_before: 12, not_after: 17, basis: written, citation: "OCD4 s.v. Ovid; Conte"}
+  # -- Early Empire ---------------------------------------------------------
+  urn:cts:latinLit:phi1017.phi011:
+    {not_before: 54, not_after: 55, basis: written, citation: "OCD4 s.v. Annaeus Seneca (2), Lucius; Conte"}
+  urn:cts:latinLit:phi1017.phi015:
+    {not_before: 62, not_after: 65, basis: written, citation: "OCD4 s.v. Annaeus Seneca (2), Lucius; Conte"}
+  urn:cts:latinLit:phi0917.phi001:
+    {not_before: 60, not_after: 65, basis: composed, citation: "OCD4 s.v. Annaeus Lucanus, Marcus; Conte",
+     note: "unfinished at Lucan's death in AD 65"}
+  urn:cts:latinLit:phi0969.phi001:
+    {not_before: 50, not_after: 62, basis: composed, citation: "OCD4 s.v. Persius; Conte",
+     note: "published after Persius' death in AD 62"}
+  urn:cts:latinLit:phi0972.phi001:
+    {not_before: 54, not_after: 68, basis: composed, citation: "OCD4 s.v. Petronius Arbiter; Conte",
+     note: "the Neronian dating is the consensus, the exact years unknown: the reign, declared coarse"}
+  urn:cts:latinLit:phi0978.phi001:
+    {not_before: 77, not_after: 79, basis: published, citation: "OCD4 s.v. Plinius Secundus, Gaius; NH praef. (dedicated to Titus, AD 77)"}
+  urn:cts:latinLit:phi1020.phi001:
+    {not_before: 80, not_after: 92, basis: composed, citation: "OCD4 s.v. Statius; Theb. 12.811–812 (twelve years' work)"}
+  urn:cts:latinLit:phi1294.phi002:
+    {not_before: 85, not_after: 103, basis: published, citation: "OCD4 s.v. Martial; Conte"}
+  urn:cts:latinLit:phi1351.phi001:
+    {not_before: 98, not_after: 98, basis: written, citation: "OCD4 s.v. Tacitus; Conte"}
+  urn:cts:latinLit:phi1351.phi002:
+    {not_before: 98, not_after: 98, basis: written, citation: "OCD4 s.v. Tacitus; Conte"}
+  urn:cts:latinLit:phi1351.phi004:
+    {not_before: 100, not_after: 110, basis: written, citation: "OCD4 s.v. Tacitus; Conte"}
+  urn:cts:latinLit:phi1351.phi005:
+    {not_before: 110, not_after: 120, basis: written, citation: "OCD4 s.v. Tacitus; Conte",
+     note: "the date of the Annals is contested; the envelope is the handbook's"}
+  urn:cts:latinLit:phi1318.phi001:
+    {not_before: 97, not_after: 113, basis: written, citation: "OCD4 s.v. Plinius Caecilius Secundus, Gaius"}
+  urn:cts:latinLit:phi1276.phi001:
+    {not_before: 100, not_after: 130, basis: published, citation: "OCD4 s.v. Juvenal; Conte"}
+  urn:cts:latinLit:phi1212.phi001:
+    {not_before: 158, not_after: 159, basis: delivered, citation: "OCD4 s.v. Apuleius"}
+  # -- Greek drama (production years from the hypotheses) -----------------
+  urn:cts:greekLit:tlg0085.tlg002:
+    {not_before: -472, not_after: -472, basis: performed, citation: "hypothesis (472 BC); OCD4 s.v. Aeschylus"}
+  urn:cts:greekLit:tlg0085.tlg004:
+    {not_before: -467, not_after: -467, basis: performed, citation: "hypothesis (467 BC); OCD4 s.v. Aeschylus"}
+  urn:cts:greekLit:tlg0085.tlg005:
+    {not_before: -458, not_after: -458, basis: performed, citation: "hypothesis (the Oresteia, 458 BC); OCD4 s.v. Aeschylus"}
+  urn:cts:greekLit:tlg0085.tlg006:
+    {not_before: -458, not_after: -458, basis: performed, citation: "hypothesis to the Agamemnon (the Oresteia, 458 BC); OCD4 s.v. Aeschylus"}
+  urn:cts:greekLit:tlg0085.tlg007:
+    {not_before: -458, not_after: -458, basis: performed, citation: "hypothesis to the Agamemnon (the Oresteia, 458 BC); OCD4 s.v. Aeschylus"}
+  urn:cts:greekLit:tlg0011.tlg006:
+    {not_before: -409, not_after: -409, basis: performed, citation: "hypothesis (409 BC); OCD4 s.v. Sophocles"}
+  urn:cts:greekLit:tlg0011.tlg007:
+    {not_before: -401, not_after: -401, basis: performed, citation: "hypothesis (produced posthumously, 401 BC); OCD4 s.v. Sophocles"}
+  urn:cts:greekLit:tlg0006.tlg002:
+    {not_before: -438, not_after: -438, basis: performed, citation: "hypothesis (438 BC); OCD4 s.v. Euripides"}
+  urn:cts:greekLit:tlg0006.tlg003:
+    {not_before: -431, not_after: -431, basis: performed, citation: "hypothesis (431 BC); OCD4 s.v. Euripides"}
+  urn:cts:greekLit:tlg0006.tlg005:
+    {not_before: -428, not_after: -428, basis: performed, citation: "hypothesis (428 BC); OCD4 s.v. Euripides"}
+  urn:cts:greekLit:tlg0006.tlg011:
+    {not_before: -415, not_after: -415, basis: performed, citation: "Aelian, VH 2.8 (415 BC); OCD4 s.v. Euripides"}
+  urn:cts:greekLit:tlg0006.tlg014:
+    {not_before: -412, not_after: -412, basis: performed, citation: "schol. Ar. Thesm. 1012 (412 BC); OCD4 s.v. Euripides"}
+  urn:cts:greekLit:tlg0006.tlg016:
+    {not_before: -408, not_after: -408, basis: performed, citation: "schol. Or. 371 (408 BC); OCD4 s.v. Euripides"}
+  urn:cts:greekLit:tlg0006.tlg017:
+    {not_before: -407, not_after: -405, basis: performed, citation: "schol. Ar. Ran. 67 (produced posthumously); OCD4 s.v. Euripides",
+     note: "written in Macedon before Euripides' death in 407/6 and staged after it, c. 405 BC"}
+  urn:cts:greekLit:tlg0006.tlg018:
+    {not_before: -407, not_after: -405, basis: performed, citation: "schol. Ar. Ran. 67 (produced posthumously); OCD4 s.v. Euripides"}
+  urn:cts:greekLit:tlg0019.tlg001:
+    {not_before: -425, not_after: -425, basis: performed, citation: "hypothesis (Lenaea, 425 BC); OCD4 s.v. Aristophanes"}
+  urn:cts:greekLit:tlg0019.tlg002:
+    {not_before: -424, not_after: -424, basis: performed, citation: "hypothesis (Lenaea, 424 BC); OCD4 s.v. Aristophanes"}
+  urn:cts:greekLit:tlg0019.tlg003:
+    {not_before: -423, not_after: -416, basis: composed, citation: "hypothesis (Dionysia, 423 BC); OCD4 s.v. Aristophanes",
+     note: "the held text is the revision of the play staged in 423 BC, made c. 419–416 and never staged"}
+  urn:cts:greekLit:tlg0019.tlg004:
+    {not_before: -422, not_after: -422, basis: performed, citation: "hypothesis (Lenaea, 422 BC); OCD4 s.v. Aristophanes"}
+  urn:cts:greekLit:tlg0019.tlg005:
+    {not_before: -421, not_after: -421, basis: performed, citation: "hypothesis (Dionysia, 421 BC); OCD4 s.v. Aristophanes"}
+  urn:cts:greekLit:tlg0019.tlg006:
+    {not_before: -414, not_after: -414, basis: performed, citation: "hypothesis (Dionysia, 414 BC); OCD4 s.v. Aristophanes"}
+  urn:cts:greekLit:tlg0019.tlg007:
+    {not_before: -411, not_after: -411, basis: performed, citation: "hypothesis (411 BC); OCD4 s.v. Aristophanes"}
+  urn:cts:greekLit:tlg0019.tlg008:
+    {not_before: -411, not_after: -411, basis: performed, citation: "OCD4 s.v. Aristophanes (411 BC)"}
+  urn:cts:greekLit:tlg0019.tlg009:
+    {not_before: -405, not_after: -405, basis: performed, citation: "hypothesis (Lenaea, 405 BC); OCD4 s.v. Aristophanes"}
+  urn:cts:greekLit:tlg0019.tlg010:
+    {not_before: -393, not_after: -390, basis: performed, citation: "OCD4 s.v. Aristophanes (c. 392 BC)"}
+  urn:cts:greekLit:tlg0019.tlg011:
+    {not_before: -388, not_after: -388, basis: performed, citation: "hypothesis (388 BC); OCD4 s.v. Aristophanes"}
+  # -- Greek prose ----------------------------------------------------------
+  urn:cts:greekLit:tlg0016.tlg001:
+    {not_before: -430, not_after: -424, basis: published, citation: "OCD4 s.v. Herodotus; CHCL I",
+     note: "the latest events named are of 430 BC; known to Aristophanes' Acharnians (425 BC)"}
+  urn:cts:greekLit:tlg0003.tlg001:
+    {not_before: -431, not_after: -395, basis: written, citation: "OCD4 s.v. Thucydides (2); Thuc. 1.1",
+     note: "begun at the outbreak of the war (431 BC), unfinished after its end"}
+
+# The same work held under another source's own id (MQDQ's file codes,
+# LASLA's book documents, PROIEL's text ids): one list per work, each entry
+# a document urn, or a prefix ending in "*" (LASLA splits a work into one
+# document per book). The Greek siblings need no list: every greekLit work
+# also dates GLAUx's and Diorisis' documents of the same TLG numbers
+# (Nabu::WorkDates.greek_siblings). Only the original-language documents
+# are dated. Read off the live catalogue's urns and titles, 2026-12-26.
+siblings:
+  urn:cts:latinLit:phi0119.phi016: [urn:nabu:mqdq:PLAVT-pseu]
+  urn:cts:latinLit:phi0119.phi018: [urn:nabu:mqdq:PLAVT-stic]
+  urn:cts:latinLit:phi0134.phi001: [urn:nabu:mqdq:TER-andr]
+  urn:cts:latinLit:phi0134.phi002: [urn:nabu:mqdq:TER-haut]
+  urn:cts:latinLit:phi0134.phi003: [urn:nabu:mqdq:TER-eunu]
+  urn:cts:latinLit:phi0134.phi004: [urn:nabu:mqdq:TER-phor]
+  urn:cts:latinLit:phi0134.phi005: [urn:nabu:mqdq:TER-hecy]
+  urn:cts:latinLit:phi0134.phi006: [urn:nabu:mqdq:TER-adel]
+  urn:cts:latinLit:phi0474.phi001: [urn:nabu:lasla:CicQuinc]
+  urn:cts:latinLit:phi0474.phi002: [urn:nabu:lasla:CicSRosc]
+  urn:cts:latinLit:phi0474.phi005: [urn:nabu:lasla:Cic1Ver, urn:nabu:lasla:Cic2Ver*]
+  urn:cts:latinLit:phi0474.phi009: [urn:nabu:lasla:CicDeImp]
+  urn:cts:latinLit:phi0474.phi013: [urn:nabu:lasla:CicCat*]
+  urn:cts:latinLit:phi0474.phi014: [urn:nabu:lasla:CicMur]
+  urn:cts:latinLit:phi0474.phi016: [urn:nabu:lasla:CicArch]
+  urn:cts:latinLit:phi0474.phi024: [urn:nabu:lasla:CicCael]
+  urn:cts:latinLit:phi0474.phi031: [urn:nabu:lasla:CicMil]
+  urn:cts:latinLit:phi0474.phi035: [urn:nabu:lasla:CicPhi*]
+  urn:cts:latinLit:phi0474.phi051: [urn:nabu:lasla:CicSenec]
+  urn:cts:latinLit:phi0474.phi052: [urn:nabu:lasla:CicAmici]
+  urn:cts:latinLit:phi0474.phi055: [urn:nabu:lasla:CicOffic*, urn:nabu:proiel:cic-off]
+  urn:cts:latinLit:phi0474.phi057: [urn:nabu:proiel:cic-att]
+  urn:cts:latinLit:phi0448.phi001: [urn:nabu:lasla:CaesBG*, urn:nabu:proiel:caes-gal]
+  urn:cts:latinLit:phi0448.phi002: [urn:nabu:lasla:CaesBC*]
+  urn:cts:latinLit:phi0550.phi001: [urn:nabu:mqdq:LVCR-rena, urn:nabu:lasla:LucrDRN*]
+  urn:cts:latinLit:phi0472.phi001: [urn:nabu:mqdq:CATVLL-carm, urn:nabu:lasla:Catul]
+  urn:cts:latinLit:phi0631.phi001: [urn:nabu:lasla:SalCatil]
+  urn:cts:latinLit:phi0631.phi002: [urn:nabu:lasla:SalJugur]
+  urn:cts:latinLit:phi0690.phi001: [urn:nabu:mqdq:VERG-eclo, urn:nabu:lasla:VergEclo]
+  urn:cts:latinLit:phi0690.phi002: [urn:nabu:mqdq:VERG-geor, urn:nabu:lasla:VerGeor*]
+  urn:cts:latinLit:phi0690.phi003: [urn:nabu:mqdq:VERG-aene, urn:nabu:lasla:VerAen*]
+  urn:cts:latinLit:phi0893.phi001: [urn:nabu:mqdq:HOR-car1, urn:nabu:mqdq:HOR-car2, urn:nabu:mqdq:HOR-car3,
+                                    urn:nabu:mqdq:HOR-car4, urn:nabu:lasla:HorCarm*]
+  urn:cts:latinLit:phi0893.phi002: [urn:nabu:mqdq:HOR-case, urn:nabu:lasla:HorSaecu]
+  urn:cts:latinLit:phi0893.phi003: [urn:nabu:mqdq:HOR-epod, urn:nabu:lasla:HorEpodi]
+  urn:cts:latinLit:phi0893.phi004: [urn:nabu:mqdq:HOR-sat1, urn:nabu:mqdq:HOR-sat2, urn:nabu:lasla:HorSerm*]
+  urn:cts:latinLit:phi0893.phi005: [urn:nabu:mqdq:HOR-epi1, urn:nabu:mqdq:HOR-epi2, urn:nabu:lasla:HorEpis*]
+  urn:cts:latinLit:phi0893.phi006: [urn:nabu:mqdq:HOR-arpo, urn:nabu:lasla:HorArsPo]
+  urn:cts:latinLit:phi0914.phi001: [urn:nabu:lasla:TLiv08]
+  urn:cts:latinLit:phi0959.phi001: [urn:nabu:mqdq:OV-amo1, urn:nabu:mqdq:OV-amo2, urn:nabu:mqdq:OV-amo3,
+                                    urn:nabu:lasla:OviAmor*]
+  urn:cts:latinLit:phi0959.phi004: [urn:nabu:mqdq:OV-aram, urn:nabu:lasla:OviArsA*]
+  urn:cts:latinLit:phi0959.phi006: [urn:nabu:mqdq:OV-meta, urn:nabu:lasla:OvMETAM*]
+  urn:cts:latinLit:phi0959.phi007: [urn:nabu:mqdq:OV-fast, urn:nabu:lasla:OvFasti*]
+  urn:cts:latinLit:phi0959.phi008: [urn:nabu:mqdq:OV-tri*]
+  urn:cts:latinLit:phi0959.phi009: [urn:nabu:mqdq:OV-pon*]
+  urn:cts:latinLit:phi1017.phi011: [urn:nabu:lasla:SenApoco]
+  urn:cts:latinLit:phi1017.phi015: [urn:nabu:lasla:SenEpist]
+  urn:cts:latinLit:phi0917.phi001: [urn:nabu:mqdq:LVCAN-phar]
+  urn:cts:latinLit:phi0969.phi001: [urn:nabu:mqdq:PERS-satu, urn:nabu:mqdq:PERS-prol, urn:nabu:lasla:PersiusS]
+  urn:cts:latinLit:phi0972.phi001: [urn:nabu:lasla:PetronSa]
+  urn:cts:latinLit:phi0978.phi001: [urn:nabu:lasla:PliNH*]
+  urn:cts:latinLit:phi1020.phi001: [urn:nabu:mqdq:STAT-theb]
+  urn:cts:latinLit:phi1294.phi002: [urn:nabu:mqdq:MART-ep*]
+  urn:cts:latinLit:phi1351.phi001: [urn:nabu:lasla:TacAgric]
+  urn:cts:latinLit:phi1351.phi002: [urn:nabu:lasla:TacGerma]
+  urn:cts:latinLit:phi1351.phi004: [urn:nabu:lasla:TacHist*]
+  urn:cts:latinLit:phi1351.phi005: [urn:nabu:lasla:TacAnn*]
+  urn:cts:latinLit:phi1318.phi001: [urn:nabu:lasla:PliEp*]
+  urn:cts:latinLit:phi1276.phi001: [urn:nabu:mqdq:IVV-satu, urn:nabu:lasla:JuvSatur]

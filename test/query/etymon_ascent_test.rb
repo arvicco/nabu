@@ -50,6 +50,21 @@ module Query
       assert(steps.all? { |s| s.hop.zero? }, "all four are the entry's own statement")
     end
 
+    # Each step names the word it is the etymon of, as the chain is stated:
+    # the entry for the first row, the row before for each later one.
+    def test_each_step_names_its_receiver_in_the_stated_chain
+      steps = ascent("urn:nabu:dict:wiktionary-sla-pro:suka:noun")
+      assert_equal([%w[sla-pro suka], %w[ine-bsl-pro *śaukāˀ], %w[ine-pro *ḱowk-eh₂], %w[ine-pro *ḱewk-]],
+                   steps.map { |s| [s.receiver_language, s.receiver_word] })
+    end
+
+    def test_a_climbed_step_names_the_resolved_etymon_as_its_receiver
+      add_etymon(urn: "urn:nabu:dict:wiktionary-gem-pro:hlaibaz:noun",
+                 language: "ine-pro", word: "*klóyb-os", folded: "kloyb-os", relation: "inherited")
+      climbed = ascent("urn:nabu:dict:wiktionary-gmw-pro:hlaib:noun").last
+      assert_equal ["gem-pro", "*hlaibaz"], [climbed.receiver_language, climbed.receiver_word]
+    end
+
     def test_descendant_rows_never_read_as_etymons
       steps = ascent("urn:nabu:dict:wiktionary-sla-pro:bogъ:noun:1")
       assert_equal [%w[derived ine-pro *bʰeh₂g-]], steps.map { |s| [s.relation, s.language, s.word] },

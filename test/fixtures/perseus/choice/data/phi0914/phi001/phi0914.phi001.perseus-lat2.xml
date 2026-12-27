@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="eng">
+    <teiHeader xml:lang="eng">
+        <fileDesc>
+            <titleStmt>
+            	<title xml:lang="lat">Ab urbe condita</title>
+            	<editor>Wilhelm Weissenborn</editor>
+            	<editor>Moritz Müller</editor>
+            	<author>Titus Livius (Livy)</author>
+            	<funder>The National Endowment for the Humanities</funder>
+            	<respStmt>
+            		<orgName>Perseus Project, Tufts University</orgName>
+            		<resp>Original source files created by <name>Gregory Crane</name>, prepared under the supervision of
+            			<name>Bridget Almas</name>
+            			<name>Lisa Cerrato</name>
+            			<name>David Mimno</name>
+            			<name>Rashmi Singhal</name></resp>
+            	</respStmt>
+                <respStmt>
+                    <name xml:id="MLBonhomme">Marie-Laurence Bonhomme</name>
+                	<orgName>École Nationale des Chartes</orgName>
+                    <resp>CTS and EpiDoc conversion</resp>
+                </respStmt>
+                <respStmt>
+                	<name xml:id="LeaFrering">Léa Frering</name>
+                	<orgName>École Nationale des Chartes</orgName>
+                	<resp>CTS and EpiDoc conversion</resp>
+                </respStmt>
+                <respStmt>
+                	<name xml:id="AlyxTJ">Alyx Taounza-Jeminet</name>
+                	<orgName>École Nationale des Chartes</orgName>
+                	<resp>CTS and EpiDoc conversion</resp>
+                </respStmt>
+            </titleStmt>
+            <extent/>
+            <publicationStmt>
+                <publisher>Trustees of Tufts University</publisher>
+                <pubPlace>Medford, MA</pubPlace>
+                <authority>Perseus Project</authority>
+            	<date type="release" notBefore="2006"/>
+            </publicationStmt>
+            <notesStmt>
+            <note>Compiled from multiple Perseus source files, including the fragmentary/periocha-only books 46-142 merged in from phi001fr. Editions are imprecise as there are multiple compilations and reprints.</note>
+            <note>During the process of translating the files to Epidoc, we noticed that books 9 to 45 were not encoded with exactly the same tags / level of precision as the
+ previous books. Gap tags are used, and in books 41 to 45 there are q tags, as well as corr tags with no corresponding sic tag.</note>
+            <note>In books 39 to 45, there are gap elements. It was necessary to add a reason attribute and to fill it. It was decided to use gap reason="lost," it seemed the most likely option given the fact that we did not have any informations.</note>
+            </notesStmt>
+            <sourceDesc>
+                <listBibl>
+                    <biblStruct>
+                        <monogr>
+                            <title xml:lang="lat">Titi Livi ab urbe condita</title>
+                            <author>Titus Livius</author>
+                            <editor>W. Weissenborn</editor>
+                            <editor>H. J. Müller</editor>
+                            <imprint>
+                                <pubPlace>Leipzig</pubPlace>
+                                <publisher>Teubner</publisher>
+                                <date>1884-1911</date>
+                            </imprint>
+                            <biblScope unit="part">1-4</biblScope>
+                        </monogr>
+                    	<ref target="https://catalog.hathitrust.org/Record/001808936" n="catalog record">Hathi Trust</ref>
+                    </biblStruct>
+                </listBibl>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+            <refsDecl n="CTS">
+                <cRefPattern n="section" matchPattern="(\w+).(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[@n='$1']/tei:div[@n='$2']/tei:div[@n='$3'])">
+                    <p>This pointer pattern extracts edition, parts, books, chapters and
+                        sections.</p>
+                </cRefPattern>
+                <cRefPattern n="chapter" matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[@n='$1']/tei:div[@n='$2'])">
+                    <p>This pointer pattern extracts edition, parts, books, and chapters.</p>
+                </cRefPattern>
+                <cRefPattern n="book" matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[@n='$1'])">
+                    <p>This pointer pattern extracts edition, parts, and books.</p>
+                </cRefPattern>
+            </refsDecl>
+            <refsDecl n="TEI">
+                <refState unit="part"/>
+                <refState unit="book"/>
+                <refState unit="chapter"/>
+                <refState unit="section"/>
+            </refsDecl>
+        	<editorialDecl>
+        	<correction status="low"><p>Perseus OCR. Correction appears poor and many misprints remain. Section markers appear automatically added and seem frequently incorrect. Note that choice tags appear to represent OCR correction and may not represent app crit as printed. This is unclear as attestation to variants was not found in print sources.</p></correction>
+        	<punctuation><p>converted all irregular quotation marks such as single quotes and German double quotes to curly quotes and placed stops within marks</p></punctuation>
+        	</editorialDecl>
+                <refsDecl xml:id="CTS">
+                  <citeStructure match="/TEI/text/body" use="@xml:base">
+                    <citeStructure unit="book" delim=":" match="div/div/div[@subtype='book']" use="@n">
+                      <citeStructure unit="chapter" delim="." match="div[@subtype='chapter']" use="@n">
+                        <citeStructure unit="section" delim="." match="div[@subtype='section']" use="@n"/>
+                      </citeStructure>
+                    </citeStructure>
+                  </citeStructure>
+                </refsDecl>
+</encodingDesc>
+        <profileDesc>
+            <langUsage>
+                <language ident="lat">Latin</language>
+                <language ident="eng">English</language>
+            </langUsage>
+        </profileDesc>
+        <revisionDesc>
+          <change who="Charles Pletcher" when="2026-09-03">Replaced the running text of periochae 11s-20s with the clean text from the corresponding phi00111s-phi00120s source dirs. The existing text in this file had independent OCR corruption (e.g. "damatus et" for "damnatus est", "renovatus est" for "renovatum est") not present in those sources, and those sources' "lat2"-suffixed files turned out to be mislabeled -- their content and editor (Foster) is actually the Loeb text, not Teubner/Weissenborn. Their apparatus-criticus notes (manuscript variants) were moved to perseus-lat4 (the Loeb Latin edition, where they now correctly live and were independently verified) rather than kept here, correcting the mislabeling; this file's periocha text is otherwise unaffected. Part of retiring the phantom per-book CTS dirs, MinimumViablePerseus#182.</change>
+          <change who="Charles Pletcher" when="2026-09-03">Marked 14 section divs in books 1-45 (6.29.10, 28.3.4, 29.35.15, 31.26.3, 41.17.7, 42.5.3, 42.10.3, 42.60.10, 44.1.8, 44.6.4, 44.24.2, 44.27.5, 44.28.12, 44.30.11) with &lt;gap reason="lost"/&gt; -- these were bare empty divs (no text, no gap marker) since the file's first commit (the original milestone-to-div conversion), while the corresponding loci have real text in this corpus's other Latin editions (oct-lat, weissenborn-comm-lat), confirming the gap is a conversion artifact and not a genuine manuscript lacuna. The original source content is unrecoverable; git history has no earlier milestone-based version of this file to reconvert from.</change>
+          <change who="Charles Pletcher" when="2026-09-02">Merged phi001fr's books 46-142 (fragments/periochae, Weissenborn/Müller Teubner ed., pars IV) in as sibling textpart-book divs under part 4, completing this edition's coverage from book 45 through book 142; part of the Livy (phi0914) consolidation, MinimumViablePerseus#182</change>
+          <change who="Charles Pletcher" when="2026-08-26">Add citeStructure refsDecl</change>
+        	<change when="2018-06-21" who="Lisa Cerrato">updating lost typographical corrections; regularizing quotation marks with vary across print editions and were inconsistent in this file</change>
+            <change when="2018-06-20" who="Lisa Cerrato">Reviewing composite files for completeness; added info to header to reflect Perseus history and derivation; added HathiTrust reference</change>
+            <change when="2018-02-21" who="#LeaFrering">Adding a second note in NoteStmt.</change>
+        	<change when="2018-02-21" who="#MLBonhomme">Setting up the CapiTainS citation system.</change>
+        	<change when="2018-02-19" who="#MLBonhomme">Unifying all files as one, with the addition of the edition and textpart-part div tags.</change>
+        	<change when="2018-02-19" who="#MLBonhomme">(1) Encoding the TEI Header.<lb/>(2) In books 39 to 45, adding a reason="lost" attribute in gap tags.<lb/>(3) Adding a noteStmt about the encoding in books 39 to 45.</change>
+            <change when="2018-02-19" who="#MLBonhomme, #LeaFrering">Replacing HTML entities with the corresponding characters.</change>
+        	<change when="2018-02-09" who="#MLBonhomme, #LeaFrering, #AlyxTJ">(1) Replacing the "corr sic" tags with choice, corr and sic tags when possible.<lb/>(2) Replacing the "id" attributes in pb tags with n attributes, and the "p.x" content of those attributes with only the page number, without "p.".<lb/>(4) Adding p tags inside sections and "periocha" books so that no div tag directly contains text.<lb/>(5) Removing overlapping and empty "hi" tags.<lb/>(6) Removing unnecessary empty spaces.</change>
+            <change when="2018-02-07" who="#MLBonhomme, #LeaFrering, #AlyxTJ">(1) Linking the tei-epidoc.rng schema to this document.<lb/>(2) Replacing the TEI.2 tag with the TEI tag.<lb/>(3) Replacing the div1 tags with div tags.<lb/>(4) Replacing tags:  type="book" → type="textpart" subtype="book" ; milestone → div ; unit="chapter" → type="textpart" subtype="chapter" ; unit="section" → type="textpart" subtype="section".<lb/>(5) Replacing p tags with empty p  tags (except in the INDEX chapters.)<lb/>(6) Replacing empty CHAPTER and SECTION tags with opening and closing tags.</change>
+        	<change when="2006-07-19" who="Gregory Crane">ed.</change>
+        </revisionDesc>
+    </teiHeader>
+    <text xml:lang="lat">
+        <body xml:base="urn:cts:latinLit:phi0914.phi001.perseus-lat2">
+            <div xml:lang="lat" type="edition" n="urn:cts:latinLit:phi0914.phi001.perseus-lat2">
+                <div type="textpart" subtype="part" n="1">
+                    <div type="textpart" subtype="book" n="1">
+                        <head>liber I</head>
+                        <pb n="1"/>
+                        <div type="textpart" subtype="chapter" n="1">
+                            <div type="textpart" subtype="section" n="1">
+                                <p>iam primum omnium satis constat Troia capta in ceteros saevitum
+                                    esse Troianos; duobus, Aeneae Antenorique, et vetusti iure
+                                    hospitii et quia pacis reddendaeque Helenae semper auctores
+                                    fuerunt, omne ius belli Achivos abstinuisse;</p>
+                            </div>
+                        </div>
+                        <div type="textpart" subtype="chapter" n="8">
+                            <div type="textpart" subtype="section" n="2">
+                                <p>quae ita sancta generi hominum agresti fore ratus, si se ipse
+                                    venerabilem insignibus imperii fecisset, cum cetero habitu se
+                                    augustiorem, <choice>
+                                        <sic>tur</sic>
+                                        <corr>tum</corr>
+                                    </choice> maxime lictoribus duodecim sumptis fecit.</p>
+                            </div>
+                            <div type="textpart" subtype="section" n="3">
+                                <p>alii ab numero avium, <pb n="12"/> quae augurio regnum
+                                    portenderant, eum secutum numerum putant; me <choice>
+                                        <sic>baud</sic>
+                                        <corr>haud</corr>
+                                    </choice> paenitet eorum sententiae esse, quibus et apparitores
+                                        <del>et</del> hoc genus ab Etruscis finitimis, unde sella
+                                    curulis, unde toga praetexta sumpta est, et numerum quoque ipsum
+                                    ductum placet et ita habuisse Etruscos, quod ex duodecim populis
+                                    communiter creato rege singulos singuli populi lictores
+                                    dederint.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <pb n="69"/>
+                    <pb n="138"/>
+                    <pb n="216"/>
+                    <pb n="217"/>
+                    <pb n="218"/>
+                    <div type="textpart" subtype="book" n="4">
+                        <head>liber IV</head>
+                        <div type="textpart" subtype="chapter" n="17">
+                            <div type="textpart" subtype="section" n="1">
+                                <p>in horum magistratu Fidenae, colonia Romana, ad Lartem Tolumnium <del><choice>
+                                            <sic>[Veientium</sic>
+                                            <corr>Ueientium</corr>
+                                        </choice> regem</del> ac Veientes defecere.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <pb n="283"/>
+                    <pb n="345"/>
+                    <pb n="397"/>
+                    <pb n="449"/>
+                    <pb n="500"/>
+                    <pb n="563"/>
+                    <pb n="624"/>
+                    <pb n="626"/>
+                </div>
+				<div type="textpart" subtype="part" n="2">
+					<pb n="1"/>
+					<div type="textpart" subtype="book" n="21">
+						<head>liber XXI</head>
+						<div type="textpart" subtype="chapter" n="1">
+							<div type="textpart" subtype="section" n="1">
+								<p>in parte operis mei licet mihi praefari, quod in principio summae
+									totius professi plerique sunt rerum scriptores, bellum maxime
+									omnium memorabile, quae umquam gesta sint, me scripturum, quod
+									Hannibale duce <choice>
+										<sic>Uarthagmienses</sic>
+										<corr>Carthaginienses</corr>
+									</choice> cum populo <choice>
+										<sic>nomano</sic>
+										<corr>Romano</corr>
+									</choice> gessere.</p>
+							</div>
+						</div>
+					</div>
+					<pb n="60"/>
+					<div type="textpart" subtype="book" n="22">
+						<head>liber XXII</head>
+						<div type="textpart" subtype="chapter" n="2">
+							<div type="textpart" subtype="section" n="1"><p>dum consul placandis Romae dis habendoque dilectu dat operam, Hannibal profectus ex hibernis, quia iam Flaminium consulem Arretium pervenisse <choice> <corr>fama</corr> <sic>falna</sic> </choice> erat, </p></div>
+							</div>
+					</div>
+					<pb n="125"/>
+					<pb n="126"/>
+					<pb n="181"/>
+					<pb n="235"/>
+					<pb n="291"/>
+					<pb n="355"/>
+					<pb n="421"/>
+					<pb n="422"/>
+					<pb n="485"/>
+					<pb n="533"/>
+				</div>
+			</div>
+		</body>
+	</text>
+</TEI>

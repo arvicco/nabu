@@ -11,6 +11,7 @@ require_relative "../query/lemma_search"
 require_relative "../query/proximity"
 require_relative "../query/morph_facets"
 require_relative "../query/concord"
+require_relative "../query/language_stage"
 require_relative "../query/concord_export"
 require_relative "../query/show"
 require_relative "../query/cite"
@@ -21,6 +22,9 @@ require_relative "../query/parallels_explain"
 require_relative "../query/passage_copies"
 require_relative "../query/clarify"
 require_relative "../query/lemma_profile"
+require_relative "../query/collocates"
+require_relative "../query/keywords"
+require_relative "../query/word_classes"
 require_relative "../query/fuzzy"
 require_relative "../query/translation_search"
 require_relative "../query/sibling_translation_search"
@@ -30,8 +34,10 @@ require_relative "../query/senses"
 require_relative "../query/align"
 require_relative "../query/collation"
 require_relative "../query/define"
+require_relative "../query/define_groups"
 require_relative "../query/word_stages"
 require_relative "../query/etym"
+require_relative "../query/etym_descent"
 require_relative "../query/cognates"
 require_relative "../query/place"
 require_relative "../query/signs"
@@ -149,6 +155,17 @@ module Nabu
       # P123-1: entry→entry cross-references per entry (resolved first).
       # census: 200000, 2026-07-20, tokens — model-context norms (H5/H6, above)
       DEFINE_MAX_CROSSREFS = 20
+      # The grouped overview's senses per language (the rest counted in
+      # senses_more; the language's urns open every entry).
+      # census: 200000, 2026-07-20, tokens — model-context norms (H5/H6, above)
+      DEFINE_MAX_SENSES = 12
+      # An entry's senses that hold attestations (LSJ λόγος: 70 senses),
+      # and the held passages carried under each (the rest counted in
+      # citations_more; the CLI is the unbounded surface).
+      # census: 200000, 2026-07-20, tokens — model-context norms (H5/H6, above)
+      DEFINE_MAX_SENSE_ROWS = 40
+      # census: 200000, 2026-07-20, tokens — model-context norms (H5/H6, above)
+      DEFINE_SENSE_CITATIONS = 5
       # The reconstruction walk (P14-1): proto entries per query, and the
       # cognate cap per entry (attested first — gem-pro trees run to ~150
       # reflexes; the CLI is the unbounded surface).
@@ -184,7 +201,10 @@ module Nabu
 
       # The answering spine's role line in a char card's attribution list.
       # const: display labels, not a corpus claim
-      CHAR_SPINE_ROLES = { "osl" => "sign list", "unikemet" => "sign spine" }.freeze
+      NO_UCD_NOTE = "the Unicode Character Database is not held here — `nabu sync ucd` adds it"
+
+      CHAR_SPINE_ROLES = { "osl" => "sign list", "unikemet" => "sign spine",
+                           "ucd" => "character database" }.freeze
 
       # SQLITE_BUSY grace: total attempts before degrading to "busy — retry".
       # const: a retry-grace choice, not a corpus claim
@@ -252,8 +272,11 @@ module Nabu
       require_relative "tools/clarify"
       require_relative "tools/entity"
       require_relative "tools/lemma"
+      require_relative "tools/collocates"
+      require_relative "tools/keywords"
       require_relative "tools/status"
       require_relative "tools/labels"
+      require_relative "equivalent_command"
 
       # The tool table. P8-3 adds nabu_concord (a KWIC formatter over the same
       # Query classes) as a fourth entry with its own handler; P15-1 adds
@@ -300,6 +323,10 @@ module Nabu
                            input_schema: ENTITY_SCHEMA, handler: :entity },
         "nabu_lemma" => { title: "Lemma attestation profile", description: LEMMA_DESCRIPTION,
                           input_schema: LEMMA_SCHEMA, handler: :lemma_profile },
+        "nabu_collocates" => { title: "Collocates of a lemma", description: COLLOCATES_DESCRIPTION,
+                               input_schema: COLLOCATES_SCHEMA, handler: :collocates },
+        "nabu_keywords" => { title: "Keywords of one subcorpus against another", description: KEYWORDS_DESCRIPTION,
+                             input_schema: KEYWORDS_SCHEMA, handler: :keywords },
         "nabu_status" => { title: "Corpus coverage status", description: STATUS_DESCRIPTION,
                            input_schema: STATUS_SCHEMA, handler: :status }
       }.freeze
@@ -310,7 +337,7 @@ module Nabu
       def initialize(catalog:, fulltext:, alignments: nil, ledger: nil, links: nil, registry: nil,
                      enabled_slugs: nil, pleiades: nil, sign_list: nil, tibetan_words: nil, lects: nil,
                      readings: nil, hieroglyphs: nil, lect_rules: nil, lect_override_tiers: nil,
-                     vectors: nil, facet_map: nil, scan_anchors: nil, jsesh_signs: nil)
+                     vectors: nil, facet_map: nil, scan_anchors: nil, jsesh_signs: nil, ucd: nil)
         @catalog = catalog
         # The reference-scan anchors (config/scan_anchors.yml — static,
         # loaded once by the entrypoint): nabu_define/nabu_show citations a
@@ -370,6 +397,9 @@ module Nabu
         # The JSesh sign-description panel on the Egyptian card (canonical/
         # jsesh-signs), the same nil / instance / :auto posture.
         @jsesh_signs = jsesh_signs
+        # The Unicode Character Database (canonical/ucd) behind the generic
+        # sign card every other encoded character gets — same posture.
+        @ucd = ucd
         # The Pleiades gazetteer slot (P44-3): nil (gazetteer-less —
         # nabu_place id queries still count holdings, nabu_show serves no
         # findspot key, byte-identical to the pre-P44 payloads), a loaded
@@ -429,10 +459,44 @@ module Nabu
         raise InvalidArguments, "arguments must be an object" unless arguments.is_a?(Hash)
 
         reject_unknown_arguments!(name, tool, arguments)
-        with_library_state(with_grace { send(tool.fetch(:handler), arguments) })
+        refuse_staged_language!(name, arguments)
+        with_library_state(with_command(name, arguments, with_grace { send(tool.fetch(:handler), arguments) }))
+      rescue Query::LanguageStage::Refused => e
+        raise InvalidArguments, e.message
       end
 
+      # The tools whose `lang` takes a stage (lat:med) and apply it as the
+      # lect filter's rule (Query::LanguageStage); every other tool with a
+      # `lang` refuses a stage in a sentence before it reads anything.
+      # const: the honouring tools, named one by one — code, not corpus
+      STAGE_TOOLS = %w[nabu_search nabu_concord].freeze
+
       private
+
+      # The command line that gives the same answer (EquivalentCommand),
+      # added to a reading tool's record as `command`, with `command_note`
+      # where the command line cannot do all the tool did. An answer in
+      # words (a corpus state) or an error is returned untouched.
+      def with_command(name, arguments, result)
+        return result unless EquivalentCommand.tools.include?(name) && result.is_a?(Hash) && result[:isError] != true
+
+        text = Array(result[:content]).first&.fetch(:text, nil)
+        payload = text&.start_with?("{") ? JSON.parse(text) : nil
+        return result unless payload.is_a?(Hash)
+
+        built = EquivalentCommand.build(name, arguments, payload)
+        extra = { "command" => built.command }
+        extra["command_note"] = built.note if built.note
+        result.merge(content: [{ type: "text", text: JSON.generate(payload.merge(extra)) }])
+      rescue JSON::ParserError
+        result
+      end
+
+      def refuse_staged_language!(name, arguments)
+        return if STAGE_TOOLS.include?(name) || !arguments.key?("lang")
+
+        Query::LanguageStage.refuse!(arguments["lang"])
+      end
 
       # The library state in the result envelope (MCP's _meta): the state
       # id the answer was read from and the date it was first recorded (nil

@@ -1,0 +1,18 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml.
+#
+# LOCAL-TRIM PROVENANCE. The entries were cut from the live catalogue's
+# dictionary shelf (the rows a lookup of "Arhat" matched), not fetched by
+# a raw GET: each row is already the parse of its own upstream (DCS,
+# ORACC, StarLing, Wiktionary, …). Re-acquiring = re-running the recipe in
+# README.md against a catalogue holding those shelves.
+source: define-arhat
+adapter_test:
+files:
+  - path: entries.yml
+    refetchable: false
+    provenance: local-trim
+    reason: cut from the catalogue's dictionary rows (the define lookup's matches), not a raw upstream file
+    copied: 2026-12-26
+    whole: false
+    trim: the 25 open and attribution entries of the 50 the lookup matched; bodies cut to their first four lines (600 characters); licence texts cut to 90 characters

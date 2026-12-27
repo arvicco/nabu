@@ -225,7 +225,12 @@ module Nabu
         if lects_seam
           rows = rows.select { |row| reconstructed_language?(row.fetch(:language), source: row.fetch(:source_slug)) }
         end
-        rows.first(limit)
+        # The form as typed outranks its hyphen variants: *kalb- is the
+        # Proto-Semitic root before the Proto-West Germanic *kalb "calf"
+        # its stripped variant also reaches (stable within each group).
+        exact = Nabu::Normalize.query_forms(headword)
+        rows.each_with_index.sort_by { |row, index| [exact.include?(row.fetch(:headword_folded)) ? 0 : 1, index] }
+                            .map(&:first).first(limit)
       end
 
       # Folded lookup variants, trailing-hyphen tolerant (P14-10): a

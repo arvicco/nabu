@@ -183,6 +183,7 @@ module Nabu
               from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil, within: nil,
               date_basis: nil, sort: nil, exclude: [])
         reset_run
+        lang, lect = stage_language(lang, lect)
         raise Nabu::Error, "sort: the lemma order is #{SORTS.join(' or ')} — got #{sort.inspect}" if
           sort && !SORTS.include?(sort)
 
@@ -253,6 +254,7 @@ module Nabu
                 morph: nil, gloss: nil, from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil,
                 within: nil, date_basis: nil, exclude: [])
         reset_run
+        lang, lect = stage_language(lang, lect)
         variants = Nabu::LemmaKeys.query_variants(lemma)
         @key_screen = key_screen(lemma)
         return 0 if variants.first.strip.empty?
@@ -271,6 +273,38 @@ module Nabu
         ids ||= attesting_ids(variants, gold_only: gold_only, lang: lang, ceiling: nil)
         held_out = license ? 0 : exclude.sum { |klass| visible_count(ids, filters.merge(license: klass)) }
         visible_count(ids, filters) - held_out
+      end
+
+      # const: annotated passages a bare morphology walk reads before it
+      # stops and says so (Gothic holds about 9,800; Ancient Greek's
+      # treebanks several hundred thousand). nil walks every one.
+      MORPH_SCAN_CEILING = 200_000
+
+      # Morphology WITHOUT a lemma (`search --morph case=dat,number=pl --lang
+      # got`): every passage of one language — or one source — holding a
+      # token whose morphology satisfies +morph+, whatever its lemma. The
+      # morphology is not indexed, so this walks the scope's passages in
+      # passage order, TOKEN_SLICE at a time, decoding their stored
+      # annotations with the same façade as the lemma-anchored pass (the
+      # matching tokens' forms and evidence only), and stops once the page
+      # is full — so the cost follows the page; a rare feature walks further.
+      # The scope is required: a language or a source bounds the walk, and
+      # +ceiling+ passages bound it again, announced through #incomplete_hint
+      # when it cuts. +exclude+ drops held-out licence classes (the
+      # assistant's default view).
+      def morph_scan(morph, lang: nil, source: nil, license: nil, limit: 20, ceiling: MORPH_SCAN_CEILING,
+                     exclude: [])
+        reset_run
+        filter, filters = morph_scan_setup(morph, lang: lang, source: source, license: license)
+        morph_walk(filter, filters, lang: lang, source: source, limit: limit, ceiling: ceiling, exclude: exclude)
+      end
+
+      # The total for #morph_scan (`--count`): the whole scope walked, with
+      # no ceiling — the reader asked for the number.
+      def morph_scan_count(morph, lang: nil, source: nil, license: nil, exclude: [])
+        reset_run
+        filter, filters = morph_scan_setup(morph, lang: lang, source: source, license: license)
+        morph_walk(filter, filters, lang: lang, source: source, limit: nil, ceiling: nil, exclude: exclude).size
       end
 
       # #count's total, priced before it is paid: nil when the count would
@@ -293,6 +327,7 @@ module Nabu
                         from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil, within: nil,
                         date_basis: nil)
         reset_run
+        lang, lect = stage_language(lang, lect)
         variants = Nabu::LemmaKeys.query_variants(lemma)
         @key_screen = key_screen(lemma)
         return 0 if variants.first.strip.empty?
@@ -840,6 +875,87 @@ module Nabu
       # the facets and/or the gloss matcher, and a token must satisfy both.
       def run_with_morph(variants, filter, filters:, limit:, urn:, gold_only: false)
         attach_glosses(morph_results(variants, filter, filters: filters, urn: urn, gold_only: gold_only, limit: limit))
+      end
+
+      def morph_scan_setup(morph, lang:, source:, license:)
+        raise Nabu::Error, "morphology without a lemma needs a language or a source to walk" unless lang || source
+        raise Nabu::Error, "morphology without a lemma needs a morphology to look for" if morph.to_s.strip.empty?
+
+        filters = resolved_filters(lang: lang, license: license, source: source, sources: nil, loans: nil,
+                                   from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil,
+                                   within: nil, date_basis: nil)
+        [token_filter(morph, nil), filters]
+      end
+
+      # The walk behind #morph_scan: candidate ids by the passages' language
+      # index (or the source's documents) in id order, keyset-paged.
+      def morph_walk(filter, filters, lang:, source:, limit:, ceiling:, exclude:)
+        return [] if limit && limit <= 0
+
+        hits = []
+        walked = 0
+        last = 0
+        loop do
+          ids = morph_scan_ids(lang: lang, source: source, after: last)
+          break if ids.empty?
+
+          last = ids.last
+          ids = ids.first(ceiling - walked) if ceiling
+          rows = annotated_catalog_rows(ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
+          tiers = passage_tiers(ids)
+          ids.each do |id|
+            row = rows[id] or next
+            next if exclude.include?(row[:license_class])
+
+            hit = morph_only_hit(row, filter, tier: tiers[id]) or next
+            hits << hit
+            return attach_glosses(hits) if limit && hits.size >= limit
+          end
+          walked += ids.size
+          next unless ceiling && walked >= ceiling
+
+          @incomplete_hint = "the walk read the first #{walked} annotated #{walked == 1 ? 'passage' : 'passages'} " \
+                             "in passage order and stopped — later passages were not checked"
+          break
+        end
+        limit ? attach_glosses(hits) : hits
+      end
+
+      def morph_scan_ids(lang:, source:, after:)
+        dataset = @catalog[:passages].where(Sequel[:passages][:id] > after)
+        dataset = dataset.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
+        if source
+          documents = @catalog[:documents].join(:sources, id: :source_id).where(Sequel[:sources][:slug] => source)
+                                          .select(Sequel[:documents][:id])
+          dataset = dataset.where(Sequel[:passages][:document_id] => documents)
+        end
+        dataset.order(Sequel[:passages][:id]).limit(@token_slice).select_map(Sequel[:passages][:id])
+      end
+
+      # { passage_id => tier } from the lemma index; a passage holding rows
+      # of several tiers carries its non-gold one (the profile label's rule);
+      # absent = gold.
+      def passage_tiers(ids)
+        return {} unless tier_column?
+
+        rows = Store::Indexer.lemma_rows_of_passages(@fulltext, ids: ids).distinct.select(:passage_id, :tier).all
+        rows.group_by { |row| row.fetch(:passage_id) }.transform_values do |group|
+          tiers = group.map { |row| row.fetch(:tier) }.uniq
+          (tiers - [Store::Indexer::GOLD_TIER]).min || tiers.first
+        end
+      end
+
+      # #morph_hit without the lemma anchor: every token whose morphology
+      # matches, whatever its lemma.
+      def morph_only_hit(row, filter, tier: nil)
+        slug = row[:source_slug]
+        spec, = lemma_reading(slug, tier, row.fetch(:language))
+        tokens = passage_tokens(row.fetch(:annotations_json), spec)
+        matches = tokens.select { |token| token_passes?(token, filter, slug) }
+        return nil if matches.empty?
+
+        forms = matches.filter_map { |token| token["form"] }.reject(&:empty?).uniq
+        build_morph_result(row, matches, forms, tier: tier, spec: spec, facets: filter.facets)
       end
 
       # The token-pass hits in hit order, unglossed: the first +limit+ of

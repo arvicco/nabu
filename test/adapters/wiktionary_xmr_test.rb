@@ -3,8 +3,9 @@
 require "test_helper"
 
 # Wiktionary-Meroitic: the lang_code "xmr" split of kaikki's wiktextract
-# extraction on the shared WiktionaryKaikki base. Trimmed-real fixture: 2
-# raw-dump records (bk · 𐦨𐦡𐦷𐦡𐦥𐦢), selected by rule (README). Stored code xmr.
+# extraction on the shared WiktionaryKaikki base. Trimmed-real fixture: 3
+# raw-dump records (bk · 𐦨𐦡𐦷𐦡𐦥𐦢 · 𐦳𐦣𐦫𐦡), two selected by rule, 𐦳𐦣𐦫𐦡 for
+# its romanizations (README). Stored code xmr.
 class WiktionaryXmrTest < Minitest::Test
   include KaikkiShelfChecks
 
@@ -13,7 +14,7 @@ class WiktionaryXmrTest < Minitest::Test
   def kaikki_filename = "kaikki.org-dictionary-Meroitic.jsonl"
   def kaikki_url = "https://kaikki.org/dictionary/Meroitic/"
   def kaikki_language = "xmr"
-  def kaikki_entry_count = 2
+  def kaikki_entry_count = 3
 
   def test_a_known_entry_reads_with_its_gloss_and_etymon
     entry = kaikki_document.entries.find { |e| e.entry_id == "bk:name" }
@@ -24,6 +25,14 @@ class WiktionaryXmrTest < Minitest::Test
   def test_a_descendant_tree_mints_its_reflex
     entry = kaikki_document.entries.find { |e| e.entry_id == "𐦨𐦡𐦷𐦡𐦥𐦢:name" }
     assert(entry.reflexes.any? { |r| !r.etymon? && r.lang_code == "cop" && r.word == "ⲡⲉⲣⲟⲩⲉ" })
+  end
+
+  # Both romanizations Wiktionary gives (transliteration and the
+  # phonological transcription) ride as lookup keys, upstream order.
+  def test_a_meroitic_headword_carries_its_romanizations
+    entry = kaikki_document.entries.find { |e| e.entry_id == "𐦳𐦣𐦫𐦡:noun" }
+    assert_equal "ruler, sovereign (male or female)", entry.gloss
+    assert_equal({ "romanization" => %w[qore qurə] }, entry.annotations)
   end
 
   def test_the_registry_row_is_wired_on_the_wiktextract_module

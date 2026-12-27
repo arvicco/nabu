@@ -401,6 +401,10 @@ module Nabu
       if builders_ran || index_dirty || redone_stages.any?
         progress&.stage("lemma rollups")
         ledgered_stage(ledger, "lemma_rollups") { Store::LemmaRollup.rebuild!(catalog: db, fulltext_path: fulltext_path) }
+        # The century word counts read the same two inputs (the index's
+        # size record, the timeline), so they re-derive on the same trigger.
+        progress&.stage("century words")
+        ledgered_stage(ledger, "century_words") { Store::CenturyWords.rebuild!(catalog: db, fulltext_path: fulltext_path) }
       end
       # The links stage rides AFTER the index has settled (heal + stage
       # reconciliation), exactly as in the full rebuild: parallels mines

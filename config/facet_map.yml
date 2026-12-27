@@ -633,18 +633,24 @@ sources:
       work: work              # the work title (Iliad …)
       cts_textgroup: author_id  # "tlg0012"
       cts_work: work_id       # "tlg0012.tlg001"
+      translator: translator  # the translations only: who made each (Perseus#translator_names) —
+      #                         Butler's and Murray's Iliad apart
   perseus-latin:              # 322 lat editions
     fields:
       author: author          # 55 groupnames (Vergil, Ovid …)
       work: work
       cts_textgroup: author_id  # "phi0690", "stoa0045" …
       cts_work: work_id
+      translator: translator  # the translations only: who made each (Perseus#translator_names) —
+      #                         Butler's and Murray's Iliad apart
   first1k-greek:              # 1,091 grc editions
     fields:
       author: author          # 305 groupnames
       work: work
       cts_textgroup: author_id
       cts_work: work_id
+      translator: translator  # the translations only: who made each (Perseus#translator_names) —
+      #                         Butler's and Murray's Iliad apart
   csel:                       # 271 lat editions (dry parse of the 2813e3a52b clone, 2026-12-13)
     fields:
       author: author          # 65 groupnames over 67 textgroups (Augustine 64 · Pseudo-Cyprian 18 ·
@@ -871,7 +877,19 @@ sources:
   # -- the dictionary-entry grain (entry_fields → Store::EntryFacetBuilder) --
   # Keys name dictionary_entries.annotations_json fields the adapter mines
   # per ENTRY; values project verbatim, one pair per (entry, value).
-  edrdg:                      # JMdict sense labels, deduped per entry (JMdict_e 2026-07-19 build)
+  "wiktionary-*":             # every Wiktionary shelf (one parser, a slug pattern): the headword's own
+    entry_fields:             # romanization — kaikki `forms` tagged exactly "romanization" — where it differs
+      #                         from the headword (census 2026-12-26 over the held splits, ~600,000 records:
+      #                         Arabic 232,692 · Ancient Greek 69,005 · Korean 59,024 …); the keys let a word
+      #                         typed in Latin letters reach the headword in its script (matar → ματαρ)
+      romanization: { facet: romanization, keys: romanization }
+      letter_names: { facet: letter_names, keys: romanization }  # Lydian/Lycian headwords spelled by
+      #                         their letters' Unicode names where that differs (𐤡𐤦𐤭𐤠 → bira beside pira)
+  tamilex-lexicon:            # census 2026-12-26 over the live shelf (3,250 entries)
+    entry_fields:
+      dedr: dedr              # the Dravidian Etymological Dictionary number(s) the lemma id names
+      #                         (āl[DEDR382] → 382; DEDR3887/4207 → both): 2,127 entries
+  edrdg:                  # JMdict sense labels, deduped per entry (JMdict_e 2026-07-19 build)
     entry_fields:
       field: domain           # <field> 34,235 tags as the DTD expands them: computing 10,750 ·
       #                         medicine 2,688 · food, cooking 1,872 · Buddhism 1,524 · law 933 …

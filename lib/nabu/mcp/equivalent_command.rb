@@ -1,0 +1,348 @@
+# frozen_string_literal: true
+
+module Nabu
+  module MCP
+    # The command a reader could type for an answer the pages (and the
+    # assistant tools) gave: `nabu <command> <word> --option value …`, built
+    # from the arguments the tool ran with, so the line shown under an
+    # answer is the command that gives the same records in the same order.
+    #
+    # One builder for every reading tool. Each tool's table maps its
+    # arguments onto the command's real options (the Thor definitions under
+    # lib/nabu/cli/). Every argument the request named is written; a size
+    # the request left to the tool is written only where the tool's default
+    # differs from the command's (the tool shows 10 hits, the command 20, so
+    # the line says --limit 10; both draw 40 characters of context, so no
+    # --width). An argument the
+    # command line has no option for is left out of the line, and the
+    # result's +note+ says in plain words what the command cannot do yet —
+    # never a command that gives something else without saying so.
+    #
+    # Words are quoted the way a shell needs: a word of letters, marks and
+    # digits in any script (ἀρετή, בְּרֵאשִׁית, 𒀭) and the plain punctuation
+    # of addresses (urn:cts:…:1.1) goes bare; anything else is put in single
+    # quotes, or in double quotes when it holds an apostrophe and nothing a
+    # shell reads inside double quotes.
+    #
+    # The test law (test/mcp/equivalent_command_law_test.rb) runs every
+    # line through the real command table against a fixture library and
+    # compares the records with the tool's.
+    class EquivalentCommand
+      Result = Data.define(:command, :note)
+
+      # A word a shell passes through unchanged when unquoted.
+      BARE_WORD = %r{\A[\p{L}\p{M}\p{N}_@%+:,./-][\p{L}\p{M}\p{N}_@%+=:,./-]*\z}
+      # What a shell still reads inside double quotes.
+      DOUBLE_QUOTE_ACTIVE = /["$`\\!]/
+
+      # Per option: the tool argument, the command's switch, the kind of
+      # value (:value, :flag, :facets), and — for the page-size options —
+      # the tool's default, the command's default and the tool's ceiling.
+      def self.option(arg, switch = nil, kind: :value, tool_default: nil, cli_default: nil, max: nil)
+        { arg: arg, switch: switch || "--#{arg.tr('_', '-')}", kind: kind, tool_default: tool_default,
+          cli_default: cli_default, max: max }.freeze
+      end
+      private_class_method :option
+
+      # The page-size defaults the commands print by (the Thor `default:`
+      # of each --limit; the law test pins them against the command table).
+      # const: mirrors the command's own default; the law test pins it.
+      SEARCH_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      CONCORD_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      DEFINE_CLI_LIMIT = 5
+      # const: mirrors the command's own default; the law test pins it.
+      ETYM_CLI_LIMIT = 5
+      # const: mirrors the command's own default; the law test pins it.
+      CONCORD_CLI_WIDTH = 40
+      # const: mirrors the command's own default; the law test pins it.
+      SEARCH_CLI_WINDOW = 10
+      # const: mirrors the command's own default; the law test pins it.
+      COLLOCATES_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      KEYWORDS_CLI_LIMIT = 20
+
+      # How the show tool's note words a cut answer (Tools#document_payload,
+      # #range_payload, #parallel_payload).
+      SHOW_CUT = /\Ashowing \d+ of \d+ passages|truncated at \d+|cut at \d+/
+
+      READING_PAGES_NOTE = "The command line lists every character with this reading at once; " \
+                           "it has no pages yet."
+
+      SPECS = {
+        "nabu_search" => {
+          command: "search", positional: "query",
+          options: [
+            option("similar_to", "--similar"), option("lemma"), option("morph"), option("gloss"), option("near"),
+            option("window", tool_default: SEARCH_CLI_WINDOW, cli_default: SEARCH_CLI_WINDOW),
+            option("lang"), option("license"), option("source"), option("axis"), option("from"), option("to"),
+            option("century"), option("date_basis"), option("place"), option("script"), option("kind"),
+            option("facets", "--facet", kind: :facets), option("meter"), option("meter_pattern"),
+            option("lect"), option("sort"),
+            option("words", kind: :flag), option("fuzzy", kind: :flag), option("translations", kind: :flag),
+            option("annotations", kind: :flag), option("betacode", kind: :flag), option("scan", kind: :flag),
+            option("count", kind: :flag), option("by_work", kind: :flag),
+            option("limit", tool_default: Tools::SEARCH_DEFAULT_LIMIT, cli_default: SEARCH_CLI_LIMIT,
+                            max: Tools::SEARCH_MAX_LIMIT)
+          ]
+        },
+        "nabu_show" => {
+          command: "show", positional: "urn",
+          options: [option("context"), option("segmented", kind: :flag), option("senses", kind: :flag)]
+        },
+        "nabu_define" => {
+          command: "define", positional: "lemma",
+          options: [
+            option("lang"), option("lect"), option("dictionary"), option("facets", "--facet", kind: :facets),
+            option("root"), option("scheme"), option("meaning"),
+            option("limit", tool_default: Tools::DEFINE_DEFAULT_LIMIT, cli_default: DEFINE_CLI_LIMIT,
+                            max: Tools::DEFINE_MAX_LIMIT)
+          ]
+        },
+        "nabu_char" => { command: "char", positional: "query", options: [] },
+        "nabu_concord" => {
+          command: "concord", positional: "query",
+          options: [
+            option("lemma"), option("lang"), option("license"), option("source"), option("axis"), option("from"),
+            option("to"), option("century"), option("date_basis"), option("place"), option("script"),
+            option("kind"), option("facets", "--facet", kind: :facets), option("lect"), option("sort"),
+            option("sample"), option("seed"),
+            option("width", tool_default: CONCORD_CLI_WIDTH, cli_default: CONCORD_CLI_WIDTH,
+                            max: Tools::CONCORD_MAX_WIDTH),
+            option("limit", tool_default: Tools::CONCORD_DEFAULT_LIMIT, cli_default: CONCORD_CLI_LIMIT,
+                            max: Tools::CONCORD_MAX_LIMIT)
+          ]
+        },
+        "nabu_collocates" => {
+          command: "collocates", positional: "lemma",
+          options: [option("lang"), option("with"), option("tier"), option("min"),
+                    option("limit", tool_default: Tools::COLLOCATES_DEFAULT_LIMIT, cli_default: COLLOCATES_CLI_LIMIT,
+                                    max: Tools::COLLOCATES_MAX_LIMIT)]
+        },
+        "nabu_keywords" => {
+          command: "keywords", positional: nil,
+          options: [option("lang"), option("century"), option("source"), option("against"), option("against_lang"),
+                    option("against_source"), option("tier"), option("min"), option("min_ratio"),
+                    option("all_words", kind: :flag),
+                    option("limit", tool_default: Tools::KEYWORDS_DEFAULT_LIMIT, cli_default: KEYWORDS_CLI_LIMIT,
+                                    max: Tools::KEYWORDS_MAX_LIMIT)]
+        },
+        "nabu_etym" => {
+          command: "etym", positional: "lemma",
+          options: [option("lang"),
+                    option("limit", tool_default: Tools::ETYM_DEFAULT_LIMIT, cli_default: ETYM_CLI_LIMIT,
+                                    max: Tools::ETYM_MAX_LIMIT)]
+        }
+      }.freeze
+
+      # The tools a command line is built for.
+      def self.tools
+        SPECS.keys
+      end
+
+      # +tool+: the tool's name; +arguments+: the string-keyed arguments it
+      # ran with (already accepted by the tool); +payload+: the record it
+      # answered (a Hash), read where the answer itself settles the line
+      # (the language a translation was drawn in, a reading list's pages).
+      # nil for a tool with no command.
+      def self.build(tool, arguments, payload = {})
+        spec = SPECS[tool] or return nil
+
+        new(spec, arguments || {}, payload || {}).result(tool)
+      end
+
+      # A word as a shell needs it.
+      def self.quote(word)
+        word = word.to_s
+        return "''" if word.empty?
+        return word if word.match?(BARE_WORD)
+        return "'#{word}'" unless word.include?("'")
+        return "\"#{word}\"" unless word.match?(DOUBLE_QUOTE_ACTIVE)
+
+        "'#{word.gsub("'") { "'\\''" }}'"
+      end
+
+      def initialize(spec, arguments, payload)
+        @spec = spec
+        @args = arguments.transform_keys(&:to_s)
+        @payload = payload
+        @notes = []
+      end
+
+      def result(tool)
+        positional = text(@args[@spec[:positional]])
+        options = @spec[:options].flat_map { |opt| words_for(opt) }
+        positional, options = send(:"refine_#{tool.delete_prefix('nabu_')}", positional, options)
+        Result.new(command: line(positional, options), note: (@notes.join(" ") unless @notes.empty?))
+      end
+
+      private
+
+      # -- the line -------------------------------------------------------------
+
+      # The command, its word, then its options; a word that starts with a
+      # dash goes last, after `--`, so it is never read as an option. A
+      # bare switch whose value is optional (show's --parallel) goes last
+      # too, so it never takes the next word as its value.
+      def line(positional, options)
+        trailing, leading = options.partition { |words| words == ["--parallel"] }
+        words = ["nabu", @spec[:command]]
+        if positional&.start_with?("-")
+          words.concat(leading.flatten, trailing.flatten, ["--", self.class.quote(positional)])
+        else
+          words << self.class.quote(positional) if positional
+          words.concat(leading.flatten, trailing.flatten)
+        end
+        words.join(" ")
+      end
+
+      def words_for(opt)
+        value = @args[opt[:arg]]
+        case opt[:kind]
+        when :flag then value == true ? [[opt[:switch]]] : []
+        when :facets then facet_words(opt[:switch], value)
+        else
+          # A size the request named is always written (the reader sees
+          # every field asked as its option); one it left to the tool is
+          # written only where the tool's default is not the command's.
+          given = @args.key?(opt[:arg]) && !value.nil?
+          value = sized(opt, value)
+          return [] if value.nil? || (!given && value == opt[:cli_default])
+
+          [switch(opt[:switch], value)]
+        end
+      end
+
+      # A page-size value as the tool clamps it: absent or not a whole
+      # number = the tool's default, else held within 1..max.
+      def sized(opt, value)
+        return value.is_a?(String) ? text(value) : value if opt[:tool_default].nil? && opt[:max].nil?
+        return opt[:tool_default] unless value.is_a?(Integer)
+
+        opt[:max] ? value.clamp(1, opt[:max]) : value
+      end
+
+      def facet_words(switch, facets)
+        return [] unless facets.is_a?(Hash)
+
+        facets.map { |name, pattern| switch(switch, "#{name.to_s.strip}=#{pattern.to_s.strip}") }
+      end
+
+      # [--switch, value]; a value that starts with a dash is joined with
+      # `=` so it is never read as a switch (--from=-300).
+      def switch(name, value)
+        value = value.to_s
+        value.start_with?("-") ? ["#{name}=#{self.class.quote(value)}"] : [name, self.class.quote(value)]
+      end
+
+      def text(value)
+        return nil if value.nil?
+        return value.to_s unless value.is_a?(String)
+
+        stripped = value.strip
+        stripped.empty? ? nil : stripped
+      end
+
+      def note(sentence)
+        @notes << sentence
+      end
+
+      # -- per tool -------------------------------------------------------------
+
+      def refine_search(positional, options)
+        unless @args["sense"].nil? && @args["sense_gloss"].nil?
+          note("The command line cannot search by word sense yet; this command searches the words alone.")
+        end
+        [positional, options]
+      end
+
+      # The translation beside the passage: a language the request named is
+      # written; none named, the bare switch, which picks the same
+      # counterpart the tool does (the law test holds them together).
+      def refine_show(positional, options)
+        if @args["parallel"] == true
+          # The window around a passage is not drawn beside a translation.
+          options = options.reject { |words| words.first == "--context" }
+          language = text(@args["parallel_lang"])
+          options += [language ? ["--parallel", self.class.quote(language)] : ["--parallel"]]
+        end
+        if (shown = shown_cut)
+          note("The command line prints every line; it cannot stop after #{shown} lines yet.")
+        end
+        [positional, options]
+      end
+
+      # The lines shown when the answer was cut short of the whole (the
+      # tool's own note says so), else nil.
+      def shown_cut
+        lines = @payload["passages"] || @payload["rows"]
+        return nil unless lines.is_a?(Array) && @payload["note"].to_s.match?(SHOW_CUT)
+
+        lines.size
+      end
+
+      def refine_define(positional, options)
+        [positional, options]
+      end
+
+      # The sign lens (--as); a tone keeps one tone of a Han reading, which
+      # the command reads as the tone digit on the word (qi4). A reading
+      # list longer than its page: the command prints every character.
+      def refine_char(positional, options)
+        as = text(@args["as"])
+        options += [switch("--as", as)] if as && as != "any"
+        tone = @args["tone"]
+        if tone.is_a?(Integer)
+          if %w[han-reading reading].include?(as) && positional && !positional.match?(/\d\z/)
+            positional = "#{positional}#{tone}"
+          else
+            note("The command line keeps one tone only when the word is read as a Han reading.")
+          end
+        end
+        note(READING_PAGES_NOTE) if reading_paged?
+        [positional, options]
+      end
+
+      def reading_paged?
+        lists = [@payload, *Array(@payload["groups"]).map { |group| group.is_a?(Hash) ? group["answer"] : nil }]
+        lists.compact.any? do |list|
+          next false unless list["kind"] == "han-reading" && list["matches"].is_a?(Array)
+
+          list["offset"].to_i.positive? || list["total"].to_i > list["matches"].size
+        end
+      end
+
+      # The page: the command prints from the first line, so a later page
+      # says so.
+      def refine_concord(positional, options)
+        offset = @args["offset"]
+        if offset.is_a?(Integer) && offset.positive?
+          note("The command line cannot start part-way down the lines yet; this command prints them " \
+               "from the first, and the page shows lines #{offset + 1} onward.")
+        end
+        if @args["by_century"] == true
+          note("The command line gives the table by century, with words per million, from its vocabulary " \
+               "command rather than beside the lines; this command prints the lines.")
+        end
+        [positional, options]
+      end
+
+      def refine_collocates(positional, options) = [positional, options]
+
+      def refine_keywords(positional, options) = [positional, options]
+
+      def refine_etym(positional, options)
+        if text(@args["entry"])
+          note("The command line cannot start the descent from one chosen dictionary entry yet; " \
+               "this command walks every entry that names the word.")
+        end
+        if text(@args["expand"])
+          note("The command line cannot open one word's further descendants yet; it prints the " \
+               "line of descent as text.")
+        end
+        [positional, options]
+      end
+    end
+  end
+end

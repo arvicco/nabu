@@ -256,8 +256,21 @@ module Nabu
                            .where(held[:urn] => Sequel.join([higher[:urn], suffix]))
                            .where(edition_work(higher[:urn]) => work)
                            .where(version_above(higher[:urn], lower[:urn]))
+                           .where(same_translator(lower, higher))
         Sequel.&({ Sequel[:sources][:adapter_class] => EDITION_COVERAGE_ADAPTERS },
                  Sequel.like(lower[:urn], "urn:cts:%"), editions.select(1).exists)
+      end
+
+      # A translation by another translator is another text, not a copy:
+      # the higher edition hides the lower only when the two state the
+      # same "translator" (the reader's own comparison,
+      # Perseus#translator_of) or either states none — originals carry
+      # none, so their rule is unchanged. Murray's Iliad (eng3) keeps
+      # every card beside Butler's (eng4).
+      def same_translator(lower, higher)
+        lower_translator = Sequel.function(:json_extract, lower[:metadata_json], "$.translator")
+        higher_translator = Sequel.function(:json_extract, higher[:metadata_json], "$.translator")
+        Sequel.|({ lower_translator => nil }, { higher_translator => nil }, { lower_translator => higher_translator })
       end
 
       # The readers that load a lower edition only for the books the
@@ -274,6 +287,19 @@ module Nabu
         Nabu::Adapters::PerseusAnglit Nabu::Adapters::PerseusFarsilit
       ].freeze
       private_constant :EDITION_COVERAGE_ADAPTERS
+
+      # The slugs of the sources where the two rules above can leave a
+      # passage out of the visible set: a source holding a retired CTS
+      # edition (read by a range on the urn index), or one of the
+      # EDITION_COVERAGE_ADAPTERS. A count read from the index alone
+      # counts such copies; outside these sources it is already exact.
+      def edition_copy_sources
+        retired = @catalog[:documents].where(retired_upstream: true)
+                                      .where { (urn >= "urn:cts:") & (urn < "urn:cts;") }
+                                      .distinct.select(:source_id)
+        @catalog[:sources].where(Sequel.|({ id: retired }, { adapter_class: EDITION_COVERAGE_ADAPTERS }))
+                          .order(:slug).select_map(:slug)
+      end
 
       # "urn:cts:ns:tg.work.edition" → "urn:cts:ns:tg.work".
       def edition_work(urn)

@@ -130,6 +130,24 @@ module Query
       assert_includes hit.text, "Κροίσου"
     end
 
+    # A name in thousands of passages: the snippet folds each distinct word
+    # once per run, not once per occurrence ("τῆς" opens two hits here).
+    def test_the_snippet_folds_each_distinct_word_once
+      folded = Hash.new(0)
+      original = Nabu::Normalize.method(:search_form)
+      Nabu::Normalize.singleton_class.send(:define_method, :search_form) do |text, **options|
+        folded[text] += 1
+        original.call(text, **options)
+      end
+      begin
+        @query.run("Κροῖσος")
+      ensure
+        Nabu::Normalize.singleton_class.send(:define_method, :search_form, original)
+      end
+
+      assert_operator folded["τῆς"], :<=, 1
+    end
+
     # Without the precompiled form table (an older fulltext file), the
     # attested forms are read off the name's own lemma rows — same answer.
     def test_forms_fall_back_to_the_lemma_rows_without_the_form_table

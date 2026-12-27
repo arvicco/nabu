@@ -92,6 +92,9 @@ module Nabu
 
       def notes = { "refs" => @refs, "refs_without_base" => @without_base }
 
+      # The work exported (known once a REF has resolved it, or --work named it).
+      def work_id = @hub.work&.id
+
       # +license_classes+ is enforced by the frame (both sides' classes).
       def each_row(license_classes: nil)
         _ = license_classes

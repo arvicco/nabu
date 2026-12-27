@@ -121,6 +121,8 @@ Canonical layer on the big disk; the derived dbs rebuildable anywhere; the histo
 
 Every adapter is one class implementing four methods. This contract is the extensibility point of the entire system and must stay small.
 
+**Loading.** Adapter files are required explicitly, in order, by one manifest, `lib/nabu/adapters/all.rb`; the rest of the library is required by `lib/nabu_core.rb`, and the library root `lib/nabu.rb` is the two together (rake, the suite, the MCP and browser servers and every operator command load it). `bin/nabu` boots a READER command (`Nabu::CLI::READER_COMMANDS` — search, show, define, char and the other desk cards, without a writing flag) from `lib/nabu_core.rb` alone, so a reader does not pay for loading over a thousand adapter files; a registry entry that resolves its adapter class by name (`SourceRegistry::Entry#adapter_class`) loads the tree on demand (`Nabu::Adapters.load_all!`). Core code naming an adapter class requires that adapter's file itself, or is code only an operator command runs (`test/reader_boot_test.rb` pins both, and the set of adapter files a reader boot loads).
+
 ```ruby
 class Nabu::Adapter
   # Bring upstream to local canonical/<source>/ (git fetch+merge, rsync,
@@ -152,7 +154,7 @@ Key decisions:
 - **The encoding/bounds belt at the read seam.** Bad upstream bytes are a quarantine, never an abort: `Nabu::Adapters::SourceRead` turns invalid UTF-8 (`utf8_file` / `utf8`, with the opt-in `:severed_tags` repair for TITUS-style multibyte characters cut by a tag), non-NFC text in a non-exempt language (`nfc`, honoring `NFC_EXEMPT_LANGUAGES` and, given the caller's `source:`, `NFC_EXEMPT_SOURCES`) and a byte pointer past its buffer (`slice` — never a short read decoded as if whole) into `Nabu::ParseError`, the loader's per-document net. Two more readers keep big or archived sources on the belt: `utf8_lines` streams a file line by line (each line UTF-8-checked, never slurped — the multi-hundred-MB JSONL case), and `zip_file` + `utf8_member` read a held ZIP and check each member's text under the member's name. It lives under `adapters/`, so the per-source parser closure covers it (an edit re-derives only the adapters that read through it). `test/adapters/source_read_conventions_test.rb` is a ratchet over every adapter file's bare reads, hand-rolled `valid_encoding?` guards and `byteslice` calls (`test/adapters/source_read_baseline.yml`): counts may only fall, so new adapter code reads through the belt and each migration lowers the allowance in the same change.
 - **Fetch is separated from parse** so tests never need network and `nabu sync --parse-only` can re-run after parser fixes without re-downloading.
 - **Parallel replay: forked parse workers, one writer.** Because parse never touches SQL, `nabu rebuild` (full and incremental) fans an adapter's `#parse` out to a pool of forked workers (`Nabu::ParsePool`) while the loader stays the single writer. Opt-in per adapter (`self.parallel_parse? = true`, declared only after auditing `#parse` as pure per ref — no cross-ref state beyond pure memo caches, no discovery-time handle used at parse time); every other source replays in-process. The loader discovers in full first (workers inherit the adapter as discovery left it), then consumes results **in parse order** through a bounded reorder window, replaying the serial walk's exact call sequence — documents, quarantines, rule skips and attic "superseded" journals at their own slots — so the persisted catalog is byte-identical at any worker count (pinned by `test/store/loader_equivalence_test.rb`). A parse exception crosses the fork as itself and meets the serial rescue discipline at its slot; a worker that dies aborts the load (`Nabu::ParseWorkerError`), never a quarantine. Worker count: `nabu rebuild --parse-workers N`, else `rebuild.parse_workers` in the settings overlay, else cores − 1 capped at 8; `1` is the serial path exactly. Sync stays serial.
-- **Parallel translations are a per-source opt-in (P7-4).** `translations: true` in `sources.yml` reaches the adapter through `SourceRegistry::Entry#build_adapter` — the one construction seam sync/rebuild/verify share; no-arg `.new` stays every adapter's contract and the default. A translations-on Perseus additionally ingests the highest `perseus-eng<n>` edition per work as an ordinary document (originals and translations alike, a lower version loads beside the highest when it holds books the loaded editions lack — the coverage rule of `Perseus#kept_editions`: same citation depth, at least half its passages in the new books, at least half their text not already held) (language `eng`, its own edition urn, same license); the shared CTS citation scheme makes passage alignment a pure query (`Query::Parallel`, `nabu show <urn> --parallel [lang]` — suffix-equality pairing, unmatched suffixes shown one-sided). ORACC is the second sibling family (P13-4): a translations-on Oracc crawls the official per-text HTML fragments (project-scoped: `Oracc::TRANSLATION_PROJECTS` — SAA-first staging; stage 2 = the full project list since P14-4, the tr-en metadata gate keeping translation-less projects inert) and mints `-en` sibling documents whose passage suffixes are the tablet's own line labels; `Query::Parallel`'s work notion covers both shapes (CTS work prefix + edition slug; ORACC tablet urn + `-<variant>`), and the translation prose carries `license_override: "attribution"` (CC BY-SA project content) while the source stays CC0/open. **The work notion is a registry declaration, not a code chain (P34-0):** what counts as a sibling is the source row's `siblings:` key — `cts` (the dotted-version form) or a list of `"-"`-leading variant-tail patterns (`["-en"]`, `["-(eng|ita|dipl)"]`, the ORACC `["-[a-z]+"]` open run) — compiled by `Query::SiblingFamilies` into the ONE generic matcher `Query::Parallel` consults. The ten per-source frozen regex constants that used to live in `Parallel` (CTS, ORACC, Freising, Damaskini, SuttaCentral, TLA-HF, AES, RIIG, OpenEtruscan+ItAnt, ETCSL — each new sibling shape an owner repro + a code rider through P29/P30/P32) retired into declarations; a declared tail is a **census claim** (no upstream id ends in it — exactly what each constant's comment used to freeze). The live registry holds 18 sibling declarations (as of P78); I.Sicily shows the shape: `["-en", "-it", "-translit"]` — the `-translit` layer sibling (the Latin-script rendering of a Greek-script carving, suffix-equal to the primary, reachable by explicit `--parallel <lang>`, the ItAnt `-dipl` stance) plus the `-en`/`-it` prose translations (whole-text coarse blocks anchored at the primary's first line via a synthesized `corresp`, the ETCSL loose-alignment mechanism). The sibling grammar is a **global installation fact** (`SiblingFamilies.default` reads the installation's own `sources.yml`, not a redirected-catalog config). A tail list compiles under the urn namespace `urn:nabu:<slug>:` unless the row names its namespaces with `sibling_namespaces:` — papyri-ddbdp's translation siblings (`<edition urn>-trans-<translation id>`, `siblings: ["-trans-[0-9A-Za-z.-]+"]`) live under `ddbdp` and `dclp`, so the row declares `sibling_namespaces: [ddbdp, dclp]`.
+- **Parallel translations are a per-source opt-in (P7-4).** `translations: true` in `sources.yml` reaches the adapter through `SourceRegistry::Entry#build_adapter` — the one construction seam sync/rebuild/verify share; no-arg `.new` stays every adapter's contract and the default. A translations-on Perseus additionally ingests the highest `perseus-eng<n>` edition per work as an ordinary document (originals and translations alike, a lower version loads beside the highest when it holds books the loaded editions lack — the coverage rule of `Perseus#kept_editions`: same citation depth, at least half its passages in the new books, at least half their text not already held) (language `eng`, its own edition urn, same license); the shared CTS citation scheme makes passage alignment a pure query (`Query::Parallel`, `nabu show <urn> --parallel [lang]` — suffix-equality pairing, unmatched suffixes shown one-sided). With no language named the view takes the other side of the passage's own pairing, never its own language (among several counterparts English first unless the passage is English, else the original); a cross-source translation link pairs page by page at the translation's own folio marks (`Query::FolioParallel`: a paragraph straddling a page break is shown beside both pages and never chains pages into one run), and a pair known only as whole works says so and opens the other side at a proportional position, marked approximate. A PARALLEL a source states (SuttaCentral's parallels graph, kind=reference edges with a `parallels` clause, read through `Nabu::LinkAliases`: SN 56.11 ↔ d337 → Toh 337) is the last arm (`Query::StatedParallel`, alignment `stated`, role `parallel`): offered after translations and editions, one per language (a stated place first, then not marked resembling, then urn order; the rest named in the note), paired at the statement's own grain — the far side's locator when it names held passages (Derge folio lines `sa275a6` → `:275a.6`, SuttaCentral segment ids), else the whole other text, labelled so — never sentence to sentence; a within-mapping (a sūtra somewhere inside a whole Āgama) states no place and is not offered. ORACC is the second sibling family (P13-4): a translations-on Oracc crawls the official per-text HTML fragments (project-scoped: `Oracc::TRANSLATION_PROJECTS` — SAA-first staging; stage 2 = the full project list since P14-4, the tr-en metadata gate keeping translation-less projects inert) and mints `-en` sibling documents whose passage suffixes are the tablet's own line labels; `Query::Parallel`'s work notion covers both shapes (CTS work prefix + edition slug; ORACC tablet urn + `-<variant>`), and the translation prose carries `license_override: "attribution"` (CC BY-SA project content) while the source stays CC0/open. **The work notion is a registry declaration, not a code chain (P34-0):** what counts as a sibling is the source row's `siblings:` key — `cts` (the dotted-version form) or a list of `"-"`-leading variant-tail patterns (`["-en"]`, `["-(eng|ita|dipl)"]`, the ORACC `["-[a-z]+"]` open run) — compiled by `Query::SiblingFamilies` into the ONE generic matcher `Query::Parallel` consults. The ten per-source frozen regex constants that used to live in `Parallel` (CTS, ORACC, Freising, Damaskini, SuttaCentral, TLA-HF, AES, RIIG, OpenEtruscan+ItAnt, ETCSL — each new sibling shape an owner repro + a code rider through P29/P30/P32) retired into declarations; a declared tail is a **census claim** (no upstream id ends in it — exactly what each constant's comment used to freeze). The live registry holds 18 sibling declarations (as of P78); I.Sicily shows the shape: `["-en", "-it", "-translit"]` — the `-translit` layer sibling (the Latin-script rendering of a Greek-script carving, suffix-equal to the primary, reachable by explicit `--parallel <lang>`, the ItAnt `-dipl` stance) plus the `-en`/`-it` prose translations (whole-text coarse blocks anchored at the primary's first line via a synthesized `corresp`, the ETCSL loose-alignment mechanism). The sibling grammar is a **global installation fact** (`SiblingFamilies.default` reads the installation's own `sources.yml`, not a redirected-catalog config). A tail list compiles under the urn namespace `urn:nabu:<slug>:` unless the row names its namespaces with `sibling_namespaces:` — papyri-ddbdp's translation siblings (`<edition urn>-trans-<translation id>`, `siblings: ["-trans-[0-9A-Za-z.-]+"]`) live under `ddbdp` and `dclp`, so the row declares `sibling_namespaces: [ddbdp, dclp]`.
 
 ## 4. Ad-hoc pipeline (design-stage — not yet built)
 
@@ -478,8 +480,16 @@ entry_facets(value_id, entry_id)              -- WITHOUT ROWID, PK (value_id, en
    -- A KEYED rule (entry_fields {facet, keys: SCHEME}) also mints
    -- derived comparison keys beside the verbatim value, under
    -- <facet>_key (strict) and <facet>_loose_key (fallback tier) — today
-   -- Lane's root heading under Nabu::ArabicRoots (§11, the root link).
+   -- Lane's root heading under Nabu::ArabicRoots (§11, the root link),
+   -- and every Wiktionary shelf's headword romanization under
+   -- Nabu::RomanizationKeys (the parser keeps kaikki's `forms` tagged
+   -- exactly "romanization" as the entry's "romanization" annotation),
+   -- which `define` probes so a word in Latin letters reaches a headword
+   -- in another script (matar → ματαρ), the card naming the match.
    -- A fold, not an upstream claim: the card hides them.
+   -- A source key carrying "*" is a slug PATTERN ("wiktionary-*"),
+   -- entry grain only: it rules every catalog source it matches, merged
+   -- under the source's own rules.
 kind_stats(source_id, head, documents)
    -- P99 (migration 032): the kind axis' precomputed census — per
    -- (source, class head) distinct documents + a NULL-head per-source
@@ -564,6 +574,27 @@ lemma_denominators(language, century, basis, stage, grade, source_id, attestatio
    -- running-word denominator. The card divides tokens by tokens when
    -- every row in scope carries them, and otherwise stays on the passage
    -- unit for the whole card and says so.
+century_words(century, document_language, language, license_class, source_id,
+              documents, passages, words)   -- index (language, century)
+   -- Migration 072, written by Store::CenturyWords: the words of the
+   -- dated library per century, the denominator of `vocab --by-century`'s
+   -- rate per million (and nabu_concord's by_century). A word is a token
+   -- of the full-text index: the text column's count in the index's
+   -- document-size record (passages_fts_docsize, first varint of sz,
+   -- decoded in SQL), joined by passage id (contentless identity; a
+   -- legacy index builds nothing). The numerator is the same index's
+   -- per-token record (fts5vocab, instance grain) for one word or one
+   -- prefix, so both sides share one tokenizer. The century is the
+   -- command's own bucket — the earliest year of each upstream
+   -- document-grain date row, an edition's print year only when nothing
+   -- else dates the text, silver never — read from the one dataset both
+   -- use (CenturyWords.dated_dataset). language is the passage's code,
+   -- document_language the document's (--lang keeps rows where both are
+   -- the code, as the numerator does). Re-derived wholesale behind the
+   -- lemma rollups in both rebuild flavours and every builder refresh
+   -- (`rake builders:century_words` alone), per source after a sync; an
+   -- empty table is said plainly by the command, which then scans
+   -- nothing for a rate.
 same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemmas,
                     linked, counted)   -- index (language, group_key)
    -- Migration 057, written by Store::SameSentenceLinks: the "same
@@ -939,7 +970,7 @@ decision: the field moves fast, we keep control; the conformant core is
   `bin/nabu mcp` entrypoint's job (P8-2). stdout carries protocol messages
   ONLY.
 - **Tools** (`mcp/tools.rb`, the explicit registry, plus one partial per
-  tool under `mcp/tools/`): sixteen read-only tools — the
+  tool under `mcp/tools/`): eighteen read-only tools — the
   founding trio `nabu_search` (full-text XOR lemma, lang/license/limit),
   `nabu_show` (passage/document/range urn, `parallel`), `nabu_status`
   (coverage: sources, counts, languages, license classes, last-sync
@@ -957,7 +988,7 @@ decision: the field moves fast, we keep control; the conformant core is
   distance, so a swapped letter pair is one edit) — derived by `Indexer.rebuild!` as stage `clarify`,
   refreshed per source by `refresh_source!` when present (never
   bootstrapped by a sync), re-derived standalone by the stage reconcile or
-  `rake index:clarify`), `nabu_entity` (passages naming a person), and `nabu_lemma`, the lemma card (`Query::LemmaProfile`: the per-century and per-stage curve with rates per million lemmatized words and their denominators, read from `lemma_rollup` + `lemma_denominators`). Translation only: all query logic stays in
+  `rake index:clarify`), `nabu_entity` (passages naming a person), `nabu_collocates` (a lemma's collocates by logDice over passage co-occurrence, `Query::Collocates`: the lemma index's postings and passage indexes and the precompiled `lemma_frequencies`, a common lemma read through an evenly spread sample of 10,000 of its passages, said so in the answer), `nabu_keywords` (keywords of one subcorpus against another, `Query::Keywords` over `lemma_rollup` + `lemma_denominators`: compared like for like by lemmatizing source, B's rates re-weighted to A's mix; a log-ratio and a frequency floor; closed-class words left out by form and, for Latin, by LiLa part of speech; ranked by G²; every rule stated in the answer), and `nabu_lemma`, the lemma card (`Query::LemmaProfile`: the per-century and per-stage curve with rates per million lemmatized words and their denominators, read from `lemma_rollup` + `lemma_denominators`). Translation only: all query logic stays in
   `lib/nabu/query/`. The tool table is a hash; a new surface is one entry
   (with its display `title`) + handler. Every `tools/list` entry carries the
   MCP tool metadata: `title` and `annotations: {title, readOnlyHint: true}`
@@ -1046,6 +1077,21 @@ reader-side twin of §9 and adds no engine of its own.
   plain note; the failure colour is kept for a request that failed. The
   tool's notes carry no phase code, no tool name and no talk of contracts
   (`test/mcp/tools_wording_test.rb`).
+- **One sign lookup, every lens.** `Query::SignLookup` is the dispatch
+  behind `nabu char`, nabu_char and the sign screen: an ordered list of
+  lenses (`LENSES` — cuneiform sign/name/value/list number, hieroglyph,
+  Han character, Han reading, identity; the registration point for a new
+  writing system's card), each asked when the qualifier names it (the
+  closed vocabulary `QUALIFIERS`, the command line's `--as`, the tool's
+  `as`, the page's control). With `any`, every lens that answers is a
+  group; the record is the first lens's own payload, keys unchanged, plus
+  `groups` when two or more answer. The Han reading lens pages (limit,
+  offset), counts its pinyin tones and filters by one, and orders a long
+  list by the precompiled char postings. The page keeps the qualifier,
+  tone and page in the address (`#sign?q=qi&as=han-reading&tone=4`). On
+  the command line a single glyph outside the sign blocks keeps its
+  identity-first card with panels; multi-character input and sign glyphs
+  go through the lookup.
 - **The concordance screen** (`#concord`) asks nabu_concord on
   `/api/concord`, which passes the reader's arguments only — `query` or
   `lemma`, `lang`, `source`, `from`/`to`/`century`, `sort`, `limit`,
@@ -1458,7 +1504,13 @@ earliest-composed holder of the phrase leads (composition date — else
 artifact, else silver — never an edition year; an undated document takes
 its registry work's composition date, and a verse the alignment hub places
 takes the earliest date of the library's copies of that verse, so the
-undated Leningrad Genesis 1:1 dates by the Septuagint's). Punctuation
+undated Leningrad Genesis 1:1 dates by the Septuagint's). A work's own
+date (the work-date lane) is the better claim than an author-era
+composition span that overlaps it — MQDQ's era code for the Aeneid,
+44 BCE – 37 CE, is not earlier than the poem's 29–19 BCE — so such a span
+sorts after the earliest work date, while a span that ends before it
+still leads (the older author the later work quotes); copies of one
+passage take the work's date when any member carries it. Punctuation
 inside the quotes is part of the phrase, and any fold of the query the
 index read counts. The holders are not only the ranked page's: the page's
 own match is read again as ids (at most `Precedence::HOLDER_CAP`), dated
@@ -1625,7 +1677,19 @@ Everything else — URN-less bibls (inscriptions, AP), non-CTS values
 ("Dig. 33.6.9"), malformed upstream urns (`…:Orat::2:27:120`), works not
 ingested — stays as display text with a nil resolution: a lexicon's
 citations are best-effort by upstream reality, and the miss-rate is honest,
-never fuzzed. A `cts_work` may also be an in-catalog DOCUMENT urn
+never fuzzed.
+
+**Senses (migration 071).** The lexicon-tei family reads each entry's
+`<sense>` elements — LSJ and Lewis & Short write them as flat siblings
+carrying `@level`, the path ("VI.a") rebuilt from the levels — into
+`dictionary_senses` (numeral, path, level, opening words), and each
+citation records the sense it stands in (`dictionary_citations.sense_seq`).
+Both are entry content (appended to the content hash only when present, so
+every sense-less shelf keeps its stored sha) and re-mint on rebuild.
+`define`, the assistant's define tool and the Dictionary page read the
+held citations sense by sense through one selection
+(`Query::Define.held_senses`): the attestations of one sense of a word,
+resolved by the same query-time resolution. A `cts_work` may also be an in-catalog DOCUMENT urn
 (`urn:nabu:…` — P17-4, MW→GRETIL: a bare "Mn." or an "ib." inheriting a
 held work cites at document grain; Manu and Pāṇini themselves resolve at
 verse/sūtra grain since their GRETIL re-split, the sigla and crosswalk
@@ -2199,6 +2263,14 @@ no key; conventions §9). Two structural consequences:
   ang, en → enm), never a reconstruction, never reversing direction
   mid-walk (an earlier word's other later words are siblings); three
   hops, three indexed reads per hop, entries capped per stage language.
+  A stage's language is matched under the registry's codemap (a
+  descendant named de joins a shelf filed under deu); the stages print
+  in the line's order (earlier nearest first, later by depth of
+  descent), and a language STATED between the word and a held stage
+  that the shelf holds no entry for (Middle High German künec between
+  Old High German kuning and German König) prints as an entryless rung,
+  said plainly to have no entry — the line's order comes from the
+  registry, so the flattened descendant lists need no stored depth.
   No spelling is guessed: a stated continuation whose spelling the
   later shelf files differently stays unjoined (a fold table's job). `cognate` (the Lewis & Short
   cognate chains) is direction-free and walks like MW's cognate rows.
@@ -2485,7 +2557,9 @@ claim nor the library's). Since migration 059
 every row carries a class: the column is `NOT NULL ON CONFLICT REPLACE
 DEFAULT 'artifact'`, so a writer that omits the class stores
 `"artifact"`. A document's PRIMARY dated row ranks by class first —
-composition, artifact, attributed, edition, silver — then by earliest date; the
+composition, artifact, attributed, edition, silver, with the cited
+work-date lane (axis_source `work-dates`, below) ahead of every other
+composition row — then by earliest date; the
 `--from`/`--to` window reads every upstream dated row except an
 edition-class one, which answers only for a document with no other
 upstream date (a print year never dates a work its composition date
@@ -2567,7 +2641,30 @@ numbers to Musisque Deoque author codes through the ruled
 `config/phi_concordance.yml` (one row per textgroup, a reason on each,
 unjoined rows declared) and dates each Latin edition by the author's
 life span as MQDQ's header states it, else by MQDQ's own era codes for
-that author (axis_source `phi-concordance`, date_class `composition`). The
+that author (axis_source `phi-concordance`, date_class `composition`).
+Both concordances date the AUTHOR (a life span, a century), not the
+work, so the `WorkDates` lane states the work's own year — the speech
+delivered, the play produced, the poem composed — from the cited table
+`config/work_dates.yml` (`Nabu::WorkDates`: one row per CTS work urn,
+signed not_before/not_after, a basis word and a citation, a row without a
+citation refused at load). Every original-language document whose urn
+names a tabled work, in any source (perseus-latin, perseus-greek,
+first1k-greek, the treebanks, cllg) — and the same work under another
+source's own id: the table's `siblings` lists (MQDQ file codes, LASLA's
+book documents as a "*" prefix, PROIEL text ids) and, for every Greek
+work, GLAUx's and Diorisis' documents of the same TLG numbers — gains
+axis_source `work-dates`,
+date_class `composition`, date_raw naming basis, span and citation;
+`Query::DateBasis` ranks it ahead of the other composition rows and
+`Query::Precedence` reads it as its own tier, so a hit's date, the date
+sort and the earliest-composed ordering read the work's year while the
+author and edition rows stay beside it (a hit's `date` carries the print
+year as `edition`). A sync of any CTS source or of a source the
+siblings name re-derives the lane;
+`nabu layer work-dates` re-mints it on a loaded catalog without a
+re-parse. No open bulk table joins composition dates to CTS work numbers
+(Wikidata carries TLG and Perseus author ids, no work-level property), so
+the table is curated from the standard handbooks. The
 `ItkcAuthorDates` lane is the same in-library JOIN shape against a
 reference module: the itkc-catalog module holds the ITKC OpenAPI 서지
 records (MO/GO/KP — author, birth/death years, original print year;
@@ -2848,7 +2945,16 @@ committed chunk — see "Reuse profiles and resumable chunks" below). The `links
 counterparts at passage grain first, document grain second, and — P28-3 —
 dictionary-entry grain third (an ingested shelf's `urn:nabu:dict:` urns
 read "headword — dictionary title"; a not-ingested shelf's forward edges
-still render "(not in catalog)", honestly). The full design is
+still render "(not in catalog)", honestly). A counterpart no grain
+resolves is then read through the declared id mappings
+(`Nabu::LinkAliases`, query side — the journal keeps the producer's own
+spelling, nothing is re-mined): SuttaCentral's Derge uid `d<N>` reads as
+the held `urn:nabu:derge-kangyur:toh<N>`, its Taishō uid `t<N>` as the
+held CBETA text, and a Taishō section or one Chinese Āgama sūtra
+(`t1450.6`, `ma204`) as the held CBETA text it stands within; the edge
+shows the held urn and names the uid it came from. An identity mapping
+also answers backwards (`links` of Toh 337 reads the edges kept under
+d337). The full design is
 `docs/intertext-design.md` §7; this is the standing record of what shipped
 and where it lives.
 

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ti:work xml:lang="lat" xmlns:ti="http://chs.harvard.edu/xmlns/cts" urn="urn:cts:latinLit:phi0474.phi051" groupUrn="urn:cts:latinLit:phi0474">
+            <ti:title xml:lang="lat">De Senectute</ti:title>
+  
+  <ti:edition urn="urn:cts:latinLit:phi0474.phi051.perseus-lat2" workUrn="urn:cts:latinLit:phi0474.phi051" xml:lang="lat">
+    <ti:label xml:lang="lat">Cato Maior De Senectute</ti:label>
+    <ti:description xml:lang="mul">Cicero. De Senectute, De Amicitia, De Divinatione. Falconer, William Armistead, editor. London: William Heinemann; New York: G. P. Putnam's Sons, 1923 (printing), 1927 (reprint).</ti:description>
+            </ti:edition>
+  
+          <ti:translation xml:lang="eng" urn="urn:cts:latinLit:phi0474.phi051.perseus-eng2" workUrn="urn:cts:latinLit:phi0474.phi051">
+              <ti:label xml:lang="eng">Cato the Elder On Old Age</ti:label>
+            <ti:description xml:lang="mul">Cicero. De Senectute, De Amicitia, De Divinatione. Falconer, William Armistead, translator. London: William Heinemann; New York: G. P. Putnam's Sons, 1923 (printing), 1927 (reprint).</ti:description>
+            </ti:translation>
+          </ti:work>

@@ -64,6 +64,7 @@ module Nabu
       def left_out(from:, to:, lang: nil, lect: nil, hold_out: nil, **filters)
         return 0 unless from || to
 
+        lang, lect = stage_language(lang, lect)
         filters = filters.merge(lect_filter(lect))
         ids = candidates(from: from, to: to, lang: lang, hold_out: hold_out, filters: filters)
         return 0 if ids.empty?

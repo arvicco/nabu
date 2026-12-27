@@ -9,7 +9,7 @@ description: >-
 
 The canonical-memory shelves (architecture §16): local-language, local-lemmas, local-library, local-notes, local-source.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: Local library (`local-library`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: Local library (`local-library`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -55,15 +55,15 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these five answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `local-language` | language dossiers | open | 656 dossiers |
-| `local-lemmas` | silver lemmas | open | 65,533,081 lemma rows |
-| `local-library` | texts | research_private | 159 docs / 44,871 passages |
-| `local-notes` | owner notes | open | 2 notes |
-| `local-source` | source records | open | 796 dossiers |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+|---|---|---|---|---|
+| `local-language` | Language dossiers | language dossiers | open | 656 dossiers |
+| `local-lemmas` | Silver lemmas | silver lemmas | open | 65,533,081 lemma rows |
+| `local-library` | Local library (PDFs, scans, articles — local shelf) | texts | research_private | 159 docs / 44,871 passages |
+| `local-notes` | Owner notes on urns | owner notes | open | 2 notes |
+| `local-source` | Source dossiers | source records | open | 803 dossiers |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `eng` 27 · `phn` 16 · `egy` 11 · `arc` 8 · `osc` 8 · `orv` 7 · `sga` 7 · `cel` 5 · `akk` 4 · `lav` 4 … and 40 more (`nabu axis local` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `eng` 27 · `phn` 16 · `egy` 11 · `arc` 8 · `osc` 8 · `orv` 7 · `sga` 7 · `cel` 5 · `akk` 4 · `lav` 4 … and 40 more (`nabu axis local` lists all).
 
 ## Terminal setup
 

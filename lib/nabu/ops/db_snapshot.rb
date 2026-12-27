@@ -2,7 +2,7 @@
 
 require "fileutils"
 
-require_relative "../../nabu"
+require_relative "../../nabu_core"
 require_relative "../duration_format"
 require_relative "git_hooks"
 

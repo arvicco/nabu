@@ -60,6 +60,12 @@ class SiiCleanTest < Minitest::Test
   RAW = [RAW_TELUGU, RAW_SAKA_ABBR, RAW_KANNADA, RAW_SAKA, RAW_PERSIAN, RAW_UND, RAW_BEHIND_STUB].freeze
   QUARANTINED = [MARATHI].freeze
   SKELETONS = [STUB, EMPTY_EDITION, RAW_TEXTLESS].freeze
+  # A raw conversion whose whole edition is the printed volume's pointer to
+  # an earlier publication ("Published in South Indian Inscriptions, Vol.
+  # III, No. 119.") — no text of the inscription at all.
+  RAW_POINTER = "#{PREFIX}INSSIIv13p0i0009".freeze
+  POINTER_NOTE = "pointer only — the edition holds an editorial cross-reference to an earlier " \
+                 "publication, no text of the inscription"
   SKELETON_NOTE = "skeleton — no citable text yet (upstream placeholder)"
 
   BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -109,7 +115,7 @@ class SiiCleanTest < Minitest::Test
     refs = adapter.discover(workdir).to_a
     assert_equal (CLEAN + RAW + QUARANTINED).sort, refs.map(&:id).sort,
                  "urn:nabu:sii-clean:<stem sans DHARMA_/~DHARMA_>, one per inscription, skeletons left out"
-    refute(refs.any? { |ref| SKELETONS.include?(ref.id) })
+    refute(refs.any? { |ref| (SKELETONS + [RAW_POINTER]).include?(ref.id) })
     assert(refs.all? { |ref| ref.source_id == "sii-clean" })
     assert_equal "SII22", refs.find { |ref| ref.id == SAKA }.metadata["volume"]
     assert_equal "SII04", refs.find { |ref| ref.id == RAW_TELUGU }.metadata["volume"],
@@ -123,8 +129,8 @@ class SiiCleanTest < Minitest::Test
     refute_includes ids, "#{PREFIX}INSSIIv04p0i0290", "inside the clean edition's Nos. 290-293 range"
     assert_includes ids, RAW_TELUGU, "No. 294 lies outside every clean range: the raw text stands in"
     skips = adapter.discovery_skips(workdir)
-    assert_equal 7, skips.skipped_by_rule,
-                 "raw 22.252 (exact stem) + raw 4.290 (range) + one ~DHARMA_ + four skeletons"
+    assert_equal 8, skips.skipped_by_rule,
+                 "raw 22.252 (exact stem) + raw 4.290 (range) + one ~DHARMA_ + four skeletons + one pointer"
     assert_equal 0, skips.unrecognized
     notes = skips.notes.join("\n")
     assert_match(/SII04: 1 raw conversion\(s\) superseded by a SII_B_clean edition/, notes)
@@ -214,6 +220,30 @@ class SiiCleanTest < Minitest::Test
       assert_equal ["SII22: 1 clean edition(s): #{SKELETON_NOTE}", "SII22: 1 raw conversion(s): #{SKELETON_NOTE}"],
                    skips.notes
     end
+  end
+
+  # Upstream's pointer-only conversions: the printed volume reprints no
+  # text, only where it was published before. Skipped by rule (counted with
+  # the note, per volume), never loaded as a one-line "und" document.
+  def test_a_pointer_only_raw_conversion_is_skipped_by_rule
+    refute_includes adapter.discover(workdir).map(&:id), RAW_POINTER
+    assert_includes adapter.discovery_skips(workdir).notes, "SII13: 1 raw conversion(s): #{POINTER_NOTE}"
+  end
+
+  # The pointer shapes the held tree carries (census at d80981d7: 26 files
+  # in vols 13, 14, 19, 22) and the near misses that hold real text.
+  def test_pointer_text_reads_only_a_whole_cross_reference
+    pointer = ->(text) { Nabu::Adapters::SiiClean.pointer_text?(text) }
+    ["Published in South Indian Inscriptions, Vol. III, No. 119.",
+     "Published, South Indian Inscriptions, Volume III, No. 89.",
+     "Published in S.I.I. Vol. III. No. 98.",
+     "Published in the Inscriptions of Pudukkottai State, No. 242.",
+     "Same as No. 193 of 1895 published in South Indian Inscriptions, Volume V, No. 757.",
+     "(See under No. 202)."].each { |text| assert pointer.call(text), text }
+    ["Published in Epigraphia Indica, Vol. XI, pp. 295-97. svastiśrī . koccaṭaiyapaṉmarāṉa",
+     "See note 1, p. 194. At the commencement is a spiral.svasti .",
+     "See Appendix.", "Damaged.", "[Na] Kulāna. In characters of the 1st century B.C. (Cf. No. 100)."]
+      .each { |text| refute pointer.call(text), text }
   end
 
   def test_a_malformed_file_is_never_a_skeleton

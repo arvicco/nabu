@@ -23,10 +23,10 @@ module Query
       @fulltext.disconnect
     end
 
-    def document(urn, language: "lat", retired: false, withdrawn: false, source: @latin)
+    def document(urn, language: "lat", retired: false, withdrawn: false, source: @latin, metadata: {})
       Nabu::Store::Document.create(source_id: source.id, urn: urn, title: "t", language: language,
                                    content_sha256: "x", revision: 1, retired_upstream: retired,
-                                   withdrawn: withdrawn)
+                                   withdrawn: withdrawn, metadata_json: JSON.generate(metadata))
     end
 
     def passage(doc, citation, text, sequence: 0)
@@ -47,6 +47,12 @@ module Query
 
     CICERO = "urn:cts:latinLit:phi0474.phi036"
     LIVY = "urn:cts:latinLit:phi0914"
+    ILIAD = "urn:cts:greekLit:tlg0012.tlg001"
+
+    def greek_source
+      Nabu::Store::Source.create(slug: "perseus-greek", name: "Perseus Greek",
+                                 adapter_class: "Nabu::Adapters::Perseus", license_class: "attribution")
+    end
 
     def test_a_retired_edition_answers_only_through_its_successor
       passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
@@ -141,6 +147,46 @@ module Query
       assert_equal "in parte laboris ac periculi", shown.text, "still readable by its address"
     end
 
+    # Two English Iliads are two translators (Murray's eng3 beside Butler's
+    # eng4): an equal citation names different English, so the lower one
+    # keeps its citations in search, and the count agrees with the list.
+    def test_a_lower_translation_by_another_translator_keeps_its_citations
+      greek = greek_source
+      butler = document("#{ILIAD}.perseus-eng4", language: "eng", source: greek,
+                                                 metadata: { "translator" => "Samuel Butler" })
+      murray = document("#{ILIAD}.perseus-eng3", language: "eng", source: greek,
+                                                 metadata: { "translator" => "Augustus Taber Murray" })
+      passage(butler, "1.1", "Sing, O goddess, the anger of Achilles son of Peleus")
+      passage(murray, "1.1", "The wrath sing, goddess, of Peleus' son, Achilles")
+      rebuild!
+
+      expected = ["#{ILIAD}.perseus-eng3:1.1", "#{ILIAD}.perseus-eng4:1.1"]
+      assert_equal expected, search_urns("goddess")
+      assert_equal 2, count("goddess")
+    end
+
+    # One translator's two editions (the same "translator") are one text: the
+    # lower yields where the higher holds the citation, as before; so does an
+    # edition that names no translator.
+    def test_a_lower_translation_by_the_same_or_an_unnamed_translator_yields
+      greek = greek_source
+      work = "urn:cts:greekLit:tlg0527.tlg018"
+      passage(document("#{work}.perseus-eng4", language: "eng", source: greek,
+                                               metadata: { "translator" => "Rainbow Missions, Inc." }),
+              "1.1", "in the first year of Cyrus")
+      passage(document("#{work}.perseus-eng3", language: "eng", source: greek,
+                                               metadata: { "translator" => "Rainbow Missions, Inc." }),
+              "1.1", "in the first year of Cyrus")
+      passage(document("#{ILIAD}.perseus-eng4", language: "eng", source: greek,
+                                                metadata: { "translator" => "Samuel Butler" }),
+              "1.1", "the anger of Achilles")
+      passage(document("#{ILIAD}.perseus-eng3", language: "eng", source: greek), "1.1", "the anger of Achilles")
+      rebuild!
+
+      assert_equal ["#{work}.perseus-eng4:1.1"], search_urns("Cyrus")
+      assert_equal ["#{ILIAD}.perseus-eng4:1.1"], search_urns("anger")
+    end
+
     # Versions compare as numbers, then a letter (grc10 above grc9, 1st1K-grc2a
     # above grc2), across slug families.
     def test_versions_compare_by_number_then_letter
@@ -182,6 +228,67 @@ module Query
       rebuild!
 
       assert_equal ["#{charter}.lat001:1", "#{charter}.lat002:1"], search_urns("villae")
+    end
+
+    # -- the count agrees with the list ------------------------------------
+
+    def count(query, **)
+      Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext).count(query, **)
+    end
+
+    # The filter-free count is read from the index, which holds the retired
+    # and the lower edition's copy of a citation beside the one the list
+    # shows: they are checked through the catalog, so count and list agree.
+    def test_the_count_leaves_out_the_copies_the_list_leaves_out
+      passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
+      passage(document("#{CICERO}.perseus-lat2"), "1.1", "quo usque tandem abutere")
+      lat5 = document("#{LIVY}.phi001.perseus-lat5")
+      lat2 = document("#{LIVY}.phi001.perseus-lat2")
+      passage(lat5, "31.1.1", "tandem in parte laboris")
+      passage(lat2, "31.1.1", "tandem in parte laboris")
+      passage(lat2, "1.1.1", "tandem laboris prima pars", sequence: 1)
+      rebuild!
+
+      assert_equal 3, search_urns("tandem").size
+      assert_equal 3, count("tandem")
+      assert_equal 3, count("tandem", lang: "lat"), "the index-side language keeps the check"
+    end
+
+    # A count over the edition-copy ceiling keeps the index count and says
+    # how many of its matches lie in such sources.
+    def test_past_the_copy_ceiling_the_count_says_how_many_matches_may_be_copies
+      passage(document("#{CICERO}.perseus-lat1", retired: true), "1.1", "quo usque tandem abutere")
+      passage(document("#{CICERO}.perseus-lat2"), "1.1", "quo usque tandem abutere")
+      rebuild!
+
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      stub_const(Nabu::Query::Search, :COPY_CHECK_CEILING, 1) do
+        assert_equal 2, searcher.count("abutere")
+      end
+      assert_match(/2 of these matches lie in sources that hold more than one edition/, searcher.copies_note)
+    end
+
+    # A source with no retired or lower edition is counted off the index
+    # alone, as before.
+    def test_a_source_without_edition_copies_is_counted_off_the_index
+      formulae = Nabu::Store::Source.create(slug: "formulae-open", name: "Formulae", license_class: "open",
+                                            adapter_class: "Nabu::Adapters::FormulaeOpen")
+      charter = "urn:cts:formulae:freising.bitterauf0883"
+      passage(document("#{charter}.lat001", source: formulae), "1", "traditio villae")
+      passage(document("#{charter}.lat002", source: formulae), "1", "traditio villae")
+      rebuild!
+
+      assert_equal 2, count("villae")
+    end
+
+    def stub_const(owner, name, value)
+      old = owner.const_get(name)
+      owner.send(:remove_const, name)
+      owner.const_set(name, value)
+      yield
+    ensure
+      owner.send(:remove_const, name)
+      owner.const_set(name, old)
     end
 
     def test_a_higher_edition_in_another_language_or_work_hides_nothing

@@ -237,6 +237,22 @@ files:
       full teiHeader kept (matchPattern "(\w+).(\w+)" over an xpath binding
       $1 alone; citeStructure one level, section); the edition div reduced
       to the sigla section and sections 1-2.
+  - path: choice/data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/phi001/phi0914.phi001.perseus-lat2.xml
+    whole: false
+    trim: >-
+      Livy, Ab urbe condita, trimmed from the local canonical snapshot
+      2026-12-26: full teiHeader kept; the edition div reduced to sections
+      1.1.1, 1.8.2, 1.8.3, 4.17.1, 21.1.1 and 22.2.1 (sic/corr choices in
+      both orders, one inside del); blank lines squeezed. Under choice/ so
+      the main latinLit discover is untouched.
+  - path: choice/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml
+    whole: false
+    trim: >-
+      Vergil, Aeneid, trimmed from the local canonical snapshot 2026-12-26:
+      full teiHeader kept; book 2 reduced to lines 195-198 (an orig/reg
+      choice), book 12 to lines 210-212 (a sic/corr choice).
   - path: versions/latinLit/data/phi0914/__cts__.xml
     url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/__cts__.xml
     whole: true
@@ -310,3 +326,49 @@ files:
       Epictetus edition-coverage sample, cut from the local canonical snapshot
       2026-12-26: teiHeader whole; sentences preface, 1 and 2 kept; the rest
       removed.
+  - path: versions/greekLit/data/tlg0012/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: versions/greekLit/data/tlg0012/tlg001/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: versions/greekLit/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng4.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng4.xml
+    whole: false
+    trim: >-
+      Iliad, Butler's translation, two-translator sample cut from the local
+      canonical snapshot 2026-12-26: teiHeader whole; book 1 kept to its
+      first two cards (1.1, 1.40); books 2-24 removed.
+  - path: versions/greekLit/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml
+    whole: false
+    trim: >-
+      Iliad, Murray's translation, two-translator sample cut from the local
+      canonical snapshot 2026-12-26: teiHeader whole; book 1 kept to its
+      first two cards (1.1, 1.33); books 2-24 removed.
+  - path: attic/latinLit/live/data/phi0474/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: attic/latinLit/live/data/phi0474/phi051/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi051/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-26)
+  - path: attic/latinLit/live/data/phi0474/phi051/phi0474.phi051.perseus-eng2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0474/phi051/phi0474.phi051.perseus-eng2.xml
+    whole: false
+    trim: >-
+      Cato Maior superseded-attic sample, cut from the local canonical
+      snapshot 2026-12-26: teiHeader whole; the translation div kept to its
+      first three section divs; the rest removed.
+  - path: attic/latinLit/retired/data/phi0474/phi051/phi0474.phi051.perseus-eng1.xml
+    refetchable: false
+    provenance: local-trim
+    reason: upstream deleted this edition (kept in the box's canonical/perseus-latin/.attic/) — re-cut per README
+    copied: "2026-12-26"
+    whole: false
+    trim: >-
+      teiHeader whole; the translation div kept to its first six children
+      (sections 1-3 of chapter 1, cited by milestones); the rest removed.

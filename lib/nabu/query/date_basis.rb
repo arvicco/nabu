@@ -30,7 +30,8 @@ module Nabu
     # class (RANK: composition, then artifact, then attributed, then
     # edition, then the silver estimate — a work's composition date is its date wherever one
     # exists, and a print year or an estimate never outranks an upstream
-    # date of the text), then the earliest by coalesce(not_before,
+    # date of the text; the cited work-date lane, WORK_AXIS_SOURCE, leads
+    # the composition class), then the earliest by coalesce(not_before,
     # not_after), then row id. The holdout discipline for dating research
     # as a flag, not a join: `--date-basis silver` is exactly the documents
     # only an estimate dates.
@@ -41,6 +42,16 @@ module Nabu
       EDITION = "edition"
       SILVER = "silver" # Store::SilverDates::DATE_CLASS (pinned by test)
       SILVER_AXIS_SOURCE = "silver-dates" # Store::SilverDates::AXIS_SOURCE (pinned by test)
+
+      # The cited work-date lane (Store::TimelineBuilder::WorkDates::
+      # AXIS_SOURCE, pinned by test): a work's OWN composition date (the year
+      # a speech was delivered, a play produced) — class composition, ranked
+      # ahead of every other composition row, because the concordance lanes'
+      # composition rows date the AUTHOR (a life span, a century), and the
+      # earliest-first tie-break would otherwise let a birth year win.
+      WORK_AXIS_SOURCE = "work-dates"
+      # const: an ordering key, not a corpus claim.
+      WORK_RANK = -1
 
       KNOWN = [ARTIFACT, ATTRIBUTED, COMPOSITION, EDITION, SILVER].freeze
 
@@ -56,6 +67,7 @@ module Nabu
       # class (a pre-058 catalog) ranks as artifact.
       def rank(row)
         return RANK.fetch(SILVER) if row[:axis_source] == SILVER_AXIS_SOURCE
+        return WORK_RANK if row[:axis_source] == WORK_AXIS_SOURCE
 
         RANK.fetch(row[:date_class] || ARTIFACT, RANK.fetch(ARTIFACT))
       end
@@ -64,6 +76,7 @@ module Nabu
       def rank_expr(axes = Sequel[:document_axes])
         klass = Sequel.function(:coalesce, axes[:date_class], ARTIFACT)
         Sequel.case([[{ axes[:axis_source] => SILVER_AXIS_SOURCE }, RANK.fetch(SILVER)],
+                     [{ axes[:axis_source] => WORK_AXIS_SOURCE }, WORK_RANK],
                      [{ klass => COMPOSITION }, RANK.fetch(COMPOSITION)],
                      [{ klass => ATTRIBUTED }, RANK.fetch(ATTRIBUTED)],
                      [{ klass => EDITION }, RANK.fetch(EDITION)]], RANK.fetch(ARTIFACT))

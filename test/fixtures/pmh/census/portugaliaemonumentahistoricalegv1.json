@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "identifier": "portugaliaemonumentahistoricalegv1",
+    "mediatype": "texts",
+    "collection": [
+      "arlima",
+      "patron-library-collection"
+    ],
+    "creator": "Academia das ciências de Lisboa",
+    "date": "1856",
+    "description": "Book digitized by Google and uploaded by ARLIMA (http://www.arlima.net)",
+    "language": "lat",
+    "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "publisher": "Olisipone : Typis Academicis",
+    "scanner": "Internet Archive HTML5 Uploader 1.6.4",
+    "subject": [
+      "history",
+      "Portugal",
+      "historical sources",
+      "laws",
+      "customs",
+      "Lisbon Academy of Sciences"
+    ],
+    "title": "Portugaliae monumenta historica a saeculo octavo post Christum usque ad quintumdecimum iussu Academiae scientiarum Olisiponensis edita. Leges et consuetudines",
+    "volume": "1",
+    "addeddate": "2019-12-25 15:28:07",
+    "publicdate": "2019-12-25 15:28:21",
+    "identifier-access": "http://archive.org/details/portugaliaemonumentahistoricalegv1",
+    "identifier-ark": "ark:/13960/t7mq36h4t",
+    "year": "1856",
+    "fixed-ppi": "300",
+    "ppi": "300",
+    "ocr_module_version": "0.0.21",
+    "ocr_converted": "abbyy-to-hocr 1.1.37",
+    "page_number_confidence": "97",
+    "page_number_module_version": "1.0.5",
+    "collection_added": "patron-library-collection"
+  },
+  "files": [
+    {
+      "name": "Portugaliae_monumenta_historica_Leg_V1.pdf",
+      "source": "original",
+      "format": "Text PDF",
+      "size": "81493896"
+    },
+    {
+      "name": "Portugaliae_monumenta_historica_Leg_V1_djvu.txt",
+      "source": "derivative",
+      "format": "DjVuTXT",
+      "size": "5138031"
+    },
+    {
+      "name": "Portugaliae_monumenta_historica_Leg_V1_hocr_pageindex.json.gz",
+      "source": "derivative",
+      "format": "OCR Page Index",
+      "size": "12606"
+    },
+    {
+      "name": "Portugaliae_monumenta_historica_Leg_V1_hocr_searchtext.txt.gz",
+      "source": "derivative",
+      "format": "OCR Search Text",
+      "size": "1613961"
+    }
+  ],
+  "files_count": 17
+}

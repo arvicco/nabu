@@ -316,5 +316,52 @@ module Query
       assert_equal({ id => -300 }, Nabu::Query::Precedence.points(@catalog, [id]),
                    "First1KGreek's Deuteronomy carries only its print year; GLAUx dates the work")
     end
+
+    # -- a work's own date against an author-era span ---------------------------
+    # The live fault behind "arma virumque cano": MQDQ's copy of the Aeneid
+    # carried only an era span (44 BCE – 37 CE, class composition) and led
+    # the Perseus edition dated by the work itself (29–19 BCE). A span that
+    # overlaps the work's own date is not earlier than it; one that ends
+    # before the work's date still is.
+    AENEID_LINE = "ἄρμα ἄνδρα ἀείδω Τροίης"
+    PERSEUS_AEN = "urn:cts:greekLit:tlg9990.tlg003.perseus-grc2:1.1"
+    MQDQ_AEN = "urn:nabu:mqdq:VERG-aene:1.1"
+    ENNIUS = "urn:nabu:mqdq:ENN-ann:1.1"
+
+    def work_dated(document_urn, from, to)
+      @catalog[:document_axes].insert(document_id: @documents.fetch(document_urn).id, not_before: from,
+                                      not_after: to, axis_source: "work-dates", date_class: "composition")
+    end
+
+    def seed_aeneid(mqdq_work_date: false)
+      passage("perseus-greek", "urn:cts:greekLit:tlg9990.tlg003.perseus-grc2", PERSEUS_AEN, AENEID_LINE,
+              title: "Aeneid")
+      dated("urn:cts:greekLit:tlg9990.tlg003.perseus-grc2", -70, -19)
+      work_dated("urn:cts:greekLit:tlg9990.tlg003.perseus-grc2", -29, -19)
+      passage("mqdq", "urn:nabu:mqdq:VERG-aene", MQDQ_AEN, AENEID_LINE, title: "Aeneis")
+      dated("urn:nabu:mqdq:VERG-aene", -44, 37)
+      work_dated("urn:nabu:mqdq:VERG-aene", -29, -19) if mqdq_work_date
+      # a second CTS holding, so the registry files the work and its edition
+      document("perseus-greek", "urn:cts:greekLit:tlg9990.tlg003.perseus-grc1", title: "Aeneid")
+      Nabu::Store::WorkRegistry.rebuild!(catalog: @catalog,
+                                         declared: Nabu::Store::WorkRegistry::Declared.new(holders: []))
+    end
+
+    def test_a_works_own_date_leads_an_overlapping_author_era_span
+      seed_aeneid
+      assert_equal [PERSEUS_AEN, MQDQ_AEN], order([MQDQ_AEN, PERSEUS_AEN], "ἄρμα ἄνδρα")
+    end
+
+    def test_a_span_ending_before_the_works_date_still_leads
+      seed_aeneid
+      passage("mqdq", "urn:nabu:mqdq:ENN-ann", ENNIUS, AENEID_LINE, title: "Annales")
+      dated("urn:nabu:mqdq:ENN-ann", -239, -169)
+      assert_equal ENNIUS, order([MQDQ_AEN, PERSEUS_AEN, ENNIUS], "ἄρμα ἄνδρα").first
+    end
+
+    def test_copies_of_one_work_tied_on_its_date_lead_with_the_registry_edition
+      seed_aeneid(mqdq_work_date: true)
+      assert_equal [PERSEUS_AEN, MQDQ_AEN], order([MQDQ_AEN, PERSEUS_AEN], "ἄρμα ἄνδρα")
+    end
   end
 end

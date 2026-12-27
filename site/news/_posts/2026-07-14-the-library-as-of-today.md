@@ -47,8 +47,8 @@ is on [the Library]({{ '/library/' | relative_url }}) and
 [Tools]({{ '/tools/' | relative_url }}) pages.
 
 **Honesty notes.** All figures above are read from the live catalog and
-dated 2026-07-14; they will drift as the owner fires pending
-synchronizations, and the next entry will carry the new numbers. There is
+dated 2026-07-14; they will drift as further synchronizations
+run, and the next entry will carry the new numbers. There is
 no packaged release yet — a first tagged release is under consideration —
 and command-line flags may still change. The test suite stands at 2,471
 tests / 32,142 assertions, green.

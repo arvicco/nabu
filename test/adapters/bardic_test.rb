@@ -11,8 +11,10 @@ require "tmpdir"
 # for most poems the text. Fixtures: the index (the census), the about
 # page (the licence), the search form (a rejected grain), poems 1 (an
 # acephalous edited poem), 252 (a manuscript transcription with marked
-# expansions), 776 (a stanza numbered twice) and 1035 (a record with no
-# text).
+# expansions), 776 (a stanza numbered twice), 1035 (a record with no
+# text), and the texts that print no stanza number: 20 (one quatrain),
+# 489 (blocks after single-row preamble), 902 (no blank paragraph), 173
+# (numbers in brackets), with 1708 (a pointer to an edition, no text).
 #
 # The bytes are research-private (no redistribution): gitignored
 # local/fixtures/bardic/ (README: retrieval + re-cut recipe); every
@@ -30,6 +32,12 @@ class BardicTest < Minitest::Test
   POEM252 = "urn:nabu:bardic:252"
   POEM776 = "urn:nabu:bardic:776"
   POEM1035 = "urn:nabu:bardic:1035"
+  POEM20 = "urn:nabu:bardic:20"
+  POEM173 = "urn:nabu:bardic:173"
+  POEM489 = "urn:nabu:bardic:489"
+  POEM902 = "urn:nabu:bardic:902"
+  POEM1708 = "urn:nabu:bardic:1708"
+  POEM1833 = "urn:nabu:bardic:1833"
 
   def adapter(**) = ADAPTER.new(**)
   def conformance_adapter = ADAPTER.new
@@ -75,7 +83,8 @@ class BardicTest < Minitest::Test
 
   def test_discover_yields_every_held_poem_in_numeric_order
     require_fixtures!
-    assert_equal [POEM1, POEM252, POEM776, POEM1035], adapter.discover(FIXTURES).map(&:id)
+    assert_equal [POEM1, POEM20, POEM173, POEM252, POEM489, POEM776, POEM902, POEM1035, POEM1708, POEM1833],
+                 adapter.discover(FIXTURES).map(&:id)
   end
 
   def test_the_search_form_is_a_rejected_grain_skipped_by_rule
@@ -120,10 +129,18 @@ class BardicTest < Minitest::Test
     assert_equal ["Gormlaith"], compose.call(["Gormlaith"], [])
   end
 
+  # The form's surname placeholders are no surnames (poems 66 and 10).
+  def test_surname_placeholders_name_no_family
+    compose = ->(christian, surnames) { PARSER.compose_names(christian, surnames) }
+    assert_equal ["Eoghan"], compose.call(["Eoghan"], ["Identified by Christian name only"])
+    assert_equal ["Saint Muire"], compose.call(["Muire"], ["Saint (identified by Christian name only)"])
+    assert_nil compose.call(%w[Muire Tadhg], ["Saint (identified by Christian name only)", "Ó Dálaigh"])
+  end
+
   def test_poem_1_stanzas_join_their_lines
     document = parse(POEM1)
     assert_equal "ghc", document.language
-    assert_equal "-ch tigerna/creite ar teach na togharma(aceph) $ POR xxxv", document.title
+    assert_equal "-ch thighearna / creite ar teach na togharma", document.title, "the first line as the text prints it"
     assert_equal 8, document.passages.size
     first = document.passages.first
     assert_equal "#{POEM1}:1", first.urn
@@ -195,17 +212,116 @@ class BardicTest < Minitest::Test
     assert_equal 4, meta.fetch("manuscripts").size
   end
 
+  # A poem of one quatrain prints no stanza number: the blank paragraph
+  # closes the preamble, the quatrain is the passage.
+  def test_an_unnumbered_quatrain_is_one_passage
+    document = parse(POEM20)
+    assert_equal 1, document.passages.size
+    passage = document.passages.first
+    assert_equal "#{POEM20}:1", passage.urn
+    assert_match(%r{\AA bheith a mbrataibh loma / ní nár do mac\(aibh\) foghlom}, passage.text)
+    assert_match(%r{/ ’s a dhán do bheith ar bis\[e\]ach\.\z}, passage.text)
+    assert_equal({ "lines" => 4 }, passage.annotations)
+    meta = document.metadata
+    assert_equal "unnumbered", meta.fetch("text_division")
+    assert_equal ["A bheith i mbrataibh loma", "[RIA 2 (23/F/16), ‘O’Gara’, 14]", "[Deibhidhe, Dán Díreach?]"],
+                 meta.fetch("text_preamble")
+  end
+
+  # Single-row blocks open the page (first line, edition, attribution);
+  # every block after them is a passage — the answering quatrain's
+  # heading included, as printed.
+  def test_unnumbered_blocks_after_a_preamble_of_single_rows
+    document = parse(POEM489)
+    assert_equal ["Clanna Meic an Bhaird, cuileóin charrcha", "Tadhg Dall ó Huiginn .ct."],
+                 document.metadata.fetch("text_preamble").values_at(0, 2)
+    assert_equal 3, document.passages.size
+    assert_equal ["#{POEM489}:1", "#{POEM489}:2", "#{POEM489}:3"], document.passages.map(&:urn)
+    assert_match(%r{\AClanna Meic an Bhaird, cuileóin charrcha, / cuadh caocha}, document.passages[0].text)
+    assert_equal "Freagra ó Mhac an Bhaird :", document.passages[1].text
+    assert_match(/\AOnchú fhoghla Chríche Cuinn/, document.passages[2].text)
+  end
+
+  # A damaged transcript with no blank paragraph at all: the preamble runs
+  # through its last bracketed row (the source, the metre); the rest is
+  # one passage.
+  def test_an_unnumbered_text_without_blank_paragraphs_is_one_passage
+    document = parse(POEM902)
+    preamble = document.metadata.fetch("text_preamble")
+    assert_equal 4, preamble.size
+    assert_equal "[Séadna, Dán Díreach]", preamble.last
+    assert_equal 1, document.passages.size
+    assert_match(%r{\AFada re oirber\[t\.\.\.\] \[s\?\]il Conaill / Conal}, document.passages.first.text)
+    assert_equal 115, document.passages.first.annotations.fetch("lines")
+  end
+
+  # An acephalous edition numbering its stanzas in brackets ("[1] …"); a
+  # folio mark "[22v]" alone on its row is no stanza.
+  def test_bracketed_stanza_numbers_are_stanzas
+    document = parse(POEM173)
+    assert_equal 79, document.passages.size
+    assert_equal "#{POEM173}:1", document.passages.first.urn
+    assert_equal "#{POEM173}:79", document.passages.last.urn
+    assert_equal "[1]", document.passages.first.annotations.fetch("stanza")
+    assert_match(/agus fós cnú na héadan/, document.passages.first.text)
+    assert_equal "bracketed", document.metadata.fetch("text_division")
+    assert_equal 4, document.metadata.fetch("text_preamble").size
+    assert(document.passages.none? { |passage| passage.urn.include?("22v") })
+  end
+
+  # A page whose text block only points to an edition holds no text: a
+  # catalogue record like the "N" pages, the pointer kept.
+  def test_a_pointer_to_an_edition_is_a_record_without_text
+    document = parse(POEM1708)
+    assert_empty document.passages
+    meta = document.metadata
+    assert_equal "none", meta.fetch("text_layer")
+    assert_equal "See M. Hoyne, Poems on the Meic Dhiarmada of Magh Luirg (Dublin 2017), no. 3.",
+                 meta.fetch("text_note")
+  end
+
+  # The catalogue heading is unaccented and marked ("Togaibh eadrad is
+  # Eire $"); the text prints the first line in its edition's spelling.
+  # That is the title; the heading stays as first_line, marks and all.
+  def test_the_title_is_the_first_line_as_the_text_prints_it
+    document = parse(POEM1833)
+    assert_equal "Tógaibh eadrad is Éire", document.title
+    assert_equal "Togaibh eadrad is Eire $", document.metadata.fetch("first_line")
+    assert_equal ["Tadhg Ó hUiginn"], document.metadata.fetch("poet")
+    assert_equal 54, document.passages.size
+  end
+
+  # A page with no text, or whose first row is no first line (an edition
+  # citation, a manuscript in brackets), keeps the catalogue heading
+  # without its "$" marks.
+  def test_without_a_printed_first_line_the_heading_loses_its_marks
+    assert_equal "Gairid la ag lucht an toighe", parse(POEM1035).title
+    assert_equal "Realta [an] chruinne Caitir Fhiona", PARSER.title("Realta [an] chruinne Caitir Fhiona $",
+                                                                    ["St. Catherine of Alexandria"])
+    assert_equal "Argain minic Cill mic Nenain", PARSER.title("Argain minic Cill mic Nenain $",
+                                                              ["[RIA 466 (C/iv/2), fol. 1b]"])
+    assert_equal "Mo mhallacht ort, a shaoghail", PARSER.title("Mo mhallacht ort, a shaoghail",
+                                                               ["1387 Mo mhallacht ort, a shaoghail"])
+    assert_equal "A-tám i gcás eidir dhá chomhairle", PARSER.title("Atam i gcas idir dha chomhairle $",
+                                                                   ["A-tám i gcás eidir dhá chomhairle"])
+  end
+
+  def test_loose_text_that_is_no_pointer_still_quarantines
+    html = fixture("poems", "1708.html").sub("See M. Hoyne,", "Gidh bé chluinfeas,")
+    assert_raises(Nabu::ParseError) { PARSER.new.parse(html, urn: POEM1708, language: "ghc", canonical_path: "x") }
+  end
+
   def test_load_twice_is_idempotent
     require_fixtures!
     db = store_test_db
     source = Nabu::Store::Source.create(slug: SLUG, name: "Bardic Poetry Database", adapter_class: ADAPTER.name,
                                         license_class: "research_private")
     first = Nabu::Store::Loader.new(db: db, source: source).load_from(adapter, workdir: FIXTURES)
-    assert_equal [4, 0], [first.added, first.errored]
+    assert_equal [10, 0], [first.added, first.errored]
     passages = db[:passages].count
-    assert_equal 8 + 2 + 39, passages
+    assert_equal 8 + 2 + 39 + 1 + 79 + 3 + 1 + 54, passages
     second = Nabu::Store::Loader.new(db: db, source: source).load_from(adapter, workdir: FIXTURES)
-    assert_equal 4, second.skipped
+    assert_equal 10, second.skipped
     assert_equal passages, db[:passages].count
   ensure
     db&.disconnect
@@ -259,6 +375,11 @@ class BardicTest < Minitest::Test
       assert_requested :get, ADAPTER::INDEX_URL, times: 1
       refute Dir.exist?(File.join(dir, "poems")), "the hook fetches no poem"
     end
+  end
+
+  def test_the_source_is_wired_after_its_verified_read
+    entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))[SLUG]
+    assert entry.wired
   end
 
   def test_the_schedule_and_delay_are_declared

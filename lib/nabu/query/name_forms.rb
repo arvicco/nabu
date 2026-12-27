@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "strscan"
+
 require_relative "../normalize"
 require_relative "../store"
 require_relative "catalog_join"
@@ -188,31 +190,150 @@ module Nabu
         return [] if rows.empty?
 
         texts = @catalog[:passages].where(id: rows.map { |row| row[:id] })
-                                   .select_hash(:id, %i[urn text language])
+                                   .select_hash(:id, %i[urn text language text_normalized])
+        finder = SnippetFinder.new(forms)
         rows.map do |row|
-          urn, text, language = texts.fetch(row[:id])
+          urn, text, language, folded = texts.fetch(row[:id])
           on = lanes.keys.select { |lane| lanes[lane].include?(row[:id]) }
-          Hit.new(urn: urn, text: snippet(text, language, forms), language: language, source: row[:source],
+          Hit.new(urn: urn, text: finder.snippet(text, language, folded: folded), language: language,
+                  source: row[:source],
                   license_class: row[:license_class], lanes: on)
         end
       end
 
       # The stored text around the first word whose fold is a listed form
-      # (else its opening) — the pristine glyphs, never the folded skeleton.
-      def snippet(text, language, forms)
-        flat = text.to_s.gsub(/\s+/, " ").strip
-        wanted = Set.new(forms)
-        at = nil
-        flat.to_enum(:scan, /[\p{L}\p{M}]+/).each do
-          match = Regexp.last_match
-          next unless wanted.include?(Nabu::Normalize.search_form(match[0], language: language))
+      # (else its opening) — the pristine glyphs, never the folded skeleton,
+      # whitespace runs shown as one space. One finder serves a whole run, and
+      # a hit can be a whole book stored as one passage (over a million
+      # characters), so nothing walks or rewrites the whole text when it need
+      # not: the stored fold (text_normalized) is searched for a listed form
+      # as a whole word and the stored word at the same word index is taken —
+      # kept only when that word folds to a listed form on its own; otherwise
+      # the word-by-word walk decides, each distinct word folded once per run.
+      # Offsets are counted as the scanner goes (Regexp#match from a character
+      # position and StringScanner#charpos re-count the prefix: quadratic).
+      class SnippetFinder
+        WORD = /[\p{L}\p{M}]+/
+        NON_WORD = /[^\p{L}\p{M}]+/
+        LEAD = SNIPPET / 3
+        # Words are skipped and counted in strides inside the regex engine (a
+        # name deep in a book-length passage is thousands of words in);
+        # possessive, so a stride never splits a word or backtracks.
+        STRIDES = [1000, 100, 10, 1].to_h { |n| [n, /(?:[^\p{L}\p{M}]*+[\p{L}\p{M}]++){#{n}}/] }.freeze
 
-          at = match.begin(0)
-          break
+        def initialize(forms)
+          @wanted = Set.new(forms)
+          @pattern = /(?<![\p{L}\p{M}])#{Regexp.union(@wanted.to_a)}(?![\p{L}\p{M}])/ unless @wanted.empty?
+          @folds = Hash.new { |by_language, language| by_language[language] = {} }
         end
-        start = at ? [at - (SNIPPET / 3), 0].max : 0
-        piece = flat[start, SNIPPET]
-        "#{'…' if start.positive?}#{piece}#{'…' if start + SNIPPET < flat.length}"
+
+        def snippet(text, language, folded: nil)
+          text = text.to_s
+          at = indexed_offset(text, folded, language) || first_listed(text, language)
+          at ? clip(text, at) : opening(text)
+        end
+
+        private
+
+        # The shown piece, as if the whole text were flattened and stripped:
+        # LEAD characters before the word, SNIPPET in all, "…" where more
+        # text stands either side. Only a window round the word is flattened.
+        def clip(text, at)
+          lead, cut = lead_before(text, at)
+          rest = SNIPPET - lead.length
+          tail, more = tail_from(text, at, rest)
+          "#{'…' if cut}#{lead}#{tail}#{'…' if more}"
+        end
+
+        def opening(text)
+          tail, more = tail_from(text, 0, SNIPPET, strip_start: true)
+          "#{tail}#{'…' if more}"
+        end
+
+        # [the last LEAD flat characters before +at+, whether more stand before]
+        def lead_before(text, at)
+          span = LEAD * 4
+          loop do
+            from = [at - span, 0].max
+            flat = text[from...at].gsub(/\s+/, " ")
+            flat = flat.lstrip if from.zero?
+            return [flat[-LEAD..], true] if flat.length > LEAD
+            return [flat, false] if from.zero?
+
+            span *= 2
+          end
+        end
+
+        # [up to +size+ flat characters from +at+, whether more text follows]
+        def tail_from(text, at, size, strip_start: false)
+          span = size * 4
+          loop do
+            raw = text[at, span]
+            flat = raw.gsub(/\s+/, " ")
+            flat = flat.lstrip if strip_start
+            ends = at + raw.length >= text.length
+            flat = flat.rstrip if ends
+            if flat.length > size || ends
+              more = flat.length > size || (!ends && text.index(/\S/, at + raw.length))
+              return [flat[0, size], more ? true : false]
+            end
+
+            span *= 2
+          end
+        end
+
+        def indexed_offset(text, folded, language)
+          return nil unless @pattern && folded.is_a?(String) && folded.length > 1
+
+          found = @pattern.match(folded) or return nil
+          scanner = StringScanner.new(text)
+          advance_words(scanner, count_words(folded[0, found.begin(0)])) or return nil
+          scanner.skip(NON_WORD)
+          offset = text.byteslice(0, scanner.pos).length
+          word = scanner.scan(WORD) or return nil
+          @wanted.include?(fold(word, language)) ? offset : nil
+        end
+
+        def count_words(text)
+          scanner = StringScanner.new(text)
+          STRIDES.sum do |n, stride|
+            count = 0
+            count += n while scanner.skip(stride)
+            count
+          end
+        end
+
+        def advance_words(scanner, count)
+          STRIDES.each do |n, stride|
+            while count >= n
+              scanner.skip(stride) or return nil
+              count -= n
+            end
+          end
+          scanner
+        end
+
+        def first_listed(text, language)
+          each_word(text) { |offset, word| return offset if @wanted.include?(fold(word, language)) }
+          nil
+        end
+
+        def fold(word, language)
+          cache = @folds[language]
+          cache.fetch(word) { cache[word] = Nabu::Normalize.search_form(word, language: language) }
+        end
+
+        def each_word(text)
+          scanner = StringScanner.new(text)
+          offset = 0
+          until scanner.eos?
+            gap = scanner.scan(NON_WORD)
+            offset += gap.length if gap
+            word = scanner.scan(WORD) or break
+            yield offset, word
+            offset += word.length
+          end
+        end
       end
     end
   end

@@ -3,17 +3,18 @@ bardic:
   adopted: "2026-12-26"
   # celtic: Classical Irish bardic verse as a corpus with its catalogue.
   axes: [celtic]
-  wired: false   # awaiting the paced read: 2 + 1,965 GETs 5 s apart, about 3 h 15 m, ~25 MB,
-                 # three slices of 700. EXPECT at the end 1,965 documents (every listed poem;
-                 # the records with no text held metadata-only), 0 errored, 0 skipped; about
-                 # 45,000–52,000 stanza passages (26 per poem in the sample). Eyeball nabu show
-                 # urn:nabu:bardic:1:1, probe nabu search "creite ar teach na togharma", then flip.
+  wired: true    # the paced read ended 2026-12-26 (1,965 of the index's 1,965 pages held, none
+                 # unserved); verified on the held tree: 1,965 documents (159 catalogue records
+                 # without text held metadata-only), 49,462 stanza passages, 0 errored, 0
+                 # skipped by rule; nabu show urn:nabu:bardic:1:1 and nabu search "creite ar
+                 # teach na togharma" answer from the held page.
   # The Bardic Poetry Database (bardic.celt.dias.ie; Katharine Simms, Trinity
   # College Dublin, updated by Mícheál Hoyne, DIAS; texts of the TCD Bardic
   # Poetry project): 1,965 poems of the Irish and Scottish professional poets,
   # c.1200–1650, each with period, area, class, poet, patron, manuscripts,
   # prints, metre and motifs, and for most the text. Document = poem
-  # (urn:nabu:bardic:<id>), passage = numbered stanza (…:<id>:<n>). No licence
+  # (urn:nabu:bardic:<id>), passage = numbered stanza (…:<id>:<n>; a text that
+  # prints no number is divided at its empty paragraphs). No licence
   # is stated; the about page: "In the case of poems that were edited prior to
   # the TCD project beginning its work, the texts are given as published. We
   # are grateful to various publishers for permission to make these texts

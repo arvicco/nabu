@@ -41,3 +41,11 @@ files:
     url: https://riig.huma-num.fr/corpus.html?collection=RIIG
     whole: false
     trim: real page head + the placesgeo FeatureCollection reduced from 428 features to these four records' (feature objects byte-identical); the full page is 2.6 MB of facet HTML
+  - path: glossary/documents/PAR-01-01.xml
+    url: https://riig.huma-num.fr/documents/data/documents/RIIG/PAR-01-01.xml
+    whole: false
+    trim: retrieved 2026-12-26 from the held canonical crawl; the header, the edition div and the apparatus div holding ieuru « a consacré » kept, every other top-level body div removed (the glossary lane's second ieuru gloss)
+  - path: glossary/documents/GAR-10-12.xml
+    url: https://riig.huma-num.fr/documents/data/documents/RIIG/GAR-10-12.xml
+    whole: false
+    trim: retrieved 2026-12-26 from the held canonical crawl; the header, the edition div and the apparatus div holding ειωρου « consecrauit » kept, every other top-level body div removed

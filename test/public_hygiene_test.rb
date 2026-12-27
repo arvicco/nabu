@@ -21,40 +21,17 @@ class PublicHygieneTest < Minitest::Test
   # Each entry: [pattern, plain-language reason]. Scanned over every
   # tracked file except SELF, GRANDFATHERED, ALLOWLIST and upstream
   # fixture bytes (see #scanned?).
-  FORBIDDEN = [
-    [/№/, "the numero sign only ever marks an internal register/thread id — " \
-          "use the ruling date or grantor+date provenance instead"],
-    # Short Wikidata QIDs collide with the queue-id shape (London IS
-    # Q84, live in the tree since the imprint-towns mint) — a Q-token
-    # in an explicit wikidata context is an identifier, not workflow.
-    [/(?<!wikidata:)(?<!wikidata )\bQ\d{2,3}\b/,
-     "internal work-queue ids — state the content (or the date) instead"],
-    [/\bT-\d+\b/, "internal thread ids — use grantor+date provenance instead"],
-    [/OWNER\s+ACTIONS/, "owner-action lists live in chat and untracked docs only"],
-    [/email-register/, "the correspondence register is private machinery"],
-    [/external-communications\.md/, "the correspondence protocol is private machinery"],
-    [/\b(?:your|the)\s+Drafts\b|Drafts folder|thank-you draft|mailbox draft/i,
-     "correspondence workflow state never appears on a public surface"],
-    # The ogham manifest leak (found 2026-10-20): a pending-ask note had
-    # been phrased as our workflow ("clarification email drafted, unlock
-    # registry #14"). State the FACT (unresolved, pending upstream
-    # clarification), never the machinery.
-    [/unlock registry/i, "internal unlock-registry ids are workflow state"],
-    [/\b(?:email|ask|letter)\s+(?:already\s+)?drafted\b/i,
-     "correspondence workflow state never appears on a public surface"],
-    # Time-of-day narrative reveals the clock behind the work (owner rule
-    # 2026-11-03, minted on a live leak: "wired in one night" on the news
-    # page): public surfaces carry DATES — never day-parts, never the
-    # hour. The same rule pins news-post times to midnight UTC
-    # (news_posts_test) and commit timestamps to UTC (the pre-commit
-    # hook).
-    [/\bovernight\b/i,
-     "time-of-day narrative — public surfaces carry dates, never day-parts"],
-    [/\b(?:this|same|that|by|one|a single) (?:morning|evening|afternoon|night)\b/i,
-     "time-of-day narrative — public surfaces carry dates, never day-parts"],
-    [/\btonight\b|\blast night\b/i,
-     "time-of-day narrative — public surfaces carry dates, never day-parts"]
-  ].freeze
+  #
+  # ONE definition (lib/nabu/public_hygiene.rb), shared with the
+  # generators that project untracked prose into tracked files
+  # (Ops::SourceDescriptions refuses what these match). History of the
+  # rules: the ogham manifest leak (2026-10-20: a note phrased as our
+  # correspondence workflow — state the fact, never the machinery); the
+  # time-of-day rule (owner rule 2026-11-03, minted on a live leak:
+  # "wired in one night" on the news page — public surfaces carry DATES;
+  # the same rule pins news-post times to midnight UTC in news_posts_test
+  # and commit timestamps to UTC in the pre-commit hook).
+  FORBIDDEN = Nabu::PublicHygiene::FORBIDDEN
 
   # The WHOLE tracked tree carries NO personal-grant information. Minted
   # for the showcase surfaces (README.md, site/, then all of docs/, owner
@@ -81,20 +58,7 @@ class PublicHygieneTest < Minitest::Test
   # Separators are [\s-] (whitespace INCLUDING newline, or hyphen):
   # prose wraps mid-phrase, and the first sweep missed a leak exactly
   # because "personal research\ngrants" straddled a line break.
-  SHOWCASE_FORBIDDEN = [
-    [/personal(?:ly)?[\s-](?:research[\s-])?grant(?:ed|s)?/i,
-     "a personal grant is a private arrangement — state the license class instead"],
-    [/\bmembers[-']?\s*(?:only|area|gate)\b/i,
-     "the members gate is the owner's private access — never showcase narrative"],
-    [/credentials\s+seam/i,
-     "access machinery for granted sources is private"],
-    [/granted\s+password/i,
-     "access machinery for granted sources is private"],
-    [/grant\s+estate/i,
-     "a personal grant is a private arrangement — state the license class instead"],
-    [/owner's\s+personal/i,
-     "the owner's private arrangements never appear on the showcase"]
-  ].freeze
+  SHOWCASE_FORBIDDEN = Nabu::PublicHygiene::SHOWCASE_FORBIDDEN
 
   # Pre-rule files exempted while awaiting an owner call — EMPTY since
   # 2026-11-03 (the two early history files untracked into the private

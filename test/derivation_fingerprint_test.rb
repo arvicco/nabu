@@ -377,7 +377,7 @@ class DerivationFingerprintTest < Minitest::Test
   # may require the rest of Nabu freely (it is a consumer); nothing that
   # shapes stored data may consume data_build.
   DATA_BUILD_EXEMPT = [
-    /\Anabu\.rb\z/,                          # the require manifest
+    /\Anabu(_core)?\.rb\z/, # the require manifests
     %r{\Anabu/data_build(\.rb\z|/)},         # the rail itself
     %r{\Anabu/cli(\.rb\z|/)},                # the CLI legitimately drives builds
     %r{\Anabu/derivation_fingerprint\.rb\z}, # names the exclusion
@@ -428,7 +428,7 @@ class DerivationFingerprintTest < Minitest::Test
   # must not dirty every source's fingerprint. Same purity contract as
   # data_build: nothing that shapes stored data may consume Nabu::Export.
   EXPORT_EXEMPT = [
-    /\Anabu\.rb\z/,                          # the require manifest
+    /\Anabu(_core)?\.rb\z/, # the require manifests
     %r{\Anabu/export(\.rb\z|/)},             # the exporter itself
     %r{\Anabu/cli(\.rb\z|/)},                # the CLI drives exports
     %r{\Anabu/derivation_fingerprint\.rb\z}  # names the exclusion

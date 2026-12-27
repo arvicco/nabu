@@ -9,7 +9,7 @@ description: >-
 
 The Sabellic, Etruscan, Venetic and Raetic epigraphic shelves (CEIPoM, ItAnt, the Etruscan editions, TIR), Lepontic at the Celtic border, I.Sicily's island mix, and the Sabellic-to-Latin loan lane.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 26 December 2026)</span>: I.Sicily (`isicily`) · OpenEtruscan (`open-etruscan`) · CEIPoM (`ceipom`) · Corpus ItAnt (`itant`) · Larth ETP glossary (`larth-etp`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: I.Sicily (`isicily`) · OpenEtruscan (`open-etruscan`) · CEIPoM (`ceipom`) · Corpus ItAnt (`itant`) · Larth ETP glossary (`larth-etp`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -62,36 +62,36 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Holdings <span title="read live from the catalog">(as of 26 December 2026)</span> |
-|---|---|---|---|
-| `burman-concordance` | feature module | open | concordance crosswalk between the Italic inscription editions |
-| `ceipom` | inscriptions | attribution | 3,871 docs / 5,303 passages |
-| `etruscan-loans` | dictionary | attribution | 199 entries |
-| `isicily` | inscriptions | attribution | 6,784 docs / 18,056 passages |
-| `itant` | inscriptions | nc | 1,160 docs / 1,283 passages |
-| `larth-etp` | dictionary | attribution | 1,122 entries |
-| `lexicon-itant` | dictionary | nc | 809 entries |
-| `lexlep` | inscriptions | nc | 494 docs / 570 passages |
-| `lexlep-words` | dictionary | nc | 831 entries |
-| `open-etruscan` | inscriptions | attribution | 8,047 docs / 8,047 passages |
-| `sabellic-loans` | dictionary | attribution | 85 entries |
-| `tir` | inscriptions | nc | 389 docs / 434 passages |
-| `tir-words` | dictionary | nc | 165 entries |
-| `ud` | treebank | nc | 143 docs / 430,465 passages |
-| `wiktionary-cms` | dictionary | attribution | 14 entries |
-| `wiktionary-osc` | dictionary | attribution | 299 entries |
-| `wiktionary-recon` | dictionary | attribution | 376,415 entries |
-| `wiktionary-spx` | dictionary | attribution | 54 entries |
-| `wiktionary-xfa` | dictionary | attribution | 117 entries |
-| `wiktionary-xlp` | dictionary | attribution | 20 entries |
-| `wiktionary-xly` | dictionary | attribution | 8 entries |
-| `wiktionary-xve` | dictionary | attribution | 18 entries |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+|---|---|---|---|---|
+| `burman-concordance` | Burman | feature module | open | concordance crosswalk between the Italic inscription editions |
+| `ceipom` | CEIPoM — Corpus of the Epigraphy of the Italian Peninsula in the 1st Millennium BCE (Pitts, KU Leuven; Zenodo v1.3) | inscriptions | attribution | 3,871 docs / 5,303 passages |
+| `etruscan-loans` | Etruscan → Latin loans | dictionary | attribution | 199 entries |
+| `isicily` | I.Sicily — the inscriptions of ancient Sicily (Prag, Oxford / ERC Crossreads) | inscriptions | attribution | 6,784 docs / 18,056 passages |
+| `itant` | Corpus ItAnt | inscriptions | nc | 1,160 docs / 1,283 passages |
+| `larth-etp` | Larth ETP glossary | dictionary | attribution | 1,122 entries |
+| `lexicon-itant` | Lexicon ItAnt — the languages of ancient Italy (DigItAnt, CNR-ILC/UniFI; OntoLex-Lemon) | dictionary | nc | 809 entries |
+| `lexlep` | Lexicon Leponticum | inscriptions | nc | 494 docs / 570 passages |
+| `lexlep-words` | Lexicon Leponticum | dictionary | nc | 831 entries |
+| `open-etruscan` | OpenEtruscan — Etruscan Machine Learning Corpus (Zenodo 20075836) | inscriptions | attribution | 8,047 docs / 8,047 passages |
+| `sabellic-loans` | Sabellic → Latin loans | dictionary | attribution | 85 entries |
+| `tir` | Thesaurus Inscriptionum Raeticarum | inscriptions | nc | 389 docs / 434 passages |
+| `tir-words` | Thesaurus Inscriptionum Raeticarum | dictionary | nc | 165 entries |
+| `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
+| `wiktionary-cms` | Wiktionary Messapic | dictionary | attribution | 14 entries |
+| `wiktionary-osc` | Wiktionary Oscan | dictionary | attribution | 299 entries |
+| `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese | dictionary | attribution | 376,415 entries |
+| `wiktionary-spx` | Wiktionary South Picene | dictionary | attribution | 54 entries |
+| `wiktionary-xfa` | Wiktionary Faliscan | dictionary | attribution | 117 entries |
+| `wiktionary-xlp` | Wiktionary Lepontic | dictionary | attribution | 20 entries |
+| `wiktionary-xly` | Wiktionary Elymian | dictionary | attribution | 8 entries |
+| `wiktionary-xve` | Wiktionary Venetic | dictionary | attribution | 18 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 26 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,676 · `osc` 1,672 · `xlp` 857 · `ita` 709 · `xum` 687 · `xfa` 609 · `cms` 605 … and 21 more (`nabu axis italic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,676 · `osc` 1,672 · `xlp` 857 · `ita` 709 · `xum` 687 · `xfa` 609 · `cms` 605 … and 21 more (`nabu axis italic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 26 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 57 more (`nabu axis italic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 27 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 57 more (`nabu axis italic` lists all).
 
 ## Terminal setup
 

@@ -261,6 +261,7 @@ module MCP
       assert_equal ["urn:cts:greekLit:tlg0012.tlg001.perseus-eng4:1.1", "eng"],
                    hit.values_at("translation_urn", "translation_language")
       assert_equal %w[1.1 2.19], hit.values_at("covers_first", "covers_last")
+      assert_equal "Samuel Butler", hit.fetch("translator"), "which English translation matched"
       assert_match(/the \[anger\]/, hit.fetch("snippet"))
       assert_match(/\Aμῆνιν/, hit.fetch("text"))
       assert_equal [{ "source" => "perseus-greek", "translation_documents" => 3 }], body.fetch("edition_coverage")

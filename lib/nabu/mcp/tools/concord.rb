@@ -34,6 +34,15 @@ module Nabu
       # same argument schema, the same resolution helpers and refusals.
       CONCORD_FILTER_ARGS = %i[source axis from to century date_basis place script kind facets lect].freeze
 
+      # The filters the per-century view composes with (Query::Century).
+      BY_CENTURY_FILTERS = %w[lang license from to century place].freeze
+
+      BY_CENTURY_RATE_NOTES = {
+        unbuilt: "no rate per million: the word counts per century are not built in this library yet",
+        phrase: "no rate per million: it is given for one word or one prefix (word*), not a phrase",
+        place: "no rate per million under a place filter: the words are not counted by place"
+      }.freeze
+
       CONCORD_SCHEMA = {
         type: "object",
         properties: {
@@ -43,7 +52,7 @@ module Nabu
                    description: "Dictionary form for exact-lemma treebank concordance. " \
                                 "Mutually exclusive with query." },
           lang: { type: "string",
-                  description: "ISO-639-3 passage language filter: grc, lat, chu, got, orv, eng, …" },
+                  description: LANG_STAGE_DESCRIPTION },
           license: { type: "string", enum: LICENSE_CLASSES,
                      description: "Exact effective license class filter." },
           **SEARCH_SCHEMA.fetch(:properties).slice(*CONCORD_FILTER_ARGS),
@@ -67,7 +76,14 @@ module Nabu
           width: { type: "integer", minimum: 1, maximum: CONCORD_MAX_WIDTH,
                    default: CONCORD_DEFAULT_WIDTH,
                    description: "Context characters per side (left and right)." },
-          include_restricted: INCLUDE_RESTRICTED_SCHEMA
+          include_restricted: INCLUDE_RESTRICTED_SCHEMA,
+          by_century: { type: "boolean",
+                        description: "Also return `by_century`: the dated documents attesting the query " \
+                                     "per century, and — for one word or one prefix (στρατηγ*) — the " \
+                                     "matching words and their rate per million words of the dated " \
+                                     "documents of that century in the same language (and licence). " \
+                                     "Every match counts, not only the lines read. A text query only; " \
+                                     "composes with lang, license, from/to/century and place." }
         },
         additionalProperties: false
       }.freeze
@@ -104,8 +120,9 @@ module Nabu
                     filters: { lang: args["lang"], license: license }.merge(filters) }
         left_out = window_left_out(catalog, filters.merge(lang: args["lang"], license: license, lects: lects),
                                    include_restricted: include_restricted)
+        by_century = concord_by_century(args, term, mode, catalog: catalog, fulltext: fulltext, license: license)
         render_concord(page, limit: sample || limit, offset: offset, width: width, catalog: catalog,
-                             request: request, format: format, left_out: left_out)
+                             request: request, format: format, left_out: left_out, by_century: by_century)
       rescue Nabu::Error => e
         raise InvalidArguments, e.message
       end
@@ -159,11 +176,16 @@ module Nabu
         [filters, lects]
       end
 
-      def render_concord(page, limit:, width:, catalog:, request:, format:, offset: 0, left_out: nil)
+      def render_concord(page, limit:, width:, catalog:, request:, format:, offset: 0, left_out: nil,
+                         by_century: nil)
         manifest = concord_manifest(page, request, catalog: catalog, format: format)
         if page.rows.empty?
-          return json(with_left_out({ rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
-                                      coverage: coverage_hint(catalog), manifest: manifest }, left_out))
+          empty = { rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
+                    coverage: coverage_hint(catalog), manifest: manifest }
+          empty[:by_century] = by_century if by_century
+          concord_withheld(empty, page)
+          empty[:stage] = { lect: page.stage.lect, name: page.stage.name } if page.stage
+          return json(with_left_out(empty, left_out))
         end
 
         shown = page.rows.drop(offset).first(limit)
@@ -176,12 +198,36 @@ module Nabu
                     rows: shown.map { |row| concord_row_payload(row, sources, labels, facts) },
                     note: concord_note(page, shown, limit, offset),
                     counts: concord_counts(page) }
+        unlocated = shown.count { |row| !row.located }
+        if unlocated.positive?
+          payload[:unlocated] = unlocated
+          payload[:unlocated_note] = "#{unlocated} #{unlocated == 1 ? 'match whose word' : 'matches whose word'} " \
+                                     "could not be shown in context — read #{unlocated == 1 ? 'it' : 'them'} whole"
+        end
+        concord_withheld(payload, page)
+        payload[:stage] = { lect: page.stage.lect, name: page.stage.name } if page.stage
         payload[:offset] = offset if offset.positive?
         payload[:sort] = page.sort if page.sort
         payload[:seed] = page.seed if page.seed
         payload[:notes] = page.notes unless page.notes.empty?
         payload[:export] = Query::ConcordExport.serialize(shown, format) if format
+        payload[:by_century] = by_century if by_century
         json(with_left_out(payload, left_out).merge(manifest: manifest))
+      end
+
+      # The matches the restricted licence classes leave out of the lines
+      # and the total (Page#withheld), and why — so a reader comparing
+      # this count with an unrestricted one sees the difference named.
+      def concord_withheld(payload, page)
+        return if page.withheld.nil? || page.withheld.zero?
+
+        floor = "at least " if page.bounded
+        one = page.withheld == 1
+        payload[:withheld] = page.withheld
+        payload[:withheld_note] = "#{floor}#{page.withheld} more #{one ? 'match is' : 'matches are'} not " \
+                                  "shown here: #{one ? 'it lies' : 'they lie'} in texts whose licence " \
+                                  "keeps them to private research or forbids passing them on, which this view " \
+                                  "leaves out; the command line on this machine shows them"
       end
 
       def concord_note(page, shown, limit, offset = 0)
@@ -242,7 +288,56 @@ module Nabu
                     source: sources[row.urn], left: row.left, keyword: row.keyword, right: row.right,
                     date: fact[:date] || { span: nil, basis: nil, century: nil } }
         payload[:tier] = row.tier if row.tier && row.tier != "gold"
+        payload[:located] = false unless row.located
         labels ? payload.merge(hit_label_fields(labels, row.language, fact)) : payload
+      end
+
+      # -- by century (the per-million view) ---------------------------------
+
+      # The `by_century` block, or nil when not asked. The command line's
+      # diachrony (Query::Century): every dated document that attests the
+      # query, and for one word or one prefix the matching words and the
+      # rate per million words of the century.
+      def concord_by_century(args, term, mode, catalog:, fulltext:, license:)
+        return nil unless args["by_century"] == true
+        if mode == :lemma
+          raise InvalidArguments, "by_century counts the words of a text query — for a lemma, ask nabu_lemma"
+        end
+
+        given = (CONCORD_FILTER_ARGS.map(&:to_s) - BY_CENTURY_FILTERS).reject { |key| args[key].nil? }
+        unless given.empty?
+          raise InvalidArguments, "by_century composes with lang, license, from/to/century and place, " \
+                                  "not with #{given.join(', ')}"
+        end
+
+        from, to, place = search_date(args)
+        result = Query::Century.new(catalog: catalog, fulltext: fulltext)
+                               .run(query: term, lang: args["lang"], license: license, from: from, to: to,
+                                    place: place)
+        by_century_payload(result)
+      end
+
+      def by_century_payload(result)
+        rated = result.rate == :given
+        centuries = result.buckets.map do |bucket|
+          row = { century: bucket.label, documents: bucket.documents }
+          next row unless rated
+
+          row.merge(words: bucket.words, century_words: bucket.denominator,
+                    per_million: bucket.per_million&.round(1))
+        end
+        block = { centuries: centuries, total_documents: result.total_documents,
+                  multi_century: result.multi_century,
+                  dated: "a document counts in the century of its earliest year; undated documents are absent" }
+        if rated
+          block[:per_million] = "matching words (#{result.terms.join(', ')}; a repeat counted each time) ÷ every " \
+                                "word of the dated documents of the same century, language and licence × " \
+                                "1,000,000 — words as the full-text index counts them; null where a date " \
+                                "window cuts the century"
+        elsif result.rate
+          block[:note] = BY_CENTURY_RATE_NOTES.fetch(result.rate)
+        end
+        block
       end
     end
   end

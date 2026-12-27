@@ -206,5 +206,82 @@ module Query
     def test_unknown_urn_with_no_edges_returns_nil
       assert_nil reader.run("urn:no:such")
     end
+
+    # -- declared id mappings (Nabu::LinkAliases) -------------------------------
+    # SuttaCentral names the Derge text Toh 337 "d337" and Taishō texts
+    # "t<N>": an endpoint the catalog does not hold under its own urn reads
+    # as the held document of the other source, the journal untouched.
+
+    SN = "urn:nabu:suttacentral:sn56.11"
+
+    def make_document(urn:, title:, language:)
+      Nabu::Store::Document.create(source_id: @source.id, urn: urn, title: title, language: language,
+                                   content_sha256: "x", revision: 1, withdrawn: false)
+    end
+
+    def test_a_derge_uid_resolves_to_the_held_kangyur_text
+      make_document(urn: SN, title: "Dhammacakkappavattanasutta", language: "pli")
+      make_document(urn: "urn:nabu:derge-kangyur:toh337", title: "The Sūtra of the Wheel of Dharma", language: "xct")
+      run_id = seed_run(scope: "suttacentral", params: {})
+      seed_edge(from: SN, to: "urn:nabu:suttacentral:d337", run_id: run_id, kind: "reference", score: nil)
+
+      edge = reader.run(SN).groups.fetch("reference").first
+      assert_equal "urn:nabu:derge-kangyur:toh337", edge.urn
+      assert_equal ["The Sūtra of the Wheel of Dharma", "xct"], [edge.title, edge.language]
+      assert_equal ["urn:nabu:suttacentral:d337", :same], [edge.via, edge.relation]
+      assert_predicate edge, :resolved?
+    end
+
+    def test_an_unheld_target_stays_honestly_unresolved_under_its_own_urn
+      make_document(urn: SN, title: "Dhammacakkappavattanasutta", language: "pli")
+      run_id = seed_run(scope: "suttacentral", params: {})
+      seed_edge(from: SN, to: "urn:nabu:suttacentral:d31", run_id: run_id, kind: "reference", score: nil)
+
+      edge = reader.run(SN).groups.fetch("reference").first
+      assert_equal "urn:nabu:suttacentral:d31", edge.urn
+      assert_nil edge.via
+      refute_predicate edge, :resolved?
+    end
+
+    def test_a_taisho_uid_resolves_across_volumes_and_a_section_stands_within_its_text
+      make_document(urn: SN, title: "Dhammacakkappavattanasutta", language: "pli")
+      make_document(urn: "urn:nabu:cbeta:T02n0109", title: "佛說轉法輪經", language: "lzh")
+      make_document(urn: "urn:nabu:cbeta:T24n1450", title: "根本說一切有部毘奈耶破僧事", language: "lzh")
+      make_document(urn: "urn:nabu:cbeta:T01n0026", title: "中阿含經", language: "lzh")
+      run_id = seed_run(scope: "suttacentral", params: {})
+      %w[t109 t1450.6 ma204].each do |uid|
+        seed_edge(from: SN, to: "urn:nabu:suttacentral:#{uid}", run_id: run_id, kind: "reference", score: nil)
+      end
+
+      edges = reader.run(SN).groups.fetch("reference").to_h do |edge|
+        [edge.via.delete_prefix("urn:nabu:suttacentral:"), [edge.urn, edge.relation]]
+      end
+      assert_equal({ "t109" => ["urn:nabu:cbeta:T02n0109", :same],
+                     "t1450.6" => ["urn:nabu:cbeta:T24n1450", :within],
+                     "ma204" => ["urn:nabu:cbeta:T01n0026", :within] }, edges)
+    end
+
+    def test_a_held_suttacentral_text_keeps_its_own_document
+      make_document(urn: SN, title: "Dhammacakkappavattanasutta", language: "pli")
+      make_document(urn: "urn:nabu:suttacentral:sa379", title: "雜阿含經 （三七九）", language: "lzh")
+      make_document(urn: "urn:nabu:cbeta:T02n0099", title: "雜阿含經", language: "lzh")
+      run_id = seed_run(scope: "suttacentral", params: {})
+      seed_edge(from: SN, to: "urn:nabu:suttacentral:sa379", run_id: run_id, kind: "reference", score: nil)
+
+      edge = reader.run(SN).groups.fetch("reference").first
+      assert_equal ["urn:nabu:suttacentral:sa379", nil], [edge.urn, edge.via]
+    end
+
+    def test_the_held_text_reads_the_edges_kept_under_its_foreign_uid
+      make_document(urn: SN, title: "Dhammacakkappavattanasutta", language: "pli")
+      make_document(urn: "urn:nabu:derge-kangyur:toh337", title: "The Sūtra of the Wheel of Dharma", language: "xct")
+      run_id = seed_run(scope: "suttacentral", params: {})
+      seed_edge(from: SN, to: "urn:nabu:suttacentral:d337", run_id: run_id, kind: "reference", score: nil)
+
+      result = reader.run("urn:nabu:derge-kangyur:toh337")
+      assert_equal "The Sūtra of the Wheel of Dharma", result.title
+      edge = result.groups.fetch("reference").first
+      assert_equal [:in, SN, "Dhammacakkappavattanasutta"], [edge.direction, edge.urn, edge.title]
+    end
   end
 end

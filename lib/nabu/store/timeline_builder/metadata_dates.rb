@@ -104,6 +104,8 @@ module Nabu
           #                        charter's place of issue verbatim ("Avellino (AV)")
           "analecta-hymnica" => :structured, # each volume's print year, class "edition" (the hymns
           #                                    are medieval; the imprint rides "imprint" — no place)
+          "pmh" => :structured, # the volume's title-page year, class "edition" (the laws and
+          #                       charters are 7th–13th-century; the imprint rides "imprint")
           "aozora" => :structured, # the index's 初出 first publication (class composition),
           #                          else the 底本 first-edition year (class edition)
           "arak29-bible" => :structured, # the edition year the index heading states (1895, class

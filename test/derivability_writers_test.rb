@@ -339,6 +339,11 @@ class DerivabilityWritersTest < Minitest::Test
   # sources_table writes the tracked site include
   # site/_includes/sources_table.md — a pure projection of config/sources/
   # + the hand notes it only reads (the DERIVED law kind, like axis_pages).
+  # source_descriptions writes the tracked site data file
+  # site/_data/source_descriptions.yml — a projection of the local-source
+  # dossier descriptions (read only, through SourceShelf), cut to table
+  # cells and refused where they fail the public-hygiene rules; the
+  # DERIVED law kind, like sources_table, which reads it.
   # paced_crawl (the paced-crawl engine, architecture §19) writes ONE file:
   # its lane's crawl ledger (the terminal-class id arrays + the last_slice
   # report, tmp+rename) into canonical/<slug>/ inside the adapter's
@@ -616,7 +621,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/health/quarantine_baseline.rb nabu/profile.rb
     nabu/health/shed_acceptance.rb
     nabu/ops/axis_pages.rb nabu/ops/site_data.rb nabu/ops/llms_txt.rb
-    nabu/ops/sources_table.rb
+    nabu/ops/sources_table.rb nabu/ops/source_descriptions.rb
     nabu/ops/skill_pack.rb nabu/ops/outreach_probe.rb nabu/ops/proof_cadence.rb
     nabu/ops/drill.rb nabu/ops/trickle.rb nabu/ops/run_cards.rb nabu/ops/run_approvals.rb
     nabu/ops/run_request_migration.rb nabu/ops/settings_line.rb

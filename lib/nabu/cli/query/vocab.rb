@@ -4,7 +4,7 @@
 # A partial of lib/nabu/cli/query.rb, which loads it.
 module Nabu
   class CLI < Thor
-    desc "vocab URN", "Lemma-frequency profile of a document/range vs the corpus (gold shelves only)"
+    desc "vocab URN", "Lemma-frequency profile of a document/range vs the corpus (annotated or layer-lemmatized text)"
     long_desc <<~HELP, wrap: false
       Profile the gold-lemma vocabulary of one document, a citation range, or a
       single passage (P14-3, improvements §1.7): total tokens carrying a gold
@@ -25,6 +25,14 @@ module Nabu
       so you can profile something that works. --limit caps both the distinctive
       list and the hapax spellings printed (default #{Nabu::Query::Vocab::DEFAULT_LIMIT}).
 
+      A text whose own annotation carries no lemma but which a lemma LAYER
+      lemmatizes (the Derge Kangyur's automatic Tibetan lemmas, the Pali
+      canon's lemma layer) profiles too, labelled: the layer gives each
+      passage its lemmas, not each word, so the profile counts PASSAGES ("in
+      3 passages here") and compares them with the passages of the same
+      language carrying the same layer across the library — never with the
+      gold corpus of other languages.
+
       DIACHRONY (--by-century): instead of one document's lemmas, plot the DATED
       corpus across centuries (P15-2, the timeline). Bare, it is the shape
       of your dated holdings — one row per century (BCE/CE), the document count.
@@ -36,12 +44,24 @@ module Nabu
       undated (papyri via HGV, Slovene goo300k/IMP carry dates); undated
       documents are simply absent here, never an error.
 
+      Per million words: for a query of one word, or one prefix (στρατηγ*
+      counts every word beginning with στρατηγ), each century also shows the
+      matching words — a word repeated in a passage counted each time — and
+      their rate per million words: those words ÷ every word of the dated
+      documents of that century in the same language (and licence, under
+      --license) × 1,000,000. Both are counted as the full-text index counts
+      words. The century's word counts are built ahead of time with the
+      library's other derived tables; where they are not built yet the
+      command says so and shows the documents only. No rate is given for a
+      phrase, under --place, or for a century the date window cuts.
+
       Examples:
         nabu vocab urn:nabu:proiel:caes-gal          # Caesar's Gallic War
         nabu vocab urn:nabu:proiel:cic-off --limit 30
         nabu vocab urn:nabu:proiel:hdt:1.1-1.100     # a citation range
         nabu vocab --by-century                      # the dated corpus over time
         nabu vocab --by-century στρατηγ --lang grc   # a word plotted across centuries
+        nabu vocab --by-century 'στρατηγ*' --lang grc  # every στρατηγ- word, per million
         nabu vocab --by-century --place oxyrhynch%   # Oxyrhynchus, century by century
     HELP
     option :limit, type: :numeric, default: Nabu::Query::Vocab::DEFAULT_LIMIT,
@@ -83,7 +103,7 @@ module Nabu
 
       profile = Nabu::Query::Vocab.new(catalog: catalog, fulltext: fulltext)
                                   .run(urn, limit: options[:limit].to_i)
-      print_vocab(profile)
+      print_vocab(profile, catalog: catalog)
     rescue Nabu::Query::Vocab::NotFound, Nabu::Query::Range::Error => e
       raise Thor::Error, e.message
     ensure
@@ -95,7 +115,7 @@ module Nabu
       # Render a vocab profile (P14-3): the header (urn, title, language, scope),
       # then either the gold-lemma summary + distinctive table + hapax line, or
       # the honest no-gold-lemmas notice naming the gold-bearing languages.
-      def print_vocab(profile)
+      def print_vocab(profile, catalog: nil)
         header = "#{profile.urn}#{" — #{profile.title}" if profile.title}"
         header += " [#{profile.language}]" if profile.language
         say header
@@ -106,6 +126,8 @@ module Nabu
         # never render under the gold name — the line SAYS silver, plus an
         # explicit automatic-lemmatization warning. Gold (and pre-tier nil)
         # keeps the exact pre-tier render.
+        return print_vocab_layer(profile, catalog: catalog) if profile.unit == :passage
+
         silver = profile.lemma_tier == "silver"
         say "  #{silver ? 'silver' : 'gold'} lemmas: #{commafy(profile.total_tokens)} tokens · " \
             "#{commafy(profile.distinct_lemmas)} distinct lemmas · " \
@@ -117,6 +139,41 @@ module Nabu
         end
         print_vocab_distinctive(profile.distinctive)
         print_vocab_hapax(profile.hapax, profile.hapax_count)
+      end
+
+      # A layer profile (Query::Vocab#layer_profile): the lemmas an automatic
+      # layer lays on the passages, counted once per passage on both sides,
+      # compared with the same language and tier across the library.
+      def print_vocab_layer(profile, catalog:)
+        language, tiers = profile.reference
+        automatic = tiers.to_s.split("+").any? { |tier| tier != Nabu::Store::Indexer::GOLD_TIER }
+        name = catalog && Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
+                                                   .language_name(language)
+        name = name ? "#{name} (#{language})" : language
+        say "  #{automatic ? 'automatic' : 'gold'} lemmas from a lemma layer: " \
+            "#{commafy(profile.distinct_lemmas)} distinct lemmas · " \
+            "#{commafy(profile.total_tokens)} lemma-passage pairs · " \
+            "#{commafy(profile.hapax_count)} in one passage only " \
+            "(#{profile.annotated_passages} of #{profile.passages} passages lemmatized)"
+        unchecked = "; the lemmas are automatic, not checked by hand" if automatic
+        say "  counted once per passage: the layer gives each passage its lemmas, not each word, " \
+            "so a lemma used twice in one passage counts once#{unchecked}"
+        say "  compared with: #{name} passages carrying the same layer's lemmas across the library"
+        print_vocab_layer_distinctive(profile.distinctive)
+        print_vocab_hapax(profile.hapax, profile.hapax_count, label: "in one passage only")
+      end
+
+      def print_vocab_layer_distinctive(distinctive)
+        return if distinctive.empty?
+
+        say ""
+        say "  distinctive vocabulary (log-odds vs the library, top #{distinctive.size}):"
+        width = distinctive.map { |e| Nabu::Display.width(e.lemma) }.max
+        distinctive.each do |entry|
+          say "    #{Nabu::Display.ljust(entry.lemma, width)}  in #{entry.doc_count} " \
+              "#{entry.doc_count == 1 ? 'passage' : 'passages'} here · " \
+              "#{commafy(entry.corpus_freq)} in the library  (z=#{format('%.1f', entry.score)})"
+        end
       end
 
       # The distinctive-vocabulary table: lemma, its token count here, its corpus
@@ -140,14 +197,15 @@ module Nabu
       # or, under --long (house rule P15-8), every spelling with no "(+N more)"
       # tail. The full list already rides in the profile; --limit only caps the
       # print, so --long is a pure render concern here.
-      def print_vocab_hapax(hapax, hapax_count)
+      def print_vocab_hapax(hapax, hapax_count, label: "hapax legomena")
         return if hapax_count.zero?
 
         say ""
         shown = options[:long] ? hapax : hapax.first(options[:limit].to_i)
         more = hapax_count - shown.size
         tail = more.positive? ? " (+#{commafy(more)} more)" : ""
-        say "  hapax legomena (#{commafy(hapax_count)}, once each): #{shown.join(', ')}#{tail}"
+        once = label == "hapax legomena" ? ", once each" : ""
+        say "  #{label} (#{commafy(hapax_count)}#{once}): #{shown.join(', ')}#{tail}"
       end
 
       # `vocab --by-century` (P15-2): the diachronic histogram of the dated
@@ -215,28 +273,98 @@ module Nabu
           query: query.empty? ? nil : query, lang: options[:lang], license: options[:license],
           from: from, to: to, place: options[:place]
         )
-        print_century(result)
+        language = options[:lang] && Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
+                                                              .language_name(options[:lang])
+        print_century(result, language_name: language)
         say_window_left_out(license: options[:license], place: options[:place])
       ensure
         catalog&.disconnect
         fulltext&.disconnect
       end
 
-      def print_century(result)
+      def print_century(result, language_name: nil)
         say(if result.query
-              "diachrony of #{result.query.inspect} (dated documents by century)"
+              "diachrony of #{result.query.inspect} (dated documents by century" \
+                "#{', with words per million' if result.rate == :given})"
             else
               "dated corpus by century"
             end)
-        return say("  no dated documents match") if result.buckets.empty?
+        if result.buckets.empty?
+          say "  no dated documents match"
+          return century_bare_word_hint(result)
+        end
 
         width = result.buckets.map { |bucket| bucket.label.length }.max
-        result.buckets.each do |bucket|
-          say "  #{bucket.label.ljust(width)}  #{commafy(bucket.documents)} " \
-              "#{bucket.documents == 1 ? 'document' : 'documents'}"
+        documents = result.buckets.map { |bucket| century_documents(bucket.documents) }
+        doc_width = documents.map(&:length).max
+        result.buckets.zip(documents).each do |bucket, docs|
+          say "  #{bucket.label.ljust(width)}  #{docs}#{century_rate(bucket, doc_width - docs.length)}".rstrip
         end
         multi = result.multi_century.positive? ? "; #{commafy(result.multi_century)} span multiple centuries" : ""
         say "  #{commafy(result.total_documents)} dated documents (bucketed by earliest year#{multi})"
+        print_century_rate_basis(result, language_name)
+      end
+
+      def century_documents(count)
+        "#{commafy(count)} #{count == 1 ? 'document' : 'documents'}"
+      end
+
+      # The words and rate columns of one century row ("" without a rate).
+      def century_rate(bucket, pad)
+        return "" if bucket.words.nil?
+
+        words = "#{commafy(bucket.words)} #{bucket.words == 1 ? 'word' : 'words'}"
+        "#{' ' * pad}  #{words.rjust(14)}  #{rate_cell(bucket.per_million).rjust(12)} per million"
+      end
+
+      # What the rate counts and divides by — or, plainly, why it is absent.
+      def print_century_rate_basis(result, language_name)
+        case result.rate
+        when :given
+          say "  per million = #{century_counted(result.terms)} ÷ every word of the dated " \
+              "#{century_language_scope(language_name)} of the same century#{century_license_scope} × 1,000,000; " \
+              "words as the full-text index counts them, a repeat counted each time"
+          if result.buckets.any? { |bucket| bucket.per_million.nil? }
+            say "  — = no rate: the date window cuts that century, or it holds no counted words"
+          end
+        when :unbuilt
+          say "  per million: not shown — the word counts per century are not built in this library yet; " \
+              "they come with the next refresh of its derived tables"
+        when :phrase
+          say "  per million: given for one word or one prefix (στρατηγ* counts every word beginning " \
+              "with στρατηγ), not for a phrase or several words"
+        when :place
+          say "  per million: not given under a place filter — the words are not counted by place"
+        end
+        century_bare_word_hint(result)
+      end
+
+      def century_counted(terms)
+        prefixes, words = terms.partition { |term| term.end_with?("*") }
+        parts = []
+        stems = prefixes.map { |term| term.chomp("*") }.uniq
+        parts << "the words beginning with #{stems.join(' or ')}" if stems.any?
+        parts << "the word #{words.join(' or ')}" if words.any?
+        "#{parts.join(' and ')} in those documents"
+      end
+
+      def century_language_scope(name)
+        code = options[:lang]
+        return "documents, every language," if code.nil?
+
+        "#{name ? "#{name} (#{code})" : code} documents"
+      end
+
+      def century_license_scope
+        options[:license] ? " under the licence class #{options[:license]}" : ""
+      end
+
+      # A bare word counts the whole word only: say how to count its family.
+      def century_bare_word_hint(result)
+        return if result.terms.empty? || result.terms.any? { |term| term.end_with?("*") }
+
+        word = result.query.strip
+        say "  #{word} counts that whole word only; #{word}* counts every word beginning with it"
       end
 
       # A document with no gold lemmas: say so plainly and name the gold-bearing

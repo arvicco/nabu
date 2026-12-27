@@ -83,6 +83,48 @@ class FacetMapTest < Minitest::Test
     assert_nil map.entry_fields_for("okhc")
   end
 
+  # A source key carrying "*" is a slug PATTERN for the entry grain: every
+  # source whose slug it matches takes its rules, merged under the source's
+  # own (the source's own rule wins a shared field). Only the entry grain
+  # takes patterns — a pattern naming another lane is a config error.
+  def test_a_slug_pattern_rules_the_entry_grain_of_every_matching_source
+    map = build("sources" => {
+                  "wiktionary-*" => { "entry_fields" => {
+                    "romanization" => { "facet" => "romanization", "keys" => "romanization" }
+                  } },
+                  "wiktionary-ja" => { "entry_fields" => { "pos" => "word_class" } }
+                })
+    assert_equal({ "romanization" => "romanization" }, map.entry_fields_for("wiktionary-xpg"))
+    assert_equal({ "romanization" => "romanization" }, map.entry_keys_for("wiktionary-xpg"))
+    assert_equal({ "romanization" => "romanization", "pos" => "word_class" }, map.entry_fields_for("wiktionary-ja"))
+    assert_nil map.entry_fields_for("lexica")
+    assert_equal %w[wiktionary-ja], map.entry_sources, "patterns are not sources"
+    assert_equal %w[wiktionary-ja wiktionary-xpg wiktionary-xmr],
+                 map.entry_slugs(%w[lexica wiktionary-xpg wiktionary-ja wiktionary-xmr])
+  end
+
+  def test_a_slug_pattern_outside_the_entry_grain_is_a_config_error
+    assert_raises(Nabu::FacetMap::ConfigError) do
+      build("sources" => { "wiktionary-*" => { "fields" => { "a" => "b" } } })
+    end
+  end
+
+  def test_shipped_config_keys_every_wiktionary_shelf_by_its_romanization
+    map = Nabu::FacetMap.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "facet_map.yml"))
+    %w[wiktionary-xpg wiktionary-xmr wiktionary-recon].each do |slug|
+      assert_equal "romanization", map.entry_fields_for(slug)["romanization"], slug
+      assert_equal "romanization", map.entry_keys_for(slug)["romanization"], slug
+      assert_equal "romanization", map.entry_keys_for(slug)["letter_names"], slug
+    end
+  end
+
+  # The TAMILEX lemma id's Dravidian Etymological Dictionary number(s)
+  # (āl[DEDR382] → dedr 382) project onto the entry card.
+  def test_shipped_config_projects_the_tamilex_dedr_numbers
+    map = Nabu::FacetMap.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "facet_map.yml"))
+    assert_equal({ "dedr" => "dedr" }, map.entry_fields_for("tamilex-lexicon"))
+  end
+
   def test_blank_or_empty_entry_fields_are_config_errors
     assert_raises(Nabu::FacetMap::ConfigError) do
       build("sources" => { "edrdg" => { "entry_fields" => { "field" => "" } } })
@@ -301,11 +343,11 @@ class FacetMapTest < Minitest::Test
       "ru-wikisource" => { "author" => "author", "work" => "work" },
       "menota" => { "work" => "work" },
       "perseus-greek" => { "author" => "author", "work" => "work", "cts_textgroup" => "author_id",
-                           "cts_work" => "work_id" },
+                           "cts_work" => "work_id", "translator" => "translator" },
       "perseus-latin" => { "author" => "author", "work" => "work", "cts_textgroup" => "author_id",
-                           "cts_work" => "work_id" },
+                           "cts_work" => "work_id", "translator" => "translator" },
       "first1k-greek" => { "author" => "author", "work" => "work", "cts_textgroup" => "author_id",
-                           "cts_work" => "work_id" }
+                           "cts_work" => "work_id", "translator" => "translator" }
     }
     expected.each { |slug, fields| assert_equal fields, map.fields_for(slug), slug }
   end

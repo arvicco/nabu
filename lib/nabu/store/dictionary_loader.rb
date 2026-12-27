@@ -263,6 +263,7 @@ module Nabu
           content_sha256: sha, revision: 1, withdrawn: false, **annotation_attrs(entry)
         )
         insert_citations(row, entry)
+        insert_senses(row, entry)
         insert_reflexes(row, entry)
         insert_crossrefs(row, entry)
         journal(event: "loaded", dictionary_entry_id: row.id)
@@ -279,6 +280,8 @@ module Nabu
         )
         DictionaryCitation.where(dictionary_entry_id: row.id).delete
         insert_citations(row, entry)
+        @db[:dictionary_senses].where(dictionary_entry_id: row.id).delete if senses_table?
+        insert_senses(row, entry)
         DictionaryReflex.where(dictionary_entry_id: row.id).delete
         insert_reflexes(row, entry)
         DictionaryCrossref.where(dictionary_entry_id: row.id).delete if crossrefs_table?
@@ -297,9 +300,21 @@ module Nabu
           DictionaryCitation.create(
             dictionary_entry_id: row.id, seq: seq,
             urn_raw: citation.urn_raw, cts_work: citation.cts_work,
-            citation: citation.citation, label: citation.label
+            citation: citation.citation, label: citation.label,
+            **(senses_table? ? { sense_seq: citation.sense } : {})
           )
         end
+      end
+
+      # The entry's numbered senses persist like its citations — content of
+      # the entry, replaced wholesale on revision (migration 071).
+      def insert_senses(row, entry)
+        return if entry.senses.empty? || !senses_table?
+
+        @db[:dictionary_senses].multi_insert(entry.senses.each_with_index.map do |sense, seq|
+          { dictionary_entry_id: row.id, seq: seq, label: sense.label, path: sense.path,
+            level: sense.level, gloss: sense.gloss }
+        end)
       end
 
       # P14-1: reflexes persist like citations — content of the entry,
@@ -414,6 +429,11 @@ module Nabu
       def crossrefs_table?
         @crossrefs_table = @db.table_exists?(:dictionary_crossrefs) if @crossrefs_table.nil?
         @crossrefs_table
+      end
+
+      def senses_table?
+        @senses_table = @db.table_exists?(:dictionary_senses) if @senses_table.nil?
+        @senses_table
       end
 
       def restore(row)

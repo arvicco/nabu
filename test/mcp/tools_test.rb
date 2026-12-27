@@ -170,11 +170,11 @@ module MCP
 
     # -- definitions -----------------------------------------------------------
 
-    def test_definitions_lists_the_sixteen_tools_with_json_schemas
+    def test_definitions_lists_the_eighteen_tools_with_json_schemas
       defs = tools.definitions
       assert_equal(%w[nabu_search nabu_show nabu_concord nabu_align nabu_define nabu_etym
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
-                      nabu_clarify nabu_entity nabu_lemma nabu_status],
+                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_status],
                    defs.map { |d| d[:name] })
       defs.each do |definition|
         refute_empty definition[:description]
@@ -648,6 +648,27 @@ module MCP
       end
     end
 
+    # Morphology with no lemma and no query walks one language (or one
+    # source): the command line's `search --morph … --lang …`, one code path.
+    def test_search_morph_without_lemma_walks_one_language
+      doc = make_document(urn: "urn:d:tb", title: "Treebank")
+      make_passage(doc, urn: "urn:d:tb:1", text: "τοῖς λόγοις", sequence: 0, tokens: [
+                     { "lemma" => "ὁ", "form" => "τοῖς", "feats" => "Case=Dat|Number=Plur" },
+                     { "lemma" => "λόγος", "form" => "λόγοις", "feats" => "Case=Dat|Number=Plur" }
+                   ])
+      make_passage(doc, urn: "urn:d:tb:2", text: "ὁ λόγος", sequence: 1, tokens: [
+                     { "lemma" => "λόγος", "form" => "λόγος", "feats" => "Case=Nom|Number=Sing" }
+                   ])
+      rebuild!
+
+      hits = payload(call("nabu_search", { "morph" => "case=dat,number=pl", "lang" => "grc" })).fetch("matches")
+      assert_equal(%w[urn:d:tb:1], hits.map { |hit| hit.fetch("urn") })
+      assert_equal "τοῖς, λόγοις", hits.first.fetch("surface_forms")
+      count = call("nabu_search", { "morph" => "case=dat", "lang" => "grc", "count" => true })
+      assert_match(/\b1\b/, count[:content].first[:text])
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_search", { "morph" => "case=dat" }) }
+    end
+
     def test_search_malformed_morph_is_invalid_arguments
       doc = make_document(urn: "urn:d:tb", title: "Treebank")
       make_passage(doc, urn: "urn:d:tb:1", text: "x", sequence: 0, lemmas: [%w[λέγω εἶπας]])
@@ -931,7 +952,8 @@ module MCP
       body = payload(call("nabu_search", { "lemma" => "λέγω", "sort" => "date" }))
       matches = body.fetch("matches")
       assert_equal(%w[urn:d:old:1 urn:d:young:1], matches.map { |hit| hit.fetch("urn") })
-      assert_equal({ "span" => "450–400 BCE", "basis" => "composition", "century" => "5th c. BCE" },
+      assert_equal({ "span" => "450–400 BCE", "basis" => "composition", "century" => "5th c. BCE",
+                     "not_before" => -450, "not_after" => -400 },
                    matches.first.fetch("date"))
       assert_equal "artifact", matches.last.fetch("date").fetch("basis")
       assert_match(/sorted by date, oldest first/, body.fetch("note"))
@@ -2143,7 +2165,8 @@ module MCP
       assert_equal ["xct-Latn"], body.fetch("other_languages")
 
       named = text_of(call("nabu_show", { "urn" => "#{base}-lzh2:8", "parallel" => true, "parallel_lang" => "eng" }))
-      assert_match(/held in: san-Latn, xct-Latn/, named)
+      assert_match(/held in san-Latn, xct-Latn/, named,
+                   "the languages held are named (by name where the registry holds one)")
     end
 
     def test_show_parallel_range_clip_reports_the_shown_subrange
@@ -2589,6 +2612,40 @@ module MCP
       assert_match(/of 12 matching passages/, body.fetch("note"))
     end
 
+    # by_century: every dated document attesting the query per century, and
+    # for one prefix the matching words per million words of the century
+    # (the denominator rows stand in for the builder's).
+    def test_concord_by_century_gives_words_per_million
+      doc = make_document(urn: "urn:d:strat")
+      make_passage(doc, urn: "urn:d:strat:1", text: "ὁ στρατηγὸς καὶ οἱ στρατηγοί", sequence: 0)
+      @catalog[:document_axes].insert(document_id: doc.id, not_before: 120, not_after: 140, axis_source: "hgv")
+      rebuild!
+      @catalog[:century_words].insert(century: 2, document_language: "grc", language: "grc", license_class: "open",
+                                      source_id: @open.id, documents: 1, passages: 1, words: 4_000)
+
+      block = payload(call("nabu_concord", { "query" => "στρατηγ*", "lang" => "grc", "by_century" => true }))
+              .fetch("by_century")
+      assert_equal [{ "century" => "2nd c. CE", "documents" => 1, "words" => 2, "century_words" => 4_000,
+                      "per_million" => 500.0 }], block.fetch("centuries")
+      assert_match(/matching words \(στρατηγ\*; a repeat counted each time\) ÷ every word/, block.fetch("per_million"))
+      plain = payload(call("nabu_concord", { "query" => "στρατηγ*" }))
+      refute plain.key?("by_century"), "asked for only"
+    end
+
+    def test_concord_by_century_says_why_a_rate_is_absent
+      doc = make_document(urn: "urn:d:strat")
+      make_passage(doc, urn: "urn:d:strat:1", text: "ὁ στρατηγὸς", sequence: 0)
+      @catalog[:document_axes].insert(document_id: doc.id, not_before: 120, not_after: 140, axis_source: "hgv")
+      rebuild!
+
+      block = payload(call("nabu_concord", { "query" => "στρατηγ*", "by_century" => true })).fetch("by_century")
+      assert_equal [{ "century" => "2nd c. CE", "documents" => 1 }], block.fetch("centuries")
+      assert_match(/not built in this library yet/, block.fetch("note"))
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_concord", { "query" => "στρατηγ*", "by_century" => true, "source" => "perseus" })
+      end
+    end
+
     def test_concord_sorts_by_the_word_after_the_keyword
       doc = make_document(urn: "urn:d:sort")
       make_passage(doc, urn: "urn:d:sort:1", text: "aurora venit", sequence: 0)
@@ -2937,6 +2994,30 @@ module MCP
       refute menis.key?("crossrefs")
     end
 
+    # The attestations of ONE sense: an entry whose dictionary numbers its
+    # senses carries `senses` — each sense holding a held citation (or
+    # leading to one) with its numeral, path, gloss and its own held
+    # passages, in the dictionary's order. Additive: `citations` stands.
+    def test_define_carries_the_held_citations_sense_by_sense
+      seed_shelf
+      hdt = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2")
+      make_passage(hdt, urn: "#{hdt.urn}:3.142", text: "λόγον δώσεις", sequence: 0)
+      iliad = make_document(urn: "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2")
+      make_passage(iliad, urn: "#{iliad.urn}:15.393", text: "τὸν ἔτερπε λόγοις", sequence: 0)
+
+      logos = payload(call("nabu_define", { "lemma" => "λόγος" })).fetch("entries").first
+      senses = logos.fetch("senses")
+      assert_equal(%w[I I.1 VI VI.a], senses.map { |sense| sense.fetch("path") })
+      assert_equal({ "label" => "I", "path" => "I", "level" => 2, "gloss" => "computation, reckoning",
+                     "citations" => [] }, senses.first)
+      assert_equal [{ "label" => "Hdt. 3.142", "resolved_urn" => "#{hdt.urn}:3.142" }],
+                   senses[1].fetch("citations")
+      assert_equal "#{iliad.urn}:15.393", senses.last.fetch("citations").first.fetch("resolved_urn")
+      refute_empty logos.fetch("citations")
+      menis = payload(call("nabu_define", { "lemma" => "μῆνις" })).fetch("entries").first
+      refute menis.key?("senses"), "no held citation, no senses key"
+    end
+
     def test_define_truncates_long_bodies_with_an_honest_note
       seed_shelf
       entry = payload(call("nabu_define", { "lemma" => "λόγος" })).fetch("entries").first
@@ -3081,6 +3162,63 @@ module MCP
       assert_equal 3, out.fetch("total")
       bailly = payload(call("nabu_define", { "lemma" => "μῆνις", "dictionary" => "bailly" })).fetch("entries")
       assert_equal([nil, true], bailly.map { |e| e["name"] })
+    end
+
+    # The grouped overview rides the record beside the old keys: your word,
+    # its languages, the senses merged by their glosses with the headword
+    # each row matched, and the count in plain words.
+    def test_define_serves_the_grouped_overview_beside_the_old_keys
+      seed_shelf
+      shelf_row("bailly", "μῆνις", entry_id: "μῆνις:2", gloss: "colère durable, ressentiment", language: "grc")
+      shelf_row("wiktionary-grc", "μῆνις", entry_id: "μῆνις:noun", gloss: "wrath", language: "grc")
+      out = payload(call("nabu_define", { "lemma" => "μῆνις" }))
+      %w[overview entries total note].each { |key| assert out.key?(key), "existing key #{key} kept" }
+      refute out.key?("groups_more"), "no limit given: every row grouped"
+      groups = out.fetch("groups")
+      assert_equal 1, groups.size
+      word = groups.first
+      assert_equal "exact", word.fetch("match")
+      refute word.key?("rule"), "your word needs no rule"
+      language = word.fetch("languages").first
+      assert_equal "grc", language.fetch("language")
+      assert_equal false, language.fetch("look_alike")
+      assert_equal 3, language.fetch("urns").size
+      wrath = language.fetch("senses").find { |s| s.fetch("gloss") == "wrath" }
+      assert_equal %w[lsj wiktionary-grc], wrath.fetch("dictionaries").sort
+      assert_equal [{ "headword" => "μῆνις" }], wrath.fetch("headwords")
+      assert_equal "3 entries in 3 dictionaries: your word μῆνις in grc (3 entries).", out.fetch("summary")
+    end
+
+    # A limit the caller gives bounds the groups as it bounds the entries:
+    # the first rows in rank order, the rest counted in groups_more.
+    def test_define_limit_bounds_the_groups_and_counts_the_rest
+      seed_shelf
+      shelf_row("bailly", "μῆνις", entry_id: "μῆνις:2", gloss: "colère durable, ressentiment", language: "grc")
+      shelf_row("wiktionary-grc", "μῆνις", entry_id: "μῆνις:noun", gloss: "wrath", language: "grc")
+      out = payload(call("nabu_define", { "lemma" => "μῆνις", "limit" => 1 }))
+      urns = out.fetch("groups").flat_map { |w| w.fetch("languages") }.flat_map { |l| l.fetch("urns") }
+      assert_equal [out.fetch("entries").first.fetch("urn")], urns, "the first row in rank order, as the entries"
+      assert_equal 2, out.fetch("groups_more")
+    end
+
+    # No null gloss anywhere in the record: an overview row whose dictionary
+    # holds no short gloss carries its leading entry's opening words,
+    # flagged gloss_from: "entry"; an entry without one has no gloss key.
+    def test_define_never_answers_a_null_gloss
+      (1..2).each { |n| shelf_row("ducange", "AQUA", entry_id: "AQUA#{n}", gloss: nil, language: "lat") }
+      shelf_row("lewis-short", "ăqua", entry_id: "n3259", gloss: "water", language: "lat")
+      text = call("nabu_define", { "lemma" => "aqua", "lang" => "lat", "limit" => 10 })[:content][0][:text]
+      refute_match(/"gloss"\s*:\s*(?:null|"\s*")/, text)
+      out = JSON.parse(text)
+      ducange = out.fetch("overview").find { |l| l.fetch("dictionary") == "ducange" }
+      assert_equal "entry", ducange.fetch("gloss_from")
+      # The fixture body is "AQUA: " — the headword alone, so the excerpt says the entry has no text.
+      assert_equal "(the entry has no text)", ducange.fetch("gloss")
+      lewis = out.fetch("overview").find { |l| l.fetch("dictionary") == "lewis-short" }
+      refute lewis.key?("gloss_from"), "a dictionary's own gloss carries no flag"
+      entries = out.fetch("entries").select { |e| e.fetch("dictionary") == "ducange" }
+      refute_empty entries
+      entries.each { |e| refute e.key?("gloss"), "an entry without a short gloss has no gloss key" }
     end
 
     # The dictionary argument takes the names readers use; an unknown one is
@@ -3365,6 +3503,25 @@ module MCP
       journal&.disconnect
     end
 
+    # An edge read through a declared id mapping (Nabu::LinkAliases) names
+    # the held document and, ADDITIVELY, the journal's own uid and how it
+    # maps; an edge read as written keeps exactly its old keys.
+    def test_links_mapped_edges_carry_the_uid_they_were_read_from
+      seed_parallels
+      make_document(urn: "urn:nabu:derge-kangyur:toh337", title: "The Sūtra of the Wheel of Dharma")
+      journal = seed_links_journal
+      run_id = journal[:link_runs].get(:id)
+      Nabu::Store::LinksJournal.write_edge!(journal, from_urn: "urn:d:od:1.1", to_urn: "urn:nabu:suttacentral:d337",
+                                                     kind: "reference", score: nil, run_id: run_id)
+      body = payload(tools(links: journal).call("nabu_links", { "urn" => "urn:d:od:1.1" }))
+      edge = body.dig("kinds", "reference").first
+      assert_equal ["urn:nabu:derge-kangyur:toh337", "urn:nabu:suttacentral:d337", "same"],
+                   [edge["urn"], edge["via"], edge["relation"]]
+      refute body.dig("kinds", "parallel").first.key?("via")
+    ensure
+      journal&.disconnect
+    end
+
     def test_links_edge_detail_rides_the_payload
       seed_parallels
       journal = seed_links_journal
@@ -3632,6 +3789,35 @@ module MCP
       hlaibaz = xleb.fetch("ancestors").find { |a| a.fetch("headword") == "*hlaibaz" } ||
                 flunk("*hlaibaz missing")
       assert_equal true, hlaibaz.fetch("edge_borrowed"), "the loan edge says so in the payload"
+    end
+
+    # The descent record beside the entries (the Descent screen's): the
+    # walked line up to the root, each edge with the relation its source
+    # states and that source; the loan of *hlaibaz into Proto-Slavic is a
+    # borrowed edge, not an inherited one. Additive: entries keep their keys,
+    # and gain their own stated etymology and the cognate rows' loan flag.
+    def test_etym_carries_the_descent_tree_with_stated_relations
+      seed_recon_shelf
+      rebuild!
+      body = payload(call("nabu_etym", { "lemma" => "хлѣбъ" }))
+      tree = body.fetch("descent")
+      nodes = tree.fetch("nodes").to_h { |n| [n.fetch("id"), n] }
+      walked = tree.fetch("walked").map { |id| nodes.fetch(id).fetch("form") }
+      assert_equal "хлѣбъ", walked.last
+      assert_includes walked, "*hlaibaz"
+      assert_equal tree.fetch("root"), tree.fetch("walked").first
+      loan = tree.fetch("edges").find do |e|
+        nodes[e["from"]]&.fetch("form") == "*hlaibaz" && nodes[e["to"]]&.fetch("form") == "*xlěbъ"
+      end
+      refute_nil loan
+      assert_equal "borrowed", loan.fetch("relation")
+      assert_equal "attribution", loan.dig("stated_by", "license_class")
+      hlaibaz = body.fetch("entries").flat_map { |e| [e, *e.fetch("ancestors")] }
+                                     .find { |e| e.fetch("headword") == "*hlaibaz" }
+      assert(hlaibaz.fetch("cognates").any? { |c| c["borrowed"] == true }, "a marked loan row says so")
+      suka = payload(call("nabu_etym", { "lemma" => "*suka" })).fetch("entries").first
+      assert_equal %w[inherited ine-bsl-pro *śaukāˀ],
+                   suka.fetch("etymons").first.values_at("relation", "language", "word")
     end
 
     def test_etym_needs_a_lemma

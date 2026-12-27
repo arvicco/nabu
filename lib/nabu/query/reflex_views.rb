@@ -43,9 +43,17 @@ module Nabu
       # +uncertain+ (P76 U-6) mirrors +borrowed+: the kaikki doubt tag,
       # true/false from the flag-aware parser, nil pre-migration-029 —
       # renderers append " (uncertain)", the WOLD idiom.
+      # +relation+ is the row's typed edge where the source states one
+      # ("cognate" — Lewis & Short's cognate chains); nil for a plain
+      # descendants or class-member row, and on a catalog before the column.
+      # +counted_form+ is the spelling the counts were found under (the
+      # word, or its romanization — Gothic 𐍆𐌰𐌳𐌰𐍂 counts as "fadar"), the
+      # lemma a search for those passages has to ask; nil when uncounted.
       View = Data.define(:lang_code, :language, :word, :roman, :attested_count, :borrowed,
-                         :uncertain, :silver_count, :equivalence_count) do
-        def initialize(silver_count: nil, equivalence_count: nil, uncertain: nil, **rest) = super
+                         :uncertain, :silver_count, :equivalence_count, :relation, :counted_form) do
+        def initialize(silver_count: nil, equivalence_count: nil, uncertain: nil, relation: nil, counted_form: nil, **)
+          super
+        end
       end
 
       def initialize(catalog:, fulltext: nil)
@@ -67,6 +75,7 @@ module Nabu
         columns = %i[lang_code language word roman word_folded roman_folded]
         columns << :borrowed if borrowed_column?
         columns << :uncertain if uncertain_column?
+        columns << :relation if Store::ReflexDescent.relation_column?(@catalog)
         # An entry's own etymon rows (migration 046's UP edges) are no
         # cognates of it — Store::ReflexDescent.
         descent = Store::ReflexDescent.scope(@catalog[:dictionary_reflexes], catalog: @catalog)
@@ -76,15 +85,18 @@ module Nabu
                       .all
         counts = attestation_counts(rows)
         dedupe(rows).map do |row|
-          tiers = counts[[row.fetch(:language), row.fetch(:word_folded)]] ||
-                  counts[[row.fetch(:language), row.fetch(:roman_folded)]] || {}
+          by_word = counts[[row.fetch(:language), row.fetch(:word_folded)]]
+          tiers = by_word || counts[[row.fetch(:language), row.fetch(:roman_folded)]] || {}
           View.new(
             lang_code: row.fetch(:lang_code), language: row.fetch(:language),
             word: row.fetch(:word), roman: row.fetch(:roman),
             attested_count: tiers[Store::Indexer::GOLD_TIER],
             silver_count: tiers["silver"],
             equivalence_count: tiers[Store::Indexer::EQUIVALENCE_TIER],
-            borrowed: row[:borrowed], uncertain: row[:uncertain]
+            borrowed: row[:borrowed], uncertain: row[:uncertain], relation: row[:relation],
+            counted_form: if by_word then row.fetch(:word)
+                          elsif tiers.any? then row.fetch(:roman)
+                          end
           )
         end
       end
