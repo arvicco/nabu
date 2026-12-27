@@ -12,10 +12,17 @@ class ErasTest < Minitest::Test
 
   def eras = Nabu::Eras.default
 
-  def test_the_shipped_table_loads_all_four_indian_eras
+  def test_the_shipped_table_loads_all_five_indian_eras
     refute_nil eras, "config/eras.yml is ruled repo config"
     indian = eras.keys.reject { |key| %w[nengo nianhao burmese].include?(eras.family(key)) }
-    assert_equal %w[gupta_valabhi kollam saka vikrama], indian.sort
+    assert_equal %w[gupta_valabhi kollam nepal_samvat saka vikrama], indian.sort
+  end
+
+  def test_nepal_samvat_is_an_expired_year_envelope
+    conversion = eras.to_ce("nepal_samvat", 795)
+    assert_equal [1674, 1675], [conversion.not_before, conversion.not_after],
+                 "NS 795 straddles 1674/75 — never a picked epoch"
+    assert_equal "nepal_samvat", eras.resolve("Nepal Samvat")
   end
 
   def test_saka_is_a_single_offset_plus_seventy_eight
