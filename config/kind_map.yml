@@ -3385,6 +3385,25 @@ sources:
       "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
       "certificate": letter/official             # 1 — a parson's certificate of banns to another,
       #                                            in verse: the official letter is its function
+  ca-wikisource:      # the census's own per-work genre label (CaWikisource::WORKS), one per document;
+    #                   counts = admitted pages, census 2026-12-27 (814)
+    facet: genre
+    map:
+      "chronicle": historiography/chronicle      # 475 — Muntaner, Desclot, Pere el Cerimoniós: the
+      #                                            reigns of the House of Barcelona told year by year
+      "religious dialogue": theology             # 39 — Llull's Gentil: a Jew, a Christian and a
+      #                                            Saracen argue their faiths before a gentile
+      "treatise": theology                       # 7 — Llull's Primera e segona intenció, on the
+      #                                            right ordering of love of God and of the world
+      "proverbs": literary/wisdom/proverbs       # 53 — the Mil proverbis, numbered sayings by chapter
+      "fable": literary/narrative/fable          # 7 — the Llibre de les bèsties, beast fables at the
+      #                                            lion's court
+      "lyric poetry": literary/poetry/lyric      # 125 — Ausiàs March's poems, the 1884 edition and the
+      #                                            Escorial manuscript
+      "dialogue": literary/wisdom/dialogue       # 4 — Metge's Lo somni, the dream dialogue with the
+      #                                            dead king on the soul and on women
+      "novella": literary/narrative/tale         # 1 — Metge's Valter e Griselda, after Petrarch
+      "chivalric romance": literary/narrative/novel # 103 — Tirant lo Blanch, volume I
   barhebraeus:        # one label for every page (Barhebraeus), counts = page documents 2026-12-26 (599)
     facet: genre
     map:

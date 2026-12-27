@@ -169,6 +169,9 @@ module Nabu
           "bu-ajami" => :structured, # P124-1: a typed source-reference year or a date the item
           #                            page states (authorship eras class "composition");
           #                            place = the manuscript's Provenance
+          "ca-wikisource" => :structured, # each censused work's composition date (class
+          #                                 composition, the basis in raw); place = the
+          #                                 attributed place of composition, named
           "cag-tei" => :structured, # each commentary's attributed composition era (the
           #                           commentator's working years, class composition; the two
           #                           Latin versions their printing, class edition); the
