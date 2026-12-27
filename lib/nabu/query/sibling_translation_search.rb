@@ -103,6 +103,13 @@ module Nabu
 
       WORD = /[\p{L}\p{N}\p{M}]+/
 
+      # The language each CTS namespace is the literature of — the
+      # language of its works' originals, the Perseus adapter's own table
+      # (Adapters::Perseus::LANGUAGES, pinned equal by the test).
+      # const: a transcription of upstream's namespace naming, not a census
+      CTS_ORIGINALS = { "greekLit" => "grc", "latinLit" => "lat", "angLit" => "ang",
+                        "farsiLit" => "fas" }.freeze
+
       # +translation_sources+: the registry slugs whose sibling editions
       # are translations (`translations: true`). +families+: the declared
       # sibling grammar (SiblingFamilies.default — the shipped registry).
@@ -281,9 +288,13 @@ module Nabu
       # in +lang+ when named. With no +lang+, the urn:nabu families'
       # original is the bare work document (any language but the line's);
       # a CTS work has no bare document, so its original is the edition in
-      # the source's most-held language (the precompiled statistics:
-      # perseus-greek's Greek, perseus-latin's Latin). A document that IS
-      # its work's own document is an original, never a translation.
+      # the language its CTS namespace is the literature of (greekLit's
+      # Greek, latinLit's Latin — CTS_ORIGINALS). The source's most-held
+      # language is only the fallback for a namespace not listed there: it
+      # is no proof of the originals' language — perseus-greek holds more
+      # English documents than Greek, and every English line then had no
+      # original. A document that IS its work's own document is an
+      # original, never a translation.
       def original_edition(line, lang)
         document = { id: line.fetch(:document_id), urn: line.fetch(:document_urn),
                      language: line.fetch(:document_language) }
@@ -292,7 +303,7 @@ module Nabu
         return resolver.find(document, languages: LanguageAliases.variants(lang)) if lang
 
         if resolver.cts?(document)
-          original = dominant_language(line.fetch(:slug))
+          original = CTS_ORIGINALS[line.fetch(:document_urn).split(":")[2]] || dominant_language(line.fetch(:slug))
           return nil if line.fetch(:language) == original
 
           resolver.find(document, languages: [original])

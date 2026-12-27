@@ -182,6 +182,22 @@ module Query
                    search(translation_sources: %w[epi]).run("wrath", lang: "lat").map(&:urn)
     end
 
+    # Without --lang the original of a CTS work is not guessed from the
+    # language its source holds most: perseus-greek holds more English
+    # documents than Greek, and the English lines then had no original.
+    def test_without_lang_a_source_holding_more_translations_than_originals_still_pairs
+      index!
+      @catalog[:source_stats_languages].where(source_id: @perseus.id).delete
+      @catalog[:source_stats_languages].insert(source_id: @perseus.id, language: "eng", documents: 9)
+      @catalog[:source_stats_languages].insert(source_id: @perseus.id, language: "grc", documents: 3)
+
+      assert_equal ["#{ILIAD_GRC}:1.1"], search.run("anger").map(&:urn)
+    end
+
+    def test_the_cts_originals_table_is_the_adapters
+      assert_equal Nabu::Adapters::Perseus::LANGUAGES, Nabu::Query::SiblingTranslationSearch::CTS_ORIGINALS
+    end
+
     # Variant-family works (urn:nabu:epi:<id> + <id>-en), one Latin and one
     # English passage per text, loaded through the real Loader.
     def load_works(lines)
