@@ -97,6 +97,7 @@ module Nabu
       century_words: "century words",     # the dated words per century (vocab --by-century)
       passage_strata: "passage strata",   # the prepared sample strata (export passages --stratum)
       century_terms: "century terms",     # the frequent terms' diachrony counted ahead (vocab --by-century)
+      sign_search: "sign search",         # every sign filed by component, sense and reading (char --as)
       links: "links re-mine",             # P70-3b: the re-derived links instrument
       analyze: "analyze", # P42-4: the bounded post-rebuild ANALYZE (catalog + index)
       lects_checkpoint: "lects wal checkpoint" # the re-minted lect journal's WAL folded back

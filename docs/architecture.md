@@ -712,6 +712,27 @@ sign_concordances(oid, scheme, key, value, asset, via)   -- index (oid)
    -- summary. Read by the cuneiform sign card (`nabu char`, MCP
    -- nabu_char) as one indexed lookup per card — the additive
    -- `concordances` key of the frozen sign-card contract.
+sign_search(script, kind, key, sign, glyph, field, text, depth, weight)   -- index (kind, key)
+sign_search_stamps(key, value)
+   -- Migration 077: every held sign filed under what it is made of
+   -- (kind component: the BabelStone description sequences followed
+   -- through component-of-a-component with KRADFILE beside them; the
+   -- atoms of every OSL compound name; the hieroglyph codes a Unikemet
+   -- description names), what it means (kind sense: one row per folded
+   -- gloss word — Unihan, KANJIDIC2, Baxter–Sagart, TLS concepts, the
+   -- CDLI reading glosses, the Sumerian Wiktionary shelf, Unikemet's
+   -- function and the head of its description) and how a Han character
+   -- is read (kind reading, field = cantonese | korean | vietnamese |
+   -- middle-chinese | old-chinese — Cantonese from canonical/unihan's
+   -- Readings file, which the unihan shelf does not carry). weight = the
+   -- glyph's character postings when built (the order of a long list).
+   -- Written by Store::SignSearch wholesale (both rebuild flavours after
+   -- the index, builders:refresh, `rake builders:sign_search`; a builder
+   -- file): staged in a temporary table, counted, and only a non-empty
+   -- stage replaces the index, in one transaction inside the catalogue
+   -- write window. Read by Query::SignSearch through the sign lookup's
+   -- lenses (`nabu char --as component|sense|<language>`, MCP nabu_char,
+   -- the sign screen) — one indexed read per search.
 works(id, key, title, language, identifiers, names, documents)  -- unique key
 work_documents(work_id, document_id, role, basis)  -- pk (work_id, document_id), index (document_id)
    -- Migration 058: the work registry (§10, "The work registry") — one

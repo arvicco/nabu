@@ -268,6 +268,7 @@ class RebuildTest < Minitest::Test
                   "sign concordances", "lect journal",
                   "lect facets", "dictionary stats", "derge titles", "aes titles", "works", "artifact scripts",
                   "source stats", "fulltext index", "lemma rollups", "century words", "passage strata", "century terms",
+                  "sign search",
                   "links",
                   "analyze",
                   "lects wal checkpoint"],

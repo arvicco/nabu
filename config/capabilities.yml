@@ -254,9 +254,10 @@ layers:
     cost: derived
     desc: the loans posting — loanword counts by language of origin, one row per code and passage
   sign_data:
-    home: db/catalog.sqlite3 (sign_concordances, hiero_postings)
+    home: db/catalog.sqlite3 (sign_concordances, hiero_postings, sign_search, sign_search_stamps)
     producer: rebuild
     cost: derived
+    desc: sign_search — every sign filed by component, sense and reading (rake builders:sign_search alone)
   shelf_indexes:
     home: db/catalog.sqlite3 (language_records, source_records, urn_notes)
     producer: rebuild

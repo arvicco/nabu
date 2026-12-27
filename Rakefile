@@ -1838,6 +1838,7 @@ namespace :builders do
     puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
     puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
     puts "  #{Nabu::Store::PassageStrata.report_line(summary.passage_strata)}"
+    puts "  #{Nabu::Store::SignSearch.report_line(summary.sign_search)}"
     failures = Nabu::Ops::BuilderRefresh.failures(summary)
     abort "builders:refresh: #{failures.size} stage(s) did not write — #{failures.join('; ')}" if failures.any?
   ensure
@@ -1934,6 +1935,36 @@ namespace :builders do
                                               seconds: summary.seconds, rows: summary.passages)
     puts builder.report_line(summary)
     abort "builders:passage_strata: sources left stale — #{summary.unwritten.join(', ')}" if summary.unwritten.any?
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The sign search index alone (Store::SignSearch): what `nabu char --as
+  # component|sense|cantonese|…`, the sign tool and the sign screen read.
+  # Counts first and replaces the index in one step, waiting on a locked
+  # catalogue; a build that finds nothing to file fails and leaves the
+  # index as it was. Applies pending migrations first (077 creates the
+  # tables). Timed into the ledger like a builder stage.
+  desc "Re-derive the sign search index (signs by component, sense and reading: nabu char --as)"
+  task :sign_search do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    $stdout.sync = true
+    config = Nabu::Config.load
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # the house busy timeout
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "sign search")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    summary = Nabu::Store::SignSearch.rebuild!(catalog: catalog, canonical_dir: config.canonical_dir,
+                                               fulltext_path: config.fulltext_path)
+    abort Nabu::Store::SignSearch.report_line(summary) if summary.problem
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "sign search",
+                                              seconds: summary.seconds, rows: summary.rows)
+    puts Nabu::Store::SignSearch.report_line(summary)
   ensure
     catalog&.disconnect
     ledger&.disconnect

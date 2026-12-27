@@ -324,6 +324,11 @@ module Nabu
             "the search index, so `vocab --by-century` answers a very frequent word without counting it " \
             "passage by passage; a word not counted ahead, or a library changed since, is counted at question " \
             "time with the same answer."
+      stage :sign_search, "sign search",
+            "Files every held sign under what it is made of, what it means and how it is read — Han characters " \
+            "by their components, glosses and Cantonese, Korean, Vietnamese, Middle and Old Chinese readings, " \
+            "cuneiform compounds by their signs and glosses, hieroglyphs by their functions and descriptions — " \
+            "so `char --as component|sense|<language>` answers in one indexed read."
       stage :form_tables, "form tables",
             "Parses the Sanskrit form-to-lemma file and the LiLa Latin lemma bank into indexed lookup tables, " \
             "so `define` answers an inflected Sanskrit form or a Latin spelling variant without reading either " \
