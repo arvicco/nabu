@@ -4,6 +4,7 @@ require_relative "../timeline"
 require_relative "../normalize"
 require_relative "../store/century_words"
 require_relative "../store/century_term_words"
+require_relative "../store/fts5_tokens"
 require_relative "date_basis"
 require_relative "catalog_join"
 require_relative "century_counts"
@@ -220,14 +221,30 @@ module Nabu
 
       # -- the rate per million ---------------------------------------------
 
-      # The folded tokens a one-word (or one-prefix) query names, one per
-      # fold variant; nil for anything else (a phrase, several words, an
-      # operator).
+      # The tokens a one-word (or one-prefix) query names, one per fold
+      # variant, each as the index stores it — folded by the index's own
+      # tokenizer (Store::Fts5Tokens: a final ς is stored as σ), so the
+      # per-token record is read for the tokens the MATCH finds; nil for
+      # anything else (a phrase, several words, an operator, a word the
+      # tokenizer splits).
       def word_terms(term)
         variants = Nabu::Normalize.query_forms(term).map(&:strip).uniq
         return nil unless variants.all? { |variant| WORD.match?(variant) }
 
-        variants
+        stems = variants.map { |variant| variant.chomp("*") }
+        folded = index_tokens(stems)
+        return nil if folded.any?(&:nil?)
+
+        variants.zip(folded).map { |variant, token| variant.end_with?("*") ? "#{token}*" : token }.uniq
+      end
+
+      def index_tokens(words)
+        tokens = Store::Fts5Tokens.new
+        begin
+          tokens.fold(words)
+        ensure
+          tokens.close
+        end
       end
 
       def rate_status(terms, place:)
