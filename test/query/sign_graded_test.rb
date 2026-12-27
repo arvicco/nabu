@@ -89,6 +89,12 @@ class SignGradedTest < Minitest::Test
                     "a non-SIGN_SOURCES passage never enters the sign index"
   end
 
+  # The C-ATF ASCII spellings the sign card already reads (SZESZ, E2 for
+  # ŠEŠ, E₂): a set typed on an ASCII keyboard resolves the same.
+  def test_ascii_spellings_resolve_like_the_sign_card
+    assert_equal %w[urn:d:1 urn:d:5 urn:d:2], @graded.run(signset: "SZESZ, AK").results.map(&:urn)
+  end
+
   def test_unknown_signset_entries_error_loudly
     error = assert_raises(Nabu::Error) { @graded.run(signset: "ŠEŠ, NOPESIGN") }
     assert_includes error.message, "NOPESIGN", "a curriculum typo must never silently shrink coverage"
