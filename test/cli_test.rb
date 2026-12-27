@@ -1415,6 +1415,37 @@ class CLITest < Minitest::Test
     end
   end
 
+  # A stage's own card counts what the library holds ON it: the documents
+  # resolved onto it (date band, rule or ruling — the materialized facet)
+  # with their passages, never "nothing" while the ladder above shows them.
+  def test_a_stage_card_counts_the_documents_held_on_the_stage
+    with_lect_ladder_corpus do |config, db|
+      texts = Nabu::Store::Source.create(slug: "texts", name: "Texts",
+                                         adapter_class: "TestAdapter", license_class: "open")
+      2.times do |i|
+        id = db[:documents].insert(source_id: texts.id, urn: "urn:nabu:test:lat:#{i}", title: "T",
+                                   language: "lat", content_sha256: "x", revision: 1, withdrawn: false)
+        3.times do |n|
+          db[:passages].insert(document_id: id, urn: "urn:nabu:test:lat:#{i}:#{n}", sequence: n, language: "lat",
+                               text: "t", text_normalized: "t", content_sha_raw: "x")
+        end
+      end
+      Nabu::Store::SourceStats.derive!(db, note: "test")
+      journal = Nabu::Store::LectJournal.open!(config.lects_journal_path)
+      Nabu::Store::LectJournal.assign!(journal, urn: "urn:nabu:test:lat:0", code: "lat",
+                                                lect_id: "lat:cla", basis: "rule:date-band")
+      journal.disconnect
+      Nabu::Store::LectFacets.rebuild!(catalog: db, registry: Nabu::Lects.load_default(config: config))
+      db.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[language lat:cla]) }
+      assert_nil status
+      assert_match(/on this stage: 1 document · 3 passages/, out)
+      out, = with_config(config) { run_cli(%w[language lat:med]) }
+      refute_match(/on this stage/, out, "a stage nothing resolves to prints no holdings line")
+    end
+  end
+
   # P58 rider (the owner's zho probe): a stage-less VARIETY resolution is a
   # register line, never "unstaged" — lzh resolves via the universal
   # codemap to zho/lit, the wenyan register.

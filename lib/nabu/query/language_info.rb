@@ -4,6 +4,7 @@ require_relative "../store/indexer"
 require_relative "lect_filter"
 require_relative "language_aliases"
 require_relative "dictionary_pointers"
+require_relative "lect_holdings"
 
 module Nabu
   module Query
@@ -140,7 +141,30 @@ module Nabu
         Group.new(node: node, rows: rows, total: rows.sum { |row| row[:entries] })
       end
 
+      # What the library holds ON the registry node +code+ names — the code
+      # itself when it is a stage or variety (hu:old), or the stage or
+      # variety the code resolves to under another anchor (ohu → hu:old):
+      # Query::LectHoldings over the materialized lect facet, documents
+      # stored under +code+ itself left to the corpus line. nil when the
+      # code names no such node.
+      def stage_holding(code, lects:)
+        node = stage_node(code.to_s, lects) or return nil
+
+        LectHoldings.count(@catalog, node, exclude_codes: [code.to_s])
+      end
+
       private
+
+      def stage_node(code, lects)
+        return nil unless lects
+
+        id = lects.lect(code) ? code : lects.resolve(code)
+        match = id && Nabu::Lects.parse_id(id)
+        return nil unless match && (match[:stage] || match[:variety])
+        return nil unless lects.lect(id)
+
+        id
+      end
 
       # The source_stats feature gate (P42-0, migration 019).
       def stats?

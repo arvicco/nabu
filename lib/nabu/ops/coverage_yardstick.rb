@@ -7,6 +7,7 @@ require "json"
 require "yaml"
 require_relative "../lects"
 require_relative "../query/dictionary_pointers"
+require_relative "../query/lect_holdings"
 
 module Nabu
   module Ops
@@ -20,7 +21,10 @@ module Nabu
     # (source_stats_languages for passages and documents, dictionary_stats
     # for entries, lemma_rollup for gold and silver lemmas, language_curve
     # for centuries and the period/basis totals, lect_stats for documents
-    # held under a registry stage) — never a passage scan.
+    # held under a registry stage) — never a passage scan. The one live
+    # read is a node's own holdings (Query::LectHoldings: the lect facet's
+    # value index, then passages by document), only for a historical
+    # language the registry places on a node of another anchor.
     #
     # == The outside list
     #
@@ -51,6 +55,17 @@ module Nabu
     # Codes that land nowhere are listed as unplaced, with their passages.
     #
     # == Held under a parent code
+    #
+    # A historical language whose text sits on a registry node of ANOTHER
+    # anchor — a stage's own `iso:` field (och on zho:old, ohu on hu:old)
+    # or a codemap row to a stage or variety (vsn → san:ved) — counts that
+    # node's documents and passages as held (Query::LectHoldings: the
+    # materialized lect facet, the one resolution the library keeps for a
+    # document's stage, whether a date band, a rule, an override or a
+    # ruling reached it). The node joins the row's codes. Documents stored
+    # under the language's own codes are not added twice; a stage's
+    # documents still count under their anchor's language too (Old
+    # Hungarian's codices are Hungarian text as well).
     #
     # A historical language with nothing held under any of its codes is
     # still "held under a parent code" when the registry places it on a
@@ -275,11 +290,23 @@ module Nabu
 
       def language_row(iso, row, codes)
         sums = totals[iso]
-        Language.new(iso: iso, name: row[:name], type: row[:type], codes: codes.keys.sort,
-                     passages: sums[:passages], documents: sums[:documents], entries: sums[:entries],
+        staged = row[:type] == HISTORICAL ? stage_holding(iso, codes.keys) : nil
+        on_node = staged&.documents&.positive?
+        Language.new(iso: iso, name: row[:name], type: row[:type],
+                     codes: (codes.keys + (on_node ? [staged.lect] : [])).sort,
+                     passages: sums[:passages] + (on_node ? staged.passages : 0),
+                     documents: sums[:documents] + (on_node ? staged.documents : 0), entries: sums[:entries],
                      gold: sums[:gold], silver: sums[:silver],
                      earliest: sums[:centuries].min, latest: sums[:centuries].max,
                      pointed: pointed(iso))
+      end
+
+      # What the registry node +iso+ names under another anchor holds, its
+      # own stored codes excluded; nil when it names no such node.
+      def stage_holding(iso, codes)
+        node = registry_node(iso) or return nil
+
+        Nabu::Query::LectHoldings.count(@catalog, node, exclude_codes: codes + [iso])
       end
 
       # The dictionaries filed under another code that answer for +iso+
