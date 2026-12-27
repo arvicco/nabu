@@ -129,11 +129,12 @@ your word's languages, and the similar words. Then:
   with the rule: the Sanskrit form table (the annotated texts read
   *arhat* as a form of *arha*, *arhant* and *arh*), the Sanskrit
   stem/nominative rule, the Tibetan verb table, the Latin spelling
-  variants. There is no prefix or truncation matching.
+  variants. There is no prefix or truncation matching. Each table
+  answers for its own language only: the Sanskrit tables reach Sanskrit
+  dictionaries, never the same letters in another language.
 - Inside each word, its **languages**, labelled and coloured like the
-  label strip: the language the rule reads first, then the same letters
-  in other languages, marked "same letters in another language"; one
-  family's languages and a language's stages stand together.
+  label strip; one family's languages and a language's stages stand
+  together.
 - Inside a language, its **senses**: glosses equal or contained in one
   another (case, marks, punctuation and remarks in parentheses aside)
   are one row listing the dictionaries that give it; a sense bank's

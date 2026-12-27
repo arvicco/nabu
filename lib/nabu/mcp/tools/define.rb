@@ -41,8 +41,8 @@ module Nabu
         "holding the headword with its short gloss and entry count — read it before the bodies. " \
         "`groups` is the same match grouped: the word as typed (match: exact) first, then each " \
         "similar word another rule reached (match: similar, `rule` says which — the Sanskrit and " \
-        "Tibetan form tables, the Latin variants; look_alike marks the same letters in a language " \
-        "the rule does not read); inside each its languages (label fields, `urns` of every entry), " \
+        "Tibetan form tables, the Latin variants — each table answers for its own language only); " \
+        "inside each its languages (label fields, `urns` of every entry), " \
         "inside each language its senses — glosses equal or contained merged, each with the " \
         "dictionaries giving it and the headword matched (romanized when held; `matched` says how a " \
         "row reached by a romanization or another spelling was found); a sense from_body " \

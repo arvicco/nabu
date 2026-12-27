@@ -215,10 +215,12 @@ module Nabu
       lookup rule also reached, named with its rule — the Sanskrit form
       table (arhat read as a form of arha, arhant, arh), the Sanskrit
       stem/nominative rule, the Tibetan verb table, the Latin spelling
-      variants; there is no prefix or truncation matching. Inside a word,
-      its languages: the language the rule reads first, the same letters
-      in other languages after it ("same letters in another language"),
-      one family's languages and a language's stages together. Inside a
+      variants; there is no prefix or truncation matching. A rule's table
+      answers for its own language only (the Sanskrit tables reach
+      Sanskrit shelves, the Tibetan table Tibetan ones); the same letters
+      in another language answer when typed as they are. Inside a word,
+      its languages: one family's languages and a language's stages
+      together. Inside a
       language, its senses: glosses equal or contained in one another
       (case, marks, punctuation and parenthesised remarks aside) are one
       row with every dictionary giving it ("every month — 3 oracc

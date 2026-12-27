@@ -407,6 +407,7 @@ module Nabu
 
         rows = entry_rows(variants, lang: lang, limit: nil, recon_only: recon_only, lect: lect, facets: facets,
                                     dictionary: dictionary)
+        rows = rule_language_rows(rows, rules)
         scope = { lang: lang, lect: lect, facets: facets, dictionary: dictionary }
         matched = {}
         spelled = {}
@@ -445,6 +446,26 @@ module Nabu
         rules[row[:headword_folded]]
       end
       private :match_rule
+
+      # A table of one language answers for that language only
+      # (DefineGroups::RULE_LANGUAGES): a row a language's table reached —
+      # the Sanskrit stem rule and form table, the Tibetan verb table — is
+      # kept on that language's shelves alone; the same letters on another
+      # language's shelf are not a form of the word typed. A row the typed
+      # word reached by its own letters (:exact) stays wherever it is.
+      def rule_language_rows(rows, rules)
+        rows.select do |row|
+          read = DefineGroups::RULE_LANGUAGES[rules[row[:headword_folded]]]
+          read.nil? || rule_language?(row.fetch(:language), read)
+        end
+      end
+      private :rule_language_rows
+
+      def rule_language?(language, read)
+        primary = language.to_s.split(%r{[-:/]}).first
+        read.any? { |code| LanguageAliases.variants(code).intersect?([language.to_s, primary]) }
+      end
+      private :rule_language?
 
       # Record +rule+ for each folded key not reached by an earlier rule.
       def note_rule(rules, keys, rule)

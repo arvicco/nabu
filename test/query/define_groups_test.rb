@@ -108,10 +108,12 @@ module Query
       lookup = Nabu::Query::Define.new(catalog: catalog, lects: nil, lila: nil, verb_lemma: nil,
                                        form_tables: nil, form_lemma: FORMS).lookup("Arhat", limit: 2)
       assert_equal 2, lookup.entries.size, "the entries stay capped as before"
-      assert_equal 25, lookup.matches.size, "the matches are every main entry, before any cap"
+      assert_equal 13, lookup.matches.size, "the matches are every main entry, before any cap"
       rules = lookup.matches.to_h { |row| [row.fetch(:urn), row.fetch(:match_rule)] }
       assert_equal :exact, rules.fetch("urn:nabu:dict:wiktionary-sa:अर्हत्:noun")
-      assert_equal :form_table, rules.fetch("urn:nabu:dict:oracc-dcclt-sux:o0024436")
+      assert_equal :form_table, rules.fetch("urn:nabu:dict:dcs-lexicon:215650")
+      refute rules.key?("urn:nabu:dict:oracc-dcclt-sux:o0024436"),
+             "the Sanskrit form table reaches Sanskrit shelves only: Sumerian arha is not a form of arhat"
       assert_equal "Arhat", lookup.term
     end
 
@@ -138,22 +140,27 @@ module Query
       assert_equal %w[arha arhant arh], similar.map(&:headword)
     end
 
-    # -- look-alikes apart and named ----------------------------------------------
+    # -- a table of one language answers for that language only -------------------
 
-    def test_look_alikes_stand_after_the_language_the_rule_reads_and_are_named
-      arha = word(overview, "arha")
-      # The look-alikes by closeness of spelling: arha in Slovene and
-      # Sumerian as typed, Akkadian arhā only with its mark set aside.
+    def test_the_sanskrit_tables_bring_sanskrit_words_only
+      groups = overview
+      %w[arha arhant arh].each do |key|
+        assert_equal ["Sanskrit"], names_of(word(groups, key)).uniq, key
+        refute word(groups, key).languages.any?(&:look_alike), key
+      end
+    end
+
+    # The same letters in other languages answer when typed themselves,
+    # by closeness of spelling: arha in Slovene and Sumerian as typed,
+    # Akkadian arhā only with its mark set aside.
+    def test_the_same_letters_typed_answer_in_every_language
+      arha = word(overview("arha"), "arha")
+      assert_equal "exact", arha.match
       assert_equal ["Sanskrit", "Slovene", "Sumerian", "Neo-Babylonian Akkadian"], names_of(arha)
-      refute arha.languages.first.look_alike
-      assert(arha.languages.drop(1).all?(&:look_alike))
-      arh = word(overview, "arh")
-      assert_equal "Sanskrit", names_of(arh).first
-      assert(arh.languages.drop(1).all?(&:look_alike))
     end
 
     def test_one_familys_languages_stand_together
-      names = names_of(word(overview, "arh"))
+      names = names_of(word(overview("arh"), "arh"))
       koreanic = names.index("Koreanic")
       proto = names.index("Proto-Koreanic")
       assert_equal 1, (koreanic - proto).abs, "Koreanic and Proto-Koreanic adjacent: #{names.inspect}"
@@ -162,7 +169,7 @@ module Query
     # -- merged by meaning, from the glosses alone ---------------------------------
 
     def test_glossaries_giving_the_same_gloss_make_one_row
-      arha = word(overview, "arha")
+      arha = word(overview("arha"), "arha")
       akkadian = arha.languages.find { |l| l.lect_name == "Neo-Babylonian Akkadian" }
       assert_equal 1, akkadian.senses.size
       sense = akkadian.senses.first
@@ -211,7 +218,7 @@ module Query
       sanskrit = groups.words.first.languages.first
       devanagari = sanskrit.senses.flat_map(&:headwords).find { |h| h.headword == "अर्हत्" }
       assert_equal "arhat", devanagari.romanized
-      tibetan = word(groups, "arh").languages.find { |l| l.language_name == "Tibetan" }
+      tibetan = word(overview("arh"), "arh").languages.find { |l| l.language_name == "Tibetan" }
       assert_equal([%w[ཨཱརཿ arh]], tibetan.senses.flat_map(&:headwords).map { |h| [h.headword, h.romanized] })
       latin = sanskrit.senses.flat_map(&:headwords).find { |h| h.headword == "arhat" }
       assert_nil latin.romanized, "a Latin-script headword needs no transliteration"
@@ -224,11 +231,11 @@ module Query
           l.senses.each { |s| refute s.gloss.to_s.strip.empty?, "blank row in #{w.key}/#{l.language}" }
         end
       end
-      slovene = word(groups, "arha").languages.find { |l| l.language_name == "Slovene" }
+      slovene = word(overview("arha"), "arha").languages.find { |l| l.language_name == "Slovene" }
       sense = slovene.senses.first
       assert sense.from_body
       assert_equal "sam. ž ♦ P: 2 (TO 1564, TC 1575)", sense.gloss, "the body, its headword dropped"
-      tibetan = word(groups, "arh").languages.find { |l| l.language_name == "Tibetan" }
+      tibetan = word(overview("arh"), "arh").languages.find { |l| l.language_name == "Tibetan" }
       assert tibetan.senses.first.from_body
       assert_operator tibetan.senses.first.gloss.length, :<=, Nabu::Query::DefineGroups::EXCERPT_CHARS + 1
     end
@@ -237,12 +244,12 @@ module Query
 
     def test_the_counts_and_the_summary_in_plain_words
       groups = overview
-      assert_equal 25, groups.entries
+      assert_equal 13, groups.entries
       assert_equal 4, groups.words.size
-      assert_equal 16, groups.dictionaries
-      assert_equal 9, groups.languages
-      assert_equal "25 entries in 16 dictionaries: your word Arhat in Sanskrit (6 entries); " \
-                   "3 similar words — arha, arhant, arh — in 9 languages (19 entries).", groups.summary
+      assert_equal 4, groups.dictionaries
+      assert_equal 1, groups.languages
+      assert_equal "13 entries in 4 dictionaries: your word Arhat in Sanskrit (6 entries); " \
+                   "3 similar words — arha, arhant, arh — in 1 language (7 entries).", groups.summary
     end
 
     # A limit bounds the overview as it bounds the entries: the first rows
@@ -255,7 +262,7 @@ module Query
       groups = Nabu::Query::DefineGroups.new(labels: FixtureLabels.new(loaded)).build(lookup, limit: 1)
       first = lookup.matches.first
       assert_equal 1, groups.entries
-      assert_equal 24, groups.hidden
+      assert_equal 12, groups.hidden
       urns = groups.words.flat_map(&:languages).flat_map(&:urns)
       assert_equal [first.fetch(:urn)], urns
       assert_equal 0, overview.hidden, "no limit, nothing held back"
@@ -282,11 +289,12 @@ module Query
       vcp = sanskrit.senses.find { |s| s.dictionaries == ["vcp"] }
       assert vcp.from_body, "the Vacaspatyam has no short gloss: its body opens the row"
       arhant = names_of(word(groups, "arhant"))
-      assert_equal ["Sanskrit", "Sanskrit — Buddhist Hybrid Sanskrit", "Old Uyghur"], arhant
+      assert_equal ["Sanskrit", "Sanskrit — Buddhist Hybrid Sanskrit"], arhant,
+                   "the Old Uyghur arhant is the same letters, not a form the Sanskrit table reads"
       arh = names_of(word(groups, "arh"))
-      assert_equal ["Sanskrit", "Vedic Sanskrit"], arh.first(2)
-      assert_equal 50, groups.entries
-      assert_equal 24, groups.dictionaries
+      assert_equal ["Sanskrit", "Vedic Sanskrit"], arh
+      assert_equal 38, groups.entries, "the 12 rows of other languages' shelves are gone"
+      assert_equal 12, groups.dictionaries
     end
   end
 end

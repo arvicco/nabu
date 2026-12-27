@@ -25,9 +25,11 @@ module Nabu
     #
     # Inside a word, one group per language (its stage apart: Vedic,
     # Buddhist Hybrid Sanskrit), named by Query::RecordLabels. A rule
-    # that reads one language (the Sanskrit tables read Sanskrit) puts
-    # that language first; the same letters in any other language are a
-    # LOOK-ALIKE, flagged and set after it. Otherwise the order is the
+    # that reads one language (the Sanskrit tables read Sanskrit) reaches
+    # that language's shelves only (Define keeps no other row); a row of
+    # another language under such a rule would be a LOOK-ALIKE, flagged
+    # and set after it, and a word with no row of the rule's own language
+    # is never named by that rule's text. Otherwise the order is the
     # closeness of the spelling (DefineRanking.match_grade), one family's
     # languages kept together (the family by its closest language), and a
     # language's stages next to each other.
@@ -151,8 +153,10 @@ module Nabu
         languages = language_groups(rows, reference: reference, rule: rule, lects: lects)
         lead = languages.reject(&:look_alike).first || languages.first
         headword = match == "exact" ? typed_headword(rows, reference) : lead_headword(rows, lead, reference)
+        # A rule's text names its language only over a row of it.
+        own_rule = rule if languages.any? { |language| !language.look_alike }
         Word.new(key: key, headword: headword, match: match,
-                 rule: match == "exact" ? nil : rule_text(rule, term),
+                 rule: match == "exact" ? nil : rule_text(own_rule, term),
                  languages: languages, entries: rows.size,
                  dictionaries: rows.map { |r| r.fetch(:dictionary_slug) }.uniq.size)
       end
