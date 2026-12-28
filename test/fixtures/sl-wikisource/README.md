@@ -23,6 +23,14 @@ Beside the adapter's pages, one envelope for the shared parser's own test
   the real bytes of the stacked-heading shape. TRIMMED to the first 9
   lines (the header), the 11 lines from "(Zavesa pade.)" on, and the last
   5 lines.
+- `parser-pages/31201.json` — Anton Klodič, Materin blagoslov (Trst 1878;
+  revid 149871), copied 2026-12-28 from the box's synced asset: its acts
+  and its notes are level-1 headings ("=PERVO DEJANJE.=",
+  "=DRUGO DEJANJE=", "=OPAZKE.="), its scenes level 2. TRIMMED to lines
+  1–9 (the header), 38–53 (the first act's opening), 601–622 (the end of
+  the first act and the second act's opening), 2193–2199 (the poem's
+  close and the notes' opening) and 2213–2216 (the categories), counted
+  from 1; nothing inside a kept line is changed.
 
 Re-cut: fetch each title's current revision + categories via api.php,
 wrap it with the adapter's write_envelope! (cone label as noted above) and

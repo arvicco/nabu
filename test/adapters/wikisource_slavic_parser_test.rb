@@ -89,6 +89,18 @@ module Adapters
       assert_nil by_text.fetch("(Zavesa pade.)"), "the text above the first heading keeps no section"
     end
 
+    # A level-1 heading ("=DRUGO DEJANJE=") is a heading like the deeper
+    # levels: it sets the section and is never printed as text.
+    def test_a_level_one_heading_is_a_heading
+      result = parser("naslov-mp").parse(wikitext("sl-wikisource", 31_201, dir: "parser-pages"))
+      texts = result.passages.map(&:text)
+      assert_empty texts.grep(/\A=/), "no heading reaches the text"
+      by_text = result.passages.to_h { |p| [p.text, p.section] }
+      assert_equal "DRUGO DEJANJE", by_text.fetch("''(Soba v Podkuknikovi hiši. Jela in Vida šivate)''".delete("'"))
+      assert_equal "PERVI PRIZOR.", by_text.fetch("Le urno, urno; v kratkem bo očetov god.")
+      assert_equal "OPAZKE.", result.passages.last.section
+    end
+
     def test_link_list_items_count_as_index_items
       result = parser("заглавље").parse(wikitext("sr-wikisource", 10_666))
       assert_operator result.index_items, :>, result.passages.size,

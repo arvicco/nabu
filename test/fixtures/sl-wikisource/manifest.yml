@@ -48,3 +48,10 @@ files:
     copied: "2026-12-25"
     whole: false
     trim: the first 9 lines (the header), the 11 lines from "(Zavesa pade.)" to the second act's second speech, the last 5 lines
+  - path: parser-pages/31201.json
+    refetchable: false
+    provenance: local-trim
+    reason: the box's canonical envelope (revid 149871), cut for the shared parser's test — re-cut per README
+    copied: "2026-12-28"
+    whole: false
+    trim: wikitext lines 1–9, 38–53, 601–622, 2193–2199 and 2213–2216
