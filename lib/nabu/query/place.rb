@@ -3,6 +3,7 @@
 require_relative "place_filter"
 require_relative "../timeline"
 require_relative "../store/century_words"
+require_relative "../place_roles"
 
 module Nabu
   module Query
@@ -51,10 +52,14 @@ module Nabu
       # P75 C-3: +equivalences+ [[namespace, id], …] — the derived
       # place_crosswalk's asserted identities for this card's own ref, one
       # hop, both directions (the "= cigs:GIR = tm:2810" line).
+      # +axis_roles+ [[source_slug, role, count], …]: of the axis lane's
+      # documents, those cited here by a ROLE place row (Nabu::PlaceRoles —
+      # a letter's destination, its sender's place), per source and role,
+      # so a renderer says in what role the place holds them.
       Card = Data.define(:pleiades_id, :place, :holdings, :dossiers, :ref, :axis_holdings,
-                         :equivalences) do
+                         :equivalences, :axis_roles) do
         def initialize(pleiades_id:, place:, holdings:, dossiers: [], ref: nil, axis_holdings: [],
-                       equivalences: [])
+                       equivalences: [], axis_roles: [])
           super
         end
       end
@@ -152,7 +157,8 @@ module Nabu
           cards: [Card.new(pleiades_id: id, place: place, holdings: holdings(id),
                            dossiers: dossiers_for("pleiades", id), ref: "pleiades:#{id}",
                            axis_holdings: axis_holdings("pleiades", id),
-                           equivalences: equivalences_for("pleiades", id))],
+                           equivalences: equivalences_for("pleiades", id),
+                           axis_roles: axis_roles("pleiades", id))],
           dump_loaded: !@pleiades.nil?,
           unlinked_term: tail_term, unlinked: tail_term ? unlinked(tail_term) : []
         )
@@ -195,6 +201,29 @@ module Nabu
       # The documents whose place_ref cites (namespace, id), each once —
       # read once per card and kept for #centuries.
       def axis_document_ids(namespace, id)
+        axis_citations(namespace, id).map(&:first).uniq
+      end
+
+      # [[slug, role, count], …] over the live documents cited here by a
+      # role row (Nabu::PlaceRoles), one count per document and role,
+      # ordered as the holdings are.
+      def axis_roles(namespace, id)
+        cited = axis_citations(namespace, id).filter_map do |doc_id, lane|
+          role = Nabu::PlaceRoles.role(lane)
+          [doc_id, role] if role
+        end.uniq
+        return [] if cited.empty?
+
+        live = @catalog[:documents].where(id: cited.map(&:first), withdrawn: false).select_hash(:id, :source_id)
+        slugs = @catalog[:sources].where(id: live.values.uniq).select_hash(:id, :slug)
+        tally = cited.filter_map { |doc_id, role| [slugs.fetch(live[doc_id]), role] if live.key?(doc_id) }.tally
+        tally.map { |(slug, role), count| [slug, role, count] }.sort_by { |slug, role, count| [-count, slug, role] }
+      end
+
+      # [[document_id, axis_source], …]: every axis row whose place_ref
+      # cites (namespace, id) — read once per card and kept for
+      # #axis_document_ids (and so #centuries) and #axis_roles.
+      def axis_citations(namespace, id)
         return [] unless @catalog.table_exists?(:document_axes)
 
         (@axis_ids ||= {})[[namespace, id.to_s]] ||= begin
@@ -203,9 +232,9 @@ module Nabu
           # prefilter carries the namespace, so a short id (GIR) never drags
           # half the table into the Ruby verify (measured 4 s → sub-second).
           prefilter = Nabu::PlaceRefs::URL_PATTERNS.key?(namespace) ? "%#{escaped}%" : "%#{namespace}:#{escaped}%"
-          axis_rows(prefilter).select_map(%i[place_ref document_id]).filter_map do |ref, doc_id|
-            doc_id if Nabu::PlaceRefs.ids_in(ref, namespace).include?(id.to_s)
-          end.uniq
+          axis_rows(prefilter).select_map(%i[place_ref document_id axis_source]).filter_map do |ref, doc_id, lane|
+            [doc_id, lane] if Nabu::PlaceRefs.ids_in(ref, namespace).include?(id.to_s)
+          end
         end
       end
 
@@ -230,7 +259,7 @@ module Nabu
         @catalog[:document_axes]
           .exclude(place_ref: nil)
           .where(Sequel.like(:place_ref, prefilter, { escape: "\\" }))
-          .select(:place_ref, :document_id)
+          .select(:place_ref, :document_id, :axis_source)
       end
 
       def by_title(name)
@@ -251,7 +280,8 @@ module Nabu
             Card.new(pleiades_id: place.id, place: place, holdings: holdings(place.id),
                      dossiers: dossiers_for("pleiades", place.id), ref: "pleiades:#{place.id}",
                      axis_holdings: axis_holdings("pleiades", place.id),
-                     equivalences: equivalences_for("pleiades", place.id))
+                     equivalences: equivalences_for("pleiades", place.id),
+                     axis_roles: axis_roles("pleiades", place.id))
           end + named.map { |namespace, place| ref_card(namespace, place.id, place) },
           dump_loaded: !@pleiades.nil?, unlinked_term: name, unlinked: unlinked(name)
         )
@@ -263,7 +293,8 @@ module Nabu
         Card.new(pleiades_id: nil, place: place, holdings: [],
                  dossiers: dossiers_for(namespace, id), ref: "#{namespace}:#{id}",
                  axis_holdings: axis_holdings(namespace, id),
-                 equivalences: equivalences_for(namespace, id))
+                 equivalences: equivalences_for(namespace, id),
+                 axis_roles: axis_roles(namespace, id))
       end
 
       def populated_resolver(namespace)

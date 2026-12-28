@@ -91,6 +91,20 @@ module Query
       assert_equal({}, facts.fetch("urn:nabu:oracc:bare:1"), "an undated, unplaced, unclassed document: nothing")
     end
 
+    # A role place (the SAA letters' sender place) never stands in for the
+    # main place, whatever the insert order; alone, it carries its role.
+    def test_a_role_place_is_labelled_and_never_leads_the_main_place
+      source = Nabu::Store::Source.first(slug: "oracc")
+      both = document(source, "urn:nabu:oracc:both", "akk")
+      @catalog[:document_axes].insert(document_id: both.id, place_name: "Kalhu", axis_source: "oracc-sender")
+      @catalog[:document_axes].insert(document_id: both.id, place_name: "Nineveh", axis_source: "oracc")
+      @catalog[:document_axes].insert(document_id: @bare.id, place_name: "Kalhu", axis_source: "oracc-sender")
+
+      facts = @labels.passages(["urn:nabu:oracc:both:1", "urn:nabu:oracc:bare:1"])
+      assert_equal "Nineveh", facts.fetch("urn:nabu:oracc:both:1").fetch(:place)
+      assert_equal "Kalhu (the sender's place)", facts.fetch("urn:nabu:oracc:bare:1").fetch(:place)
+    end
+
     def test_the_hit_line_prints_the_parts_held_in_order
       facts = @labels.passages(["urn:nabu:oracc:letter:1"]).fetch("urn:nabu:oracc:letter:1")
       line = Nabu::Query::RecordLabels.line(names: @labels.names("akk", lect: facts[:lect]),

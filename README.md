@@ -214,7 +214,9 @@ Twelve screens:
   verbum and sermo).
 - **Places** — a place by its gazetteer name or number: its references,
   kind and periods, and the documents found or written there by source
-  and by century, with a link into Search kept to the place.
+  and by century (those placed there in another role, a letter's sender
+  place or destination, counted with their role), with a link into Search
+  kept to the place.
 - **People** — every passage naming someone, counted exactly across the
   name's forms (Κροῖσος finds Κροίσου), with the documents naming them most.
 - **Languages** — the held languages, filtered as you type, and each

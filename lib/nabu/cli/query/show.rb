@@ -737,7 +737,11 @@ module Nabu
         elsif span
           say "  date: #{span}#{precision_note(timeline.precision)}#{place}"
         elsif timeline.place_name
-          say "  place: #{timeline.place_name}#{place_query_gloss(timeline.place_name)}"
+          # A role place (a letter's destination, its sender's place) says
+          # its role: it is not where the text was written or found.
+          role = timeline.place_role
+          label = role ? "place (#{Nabu::PlaceRoles.label(role)})" : "place"
+          say "  #{label}: #{timeline.place_name}#{place_query_gloss(timeline.place_name)}"
         end
       end
 

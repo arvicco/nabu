@@ -393,7 +393,10 @@ gazetteer reference with a link to the gazetteer's own page, the other
 references the same place carries, its kind, periods and point, and the
 documents found or written there: by source, and century by century in a
 small table (each document in the century of its earliest date, the
-undated counted apart). Documents that name the place in their findspot
+undated counted apart). Documents placed there in another role — a
+letter's sender place, its destination, where it was received — are
+counted with their role, on the card and beside the place on Read.
+Documents that name the place in their findspot
 but carry no gazetteer number are counted on their own line, never added
 in. A link opens Search kept to the place: type the words and only the
 texts from there are searched. On Read, a passage's findspot opens this

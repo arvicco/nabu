@@ -133,6 +133,19 @@ module UI
       refute_includes panel, "akk:ob"
     end
 
+    # A place the document holds in another role (the sender's place of a
+    # letter) is named with its role on the side panel and the hit's strip,
+    # never as where the text was written or found.
+    def test_a_role_place_is_named_with_its_role
+      letter = @catalog[:documents].where(urn: LETTER).get(:id)
+      @catalog[:document_axes].where(document_id: letter).delete
+      @catalog[:document_axes].insert(document_id: letter, place_name: "Kalhu", axis_source: "oracc-sender")
+      cards = rendered
+      assert_includes cards.find { |card| card["panel"] }.fetch("text"), "Kalhu (the sender's place)"
+      texts = cards.find { |card| card.fetch("card") == "search hit 0" }.fetch("labels").map { |l| l.fetch("text") }
+      assert_includes texts, "Kalhu (the sender's place)"
+    end
+
     def test_the_labels_name_the_lect_and_keep_their_order
       letter = rendered.find { |card| card.fetch("card") == "search hit 0" }
       texts = letter.fetch("labels").map { |label| label.fetch("text") }

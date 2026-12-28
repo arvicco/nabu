@@ -1027,6 +1027,15 @@ module Nabu
         unless card.axis_holdings.empty?
           say "  axis holdings (place_ref — adapter-asserted + registry decisions): " \
               "#{format_source_counts(card.axis_holdings)}"
+          # Of those, the documents the place holds in another role (a
+          # letter's sender place, its destination): never where they were
+          # written or found.
+          unless card.axis_roles.empty?
+            roles = card.axis_roles.map do |slug, role, count|
+              "#{count} #{slug} (#{Nabu::PlaceRoles.label(role)})"
+            end
+            say "    of these, placed here in another role: #{roles.join(' · ')}"
+          end
         end
         card.dossiers.each do |dossier|
           say "  ── dossier: #{dossier.title} ──"

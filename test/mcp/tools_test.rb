@@ -1542,6 +1542,24 @@ module MCP
       refute block.key?("place_certainty"), "an unqueried place merges nothing"
     end
 
+    # A role place (a letter's destination) carries its role in the record:
+    # the place stays verbatim, the role and its words ride beside it; a
+    # main row's block carries neither key.
+    def test_show_timeline_names_the_role_of_a_role_place
+      doc = make_document(urn: "urn:t:letter")
+      make_passage(doc, urn: "urn:t:letter:1", text: "שלום", sequence: 0)
+      @catalog[:document_axes].insert(document_id: doc.id, place_name: "Jerusalem",
+                                      axis_source: "pgp-geniza-destination")
+      rebuild!
+
+      block = payload(call("nabu_show", { "urn" => "urn:t:letter:1" })).fetch("timeline")
+      assert_equal %w[Jerusalem destination destination],
+                   block.values_at("place", "place_role", "place_role_label")
+      @catalog[:document_axes].update(axis_source: "pgp-geniza")
+      main = payload(call("nabu_show", { "urn" => "urn:t:letter:1" })).fetch("timeline")
+      refute main.key?("place_role"), "a main row's place is not a role place"
+    end
+
     # -- nabu_place (P44-3: the place desk, added for CLI parity) ---------------
 
     def test_place_by_id_returns_the_card_holdings_and_unlinked_tail
@@ -1558,6 +1576,23 @@ module MCP
       assert_equal [{ "source" => "isicily", "documents" => 1 }], body.fetch("unlinked"),
                    "the id-less findspot-text mention is a labelled tail, never merged"
       assert_match(/never merged/, body.fetch("note"))
+    end
+
+    # A source whose documents the place holds through a role place carries
+    # the role beside its axis row; a plain axis row carries no roles key.
+    def test_place_axis_rows_name_the_documents_held_in_another_role
+      seed_epigraphy
+      @catalog[:document_axes].insert(document_id: @stone.id, place_ref: "pleiades:462281",
+                                      axis_source: "oracc-sender")
+      card = payload(tools(pleiades: lilybaeum_resolver).call("nabu_place", { "query" => "462281" }))
+             .fetch("cards").fetch(0)
+      assert_equal [{ "source" => "isicily", "documents" => 1,
+                      "roles" => [{ "role" => "sender", "label" => "the sender's place", "documents" => 1 }] }],
+                   card.fetch("axis_holdings")
+      @catalog[:document_axes].update(axis_source: "isicily")
+      plain = payload(tools(pleiades: lilybaeum_resolver).call("nabu_place", { "query" => "462281" }))
+              .fetch("cards").fetch(0)
+      assert_equal [{ "source" => "isicily", "documents" => 1 }], plain.fetch("axis_holdings")
     end
 
     # The place card's documents by century — the earliest upstream date

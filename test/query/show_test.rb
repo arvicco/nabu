@@ -493,6 +493,26 @@ module Query
       assert_equal [nil, "Arsinoites"], [place_only.not_before, place_only.place_name]
     end
 
+    # A role place (a letter's destination, its sender's place) is a
+    # place-only row in another role than the document's main row: it
+    # never leads a main place-only row, whatever the insert order, and
+    # when it is the document's only row it renders with its role.
+    def test_a_role_place_never_leads_the_main_place_and_carries_its_role
+      load_document("1", [%w[1 μῆνιν]])
+      load_document("2", [%w[1 ἄειδε]])
+      first, second = %w[urn:d:1 urn:d:2].map { |urn| @catalog[:documents].where(urn: urn).get(:id) }
+      @catalog[:document_axes].insert(document_id: first, place_name: "Jerusalem",
+                                      axis_source: "pgp-geniza-destination")
+      @catalog[:document_axes].insert(document_id: first, place_name: "Fustat", axis_source: "pgp-geniza")
+      @catalog[:document_axes].insert(document_id: second, place_name: "Jerusalem",
+                                      axis_source: "pgp-geniza-destination")
+
+      main = show("urn:d:1").timeline
+      assert_equal ["Fustat", nil], [main.place_name, main.place_role]
+      role = show("urn:d:2").timeline
+      assert_equal %w[Jerusalem destination], [role.place_name, role.place_role]
+    end
+
     def test_undated_document_has_nil_timeline
       load_document("2", [%w[1 ἄειδε]])
       assert_nil show("urn:d:2").timeline

@@ -7375,6 +7375,23 @@ class CLITest < Minitest::Test
     end
   end
 
+  # A role place (a letter's destination) prints with its role: never as
+  # the place the text was written or found.
+  def test_show_labels_a_role_place_with_its_role
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id]).delete
+      catalog[:document_axes].insert(document_id: doc[:id], place_name: "Jerusalem",
+                                     axis_source: "pgp-geniza-destination")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_match(/^  place \(destination\): Jerusalem$/, out)
+    end
+  end
+
   # P76 U-7: the upstream script_uncertain metadata flag glosses on the
   # show card — flag-only documents get their own honest line.
   def test_show_glosses_the_script_uncertain_flag
@@ -9920,6 +9937,22 @@ class CLITest < Minitest::Test
       assert_match(/Sparta, Pleiades 570685 — settlement/, out, "the resolver card headline")
       assert_match(/37\.08, 22\.42/, out, "reprPoint as lat, lon")
       assert_match(/holdings: 2 isicily · 1 edh/, out, "id-matched counts grouped by source")
+    end
+  end
+
+  # The axis lane's documents held through a role place (a letter's sender
+  # place) are named with their role under the axis holdings line.
+  def test_place_card_names_the_documents_held_in_another_role
+    with_place_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc_id = catalog[:documents].where(urn: "urn:t:edh:c").get(:id)
+      catalog[:document_axes].insert(document_id: doc_id, place_ref: "pleiades:570685", axis_source: "oracc-sender")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[place 570685]) }
+      assert_nil status
+      assert_match(/axis holdings \(.*\): 1 edh$/, out)
+      assert_match(/^    of these, placed here in another role: 1 edh \(the sender's place\)$/, out)
     end
   end
 

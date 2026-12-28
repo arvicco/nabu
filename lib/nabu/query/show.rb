@@ -7,6 +7,7 @@ require_relative "range"
 require_relative "language_aliases"
 require_relative "date_basis"
 require_relative "../document_addresses"
+require_relative "../place_roles"
 
 module Nabu
   module Query
@@ -47,8 +48,13 @@ module Nabu
       # source's own date (nil on a pre-058 catalog), "composition",
       # "edition", or "silver" for a projected estimate (which every
       # renderer must label).
+      # +place_role+ names the role of a role place (Nabu::PlaceRoles — a
+      # letter's destination, its sender's place), nil on a main row: a
+      # renderer labels the place with it.
       Timeline = Data.define(:not_before, :not_after, :precision, :date_raw,
-                             :place_name, :place_ref, :axis_source, :date_class)
+                             :place_name, :place_ref, :axis_source, :date_class) do
+        def place_role = Nabu::PlaceRoles.role(axis_source)
+      end
 
       # A passage in the context of its document + source, with the effective
       # license class (override coalesced over source class), its full
@@ -706,8 +712,11 @@ module Nabu
 
         date_key = Sequel.function(:coalesce, :not_before, :not_after)
         undated = Sequel.case([[{ date_key => nil }, 1]], 0)
+        # A role place (Nabu::PlaceRoles) renders only where the document
+        # has no main row: it is never where the text was written or found.
+        role = Sequel.case([[{ axis_source: Nabu::PlaceRoles.axis_sources }, 1]], 0)
         row = @catalog[:document_axes].where(document_id: document_id)
-                                      .order(undated, DateBasis.rank_expr, date_key, :id).first
+                                      .order(undated, role, DateBasis.rank_expr, date_key, :id).first
         return nil if row.nil?
 
         Timeline.new(

@@ -198,6 +198,26 @@ module Query
                    "5706850 never counts for 570685; two rows on one doc count once"
     end
 
+    # A document the place holds through a ROLE row (a letter's sender
+    # place) counts in the axis lane as before, and the card says how many
+    # of each source's documents it holds in that role.
+    def test_axis_roles_name_the_documents_held_through_a_role_place
+      load_document(source: "oracc", slug: "a")
+      load_document(source: "oracc", slug: "b")
+      load_document(source: "oracc", slug: "c")
+      axis_row(source: "oracc", slug: "a", place_ref: "pleiades:570685")
+      doc_b = @catalog[:documents].where(urn: "urn:t:oracc:b").get(:id)
+      doc_c = @catalog[:documents].where(urn: "urn:t:oracc:c").get(:id)
+      @catalog[:document_axes].insert(document_id: doc_b, place_ref: "pleiades:570685", axis_source: "oracc-sender")
+      @catalog[:document_axes].insert(document_id: doc_b, place_ref: "pleiades:570685", axis_source: "test")
+      @catalog[:document_axes].insert(document_id: doc_c, place_ref: "pleiades:570685", axis_source: "oracc-sender")
+
+      card = place_query.run("570685").cards.first
+      assert_equal [["oracc", 3]], card.axis_holdings, "each document once, whatever its rows' roles"
+      assert_equal [["oracc", "sender", 2]], card.axis_roles
+      assert_empty place_query.run("462492").cards.first.axis_roles, "no role row, no role count"
+    end
+
     # -- namespaced-id input (P66-2: the desk's third dimension goes multi-gazetteer)
 
     def test_a_namespaced_ref_queries_its_own_axis_lane
@@ -356,7 +376,10 @@ module Query
                 axis: query.send(:axis_rows, "%570685%") }.transform_values { |dataset| plan_of(dataset) }
       assert_match(/SEARCH documents USING INDEX documents_place_pleiades_index/, plans[:holdings])
       assert_match(/SCAN documents USING INDEX documents_findspot_text_index/, plans[:unlinked])
-      assert_match(/document_axes USING COVERING INDEX document_axes_place_ref_index/, plans[:axis])
+      # The axis lane reads each matched row's lane too (the role places'
+      # labels): the index still bounds the read, the rows are fetched by
+      # rowid (+0.02 s on Nineveh's 40,756 rows, the live catalog 2026-12-28).
+      assert_match(/SEARCH document_axes USING INDEX document_axes_place_ref_index/, plans[:axis])
       plans.each { |lane, plan| refute_match(/SCAN sources/, plan, "#{lane}: no walk by source") }
 
       result = query.run("570685")

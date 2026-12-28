@@ -641,7 +641,10 @@ nothing), a Pleiades number (`462281`) or another gazetteer's reference
 - **Documents here.** Two counts, by source, each source opening its
   card: the documents whose source records the place by its number, and
   the documents placed there by their source or by a matching decision in
-  the place registry (one count per document).
+  the place registry (one count per document). Where a source's
+  documents are placed there in another role than where they were written
+  or found (a letter's sender place, its destination, where it was
+  received), the row says how many and in what role.
 - **By century.** A table of the same documents century by century, each
   in the century of its earliest date; the undated are counted under it.
   The command prints the same line under its card.
@@ -652,7 +655,8 @@ nothing), a Pleiades number (`462281`) or another gazetteer's reference
   filled in; type the words to look for.
 
 On Read, a passage whose document has a findspot shows it under *Where it
-was found*, a link to this card.
+was found*, a link to this card; a place the document holds in another
+role says it beside the name (*Jerusalem (destination)*).
 
 ### People
 
