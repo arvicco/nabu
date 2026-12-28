@@ -509,9 +509,10 @@ module Nabu
                                  tier_scope: tier_scope)
         admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
         results = results.select(&admit) if admit
+        ordered = precedence && (rank_note.nil? || searcher.phrase_lead)
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
                                                          fulltext: fulltext, limit: offset + limit,
-                                                         precedence: precedence && rank_note.nil?, by_work: by_work,
+                                                         precedence: ordered, by_work: by_work,
                                                          searcher: searcher, admit: admit)
         results = results.drop(offset)
         results = searcher.with_snippets(results) if deferred
@@ -1392,8 +1393,8 @@ module Nabu
 
         copies = Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
         ordered = if precedence
-                    Query::Precedence.search_order(results, query: term, lang: lang, catalog: catalog,
-                                                            copies: copies, searcher: searcher, admit: admit)
+                    Query::Precedence.page_order(results, query: term, lang: lang, catalog: catalog,
+                                                          copies: copies, searcher: searcher, admit: admit)
                   else
                     results
                   end

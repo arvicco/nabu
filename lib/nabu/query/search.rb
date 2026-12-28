@@ -11,6 +11,7 @@ require_relative "catalog_join"
 require_relative "tier_scope"
 require_relative "snippet_elsewhere"
 require_relative "fold_map"
+require_relative "phrase_lead"
 require_relative "colonial_spelling"
 require_relative "tibetan_romanization"
 require_relative "lect_filter"
@@ -90,6 +91,7 @@ module Nabu
     class Search
       include CatalogJoin
       include LectFilter
+      include PhraseLead
 
       # One search hit. `text` is the pristine passage text (for display);
       # `snippet` (P39-r3) is a window of that STORED text with the match in
@@ -439,10 +441,20 @@ module Nabu
                else
                  # A window the catalog-side filters thinned is completed by
                  # the filtered walk (WALK_CEILING note) — a short page is
-                 # the truth, or says it was bounded.
-                 folded_page(variants, filters, limit: limit, urn: urn, ubiquity_threshold: ubiquity_threshold,
-                                                walk_ceiling: walk_ceiling, reach: reach)
+                 # the truth, or says it was bounded. A page too common to
+                 # rank is led by the query's phrase holders (PhraseLead).
+                 sample = lambda do
+                   folded_page(variants, filters, limit: limit, urn: urn, ubiquity_threshold: ubiquity_threshold,
+                                                  walk_ceiling: walk_ceiling, reach: reach)
+                 end
+                 if urn.nil? && !rank?(variants, ubiquity_threshold)
+                   lead = phrase_lead_rows(variants, filters, limit: limit, reach: reach, walk_ceiling: walk_ceiling)
+                   @phrase_clause ? phrase_led_page(lead, limit: limit, &sample) : sample.call
+                 else
+                   sample.call
+                 end
                end
+        variants = phrase_variants(variants) if @phrase_lead&.positive? # the rule's holders: the phrase's
         page = word_grain_page(page, query) if words
         note_meter(meter, meter_pattern, empty: page.empty?)
         @folded_run = { query: query, variants: variants, filters: filters } unless exact || word || words
@@ -1039,6 +1051,9 @@ module Nabu
         @count_bounded = nil
         @count_note = nil
         @tier_note = nil
+        @phrase_lead = nil
+        @phrase_clause = nil
+        @phrase_held = nil
       end
 
       # A suffix/infix/single-character pattern the word index cannot answer
