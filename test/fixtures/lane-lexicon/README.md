@@ -25,7 +25,7 @@ hand-written.
 | `entryFree` with `@id`/`@key` | 46,146 (44,829 distinct ids) | entry, id = `@id` |
 | `entryFree` without `@id`/`@key` | 3,327 (3,056 numbered derived-form paragraphs, 59 quadriliteral, 199 "See Supplement" stubs, 13 others) | entry, id = preceding id + ordinal |
 | `ua0.xml` | whole-file copy of `u_0.xml` (678 entries; 639 byte-identical, n14061 differs by one trailing space) | REJECTED by rule while whitespace-equivalent (collapsed) |
-| `uq2.xml` | an earlier copy of the ق–ك Supplement pages, re-using ids n42477–n43153 of uq1 (436) / uk1 (213) / u_Y0 (28) for other words | accepted, ids stem-prefixed (`uq2.n…`) |
+| `uq2.xml` | an earlier copy of the ق–ك Supplement pages, re-using ids n42477–n43153 of uq1 (436) / uk1 (213) / u_Y0 (28) for other words | REJECTED by rule (superseded; counted in discovery_skips) — it once loaded with ids stem-prefixed (`uq2.n…`) |
 | `db/indexes/ara-lan-index.xml` | Alpheios lemma → id index, 61,899 lemmas | REJECTED (derived lookup aid) |
 | `dat/ara-lan-ids.dat` | the same index as `form|id` lines, 218,721 | REJECTED |
 | `__contents__.xml` | 5 eXist-db collection descriptors | REJECTED (packaging) |
