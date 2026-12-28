@@ -3453,6 +3453,23 @@ works and for SC urns whose work id is not a TLG id) and a parallel-witness
 edge to the cllg-freed edition the row names; rows sharing an edge pair
 merge their alignment lines into one detail. Here-less rows and upstream's
 `urn-clash` verdicts are counted, never guessed.
+#17 `Adapters::CorpusMasoreticumNotes` (kind=masorah + reference): the
+notes-on-a-text shape. Corpus Masoreticum's Masorah notes are another
+manuscript's margins, so they are held as their own source (one
+document per manuscript, one passage per note), never as a layer on the
+held Leningrad text; each note's annotations carry the verses it is
+written on ("on", from the deposit's word-link audit, or the verse its
+transcribers wrote into its label) and the verses its readings cite
+("cites"). The producer turns them into passage-grain edges from the
+note to the held `oshb` verse — kind `masorah` for the verse the note is
+on (detail: note type · lemma · word index · the match verdict), kind
+`reference` for each cited verse (detail: the reference as written ·
+word index) — one edge per note and verse, word indexes merged. No new
+store machinery: a kind is an open string, and `links <verse>` reads
+both directions, so the notes on a verse are listed from the verse.
+Catalog-derived (the loaded annotations), so a parse-only sync
+re-derives it; targets the catalogue does not hold still mint and are
+counted.
 SyncRunner re-runs the adapter's declared producer
 (`Adapter.reference_producer`) after every load of a `reference_edges?`
 source, passing the source's canonical workdir — the seam for the

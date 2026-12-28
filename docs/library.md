@@ -2882,6 +2882,20 @@ suspended letters; the Torah is divided into its 54 weekly portions.
 A second Masoretic text kept beside `oshb` and `bhsa`, never merged
 with them. CC BY-SA 4.0, credit Hebrew Wikisource.
 
+**`corpus-masoreticum`** — **26,969 Masorah notes on 18 manuscripts**:
+the Masora parva, magna and finalis written in the margins of 1,550
+published pages of eighteen medieval Hebrew Bibles (the Vatican,
+British Library, Paris, Vienna, Parma, Munich, Berlin and other
+codices), as transcribed by the Corpus Masoreticum project of the
+Heidelberg Center for Jewish Studies — the Masoretes' counts of words
+and spellings, their notes on accents and on full and defective
+writing, and their lists of the verses that share a form. Each note is
+linked to the verse of the Leningrad text (`oshb`) it is written on and
+to every verse it cites, so the notes on a verse are found from the
+verse. A German working translation of every note, made with AI
+assistance and marked as a draft, rides beside the Hebrew. CC BY-SA
+4.0, credit Corpus Masoreticum.
+
 **`stepbible-lexicons`** — **22,717 entries in two shelves**: STEPBible's
 brief lexicons of the extended Strong's numbers the tagged Bibles
 carry — TBESH for Hebrew and Aramaic (11,682) and TBESG for Greek
