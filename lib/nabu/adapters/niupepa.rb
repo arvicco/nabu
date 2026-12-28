@@ -110,10 +110,10 @@ module Nabu
     # ISSUE_CRAWL is the lane: one paced GET per issue in census order
     # (series order, then upstream's listing order), SLICE per sync, held =
     # issues/<oid>.xml on disk. Ledgered in .niupepa-crawl.json and never
-    # retried: 403/404 or an answer that is not this issue's page XML
-    # ("denied"), an issue with no page text ("no-text"), an issue that
+    # retried: 403/404 ("denied"), an issue with no page text ("no-text"), an issue that
     # times out TIMEOUT_ATTEMPTS times ("timeout-stuck"). An issue that
-    # answers 5xx is the engine's unserved rule: asked once more, recorded
+    # answers 5xx, or a 200 that is not its page XML (a maintenance page),
+    # is the engine's unserved rule: asked once more, recorded
     # with status and date, asked again at the next sync (the old
     # "server-error" class hands its ids to that record). The outage
     # breaker (the damos shape) aborts a slice after OUTAGE_RUN
@@ -454,9 +454,9 @@ module Nabu
       end
 
       # One GET → a PacedCrawl::Outcome: :ok (the issue held), :denied
-      # (403/404, or a 200 that is not this issue's page XML), :empty (no
-      # page carries text), :timeout (transport timeout), :unserved (a
-      # 5xx). A held issue (the engine's
+      # (403/404), :empty (no page carries text), :timeout (transport
+      # timeout), :unserved (a 5xx, or a 200 that is not this issue's page
+      # XML). A held issue (the engine's
       # re-probe) is never overwritten.
       def fetch_issue!(workdir, id)
         response, = Nabu::RedirectFollow.get(
@@ -478,7 +478,9 @@ module Nabu
       def issue_verdict(body, id)
         xml = Nokogiri::XML(body)
         root = xml.at_xpath("//document/documentNode[@nodeType='root']")
-        return :denied unless root && root["nodeID"] == id && node_metadata(root)["DocType"] == ISSUE_DOC_TYPE
+        # A 200 that is not this issue's page XML (a maintenance page) is
+        # no verdict: the engine's unserved rule.
+        return :unserved unless root && root["nodeID"] == id && node_metadata(root)["DocType"] == ISSUE_DOC_TYPE
 
         root.xpath(".//documentNode[@nodeType='leaf']").any? { |page| !page_text(page).empty? } ? :ok : :empty
       end

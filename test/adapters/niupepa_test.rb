@@ -306,10 +306,11 @@ class NiupepaTest < Minitest::Test
     end
   end
 
-  def test_an_answer_for_another_issue_is_denied
+  # An answer that is not this issue's page XML is no verdict on the issue.
+  def test_an_answer_for_another_issue_is_not_served
     Dir.mktmpdir do |dir|
       stub_issue("01_1_2", File.join(FIXTURES, "issues", "01_1_1.xml"))
-      assert_equal :denied, adapter.send(:fetch_issue!, dir, "01_1_2").status
+      assert_equal :unserved, adapter.send(:fetch_issue!, dir, "01_1_2").status
       refute File.exist?(File.join(dir, "issues", "01_1_2.xml"))
     end
   end
