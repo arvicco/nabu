@@ -1372,6 +1372,12 @@ and the Psalms: the LXX, the MT, the Secunda, Aquila, Symmachus,
 Theodotion, Quinta, Sexta and Field's columns, every reading with its
 witnesses (19 column books / 16,302 verses; nc) — registered but not yet
 wired.
+`field-hexapla` — Field's Hexapla (Oxford 1875) for all 39 books: the
+readings of Aquila, Symmachus, Theodotion, the Quinta and Sexta and the
+others beside the Septuagint, under the Hebrew lemma, with Field's Latin
+and footnotes, verse by verse on the Masoretic numbering — a machine
+transcription, not fully proofread (39 books / 15,791 verses;
+attribution) — registered but not yet wired.
 
 **Romanian.** `typikon-bible` — the 1688 Bucharest Bible, the first complete
 Romanian Bible, in the Cyrillic alphabet of the print, each verse tied to
