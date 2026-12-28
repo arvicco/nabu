@@ -1093,8 +1093,16 @@ module Nabu
         # edcs joined with its first adapter: signs are upstream-explicit
         # (negative = BCE throughout the dump), so the swap of its 12
         # reversed pairs ("171 to 138") is safe.
+        # The EpiDoc and papyrus lanes joined after the reversed-bounds census
+        # of 2026-12-26 (29 documents): ashli's one unsigned BC pair ("0045" ..
+        # "0014" for "45 BC … 15/14 BC") negates on the display's BC; the
+        # betamasaheft, iospe, ircyr, irt and papygreek pairs are signed and
+        # only misordered, so they swap. One residue is upstream's own typo:
+        # ircyr C.199 states notAfter="-0299" for "First-third century CE" —
+        # an explicit sign is never re-negated, so it swaps to -299..1.
         REORDER = %w[edr bfm itant croala corpus-corporum corpus-gysseling
-                     corpus-oudnederlands fornsvenska glaux disco edcs].freeze
+                     corpus-oudnederlands fornsvenska glaux disco edcs
+                     ashli betamasaheft-manuscripts iospe ircyr irt papygreek].freeze
 
         BATCH = 2_000
 
@@ -1152,8 +1160,14 @@ module Nabu
 
         # Returns {slug => rows} for every registered source.
         def build(catalog:, canonical_dir: nil)
+          @reversed_refused = Hash.new(0)
           SLUGS.to_h { |slug| [slug, build_source(catalog, slug, canonical_dir: canonical_dir)] }
         end
+
+        # {slug => documents} whose range the last #build refused as reversed
+        # (not_before after not_after once every repair had run): the load
+        # guard's count, carried on the TimelineBuilder Summary.
+        def reversed_refused = (@reversed_refused || {}).to_h
 
         # The per-source seam (P47-r3): drop this source's rows, re-project
         # — SyncRunner calls it post-load so the lane never lags a sync.
@@ -1163,6 +1177,7 @@ module Nabu
           return 0 unless SHAPES.key?(slug)
 
           catalog[:document_axes].where(axis_source: axis_sources(slug)).delete
+          @reversed_refused = Hash.new(0)
           build_source(catalog, slug, canonical_dir: canonical_dir)
         end
 
@@ -1292,6 +1307,13 @@ module Nabu
             not_before, not_after, raw, precision, own_class = fallback
           end
           not_before, not_after = Timeline.normalize_interval(not_before, not_after, raw: raw) if reorder
+          # The load guard: a range still reversed after the repairs never
+          # reaches the axis — its bounds are refused (counted per source), the
+          # display date and any place claim stand.
+          if not_before && not_after && not_before > not_after
+            @reversed_refused[slug] += 1 if @reversed_refused && slug
+            not_before = not_after = nil
+          end
           place, place_ref, lat, lon = if shape == :archive_axes
                                          archive_place(meta, slug)
                                        elsif (attributed = class_place(meta, slug))

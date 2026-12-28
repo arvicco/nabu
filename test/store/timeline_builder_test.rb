@@ -334,12 +334,49 @@ module Store
     def test_metadata_dates_leave_elephantine_repair_to_the_parser
       seed_metadata_doc("elephantine", "urn:nabu:elephantine:311616",
                         { "date" => { "not_before" => 550, "not_after" => 399,
-                                      "raw" => "scholarly deduction" } })
-      build!
+                                      "raw" => "scholarly deduction" },
+                          "place" => { "ancient" => "Elephantine" } })
+      summary = build!
       row = timeline_for("urn:nabu:elephantine:311616")
-      assert_equal [550, 399], [row[:not_before], row[:not_after]],
+      assert_equal [nil, nil], [row[:not_before], row[:not_after]],
                    "a blind projection swap would mint 399-550 CE for a BCE corpus — " \
-                   "the parser's negation ladder owns this repair"
+                   "the parser's negation ladder owns this repair, and the guard refuses what reaches the lane"
+      assert_equal "Elephantine", row[:place_name], "the refused range leaves the place claim standing"
+      assert_equal({ "elephantine" => 1 }, summary.metadata_reversed_refused)
+    end
+
+    # The reversed-bounds census of 2026-12-26 (26 documents, five lanes, three
+    # more since): values verbatim from the live catalogue. The EpiDoc lanes
+    # join the repair ladder — BCE negation when the display says BC, else the
+    # order swap — and no reversed range reaches document_axes from any lane.
+    def test_metadata_dates_repair_the_reversed_epidoc_and_papyrus_bounds
+      seed_metadata_doc("ashli", "urn:nabu:ashli:an_1939_87",
+                        { "date" => { "not_before" => 45, "not_after" => 14,
+                                      "raw" => "45 BC (Degrassi in ILLRP, 1963) or 15/14 BC (Gonzalez 1989)." } })
+      seed_metadata_doc("irt", "urn:nabu:irt:irt1349",
+                        { "date" => { "not_before" => 200, "not_after" => 101, "raw" => "Second century CE" } })
+      seed_metadata_doc("ircyr", "urn:nabu:ircyr:t.4",
+                        { "date" => { "not_before" => 400, "not_after" => 301,
+                                      "raw" => "Probably fourth century CE" } })
+      seed_metadata_doc("papygreek", "urn:nabu:papygreek:cpr.18.1",
+                        { "date" => { "not_before" => -206, "not_after" => -231, "raw" => "-206–-231" } })
+      seed_metadata_doc("iospe", "urn:nabu:iospe:3.111",
+                        { "date" => { "not_before" => -233, "not_after" => -268,
+                                      "raw" => "late III - early II century B.C.Е." } })
+      seed_metadata_doc("betamasaheft-manuscripts", "urn:nabu:betamasaheft-manuscripts:RNBefns14",
+                        { "date" => { "not_before" => 1799, "not_after" => 1700,
+                                      "raw" => "notBefore=1799 notAfter=1700" } })
+      summary = build!
+      expected = { "urn:nabu:ashli:an_1939_87" => [-45, -14], "urn:nabu:irt:irt1349" => [101, 200],
+                   "urn:nabu:ircyr:t.4" => [301, 400], "urn:nabu:papygreek:cpr.18.1" => [-231, -206],
+                   "urn:nabu:iospe:3.111" => [-268, -233],
+                   "urn:nabu:betamasaheft-manuscripts:RNBefns14" => [1700, 1799] }
+      expected.each do |urn, bounds|
+        row = timeline_for(urn)
+        assert_equal bounds, [row[:not_before], row[:not_after]], urn
+      end
+      assert_empty summary.metadata_reversed_refused
+      assert_equal 0, @db[:document_axes].where { not_before > not_after }.count
     end
 
     # P47-r3 (the generalized audit): the three shape handlers, values
