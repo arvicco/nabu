@@ -19,6 +19,8 @@ class GregoryAlandDatesTest < Minitest::Test
     assert_equal "CC BY-SA 4.0", table.license
     assert_equal "2026-12-21", table.retrieved
     table.pages.each_value do |page|
+      next if page.revision.nil? # a printed list (test below)
+
       assert_match(/\AList of New Testament (papyri|uncials|minuscules|lectionaries)/, page.title)
       assert_kind_of Integer, page.revision
     end
@@ -28,7 +30,7 @@ class GregoryAlandDatesTest < Minitest::Test
   # The numbers the two holding sources need, read off the lists (the
   # cells verbatim): 279 rows, every row on a declared page.
   def test_rows_hold_the_lists_cells_verbatim
-    assert_equal 279, table.size
+    assert_equal 396, table.size
     assert_equal "175-225", table.lookup("P46").raw
     assert_equal "4th", table.lookup("01").raw
     assert_equal "10th", table.lookup("1739").raw
@@ -74,6 +76,41 @@ class GregoryAlandDatesTest < Minitest::Test
     table.numbers.each do |number|
       refute_nil TABLE.envelope(table.lookup(number).raw), "GA #{number}: #{table.lookup(number).raw.inspect}"
     end
+  end
+
+  # The numbers the lists read leave out are read from Aland's printed
+  # Kurzgefasste Liste (2nd ed. 1994), its "Jh." column verbatim: a Roman
+  # century ("XI"), two centuries ("V/VI", "VII/VIII"), a span
+  # ("XII-XIV"), "um 600", or a scribe's year. A printed page is a page
+  # of its own kind: a book with its url and its page, no revision.
+  def test_roman_centuries_and_the_printed_lists_forms_read
+    assert_equal [1001, 1100, "century"], TABLE.envelope("XI")
+    assert_equal [401, 600, "century"], TABLE.envelope("V/VI")
+    assert_equal [601, 800, "century"], TABLE.envelope("VII/VIII")
+    assert_equal [1101, 1400, "century"], TABLE.envelope("XII-XIV")
+    assert_equal [1301, 1400, "century"], TABLE.envelope("XIV")
+    assert_equal [600, 600, "circa"], TABLE.envelope("um 600")
+    assert_equal [1138, 1139, nil], TABLE.envelope("1138/39"), "a scribe's year across two"
+    assert_equal [1454, 1454, "circa"], TABLE.envelope("1454?"), "a year the Liste questions"
+    assert_nil TABLE.envelope("XIV/XII"), "a descending pair is no envelope"
+    assert_nil TABLE.envelope("IIII")
+  end
+
+  def test_rows_read_from_the_printed_liste_name_their_page
+    aland = table.lookup("P26")
+    refute_nil aland
+    assert_equal "um 600", aland.raw
+    assert_equal "aland-1994", aland.page.key
+    assert_nil aland.page.revision
+    assert_match %r{\Ahttps://archive\.org/details/}, aland.page.url
+    assert_match(/Kurzgefasste Liste/, aland.page.credit)
+    assert_equal "VI", table.lookup("015").raw
+  end
+
+  def test_a_book_page_needs_its_url
+    doc = { "pages" => { "aland-1994" => { "title" => "Aland, Kurzgefasste Liste" } },
+            "manuscripts" => { "P26" => ["um 600", "aland-1994"] } }
+    assert_raises(TABLE::ConfigError) { TABLE.new(doc) }
   end
 
   def test_a_row_naming_an_undeclared_page_is_refused

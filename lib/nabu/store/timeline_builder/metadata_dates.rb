@@ -1499,8 +1499,7 @@ module Nabu
           bounds = row && Nabu::GregoryAlandDates.envelope(row.raw)
           return [nil, nil, nil] if bounds.nil?
 
-          raw = "GA #{row.number}: #{row.raw} — Wikipedia, #{row.page.title}, after Aland's Kurzgefasste " \
-                "Liste (CC BY-SA)"
+          raw = "GA #{row.number}: #{row.raw} — #{row.page.credit}"
           [bounds[0], bounds[1], raw, bounds[2], ATTRIBUTED_CLASS]
         end
 
