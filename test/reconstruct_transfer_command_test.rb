@@ -587,6 +587,33 @@ class ReconstructTransferCommandTest < Minitest::Test
     refute_match(/recorded the licence grant/, again, "a second receive records nothing twice")
   end
 
+  # A drill into a scratch tree (--root): the enable step of a private
+  # grant-gated source reads the RECEIVING tree's grants — the one the copy
+  # just wrote — never the grants of the checkout the command runs from.
+  def test_a_root_receive_enables_against_the_receiving_trees_grants
+    crawl_on_box_a
+    grant_rail_on_box_a
+    File.write(@config.sources_path, GRANTED_RAIL.sub("  grant_required: true\n",
+                                                      "  grant_required: true\n  availability: blocked\n"))
+    export
+    FileUtils.rm_f(@config.grants_path) # the running checkout holds no grant of its own
+
+    out, err, status = with_stdin_not_a_tty { receive }
+    assert_nil status, err
+    assert granted_on?(@box_b)
+    assert_match(/rail: grant already acknowledged — enabling/, out)
+    refute_match(/fetch requires a GRANT/, out + err.to_s)
+    refute_path_exists @config.grants_path, "nothing is written into the running checkout's instance"
+  end
+
+  def with_stdin_not_a_tty
+    original = $stdin
+    $stdin = StringIO.new("")
+    yield
+  ensure
+    $stdin = original
+  end
+
   # --- the whole library, received in one command ----------------------------
 
   # Box A as a whole library: the crawl tree with an attic inside it, the
