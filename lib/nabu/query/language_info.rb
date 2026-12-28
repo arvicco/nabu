@@ -345,16 +345,22 @@ module Nabu
         gold_lemma_rows.where(language: code).count
       end
 
-      # { tier => rows } of one code off the freq shelf, one grouped read
-      # for the card's gold and automatic lines.
+      # { tier => rows } of one code off the totals of the freq shelf (one
+      # row per language and tier; the frequency table itself summed only
+      # where the totals are not built), one grouped read for the card's
+      # gold and automatic lines.
       def code_tiers(code)
         (@code_tiers ||= {})[code] ||=
-          @fulltext[Store::LemmaFrequencies::TABLE].where(language: code).group(:tier)
-                                                   .select(:tier, Sequel.function(:sum, :passage_count).as(:n))
-                                                   .to_h { |row| [row[:tier], row[:n].to_i] }
+          lemma_totals.where(language: code).group(:tier)
+                      .select(:tier, Sequel.function(:sum, :passage_count).as(:n))
+                      .to_h { |row| [row[:tier], row[:n].to_i] }
       end
 
-      # { [language, tier] => rows } over the freq shelf, one grouped pass.
+      def lemma_totals
+        Store::LemmaFrequencies.totals_or_table(@fulltext)
+      end
+
+      # { [language, tier] => rows } over the freq shelf's totals, one grouped pass.
       # (One key to group on, the tiers summed by condition: grouping on
       # language and tier both sorts twice the rows.)
       def tier_totals
@@ -362,7 +368,7 @@ module Nabu
         sums = tiers.map do |tier|
           Sequel.function(:sum, Sequel.case({ { tier: tier } => :passage_count }, nil)).as(:"n_#{tier}")
         end
-        rows = @fulltext[Store::LemmaFrequencies::TABLE].group(:language).select(:language, *sums).all
+        rows = lemma_totals.group(:language).select(:language, *sums).all
         rows.each_with_object({}) do |row, out|
           tiers.each { |tier| out[[row[:language], tier]] = row[:"n_#{tier}"].to_i if row[:"n_#{tier}"] }
         end
