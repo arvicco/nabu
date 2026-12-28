@@ -261,6 +261,9 @@ svg.dsc-sw .n.wk { stroke: var(--accent); stroke-width: 2.2; }
 .dsc-letter-table th { color: var(--mute); font-weight: 600; }
 @media (max-width: 640px) { .dsc-letter-table { display: block; overflow-x: auto; } }
 @media print { .dsc-fig { overflow: visible; } }
+/* The word field keeps its place when a right-to-left letter is typed:
+   the letter runs in its own direction from the field's left edge. */
+input.dsc-word { text-align: left; unicode-bidi: plaintext; }
 /* The command line under an answer: the command in a fixed-width face, a
    Copy button and the link to the Quickstart; long commands wrap, never clip. */
 .cmdline { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
