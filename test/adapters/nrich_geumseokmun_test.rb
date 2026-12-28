@@ -107,7 +107,18 @@ class NrichGeumseokmunTest < Minitest::Test
     assert_equal [-108, -108], ADAPTER.years("기원전 108년")
     assert_nil ADAPTER.years("미상")
     assert_nil ADAPTER.years("중국 한대(漢代)")
-    assert_nil ADAPTER.years("웅진기(熊津期 : 475~538)"), "years only inside a gloss — the era answers instead"
+  end
+
+  # A text whose years stand only inside its parenthesis (the period's own
+  # gloss: every such 연대 value of the live catalog, 2026-12-28) is dated
+  # by them; a parenthesis naming no year still leaves the era to answer.
+  def test_years_only_inside_the_parenthesis_date_the_text
+    assert_equal [475, 538], ADAPTER.years("웅진기(熊津期 : 475~538)")
+    assert_equal [538, 663], ADAPTER.years("사비기(泗?期 : 538~663)")
+    assert_equal [1115, 1234], ADAPTER.years("중국 금대(金代; 1115~1234년)")
+    assert_equal [901, 1000], ADAPTER.years("고려 초(10세기)")
+    assert_nil ADAPTER.years("중국 후한(後漢)")
+    assert_nil ADAPTER.years("조선(인조 7)"), "a reign year in a gloss is no year of the era"
   end
 
   def test_the_genre_is_the_term_the_name_ends_in
