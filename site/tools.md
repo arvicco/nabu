@@ -37,12 +37,12 @@ The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url 
 | Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
 | Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
 | A word's history | `nabu lemma FORM` | `nabu_lemma` | `nabu lemma tulit --lang lat` — a form of *fero*, with the card's command |
-| A word's company · a period's words | `nabu collocates LEMMA` · `nabu keywords` | `nabu_collocates` · `nabu_keywords` | `nabu keywords --lang grc --century -4 --against 2` — *nomos*, *dikaios*, *dikastes* mark fourth-century BCE Greek off from the second century CE |
+| A word's company · a period's words · a frequency list | `nabu collocates LEMMA` · `nabu keywords` · `nabu freq` | `nabu_collocates` · `nabu_keywords` · `nabu_freq` | `nabu keywords --lang grc --century -4 --against 2` — *nomos*, *dikaios*, *dikastes* mark fourth-century BCE Greek off from the second century CE |
 | Names of people and places | `nabu entity NAME` · `nabu person NAME` | `nabu_entity` | `nabu entity Κροῖσος` — every passage naming Croesus, counted exactly |
 | Word senses | `nabu sense TERM` | command line only | `nabu sense finger` — the finger of the hand apart from the measure |
 | Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
 | An ancient place | `nabu place NAME` | `nabu_place` | `nabu place Segesta` — Pleiades 462487 and the holdings found there |
-| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | command line only | `nabu language gkm` — Medieval Greek, its family and holdings |
+| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | `nabu_language` (desks and kinds: command line only) | `nabu language gkm` — Medieval Greek, its family and holdings |
 | What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_list` · `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
 | Take data out | `nabu export` | command line only | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
 | Read in the browser | `nabu server` | the browser pages themselves | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card, the concordance; for local installs only |
@@ -626,7 +626,8 @@ Where the code is a registered anchor in the
 ends with the **stage ladder** — live holdings per historical stage
 (Classical, Late, Medieval Latin…), reconstructed stages asterisked.
 An unknown code is reported honestly, with a family hint;
-`nabu language --list` prints the held languages.
+`nabu language --list` prints the held languages. The assistant reads
+the same card, and the same list, as `nabu_language`.
 
 ```
 $ bin/nabu language gkm
@@ -682,6 +683,29 @@ sign lists: LAK 215 · ABZL 385 · HZL 353 · MZL 541 · …
 values (OSL): kiri₆ · mu₂ · nisi · sar · šar · …
 meanings (CDLI): sar → v. to write; n. vegetable · kiri₆ → n. garden
 in the corpus: sar 100333 · nisi 27997 · kiri₆ 8737 · …
+```
+
+**A letter's descent across scripts** (`nabu char LETTER --descent`, the
+sign tool's `descent`) climbs from one letter to the earliest letter the
+held character entries of English Wiktionary name — the Translingual
+entries and the letter entries of every held language section — and lists the
+letters derived from it, as a tree with each letter's script. Every step
+names the entry it was read from — the entry's Descendants list, or the
+wording of its etymology ("From the Etruscan letter 𐌀 (a), from the
+Ancient Greek letter Α …, derived from the Phoenician letter 𐤀"), read
+by a small grammar that takes only the house phrasings and marks a
+hedged step ("Possibly from …"). A step is what the cited entry says,
+not a ruling; where several entries state it, all are cited. `--json`
+gives the record the Descent screen of `nabu server` draws.
+
+```
+$ bin/nabu char 𐤀 --descent
+up — to the earliest letter the entries name:
+  𐤀 ← from 𓃾 [Egyptian Hieroglyphs] — A entry, etymology
+down — 48 letters (Greek 1 · Old Italic 1 · Latin 2 · Runic 5 · …):
+  Α (A) [Greek] ← derived from 𐤀 — A entry, etymology
+    𐌀 (a) [Old Italic] ← from Α — A entry, etymology
+      A [Latin] ← descendant 𐌀 — 𐌀 entry, descendants list
 ```
 
 **Place cards** (`nabu place NAME|ID`) are the library's third dimension,
@@ -815,6 +839,30 @@ $ bin/nabu keywords --lang goh --against-lang gmh
 Both read only precompiled data (the lemma index and its frequency
 table; the lemma rollup). The assistant reads them as
 `nabu_collocates` and `nabu_keywords`.
+
+`--window N` counts a collocate only within N words of the lemma, and
+`--words` reads the word forms of the text itself, in a window of five
+words either side, ranked by logDice, log-likelihood (`--measure ll`) or
+mutual information (`--measure mi`), with the sample, the seed and
+anything the time budget cut short said under the list. `keywords --of
+URN --against-of URN` sets books against books; an edition with no
+lemmas is read in a lemmatized edition of the same book, and the answer
+names it:
+
+```
+$ bin/nabu collocates γλαυκῶπις --lang grc --window 2
+$ bin/nabu keywords --of urn:nabu:sblgnt:john --against-of urn:nabu:sblgnt:mark
+```
+
+**Frequency lists.** `nabu freq` lists the commonest word forms or
+lemmas (`--lemma`) of a language, a source or one document, with counts
+and rates per million — exact for a document or a small source, a seeded
+sample past that, said so. The assistant reads it as `nabu_freq`.
+
+```
+$ bin/nabu freq --lang grc --lemma
+$ bin/nabu freq urn:nabu:diorisis:0012:001 --lemma
+```
 
 ## Ask your model
 

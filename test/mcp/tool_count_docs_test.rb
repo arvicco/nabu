@@ -11,7 +11,7 @@ module MCP
   class ToolCountDocsTest < Minitest::Test
     ROOT = File.expand_path("../..", __dir__)
     WORDS = %w[zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen
-               fifteen sixteen seventeen eighteen nineteen twenty].freeze
+               fifteen sixteen seventeen eighteen nineteen twenty twenty-one].freeze
 
     def tools = Nabu::MCP::Tools::TOOLS.keys
     def count_word = WORDS.fetch(tools.size)
@@ -19,12 +19,12 @@ module MCP
     # [file, pattern capturing the count word] — every live statement of
     # the count (dated history, such as news posts, is left as written).
     PLACES = [
-      ["docs/mcp.md", /It exposes (\w+) tools/],
-      ["docs/mcp.md", /^## 2\. The (\w+) tools$/],
-      ["docs/README.md", /the (\w+) tools, the restricted-source stance/],
-      ["README.md", /The read-only MCP server — (\w+) tools/],
-      ["docs/library.md", /\*\*MCP server\*\* \(\*\*(\w+) read-only tools\*\*/],
-      ["docs/architecture.md", %r{under `mcp/tools/`\): (\w+) read-only tools}]
+      ["docs/mcp.md", /It exposes ([\w-]+) tools/],
+      ["docs/mcp.md", /^## 2\. The ([\w-]+) tools$/],
+      ["docs/README.md", /the ([\w-]+) tools, the restricted-source stance/],
+      ["README.md", /The read-only MCP server — ([\w-]+) tools/],
+      ["docs/library.md", /\*\*MCP server\*\* \(\*\*([\w-]+) read-only tools\*\*/],
+      ["docs/architecture.md", %r{under `mcp/tools/`\): ([\w-]+) read-only tools}]
     ].freeze
 
     def test_every_written_count_is_the_registrys

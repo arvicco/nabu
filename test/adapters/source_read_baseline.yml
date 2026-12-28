@@ -210,8 +210,6 @@ kanripo.rb:
   reads: 1
 kdsp.rb:
   reads: 3
-ko_wikisource_mk.rb:
-  reads: 1
 kokubunken.rb:
   reads: 1
 kouigenji.rb:

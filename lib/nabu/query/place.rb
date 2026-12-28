@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require_relative "place_filter"
+require_relative "../timeline"
+require_relative "../store/century_words"
 
 module Nabu
   module Query
@@ -63,6 +65,12 @@ module Nabu
       # [[source_slug, count], …] over id-less documents only.
       Result = Data.define(:cards, :dump_loaded, :unlinked_term, :unlinked)
 
+      # The documents a card counts (both lanes, each document once) by
+      # the century of their earliest upstream date: +buckets+
+      # [[century index, label, documents]] in time order, +undated+ the
+      # documents with no upstream date (#centuries).
+      Centuries = Data.define(:buckets, :undated)
+
       # The JSON path the parsers write the captured id under (P44-2's one
       # agreed key) and the captured findspot-text paths the unlinked tail
       # scans.
@@ -75,6 +83,9 @@ module Nabu
       # const: the roster of name-searched slices, not a corpus claim
       NAME_GAZETTEERS = %w[syriaca].freeze
       TEXT_PATHS = ["$.place.ancient", "$.place.modern", "$.place.settlement", "$.findspot"].freeze
+      # Document ids per IN lookup (#centuries).
+      # const: SQLite bound-parameter comfort, not a corpus claim
+      SLICE = 500
 
       def initialize(catalog:, pleiades: nil, place_shelf_dir: nil)
         @catalog = catalog
@@ -105,6 +116,31 @@ module Nabu
         return by_ref(*url_refs.first) if url_refs.size == 1
 
         by_title(term)
+      end
+
+      # The card's documents — the captured-id lane and the place_ref lane,
+      # one count per document — by the century of their earliest upstream
+      # date, the rule of the dated census (`nabu vocab --by-century`): a
+      # ranged document counts in its earliest century, never twice; a date
+      # of year 0 or none at all counts as undated. nil for a card with no
+      # ref.
+      def centuries(card)
+        namespace, id = card.ref.to_s.split(":", 2)
+        return nil if id.nil?
+
+        ids = (namespace == "pleiades" ? holding_document_ids(id) : []) | axis_document_ids(namespace, id)
+        earliest = {}
+        ids.each_slice(SLICE) do |slice|
+          dated_rows(slice).each do |document_id, not_before, not_after|
+            year = not_before || not_after
+            next if year.nil? || year.zero?
+
+            earliest[document_id] = [earliest[document_id], year].compact.min
+          end
+        end
+        tally = earliest.values.map { |year| Nabu::Timeline.century_index(year) }.tally
+        Centuries.new(buckets: tally.sort.map { |index, n| [index, Nabu::Timeline.century_label(index), n] },
+                      undated: ids.size - earliest.size)
       end
 
       private
@@ -149,18 +185,41 @@ module Nabu
       # in ANY spelling. SQL LIKE prefilters; Nabu::PlaceRefs verifies
       # (bounded — an id never substring-matches); one doc counts once.
       def axis_holdings(namespace, id)
-        return [] unless @catalog.table_exists?(:document_axes)
+        cited = axis_document_ids(namespace, id)
+        return [] if cited.empty?
 
-        escaped = id.to_s.gsub(/[\\%_]/) { |ch| "\\#{ch}" }
-        # URL-less namespaces (cigs, np) only ever spell as mints — their
-        # prefilter carries the namespace, so a short id (GIR) never drags
-        # half the table into the Ruby verify (measured 4 s → sub-second).
-        prefilter = Nabu::PlaceRefs::URL_PATTERNS.key?(namespace) ? "%#{escaped}%" : "%#{namespace}:#{escaped}%"
-        cited = axis_rows(prefilter).select_map(%i[place_ref document_id]).filter_map do |ref, doc_id|
-          doc_id if Nabu::PlaceRefs.ids_in(ref, namespace).include?(id.to_s)
-        end.uniq
         live = @catalog[:documents].where(id: cited, withdrawn: false).select_map(:source_id)
         counts_by_slug(live)
+      end
+
+      # The documents whose place_ref cites (namespace, id), each once —
+      # read once per card and kept for #centuries.
+      def axis_document_ids(namespace, id)
+        return [] unless @catalog.table_exists?(:document_axes)
+
+        (@axis_ids ||= {})[[namespace, id.to_s]] ||= begin
+          escaped = id.to_s.gsub(/[\\%_]/) { |ch| "\\#{ch}" }
+          # URL-less namespaces (cigs, np) only ever spell as mints — their
+          # prefilter carries the namespace, so a short id (GIR) never drags
+          # half the table into the Ruby verify (measured 4 s → sub-second).
+          prefilter = Nabu::PlaceRefs::URL_PATTERNS.key?(namespace) ? "%#{escaped}%" : "%#{namespace}:#{escaped}%"
+          axis_rows(prefilter).select_map(%i[place_ref document_id]).filter_map do |ref, doc_id|
+            doc_id if Nabu::PlaceRefs.ids_in(ref, namespace).include?(id.to_s)
+          end.uniq
+        end
+      end
+
+      # The live documents carrying +id+ as their captured Pleiades id.
+      def holding_document_ids(id)
+        live_documents.where(id_field => id).select_map(Sequel[:documents][:id])
+      end
+
+      # [[document id, not_before, not_after]] of the upstream-dated,
+      # document-grain rows of +ids+ (Store::CenturyWords' dated rows).
+      def dated_rows(ids)
+        axes = Sequel[:document_axes]
+        Store::CenturyWords.dated_dataset(@catalog).where(axes[:document_id] => ids)
+                           .select_map([axes[:document_id], axes[:not_before], axes[:not_after]])
       end
 
       # The axis rows whose place_ref the prefilter matches, read from

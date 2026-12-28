@@ -1,0 +1,18 @@
+lexlep-characters:
+  adapter: Nabu::Adapters::LexlepCharacters
+  adopted: "2026-12-28"
+  group: signs   # the sign-restore sweep: enable signs && sync signs makes the sign card whole
+  kind: module   # machinery-only — the Lepontic alphabet's letters on the sign card, zero document rows
+  function: "Lepontic letters — names, sounds and alphabet order on the sign card"   # the site's holdings cell (no numbers)
+  axes: [epigraphy, celtic, italic]
+  wired: true
+  # The Character pages of the Lexicon Leponticum (lexlep.univie.ac.at):
+  # 34 pages of Category:Character (api.php categoryinfo 2026-12-28), all
+  # with a {{character}} block — each letter, numeral and mark of the
+  # Lepontic alphabet with its name, the sound it writes and its place in
+  # the editors' alphabet order. The sibling of lexlep and lexlep-words:
+  # one wiki, one nc licensing posture (CC BY-SA 3.0 + GFDL "for
+  # scientific use only", confirmed nc by the maintainer's reply by
+  # email, C. Salomon, 2026-07-20). Read through Nabu::SignLists into the
+  # sign_list_entries table by the sign search build.
+  sync_policy: manual

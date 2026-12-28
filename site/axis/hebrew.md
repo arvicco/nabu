@@ -59,7 +59,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 36 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 39 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
@@ -70,6 +70,7 @@ A source wears every desk it serves — these 36 answer this desk. Holdings are 
 | `ben-yehuda-dictionary` | Ben-Yehuda, A Complete Dictionary of Ancient and Modern Hebrew | dictionary | open | 22,248 entries |
 | `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | texts | nc | 39 docs / 23,213 passages |
 | `bridging` | ETCBC bridging | crosswalk module | attribution | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
+| `corpus-masoreticum` | Masorah notes of Corpus Masoreticum | texts | attribution | 18 docs / 26,969 passages |
 | `dicta-bavli` | Dicta | texts | attribution | 37 docs / 78,267 passages |
 | `dicta-library` | Dicta | texts | attribution | 1,204 docs / 193,335 passages |
 | `digital-mishnah` | Digital Mishnah — TEI transcriptions of the Mishnah's manuscripts, Genizah fragments and early prints | texts | nc | 614 docs / 37,744 passages |
@@ -85,8 +86,10 @@ A source wears every desk it serves — these 36 answer this desk. Holdings are 
 | `iip` | Inscriptions of Israel/Palestine | inscriptions | nc | 5,499 docs / 17,823 passages |
 | `jastrow` | Jastrow, A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature | dictionary | open | 32,512 entries |
 | `klein` | Klein, A Comprehensive Etymological Dictionary of the Hebrew Language | dictionary | nc | 31,111 entries |
+| `krauss-lehnwoerter` | Krauss, Griechische und lateinische Lehnwörter im Talmud, Midrasch und Targum | dictionary | attribution | 6,329 entries |
 | `krupnik` | Krupnik & Silbermann, A Dictionary of the Talmud | dictionary | open | 20,177 entries |
 | `levita-animadversions` | Elias Levita, Animadversions on Radak's Sefer HaShorashim | dictionary | open | 501 entries |
+| `levy` | Levy, Wörterbuch über die Talmudim und Midraschim and Chaldäisches Wörterbuch über die Targumim | dictionary | attribution | 26,735 entries |
 | `mam` | Miqra according to the Masorah | texts | attribution | 39 docs / 23,211 passages |
 | `oshb` | Open Scriptures Hebrew Bible | texts | open | 39 docs / 23,213 passages |
 | `pgp-geniza` | Princeton Geniza Project | texts | nc | 9,848 docs / 303,860 passages |
@@ -100,7 +103,7 @@ A source wears every desk it serves — these 36 answer this desk. Holdings are 
 | `wiktionary-arc` | Wiktionary Aramaic | dictionary | attribution | 2,396 entries |
 | `wiktionary-myz` | Wiktionary Classical Mandaic | dictionary | attribution | 174 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `heb` 118,211 · `hbo` 62,867 · `grc` 17,348 · `arc` 6,958 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 21 more (`nabu axis hebrew` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `heb` 144,043 · `hbo` 62,885 · `grc` 17,348 · `arc` 14,190 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 21 more (`nabu axis hebrew` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 36 more (`nabu axis hebrew` lists all).
 

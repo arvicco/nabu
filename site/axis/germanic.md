@@ -91,7 +91,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 83 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 84 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
@@ -152,6 +152,7 @@ A source wears every desk it serves — these 83 answer this desk. Holdings are 
 | `rem` | ReM — Referenzkorpus Mittelhochdeutsch (1050–1350), v2.1 | texts | attribution | 406 docs / 355,449 passages |
 | `ren` | ReN — Referenzkorpus Mittelniederdeutsch/Niederrheinisch (1200–1650), v1.1 | texts | attribution | 235 docs / 297,504 passages |
 | `rundata` | Rundata — Scandinavian Runic-text Database (SRDB, via rundata.info) | inscriptions | odbl | 30,647 docs / 30,645 passages |
+| `rune-poems` | The Norwegian and Icelandic Rune Poems | texts | attribution | 2 docs / 32 passages |
 | `runesdb` | RuneS-DB — runic inscriptions of the Göttingen Academy project RuneS (TEI) | texts | attribution | 983 docs / 1,981 passages |
 | `saga-corpus` | The Saga Corpus | texts | attribution | 49 docs / 101,308 passages |
 | `sdhk` | SDHK medieval charters | texts | attribution | 12,169 docs / 150,522 passages |

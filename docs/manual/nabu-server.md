@@ -31,9 +31,82 @@ address it prints is the one to use. Leave the command running while you
 read. An address you bookmark keeps working the next time, as long as the
 port is the same.
 
+## The one box
+
+Beside the name at the top of every screen is one box that takes
+anything: type, press **Go** (or Enter), and the screen that answers
+opens. Above that screen's own form, one line says what the box took
+the input for, the other readings as links:
+
+```
+Took μῆνις as a word the dictionaries hold. Also: as a search · as a lemma
+```
+
+An empty box is refused in words under it (*Type a word, a reference, a
+sign, a place, a language or a source.*); nothing is asked of the
+library.
+
+**How it decides.** The decision is made once, by the program, not by
+the page: the page sends the input to `/api/route` (the same read-only
+reading an AI assistant gets from the reference reader, under `route`)
+and follows the answer — the screen, its arguments, what the input was
+taken for, and every other reading that would answer, each with its
+command line. The rules are ordered; the first that holds chooses the
+screen:
+
+| # | The input | Opens |
+|---|---|---|
+| 1 | an address the library holds (`urn:nabu:sblgnt:matt:19.28`) | Read |
+| 2 | a code point (`U+1202D`) | Signs |
+| 3 | one character that is not a plain Latin letter or digit (`𒀭`, `水`) | Signs |
+| 4 | a reconstructed form with its star (`*bʰer-`) | Descent |
+| 5 | a sign name or code the sign lists hold (`AN`, `\|ŠEŠ.AB\|`, `G5`) | Signs |
+| 6 | a source's short name (`sblgnt`) | the source's card (Holdings) |
+| 7 | a language name the registry holds (`Gothic`, `Old English`), or a language code (`grc`) that no dictionary holds as a word spelled so | the language's card |
+| 8 | a reference one text holds (`Beowulf 1`) | Read |
+| 8 | a reference an aligned work's witnesses hold (`MATT 19:28`) | Witnesses |
+| 9 | the exact title of one held text (`Beowulf`) | Read |
+| 10 | a place the gazetteer knows, typed with a capital, that no dictionary spells so as a word (`Oxyrhynchus`) | the place's card |
+| 11 | one word a dictionary holds (`μῆνις`) | Dictionary |
+| 12 | anything else: a word no dictionary holds, a phrase | Search |
+
+**What else is offered.** Beside the screen chosen, the line offers each
+other reading that would answer: the word *as a search*, *as a dictionary
+headword*, *as a lemma* (the lemmatized texts file it), *its descent*
+(an etymological dictionary states it as a descendant), *the place*, *the
+language*, the held texts of that exact title, and on Search the titles
+a near spelling finds (`Ilaid` → *Iliad (a near title)*). A code a
+dictionary also holds as a word (`got`, Old Norse "got") opens the
+Dictionary and offers *the language Gothic*; a place that is also an
+ordinary word (`Rome`) opens the Dictionary and offers *the place*.
+
+**Never a silent guess.** When no one reading can be chosen — `Iliad
+1.1` is held in Greek and in two English translations; an address the
+library does not hold — the box opens no screen: its own page (`#go?q=…`)
+lists every reading, each with the screen it opens, and the command
+`nabu clarify` that gives the same list.
+
+**The same in a terminal.** `nabu clarify` prints the decision first:
+
+```
+$ bin/nabu clarify μῆνις
+clarify "μῆνις"
+taken as a word the dictionaries hold → nabu define μῆνις --limit 3
+  or as a search → nabu search μῆνις --limit 20
+  or as a lemma → nabu lemma μῆνις
+…
+```
+
+**Its cost.** Every lookup the box makes is one quick indexed read: the
+source names, the exact-name index the reference reader keeps (titles,
+sources, dictionary headwords, places), the lemma index, the reflex index
+under the word's own languages, the alignment index under each work; the
+language registry and the sign list are held in memory. It never reads a
+whole table, and answers in a fraction of a second.
+
 ## The screens
 
-The bar at the top of the page names eight screens. Each screen's address
+The bar at the top of the page names twelve screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -170,7 +243,16 @@ your word's languages, and the similar words. Then:
   dictionary's order and indented by depth, with its numeral, its
   opening words and its own passages as links into Read (λόγος
   "computation, reckoning" with Herodotus 3.142; "talk" with Iliad
-  15.393). Five passages show under a sense, the rest counted. **Only this language** narrows the lookup to that language, as
+  15.393). Five passages show under a sense, the rest counted. An entry
+  opened in full shows every numbered sense instead, each with the count
+  of its citations and of those the library holds, the earliest with its
+  date, and its first five passages oldest first, each with its date and
+  a snippet with the word marked; a closing line gives the entry's
+  coverage, the citations not found counted by reason (work not held,
+  reference not read, passage not in the held edition). A dictionary
+  that attaches no citation to a sense lists them once under the entry,
+  and says so. The terminal's `nabu define WORD --senses` prints the same
+  report. **Only this language** narrows the lookup to that language, as
   the language box (optional) does.
 
 ### Signs
@@ -203,9 +285,23 @@ and descent where the definition states them, and the shelf is named
 Etruscan 𐌅 (v), from the Phoenician character waw"). And where the
 library holds a text about the sign's writing system, it is linked into
 the reader: In Lebor Ogaim (the Ogam Tract, in the Auraicept na n-Éces)
-from every Ogham card, the Old English Rune Poem from every runic card,
+from every Ogham card, the Old English Rune Poem from every runic card
+(and the Norwegian and Icelandic Rune Poems from the younger futhark's,
+the stanza's text and its translation shown under the link),
 opened at the rune's own stanza where the poem has one. The same notes
 are printed by `nabu char` and given by the assistants' sign tool.
+
+Below them, what the held sign lists say of the sign, one block per list
+and a "Sources:" line naming each list: for a Linear A sign, SigLA's
+number, phonetic value, Latin logogram name, variants, composition, the
+Linear B sign it shares its number with (shown as that sign) and the
+count of its attestations in SigLA's inscriptions; for an Old Italic
+letter, the Raetic (`tir-characters`) and Lepontic (`lexlep-characters`)
+character pages' name, sound and place in the alphabet, with a link to
+the page. A Linear A number (A301, AB08) opens the sign's card; a SigLA
+number no Unicode character encodes (A1000) answers with the list's own
+entry. The lists are filed by the sign search build (`rake
+builders:sign_search`).
 
 Many historic scripts write a sign's number, sound value or traditional
 name into its Unicode name, and the card reads them back out under "What
@@ -385,6 +481,41 @@ order with its language, dates, the relation and the dictionary that
 states it, for screen readers and for print. A narrow window scrolls the
 drawing sideways rather than squeezing it.
 
+**A letter's descent across scripts.** Type a single letter (`𐤀`, `A`,
+`ᚠ`) and leave the language empty: the screen draws the letter's descent
+with the same drawing — the same answer as `nabu char 𐤀 --descent` at
+the command line. A sign card whose Translingual entry tells the letter's
+descent has a *Descent across scripts* link to it.
+
+- **Where it comes from.** English Wiktionary's character entries: the
+  Translingual ones (the shelf `wiktionary-mul`) and the letter entries of
+  every held language section (`wiktionary-phn` for Phoenician 𐤀 and its
+  Descendants tree, `wiktionary-grc` for Ancient Greek Ω, `wiktionary-got`,
+  `wiktionary-syc` …): an entry's Descendants list, and the wording of its
+  etymology ("From the Etruscan letter 𐌀 (a), from the Ancient Greek
+  letter Α (A, “alpha”), derived from the Phoenician letter 𐤀"), read
+  phrase by phrase. A letter with no entry of its own is reached through
+  the entries that name it; every shelf cited is named under the table.
+- **Up and down.** The line down the left runs from the earliest letter
+  the entries name to the letter asked; the letters derived from it sit
+  on the row below it, and the other letters an ancestor gave rise to
+  beside that ancestor, eight at a time — *+N more* opens that ancestor's
+  own descent. The strip on the left names each letter's script and code
+  point; there are no dates.
+- **Lines.** A step the entry words as "from", "derived from" or
+  "modified from" is solid; "ultimately from" is dotted; a letter listed
+  among an entry's descendants is a thin grey line; a step the entry
+  hedges ("Probably", "Possibly", "… or …") is drawn faint.
+- **Links.** Each box opens the letter's sign card. *Draw the word …
+  instead* reads the same input as a word.
+- **The table.** *Every step, with the entry that states it* lists each
+  step up and down with the letter's script, its romanization and name
+  where the entry gives them, and the entries that state it — linked to
+  the Dictionary — with the clause read from the etymology.
+- **Limits.** Each step is what the cited entry says, not a ruling of
+  the library; a step no held entry states is not drawn, and a letter the
+  entries say nothing about says so.
+
 ### Lemma
 
 A word's attestation over time, its spellings, its earliest attestations
@@ -495,6 +626,94 @@ rest are the company they keep. Each lemma opens its passages in the
 Concordance; the witnesses that give nothing (no lemmas stored, not in
 the library, none of the verses held) are counted. A whole-work read
 takes a few seconds.
+
+### Places
+
+The place card (`bin/nabu place NAME|ID`). Type an exact gazetteer name
+(`Lilybaeum`; matching ignores case but never guesses: `Lilyb` finds
+nothing), a Pleiades number (`462281`) or another gazetteer's reference
+(`tm:2788`, `cigs:GIR`). A name several places carry gives one card each.
+
+- **The place.** Its name, its reference (`pleiades:462281`) with a link to
+  the gazetteer's page, the other references asserted to be the same place
+  (each opening its card), the kind of place, the periods it is attested
+  in, its point, and the gazetteer's licence.
+- **Documents here.** Two counts, by source, each source opening its
+  card: the documents whose source records the place by its number, and
+  the documents placed there by their source or by a matching decision in
+  the place registry (one count per document).
+- **By century.** A table of the same documents century by century, each
+  in the century of its earliest date; the undated are counted under it.
+  The command prints the same line under its card.
+- **Mentioned without an identifier.** Documents whose findspot text
+  names the place but carry no gazetteer number, counted apart and never
+  added to the place's own documents.
+- **Search the texts found or written here** opens Search with the place
+  filled in; type the words to look for.
+
+On Read, a passage whose document has a findspot shows it under *Where it
+was found*, a link to this card.
+
+### People
+
+Every passage that names someone (`bin/nabu entity NAME`). Type the name
+as written in one language, three letters or more (`Κροῖσος`,
+`Esarhaddon`). Three ways of finding it are counted together, a passage
+once: the names an edition marks in its text, every form a lemmatized
+text gives the name (Κροίσου, Κροίσῳ), and the listed forms as whole
+words elsewhere. The card says what that covers and what it cannot — a
+form no lemmatized text attests, the name in another script, a namesake.
+Add other forms or other-language names under *Also as*, separated by
+commas (`croesus`); narrow to one source under *Source*. The card lists
+the documents naming the person most and the first thirty passages, each
+with its labels and a link into Read, each source opening its card.
+Passages under a private licence are counted and not shown.
+
+### Languages
+
+The list of held languages (`bin/nabu language --list`) and each
+language's card (`bin/nabu language CODE`).
+
+- **The list** names every language with texts held, with its documents,
+  verified lemma rows and dictionaries; typing in the box filters it by
+  name or code, and the tick adds the languages held only in
+  dictionaries. Each name opens the card.
+- **The card**: the name, the family, the line of descent through the
+  language registry (Latin ← Proto-Italic ← Indo-European, each step
+  opening its own card), the curated note (or the family's, said so), the
+  research desks whose sources hold it, and the collections that file the
+  code as another stage. Then what the library holds — documents,
+  passages, verified lemma rows, etymology links — the dictionaries on
+  its shelf with their entries, and the documents by source.
+- **Stages**: a table, oldest first, of every stage the registry names
+  with its dates (*ca.* where the dates are conventional; a reconstructed
+  stage starred) and the documents filed under it — a stage with nothing
+  held is listed with 0 — then the registers and the documents with no
+  stage given. Each stage opens Search kept to that stage.
+- **Search its texts** and **Look a word up in its dictionaries** open
+  those screens kept to the language.
+
+Any code the library meets works, the etymology codes included
+(`zle-ort`). Every language label on every screen — on a search hit, a
+passage, a dictionary entry — and the language on Read's panel open this
+card.
+
+### Holdings
+
+Every source the library holds (`bin/nabu list`), under the headings of
+the map of sources (`bin/nabu list --sources`): Greek & Latin, Biblical &
+Near Eastern, Slavic, Celtic and the rest. Each row gives the documents,
+passages and dictionary entries, the licence classes and the start of
+the source's description; typing in the box filters by source, language
+code or a word of the description. A source held for private research is
+named and counted, never opened.
+
+A source opens its card (`bin/nabu list SOURCE`): its description, its
+counts, its passages by language (each language opening its card), the
+span of its dated documents, its licence in the source's own words, its
+facets and dictionaries, then its documents fifty at a time with *Earlier
+documents* and *Later documents*, each opening in Read. On Read, the
+passage's source under *Where it came from* opens this card.
 
 ## From the page to the command line
 
@@ -610,8 +829,8 @@ The pages ask the same read-only tools an AI assistant uses when it is
 connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
 prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
-`concord`, `etym`, `lemma`, `align` and `cognates` are the commands behind
-the eight screens.
+`concord`, `etym`, `lemma`, `align`, `cognates`, `place`, `entity`,
+`language` and `list` are the commands behind the twelve screens.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hebrew
   origin: hand-tuned
-  sources: "arukh bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library digital-mishnah digital-mishnah-tosefta dss dtucph-sp elephantine etcbc-targum extrabiblical ginza hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc wiktionary-myz"
+  sources: "arukh bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging corpus-masoreticum dicta-bavli dicta-library digital-mishnah digital-mishnah-tosefta dss dtucph-sp elephantine etcbc-targum extrabiblical ginza hebrew-lexicon hexapla iip jastrow klein krauss-lehnwoerter krupnik levita-animadversions levy mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc wiktionary-myz"
 ---
 
 # The Hebraist — the `hebrew` desk
@@ -30,6 +30,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ben-yehuda-dictionary` | Ben-Yehuda, A Complete Dictionary of Ancient and Modern Hebrew (1908–1959) — Project Ben-Yehuda edition, Sefaria | open |
 | `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | nc |
 | `bridging` | ETCBC bridging — OSHB↔BHSA word-level crosswalk (Text-Fabric tf/2021 module) | attribution |
+| `corpus-masoreticum` | Masorah notes of Corpus Masoreticum (BIMA), with German working translations | attribution |
 | `dicta-bavli` | Dicta — the vocalized Babylonian Talmud (Talmud Bavli with Nikud, ktiv male + haser) | attribution |
 | `dicta-library` | Dicta — the Dicta library: AI-OCR'd rabbinic printed books (responsa, commentaries, halakha, derashot, Chassidut) | attribution |
 | `digital-mishnah` | Digital Mishnah — TEI transcriptions of the Mishnah's manuscripts, Genizah fragments and early prints | nc |
@@ -45,8 +46,10 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `iip` | Inscriptions of Israel/Palestine (Brown University) | nc |
 | `jastrow` | Jastrow, A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature (1903) — Sefaria | open |
 | `klein` | Klein, A Comprehensive Etymological Dictionary of the Hebrew Language (1987) — Sefaria | nc |
+| `krauss-lehnwoerter` | Krauss, Griechische und lateinische Lehnwörter im Talmud, Midrasch und Targum (1899) — digital edition (Itkin) | attribution |
 | `krupnik` | Krupnik & Silbermann, A Dictionary of the Talmud (London, 1927) — Sefaria | open |
 | `levita-animadversions` | Elias Levita, Animadversions on Radak's Sefer HaShorashim (Berlin, 1847) — Sefaria | open |
+| `levy` | Levy, Wörterbuch über die Talmudim und Midraschim and Chaldäisches Wörterbuch über die Targumim — digital edition (Itkin) | attribution |
 | `mam` | Miqra according to the Masorah (MAM) | attribution |
 | `oshb` | Open Scriptures Hebrew Bible (Westminster Leningrad Codex + OSHM morphology) | open |
 | `pgp-geniza` | Princeton Geniza Project — documentary Geniza editions and translations (pgp-metadata) | nc |

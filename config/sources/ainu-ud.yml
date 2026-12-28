@@ -1,0 +1,25 @@
+ainu-ud:
+  adapter: Nabu::Adapters::AinuUd
+  adopted: "2026-12-28"
+  # japonic: the desk that scouted it (the Ainu Wiktionary shelf rides here too) —
+  # the library's first Ainu texts.
+  axes: [japonic]
+  # The Kaga family Ainu is unspaced katakana (a sentence is one run of kana):
+  # the bigram lane is what makes its words findable.
+  cjk_index: true
+  wired: true
+                # 13 documents / 4,324 passages / 23,919 words, 0 errored, 1 skipped by
+                # rule (ja_syos, the Japanese treebank). kanazawa 3,884 · syos 103 ·
+                # kagake 76 · dobrotvorsky 8 · nine museum publications 253 (133 of them
+                # text only, no tokens) — the files' own block and word-line counts
+                # exactly. Probe nabu search "pishkan", then flip.
+  sync_policy: manual
+  # Universal Dependencies for Ainu (Koichi Yasuoka; github.com/KoichiYasuoka/UD-Ainu):
+  # Ainu of 1875–2024 with lemma, part of speech and dependencies — Jimbo & Kanazawa's
+  # conversation dictionary (1898), Chiri Yukie's Ainu Shin'yōshū (1923, three of the
+  # thirteen songs), the Ainu Gorin meigi-kai of the Kaga family documents (19th c.,
+  # katakana), Dobrotvorsky's appendix texts (1875, Cyrillic) and the National Ainu
+  # Museum's publications (2020–2024, katakana). LICENSE.txt: "Attribution-ShareAlike
+  # 4.0 International" → attribution. Whole-repo git clone (about 3 MB).
+  tier: core
+  tier_reason: "modern: Ainu texts of 1875–2024, the mass from the 1898 dictionary on"

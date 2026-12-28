@@ -180,6 +180,7 @@ module Nabu
             root: "Instead of lemma: an Arabic root (رحم, rHm, rḥm) in Lane's Lexicon.",
             scheme: "With root: its notation.",
             meaning: "Instead of lemma: headwords whose gloss carries this word (king, anger).",
+            attest: "Each sense with the held passages its citations reach, dated, and the coverage.",
             include_restricted: RESTRICTED
           }
         },
@@ -265,7 +266,8 @@ module Nabu
             as: "The lens to read the query in (default any: every lens that answers).",
             limit: "Han reading lists: characters per page.",
             offset: "Han reading lists: characters skipped.",
-            tone: "Han reading lists: one pinyin tone (5 = neutral)."
+            tone: "Han reading lists: one pinyin tone (5 = neutral).",
+            descent: "true: the letter's descent across scripts (parents up, children down, each step's source)."
           }
         },
         "nabu_place" => {
@@ -301,10 +303,11 @@ module Nabu
             "reference — a title prefix (\"Ilia\"), a misspelling (\"Illiad\"), a title plus citation " \
             "(\"Iliad 1.1\"), or a full/partial urn — and get an honest reading of it. `resolved_urn` only " \
             "when the reading is unique (open it with nabu_show); otherwise every candidate is listed in " \
-            "`completions` with its type, match kind and urn — never a silent guess. E.g. {\"query\": " \
-            "\"Illiad 1.1\"}. #{HELP_HINT}",
+            "`completions` with its type, match kind and urn — never a silent guess. `route` says what " \
+            "ANY input is (a word, a sign, a place, a language, a source, a citation) and which reader " \
+            "answers it, with the other readings. E.g. {\"query\": \"Illiad 1.1\"}. #{HELP_HINT}",
           params: {
-            query: "A title, title plus citation, source name, headword, place name or urn.",
+            query: "Anything: a title, title plus citation, urn, word, sign, place, language or source.",
             limit: "Candidates returned.",
             include_restricted: RESTRICTED
           }
@@ -336,20 +339,40 @@ module Nabu
         "nabu_collocates" => {
           description:
             "The strongest collocates of a lemma — the `nabu collocates` ranking: the lemmas found together " \
-            "with it in the same passage, ranked by logDice. Pass `with` for the passages holding both. " \
+            "with it in the same passage (or within `window` words), ranked by logDice. `words` reads word " \
+            "forms in a window, with `measure` logdice, ll or mi. Pass `with` for the passages holding both. " \
             "E.g. {\"lemma\": \"λόγος\", \"lang\": \"grc\"}; {\"lemma\": \"hostis\", \"lang\": \"lat\", " \
-            "\"with\": \"bellum\"}. #{HELP_HINT}",
+            "\"words\": true, \"measure\": \"ll\"}. #{HELP_HINT}",
           params: {
-            lang: "The language code (grc, lat…); required."
+            lang: "The language code (grc, lat…); required.",
+            window: "Words either side a collocate is counted within.",
+            words: "Read word forms, not lemmas.",
+            measure: "logdice, ll or mi (word forms)."
           }
         },
         "nabu_keywords" => {
           description:
             "Keywords of one subcorpus against another — the `nabu keywords` list: the lemmas commoner in " \
             "subcorpus A than in B. A is `lang` with `century`/`source`; B is `against` (a century), " \
-            "`against_lang`, `against_source`. Rows carry counts, G² and log ratio. E.g. {\"lang\": \"lat\", " \
-            "\"century\": 1, \"against\": 4}. #{HELP_HINT}",
-          params: {}
+            "`against_lang`, `against_source`; or documents against documents with `of` and `against_of`. " \
+            "Rows carry counts, G² and log ratio. E.g. {\"lang\": \"lat\", \"century\": 1, \"against\": 4}. " \
+            "#{HELP_HINT}",
+          params: {
+            of: "A's documents (urns).",
+            against_of: "B's documents (urns)."
+          }
+        },
+        "nabu_freq" => {
+          description:
+            "The commonest words or lemmas of a language, a source or one document — the `nabu freq` list, " \
+            "each with its count and its rate per million; word forms as search folds them (a seeded sample past " \
+            "#{Query::WordFreq::SAMPLE} passages, said so), lemmas from the prepared tables or the document's " \
+            "passages. E.g. {\"lang\": \"grc\", \"lemma\": true}; {\"urn\": \"urn:nabu:sblgnt:john\"}. " \
+            "#{HELP_HINT}",
+          params: {
+            urn: "One document's own list.",
+            lemma: "Count lemmas instead of word forms."
+          }
         },
         "nabu_list" => {
           description:
@@ -358,7 +381,7 @@ module Nabu
             "carries the exact `total`; `offset` reads on. E.g. {\"source\": \"sblgnt\"}; " \
             "{\"browse\": \"works\", \"author\": \"Vergil\"}. #{HELP_HINT}",
           params: {
-            browse: "documents (needs source), authors or works.",
+            browse: "documents (needs source), authors, works, sources (the census) or card (one source's card).",
             source: SOURCE, lang: LANG, license: LICENSE, from: FROM, to: TO, century: CENTURY,
             prefix: "Authors/works: the name's first letters.",
             author: "Works: one author's works (part of the name will do).",
@@ -367,14 +390,26 @@ module Nabu
             include_restricted: RESTRICTED
           }
         },
+        "nabu_language" => {
+          description:
+            "The language desk — the CLI's `nabu language CODE`: what a language code IS and what the library " \
+            "holds in it. The card: name, family, line of descent, curated note, documents, passages, lemma " \
+            "rows, dictionaries, and the stage ladder with each stage's dates and documents. `list: true` " \
+            "lists every held language. E.g. {\"code\": \"lat\"}; {\"code\": \"zle-ort\"}; " \
+            "{\"list\": true}. #{HELP_HINT}",
+          params: {
+            code: "A language code, a lect id (grc:koi) or an etymology code; not with list.",
+            list: "Every held language with its counts instead of one card."
+          }
+        },
         "nabu_status" => {
           description:
             "Coverage of the local nabu corpus: per-source document/passage counts and last-sync recency, " \
             "passage counts by language and by license class, index state, and what is excluded by default " \
             "(research_private/restricted). Call this to interpret an empty search — is the language, " \
-            "source, or period even ingested here? — before concluding a text is unattested. Takes no " \
-            "arguments but `help`.",
-          params: {}
+            "source, or period even ingested here? — before concluding a text is unattested. `source` " \
+            "gives one source's row alone; `help` the full guide.",
+          params: { source: "One source slug: its row alone, without the census." }
         }
       }.freeze
 

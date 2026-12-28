@@ -30,7 +30,11 @@ module MCP
         doc = Nabu::Store::Document.create(source_id: source.id, urn: urn, title: title, language: language,
                                            content_sha256: "x", revision: 1)
         @catalog[:document_facets].insert(document_id: doc.id, facet: "author", value: author)
+        @catalog[:passages].insert(document_id: doc.id, urn: "#{urn}:1", sequence: 0, language: language, text: title,
+                                   text_normalized: title.downcase, annotations_json: "{}", content_sha_raw: "x",
+                                   revision: 1, withdrawn: false)
       end
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
       Nabu::Store::WorkRegistry.rebuild!(catalog: @catalog,
                                          declared: Nabu::Store::WorkRegistry::Declared.new(holders: []))
       @tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: nil)
@@ -107,6 +111,37 @@ module MCP
       end
 
       assert_match(/perseus-greek/, error.message)
+    end
+
+    # The holdings page: every source with its counts, grouped under the
+    # map's headings; a private source is named with its class, never
+    # opened.
+    def test_the_sources_census_counts_each_source_under_its_heading
+      census = call({ "browse" => "sources" })
+
+      assert_equal "sources", census["browse"]
+      perseus = census["rows"].find { |row| row["source"] == "perseus-greek" }
+
+      assert_equal 4, perseus["documents"]
+      assert_equal %w[eng grc], perseus["languages"]
+      assert_equal ["open"], perseus["license_classes"]
+      assert_kind_of String, perseus["group"]
+      assert_equal(census["groups"], census["rows"].map { |row| row["group"] }.uniq & census["groups"])
+      private_row = census["rows"].find { |row| row["source"] == "adhoc" }
+
+      assert_equal ["research_private"], private_row["license_classes"]
+      assert_equal "nabu list", census["command"]
+    end
+
+    def test_a_sources_card_gives_its_counts_languages_and_licence
+      card = call({ "browse" => "card", "source" => "perseus-greek" })
+
+      assert_equal "card", card["browse"]
+      assert_equal "perseus-greek", card["source"]
+      assert_equal 4, card["documents"]
+      assert_equal({ "eng" => 1, "grc" => 3 }, card["languages"].to_h { |row| [row["language"], row["passages"]] })
+      assert_equal "nabu list perseus-greek", card["command"]
+      assert_kind_of String, call({ "browse" => "card", "source" => "adhoc" }), "a private source's card is withheld"
     end
 
     def test_the_answer_carries_the_command_that_gives_the_same_rows

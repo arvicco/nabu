@@ -724,7 +724,16 @@ sign_search_stamps(key, value)
    -- function and the head of its description) and how a Han character
    -- is read (kind reading, field = cantonese | korean | vietnamese |
    -- middle-chinese | old-chinese — Cantonese from canonical/unihan's
-   -- Readings file, which the unihan shelf does not carry). weight = the
+   -- Readings file, which the unihan shelf does not carry). Script
+   -- "letter" holds a letter's descent across scripts (kind descent-up,
+   -- key = the child, sign = the parent; kind descent-down, the reverse;
+   -- field = descendants | prose; text = the edge as JSON with the shelf,
+   -- entry and urn it was read from) — every step an English Wiktionary
+   -- character entry states (Translingual and every held language
+   -- section), read by Store::SignSearchDescent from each wiktionary-*
+   -- shelf's held file (the shelves keep descendants flattened) with the
+   -- grammar of Nabu::LetterDescent; no table and no migration of its
+   -- own. weight = the
    -- glyph's character postings when built (the order of a long list).
    -- Written by Store::SignSearch wholesale (both rebuild flavours after
    -- the index, builders:refresh, `rake builders:sign_search`; a builder
@@ -733,6 +742,24 @@ sign_search_stamps(key, value)
    -- write window. Read by Query::SignSearch through the sign lookup's
    -- lenses (`nabu char --as component|sense|<language>`, MCP nabu_char,
    -- the sign screen) — one indexed read per search.
+sign_list_entries(list, script, number, number_key, codepoint, name, value, fields, attestations, position)
+   -- index (codepoint), (number_key)
+   -- Migration 080: every sign of every held per-system sign list
+   -- (Nabu::SignLists — SigLA's Linear A list read from
+   -- canonical/sigla/database.js, the Raetic and Lepontic Character
+   -- pages of the tir-characters and lexlep-characters modules), one row
+   -- per (list, sign): its number as the list writes it and folded for
+   -- lookup, the Unicode code point it is encoded at (by the held UCD's
+   -- names), its name, value, the list's other facts (a JSON array of
+   -- [label, value]) and its count in the list's own corpus. Written by
+   -- Store::SignLists through Store::BuilderWrite as one step of the sign
+   -- search build (so `rake builders:sign_search` and every builder pass
+   -- pick a new list up; a builder file). Read by Query::SignListFacts —
+   -- the Unicode card's additive `sign_lists` key and the sign lookup's
+   -- sign-list lens (a list number no Unicode character encodes).
+   -- the sign screen) — one indexed read per search; the letter rows by
+   -- Query::LetterDescent (`nabu char --descent`, the tool's `descent`,
+   -- the Descent screen) — one indexed read per step of the walk.
 han_keys(codepoint, field, value, key)   -- index (field, key), (codepoint)
    -- Migration 075: the Unihan fields the dictionary shelf leaves out —
    -- kKangXi, kHanYu, kMorohashi, kSBGY, kGSR (dictionary positions),
@@ -1049,7 +1076,7 @@ decision: the field moves fast, we keep control; the conformant core is
   `bin/nabu mcp` entrypoint's job (P8-2). stdout carries protocol messages
   ONLY.
 - **Tools** (`mcp/tools.rb`, the explicit registry, plus one partial per
-  tool under `mcp/tools/`): nineteen read-only tools — the
+  tool under `mcp/tools/`): twenty-one read-only tools — the
   founding trio `nabu_search` (full-text XOR lemma, lang/license/limit),
   `nabu_show` (passage/document/range urn, `parallel`), `nabu_status`
   (coverage: sources, counts, languages, license classes, last-sync
@@ -1067,7 +1094,7 @@ decision: the field moves fast, we keep control; the conformant core is
   distance, so a swapped letter pair is one edit) — derived by `Indexer.rebuild!` as stage `clarify`,
   refreshed per source by `refresh_source!` when present (never
   bootstrapped by a sync), re-derived standalone by the stage reconcile or
-  `rake index:clarify`), `nabu_entity` (passages naming a person), `nabu_collocates` (a lemma's collocates by logDice over passage co-occurrence, `Query::Collocates`: the lemma index's postings and passage indexes and the precompiled `lemma_frequencies`, a common lemma read through an evenly spread sample of 10,000 of its passages, said so in the answer), `nabu_keywords` (keywords of one subcorpus against another, `Query::Keywords` over `lemma_rollup` + `lemma_denominators`: compared like for like by lemmatizing source, B's rates re-weighted to A's mix; a log-ratio and a frequency floor; closed-class words left out by form and, for Latin, by LiLa part of speech; ranked by G²; every rule stated in the answer), and `nabu_lemma`, the lemma card (`Query::LemmaProfile`: the per-century and per-stage curve with rates per million lemmatized words and their denominators, read from `lemma_rollup` + `lemma_denominators`). Translation only: all query logic stays in
+  `rake index:clarify`), `nabu_entity` (passages naming a person), `nabu_collocates` (a lemma's collocates by logDice over passage co-occurrence, `Query::Collocates`: the lemma index's postings and passage indexes and the precompiled `lemma_frequencies`, a common lemma read through an evenly spread sample of 10,000 of its passages, said so in the answer; `window` narrows to words of the passage's annotation; word forms through `Query::WordCollocates` over `Query::WordScope` — the full-text index's tokens, a seeded scope sample kept per process for reuse, the scope's passages from `source_stats_languages`, and `Query::Deadline`: past the reader's budget the answer stands on what was read and says so, a count past the ceiling is stopped by SQLite's statement timeout), `nabu_keywords` (keywords of one subcorpus against another; documents against documents through `Query::DocumentKeywords`, a document without lemmas read in the same book of a lemmatized edition the alignment registry holds, `Query::LemmaWitness`; else `Query::Keywords` over `lemma_rollup` + `lemma_denominators`: compared like for like by lemmatizing source, B's rates re-weighted to A's mix; a log-ratio and a frequency floor; closed-class words left out by form and, for Latin, by LiLa part of speech; ranked by G²; every rule stated in the answer), `nabu_freq` (the commonest word forms or lemmas of a language, source or document, `Query::WordFreq`: word forms in the full-text index's tokens through `Query::WordScope`, read whole up to 4,000 passages and through a seeded sample past that; lemmas from `lemma_rollup` or a document's `passage_lemmas`), and `nabu_lemma`, the lemma card (`Query::LemmaProfile`: the per-century and per-stage curve with rates per million lemmatized words and their denominators, read from `lemma_rollup` + `lemma_denominators`). Translation only: all query logic stays in
   `lib/nabu/query/`. The tool table is a hash; a new surface is one entry
   (with its display `title`) + handler. Every `tools/list` entry carries the
   MCP tool metadata: `title` and `annotations: {title, readOnlyHint: true}`
@@ -1206,6 +1233,17 @@ reader-side twin of §9 and adds no engine of its own.
   form that is no lemma answers `form_of` and the page asks again with
   the first lemma. The chart by century is the page's own SVG, hidden
   from a screen reader; a captioned table carries the same numbers.
+- **The one box** (in the header of every screen; `#go?q=`) asks
+  nabu_clarify on `/api/route`, which passes `query` only, and follows the
+  record's `route` — `{screen, args, took_as, rule, command, also}`, decided
+  once by `Query::Route` (ordered rules over Clarify's address and citation
+  reading and bounded indexed probes: source slugs, the clarify lane's
+  exact-name B-tree, the lemma rollup's lemma index, the reflex index under
+  the headword's languages, the alignment index per work; registry and sign
+  list in memory) and given its command lines by `MCP::RouteCommands`. A
+  chosen screen replaces `#go` in the history and carries the "Took … as …"
+  line; with no choice (`screen` null) `#go` lists every reading. The page
+  decides nothing; `nabu clarify` prints the same decision first.
 - **Every text and entry is labelled.** One component, `labelStrip(record)`
   in `app.js`, draws the same strip on the search hit, the head of the read
   screen, the other copies of a work, a document's head, both sides of the
@@ -1782,7 +1820,18 @@ every sense-less shelf keeps its stored sha) and re-mint on rebuild.
 `define`, the assistant's define tool and the Dictionary page read the
 held citations sense by sense through one selection
 (`Query::Define.held_senses`): the attestations of one sense of a word,
-resolved by the same query-time resolution. A `cts_work` may also be an in-catalog DOCUMENT urn
+resolved by the same query-time resolution. `define --senses`, the define
+tool's `attest` and an entry opened by its urn (`nabu_show`, what the
+Dictionary page draws) carry the fuller report, `Query::SenseAttestations`:
+per sense the citations it makes, how many resolve, the earliest resolved
+passage by the midpoint of its document's primary date (an edition's print
+year never orders), the first passages oldest first with a snippet, and the
+entry's coverage with each miss classed at resolution time
+(`CitationView#miss`: work not held, reference not parsed, passage not in
+the held edition). It reads only the resolved passages' documents, their
+dates and the shown passages' text, for all the entries of one answer at
+once — nothing is stored: resolution stays at query time, so no table was
+added. A `cts_work` may also be an in-catalog DOCUMENT urn
 (`urn:nabu:…` — P17-4, MW→GRETIL: a bare "Mn." or an "ib." inheriting a
 held work cites at document grain; Manu and Pāṇini themselves resolve at
 verse/sūtra grain since their GRETIL re-split, the sigla and crosswalk
@@ -2442,9 +2491,20 @@ the texts composed before the passage, then those the catalogue dates to
 its own date — its contemporaries, sibling witnesses of a shared
 tradition, never its later reception (without the tier Luke 22:30 stood
 58th for Matthew 19:28, behind 57 patristic quotations) — then the rest,
-each tier by score; an undated passage reorders nothing. The tiers apply
-to the documents the page fetched, so a contemporary below the fetch
-does not enter. A hit also names its document's other matching passages
+each tier by score; an undated passage reorders nothing. The page is
+cut by score before the fold, so the bounded engine then looks below the
+cut once for the passage's contemporaries (`ParallelsContemporaries`): a
+scored passage whose document the catalogue dates inside the anchor's
+own date (its point to the end of its era) enters when it shares a run of
+at least six words with the anchor (three consecutive four-word runs) or
+scores at least half the page's weakest hit, at most a page's worth of
+documents; the note states the rule when one shows. Nothing dated before
+the anchor enters (it would lead as a possible source), nor anything
+later than its era: returning every document of the pool let one shared
+common run lead John 1:1's page with Plato and Septuagint verses. The
+strength test runs in memory; only the strong passages (at most 2,000)
+are read from the catalogue and dated — measured 2026-12-28, 4–8 ms of a
+0.1–0.5 s answer for Matthew 4:4, 19:28 and John 1:1. A hit also names its document's other matching passages
 (`ParallelsBounds::Locus`: urn, runs, the longest shared words; the
 `also` list), merged over the group's copies, one per passage held.
 
@@ -3055,6 +3115,17 @@ Filter-first search is its OWN MODE (owner-ruled at the P75 gate): plain
 search answers "where does this term rank corpus-wide?", and under the
 P42-2 ubiquity guard its page is a corpus-wide sample that a selective
 filter can thin to nothing — different every run, honestly noted.
+A sampled query of two or more plain words is first read as a PHRASE
+(`Query::PhraseLead`, inside a 1.5 s budget): when 5,000 or fewer
+passages hold the words in order, the holders the page's filters keep
+are ranked by bm25 (the holders alone are scored) and ordered by the
+precedence rule, they lead the page, and the sample is drawn for the
+slots left with the holders kept out of it; the note gives the count,
+or says none holds the phrase, the phrase is too common to rank, or
+the pass ran out of time (the page then is the sample as before).
+On the live library 1,332 core passages hold "in principio erat
+verbum" (2,244 in all), and the Vulgate's John 1:1 stands second, after
+PROIEL's Latin New Testament copy of the same verse.
 `search TERM --place … --scan` answers the other question — "which of
 THESE documents carry the term?" — by streaming the term's postings in
 corpus order (keyset rowid seeks, the P42-r3 sampler's own trick) and
@@ -3442,6 +3513,23 @@ works and for SC urns whose work id is not a TLG id) and a parallel-witness
 edge to the cllg-freed edition the row names; rows sharing an edge pair
 merge their alignment lines into one detail. Here-less rows and upstream's
 `urn-clash` verdicts are counted, never guessed.
+#17 `Adapters::CorpusMasoreticumNotes` (kind=masorah + reference): the
+notes-on-a-text shape. Corpus Masoreticum's Masorah notes are another
+manuscript's margins, so they are held as their own source (one
+document per manuscript, one passage per note), never as a layer on the
+held Leningrad text; each note's annotations carry the verses it is
+written on ("on", from the deposit's word-link audit, or the verse its
+transcribers wrote into its label) and the verses its readings cite
+("cites"). The producer turns them into passage-grain edges from the
+note to the held `oshb` verse — kind `masorah` for the verse the note is
+on (detail: note type · lemma · word index · the match verdict), kind
+`reference` for each cited verse (detail: the reference as written ·
+word index) — one edge per note and verse, word indexes merged. No new
+store machinery: a kind is an open string, and `links <verse>` reads
+both directions, so the notes on a verse are listed from the verse.
+Catalog-derived (the loaded annotations), so a parse-only sync
+re-derives it; targets the catalogue does not hold still mint and are
+counted.
 SyncRunner re-runs the adapter's declared producer
 (`Adapter.reference_producer`) after every load of a `reference_edges?`
 source, passing the source's canonical workdir — the seam for the

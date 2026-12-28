@@ -15,9 +15,12 @@ module Nabu
   # The render axiom composes exactly: certain is silent (an owner ruling,
   # a tier-certain rule); a basis nobody tiered — "codemap", the date-band
   # inference (rule:date-band names no rule in the file), a rule id since
-  # retired — glosses nothing, because absence is not a tier; and the tier
-  # word rides verbatim beside the house word ("probable — rule
-  # sefaria-arc-subshelf, approximation").
+  # retired — glosses nothing, because absence is not a tier. A stage's
+  # certainty has ONE wording for the reader (#wording): the house word,
+  # the same on the command line ("probable — rule sefaria-arc-subshelf"),
+  # in the tools' lect_certainty tier and on the Read panel; the ruling's
+  # own word ("approximation") stays in the tools' upstream key as
+  # provenance, never as a second label beside it.
   module LectGloss
     module_function
 
@@ -41,13 +44,18 @@ module Nabu
       end
     end
 
-    # The card parenthetical body ("probable — rule akk-period,
-    # approximation"), or nil — certain and untiered bases keep the card
-    # ink-free (the render axiom; callers fall back to printing the bare
-    # basis as provenance).
+    # The reader's word for a ruling's stated tier word ("approximation"
+    # → "probable"), nil for a word the carrier does not know — the one
+    # definition every surface prints.
+    def wording(word) = Certainty.tier(:lect_tier, word)
+
+    # The card parenthetical body ("probable — rule akk-period"), or nil —
+    # certain and untiered bases keep the card ink-free (the render axiom;
+    # callers fall back to printing the bare basis as provenance).
     def gloss(basis, code: nil, rules: nil, override_tiers: nil)
       word, detail = tier_word(basis, code: code, rules: rules, override_tiers: override_tiers)
-      word && Certainty.gloss(:lect_tier, word, detail: detail)
+      house = word && wording(word)
+      house && house != "certain" ? "#{house} — #{detail}" : nil
     end
 
     # The MCP shape: {} at certain/untiered (the empty-hash idiom — merged

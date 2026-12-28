@@ -1,0 +1,19 @@
+sources:
+  iospe:
+    # kind: machine-postured — the iospe summary fold in kind_map.yml
+    # (facet genre).
+    lect: {posture: dates, note: "grc (1,602 editions, 5,263 lines) and lat (2 editions — the
+        Roman garrison's inscriptions at Tyras — 59 lines) by the edition's or the line's own
+        xml:lang; staged by date like every Greek/Latin epigraphic source (Archaic Berezan
+        graffiti to Byzantine Crimea); the 408 metadata-only records carry no lines"}
+    dating: {posture: dated, note: "origDate notBefore/notAfter on 1,051 records (the envelope
+        over the msParts' dates); the template's 0001–0001 placeholder on 546 records gives way
+        to the editor's English prose (centuries, halves, quarters, year spans — 457 read, marked
+        basis prose); period names and 'uncertain date' ride raw only — 1,508 of 1,605 dated,
+        :structured lane"}
+    places: {posture: linked, note: "the origin place by name on 1,604 records, its Pleiades id
+        from the upstream authority list (alists/origPlace.xml) on 886; the findspot by name with
+        its GeoNames URL from alists/findspot.xml on 951; Berezan (597 records) has no authority
+        entry upstream and is placed by name only"}
+    script: {posture: implied, note: "Greek in the Greek alphabet, Latin in the Latin alphabet,
+        as edited (no transliteration layers)"}

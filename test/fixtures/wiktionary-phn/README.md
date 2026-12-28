@@ -30,3 +30,13 @@ under 6,000 bytes).
 Re-split the held dump (`Wiktextract::Split` with code `phn`, or any
 top-level `lang_code` filter) and take the lines named above; the line
 numbers hold for the 2026-10-30 extraction only.
+
+## The letter-descent cut
+
+`descent-lines.jsonl` is a second cut, from the held split of the same
+extraction (cut 2026-12-28): the character records of `𐤀` (line 1) and
+`𐤏` (line 49), byte-verbatim — each with its structured Descendants tree
+(Greek, then Coptic, Cyrillic, Gothic, Old Italic and Latin under it) and
+an etymology whose earlier stages Unicode does not encode ("From
+Proto-Canaanite , from Proto-Sinaitic , …"). The letter-descent tests
+place it under the shelf's file name in a temporary canonical folder.

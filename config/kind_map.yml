@@ -39,6 +39,22 @@ sources:
       "Milestone": boundary/milestone            # 1
       "Graffito": mark/graffito                  # 1 ("Graffito?" — the global ? strip)
       "Topos-inscription": mark/ownership        # 1 — a reserved-place mark (the edh seat fold)
+  ainu-ud:            # each work's genre, set by the adapter (metadata genre); dry parse
+    #                   2026-12-28 of the five Ainu files: 13 documents
+    metadata: genre
+    map:
+      "kamuy yukar": literary/narrative/myth   # 1 — Chiri's Ainu Shin'yōshū: the songs of the
+      #                                          gods, sung in the god's own voice (the owl, the
+      #                                          fox, the salmon's master) — sacred narrative
+      "conversation dictionary": lexical/glossary  # 1 — Jimbo & Kanazawa 1898: a Japanese
+      #                                          headword or phrase and its Ainu, entry by entry
+      "dictionary appendix texts": lexical     # 1 — Dobrotvorsky's appendix: specimen sentences
+      #                                          printed as language samples to his dictionary
+      "moral primer": literary/wisdom          # 1 — the Gorin meigi-kai: instruction in the five
+      #                                          Confucian relationships, rendered into Ainu
+      "museum publication": scholarly          # 9 — the National Ainu Museum's guidebook and
+      #                                          exhibition booklets: expository prose on Ainu
+      #                                          history, language and culture
   alim:               # the record's own genre label (book_type_s, else genere_s; the charters
     #                   carry the archive's section name). Counts = the 2026-12-24 metadata
     #                   census of all 7,439 records (works 785, 6 labelless; charters 6,654).
@@ -1350,6 +1366,75 @@ sources:
       "imperial titulature": "an emperor's titles standing alone — the edh 'Titel' precedent (8)"
       "libyan": "the Libyan script/language named, not a genre (2)"
       "numeral": "a numeral standing alone — not a genre (1)"
+  iospe:              # IOSPE's msContents summary, the English seg (full stop dropped; several
+    #                   msParts joined "; "); counts = records at the census pin (1,605 records,
+    #                   dry parse 2026-12-28). The vocabulary is the editors' free English, so the
+    #                   singleton tail stays worklist-visible (`nabu kind census --unmapped iospe`)
+    facet: genre
+    map:
+      "epitaph": funerary/epitaph                # 385
+      "metrical epitaph": funerary/epitaph       # 13 — the verse claim rides on the epitaph
+      "funerary inscription": funerary           # 4
+      "incertum (epitaph?)": funerary/epitaph    # 3 — the editor's own guess, the ? strip convention
+      "incertum": unknown                        # 174 — the editors' Latin "uncertain": no genre claimed
+      "unknown": unknown                         # 110
+      "uncertain": unknown                       # 2
+      "incertum (ownership or dedication?)": unknown   # 5 — forkful: two readings, neither ruled
+      "incertum (dedication or ownership?)": unknown   # 4 — the same fork
+      "incertum (dedication or ownership)": unknown    # 2
+      "decree": legal/law                        # 98 — the house decree fold
+      "honorific decree": honorific              # 11 — honours voted by decree (the ircyr honours fold)
+      "honorific inscription": honorific         # 23
+      "list of athletic victors": honorific      # 4 — victors' honours (the agonistic catalogue)
+      "building inscription": building           # 64
+      "dedication": dedicatory                   # 40
+      "dedicatory inscription": dedicatory       # 31
+      "dedicatory (?) inscription": dedicatory   # 2
+      "incertum (dedication?)": dedicatory       # 4 — the editor's own guess
+      "invocative inscription": hymn-prayer/prayer  # 39 — "Lord, help…": the Byzantine invocation
+      "commemoration": hymn-prayer/prayer        # 18 — the Byzantine "Remember, Lord…" prayer for a
+      #                                            person (volume 5), a prayer, not an epitaph
+      "commemorative inscription": hymn-prayer/prayer  # 3 — the same formula
+      "liturgical inscription": ritual/liturgy   # 8 — liturgical texts cut in the church fabric
+      "demonstrative": mark/label                # 29 — the Byzantine "this is…" naming of an image,
+      #                                            relic or cross (the iip label fold)
+      "image-related inscription": mark/label    # 6 — the caption naming an image (Bildbeischrift)
+      "list of names": administrative/list       # 17
+      "letter": letter                           # 4
+      "apotropaic inscription": magic            # 4 — averting harm
+      "commercial notation": mark                # 61 — merchants' marks on amphorae and pots
+      #                                            (Berezan): an object mark, no commercial sub-class
+      "commercial(?) notation": mark             # 48
+      "incertum (commercial?)": mark             # 49 — the editor's own guess
+      "commercial notation (trademark?)": mark/maker  # 7 — a trademark is a maker's mark
+      "commercial mark": mark                    # 5
+      "commercial(?) mark": mark                 # 7
+      "commercial": mark                         # 3
+      "production or commercial notation": mark  # 12 — either way an object mark (the isicily fold)
+      "production or commercial mark": mark      # 8
+      "production or commercial dipinto": mark   # 5
+      "production mark": mark/maker              # 12
+      "production mark, pre-firing": mark/maker  # 36 — cut before firing: the potter's own mark
+      "pre-firing graffito": mark/maker          # 6 — the same, called graffito
+      "unclassified mark": mark                  # 40
+      "unclassified (cross-shaped) mark": mark   # 20
+      "unclassified (chi-shaped) mark": mark     # 14
+      "unclassified (pentagram) mark": mark      # 5
+      "unclassified (star-shaped) mark": mark    # 4
+      "unclassified mark (commercial?)": mark    # 5
+      "ownership inscription": mark/ownership    # 8
+      "ownership(?) inscription": mark/ownership # 4
+      "ownership": mark/ownership                # 3
+      "incertum (ownership?)": mark/ownership    # 6 — the editor's own guess
+      "oval-shaped ostracon with graffito": mark/graffito  # 5
+      "writing exercise": school                 # 2
+      "treaty": legal/treaty                     # 1
+      "oath": legal                              # 1 — the citizens' oath of Chersonesos: a civic act
+      "hymn": hymn-prayer/hymn                   # 1
+    deliberate:
+      "drawing": "a drawing, not a text — no genre (2)"
+      "doodles": "doodles, not a text — no genre (2)"
+      "decorative pattern (geometric)": "an ornament, not a text — no genre (2)"
   isicily:
     facet: genre
     map:
@@ -3291,6 +3376,9 @@ sources:
     source_kind: scripture   # Coptic NT manuscripts (John, Paul) — every passage a verse (or a book's incipit/explicit) of a NT witness
   prague-bible-1488:
     source_kind: scripture   # P116-1: GT pages of the 1488 Czech Bible print
+  lupac-nt-1440:
+    source_kind: scripture   # GT lines of an Old Czech New Testament manuscript (1440) — every run
+    #                          of folios is Gospel, Acts, Epistle or Revelation text with its prefaces
   syriac-htr-gt:
     source_kind: scripture   # GT pages of two Syriac New Testament manuscripts (ÖNB Cod. Syr. 1,
     #                          the Gospels; SMMJ 36, Matthew to the Epistles) — margins and folio
@@ -3404,6 +3492,31 @@ sources:
       #                                            dead king on the soul and on women
       "novella": literary/narrative/tale         # 1 — Metge's Valter e Griselda, after Petrarch
       "chivalric romance": literary/narrative/novel # 103 — Tirant lo Blanch, volume I
+  or-wikisource:      # the census's own per-work genre label (OrWikisource::WORKS), one per document;
+    #                   counts = admitted pages with text, census 2026-12-28 (209)
+    facet: genre
+    map:
+      "epic": literary/narrative/epic            # 3 — Sāraḷā Dāsa's Mahābhārata (its Ādi Parba) and
+      #                                            Baḷarāma Dāsa's Jagamohana Rāmāyaṇa, the Odia epics
+      "purāṇa": literary/narrative/myth          # 18 — Jagannātha Dāsa's Bhāgabata, Acyutānanda's
+      #                                            Harivaṃśa, the Lakṣmī Purāṇa (the ambuda Purāṇa fold)
+      "kāvya": literary/poetry                   # 81 — the chānda kāvya in cantos sung to named rāgas:
+      #                                            Upendra Bhañja, Dīnakṛṣṇa, Abhimanyu, Bhakta Caraṇa
+      "campū": literary/poetry                   # 34 — Kavisūrya's campūs: in Odia a cycle of songs,
+      #                                            one per letter of the alphabet, not the Sanskrit
+      #                                            prose-and-verse form
+      "cautiśā": literary/poetry/lyric           # 10 — the thirty-four-letter acrostic poem, each
+      #                                            couplet opening with the next consonant
+      "koili": literary/poetry/lyric             # 0 today — the cuckoo-address poem (Kānta Koili,
+      #                                            Artha Koili: their scan sections render empty)
+      "song": literary/poetry/lyric              # 35 — Rādhā–Kṛṣṇa love songs (Banamālī, Abhimanyu,
+      #                                            Kavisūrya's Saṅgīta Kalpalatā)
+      "bhajana": hymn-prayer/hymn                # 27 — devotional songs to Jagannātha and Kṛṣṇa
+      #                                            (Sālabega, Banamālī, the Pañcasakhā)
+      "stuti": hymn-prayer/hymn                  # 0 today — the Mṛguṇī Stuti, a hymn of praise (its scan
+      #                                            sections render empty)
+      "saṃhitā": theology                        # 1 — Acyutānanda's Aṇākāra Brahma Saṃhitā, the
+      #                                            Pañcasakhā doctrine of the formless (śūnya) Brahman
   barhebraeus:        # one label for every page (Barhebraeus), counts = page documents 2026-12-26 (599)
     facet: genre
     map:
@@ -3650,6 +3763,8 @@ sources:
     #                          (3 Car. I c. 1), not legal/petition
   hexapla:
     source_kind: scripture   # P153: the Hexapla's columns — the Bible in Hebrew and its Greek versions
+  field-hexapla:
+    source_kind: scripture   # Field's Hexapla: the Greek versions' readings of the Hebrew Bible, book by book
   etcbc-syriac:        # P153 census 2026-11-02: 31 books (tf/0.92 book nodes), one document each
     metadata: book     # upstream's book name verbatim — each book IS one known work, so the
     #                    fold is the parse-time call per book (the extrabiblical shape)
@@ -8089,3 +8204,6 @@ sources:
         names the item's form, not what the text is (59)"
       "translations": "translations of texts of every kind — the shelf names the item's form, not
         what the text is (5)"
+  corpus-masoreticum:
+    source_kind: scholarly/commentary   # every note is the Masoretes' apparatus on the Bible text — counts,
+    #                                     spellings, accents, lists of verses — never the text itself

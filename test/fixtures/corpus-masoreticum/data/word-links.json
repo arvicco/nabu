@@ -1,0 +1,3381 @@
+{
+ "schema": 1,
+ "source": {
+  "masoraIndexSha256": "ea2e66e6e9c5fce90007600defd5d2026bbf82a0acf1e52f8ec2a672564d9968",
+  "manuscripts": [
+   {
+    "file": "masora-data/0d886987-c9b5-48a8-8f9a-72b5e475924d.js",
+    "sha256": "cb6658cedb4bd9c2f73835d302aaa09c98b82c2800381f5b99f61bee63c3b698"
+   },
+   {
+    "file": "masora-data/aa229ce5-03c0-46b6-b412-128bcd17819d.js",
+    "sha256": "8fe07f0c8065fa771e93d506a249da3c9c0f5eb846f32086d62db02db1df5c99"
+   }
+  ],
+  "westminster": [
+   {
+    "book": "Genesis",
+    "file": "own/Genesis/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "1f47f49fd727e0813c8d8672c96ca06f75deb2a58f2853cfd25a5249107bca00"
+   },
+   {
+    "book": "Exodus",
+    "file": "own/Exodus/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "b270922365525339f84e8b10490434556f7116bf2f2a1d42dbf67a47efd25c35"
+   },
+   {
+    "book": "Leviticus",
+    "file": "own/Leviticus/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "62e26f554f7dba1aac16a0b3b7246bfbf3d17fe179d26f7b9694440c1b0d50de"
+   },
+   {
+    "book": "Numbers",
+    "file": "own/Numbers/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "9ab02bd4aa4c6969494e85014e98f56ca4ff2cf5d741a34b2911e186866aa1e9"
+   },
+   {
+    "book": "Deuteronomy",
+    "file": "own/Deuteronomy/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "b1c198ab82b675fd68722ba7db1fe9188d73b9dc224764cc9873075e6f9ed6a9"
+   },
+   {
+    "book": "Joshua",
+    "file": "own/Joshua/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "01954265baa600b7520f15f13aaadc9448904a4f6f82399bba9c3c79685f165b"
+   },
+   {
+    "book": "Judges",
+    "file": "own/Judges/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "db9695f400b78c24d3f4327952641b97733aa991875c5ae497284e077fb6b9c6"
+   },
+   {
+    "book": "I Samuel",
+    "file": "own/I Samuel/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "7a7542070c81e1cac84eea6720f28bed85082c429360fdb2179618c8c74f4a54"
+   },
+   {
+    "book": "II Samuel",
+    "file": "own/II Samuel/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "713b82cc845783b1512c15b21fe2d83f032c70b37e3ea3425c6ddc6279e357de"
+   },
+   {
+    "book": "I Kings",
+    "file": "own/I Kings/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "67f13503eb41d5fc67941cd41bf5a86b605ca3bc8371e38e558129c6538d8d15"
+   },
+   {
+    "book": "II Kings",
+    "file": "own/II Kings/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "0b58661591e225c147c09a490c47dc81bc2cb90df076cc95914d085bad996882"
+   },
+   {
+    "book": "Isaiah",
+    "file": "own/Isaiah/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "7b2e14ab2b04e2fd5dd4bc1a238af827a5b889e93a51b129bc7f968e66cd3421"
+   },
+   {
+    "book": "Jeremiah",
+    "file": "own/Jeremiah/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "d2a63185291f9c430a6856aa9df34056f73f477e18f3ff7bcf1310c08e650ac4"
+   },
+   {
+    "book": "Ezekiel",
+    "file": "own/Ezekiel/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "7b74ce296a28d046bc5e29be510d4e9ce5316be4662a57b3182b710f66b48e2a"
+   },
+   {
+    "book": "Hosea",
+    "file": "own/Hosea/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "0145d15c27cab0c62f03c0576d42ecbcf43a9548a7487f1cf40b7a568f371a70"
+   },
+   {
+    "book": "Joel",
+    "file": "own/Joel/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "cc05772361af0d88ae496c402e62a49f03739abd7df67b99b6b08291e798e19f"
+   },
+   {
+    "book": "Amos",
+    "file": "own/Amos/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "a51e193357988c4faa9a484f7832bcb6bbf180f63dc502e5910eadb7fbf22656"
+   },
+   {
+    "book": "Obadiah",
+    "file": "own/Obadiah/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "d81f6725892198c4a64d068a30783e6808a078b773b050c404a6985ede9814d9"
+   },
+   {
+    "book": "Jonah",
+    "file": "own/Jonah/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "909e73570212a453b059c15ee1250853661b5a27de5c4c4ff5a2bd677097d9e5"
+   },
+   {
+    "book": "Micah",
+    "file": "own/Micah/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "d1c14fd6d8e2613d88bebac028a4a41cdb0fced5d6e88772355c12c2d8bb859b"
+   },
+   {
+    "book": "Nahum",
+    "file": "own/Nahum/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "6371a199639dfbb24e9bc726a5cf2e1869b7e7d182303f350caa5d2443dcba31"
+   },
+   {
+    "book": "Habakkuk",
+    "file": "own/Habakkuk/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "081e61ab77e8ed0d0a995b5af3b237cf818b67373cd4523785bab1b0fbd06726"
+   },
+   {
+    "book": "Zephaniah",
+    "file": "own/Zephaniah/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "4989cc8bb392efbdc7583ffdc77101e2d6a065b54325cd9995746611c64e4856"
+   },
+   {
+    "book": "Haggai",
+    "file": "own/Haggai/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "a209975c420661c701d7243c5746176a6d7cdfa2e6ea343591626f77f4c3cd1c"
+   },
+   {
+    "book": "Zechariah",
+    "file": "own/Zechariah/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "e354b277e174900d1499522ff29e06e284bfea3e1e45893b9f2e26fc69944ce6"
+   },
+   {
+    "book": "Malachi",
+    "file": "own/Malachi/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "e9a4056fa7e096eab3f685554f9184d6cbe0d8888c203156a0f617f25302bbe0"
+   },
+   {
+    "book": "Psalms",
+    "file": "own/Psalms/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "841a816b411a084457e6ec1a7243b8e7744cfe202c0784f7367c1f6b568edb0c"
+   },
+   {
+    "book": "Proverbs",
+    "file": "own/Proverbs/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "afbd007dc5f8a05ea9a44bf140005edb528f01ffdf30e4853aaf89e0bb08334b"
+   },
+   {
+    "book": "Job",
+    "file": "own/Job/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "e9f5c966d8b5548c7a2c2de5984e75a5909d32ddcd99c6b361eb74cd7d617892"
+   },
+   {
+    "book": "Song of Songs",
+    "file": "own/Song of Songs/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "3cce866d5300ca235c0e1f8bd8c2fa5471a2eaa9b397ea94d13c25e8064e2d55"
+   },
+   {
+    "book": "Ruth",
+    "file": "own/Ruth/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "422bf12fa74fe4ce653d3460b00dcd354d0a11b970a5ac6419eedcb6f61718d0"
+   },
+   {
+    "book": "Lamentations",
+    "file": "own/Lamentations/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "3d054fea92aeda421cc8883786f0bcda609512c5df33b7eb694c0b2e92953093"
+   },
+   {
+    "book": "Ecclesiastes",
+    "file": "own/Ecclesiastes/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "ced59c2bca61a41b1b9bc8f19967e42f0376cc1d3a372905b300c4b2c0424cc3"
+   },
+   {
+    "book": "Esther",
+    "file": "own/Esther/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "fa718418321587e18a1c76230abed9f2f618c8448e56ef40bd3339bc83f832a6"
+   },
+   {
+    "book": "Daniel",
+    "file": "own/Daniel/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "0ec64754aa4ab3d197b2992a33398cddc4615bfb5c19cb6e5b6e575c748dc3fd"
+   },
+   {
+    "book": "Ezra",
+    "file": "own/Ezra/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "e102d39b56fb5007e9fb7400ef3fcd2d7501ff00553a484c5462ae02d63a9b40"
+   },
+   {
+    "book": "Nehemiah",
+    "file": "own/Nehemiah/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "f1c265351827a6df588d891269860c2fe2ef063de4e4ce88f4fb52487059c517"
+   },
+   {
+    "book": "I Chronicles",
+    "file": "own/I Chronicles/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "1760411a19dc820e19940be23530831ce47a22d3f95095a63cb46cb305194bfc"
+   },
+   {
+    "book": "II Chronicles",
+    "file": "own/II Chronicles/he/Westminster Leningrad Codex (OSHB, mit Morphologie).json",
+    "sha256": "cda23541cdd731041e695f5b4804004e04c5fafdc9e0c9ca362889bfa61d54cf"
+   }
+  ]
+ },
+ "notes": {
+  "930c81ff-68b0-434a-bc9c-f9acb1396ec5": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "מה זה OP #99 / OH #82 / Weil #214",
+   "coverage": "Ex 3:11|Ex 3:12|Ex 3:13|Ex 3:14|Ex 3:15|Ex 3:16|Ex 3:17|Ex 3:18|Ex 3:19|Ex 3:20|Ex 3:21|Ex 3:22|Ex 4:1|Ex 4:2|Ex 4:3|Ex 4:4|Ex 4:5|Ex 4:6|Ex 4:7|Ex 4:8",
+   "sourceSnapshot": "[[\"50859896-8ba7-4a56-8e68-9b904ad25762\",\"וְכִ֥י אוֹצִ֛יא אֶת־ בְּנֵ֥י יִשְׂרָאֵ֖ל מִמִּצְרָֽיִם׃\",[{\"label\":\"Ex 3:11\",\"n\":11}]],[\"8b593b12-f4f3-4559-b6b3-36ebb75962f9\",\"וַיֹּ֙אמֶר֙ כִּֽי־ אֶֽהְיֶ֣ה עִמָּ֔ךְ וְזֶה־ לְּךָ֣ הָא֔וֹת כִּ֥י אָנֹכִ֖י שְׁלַחְתִּ֑יךָ בְּהוֹצִֽיאֲךָ֤ אֶת־ הָעָם֙ מִמִּצְרַ֔יִם תַּֽעַבְֿדוּן֙ ֯אֶתֿ־֯הָ֣אֱלֹהִ֔ים עַ֖ל ֯הָהָ֥ר הַזֶּֽה׃\",[{\"label\":\"Ex 3:12\",\"n\":12}]],[\"625880a5-0e7e-4e97-8ca0-764063251e9d\",\"וַיֹּ֨אמֶר מֹשֶׁ֜ה אֶל־ הָֽאֱלֹהִ֗ים הִנֵּ֨ה אָנֹכִ֣י בָא֮ אֶל־ בְּנֵ֣י יִשְׂרָאֵל֒ וְאָמַרְתִּ֣י ֯לָהֶ֔ם אֱלֹהֵ֥י אֲבֿ֥וֹתֵֿי֯כֶֿ֖ם שְׁלָחַ֣נִי אֲלֵיכֶ֑ם וְאָֽמְרוּ־ לִ֣י מַה־ שְּׁמ֔וֹ מָ֥ה אֹמַ֖ר אֲלֵהֶֽם׃\",[{\"label\":\"Ex 3:13\",\"n\":13}]],[\"caffa18d-d9d6-43f0-ad39-767f38bfb65d\",\"וַיֹּ֤אמֶר אֱלֹהִים֙ אֶל־ מֹשֶׁ֔ה אֶֽהְיֶ֖ה אֲשֶׁ֣ר אֶֽהְיֶ֑ה וַיֹּ֗אמֶר כֹּ֤ה תֹאמַר֙ לִבְנֵ֣י יִשְׂרָאֵ֔ל אֶֽהְיֶ֖ה שְׁלָחַ֥נִי אֲלֵיכֶֽם׃\",[{\"label\":\"Ex 3:14\",\"n\":14}]],[\"ee6e7350-c3a0-4cc0-8ba9-0848305292d7\",\"וַיֹּאמֶר֩ ע֨וֹד אֱלֹהִ֜ים אֶל־ מֹשֶׁ֗ה כֹּֽה־ תֹאמַר֮ אֶל־ בְּנֵ֣י יִשְׂרָאֵל֒ יְהוָ֞ה אֱלֹהֵ֣י אֲבֹתֵיכֶ֗ם אֱלֹהֵ֨י אַבְרָהָ֜ם אֱלֹהֵ֥י יִצְחָ֛ק וֵאלֹהֵ֥י יַעֲקֹ֖ב שְׁלָחַ֣נִי אֲלֵיכֶ֑ם זֶה־ שְּׁמִ֣י לְעֹלָ֔ם וְזֶ֥ה זִכְרִ֖י לְדֹ֥ר דֹּֽר׃\",[{\"label\":\"Ex 3:15\",\"n\":15}]],[\"1f34b93e-7c79-4c99-a328-a287fd0ad5a6\",\"לֵ֣ךְ וְאָֽסַפְתָּ֞ אֶת־ זִקְנֵ֣י יִשְׂרָאֵ֗ל וְאָמַרְתָּ֤ אֲלֵהֶם֙ יְהוָ֞ה אֱלֹהֵ֤י אֲבֹֽתֵיכֶם֙ נִרְאָ֣ה אֵלַ֔י אֱלֹהֵ֧י ֯אַבְֿרָהָ֛ם ֯יִצְחָ֥ק ֯וְיַעֲקֹ֖בֿ לֵאמֹ֑ר פָּקֹ֤ד פָּקַ֙דְתִּי֙ אֶתְכֶ֔ם וְאֶת־ הֶעָ֯שֿׂ֥וּי לָכֶ֖ם בְּמִצְרָֽיִם׃\",[{\"label\":\"Ex 3:16\",\"n\":16}]],[\"c16240e9-a749-45bc-a89a-cd1cf7e81cdc\",\"וָאֹמַ֗ר אַעֲ֯לֶֿ֣הֿ אֶתְכֶם֮ מֵעֳנִ֣י מִצְרַיִם֒ אֶל־ אֶ֤רֶץ הַכְּנַֽעֲנִי֙ וְהַ֣חִתִּ֔י וְהָֽאֱמֹרִי֙ וְהַפְּרִזִּ֔י וְהַֽחִוִּ֖י וְהַיְבֿוּסִ֑י אֶל־ אֶ֛רֶץ זָבַ֥ת חָלָ֖ב וּדְבָֽשׁ׃\",[{\"label\":\"Ex 3:17\",\"n\":17}]],[\"b111121c-91cb-44cc-8351-1902974e0db5\",\"וְשָֿׁ֥֯מְֿע֖וּ לְקֹלֶ֑ךָ וּבָאתָ֡ אַתָּה֩ וְזִקְנֵ֨י יִשְׂרָאֵ֜ל אֶל־ מֶ֣לֶךְ מִצְרַ֗יִם וַאֲמַרְתֶּ֤ם אֵלָיו֙ יְהוָ֞ה אֱלֹהֵ֤י הָעִבְֿרִיִּ֯ים֙ נִקְ֯רָ֣ה עָלֵ֔ינוּ וְעַתָּ֗ה נֵֽלֲכָה־ נָּ֞א דֶּ֣רֶךְ שְׁלֹ֤שֶׁת יָמִים֙ בַּמִּדְבָּ֔ר וְנִזְבְּחָ֖ה לַֽיהוָ֥ה אֱלֹהֵֽינוּ׃\",[{\"label\":\"Ex 3:18\",\"n\":18}]],[\"d1c76337-e416-440b-960a-880080d6cc4e\",\"וַאֲנִ֣י יָדַ֔עְתִּי כִּ֠י לֹֽא־ יִתֵּ֥ן אֶתְכֶ֛ם מֶ֥לֶךְ מִצְרַ֖יִם לַֽהֲ֯לֹ֑ךְֿ וְלֹ֖א בְּיָ֥ד חֲזָקָֽה׃\",[{\"label\":\"Ex 3:19\",\"n\":19}]],[\"07cf4765-e777-4226-9943-d56a3f360dc5\",\"וְשָׁלַחְתִּ֤י אֶת־ יָדִי֙ וְהִכֵּיתִ֣י אֶת־ מִצְרַ֔יִם בְּכֹל֙ נִּפְלְֿאֹ֯תַֿ֔יִ אֲשֶׁ֥ר אֶֽעֱשֶׂ֖ה בְּקִרְבּ֑וֹ וְאַחֲרֵי־ כֵ֖ן יְשַׁלַּ֥ח אֶתְכֶֽם׃\",[{\"label\":\"Ex 3:20\",\"n\":20}]],[\"77ff3442-243c-43ee-aed3-dd2673fc3697\",\"וְנָתַתִּ֛י אֶת־ חֵ֥ן הָֽעָם־ הַזֶּ֖ה בְּעֵינֵ֣י מִצְרָ֑יִם וְהָיָה֙ כִּ֣י תֵּלֵ֯כֿ֔וּן לֹ֥א תֵלְכ֖וּ רֵיקָֽם׃\",[{\"label\":\"Ex 3:21\",\"n\":21}]],[\"4d19802b-519b-4bc2-8564-2f42fa630214\",\"וְשָּֿׁ֥אֲלָ֨ה אִשָּׁ֤ה מִשְּׁכֶנְתָּהּ֙ וּמִגָּרַ֣תֿ בֵּיתָ֔הּ כְּלֵי־ כֶ֛סֶף וּכְלֵ֥י זָהָ֖ב וּשְׂמָלֹ֑ת וְשַׂמְתֶּ֗ם עַל־ בְּנֵיכֶם֙ וְעַל־ בְּנֹ֣תֵיכֶ֔ם וְנִצַּלְתֶּ֖ם אֶת־ מִצְרָֽיִם׃\",[{\"label\":\"Ex 3:22\",\"n\":22}]],[\"4513098e-4637-4737-9ad1-d0b566a4a571\",\"וַיַּ֤עַן מֹשֶׁה֙ וַיֹּ֔אמֶר וְהֵן֙ לֹא־֯ יַֽאֲמִ֣ינֿוּ לִ֔י וְלֹ֥א יִשְׁמְע֖וּ בְּקֹלִ֑י כִּ֣י יֹֽאמְר֔וּ לֹֽא־ נִרְאָ֥ה אֵלֶ֖יךָ יְהוָֽה׃\",[{\"label\":\"Ex 4:1\",\"n\":1}]],[\"86511650-43ab-49bd-b984-bde4ef2e206a\",\"וַיֹּ֧אמֶר אֵלָ֛יו יְהוָ֖ה מַזֶּ֣֯ה בְיָדֶ֑ךָ וַיֹּ֖אמֶר מַטֶּֽה׃\",[{\"label\":\"Ex 4:2\",\"n\":2}]],[\"1910fca4-2941-488b-b309-5f82dc6e2265\",\"וַיֹּ֙אמֶר֙ הַשְּֿׁלִ֯יכֵֿ֣הוּ אַ֔רְצָה וַיַּשְּֿׁלִיכֵֿ֥הוּ אַ֖רְצָה וַיְהִ֣י לְנָחָ֑שׁ וַיָּ֥נָס מֹשֶׁ֖ה מִפָּנָֽיו׃\",[{\"label\":\"Ex 4:3\",\"n\":3}]],[\"4168450e-e5ff-451a-8aff-d00fdb0dcf30\",\"וַיֹּ֤אמֶר יְהוָה֙ אֶל־ מֹשֶׁ֔ה שְׁלַח֙ יָֽדְךָ֔ וֶאֱחֹ֖ז בִּזְנָב֑וֹ וַיִּשְׁלַ֤ח יָדוֹ֙ וַיַּ֣חֲזֶק בּ֔וֹ וַיְהִ֥י לְמַטֶּ֖ה בְּכַפּֽוֹ׃\",[{\"label\":\"Ex 4:4\",\"n\":4}]],[\"7a65e765-f756-4e2e-91dc-1d1170e4be4d\",\"לְמַ֣עַן יַאֲמִ֔ינוּ כִּֽי־ נִרְאָ֥ה אֵלֶ֛יךָ יְהוָ֖ה ֯אֱלֹהֵ֣י ֯אֲבֹֿתָֿ֑ם אֱלֹהֵ֧י אַבְרָהָ֛ם אֱלֹהֵ֥י יִצְחָ֖ק וֵאלֹהֵ֥י יַעֲקֹֽב׃\",[{\"label\":\"Ex 4:5\",\"n\":5}]],[\"c5a3ebb3-2ac3-43f2-8860-0f0bcecefad7\",\"וַיֹּאמֶר֩ יְהוָ֨ה ל֜וֹ ע֗וֹד הָֽבֵא־ נָ֤א יָֽדְךָ֙ בְּחֵיקֶ֔ךָ וַיָּ֯בֵ֥אֿ יָד֖וֹ בְּחֵיק֑וֹ וַיּ֣וֹצִֿי֯אָ֔הּ וְהִנֵּ֥ה יָד֖וֹ מְצֹרַ֥עַת כַּשָּֽׁלֶג׃\",[{\"label\":\"Ex 4:6\",\"n\":6}]],[\"5b86457c-0f27-4f96-85df-ea6b52f77d02\",\"וַיֹּ֗אמֶר הָשֵׁ֤ב יָֽדְךָ֙ אֶל־ חֵיקֶ֔ךָ וַיָּ֥שֶׁב יָד֖וֹ אֶל־ חֵיק֑וֹ וַיּֽוֹצִאָהּ֙ מֵֽחֵיק֔וֹ וְהִנֵּה־ שָׁ֖בָה כִּבְשָׂרֽוֹ׃\",[{\"label\":\"Ex 4:7\",\"n\":7}]],[\"630ea5e0-7223-4f5b-a0ac-e206fba32f58\",\"וְהָיָה֙ אִם־ לֹ֣א יַאֲמִ֣ינוּ לָֿ֔֯ךְֿ וְלֹ֣א יִשְׁמְע֔וּ לְקֹ֖ל הָאֹ֣֯תֿ הָרִאשׁ֑וֹן וְהֶֽאֱמִ֔ינוּ לְקֹ֖ל הָאֹ֥ת הָאַחֲרֽוֹן׃\",[{\"label\":\"Ex 4:8\",\"n\":8}]],[\"04b591c8-3f2b-4c23-9d47-545e829d15c2\",\"וְהָיָה֙ אִם־ לֹ֣א יַאֲמִ֣ינוּ לָ֔ךְ וְלֹ֣א יִשְׁמְע֔וּ\",[{\"label\":\"Ex 4:8\",\"n\":8}]]]",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 2,
+     "endChapter": 4,
+     "endVerse": 2,
+     "label": "Exodus 4:2",
+     "phrase": "מה זה",
+     "wordIndex": 4,
+     "method": "westminster-page-coverage"
+    }
+   ]
+  },
+  "4b53747d-e3ac-4b42-90b8-c8a7fca61bdc": {
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "label": "הפיצך ייי",
+   "coverage": "Deut 29:24|Deut 29:25|Deut 29:26|Deut 29:27|Deut 29:28|Deut 30:1|Deut 30:2|Deut 30:3|Deut 30:4|Deut 30:5|Deut 30:6|Deut 30:7|Deut 30:8",
+   "sourceSnapshot": "[[\"5fd6f408-6b83-46eb-a853-96ccee7d194e\",\"וְאָ֣מְר֔וּ עַ֚ל אֲשֶׁ֣ר עָֽזְב֔וּ אֶת־ בְּרִ֥ית יְהוָ֖ה אֱלֹהֵ֣י אֲבֹתָ֑ם אֲשֶׁר֙ כָּרַ֣ת עִמָּ֔ם בְּהוֹצִיא֥וֹ אֹתָ֖ם מֵאֶ֥רֶץ מִצְרָֽיִם׃\",[{\"label\":\"Deut 29:24\",\"n\":24}]],[\"e5341744-cec0-4da7-8932-93116b10407d\",\"וַיֵּלְכ֗וּ וַיַּֽעַבְדוּ֙ אֱלֹהִ֣ים אֲחֵרִ֔ים וַיִּֽשְׁתַּחֲוּ֖וּ לָהֶ֑ם אֱלֹהִים֙ אֲשֶׁ֣ר לֹֽא־ יְדָע֔וּם וְלֹ֥א חָלַ֖ק לָהֶֽם׃\",[{\"label\":\"Deut 29:25\",\"n\":25}]],[\"e69d7f64-75a2-4b0b-bcfc-9dea28bfa153\",\"וַיִּֽחַר־ אַ֥ף יְהוָ֖ה בָּאָ֣רֶץ הַהִ֑וא לְהָבִ֤יא עָלֶ֙יהָ֙ אֶת־ כָּל־ הַקְּלָלָ֔ה הַכְּתוּבָ֖ה בַּסֵּ֥פֶר הַזֶּֽה׃\",[{\"label\":\"Deut 29:26\",\"n\":26}]],[\"9c593b7d-5098-4e3a-b2d0-80a185ce0f1c\",\"וַיִּ֯תְּשֵׁ֤ם יְהוָה֙ מֵעַ֣ל אַדְמָתָ֔ם בְּאַ֥ף וּבְחֵמָ֖ה וּבְקֶ֣צֶף גָּד֑וֹל וַיַּשְׁלִ֯כֵֿ֛ם אֶל־ אֶ֥רֶץ אַחֶ֖רֶת כַּיּ֥וֹם הַזֶּֽה׃\",[{\"label\":\"Deut 29:27\",\"n\":27}]],[\"fdd2e324-c19c-44d0-b262-ad317e750b7d\",\"הַ֨נִּסְתָּרֹ֔ת לַיהוָ֖ה אֱלֹהֵ֑ינוּ וְהַ֯נִּׄגְֿׄלֹ֞ׄתֿׄ לָ֤ׄנֿׄוּׄ וּׄלְׄבָׄנֵׄ֙יׄנׄוּׄ֙ עַד־ עוֹלָ֔ם לַעֲשׂ֕וֹת אֶת־ כָּל־ דִּבְרֵ֖י הַתּוֹרָ֥ה הַזֹּֽאת׃\",[{\"label\":\"Deut 29:28\",\"n\":28}]],[\"0ff7479f-d1a0-4518-bf33-8d415de1a76a\",\"וְהָיָה֩ כִֽי־ יָבֹ֨אוּ עָלֶ֜יךָ כָּל־ הַדְּבָרִ֣ים הָאֵ֗לֶּה הַבְּרָכָה֙ וְהַקְּלָלָ֔ה אֲשֶׁ֥ר נָתַ֖תִּי לְפָנֶ֑יךָ וַהֲשֵׁבֹתָ֙ אֶל־ לְבָבֶ֔ךָ בְּכָל־ הַגּוֹיִ֔ם אֲשֶׁ֧ר הִדִּיחֲךָ֛ יְהוָ֥ה אֱלֹהֶ֖יךָ שָֽׁ֯מָּה\",[{\"label\":\"Deut 30:1\",\"n\":1}]],[\"cb1ea3a7-fb22-4a01-8e98-6de46a17157a\",\"וְשַׁבְתָּ֞ עַדֿ־֯ יְהוָ֤ה אֱלֹהֶ֙יךָ֙ וְשָׁמַעְתָּ֣ בְקֹל֔וֹ כְּכֹ֛ל אֲשֶׁר־ אָנֹכִ֥י מְצַוְּךָ֖ הַיּ֑וֹם אַתָּ֣ה וּבָנֶ֔יךָ בְּכָל־ לְבָבְךָ֖ וּבְכָל־ נַפְשֶֽׁךָ׃\",[{\"label\":\"Deut 30:2\",\"n\":2}]],[\"e43b8ddd-234e-4608-b2ee-48f0d6b712d0\",\"וְשָׁ֨ב יְהוָ֧ה אֱלֹהֶ֛יךָ אֶת־ שְׁבוּתְךָ֖ וְרִחֲמֶ֑ךָ וְשָׁ֗ב וְקִבֶּצְךָ֙ מִכָּל־ הָ֣עַמִּ֔ים אֲשֶׁ֧ר הֱפִֿיצְ֯ךָֿ֛ יְהוָ֥ה אֱלֹהֶ֖יךָ שָֽׁמָּה׃\",[{\"label\":\"Deut 30:3\",\"n\":3}]],[\"7edf6189-c4f8-4fa4-a47d-c64b01d90084\",\"אִם־ יִהְיֶ֥ה נִֽדַּחֲךָ֖ בִּקְצֵ֣ה הַשָּׁמָ֑יִם מִשָּׁ֗ם יְקַבֶּצְךָ֙ יְהוָ֣ה אֱלֹהֶ֔יךָ וּמִשָּׁ֖ם יִקָּחֶֽךָ׃\",[{\"label\":\"Deut 30:4\",\"n\":4}]],[\"664efa00-e389-4128-a2bd-08db81e5f05a\",\"וֶהֱבִֽיאֲךָ֞ יְהוָ֣ה אֱלֹהֶ֗יךָ אֶל־ הָאָ֛רֶץ אֲשֶׁר־ יָרְשׁ֥וּ אֲבֹתֶ֖יךָ וִֽירִשְׁתָּ֑הּ וְהֵיטִֽבְךָ֥ וְהִרְבְּךָ֖ מֵאֲבֹתֶֽיךָ׃\",[{\"label\":\"Deut 30:5\",\"n\":5}]],[\"fdec5a6e-99b0-40ce-8f14-14efd238f369\",\"וּמָ֨ל יְהוָ֧ה אֱלֹהֶ֛יךָ אֶת־ לְבָבְךָ֖ וְאֶת־ לְבַ֣ב זַרְעֶ֑ךָ לְאַהֲבָ֞ה אֶת־ יְהוָ֧ה אֱלֹהֶ֛יךָ בְּכָל־ לְבָבְךָ֥ וּבְכָל־ נַפְשְׁךָ֖ לְמַ֥עַן חַיֶּֽיךָ׃\",[{\"label\":\"Deut 30:6\",\"n\":6}]],[\"de78f8da-9ac9-4daa-b09d-a246c8afaf8f\",\"וְנָתַן֙ יְהוָ֣ה אֱלֹהֶ֔יךָ אֵ֥ת כָּל־ הָאָל֖וֹתֿ הָאֵ֑לֶּה עַל־ אֹיְבֶ֥יךָ וְעַל־ שֹׂנְאֶ֖יךָ אֲשֶׁ֥ר רְדָפֽוּךָ׃\",[{\"label\":\"Deut 30:7\",\"n\":7}]],[\"2148e36f-2b6f-46d4-9bc1-8189e6315cb8\",\"וְאַתָּ֣ה תָשׁ֔וּב וְשָׁמַעְתָּ֖ בְּק֣וֹל יְהוָ֑ה וְעָשִׂ֙יתָ֙ אֶת־ כָּל־\",[{\"label\":\"Deut 30:8\",\"n\":8}]]]",
+   "locations": [
+    {
+     "book": "Deuteronomy",
+     "chapter": 30,
+     "verse": 3,
+     "endChapter": 30,
+     "endVerse": 3,
+     "label": "Deuteronomy 30:3",
+     "phrase": "הפיצך ייי",
+     "wordIndex": 11,
+     "method": "westminster-page-coverage"
+    }
+   ]
+  },
+  "d83c59e6-4d15-433f-8d3c-51cd98701e45": {
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "label": "עד ייי",
+   "coverage": "Deut 29:24|Deut 29:25|Deut 29:26|Deut 29:27|Deut 29:28|Deut 30:1|Deut 30:2|Deut 30:3|Deut 30:4|Deut 30:5|Deut 30:6|Deut 30:7|Deut 30:8",
+   "sourceSnapshot": "[[\"5fd6f408-6b83-46eb-a853-96ccee7d194e\",\"וְאָ֣מְר֔וּ עַ֚ל אֲשֶׁ֣ר עָֽזְב֔וּ אֶת־ בְּרִ֥ית יְהוָ֖ה אֱלֹהֵ֣י אֲבֹתָ֑ם אֲשֶׁר֙ כָּרַ֣ת עִמָּ֔ם בְּהוֹצִיא֥וֹ אֹתָ֖ם מֵאֶ֥רֶץ מִצְרָֽיִם׃\",[{\"label\":\"Deut 29:24\",\"n\":24}]],[\"e5341744-cec0-4da7-8932-93116b10407d\",\"וַיֵּלְכ֗וּ וַיַּֽעַבְדוּ֙ אֱלֹהִ֣ים אֲחֵרִ֔ים וַיִּֽשְׁתַּחֲוּ֖וּ לָהֶ֑ם אֱלֹהִים֙ אֲשֶׁ֣ר לֹֽא־ יְדָע֔וּם וְלֹ֥א חָלַ֖ק לָהֶֽם׃\",[{\"label\":\"Deut 29:25\",\"n\":25}]],[\"e69d7f64-75a2-4b0b-bcfc-9dea28bfa153\",\"וַיִּֽחַר־ אַ֥ף יְהוָ֖ה בָּאָ֣רֶץ הַהִ֑וא לְהָבִ֤יא עָלֶ֙יהָ֙ אֶת־ כָּל־ הַקְּלָלָ֔ה הַכְּתוּבָ֖ה בַּסֵּ֥פֶר הַזֶּֽה׃\",[{\"label\":\"Deut 29:26\",\"n\":26}]],[\"9c593b7d-5098-4e3a-b2d0-80a185ce0f1c\",\"וַיִּ֯תְּשֵׁ֤ם יְהוָה֙ מֵעַ֣ל אַדְמָתָ֔ם בְּאַ֥ף וּבְחֵמָ֖ה וּבְקֶ֣צֶף גָּד֑וֹל וַיַּשְׁלִ֯כֵֿ֛ם אֶל־ אֶ֥רֶץ אַחֶ֖רֶת כַּיּ֥וֹם הַזֶּֽה׃\",[{\"label\":\"Deut 29:27\",\"n\":27}]],[\"fdd2e324-c19c-44d0-b262-ad317e750b7d\",\"הַ֨נִּסְתָּרֹ֔ת לַיהוָ֖ה אֱלֹהֵ֑ינוּ וְהַ֯נִּׄגְֿׄלֹ֞ׄתֿׄ לָ֤ׄנֿׄוּׄ וּׄלְׄבָׄנֵׄ֙יׄנׄוּׄ֙ עַד־ עוֹלָ֔ם לַעֲשׂ֕וֹת אֶת־ כָּל־ דִּבְרֵ֖י הַתּוֹרָ֥ה הַזֹּֽאת׃\",[{\"label\":\"Deut 29:28\",\"n\":28}]],[\"0ff7479f-d1a0-4518-bf33-8d415de1a76a\",\"וְהָיָה֩ כִֽי־ יָבֹ֨אוּ עָלֶ֜יךָ כָּל־ הַדְּבָרִ֣ים הָאֵ֗לֶּה הַבְּרָכָה֙ וְהַקְּלָלָ֔ה אֲשֶׁ֥ר נָתַ֖תִּי לְפָנֶ֑יךָ וַהֲשֵׁבֹתָ֙ אֶל־ לְבָבֶ֔ךָ בְּכָל־ הַגּוֹיִ֔ם אֲשֶׁ֧ר הִדִּיחֲךָ֛ יְהוָ֥ה אֱלֹהֶ֖יךָ שָֽׁ֯מָּה\",[{\"label\":\"Deut 30:1\",\"n\":1}]],[\"cb1ea3a7-fb22-4a01-8e98-6de46a17157a\",\"וְשַׁבְתָּ֞ עַדֿ־֯ יְהוָ֤ה אֱלֹהֶ֙יךָ֙ וְשָׁמַעְתָּ֣ בְקֹל֔וֹ כְּכֹ֛ל אֲשֶׁר־ אָנֹכִ֥י מְצַוְּךָ֖ הַיּ֑וֹם אַתָּ֣ה וּבָנֶ֔יךָ בְּכָל־ לְבָבְךָ֖ וּבְכָל־ נַפְשֶֽׁךָ׃\",[{\"label\":\"Deut 30:2\",\"n\":2}]],[\"e43b8ddd-234e-4608-b2ee-48f0d6b712d0\",\"וְשָׁ֨ב יְהוָ֧ה אֱלֹהֶ֛יךָ אֶת־ שְׁבוּתְךָ֖ וְרִחֲמֶ֑ךָ וְשָׁ֗ב וְקִבֶּצְךָ֙ מִכָּל־ הָ֣עַמִּ֔ים אֲשֶׁ֧ר הֱפִֿיצְ֯ךָֿ֛ יְהוָ֥ה אֱלֹהֶ֖יךָ שָֽׁמָּה׃\",[{\"label\":\"Deut 30:3\",\"n\":3}]],[\"7edf6189-c4f8-4fa4-a47d-c64b01d90084\",\"אִם־ יִהְיֶ֥ה נִֽדַּחֲךָ֖ בִּקְצֵ֣ה הַשָּׁמָ֑יִם מִשָּׁ֗ם יְקַבֶּצְךָ֙ יְהוָ֣ה אֱלֹהֶ֔יךָ וּמִשָּׁ֖ם יִקָּחֶֽךָ׃\",[{\"label\":\"Deut 30:4\",\"n\":4}]],[\"664efa00-e389-4128-a2bd-08db81e5f05a\",\"וֶהֱבִֽיאֲךָ֞ יְהוָ֣ה אֱלֹהֶ֗יךָ אֶל־ הָאָ֛רֶץ אֲשֶׁר־ יָרְשׁ֥וּ אֲבֹתֶ֖יךָ וִֽירִשְׁתָּ֑הּ וְהֵיטִֽבְךָ֥ וְהִרְבְּךָ֖ מֵאֲבֹתֶֽיךָ׃\",[{\"label\":\"Deut 30:5\",\"n\":5}]],[\"fdec5a6e-99b0-40ce-8f14-14efd238f369\",\"וּמָ֨ל יְהוָ֧ה אֱלֹהֶ֛יךָ אֶת־ לְבָבְךָ֖ וְאֶת־ לְבַ֣ב זַרְעֶ֑ךָ לְאַהֲבָ֞ה אֶת־ יְהוָ֧ה אֱלֹהֶ֛יךָ בְּכָל־ לְבָבְךָ֥ וּבְכָל־ נַפְשְׁךָ֖ לְמַ֥עַן חַיֶּֽיךָ׃\",[{\"label\":\"Deut 30:6\",\"n\":6}]],[\"de78f8da-9ac9-4daa-b09d-a246c8afaf8f\",\"וְנָתַן֙ יְהוָ֣ה אֱלֹהֶ֔יךָ אֵ֥ת כָּל־ הָאָל֖וֹתֿ הָאֵ֑לֶּה עַל־ אֹיְבֶ֥יךָ וְעַל־ שֹׂנְאֶ֖יךָ אֲשֶׁ֥ר רְדָפֽוּךָ׃\",[{\"label\":\"Deut 30:7\",\"n\":7}]],[\"2148e36f-2b6f-46d4-9bc1-8189e6315cb8\",\"וְאַתָּ֣ה תָשׁ֔וּב וְשָׁמַעְתָּ֖ בְּק֣וֹל יְהוָ֑ה וְעָשִׂ֙יתָ֙ אֶת־ כָּל־\",[{\"label\":\"Deut 30:8\",\"n\":8}]]]",
+   "locations": [
+    {
+     "book": "Deuteronomy",
+     "chapter": 30,
+     "verse": 2,
+     "endChapter": 30,
+     "endVerse": 2,
+     "label": "Deuteronomy 30:2",
+     "phrase": "עד ייי",
+     "wordIndex": 1,
+     "method": "westminster-page-coverage"
+    }
+   ]
+  },
+  "5a6e79b6-c85c-4855-9c07-7995ffd1609f": {
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "label": "הפיצך ייי OH4 #152 FF / OP #186",
+   "coverage": "Deut 29:24|Deut 29:25|Deut 29:26|Deut 29:27|Deut 29:28|Deut 30:1|Deut 30:2|Deut 30:3|Deut 30:4|Deut 30:5|Deut 30:6|Deut 30:7|Deut 30:8",
+   "sourceSnapshot": "[[\"5fd6f408-6b83-46eb-a853-96ccee7d194e\",\"וְאָ֣מְר֔וּ עַ֚ל אֲשֶׁ֣ר עָֽזְב֔וּ אֶת־ בְּרִ֥ית יְהוָ֖ה אֱלֹהֵ֣י אֲבֹתָ֑ם אֲשֶׁר֙ כָּרַ֣ת עִמָּ֔ם בְּהוֹצִיא֥וֹ אֹתָ֖ם מֵאֶ֥רֶץ מִצְרָֽיִם׃\",[{\"label\":\"Deut 29:24\",\"n\":24}]],[\"e5341744-cec0-4da7-8932-93116b10407d\",\"וַיֵּלְכ֗וּ וַיַּֽעַבְדוּ֙ אֱלֹהִ֣ים אֲחֵרִ֔ים וַיִּֽשְׁתַּחֲוּ֖וּ לָהֶ֑ם אֱלֹהִים֙ אֲשֶׁ֣ר לֹֽא־ יְדָע֔וּם וְלֹ֥א חָלַ֖ק לָהֶֽם׃\",[{\"label\":\"Deut 29:25\",\"n\":25}]],[\"e69d7f64-75a2-4b0b-bcfc-9dea28bfa153\",\"וַיִּֽחַר־ אַ֥ף יְהוָ֖ה בָּאָ֣רֶץ הַהִ֑וא לְהָבִ֤יא עָלֶ֙יהָ֙ אֶת־ כָּל־ הַקְּלָלָ֔ה הַכְּתוּבָ֖ה בַּסֵּ֥פֶר הַזֶּֽה׃\",[{\"label\":\"Deut 29:26\",\"n\":26}]],[\"9c593b7d-5098-4e3a-b2d0-80a185ce0f1c\",\"וַיִּ֯תְּשֵׁ֤ם יְהוָה֙ מֵעַ֣ל אַדְמָתָ֔ם בְּאַ֥ף וּבְחֵמָ֖ה וּבְקֶ֣צֶף גָּד֑וֹל וַיַּשְׁלִ֯כֵֿ֛ם אֶל־ אֶ֥רֶץ אַחֶ֖רֶת כַּיּ֥וֹם הַזֶּֽה׃\",[{\"label\":\"Deut 29:27\",\"n\":27}]],[\"fdd2e324-c19c-44d0-b262-ad317e750b7d\",\"הַ֨נִּסְתָּרֹ֔ת לַיהוָ֖ה אֱלֹהֵ֑ינוּ וְהַ֯נִּׄגְֿׄלֹ֞ׄתֿׄ לָ֤ׄנֿׄוּׄ וּׄלְׄבָׄנֵׄ֙יׄנׄוּׄ֙ עַד־ עוֹלָ֔ם לַעֲשׂ֕וֹת אֶת־ כָּל־ דִּבְרֵ֖י הַתּוֹרָ֥ה הַזֹּֽאת׃\",[{\"label\":\"Deut 29:28\",\"n\":28}]],[\"0ff7479f-d1a0-4518-bf33-8d415de1a76a\",\"וְהָיָה֩ כִֽי־ יָבֹ֨אוּ עָלֶ֜יךָ כָּל־ הַדְּבָרִ֣ים הָאֵ֗לֶּה הַבְּרָכָה֙ וְהַקְּלָלָ֔ה אֲשֶׁ֥ר נָתַ֖תִּי לְפָנֶ֑יךָ וַהֲשֵׁבֹתָ֙ אֶל־ לְבָבֶ֔ךָ בְּכָל־ הַגּוֹיִ֔ם אֲשֶׁ֧ר הִדִּיחֲךָ֛ יְהוָ֥ה אֱלֹהֶ֖יךָ שָֽׁ֯מָּה\",[{\"label\":\"Deut 30:1\",\"n\":1}]],[\"cb1ea3a7-fb22-4a01-8e98-6de46a17157a\",\"וְשַׁבְתָּ֞ עַדֿ־֯ יְהוָ֤ה אֱלֹהֶ֙יךָ֙ וְשָׁמַעְתָּ֣ בְקֹל֔וֹ כְּכֹ֛ל אֲשֶׁר־ אָנֹכִ֥י מְצַוְּךָ֖ הַיּ֑וֹם אַתָּ֣ה וּבָנֶ֔יךָ בְּכָל־ לְבָבְךָ֖ וּבְכָל־ נַפְשֶֽׁךָ׃\",[{\"label\":\"Deut 30:2\",\"n\":2}]],[\"e43b8ddd-234e-4608-b2ee-48f0d6b712d0\",\"וְשָׁ֨ב יְהוָ֧ה אֱלֹהֶ֛יךָ אֶת־ שְׁבוּתְךָ֖ וְרִחֲמֶ֑ךָ וְשָׁ֗ב וְקִבֶּצְךָ֙ מִכָּל־ הָ֣עַמִּ֔ים אֲשֶׁ֧ר הֱפִֿיצְ֯ךָֿ֛ יְהוָ֥ה אֱלֹהֶ֖יךָ שָֽׁמָּה׃\",[{\"label\":\"Deut 30:3\",\"n\":3}]],[\"7edf6189-c4f8-4fa4-a47d-c64b01d90084\",\"אִם־ יִהְיֶ֥ה נִֽדַּחֲךָ֖ בִּקְצֵ֣ה הַשָּׁמָ֑יִם מִשָּׁ֗ם יְקַבֶּצְךָ֙ יְהוָ֣ה אֱלֹהֶ֔יךָ וּמִשָּׁ֖ם יִקָּחֶֽךָ׃\",[{\"label\":\"Deut 30:4\",\"n\":4}]],[\"664efa00-e389-4128-a2bd-08db81e5f05a\",\"וֶהֱבִֽיאֲךָ֞ יְהוָ֣ה אֱלֹהֶ֗יךָ אֶל־ הָאָ֛רֶץ אֲשֶׁר־ יָרְשׁ֥וּ אֲבֹתֶ֖יךָ וִֽירִשְׁתָּ֑הּ וְהֵיטִֽבְךָ֥ וְהִרְבְּךָ֖ מֵאֲבֹתֶֽיךָ׃\",[{\"label\":\"Deut 30:5\",\"n\":5}]],[\"fdec5a6e-99b0-40ce-8f14-14efd238f369\",\"וּמָ֨ל יְהוָ֧ה אֱלֹהֶ֛יךָ אֶת־ לְבָבְךָ֖ וְאֶת־ לְבַ֣ב זַרְעֶ֑ךָ לְאַהֲבָ֞ה אֶת־ יְהוָ֧ה אֱלֹהֶ֛יךָ בְּכָל־ לְבָבְךָ֥ וּבְכָל־ נַפְשְׁךָ֖ לְמַ֥עַן חַיֶּֽיךָ׃\",[{\"label\":\"Deut 30:6\",\"n\":6}]],[\"de78f8da-9ac9-4daa-b09d-a246c8afaf8f\",\"וְנָתַן֙ יְהוָ֣ה אֱלֹהֶ֔יךָ אֵ֥ת כָּל־ הָאָל֖וֹתֿ הָאֵ֑לֶּה עַל־ אֹיְבֶ֥יךָ וְעַל־ שֹׂנְאֶ֖יךָ אֲשֶׁ֥ר רְדָפֽוּךָ׃\",[{\"label\":\"Deut 30:7\",\"n\":7}]],[\"2148e36f-2b6f-46d4-9bc1-8189e6315cb8\",\"וְאַתָּ֣ה תָשׁ֔וּב וְשָׁמַעְתָּ֖ בְּק֣וֹל יְהוָ֑ה וְעָשִׂ֙יתָ֙ אֶת־ כָּל־\",[{\"label\":\"Deut 30:8\",\"n\":8}]]]",
+   "locations": [
+    {
+     "book": "Deuteronomy",
+     "chapter": 30,
+     "verse": 3,
+     "endChapter": 30,
+     "endVerse": 3,
+     "label": "Deuteronomy 30:3",
+     "phrase": "הפיצך ייי",
+     "wordIndex": 11,
+     "method": "westminster-page-coverage"
+    }
+   ]
+  }
+ },
+ "citations": {
+  "83732292-076c-427a-91a3-d5ca88a8da3b": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "מי אנכי Weil #386",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 11,
+     "endChapter": 3,
+     "endVerse": 11,
+     "label": "Exodus 3:11",
+     "phrase": "מי אנכי",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "e829fc99-8834-42da-8e5e-a1a30bd31ba6",
+     "sourceQuote": "כי אל#",
+     "sourceReference": "Ex 3:11"
+    },
+    {
+     "book": "I Samuel",
+     "chapter": 18,
+     "verse": 18,
+     "endChapter": 18,
+     "endVerse": 18,
+     "label": "I Samuel 18:18",
+     "phrase": "מי אנכי",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "ad585b1a-575b-4e14-b6f0-c87a04edc14e",
+     "sourceQuote": "ומי ##",
+     "sourceReference": "1 Sam 18:18"
+    },
+    {
+     "book": "II Samuel",
+     "chapter": 7,
+     "verse": 18,
+     "endChapter": 7,
+     "endVerse": 18,
+     "label": "II Samuel 7:18",
+     "phrase": "מי אנכי",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "7c50d077-287b-472c-95a0-c642d14758b1",
+     "sourceQuote": "ויבא #מלך דשמואל",
+     "sourceReference": "2 Sam 7:18"
+    }
+   ]
+  },
+  "34982575-6ee7-458b-aceb-bc876bc9ae3a": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "אל מקום הכנעני",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 8,
+     "endChapter": 3,
+     "endVerse": 8,
+     "label": "Exodus 3:8",
+     "phrase": "אל מקום הכנעני",
+     "wordIndex": 17,
+     "method": "westminster-cited-word",
+     "sourceReading": "fb76399b-8119-4c4e-a0d5-97cde993c106",
+     "sourceQuote": "לׄ דסׄ",
+     "sourceReference": "Ex 3:8"
+    }
+   ]
+  },
+  "42244c6f-5c8d-4d72-b34f-dd8ce81c79c2": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "והוצא OH 2 #2U / Weil #802",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 10,
+     "endChapter": 3,
+     "endVerse": 10,
+     "label": "Exodus 3:10",
+     "phrase": "והוצא",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "382057ef-bac4-4ac7-82b3-632ff6bdd5a2",
+     "sourceQuote": "בׄ",
+     "sourceReference": "Ex 3:10"
+    }
+   ]
+  },
+  "a91dcb8e-f1c6-432c-aa3f-3ec11f6b16aa": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "מכאביו",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 7,
+     "endChapter": 3,
+     "endVerse": 7,
+     "label": "Exodus 3:7",
+     "phrase": "מכאביו",
+     "wordIndex": 17,
+     "method": "westminster-cited-word",
+     "sourceReading": "9dd883b2-0090-49b8-a523-709f5e3dc060",
+     "sourceQuote": "מכאב#",
+     "sourceReference": "Ex 3:7"
+    }
+   ]
+  },
+  "2eeca9dc-321a-49b3-91e9-c09502ed5a76": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "כי ידעתי",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 7,
+     "endChapter": 3,
+     "endVerse": 7,
+     "label": "Exodus 3:7",
+     "phrase": "כי ידעתי",
+     "wordIndex": 14,
+     "method": "westminster-cited-word",
+     "sourceReading": "0fd67c2c-e92b-4ea1-9551-03fa4a99b424",
+     "sourceQuote": "#כאביו",
+     "sourceReference": "Ex 3:7"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 31,
+     "verse": 21,
+     "endChapter": 31,
+     "endVerse": 21,
+     "label": "Deuteronomy 31:21",
+     "phrase": "כי ידעתי",
+     "wordIndex": 17,
+     "method": "westminster-cited-word",
+     "sourceReading": "afcbc7f8-b85a-43b1-b0f2-f74d11dc83b1",
+     "sourceQuote": "יצרו",
+     "sourceReference": "Deut 31:21"
+    }
+   ]
+  },
+  "b769b14a-c213-434d-9d9a-ec157a7334d0": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "ויסתר Gins II Samech p. 341 #190",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 6,
+     "endChapter": 3,
+     "endVerse": 6,
+     "label": "Exodus 3:6",
+     "phrase": "ויסתר",
+     "wordIndex": 10,
+     "method": "westminster-cited-word",
+     "sourceReading": "b8f6be53-bc52-4619-af49-83d330da8358",
+     "sourceQuote": "בׄ",
+     "sourceReference": "Ex 3:6"
+    },
+    {
+     "book": "Job",
+     "chapter": 3,
+     "verse": 10,
+     "endChapter": 3,
+     "endVerse": 10,
+     "label": "Job 3:10",
+     "phrase": "ויסתר",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "d35b023b-9d13-453f-9f60-9b7a419cfd12",
+     "sourceQuote": "עמל",
+     "sourceReference": "Job 3:10"
+    }
+   ]
+  },
+  "a4e0e9f8-eb9b-4734-a7a6-3fee37f82703": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "עומד Gins. 2 Ayin, p. 413 #658",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 5,
+     "endChapter": 3,
+     "endVerse": 5,
+     "label": "Exodus 3:5",
+     "phrase": "עומד",
+     "wordIndex": 12,
+     "method": "westminster-cited-word",
+     "sourceReading": "31a8968f-ba15-4f24-b24d-f914610bd55d",
+     "sourceQuote": "תקרב",
+     "sourceReference": "Ex 3:5"
+    },
+    {
+     "book": "Song of Songs",
+     "chapter": 2,
+     "verse": 9,
+     "endChapter": 2,
+     "endVerse": 9,
+     "label": "Song of Songs 2:9",
+     "phrase": "עומד",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "0b51d766-d5c8-4ab8-89a6-85ebfeec49ab",
+     "sourceQuote": "דומה פלגׄ",
+     "sourceReference": "Song 2:9"
+    },
+    {
+     "book": "Daniel",
+     "chapter": 11,
+     "verse": 16,
+     "endChapter": 11,
+     "endVerse": 16,
+     "label": "Daniel 11:16",
+     "phrase": "עומד",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "e9a8aa3f-e74d-413e-bbb9-3453a3e6510a",
+     "sourceQuote": "ויעש הבא",
+     "sourceReference": "Dan 11:16"
+    },
+    {
+     "book": "II Chronicles",
+     "chapter": 4,
+     "verse": 4,
+     "endChapter": 4,
+     "endVerse": 4,
+     "label": "II Chronicles 4:4",
+     "phrase": "עומד",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "4fe1eefd-b2b9-4aa7-8387-165459fda43c",
+     "sourceQuote": "שני עשר",
+     "sourceReference": "2 Chr 4:4"
+    },
+    {
+     "book": "II Chronicles",
+     "chapter": 23,
+     "verse": 13,
+     "endChapter": 23,
+     "endVerse": 13,
+     "label": "II Chronicles 23:13",
+     "phrase": "עומד",
+     "wordIndex": 3,
+     "method": "westminster-cited-word",
+     "sourceReading": "e4ae8591-bde1-4355-9269-c790829575c5",
+     "sourceQuote": "ותרא דדׄ ימׄ",
+     "sourceReference": "2 Chr 23:13"
+    }
+   ]
+  },
+  "0681f894-9441-49f6-b734-a5a9e303fdcd": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "נעליך",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 5,
+     "endChapter": 3,
+     "endVerse": 5,
+     "label": "Exodus 3:5",
+     "phrase": "נעליך",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "9aeb583d-3395-4b24-98cf-ec47674e0e35",
+     "sourceQuote": "כל הלם בקרׄ חסיר ושוא יהושע וישעיה נעליך",
+     "sourceReference": "Ex 3:5"
+    }
+   ]
+  },
+  "84de4c29-f86e-48b1-85ca-2f3d18e4eb13": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "הלם Gins 1, p.313 #254",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 5,
+     "endChapter": 3,
+     "endVerse": 5,
+     "label": "Exodus 3:5",
+     "phrase": "הלם",
+     "wordIndex": 3,
+     "method": "westminster-cited-word",
+     "sourceReading": "9f248a80-b051-4ccb-80a1-1ce293afb685",
+     "sourceQuote": "בׄ חסׄ",
+     "sourceReference": "Ex 3:5"
+    }
+   ]
+  },
+  "e0aaa745-e36c-4223-b033-a1e25bd9865f": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "ויקרא אליו אלהים",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 4,
+     "endChapter": 3,
+     "endVerse": 4,
+     "label": "Exodus 3:4",
+     "phrase": "ויקרא אליו אלהים",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "8db82312-e8ef-4610-b03f-3022ed9b9691",
+     "sourceQuote": "לׄ דסׄ",
+     "sourceReference": "Ex 3:4"
+    }
+   ]
+  },
+  "6810b792-9ada-4651-b572-58a456044b42": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "אסרה Gins 2, p. 334 #110",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 3,
+     "endChapter": 3,
+     "endVerse": 3,
+     "label": "Exodus 3:3",
+     "phrase": "אסרה",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "a3af7a43-2061-475b-9562-26bf53de8830",
+     "sourceQuote": "אסרה",
+     "sourceReference": "Ex 3:3"
+    }
+   ]
+  },
+  "007a5696-1404-4049-9d03-d2b637789175": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "חרבה",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 1,
+     "endChapter": 3,
+     "endVerse": 1,
+     "label": "Exodus 3:1",
+     "phrase": "חרבה",
+     "wordIndex": 18,
+     "method": "westminster-cited-word",
+     "sourceReading": "1510e607-9652-4e10-b1dc-a5e0a5284434",
+     "sourceQuote": "לׄ חסׄ",
+     "sourceReference": "Ex 3:1"
+    }
+   ]
+  },
+  "09b6452a-5d28-4f84-badf-9986b8d84ff0": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "הר האלהים Gins 1 p. 319 #337",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 1,
+     "endChapter": 3,
+     "endVerse": 1,
+     "label": "Exodus 3:1",
+     "phrase": "הר האלהים",
+     "wordIndex": 16,
+     "method": "westminster-cited-word",
+     "sourceReading": "3970d965-280b-496d-af45-660120e41691",
+     "sourceQuote": "דׄ דסׄ",
+     "sourceReference": "Ex 3:1"
+    }
+   ]
+  },
+  "6747ca64-141c-4efb-a003-78910593756a": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "אל הר OH #159B / Weil #385",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 1,
+     "endChapter": 3,
+     "endVerse": 1,
+     "label": "Exodus 3:1",
+     "phrase": "אל הר",
+     "wordIndex": 15,
+     "method": "westminster-cited-word",
+     "sourceReading": "00f5a7d4-f12e-4df7-a22f-9a7c497f7783",
+     "sourceQuote": "יׄזׄ דסׄ בקׄ",
+     "sourceReference": "Ex 3:1"
+    }
+   ]
+  },
+  "f3e81df7-58ab-412b-bcdf-8f0a0b4345e2": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "אל הר OH #159B / Weil #385",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 1,
+     "endChapter": 3,
+     "endVerse": 1,
+     "label": "Exodus 3:1",
+     "phrase": "אל הר",
+     "wordIndex": 15,
+     "method": "westminster-cited-word",
+     "sourceReading": "5cedbf5d-56bc-4470-b147-5cb1bf083a88",
+     "sourceQuote": "ומשה היה רעה את צאן",
+     "sourceReference": "Ex 3:1"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 24,
+     "verse": 13,
+     "endChapter": 24,
+     "endVerse": 13,
+     "label": "Exodus 24:13",
+     "phrase": "אל הר",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "0b9adb7d-09fc-4709-8515-3ac6a8d883b2",
+     "sourceQuote": "ויקם משה ויהושע משרתו",
+     "sourceReference": "Ex 24:13"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 19,
+     "verse": 23,
+     "endChapter": 19,
+     "endVerse": 23,
+     "label": "Exodus 19:23",
+     "phrase": "אל הר",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "ef8b1c79-1afe-4c08-abd1-0dc1aa7aa4da",
+     "sourceQuote": "ויאמר משה אל ייי",
+     "sourceReference": "Ex 19:23"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 34,
+     "verse": 2,
+     "endChapter": 34,
+     "endVerse": 2,
+     "label": "Exodus 34:2",
+     "phrase": "אל הר",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "4a87b20c-9a0c-4760-a680-588590be7588",
+     "sourceQuote": "והיה נכון לבקר",
+     "sourceReference": "Ex 34:2"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 34,
+     "verse": 4,
+     "endChapter": 34,
+     "endVerse": 4,
+     "label": "Exodus 34:4",
+     "phrase": "אל הר",
+     "wordIndex": 9,
+     "method": "westminster-cited-word",
+     "sourceReading": "dd6e95f8-2e4b-438f-affb-a0c9f38c92c1",
+     "sourceQuote": "ויפסל שני לחת",
+     "sourceReference": "Ex 34:4"
+    },
+    {
+     "book": "Numbers",
+     "chapter": 27,
+     "verse": 12,
+     "endChapter": 27,
+     "endVerse": 12,
+     "label": "Numbers 27:12",
+     "phrase": "אל הר",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "a251e097-6ee2-45c8-b437-16d97a2bda8b",
+     "sourceQuote": "ויאמר ייי אל משה עלה",
+     "sourceReference": "Num 27:12"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 34,
+     "verse": 1,
+     "endChapter": 34,
+     "endVerse": 1,
+     "label": "Deuteronomy 34:1",
+     "phrase": "אל הר",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "678dc695-9908-4aa5-8ae4-eb75d426505d",
+     "sourceQuote": "ויעל משה מערבות",
+     "sourceReference": "Deut 34:1"
+    },
+    {
+     "book": "Joshua",
+     "chapter": 15,
+     "verse": 10,
+     "endChapter": 15,
+     "endVerse": 10,
+     "label": "Joshua 15:10",
+     "phrase": "אל הר",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "b06a08e7-ddcb-4f92-b9ee-ab15f18c9ba1",
+     "sourceQuote": "מבעלה ונסב הגבול מבעלה",
+     "sourceReference": "Josh 15:10"
+    },
+    {
+     "book": "Isaiah",
+     "chapter": 16,
+     "verse": 1,
+     "endChapter": 16,
+     "endVerse": 1,
+     "label": "Isaiah 16:1",
+     "phrase": "אל הר",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "2c23dc55-aef0-4629-b1a4-76017bdfb96a",
+     "sourceQuote": "שלחו כר משל ﻿ארץ",
+     "sourceReference": "Isa 16:1"
+    },
+    {
+     "book": "Ezekiel",
+     "chapter": 40,
+     "verse": 2,
+     "endChapter": 40,
+     "endVerse": 2,
+     "label": "Ezekiel 40:2",
+     "phrase": "אל הר",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "3dce523d-1470-45c2-ab26-883349605420",
+     "sourceQuote": "במראות אלהים הביאני אל ﻿ארץ",
+     "sourceReference": "Ezek 40:2"
+    },
+    {
+     "book": "Isaiah",
+     "chapter": 2,
+     "verse": 3,
+     "endChapter": 2,
+     "endVerse": 3,
+     "label": "Isaiah 2:3",
+     "phrase": "אל הר",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "d072489b-a598-4fbb-9193-2889abdf72dd",
+     "sourceQuote": "והלכו עמים רבים דישעיה",
+     "sourceReference": "Isa 2:3"
+    },
+    {
+     "book": "Isaiah",
+     "chapter": 56,
+     "verse": 7,
+     "endChapter": 56,
+     "endVerse": 7,
+     "label": "Isaiah 56:7",
+     "phrase": "אל הר",
+     "wordIndex": 1,
+     "method": "westminster-cited-word",
+     "sourceReading": "ff3c2594-7de0-46ef-af6b-4bdfaf7751b9",
+     "sourceQuote": "והביאותים",
+     "sourceReference": "Isa 56:7"
+    },
+    {
+     "book": "Micah",
+     "chapter": 4,
+     "verse": 2,
+     "endChapter": 4,
+     "endVerse": 2,
+     "label": "Micah 4:2",
+     "phrase": "אל הר",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "53e2e5d8-3d20-46d7-865d-b3f461120c3b",
+     "sourceQuote": "והלכו גוים רבים ####",
+     "sourceReference": "Mic 4:2"
+    },
+    {
+     "book": "Song of Songs",
+     "chapter": 4,
+     "verse": 6,
+     "endChapter": 4,
+     "endVerse": 6,
+     "label": "Song of Songs 4:6",
+     "phrase": "אל הר",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "0307d95c-3ce7-406f-9712-873252ae8ba5",
+     "sourceQuote": "שיפוח עד שיפוח היום",
+     "sourceReference": "Song 4:6"
+    },
+    {
+     "book": "Psalms",
+     "chapter": 43,
+     "verse": 3,
+     "endChapter": 43,
+     "endVerse": 3,
+     "label": "Psalms 43:3",
+     "phrase": "אל הר",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "2bf896bc-ac99-469e-ba88-82c0a6fc3211",
+     "sourceQuote": "שלח אורך ואמתך המה ינחוני",
+     "sourceReference": "Ps 43:3"
+    }
+   ]
+  },
+  "6919d2e0-1745-4c52-90fc-ec20662559aa": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "ומשה OH 2 #102 / Weil #3363",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 1,
+     "endChapter": 3,
+     "endVerse": 1,
+     "label": "Exodus 3:1",
+     "phrase": "ומשה",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "89907724-2ecd-49de-8e91-51ac8ea59f33",
+     "sourceQuote": "חד מן זׄ רישׄ פסוקׄ",
+     "sourceReference": "Ex 3:1"
+    }
+   ]
+  },
+  "f1acb2c1-b469-4598-aa04-53da35c9edf2": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "ומשה OH 2 #102 / Weil #3363",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 1,
+     "endChapter": 3,
+     "endVerse": 1,
+     "label": "Exodus 3:1",
+     "phrase": "ומשה",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "4b8cf080-ecad-49de-877f-5c274e4599c9",
+     "sourceQuote": "רעה ומשה היה רעה",
+     "sourceReference": "Ex 3:1"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 7,
+     "verse": 7,
+     "endChapter": 7,
+     "endVerse": 7,
+     "label": "Exodus 7:7",
+     "phrase": "ומשה",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "ceac3bfe-ebba-4aad-abaf-e98b5ee08a33",
+     "sourceQuote": "שמנים ומשה בן ש#נים שנה ואהרן",
+     "sourceReference": "Ex 7:7"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 11,
+     "verse": 10,
+     "endChapter": 11,
+     "endVerse": 10,
+     "label": "Exodus 11:10",
+     "phrase": "ומשה",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "6052234a-5436-4e01-94ad-b0d334845828",
+     "sourceQuote": "עשו  ומשה ואהרן עשו את כל ﻿##פתים האלה",
+     "sourceReference": "Ex 11:10"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 19,
+     "verse": 3,
+     "endChapter": 19,
+     "endVerse": 3,
+     "label": "Exodus 19:3",
+     "phrase": "ומשה",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "5dd52686-998c-4f08-8028-d396ddfe4b58",
+     "sourceQuote": "עלה ומשה עלה אל ﻿האלהים ויקרא אליו",
+     "sourceReference": "Ex 19:3"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 33,
+     "verse": 7,
+     "endChapter": 33,
+     "endVerse": 7,
+     "label": "Exodus 33:7",
+     "phrase": "ומשה",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "b8a3b80b-d3d9-4289-b074-f5761f573f66",
+     "sourceQuote": "יקח ומשה יקח את",
+     "sourceReference": "Ex 33:7"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 34,
+     "verse": 7,
+     "endChapter": 34,
+     "endVerse": 7,
+     "label": "Deuteronomy 34:7",
+     "phrase": "ומשה",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "f4cea795-5dd6-4f99-94d9-e4c859ac4596",
+     "sourceQuote": "במת# ##שה בן ﻿מאה ועשרים שנה",
+     "sourceReference": "Deut 34:7"
+    }
+   ]
+  },
+  "2a80d1df-0b5e-4556-89f4-7c6daf780f36": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "אל האלהים Gins 2 Ayin, p. 406 #543",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 23,
+     "endChapter": 2,
+     "endVerse": 23,
+     "label": "Exodus 2:23",
+     "phrase": "אל האלהים",
+     "wordIndex": 15,
+     "method": "westminster-cited-word",
+     "sourceReading": "2b5602ef-ab58-4eed-8a8d-e0ddbea809f5",
+     "sourceQuote": "שועתם",
+     "sourceReference": "Ex 2:23"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 19,
+     "verse": 3,
+     "endChapter": 19,
+     "endVerse": 3,
+     "label": "Exodus 19:3",
+     "phrase": "אל האלהים",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "762aea8f-64d7-4819-85eb-2cbe657fb6f4",
+     "sourceQuote": "ומשה עלה",
+     "sourceReference": "Ex 19:3"
+    },
+    {
+     "book": "I Samuel",
+     "chapter": 10,
+     "verse": 3,
+     "endChapter": 10,
+     "endVerse": 3,
+     "label": "I Samuel 10:3",
+     "phrase": "אל האלהים",
+     "wordIndex": 12,
+     "method": "westminster-cited-word",
+     "sourceReading": "7adfd62a-0bf6-482d-aa2c-93f9b85566de",
+     "sourceQuote": "וחלפת",
+     "sourceReference": "1 Sam 10:3"
+    }
+   ]
+  },
+  "27ea2fd2-ac80-4c67-b0f7-52dce4865005": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "גרשם OH 2 #65 / Weil #3914 / Gins 1, p. 214,  #227",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 22,
+     "endChapter": 2,
+     "endVerse": 22,
+     "label": "Exodus 2:22",
+     "phrase": "גרשם",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "7d766412-43e5-4378-88d8-6f7e2e536849",
+     "sourceQuote": "ותלד",
+     "sourceReference": "Ex 2:22"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 18,
+     "verse": 3,
+     "endChapter": 18,
+     "endVerse": 3,
+     "label": "Exodus 18:3",
+     "phrase": "גרשם",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "a694f9fb-350f-420f-97c0-667222571d50",
+     "sourceQuote": "ואת שני בניה",
+     "sourceReference": "Ex 18:3"
+    },
+    {
+     "book": "Judges",
+     "chapter": 18,
+     "verse": 30,
+     "endChapter": 18,
+     "endVerse": 30,
+     "label": "Judges 18:30",
+     "phrase": "גרשם",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "114cc64a-fa30-42be-8678-8ab4fddb58c1",
+     "sourceQuote": "ויהונתן",
+     "sourceReference": "Judg 18:30"
+    },
+    {
+     "book": "Ezra",
+     "chapter": 8,
+     "verse": 2,
+     "endChapter": 8,
+     "endVerse": 2,
+     "label": "Ezra 8:2",
+     "phrase": "גרשם",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "8fc8a034-8a0a-4451-8728-bed04ef59083",
+     "sourceQuote": "מבני פינחס גרשם",
+     "sourceReference": "Ezra 8:2"
+    }
+   ]
+  },
+  "525eed79-cd42-4cee-b17d-6b16d2b49d41": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "קראן",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 20,
+     "endChapter": 2,
+     "endVerse": 20,
+     "label": "Exodus 2:20",
+     "phrase": "קראן",
+     "wordIndex": 9,
+     "method": "westminster-cited-word",
+     "sourceReading": "e2c0630d-0c98-4f02-9927-52a0f7b57952",
+     "sourceQuote": "לׄ",
+     "sourceReference": "Ex 2:20"
+    }
+   ]
+  },
+  "48967218-60e2-4306-9fab-a247ab2d7d96": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "עזבתן",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 20,
+     "endChapter": 2,
+     "endVerse": 20,
+     "label": "Exodus 2:20",
+     "phrase": "עזבתן",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "0d68c2ed-0dd2-4009-9592-8c461b8682ae",
+     "sourceQuote": "לׄ",
+     "sourceReference": "Ex 2:20"
+    }
+   ]
+  },
+  "0f1d2191-ab00-4529-91f5-c4996051bf23": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "ואיו Weil #3106",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 20,
+     "endChapter": 2,
+     "endVerse": 20,
+     "label": "Exodus 2:20",
+     "phrase": "ואיו",
+     "wordIndex": 3,
+     "method": "westminster-cited-word",
+     "sourceReading": "1516c814-75dc-4b85-a5ad-1d21f83bc088",
+     "sourceQuote": "הׄ",
+     "sourceReference": "Ex 2:20"
+    }
+   ]
+  },
+  "8969d40b-5c61-4af9-8d50-8c122d33f85b": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "מיד הרעים",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 19,
+     "endChapter": 2,
+     "endVerse": 19,
+     "label": "Exodus 2:19",
+     "phrase": "מיד הרעים",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "6c365394-9f67-4057-9e6a-568fe1e3079a",
+     "sourceQuote": "לׄ דסׄ",
+     "sourceReference": "Ex 2:19"
+    }
+   ]
+  },
+  "83bbbe70-d1b1-41a3-a92f-0cf1739576d9": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "מהרתן",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 18,
+     "endChapter": 2,
+     "endVerse": 18,
+     "label": "Exodus 2:18",
+     "phrase": "מהרתן",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "93c5ea7a-d545-4568-9975-409a7e6b0a5f",
+     "sourceQuote": "לׄ",
+     "sourceReference": "Ex 2:18"
+    }
+   ]
+  },
+  "882dcce8-50ae-43e3-a3de-82e25e66c618": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "צאנם",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 17,
+     "endChapter": 2,
+     "endVerse": 17,
+     "label": "Exodus 2:17",
+     "phrase": "צאנם",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "cc47938d-bc94-461c-bbbc-2252a19cc86b",
+     "sourceQuote": "לׄ",
+     "sourceReference": "Ex 2:17"
+    }
+   ]
+  },
+  "041fb10f-6294-4e64-857f-5df36783a48e": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "ויושען",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 17,
+     "endChapter": 2,
+     "endVerse": 17,
+     "label": "Exodus 2:17",
+     "phrase": "ויושען",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "8e0b4dcf-1b67-4845-95f4-8951dd4ecd75",
+     "sourceQuote": "לׄ וכן כתׄ",
+     "sourceReference": "Ex 2:17"
+    }
+   ]
+  },
+  "7c18e788-ea0e-440d-a4c1-3b239a24f993": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "ותמלאנה",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 16,
+     "endChapter": 2,
+     "endVerse": 16,
+     "label": "Exodus 2:16",
+     "phrase": "ותמלאנה",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "f2646e3d-7aca-449e-81cc-58b91349d643",
+     "sourceQuote": "בׄ בקׄ וסׄ",
+     "sourceReference": "Ex 2:16"
+    }
+   ]
+  },
+  "2037a12f-af5c-4e58-a22f-fa9a27e13066": {
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "label": "ותדלנה",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 2,
+     "verse": 16,
+     "endChapter": 2,
+     "endVerse": 16,
+     "label": "Exodus 2:16",
+     "phrase": "ותדלנה",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "009e22fa-c826-44bd-aaf6-74d23da95324",
+     "sourceQuote": "לׄ",
+     "sourceReference": "Ex 2:16"
+    }
+   ]
+  },
+  "d1c386c2-b8c2-48d6-a68b-154abaef055f": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "מזה \\ מה זה OP #99 / OH #82 / Weil #214",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 2,
+     "endChapter": 4,
+     "endVerse": 2,
+     "label": "Exodus 4:2",
+     "phrase": "מזה",
+     "wordIndex": 3,
+     "method": "westminster-cited-listed-form",
+     "sourceReading": "c0b9b957-0bad-44a4-b73b-d940ed612294",
+     "sourceQuote": "מזה ויאמר אליו ייי מזה בידך",
+     "sourceReference": "Ex 4:2"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 2,
+     "endChapter": 4,
+     "endVerse": 2,
+     "label": "Exodus 4:2",
+     "phrase": "מה זה",
+     "wordIndex": 4,
+     "method": "westminster-cited-listed-form",
+     "sourceReading": "c0b9b957-0bad-44a4-b73b-d940ed612294",
+     "sourceQuote": "מזה ויאמר אליו ייי מזה בידך",
+     "sourceReference": "Ex 4:2"
+    }
+   ]
+  },
+  "930c81ff-68b0-434a-bc9c-f9acb1396ec5": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "מה זה OP #99 / OH #82 / Weil #214",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 2,
+     "endChapter": 4,
+     "endVerse": 2,
+     "label": "Exodus 4:2",
+     "phrase": "מה זה",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "38e97dc0-01fa-4dda-bfdd-602b35bd7dd2",
+     "sourceQuote": "מה זה קׄ",
+     "sourceReference": "Ex 4:2"
+    }
+   ]
+  },
+  "8b810d09-cda2-4f49-8df6-7158c80d660e": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "והן Weil #3791",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 1,
+     "endChapter": 4,
+     "endVerse": 1,
+     "label": "Exodus 4:1",
+     "phrase": "והן",
+     "wordIndex": 3,
+     "method": "westminster-cited-word",
+     "sourceReading": "5b80eef9-c36e-42d6-bc54-cdef56a3a17c",
+     "sourceQuote": "יאמינו",
+     "sourceReference": "Ex 4:1"
+    },
+    {
+     "book": "Daniel",
+     "chapter": 2,
+     "verse": 6,
+     "endChapter": 2,
+     "endVerse": 6,
+     "label": "Daniel 2:6",
+     "phrase": "והן",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "42f8310c-66f5-44e9-a4de-9fcc5b755097",
+     "sourceQuote": "חלמא",
+     "sourceReference": "Dan 2:6"
+    },
+    {
+     "book": "Daniel",
+     "chapter": 3,
+     "verse": 15,
+     "endChapter": 3,
+     "endVerse": 15,
+     "label": "Daniel 3:15",
+     "phrase": "והן",
+     "wordIndex": 24,
+     "method": "westminster-cited-word",
+     "sourceReading": "9ff38ef8-47c6-4fdd-817c-a593af81d4b5",
+     "sourceQuote": "תסגדון",
+     "sourceReference": "Dan 3:15"
+    },
+    {
+     "book": "Daniel",
+     "chapter": 3,
+     "verse": 18,
+     "endChapter": 3,
+     "endVerse": 18,
+     "label": "Daniel 3:18",
+     "phrase": "והן",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "d1edb656-db26-472e-a23a-103947c11fb7",
+     "sourceQuote": "ידיע",
+     "sourceReference": "Dan 3:18"
+    },
+    {
+     "book": "II Chronicles",
+     "chapter": 7,
+     "verse": 13,
+     "endChapter": 7,
+     "endVerse": 13,
+     "label": "II Chronicles 7:13",
+     "phrase": "והן",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "d9231449-1427-46c3-ad0a-c3b4e81c780a",
+     "sourceQuote": "אצוה",
+     "sourceReference": "2 Chr 7:13"
+    }
+   ]
+  },
+  "6c3f8c2f-3532-4d60-b363-abec5fec1a3c": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "משׁכנתה or ומגרת",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 22,
+     "endChapter": 3,
+     "endVerse": 22,
+     "label": "Exodus 3:22",
+     "phrase": "משׁכנתה",
+     "wordIndex": 2,
+     "method": "westminster-cited-listed-form",
+     "sourceReading": "a68282cf-49eb-41f0-b183-a9accef9485a",
+     "sourceQuote": "לׄ",
+     "sourceReference": "Ex 3:22"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 22,
+     "endChapter": 3,
+     "endVerse": 22,
+     "label": "Exodus 3:22",
+     "phrase": "ומגרת",
+     "wordIndex": 3,
+     "method": "westminster-cited-listed-form",
+     "sourceReading": "a68282cf-49eb-41f0-b183-a9accef9485a",
+     "sourceQuote": "לׄ",
+     "sourceReference": "Ex 3:22"
+    }
+   ]
+  },
+  "f03be105-b9f3-4630-a93a-d8fc630aa6cb": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "ושאלה",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 22,
+     "endChapter": 3,
+     "endVerse": 22,
+     "label": "Exodus 3:22",
+     "phrase": "ושאלה",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "e711dd01-c7b4-4270-9322-ff4182b7a236",
+     "sourceQuote": "לׄ",
+     "sourceReference": "Ex 3:22"
+    }
+   ]
+  },
+  "b9335cc2-2869-4ac4-bdb1-d1bb31438cb2": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "תלכון",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 21,
+     "endChapter": 3,
+     "endVerse": 21,
+     "label": "Exodus 3:21",
+     "phrase": "תלכון",
+     "wordIndex": 9,
+     "method": "westminster-cited-word",
+     "sourceReading": "d6a29f7f-82d9-4690-9092-1b61696ac3d4",
+     "sourceQuote": "בׄ",
+     "sourceReference": "Ex 3:21"
+    },
+    {
+     "book": "Isaiah",
+     "chapter": 52,
+     "verse": 12,
+     "endChapter": 52,
+     "endVerse": 12,
+     "label": "Isaiah 52:12",
+     "phrase": "תלכון",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "2dd547aa-1c70-417e-9787-f4aa3506eb09",
+     "sourceQuote": "ובמנוסה",
+     "sourceReference": "Isa 52:12"
+    }
+   ]
+  },
+  "d8922e52-d6c0-41e5-a5cd-3a3e45453650": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "נפלאתי",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 20,
+     "endChapter": 3,
+     "endVerse": 20,
+     "label": "Exodus 3:20",
+     "phrase": "נפלאתי",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "404ebc44-3cbb-4f97-bcb6-e8f356565763",
+     "sourceQuote": "בׄ",
+     "sourceReference": "Ex 3:20"
+    }
+   ]
+  },
+  "0668225e-e574-48f5-9f0b-b8024ae72a9f": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "להלך Weil#3547",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 19,
+     "endChapter": 3,
+     "endVerse": 19,
+     "label": "Exodus 3:19",
+     "phrase": "להלך",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "d43604f4-0133-40bb-99de-d05567065350",
+     "sourceQuote": "בׄ חסׄ",
+     "sourceReference": "Ex 3:19"
+    },
+    {
+     "book": "Numbers",
+     "chapter": 22,
+     "verse": 13,
+     "endChapter": 22,
+     "endVerse": 13,
+     "label": "Numbers 22:13",
+     "phrase": "להלך",
+     "wordIndex": 14,
+     "method": "westminster-cited-word",
+     "sourceReading": "ea634fb5-3c0e-43a4-9a8d-343879f78287",
+     "sourceQuote": "לתתי",
+     "sourceReference": "Num 22:13"
+    }
+   ]
+  },
+  "9d76ef19-d1d7-4ed1-8ae1-9e64c2d539e0": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": " נקרה OP #180 / Gins 1, p. #35a",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 18,
+     "endChapter": 3,
+     "endVerse": 18,
+     "label": "Exodus 3:18",
+     "phrase": "נקרה",
+     "wordIndex": 14,
+     "method": "westminster-cited-word",
+     "sourceReading": "d85d704d-4198-44a1-8352-6519a987c4ba",
+     "sourceQuote": "נקרה דהעבריים",
+     "sourceReference": "Ex 3:18"
+    }
+   ]
+  },
+  "805a7e3e-72e6-4c94-8a2c-b8252fb2e7ff": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "העבריים",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 18,
+     "endChapter": 3,
+     "endVerse": 18,
+     "label": "Exodus 3:18",
+     "phrase": "העבריים",
+     "wordIndex": 13,
+     "method": "westminster-cited-word",
+     "sourceReading": "526cd0df-5e13-47b8-a2f6-efae202a8040",
+     "sourceQuote": "לׄ ומלׄ",
+     "sourceReference": "Ex 3:18"
+    }
+   ]
+  },
+  "feedcf2e-f94d-4888-a663-c4505213c8b6": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "ושמעו",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 18,
+     "endChapter": 3,
+     "endVerse": 18,
+     "label": "Exodus 3:18",
+     "phrase": "ושמעו",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "8bddb1c6-2998-4d62-b03a-f700b6faef44",
+     "sourceQuote": "בׄ",
+     "sourceReference": "Ex 3:18"
+    },
+    {
+     "book": "Numbers",
+     "chapter": 14,
+     "verse": 13,
+     "endChapter": 14,
+     "endVerse": 13,
+     "label": "Numbers 14:13",
+     "phrase": "ושמעו",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "43e72722-b043-415f-8e19-decd1a71876d",
+     "sourceQuote": "מצרים",
+     "sourceReference": "Num 14:13"
+    }
+   ]
+  },
+  "b6fdcf21-2bfe-45f1-a4c3-3f888e42cbba": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "אעלה OH 2 #8B / Weil #389",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 17,
+     "endChapter": 3,
+     "endVerse": 17,
+     "label": "Exodus 3:17",
+     "phrase": "אעלה",
+     "wordIndex": 1,
+     "method": "westminster-cited-word",
+     "sourceReading": "3fbcc8df-225a-42f0-8288-c6e43c39ae4e",
+     "sourceQuote": "מעני",
+     "sourceReference": "Ex 3:17"
+    },
+    {
+     "book": "Judges",
+     "chapter": 2,
+     "verse": 1,
+     "endChapter": 2,
+     "endVerse": 1,
+     "label": "Judges 2:1",
+     "phrase": "אעלה",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "ff175a2e-ee8f-4a65-83cc-f7f267d3fe63",
+     "sourceQuote": "הגלגל",
+     "sourceReference": "Judg 2:1"
+    },
+    {
+     "book": "I Samuel",
+     "chapter": 28,
+     "verse": 11,
+     "endChapter": 28,
+     "endVerse": 11,
+     "label": "I Samuel 28:11",
+     "phrase": "אעלה",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "74b42dd6-cb96-477a-94cd-0e6d5f3e6e2e",
+     "sourceQuote": "את מי",
+     "sourceReference": "1 Sam 28:11"
+    },
+    {
+     "book": "II Samuel",
+     "chapter": 24,
+     "verse": 24,
+     "endChapter": 24,
+     "endVerse": 24,
+     "label": "II Samuel 24:24",
+     "phrase": "אעלה",
+     "wordIndex": 11,
+     "method": "westminster-cited-word",
+     "sourceReading": "41a338f6-911a-4ed0-b488-b9c7722ba8a0",
+     "sourceQuote": "ארונה",
+     "sourceReference": "2 Sam 24:24"
+    },
+    {
+     "book": "Jeremiah",
+     "chapter": 30,
+     "verse": 17,
+     "endChapter": 30,
+     "endVerse": 17,
+     "label": "Jeremiah 30:17",
+     "phrase": "אעלה",
+     "wordIndex": 1,
+     "method": "westminster-cited-word",
+     "sourceReading": "f915540c-90be-42a3-9275-d14b4e41ba40",
+     "sourceQuote": "כי אעׄ",
+     "sourceReference": "Jer 30:17"
+    },
+    {
+     "book": "Jeremiah",
+     "chapter": 46,
+     "verse": 8,
+     "endChapter": 46,
+     "endVerse": 8,
+     "label": "Jeremiah 46:8",
+     "phrase": "אעלה",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "c53e85ca-def5-405a-9934-079bbb36da00",
+     "sourceQuote": "כיאור",
+     "sourceReference": "Jer 46:8"
+    },
+    {
+     "book": "Psalms",
+     "chapter": 66,
+     "verse": 15,
+     "endChapter": 66,
+     "endVerse": 15,
+     "label": "Psalms 66:15",
+     "phrase": "אעלה",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "04398235-bedb-4e8a-b805-155d43e14671",
+     "sourceQuote": "מחים",
+     "sourceReference": "Ps 66:15"
+    },
+    {
+     "book": "Psalms",
+     "chapter": 137,
+     "verse": 6,
+     "endChapter": 137,
+     "endVerse": 6,
+     "label": "Psalms 137:6",
+     "phrase": "אעלה",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "399b24a8-41af-45d2-8de9-ce462384fe9d",
+     "sourceQuote": "לחכי",
+     "sourceReference": "Ps 137:6"
+    }
+   ]
+  },
+  "e3ce643e-f7ea-4e7f-a83e-0da7fce3eb70": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "העשוי",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 16,
+     "endChapter": 3,
+     "endVerse": 16,
+     "label": "Exodus 3:16",
+     "phrase": "העשוי",
+     "wordIndex": 21,
+     "method": "westminster-cited-word",
+     "sourceReading": "2ad942a3-b5c2-481b-93a2-40d6ef150bb7",
+     "sourceQuote": "בׄ",
+     "sourceReference": "Ex 3:16"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 38,
+     "verse": 24,
+     "endChapter": 38,
+     "endVerse": 24,
+     "label": "Exodus 38:24",
+     "phrase": "העשוי",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "2b67719b-d020-4229-be21-e907f9f4d9f8",
+     "sourceQuote": "הזהב",
+     "sourceReference": "Ex 38:24"
+    }
+   ]
+  },
+  "871b9360-6e7e-442f-beb5-a0d6c052b0d6": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "אבותיכם Weil #1586 / Gins 1, p. 20 #45f",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 13,
+     "endChapter": 3,
+     "endVerse": 13,
+     "label": "Exodus 3:13",
+     "phrase": "אבותיכם",
+     "wordIndex": 13,
+     "method": "westminster-cited-word",
+     "sourceReading": "72f3f892-d8b4-4dd8-b84b-6879614e5ed2",
+     "sourceQuote": "לׄ מלא",
+     "sourceReference": "Ex 3:13"
+    },
+    {
+     "book": "Joshua",
+     "chapter": 24,
+     "verse": 14,
+     "endChapter": 24,
+     "endVerse": 14,
+     "label": "Joshua 24:14",
+     "phrase": "אבותיכם",
+     "wordIndex": 13,
+     "method": "westminster-cited-word",
+     "sourceReading": "8904f7a5-b92e-4bea-bb28-ac1d0853d9ff",
+     "sourceQuote": "יהושע ושפטים מלא",
+     "sourceReference": "Josh 24:14"
+    },
+    {
+     "book": "Joshua",
+     "chapter": 24,
+     "verse": 2,
+     "endChapter": 24,
+     "endVerse": 2,
+     "label": "Joshua 24:2",
+     "phrase": "אבותיכם",
+     "wordIndex": 13,
+     "method": "westminster-cited-word",
+     "sourceReading": "8904f7a5-b92e-4bea-bb28-ac1d0853d9ff",
+     "sourceQuote": "יהושע ושפטים מלא",
+     "sourceReference": "Josh 24:2"
+    },
+    {
+     "book": "Joshua",
+     "chapter": 24,
+     "verse": 15,
+     "endChapter": 24,
+     "endVerse": 15,
+     "label": "Joshua 24:15",
+     "phrase": "אבותיכם",
+     "wordIndex": 17,
+     "method": "westminster-cited-word",
+     "sourceReading": "8904f7a5-b92e-4bea-bb28-ac1d0853d9ff",
+     "sourceQuote": "יהושע ושפטים מלא",
+     "sourceReference": "Josh 24:15"
+    },
+    {
+     "book": "Joshua",
+     "chapter": 24,
+     "verse": 6,
+     "endChapter": 24,
+     "endVerse": 6,
+     "label": "Joshua 24:6",
+     "phrase": "אבותיכם",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "8904f7a5-b92e-4bea-bb28-ac1d0853d9ff",
+     "sourceQuote": "יהושע ושפטים מלא",
+     "sourceReference": "Josh 24:6"
+    },
+    {
+     "book": "Joshua",
+     "chapter": 24,
+     "verse": 6,
+     "endChapter": 24,
+     "endVerse": 6,
+     "label": "Joshua 24:6",
+     "phrase": "אבותיכם",
+     "wordIndex": 9,
+     "method": "westminster-cited-word",
+     "sourceReading": "8904f7a5-b92e-4bea-bb28-ac1d0853d9ff",
+     "sourceQuote": "יהושע ושפטים מלא",
+     "sourceReference": "Josh 24:6"
+    },
+    {
+     "book": "Joshua",
+     "chapter": 18,
+     "verse": 3,
+     "endChapter": 18,
+     "endVerse": 3,
+     "label": "Joshua 18:3",
+     "phrase": "אבותיכם",
+     "wordIndex": 18,
+     "method": "westminster-cited-word",
+     "sourceReading": "8904f7a5-b92e-4bea-bb28-ac1d0853d9ff",
+     "sourceQuote": "יהושע ושפטים מלא",
+     "sourceReference": "Josh 18:3"
+    },
+    {
+     "book": "I Samuel",
+     "chapter": 12,
+     "verse": 8,
+     "endChapter": 12,
+     "endVerse": 8,
+     "label": "I Samuel 12:8",
+     "phrase": "אבותיכם",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "94d32e42-5ac3-40a0-8d82-ac5eb21caba9",
+     "sourceQuote": "ובתריה",
+     "sourceReference": "1 Sam 12:8"
+    },
+    {
+     "book": "I Samuel",
+     "chapter": 12,
+     "verse": 7,
+     "endChapter": 12,
+     "endVerse": 7,
+     "label": "I Samuel 12:7",
+     "phrase": "אבותיכם",
+     "wordIndex": 14,
+     "method": "westminster-cited-word",
+     "sourceReading": "1e8db056-496a-47e0-a725-95b26d59c422",
+     "sourceQuote": "התיצבו",
+     "sourceReference": "1 Sam 12:7"
+    },
+    {
+     "book": "Isaiah",
+     "chapter": 65,
+     "verse": 7,
+     "endChapter": 65,
+     "endVerse": 7,
+     "label": "Isaiah 65:7",
+     "phrase": "אבותיכם",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "a104456c-62af-4d92-92f9-8d3111e1a57a",
+     "sourceQuote": "עונתיכם דישעיה חסׄ",
+     "sourceReference": "Isa 65:7"
+    },
+    {
+     "book": "Hosea",
+     "chapter": 9,
+     "verse": 10,
+     "endChapter": 9,
+     "endVerse": 10,
+     "label": "Hosea 9:10",
+     "phrase": "אבותיכם",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "c4952e65-92ad-41fb-b811-e49f4805cedd",
+     "sourceQuote": "כענבים",
+     "sourceReference": "Hos 9:10"
+    },
+    {
+     "book": "Zechariah",
+     "chapter": 1,
+     "verse": 2,
+     "endChapter": 1,
+     "endVerse": 2,
+     "label": "Zechariah 1:2",
+     "phrase": "אבותיכם",
+     "wordIndex": 3,
+     "method": "westminster-cited-word",
+     "sourceReading": "cc495c9c-8aa0-4238-bbdc-0cbb8d3418c2",
+     "sourceQuote": "קצף",
+     "sourceReference": "Zech 1:2"
+    },
+    {
+     "book": "Zechariah",
+     "chapter": 1,
+     "verse": 5,
+     "endChapter": 1,
+     "endVerse": 5,
+     "label": "Zechariah 1:5",
+     "phrase": "אבותיכם",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "6c4bca9c-60f3-42b9-904b-11e2fdd490c4",
+     "sourceQuote": "הלעולם",
+     "sourceReference": "Zech 1:5"
+    }
+   ]
+  },
+  "60b61fdd-7498-483b-a68d-07be9adc9f80": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "ואמרתי להם",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 13,
+     "endChapter": 3,
+     "endVerse": 13,
+     "label": "Exodus 3:13",
+     "phrase": "ואמרתי להם",
+     "wordIndex": 10,
+     "method": "westminster-cited-word",
+     "sourceReading": "c53291c6-fcf0-40ee-9a0e-8949d43b67dd",
+     "sourceQuote": "בׄ",
+     "sourceReference": "Ex 3:13"
+    }
+   ]
+  },
+  "b4a8471e-51ea-40cd-972e-b2264cf370a9": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "על ההר OH 2 #283 / Weil #1342",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 12,
+     "endChapter": 3,
+     "endVerse": 12,
+     "label": "Exodus 3:12",
+     "phrase": "על ההר",
+     "wordIndex": 17,
+     "method": "westminster-cited-word",
+     "sourceReading": "1d36270f-02b7-4143-b29c-c5fc2d144410",
+     "sourceQuote": "ויאמר",
+     "sourceReference": "Ex 3:12"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 19,
+     "verse": 16,
+     "endChapter": 19,
+     "endVerse": 16,
+     "label": "Exodus 19:16",
+     "phrase": "על ההר",
+     "wordIndex": 10,
+     "method": "westminster-cited-word",
+     "sourceReading": "756a0db6-b62f-4d89-994b-35efce22ab2e",
+     "sourceQuote": "ויהי",
+     "sourceReference": "Ex 19:16"
+    },
+    {
+     "book": "Joshua",
+     "chapter": 18,
+     "verse": 13,
+     "endChapter": 18,
+     "endVerse": 13,
+     "label": "Joshua 18:13",
+     "phrase": "על ההר",
+     "wordIndex": 15,
+     "method": "westminster-cited-word",
+     "sourceReading": "28f9e376-3c7a-4b43-a21c-e7d815fd80af",
+     "sourceQuote": "ועבר",
+     "sourceReference": "Josh 18:13"
+    },
+    {
+     "book": "Ezekiel",
+     "chapter": 11,
+     "verse": 23,
+     "endChapter": 11,
+     "endVerse": 23,
+     "label": "Ezekiel 11:23",
+     "phrase": "על ההר",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "99150ee0-d2ad-4c3d-8cf8-45c399d5e52c",
+     "sourceQuote": "ויעל",
+     "sourceReference": "Ezek 11:23"
+    }
+   ]
+  },
+  "a132ecca-93f4-4345-93f3-e47388c23bf4": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "תעבדון את האלהים",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 12,
+     "endChapter": 3,
+     "endVerse": 12,
+     "label": "Exodus 3:12",
+     "phrase": "תעבדון את האלהים",
+     "wordIndex": 14,
+     "method": "westminster-cited-word",
+     "sourceReading": "c5838ea2-21f7-4d0b-aba5-818ebd1fcc58",
+     "sourceQuote": "גׄ",
+     "sourceReference": "Ex 3:12"
+    }
+   ]
+  },
+  "8d76da29-ed79-4bd5-8832-850e8534b1c7": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "השליכהו Gins 2, p. 630 #555",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 3,
+     "endChapter": 4,
+     "endVerse": 3,
+     "label": "Exodus 4:3",
+     "phrase": "השליכהו",
+     "wordIndex": 1,
+     "method": "westminster-cited-word",
+     "sourceReading": "83401e22-5a14-4893-84ad-f714a6fcf004",
+     "sourceQuote": "בׄ מלׄ",
+     "sourceReference": "Ex 4:3"
+    }
+   ]
+  },
+  "b5f125de-0a8f-407a-af23-85b0149f8c7c": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "יהוה אלהי אבתם Weil #1218",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 5,
+     "endChapter": 4,
+     "endVerse": 5,
+     "label": "Exodus 4:5",
+     "phrase": "יהוה אלהי אבתם",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "84e185b4-b0ae-4e9b-9b7c-3200ae07df9d",
+     "sourceQuote": "למען יאמינו",
+     "sourceReference": "Ex 4:5"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 29,
+     "verse": 24,
+     "endChapter": 29,
+     "endVerse": 24,
+     "label": "Deuteronomy 29:24",
+     "phrase": "יהוה אלהי אבתם",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "4d8ed804-d97c-4706-aed4-71307526c3bf",
+     "sourceQuote": "ואמרו",
+     "sourceReference": "Deut 29:24"
+    }
+   ]
+  },
+  "e75226d0-78f7-43a5-81da-74f286571f6d": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "ויבא OH 2 #1A / Weil #639",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 6,
+     "endChapter": 4,
+     "endVerse": 6,
+     "label": "Exodus 4:6",
+     "phrase": "ויבא",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "3b0e02c8-7224-45c9-9149-eb3ac4372d3a",
+     "sourceQuote": "נׄאׄ בקׄ",
+     "sourceReference": "Ex 4:6"
+    }
+   ]
+  },
+  "de83a8bc-de67-4de7-8f68-ce0ecdc48074": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "לך Gins 2, p. 120 #40",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 8,
+     "endChapter": 4,
+     "endVerse": 8,
+     "label": "Exodus 4:8",
+     "phrase": "לך",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "2600cdbf-a6e3-429f-83fb-2fb8aac55db5",
+     "sourceQuote": "יׄגׄ דמשׄ כהון",
+     "sourceReference": "Ex 4:8"
+    }
+   ]
+  },
+  "532c1b22-b88f-4e05-9084-37e055ab6b28": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "האת Gins 1 p. 33 #220",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 8,
+     "endChapter": 4,
+     "endVerse": 8,
+     "label": "Exodus 4:8",
+     "phrase": "האת",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "11caf629-e920-4ac6-aa2e-5f1819bf17d4",
+     "sourceQuote": "והיה בׄ בו",
+     "sourceReference": "Ex 4:8"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 8,
+     "endChapter": 4,
+     "endVerse": 8,
+     "label": "Exodus 4:8",
+     "phrase": "האת",
+     "wordIndex": 12,
+     "method": "westminster-cited-word",
+     "sourceReading": "11caf629-e920-4ac6-aa2e-5f1819bf17d4",
+     "sourceQuote": "והיה בׄ בו",
+     "sourceReference": "Ex 4:8"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 8,
+     "verse": 19,
+     "endChapter": 8,
+     "endVerse": 19,
+     "label": "Exodus 8:19",
+     "phrase": "האת",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "1574172a-b03a-4309-b488-b0296c69ee3f",
+     "sourceQuote": "למחר",
+     "sourceReference": "Ex 8:19"
+    }
+   ]
+  },
+  "47c5b19b-a1ef-4cf2-845b-334b5310504c": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "הכנעני והחתי והאמרי והפרזי והחוי והיבוסי OH 2 #114 / OP #274",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 17,
+     "endChapter": 3,
+     "endVerse": 17,
+     "label": "Exodus 3:17",
+     "phrase": "הכנעני והחתי והאמרי והפרזי והחוי והיבוסי",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "537d3440-ed45-4a17-8f65-b0585fe40c52",
+     "sourceQuote": "ואמר אעלה אתכם מעני מצרים",
+     "sourceReference": "Ex 3:17"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 8,
+     "endChapter": 3,
+     "endVerse": 8,
+     "label": "Exodus 3:8",
+     "phrase": "הכנעני והחתי והאמרי והפרזי והחוי והיבוסי",
+     "wordIndex": 19,
+     "method": "westminster-cited-word",
+     "sourceReading": "5d368f52-7566-4434-92fc-015b16481d82",
+     "sourceQuote": "וארד להצילו מיד מצרים",
+     "sourceReference": "Ex 3:8"
+    }
+   ]
+  },
+  "97d66d5f-9bd2-489b-bc86-5974a0d3d51b": {
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "label": "אעלה Okhla Halle2 #8 / Ognibeni #8B / Ginsburg II Ayin #586, p. 408",
+   "locations": [
+    {
+     "book": "Exodus",
+     "chapter": 3,
+     "verse": 17,
+     "endChapter": 3,
+     "endVerse": 17,
+     "label": "Exodus 3:17",
+     "phrase": "אעלה",
+     "wordIndex": 1,
+     "method": "westminster-cited-word",
+     "sourceReading": "e25eda03-7150-482a-a48d-e20109a5a26a",
+     "sourceQuote": "ואמר אעלה אתכם מעני מצרים",
+     "sourceReference": "Ex 3:17"
+    },
+    {
+     "book": "Judges",
+     "chapter": 2,
+     "verse": 1,
+     "endChapter": 2,
+     "endVerse": 1,
+     "label": "Judges 2:1",
+     "phrase": "אעלה",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "063dd220-b62a-4c3b-bc10-af1854077226",
+     "sourceQuote": "מלאך ויעל מלאך ייי מן הגלגל",
+     "sourceReference": "Judg 2:1"
+    },
+    {
+     "book": "I Samuel",
+     "chapter": 28,
+     "verse": 11,
+     "endChapter": 28,
+     "endVerse": 11,
+     "label": "I Samuel 28:11",
+     "phrase": "אעלה",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "3334b082-0484-4606-bef1-1334e6a9fe8d",
+     "sourceQuote": "את מי ותאמר האשה את מי אעלה",
+     "sourceReference": "1 Sam 28:11"
+    },
+    {
+     "book": "II Samuel",
+     "chapter": 24,
+     "verse": 24,
+     "endChapter": 24,
+     "endVerse": 24,
+     "label": "II Samuel 24:24",
+     "phrase": "אעלה",
+     "wordIndex": 11,
+     "method": "westminster-cited-word",
+     "sourceReading": "93df8c7a-d6d7-415e-a8ef-aa767cbd73d8",
+     "sourceQuote": "ארונה ויאמר המלך אל ארונה",
+     "sourceReference": "2 Sam 24:24"
+    },
+    {
+     "book": "Jeremiah",
+     "chapter": 30,
+     "verse": 17,
+     "endChapter": 30,
+     "endVerse": 17,
+     "label": "Jeremiah 30:17",
+     "phrase": "אעלה",
+     "wordIndex": 1,
+     "method": "westminster-cited-word",
+     "sourceReading": "c7003452-6ada-4a12-9bd1-5708442fd793",
+     "sourceQuote": "ארוכה כי אעלה ארוכה לך",
+     "sourceReference": "Jer 30:17"
+    },
+    {
+     "book": "Jeremiah",
+     "chapter": 46,
+     "verse": 8,
+     "endChapter": 46,
+     "endVerse": 8,
+     "label": "Jeremiah 46:8",
+     "phrase": "אעלה",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "e0c147fd-1bba-4a22-97c0-8d4db5a724d8",
+     "sourceQuote": "כיאור מצרים כיאור יעלה",
+     "sourceReference": "Jer 46:8"
+    },
+    {
+     "book": "Psalms",
+     "chapter": 66,
+     "verse": 15,
+     "endChapter": 66,
+     "endVerse": 15,
+     "label": "Psalms 66:15",
+     "phrase": "אעלה",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "ac18e47a-061b-4e5f-91d2-69a9691d1d2e",
+     "sourceQuote": "מחים עלות מחים אעלה לך",
+     "sourceReference": "Ps 66:15"
+    },
+    {
+     "book": "Psalms",
+     "chapter": 137,
+     "verse": 6,
+     "endChapter": 137,
+     "endVerse": 6,
+     "label": "Psalms 137:6",
+     "phrase": "אעלה",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "9372f2fb-5938-4332-bed8-9f643c46bf21",
+     "sourceQuote": "ירושלם  תדבק לשוני לחכי אם",
+     "sourceReference": "Ps 137:6"
+    }
+   ]
+  },
+  "b07a1eae-3586-46b1-a7cb-60e2d92866a7": {
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "label": "וחשך Gen 1:2",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 1,
+     "verse": 2,
+     "endChapter": 1,
+     "endVerse": 2,
+     "label": "Genesis 1:2",
+     "phrase": "וחשך",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "ebf814a0-1938-40e8-ac82-e2a8e3e576f6",
+     "sourceQuote": "וחשך על פני תהום ורוח אלהים מרחפת",
+     "sourceReference": "Gen 1:2"
+    },
+    {
+     "book": "Job",
+     "chapter": 38,
+     "verse": 19,
+     "endChapter": 38,
+     "endVerse": 19,
+     "label": "Job 38:19",
+     "phrase": "וחשך",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "360d722e-21a0-43fe-984e-53c609e4f0c1",
+     "sourceQuote": "וחשך איזה מקומו",
+     "sourceReference": "Job 38:19"
+    }
+   ]
+  },
+  "e160c931-247d-4301-bd51-400eeed5e3a9": {
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "label": "﻿תהו ובהו Gen 1:2",
+   "locations": [
+    {
+     "book": "Jeremiah",
+     "chapter": 4,
+     "verse": 23,
+     "endChapter": 4,
+     "endVerse": 23,
+     "label": "Jeremiah 4:23",
+     "phrase": "תהו ובהו",
+     "wordIndex": 4,
+     "method": "westminster-cited-word",
+     "sourceReading": "3bc68cb3-34b0-4a2a-b2b5-890dd88b2bb8",
+     "sourceQuote": "### תי את הארץ והנה ﻿תהו ובהו",
+     "sourceReference": "Jer 4:23"
+    }
+   ]
+  },
+  "f98006b7-f63e-4daf-94a8-70ea478aa9ad": {
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "label": "ברא אלהים Gen 1:1 Ginsburg I, 192 #454; Weil #3",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 1,
+     "verse": 1,
+     "endChapter": 1,
+     "endVerse": 1,
+     "label": "Genesis 1:1",
+     "phrase": "ברא אלהים",
+     "wordIndex": 1,
+     "method": "westminster-cited-word",
+     "sourceReading": "5c70accc-c4e9-44af-95fa-98ca6e75f425",
+     "sourceQuote": "ברא אלהים",
+     "sourceReference": "Gen 1:1"
+    },
+    {
+     "book": "Genesis",
+     "chapter": 2,
+     "verse": 3,
+     "endChapter": 2,
+     "endVerse": 3,
+     "label": "Genesis 2:3",
+     "phrase": "ברא אלהים",
+     "wordIndex": 13,
+     "method": "westminster-cited-word",
+     "sourceReading": "a21b5d4b-4dff-4092-b294-f3fcb47f0e7b",
+     "sourceQuote": "הוא ### אשר ברא אלהים לעשות",
+     "sourceReference": "Gen 2:3"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 4,
+     "verse": 32,
+     "endChapter": 4,
+     "endVerse": 32,
+     "label": "Deuteronomy 4:32",
+     "phrase": "ברא אלהים",
+     "wordIndex": 11,
+     "method": "westminster-cited-word",
+     "sourceReading": "8409612b-f17e-43fe-93e0-392b096a171c",
+     "sourceQuote": "למן היום אשר ברא אלהים",
+     "sourceReference": "Deut 4:32"
+    }
+   ]
+  },
+  "cd39fd95-6e4f-4e2e-bafe-d2eb96404b64": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "גחנך",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 14,
+     "endChapter": 3,
+     "endVerse": 14,
+     "label": "Genesis 3:14",
+     "phrase": "גחנך",
+     "wordIndex": 16,
+     "method": "westminster-cited-word",
+     "sourceReading": "b3c95dfd-6b50-41e4-a9ab-ffe89400ce93",
+     "sourceQuote": "גחנך חס",
+     "sourceReference": "Gen 3:14"
+    }
+   ]
+  },
+  "b038944d-3e81-45d3-9f19-f0cd07f0ee38": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "צויתיך",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 11,
+     "endChapter": 3,
+     "endVerse": 11,
+     "label": "Genesis 3:11",
+     "phrase": "צויתיך",
+     "wordIndex": 10,
+     "method": "westminster-cited-word",
+     "sourceReading": "7353540d-9923-4540-8b52-47fb523f57a0",
+     "sourceQuote": "המן העץ",
+     "sourceReference": "Gen 3:11"
+    }
+   ]
+  },
+  "d736548c-938b-4b0d-843d-030bb7d6dc12": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "צויתיך Ginsburg II Tsadi #91",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 11,
+     "endChapter": 3,
+     "endVerse": 11,
+     "label": "Genesis 3:11",
+     "phrase": "צויתיך",
+     "wordIndex": 10,
+     "method": "westminster-cited-word",
+     "sourceReading": "4c746194-e38c-4eb9-ad54-372ecc8d9ba7",
+     "sourceQuote": "המן העץ",
+     "sourceReference": "Gen 3:11"
+    },
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 17,
+     "endChapter": 3,
+     "endVerse": 17,
+     "label": "Genesis 3:17",
+     "phrase": "צויתיך",
+     "wordIndex": 10,
+     "method": "westminster-cited-word",
+     "sourceReading": "66f21454-e1a8-416e-818e-365d869bcb43",
+     "sourceQuote": "ותאכל מן העץ אשר צויתיך",
+     "sourceReference": "Gen 3:17"
+    }
+   ]
+  },
+  "a8855437-ef41-48b3-bd87-0b63ffc84933": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "ערומים Ginsburg II Ayin #779",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 2,
+     "verse": 25,
+     "endChapter": 2,
+     "endVerse": 25,
+     "label": "Genesis 2:25",
+     "phrase": "ערומים",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "d9fe3639-ab79-4bd1-a063-7142c8e8acc0",
+     "sourceQuote": "ויהיו ",
+     "sourceReference": "Gen 2:25"
+    },
+    {
+     "book": "Job",
+     "chapter": 22,
+     "verse": 6,
+     "endChapter": 22,
+     "endVerse": 6,
+     "label": "Job 22:6",
+     "phrase": "ערומים",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "6817fdd1-97fc-4cd7-b1db-3fd20bde5441",
+     "sourceQuote": "ובגדי ערומים תפשיט",
+     "sourceReference": "Job 22:6"
+    }
+   ]
+  },
+  "9d6c4086-1d2f-4708-be64-aeb78682453c": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "עשית Okhla Halle2 Margin List #96 / Ginsburg II Ayin #816",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 13,
+     "endChapter": 3,
+     "endVerse": 13,
+     "label": "Genesis 3:13",
+     "phrase": "עשית",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "01373c7c-9488-4f5e-8a2d-f58f4a7a611c",
+     "sourceQuote": "ותאמר",
+     "sourceReference": "Gen 3:13"
+    },
+    {
+     "book": "Jeremiah",
+     "chapter": 2,
+     "verse": 23,
+     "endChapter": 2,
+     "endVerse": 23,
+     "label": "Jeremiah 2:23",
+     "phrase": "עשית",
+     "wordIndex": 13,
+     "method": "westminster-cited-word",
+     "sourceReading": "7a04456c-5349-4ed9-8f4c-989b84a95c94",
+     "sourceQuote": "תאמרי",
+     "sourceReference": "Jer 2:23"
+    },
+    {
+     "book": "Ruth",
+     "chapter": 2,
+     "verse": 19,
+     "endChapter": 2,
+     "endVerse": 19,
+     "label": "Ruth 2:19",
+     "phrase": "עשית",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "c4e4c8b5-c51e-47ef-86cf-9c8958a01e63",
+     "sourceQuote": "לקטת",
+     "sourceReference": "Ruth 2:19"
+    },
+    {
+     "book": "Ruth",
+     "chapter": 2,
+     "verse": 11,
+     "endChapter": 2,
+     "endVerse": 11,
+     "label": "Ruth 2:11",
+     "phrase": "עשית",
+     "wordIndex": 9,
+     "method": "westminster-cited-word",
+     "sourceReading": "47c1abfa-5e88-4e1f-97da-ef0465f8b827",
+     "sourceQuote": "בעז",
+     "sourceReference": "Ruth 2:11"
+    },
+    {
+     "book": "Ezekiel",
+     "chapter": 16,
+     "verse": 54,
+     "endChapter": 16,
+     "endVerse": 54,
+     "label": "Ezekiel 16:54",
+     "phrase": "עשית",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "1049b2d6-6090-400b-85b4-9edacab6d022",
+     "sourceQuote": "ונכלמת",
+     "sourceReference": "Ezek 16:54"
+    }
+   ]
+  },
+  "eb6ed80b-b98f-4598-8ffa-fbb35768e803": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "לאשה Okhla Halle2 #31J / Ginsburg I Alef #1143",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 13,
+     "endChapter": 3,
+     "endVerse": 13,
+     "label": "Genesis 3:13",
+     "phrase": "לאשה",
+     "wordIndex": 3,
+     "method": "westminster-cited-word",
+     "sourceReading": "114b4952-7171-4a62-952f-a4dfb68f5f69",
+     "sourceQuote": "עשית",
+     "sourceReference": "Gen 3:13"
+    },
+    {
+     "book": "Numbers",
+     "chapter": 5,
+     "verse": 21,
+     "endChapter": 5,
+     "endVerse": 21,
+     "label": "Numbers 5:21",
+     "phrase": "לאשה",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "a1d3aa68-fb91-46be-8d1e-d32d8c174d6b",
+     "sourceQuote": "והשביע",
+     "sourceReference": "Num 5:21"
+    },
+    {
+     "book": "Judges",
+     "chapter": 14,
+     "verse": 7,
+     "endChapter": 14,
+     "endVerse": 7,
+     "label": "Judges 14:7",
+     "phrase": "לאשה",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "1e8aab8c-e30c-494c-8842-0c76e9794efc",
+     "sourceQuote": "וירד",
+     "sourceReference": "Judg 14:7"
+    },
+    {
+     "book": "II Samuel",
+     "chapter": 11,
+     "verse": 3,
+     "endChapter": 11,
+     "endVerse": 3,
+     "label": "II Samuel 11:3",
+     "phrase": "לאשה",
+     "wordIndex": 3,
+     "method": "westminster-cited-word",
+     "sourceReading": "d1b32127-671c-4042-bb21-8d004ad1dafe",
+     "sourceQuote": "וידרש",
+     "sourceReference": "2 Sam 11:3"
+    },
+    {
+     "book": "II Kings",
+     "chapter": 8,
+     "verse": 6,
+     "endChapter": 8,
+     "endVerse": 6,
+     "label": "II Kings 8:6",
+     "phrase": "לאשה",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "9f0c889e-28f6-483b-9356-5e946fb03552",
+     "sourceQuote": "וישאל",
+     "sourceReference": "2 Kings 8:6"
+    }
+   ]
+  },
+  "004317f4-e996-4a5c-9f6e-76e1845a2fa3": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "המן Ginsburg II Mem #536",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 11,
+     "endChapter": 3,
+     "endVerse": 11,
+     "label": "Genesis 3:11",
+     "phrase": "המן",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "971f1c7d-00ff-4013-91b9-6b0215c84917",
+     "sourceQuote": "המן העץ",
+     "sourceReference": "Gen 3:11"
+    },
+    {
+     "book": "Numbers",
+     "chapter": 20,
+     "verse": 10,
+     "endChapter": 20,
+     "endVerse": 10,
+     "label": "Numbers 20:10",
+     "phrase": "המן",
+     "wordIndex": 13,
+     "method": "westminster-cited-word",
+     "sourceReading": "86732133-d16b-4cd6-a1f1-5d591f4585ed",
+     "sourceQuote": "המן הסלע",
+     "sourceReference": "Num 20:10"
+    },
+    {
+     "book": "II Kings",
+     "chapter": 6,
+     "verse": 27,
+     "endChapter": 6,
+     "endVerse": 27,
+     "label": "II Kings 6:27",
+     "phrase": "המן",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "07becaf3-b776-4b13-b689-37c3889d8091",
+     "sourceQuote": "המן הגרן",
+     "sourceReference": "2 Kings 6:27"
+    }
+   ]
+  },
+  "129594bc-16c0-4293-b3ad-1be252bc97bf": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "לך Okhla Halle2 #19A / Ginsburg II Lamed #33",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 11,
+     "endChapter": 3,
+     "endVerse": 11,
+     "label": "Genesis 3:11",
+     "phrase": "לך",
+     "wordIndex": 3,
+     "method": "westminster-cited-word",
+     "sourceReading": "d974e323-5c5c-4ead-a2ac-2f132921315d",
+     "sourceQuote": "מי הגיד לך",
+     "sourceReference": "Gen 3:11"
+    },
+    {
+     "book": "Genesis",
+     "chapter": 22,
+     "verse": 2,
+     "endChapter": 22,
+     "endVerse": 2,
+     "label": "Genesis 22:2",
+     "phrase": "לך",
+     "wordIndex": 12,
+     "method": "westminster-cited-word",
+     "sourceReading": "f2d00183-b563-4933-b48b-f6498a37facb",
+     "sourceQuote": "קח נא",
+     "sourceReference": "Gen 22:2"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 34,
+     "verse": 12,
+     "endChapter": 34,
+     "endVerse": 12,
+     "label": "Exodus 34:12",
+     "phrase": "לך",
+     "wordIndex": 1,
+     "method": "westminster-cited-word",
+     "sourceReading": "73866c52-99bb-4a28-ae39-de7c90008045",
+     "sourceQuote": "פן תכרת  בׄ בו",
+     "sourceReference": "Ex 34:12"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 34,
+     "verse": 22,
+     "endChapter": 34,
+     "endVerse": 22,
+     "label": "Exodus 34:22",
+     "phrase": "לך",
+     "wordIndex": 3,
+     "method": "westminster-cited-word",
+     "sourceReading": "9f9b5c3a-de1f-4797-80b4-aa5d4e1ca2d3",
+     "sourceQuote": "חג שבועות",
+     "sourceReference": "Ex 34:22"
+    },
+    {
+     "book": "Numbers",
+     "chapter": 18,
+     "verse": 8,
+     "endChapter": 18,
+     "endVerse": 8,
+     "label": "Numbers 18:8",
+     "phrase": "לך",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "11eaf748-750e-4974-a106-0c53820341ea",
+     "sourceQuote": "וידבר ייי אל אהרן",
+     "sourceReference": "Num 18:8"
+    },
+    {
+     "book": "Numbers",
+     "chapter": 18,
+     "verse": 8,
+     "endChapter": 18,
+     "endVerse": 8,
+     "label": "Numbers 18:8",
+     "phrase": "לך",
+     "wordIndex": 15,
+     "method": "westminster-cited-word",
+     "sourceReading": "11eaf748-750e-4974-a106-0c53820341ea",
+     "sourceQuote": "וידבר ייי אל אהרן",
+     "sourceReference": "Num 18:8"
+    },
+    {
+     "book": "Numbers",
+     "chapter": 22,
+     "verse": 28,
+     "endChapter": 22,
+     "endVerse": 28,
+     "label": "Numbers 22:28",
+     "phrase": "לך",
+     "wordIndex": 9,
+     "method": "westminster-cited-word",
+     "sourceReading": "4b8172bd-8c44-4162-8213-0efaac592f30",
+     "sourceQuote": "פי האתון",
+     "sourceReference": "Num 22:28"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 4,
+     "verse": 30,
+     "endChapter": 4,
+     "endVerse": 30,
+     "label": "Deuteronomy 4:30",
+     "phrase": "לך",
+     "wordIndex": 1,
+     "method": "westminster-cited-word",
+     "sourceReading": "1704dcee-dbae-4e95-a588-63df2d71ab78",
+     "sourceQuote": "בצר",
+     "sourceReference": "Deut 4:30"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 4,
+     "verse": 40,
+     "endChapter": 4,
+     "endVerse": 40,
+     "label": "Deuteronomy 4:40",
+     "phrase": "לך",
+     "wordIndex": 11,
+     "method": "westminster-cited-word",
+     "sourceReading": "c0605b59-6026-419b-b1dc-50b919249013",
+     "sourceQuote": "ושמרת",
+     "sourceReference": "Deut 4:40"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 4,
+     "verse": 40,
+     "endChapter": 4,
+     "endVerse": 40,
+     "label": "Deuteronomy 4:40",
+     "phrase": "לך",
+     "wordIndex": 23,
+     "method": "westminster-cited-word",
+     "sourceReading": "c0605b59-6026-419b-b1dc-50b919249013",
+     "sourceQuote": "ושמרת",
+     "sourceReference": "Deut 4:40"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 6,
+     "verse": 3,
+     "endChapter": 6,
+     "endVerse": 3,
+     "label": "Deuteronomy 6:3",
+     "phrase": "לך",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "cd31541c-493f-4320-bfb5-e78e78637a52",
+     "sourceQuote": "ושמעת",
+     "sourceReference": "Deut 6:3"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 6,
+     "verse": 3,
+     "endChapter": 6,
+     "endVerse": 3,
+     "label": "Deuteronomy 6:3",
+     "phrase": "לך",
+     "wordIndex": 15,
+     "method": "westminster-cited-word",
+     "sourceReading": "cd31541c-493f-4320-bfb5-e78e78637a52",
+     "sourceQuote": "ושמעת",
+     "sourceReference": "Deut 6:3"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 12,
+     "verse": 21,
+     "endChapter": 12,
+     "endVerse": 21,
+     "label": "Deuteronomy 12:21",
+     "phrase": "לך",
+     "wordIndex": 17,
+     "method": "westminster-cited-word",
+     "sourceReading": "44f56c15-92bc-49fe-bd26-f8f7ebcea9bd",
+     "sourceQuote": "כי ירחק",
+     "sourceReference": "Deut 12:21"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 17,
+     "verse": 9,
+     "endChapter": 17,
+     "endVerse": 9,
+     "label": "Deuteronomy 17:9",
+     "phrase": "לך",
+     "wordIndex": 12,
+     "method": "westminster-cited-word",
+     "sourceReading": "9631688a-53ff-4271-b66e-cf5930544f82",
+     "sourceQuote": "ובאת אל הכהן",
+     "sourceReference": "Deut 17:9"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 17,
+     "verse": 11,
+     "endChapter": 17,
+     "endVerse": 11,
+     "label": "Deuteronomy 17:11",
+     "phrase": "לך",
+     "wordIndex": 9,
+     "method": "westminster-cited-word",
+     "sourceReading": "d514c21e-b3d1-456d-ad22-99d18bd9cef9",
+     "sourceQuote": "על פי התורה",
+     "sourceReference": "Deut 17:11"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 17,
+     "verse": 11,
+     "endChapter": 17,
+     "endVerse": 11,
+     "label": "Deuteronomy 17:11",
+     "phrase": "לך",
+     "wordIndex": 17,
+     "method": "westminster-cited-word",
+     "sourceReading": "d514c21e-b3d1-456d-ad22-99d18bd9cef9",
+     "sourceQuote": "על פי התורה",
+     "sourceReference": "Deut 17:11"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 23,
+     "verse": 13,
+     "endChapter": 23,
+     "endVerse": 13,
+     "label": "Deuteronomy 23:13",
+     "phrase": "לך",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "7272bc77-464c-45c6-9fda-cdf98861f7fd",
+     "sourceQuote": "ויד",
+     "sourceReference": "Deut 23:13"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 23,
+     "verse": 14,
+     "endChapter": 23,
+     "endVerse": 14,
+     "label": "Deuteronomy 23:14",
+     "phrase": "לך",
+     "wordIndex": 2,
+     "method": "westminster-cited-word",
+     "sourceReading": "45a2d360-f2f9-4eeb-8ba7-1349c2345639",
+     "sourceQuote": "ויתד",
+     "sourceReference": "Deut 23:14"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 7,
+     "verse": 16,
+     "endChapter": 7,
+     "endVerse": 16,
+     "label": "Deuteronomy 7:16",
+     "phrase": "לך",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "f8163d6e-c51c-4191-a96c-f8ff2effa2c4",
+     "sourceQuote": "אכל",
+     "sourceReference": "Deut 7:16"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 7,
+     "verse": 16,
+     "endChapter": 7,
+     "endVerse": 16,
+     "label": "Deuteronomy 7:16",
+     "phrase": "לך",
+     "wordIndex": 20,
+     "method": "westminster-cited-word",
+     "sourceReading": "f8163d6e-c51c-4191-a96c-f8ff2effa2c4",
+     "sourceQuote": "אכל",
+     "sourceReference": "Deut 7:16"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 17,
+     "verse": 14,
+     "endChapter": 17,
+     "endVerse": 14,
+     "label": "Deuteronomy 17:14",
+     "phrase": "לך",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "72ff5fe4-9e1f-4cec-bc2a-b9a085d21ae2",
+     "sourceQuote": "מלכא",
+     "sourceReference": "Deut 17:14"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 26,
+     "verse": 2,
+     "endChapter": 26,
+     "endVerse": 2,
+     "label": "Deuteronomy 26:2",
+     "phrase": "לך",
+     "wordIndex": 12,
+     "method": "westminster-cited-word",
+     "sourceReading": "5a66a2bc-c81d-43df-b707-d32f78a89d3d",
+     "sourceQuote": "בסלא",
+     "sourceReference": "Deut 26:2"
+    }
+   ]
+  },
+  "54ba40d2-ec95-46a5-9be4-d1e9696180ed": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "אנכי Okhla Halle2 Margin List #184 / Ginsburg I Alef #966",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 10,
+     "endChapter": 3,
+     "endVerse": 10,
+     "label": "Genesis 3:10",
+     "phrase": "אנכי",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "ede9ec0e-76f0-4668-83b5-869b8d3191e5",
+     "sourceQuote": "כי ערום אנכי",
+     "sourceReference": "Gen 3:10"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 10,
+     "endChapter": 4,
+     "endVerse": 10,
+     "label": "Exodus 4:10",
+     "phrase": "אנכי",
+     "wordIndex": 9,
+     "method": "westminster-cited-word",
+     "sourceReading": "56d3d3bd-1262-4d7a-8504-cfd52bd7634a",
+     "sourceQuote": "דברים",
+     "sourceReference": "Ex 4:10"
+    },
+    {
+     "book": "Exodus",
+     "chapter": 4,
+     "verse": 10,
+     "endChapter": 4,
+     "endVerse": 10,
+     "label": "Exodus 4:10",
+     "phrase": "אנכי",
+     "wordIndex": 24,
+     "method": "westminster-cited-word",
+     "sourceReading": "56d3d3bd-1262-4d7a-8504-cfd52bd7634a",
+     "sourceQuote": "דברים",
+     "sourceReference": "Ex 4:10"
+    },
+    {
+     "book": "Judges",
+     "chapter": 17,
+     "verse": 9,
+     "endChapter": 17,
+     "endVerse": 9,
+     "label": "Judges 17:9",
+     "phrase": "אנכי",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "e309fb49-427f-42bc-82e8-d9faf7b1c7fd",
+     "sourceQuote": "לו[י]",
+     "sourceReference": "Judg 17:9"
+    },
+    {
+     "book": "I Samuel",
+     "chapter": 9,
+     "verse": 21,
+     "endChapter": 9,
+     "endVerse": 21,
+     "label": "I Samuel 9:21",
+     "phrase": "אנכי",
+     "wordIndex": 6,
+     "method": "westminster-cited-word",
+     "sourceReading": "b75841e2-d688-4dc9-85ba-a103ce58ae19",
+     "sourceQuote": "ימיני",
+     "sourceReference": "1 Sam 9:21"
+    },
+    {
+     "book": "I Samuel",
+     "chapter": 30,
+     "verse": 13,
+     "endChapter": 30,
+     "endVerse": 13,
+     "label": "I Samuel 30:13",
+     "phrase": "אנכי",
+     "wordIndex": 11,
+     "method": "westminster-cited-word",
+     "sourceReading": "89540d9a-1c34-4dba-9ff7-f361c1296746",
+     "sourceQuote": "מצרי",
+     "sourceReference": "1 Sam 30:13"
+    },
+    {
+     "book": "Amos",
+     "chapter": 7,
+     "verse": 14,
+     "endChapter": 7,
+     "endVerse": 14,
+     "label": "Amos 7:14",
+     "phrase": "אנכי",
+     "wordIndex": 7,
+     "method": "westminster-cited-word",
+     "sourceReading": "37b1c0ec-ff1f-4cbf-81f0-5d3fe1a42f7b",
+     "sourceQuote": "בקר",
+     "sourceReference": "Am 7:14"
+    },
+    {
+     "book": "Amos",
+     "chapter": 7,
+     "verse": 14,
+     "endChapter": 7,
+     "endVerse": 14,
+     "label": "Amos 7:14",
+     "phrase": "אנכי",
+     "wordIndex": 11,
+     "method": "westminster-cited-word",
+     "sourceReading": "37b1c0ec-ff1f-4cbf-81f0-5d3fe1a42f7b",
+     "sourceQuote": "בקר",
+     "sourceReference": "Am 7:14"
+    },
+    {
+     "book": "Amos",
+     "chapter": 7,
+     "verse": 14,
+     "endChapter": 7,
+     "endVerse": 14,
+     "label": "Amos 7:14",
+     "phrase": "אנכי",
+     "wordIndex": 14,
+     "method": "westminster-cited-word",
+     "sourceReading": "37b1c0ec-ff1f-4cbf-81f0-5d3fe1a42f7b",
+     "sourceQuote": "בקר",
+     "sourceReference": "Am 7:14"
+    },
+    {
+     "book": "Ruth",
+     "chapter": 3,
+     "verse": 13,
+     "endChapter": 3,
+     "endVerse": 13,
+     "label": "Ruth 3:13",
+     "phrase": "אנכי",
+     "wordIndex": 13,
+     "method": "westminster-cited-word",
+     "sourceReading": "f4469d5c-ee30-463e-994a-8020ca71d819",
+     "sourceQuote": "הלילה",
+     "sourceReference": "Ruth 3:13"
+    },
+    {
+     "book": "Job",
+     "chapter": 33,
+     "verse": 9,
+     "endChapter": 33,
+     "endVerse": 9,
+     "label": "Job 33:9",
+     "phrase": "אנכי",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "d508f60d-9793-4822-8c6b-dfa2c14b4792",
+     "sourceQuote": "במׄאׄ חף אנ֑כי",
+     "sourceReference": "Job 33:9"
+    }
+   ]
+  },
+  "ee9be330-f9eb-48f9-9942-b2e85d09815e": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "עצבונך",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 16,
+     "endChapter": 3,
+     "endVerse": 16,
+     "label": "Genesis 3:16",
+     "phrase": "עצבונך",
+     "wordIndex": 5,
+     "method": "westminster-cited-word",
+     "sourceReading": "3b75a3c1-ab84-498b-ad51-42cb2219c02d",
+     "sourceQuote": "עצבונך ל",
+     "sourceReference": "Gen 3:16"
+    }
+   ]
+  },
+  "484799a8-b4fc-4ca1-ad2e-76903ec3f516": {
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "label": "תלדי",
+   "locations": [
+    {
+     "book": "Genesis",
+     "chapter": 3,
+     "verse": 16,
+     "endChapter": 3,
+     "endVerse": 16,
+     "label": "Genesis 3:16",
+     "phrase": "תלדי",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "6ccff65d-07ff-4188-b625-b31cd8f8cb09",
+     "sourceQuote": "תלדי ל",
+     "sourceReference": "Gen 3:16"
+    }
+   ]
+  },
+  "81b02c2e-a11c-4e35-bc00-f4a81f4b154f": {
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "label": "וירשתה",
+   "locations": [
+    {
+     "book": "Deuteronomy",
+     "chapter": 17,
+     "verse": 14,
+     "endChapter": 17,
+     "endVerse": 14,
+     "label": "Deuteronomy 17:14",
+     "phrase": "וירשתה",
+     "wordIndex": 9,
+     "method": "westminster-cited-word",
+     "sourceReading": "529bffd1-b542-4a7f-ba6f-9ce6dbd7864a",
+     "sourceQuote": "וישבתה בה",
+     "sourceReference": "Deut 17:14"
+    },
+    {
+     "book": "Deuteronomy",
+     "chapter": 30,
+     "verse": 5,
+     "endChapter": 30,
+     "endVerse": 5,
+     "label": "Deuteronomy 30:5",
+     "phrase": "וירשתה",
+     "wordIndex": 8,
+     "method": "westminster-cited-word",
+     "sourceReading": "58ffaf2d-941d-48b0-83dd-f7920a7458c6",
+     "sourceQuote": "ירשו אבותיך וירשתה  ",
+     "sourceReference": "Deut 30:5"
+    }
+   ]
+  },
+  "03d30c3e-655e-4019-84c7-d9b44af98bfc": {
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "label": "ויתשם",
+   "locations": [
+    {
+     "book": "Deuteronomy",
+     "chapter": 29,
+     "verse": 27,
+     "endChapter": 29,
+     "endVerse": 27,
+     "label": "Deuteronomy 29:27",
+     "phrase": "ויתשם",
+     "wordIndex": 0,
+     "method": "westminster-cited-word",
+     "sourceReading": "9c94950a-68f1-4ba6-9bac-53463a1277eb",
+     "sourceQuote": "וישלכם",
+     "sourceReference": "Deut 29:27"
+    }
+   ]
+  },
+  "5a6e79b6-c85c-4855-9c07-7995ffd1609f": {
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "label": "הפיצך ייי OH4 #152 FF / OP #186",
+   "locations": [
+    {
+     "book": "Deuteronomy",
+     "chapter": 30,
+     "verse": 3,
+     "endChapter": 30,
+     "endVerse": 3,
+     "label": "Deuteronomy 30:3",
+     "phrase": "הפיצך ייי",
+     "wordIndex": 11,
+     "method": "westminster-cited-word",
+     "sourceReading": "be87eb9c-53ce-4ab6-9e66-fd17e9e3ff5e",
+     "sourceQuote": "הפיצך ייי ושב ייי אלהיך את",
+     "sourceReference": "Deut 30:3"
+    }
+   ]
+  }
+ }
+}

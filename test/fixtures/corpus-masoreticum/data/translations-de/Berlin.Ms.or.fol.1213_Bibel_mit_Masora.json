@@ -1,0 +1,3686 @@
+{
+ "schema": 1,
+ "manuscript": "aa229ce5-03c0-46b6-b412-128bcd17819d",
+ "label": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+ "language": "de",
+ "status": "working-draft",
+ "notes": {
+  "83732292-076c-427a-91a3-d5ca88a8da3b": {
+   "ordinal": 1471,
+   "uuid": "83732292-076c-427a-91a3-d5ca88a8da3b",
+   "sourceHash": "68ce99bd7fe111d9ca981b14965bee466c319ccfb240e718ff46d8511f228aea",
+   "label": "מי אנכי Weil #386",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "5a29ccab-9e97-4018-8fd8-c7e57b34834c",
+     "de": "Dreimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "גׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "e829fc99-8834-42da-8e5e-a1a30bd31ba6",
+     "de": "[Unklar: כי אל#]",
+     "status": "partial",
+     "uncertain": [
+      "כי אל#"
+     ],
+     "method": "unresolved",
+     "source": "כי אל#",
+     "sourceReferences": [
+      "Ex 3:11"
+     ]
+    },
+    {
+     "uuid": "ad585b1a-575b-4e14-b6f0-c87a04edc14e",
+     "de": "und was ist [Lücke oder unsichere Zeichen in der Vorlage: „ומי ##“]",
+     "status": "partial",
+     "uncertain": [
+      "ומי ##"
+     ],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "I Samuel 18:18",
+     "source": "ומי ##",
+     "sourceReferences": [
+      "1 Sam 18:18"
+     ]
+    },
+    {
+     "uuid": "7c50d077-287b-472c-95a0-c642d14758b1",
+     "de": "[Unklar: ויבא #מלך דשמואל]",
+     "status": "partial",
+     "uncertain": [
+      "ויבא #מלך דשמואל"
+     ],
+     "method": "unresolved",
+     "source": "ויבא #מלך דשמואל",
+     "sourceReferences": [
+      "2 Sam 7:18"
+     ]
+    }
+   ]
+  },
+  "34982575-6ee7-458b-aceb-bc876bc9ae3a": {
+   "ordinal": 1472,
+   "uuid": "34982575-6ee7-458b-aceb-bc876bc9ae3a",
+   "sourceHash": "3d7dc7a5265b72c54ca177734f1af9b9cbd240834d2adc47d53cae6350cabb6c",
+   "label": "אל מקום הכנעני",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "fb76399b-8119-4c4e-a0d5-97cde993c106",
+     "de": "Einmal in dieser Wortverbindung.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "sourced-formula",
+     "source": "לׄ דסׄ",
+     "sourceReferences": [
+      "Ex 3:8"
+     ]
+    }
+   ]
+  },
+  "42244c6f-5c8d-4d72-b34f-dd8ce81c79c2": {
+   "ordinal": 1473,
+   "uuid": "42244c6f-5c8d-4d72-b34f-dd8ce81c79c2",
+   "sourceHash": "a309ddf4e5278d547c307810e143ae6f3ab07c88c86aa852714fd88198b56ecb",
+   "label": "והוצא OH 2 #2U / Weil #802",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "382057ef-bac4-4ac7-82b3-632ff6bdd5a2",
+     "de": "Zweimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ",
+     "sourceReferences": [
+      "Ex 3:10"
+     ]
+    },
+    {
+     "uuid": "959b56c3-8b80-44e3-8693-2948f2b14f52",
+     "de": "Und führe hinaus.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "והוצאת",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "a91dcb8e-f1c6-432c-aa3f-3ec11f6b16aa": {
+   "ordinal": 1474,
+   "uuid": "a91dcb8e-f1c6-432c-aa3f-3ec11f6b16aa",
+   "sourceHash": "ee47f141fe1d0d5d5afda0f4aef142928a41f38940f2bf782683aa3c2c2a2722",
+   "label": "מכאביו",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "c26fc6e5-7db7-4fe8-bc8b-41c538618ce6",
+     "de": "33-mal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄגׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "9dd883b2-0090-49b8-a523-709f5e3dc060",
+     "de": "Schmerz. [Unklar: #]",
+     "status": "partial",
+     "uncertain": [
+      "#"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "מכאב#",
+     "sourceReferences": [
+      "Ex 3:7"
+     ]
+    },
+    {
+     "uuid": "842002ba-82bc-456a-aba9-01d534cbdd41",
+     "de": "Und Schmerz. [Unklar: #]",
+     "status": "partial",
+     "uncertain": [
+      "#"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "ומכאב#",
+     "sourceReferences": [
+      "Isa 53:4"
+     ]
+    },
+    {
+     "uuid": "a7d1858a-8a99-4443-8849-83a1b6fef88d",
+     "de": "Schmerz. [Unklar: ##]",
+     "status": "partial",
+     "uncertain": [
+      "##"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "מכא##",
+     "sourceReferences": [
+      "Lam 1:18",
+      "Jer 45:3"
+     ]
+    },
+    {
+     "uuid": "00e5fa61-d88b-4be8-9f75-fd60cb97f764",
+     "de": "Schmerz. [Unklar: ##]",
+     "status": "partial",
+     "uncertain": [
+      "##"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "מכא##",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "7b1ceb61-b219-4f8d-91c5-409917873b1d",
+     "de": "Alle sind defektiv geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-draft",
+     "source": "כל חסׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "2eeca9dc-321a-49b3-91e9-c09502ed5a76": {
+   "ordinal": 1475,
+   "uuid": "2eeca9dc-321a-49b3-91e9-c09502ed5a76",
+   "sourceHash": "75e1d63e6d65dd843a1f02714e3fdabdb1cdb6bf98a0a2e635a8c447a3b140e5",
+   "label": "כי ידעתי",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "e9c2bb50-e0ed-4c1f-a101-1275a6f56d03",
+     "de": "[Unklar: #]",
+     "status": "partial",
+     "uncertain": [
+      "#"
+     ],
+     "method": "unresolved",
+     "source": "#",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "0fd67c2c-e92b-4ea1-9551-03fa4a99b424",
+     "de": "[Unklar: #כאביו]",
+     "status": "partial",
+     "uncertain": [
+      "#כאביו"
+     ],
+     "method": "unresolved",
+     "source": "#כאביו",
+     "sourceReferences": [
+      "Ex 3:7"
+     ]
+    },
+    {
+     "uuid": "c98232a3-a18b-4f91-8171-ff5b1aef7b4f",
+     "de": "[Unklar: #צא]",
+     "status": "partial",
+     "uncertain": [
+      "#צא"
+     ],
+     "method": "unresolved",
+     "source": "#צא",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "afcbc7f8-b85a-43b1-b0f2-f74d11dc83b1",
+     "de": "sein Herzensgebilde,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Goldschmidt",
+     "ref": "Deuteronomy 31:21",
+     "source": "יצרו",
+     "sourceReferences": [
+      "Deut 31:21"
+     ]
+    }
+   ]
+  },
+  "b769b14a-c213-434d-9d9a-ec157a7334d0": {
+   "ordinal": 1476,
+   "uuid": "b769b14a-c213-434d-9d9a-ec157a7334d0",
+   "sourceHash": "1b648984844ebaecbdef7f4745a0f5d9fbe150a19db07e19665527ebc103d017",
+   "label": "ויסתר Gins II Samech p. 341 #190",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "b8f6be53-bc52-4619-af49-83d330da8358",
+     "de": "Zweimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ",
+     "sourceReferences": [
+      "Ex 3:6"
+     ]
+    },
+    {
+     "uuid": "d35b023b-9d13-453f-9f60-9b7a419cfd12",
+     "de": "den Jammer",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Job 3:10",
+     "source": "עמל",
+     "sourceReferences": [
+      "Job 3:10"
+     ]
+    }
+   ]
+  },
+  "a4e0e9f8-eb9b-4734-a7a6-3fee37f82703": {
+   "ordinal": 1477,
+   "uuid": "a4e0e9f8-eb9b-4734-a7a6-3fee37f82703",
+   "sourceHash": "9463004eed2b241400ccd03ec0ac9d460416b199005ea6f33734b17fd54c5fd6",
+   "label": "עומד Gins. 2 Ayin, p. 413 #658",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "c158836c-f72f-4f26-a276-c9ee80f4bc1b",
+     "de": "4-mal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "דׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "31a8968f-ba15-4f24-b24d-f914610bd55d",
+     "de": "Nahe",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 3:5",
+     "source": "תקרב",
+     "sourceReferences": [
+      "Ex 3:5"
+     ]
+    },
+    {
+     "uuid": "0b51d766-d5c8-4ab8-89a6-85ebfeec49ab",
+     "de": "„Gleicht“ – im Hohelied.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "דומה פלגׄ",
+     "sourceReferences": [
+      "Song 2:9"
+     ]
+    },
+    {
+     "uuid": "e9a8aa3f-e74d-413e-bbb9-3453a3e6510a",
+     "de": "Und es thuet der kommt,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Daniel 11:16",
+     "source": "ויעש הבא",
+     "sourceReferences": [
+      "Dan 11:16"
+     ]
+    },
+    {
+     "uuid": "4fe1eefd-b2b9-4aa7-8387-165459fda43c",
+     "de": "Zwölf.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "שני עשר",
+     "sourceReferences": [
+      "2 Chr 4:4"
+     ]
+    },
+    {
+     "uuid": "e4ae8591-bde1-4355-9269-c790829575c5",
+     "de": "Und sie sah. – Im Buch der Chronik.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ותרא דדׄ ימׄ",
+     "sourceReferences": [
+      "2 Chr 23:13"
+     ]
+    }
+   ]
+  },
+  "0681f894-9441-49f6-b734-a5a9e303fdcd": {
+   "ordinal": 1478,
+   "uuid": "0681f894-9441-49f6-b734-a5a9e303fdcd",
+   "sourceHash": "e1630fe78ac7e1b3e3f3af55d228597fb14e56d4a6896701c67c7ceb00e8be15",
+   "label": "נעליך",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "9aeb583d-3395-4b24-98cf-ec47674e0e35",
+     "de": "[Unklar: כל] / hierher! / [Unklar: בקר] / [Unklar: חסיר] / [Unklar: ושוא] / [Unklar: יהושע] / [Unklar: וישעיה] / deine Schuhe",
+     "status": "partial",
+     "uncertain": [
+      "כל הלם בקרׄ חסיר ושוא יהושע וישעיה נעליך"
+     ],
+     "source": "כל הלם בקרׄ חסיר ושוא יהושע וישעיה נעליך",
+     "sourceReferences": [
+      "Ex 3:5"
+     ]
+    }
+   ]
+  },
+  "84de4c29-f86e-48b1-85ca-2f3d18e4eb13": {
+   "ordinal": 1479,
+   "uuid": "84de4c29-f86e-48b1-85ca-2f3d18e4eb13",
+   "sourceHash": "5542d5cc88ff74bcf5887d94330c8ec99aff61c2fcfe240357ddf192457ce948",
+   "label": "הלם Gins 1, p.313 #254",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "9f248a80-b051-4ccb-80a1-1ce293afb685",
+     "de": "Zweimal. Defektiv geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ חסׄ",
+     "sourceReferences": [
+      "Ex 3:5"
+     ]
+    }
+   ]
+  },
+  "e0aaa745-e36c-4223-b033-a1e25bd9865f": {
+   "ordinal": 1480,
+   "uuid": "e0aaa745-e36c-4223-b033-a1e25bd9865f",
+   "sourceHash": "50cb91ade2ef2989353afefee57009dd42cb83cb78f43cd5fd9d61f53a42b591",
+   "label": "ויקרא אליו אלהים",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "8db82312-e8ef-4610-b03f-3022ed9b9691",
+     "de": "Einmal in dieser Wortverbindung.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "sourced-formula",
+     "source": "לׄ דסׄ",
+     "sourceReferences": [
+      "Ex 3:4"
+     ]
+    }
+   ]
+  },
+  "6810b792-9ada-4651-b572-58a456044b42": {
+   "ordinal": 1481,
+   "uuid": "6810b792-9ada-4651-b572-58a456044b42",
+   "sourceHash": "fa9d42995cc33080088b40431c7a6e88dfb51be0447b5f64c7cd23e77c436a49",
+   "label": "אסרה Gins 2, p. 334 #110",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "a3af7a43-2061-475b-9562-26bf53de8830",
+     "de": "Ich will hinantreten",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 3:3",
+     "source": "אסרה",
+     "sourceReferences": [
+      "Ex 3:3"
+     ]
+    },
+    {
+     "uuid": "4cd202e0-68ba-4714-a39c-d72fdbea2922",
+     "de": "weichet weder",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 5:29",
+     "source": "לא תסרו",
+     "sourceReferences": [
+      "Deut 5:32"
+     ]
+    },
+    {
+     "uuid": "8c8c4e74-095c-4055-aa24-a34bbbd955e0",
+     "de": "Gehet, weichet,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "I Samuel 15:6",
+     "source": "לכו סרו",
+     "sourceReferences": [
+      "1 Sam 15:6"
+     ]
+    },
+    {
+     "uuid": "8bab2f86-b5e7-49cc-ab4d-277e2a3a72ea",
+     "de": "[Unklar: ######]",
+     "status": "partial",
+     "uncertain": [
+      "######"
+     ],
+     "method": "unresolved",
+     "source": "######",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "ae492275-b91e-4709-9708-d8ce5f171cb4",
+     "de": "Nicht gefesselt.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "לא אסורות",
+     "sourceReferences": [
+      "2 Sam 3:34"
+     ]
+    }
+   ]
+  },
+  "79f902fd-f72b-4387-b7df-ae5e5c4576fb": {
+   "ordinal": 1482,
+   "uuid": "79f902fd-f72b-4387-b7df-ae5e5c4576fb",
+   "sourceHash": "0bad49f80020cdeeeca3a927723e57fa0feecaaf7ace05cf8b645f78654d394a",
+   "label": "אכל",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "c4b0fd2c-4734-467b-ae8c-eade78f1dd28",
+     "de": "Einmalig: „Ihr werdet verzehrt werden“.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "לׄ תאכלו",
+     "sourceReferences": [
+      "Isa 1:20"
+     ]
+    },
+    {
+     "uuid": "bc3769dd-286c-4e6e-9f8f-890ac5c14338",
+     "de": "Einmalig: „Ihr sollt es verzehren“.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "לׄ תאכלהו",
+     "sourceReferences": [
+      "Lev 7:24"
+     ]
+    }
+   ]
+  },
+  "007a5696-1404-4049-9d03-d2b637789175": {
+   "ordinal": 1483,
+   "uuid": "007a5696-1404-4049-9d03-d2b637789175",
+   "sourceHash": "7848caae068f23b10878ec71cef7666f3e28259a4f0c1cc1cf595818b2222f05",
+   "label": "חרבה",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "1510e607-9652-4e10-b1dc-a5e0a5284434",
+     "de": "Einmalig. Defektiv geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ חסׄ",
+     "sourceReferences": [
+      "Ex 3:1"
+     ]
+    }
+   ]
+  },
+  "09b6452a-5d28-4f84-badf-9986b8d84ff0": {
+   "ordinal": 1484,
+   "uuid": "09b6452a-5d28-4f84-badf-9986b8d84ff0",
+   "sourceHash": "8112b99fa46cf1785ce77cbe8f71884e81b8a493ba6fd7d531aaae42ff46bf3c",
+   "label": "הר האלהים Gins 1 p. 319 #337",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "3970d965-280b-496d-af45-660120e41691",
+     "de": "4-mal in dieser Wortverbindung.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "sourced-formula",
+     "source": "דׄ דסׄ",
+     "sourceReferences": [
+      "Ex 3:1"
+     ]
+    },
+    {
+     "uuid": "79a1ba58-3fab-4729-9d0f-057a8b84172b",
+     "de": "[Unklar: ###]",
+     "status": "partial",
+     "uncertain": [
+      "###"
+     ],
+     "method": "unresolved",
+     "source": "###",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "cd10d2bc-a9f3-4331-a4c7-fabed5848b12",
+     "de": "[Unklar: ##פ#שהו]",
+     "status": "partial",
+     "uncertain": [
+      "##פ#שהו"
+     ],
+     "method": "unresolved",
+     "source": "##פ#שהו",
+     "sourceReferences": [
+      "Ex 4:27"
+     ]
+    },
+    {
+     "uuid": "8c097cdd-575e-44bb-ab0c-853a09c2619d",
+     "de": "[Unklar: ת##]",
+     "status": "partial",
+     "uncertain": [
+      "ת##"
+     ],
+     "method": "unresolved",
+     "source": "ת##",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "e830fb7c-1c8f-4b56-b5e5-676bbc7db96b",
+     "de": "[Unklar: #ק#ת]",
+     "status": "partial",
+     "uncertain": [
+      "#ק#ת"
+     ],
+     "method": "unresolved",
+     "source": "#ק#ת",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "6fb5b5b3-bf96-4636-9217-fda79afb5fab",
+     "de": "Zu ihr.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "אליה",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "6747ca64-141c-4efb-a003-78910593756a": {
+   "ordinal": 1485,
+   "uuid": "6747ca64-141c-4efb-a003-78910593756a",
+   "sourceHash": "a586b346a48e7c8cd505df431289aaee1e4a7683bb0cf16c972c957829015b81",
+   "label": "אל הר OH #159B / Weil #385",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "00f5a7d4-f12e-4df7-a22f-9a7c497f7783",
+     "de": "Siebzehnmal diese Wortverbindung in der Schrift.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "יׄזׄ דסׄ בקׄ",
+     "sourceReferences": [
+      "Ex 3:1"
+     ]
+    }
+   ]
+  },
+  "f3e81df7-58ab-412b-bcdf-8f0a0b4345e2": {
+   "ordinal": 1486,
+   "uuid": "f3e81df7-58ab-412b-bcdf-8f0a0b4345e2",
+   "sourceHash": "886529fe3cd06231520e0e57dadd53cc49e624c0faa2fff34588e8f7dc52a6f4",
+   "label": "אל הר OH #159B / Weil #385",
+   "type": "mm",
+   "readings": [
+    {
+     "uuid": "dbee67c2-7dc9-43cf-a9ed-2827d93da0ff",
+     "de": "„אל הר“ siebzehnmal in der Schrift. Und dies sind die Erkennungsstellen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "אל הר יׄזׄ בקׄ וסימנׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "5cedbf5d-56bc-4470-b147-5cb1bf083a88",
+     "de": "Moscheh aber weidete die Schafe",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 3:1",
+     "source": "ומשה היה רעה את צאן",
+     "sourceReferences": [
+      "Ex 3:1"
+     ]
+    },
+    {
+     "uuid": "0b9adb7d-09fc-4709-8515-3ac6a8d883b2",
+     "de": "Da machte sich Moscheh auf mit Jehoschua seinem Diener,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 24:13",
+     "source": "ויקם משה ויהושע משרתו",
+     "sourceReferences": [
+      "Ex 24:13"
+     ]
+    },
+    {
+     "uuid": "ef8b1c79-1afe-4c08-abd1-0dc1aa7aa4da",
+     "de": "Und Moscheh sprach zum Ewigen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 19:23",
+     "source": "ויאמר משה אל ייי",
+     "sourceReferences": [
+      "Ex 19:23"
+     ]
+    },
+    {
+     "uuid": "4a87b20c-9a0c-4760-a680-588590be7588",
+     "de": "Dann sei bereit zum Morgen,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 34:2",
+     "source": "והיה נכון לבקר",
+     "sourceReferences": [
+      "Ex 34:2"
+     ]
+    },
+    {
+     "uuid": "dd6e95f8-2e4b-438f-affb-a0c9f38c92c1",
+     "de": "Da hauete er zwei Tafeln aus",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 34:4",
+     "source": "ויפסל שני לחת",
+     "sourceReferences": [
+      "Ex 34:4"
+     ]
+    },
+    {
+     "uuid": "a251e097-6ee2-45c8-b437-16d97a2bda8b",
+     "de": "Und der Ewige sprach zu Moscheh: Steig'",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Numbers 27:12",
+     "source": "ויאמר ייי אל משה עלה",
+     "sourceReferences": [
+      "Num 27:12"
+     ]
+    },
+    {
+     "uuid": "678dc695-9908-4aa5-8ae4-eb75d426505d",
+     "de": "Und Mose stieg von den Ebenen hinauf.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ויעל משה מערבות",
+     "sourceReferences": [
+      "Deut 34:1"
+     ]
+    },
+    {
+     "uuid": "b06a08e7-ddcb-4f92-b9ee-ab15f18c9ba1",
+     "de": "Von Baala; und die Grenze wandte sich von Baala.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מבעלה ונסב הגבול מבעלה",
+     "sourceReferences": [
+      "Josh 15:10"
+     ]
+    },
+    {
+     "uuid": "2c23dc55-aef0-4629-b1a4-76017bdfb96a",
+     "de": "Sendet die Lämmer des Landesbeherrschers,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Isaiah 16:1",
+     "source": "שלחו כר משל ﻿ארץ",
+     "sourceReferences": [
+      "Isa 16:1"
+     ]
+    },
+    {
+     "uuid": "3dce523d-1470-45c2-ab26-883349605420",
+     "de": "In göttlichen Gesichten führte er mich in das Land",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Ezekiel 40:2",
+     "source": "במראות אלהים הביאני אל ﻿ארץ",
+     "sourceReferences": [
+      "Ezek 40:2"
+     ]
+    },
+    {
+     "uuid": "d072489b-a598-4fbb-9193-2889abdf72dd",
+     "de": "Und es gehen viele Völker (in Jesaja).",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Isaiah 2:3",
+     "source": "והלכו עמים רבים דישעיה",
+     "sourceReferences": [
+      "Isa 2:3"
+     ]
+    },
+    {
+     "uuid": "ff3c2594-7de0-46ef-af6b-4bdfaf7751b9",
+     "de": "die werd' ich bringen",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Isaiah 56:7",
+     "source": "והביאותים",
+     "sourceReferences": [
+      "Isa 56:7"
+     ]
+    },
+    {
+     "uuid": "53e2e5d8-3d20-46d7-865d-b3f461120c3b",
+     "de": "Und viele Völker werden gehen. [Unklar: ####]",
+     "status": "partial",
+     "uncertain": [
+      "####"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "והלכו גוים רבים ####",
+     "sourceReferences": [
+      "Mic 4:2"
+     ]
+    },
+    {
+     "uuid": "0307d95c-3ce7-406f-9712-873252ae8ba5",
+     "de": "„Es weht“ – bis der Tag weht.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "שיפוח עד שיפוח היום",
+     "sourceReferences": [
+      "Song 4:6"
+     ]
+    },
+    {
+     "uuid": "2bf896bc-ac99-469e-ba88-82c0a6fc3211",
+     "de": "Sende dein Licht und deine Wahrheit, diese sollen mich leiten,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Psalms 43:3",
+     "source": "שלח אורך ואמתך המה ינחוני",
+     "sourceReferences": [
+      "Ps 43:3"
+     ]
+    },
+    {
+     "uuid": "a0b75636-2926-4488-90c1-5d24c93c4394",
+     "de": "Und alle mit „zum Karmel“ verbundenen Vorkommen sind ebenso: „אל הר“.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "וכל דסמיך לכרמל דכותהון אל הר",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "6919d2e0-1745-4c52-90fc-ec20662559aa": {
+   "ordinal": 1487,
+   "uuid": "6919d2e0-1745-4c52-90fc-ec20662559aa",
+   "sourceHash": "1a20c2dfcea97a4b46ea07da58ff1fed96ef8a3d3749204c874a875cd5c3a9f1",
+   "label": "ומשה OH 2 #102 / Weil #3363",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "89907724-2ecd-49de-8e91-51ac8ea59f33",
+     "de": "Eines von sieben Vorkommen am Versanfang.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "חד מן זׄ רישׄ פסוקׄ",
+     "sourceReferences": [
+      "Ex 3:1"
+     ]
+    }
+   ]
+  },
+  "f1acb2c1-b469-4598-aa04-53da35c9edf2": {
+   "ordinal": 1488,
+   "uuid": "f1acb2c1-b469-4598-aa04-53da35c9edf2",
+   "sourceHash": "d5c1457ee8152852d0c3c64dbb4e5ff742902af1610cd93fe29a7780b1cdb405",
+   "label": "ומשה OH 2 #102 / Weil #3363",
+   "type": "mm",
+   "readings": [
+    {
+     "uuid": "abb9008d-b2af-4f28-b258-435dee0680b6",
+     "de": "„ומשה“ ist eines von sieben Vorkommen am Versanfang in der Schrift. Und dies sind die Erkennungsstellen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ומשה חד מן זׄ רישיׄ פסוקׄ בקרׄ וסימׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "4b8cf080-ecad-49de-877f-5c274e4599c9",
+     "de": "„Weidend“ – und Mose weidete.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "רעה ומשה היה רעה",
+     "sourceReferences": [
+      "Ex 3:1"
+     ]
+    },
+    {
+     "uuid": "ceac3bfe-ebba-4aad-abaf-e98b5ee08a33",
+     "de": "[Unklar: שמנים ומשה בן ש#נים שנה ואהרן]",
+     "status": "partial",
+     "uncertain": [
+      "שמנים ומשה בן ש#נים שנה ואהרן"
+     ],
+     "method": "unresolved",
+     "source": "שמנים ומשה בן ש#נים שנה ואהרן",
+     "sourceReferences": [
+      "Ex 7:7"
+     ]
+    },
+    {
+     "uuid": "6052234a-5436-4e01-94ad-b0d334845828",
+     "de": "Exakt zuordenbare Textteile in Quellreihenfolge: [Unklar: עשו] · „Und Moscheh und Ahron thaten alle“ (Philippson, Exodus 11:10) · [Unklar: ##פתים האלה]",
+     "status": "partial",
+     "uncertain": [
+      "עשו",
+      "##פתים האלה"
+     ],
+     "method": "exact-referenced-quotation-spans",
+     "quotationSources": [
+      {
+       "source": "ומשה ואהרן עשו את כל",
+       "de": "Und Moscheh und Ahron thaten alle",
+       "edition": "Philippson",
+       "ref": "Exodus 11:10"
+      }
+     ],
+     "reviewRound": 2,
+     "source": "עשו  ומשה ואהרן עשו את כל ﻿##פתים האלה",
+     "sourceReferences": [
+      "Ex 11:10"
+     ]
+    },
+    {
+     "uuid": "5dd52686-998c-4f08-8028-d396ddfe4b58",
+     "de": "„Stieg hinauf“ – und Mose stieg zu Gott hinauf, und er rief ihn.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "עלה ומשה עלה אל ﻿האלהים ויקרא אליו",
+     "sourceReferences": [
+      "Ex 19:3"
+     ]
+    },
+    {
+     "uuid": "b8a3b80b-d3d9-4289-b074-f5761f573f66",
+     "de": "„Nimmt“ – und Mose nimmt das …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "יקח ומשה יקח את",
+     "sourceReferences": [
+      "Ex 33:7"
+     ]
+    },
+    {
+     "uuid": "f4cea795-5dd6-4f99-94d9-e4c859ac4596",
+     "de": "Exakt zuordenbare Textteile in Quellreihenfolge: [Unklar: במת# ##שה] · „war hundert und zwanzig Jahre alt“ (Philippson, Deuteronomy 34:7)",
+     "status": "partial",
+     "uncertain": [
+      "במת# ##שה"
+     ],
+     "method": "exact-referenced-quotation-spans",
+     "quotationSources": [
+      {
+       "source": "בן ﻿מאה ועשרים שנה",
+       "de": "war hundert und zwanzig Jahre alt",
+       "edition": "Philippson",
+       "ref": "Deuteronomy 34:7"
+      }
+     ],
+     "reviewRound": 2,
+     "source": "במת# ##שה בן ﻿מאה ועשרים שנה",
+     "sourceReferences": [
+      "Deut 34:7"
+     ]
+    },
+    {
+     "uuid": "c7bc72f1-475a-478f-bffd-6f24cdda41d5",
+     "de": "[Unklar: יקראו ומשה איש האלהים בניו יק##ו על א###]",
+     "status": "partial",
+     "uncertain": [
+      "יקראו ומשה איש האלהים בניו יק##ו על א###"
+     ],
+     "method": "unresolved",
+     "source": "יקראו ומשה איש האלהים בניו יק##ו על א###",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "2a80d1df-0b5e-4556-89f4-7c6daf780f36": {
+   "ordinal": 1489,
+   "uuid": "2a80d1df-0b5e-4556-89f4-7c6daf780f36",
+   "sourceHash": "948efc2a61240dc14ebf6ce381457850353e21de51b9d3ac5eb9fe76d416981c",
+   "label": "אל האלהים Gins 2 Ayin, p. 406 #543",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "113a2e33-68e0-4bf9-9628-5a38966b30cf",
+     "de": "Eines von drei Vorkommen dieser Wortverbindung in der Schrift. Und dies sind die Erkennungsstellen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "חד מן גׄ דסׄ בקׄ וסׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "2b5602ef-ab58-4eed-8a8d-e0ddbea809f5",
+     "de": "ihr Flehen",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 2:23",
+     "source": "שועתם",
+     "sourceReferences": [
+      "Ex 2:23"
+     ]
+    },
+    {
+     "uuid": "762aea8f-64d7-4819-85eb-2cbe657fb6f4",
+     "de": "Und Moscheh stieg hinauf",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 19:3",
+     "source": "ומשה עלה",
+     "sourceReferences": [
+      "Ex 19:3"
+     ]
+    },
+    {
+     "uuid": "7adfd62a-0bf6-482d-aa2c-93f9b85566de",
+     "de": "Und du ziehest",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "I Samuel 10:3",
+     "source": "וחלפת",
+     "sourceReferences": [
+      "1 Sam 10:3"
+     ]
+    }
+   ]
+  },
+  "27ea2fd2-ac80-4c67-b0f7-52dce4865005": {
+   "ordinal": 1490,
+   "uuid": "27ea2fd2-ac80-4c67-b0f7-52dce4865005",
+   "sourceHash": "db8380ba3c06948c24bb223e29ac83a0342ed5c1129bc3d768c25e815295340f",
+   "label": "גרשם OH 2 #65 / Weil #3914 / Gins 1, p. 214,  #227",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "dd7dd7b2-675f-4c67-8664-0e45da3fa644",
+     "de": "Fünfmal, in der Schrift.",
+     "status": "draft",
+     "uncertain": [],
+     "source": "הׄ בקׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "d905df6e-c61e-487d-8c0a-a84f087c87ee",
+     "de": "Und die Merkzeichen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-working-translation",
+     "source": "וסימׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "7d766412-43e5-4378-88d8-6f7e2e536849",
+     "de": "Und sie gebar",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 2:22",
+     "source": "ותלד",
+     "sourceReferences": [
+      "Ex 2:22"
+     ]
+    },
+    {
+     "uuid": "a694f9fb-350f-420f-97c0-667222571d50",
+     "de": "und ihre beiden Söhne,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 18:3",
+     "source": "ואת שני בניה",
+     "sourceReferences": [
+      "Ex 18:3"
+     ]
+    },
+    {
+     "uuid": "114cc64a-fa30-42be-8678-8ab4fddb58c1",
+     "de": "und Jehonathan,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Judges 18:30",
+     "source": "ויהונתן",
+     "sourceReferences": [
+      "Judg 18:30"
+     ]
+    },
+    {
+     "uuid": "8fc8a034-8a0a-4451-8728-bed04ef59083",
+     "de": "von den Söhnen Pinchas' Gerschom,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Ezra 8:2",
+     "source": "מבני פינחס גרשם",
+     "sourceReferences": [
+      "Ezra 8:2"
+     ]
+    },
+    {
+     "uuid": "97ba2a2d-07a9-48bd-88bb-3b13d299c6a6",
+     "de": "Und im ganzen Buch der Chronik, außer …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "וכל דבׄ ימׄ בר מן",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "bb90b7ca-018f-4717-bfb7-e57bacddf230",
+     "de": "theilte sie ab",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "I Chronicles 23:6",
+     "source": "ויחלקם",
+     "sourceReferences": [
+      "1 Chr 23:6"
+     ]
+    }
+   ]
+  },
+  "525eed79-cd42-4cee-b17d-6b16d2b49d41": {
+   "ordinal": 1491,
+   "uuid": "525eed79-cd42-4cee-b17d-6b16d2b49d41",
+   "sourceHash": "1bf59c39e2832c466f6fa26400ec216b583f30029b16a8987830f8c6bd8667e2",
+   "label": "קראן",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "e2c0630d-0c98-4f02-9927-52a0f7b57952",
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ",
+     "sourceReferences": [
+      "Ex 2:20"
+     ]
+    }
+   ]
+  },
+  "48967218-60e2-4306-9fab-a247ab2d7d96": {
+   "ordinal": 1492,
+   "uuid": "48967218-60e2-4306-9fab-a247ab2d7d96",
+   "sourceHash": "c7aeee28833e9ca53cbae0040beac40e1f3df826b1319d2cadf7c55a54c6e029",
+   "label": "עזבתן",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "0d68c2ed-0dd2-4009-9592-8c461b8682ae",
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ",
+     "sourceReferences": [
+      "Ex 2:20"
+     ]
+    }
+   ]
+  },
+  "0f1d2191-ab00-4529-91f5-c4996051bf23": {
+   "ordinal": 1493,
+   "uuid": "0f1d2191-ab00-4529-91f5-c4996051bf23",
+   "sourceHash": "2a8c2d427b9f36bcf87250491fa757cba725eabefceb8ba5899896e00d78a63c",
+   "label": "ואיו Weil #3106",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "1516c814-75dc-4b85-a5ad-1d21f83bc088",
+     "de": "5-mal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "הׄ",
+     "sourceReferences": [
+      "Ex 2:20"
+     ]
+    }
+   ]
+  },
+  "8969d40b-5c61-4af9-8d50-8c122d33f85b": {
+   "ordinal": 1494,
+   "uuid": "8969d40b-5c61-4af9-8d50-8c122d33f85b",
+   "sourceHash": "5101f042740f1bdd359f224b3bd8b8d03ab06d259ea6fcc817077e2508dd71f8",
+   "label": "מיד הרעים",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "6c365394-9f67-4057-9e6a-568fe1e3079a",
+     "de": "Einmal in dieser Wortverbindung.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "sourced-formula",
+     "source": "לׄ דסׄ",
+     "sourceReferences": [
+      "Ex 2:19"
+     ]
+    }
+   ]
+  },
+  "83bbbe70-d1b1-41a3-a92f-0cf1739576d9": {
+   "ordinal": 1495,
+   "uuid": "83bbbe70-d1b1-41a3-a92f-0cf1739576d9",
+   "sourceHash": "79de9539363cb00e243275b800eef1a02420014b9c2a05c0efb21dbe1ab911df",
+   "label": "מהרתן",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "93c5ea7a-d545-4568-9975-409a7e6b0a5f",
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ",
+     "sourceReferences": [
+      "Ex 2:18"
+     ]
+    }
+   ]
+  },
+  "882dcce8-50ae-43e3-a3de-82e25e66c618": {
+   "ordinal": 1496,
+   "uuid": "882dcce8-50ae-43e3-a3de-82e25e66c618",
+   "sourceHash": "e2679f1cba73d5604f279c4555ed14108c684a32786f43185fd2ba9123e48970",
+   "label": "צאנם",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "cc47938d-bc94-461c-bbbc-2252a19cc86b",
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ",
+     "sourceReferences": [
+      "Ex 2:17"
+     ]
+    }
+   ]
+  },
+  "041fb10f-6294-4e64-857f-5df36783a48e": {
+   "ordinal": 1497,
+   "uuid": "041fb10f-6294-4e64-857f-5df36783a48e",
+   "sourceHash": "169542259ae7b5b93a21cdd024b62943e5ed6415444fa1728c7f35890df09096",
+   "label": "ויושען",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "8e0b4dcf-1b67-4845-95f4-8951dd4ecd75",
+     "de": "Einmalig; und so geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-draft",
+     "source": "לׄ וכן כתׄ",
+     "sourceReferences": [
+      "Ex 2:17"
+     ]
+    }
+   ]
+  },
+  "7c18e788-ea0e-440d-a4c1-3b239a24f993": {
+   "ordinal": 1498,
+   "uuid": "7c18e788-ea0e-440d-a4c1-3b239a24f993",
+   "sourceHash": "723d57decb51688d5c33fbf3eafd99e1336d2de4dfe9a29aa0f4f71f3004b50e",
+   "label": "ותמלאנה",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "f2646e3d-7aca-449e-81cc-58b91349d643",
+     "de": "Zweimal in der Schrift. Und dies sind die Erkennungsstellen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "בׄ בקׄ וסׄ",
+     "sourceReferences": [
+      "Ex 2:16"
+     ]
+    },
+    {
+     "uuid": "1668a64f-8b8b-4ae1-9443-9939ad126e94",
+     "de": "die Monde",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Job 39:2",
+     "source": "ירחים",
+     "sourceReferences": [
+      "Job 39:2"
+     ]
+    }
+   ]
+  },
+  "2037a12f-af5c-4e58-a22f-fa9a27e13066": {
+   "ordinal": 1499,
+   "uuid": "2037a12f-af5c-4e58-a22f-fa9a27e13066",
+   "sourceHash": "70b9926b1e8cf0790e7707d8233757feda4ec3346b56e8aebb23126f1c0ee60c",
+   "label": "ותדלנה",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "009e22fa-c826-44bd-aaf6-74d23da95324",
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ",
+     "sourceReferences": [
+      "Ex 2:16"
+     ]
+    }
+   ]
+  },
+  "4c7dd1ec-fe14-4e55-ab60-18a6936bde44": {
+   "ordinal": 1500,
+   "uuid": "4c7dd1ec-fe14-4e55-ab60-18a6936bde44",
+   "sourceHash": "a859a16b45aaa4a85e4893b92398c31f8b57f4b58026b507037105b3a427f12b",
+   "label": "OP #100 / OH #83 / Gins. 2, Khaf #483",
+   "type": "mm",
+   "readings": [
+    {
+     "uuid": "ec4ddef9-8fe0-4bf0-827b-c1e99a711cdb",
+     "de": "Und umgekehrt gibt es acht Stellen, an denen zwei Wörter geschrieben, aber ein Wort gelesen wird. Und dies sind die Erkennungsstellen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "וחלופה חׄ כתׄ תרתין תיבן וקריׄ חדא מלה וסימׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "7e680dc2-48e2-4447-bac8-fa248a1bcfeb",
+     "de": "„Froh“ – und als ihr Herz froh war.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "כי טוב ויהי כי טוב לבם",
+     "sourceReferences": [
+      "Judg 16:25"
+     ]
+    },
+    {
+     "uuid": "fde21b32-9752-4787-ba0b-23911660062e",
+     "de": "„Aus Benjamin“ – und es war ein Mann aus Benjamin.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מבן ימין ויהי איש מבן ימין",
+     "sourceReferences": [
+      "1 Sam 9:1"
+     ]
+    },
+    {
+     "uuid": "596ead42-15a1-4cc2-942f-ca4f3c54db28",
+     "de": "„Der Mehrung“ – die Herrschaft, und der Friede hat kein Ende.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "לם רבה המשרה ולשלום אין קץ",
+     "sourceReferences": [
+      "Isa 9:6"
+     ]
+    },
+    {
+     "uuid": "7983608a-c942-48c9-be6a-5de1e83c69e8",
+     "de": "„Von der Höhle“ – und David stand danach auf.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מן המערה ויקם דוד אחריכן",
+     "sourceReferences": [
+      "1 Sam 24:9"
+     ]
+    },
+    {
+     "uuid": "884df43b-4dd5-4ab8-93b0-4d341b753996",
+     "de": "„Wer mit mir?“ – so spricht der HERR, dein Erlöser und der dich vom Mutterleib an gebildet hat.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מי אתי כה אמר ייי גאלך ויצרך מבטן",
+     "sourceReferences": [
+      "Isa 44:24"
+     ]
+    },
+    {
+     "uuid": "2bcbb4d2-f632-40b2-80aa-926d5f2545c0",
+     "de": "„Bei ihren Ruinen“.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "בהר בתיהם",
+     "sourceReferences": [
+      "2 Chr 34:6"
+     ]
+    },
+    {
+     "uuid": "9325fb65-3ea6-4cfc-8137-49d202dfede7",
+     "de": "„Aus der Tochter“ – und aus der Tochter Zion wich all ihre Pracht.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מן בת ויצא מן בת ציון כל הדרה",
+     "sourceReferences": [
+      "Lam 1:6"
+     ]
+    },
+    {
+     "uuid": "1f6f118f-ba1a-44da-af0e-2b4dcc05323e",
+     "de": "[Unklar: כי] / [Unklar: ענים] / selbst / [Unklar: תנים] / reichen die Brust, / [Unklar: הניקו]",
+     "status": "partial",
+     "uncertain": [
+      "כַּיְ עֵנִים גם תנים חלצו שד הניקו"
+     ],
+     "source": "כַּיְ עֵנִים גם תנים חלצו שד הניקו",
+     "sourceReferences": [
+      "Lam 4:3"
+     ]
+    }
+   ]
+  },
+  "d1c386c2-b8c2-48d6-a68b-154abaef055f": {
+   "ordinal": 1501,
+   "uuid": "d1c386c2-b8c2-48d6-a68b-154abaef055f",
+   "sourceHash": "0064ad542d252531d0791d3822dbc2c3f403b4d0e309fd18d34d9bbd142f3ec4",
+   "label": "מזה \\ מה זה OP #99 / OH #82 / Weil #214",
+   "type": "mm",
+   "readings": [
+    {
+     "uuid": "6ae36618-de65-44d9-a648-dccb1425d46f",
+     "de": "Eines von fünfzehn Vorkommen, bei denen ein Wort gelesen wird. Und dies sind die Erkennungsstellen: [Unklar: #### #לין ###ן] [Unklar: ####] [Unklar: #] [Unklar: ###]",
+     "status": "partial",
+     "uncertain": [
+      "#### #לין ###ן",
+      "####",
+      "#",
+      "###"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "חד מן טׄוׄ דקרין #### #לין ###ן מלה חדא וסימנהון",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "c8dc6f8a-8428-4455-9786-3ab2258f513d",
+     "de": "„Glück ist gekommen“ – und Lea sprach: Glück ist gekommen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "בגד ותאמר לאה בגד",
+     "sourceReferences": [
+      "Gen 30:11"
+     ]
+    },
+    {
+     "uuid": "c0b9b957-0bad-44a4-b73b-d940ed612294",
+     "de": "„Was ist das?“ – und der HERR sprach zu ihm: Was ist das in deiner Hand?",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מזה ויאמר אליו ייי מזה בידך",
+     "sourceReferences": [
+      "Ex 4:2"
+     ]
+    },
+    {
+     "uuid": "e3b59e30-645d-4fe2-a5c0-b8e2b6775635",
+     "de": "„אשדת“; und er sprach: Der HERR kam vom Sinai.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "אשדת ויאמר ייי מסיני בא",
+     "sourceReferences": [
+      "Deut 33:2"
+     ]
+    },
+    {
+     "uuid": "389290c3-b41e-42a1-a62f-9fc2da31e921",
+     "de": "„Warum euch?“ – ihr bedrückt Völker und das Angesicht der Armen. [Abweichender Wortlaut: עמים statt עמי.] [Unklar: מלכם תדכאו עמים ופני עניים]",
+     "status": "partial",
+     "uncertain": [
+      "מלכם תדכאו עמים ופני עניים"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "מלכם תדכאו עמים ופני עניים",
+     "sourceReferences": [
+      "Isa 3:15"
+     ]
+    },
+    {
+     "uuid": "23e5fb26-acfb-48d9-b6e0-d9c704716464",
+     "de": "„Und siehe, er“ – und ich ging zum Haus des Töpfers hinab, und siehe, er …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "והנהו וארד בית היוצר והנהו",
+     "sourceReferences": [
+      "Jer 18:3"
+     ]
+    },
+    {
+     "uuid": "02479568-4cb3-4ad3-b3f8-4b0b2ef05fb2",
+     "de": "Von ihrem Feuer, das Feuer. [Unklar: מׄ; נהר מפ#ח] [Unklar: #]",
+     "status": "partial",
+     "uncertain": [
+      "מׄ; נהר מפ#ח",
+      "#"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "מׄ מאשתם נהר מפ#ח",
+     "sourceReferences": [
+      "Jer 6:29"
+     ]
+    },
+    {
+     "uuid": "9f1538eb-f8de-4043-b23e-0cf287f8ca7b",
+     "de": "„Was sie“ – und er sprach zu mir: Menschensohn, siehst du, was sie tun?",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מהם ויאמר אלי בן אדם הראה אתה מהם עשים",
+     "sourceReferences": [
+      "Ezek 8:6"
+     ]
+    },
+    {
+     "uuid": "594a05df-3914-42bb-8cf0-1b264ae34cad",
+     "de": "„Benjamin“ – Utai, der Sohn Ammihuds, des Sohnes Omris.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "בנימן עותי בן עמיהוד בן עמרי",
+     "sourceReferences": [
+      "1 Chr 9:4"
+     ]
+    },
+    {
+     "uuid": "e6661492-bc16-42da-99b0-c6eb183ac718",
+     "de": "„Für den Benjaminiter“ – der neunte für den neunten Monat.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "לבנימיני התשיעי לחדש התשיעי",
+     "sourceReferences": [
+      "1 Chr 27:12"
+     ]
+    },
+    {
+     "uuid": "f84d5736-d3b3-4883-82fb-22f9136cb4a7",
+     "de": "„Der Tod komme“ – über sie, lebend sollen sie in die Unterwelt hinabsteigen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ישימות עלימו ירדו שאול חיים",
+     "sourceReferences": [
+      "Ps 55:16"
+     ]
+    },
+    {
+     "uuid": "56694111-ec95-49ac-978b-23e7ab3302f1",
+     "de": "„Die Schwachen“ – und er duckt sich, beugt sich, und er fällt. – Geschriebene Form.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "חלכאים ודכה ישוח ונפל כתׄ",
+     "sourceReferences": [
+      "Ps 10:10"
+     ]
+    },
+    {
+     "uuid": "334a3899-d0c3-4fac-b789-8a58969cea04",
+     "de": "„Für die Hochmütigen“ – lange genug hat sie …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "לגיאיונים רבת שבעה לה",
+     "sourceReferences": [
+      "Ps 123:4"
+     ]
+    },
+    {
+     "uuid": "597feeb7-1ef3-4552-8a48-098d8f97d511",
+     "de": "„Aus dem Sturm“ – und der HERR antwortete Ijob.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מנהסערה ויען ייי את איוב",
+     "sourceReferences": [
+      "Job 38:1"
+     ]
+    },
+    {
+     "uuid": "e382dc60-a6c5-4cdf-8e8f-f6a241b27e14",
+     "de": "„Aus dem Sturm“ – und die Parallelstelle: Und der HERR antwortete Ijob.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מנסערה וחברה ויען ייי את איוב",
+     "sourceReferences": [
+      "Job 40:6"
+     ]
+    },
+    {
+     "uuid": "3bfe65f4-b39e-413b-8aef-56ef5a8457d8",
+     "de": "„Die durchbrochenen“ – und ich ging durch das Taltor hinaus.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "המפרוצים ואצאה בשער הגיא",
+     "sourceReferences": [
+      "Neh 2:13"
+     ]
+    }
+   ]
+  },
+  "930c81ff-68b0-434a-bc9c-f9acb1396ec5": {
+   "ordinal": 1502,
+   "uuid": "930c81ff-68b0-434a-bc9c-f9acb1396ec5",
+   "sourceHash": "cf0a01ebb7c5abf3a13f4d43f552762015789450fa17ad16b2b0ff9a7acef13c",
+   "label": "מה זה OP #99 / OH #82 / Weil #214",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "38e97dc0-01fa-4dda-bfdd-602b35bd7dd2",
+     "de": "Gelesen wird „מה זה“.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "reading-formula",
+     "source": "מה זה קׄ",
+     "sourceReferences": [
+      "Ex 4:2"
+     ]
+    }
+   ]
+  },
+  "8b810d09-cda2-4f49-8df6-7158c80d660e": {
+   "ordinal": 1503,
+   "uuid": "8b810d09-cda2-4f49-8df6-7158c80d660e",
+   "sourceHash": "a28e30de0582e2750a584aef7b76a768fa0c31414d79a9aaca14fc7b13c30be6",
+   "label": "והן Weil #3791",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "2b7f7176-f3d8-4514-8291-1bc50a5dfc67",
+     "de": "5-mal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "הׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "5b80eef9-c36e-42d6-bc54-cdef56a3a17c",
+     "de": "sie werden glauben,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 4:1",
+     "source": "יאמינו",
+     "sourceReferences": [
+      "Ex 4:1"
+     ]
+    },
+    {
+     "uuid": "42f8310c-66f5-44e9-a4de-9fcc5b755097",
+     "de": "den Traum",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Daniel 2:6",
+     "source": "חלמא",
+     "sourceReferences": [
+      "Dan 2:6"
+     ]
+    },
+    {
+     "uuid": "9ff38ef8-47c6-4fdd-817c-a593af81d4b5",
+     "de": "anbetet,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Daniel 3:15",
+     "source": "תסגדון",
+     "sourceReferences": [
+      "Dan 3:15"
+     ]
+    },
+    {
+     "uuid": "d1edb656-db26-472e-a23a-103947c11fb7",
+     "de": "zu wissen,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Daniel 3:18",
+     "source": "ידיע",
+     "sourceReferences": [
+      "Dan 3:18"
+     ]
+    },
+    {
+     "uuid": "d9231449-1427-46c3-ad0a-c3b4e81c780a",
+     "de": "ich entbiete,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "II Chronicles 7:13",
+     "source": "אצוה",
+     "sourceReferences": [
+      "2 Chr 7:13"
+     ]
+    }
+   ]
+  },
+  "6c3f8c2f-3532-4d60-b363-abec5fec1a3c": {
+   "ordinal": 1504,
+   "uuid": "6c3f8c2f-3532-4d60-b363-abec5fec1a3c",
+   "sourceHash": "e2ce0698298c3f11346c15a0c3b2db54d58e036a45a32be95ee202541bd12251",
+   "label": "משׁכנתה or ומגרת",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "a68282cf-49eb-41f0-b183-a9accef9485a",
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ",
+     "sourceReferences": [
+      "Ex 3:22"
+     ]
+    }
+   ]
+  },
+  "f03be105-b9f3-4630-a93a-d8fc630aa6cb": {
+   "ordinal": 1505,
+   "uuid": "f03be105-b9f3-4630-a93a-d8fc630aa6cb",
+   "sourceHash": "bfa55d33fabb91ff649249f5243fbc9f7737ff5343500cf747cbe679f3594bc6",
+   "label": "ושאלה",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "e711dd01-c7b4-4270-9322-ff4182b7a236",
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ",
+     "sourceReferences": [
+      "Ex 3:22"
+     ]
+    }
+   ]
+  },
+  "b9335cc2-2869-4ac4-bdb1-d1bb31438cb2": {
+   "ordinal": 1506,
+   "uuid": "b9335cc2-2869-4ac4-bdb1-d1bb31438cb2",
+   "sourceHash": "3efbbffab24eea63fd02f7b8a5fb198e2c676200a3a43cb8876820acf9f7d7f2",
+   "label": "תלכון",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "d6a29f7f-82d9-4690-9092-1b61696ac3d4",
+     "de": "Zweimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ",
+     "sourceReferences": [
+      "Ex 3:21"
+     ]
+    },
+    {
+     "uuid": "2dd547aa-1c70-417e-9787-f4aa3506eb09",
+     "de": "und in Flucht",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Isaiah 52:12",
+     "source": "ובמנוסה",
+     "sourceReferences": [
+      "Isa 52:12"
+     ]
+    }
+   ]
+  },
+  "d8922e52-d6c0-41e5-a5cd-3a3e45453650": {
+   "ordinal": 1507,
+   "uuid": "d8922e52-d6c0-41e5-a5cd-3a3e45453650",
+   "sourceHash": "fd4e20e80d16965abb3278b588a62e5c239728c5e9393ac430316babd72be5b7",
+   "label": "נפלאתי",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "404ebc44-3cbb-4f97-bcb6-e8f356565763",
+     "de": "Zweimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ",
+     "sourceReferences": [
+      "Ex 3:20"
+     ]
+    },
+    {
+     "uuid": "5afd02e1-a0a9-45a1-b6e4-e441f6f0f50f",
+     "de": "„werde ich thun,“ — Und defektiv geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation-and-formula",
+     "attribution": "Philippson · Exodus 34:10",
+     "source": "אעשה וחסׄ",
+     "sourceReferences": [
+      "Ex 34:10"
+     ]
+    }
+   ]
+  },
+  "0668225e-e574-48f5-9f0b-b8024ae72a9f": {
+   "ordinal": 1508,
+   "uuid": "0668225e-e574-48f5-9f0b-b8024ae72a9f",
+   "sourceHash": "b62bf5592af4820f71818bc64747c8bd2f0840240be0e5675ca1bdd4a610694f",
+   "label": "להלך Weil#3547",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "d43604f4-0133-40bb-99de-d05567065350",
+     "de": "Zweimal. Defektiv geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ חסׄ",
+     "sourceReferences": [
+      "Ex 3:19"
+     ]
+    },
+    {
+     "uuid": "ea634fb5-3c0e-43a4-9a8d-343879f78287",
+     "de": "mir zu gestatten,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Numbers 22:13",
+     "source": "לתתי",
+     "sourceReferences": [
+      "Num 22:13"
+     ]
+    }
+   ]
+  },
+  "9d76ef19-d1d7-4ed1-8ae1-9e64c2d539e0": {
+   "ordinal": 1509,
+   "uuid": "9d76ef19-d1d7-4ed1-8ae1-9e64c2d539e0",
+   "sourceHash": "0bc5f6bde4a69498fc1883fa9ee3baeeb03cdda53670440f6235ba63830ad616",
+   "label": " נקרה OP #180 / Gins 1, p. #35a",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "d85d704d-4198-44a1-8352-6519a987c4ba",
+     "de": "„Er ist begegnet“ – bei den Hebräern.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "נקרה דהעבריים",
+     "sourceReferences": [
+      "Ex 3:18"
+     ]
+    },
+    {
+     "uuid": "d16532c0-ffde-4703-8a54-ded5c756c8ad",
+     "de": "vielleicht",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Numbers 23:3",
+     "source": "אולי",
+     "sourceReferences": [
+      "Num 23:3"
+     ]
+    },
+    {
+     "uuid": "c4af9b2b-f40e-46d8-82c7-8f164c822e7d",
+     "de": "deinem Volke begegnen wird",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Daniel 10:14",
+     "source": "יקרה לעמך",
+     "sourceReferences": [
+      "Dan 10:14"
+     ]
+    },
+    {
+     "uuid": "d1386fb7-d140-4b90-bfdc-069b8ca14075",
+     "de": "Alle, He.",
+     "uncertain": [],
+     "method": "formula-translation",
+     "status": "draft",
+     "source": "כל היׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "805a7e3e-72e6-4c94-8a2c-b8252fb2e7ff": {
+   "ordinal": 1510,
+   "uuid": "805a7e3e-72e6-4c94-8a2c-b8252fb2e7ff",
+   "sourceHash": "bb4b822cc3cba7f1b95c4a02e46a08c8eaa5bdd699bf53863301c2aa26c3e689",
+   "label": "העבריים",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "526cd0df-5e13-47b8-a2f6-efae202a8040",
+     "de": "Einmalig. Und voll geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ ומלׄ",
+     "sourceReferences": [
+      "Ex 3:18"
+     ]
+    }
+   ]
+  },
+  "feedcf2e-f94d-4888-a663-c4505213c8b6": {
+   "ordinal": 1511,
+   "uuid": "feedcf2e-f94d-4888-a663-c4505213c8b6",
+   "sourceHash": "3ac807d2985d1baa178569abee3ff185c7d4292485a80ab632258e903ad749a1",
+   "label": "ושמעו",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "8bddb1c6-2998-4d62-b03a-f700b6faef44",
+     "de": "Zweimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ",
+     "sourceReferences": [
+      "Ex 3:18"
+     ]
+    },
+    {
+     "uuid": "43e72722-b043-415f-8e19-decd1a71876d",
+     "de": "die Mizrajim;",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Numbers 14:13",
+     "source": "מצרים",
+     "sourceReferences": [
+      "Num 14:13"
+     ]
+    }
+   ]
+  },
+  "b6fdcf21-2bfe-45f1-a4c3-3f888e42cbba": {
+   "ordinal": 1512,
+   "uuid": "b6fdcf21-2bfe-45f1-a4c3-3f888e42cbba",
+   "sourceHash": "b43b56f4f4f2f2d48a359773eaa39be34df520ad604bf87567e4da3a7998d378",
+   "label": "אעלה OH 2 #8B / Weil #389",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "737e1234-a803-44ac-9ee2-e90005721d4b",
+     "de": "„חד מן“: Achtmal, in der Schrift.",
+     "status": "draft",
+     "uncertain": [],
+     "source": "חד מן חׄ בקׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "3fbcc8df-225a-42f0-8288-c6e43c39ae4e",
+     "de": "aus dem Elende",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 3:17",
+     "source": "מעני",
+     "sourceReferences": [
+      "Ex 3:17"
+     ]
+    },
+    {
+     "uuid": "ff175a2e-ee8f-4a65-83cc-f7f267d3fe63",
+     "de": "Gilgal",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Judges 2:1",
+     "source": "הגלגל",
+     "sourceReferences": [
+      "Judg 2:1"
+     ]
+    },
+    {
+     "uuid": "74b42dd6-cb96-477a-94cd-0e6d5f3e6e2e",
+     "de": "Wen",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Zunz",
+     "ref": "I Samuel 28:11",
+     "source": "את מי",
+     "sourceReferences": [
+      "1 Sam 28:11"
+     ]
+    },
+    {
+     "uuid": "41a338f6-911a-4ed0-b488-b9c7722ba8a0",
+     "de": "Aravnah:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "II Samuel 24:24",
+     "source": "ארונה",
+     "sourceReferences": [
+      "2 Sam 24:24"
+     ]
+    },
+    {
+     "uuid": "f915540c-90be-42a3-9275-d14b4e41ba40",
+     "de": "Denn ich werde heilen. [Das verkürzte Quellwort אעׄ reicht für eine sichere Auflösung nicht aus.]",
+     "status": "partial",
+     "uncertain": [
+      "אעׄ"
+     ],
+     "method": "manual-source-review",
+     "source": "כי אעׄ",
+     "sourceReferences": [
+      "Jer 30:17"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "c53e85ca-def5-405a-9934-079bbb36da00",
+     "de": "Wie der Nil.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "כיאור",
+     "sourceReferences": [
+      "Jer 46:8"
+     ]
+    },
+    {
+     "uuid": "04398235-bedb-4e8a-b805-155d43e14671",
+     "de": "Feiste",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Psalms 66:15",
+     "source": "מחים",
+     "sourceReferences": [
+      "Ps 66:15"
+     ]
+    },
+    {
+     "uuid": "399b24a8-41af-45d2-8de9-ce462384fe9d",
+     "de": "am Gaumen,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Psalms 137:6",
+     "source": "לחכי",
+     "sourceReferences": [
+      "Ps 137:6"
+     ]
+    }
+   ]
+  },
+  "e3ce643e-f7ea-4e7f-a83e-0da7fce3eb70": {
+   "ordinal": 1513,
+   "uuid": "e3ce643e-f7ea-4e7f-a83e-0da7fce3eb70",
+   "sourceHash": "06cee3748394d58d007f214763ff08c8b7e1f98aa742aacfcdff857932299128",
+   "label": "העשוי",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "2ad942a3-b5c2-481b-93a2-40d6ef150bb7",
+     "de": "Zweimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ",
+     "sourceReferences": [
+      "Ex 3:16"
+     ]
+    },
+    {
+     "uuid": "2b67719b-d020-4229-be21-e907f9f4d9f8",
+     "de": "Gold,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 38:24",
+     "source": "הזהב",
+     "sourceReferences": [
+      "Ex 38:24"
+     ]
+    }
+   ]
+  },
+  "dd6048fb-5d66-4ccc-b9e0-630ed81c1d1b": {
+   "ordinal": 1514,
+   "uuid": "dd6048fb-5d66-4ccc-b9e0-630ed81c1d1b",
+   "sourceHash": "c56308cd65ff3566f1da0c668d8f291e8f4a3e6d27ede6507c56cf71cb0006da",
+   "label": "אלהי אברהם יצחק ויעקב",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "40bca492-7c12-4363-aafa-808b2236d296",
+     "de": "Einmal in dieser Wortverbindung.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "sourced-formula",
+     "source": "לׄ דסׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "871b9360-6e7e-442f-beb5-a0d6c052b0d6": {
+   "ordinal": 1515,
+   "uuid": "871b9360-6e7e-442f-beb5-a0d6c052b0d6",
+   "sourceHash": "415602159e050b2095b2b59f0cbe083145424b3b9c934137f694bf2170c55c95",
+   "label": "אבותיכם Weil #1586 / Gins 1, p. 20 #45f",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "72f3f892-d8b4-4dd8-b84b-6879614e5ed2",
+     "de": "Einmalig. Voll geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "לׄ מלא",
+     "sourceReferences": [
+      "Ex 3:13"
+     ]
+    },
+    {
+     "uuid": "157f7a2c-352c-4d71-8009-ecdc43a53336",
+     "de": "Bei „er füge hinzu“ ist „אבותכם“ geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "דיסף אבותכם כתׄ",
+     "sourceReferences": [
+      "Deut 1:11"
+     ]
+    },
+    {
+     "uuid": "2efad823-fb0c-43d5-8428-9d8827f4f2be",
+     "de": "An den übrigen Stellen der Tora ist „אבתיכם“ geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "שאר דאוריתׄ אבתיכם כתׄ",
+     "sourceReferences": [
+      "Ex 3:15",
+      "Deut 32:17",
+      "Ex 3:16",
+      "Deut 4:1",
+      "Num 32:8",
+      "Num 32:14",
+      "Gen 48:21",
+      "Num 33:54"
+     ]
+    },
+    {
+     "uuid": "8904f7a5-b92e-4bea-bb28-ac1d0853d9ff",
+     "de": "In Josua und im Richterbuch plene geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "יהושע ושפטים מלא",
+     "sourceReferences": [
+      "Josh 24:14",
+      "Josh 24:2",
+      "Josh 24:15",
+      "Josh 24:6",
+      "Josh 18:3"
+     ]
+    },
+    {
+     "uuid": "bfaa83c0-78ab-496b-9be2-366b143fe92d",
+     "de": "Und im gesamten Samuelbuch ebenso, plene geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "וכל שמואל דכותׄ מלא",
+     "sourceReferences": [
+      "1 Sam 12:6",
+      "1 Sam 12:8",
+      "1 Sam 12:7"
+     ]
+    },
+    {
+     "uuid": "81b27e24-2d72-4776-9017-294d196644f9",
+     "de": "Außer zwei Stellen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "בר מן בׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "1e8db056-496a-47e0-a725-95b26d59c422",
+     "de": "tretet her,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "I Samuel 12:7",
+     "source": "התיצבו",
+     "sourceReferences": [
+      "1 Sam 12:7"
+     ]
+    },
+    {
+     "uuid": "94d32e42-5ac3-40a0-8d82-ac5eb21caba9",
+     "de": "Und danach.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ובתריה",
+     "sourceReferences": [
+      "1 Sam 12:15",
+      "1 Sam 12:8"
+     ]
+    },
+    {
+     "uuid": "b5176cd1-8634-4319-957d-edd49d1e4e3a",
+     "de": "[Unklar: ##עד דמלכים]",
+     "status": "partial",
+     "uncertain": [
+      "##עד דמלכים"
+     ],
+     "method": "unresolved",
+     "source": "##עד דמלכים",
+     "sourceReferences": [
+      "2 Kings 17:13"
+     ]
+    },
+    {
+     "uuid": "4efd105c-fc0b-41d9-af40-28cf8f863927",
+     "de": "Und ich sandte zu euch. – Zweites Vorkommen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ואשלח אליכם תינינא",
+     "sourceReferences": [
+      "Jer 35:15"
+     ]
+    },
+    {
+     "uuid": "b1e5f070-221f-401a-9751-6ce9a9ddb8e8",
+     "de": "Wegen eurer Bosheit.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מפני רעתכם",
+     "sourceReferences": [
+      "Jer 44:3"
+     ]
+    },
+    {
+     "uuid": "cd8ab05e-9c4a-4146-8d38-8dd6dee8b1ee",
+     "de": "Dann werdet ihr wohnen,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Ezekiel 36:28",
+     "source": "וישבתם",
+     "sourceReferences": [
+      "Ezek 36:28"
+     ]
+    },
+    {
+     "uuid": "d91543ab-4374-42cd-98f0-351b9acf4aac",
+     "de": "zu geben",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Ezekiel 47:14",
+     "source": "לתתה",
+     "sourceReferences": [
+      "Ezek 47:14"
+     ]
+    },
+    {
+     "uuid": "a104456c-62af-4d92-92f9-8d3111e1a57a",
+     "de": "„עונתיכם“ im Buch Jesaja defektiv geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "עונתיכם דישעיה חסׄ",
+     "sourceReferences": [
+      "Isa 65:7"
+     ]
+    },
+    {
+     "uuid": "69d3f8e0-d2e9-4658-820d-7390a68bc574",
+     "de": "Und im gesamten Zwölfprophetenbuch ebenso defektiv, außer drei Stellen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "וכל תריסר דכותׄ חסׄ בר מן גׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "c4952e65-92ad-41fb-b811-e49f4805cedd",
+     "de": "Wie Trauben",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Hosea 9:10",
+     "source": "כענבים",
+     "sourceReferences": [
+      "Hos 9:10"
+     ]
+    },
+    {
+     "uuid": "cc495c9c-8aa0-4238-bbdc-0cbb8d3418c2",
+     "de": "Gezürnt hat",
+     "ref": "Zechariah 1:2",
+     "edition": "Zunz",
+     "method": "aligned-quotation",
+     "status": "draft",
+     "uncertain": [],
+     "source": "קצף",
+     "sourceReferences": [
+      "Zech 1:2"
+     ]
+    },
+    {
+     "uuid": "6c4bca9c-60f3-42b9-904b-11e2fdd490c4",
+     "de": "ewig",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Zechariah 1:5",
+     "source": "הלעולם",
+     "sourceReferences": [
+      "Zech 1:5"
+     ]
+    },
+    {
+     "uuid": "f6be7444-6b5d-46d9-97f0-456e89cc2eb3",
+     "de": "Und im ganzen Buch Esra.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "וכל עזרא",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "442211b5-2c25-4f2e-bff5-1c71f06b58b9",
+     "de": "Söhne Jisrael's,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "II Chronicles 13:12",
+     "source": "בני ישראל",
+     "sourceReferences": [
+      "2 Chr 13:12"
+     ]
+    },
+    {
+     "uuid": "5335f45b-d3a9-45cb-a767-d334cc4ac31a",
+     "de": "Jetzt heiligt euch",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "II Chronicles 29:5",
+     "source": "עתה התקדשו",
+     "sourceReferences": [
+      "2 Chr 29:5"
+     ]
+    }
+   ]
+  },
+  "60b61fdd-7498-483b-a68d-07be9adc9f80": {
+   "ordinal": 1516,
+   "uuid": "60b61fdd-7498-483b-a68d-07be9adc9f80",
+   "sourceHash": "2a63cc2aa3ab41b276f0fab19714bc93ef9fbd6d76b4e5a8bab2e9d7f235d05c",
+   "label": "ואמרתי להם",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "c53291c6-fcf0-40ee-9a0e-8949d43b67dd",
+     "de": "Zweimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ",
+     "sourceReferences": [
+      "Ex 3:13"
+     ]
+    },
+    {
+     "uuid": "080bad8b-251f-484d-8876-2614840509c6",
+     "de": "sondern den Zehenten",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Numbers 18:24",
+     "source": "כי את מעשר",
+     "sourceReferences": [
+      "Num 18:24"
+     ]
+    }
+   ]
+  },
+  "b4a8471e-51ea-40cd-972e-b2264cf370a9": {
+   "ordinal": 1517,
+   "uuid": "b4a8471e-51ea-40cd-972e-b2264cf370a9",
+   "sourceHash": "e5bb683ecd88b2d9aaee62b8f1dfa3d9084008ad1bdfb13ffb22c0ed8c30ab14",
+   "label": "על ההר OH 2 #283 / Weil #1342",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "346efefc-f9af-4145-98c3-171089677617",
+     "de": "4-mal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "דׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "1d36270f-02b7-4143-b29c-c5fc2d144410",
+     "de": "Und er sprach:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 3:12",
+     "source": "ויאמר",
+     "sourceReferences": [
+      "Ex 3:12"
+     ]
+    },
+    {
+     "uuid": "756a0db6-b62f-4d89-994b-35efce22ab2e",
+     "de": "Und es geschah.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ויהי",
+     "sourceReferences": [
+      "Ex 19:16"
+     ]
+    },
+    {
+     "uuid": "28f9e376-3c7a-4b43-a21c-e7d815fd80af",
+     "de": "Und ging weiter",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Joshua 18:13",
+     "source": "ועבר",
+     "sourceReferences": [
+      "Josh 18:13"
+     ]
+    },
+    {
+     "uuid": "99150ee0-d2ad-4c3d-8cf8-45c399d5e52c",
+     "de": "Und stieg auf,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Ezekiel 11:23",
+     "source": "ויעל",
+     "sourceReferences": [
+      "Ezek 11:23"
+     ]
+    }
+   ]
+  },
+  "a132ecca-93f4-4345-93f3-e47388c23bf4": {
+   "ordinal": 1518,
+   "uuid": "a132ecca-93f4-4345-93f3-e47388c23bf4",
+   "sourceHash": "a8931c97b09c0c356f237b371f7380ceeb6732af766e056eb95e4843a07c7c82",
+   "label": "תעבדון את האלהים",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "c5838ea2-21f7-4d0b-aba5-818ebd1fcc58",
+     "de": "Dreimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "גׄ",
+     "sourceReferences": [
+      "Ex 3:12"
+     ]
+    },
+    {
+     "uuid": "99fb177b-b7c5-4490-a736-fbd2063add61",
+     "de": "Trug ist es,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Malachi 3:14",
+     "source": "שוא",
+     "sourceReferences": [
+      "Mal 3:14"
+     ]
+    },
+    {
+     "uuid": "58a9ebad-4eb4-482a-a7cb-14f321c54d5f",
+     "de": "Und ihr werdet umkehren",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Malachi 3:18",
+     "source": "ושבתם",
+     "sourceReferences": [
+      "Mal 3:18"
+     ]
+    }
+   ]
+  },
+  "8d76da29-ed79-4bd5-8832-850e8534b1c7": {
+   "ordinal": 1519,
+   "uuid": "8d76da29-ed79-4bd5-8832-850e8534b1c7",
+   "sourceHash": "e0801a4ec6fabf6e1940ee0c37551ba7fb7ab396de64de5321f4b13d9936a4af",
+   "label": "השליכהו Gins 2, p. 630 #555",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "83401e22-5a14-4893-84ad-f714a6fcf004",
+     "de": "Zweimal. Voll geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "בׄ מלׄ",
+     "sourceReferences": [
+      "Ex 4:3"
+     ]
+    },
+    {
+     "uuid": "704deb92-db6c-472e-ad56-316671b14ca8",
+     "de": "und zertrat ihn,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Daniel 8:7",
+     "source": "וירמסהו",
+     "sourceReferences": [
+      "Dan 8:7"
+     ]
+    }
+   ]
+  },
+  "b5f125de-0a8f-407a-af23-85b0149f8c7c": {
+   "ordinal": 1520,
+   "uuid": "b5f125de-0a8f-407a-af23-85b0149f8c7c",
+   "sourceHash": "822b94cd43869e112f9efcff75c82e84f0d78a4eddc7ba9f920c687362482829",
+   "label": "יהוה אלהי אבתם Weil #1218",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "13eb70c8-5f08-4180-8c02-1266b419ef6e",
+     "de": "4-mal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "דׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "84e185b4-b0ae-4e9b-9b7c-3200ae07df9d",
+     "de": "Damit sie glauben,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 4:5",
+     "source": "למען יאמינו",
+     "sourceReferences": [
+      "Ex 4:5"
+     ]
+    },
+    {
+     "uuid": "4d8ed804-d97c-4706-aed4-71307526c3bf",
+     "de": "und sie werden sprechen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Deuteronomy 29:24",
+     "source": "ואמרו",
+     "sourceReferences": [
+      "Deut 29:24"
+     ]
+    },
+    {
+     "uuid": "b7070ec0-6881-49f7-bbbb-f083c61ec9c6",
+     "de": "und verließen",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Judges 2:12",
+     "source": "ויעזבו",
+     "sourceReferences": [
+      "Judg 2:12"
+     ]
+    },
+    {
+     "uuid": "263874e6-8ebf-4d1f-9cd5-01aff863228d",
+     "de": "dieweil sie verlassen hatten",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "II Chronicles 28:6",
+     "source": "בעזבם",
+     "sourceReferences": [
+      "2 Chr 28:6"
+     ]
+    }
+   ]
+  },
+  "e75226d0-78f7-43a5-81da-74f286571f6d": {
+   "ordinal": 1521,
+   "uuid": "e75226d0-78f7-43a5-81da-74f286571f6d",
+   "sourceHash": "dd5380ef4d5e0d923d7568b04e4a18d6f0b923bcca2e717098a48c6d9e087e60",
+   "label": "ויבא OH 2 #1A / Weil #639",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "3b0e02c8-7224-45c9-9149-eb3ac4372d3a",
+     "de": "51-mal, in der Schrift.",
+     "status": "draft",
+     "uncertain": [],
+     "source": "נׄאׄ בקׄ",
+     "sourceReferences": [
+      "Ex 4:6"
+     ]
+    }
+   ]
+  },
+  "4b289012-5304-4238-b0fb-1f68255cb58e": {
+   "ordinal": 1522,
+   "uuid": "4b289012-5304-4238-b0fb-1f68255cb58e",
+   "sourceHash": "4bce83973cffa2df15dc3661eaeb8ff901e3496fcc7802da7086626506470ec4",
+   "label": "ויוציאה",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "28a8e6ba-b0cd-429f-a424-3aaa6d222b8d",
+     "de": "Einmalig mit Zaqef.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "לׄ זקׄ",
+     "sourceReferences": [
+      "Ex 4:6"
+     ]
+    }
+   ]
+  },
+  "de83a8bc-de67-4de7-8f68-ce0ecdc48074": {
+   "ordinal": 1523,
+   "uuid": "de83a8bc-de67-4de7-8f68-ce0ecdc48074",
+   "sourceHash": "7e744215b844570bb1b4ffd2c16ea57ceb1673b62e3f0f9c962d0c9fa103e49e",
+   "label": "לך Gins 2, p. 120 #40",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "2600cdbf-a6e3-429f-83fb-2fb8aac55db5",
+     "de": "Dreizehn Vorkommen wie diese.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "יׄגׄ דמשׄ כהון",
+     "sourceReferences": [
+      "Ex 4:8"
+     ]
+    }
+   ]
+  },
+  "532c1b22-b88f-4e05-9084-37e055ab6b28": {
+   "ordinal": 1524,
+   "uuid": "532c1b22-b88f-4e05-9084-37e055ab6b28",
+   "sourceHash": "ad11927cb25a75d4d16ed14fe1548bdb7be57ac4303f9db74bef9257b984a499",
+   "label": "האת Gins 1 p. 33 #220",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "fac4b97e-6b14-4448-9eb1-3ddefcb807c7",
+     "de": "4-mal. Defektiv geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "source": "דׄ חסׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "11caf629-e920-4ac6-aa2e-5f1819bf17d4",
+     "de": "„והיה“: Zweimal, darin.",
+     "status": "draft",
+     "uncertain": [],
+     "source": "והיה בׄ בו",
+     "sourceReferences": [
+      "Ex 4:8"
+     ]
+    },
+    {
+     "uuid": "1574172a-b03a-4309-b488-b0296c69ee3f",
+     "de": "morgen",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 8:19",
+     "source": "למחר",
+     "sourceReferences": [
+      "Ex 8:19"
+     ]
+    },
+    {
+     "uuid": "8adfef4d-b163-4d53-8c17-dc8cc0f30b93",
+     "de": "Und das Blut sei",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 12:13",
+     "source": "והיה הדם",
+     "sourceReferences": [
+      "Ex 12:13"
+     ]
+    }
+   ]
+  },
+  "47c5b19b-a1ef-4cf2-845b-334b5310504c": {
+   "ordinal": 1525,
+   "uuid": "47c5b19b-a1ef-4cf2-845b-334b5310504c",
+   "sourceHash": "9e00c97c0a654a667890a398a4deb33f51345b838e230726ac3aa02d65ac42a7",
+   "label": "הכנעני והחתי והאמרי והפרזי והחוי והיבוסי OH 2 #114 / OP #274",
+   "type": "mm",
+   "readings": [
+    {
+     "uuid": "a4da0b17-9071-4474-9b94-f028c8e948aa",
+     "de": "[Unklar: חד מן]; Zweimal; Paare; [Unklar: מן]; drei Vorkommen; Verse; [Unklar: אית]; [Unklar: בהון]; [Unklar: מן]; Waw; Wörter; [Unklar: הכנעני]; [Unklar: החתי]; [Unklar: האמרי]; [Unklar: הפרזי]; [Unklar: החוי]; [Unklar: והיבוסי]; [Unklar: יד]; Verse; [Unklar: דמיחדין]; [Unklar: כלהון]; [Unklar: בפסוקין] und die Erkennungszitate:",
+     "status": "partial",
+     "uncertain": [
+      "חד מן",
+      "מן",
+      "אית",
+      "בהון",
+      "מן",
+      "הכנעני",
+      "החתי",
+      "האמרי",
+      "הפרזי",
+      "החוי",
+      "והיבוסי",
+      "יד",
+      "דמיחדין",
+      "כלהון",
+      "בפסוקין"
+     ],
+     "method": "formula",
+     "source": "חד מן בׄ זוגין מן גׄ פסוקין אית בהון מן וׄ מלין הכנעני החתי האמרי הפרזי החוי והיבוסי יׄדׄ פסוקין דמיחדין כלהון בפסוקין וסימׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "537d3440-ed45-4a17-8f65-b0585fe40c52",
+     "de": "und ich habe gesprochen: ich will euch hinaufführen aus dem Elende Mizrajim's",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 3:17",
+     "source": "ואמר אעלה אתכם מעני מצרים",
+     "sourceReferences": [
+      "Ex 3:17"
+     ]
+    },
+    {
+     "uuid": "5d368f52-7566-4434-92fc-015b16481d82",
+     "de": "So bin ich herabgekommen, es zu retten aus der Hand Mizrajim's,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 3:8",
+     "source": "וארד להצילו מיד מצרים",
+     "sourceReferences": [
+      "Ex 3:8"
+     ]
+    },
+    {
+     "uuid": "ec020fff-44bf-4c2a-a8a2-c41c4578a962",
+     "de": "Israel — und die Söhne Israels wohnten unter den Kanaanitern, Hetitern, Amoritern, Perisitern, Hiwitern und Jebusitern. Ihre Merkzeichen sind כׄתׄמׄפׄוׄסׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "ישרׄ ובני ישראל ישבו בקרב הכנעני החתי והאמרי והפרזי והחוי והיבוסי וסימנהון כׄתׄמׄפׄוׄסׄ",
+     "sourceReferences": [
+      "Judg 3:5"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "cdf781d9-512d-472c-af4d-d7dc6d09cf62",
+     "de": "„Du sollst sie mit dem Bann belegen“ – denn du sollst sie mit dem Bann belegen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "תחרימם כי החרם תחרימם",
+     "sourceReferences": [
+      "Deut 20:17"
+     ]
+    },
+    {
+     "uuid": "5cea202a-333b-4eb6-a2a0-b1068aaa3a1b",
+     "de": "„Die Könige“ – und als alle Könige hörten.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "המלכים ויהי כשמע כל המלכים",
+     "sourceReferences": [
+      "Josh 9:1"
+     ]
+    },
+    {
+     "uuid": "475f5690-f40f-4335-8a34-7d4ddcb9dcc7",
+     "de": "Im Gebirge, in der Niederung und in der Araba: die Hetiter, Amoriter, Kanaaniter, Perisiter, Hiwiter und Jebusiter; das Merkzeichen lautet תׄמׄכׄפׄוׄסׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "בהר ובשפלה ובערבה החתי והאמרי הכנעני והפרזי החוי והיבוסי וסימנׄ תׄמׄכׄפׄוׄסׄ",
+     "sourceReferences": [
+      "Josh 12:8"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "fa5a539f-d97e-4ea1-ab01-962dd06477b8",
+     "de": "„סליקו“: Zweimal; Paare; [Unklar: מן]; drei Vorkommen; Verse; alle; Paare; [Unklar: כתמפוס]; Merkzeichen:; mit Dagesch; [Unklar: פסוק]; [Unklar: תמכפוס]; mit Dagesch; [Unklar: פסוק]; [Unklar: סימ]; Paare; [Unklar: תינין]",
+     "status": "partial",
+     "uncertain": [
+      "מן",
+      "כתמפוס",
+      "פסוק",
+      "תמכפוס",
+      "פסוק",
+      "סימ",
+      "תינין"
+     ],
+     "method": "formula",
+     "source": "סליקו בׄ זוגין מן גׄ פסוקין כל זוגׄ כׄתׄמׄפׄוׄסׄ סימן דגׄ פסוקׄ תׄמׄכׄפׄוׄסׄ דגׄ פסוקׄ סימׄ זוגׄ תינין",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "affe0b4a-b991-41d3-a4d9-8c25571fa44c",
+     "de": "Im Buch Könige: das ganze Volk, das von den Amoritern, Hetitern, Perisitern, Hiwitern und Jebusitern übrig war; das Merkzeichen lautet תׄמׄפׄוׄסׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "דמלכים כל העם הנותר מן האמרי החתי הפרזי החוי והיבוסי וסימׄ תׄמׄפׄוׄסׄ",
+     "sourceReferences": [
+      "1 Kings 9:20"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "f8125e47-55b7-4e8a-ad70-b6bce4fbdc23",
+     "de": "Ein Engel — und ich werde vor dir einen Engel senden und die Kanaaniter, Amoriter, Hetiter, Perisiter, Hiwiter und Jebusiter vertreiben; das Merkzeichen lautet כׄמׄתׄפׄוׄסׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "מלאך ושלחתי לפניך מלאך וגרשתי את הכנעני האמרי והחתי והפרזי והחוי והיבוסי וסימׄ כׄמׄתׄפׄוׄסׄ",
+     "sourceReferences": [
+      "Ex 33:2"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "a2a4740b-0fc4-46d8-b9da-8e3e0cfa59d7",
+     "de": "Mein Engel — denn mein Engel wird vor dir hergehen und dich zu den Amoritern, Hetitern, Perisitern, Kanaanitern, Hiwitern und Jebusitern bringen; das Merkzeichen lautet מׄתׄפׄכׄוׄסׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "מלאכי כי ילך מלאכי לפניך והביאך אל האמרי והחתי והפרזי והכנעני החוי והיבוסי וסימׄ מׄתׄפׄכׄוׄסׄ",
+     "sourceReferences": [
+      "Ex 23:23"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "3fe77289-dbb4-48c1-b7e2-6d553bc52007",
+     "de": "Er wird dich bringen — und wenn der HERR dich in das Land der Kanaaniter, Hetiter, Amoriter, Hiwiter und Jebusiter bringt; das Merkzeichen lautet כׄתׄמׄוׄסׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "יביאך והיה כי יביאך ייי אל ארץ הכנעני והחתי והאמרי והחוי והיבוסי וסימׄ כׄתׄמׄוׄסׄ",
+     "sourceReferences": [
+      "Ex 13:5"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "d2cfa8cc-bf27-4267-9a56-2c5ec69ee8a0",
+     "de": "Die Hornisse — und ich werde die Hornisse vor dir senden und die Hiwiter, Kanaaniter und Hetiter vertreiben. Voll geschrieben; das Merkzeichen lautet וׄכׄתׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "הצרעה ושלחתי את הצרעה לפניך וגרשתי את החוי ואת הכנעני ואת החתי מלׄ וסימנׄ וׄכׄתׄ",
+     "sourceReferences": [
+      "Ex 23:28"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "b878c064-c74d-487e-9e67-6b70615f5107",
+     "de": "Amalek wohnt im Südland, die Hetiter, Jebusiter und Amoriter wohnen im Gebirge, und die Kanaaniter …; die Merkzeichen sind תׄסׄמׄכׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "עמלק יושב בארץ הנגב והחתי והיבוסי והאמרי יושב בהר והכנעני וסיׄ תׄסׄמׄכׄ",
+     "sourceReferences": [
+      "Num 13:29"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "0224b35f-97cd-4df1-a5e3-9cbe233319c4",
+     "de": "So dich der Ewige, dein Gott, bringen wird in das Land, wohin du kommst, es in Besitz zu nehmen, / [Unklar: ונ] / [Unklar: גוים] / [Unklar: רבים] / [Unklar: מפנ] / den Chitthi und den Girgaschi und den Emori / [Unklar: והכנ] / und den Perisi und den Chivi und den Jebusi, / [Unklar: וסימ] / [Unklar: תגמכפוס]",
+     "status": "partial",
+     "uncertain": [
+      "כי יביאך ייי אלהיך אל הארץ אשר אתה בא שמה לרשתה ונׄ גוים רבים מפנׄ החתי והגרגשי והאמרי והכנׄ והפרזי והחוי והיבוסי וסימׄ תׄגׄמׄכׄפׄוׄסׄ"
+     ],
+     "source": "כי יביאך ייי אלהיך אל הארץ אשר אתה בא שמה לרשתה ונׄ גוים רבים מפנׄ החתי והגרגשי והאמרי והכנׄ והפרזי והחוי והיבוסי וסימׄ תׄגׄמׄכׄפׄוׄסׄ",
+     "sourceReferences": [
+      "Deut 7:1"
+     ]
+    },
+    {
+     "uuid": "7b71b6ea-8d50-4cc3-9e70-ab63de0154d5",
+     "de": "Daran werdet ihr erkennen — und er wird die Kanaaniter, Hetiter, Hiwiter, Perisiter, Girgaschiter, Amoriter und Jebusiter vor euch vertreiben; das Merkzeichen lautet כׄתׄוׄפׄגׄמׄסׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "בזאת תדעון והורש יוריש מפניכם את הכנעני החתי החוי והפרזי הגרגשי והאמרי והיבוסי וסיׄ כׄתׄוׄפׄגׄמׄסׄ",
+     "sourceReferences": [
+      "Josh 3:10"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "5365cb4e-5f29-4ae7-a868-24faabca4865",
+     "de": "Von Osten — die Kanaaniter im Osten und Westen, die Amoriter, Hetiter, Perisiter und Jebusiter im Gebirge und die Hiwiter; das Merkzeichen lautet כׄתׄמׄפׄסׄוׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "ממזרח הכנעני ממזרח ומים והאמרי והחתי והפרזי והיבוסי בהר והחוי וסימׄ כׄתׄמׄפׄסׄוׄ",
+     "sourceReferences": [
+      "Josh 11:3"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "af5e1774-7b64-437f-96cd-e015c42b556c",
+     "de": "Der Jordan — und ihr zogt über den Jordan und kamt; die Amoriter, Perisiter, Kanaaniter, Hetiter, Girgaschiter, Hiwiter und Jebusiter. Das Merkzeichen lautet מׄפׄכׄתׄגׄוׄסׄ.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "הירדן ותעברו את הירדן ותבאו האמרי והפרזי והכנעני והחתי והגרגשי החוי והיבוסי מׄפׄכׄתׄגׄוׄסׄ סימנׄ",
+     "sourceReferences": [
+      "Josh 24:11"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "6ea08471-559a-4079-a399-13cae91e6a3d",
+     "de": "[Unklar: כתועבותיהם] / Und als dies vollbracht war, näherten sich mir die Obersten, / vom Canaani, dem Chitthi, dem Perissi, dem Jebußi, / [Unklar: העמוני] / [Unklar: המואבי] / dem Mizri und dem Emori; / [Unklar: כתפס] / [Unklar: עאצם]",
+     "status": "partial",
+     "uncertain": [
+      "כתועבותיהם וככלות אלה נגשו אלי השרים לכנעני החתי הפרזי היבוסי העמוני המואבי המצרי והאמרי כׄתׄפׄסׄ עׄאׄצׄםׄ"
+     ],
+     "source": "כתועבותיהם וככלות אלה נגשו אלי השרים לכנעני החתי הפרזי היבוסי העמוני המואבי המצרי והאמרי כׄתׄפׄסׄ עׄאׄצׄםׄ",
+     "sourceReferences": [
+      "Ezra 9:1"
+     ]
+    },
+    {
+     "uuid": "1cf80c5e-2fdb-403a-b997-85f2b927511d",
+     "de": "da du sein Herz treu befunden vor dir, / [Unklar: וכר] / [Unklar: עמ] / den Bund, zu geben das Land / [Unklar: הכנ] / des Chitthi, / [Unklar: האמ] / und Perisi, und Jebußi und Girgaschi, / [Unklar: וסימ] / [Unklar: כתמפסג]",
+     "status": "partial",
+     "uncertain": [
+      "ומצאת את לבבו נאמן לפניך וכרׄ עמׄ הברית לתת את ארץ הכנׄ החתי האמׄ והפרזי והיבוסי והגרגשי וסימׄ כׄתׄמׄפׄסׄגׄ"
+     ],
+     "source": "ומצאת את לבבו נאמן לפניך וכרׄ עמׄ הברית לתת את ארץ הכנׄ החתי האמׄ והפרזי והיבוסי והגרגשי וסימׄ כׄתׄמׄפׄסׄגׄ",
+     "sourceReferences": [
+      "Neh 9:8"
+     ]
+    },
+    {
+     "uuid": "d76da531-425e-41f2-b2a4-eb0c5dd6cad4",
+     "de": "Und die Belegstellen sind, [Unklar: אילו], [Unklar: דנסבין], Waw, [Unklar: ואילו], [Unklar: ד###בין], Waw und die Belegstellen sind. [Textlücke oder unsichere Lesung in der Quelle: ###.]",
+     "uncertain": [
+      "אילו",
+      "דנסבין",
+      "ואילו",
+      "ד###בין",
+      "###"
+     ],
+     "method": "formula-translation",
+     "status": "partial",
+     "source": "וסימנהון אילו דנסבין ואו ואילו ד###בין ואו וסימנׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "238c274e-62c7-45c1-8308-9f795f11326e",
+     "de": "Israel — und die Söhne Israels wohnten unter den Kanaanitern, Hetitern, Amoritern, Perisitern, Hiwitern und Jebusitern.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "ישראל ובני ישרׄ ישבו בקרב הכנעני החתי והאמרי והפרזי והחוי והיבוסי",
+     "sourceReferences": [
+      "Judg 3:5"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "d6adb6b6-269b-4410-afbf-3d4c25f57b62",
+     "de": "Und David versammelte alle Fürsten Israels: Fürsten, Fürsten, und Fürsten, und Fürsten, und Fürsten, und Fürsten.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "ויקהל דוד את כל שרי ישרׄ שרי שרי ושרי ושרי ושרי ושרי",
+     "sourceReferences": [
+      "1 Chr 28:1"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "0994acdc-7569-460f-9987-4372b5ee6705",
+     "de": "laß gering gelten / Nun aber, unser Gott, großer, Gott, / [Unklar: והגבור] / und ehrfurchtbarer / [Unklar: למלכנו] / unsren Fürsten und unsren Priestern / [Unklar: ולנביבאינו] / [Unklar: ולאבותינו] / [Unklar: ולכ]",
+     "status": "partial",
+     "uncertain": [
+      "ימעט ועתה אלהינו האל הגדול והגבור והנורא למלכנו לשרינו ולכהנינו ולנביבאינו ולאבותינו ולכׄ"
+     ],
+     "source": "ימעט ועתה אלהינו האל הגדול והגבור והנורא למלכנו לשרינו ולכהנינו ולנביבאינו ולאבותינו ולכׄ",
+     "sourceReferences": [
+      "Neh 9:32"
+     ]
+    },
+    {
+     "uuid": "cda8ac51-bd72-4aa8-a91a-f8ae7363a1af",
+     "de": "Die Weisung … und dies ist die Weisung für Brandopfer, Speisopfer, Sündopfer, Schuldopfer, Einsetzungsopfer und Schlachtopfer. [Quellenlücke: #.] [Textverlust oder unsichere Zeichen in der Vorlage.]",
+     "status": "partial",
+     "uncertain": [
+      "#"
+     ],
+     "method": "manual-source-review",
+     "source": "התורה # וזאת התורה לעלה למנחה ולחטאת ולאשם ולמלואים ולזבח",
+     "sourceReferences": [
+      "Lev 7:37"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "fb9e3ef8-c590-45eb-80ea-ecebf6b789ff",
+     "de": "„Du sollst sie mit dem Bann belegen“ – denn du sollst sie mit dem Bann belegen: die Hetiter, Amoriter, Kanaaniter, Perisiter, Hiwiter und Jebusiter.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "תחרימם כי החרם תחרימם החתי והאמרי והכנעני והפרזי והחוי והיבוסי",
+     "sourceReferences": [
+      "Deut 20:17"
+     ]
+    },
+    {
+     "uuid": "3961fca4-9e6f-49af-8fd4-5aafe534c760",
+     "de": "Mit unseren Jungen — und Mose sagte: Mit unseren Jungen und Alten werden wir gehen, mit unseren Söhnen und Töchtern, mit unseren Schafen und Rindern werden wir gehen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "בנערינו ויאמר משה בנעׄ ובזקנׄ נלך בבנינו ובבנתינו בצאננו ובבקרׄ נלך",
+     "sourceReferences": [
+      "Ex 10:9"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "d494a203-0ff9-478b-a97a-946f0535abb7",
+     "de": "Denn ihre Mutter hat gehurt, die sie gebar hat schändlich gehandelt: mein Brot und mein Wasser … und mein Flachs, mein Öl und mein Getränk. [Quellenlücke: ###.] [Textverlust oder unsichere Zeichen in der Vorlage.]",
+     "status": "partial",
+     "uncertain": [
+      "###"
+     ],
+     "method": "manual-source-review",
+     "source": "כי זנתה אמם הובישה הורתם לחמי ומימי ### ופשתי שמני ושיקויי",
+     "sourceReferences": [
+      "Hos 2:7"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "b0687d8b-4aee-40c0-8fd7-0df0678df78f",
+     "de": "„Der bronzene Altar“ – und sein bronzenes Gitter, seine Stangen und alle seine Geräte.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מזבח הנחשת ואת מכבר הנחׄ אשר לו את בדיו ואת כל כליו",
+     "sourceReferences": [
+      "Ex 39:39"
+     ]
+    },
+    {
+     "uuid": "b259fe8f-20eb-47ee-9545-e1eb5ee9f62f",
+     "de": "„Die Könige“ – und als alle Könige hörten: die Hetiter, Amoriter, Kanaaniter, Perisiter, Hiwiter und Jebusiter.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "המלכים ויהי כשמע כל המלכים החתי והאמרי הכנעני והפרזי החוי והיבוסי",
+     "sourceReferences": [
+      "Josh 9:1"
+     ]
+    },
+    {
+     "uuid": "5f1c01ca-d117-4b7f-b1bc-88b9f599aad9",
+     "de": "„Das Gold“ – nur das Gold und das Silber, die Bronze, das Eisen, das Zinn und das Blei.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "הזהב אך את הזהב ואת הכסף את הנחשת ואת הברזל את הבדיל ואת העופרת",
+     "sourceReferences": [
+      "Num 31:22"
+     ]
+    },
+    {
+     "uuid": "dd2f799c-eb73-4813-8691-9e75a2cb4512",
+     "de": "„Im Gebirge“ – und in der Niederung und in der Steppe: die Hetiter, Amoriter, Kanaaniter, Perisiter, Hiwiter und Jebusiter.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "בהר ובשפלה ובערבה החתי והאמרי הכנעני והפרזי החוי והיבוסי",
+     "sourceReferences": [
+      "Josh 12:8"
+     ]
+    },
+    {
+     "uuid": "374304e3-4002-4de9-b6db-95145da96cbe",
+     "de": "Dan, Josef und Benjamin … Naftali, Gad und Ascher. [Die Form ד## ist beschädigt.] [Textverlust oder unsichere Zeichen in der Vorlage.]",
+     "status": "partial",
+     "uncertain": [
+      "ד##",
+      "##"
+     ],
+     "method": "manual-source-review",
+     "source": "דן יוסף ובנימן ד## נפתלי גד ואשר",
+     "sourceReferences": [
+      "1 Chr 2:2"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "63e9302d-d476-4867-93c9-b77b258fa742",
+     "de": "Das ganze Volk; im Buch Könige: das ganze Volk, das von den Amoritern, Hetitern, Perisitern, Hiwitern und Jebusitern übrig war; die Erkennungszitate:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "כל העם דמלכים כל העם הנותריׄ מן האמרי החתי הפרזי החוי והיבוסי וסימׄ",
+     "sourceReferences": [
+      "1 Kings 9:20"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "9a367b0b-d0ed-4fe8-89c3-a851c1f38592",
+     "de": "„Es wird sein“ – siehe, die Hand des HERRN wird gegen dein Vieh auf dem Feld sein: gegen Pferde, Esel, Kamele, Rinder und Schafe.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "הויה הנה יד ייי הויה במקנך אשר בשדה בסוסיׄ בחמורים בגמלים בבקר ובצאן",
+     "sourceReferences": [
+      "Ex 9:3"
+     ]
+    },
+    {
+     "uuid": "e605ce43-df9a-4f81-81cd-221fc5931f58",
+     "de": "Exakt zuordenbare Textteile in Quellreihenfolge: [Unklar: ומׄ וממח## #י ישרׄ תקח אחד אחוז] · „von funfzig, von Menschen, von Rindern, von“ (Philippson, Numbers 31:30) · [Unklar: החמורי ומן הצאן]",
+     "status": "partial",
+     "uncertain": [
+      "ומׄ וממח## #י ישרׄ תקח אחד אחוז",
+      "החמורי ומן הצאן"
+     ],
+     "method": "exact-referenced-quotation-spans",
+     "quotationSources": [
+      {
+       "source": "מן החמשים מן האדם מן הבקר מן",
+       "de": "von funfzig, von Menschen, von Rindern, von",
+       "edition": "Philippson",
+       "ref": "Numbers 31:30"
+      }
+     ],
+     "reviewRound": 2,
+     "source": "ומׄ וממח## #י ישרׄ תקח אחד אחוז מן החמשים מן האדם מן הבקר מן החמורי ומן הצאן",
+     "sourceReferences": [
+      "Num 31:30"
+     ]
+    },
+    {
+     "uuid": "2c4e69ca-610e-4d0a-aff5-32cd3c44e228",
+     "de": "Laß mich doch hinübergehen, daß ich sehe das schöne Land, das jenseit des Jarden, dieses schöne Gebirge und den Lebanon.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Zunz",
+     "ref": "Deuteronomy 3:25",
+     "source": "אעברה נא ואראה את הארץ הטובה אשר בעבר הירדן ההר הטוב הזה והלבנון",
+     "sourceReferences": [
+      "Deut 3:25"
+     ]
+    },
+    {
+     "uuid": "a29671b3-39cb-40c4-9581-f1e3afcc8ac2",
+     "de": "„Die Götter“ – denn der HERR, euer Gott, ist der Gott der Götter und der Herr der Herren, der große, starke und furchtbare Gott.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "האלהים כי ייי אלהיכם הוא אלהי האלהים ואדׄ האדנים האל הגדׄ הגבור והנורא",
+     "sourceReferences": [
+      "Deut 10:17"
+     ]
+    },
+    {
+     "uuid": "4cea230c-1a00-4a35-b652-45fc0e8ff839",
+     "de": "Das ganze Volk; im Buch Chronik: … das Volk, das von den Hetitern, Amoritern, Perisitern, Hiwitern und Jebusitern übrig war. [Quellenlücke: ##.] [Textverlust oder unsichere Zeichen in der Vorlage.]",
+     "status": "partial",
+     "uncertain": [
+      "##"
+     ],
+     "method": "manual-source-review",
+     "source": "כל העם דדׄ הימים ## העם הנותר מן החתי והאמרי והפרזי והחוי והיבוׄ",
+     "sourceReferences": [
+      "2 Chr 8:7"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "d91cf8c5-a203-4d9c-bc54-98cd7bbcffe1",
+     "de": "„Aufseher“ – und einige von ihnen waren Aufseher über die Geräte, das Feinmehl, den Wein, das Öl, den Weihrauch und die Gewürze.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ממנים ומהם ממנים על הכלים הסלת והיין והשמן והלבנה והבשמים",
+     "sourceReferences": [
+      "1 Chr 9:29"
+     ]
+    },
+    {
+     "uuid": "15717711-4705-4711-9f95-ec05029d2da9",
+     "de": "„Die Größe“ – dir, HERR, gehören die Größe, die Macht, die Herrlichkeit, der Sieg und die Majestät.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "הגדולה לך ייי הגדולה והגבורה והתפארת והנצח וההוד",
+     "sourceReferences": [
+      "1 Chr 29:11"
+     ]
+    },
+    {
+     "uuid": "43b3ee15-04fa-4918-9806-e6699f9a0d21",
+     "de": "„Ein Engel“ – und ich werde einen Engel vor dir hersenden und die Kanaaniter, Amoriter, Hetiter, Perisiter, Hiwiter und Jebusiter vertreiben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מלאך ושלחתי לפניך מלאך וגרשתי את הכנעני האמרי והחתי והפרזי החוי והיבוסי",
+     "sourceReferences": [
+      "Ex 33:2"
+     ]
+    },
+    {
+     "uuid": "2d48a0ab-0ab7-4b31-92d4-378f459f6c4a",
+     "de": "„Der Fluch“ – und diese sollen zum Fluch auf dem Berg Ebal stehen: Ruben, Gad, Ascher, Sebulon, Dan und Naftali.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "הקללה ואלה יעמדו על הקללה בהר עיבל ראובן גד ואשר וזבולן דן ונפתלי",
+     "sourceReferences": [
+      "Deut 27:13"
+     ]
+    },
+    {
+     "uuid": "e130e537-ffca-42de-b75a-cb759cc077d1",
+     "de": "Behänge — die Behänge des Vorhofs, seine Säulen, seine Sockel und … seine Seile und alle Geräte. [Quellenlücke: ######.] [Textverlust oder unsichere Zeichen in der Vorlage.]",
+     "status": "partial",
+     "uncertain": [
+      "######"
+     ],
+     "method": "manual-source-review",
+     "source": "קלעי את קלעי החצר את עמדיה ואת אדניה ואת ###### מיתריו ואת כל כלי",
+     "sourceReferences": [
+      "Ex 39:40"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "239c7ea8-dd35-494d-ba05-99342a58d724",
+     "de": "„Eden“ – und unter seiner Leitung Eden, Minjamin, Jeschua, Schemaja, Amarja und Schechanja.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "עדן ועל ידו עדן ומנימן וישוע ושמעיהו אמריה ושכניהו",
+     "sourceReferences": [
+      "2 Chr 31:15"
+     ]
+    },
+    {
+     "uuid": "00957657-a4be-4f58-9938-a966d4ec0730",
+     "de": "[Unklarer Zusatz: הפקדתיך ראה הפקׄ היום הזה] 70-mal. [Unklar: לנתוש] [Unklar: ולנתוץ] [Unklar: ולהׄ] [Unklar: ולהׄ] [Unklar: לבנות] [Unklar: ולנטוע]",
+     "status": "partial",
+     "uncertain": [
+      "הפקדתיך ראה הפקׄ היום הזה",
+      "לנתוש",
+      "ולנתוץ",
+      "ולהׄ",
+      "ולהׄ",
+      "לבנות",
+      "ולנטוע"
+     ],
+     "method": "partial-formula",
+     "source": "הפקדתיך ראה הפקׄ היום הזה עׄ לנתוש ולנתוץ ולהׄ ולהׄ לבנות ולנטוע",
+     "sourceReferences": [
+      "Jer 1:10"
+     ]
+    },
+    {
+     "uuid": "83fab72b-2615-45d6-b3a7-891a3ccabab8",
+     "de": "Und er soll zu keinem toten Menschen hineingehen, um sich zu verunreinigen, außer zum Vater und zur Mutter, zum Bruder und zur Schwester.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ואל מת אדם לא יבא לטמאה כי אם לאב ולאם לאח ולאחות",
+     "sourceReferences": [
+      "Ezek 44:25"
+     ]
+    },
+    {
+     "uuid": "83b48a45-9907-4cc4-83cf-f12de195fb09",
+     "de": "… das Land der Kanaaniter, Hetiter, Amoriter, Hiwiter und Jebusiter. [Der Anfang ist beschädigt.] [Textverlust oder unsichere Zeichen in der Vorlage.]",
+     "status": "partial",
+     "uncertain": [
+      "###############ל",
+      "###############"
+     ],
+     "method": "manual-source-review",
+     "source": "###############ל ארץ הכנעני והחׄ והאמׄ והחוי והיבוסי",
+     "sourceReferences": [
+      "Ex 13:5"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "feafdb6f-747d-4b81-94d3-e160160dad04",
+     "de": "Und einige von den Kindern Israels zogen hinauf, darunter Priester, Leviten, Sänger, Torhüter und Tempeldiener.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ויעלו מבני ישרׄ ומן הכהנים והלוים והמשוררים והשוערים והנתינים",
+     "sourceReferences": [
+      "Ezra 7:7"
+     ]
+    },
+    {
+     "uuid": "759449d9-05c7-4879-849e-caee9305989a",
+     "de": "Die Hornisse — und ich werde die Hornisse vor dir senden, und sie soll die Hiwiter, Kanaaniter und Hetiter vertreiben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "הצרעה ושלחתי את הצׄ לפניך וגרשה את החוי ואת הכנעני ואת החתי",
+     "sourceReferences": [
+      "Ex 23:28"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "1d75ae29-c0eb-4cad-b3be-1cee49dd3268",
+     "de": "Und Lot hob seine Augen und sah … Gomorra. [Beschädigter Text: א# und ###############.] [Textverlust oder unsichere Zeichen in der Vorlage.]",
+     "status": "partial",
+     "uncertain": [
+      "א#",
+      "###############",
+      "#"
+     ],
+     "method": "manual-source-review",
+     "source": "וישא לוט את עיניו וירא א# ############### עמרה",
+     "sourceReferences": [
+      "Gen 13:10"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "07b891d7-584a-442d-908b-d72c5301ac1d",
+     "de": "Die ganze brachte er zurück, / [Unklar: הרכוש] / und auch Lot seinen Bruder / [Unklar: ור] / [Unklar: השי] / und auch die Weiber und die Leute.",
+     "status": "partial",
+     "uncertain": [
+      "וישב את כל הרכוש וגם את לוט אחיו ורׄ השיׄ וגם את הנשים ואת העם"
+     ],
+     "source": "וישב את כל הרכוש וגם את לוט אחיו ורׄ השיׄ וגם את הנשים ואת העם",
+     "sourceReferences": [
+      "Gen 14:16"
+     ]
+    },
+    {
+     "uuid": "018b4850-4c4f-41fa-bb45-aa34b51998de",
+     "de": "Und er bade seinen Leib im Wasser an einem heiligen Ort, ziehe seine Kleider an, gehe hinaus und opfere sein Brandopfer und das Brandopfer …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-review",
+     "source": "ורחץ את בשרו במים במקׄ קׄ ולבש את בגדׄ ויצא ועשה את עלתו ואת עלת",
+     "sourceReferences": [
+      "Lev 16:24"
+     ],
+     "reviewRound": 2
+    },
+    {
+     "uuid": "835e05fb-19ca-46a6-96b3-efd8c1735e14",
+     "de": "[Unklar: המטה קח את המטה והקׄ את העדׄ והשקית א# ######## בעירם]",
+     "status": "partial",
+     "uncertain": [
+      "המטה קח את המטה והקׄ את העדׄ והשקית א# ######## בעירם"
+     ],
+     "method": "unresolved",
+     "source": "המטה קח את המטה והקׄ את העדׄ והשקית א# ######## בעירם",
+     "sourceReferences": [
+      "Num 20:8"
+     ]
+    },
+    {
+     "uuid": "a99376e7-d65f-4286-bc6e-50ce9591d58c",
+     "de": "Versammelt zu mir alle / [Unklar: ראשי] / Aeltesten / [Unklar: שבט] / [Unklar: וש] / diese Worte, / [Unklar: אע] / wider sie den Himmel und die Erde.",
+     "status": "partial",
+     "uncertain": [
+      "הקהילו אלי את כל ראשי זקני שבטׄ ושׄ את הדברים האלה אעׄ בם את השמים ואת הארץ"
+     ],
+     "source": "הקהילו אלי את כל ראשי זקני שבטׄ ושׄ את הדברים האלה אעׄ בם את השמים ואת הארץ",
+     "sourceReferences": [
+      "Deut 31:28"
+     ]
+    },
+    {
+     "uuid": "d2dfb3dd-18c1-40a1-9a41-39ff38803d87",
+     "de": "Und die Kinder Israels taten, was in den Augen des HERRN böse war. Es folgen die Objekte „den HERRN, ihren Gott“, „die Baale“ und „die Ascheren“, ohne die zugehörigen Verben. [Unklar: ויעשו בני ישרׄ את הרע בעיני ייי את ייי אלהיהם את הבעלים ואת האשרות]",
+     "status": "partial",
+     "uncertain": [
+      "ויעשו בני ישרׄ את הרע בעיני ייי את ייי אלהיהם את הבעלים ואת האשרות"
+     ],
+     "method": "manual-source-context-review",
+     "source": "ויעשו בני ישרׄ את הרע בעיני ייי את ייי אלהיהם את הבעלים ואת האשרות",
+     "sourceReferences": [
+      "Judg 3:7"
+     ]
+    },
+    {
+     "uuid": "3659ea5b-43de-4dcb-8503-b8f4397f1675",
+     "de": "[Unklar: ואיל# דכולהון ווין מסר בעיניין שלח לך על]",
+     "status": "partial",
+     "uncertain": [
+      "ואיל# דכולהון ווין מסר בעיניין שלח לך על"
+     ],
+     "method": "unresolved",
+     "source": "ואיל# דכולהון ווין מסר בעיניין שלח לך על",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "418f1619-a1bc-443e-b14e-64648ac68f27",
+     "de": "Amalek wohnt im Lande,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Zunz",
+     "ref": "Numbers 13:29",
+     "source": "עמלק יושב בארץ",
+     "sourceReferences": [
+      "Num 13:29"
+     ]
+    },
+    {
+     "uuid": "c9974fab-d808-48c8-ac79-275d8088f682",
+     "de": "[Unklar: ולא כתבו בשלח לך וכתב# ביהושע על]",
+     "status": "partial",
+     "uncertain": [
+      "ולא כתבו בשלח לך וכתב# ביהושע על"
+     ],
+     "method": "unresolved",
+     "source": "ולא כתבו בשלח לך וכתב# ביהושע על",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "4b63c1e8-be29-4887-b40e-1cd3a53e9f42",
+     "de": "Hierdurch sollet ihr einsehen, daß ein lebendiger Gott in eurer Mitte",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Joshua 3:10",
+     "source": "בזאת תדעון כי אל חי בקרבכם",
+     "sourceReferences": [
+      "Josh 3:10"
+     ]
+    }
+   ]
+  },
+  "97d66d5f-9bd2-489b-bc86-5974a0d3d51b": {
+   "ordinal": 1526,
+   "uuid": "97d66d5f-9bd2-489b-bc86-5974a0d3d51b",
+   "sourceHash": "fd678c702a02811de3fc1d29efda6849e5c67489beb6b6d5f2098ef5428213d0",
+   "label": "אעלה Okhla Halle2 #8 / Ognibeni #8B / Ginsburg II Ayin #586, p. 408",
+   "type": "mm",
+   "readings": [
+    {
+     "uuid": "a8d00153-6bcf-4360-8a0c-1e056e58c2e1",
+     "de": "„Ich werde hinaufführen“ ist eines von acht gelesenen Vorkommen. Und dies sind die Erkennungsstellen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "אַעלה חד מן חׄ דקריׄ וסימׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "e25eda03-7150-482a-a48d-e20109a5a26a",
+     "de": "und ich habe gesprochen: ich will euch hinaufführen aus dem Elende Mizrajim's",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "reference": "Exodus 3:17",
+     "source": "ואמר אעלה אתכם מעני מצרים",
+     "sourceReferences": [
+      "Ex 3:17"
+     ]
+    },
+    {
+     "uuid": "063dd220-b62a-4c3b-bc10-af1854077226",
+     "de": "„Ein Engel“ – und ein Engel des HERRN zog vom Gilgal hinauf.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מלאך ויעל מלאך ייי מן הגלגל",
+     "sourceReferences": [
+      "Judg 2:1"
+     ]
+    },
+    {
+     "uuid": "3334b082-0484-4606-bef1-1334e6a9fe8d",
+     "de": "„Wen?“ – und die Frau sprach: Wen soll ich heraufbringen?",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "את מי ותאמר האשה את מי אעלה",
+     "sourceReferences": [
+      "1 Sam 28:11"
+     ]
+    },
+    {
+     "uuid": "93df8c7a-d6d7-415e-a8ef-aa767cbd73d8",
+     "de": "„Arauna“ – und der König sprach zu Arauna.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ארונה ויאמר המלך אל ארונה",
+     "sourceReferences": [
+      "2 Sam 24:24"
+     ]
+    },
+    {
+     "uuid": "c7003452-6ada-4a12-9bd1-5708442fd793",
+     "de": "„Heilung“ – denn ich werde dir Heilung bringen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ארוכה כי אעלה ארוכה לך",
+     "sourceReferences": [
+      "Jer 30:17"
+     ]
+    },
+    {
+     "uuid": "e0c147fd-1bba-4a22-97c0-8d4db5a724d8",
+     "de": "„Wie der Nil“ – Ägypten steigt wie der Nil empor.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "כיאור מצרים כיאור יעלה",
+     "sourceReferences": [
+      "Jer 46:8"
+     ]
+    },
+    {
+     "uuid": "ac18e47a-061b-4e5f-91d2-69a9691d1d2e",
+     "de": "„Markige“ – Brandopfer von markigen Tieren will ich dir darbringen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "מחים עלות מחים אעלה לך",
+     "sourceReferences": [
+      "Ps 66:15"
+     ]
+    },
+    {
+     "uuid": "9372f2fb-5938-4332-bed8-9f643c46bf21",
+     "de": "„Jerusalem“ – meine Zunge soll an meinem Gaumen kleben, wenn …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "source": "ירושלם  תדבק לשוני לחכי אם",
+     "sourceReferences": [
+      "Ps 137:6"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -662,7 +662,28 @@ class LongRunsTest < Minitest::Test
     assert_equal %w[crawl], kinds.call(lanes.call(done), parse_only: false, fetch_only: true)
     assert_equal %w[load], kinds.call(lanes.call(done, short), parse_only: false, fetch_only: false)
     assert_equal %w[load], kinds.call(lanes.call(done), parse_only: true, fetch_only: false), "no fetch, no crawl"
-    assert_equal %w[load], kinds.call(Object.new, parse_only: false, fetch_only: false), "not a paced source"
+    assert_equal %w[load sync], kinds.call(Object.new, parse_only: false, fetch_only: false),
+                 "not a paced source: a fetching sync that loaded did the sync kind's job"
+    assert_equal %w[load], kinds.call(Object.new, parse_only: true, fetch_only: false), "no fetch, no sync"
+    assert_empty kinds.call(Object.new, parse_only: false, fetch_only: true), "fetched but not loaded: no sync"
+  end
+
+  # A plain owner `sync SLUG` closes an answered request of the sync kind
+  # as it closes load and crawl requests; the step of a detached run (its
+  # run's card id in NABU_RUN_PARENT) closes nothing — its run ends its
+  # own card when every step is done.
+  def test_a_plain_sync_closes_a_sync_request_and_a_run_step_does_not
+    entry = Entry.new("alpha", false, Object.new)
+    name = approve(kind: "sync", scope: "alpha", words: "read the source once")
+    step = L.close_requests_done_by_sync(config: @config, entry: entry, parse_only: false, fetch_only: false,
+                                         done: "bin/nabu sync alpha", env: { L::PARENT_ENV => "card-1" })
+    assert_empty step
+    assert approvals.find(name).answered?, "a run's own step leaves the card to its run"
+
+    closed = L.close_requests_done_by_sync(config: @config, entry: entry, parse_only: false, fetch_only: false,
+                                           done: "bin/nabu sync alpha on 2026-12-28", env: {})
+    assert_equal [name], closed.map(&:name)
+    assert_equal "succeeded", approvals.find(name).outcome
   end
 
   # A crawl suspended by declaration is never started — by `runs start`

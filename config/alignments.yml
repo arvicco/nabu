@@ -2189,6 +2189,45 @@ ot:
         MAL: urn:nabu:coptic-scriptorium:ot.mal.bohairic_ed    # 4 chapters (Greek)
         ISA: urn:nabu:coptic-scriptorium:ot.isa.bohairic_ed
         EZK: urn:nabu:coptic-scriptorium:ot.ezek.bohairic_ed
+    # Field's Hexapla (1875) as transcribed by a language model (field-hexapla):
+    # the Greek versions' readings, one passage per verse keyed by upstream
+    # on the MASORETIC (WLC) chapter:verse, so the book map is OSHB's
+    # conservative map VERBATIM with field-hexapla urns — every holdout
+    # above (JER, DAN, 1KI, PRO, JOL, MAL; no EZR/NEH/ECC token; PSA in
+    # the psalms work) for the same measured reasons. "Not synced" until
+    # the first `nabu sync field-hexapla`.
+    - label: "Field's Hexapla (Greek versions, Masoretic numbering)"
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:field-hexapla:gen
+        EXO: urn:nabu:field-hexapla:exo
+        LEV: urn:nabu:field-hexapla:lev
+        NUM: urn:nabu:field-hexapla:num
+        DEU: urn:nabu:field-hexapla:deu
+        JOS: urn:nabu:field-hexapla:jos
+        JDG: urn:nabu:field-hexapla:jdg
+        RUT: urn:nabu:field-hexapla:rut
+        1SA: urn:nabu:field-hexapla:1sa
+        2SA: urn:nabu:field-hexapla:2sa
+        2KI: urn:nabu:field-hexapla:2ki
+        1CH: urn:nabu:field-hexapla:1ch
+        2CH: urn:nabu:field-hexapla:2ch
+        EST: urn:nabu:field-hexapla:est
+        JOB: urn:nabu:field-hexapla:job
+        SNG: urn:nabu:field-hexapla:sng
+        ISA: urn:nabu:field-hexapla:isa
+        LAM: urn:nabu:field-hexapla:lam
+        EZK: urn:nabu:field-hexapla:ezk
+        HOS: urn:nabu:field-hexapla:hos
+        AMO: urn:nabu:field-hexapla:amo
+        OBA: urn:nabu:field-hexapla:oba
+        JON: urn:nabu:field-hexapla:jon
+        MIC: urn:nabu:field-hexapla:mic
+        NAM: urn:nabu:field-hexapla:nam
+        HAB: urn:nabu:field-hexapla:hab
+        ZEP: urn:nabu:field-hexapla:zep
+        HAG: urn:nabu:field-hexapla:hag
+        ZEC: urn:nabu:field-hexapla:zec
     # The medieval Castilian Bibles (biblia-medieval, attribution class): one
     # witness per manuscript the corpus's codex units name (23 here; the
     # verses tagged to two codices, the untagged rows and the loose
@@ -2961,6 +3000,20 @@ psalms:
           - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
       documents:
         PSA: urn:nabu:biblia-medieval:alb:psa
+    # Field's Hexapla psalter (field-hexapla): keyed on the Masoretic
+    # numbering by upstream (MT 23:1 = Field's 22:1), so it rides the same
+    # Hebrew→Greek remap as the OSHB psalter above.
+    - label: "Field's Hexapla (Greek versions, Masoretic numbering)"
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:field-hexapla:psa  # Hebrew numbering (remapped)
 
 # The Avesta: its two held editions on Geldner's stanza numbering (the
 # geldner-stanza extractor). TITUS (the Geldner-based electronic text, one

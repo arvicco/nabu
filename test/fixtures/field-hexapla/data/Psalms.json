@@ -1,0 +1,182 @@
+{
+ "book": "Psalms",
+ "vol": 2,
+ "source": {
+  "title": "Frederick Field, Origenis Hexaplorum quae supersunt, II (Oxford 1875)",
+  "url": "https://archive.org/details/origenhexapla02unknuoft",
+  "license": "public domain"
+ },
+ "verses": {
+  "1:1": [
+   {
+    "s": 0,
+    "e": 4,
+    "h": "אַשְׁרֵי הָאִישׁ אֲשֶׁר לֹא הָלַךְ",
+    "l": "_Beatitudines viri, qui non ambulat._",
+    "t": "Ο΄. μακάριος ἀνὴρ ὃς οὐκ ἐπορεύθη. Ε΄. S΄. τέλειος ὁ νεώτερος ὃς οὐκ ἀπῆλθεν.^1 Ἄλλος· ἄμεμπτος ὁ ἀνὴρ ὃς οὐ περιεπάτησεν (ἐν συνεδρίῳ παρανόμων).^2",
+    "leaf": "0103",
+    "pg": "[87]",
+    "fn": [
+     "0103.1.1",
+     "0103.1.2"
+    ],
+    "field": "1:1"
+   },
+   {
+    "s": 5,
+    "e": 6,
+    "h": "בַּעֲצַת רְשָׁעִים",
+    "l": "_In consilio impiorum._",
+    "t": "Ο΄. ἐν βουλῇ ἀσεβῶν. Ἀ. ἐν συνελεύσει ἀσεβῶν.^3 Ε΄. S΄. ἐν βουλῇ ἀλλοτρίων.^4",
+    "leaf": "0103",
+    "pg": "[87]",
+    "fn": [
+     "0103.1.3",
+     "0103.1.4"
+    ],
+    "field": "1:1"
+   },
+   {
+    "s": 11,
+    "e": 14,
+    "h": "וּבְמֹשַׁב לֵצִים לֹא יָשָׁב",
+    "l": "_Et in sede irrisorum non sedet._",
+    "t": "Ο΄. καὶ ἐπὶ καθέδρᾳ λοιμῶν (Ἀ. Σ. Θ. χλευαστῶν^5) οὐκ ἐκάθισεν. Ἀ. καὶ ἐν καθέδρᾳ χλευαστῶν … Σ. καὶ ἐν καθέδρᾳ ἐπιθετῶν οὐ κεκοινώνηκε.^6 Ε΄. S΄. καὶ ἐπὶ καθέδρᾳ παρανόμων οὐχ εὑρέθη.^7",
+    "leaf": "0103",
+    "pg": "[87]",
+    "fn": [
+     "0103.1.5",
+     "0103.1.6",
+     "0103.1.7"
+    ],
+    "field": "1:1"
+   },
+   {
+    "s": 14,
+    "e": 14,
+    "h": "",
+    "l": "",
+    "t": "Psal. i. 1. Origen. Opp. T. I, p. 25: Ἶς[?] δὲ τὸν ἄνδρα, ὡς φανερὸν ἐκ τοῦ, ἐσρὴ ἀῒς, ὅπερ ἐστὶ, μακάριος ἀνήρ. Immo, μακάριος ὁ ἀνὴρ, testante Eusebio in Eclog. Prophet. p. 68: Τὸ δὲ ἐπιδεδεγμένον τῆς ἐκδοχῆς παρίστησιν ἡ κατὰ τὸ Ἑβραϊκὸν ἔντευξις ἐπιτετηρημένως οὕτως ἔχουσα, μακάριος ὁ ἀνὴρ, μετὰ τῆς ἄρθρου προσθήκης.",
+    "leaf": "0321",
+    "pg": "305",
+    "fn": [],
+    "field": "1:1",
+    "gap": true
+   }
+  ],
+  "22:1": [
+   {
+    "s": 0,
+    "e": 5,
+    "h": "לַמְנַצֵּחַ עַל־אַיֶּלֶת הַשַּׁחַר מִזְמוֹר לְדָוִד",
+    "l": "_Praecentori super cervam aurorae canticum Davidi._",
+    "t": "Ο΄. εἰς τὸ τέλος ὑπὲρ τῆς ἀντιλήψεως τῆς ἑωθινῆς ψαλμὸς τῷ Δαυίδ. Ἀ. τῷ νικοποιῷ ὑπὲρ τῆς ἐλάφου τῆς ὀρθρινῆς μελῴδημα τῷ Δαυίδ.^1 Σ. ἐπινίκιος ὑπὲρ τῆς βοηθείας τῆς ὀρθρινῆς ᾠδὴ τοῦ Δαυίδ.^2",
+    "leaf": "0133",
+    "pg": "117",
+    "fn": [
+     "0133.1.1",
+     "0133.1.2"
+    ],
+    "field": "21:1"
+   }
+  ],
+  "23:1": [
+   {
+    "s": 0,
+    "e": 1,
+    "h": "מִזְמוֹר לְדָוִד",
+    "l": "_Canticum Davidi._",
+    "t": "Ο΄. ψαλμὸς τῷ Δαυίδ. Ἀ. μελῴδημα τῷ Δαυίδ. Σ. ᾠδὴ τῷ Δαυίδ. Θ. ψαλμὸς τῷ Δαυίδ.^1",
+    "leaf": "0136",
+    "pg": "120",
+    "fn": [
+     "0136.1.1"
+    ],
+    "field": "22:1"
+   }
+  ],
+  "23:2": [
+   {
+    "s": 0,
+    "e": 2,
+    "h": "בִּנְאוֹת דֶּשֶׁא יַרְבִּיצֵנִי",
+    "l": "_In pascuis graminis facit me accubare._",
+    "t": "Ο΄. εἰς τόπον χλόης ἐκεῖ με κατεσκήνωσεν. Ἀ. ἐν ὡραιότητι πόας κατέκλινέ (s. ἀνέκλινέ) με.^2",
+    "leaf": "0136",
+    "pg": "120",
+    "fn": [
+     "0136.1.2"
+    ],
+    "field": "22:2"
+   },
+   {
+    "s": 6,
+    "e": 6,
+    "h": "יְנַהֲלֵנִי",
+    "l": "_Ducit me._",
+    "t": "Ο΄. ἐξέθρεψέ με. Ἀ. διαβαστάξεις με.^3 Σ. ἐτημέλησέ με.^4",
+    "leaf": "0136",
+    "pg": "120",
+    "fn": [
+     "0136.1.3",
+     "0136.1.4"
+    ],
+    "field": "22:2"
+   }
+  ]
+ },
+ "notes": {
+  "0103.1.1": {
+   "la": "Sic Vat. apud Montef. Nobilius Θ. Ε΄. S΄. praemittit. Parsons. affert: Ε΄. S΄. κατῆλθε.",
+   "en": "Thus Vat. in Montef. Nobilius prefixes Θ. Ε΄. S΄. Parsons cites: Ε΄. S΄. κατῆλθε."
+  },
+  "0103.1.2": {
+   "la": "Schol. apud Nobil. Vat. sine nomine affert: ἄμεμπτος ὁ ἄνθρωπος ὃς οὐκ ἐπεριεπάτησεν ἐν συνεδρίῳ παρανόμων.",
+   "en": "Schol. in Nobil. Vat. cites without name: ἄμεμπτος ὁ ἄνθρωπος ὃς οὐκ ἐπεριεπάτησεν ἐν συνεδρίῳ παρανόμων."
+  },
+  "0103.1.3": {
+   "la": "“Unus” apud Montef.",
+   "en": "“One” in Montef."
+  },
+  "0103.1.4": {
+   "la": "Nobil. etiam Theodotioni tribuit, invito Euthymio, qui ait: “Vel aliter, _consilium_ impiorum pro _concilio_ et _conventu_ intelligendum, quemadmodum Aq. et Theod. interpretati sunt.” De Vat. suo silet Montef.",
+   "en": "Nobil. assigns it to Theodotion too, against Euthymius, who says: “Or otherwise, the _counsel_ of the ungodly is to be understood as _council_ and _assembly_, as Aq. and Theod. interpreted.” Concerning his Vat. Montef. is silent."
+  },
+  "0103.1.5": {
+   "la": "Syro-hex. ܐ. ܣ. ܬ. ܕܡܡ̈ܩܢܐ[?] ܀ Cf. Hex. ad Prov. xiii. 1. xxii. 10.",
+   "en": "Syro-hex. ܐ. ܣ. ܬ. ܕܡܡ̈ܩܢܐ[?] ܀ Cf. Hex. on Prov. xiii. 1. xxii. 10."
+  },
+  "0103.1.6": {
+   "la": "Nobil., Vat. Hieron. in Divina Bibliotheca: _in cathedra derisorum._",
+   "en": "Nobil., Vat. Hieron. in the Divina Bibliotheca: “_in the seat of the scoffers._”"
+  },
+  "0103.1.7": {
+   "la": "Nobil., Vat.",
+   "en": "Nobil., Vat."
+  },
+  "0133.1.1": {
+   "la": "\"Tituli lectiones ex MSS. eruimus.\"—_Montef._ Paulo aliter Syrus noster: Ἀ. τῷ νικοποιῷ ἐπὶ τοῦ ἐλάφου τοῦ ὀρθρινοῦ (ܥܠ ܐܝܠܐ ܨܦܪܝܐ) μελῴδημα τοῦ Δ. (Pro ܐܝܠܐ, _cervus,_ Bar Hebraeus a Tullbergio editus affert ܐܝܠܐ[?], _auxilium._ Vid. Gesen. in _Thes. Ling. Hebr._ p. 46.)",
+   "en": "\"The readings of the title we have drawn from MSS.\"—_Montef._ Somewhat differently our Syriac: Ἀ. τῷ νικοποιῷ ἐπὶ τοῦ ἐλάφου τοῦ ὀρθρινοῦ (ܥܠ ܐܝܠܐ ܨܦܪܝܐ) μελῴδημα τοῦ Δ. (For ܐܝܠܐ, \"_hart,_\" Bar Hebraeus as edited by Tullberg cites ܐܝܠܐ[?], \"_help._\" See Gesen. in _Thes. Ling. Hebr._ p. 46.)"
+  },
+  "0133.1.2": {
+   "la": "Montef. edidit: Σ. ἐπ. ὑπὲρ τῆς ἀντιλήψεως τῆς ἑωθινῆς, credo, ex male intellecto Eusebii loco, Dem. Evang. p. 492: Καὶ πρῶτόν γε διαλάβωμεν τὴν φάσκουσαν προγραφὴν, εἰς τὸ τέλος, (ἢ κατὰ τὸν Ἀκύλαν, τῷ νικοποιῷ, ἢ κατὰ τὸν Σύμμαχον, ἐπινίκιος) ὑπὲρ τῆς ἀντιλήψεως; ubi lunulae in editis absunt. Idem notat, Agellium habere: Σ. ὑπὲρ τῆς βοηθείας τῆς ὀρθρινῆς. Ab utroque discedunt, sed huic propius accedunt Syrus noster et Bar Hebraeus, qui Symmacho continuant: ܡܛܠ ܩܥܬܐ ܨܦܪܝܬܐ ܀, h.e. ὑπὲρ τῆς βοῆς τῆς ὀρθρινῆς (s. ἑωθινῆς); ubi βοῆς pro βοηθείας error est, ut videtur, ex compendio scripturae ortus. Nam Homericum βοητύος nollem cum Tullbergio Symmacho attribuere.",
+   "en": "Montef. printed: Σ. ἐπ. ὑπὲρ τῆς ἀντιλήψεως τῆς ἑωθινῆς, from a misunderstood passage of Eusebius, I believe, Dem. Evang. p. 492: Καὶ πρῶτόν γε διαλάβωμεν τὴν φάσκουσαν προγραφὴν, εἰς τὸ τέλος, (ἢ κατὰ τὸν Ἀκύλαν, τῷ νικοποιῷ, ἢ κατὰ τὸν Σύμμαχον, ἐπινίκιος) ὑπὲρ τῆς ἀντιλήψεως; where the parentheses are absent in the printed editions. He also notes that Agellius has: Σ. ὑπὲρ τῆς βοηθείας τῆς ὀρθρινῆς. From both, but nearer to the latter, depart our Syriac and Bar Hebraeus, who continue to Symmachus: ܡܛܠ ܩܥܬܐ ܨܦܪܝܬܐ ܀, i.e. ὑπὲρ τῆς βοῆς τῆς ὀρθρινῆς (or ἑωθινῆς); where βοῆς for βοηθείας is an error, as it seems, arising from an abbreviation in the writing. For I would not, with Tullberg, attribute the Homeric βοητύος to Symmachus."
+  },
+  "0136.1.1": {
+   "la": "Montef. Syro-hex. affert: Ἀ. μελῴδημα τοῦ Δ.",
+   "en": "Montef. Syro-hex. cites: Ἀ. μελῴδημα τοῦ Δ."
+  },
+  "0136.1.2": {
+   "la": "Syro-hex. ܐ. ܒܫܘܦܪܐ ܕܬܕܐܐ ܐܣܡܟܢܝ ܀. Montef. ex Nobilio minus probabiliter affert: Ἀ. Σ. ἐν ὡραιότητι πόας κατεσκήνωσέ με.",
+   "en": "Syro-hex. ܐ. ܒܫܘܦܪܐ ܕܬܕܐܐ ܐܣܡܟܢܝ ܀. Montef., from Nobilius, less probably cites: Ἀ. Σ. ἐν ὡραιότητι πόας κατεσκήνωσέ με."
+  },
+  "0136.1.3": {
+   "la": "Syro-hex. ܐ. ܠܬܫܩܠܢܝ[?] ܀. Cf. ad Psal. xxx. 4.",
+   "en": "Syro-hex. ܐ. ܠܬܫܩܠܢܝ[?] ܀. Cf. on Psal. xxx. 4."
+  },
+  "0136.1.4": {
+   "la": "Montef. edidit: Σ. ἀνεκτήσατό με; quod ad v. 3 recte refert Nobil. Syrus affert: ܣ. ܐܗܡܝܢܝ ܀, quod Bugatus vertit, _subtraxit me_, sine sensu. Pro ܐܗܡܝ Lexica praestant: _aversus est, subtraxit_ (oculos), _connivit, neglexit, non curavit._ Graece ὀλιγωρεῖν, παριδεῖν, ὑπεριδεῖν, et sim. sonat verbum; nomen autem ܡܗܡܝܢܘܬܐ, ἀμέλεια (Sym. ad Psal. lxxxix. 8. Ezech. xxxix. 26), et adverbium ܡܗܡܝܢܐܝܬ, ἀμελῶς (Jerem. xlviii. 10). Collatis quidem locis Psal. xxx. 4 (ubi in Hexaplis est: תְּנַהֲלֵנִי. Ο΄. διαθρέψεις με. Ἀ. διαβαστάξεις με. Σ. τημελήσεις με) et Jesai. xl. 11 (ubi pro יְנַהֵל, Ο΄. παρακαλέσει, Cod. 88 affert: Σ. τημελήσει. Θ. πραέως ἕξει (fort. ἄξει)), crediderimus in nostro quoque loco Symmachum eodem modo vertisse; Syrum autem interpretem vocabulum paulo reconditius τημελεῖν cum usitatiore, sed contrariae notionis, ἀμελεῖν, imprudenter miscuisse. Nam sensum _parcendi_ s. _curandi_ in Syriaco ܐܗܡܝ inesse, quod nos in _Otio Norvic._ p. 13 astruere conati sumus, veremur ut probari possit.",
+   "en": "Montef. printed: Σ. ἀνεκτήσατό με; which Nobil. rightly refers to v. 3. The Syriac cites: ܣ. ܐܗܡܝܢܝ ܀, which Bugatus renders “_he withdrew me_”, without sense. For ܐܗܡܝ the Lexicons offer: “_he turned away, withdrew_ (the eyes), _connived, neglected, did not care._” In Greek the verb means ὀλιγωρεῖν, παριδεῖν, ὑπεριδεῖν, and the like; the noun ܡܗܡܝܢܘܬܐ, however, ἀμέλεια (Sym. on Psal. lxxxix. 8. Ezech. xxxix. 26), and the adverb ܡܗܡܝܢܐܝܬ, ἀμελῶς (Jerem. xlviii. 10). Comparing indeed the passages Psal. xxx. 4 (where in the Hexapla is: תְּנַהֲלֵנִי. Ο΄. διαθρέψεις με. Ἀ. διαβαστάξεις με. Σ. τημελήσεις με) and Jesai. xl. 11 (where for יְנַהֵל, Ο΄. παρακαλέσει, Cod. 88 cites: Σ. τημελήσει. Θ. πραέως ἕξει (perhaps ἄξει)), we should be inclined to believe that in our passage too Symmachus rendered in the same way; but that the Syriac translator carelessly confused the somewhat more recondite word τημελεῖν with the more usual, but opposite in meaning, ἀμελεῖν. For we fear it cannot be proved that the sense of “_sparing_” or “_caring_” lies in the Syriac ܐܗܡܝ, as we tried to establish in _Otium Norvic._ p. 13."
+  }
+ }
+}

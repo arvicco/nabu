@@ -1,0 +1,22 @@
+sources:
+  ainu-ud:
+    # kind machine-postured — kind_map.yml folds metadata genre.
+    # lect machine-postured — the ainu-ud-dialect rule in lect_facet_rules.yml
+    # stages Dobrotvorsky's Sakhalin appendix ain/sak; the rest is bare ain.
+    dating: {posture: dated, note: "13 of 13 typed from upstream's own # doc lines: the
+        conversation dictionary 1898, the Ainu Shin'yōshū 1923 (Chiri's written text; the songs
+        are older oral tradition, undated), Dobrotvorsky 1875, each museum publication its own
+        2020–2024 date — class composition; the Kaga manuscript K3-21 by its century,
+        1801–1900, class artifact: the repository names the archive and shelfmark but no year.
+        :structured"}
+    places: {posture: named, note: "12 of 13: the imprint place in upstream's # doc line — the
+        printed book or pamphlet is the document (the eebo imprint stance): Tokyo (the dictionary,
+        the Shin'yōshū, the 2024 catalogue), Kazan (Dobrotvorsky), Shiraoi (the eight National
+        Ainu Museum publications). Not the place the Ainu was spoken or recorded — the files do
+        not name it. The Kaga manuscript is unplaced: 加賀家文書館 is the holding archive, not
+        its place of writing (metadata place)"}
+    script: {posture: mixed, note: "per document (metadata script): Latin for the dictionary and
+        the Shin'yōshū (Chiri's own romanization), Katakana for the Kaga manuscript (with the odd
+        kanji — 子 for ne, 五倫) and the museum publications (with the Ainu small kana ㇰ ㇷ゚ ㇻ),
+        Cyrillic for Dobrotvorsky (stress marks and ъ as he printed them); the lemma column is
+        Latin throughout"}

@@ -24,9 +24,16 @@ class LectGlossTest < Minitest::Test
     { "etcsl" => { "sux" => "approximation" }, "dss" => { "arc" => "certain" } }
   end
 
+  # One wording for a stage's certainty on every surface: the house word
+  # the tools' tier and the Read panel give ("probable"), the ruling named
+  # — never the ruling's own word ("approximation") beside it as a second
+  # label for the same thing.
   def test_an_approximation_rule_glosses_probable_with_the_rule_named
-    assert_equal "probable — rule sef, approximation",
-                 Nabu::LectGloss.gloss("rule:sef", rules: rules)
+    assert_equal "probable — rule sef", Nabu::LectGloss.gloss("rule:sef", rules: rules)
+    assert_equal "probable", Nabu::LectGloss.wording("approximation")
+    assert_equal Nabu::LectGloss.wording("approximation"),
+                 Nabu::LectGloss.payload("rule:sef", rules: rules).dig(:lect_certainty, :tier),
+                 "the tools' tier is the same word"
   end
 
   def test_a_certain_rule_and_an_owner_ruling_are_silent
@@ -44,7 +51,7 @@ class LectGlossTest < Minitest::Test
   end
 
   def test_an_override_basis_reads_the_promoted_tier_field_by_source_and_code
-    assert_equal "probable — override etcsl, approximation",
+    assert_equal "probable — override etcsl",
                  Nabu::LectGloss.gloss("override:etcsl", code: "sux", override_tiers: override_tiers)
     assert_nil Nabu::LectGloss.gloss("override:dss", code: "arc", override_tiers: override_tiers),
                "a certain override row is silent"

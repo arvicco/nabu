@@ -109,10 +109,14 @@ surfaces:
       - [search, --lemma, λέγω, --lang, grc, --count, --tier, all]
       - [search, --fuzzy, λογο, --tier, print, --limit, 2]
       - [search, --annotations, word, --tier, print, --limit, 2]
-    scans:
-      - table: 'tier_runs'
-        reason: 'the tier table is a few hundred rows (one per run of a source in the index), read whole once per process; the live reading sizes it by its largest key, a passage id'
-        live_only: true
+      # three words, two of them very common (καί, ὁ), held as a phrase
+      # by two passages at every scale (the precedence rule engages): the
+      # page builds the shown hits' snippets only
+      - [search, "καὶ ὁ λόγος", --limit, 2]
+      - [search, "καὶ ὁ λόγος", --tier, all, --limit, 2]
+      # the term-less browse by place: walked from the place's documents
+      - [search, --place, "oxyrhynch%", --limit, 2]
+      - [search, --place, "pleiades:736983", --limit, 2]
     per_row:
       - match: 'SELECT `id`, `urn`, `title`, `language` FROM `documents` WHERE ((`urn` >= ?) AND (`urn` < ?))'
         reason: 'the translation lane looks up the held editions of each hit''s work one by one; the enlarged library holds every work four times, a real work a handful of editions'
@@ -137,6 +141,8 @@ surfaces:
       - [define, λόγος]
       - [define, virtus, --lang, lat]
       - [define, --meaning, word]
+      - [define, λόγος, --senses]
+      - [define, λόγος, --senses, --long]
     per_row:
       - match: 'SELECT NULL AS ? FROM `dictionary_stats` LIMIT ?'
         reason: 'a table probe taken once more when the word has two entries or more (the overview''s shelf names); bounded, not per entry: the page''s parts are read one statement per kind'
@@ -174,6 +180,7 @@ surfaces:
     probes:
       - [char, 道]
       - [char, qi]
+      - [char, 𐤀, --descent]
   etym:
     probes:
       - [etym, pater, --lang, lat]
@@ -237,13 +244,27 @@ surfaces:
   keywords:
     probes:
       - [keywords, --lang, grc, --against, 1]
+      - [keywords, --of, "urn:nabu:sblgnt:john", --against-of, "urn:nabu:proiel:cic-off"]
     per_row:
       - match: 'SELECT `lemma_raw` FROM `passage_lemmas` WHERE ((`lemma_folded` = ?) AND (`language` IN (?…))) LIMIT ?'
         reason: 'one lookup of the printed spelling per lemma printed; the printed list is capped'
+  freq:
+    probes:
+      - [freq, --lang, grc, --lemma]
+      - [freq, "urn:nabu:sblgnt:john", --lemma]
+      - [freq, "urn:nabu:sblgnt:john"]
+      - [freq, --lang, grc]
+    per_row:
+      - match: 'SELECT `id`, `text_search` FROM `passages` WHERE ((`id` IN (?…)) AND (`withdrawn` = ?))'
+        reason: 'a language''s word forms are read through the seeded sample a slice of ids per statement, so the time budget is seen between slices; the sample is capped (4,000 passages, two slices of 2,000), so the statements stop growing past it'
   collocates:
     probes:
       - [collocates, λόγος, --lang, grc]
+      - [collocates, λόγος, --lang, grc, --window, 2]
+      - [collocates, λόγος, --lang, grc, --words]
     per_row:
+      - match: 'SELECT `id`, `text_search` FROM `passages` WHERE ((`id` IN (?…)) AND (`withdrawn` = ?))'
+        reason: 'word forms read the node''s passages and the scope sample a slice of ids per statement, so the time budget is seen between slices; both are capped (the node cap, the sample size), so the statements stop growing past them'
       - match: 'SELECT `lemma_raw` FROM `passage_lemmas` WHERE ((`lemma_folded` = ?) AND (`language` IN (?…))) LIMIT ?'
         reason: 'one lookup of the printed spelling per collocate printed; the printed list is capped'
   export:
@@ -261,6 +282,9 @@ surfaces:
   clarify:
     probes:
       - [clarify, λόγος]
+      - [clarify, "MARK 1.1"]
+      - [clarify, got]
+      - [clarify, Gothic]
   info:
     probes:
       - [info, grc]

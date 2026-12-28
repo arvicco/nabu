@@ -192,6 +192,13 @@ sources:
     # its own manuscripts, certain (the cntr claim — the copy's date is the
     # artifact's, the text's lect is the NT's).
     grc: { lect: "grc:koi", tier: certain }
+  field-hexapla:
+    # Field's Hexapla: the Greek versions of the Old Testament — the
+    # Septuagint and the 2nd-century versions of Aquila, Symmachus and
+    # Theodotion, inside the Koine band (300 BCE–330 CE) the registry's
+    # grc:koi note gives — the Greek Bible's Koine, certain (the sblgnt
+    # claim at the Old Testament versions).
+    grc: { lect: "grc:koi", tier: certain }
   igntp:
     # The Greek NT manuscripts transcribed by the IGNTP (Ephesians, Galatians,
     # Romans; GA 655 — papyri, majuscules, minuscules, lectionaries): the
@@ -428,6 +435,12 @@ sources:
   # printed Old Czech Bible). A per-collection fact: upstream codes the
   # whole edition bare cs. Tier certain: one dated print, inside the band.
   prague-bible-1488:
+    cs: { lect: "cs:old", tier: certain }
+  # The New Testament of Martin Lupáč (ÖNB Cod. 3304) was written in 1440,
+  # inside cs:old's [1100, 1500]: the whole deposit IS Old Czech. A
+  # per-collection fact: the adapter codes every run bare cs. Tier
+  # certain: one dated manuscript, inside the band.
+  lupac-nt-1440:
     cs: { lect: "cs:old", tier: certain }
   # P155: EMMO's 100 manuscripts declare textLang "eng" every one, and every
   # catalogue date (origin@when, 1552–1697 — census 2026-11-03) sits inside
@@ -961,6 +974,26 @@ sources:
     # approximation: an entry may be any one of them.
     heb: { lect: "heb:rab", tier: certain }
     arc: { lect: "arc:mid", tier: approximation }
+  levy:
+    # Levy's Neuhebräisches und chaldäisches Wörterbuch über die Talmudim
+    # und Midraschim is by its title the lexicon of the rabbinic corpus: its
+    # Hebrew ("neuhebräisch") is the Hebrew of the Mishnah and Midrash —
+    # heb:rab, tier certain. Its Aramaic entries carry Levy's "ch."
+    # (chaldäisch) label, which never says Babylonian or Palestinian, so
+    # tmr and jpa cannot be chosen per entry; arc:mid (Middle, Jewish
+    # literary Aramaic) is the period stage the Talmuds' and Targums'
+    # Aramaic falls in — tier approximation, the Jastrow row's reasoning.
+    # The Targum dictionary's shelf has its own row under shelves:.
+    heb: { lect: "heb:rab", tier: certain }
+    arc: { lect: "arc:mid", tier: approximation }
+  krauss-lehnwoerter:
+    # Krauss's Griechische und lateinische Lehnwörter im Talmud, Midrasch
+    # und Targum lists the Greek and Latin loanwords of the rabbinic corpus
+    # in Hebrew letters; the shelf stores heb because Krauss does not label
+    # each word Hebrew or Aramaic. heb:rab is the register most entries
+    # stand in (the Mishnah's and Midrash's Hebrew); tier approximation —
+    # a loanword may be attested only in Talmudic or Targum Aramaic.
+    heb: { lect: "heb:rab", tier: approximation }
   cuc:
     # The Ugaritic corpus's tablets are the Late Bronze Age archives of
     # Ugarit and Ras Ibn Hani (14th–12th c. BCE); upstream marks the
@@ -1149,6 +1182,16 @@ sources:
     # The readings are the court's prescribed norm, not common usage — a
     # fact about the readings, not about the stage. Tier certain.
     okm: { lect: "okm:lmk", tier: certain }
+  rune-poems:
+    # The Norwegian Rune Poem is Old Norwegian by every edition (composed in
+    # the late twelfth or the thirteenth century; Dickins' text keeps the
+    # Old Norwegian forms — vældr, æinendr, ræinn), inside no:old's
+    # [1050, 1350] band: certain. The Icelandic Rune Poem is known from
+    # fifteenth-century manuscripts (AM 687d 4to, c. 1500), the window of
+    # isl:mid [1350, 1550]; its composition may be earlier and Dickins
+    # normalizes the spelling, so the row is an approximation.
+    nor: { lect: "no:old", tier: certain }
+    isl: { lect: "isl:mid", tier: approximation }
 
 # ── The dictionary-SHELF grain (2026-12-25): per-shelf rows keyed by the
 # dictionary slug, for a source whose shelves of ONE code are different
@@ -1166,3 +1209,13 @@ shelves:
     # 2009): the Angkorian inscriptions, the registry's okz:ang stage
     # [802, 1431], which names this book as its consumer. Tier certain.
     okz: { lect: "okz:ang", tier: certain }
+  levy-targumim:
+    # Levy's Chaldäisches Wörterbuch über die Targumim is by its title the
+    # lexicon of the Targums' Aramaic — the registry's Jewish (Targumic)
+    # sociolect of Middle Aramaic, arc:mid/jud, the node the sefaria and
+    # etcbc targum shelves resolve to. Its loci are the Targums (Onkelos,
+    # Jonathan, the Palestinian targums of the Pentateuch, the Writings),
+    # with some Talmud and Midrash beside them. Tier certain: the book's
+    # own scope is the node. The Palestinian (jpa) vs literary split is not
+    # drawn per entry — Levy does not draw it (the etcbc-targum stance).
+    arc: { lect: "arc:mid/jud", tier: certain }

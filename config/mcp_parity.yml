@@ -23,7 +23,7 @@ pairs:
   nabu_show: {command: show, positional: [urn]}
   nabu_concord: {command: concord, positional: [query], aliases: {facets: facet}}
   nabu_align: {command: align, positional: [ref], aliases: {witnesses: witness}}
-  nabu_define: {command: define, positional: [lemma], aliases: {facets: facet}}
+  nabu_define: {command: define, positional: [lemma], aliases: {facets: facet, attest: senses}}
   nabu_etym: {command: etym, positional: [lemma]}
   nabu_parallels: {command: parallels, positional: [urn]}
   nabu_cognates: {command: cognates, positional: [target]}
@@ -36,8 +36,10 @@ pairs:
   nabu_lemma: {command: lemma, positional: [lemma], aliases: {language: lang}}
   nabu_collocates: {command: collocates, positional: [lemma]}
   nabu_keywords: {command: keywords}
-  nabu_list: {command: list, positional: [source], aliases: {browse: [documents, authors, works]}}
-  nabu_status: {command: status}
+  nabu_freq: {command: freq, positional: [urn]}
+  nabu_list: {command: list, positional: [source], aliases: {browse: [documents, authors, works, sources]}}
+  nabu_status: {command: status, positional: [source]}
+  nabu_language: {command: language, positional: [code]}
 
 every_tool:
   include_restricted: the command line is the owner's own desk and shows private and restricted text; the assistant holds it out unless asked by name
@@ -132,7 +134,6 @@ gaps:
       all: lists disabled sources beside enabled ones in the census, an operator's view
       disabled: lists the disabled sources, an operator's view
       axis: groups the census under the research desks; the status tool gives the census
-      sources: the one-page grouped map of sources; the status tool gives the census
       by_adopted: orders the census by adoption date, an operator's view
       by_date: the whole-library census by century, not yet a tool argument
       collections: a shelf's collection census, not yet a tool argument
@@ -142,6 +143,12 @@ gaps:
       export_source_dossiers: scaffolds the source dossiers on disk, which writes
       dry_run: previews the dossier scaffold, which writes
       tier: narrows the census to one index tier, not yet a tool argument
+  nabu_language:
+    cli:
+      export_dossiers: the one-shot migration of the language notes into dossier files, which writes
+      dry_run: previews that migration, which writes
+      curve: the documents and passages per century of one language, not yet a tool argument
+      mixing: the multilingualism census, not yet a tool argument
   nabu_status:
     cli:
       all: lists disabled sources too, an operator's view
@@ -157,7 +164,6 @@ no_tool:
   help: the command line's own help
   info: the program's own paths and versions
   kind: the kind taxonomy and its census, not yet a tool
-  language: the language dossier card, not yet a tool
   person: the prosopography card, not yet a tool (the entity tool finds passages naming a person)
   sense: the sense desk is the search tool's sense argument
   tree: the command line's own command tree

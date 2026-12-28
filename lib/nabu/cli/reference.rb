@@ -288,10 +288,9 @@ module Nabu
       raise Thor::Error, "no catalog — run nabu sync or nabu rebuild" unless catalog
 
       resolver = Nabu::Pleiades.load_default(config: config, catalog: catalog)
-      result = Nabu::Query::Place.new(catalog: catalog, pleiades: resolver,
-                                      place_shelf_dir: config.source_workdir(Nabu::PlaceDossiers::DIRNAME))
-                                 .run(query)
-      print_place(result)
+      desk = Nabu::Query::Place.new(catalog: catalog, pleiades: resolver,
+                                    place_shelf_dir: config.source_workdir(Nabu::PlaceDossiers::DIRNAME))
+      print_place(desk.run(query), desk)
     rescue Nabu::Query::Place::Error => e
       raise Thor::Error, e.message
     ensure
@@ -969,10 +968,11 @@ module Nabu
       # holdings per source — then the labelled unlinked tail once. The
       # spec shape: "Lilybaeum, Pleiades 462281 — settlement · archaic…roman
       # · 37.80, 12.43" over "holdings: 214 isicily · 12 edh · 2 iip".
-      def print_place(result)
+      def print_place(result, desk = nil)
         result.cards.each_with_index do |card, index|
           say "" if index.positive?
           print_place_card(card, dump_loaded: result.dump_loaded)
+          print_place_centuries(desk.centuries(card)) if desk
         end
         return if result.unlinked.empty?
 
@@ -983,6 +983,17 @@ module Nabu
       # P81 U-3 (survey A3): a gazetteer's own "?"-suffixed title — the
       # Barrington less-certain lineage — glosses right after the title via
       # the shared cataloguer's-"?" helper; unmarked titles stay ink-free.
+      # The card's documents by century (Query::Place#centuries — the
+      # record the assistant's tool and the server's place card read):
+      # "documents by century (earliest date): 1st c. BCE 30 · undated 4".
+      def print_place_centuries(centuries)
+        return if centuries.nil? || (centuries.buckets.empty? && centuries.undated.zero?)
+
+        cells = centuries.buckets.map { |_index, label, n| "#{label} #{commas(n)}" }
+        cells << "undated #{commas(centuries.undated)}" if centuries.undated.positive?
+        say "  documents by century (earliest date): #{cells.join(' · ')}"
+      end
+
       def print_place_card(card, dump_loaded:)
         place = card.place
         if card.pleiades_id.nil?
@@ -1246,18 +1257,7 @@ module Nabu
       # rides belt-and-braces (the registry validator already refuses
       # cycles upstream).
       def print_language_descent(code, lects)
-        return unless lects
-
-        chain = []
-        seen = { code.to_s => true }
-        cursor = code.to_s
-        while (parent = lects.parent_of(cursor))
-          break if seen[parent]
-
-          seen[parent] = true
-          chain << parent
-          cursor = parent
-        end
+        chain = Nabu::Query::LanguageCard.descent(code, lects)
         return if chain.empty?
 
         rendered = chain.map do |id|
@@ -1282,13 +1282,10 @@ module Nabu
         varieties = lects&.varieties_of(code) || []
         return if (stages.empty? && varieties.empty?) || !info
 
-        totals, variety_totals =
-          if info.lect_materialized?
-            ladder_totals_from_facets(code, info)
-          else
-            ladder_totals_from_pairs(code, lects, info)
-          end
-        variety_passages = lects ? passage_only_variety_totals(code, lects, info) : {}
+        # The counts are the language card record's (Query::LanguageCard), one
+        # path for this command and the assistant's tool.
+        totals, variety_totals = Nabu::Query::LanguageCard.ladder_totals(code, lects, info)
+        variety_passages = Nabu::Query::LanguageCard.passage_only_variety_totals(code, lects, info)
         return if totals.values.sum.zero? && variety_totals.values.sum.zero? && variety_passages.empty?
 
         if stages.any?
@@ -1323,73 +1320,6 @@ module Nabu
         say "    unstaged  — #{plural(unstaged, 'document')}" if unstaged.positive?
       end
 
-      # A register held only at the PASSAGE grain — passages a source
-      # stores under a code none of its documents carries (the CAB
-      # corpus's Pazand blocks: paz inside Avestan documents, read as
-      # pal/pazand by the collection's override) — is invisible to the
-      # document-grain ladder, which would print "0 documents" over held
-      # text. {variety => passages}, resolved per (code, source) like the
-      # pairs path; the register line names them beside its document count.
-      def passage_only_variety_totals(code, lects, info)
-        totals = Hash.new(0)
-        info.passage_only_pairs.each do |(language, source_slug), passages|
-          match = Nabu::Lects.parse_id(lects.resolve(language, source: source_slug))
-          next unless match && match[:anchor] == code.to_s && match[:variety]
-
-          totals[match[:variety]] += passages
-        end
-        totals
-      end
-
-      # P58-6: once a materialization exists, the ladder reads the lect
-      # facet — the only source that sees per-DOCUMENT journal rulings.
-      # Values under other anchors (derom's la-vul -> roa:pro) drop here
-      # exactly as they did on the pairs path.
-      # Returns [totals, variety_totals]: totals keys stage/register ladder
-      # lines (staged-and-varietied folds under its stage); variety_totals
-      # counts every carrier of a variety, staged or not — the register
-      # line's overlay count (P59-2).
-      def ladder_totals_from_facets(code, info)
-        totals = Hash.new(0)
-        variety_totals = Hash.new(0)
-        facet_counts, identity = info.lect_facet_totals(code)
-        facet_counts.each do |value, count|
-          match = Nabu::Lects.parse_id(value)
-          next unless match && match[:anchor] == code.to_s
-
-          totals[ladder_key(code, match)] += count
-          variety_totals[match[:variety]] += count if match[:variety]
-        end
-        totals[:unstaged] += identity if identity.positive?
-        [totals, variety_totals]
-      end
-
-      # Stage wins (lat:late/ecc groups under lat:late); a stage-less
-      # variety is a register line (zho/lit); everything else is honest
-      # unstaged.
-      def ladder_key(code, match)
-        return "#{code}:#{match[:stage]}" if match[:stage]
-        return "#{code}/#{match[:variety]}" if match[:variety]
-
-        :unstaged
-      end
-
-      # The P57-4 path — a never-materialized catalog resolves (language,
-      # source) pairs live, byte-identically to before.
-      def ladder_totals_from_pairs(code, lects, info)
-        totals = Hash.new(0)
-        variety_totals = Hash.new(0)
-        info.language_source_pairs.each do |(language, source_slug), count|
-          resolved = lects.resolve(language, source: source_slug)
-          match = Nabu::Lects.parse_id(resolved)
-          next unless match && match[:anchor] == code.to_s
-
-          totals[ladder_key(code, match)] += count
-          variety_totals[match[:variety]] += count if match[:variety]
-        end
-        [totals, variety_totals]
-      end
-
       # P48-r3: the related research desks — every axis whose member
       # sources hold this code (≥1 live document or a dictionary shelf),
       # in ratified (file) order. A code held by no axis-tagged source
@@ -1408,11 +1338,7 @@ module Nabu
       def print_language_axes(code, info, registry)
         return unless info && registry && !registry.axes.empty?
 
-        slugs = info.holding_slugs(code).reject { |slug| registry.multilingual?(slug) }
-        return if slugs.empty?
-
-        names = registry.axes.each_axis.map(&:name)
-                        .select { |name| registry.axis_members(name).intersect?(slugs) }
+        names = Nabu::Query::LanguageCard.axes(code, info, registry)
         say "  axes: #{names.join(', ')}" unless names.empty?
       end
 

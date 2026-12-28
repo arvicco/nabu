@@ -12,7 +12,7 @@
 # ride the reference shelf, whose row reads the census entry total instead.
 ---
 classical-greek: [perseus-greek, cllg-freed, dfhg]
-post-classical-greek: [first1k-greek, pta, cgpg, hexapla, suda-translations, cllg-sc, dbbe, cag-tei]
+post-classical-greek: [first1k-greek, pta, cgpg, hexapla, suda-translations, cllg-sc, dbbe, cag-tei, field-hexapla]
 greek-silver: [diorisis, glaux]
 classical-latin: [perseus-latin, lasla, mqdq, perseus-latin-treebank, ennius]
 liturgy-chant:
@@ -79,7 +79,7 @@ latin-romance:
   - comma
 papyri: [papyri-ddbdp, papygreek, pathyris-topography]
 latin-inscriptions: [edh, edcs, edb, irt, usep, ashli, latinnow]
-greek-inscriptions: [aio, ircyr]
+greek-inscriptions: [aio, ircyr, iospe]
 armenian-inscriptions: [armepic, calfa-inscriptions]
 georgian-inscriptions: [ecg]
 classical-armenian: [arak29-bible, matenagirk]
@@ -130,7 +130,7 @@ ancient-near-east:
   - barhebraeus
   - ociana
 ugarit: [rsti]
-hebrew-aramaic: [oshb, bhsa, dss, extrabiblical, etcbc-targum, sefaria, iip, dtucph-sp, dicta-bavli, dicta-library, pgp-geniza, ben-yehuda, mam, stepbible-tahot, digital-mishnah, digital-mishnah-tosefta, ginza]
+hebrew-aramaic: [oshb, bhsa, dss, extrabiblical, etcbc-targum, sefaria, iip, dtucph-sp, dicta-bavli, dicta-library, pgp-geniza, ben-yehuda, mam, stepbible-tahot, digital-mishnah, digital-mishnah-tosefta, ginza, corpus-masoreticum]
 elephantine: [elephantine]
 arabic-persian: [openiti, ganjoor, diccas, corpus-coranicum, quranic-corpus, corpus-coranicum-manuscripts, corpus-coranicum-variants, tanzil]
 iranian-silk-road: [iedc, skjaervo-khotanese, shkz, perseus-farsilit, cab-corpus, cab-manuscripts, openampd]
@@ -179,6 +179,7 @@ slavic:
   - archiv-slav-phil
   - korpus16
   - birchbark
+  - lupac-nt-1440
 baltic-basque: [senie, bim-sahcoba]
 uralic:
   - vks
@@ -283,7 +284,8 @@ germanic:
   - farpahc
   - oic-htr
   - lnb-newspapers
+  - rune-poems
 africa: [africa-pd, bu-ajami, old-nubian-ud]
 americas: [ticha, guaman-poma, langas, popolwuj, brinton]
 pacific: [niupepa, ceipp-rongorongo]
-isolates: [kytexts, nivkh-corpus]
+isolates: [kytexts, nivkh-corpus, ainu-ud]

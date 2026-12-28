@@ -85,8 +85,12 @@ module Nabu
         variant.split.map { |token| [token, document_frequency(token)] }.min_by(&:last) || ["", 0]
       end
 
+      # Kept per probe: the vocabulary counts a term's documents by reading
+      # its whole posting list (καί, 0.2 s on the live index), and one
+      # search asks for the same words twice — the rank guard, then the
+      # snippet's rarest-first order. A probe lives as long as its searcher.
       def document_frequency(term)
-        @fulltext[Sequel[:temp][VOCAB_TABLE]].where(term: term).get(:doc) || 0
+        (@frequencies ||= {})[term] ||= @fulltext[Sequel[:temp][VOCAB_TABLE]].where(term: term).get(:doc) || 0
       end
     end
   end

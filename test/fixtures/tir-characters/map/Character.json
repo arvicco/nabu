@@ -1,0 +1,40 @@
+{
+  "category": "Character",
+  "members": [
+    {
+      "title": "$",
+      "pageid": 1885,
+      "revid": 5268
+    },
+    {
+      "title": "1",
+      "pageid": 314,
+      "revid": 523
+    },
+    {
+      "title": "A",
+      "pageid": 124,
+      "revid": 16656
+    },
+    {
+      "title": "Lpunct",
+      "pageid": 2692,
+      "revid": 15836
+    },
+    {
+      "title": "symbol",
+      "pageid": 1607,
+      "revid": 6438
+    },
+    {
+      "title": "Þ",
+      "pageid": 127,
+      "revid": 16912
+    },
+    {
+      "title": "Θ",
+      "pageid": 120,
+      "revid": 15687
+    }
+  ]
+}

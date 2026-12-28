@@ -37,7 +37,8 @@ module Nabu
         "direction where right to left, and attestation (held passages carrying it, by " \
         "language); where held, `translingual` (English Wiktionary's Translingual entry for " \
         "the sign: definition, the letter's names, values and descent) and `texts` (held texts " \
-        "about the script — In Lebor Ogaim for ogham, the Old English Rune Poem at the rune's " \
+        "about the script — In Lebor Ogaim for ogham, the Old English, Norwegian and Icelandic Rune Poems " \
+        "(each link's `stanza` and `translation` where held) at the rune's " \
         "stanza). A word of a Unicode name (fehu) or words several signs share (`matches`, " \
         "`total`) answer under `as` unicode-name, and also when no other lens answers. " \
         "SIGNS ARE ALSO SEARCHED (kind: \"sign-search\", one counted list grouped by script under " \
@@ -50,7 +51,11 @@ module Nabu
         "only when no other lens did. " \
         "The Unicode card's `name_fields` are what the sign's Unicode name states (Linear B " \
         "Bennett number and value, letter names, rune names, Old Turkic vowel class, Laroche " \
-        "numbers and logogram names), each with its `source`. The Han card's `unihan_keys` give " \
+        "numbers and logogram names), each with its `source`. Its `sign_lists` give what the held " \
+        "sign lists say of the sign (SigLA for Linear A — the Linear B counterpart resolved, the " \
+        "count in SigLA's corpus; the Raetic and Lepontic character pages for Old Italic letters): " \
+        "per list its `number`, `name`, `value`, `fields`, `attestations` and `source`; a list number " \
+        "no Unicode character encodes (A1000) answers kind \"sign-list\". The Han card's `unihan_keys` give " \
         "its dictionary positions (Kangxi, Hanyu Da Zidian, Morohashi, Guangyun, Karlgren GSR), " \
         "structure keys (phonetic series, Cangjie, four-corner) and Cantonese readings; a " \
         "dictionary's name and number (Morohashi 14913, GSR 535a, Cangjie YITD; `as` han-index) " \
@@ -102,7 +107,17 @@ module Nabu
                     description: "Han reading lists and sign searches: characters (per script) to skip." },
           tone: { type: "integer", minimum: 1, maximum: 5,
                   description: "Han reading lists: keep the pinyin readings of one tone (5 = neutral); " \
-                               "a trailing tone digit on the query (qi4) says the same." }
+                               "a trailing tone digit on the query (qi4) says the same." },
+          descent: { type: "boolean",
+                     description: "A letter's descent across scripts instead of its card (kind " \
+                                  "\"letter-descent\"): `up`, the chain to the earliest letter the held " \
+                                  "English Wiktionary character entries name (Translingual and every held " \
+                                  "language section); `down`, the letters derived from it with their depth; " \
+                                  "each step with its relation, `uncertain` where the entry hedges, and " \
+                                  "`sources` (the shelf, the entry, its urn, read from its descendants list " \
+                                  "or its etymology's wording); `attribution`, every shelf cited; `descent`, " \
+                                  "the same as a drawable tree; " \
+                                  "`limits`: a step is what the cited entry says, not a ruling." }
         },
         required: ["query"]
       }.freeze
@@ -134,6 +149,8 @@ module Nabu
           raise InvalidArguments, "nabu_char needs a query (a glyph, sign name/value, " \
                                   "list number, or Gardiner-style code)"
         input = Nabu::Normalize.nfc(query.strip)
+        return char_letter_descent(input) if args["descent"] == true
+
         answer = sign_lookup.run(input, as: char_qualifier_arg(args), **char_page_args(args))
         unless answer.groups.empty?
           return json(Query::SignLookup.json_payload(answer, wrap: method(:char_group_record)))
@@ -323,6 +340,16 @@ module Nabu
       def resolve_ucd
         slot = resolve(@ucd)
         slot == :auto ? Nabu::Ucd.load_default : slot
+      end
+
+      # `descent`: a letter's descent across scripts — the record `nabu
+      # char --descent --json` prints (Query::LetterDescent), which carries
+      # its own source and licence.
+      def char_letter_descent(input)
+        catalog = resolve(@catalog)
+        return note("No catalogue is open: the letter-descent index lives in it.") unless catalog
+
+        json(Query::LetterDescent.new(catalog: catalog, ucd: resolve_ucd).run(input))
       end
 
       # The Han card: the very payload `nabu char 水 --json` prints, plus

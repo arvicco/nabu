@@ -30,6 +30,10 @@ module Nabu
   #                                          " | "-joined (the trans_de shape)
   #   diccas                 190 / 879      gloss_en (embedded English)
   #   old-nubian-ud          120 / 124      translations.translation (Russian)
+  #   ainu-ud              4,046 / 4,324    translations.text_ja (the Japanese of the
+  #                                          Kanazawa headwords, Chiri's own translation,
+  #                                          the Gorin original; adapter dry parse
+  #                                          2026-12-28, pre-sync)
   #   guaman-poma             43 / 5,911    translation (Spanish of Quechua)
   #   ko-wikisource-mk        29 / 159      modern (modern-Korean rendering)
   #   wurzburg-glosses     3,367 / 3,648    translation (Thesaurus Palaeohibernicus
@@ -131,6 +135,7 @@ module Nabu
 
     REGISTRY = {
       "aclt" => [Spec.new(key: "gloss")],
+      "ainu-ud" => [CONLLU_TRANSLATIONS],
       "bialek-annals" => [Spec.new(key: "translation", list: true)],
       "cdli" => [ATF_TR],
       "coptic-scriptorium" => %w[translation translation_ar translation_de translation_horner]
@@ -164,7 +169,8 @@ module Nabu
       "tamilex" => [Spec.new(key: "translation", reject: TAMILEX_TODO)],
       "tr-wikisource" => [Spec.new(key: "translation")],
       "ud" => [CONLLU_TRANSLATIONS],
-      "wurzburg-glosses" => [Spec.new(key: "translation")]
+      "wurzburg-glosses" => [Spec.new(key: "translation")],
+      "corpus-masoreticum" => [Spec.new(key: "translation_de")]
     }.freeze
 
     # A layer must carry at least one letter: "...", "…", ". . .", and the

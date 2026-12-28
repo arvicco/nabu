@@ -9,6 +9,7 @@ require_relative "date_basis"
 require_relative "catalog_join"
 require_relative "century_counts"
 require_relative "reference_works"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -125,8 +126,14 @@ module Nabu
       # the tier's — a document's tier is its source's. The terms counted
       # ahead (Store::CenturyTermWords) carry no source, so under a tier
       # that narrows anything the word is counted at question time.
+      #
+      # +lang+ is folded through the reader's alias table
+      # (Query::LanguageAliases), as search folds it: every read below
+      # takes every stored code of the language (`eng` reaches the `en` of
+      # the TCP libraries), the tables keyed by the stored code included.
       def run(query: nil, lang: nil, license: nil, from: nil, to: nil, place: nil, tier: nil)
         @references = ReferenceWorks.ids(@catalog, lang)
+        lang &&= LanguageAliases.variants(lang)
         @left_out = Set.new
         @tier_sources = tier_sources(tier)
         dated = -> { dated_documents(lang: lang, license: license, from: from, to: to, place: place) }
@@ -196,7 +203,7 @@ module Nabu
       # index's size record (the first varint of each passage's sz).
       def document_sizes(document_ids, lang:)
         passages = @catalog[:passages].where(document_id: document_ids, withdrawn: false)
-        passages = passages.where(language: LanguageAliases.variants(lang)) if lang
+        passages = passages.where(language: lang) if lang
         owner = passages.select_hash(:id, :document_id)
         owner.keys.each_slice(SLICE).with_object(Hash.new(0)) do |slice, sizes|
           @fulltext[:passages_fts_docsize].where(id: slice).select_map(%i[id sz]).each do |id, sz|
@@ -226,12 +233,19 @@ module Nabu
         return nil unless terms.one? && !terms.first.end_with?("*")
         return nil unless Store::CenturyTermWords.listed(@catalog, terms.first)
         return nil unless counts.same_tokens?(terms)
-        unless Store::CenturyTermWords.answers?(@catalog, lang: lang)
+        unless ahead_answers?(lang)
           return lang ? nil : partly_ahead(query, terms, license: license)
         end
 
         buckets, totals = Store::CenturyTermWords.read(@catalog, terms.first, lang: lang, license: license)
         ahead_result(query, terms, buckets, totals, lang: lang, license: license)
+      end
+
+      # Store::CenturyTermWords.answers? for every code of the language.
+      def ahead_answers?(codes)
+        return Store::CenturyTermWords.answers?(@catalog, lang: nil) if codes.nil?
+
+        codes.all? { |code| Store::CenturyTermWords.answers?(@catalog, lang: code) }
       end
 
       def ahead_result(query, terms, buckets, (total, spanning), lang:, license:)

@@ -10,6 +10,8 @@ require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
 require_relative "tier_scope"
 require_relative "snippet_elsewhere"
+require_relative "fold_map"
+require_relative "phrase_lead"
 require_relative "colonial_spelling"
 require_relative "tibetan_romanization"
 require_relative "lect_filter"
@@ -89,6 +91,7 @@ module Nabu
     class Search
       include CatalogJoin
       include LectFilter
+      include PhraseLead
 
       # One search hit. `text` is the pristine passage text (for display);
       # `snippet` (P39-r3) is a window of that STORED text with the match in
@@ -409,12 +412,17 @@ module Nabu
       # String) — only documents whose PRIMARY dated row carries one of the
       # classes (CatalogJoin#primary_date_exists); an unknown class raises
       # Nabu::Error naming the known set.
+      # +reach+: a ranked page reads +limit+ × +reach+ hits (the precedence
+      # rule's look past the page); a page too common to rank is a
+      # corpus-wide sample the rule never reorders and is drawn for +limit+
+      # alone. +snippets: false+ leaves the snippets to #with_snippets.
       def run(query, lang: nil, license: nil, limit: 20, urn: nil, from: nil, to: nil, place: nil,
               facets: nil, source: nil, sources: nil, loans: nil, meter: nil, meter_pattern: nil,
               exact: false, word: false, words: false, lect: nil, script: nil, within: nil,
               date_basis: nil, scan_ceiling: SCAN_CEILING, walk_ceiling: WALK_CEILING,
-              ubiquity_threshold: self.class.ubiquity_threshold)
+              ubiquity_threshold: self.class.ubiquity_threshold, snippets: true, reach: 1)
         reset_notes
+        @snippet_run = { query: query, exact: exact, word: word, deferred: !snippets }
         raise Nabu::Error, WORD_REFUSAL if word && self.class.word_refusal_for(query)
 
         refuse_pattern!(query)
@@ -433,14 +441,44 @@ module Nabu
                else
                  # A window the catalog-side filters thinned is completed by
                  # the filtered walk (WALK_CEILING note) — a short page is
-                 # the truth, or says it was bounded.
-                 folded_page(variants, filters, limit: limit, urn: urn, ubiquity_threshold: ubiquity_threshold,
-                                                walk_ceiling: walk_ceiling)
+                 # the truth, or says it was bounded. A page too common to
+                 # rank is led by the query's phrase holders (PhraseLead).
+                 sample = lambda do |size = limit, skip = {}|
+                   folded_page(variants, filters, limit: size, urn: urn, ubiquity_threshold: ubiquity_threshold,
+                                                  walk_ceiling: walk_ceiling, reach: reach, skip: skip)
+                 end
+                 if urn.nil? && !rank?(variants, ubiquity_threshold)
+                   lead = phrase_lead_rows(variants, filters, limit: limit, reach: reach, walk_ceiling: walk_ceiling)
+                   @phrase_clause ? phrase_led_page(lead, limit: limit, &sample) : sample.call
+                 else
+                   sample.call
+                 end
                end
+        variants = phrase_variants(variants) if @phrase_lead&.positive? # the rule's holders: the phrase's
         page = word_grain_page(page, query) if words
         note_meter(meter, meter_pattern, empty: page.empty?)
         @folded_run = { query: query, variants: variants, filters: filters } unless exact || word || words
-        page.map { |row| build_result(row, query, exact: exact, word: word) }
+        page.map { |row| build_result(row, query, exact: exact, word: word, snippet: snippets) }
+      end
+
+      # +results+ of the last #run with their snippets (and the words the
+      # snippet leaves out) built — for a run made with +snippets: false+.
+      # A caller that reads more hits than it shows (the precedence rule's
+      # fetch of five hits per hit shown) builds the snippets of the hits it
+      # shows only: a snippet locates every query word in the passage's
+      # whole stored text, and a hit may be a book filed as one passage (a
+      # million characters). Results that carry a snippet are returned as
+      # they are.
+      def with_snippets(results)
+        run = @snippet_run or return results
+        results.map do |result|
+          next result unless result.snippet.nil?
+
+          row = { text: result.text, language: result.language }
+          shown = stored_snippet(row, run.fetch(:query), exact: run.fetch(:exact), word: run.fetch(:word))
+          result.with(snippet: shown, elsewhere: SnippetElsewhere.words(snippet: shown, query: run.fetch(:query),
+                                                                        language: result.language))
+        end
       end
 
       # The precedence rule's reach past the ranked page
@@ -460,13 +498,15 @@ module Nabu
       end
 
       # +passage_ids+ as Results of the last folded #run (its query's
-      # snippet, its filters), in the given order; [] when none ran.
+      # snippet, its filters), in the given order; [] when none ran. A run
+      # made with +snippets: false+ defers these snippets too (#with_snippets).
       def results_for(passage_ids)
         run = @folded_run or return []
         rows = catalog_rows(passage_ids, **catalog_side_filters(run.fetch(:filters)))
                .to_h { |row| [row.fetch(:passage_id), row] }
+        snippet = !@snippet_run&.fetch(:deferred)
         passage_ids.filter_map { |id| rows[id] }
-                   .map { |row| build_result(row, run.fetch(:query), exact: false, word: false) }
+                   .map { |row| build_result(row, run.fetch(:query), exact: false, word: false, snippet: snippet) }
       end
 
       # The total of +query+'s matches under the filters (`search --count`):
@@ -752,8 +792,9 @@ module Nabu
         @language_stage = nil
         lang, lect = stage_language(lang, lect)
         posted = loans && loans_posted?(source)
+        place = place_resolution(place)
         dataset = visible_passages(lang: lang, license: license, from: from, to: to,
-                                   place: place_resolution(place),
+                                   place: place,
                                    facets: facets, source: source, sources: sources, loans: (loans unless posted),
                                    meter: meter, meter_pattern: meter_pattern,
                                    script: script_code(script), within: within_spec(within),
@@ -761,6 +802,7 @@ module Nabu
                                    **lect_filter(lect), **(@tier_scope&.filters || {}))
                   .order(Sequel[:passages][:id])
                   .select(*catalog_columns)
+        dataset = dataset.where(Sequel[:documents][:id] => place_document_set(place)) if place
         rows = if posted
                  loan_posting_page(dataset, loans, limit)
                else
@@ -768,6 +810,20 @@ module Nabu
                end
         note_meter(meter, meter_pattern, empty: rows.empty?)
         rows.map { |row| build_result(row, "", exact: false, word: false) }
+      end
+
+      # const: a place's documents up to this many are read once and listed
+      # in the browse's statement (one read for every stretch of the tier);
+      # a commoner place keeps the subquery — a statement-size bound, not
+      # a corpus census.
+      PLACE_DOCUMENTS_LISTED = 20_000
+
+      # CatalogJoin#place_documents for the browse: the ids themselves when
+      # few, else the subquery.
+      def place_document_set(place)
+        documents = place_documents(place)
+        ids = documents.limit(PLACE_DOCUMENTS_LISTED + 1).select_map(Sequel[:document_axes][:document_id]).uniq.sort
+        ids.size > PLACE_DOCUMENTS_LISTED ? documents : ids
       end
 
       # The browse page in corpus order: under a bounded tier, read stretch
@@ -995,6 +1051,9 @@ module Nabu
         @count_bounded = nil
         @count_note = nil
         @tier_note = nil
+        @phrase_lead = nil
+        @phrase_clause = nil
+        @phrase_held = nil
       end
 
       # A suffix/infix/single-character pattern the word index cannot answer
@@ -1116,11 +1175,12 @@ module Nabu
       # corpus order; it is just drawn from the whole corpus, announced by
       # the note. A fixture-scale corpus samples exhaustively (the attempt
       # budget dwarfs the posting list), where sample == the full match set.
-      def folded_page(variants, filters, limit:, urn:, ubiquity_threshold:, walk_ceiling:)
+      def folded_page(variants, filters, limit:, urn:, ubiquity_threshold:, walk_ceiling:, reach: 1, skip: {})
         index_match = index_match_filter(filters)
         filters = catalog_side_filters(filters)
         ranked = urn ? true : rank?(variants, ubiquity_threshold)
         @rank_note = ranked ? nil : RANK_SKIP_NOTE
+        limit *= reach if ranked
         inner_limit = limit * INNER_LIMIT_FACTOR
         cjk = ranked ? cjk_lane_expression(variants) : nil
         hits = if cjk
@@ -1137,7 +1197,7 @@ module Nabu
         # an empty sample only means the draws missed.
         return [] if hits.empty? && (ranked || !filters_active?(filters))
 
-        ordered_ids = hits.map { |row| row.fetch(:passage_id) }
+        ordered_ids = hits.map { |row| row.fetch(:passage_id) }.reject { |id| skip[id] }
         rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
         page = ordered_ids.filter_map { |id| rows[id] }.first(limit)
         # A sampled page (guard fired) is cut in DRAW order for unbiasedness,
@@ -1150,7 +1210,7 @@ module Nabu
            (window_exhausted || !ranked)
           return completed_page(page, walk_lanes(variants, cjk), filters, limit: limit, ranked: ranked,
                                                                           walk_ceiling: walk_ceiling,
-                                                                          index_match: index_match)
+                                                                          index_match: index_match, skip: skip)
         end
 
         note_page_completeness(window_exhausted: window_exhausted, filters_active: filters_active?(filters),
@@ -1164,8 +1224,8 @@ module Nabu
       # lead; a sampled page re-sorts into corpus order. The walk reaching
       # the end of the match list leaves no hint — the page is the truth;
       # a ceiling cut says so and names --scan.
-      def completed_page(page, lanes, filters, limit:, ranked:, walk_ceiling:, index_match:)
-        seen = page.to_h { |row| [row.fetch(:passage_id), true] }
+      def completed_page(page, lanes, filters, limit:, ranked:, walk_ceiling:, index_match:, skip: {})
+        seen = skip.merge(page.to_h { |row| [row.fetch(:passage_id), true] })
         extra, walked = lanes_walk(lanes, filters, limit: limit - page.size, page_size: SCAN_MODE_PAGE,
                                                    ceiling: walk_ceiling, index_match: index_match, seen: seen)
         page += extra
@@ -2088,16 +2148,14 @@ module Nabu
         needle = Nabu::Normalize.search_form(query.to_s, language: language)
         return false if needle.empty?
 
-        folded, map = Nabu::Normalize.fold_with_map(display, language: language)
+        folded, map = FoldMap.fold_with_map(display, language: language)
+        chars = display.chars
         boundaries = nil
-        from = 0
-        while (index = folded.index(needle, from))
+        StoredSnippet.occurrences(folded, needle).each do |index|
           boundaries ||= word_boundaries(seam, display)
           start = map[index]
-          finish = StoredSnippet.extend_over_marks(display, map[index + needle.length - 1] + 1)
-          return true if word_grain_aligned?(display, boundaries, start, finish)
-
-          from = index + 1
+          finish = StoredSnippet.extend_over_marks(chars, map[index + needle.length - 1] + 1)
+          return true if word_grain_aligned?(chars, boundaries, start, finish)
         end
         false
       end
@@ -2116,10 +2174,10 @@ module Nabu
       # — directly, or after skipping a tsheg run: tokens keep their trailing
       # tsheg, so a query that (normally) omits the word's final tsheg ends
       # one tsheg short of the boundary and must still count as the word.
-      def word_grain_aligned?(display, boundaries, start, finish)
+      def word_grain_aligned?(chars, boundaries, start, finish)
         return false unless boundaries[start]
 
-        finish += 1 while !boundaries[finish] && display[finish]&.match?(Nabu::TibetanSegmenter::TSHEG)
+        finish += 1 while !boundaries[finish] && chars[finish]&.match?(Nabu::TibetanSegmenter::TSHEG)
         boundaries[finish] || false
       end
 

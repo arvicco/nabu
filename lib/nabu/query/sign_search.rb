@@ -4,6 +4,7 @@ require_relative "../normalize"
 require_relative "../atf_tokenizer"
 require_relative "../char_dispatch"
 require_relative "../store/sign_search"
+require_relative "sign_glyph"
 
 module Nabu
   module Query
@@ -165,18 +166,13 @@ module Nabu
       # The sign list writes a part of a compound's glyph that Unicode does
       # not encode as a Latin letter (|AN.GU×KAK| is "𒀭X"); the letter is no
       # character of the sign.
-      GLYPH_PLACEHOLDER = /[A-Za-z]/
-
       # The glyph with the placeholder letters taken out (nil when nothing
-      # encoded is left).
-      def self.shown_glyph(glyph)
-        shown = glyph&.gsub(GLYPH_PLACEHOLDER, "")
-        shown.nil? || shown.empty? ? nil : shown
-      end
+      # encoded is left) — defined once in SignGlyph.
+      def self.shown_glyph(glyph) = SignGlyph.shown(glyph)
 
       # Whether part of the glyph has no character (the record's
       # glyph_partial).
-      def self.partial_glyph?(glyph) = glyph.to_s.match?(GLYPH_PLACEHOLDER)
+      def self.partial_glyph?(glyph) = SignGlyph.partial?(glyph)
 
       # "U+6E05", or the code points of a compound's glyphs; nil without a glyph.
       def self.codepoints(glyph)

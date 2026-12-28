@@ -1,0 +1,302 @@
+# doc = 神保小虎, 金澤庄三郞: アイヌ會話字典, 東京: 金港堂書籍, 1898
+# page = 1
+# title = ア
+# text_ja = アイサツスル(挨拶)
+# text = Aekap
+1	A	a=	PART	人称接辞	_	2	nsubj	_	SpaceAfter=No
+2	ekap	ekap	VERB	他動詞	_	0	root	_	_
+
+# text_ja = アイスル(愛)
+# text = Iyomap
+1	Iyomap	iyomap	VERB	自動詞	_	0	root	_	_
+
+# text_ja = アイテイル(空)
+# text = Oha
+1	Oha	oha	VERB	自動詞	_	0	root	_	_
+
+# text_ja = アイダニ(間)
+# text = Rapokiketa; Tumgeta
+1	Rapokike	rapokike	NOUN	位置名詞	_	0	root	_	SpaceAfter=No
+2	ta	ta	ADP	格助詞	_	1	case	_	SpaceAfter=No
+3	;	;	PUNCT	記号	_	1	punct	_	_
+4	Tumge	tumke	NOUN	位置名詞	_	1	parataxis	_	SpaceAfter=No
+5	ta	ta	ADP	格助詞	_	4	case	_	_
+
+# text_ja = 草の間に
+# text = Mun tumgeta
+1	Mun	mun	NOUN	名詞	_	2	nmod	_	_
+2	tumge	tumke	NOUN	位置名詞	_	0	root	_	SpaceAfter=No
+3	ta	ta	ADP	格助詞	_	2	case	_	_
+
+# text_ja = アイマイナ(曖昧)
+# text = Aeram-usausak
+1	A	a=	PART	人称接辞	_	2	nsubj	_	SpaceAfter=No
+2	eram-usausak	eram'usausak	VERB	他動詞	_	0	root	_	_
+
+# text_ja = 曖昧な談
+# text = Aeram-usausak itak.
+1	A	a=	PART	人称接辞	_	2	nsubj	_	SpaceAfter=No
+2	eram-usausak	eram'usausak	VERB	他動詞	_	3	acl	_	_
+3	itak	itak	NOUN	名詞	_	0	root	_	SpaceAfter=No
+4	.	.	PUNCT	記号	_	3	punct	_	_
+
+# text_ja = アウ(會)
+# text = Unukara
+1	Unukara	unukar	VERB	自動詞	_	0	root	_	_
+
+# text_ja = 久敷御目に掛かりませなんだ
+# text = Ohonno shomo unukaran.
+1	Ohonno	ohonno	ADV	副詞	_	3	advmod	_	_
+2	shomo	somo	ADV	副詞	_	3	advmod	_	_
+3	unukar	unukar	VERB	自動詞	_	0	root	_	SpaceAfter=No
+4	an	=an	PART	人称接辞	_	3	nsubj	_	SpaceAfter=No
+5	.	.	PUNCT	記号	_	3	punct	_	_
+
+# text_ja = 御顏を見たくて參りました
+# text = Echi nukan rusui kusu teda echi hunara.
+1	Echi	eci=	PART	人称接辞	_	2	nsubj	_	_
+2	nukan	nukar	VERB	他動詞	_	5	acl	_	_
+3	rusui	rusuy	AUX	助動詞	_	2	aux	_	_
+4	kusu	kusu	SCONJ	接続詞	_	2	mark	_	_
+5	te	te	NOUN	位置名詞	_	8	obl	_	SpaceAfter=No
+6	da	ta	ADP	格助詞	_	5	case	_	_
+7	echi	eci=	PART	人称接辞	_	8	nsubj	_	_
+8	hunara	hunara	VERB	他動詞	_	0	root	_	SpaceAfter=No
+9	.	.	PUNCT	記号	_	8	punct	_	_
+
+# text_ja = 久敷御目に掛かりませぬが御機嫌は如何ですか
+# text = Ohonno shomo unukaran awa irangarapte na.
+1	Ohonno	ohonno	ADV	副詞	_	3	advmod	_	_
+2	shomo	somo	ADV	副詞	_	3	advmod	_	_
+3	unukar	unukar	VERB	自動詞	_	6	advcl	_	SpaceAfter=No
+4	an	=an	PART	人称接辞	_	3	nsubj	_	_
+5	awa	awa	CCONJ	接続詞	_	3	cc	_	_
+6	irangarapte	irankarapte	INTJ	間投詞	_	0	root	_	_
+7	na	na	PART	終助詞	_	6	discourse	_	SpaceAfter=No
+8	.	.	PUNCT	記号	_	6	punct	_	_
+
+# text_ja = 長らく見なんだが如何して居なさるか
+# text = Ohonno shomo echi nukara makanak e iki hi ne?
+1	Ohonno	ohonno	ADV	副詞	_	4	advmod	_	_
+2	shomo	somo	ADV	副詞	_	4	advmod	_	_
+3	echi	eci=	PART	人称接辞	_	4	nsubj	_	_
+4	nukara	nukar	VERB	他動詞	_	7	advcl	_	_
+5	makanak	makanak	ADV	副詞	_	7	advmod	_	_
+6	e	e=	PART	人称接辞	_	7	nsubj	_	_
+7	iki	iki	VERB	自動詞	_	8	acl	_	_
+8	hi	hi	NOUN	形式名詞	_	0	root	_	_
+9	ne	ne	AUX	デアル動詞	_	8	cop	_	SpaceAfter=No
+10	?	?	PUNCT	記号	_	8	punct	_	_
+
+# page = 2
+# text_ja = 御壯健で御座りますか
+# text = Iwange no an ruwe?
+1	Iwange no	iwankeno	ADV	副詞	_	2	advmod	_	_
+2	an	an	VERB	自動詞	_	3	acl	_	_
+3	ruwe	ruwe	NOUN	形式名詞	_	0	root	_	SpaceAfter=No
+4	?	?	PUNCT	記号	_	3	punct	_	_
+
+# text_ja = 御達者な事を聞て嬉しい、御目に掛かつて談があります
+# text = Ariki an nu wa k'eramshinne, nukara wa ku yep an na.
+1	Ariki	arikiki	VERB	自動詞	_	3	ccomp	_	_
+2	an	=an	PART	人称接辞	_	1	nsubj	_	_
+3	nu	nu	VERB	他動詞	_	6	advcl	_	_
+4	wa	wa	SCONJ	接続助詞	_	3	mark	_	_
+5	k'	k=	PART	人称接辞	_	6	nsubj	_	SpaceAfter=No
+6	eramshinne	eramusinne	VERB	他動詞	_	13	advcl	_	SpaceAfter=No
+7	,	,	PUNCT	記号	_	6	punct	_	_
+8	nukara	nukar	VERB	他動詞	_	11	advcl	_	_
+9	wa	wa	SCONJ	接続助詞	_	8	mark	_	_
+10	ku	ku=	PART	人称接辞	_	11	nsubj	_	_
+11	ye	ye	VERB	他動詞	_	12	acl	_	SpaceAfter=No
+12	p	-p	PART	接尾辞	_	13	nsubj	_	_
+13	an	an	VERB	自動詞	_	0	root	_	_
+14	na	na	PART	終助詞	_	13	discourse	_	SpaceAfter=No
+15	.	.	PUNCT	記号	_	13	punct	_	_
+
+# text_ja = アカイ(赤)
+# text = Hure.
+1	Hure	húre	VERB	自動詞	_	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	記号	_	1	punct	_	_
+
+# text_ja = 赤かくする
+# text = Hurere
+1	Hurere	húrere	VERB	他動詞	_	0	root	_	_
+
+# text_ja = アカガ子(銅)
+# text = Hure kane.
+1	Hure	húre	VERB	自動詞	_	2	amod	_	_
+2	kane	káne	NOUN	名詞	_	0	root	_	SpaceAfter=No
+3	.	.	PUNCT	記号	_	2	punct	_	_
+
+# text_ja = アカリ(燈火)
+# text = Ratchako
+1	Ratchako	ratcako	NOUN	名詞	_	0	root	_	_
+
+# text_ja = 燈りを細くする
+# text = Ratchako ramde.
+1	Ratchako	ratcako	NOUN	名詞	_	2	obj	_	_
+2	ramde	ramte	VERB	他動詞	_	0	root	_	SpaceAfter=No
+3	.	.	PUNCT	記号	_	2	punct	_	_
+
+# text_ja = 燈りを点す
+# text = Ratchako kara.
+1	Ratchako	ratcako	NOUN	名詞	_	2	obj	_	_
+2	kara	kar	VERB	他動詞	_	0	root	_	SpaceAfter=No
+3	.	.	PUNCT	記号	_	2	punct	_	_
+
+# text_ja = アカルイ(明)
+# text = Shiri maknatara; Shiri pekere.
+1	Shiri maknatara	sirmaknatara	VERB	完全動詞	_	0	root	_	SpaceAfter=No
+2	;	;	PUNCT	記号	_	1	punct	_	_
+3	Shiri pekere	sirpeker	VERB	完全動詞	_	1	parataxis	_	SpaceAfter=No
+4	.	.	PUNCT	記号	_	3	punct	_	_
+
+# text_ja = アカンボ(赤子)
+# text = Tenep; Aiai.
+1	Tenep	tennep	NOUN	名詞	_	0	root	_	SpaceAfter=No
+2	;	;	PUNCT	記号	_	1	punct	_	_
+3	Aiai	ayay	NOUN	名詞	_	1	parataxis	_	SpaceAfter=No
+4	.	.	PUNCT	記号	_	3	punct	_	_
+
+# text_ja = アキ(秋)
+# text = Chuk; Shitchuk
+1	Chuk	cuk	NOUN	名詞	_	0	root	_	SpaceAfter=No
+2	;	;	PUNCT	記号	_	1	punct	_	_
+3	Shitchuk	sitcuk	VERB	完全動詞	_	1	parataxis	_	_
+
+# text_ja = 秋は夕方が冷やかで日が短かい
+# text = Chuk anakne shirikunne koro mashkinno me an, tokap to takne.
+1	Chuk	cuk	NOUN	名詞	_	3	obl	_	_
+2	anakne	anakne	ADP	副助詞	_	1	case	_	_
+3	shirikunne	sirkunne	VERB	完全動詞	_	6	advcl	_	_
+4	koro	kor	SCONJ	接続助詞	_	3	mark	_	_
+5	mashkinno	maskin	ADV	副詞	_	6	advmod	_	_
+6	me an	méan	VERB	完全動詞	_	10	advcl	_	SpaceAfter=No
+7	,	,	PUNCT	記号	_	6	punct	_	_
+8	tokap	tókap	NOUN	名詞	_	9	nmod	_	_
+9	to	to	NOUN	名詞	_	10	nsubj	_	_
+10	takne	takne	VERB	自動詞	_	0	root	_	SpaceAfter=No
+11	.	.	PUNCT	記号	_	10	punct	_	_
+
+# text_ja = アキチ(空地)
+# text = Shiri-oha.
+1	Shiri-oha	sir-oha	VERB	完全動詞	_	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	記号	_	1	punct	_	_
+
+# page = 35
+# text_ja = 岡の道
+# text = Mak-peka.
+1	Mak	mak	NOUN	位置名詞	_	0	root	_	SpaceAfter=No
+2	-	-	PUNCT	記号	_	1	punct	_	SpaceAfter=No
+3	peka	peka	ADP	格助詞	_	1	case	_	SpaceAfter=No
+4	.	.	PUNCT	記号	_	1	punct	_	_
+
+# text_ja = 陸へ上がろー
+# text = Ya ta yap an ro!
+1	Ya	ya	NOUN	位置名詞	_	3	obl	_	_
+2	ta	ta	ADP	格助詞	_	1	case	_	_
+3	yap	yap	VERB	自動詞	_	0	root	_	_
+4	an	=an	PART	人称接辞	_	3	nsubj	_	_
+5	ro	ro	PART	終助詞	_	3	discourse	_	SpaceAfter=No
+6	!	!	PUNCT	記号	_	3	punct	_	_
+
+# text_ja = 船を岡へ上げよ
+# text = Ya ta chip yange.
+1	Ya	ya	NOUN	位置名詞	_	4	obl	_	_
+2	ta	ta	ADP	格助詞	_	1	case	_	_
+3	chip	cip	NOUN	名詞	_	4	obj	_	_
+4	yange	yanke	VERB	他動詞	_	0	root	_	SpaceAfter=No
+5	.	.	PUNCT	記号	_	4	punct	_	_
+
+# text_ja = 海岸に家が見える
+# text = Heashi chisei anukara.
+1	Heashi	heasi	ADV	副詞	_	4	advmod	_	_
+2	chisei	cise	NOUN	名詞	_	4	obj	_	_
+3	a	a=	PART	人称接辞	_	4	nsubj	_	SpaceAfter=No
+4	nukara	nukar	VERB	他動詞	_	0	root	_	SpaceAfter=No
+5	.	.	PUNCT	記号	_	4	punct	_	_
+
+# text_ja = オカゲデ(御蔭)
+# text = Kerai kusu.
+1	Kerai	keray	ADV	副詞	_	0	root	_	_
+2	kusu	kusu	SCONJ	後置副詞	_	1	case	_	SpaceAfter=No
+3	.	.	PUNCT	記号	_	1	punct	_	_
+
+# text_ja = オーカミ(狼)
+# text = Wose-kamui; Horokeu.
+1	Wose	wose	VERB	自動詞	_	3	amod	_	SpaceAfter=No
+2	-	-	PUNCT	記号	_	1	punct	_	SpaceAfter=No
+3	kamui	kamuy	NOUN	名詞	_	0	root	_	SpaceAfter=No
+4	;	;	PUNCT	記号	_	3	punct	_	_
+5	Horokeu	horkew	NOUN	名詞	_	3	parataxis	_	SpaceAfter=No
+6	.	.	PUNCT	記号	_	5	punct	_	_
+
+# text_ja = オキ(沖)
+# text = Repta.
+1	Rep	rep	NOUN	位置名詞	_	0	root	_	SpaceAfter=No
+2	ta	ta	ADP	格助詞	_	1	case	_	SpaceAfter=No
+3	.	.	PUNCT	記号	_	1	punct	_	_
+
+# text_ja = 沖へ出る
+# text = Herepashi paye.
+1	Herepashi	herepasi	ADV	副詞	_	2	advmod	_	_
+2	paye	paye	VERB	自動詞	_	0	root	_	SpaceAfter=No
+3	.	.	PUNCT	記号	_	2	punct	_	_
+
+# text = Repun paye.
+1	Rep	rep	NOUN	位置名詞	_	3	obl	_	SpaceAfter=No
+2	un	un	ADP	格助詞	_	1	case	_	_
+3	paye	paye	VERB	自動詞	_	0	root	_	SpaceAfter=No
+4	.	.	PUNCT	記号	_	3	punct	_	_
+
+# text_ja = オーギ(扇)
+# text = Awanki.
+1	Awanki	awanki	NOUN	名詞	_	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	記号	_	1	punct	_	_
+
+# text_ja = オーキクナル(大)
+# text = Rupne.
+1	Rupne	rupne	VERB	自動詞	_	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	記号	_	1	punct	_	_
+
+# text_ja = オーキナ(大)
+# text = Poro.
+1	Poro	poro	VERB	自動詞	_	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	記号	_	1	punct	_	_
+
+# text_ja = 私よりはお前の方が大きい
+# text = En akkari e poro ruwe ne.
+1	En	en=	PART	人称接辞	_	4	obl	_	_
+2	akkari	akkari	SCONJ	後置副詞	_	1	case	_	_
+3	e	e=	PART	人称接辞	_	4	nsubj	_	_
+4	poro	poro	VERB	自動詞	_	5	acl	_	_
+5	ruwe	ruwe	NOUN	形式名詞	_	0	root	_	_
+6	ne	ne	AUX	デアル動詞	_	5	cop	_	SpaceAfter=No
+7	.	.	PUNCT	記号	_	5	punct	_	_
+
+# text_ja = あまり大きい
+# text = Eikushtek poro.
+1	Eikushtek	eikustek	ADV	副詞	_	2	advmod	_	_
+2	poro	poro	VERB	自動詞	_	0	root	_	SpaceAfter=No
+3	.	.	PUNCT	記号	_	2	punct	_	_
+
+# text_ja = オキャク(客)
+# text = Atche-un-guru.
+1	Atche	atce	NOUN	位置名詞	_	3	obj	_	SpaceAfter=No
+2	-	-	PUNCT	記号	_	3	punct	_	SpaceAfter=No
+3	un	un	VERB	他動詞	_	5	acl	_	SpaceAfter=No
+4	-	-	PUNCT	記号	_	3	punct	_	SpaceAfter=No
+5	guru	kur	NOUN	名詞	_	0	root	_	SpaceAfter=No
+6	.	.	PUNCT	記号	_	5	punct	_	_
+
+# text_ja = オキル(起)
+# text = Hopuni.
+1	Hopuni	hopuni	VERB	自動詞	_	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	記号	_	1	punct	_	_
+
+# text_ja = 早起
+# text = Monak.
+1	Monak	monak	VERB	自動詞	_	0	root	_	SpaceAfter=No
+2	.	.	PUNCT	記号	_	1	punct	_	_
+

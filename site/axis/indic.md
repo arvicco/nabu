@@ -58,7 +58,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 60 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 61 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
@@ -84,6 +84,7 @@ A source wears every desk it serves — these 60 answer this desk. Holdings are 
 | `mw` | Monier-Williams | dictionary | nc | 193,890 entries |
 | `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
 | `newar-wikisource` | Multilingual Wikisource | texts | attribution | 37 docs / 1,632 passages |
+| `or-wikisource` | Odia Wikisource | texts | attribution | not yet synchronized |
 | `osbct` | Sixth Buddhist Council Tipiṭaka | texts | nc | 118 docs / 89,512 passages |
 | `pali-canon-lemmas` | Pāli canon lemmatized | feature module | nc | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
 | `paramara` | Paramāra epigraphy | texts | attribution | 114 docs / 2,373 passages |

@@ -210,12 +210,10 @@ module Nabu
     # its ATTACH and temp views with it. +page_size+ is the fresh-file page
     # size (class doc); only Store.connect_catalog passes a non-default one.
     def connect(url, readonly: false, rebuild: false, after_connect: nil, page_size: PAGE_SIZE)
-      opts = { readonly: readonly, timeout: BUSY_TIMEOUT_MS }
-      opts[:after_connect] = after_connect if after_connect
+      opts = { readonly: readonly, timeout: BUSY_TIMEOUT_MS, after_connect: with_live_pragmas(after_connect) }
       db = Sequel.connect(sqlite_url(url), **opts)
       if db.database_type == :sqlite
         db.run("PRAGMA foreign_keys = ON")
-        live_pragmas!(db)
         unless readonly
           db.run("PRAGMA page_size = #{Integer(page_size)}") # fresh files only (class doc)
           write_ahead_log!(db)
@@ -234,13 +232,18 @@ module Nabu
 
     # The live-connection profile (class doc above): read-path knobs, safe
     # and worthwhile on every connect — the rebuild profile's larger cache
-    # (applied after) simply overrides the cache half.
-    def live_pragmas!(db)
-      return db unless db.database_type == :sqlite
-
-      db.run("PRAGMA cache_size = #{LIVE_CACHE_KIB}")
-      db.run("PRAGMA mmap_size = #{LIVE_MMAP_BYTES}")
-      db
+    # (applied after, on the first connection) simply overrides the cache
+    # half. Set on EVERY connection of the pool (Sequel's after_connect),
+    # not only the first: a second thread's query opens its own. +hook+ is
+    # the caller's own after_connect, run after.
+    def with_live_pragmas(hook = nil)
+      lambda do |conn|
+        if conn.is_a?(SQLite3::Database)
+          conn.execute("PRAGMA cache_size = #{LIVE_CACHE_KIB}")
+          conn.execute("PRAGMA mmap_size = #{LIVE_MMAP_BYTES}")
+        end
+        hook&.call(conn)
+      end
     end
 
     # How long the write-availability PROBE waits (P62 rider) — deliberately
@@ -432,20 +435,18 @@ module Nabu
     def connect_fulltext(url, readonly: false, rebuild: false, writer_profile: nil)
       main_file = Lanes.main_file(url)
       attach = ->(conn) { Lanes.attach_existing!(conn, main_file, readonly: readonly, rebuild: rebuild) }
-      db = Sequel.connect(sqlite_url(url), readonly: readonly, timeout: BUSY_TIMEOUT_MS, after_connect: attach)
-      if db.database_type == :sqlite
-        live_pragmas!(db)
-        unless readonly
-          db.run("PRAGMA page_size = #{PAGE_SIZE}") # fresh files only (class doc)
-          write_ahead_log!(db)
-          db.run("PRAGMA synchronous = NORMAL")
-          rebuild_pragmas!(db) if rebuild
-          index_writer_pragmas!(db) if writer_profile == :index
-          # A killed writer's journaled engine-config restore (the intent
-          # journal — Store::EngineIntents): replayed here, on the next
-          # read-write connect, for every journaled writer that is gone.
-          EngineIntents.replay!(db)
-        end
+      db = Sequel.connect(sqlite_url(url), readonly: readonly, timeout: BUSY_TIMEOUT_MS,
+                                           after_connect: with_live_pragmas(attach))
+      if (db.database_type == :sqlite) && !readonly
+        db.run("PRAGMA page_size = #{PAGE_SIZE}") # fresh files only (class doc)
+        write_ahead_log!(db)
+        db.run("PRAGMA synchronous = NORMAL")
+        rebuild_pragmas!(db) if rebuild
+        index_writer_pragmas!(db) if writer_profile == :index
+        # A killed writer's journaled engine-config restore (the intent
+        # journal — Store::EngineIntents): replayed here, on the next
+        # read-write connect, for every journaled writer that is gone.
+        EngineIntents.replay!(db)
       end
       db
     end

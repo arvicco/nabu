@@ -170,11 +170,13 @@ module MCP
 
     # -- definitions -----------------------------------------------------------
 
-    def test_definitions_lists_the_nineteen_tools_with_json_schemas
+    def test_definitions_lists_the_tools_with_json_schemas
       defs = tools.definitions
       assert_equal(%w[nabu_search nabu_show nabu_concord nabu_align nabu_define nabu_etym
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
-                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_list nabu_status],
+                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_freq
+                      nabu_list
+                      nabu_language nabu_status],
                    defs.map { |d| d[:name] })
       defs.each do |definition|
         refute_empty definition[:description]
@@ -1558,6 +1560,21 @@ module MCP
       assert_match(/never merged/, body.fetch("note"))
     end
 
+    # The place card's documents by century — the earliest upstream date
+    # of each document counted there, the undated ones apart — and the
+    # command that prints the same card.
+    def test_place_card_counts_its_documents_by_century
+      seed_epigraphy
+      @catalog[:document_axes].insert(document_id: @stone.id, not_before: 101, not_after: 250,
+                                      precision: "range", axis_source: "isicily")
+      body = payload(tools(pleiades: lilybaeum_resolver).call("nabu_place", { "query" => "462281" }))
+      card = body.fetch("cards").fetch(0)
+
+      assert_equal [{ "century" => 2, "label" => "2nd c. CE", "documents" => 1 }], card.fetch("centuries")
+      assert_equal 0, card.fetch("undated")
+      assert_equal "nabu place 462281", body.fetch("command")
+    end
+
     # P75 C-3: crosswalk equivalences ride the card present-only — no
     # rows, no key (the empty-hash idiom; pre-P75 payloads byte-identical).
     def test_place_card_carries_crosswalk_equivalences_present_only
@@ -2268,6 +2285,20 @@ module MCP
       assert_equal({ "grc" => 3, "en" => 1 }, body.fetch("languages"))
       assert_equal({ "en" => ["eng"] }, body.fetch("languages_stored"))
       assert_equal({ "open" => 4 }, body.fetch("license_classes"))
+    end
+
+    # One source's row alone (`nabu status SOURCE`): the holdings page asks
+    # it without the whole census; an unknown slug is refused by name.
+    def test_status_of_one_source_answers_its_row_alone
+      seed_corpus
+      body = payload(call("nabu_status", { "source" => "perseus" }))
+
+      assert_equal(["perseus"], body.fetch("sources").map { |s| s.fetch("slug") })
+      assert_equal 2, body.fetch("sources").first.fetch("documents")
+      refute body.key?("languages"), "the census is not computed for one source"
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_status", { "source" => "persues" }) }
+
+      assert_match(/perseus/, error.message)
     end
 
     # P42-7: the per-source holdings read the source_stats derived table (a

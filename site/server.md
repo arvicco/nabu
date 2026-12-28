@@ -47,9 +47,57 @@ Three things hold on every page:
   withheld from the pages entirely, as they are from an AI assistant.
   Every other text carries its licence beside it.
 
+## The one box
+
+At the top of every screen, beside the name, is one box that takes
+whatever you type and opens the screen that answers it. Under the bar,
+that screen then carries one line saying what the box took your input
+for, with the other readings as links: type μῆνις and the Dictionary
+opens, with the line *Took μῆνις as a word the dictionaries hold. Also:
+as a search · as a lemma*.
+
+The box decides in this order, and the first that holds wins:
+
+1. an address the library holds (`urn:nabu:sblgnt:matt:19.28`) opens it
+   in **Read**;
+2. a code point (`U+1202D`) or a single character that is not a plain
+   Latin letter or digit (`𒀭`, `水`, `𐤀`) opens its card in **Signs**;
+3. a reconstructed form with its star (`*bʰer-`) opens its **Descent**;
+4. a sign name or code (`AN`, `|ŠEŠ.AB|`, `G5`) opens it in **Signs**;
+5. a source's short name (`sblgnt`) opens its card under **Holdings**;
+6. a language's name (`Gothic`, `Old English`) or code (`grc`) opens its
+   card under **Languages** — unless a dictionary holds the very word as
+   typed (`got` is a word of Old Norse): then the word wins and the
+   language is offered;
+7. a reference — a title or book and a number — that one text holds
+   (`Beowulf 1`) opens it in **Read**; one held in several witnesses of
+   a work (`MATT 19:28`) opens **Witnesses**;
+8. the exact title of one held text opens it in **Read**;
+9. a place the gazetteer knows, typed with a capital (`Oxyrhynchus`),
+   opens its card under **Places** — unless a dictionary spells the very
+   word so as an ordinary word (`Rome`): then the word wins and the place
+   is offered;
+10. one word a dictionary holds opens the **Dictionary**;
+11. anything else — a word no dictionary holds, a phrase — goes to
+    **Search**, with any title a near spelling finds (`Ilaid` → Iliad)
+    offered.
+
+Beside the screen it opens, a word is offered as a search, as a
+dictionary headword, as a lemma of the lemmatized texts and with its
+descent — each only where that would answer. The box never guesses in
+silence: `Iliad 1.1`, held in Greek and in two English translations,
+opens none of them; the box's own page lists each, with the screen it
+opens. The decision is made by the Nabu program, the same one an AI
+assistant reads, and every lookup it makes is a quick one: it answers at
+once. In a terminal, the first line of
+`nabu clarify μῆνις` gives the same decision and the command for each
+reading.
+
+![The one box: μῆνις typed in the box at the top, and the Dictionary it opened, with the line "Took μῆνις as a word the dictionaries hold. Also: as a search · as a lemma" above the form, the command that gives the same answer in a terminal, the count of 11 entries in 7 dictionaries in Ancient Greek and Koine Greek, and the first sense, wrath, anger, from LSJ, the Middle Liddell and Wiktionary]({{ '/assets/img/server/box.png' | relative_url }})
+
 ## The screens
 
-The bar at the top names eight screens. The address in the browser
+The bar at the top names twelve screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search
@@ -140,10 +188,20 @@ and "Only this language" narrows the lookup to that language. Every
 citation in an entry that the library holds is a link that opens the
 passage in Read. An entry whose dictionary numbers its senses (LSJ,
 Lewis & Short) also lists those passages sense by sense, in the
-dictionary's order: each numbered sense with its opening words and,
-under it, its own passages — the attestations of one sense of a word.
+dictionary's order: each numbered sense with its opening words, how many
+citations the dictionary makes under it and how many of them the library
+holds, the earliest of those with its date, and under it its first
+passages, oldest first, each with its date and a few words of its text
+round the word — the attestations of one sense of a word. A line under
+the senses gives the entry's coverage: the citations it makes, how many
+were found in the library, and why the rest were not (the work is not
+held, the reference could not be read, or the held edition lacks the
+place). A dictionary that attaches its citations to no sense lists them
+once, under the entry, and says so.
 
 ![The Dictionary screen: the Latin word flamma looked up, the command that gives the same answer in a terminal under the form, then the word in five languages — Latin (a flame, a blazing fire, a Roman surname, from Lewis & Short, Georges and two dictionaries of the LEME collection), Old High German, Old Dutch, Swedish and English — each sense naming the dictionaries that give it]({{ '/assets/img/server/dictionary.png' | relative_url }})
+
+![An entry opened under "Read the entries" on the Dictionary screen: μῆνις in Liddell–Scott–Jones, its citations that the library holds made links, then its passages sense by sense — sense A, wrath, with 22 citations of which 17 are in the library, the earliest Iliad 5.34, and its first five passages oldest first (Iliad 5.34 and 1.1, Hesiod's Shield 21, Pindar's Pythian 4.159, Aeschylus' Agamemnon 701), each with its date and the word marked in its line — the entry's coverage line and its licence]({{ '/assets/img/server/dictionary-senses.png' | relative_url }})
 
 ### Signs
 
@@ -180,7 +238,15 @@ descent where the entry states them (ᚠ: the reconstructed name fehu
 "cattle", /f/, probably from the Etruscan 𐌅 and the Phoenician waw);
 an Ogham card links In Lebor Ogaim, the medieval Irish treatise on the
 ogham letters, and a runic card the Old English Rune Poem, opened at the
-rune's own stanza. Where the Unicode name states a sign's number, sound
+rune's own stanza — and, for a rune of the younger futhark, the Norwegian
+and Icelandic Rune Poems, each with the rune's stanza and Bruce Dickins'
+translation of it. Where a sign list the library holds has the sign, the
+card shows what the list says, and a sources line names the list each
+fact comes from: a Linear A card gives the sign's number in SigLA's list,
+its value and logogram name, its Linear B counterpart and how often
+SigLA's corpus attests it (a number such as A301 or AB08 opens the card);
+an Old Italic letter gives its name, sound and place in the alphabet as
+the Raetic and Lepontic wikis of Vienna file it. Where the Unicode name states a sign's number, sound
 value or traditional name (Linear B 𐀀 B008, a; Ugaritic alpa; runic fehu;
 an Old Turkic letter's vowel class; an Anatolian hieroglyph's Laroche
 number and logogram name), the card shows it as a field with its source.
@@ -197,6 +263,7 @@ Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
 ![The Signs screen: "qi" typed with the choice left at any, the command that gives the same answer in a terminal under the form, and the answer in two ways — the cuneiform sign KIN opened, with its code point, sign lists, values, meanings, senses and the licences of its sources, and the 454 Han characters read qi folded beneath it]({{ '/assets/img/server/signs.png' | relative_url }})
 
 ![The Signs screen searching by sense: "star" typed with the choice set to Sense, the command that gives the same answer in a terminal under the form, the count of 85 signs by script, then the list grouped by script — two cuneiform signs (3×AN "star, constellation" and GU₂×NUN "evening star"), eight Egyptian hieroglyphs, the newest of them shown as boxes where the computer has no font for them, and the Han characters, 星 first, each with its code point and the gloss that matched]({{ '/assets/img/server/sign-search.png' | relative_url }})
+
 
 ### Concordance
 
@@ -235,7 +302,23 @@ nearest related words sit beside each step, five at a time, with
 passage count in the Concordance. The same content follows as a plain
 list. A word looked up on the Dictionary screen has a *Descent* link.
 
+A single letter typed into the form (𐤀, A, ᚠ) draws the letter's descent
+across scripts with the same drawing: the chain up to the earliest letter
+the held character entries of English Wiktionary name, Translingual and
+language sections alike (𓃾, Phoenician
+𐤀, Greek Α, Old Italic 𐌀 for the Latin A), and the letters derived from
+it, each box opening the letter's sign card. The strip on the left names
+each letter's script and code point. Every step is what the cited entry
+says — its Descendants list or the wording of its etymology — not a
+ruling; a step the entry hedges ("Possibly from …") is drawn faint. A
+table under the drawing lists every step with the entry that states it.
+A sign card whose Translingual entry tells the letter's descent has a
+*Descent across scripts* link; *Draw the word instead* reads the same
+input as a word.
+
 ![The Descent screen: English father drawn as a tree, the command that gives the same answer in a terminal under the form, a legend of the line styles, then the line Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic \*fader, Old English fæder, Middle English fader, English father down the left, each step's related words beside it with their passage counts, and each language's registry dates in the strip on the left]({{ '/assets/img/server/descent.png' | relative_url }})
+
+![The Descent screen on a letter: Phoenician 𐤀 drawn across scripts, the command that gives the same answer in a terminal, the count of 80 letters in the descent, the legend, then the drawing — the Egyptian hieroglyph above, the Phoenician aleph marked as the letter asked, and beneath it Greek alpha, Glagolitic, Imperial Aramaic and Nabataean aleph — and the first rows of the table naming the entry that states each step]({{ '/assets/img/server/letter-descent.png' | relative_url }})
 
 ### Witnesses
 
@@ -300,6 +383,67 @@ passage whose lemma was assigned by automatic lemmatization is marked
 looked up on the Dictionary screen has a *Lemma* link.
 
 ![The Lemma screen: Latin pietas, the command that gives the same answer in a terminal under the form, 1,881 attesting passages from the 3rd century BCE to the 20th century CE, the chart of occurrences per million words by century with its peak in the 4th and 5th centuries, the table of the same numbers with the verified and automatic passages apart and the undated last, the ten spellings with their passage counts, the eight dictionaries that hold the word with their headwords, glosses and licences, and the first two of the earliest attestations, lines of Plautus' Asinaria marked automatic]({{ '/assets/img/server/lemma.png' | relative_url }})
+
+### Places
+
+A place by its exact name in the gazetteer (*Segesta* works, *Seges*
+does not), its Pleiades number (`462281`) or a reference from another
+gazetteer (`tm:2788`, `cigs:GIR`). The card gives the place's name, its
+gazetteer reference with a link to the gazetteer's own page, the other
+references the same place carries, its kind, periods and point, and the
+documents found or written there: by source, and century by century in a
+small table (each document in the century of its earliest date, the
+undated counted apart). Documents that name the place in their findspot
+but carry no gazetteer number are counted on their own line, never added
+in. A link opens Search kept to the place: type the words and only the
+texts from there are searched. On Read, a passage's findspot opens this
+card.
+
+![The Places screen on Lilybaeum: the command that gives the same answer in a terminal, the card with its Pleiades reference and link, its Trismegistos reference, kind, periods, point and credit, the documents recorded there by source, the table of documents century by century from the 4th century BCE to the 6th century CE with the undated counted apart, the link to search the texts found or written there, and the documents that name it in their findspot without a gazetteer number]({{ '/assets/img/server/place.png' | relative_url }})
+
+### People
+
+Every passage that names a person (or a place) by name, counted exactly:
+the names an edition marks, every form a lemmatized text gives the name
+(Κροῖσος finds Κροίσου and Κροίσῳ), and the listed forms elsewhere.
+Another script or language is another name: add it under *Also as*
+(Κροῖσος, also *croesus*). The card says what it covers and what it
+cannot, lists the documents naming the person most and the first
+passages, each opening in Read, each source opening its card.
+
+![The People screen on Κροῖσος: the command that gives the same answer in a terminal, the passages and documents counted, those marked by an edition, found by lemma and by the listed forms, the forms, what the card covers and cannot, the documents naming him most — Herodotus' Histories in several editions, then Xenophon's Cyropaedia — and the first passages, each with its language, licence, source and how it was found]({{ '/assets/img/server/people.png' | relative_url }})
+
+### Languages
+
+The list of every language the library holds text in, with its documents,
+verified lemma rows and dictionaries, filtered as you type a name or a
+code; a tick adds the languages held only in dictionaries. A language
+opens its card: its name and family, its line of descent (Latin ←
+Proto-Italic ← Indo-European, each step a link), its note, what the
+library holds in it, the dictionaries on its shelf, the documents by
+source, and its stages oldest first — each with its dates and the
+documents filed under it, an empty stage listed with none — with links
+into Search and Dictionary kept to the language, and from each stage into
+Search kept to that stage. Every language label on every screen opens the
+language's card.
+
+![The Languages screen on Latin: the command that gives the same answer in a terminal, the card with its family, its line of descent — Latin ← Proto-Italic ← Indo-European, each step a link — its research desks and note, the sources that file the code under a stage, what the library holds in Latin and the links into Search and the Dictionary]({{ '/assets/img/server/language.png' | relative_url }})
+
+![The foot of the same card: the table of Latin's stages oldest first, from Old Latin to New Latin, each with its dates and its documents, then the two registers and the documents filed under no stage]({{ '/assets/img/server/language-stages.png' | relative_url }})
+
+### Holdings
+
+Every source the library holds, under the headings of the map of sources
+(Greek & Latin, Biblical & Near Eastern, Slavic, …), each with its
+documents, passages, dictionary entries, licence and the start of its
+description, filtered as you type. A source opens its card: its
+description, its counts, its passages by language (each language opening
+its card), its dates, licence and dictionaries, and its documents fifty
+at a time, each opening in Read. A source held for private research is
+counted and named, never opened. On Read, the passage's source opens its
+card.
+
+![The Holdings screen on the SBL Greek New Testament: the command that gives the same answer in a terminal, the card with its description, its 27 documents and their passages, its passages by language, its dates and its licence, CC BY 4.0, then its 27 documents, the books from 1 Corinthians to Titus, each with its language and licence and opening in Read]({{ '/assets/img/server/holdings.png' | relative_url }})
 
 ## From the page to the command line
 

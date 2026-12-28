@@ -21,11 +21,35 @@ class PlanLiveTest < Minitest::Test
     refute sizes.key?("sources"), "a small table is not large"
   end
 
+  # A small table keyed by a large id (the tier table keys by passage
+  # id) is sized by its rows, not by its largest key: the statistics
+  # table where the file has one, else a count bounded at the threshold.
+  def test_a_small_table_with_large_keys_is_not_large
+    Dir.mktmpdir do |dir|
+      db = SQLite3::Database.new(File.join(dir, "catalog.sqlite3"))
+      db.execute("CREATE TABLE runs (first_id INTEGER PRIMARY KEY, last_id INTEGER)")
+      db.execute("CREATE TABLE stated (id INTEGER PRIMARY KEY, note TEXT)")
+      db.execute("CREATE INDEX stated_note ON stated (note)")
+      db.execute("INSERT INTO runs VALUES (5000000, 5000100), (9000000, 9000400)")
+      db.execute("INSERT INTO stated VALUES (7000000, 'a'), (7000001, 'b')")
+      db.execute("CREATE TABLE big (id INTEGER PRIMARY KEY)")
+      db.execute("WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 60) " \
+                 "INSERT INTO big SELECT i FROM n")
+      db.execute("ANALYZE stated")
+      db.close
+      sizes = Nabu::Ops::PlanLive.new(config: Struct.new(:db_dir).new(dir), budget: budget(probes: []),
+                                      cli: Nabu::CLI, threshold: 50).large_tables
+      refute sizes.key?("runs"), "two rows keyed by a passage id are not a large table"
+      refute sizes.key?("stated"), "the statistics table counts the rows"
+      assert sizes.key?("big"), "a table at the threshold is large"
+    end
+  end
+
   def test_an_undeclared_scan_is_flagged_and_a_declared_one_listed
     flagged = plan_live(budget(probes: [%w[list --by-date]]), threshold: 1).run
     refute flagged.clean?
     assert(flagged.lines.any? do |line|
-      line.match?(/FLAG.*full scan of date_census \(up to \d+ rows\)/)
+      line.match?(/FLAG.*full scan of date_census \((?:about )?\d+ rows(?: or more)?\)/)
     end, flagged.lines.join("\n"))
 
     declared = budget(probes: [%w[list --by-date]],
@@ -43,6 +67,21 @@ class PlanLiveTest < Minitest::Test
     plan_live(budget(probes: [%w[search λόγος --limit 2], %w[status]]), threshold: 100_000).run
     assert_equal digest, Digest::SHA256.file(@config.catalog_path).hexdigest
     assert_equal before, File.mtime(@config.catalog_path)
+  end
+
+  # The export probe draws a sample and writes it with a manifest: the
+  # live reading points it at a temporary folder of its own, removed
+  # afterwards, so the checkout's exports/ is never written.
+  def test_the_export_probe_writes_nothing_into_the_checkout
+    exports = @config.exports_dir
+    before = Dir.exist?(exports) ? Dir.children(exports).sort : []
+    temps = Dir.glob(File.join(Dir.tmpdir, "nabu-plans-live*"))
+    report = plan_live(budget(probes: [%w[export passages --lang grc --stratum century --per-cell 5 --seed 7
+                                          --format csv]]), threshold: 100_000).run
+    assert(report.lines.any? { |line| line.start_with?("ok   nabu export passages") }, report.lines.join("\n"))
+    assert_equal before, (Dir.exist?(exports) ? Dir.children(exports).sort : []),
+                 "the probe wrote into #{exports}"
+    assert_equal temps, Dir.glob(File.join(Dir.tmpdir, "nabu-plans-live*")), "the temporary folder is removed"
   end
 
   private

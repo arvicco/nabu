@@ -1,0 +1,62 @@
+{
+ "book": "Ecclesiastes",
+ "vol": 2,
+ "source": {
+  "title": "Frederick Field, Origenis Hexaplorum quae supersunt, II (Oxford 1875)",
+  "url": "https://archive.org/details/origenhexapla02unknuoft",
+  "license": "public domain"
+ },
+ "verses": {
+  "1:2": [
+   {
+    "s": 0,
+    "e": 1,
+    "h": "הֲבֵל הֲבָלִים",
+    "l": "_Vanitas vanitatum._",
+    "t": "Ο΄. ματαιότης ματαιοτήτων. Οἱ λοιποί· ἀτμὸς ἀτμίδων (s. ἀτμῶν).^2",
+    "leaf": "0396",
+    "pg": "[380]",
+    "fn": [
+     "0396.1.2"
+    ],
+    "field": "1:2"
+   },
+   {
+    "s": 4,
+    "e": 7,
+    "h": "הֲבֵל הֲבָלִים הַכֹּל הָבֶל",
+    "l": "_Vanitas vanitatum, omnia_ sunt _vanitas._",
+    "t": "Ο΄. ματαιότης ματαιοτήτων, τὰ πάντα ματαιότης. Ἀ. Θ. ἀτμὶς ἀτμίδων (s. ἀτμὸς ἀτμῶν), τὰ πάντα ἀτμίς (s. ἀτμός).^3",
+    "leaf": "0396",
+    "pg": "[380]",
+    "fn": [
+     "0396.1.3"
+    ],
+    "field": "1:2"
+   }
+  ],
+  "1:14": [
+   {
+    "s": 9,
+    "e": 11,
+    "h": "הֶבֶל וּרְעוּת רוּחַ",
+    "l": "_Vanitas et captatio venti._",
+    "t": "",
+    "leaf": "0397",
+    "pg": "381",
+    "fn": [],
+    "field": "1:14"
+   }
+  ]
+ },
+ "notes": {
+  "0396.1.2": {
+   "la": "Hieron.: “In Hebraeo pro _vanitate vanitatum_ ABAL ABALIM scriptum est, quod, exceptis LXX interpretibus, omnes similiter transtulerunt, ἀτμὸς ἀτμίδων, sive ἀτμῶν.” Nobil. affert: Scholion. Οἱ λοιποί· ἀτμὸς ἀτμῶν. Montef. distinxit: Ἀ. ἀτμὶς ἀτμίδων. Σ. ἀτμὸς ἀτμῶν; quod probari nequit. Tandem Syro-hex. ad ματαιότης notat: Ἀ. Σ. Θ. ἀτμὸς, s. ἀτμίς (ܠܗܓܐ); et ad ματαιοτήτων: Σ. ἀτμοῦ, s. ἀτμῖδος (ܕܠܗܓܐ).",
+   "en": "Jerome: “In the Hebrew, for _vanity of vanities_, ABAL ABALIM is written, which, except for the LXX translators, all have rendered alike, ἀτμὸς ἀτμίδων, or ἀτμῶν.” Nobil. gives: Scholion. Οἱ λοιποί· ἀτμὸς ἀτμῶν. Montef. distinguished: Ἀ. ἀτμὶς ἀτμίδων. Σ. ἀτμὸς ἀτμῶν; which cannot be proved. Finally Syro-hex. notes on ματαιότης: Ἀ. Σ. Θ. ἀτμὸς, or ἀτμίς (ܠܗܓܐ); and on ματαιοτήτων: Σ. ἀτμοῦ, or ἀτμῖδος (ܕܠܗܓܐ)."
+  },
+  "0396.1.3": {
+   "la": "Syro-hex. ܐ. ܠ. ܠܗܓܐ ܕܠܗ̈ܓܐ ܟܠܡܕܡ[?] ܠܗܓܐ܀",
+   "en": "Syro-hex. ܐ. ܠ. ܠܗܓܐ ܕܠܗ̈ܓܐ ܟܠܡܕܡ[?] ܠܗܓܐ܀"
+  }
+ }
+}

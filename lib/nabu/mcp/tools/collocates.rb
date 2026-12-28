@@ -30,8 +30,27 @@ module Nabu
           lemma: { type: "string", description: "The dictionary form (λόγος, hostis)." },
           lang: { type: "string", description: "The language code (grc, lat…). Required." },
           with: { type: "string", description: "A collocate: list the passages holding both lemmas." },
-          tier: { type: "string", enum: Query::Collocates::TIERS,
-                  description: "Read one lemma tier only (default: gold and silver)." },
+          tier: { type: "string", enum: Query::Collocates::TIERS + Query::TierScope::TIERS,
+                  description: "gold or silver: read one lemma tier only (default: both); core, print or " \
+                               "all: the index tier word forms are read in (default core)." },
+          window: { type: "integer", minimum: 0,
+                    description: "Count a collocate only within this many words either side (lemmas: in " \
+                                 "the passage's annotation; word forms: default " \
+                                 "#{Query::WordCollocates::DEFAULT_WINDOW})." },
+          left: { type: "integer", minimum: 0, description: "Words before the node in the window." },
+          right: { type: "integer", minimum: 0, description: "Words after the node in the window." },
+          words: { type: "boolean",
+                   description: "Read word forms (the text as search folds it) instead of lemmas; chosen by " \
+                                "itself where no lemma holds the word." },
+          measure: { type: "string", enum: Query::Association::COLLOCATION_MEASURES,
+                     description: "Word forms: logdice (default), ll (log-likelihood) or mi." },
+          source: { type: "string", description: "Word forms: read one source (slug)." },
+          from: { type: "integer", description: "Word forms: earliest date, signed year." },
+          to: { type: "integer", description: "Word forms: latest date, signed year." },
+          century: { type: "integer", description: "Word forms: one century, signed (-4 = 4th c. BCE)." },
+          exact: { type: "boolean", description: "Word forms: count the shown rows' totals exactly, within " \
+                                                 "the time limit." },
+          seed: { type: "integer", description: "Word forms: the samples' seed (default 1)." },
           min: { type: "integer", minimum: 1,
                  description: "Leave out collocates in fewer passages together (default " \
                               "#{Query::Collocates::DEFAULT_MIN})." },
@@ -39,7 +58,7 @@ module Nabu
                    description: "Rows (or passages, with `with`) returned (default #{COLLOCATES_DEFAULT_LIMIT})." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
-        required: %w[lemma lang],
+        required: %w[lemma],
         additionalProperties: false
       }.freeze
 
@@ -58,42 +77,61 @@ module Nabu
       # index is a corpus STATE (a note, never isError).
       def collocates(args)
         lemma = string_arg(args, "lemma") or raise InvalidArguments, "nabu_collocates needs a lemma"
-        language = string_arg(args, "lang") or
+        language = string_arg(args, "lang")
+        unless language || (args["words"] == true && args["source"])
           raise InvalidArguments, "nabu_collocates needs a language (grc, lat…)"
+        end
+
         tier = collocates_tier(args)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         fulltext = resolve(@fulltext) or return note(LEMMA_REBUILDING_NOTE)
         limit = clamp(args["limit"], default: COLLOCATES_DEFAULT_LIMIT, max: COLLOCATES_MAX_LIMIT)
         query = Query::Collocates.new(catalog: catalog, fulltext: fulltext)
         head = { lemma: lemma, language: language, language_name: record_labels(catalog).language_name(language) }
+        return collocate_words(args, head, catalog, fulltext, limit) if collocates_words?(args) && !args["with"]
+
         with_grace do
           if (with = string_arg(args, "with"))
             collocate_lines(query, head, with, tier, limit, args["include_restricted"] == true)
           else
             collocate_ranking(query, head, tier, limit, clamp(args["min"], default: Query::Collocates::DEFAULT_MIN,
-                                                                           max: Float::INFINITY))
+                                                                           max: Float::INFINITY), args)
           end
         end
       end
 
       def collocates_tier(args)
         tier = string_arg(args, "tier")
+        return nil if Query::TierScope::TIERS.include?(tier)
         return tier if tier.nil? || Query::Collocates::TIERS.include?(tier)
 
-        raise InvalidArguments, "tier is one of #{Query::Collocates::TIERS.join(', ')}"
+        raise InvalidArguments, "tier is one of #{(Query::Collocates::TIERS + Query::TierScope::TIERS).join(', ')}"
       end
 
-      def collocate_ranking(query, head, tier, limit, min)
-        result = query.run(head[:lemma], language: head[:language], tier: tier, min: min, limit: limit)
+      def collocate_ranking(query, head, tier, limit, min, args)
+        left, right = collocate_window(args)
+        result = query.run(head[:lemma], language: head[:language], tier: tier, min: min, limit: limit,
+                                         left: left, right: right)
         state = COLLOCATES_STATE_NOTES[result.status]
         return note(state) if state
 
-        json(type: "collocates", **head, status: result.status.to_s, tiers: result.tiers,
+        if result.status == :unattested
+          fallback = "no passage of the language carries the lemma #{head[:lemma]}: read as word forms"
+          return collocate_words(args, head, resolve(@catalog), resolve(@fulltext), limit, fallback: fallback)
+        end
+
+        json(type: "collocates", **head, status: result.status.to_s, tiers: result.tiers, unit: "lemmas",
              node_passages: result.node_passages, read_passages: result.read_passages, sampled: result.sampled?,
-             min: result.min, together: COLLOCATES_TOGETHER, measure: "logDice (Rychlý 2008)",
+             min: result.min, together: collocate_together(result), measure: "logDice (Rychlý 2008)",
              rows: result.rows.map do |row|
                { lemma: row.lemma, together: row.together, passages: row.frequency, log_dice: row.log_dice.round(2) }
              end)
+      end
+
+      def collocate_together(result)
+        return COLLOCATES_TOGETHER unless result.window?
+
+        "within #{result.left} words before and #{result.right} after it in the same passage, once per passage"
       end
 
       def collocate_lines(query, head, with, tier, limit, include_restricted)

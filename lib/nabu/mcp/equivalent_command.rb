@@ -64,6 +64,14 @@ module Nabu
       KEYWORDS_CLI_LIMIT = 20
       # const: mirrors the command's own default; the law test pins it.
       LIST_CLI_LIMIT = 50
+      # const: mirrors the command's own default; the law test pins it.
+      FREQ_CLI_LIMIT = 30
+      # const: mirrors the command's own default; the law test pins it.
+      ENTITY_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      CLARIFY_CLI_LIMIT = 10
+      # const: the entity tool's own page, as its handler clamps it.
+      ENTITY_TOOL_LIMIT = 20
 
       # How the show tool's note words a cut answer (Tools#document_payload,
       # #range_payload, #parallel_payload).
@@ -98,12 +106,12 @@ module Nabu
           command: "define", positional: "lemma",
           options: [
             option("lang"), option("lect"), option("dictionary"), option("facets", "--facet", kind: :facets),
-            option("root"), option("scheme"), option("meaning"),
+            option("root"), option("scheme"), option("meaning"), option("attest", "--senses", kind: :flag),
             option("limit", tool_default: Tools::DEFINE_DEFAULT_LIMIT, cli_default: DEFINE_CLI_LIMIT,
                             max: Tools::DEFINE_MAX_LIMIT)
           ]
         },
-        "nabu_char" => { command: "char", positional: "query", options: [] },
+        "nabu_char" => { command: "char", positional: "query", options: [option("descent", kind: :flag)] },
         "nabu_concord" => {
           command: "concord", positional: "query",
           options: [
@@ -119,7 +127,9 @@ module Nabu
         },
         "nabu_collocates" => {
           command: "collocates", positional: "lemma",
-          options: [option("lang"), option("with"), option("tier"), option("min"),
+          options: [option("lang"), option("with"), option("tier"), option("window"), option("left"), option("right"),
+                    option("words", kind: :flag), option("measure"), option("source"), option("from"), option("to"),
+                    option("century"), option("exact", kind: :flag), option("seed"), option("min"),
                     option("limit", tool_default: Tools::COLLOCATES_DEFAULT_LIMIT, cli_default: COLLOCATES_CLI_LIMIT,
                                     max: Tools::COLLOCATES_MAX_LIMIT)]
         },
@@ -127,9 +137,17 @@ module Nabu
           command: "keywords", positional: nil,
           options: [option("lang"), option("century"), option("source"), option("against"), option("against_lang"),
                     option("against_source"), option("tier"), option("min"), option("min_ratio"),
-                    option("all_words", kind: :flag),
+                    option("all_words", kind: :flag), option("of", kind: :repeat),
+                    option("against_of", kind: :repeat), option("measure"),
                     option("limit", tool_default: Tools::KEYWORDS_DEFAULT_LIMIT, cli_default: KEYWORDS_CLI_LIMIT,
                                     max: Tools::KEYWORDS_MAX_LIMIT)]
+        },
+        "nabu_freq" => {
+          command: "freq", positional: "urn",
+          options: [option("lang"), option("source"), option("lemma", kind: :flag), option("from"), option("to"),
+                    option("century"), option("tier"), option("seed"),
+                    option("limit", tool_default: Tools::FREQ_DEFAULT_LIMIT, cli_default: FREQ_CLI_LIMIT,
+                                    max: Tools::FREQ_MAX_LIMIT)]
         },
         "nabu_list" => {
           command: "list", positional: "source",
@@ -160,6 +178,19 @@ module Nabu
         "nabu_cognates" => {
           command: "cognates", positional: "target",
           options: [option("work"), option("langs", kind: :list), option("all", kind: :flag), option("lect")]
+        },
+        "nabu_place" => { command: "place", positional: "query", options: [] },
+        "nabu_entity" => {
+          command: "entity", positional: "name",
+          options: [option("source"), option("also", kind: :words),
+                    option("limit", tool_default: ENTITY_TOOL_LIMIT, cli_default: ENTITY_CLI_LIMIT,
+                                    max: Tools::ENTITY_LIMIT_MAX)]
+        },
+        "nabu_language" => { command: "language", positional: "code", options: [option("list", kind: :flag)] },
+        "nabu_clarify" => {
+          command: "clarify", positional: "query",
+          options: [option("limit", tool_default: Tools::CLARIFY_DEFAULT_LIMIT, cli_default: CLARIFY_CLI_LIMIT,
+                                    max: Tools::CLARIFY_MAX_LIMIT)]
         }
       }.freeze
 
@@ -230,6 +261,8 @@ module Nabu
         when :flag then value == true ? [[opt[:switch]]] : []
         when :facets then facet_words(opt[:switch], value)
         when :list then list_words(opt[:switch], value)
+        when :words then several_words(opt[:switch], value)
+        when :repeat then Array(value).filter_map { |one| text(one) }.map { |one| switch(opt[:switch], one) }
         else
           # A size the request named is always written (the reader sees
           # every field asked as its option); one it left to the tool is
@@ -262,6 +295,13 @@ module Nabu
       def list_words(switch, values)
         values = Array(values).map { |value| text(value) }.compact
         values.empty? ? [] : [switch(switch, values.join(","))]
+      end
+
+      # A list the command takes as separate words after one switch (entity
+      # --also croesus κροισος), each quoted as a shell needs.
+      def several_words(switch, values)
+        values = Array(values).map { |value| text(value) }.compact
+        values.empty? ? [] : [[switch, *values.map { |value| self.class.quote(value) }]]
       end
 
       # [--switch, value]; a value that starts with a dash is joined with
@@ -386,12 +426,30 @@ module Nabu
       # bare card is another answer); authors and works their own flag.
       def refine_list(positional, options)
         browse = text(@args["browse"]) || (text(@args["author"]) ? "works" : "documents")
+        # The census and a source's card are whole answers: no page size.
+        return [positional, options.reject { |words| %w[--limit --offset].include?(words.first) }] if browse == "card"
+
+        if browse == "sources"
+          note("The command line groups its map of sources under the same headings with each source's " \
+               "description; this command prints the counts, one source to a line.")
+          return [positional, []]
+        end
         [positional, [["--#{browse}"], *options]]
       end
+
+      def refine_place(positional, options) = [positional, options]
+
+      def refine_entity(positional, options) = [positional, options]
+
+      def refine_language(positional, options) = [positional, options]
+
+      def refine_clarify(positional, options) = [positional, options]
 
       def refine_collocates(positional, options) = [positional, options]
 
       def refine_keywords(positional, options) = [positional, options]
+
+      def refine_freq(positional, options) = [positional, options]
 
       def refine_align(positional, options) = [positional, options]
 

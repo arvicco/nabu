@@ -19,6 +19,7 @@
 | `kitab` | [text-reuse alignments over the OpenITI Arabic library](https://doi.org/10.5281/zenodo.11501559) | CC BY-NC-SA 4.0 |
 | `kitab-reuse` | [pairwise text-reuse statistics over the OpenITI Arabic library](https://doi.org/10.5281/zenodo.11501559) | CC BY-NC-SA 4.0 |
 | `kr-gaiji` | [rare-glyph map for the Kanripo texts](https://github.com/kanripo/KR-Gaiji) | attribution |
+| `lexlep-characters` | [Lepontic letters — names, sounds and alphabet order on the sign card](https://lexlep.univie.ac.at) | MAINTAINER-RESOLVED CC BY-NC-SA 4.0 |
 | `ligre` | [Ancient Greek lemma bank — the Greek lemma spine](https://github.com/ligre-lod/ligre_lemmabank) | CC BY-SA 4.0 |
 | `lila` | [Latin lemma bank — variant spellings behind nabu define](https://github.com/CIRCSE/LiLa_Lemma-Bank) | CC BY-SA 4.0 |
 | `nabu-data` | [the library's own published datasets, read back (form-to-lemma tables)](https://github.com/arvicco/nabu-data) | CC BY 4.0 |
@@ -32,6 +33,7 @@
 | `pna` | [person authority of the Neo-Assyrian Empire, with attestations](https://zenodo.org/records/6220409) | CC BY-SA 3.0 |
 | `sefaria-lexicons` | [shared download carrying Sefaria's Hebrew and Aramaic lexicons](https://storage.googleapis.com/sefaria-mongo-backup/dump_small.tar.gz) | non-commercial |
 | `syriaca` | [Syriac authority records — places, persons and works](https://syriaca.org/) | CC BY 3.0 / CC BY 4.0 per record |
+| `tir-characters` | [Raetic letters — names, sounds and alphabet order on the sign card](https://tir.univie.ac.at) | MAINTAINER-RESOLVED CC BY-NC-SA 4.0 |
 | `trismegistos` | [concordance resolving Trismegistos references across corpora](https://www.trismegistos.org/dataservices/) | CC BY-SA 4.0 |
 | `trismegistos-geo` | [Trismegistos ancient-world gazetteer — the tm: place lane](https://www.trismegistos.org/geo/) | CC BY-SA 4.0 |
 | `ucd` | [Unicode character identity — names, categories, numeric values](https://www.unicode.org/Public/17.0.0/ucd/UCD.zip) | UNICODE LICENSE V3 |

@@ -50,6 +50,30 @@ module Query
       assert unranked.start_with?("⟪of⟫"), "an unranked caller opens at the earliest word, as before"
     end
 
+    # A passage the length of a whole book (a Byzantine chronicle filed as
+    # one passage holds a million characters) carrying a very common word
+    # thousands of times: every occurrence is located once, so the work
+    # grows with the text, not with the text times its occurrences. The
+    # older locator re-read the whole text for each occurrence and took
+    # minutes on such a passage.
+    def test_a_long_passage_full_of_a_common_word_is_located_in_one_pass
+      text = "#{'ὁ δὲ ἀνὴρ καὶ ἡ γυνή, ' * 4_000}ἡ δὲ γῆ ἦν ἀόρατος καὶ ἀκατασκεύαστος #{'καὶ ὁ λαός. ' * 4_000}"
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      snippet = build(text, %w[ἀόρατος καὶ ἀκατασκεύαστος], rarest_first: true)
+      elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+      assert_includes snippet, "⟪ἀόρατος⟫ ⟪καὶ⟫ ⟪ἀκατασκεύαστος⟫", "the window opens at the rare word, all marked"
+      assert_operator elapsed, :<, 2.0, "one pass over 180,000 characters and 12,000 occurrences"
+    end
+
+    def test_the_whole_word_test_over_a_long_passage_is_linear
+      text = "#{'ὁ δὲ ἀνὴρ καὶ ἡ γυνή, ' * 4_000}ἀόρατος"
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      assert Nabu::Query::StoredSnippet.word_match?(text: text, language: "grc", terms: %w[καὶ ἀόρατος], exact: false)
+      assert Nabu::Query::StoredSnippet.word_match?(text: "#{'ἀνδρὸς ' * 4_000}ἀνήρ", language: "grc",
+                                                    terms: %w[ἀνήρ], exact: true)
+      assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 2.0
+    end
+
     def test_a_quoted_phrase_is_marked_whole_and_its_words_are_not_marked_inside_it
       snippet = build("he conjured up a miraculous city", %w[conjured up a miraculous city],
                       language: "eng", preferred: ["conjured up a miraculous city"])

@@ -774,8 +774,13 @@ module Nabu
         precedence = Nabu::Query::Precedence.phrase(query, options[:lang]) && !options[:exact] && !options[:word]
         fetch = limit * [options[:by_work] ? BY_WORK_FETCH : 1,
                          precedence ? Nabu::Query::Precedence::SEARCH_FETCH : 1].max
-        results = searcher.run(query, lang: options[:lang], license: options[:license],
-                                      limit: fetch,
+        # The hits past the page are read for the rule only: on a ranked
+        # page alone (a sampled page is never reordered), and their
+        # snippets are built for the hits shown (Search#with_snippets).
+        deferred = precedence && !options[:by_work]
+        results = searcher.run(query, lang: options[:lang], license: options[:license], snippets: !deferred,
+                                      limit: deferred ? limit : fetch,
+                                      reach: deferred ? Nabu::Query::Precedence::SEARCH_FETCH : 1,
                                       from: from, to: to, place: place,
                                       date_basis: date_basis_filter,
                                       facets: facets, source: options[:source], sources: axis_slugs,
@@ -786,12 +791,13 @@ module Nabu
                                       within: within_filter)
         copies = Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
         ranked = results
-        if precedence && searcher.rank_note.nil?
-          results = Nabu::Query::Precedence.search_order(results, query: query, lang: options[:lang], catalog: catalog,
-                                                                  copies: copies, searcher: searcher)
+        if precedence && (searcher.rank_note.nil? || searcher.phrase_lead)
+          results = Nabu::Query::Precedence.page_order(results, query: query, lang: options[:lang], catalog: catalog,
+                                                                copies: copies, searcher: searcher)
         end
         groups = by_work_groups(catalog, copies, results, limit) if options[:by_work]
         results = groups ? groups.map(&:hit) : results.first(limit)
+        results = searcher.with_snippets(results) if deferred
         print_search_results(results, facets: facets, query: query, loans: loans, axis: axis_names,
                                       incomplete: searcher.incomplete_hint, exact: options[:exact],
                                       word: options[:word], rank_note: searcher.rank_note,
@@ -1451,7 +1457,7 @@ module Nabu
         extra = values.size - shown.size
         list = shown.join(" ")
         list += " … and #{extra} more" if extra.positive?
-        say "sign: #{[record.ucun, record.name].compact.join('  ')} — " \
+        say "sign: #{[Nabu::Query::SignGlyph.shown(record.ucun), record.name].compact.join('  ')} — " \
             "#{values.size} reading #{values.size == 1 ? 'value' : 'values'}: #{list}"
       end
 

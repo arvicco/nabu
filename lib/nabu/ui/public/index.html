@@ -10,6 +10,11 @@
 <body>
 <header class="top">
   <b class="brand">Nabu Server</b>
+  <form id="box" class="box" role="search" autocomplete="off">
+    <input class="text" name="q" dir="auto" aria-label="Look up anything" placeholder="A word, Iliad 1.1, 𒀭, Oxyrhynchus, Gothic, a source…">
+    <button type="submit">Go</button>
+    <span class="box-note" aria-live="polite"></span>
+  </form>
   <nav>
     <a href="#search" data-screen="search">Search</a>
     <a href="#read" data-screen="read">Read</a>
@@ -19,6 +24,10 @@
     <a href="#descent" data-screen="descent">Descent</a>
     <a href="#lemma" data-screen="lemma">Lemma</a>
     <a href="#align" data-screen="align">Witnesses</a>
+    <a href="#place" data-screen="place">Places</a>
+    <a href="#entity" data-screen="entity">People</a>
+    <a href="#languages" data-screen="languages">Languages</a>
+    <a href="#holdings" data-screen="holdings">Holdings</a>
   </nav>
 </header>
 <div id="changed" class="changed" hidden></div>

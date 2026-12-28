@@ -6,8 +6,9 @@ module Nabu
   module Query
     # The sign lookup's lens over the sign-list numbers the Unicode names
     # carry (registered on one line in SignLookup::LENSES): a Linear B
-    # Bennett number (B008, B8, B100), a Linear A GORILA number of a sign
-    # shared with Linear B (AB001) and a Cypro-Minoan number (CM001) open
+    # Bennett number (B008, B8, B100), a Linear A GORILA number — of a sign
+    # shared with Linear B (AB001, SigLA's AB01) or of Linear A's own
+    # (A301, A701) — and a Cypro-Minoan number (CM001) open
     # that sign's Unicode card, whose fields then give its value or sense
     # (SignNameGrammar). Read under "any" only; under "unicode-name" the
     # name's words already reach the same card.
@@ -18,9 +19,10 @@ module Nabu
         "B" => ["Bennett number", ["LINEAR B SYLLABLE ", "LINEAR B SYMBOL ", "LINEAR B IDEOGRAM ",
                                    "LINEAR B MONOGRAM "]],
         "AB" => ["GORILA number", ["LINEAR A SIGN "]],
+        "A" => ["GORILA number", ["LINEAR A SIGN "]],
         "CM" => ["Cypro-Minoan sign number", ["CYPRO-MINOAN SIGN "]]
       }.freeze
-      INPUT = /\A(AB|B|CM)\s*0*(\d{1,3})([A-Z]?)\z/i
+      INPUT = /\A(AB|A|B|CM)\s*0*(\d{1,3})([A-Z]?)\z/i
 
       def self.id = "sign-number"
 

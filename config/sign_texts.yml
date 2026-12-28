@@ -62,3 +62,48 @@ scripts:
         ᚣ: 84
         ᛡ: 87
         ᛠ: 90
+    # The Norwegian Rune Poem (Dickins 1915, the rune-poems source): sixteen
+    # rhymed couplets, one per rune of the younger futhark, each opening
+    # with the rune (ᚠ Fé vældr frænda róge); one passage per stanza.
+    - title: "The Norwegian Rune Poem"
+      urn: "urn:nabu:rune-poems:norwegian"
+      note: "a couplet on each rune of the younger futhark, naming it (Old Norwegian, with Dickins' translation)"
+      stanzas:
+        ᚠ: 1
+        ᚢ: 2
+        ᚦ: 3
+        ᚬ: 4
+        ᚱ: 5
+        ᚴ: 6
+        ᚼ: 7
+        ᚾ: 8
+        ᛁ: 9
+        ᛅ: 10
+        ᛋ: 11
+        ᛏ: 12
+        ᛒ: 13
+        ᛘ: 14
+        ᛚ: 15
+        ᛦ: 16
+    # The Icelandic Rune Poem (Dickins 1915, the rune-poems source): the
+    # same sixteen runes, a three-line stanza each with its Latin gloss.
+    - title: "The Icelandic Rune Poem"
+      urn: "urn:nabu:rune-poems:icelandic"
+      note: "a stanza on each rune of the younger futhark, with a Latin gloss (Icelandic, with Dickins' translation)"
+      stanzas:
+        ᚠ: 1
+        ᚢ: 2
+        ᚦ: 3
+        ᚬ: 4
+        ᚱ: 5
+        ᚴ: 6
+        ᚼ: 7
+        ᚾ: 8
+        ᛁ: 9
+        ᛅ: 10
+        ᛋ: 11
+        ᛏ: 12
+        ᛒ: 13
+        ᛘ: 14
+        ᛚ: 15
+        ᛦ: 16

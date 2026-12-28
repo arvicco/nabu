@@ -1,0 +1,16 @@
+sources:
+  corpus-masoreticum:
+    # kind machine-postured — kind_map.yml source_kind scholarly/commentary (every
+    # note is the Masoretes' apparatus on the Bible text, never the text itself).
+    lect: {posture: identity, note: "hbo — the notes are the Masoretes' technical idiom on the
+        Hebrew Bible, Hebrew catchwords and verse quotations with terms that are partly Aramaic
+        (לית, דסמיכ, בטעמ); the deposit marks no language per note or reading, so no arc claim
+        is made; the German working translation rides as an annotation"}
+    dating: {posture: undatable, note: "the deposit carries no date for its 18 manuscripts
+        (label, shelfmark and image attribution only); the manuscripts' catalogued dates
+        (10th–15th c.) are not in the data and are not supplied by hand"}
+    places: {posture: unplaced, note: "no place of writing in the deposit; the holding library
+        rides as metadata \"repository\" where the label or attribution names it — where a
+        manuscript is kept, never where it was written"}
+    script: {posture: implied, note: "Hebrew square script, vocalised where the manuscript is;
+        the transcribers' \"#\" marks a gap, the upper dot (U+05C4) the Masoretic abbreviation"}

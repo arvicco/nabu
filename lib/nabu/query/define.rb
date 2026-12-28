@@ -177,8 +177,12 @@ module Nabu
       # the scan lane is off.
       # +sense+ is the path of the sense the citation stands in ("VI.a"),
       # nil before the first sense or where the shelf reads none.
-      CitationView = Data.define(:label, :urn_raw, :resolved_urn, :scan, :sense) do
-        def initialize(scan: nil, sense: nil, **) = super
+      # +miss+ says why an unresolved citation missed (nil when resolved):
+      # :unparsed (no work, or a work with no place, was read from the
+      # reference), :work_not_held (no held edition of the work), or
+      # :passage_not_found (the work is held, the place is not in it).
+      CitationView = Data.define(:label, :urn_raw, :resolved_urn, :scan, :sense, :miss) do
+        def initialize(scan: nil, sense: nil, miss: nil, **) = super
       end
 
       # One entry→entry cross-reference (P123-1): the pointer verbatim
@@ -1186,8 +1190,20 @@ module Nabu
           scan = @scan_resolver.anchor(row.fetch(:label)) if resolved.nil? && @scan_resolver
           seq = row[:sense_seq]
           [seq, CitationView.new(label: row.fetch(:label), urn_raw: row.fetch(:urn_raw),
-                                 resolved_urn: resolved, scan: scan, sense: senses[seq]&.fetch(:path))]
+                                 resolved_urn: resolved, scan: scan, sense: senses[seq]&.fetch(:path),
+                                 miss: resolved ? nil : miss_class(row, editions))]
         end
+      end
+
+      # Why +row+ did not resolve (CitationView#miss); +editions+ is the
+      # cache #resolve has just filled for its work.
+      def miss_class(row, editions)
+        work = row.fetch(:cts_work)
+        return :unparsed if work.nil?
+        return :work_not_held if (editions[work] ||= editions_of(work)).empty?
+        return :unparsed if row.fetch(:citation).nil?
+
+        :passage_not_found
       end
 
       # The entry's senses as {seq => row}, in seq order; {} on a catalog

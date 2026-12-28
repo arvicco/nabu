@@ -1,0 +1,13 @@
+sources:
+  lupac-nt-1440:
+    # kind: machine-postured — kind_map.yml source_kind scripture (the
+    # prague-bible-1488 precedent: a New Testament manuscript, every run of
+    # folios a stretch of the Gospels, Acts, the Epistles or Revelation).
+    # lect: machine-postured — the whole-source cs → cs:old override in
+    # config/lect_overrides.yml (the manuscript's 1440 inside cs:old's band).
+    dating: {posture: dated, note: "every run of folios carries the manuscript's own 1440 (the
+        Zenodo record's description) — the artifact date, :structured lane, no class"}
+    places: {posture: named, note: "Bohemia (orig_place) — the Czech redaction's home, declared
+        coarse at country grain; Vienna, where the codex is kept, rides holding_place only"}
+    script: {posture: implied, note: "Latin script, semi-diplomatic (long s, ¬, superscript and
+        abbreviation marks verbatim)"}

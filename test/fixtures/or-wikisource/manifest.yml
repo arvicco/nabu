@@ -1,0 +1,85 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# Envelopes are the adapter's own on-disk shape around api.php captures —
+# no per-file raw GET URL exists for the envelope form.
+source: or-wikisource
+adapter_test:
+retrieved: "2026-12-28"
+files:
+  - path: pages/7155.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope, trimmed to the opening — re-cut per README
+    copied: "2026-12-28"
+    whole: false
+    trim: rendering to its first 640 lines, wikitext to its first 660
+  - path: pages/1868.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope, trimmed — re-cut per README
+    copied: "2026-12-28"
+    whole: false
+    trim: rendering to its first 60 lines
+  - path: pages/74.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope, trimmed — re-cut per README
+    copied: "2026-12-28"
+    whole: false
+    trim: rendering to its first 90 lines
+  - path: pages/11624.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope, trimmed — re-cut per README
+    copied: "2026-12-28"
+    whole: false
+    trim: rendering to its first 120 lines
+  - path: pages/10693.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-28"
+    whole: true
+    trim: none
+  - path: pages/3971.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-28"
+    whole: true
+    trim: none
+  - path: pages/5585.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-28"
+    whole: true
+    trim: none
+  - path: pages/2547.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + Index + action=parse + proofread) wrapped in the adapter envelope — re-cut per README
+    copied: "2026-12-28"
+    whole: true
+    trim: none
+  - path: pages/8643.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + Index + action=parse + proofread) wrapped in the adapter envelope (empty rendering) — re-cut per README
+    copied: "2026-12-28"
+    whole: true
+    trim: none
+  - path: pages/1301.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture wrapped in the adapter envelope (contents page — no rendering) — re-cut per README
+    copied: "2026-12-28"
+    whole: true
+    trim: none
+  - path: pages/11190.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture wrapped in the adapter envelope (contents page — no rendering) — re-cut per README
+    copied: "2026-12-28"
+    whole: true
+    trim: none

@@ -1051,6 +1051,15 @@ Metge's Lo somni and Griselda, and the first volume of Tirant lo Blanch,
 each on the Old Catalan stage by its date of composition (814 / 7,766;
 CC BY-SA 4.0).
 
+**Sign lists and rune poems.** `rune-poems` — the Norwegian and Icelandic
+Rune Poems in Bruce Dickins' edition of 1915, one stanza for each of the
+sixteen runes of the younger futhark, with his English translation (2 / 32;
+public domain, transcription CC BY-SA 4.0); a rune's card quotes its
+stanzas. `tir-characters` and `lexlep-characters` — the Character pages
+of the Thesaurus Inscriptionum Raeticarum and the Lexicon Leponticum
+(University of Vienna; CC BY-NC-SA 4.0): the name, sound and alphabet
+place of every Raetic and Lepontic letter, read onto the sign cards.
+
 ## 8aj. The P82 wave — the granted doors (`menota`, `cme`; P82 — first syncs owner-fired 2026-08-24, both wired 2026-08-26)
 
 | | |
@@ -1214,6 +1223,8 @@ Petersburg Corpus of Hagiographic Texts, 24 Russian saints' lives in
 16th–18th-century manuscripts at folio-side grain (24 / 2,446;
 share-alike), `prague-bible-1488` —
 Medieval Czech ground truth from the 1488 Prague Bible (31 / 2,939),
+`lupac-nt-1440` — the Old Czech New Testament of Martin Lupáč, a
+manuscript of 1440, line by line (10 / 7,686; open),
 `litopys` — the Ipatiev chronicle and glossaries from Izbornyk
 (41 / 964; 923 entries; open), `slouniki-nasovic` — Nasovič's 1870
 Belarusian dictionary (35,159 entries; open), and two public-domain
@@ -1328,7 +1339,10 @@ inscriptions / 5,342 documents); `irt` — the Inscriptions of Roman
 Tripolitania, Latin with Greek, Neo-Punic and Latino-Punic, and the Bu
 Njem ostraka (1,604 / 3,285); `usep` — the U.S. Epigraphy Project,
 ancient inscriptions in American collections (2,432 / 3,993; nc);
-`ashli` — the Latin inscriptions of the Ashmolean Museum (470 / 931).
+`ashli` — the Latin inscriptions of the Ashmolean Museum (470 / 931);
+`iospe` — the Greek and Latin inscriptions of the northern Black Sea,
+Tyras and Olbia, the Berezan graffiti, Chersonesos and Byzantine Crimea,
+with English and Russian translations (1,605 inscriptions).
 
 **Arabic.** `diccas` — the Disaster Corpus in Classical Arabic Sources
 (10 / 879; nc); instruments `kitab-reuse` (the KITAB text-reuse
@@ -1372,6 +1386,12 @@ and the Psalms: the LXX, the MT, the Secunda, Aquila, Symmachus,
 Theodotion, Quinta, Sexta and Field's columns, every reading with its
 witnesses (19 column books / 16,302 verses; nc) — registered but not yet
 wired.
+`field-hexapla` — Field's Hexapla (Oxford 1875) for all 39 books: the
+readings of Aquila, Symmachus, Theodotion, the Quinta and Sexta and the
+others beside the Septuagint, under the Hebrew lemma, with Field's Latin
+and footnotes, verse by verse on the Masoretic numbering — a machine
+transcription, not fully proofread (39 books / 15,791 verses;
+attribution) — registered but not yet wired.
 
 **Romanian.** `typikon-bible` — the 1688 Bucharest Bible, the first complete
 Romanian Bible, in the Cyrillic alphabet of the print, each verse tied to
@@ -1438,6 +1458,14 @@ avadānas and about twenty bhajan books, each placed on Classical, Middle
 or modern Newar by its colophon's date (37 / 1,632; CC BY-SA 4.0) ·
 `pracalit-htr-gt` — the Newar Vetāla tales in the Berlin manuscript of
 1675, keyed line by line in Newa script (1 / 213; CC BY 4.0).
+
+**Odia.** `or-wikisource` — the first Odia texts: Sāraḷā Dāsa's
+Mahābhārata (its Ādi Parba, 15th century), the 16th-century Pañcasakhā
+— Jagannātha Dāsa's Bhāgabata, Baḷarāma Dāsa's Jagamohana Rāmāyaṇa,
+Acyutānanda Dāsa's Harivaṃśa — and the Middle Odia kāvya and song of
+Upendra Bhañja, Dīnakṛṣṇa Dāsa, Abhimanyu Sāmanta Siṅghāra and
+Kavisūrya Baladeva Ratha, keyed by hand on Odia Wikisource, each on the
+Middle Odia stage by its date of composition (CC BY-SA 4.0).
 
 **The scan-indexed cones.** `ban-wikisource` — the Balinese lontars,
 manuscript-direct (1,252 / 21,491) · `gu-wikisource` — the Gujarati
@@ -1904,11 +1932,11 @@ and P84 added a fifth:
 - **Concordance** (`concord`): KWIC lines with fold-aware matching that maps
   hits back to pristine (accented) text.
 - **Parallel display** (`show --parallel`): §7.
-- **MCP server** (**nineteen read-only tools**: `nabu_search`, `nabu_show`,
+- **MCP server** (**twenty-one read-only tools**: `nabu_search`, `nabu_show`,
   `nabu_concord`, `nabu_align`, `nabu_define`, `nabu_etym`,
   `nabu_parallels`, `nabu_cognates`, `nabu_links`, `nabu_status`,
   `nabu_place`, `nabu_char`, `nabu_signs`, `nabu_clarify`, `nabu_entity`,
-  `nabu_lemma`, `nabu_collocates`, `nabu_keywords`, `nabu_list` — see
+  `nabu_lemma`, `nabu_collocates`, `nabu_keywords`, `nabu_freq`, `nabu_list`, `nabu_language` — see
   `docs/mcp.md`): exposes the library to Claude and other MCP
   clients. Every passage carries `license_class` + `source` so quoting
   decisions are informed. All licensed shelves including `nc` are served;
@@ -2871,6 +2899,20 @@ suspended letters; the Torah is divided into its 54 weekly portions.
 A second Masoretic text kept beside `oshb` and `bhsa`, never merged
 with them. CC BY-SA 4.0, credit Hebrew Wikisource.
 
+**`corpus-masoreticum`** — **26,969 Masorah notes on 18 manuscripts**:
+the Masora parva, magna and finalis written in the margins of 1,550
+published pages of eighteen medieval Hebrew Bibles (the Vatican,
+British Library, Paris, Vienna, Parma, Munich, Berlin and other
+codices), as transcribed by the Corpus Masoreticum project of the
+Heidelberg Center for Jewish Studies — the Masoretes' counts of words
+and spellings, their notes on accents and on full and defective
+writing, and their lists of the verses that share a form. Each note is
+linked to the verse of the Leningrad text (`oshb`) it is written on and
+to every verse it cites, so the notes on a verse are found from the
+verse. A German working translation of every note, made with AI
+assistance and marked as a draft, rides beside the Hebrew. CC BY-SA
+4.0, credit Corpus Masoreticum.
+
 **`stepbible-lexicons`** — **22,717 entries in two shelves**: STEPBible's
 brief lexicons of the extended Strong's numbers the tagged Bibles
 carry — TBESH for Hebrew and Aramaic (11,682) and TBESG for Greek
@@ -3549,6 +3591,17 @@ edition and checked against a second print, each with a close English
 translation made by a language model and reviewed by the editor, in
 the Open Seforim project. CC BY-SA 4.0.
 
+**Levy and Krauss.** **`levy`** — Jacob Levy's two German dictionaries
+of post-biblical Hebrew and Aramaic: the *Wörterbuch über die Talmudim
+und Midraschim* (1924, 19,503 entries, its Aramaic entries marked as
+Levy marks them) and the *Chaldäisches Wörterbuch über die Targumim*
+(7,232 entries), their references opening the Bible verses held.
+**`krauss-lehnwoerter`** — Samuel Krauss's dictionary of the Greek and
+Latin loanwords of Talmud, Midrash and Targum (1899, 6,329 entries),
+each with its Greek or Latin source word. Both in Igor Mendel Itkin's
+digital edition, read from the page images by a language model and not
+fully proofread. CC BY 4.0.
+
 **The Classical Armenian Bible.** **`arak29-bible`** — the Bible in
 Classical Armenian in the Constantinople edition of 1895, as the Arak29
 Foundation serves it: 75 books, 35,347 verses, every word with its
@@ -3854,6 +3907,15 @@ of 2022, each sentence segmented, glossed and translated into Russian
 **`leeainu`** — Hattori's 1950s word lists for 19 Ainu dialects of
 Hokkaido and Sakhalin, grouped into cognate sets by Lee and Hasegawa
 (2013). CC BY 4.0.
+
+**`ainu-ud`** — the first Ainu texts in the library, parsed word by word
+(Koichi Yasuoka's Universal Dependencies for Ainu): Chiri Yukie's Ainu
+Shin'yōshū of 1923 (the owl god's song and two more kamuy yukar, with
+her Japanese), Jimbo and Kanazawa's conversation dictionary of 1898, the
+Ainu rendering of a Confucian primer in the Kaga family documents
+(19th century, katakana), Dobrotvorsky's Sakhalin Ainu sentences of 1875
+in Cyrillic, and the National Ainu Museum's publications of 2020–2024.
+CC BY-SA 4.0.
 
 **`northperulex`** — basic vocabulary of 35 languages of northern Peru,
 nine of them isolates, grouped into cognate sets (Blum, Barrientos,

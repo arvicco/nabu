@@ -80,7 +80,7 @@ and the date of composition.
 <dt>Licence</dt><dd><span class="label">attribution</span></dd>
 <dt>Revision</dt><dd>1</dd>
 <dt>Upstream</dt><dd>pin daa9bbe6fd77, last synced 2026-12-12 (retrieval date not recorded)</dd>
-<dt>Language stage</dt><dd>grc:cla, Classical Greek (probable; a rule for the source, an approximation)</dd>
+<dt>Language stage</dt><dd>grc:cla, Classical Greek (probable; a rule for the source)</dd>
 <dt>Date</dt><dd>800–701 BCE, date of composition, from the GLAUx concordance</dd>
 <dt>The same work</dt><dd>10 other holdings, each with its URN; among them three further editions, translations into Polish, Arabic and English, and papyrus witnesses</dd>
 </dl>

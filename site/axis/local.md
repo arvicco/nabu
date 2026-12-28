@@ -61,7 +61,7 @@ A source wears every desk it serves — these five answer this desk. Holdings ar
 | `local-lemmas` | Silver lemmas | silver lemmas | open | 65,533,081 lemma rows |
 | `local-library` | Local library (PDFs, scans, articles — local shelf) | texts | research_private | 159 docs / 44,871 passages |
 | `local-notes` | Owner notes on urns | owner notes | open | 2 notes |
-| `local-source` | Source dossiers | source records | open | 811 dossiers |
+| `local-source` | Source dossiers | source records | open | 822 dossiers |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `eng` 27 · `phn` 16 · `egy` 11 · `arc` 8 · `osc` 8 · `orv` 7 · `sga` 7 · `cel` 5 · `akk` 4 · `lav` 4 … and 40 more (`nabu axis local` lists all).
 

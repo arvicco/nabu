@@ -1,0 +1,212 @@
+{
+ "book": "Genesis",
+ "vol": 1,
+ "source": {
+  "title": "Frederick Field, Origenis Hexaplorum quae supersunt, I (Oxford 1875)",
+  "url": "https://archive.org/details/origenhexapla01unknuoft",
+  "license": "public domain"
+ },
+ "verses": {
+  "1:1": [
+   {
+    "s": 0,
+    "e": 6,
+    "h": "בְּרֵאשִׁית בָּרָא אֱלֹהִ֑ים אֵת הַשָּׁמַיִם וְאֵת הָאָֽרֶץ",
+    "l": "_In principio creavit Deus caelum et terram._",
+    "t": "Ο΄. ἐν ἀρχῇ (Σ. Θ. ἐν ἀρχῇ^1) ἐποίησεν ὁ θεὸς τὸν οὐρανὸν καὶ τὴν γῆν. ‘Εβρ. βρησίθ . . .^2 ’Α. ἐν κεφαλαίῳ ἔκτισεν ὁ θεὸς σὺν τὸν οὐρανὸν (καὶ) σὺν τὴν γῆν.^3",
+    "leaf": "0119",
+    "pg": "[7]",
+    "fn": [
+     "0119.0.1",
+     "0119.0.2",
+     "0119.0.3"
+    ],
+    "field": "1:1"
+   }
+  ],
+  "1:2": [
+   {
+    "s": 0,
+    "e": 3,
+    "h": "וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ",
+    "l": "_Terra autem erat vastum et vacuum._",
+    "t": "Ο΄. ἡ δὲ γῆ ἦν ἀόρατος καὶ ἀκατασκεύαστος. ’Α. ἡ δὲ γῆ ἦν κένωμα καὶ οὐθέν.^4 Σ. ἡ δὲ γῆ ἐγένετο ἀργὸν καὶ ἀδιάκριτον.^5 Θ. ἡ δὲ γῆ ἦν κενὸν (s. οὐθὲν) καὶ οὐθέν.^6",
+    "leaf": "0119",
+    "pg": "[7]",
+    "fn": [
+     "0119.0.4",
+     "0119.0.5",
+     "0119.0.6"
+    ],
+    "field": "1:2"
+   },
+   {
+    "s": 4,
+    "e": 13,
+    "h": "וְחֹשֶׁךְ עַל־פְּנֵי תְה֑וֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּֽיִם",
+    "l": "_Et tenebrae_ erant _super faciem abyssi; et spiritus Dei incubans_ erat _super faciem aquarum._",
+    "t": "Ο΄. καὶ σκότος ἐπάνω τῆς ἀβύσσου· καὶ πνεῦμα θεοῦ ἐπεφέρετο ἐπάνω τοῦ ὕδατος. ’Α. καὶ σκότος ἐπὶ πρόσωπον ἀβύσσου, καὶ πνεῦμα θεοῦ ἐπιφερόμενον ἐπὶ πρόσωπον ὑδάτων. Σ. . . καὶ πνεῦμα θεοῦ",
+    "leaf": "0119",
+    "pg": "[7]",
+    "fn": [],
+    "field": "1:2"
+   },
+   {
+    "s": 4,
+    "e": 13,
+    "h": "וְחֹשֶׁךְ עַל־פְּנֵי תְה֑וֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּֽיִם",
+    "l": "",
+    "t": "ἐπιφερόμενον ἐπὶ πρόσωπον ὑδάτων. Θ. καὶ σκότος ἐπὶ προσώπου ἀβύσσου, καὶ πνεῦμα θεοῦ ἐπιφερόμενον ἐπὶ προσώπου τοῦ ὕδατος.^7 ‘Ο Σύρος· τὸ ἐπεφέρετο, φησὶν, ἐξηγοῦνται ἀντὶ τοῦ συνέθαλπε καὶ ἐζωογόνει τὴν τῶν ὑδάτων φύσιν, κατὰ τὴν εἰκόνα τῆς ἐπωαζούσης ὄρνιθος, καὶ ζωτικήν τινα δύναμιν ἐνιείσης τοῖς ὑποθαλπομένοις.^8",
+    "leaf": "0120",
+    "pg": "8",
+    "fn": [
+     "0120.0.7",
+     "0120.0.8"
+    ],
+    "field": "1:2",
+    "cont": true
+   }
+  ],
+  "1:3": [
+   {
+    "s": 2,
+    "e": 5,
+    "h": "יְהִי אֹ֑ור וַֽיְהִי־אוֹר",
+    "l": "_Fiat lux: et facta est lux._",
+    "t": "Ο΄. Θ. γενηθήτω φῶς· καὶ ἐγένετο φῶς. ’Α. γενέσθω φῶς· καὶ ἐγένετο φῶς. Σ. ἔστω φῶς· καὶ ἐγένετο φῶς.^9",
+    "leaf": "0120",
+    "pg": "8",
+    "fn": [
+     "0120.0.9"
+    ],
+    "field": "1:3"
+   }
+  ],
+  "1:11": [
+   {
+    "s": 2,
+    "e": 2,
+    "h": "תַּדְשֵׁא",
+    "l": "_Germinet._",
+    "t": "Ο΄. ’Α. βλαστησάτω. Σ. ἐξαγαγέτω. Θ. ἐξενεγκάτω.^24",
+    "leaf": "0121",
+    "pg": "9",
+    "fn": [
+     "0121.0.24"
+    ],
+    "field": "1:11"
+   },
+   {
+    "s": 4,
+    "e": 5,
+    "h": "דֶּשֶׁא עֵשֶׂב",
+    "l": "_Gramen tenerum, herbam._",
+    "t": "Ο΄. Θ. βοτάνην χόρτου. ’Α. βλάστημα χόρτου.^25",
+    "leaf": "0121",
+    "pg": "9",
+    "fn": [
+     "0121.0.25"
+    ],
+    "field": "1:11"
+   },
+   {
+    "s": 6,
+    "e": 7,
+    "h": "מַזְרִיעַ זֶרַע",
+    "l": "_Proferentem semen._",
+    "t": "Ο΄. σπεῖρον (’Α. Σ. σπερματίζοντα^26) σπέρμα.",
+    "leaf": "0121",
+    "pg": "9",
+    "fn": [
+     "0121.0.26"
+    ],
+    "field": "1:11"
+   },
+   {
+    "s": 10,
+    "e": 12,
+    "h": "עֹשֶׂה פְּרִי לְמִינוֹ",
+    "l": "_Fructificantem secundum speciem ejus._",
+    "t": "Ο΄. ποιοῦν καρπὸν ※ εἰς τὸ γένος αὐτῶν ↙.^27",
+    "leaf": "0121",
+    "pg": "9",
+    "fn": [
+     "0121.0.27"
+    ],
+    "field": "1:11"
+   },
+   {
+    "s": 19,
+    "e": 19,
+    "h": "",
+    "l": "",
+    "t": "Cap. I. 11. κατὰ γένος ÷ καὶ καθ’ ὁμοιότητα ↙.^52",
+    "leaf": "0124",
+    "pg": "12",
+    "fn": [
+     "0124.0.52"
+    ],
+    "field": "1:11",
+    "gap": true
+   }
+  ]
+ },
+ "notes": {
+  "0119.0.1": {
+   "la": "CAP. I. Hieron. Quaest. in Gen. (Opp. T. III, p. 305): “Nam et LXX interpretes, et Sym. et Theod. _in principio_ transtulerunt; et in Hebraeo scriptum est BRESITH, quod Aq. interpretatur, _in capitulo_.”",
+   "en": "CAP. I. Hieron. Quaest. in Gen. (Opp. T. III, p. 305): “For both the LXX translators and Sym. and Theod. rendered _in the beginning_; and in the Hebrew is written BRESITH, which Aq. interprets _in the heading_.”"
+  },
+  "0119.0.2": {
+   "la": "Origen. Comment. in Psalmos (Opp. T. II, p. 529): ἡ παρ’ ἡμῖν Γένεσις ἐπιγεγραμμένη, παρὰ δὲ ‘Εβραίοις, ἀπὸ τῆς ἀρχῆς τῆς βίβλου, Βρησὶθ, ὅπερ ἐστὶν, ἐν ἀρχῇ. Hieron. ibid. p. 306: “Sed et hoc sciendum, quod apud Hebraeos liber hic BRESITH vocatur, hanc habentes consuetudinem, ut voluminibus ex principiis eorum nomina imponant.” In initio Cod. Reg. 1825 sic ad marg. legitur: βαρησήθ.",
+   "en": "Origen. Comment. in Psalmos (Opp. T. II, p. 529): ἡ παρ’ ἡμῖν Γένεσις ἐπιγεγραμμένη, παρὰ δὲ ‘Εβραίοις, ἀπὸ τῆς ἀρχῆς τῆς βίβλου, Βρησὶθ, ὅπερ ἐστὶν, ἐν ἀρχῇ. Hieron. ibid. p. 306: “But this too must be known, that among the Hebrews this book is called BRESITH, since they have the custom of giving volumes their names from their opening words.” At the beginning of Cod. Reg. 1825 the following is read in the margin: βαρησήθ."
+  },
+  "0119.0.3": {
+   "la": "Jo. Philoponus in Hexaëm. p. 10, qui bis sine copula citat, invito Hieron. in Epist. LVII ad Pammach. 11: “Aut quia Hebraei non solum habent ἄρθρα, sed et πρόαρθρα, ille κακοζήλως et syllabas interpretatur, et literas; dicitque σὺν τὸν οὐρανὸν καὶ σὺν τὴν γῆν, quod Graeca et Latina lingua omnino non recipit.” (Minus probabiliter Corder. in Cat. ad Psalmos, p. 40: ὁ δὲ ’Ακύλας· ἐν κεφ. ἐποίησεν ὁ θ. σὺν τῷ οὐρανῷ καὶ τὴν γῆν.) S. Basil. M. Opp. T. I, p. 7 B: ὅπερ ἕτεροι τῶν ἑρμηνευτῶν, σαφέστερον τὸν νοῦν ἐκδιδόντες, εἰρήκασιν· ἐν κεφαλαίῳ ἐποίησεν ὁ θ., τουτέστιν, ἀθρόως καὶ ἐν ὀλίγῳ. Basilium compilavit S. Ambros. in Hexaëm. I, 16: “Denique alii dixerunt ἐν κεφαλαίῳ, quasi _in capite_, quo significatur in brevi et in exiguo momento summa operationis impleta.” Sed revera huic interpreti fere superstitio erat pro רֵאשִׁית κεφάλαιον ponere, nulla omnino sensus loci ratione habita. Cf. Hex. ad Gen. xlix. 3. 1 Reg. xv. 21. Jerem. xlix. 35. Dan. xi. 42.",
+   "en": "Jo. Philoponus in Hexaëm. p. 10, who twice cites it without the copula, against Hieron. in Epist. LVII ad Pammach. 11: “Or because the Hebrews have not only ἄρθρα but also πρόαρθρα, he κακοζήλως translates both syllables and letters, and says σὺν τὸν οὐρανὸν καὶ σὺν τὴν γῆν, which the Greek and Latin languages do not admit at all.” (Less probably Corder. in Cat. ad Psalmos, p. 40: ὁ δὲ ’Ακύλας· ἐν κεφ. ἐποίησεν ὁ θ. σὺν τῷ οὐρανῷ καὶ τὴν γῆν.) S. Basil. M. Opp. T. I, p. 7 B: ὅπερ ἕτεροι τῶν ἑρμηνευτῶν, σαφέστερον τὸν νοῦν ἐκδιδόντες, εἰρήκασιν· ἐν κεφαλαίῳ ἐποίησεν ὁ θ., τουτέστιν, ἀθρόως καὶ ἐν ὀλίγῳ. S. Ambros. in Hexaëm. I, 16 has borrowed from Basil: “Finally others said ἐν κεφαλαίῳ, as it were _in the head_, by which is signified that the sum of the work was accomplished in brief and in a tiny moment.” But in fact it was almost a superstition with this translator to put κεφάλαιον for רֵאשִׁית, with no regard whatever for the sense of the passage. Cf. Hex. ad Gen. xlix. 3. 1 Reg. xv. 21. Jerem. xlix. 35. Dan. xi. 42."
+  },
+  "0119.0.4": {
+   "la": "Philop. ibid. p. 52, concinente Cod. 127. Bar Hebraeus affert: ܐ. ܣܦܝܩܘܬܐ ܐܘ ܘܠܐ ܡܕܡ. “In Cod. Reg. 1825 haec leguntur ex Greg. Nyss., quae inter edita ejusdem opera [T. I, p. 7] habentur: Φανερώτερον δὲ διὰ τῆς Συμμάχου καὶ Θεοδοτίωνος καὶ ’Ακύλα γραφῆς ἡ τοιαύτη διάνοια σαφηνίζεται· τοῦ μὲν εἰπόντος, ἡ δὲ γῆ ἦν ἀργὸν καὶ ἀδιάκριτον· τοῦ δὲ ἑτέρου, κένωμα καὶ οὐθέν· τοῦ δὲ ἄλλου, οὐθὲν καὶ οὐθέν.”—_Montef._ Minus recte Procop. in Gen. p. 19: ὁ γὰρ ’Ακ. ἀντὶ τοῦ ἀόρατος εἶπε κενή. Cf. Hex. ad Deut. xxxii. 10. Jesai. xxxiv. 11. Jerem. iv. 23.",
+   "en": "Philop. ibid. p. 52, with Cod. 127 agreeing. Bar Hebraeus cites: ܐ. ܣܦܝܩܘܬܐ ܐܘ ܘܠܐ ܡܕܡ. “In Cod. Reg. 1825 the following is read from Greg. Nyss., which is found among his published works [T. I, p. 7]: Φανερώτερον δὲ διὰ τῆς Συμμάχου καὶ Θεοδοτίωνος καὶ ’Ακύλα γραφῆς ἡ τοιαύτη διάνοια σαφηνίζεται· τοῦ μὲν εἰπόντος, ἡ δὲ γῆ ἦν ἀργὸν καὶ ἀδιάκριτον· τοῦ δὲ ἑτέρου, κένωμα καὶ οὐθέν· τοῦ δὲ ἄλλου, οὐθὲν καὶ οὐθέν.”—_Montef._ Less correctly Procop. in Gen. p. 19: ὁ γὰρ ’Ακ. ἀντὶ τοῦ ἀόρατος εἶπε κενή. Cf. Hex. ad Deut. xxxii. 10. Jesai. xxxiv. 11. Jerem. iv. 23."
+  },
+  "0119.0.5": {
+   "la": "Philop. ibid. “In schedis Combefisianis lectio Symmachi sic habet, ἀργὸν καὶ ἀδιαίρετον; sed praestat lectio Philoponi [Cod. 135], et aliorum.”—_Montef._ Pro ἀδιάκριτον stat Bar Hebraeus, vertens: ܒܛܝܠܬܐ[?] ܘܠܐ ܡܬܦܪܫܢܝܬܐ[?].",
+   "en": "Philop. ibid. “In the Combefis papers the reading of Symmachus runs thus, ἀργὸν καὶ ἀδιαίρετον; but the reading of Philoponus [Cod. 135] and of others is preferable.”—_Montef._ Bar Hebraeus supports ἀδιάκριτον, rendering: ܒܛܝܠܬܐ[?] ܘܠܐ ܡܬܦܪܫܢܝܬܐ[?]."
+  },
+  "0119.0.6": {
+   "la": "Philop. ibid., Nobil. Lectionem, οὐθὲν καὶ οὐθὲν, testantur Cod. Reg. supra allegatus, Cod. 135, et Bar Hebr., qui affert: ܬ. ܠܐ ܡܕܡ ܘܠܐ ܡܕܡ.",
+   "en": "Philop. ibid., Nobil. The reading οὐθὲν καὶ οὐθὲν is attested by the Cod. Reg. cited above, Cod. 135, and Bar Hebr., who cites: ܬ. ܠܐ ܡܕܡ ܘܠܐ ܡܕܡ."
+  },
+  "0120.0.7": {
+   "la": "Philop. ibid.",
+   "en": "Philop. ibid."
+  },
+  "0120.0.8": {
+   "la": "S. Basil. M. ibid. p. 18 C: Πῶς οὖν ἐπεφέρετο τοῦτο ἐπάνω τοῦ ὕδατος; ’Ερῶ σοι οὐκ ἐμαυτοῦ λόγον, ἀλλὰ Σύρου ἀνδρὸς σοφίας κοσμικῆς τοσοῦτον ἀφεστηκότος, ὅσον ἐγγὺς ἦν τῆς τῶν ἀληθινῶν ἐπιστήμης. ῎Ελεγε τοίνυν τὴν τῶν Σύρων φωνὴν ἐμφατικωτέραν τε εἶναι, καὶ διὰ τὴν πρὸς τὴν ‘Εβραΐδα γειτνίασιν, μᾶλλόν πως τῇ ἐννοίᾳ τῶν γραφῶν προσεγγίζειν. Εἶναι οὖν τὴν διάνοιαν τοῦ ῥητοῦ τοιαύτην. Τὸ ἐπεφέρετο κ. τ. ἑ. Hieron. ibid. p. 306: “Pro eo quod in nostris codicibus scriptum est, _ferebatur_, in Hebraeo habet MEREFETH, quod nos appellare possumus, _incubabat_, sive _confovebat_, in similitudinem volucris ova calore animantis.”",
+   "en": "S. Basil. M. ibid. p. 18 C: Πῶς οὖν ἐπεφέρετο τοῦτο ἐπάνω τοῦ ὕδατος; ’Ερῶ σοι οὐκ ἐμαυτοῦ λόγον, ἀλλὰ Σύρου ἀνδρὸς σοφίας κοσμικῆς τοσοῦτον ἀφεστηκότος, ὅσον ἐγγὺς ἦν τῆς τῶν ἀληθινῶν ἐπιστήμης. ῎Ελεγε τοίνυν τὴν τῶν Σύρων φωνὴν ἐμφατικωτέραν τε εἶναι, καὶ διὰ τὴν πρὸς τὴν ‘Εβραΐδα γειτνίασιν, μᾶλλόν πως τῇ ἐννοίᾳ τῶν γραφῶν προσεγγίζειν. Εἶναι οὖν τὴν διάνοιαν τοῦ ῥητοῦ τοιαύτην. Τὸ ἐπεφέρετο κ. τ. ἑ. Hieron. ibid. p. 306: “Where it is written in our copies _was borne_, the Hebrew has MEREFETH, which we may render _was brooding_ or _was cherishing_, after the likeness of a bird [warming] its eggs with the heat of its body.”"
+  },
+  "0120.0.9": {
+   "la": "Philop. ibid. p. 65.",
+   "en": "Philop. ibid. p. 65."
+  },
+  "0121.0.24": {
+   "la": "Sic Montef., non memorato auctore.",
+   "en": "So Montef., without naming his source."
+  },
+  "0121.0.25": {
+   "la": "Idem.",
+   "en": "The same."
+  },
+  "0121.0.26": {
+   "la": "Cod. 127. Collatis Hex. ad v. 29, crediderim Aquilam vertisse: (χλόην) σπερματίζουσαν σπέρμα; Symmachum autem: (χόρτον) σπερματίζοντα σπέρμα. Montef. sine auctore affert: ’Α. σπειρόμενον σπέρμα, quae lectio nihili esse videtur.",
+   "en": "Cod. 127. Comparing Hex. ad v. 29, I should think that Aquila rendered: (χλόην) σπερματίζουσαν σπέρμα; and Symmachus: (χόρτον) σπερματίζοντα σπέρμα. Montef. cites without source: ’Α. σπειρόμενον σπέρμα, a reading which appears to be worthless."
+  },
+  "0121.0.27": {
+   "la": "Sic Cod. 127, et sine aster. Cod. 17. Ad σπεῖρον σπέρμα Nobil. affert: ’Α. σπερματίζον εἰς τὸ γένος αὐτῶν, quod ad v. 12 recte applicat Montef., qui tamen in v. 11 pro Hebraeis, עֹשֶׂה פְּרִי לְמִינוֹ אֲשֶׁר זַרְעוֹ־בוֹ, Aquilae perperam tribuit: ποιοῦν καρπὸν σπερματίζον εἰς τὸ γένος αὐτῶν.",
+   "en": "So Cod. 127, and without asterisk Cod. 17. On σπεῖρον σπέρμα Nobil. cites: ’Α. σπερματίζον εἰς τὸ γένος αὐτῶν, which Montef. rightly applies to v. 12; yet in v. 11, for the Hebrew עֹשֶׂה פְּרִי לְמִינוֹ אֲשֶׁר זַרְעוֹ־בוֹ, he wrongly attributes to Aquila: ποιοῦν καρπὸν σπερματίζον εἰς τὸ γένος αὐτῶν."
+  },
+  "0124.0.52": {
+   "la": "Sic sub ⸓ vel ÷ Arab. 1, 2. In Hebraeo etiam κατὰ γένος abest.",
+   "en": "So under ⸓ or ÷ Arab. 1, 2. In the Hebrew κατὰ γένος is also wanting."
+  }
+ }
+}

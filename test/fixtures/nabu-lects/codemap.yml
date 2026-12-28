@@ -626,3 +626,52 @@ map:
   # it claims the family node, not Sabaic. Gaulish (cel-gau) and Ammonite
   # (sem-amm) are anchors of their own and map by identity.
   sem-srb:     sem-osa
+  # The 2026-12-28 package. Wiktionary proto codes onto the reconstruction
+  # nodes minted for them, each code read that day on Module:families/data
+  # and Module:languages/data. Every one is named in the held Wiktionary
+  # extraction (2026-10-30 release): as an entry's language, as an etymon,
+  # or in a descendant tree.
+  sel-pro:     sel:pro
+  urj-mdv-pro: urj-mdv:pro
+  chm-pro:     chm:pro
+  mns-pro:     mns:pro
+  ine-ana-pro: ine-ana:pro
+  hyx-pro:     hyx:pro
+  iir-nur-pro: iir-nur:pro
+  xsc-pro:     xsc:pro
+  xsc-skw-pro: xsc-skw:pro
+  xsc-sak-pro: xsc-sak:pro
+  xsc-sar-pro: xsc-sar:pro
+  trk-cmn-pro: trk-cmn:pro
+  trk-ogz-pro: trk-ogz:pro
+  phi-pro:     phi:pro
+  cmc-pro:     cmc:pro
+  poz-msa-pro: poz-msa:pro
+  poz-mcm-pro: poz-mcm:pro
+  poz-cet-pro: poz-cet:pro
+  dru-pro:     dru:pro
+  map-ata-pro: map-ata:pro
+  mkh-ban-pro: mkh-ban:pro
+  mkh-kat-pro: mkh-kat:pro
+  mkh-pal-pro: mkh-pal:pro
+  tbq-kuk-pro: tbq-kuk:pro
+  iro-nor-pro: iro-nor:pro
+  dra-sdo-pro: dra-sdo:pro
+  hmx-pro:     hmx:pro
+  alv-yrd-pro: alv-yrd:pro
+  bnt-ngu-pro: bnt-ngu:pro
+  tai-swe-pro: tai-swe:pro
+  # Wiktionary's etymology-only Occitan dialect codes (Module:
+  # etymology_languages/data, each with parent oc; Aranese with parent
+  # oc-gas) onto the registry's Occitan varieties. oc-pro is Provençal,
+  # not a reconstruction: the -pro suffix here is the dialect's name.
+  oc-pro:      oc/provenc
+  oc-gas:      oc/gascon
+  oc-lan:      oc/lengadoc
+  oc-auv:      oc/auvern
+  oc-lim:      oc/lemosin
+  oc-viv:      oc/vivaraup
+  oc-ara:      oc/aranes
+  # Māhārāṣṭrī in Latin transliteration, the pka-Latn row's shape: the
+  # held text of the first consuming collection is IAST.
+  pmh-Latn:    "pmh~latn"

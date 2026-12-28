@@ -29,7 +29,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `goryeosa-jeoryo` | 고려사절요 원문 — Essentials of Goryeo History (NIKH) | attribution |
 | `itkc` | 한국고전번역원 고전원문·고전총간 — ITKC classical originals (open datasets) | attribution |
 | `itkc-catalog` | ITKC 한국고전종합DB 서지 catalog — author-era instrument (OpenAPI MO/GO/KP 서지) | nc |
-| `ko-wikisource-mk` | 용비어천가 — Middle Korean vernacular shelf (Korean Wikisource) | attribution |
+| `ko-wikisource-mk` | Middle Korean hangul prints — Korean Wikisource | attribution |
 | `nrich-geumseokmun` | 한국금석문 — Korean inscriptions (National Research Institute of Cultural Heritage) | attribution |
 | `okhc` | Open Korean Historical Corpus (historical slice) | nc |
 | `robbeetstriangulation` | Robbeets et al. 2021 Transeurasian basic-vocabulary cognate sets (lexibank/robbeetstriangulation CLDF v0.3) | attribution |

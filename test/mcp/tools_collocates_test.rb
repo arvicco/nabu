@@ -88,6 +88,50 @@ module MCP
       assert_equal body.fetch("rows").map { |row| row.fetch("lemma") }, cli
     end
 
+    # Word forms in a window: the text as search folds it; θεός stands next
+    # to λόγος in seven passages (five open, two restricted — counts only,
+    # no text is returned), καί in seven; the measure, window, seed and
+    # what the time limit cut are all in the record, and the command under
+    # it ranks the same words.
+    def test_word_forms_in_a_window
+      body = payload({ "lemma" => "λόγος", "lang" => "grc", "words" => true, "window" => 1, "min" => 1 })
+      assert_equal ["collocates", "ok", "word forms"], body.values_at("type", "status", "unit")
+      assert_equal({ "left" => 1, "right" => 1 }, body.fetch("window"))
+      assert_match(/logDice/, body.fetch("measure"))
+      theos = body.fetch("rows").find { |row| row["word"] == "θεοσ" }
+      assert_equal [7, 7], theos.values_at("together", "passages")
+      assert_equal [10, 10, false, []], body.values_at("node_passages", "read_passages", "sampled", "partial")
+      assert_equal "nabu collocates λόγος --lang grc --window 1 --words --min 1 --limit 10", body.fetch("command")
+      argv = Shellwords.split(body.fetch("command"))
+      argv.shift
+      out, = with_config { capture_io { Nabu::CLI.start(argv) } }
+      cli = out.lines.grep(/^    \S+\s+\d+\s+\d+\s+\S+\s+-?\d+\.\d\d$/).map { |line| line.split.first }
+      assert_equal body.fetch("rows").map { |row| row.fetch("word") }, cli
+    end
+
+    # --json prints the tool's record for the same request.
+    def test_json_is_the_tool_record
+      out, = with_config do
+        capture_io { Nabu::CLI.start(%w[collocates λόγος --lang grc --words --window 1 --min 1 --json]) }
+      end
+      body = JSON.parse(out)
+      tool = payload({ "lemma" => "λόγος", "lang" => "grc", "words" => true, "window" => 1, "min" => 1,
+                       "limit" => 20 })
+      assert_equal tool.fetch("rows"), body.fetch("rows")
+      assert_equal "word forms", body.fetch("unit")
+      lemmas, = with_config { capture_io { Nabu::CLI.start(%w[collocates λόγος --lang grc --min 1 --json]) } }
+      assert_equal "θεός", JSON.parse(lemmas).fetch("rows").first.fetch("lemma")
+    end
+
+    def test_lemmas_in_a_window_and_the_log_likelihood
+      body = payload({ "lemma" => "λόγος", "lang" => "grc", "window" => 1, "min" => 1 })
+      assert_equal "lemmas", body.fetch("unit")
+      assert_match(/within 1 words before and 1 after/, body.fetch("together"))
+      ll = payload({ "lemma" => "λόγος", "lang" => "grc", "measure" => "ll", "min" => 1 })
+      assert_equal "word forms", ll.fetch("unit")
+      assert_match(/log-likelihood/i, ll.fetch("measure"))
+    end
+
     def test_with_lists_the_passages_holding_both_and_screens_restricted_ones
       body = payload({ "lemma" => "λόγος", "lang" => "grc", "with" => "θεός", "limit" => 3 })
       assert_equal "collocate_lines", body.fetch("type")

@@ -1,0 +1,15 @@
+sources:
+  levy:
+    # lect: machine-postured — the heb → heb:rab and arc → arc:mid rows and
+    # the levy-targumim shelf row (arc → arc:mid/jud) in
+    # config/lect_overrides.yml.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Levy's are Rabbinic Hebrew, Jewish Aramaic and Targum
+        Aramaic–German dictionaries"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        prints' years (the Talmud dictionary's 2nd ed. 1924, the Targum dictionary of 1867–68) are
+        edition-class; the references name Talmud, Targum and Midrash passages, kept as citation
+        rows, not dates"}
+    places: {posture: unplaced, note: "the asset carries no place field; names ride entry bodies"}
+    script: {posture: implied, note: "Hebrew square script, pointed headwords as Levy prints them,
+        German prose with Syriac, Arabic and Greek comparisons — the script the languages imply"}

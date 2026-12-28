@@ -1,0 +1,248 @@
+# Changelog
+
+Changes that reach a reader of Nabu, release by release. The notes of
+each published release are on the GitHub releases page and in the
+site's News; this file starts with the changes since 1.9.0
+(2026-11-25). Counts are as of the date given beside them.
+
+## Unreleased
+
+Changes merged from 2026-11-25 to 2026-12-28.
+
+### Added on 2026-12-28
+
+- **The print tier on every lane.** `search --count`, `--scan`, `--near`,
+  `--lemma`, `--fuzzy`, `--similar`, the translation, annotation and gloss
+  lanes, the term-less browse, `concord` and `vocab --by-century` read the
+  core by default and take `--tier core|print|all`; totals for `all` name
+  both parts.
+- **Corpus statistics.** `collocates` takes a window (`--window`, `--left`,
+  `--right`), word forms where no lemma layer covers the scope (`--words`)
+  and three measures (`--measure logdice|ll|mi`); `keywords` compares one
+  set of documents with another (`--of`, `--against-of`); the new
+  `nabu freq` lists the most frequent word forms or lemmas of a language,
+  a source or a document.
+- **Attestations per sense.** `define WORD --senses` lists, under each
+  sense of a dictionary entry, the passages its own citations attest in
+  the held texts, oldest first, with a coverage line (LSJ and Lewis &
+  Short attach citations to senses).
+- **Parallels.** The interactive lookup is bounded (a long passage compares
+  its rarest runs and says so), a hit names its document's other matching
+  passages, and texts of the passage's own date are admitted to a short
+  page.
+- **Signs.** Linear A signs carry their number, value and Linear B
+  counterpart and are found by number (`char AB01`); Old Italic letters
+  carry their Raetic and Lepontic names and sounds; a rune's card quotes
+  its stanzas of the Norwegian and Icelandic rune poems; `char LETTER
+  --descent` traces a letter across scripts from the held Wiktionary
+  entries, each step with the entry that states it.
+- **Nabu Server.** Twelve screens: the Places, People, Languages and
+  Holdings cards join the eight; one box at the top of every screen takes
+  a word, a reference, a sign, a place, a language or a source, opens the
+  screen that answers it and links the other readings (`nabu clarify`
+  prints the same decision); the Descent screen draws a letter's descent;
+  the Dictionary shows attestations under each sense.
+- **The assistant tools.** Twenty-one: new are `nabu_language` and
+  `nabu_freq`; `nabu_list` gives the census of sources and a source's
+  card; `nabu_place` counts documents by century; `nabu_status` takes a
+  source; `nabu_clarify` returns the route for an input.
+- **Sources.** Field's Hexapla in all 39 books; the Ancient Inscriptions of
+  the Northern Black Sea (IOSPE, third edition) with translations; the
+  Masorah notes of eighteen manuscripts linked to the Leningrad text;
+  Levy's dictionaries of rabbinic Hebrew and Targum Aramaic and Krauss's
+  loanwords; Universal Dependencies for Ainu; Lupáč's Old Czech New
+  Testament of 1440; the rune poems; the Raetic and Lepontic character
+  pages; the medieval works of Catalan Wikisource.
+- **Fixes.** A multi-word search containing a very frequent word answers
+  in about a second where it could run for minutes; a place browse by
+  pattern walks the place's documents (211 s to under 1 s); `define`,
+  `status`, `list` and `etym` issue a fraction of their former statements;
+  `vocab` folds language aliases; composition dates of Greek and Latin
+  works carry the source they were checked against.
+- **Run register.** `runs start sync SLUG` for a long first sync and
+  `runs others` for every other process that writes the library.
+- **Migrations.** 077 (the tier table) and 080 (sign-list entries); 078
+  and 079 are unused numbers.
+
+### New commands and options
+
+Reading and searching:
+
+- `nabu search` gains `--count`, `--scan` (also with `--lemma`),
+  `--by-work`, `--gloss`, `--loans CODE`, `--date-basis attributed`,
+  `--translations` (also searches translations held as sibling
+  editions and returns the original passage), `--signset`, `--save NAME`
+  with `nabu rerun NAME` for saved result sets, and `--tier core|print|all`
+  (core by default; the printed books of 1500–1800 form the print tier).
+  `--lemma` and `--near` now combine with `--from`, `--to`, `--century`,
+  `--date-basis`, `--place`, `--kind`, `--lect` and `--facet`, and
+  `--lemma … --sort date` orders hits by date.
+- `--json` on `search`, `concord`, `lemma`, `define` and `etym`.
+- `nabu show URN --context N` (lines around a passage), `--roots`
+  (Lane's entries for a word's root) and `--parallel` (SuttaCentral
+  parallels); long upstream-address lists are capped, `--long` shows all.
+- `nabu concord` gains `--sort left1|left2|right1|right2|date|source`,
+  `--sample N --seed S` and `--out FILE` (CSV or JSON lines, with a
+  manifest).
+- `nabu define` gains `--root ROOT` (Buckwalter, DMG or Arabic script),
+  `--dictionary SLUG`, `--meaning WORD --lang L`, dictionary aliases
+  ("L&S", "Monier-Williams"), senses with resolved citations for LSJ and
+  Lewis & Short, entries joined from a word's other stages, starred
+  reconstructions (`define "*maCa" --lang map`), and `--limit` on the
+  dictionary overview.
+- `nabu lemma FORM --earliest N`; a form that is not a lemma is named as
+  a form of its lemma ("tulit is a form of: fero"); `--lang` lists that
+  language only, gold before silver.
+- New commands: `nabu cite URN` (plain text, BibTeX, CSL-JSON),
+  `nabu entity NAME [--also NAME…]`, `nabu collocates LEMMA --lang CODE`
+  (logDice), `nabu keywords --lang CODE --century N --against M` (G2),
+  `nabu vocab --by-century`, and a descent tree in `nabu etym`.
+- `nabu align` resolves a work by title or identifier
+  (`align "Iliad 1.1"`), gains `--collate` and `--renderings LEMMA
+  --work ID`, and names the first twelve absent witnesses (`--long` for
+  all).
+- `nabu list lsj --entries --prefix μην`, `list SOURCE --loans`,
+  `list --by-date`; `nabu status` prints one-line totals.
+- `nabu char … --as component|sense|cantonese|korean|vietnamese|middle-chinese|old-chinese`;
+  sign lookups take `--as` qualifiers; the Han card is compact by
+  default, `--long` for all of it.
+- `nabu changelog SOURCE` (`--last N`, `--run ID`, `--batch`) prints what
+  each sync found: quarantined files, withdrawn documents, held stages.
+
+Running a library:
+
+- `nabu server` — the local web front end (below).
+- Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
+  `start`, `stop`, `price KIND SCOPE`, `roster`, `others`, `reconcile`)
+  with a card per run under `local/runs/`; requested jobs are started or
+  refused with `nabu yes NAME` / `nabu no NAME`, listed by
+  `nabu requests`.
+- `nabu backup` (verified, hard-linked generations, seven kept;
+  `--status`).
+- `nabu reconstruct` moves a library to another machine:
+  `backupset --scope X --export DEST`, `receive DEST`, `check`,
+  `verify --against M`, `positions`, `--whole`; with no argument it finds
+  the export on mounted drives.
+- `nabu sync` gains `--allow-whole-index`, `--reanalyze` and `--lock-wait`
+  (`NABU_CATALOG_LOCK_WAIT`); `nabu sync --all` exits non-zero when a
+  member fails. `nabu index refresh --whole-slice` keeps the old
+  whole-slice refresh.
+- `nabu lemma-enrich syc` (Classical Syriac lemmas from SEDRA) and
+  `nabu lemma-enrich xct` (Classical Tibetan lemmas from ACTib), each
+  with `--index-only`.
+- `bin/nabu migrate-local` moves the vectors file into `local/` (run once
+  after upgrading).
+- New rake tasks: `windows:gems`, `scenarios:run`, `trickle:sample[SLUG]`,
+  `mcp:parity`, `lects:ladders`, and builder refreshes (`builders:works`,
+  `builders:kinds`, `builders:form_tables`, `builders:same_sentence`,
+  `builders:passage_strata`, `builders:century_terms`,
+  `builders:sign_search`, `builders:tier_runs`).
+
+### The local web front end
+
+`nabu server` opens Nabu Server in the browser, for local installs: it
+listens on 127.0.0.1 (port 8790 or a free one; `--port`, `--no-browser`,
+`--bind` with `--open-to-network`), its routes are read-only, it fetches
+nothing from the network and needs no build step. Eight screens: Search;
+Read (the passage centred, paged both ways, with its source, licence,
+date, the `nabu cite` text and a panel of parallels, cross-references,
+citing dictionary entries and other translators); Dictionary; Sign and
+character cards; Concordance (sorting, counts by language, century and
+source, paging, saving the shown lines as a file); Descent; Lemma
+(attestation by century, spellings, dictionaries, earliest passages);
+and Witnesses (verse synopsis, cognates, lemma renderings). Every card
+carries a label strip (language and lect, date, kind, place, licence),
+and every screen prints the equivalent `nabu` command.
+
+### The assistant tools
+
+- Nineteen tools (fourteen at 1.9.0): new are `nabu_lemma` (rates per
+  million by century and stage), `nabu_entity`, `nabu_collocates`,
+  `nabu_keywords` and `nabu_list` (documents, authors and works, paged,
+  with exact totals).
+- `nabu_search` gains `scan`, `count`, `offset`, `total` and `tier`, and
+  returns `form_of` and an author per hit.
+- `nabu_show` gains `author`, `license`, `upstream`, `works`, `context`,
+  the citation text and a `document_url`.
+- `nabu_define` gains `root`, `scheme`, `meaning` and `stages`;
+  `nabu_concord` the concordance options, counts, a date per row and
+  `offset`; `nabu_align` `renderings`.
+- Hits and rows name the language, lect, family, branch, kind and place;
+  results carry the library state and the equivalent command.
+- Tool descriptions were cut from 64,243 to 19,253 characters; the full
+  text answers `help: true`. Parallels are bounded and say when they
+  stop early. The status tool answers in 0.04 s (was 56 s).
+- Restart a running `nabu mcp` server after upgrading to get the new
+  tools and keys.
+
+### Sources added
+
+397 sources were registered (414 at 1.9.0, 811 now), counted under the
+first desk each serves: etymology and dictionaries 83 (many of them
+Wiktionary shelves of ancient and reconstructed languages), Germanic 34,
+Classical 28, Celtic 25, Epigraphy 25, Romance 23, Indic 22, Biblical 14,
+Baltic 13, Slavic 12, Uralic 12 (a new desk), Hebrew 10, Iranian 10,
+Egyptian 9, Southeast Asia 9, Americas 8, Arabic 8, Turkic 7, Ethiopic 6,
+Hittite 6, Italic 6, Japonic 5, Tibetan 5, Mongolic 4, Syriac 4,
+Buddhist 3, Cuneiform 2, Korean 2, Africa 1, Sinitic 1. Among them: the
+Epigraphik-Datenbank Clauss/Slaby, the Quran with the Corpus Coranicum's
+manuscripts and variant readings, Lane's Arabic–English Lexicon, the
+York, Helsinki and Penn–Helsinki corpora of English, the Referenzkorpus
+Altdeutsch, Musisque Deoque, the electronic Babylonian Library, the
+Cologne Sanskrit dictionaries, Du Cange, Jastrow and the Sefaria
+lexicons, and the Welsh Prose manuscripts.
+
+### Fixes
+
+- Filtered searches no longer answer "no matches" when matches exist;
+  language aliases resolve (`--lang dan` finds text stored under `da`).
+- Composition dates outrank edition years, and were re-checked against
+  handbooks.
+- Concordance totals and date-window counts are exact; quoted and
+  bracketed words are located.
+- Text direction follows the script: transliterated Arabic, Hebrew,
+  Aramaic and Persian are no longer set right to left.
+- Text restored to held sources (Livy 1–30, Sidonius, Diodorus, the Greek
+  Anthology, Cicero's letters in English, 70 Māori newspaper pages);
+  Livy no longer prints both readings of an editorial choice.
+- `nabu clarify` resolves misspelled and transposed titles
+  ("Illiad 1.1", "Aenied 1.1").
+- Universal Dependencies treebanks keep the translations and original
+  readings in their sentence comments, and these are searchable.
+- Fetchers retry 502/503/504 and dropped connections; a paced read
+  survives one item its upstream cannot serve; a fetch keeps the last
+  good copy when an upstream archive arrives empty.
+- A sync started during a rebuild refuses in one line; a dictionary
+  parse that would withdraw a large share of entries stops and waits.
+- Many reader commands answer in seconds where they took tens of seconds
+  (lemma with morphology, place cards, `status`, `list --by-date`,
+  `etym`, parallels, concordance).
+- Windows installs: a fixture name Windows cannot hold, drive-letter
+  paths and a 1.9 GB gazetteer read were fixed.
+
+### Install and packaging
+
+- Windows: a Quickstart section, a machine-checked first install
+  (Ruby 3.3 and 4.0), and an offline route without rubygems.org — a gems
+  zip (`nabu-windows-gems.zip`) attached to each release.
+- The demo as a one-file bundle (`nabu-ancient-corpora-<version>.mcpb`)
+  for the Claude desktop app, attached to each release; it starts the
+  published demo image and needs Docker. The registry listing offers it
+  beside the container.
+- The demo image publish proves an anonymous pull of both tags before it
+  reports success.
+
+### Migrations
+
+Catalogue migrations 057–077 (061, 063 and 066 are unused numbers) and
+history-ledger migrations 016–018 apply at the next write-path open.
+The ledger gains library states, backup runs and run findings; the
+catalogue gains same-sentence links, works, the date class, place-card
+indexes, passage loans, the date census, licence overrides on source
+statistics, lemma rollup stages, denominators, token counts and their
+asserting source, a passages index, dictionary senses, words per
+century, sample strata, frequent-term counts, Han dictionary keys, the
+sign search index and the tier table. Most of the new derived tables and
+the lemma layers are filled by the next full rebuild; afterwards run
+`nabu lemma-enrich lat|syc|xct --index-only`. Run `bin/nabu migrate-local`
+once to move the vectors file.

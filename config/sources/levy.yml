@@ -1,0 +1,26 @@
+levy:   # 02-sources row 981
+  adapter: Nabu::Adapters::Levy
+  adopted: "2026-12-28"
+  axes: [hebrew]
+  wired: true
+                 # EXPECT 2 dictionary docs → levy-talmudim 19,503 entries
+                 # (16,667 heb + 2,836 arc by Levy's "ch." label), 53,094
+                 # citation rows (8,176 Tanakh verses onto oshb), 474 see
+                 # crossrefs; levy-targumim 7,232 arc entries, 38,390
+                 # citation rows (170 onto oshb), 324 see crossrefs; 0
+                 # errored; 11 deposit files skipped by rule. Dry parse of the
+                 # v1.3.0 zip 2026-12-28 (about 20 s); the record says
+                 # 19,503 and 7,232 entries — no residue. Eyeball `nabu define
+                 # אב --lang heb` (Levy's אָב II, "Vater, Ahn, Stammvater").
+  # Jacob Levy's Neuhebräisches und chaldäisches Wörterbuch über die
+  # Talmudim und Midraschim (2nd ed. 1924, with Fleischer's and
+  # Goldschmidt's supplements) and Chaldäisches Wörterbuch über die
+  # Targumim, in Igor Mendel Itkin's digital edition (Zenodo 24724900,
+  # v1.3.0; one zip of 20.4 MB, sha256-pinned). Transcribed from page
+  # images with a language model, not proofread completely (upstream's
+  # words). LICENSE.md: the dictionaries public domain, the transcription
+  # and data CC BY 4.0 → attribution. Family safran-json. Zenodo versions
+  # are immutable → manual (a new version is a re-pin).
+  sync_policy: manual
+  tier: core
+  tier_reason: "undated: a dictionary shelf of German lexica printed 1867–1924; entries carry no dates"

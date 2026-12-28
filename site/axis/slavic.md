@@ -60,7 +60,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 52 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
@@ -84,6 +84,7 @@ A source wears every desk it serves — these 52 answer this desk. Holdings are 
 | `korba` | KorBa — manually annotated subcorpus 2.0 (17th–18th-c. Polish, IJP PAN) | texts | attribution | 2,091 docs / 10,281 passages |
 | `korpus16` | Korpus 16 — the 16th-century Slovene Protestant writers (ZRC SAZU, fran.si) | texts | attribution | 45 docs / 12,902 passages |
 | `litopys` | Izbornyk | texts | open | 41 docs / 964 passages / 923 entries |
+| `lupac-nt-1440` | New Testament of Martin Lupáč | texts | attribution | 10 docs / 7,686 passages |
 | `mdz-protestant` | MDZ | texts | open | 6 docs / 1,518 passages |
 | `mk-wikisource` | Macedonian Wikisource | texts | attribution | 836 docs / 31,114 passages |
 | `old-serbian-diac` | UD_Old_Serbian-DiaC | texts | attribution | 8 docs / 142 passages |

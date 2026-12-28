@@ -1,0 +1,14 @@
+lupac-nt-1440:
+  adapter: Nabu::Adapters::LupacNt1440
+  adopted: "2026-12-28"
+  axes: [slavic]
+  wired: true
+  sync_policy: manual
+  # The HTR Winter School 2023/2024 Medieval Czech ground truth over the
+  # New Testament of Martin Lupáč (1440; ÖNB Cod. 3304) — Zenodo
+  # 10.5281/zenodo.10619017, cc-by-4.0 on the record. Ten zips of PAGE XML
+  # (one per transcriber's run of ten folio sides), Old Czech,
+  # semi-diplomatic, corrected by hand; document = run of folios, passage =
+  # TextLine cited by folio (page-xml family). Expected 10 docs / 7,686 lines.
+  tier: core
+  tier_reason: "older work: an Old Czech New Testament manuscript written in 1440, transcribed line by line"

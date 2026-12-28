@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
+require "json"
+
 require_relative "../normalize"
 require_relative "../store/indexer"
 require_relative "../store/lemma_frequencies"
 require_relative "language_aliases"
 require_relative "lemma_key_scope"
+require_relative "../lemma_keys"
 
 module Nabu
   module Query
@@ -67,9 +70,14 @@ module Nabu
       # +status+ :ok | :no_index (no lemma index) | :no_frequencies (the
       # index predates its frequency table) | :unattested.
       Result = Data.define(:status, :node, :language, :tiers, :node_passages, :read_passages, :min, :rows,
-                           :seconds) do
+                           :seconds, :left, :right) do
+        def initialize(left: nil, right: nil, **) = super
         def sampled? = read_passages < node_passages
+        def window? = !left.nil?
       end
+
+      # const: node passages whose annotations are read for a word window before sampling — sized to the reader budget
+      WINDOW_CEILING = 2_000
 
       # A passage carrying both lemmas, with its source.
       Line = Data.define(:urn, :language, :text, :source, :license_class)
@@ -81,8 +89,15 @@ module Nabu
         @read_ceiling = read_ceiling
       end
 
-      def run(lemma, language:, tier: nil, min: DEFAULT_MIN, limit: DEFAULT_LIMIT)
+      # +left+/+right+ (words before and after; nil = the whole passage):
+      # together then means within that many words of the node in its
+      # passage, read from the passages' lemma annotations (token order,
+      # punctuation not counted) — still counted once per passage, so the
+      # three counts keep the passage unit.
+      def run(lemma, language:, tier: nil, min: DEFAULT_MIN, limit: DEFAULT_LIMIT, left: nil, right: nil)
         started = clock
+        @left = left
+        @right = right
         tiers = tier ? [tier] : READ_TIERS
         empty = ->(status) { result(status, lemma, language, tiers, 0, 0, min, [], started) }
         return empty.call(:no_index) unless lemma_index?
@@ -93,8 +108,8 @@ module Nabu
         ids = node_ids(keys, languages, tiers)
         return empty.call(:unattested) if ids.empty?
 
-        read = sample(ids)
-        together = co_occurrences(read, keys, languages, tiers)
+        read = sample(ids, left ? [WINDOW_CEILING, @read_ceiling].min : @read_ceiling)
+        together = left ? window_co_occurrences(read, keys, language) : co_occurrences(read, keys, languages, tiers)
         rows = rank(together, keys, languages, tiers, node: ids.size, read: read.size, min: min).first(limit)
         result(:ok, lemma, language, tiers, ids.size, read.size, min, spell(rows, languages), started)
       end
@@ -119,7 +134,7 @@ module Nabu
 
       def result(status, lemma, language, tiers, node, read, min, rows, started)
         Result.new(status: status, node: lemma, language: language, tiers: tiers, node_passages: node,
-                   read_passages: read, min: min, rows: rows, seconds: clock - started)
+                   read_passages: read, min: min, rows: rows, seconds: clock - started, left: @left, right: @right)
       end
 
       def lemma_index?
@@ -144,10 +159,52 @@ module Nabu
       end
 
       # Every passage up to the ceiling; past it, an evenly spread sample.
-      def sample(ids)
-        return ids if ids.size <= @read_ceiling
+      def sample(ids, ceiling = @read_ceiling)
+        return ids if ids.size <= ceiling
 
-        Array.new(@read_ceiling) { |i| ids[i * ids.size / @read_ceiling] }
+        Array.new(ceiling) { |i| ids[i * ids.size / ceiling] }
+      end
+
+      # { folded key => passages read holding it within the window of a
+      # node token } — the annotations' word tokens in order (a lemma with
+      # no letter or digit is no word and takes no place).
+      def window_co_occurrences(ids, keys, language)
+        counts = Hash.new(0)
+        return counts if @catalog.nil?
+
+        ids.each_slice(SLICE) do |slice|
+          @catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
+                             .join(:sources, id: Sequel[:documents][:source_id])
+                             .where(Sequel[:passages][:id] => slice)
+                             .select(Sequel[:passages][:annotations_json], Sequel[:sources][:slug])
+                             .each { |row| window_keys(row, keys, language).each { |key| counts[key] += 1 } }
+        end
+        counts
+      end
+
+      def window_keys(row, keys, language)
+        tokens = begin
+          JSON.parse(row[:annotations_json].to_s)["tokens"]
+        rescue JSON::ParserError
+          nil
+        end
+        return [] unless tokens.is_a?(Array)
+
+        spec = LemmaKeys.spec_for(row[:slug])
+        words = tokens.filter_map do |token|
+          folded = LemmaKeys.lemmas(token, spec).map { |lemma| LemmaKeys.fold(lemma, language: language) }
+          folded = folded.grep(Store::Indexer::WORD_LEMMA)
+          folded unless folded.empty?
+        end
+        found = Set.new
+        words.each_with_index do |token_keys, i|
+          next unless token_keys.intersect?(keys)
+
+          ([i - @left, 0].max..[i + @right, words.size - 1].min).each do |j|
+            words[j].each { |key| found << key if j != i && collocate?(key, keys) }
+          end
+        end
+        found
       end
 
       # { folded key => passages together } over the passages read: each

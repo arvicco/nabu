@@ -59,6 +59,22 @@ module Query
     # ranked query must score is the rows matching the WHOLE query (implicit
     # AND), which is bounded by the rarest term's df — a rare term ANDed with
     # a ubiquitous one makes ranking cheap again.
+    # The vocabulary counts a term's documents by reading its whole posting
+    # list (καί: 0.2 s on the live index), and one search asks twice — the
+    # rank guard, then the snippet's rarest-first order. The probe asks the
+    # index once per term.
+    def test_a_term_is_read_from_the_vocabulary_once
+      seed_corpus
+      frequency = probe
+      reads = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| reads << message if message.include?("passages_fts_vocab` WHERE") }
+      end
+      assert_equal 3, frequency.candidate_ceiling(["aurora nox"]), "nox, the rarer, in 3"
+      assert_equal({ "aurora" => 4, "rara" => 1 }, frequency.document_frequencies(%w[aurora rara]))
+      assert_equal 3, reads.size, "aurora, nox, rara — each once"
+    end
+
     def test_multi_term_ceiling_is_the_minimum_df
       seed_corpus
       assert_equal 1, probe.candidate_ceiling(["aurora rara"]),

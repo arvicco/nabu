@@ -109,6 +109,11 @@ ol.senses .heads b { color: var(--fg); font-weight: 600; }
 .sense-row p { margin: 4px 0 0; color: var(--fg); }
 .sense-row ul.copies { margin: 2px 0 4px; }
 .sense-row .urn { overflow-wrap: anywhere; }
+/* Define — the attestations of each sense (entryAttestations in app.js):
+   the counts and dates muted, each snippet under its passage. */
+.attest .attest-count, .attest .attest-date { color: var(--mute); font-size: .92em; }
+.attest ul.copies p { margin: 1px 0 3px; font-size: .95em; }
+.attest-coverage { margin-top: 6px; }
 /* Signs */
 .sign { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
 .glyph { font-size: 4.5em; line-height: 1.1; min-width: 1.3em; text-align: center; border: 1px solid var(--line);
@@ -248,6 +253,13 @@ svg.dsc-sw .n.wk { stroke: var(--accent); stroke-width: 2.2; }
 .dsc-list ol, .dsc-list ul { padding-left: 22px; margin: 4px 0; }
 .dsc-list li { margin: 3px 0; }
 .dsc-from { color: var(--mute); font-size: .9em; }
+/* A letter's descent: its identity beside the glyph, every step in a table. */
+.dsc-letter-id { font-size: .55em; font-weight: 400; color: var(--mute); }
+.dsc-letter-table { border-collapse: collapse; width: 100%; font-size: .92em; }
+.dsc-letter-table th, .dsc-letter-table td { text-align: left; vertical-align: top; padding: 4px 8px;
+  border-bottom: 1px solid var(--line); }
+.dsc-letter-table th { color: var(--mute); font-weight: 600; }
+@media (max-width: 640px) { .dsc-letter-table { display: block; overflow-x: auto; } }
 @media print { .dsc-fig { overflow: visible; } }
 /* The command line under an answer: the command in a fixed-width face, a
    Copy button and the link to the Quickstart; long commands wrap, never clip. */
@@ -309,3 +321,39 @@ table.syn .it { font-style: italic; }
   table.syn tr { border-bottom: 1px solid var(--line); padding: 4px 0; }
   table.syn th, table.syn td { border-bottom: 0; padding: 2px 4px; }
 }
+/* Cards — places, people, languages, holdings (placeScreen … sourceScreen in
+   app.js): a definition list of facts, small tables by century and by stage
+   (the witnesses' table style), lists that filter as the reader types. A
+   language label is a link to its card and keeps the label's look. */
+a.lab { text-decoration: none; }
+a.lab.lang { color: var(--fam-ink); }
+a.lab:hover, a.lab:focus-visible { text-decoration: underline; }
+a.lab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 8px 0 12px; }
+dl.facts dt { color: var(--mute); }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+.place-card h2, .entity h2, .language h2, .source-card h2, .card-section h2 { font-size: 1.05em; margin: 16px 0 4px; }
+.language h3 { font-size: .95em; margin: 12px 0 4px; }
+.lang-note { margin: 6px 0 10px; }
+table.card-table { width: auto; min-width: 50%; }
+table.card-table td { text-align: right; }
+label.inline { display: inline-flex; gap: 6px; align-items: center; color: var(--mute); font-size: .9em; }
+label.inline input { padding: 4px 8px; }
+ul.lang-list, ul.holdings { list-style: none; padding: 0; margin: 6px 0 14px; }
+ul.lang-list li, ul.holdings li { margin: 4px 0; overflow-wrap: anywhere; }
+ul.holdings li p.count { margin: 2px 0 0; }
+ol.doc-list li { margin: 3px 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { dl.facts { grid-template-columns: 1fr; } dl.facts dd { margin-bottom: 4px; } }
+/* The one box — in the header of every screen (boxWire, goScreen in app.js):
+   whatever is typed goes to /api/route; the screen it opens carries the line
+   saying what it was taken for, the other readings as links. */
+form.box { display: flex; gap: 6px; align-items: center; flex: 1 1 320px; max-width: 520px; flex-wrap: wrap; }
+form.box input { flex: 1 1 200px; min-width: 0; padding: 5px 9px; font-size: 1em; }
+form.box button { padding: 5px 12px; }
+form.box .box-note { flex-basis: 100%; color: var(--mute); font-size: .85em; }
+form.box .box-note:empty { display: none; }
+p.took { background: var(--chip); border-radius: 6px; padding: 6px 10px; margin: 0 0 10px; font-size: .92em;
+  overflow-wrap: anywhere; }
+p.took q { font-size: 1em; }
+p.took q::before, p.took q::after { color: var(--mute); }
+ul.route-choices li { margin: 4px 0; }

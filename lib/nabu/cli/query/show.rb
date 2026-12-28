@@ -668,7 +668,8 @@ module Nabu
       # STATES a tier (the rule's tier:, the override row's tier:) the
       # parenthetical glosses through Certainty's :lect_tier carrier
       # instead — certain stays provenance-only ink, deviation is labeled:
-      # "lect: arc:mid (probable — rule sefaria-arc-subshelf, approximation)".
+      # "lect: arc:mid (probable — rule sefaria-arc-subshelf)" — the one
+      # wording of LectGloss#wording, as the tools and the Read panel give it.
       def print_lect(passage)
         return unless passage.lect
 

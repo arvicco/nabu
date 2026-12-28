@@ -1,0 +1,42 @@
+{
+ "book": "Isaiah",
+ "vol": 2,
+ "source": {
+  "title": "Frederick Field, Origenis Hexaplorum quae supersunt, II (Oxford 1875)",
+  "url": "https://archive.org/details/origenhexapla02unknuoft",
+  "license": "public domain"
+ },
+ "verses": {
+  "7:14": [
+   {
+    "s": 0,
+    "e": 14,
+    "h": "לָכֵן יִתֵּן אֲדֹנָי הוּא לָכֶם אוֹת הִנֵּה הָעַלְמָה הָרָה וְיֹלֶדֶת בֵּן וְקָרָאת שְׁמוֹ עִמָּנוּאֵל",
+    "l": "_Propterea dabit Dominus ipse vobis signum: Ecce! virgo gravida_ erit, _et pariet filium; et vocabis_ (s. _vocabit_) _nomen ejus, Emmanuel._",
+    "t": "Ο΄. διὰ τοῦτο δώσει κύριος αὐτὸς ὑμῖν σημεῖον· ἰδοὺ ἡ παρθένος (Ἀ. Σ. Θ. ἡ νεᾶνις^20) ἐν γαστρὶ λήψεται, καὶ τέξεται υἱὸν, καὶ καλέσεις (Οἱ Γ΄. καλέσεις, ὁμοίως^21) τὸ ὄνομα αὐτοῦ, Ἐμμανουήλ. Ἀ. διὰ τοῦτο δώσει (κύριος) αὐτὸς ὑμῖν σημεῖον· ἰδοὺ ἡ νεᾶνις ἐν γαστρὶ συλλαμβάνει, καὶ τίκτει υἱὸν, καὶ καλέσεις ὄνομα αὐτοῦ, Ἐμμανουήλ. Σ. διὰ τοῦτο δώσει (κύριος) αὐτὸς ὑμῖν σημεῖον· ἰδοὺ ἡ νεᾶνις συλλαμβάνει, καὶ τίκτει υἱὸν, καὶ καλέσεις ὄνομα αὐτοῦ, Ἐμμανουήλ.^22",
+    "leaf": "0459",
+    "pg": "443",
+    "fn": [
+     "0459.0.20",
+     "0459.0.21",
+     "0459.0.22"
+    ],
+    "field": "7:14"
+   }
+  ]
+ },
+ "notes": {
+  "0459.0.20": {
+   "la": "Irenaeus apud Euseb. Hist. Eccles. V, 8: Ἀλλ᾽ οὐχ ὡς ἔνιοί φασι τῶν νῦν τολμώντων μεθερμηνεύειν τὴν γραφὴν, ἰδοὺ ἡ νεᾶνις ἐν γαστρὶ ἕξει, καὶ τέξεται υἱὸν, ὡς Θεοδοτίων ἡρμήνευσεν ὁ Ἐφέσιος, καὶ Ἀκύλας ὁ Ποντικός. Hieron.: “Virgo Hebraice BETHULA appellatur, quae in praesenti loco non scribitur; sed pro hoc verbo positum est ALMA, quod praeter LXX omnes _adolescentulam_ transtulerunt. Porro ALMA apud eos verbum ambiguum est; dicitur enim et _adolescentula_, et _abscondita_, id est, ἀπόκρυφος . . . Ergo ALMA non solum _puella_ vel _virgo_, sed cum ἐπιτάσει _virgo abscondita_ dicitur et _secreta_, quae nunquam virorum patuerit aspectibus, sed magna parentum diligentia custodita sit.” Cf. Hex. ad Gen. xxiv. 43.",
+   "en": "Irenaeus in Euseb. Hist. Eccles. V, 8: Ἀλλ᾽ οὐχ ὡς ἔνιοί φασι τῶν νῦν τολμώντων μεθερμηνεύειν τὴν γραφὴν, ἰδοὺ ἡ νεᾶνις ἐν γαστρὶ ἕξει, καὶ τέξεται υἱὸν, ὡς Θεοδοτίων ἡρμήνευσεν ὁ Ἐφέσιος, καὶ Ἀκύλας ὁ Ποντικός. Hieron.: “A virgin is called in Hebrew BETHULA, which is not written in the present passage; but in place of this word ALMA is put, which all except the LXX translated _young girl_. Moreover ALMA is with them an ambiguous word; for it means both _young girl_ and _hidden_, that is, ἀπόκρυφος . . . Therefore ALMA means not only _girl_ or _virgin_, but with ἐπιτάσει _a hidden virgin_ and _secluded_, who has never been exposed to the sight of men, but has been guarded with great care by her parents.” Cf. Hex. on Gen. xxiv. 43."
+  },
+  "0459.0.21": {
+   "la": "Curter. Omnes interpretes juxta Hebraeum vertisse καλέσεις, non καλέσουσιν, affirmant Euseb. in Comment., Procop., et Hieron.",
+   "en": "Curter. That all the translators, following the Hebrew, rendered καλέσεις, not καλέσουσιν, is affirmed by Euseb. in his Commentary, Procop., and Hieron."
+  },
+  "0459.0.22": {
+   "la": "Euseb. in Dem. Evang. ibid. “Philastrius Brixiensis ait, Aquilam עִמָּנוּאֵל vertisse, _potens cum hominibus;_ vel auctoris, vel librariorum lapsu.”—_Montef._",
+   "en": "Euseb. in Dem. Evang. ibid. “Philastrius of Brescia says that Aquila rendered עִמָּנוּאֵל as _mighty with men;_ by a slip either of the author or of the copyists.”—_Montef._"
+  }
+ }
+}

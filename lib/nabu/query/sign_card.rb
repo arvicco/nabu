@@ -2,6 +2,7 @@
 
 require_relative "../atf_tokenizer"
 require_relative "term_frequency"
+require_relative "sign_glyph"
 
 module Nabu
   module Query
@@ -50,10 +51,12 @@ module Nabu
       # concordance). parent is the owning sign's name when this record is
       # a variant form. corpus maps spelled value → fulltext document
       # frequency ({} when no fulltext handle or nothing attested).
+      # +glyph_partial+: part of the sign has no character (SignGlyph) —
+      # the glyph and code points shown are its encoded part.
       Card = Data.define(:name, :uname, :oid, :deprecated, :codepoints, :glyph,
                          :aka, :lists, :values, :glosses, :forms, :parent, :corpus, :senses,
-                         :didactic, :concordances) do
-        def initialize(senses: [], didactic: nil, concordances: nil, **) = super
+                         :didactic, :concordances, :glyph_partial) do
+        def initialize(senses: [], didactic: nil, concordances: nil, glyph_partial: false, **) = super
       end
 
       # The OSL 00etc concordance block (precompiled sign_concordances rows
@@ -133,7 +136,7 @@ module Nabu
       def nearest(input, limit: 5)
         folded = @tokenizer.fold_name(Nabu::Normalize.nfc(input.to_s.strip))
         @list.nearest(folded, limit: limit).map do |record|
-          Candidate.new(name: record.name, codepoints: record.codepoints,
+          Candidate.new(name: record.name, codepoints: codepoints(record),
                         glyph: glyph(record), form_of: record.parent_name)
         end
       end
@@ -186,11 +189,25 @@ module Nabu
         )
       end
 
+      # The card's code points as printed: "U+1202D + an unencoded part"
+      # where part of the sign has no character, "unencoded" when none has.
+      def self.codepoint_label(card)
+        label = (card.codepoints || ["unencoded"]).join(" ")
+        card.glyph_partial && card.codepoints ? "#{label} + an unencoded part" : label
+      end
+
+      # What `search --sign` is offered for the sign: its glyph, or its name
+      # when the glyph is partial (the encoded part alone is another sign).
+      def self.search_term(card)
+        card.glyph_partial ? card.name : card.glyph || card.name
+      end
+
       def self.card_record(card)
         {
           "name" => card.name, "uname" => card.uname, "oid" => card.oid,
           "deprecated" => card.deprecated, "codepoints" => card.codepoints || [],
           "glyph" => card.glyph, "aka" => card.aka, "lists" => card.lists,
+          **(card.glyph_partial ? { "glyph_partial" => true } : {}),
           "values" => card.values.map do |value|
             record = { "value" => value.value }
             record["language"] = value.language if value.language
@@ -248,7 +265,7 @@ module Nabu
         when 1 then Result.new(input: input, card: card(records.first), candidates: [])
         else
           candidates = records.map do |record|
-            Candidate.new(name: record.name, codepoints: record.codepoints,
+            Candidate.new(name: record.name, codepoints: codepoints(record),
                           glyph: glyph(record), form_of: record.parent_name)
           end
           Result.new(input: input, card: nil, candidates: candidates)
@@ -263,7 +280,7 @@ module Nabu
         return Result.new(input: input, card: card(grouped.keys.first), candidates: []) if grouped.size == 1
 
         candidates = grouped.map do |record, matches|
-          Candidate.new(name: record.name, codepoints: record.codepoints, glyph: glyph(record),
+          Candidate.new(name: record.name, codepoints: codepoints(record), glyph: glyph(record),
                         form_of: record.parent_name, via: matches.map(&:last).join(", "))
         end
         Result.new(input: input, card: nil, candidates: candidates)
@@ -274,8 +291,8 @@ module Nabu
 
         Card.new(
           name: record.name, uname: record.uname, oid: record.oid,
-          deprecated: record.deprecated, codepoints: record.codepoints,
-          glyph: glyph(record), aka: record.aka, lists: lists(record),
+          deprecated: record.deprecated, codepoints: codepoints(record),
+          glyph: glyph(record), glyph_partial: partial?(record), aka: record.aka, lists: lists(record),
           values: record.values.map { |v| Value.new(value: v.value, language: v.language, deprecated: v.deprecated) },
           glosses: glosses(record), forms: forms(record),
           parent: record.parent_name, corpus: corpus_panel(record),
@@ -329,7 +346,7 @@ module Nabu
       # riding the entry id ("𒋀:noun:1"). No catalog / no shelf → [].
       def senses(record)
         glyph = glyph(record)
-        return [] unless glyph && @catalog&.table_exists?(:dictionary_entries)
+        return [] if glyph.nil? || partial?(record) || !@catalog&.table_exists?(:dictionary_entries)
 
         @catalog[:dictionary_entries]
           .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
@@ -366,7 +383,7 @@ module Nabu
 
       def forms(record)
         record.forms.map do |form|
-          FormRef.new(name: form.name, codepoints: form.codepoints, glyph: glyph(form))
+          FormRef.new(name: form.name, codepoints: codepoints(form), glyph: glyph(form))
         end
       end
 
@@ -393,7 +410,17 @@ module Nabu
              .tr("₀₁₂₃₄₅₆₇₈₉", "0123456789")
       end
 
-      def glyph(record)
+      # The glyph shown: the encoded part only (SignGlyph).
+      def glyph(record) = SignGlyph.shown(raw_glyph(record))
+
+      def codepoints(record) = SignGlyph.codepoints(record.codepoints)
+
+      def partial?(record)
+        SignGlyph.partial?(raw_glyph(record)) || codepoints(record) != record.codepoints
+      end
+
+      # The glyph as the sign list writes it (@ucun, else the code points).
+      def raw_glyph(record)
         return record.ucun if record.ucun
 
         codepoints = record.codepoints or return nil

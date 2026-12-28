@@ -1,9 +1,12 @@
 # frozen_string_literal: true
 
 require_relative "../../query/collocates"
+require_relative "../../query/word_collocates"
+require_relative "collocates_words"
 require_relative "../../query/record_labels"
 require_relative "../../lects"
 require_relative "../../mcp/equivalent_command"
+require_relative "../tool_json"
 
 # Nabu::CLI — `nabu collocates` (a lemma's company, ranked by logDice).
 # A partial of lib/nabu/cli/query.rb, which loads it.
@@ -42,8 +45,27 @@ module Nabu
       lemmas, with the exact number: open any row of the ranking with it.
       Read with `nabu show URN`.
 
+      A WINDOW OF WORDS. --window N (or --left N / --right N) counts a
+      collocate only within N words of the lemma, read from the passages'
+      lemma annotations (the first #{Nabu::Query::Collocates::WINDOW_CEILING} passages, evenly spread, when
+      there are more): still once per passage, so the counts keep their
+      unit.
+
+      WORD FORMS. --words reads the words of the text itself, as the search
+      index folds them, in a window of #{Nabu::Query::WordCollocates::DEFAULT_WINDOW} words either side by default:
+      f_x the word's occurrences, f_y each collocate's, f_xy the times it
+      stands in the window — with --measure logdice, ll (log-likelihood,
+      Dunning 1993) or mi (mutual information, Church & Hanks 1990). A
+      language whose texts carry no lemma for the word is read so
+      automatically, and the answer says so; --source, --from/--to/--century
+      and --tier core|print|all narrow the words read. Each collocate's
+      total is estimated from a seeded sample of the scope (marked ≈);
+      --exact counts the shown rows' totals exactly within a time budget.
+
       Examples:
         nabu collocates λόγος --lang grc
+        nabu collocates γλαυκῶπις --lang grc --window 2
+        nabu collocates hostis --lang lat --words --measure ll
         nabu collocates λόγος --lang grc --with θεός
         nabu collocates hostis --lang lat --tier gold --min 3
     HELP
@@ -53,9 +75,27 @@ module Nabu
                  desc: "Leave out collocates in fewer passages together (in the passages read)"
     option :limit, type: :numeric, default: Nabu::Query::Collocates::DEFAULT_LIMIT, desc: "Rows shown"
     option :with, type: :string, banner: "LEMMA", desc: "List the passages holding both lemmas"
+    option :window, type: :numeric, banner: "N", desc: "Count a collocate only within N words either side"
+    option :left, type: :numeric, banner: "N", desc: "Words before the node in the window"
+    option :right, type: :numeric, banner: "N", desc: "Words after the node in the window"
+    option :words, type: :boolean, default: false, desc: "Read word forms (the text as search folds it), not lemmas"
+    option :measure, type: :string, enum: Nabu::Query::Association::COLLOCATION_MEASURES,
+                     desc: "With word forms: logdice (default), ll (log-likelihood) or mi"
+    option :source, type: :string, banner: "SLUG", desc: "With word forms: read one source"
+    option :from, type: :numeric, banner: "YEAR", desc: "With word forms: earliest date (signed year)"
+    option :to, type: :numeric, banner: "YEAR", desc: "With word forms: latest date (signed year)"
+    option :century, type: :numeric, banner: "N", desc: "With word forms: one century (6, -2)"
+    option :exact, type: :boolean, default: false, desc: "With word forms: count the shown rows' totals exactly"
+    option :seed, type: :numeric, banner: "N", desc: "With word forms: the sample's seed"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def collocates(lemma)
+      return print_tool_json("collocates", lemma) if options[:json]
+
       language = options[:lang].to_s.strip
-      raise Thor::Error, "collocates: name the language with --lang (grc, lat…)" if language.empty?
+      if language.empty? && !(options[:words] && options[:source])
+        raise Thor::Error, "collocates: name the language with --lang (grc, lat…)"
+      end
+      return collocate_words(lemma, nil) if collocates_words?
 
       tier = collocates_tier
       config = Nabu::Config.load
@@ -69,8 +109,12 @@ module Nabu
         print_collocate_lines(query.lines(lemma, with: options[:with], language: language, tier: tier,
                                                  limit: options[:limit].to_i), name)
       else
-        print_collocates(query.run(lemma, language: language, tier: tier, min: options[:min].to_i,
-                                          limit: options[:limit].to_i), name)
+        left, right = collocate_sides
+        result = query.run(lemma, language: language, tier: tier, min: options[:min].to_i,
+                                  limit: options[:limit].to_i, left: left, right: right)
+        return collocate_words(lemma, collocates_fallback_line(name, lemma)) if result.status == :unattested
+
+        print_collocates(result, name)
       end
     ensure
       catalog&.disconnect
@@ -86,10 +130,10 @@ module Nabu
     no_commands do
       def collocates_tier
         tier = options[:tier]
-        return nil if tier.nil?
+        return nil if tier.nil? || Nabu::Query::TierScope::TIERS.include?(tier)
         return tier if Nabu::Query::Collocates::TIERS.include?(tier)
 
-        raise Thor::Error, "collocates: --tier is gold or silver"
+        raise Thor::Error, "collocates: --tier is gold or silver (lemmas) or core, print or all (word forms)"
       end
 
       # "Ancient Greek (grc)" — the language named, its code beside.
@@ -108,8 +152,13 @@ module Nabu
         end
 
         say "collocates of #{result.node} in #{name} — #{result.tiers.join(' + ')} lemmas, ranked by logDice"
-        say "  together = in the same passage (a verse, sentence or section as the source cuts it), " \
-            "not a window of words"
+        if result.window?
+          say "  together = within #{collocate_window_words(result)} of it in the same passage (the passage's " \
+              "lemma annotation, punctuation not counted), once per passage"
+        else
+          say "  together = in the same passage (a verse, sentence or section as the source cuts it), " \
+              "not a window of words"
+        end
         say "  #{result.node} stands in #{commafy(result.node_passages)} passages#{collocates_sample_note(result)}"
         if result.rows.empty?
           return say("  no collocate stands together with it in #{pluralize(result.min, 'passage')} or more")

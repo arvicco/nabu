@@ -60,7 +60,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 40 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 41 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
@@ -76,6 +76,7 @@ A source wears every desk it serves — these 40 answer this desk. Holdings are 
 | `gutorglyn` | Gwaith Guto'r Glyn | texts | research_private | 135 docs / 8,250 passages |
 | `kw-wikisource` | Multilingual Wikisource | texts | attribution | 19 docs / 15,823 passages / 1,034 entries |
 | `lexlep` | Lexicon Leponticum | inscriptions | nc | 494 docs / 570 passages |
+| `lexlep-characters` | Lexicon Leponticum | feature module | nc | Lepontic letters — names, sounds and alphabet order on the sign card |
 | `lexlep-words` | Lexicon Leponticum | dictionary | nc | 831 entries |
 | `llyfr-ancr` | Llyfr Ancr Llanddewibrefi | texts | attribution | 16 docs / 4,276 passages |
 | `manx-texts` | Manx texts — the classical Manx Gaelic corpus of the Manx corpus search (works before 1930, anonymous works to 1955) | texts | attribution | 452 docs / 29,337 passages |

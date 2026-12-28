@@ -47,7 +47,9 @@ class ReaderBootTest < Minitest::Test
     "persons/nikh_persons.rb" => "the person-index builder",
     "store/timeline_builder/cdli_dates.rb" => "the timeline builder (rebuild, builder refresh)",
     "query/catalog_join.rb" => "names the Perseus classes as strings matched against the catalogue",
-    "query/list.rb" => "names the local-shelf classes as strings matched against the catalogue"
+    "query/list.rb" => "names the local-shelf classes as strings matched against the catalogue",
+    "sign_lists/sigla.rb" => "decodes the SigLA asset only when the sign search index is built; the sign card " \
+                             "reads the filed table"
   }.freeze
 
   def test_reader_commands_boot_without_the_adapter_tree

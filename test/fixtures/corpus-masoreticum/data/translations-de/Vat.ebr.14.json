@@ -1,0 +1,1698 @@
+{
+ "schema": 1,
+ "manuscript": "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+ "label": "Vat.ebr.14",
+ "language": "de",
+ "status": "working-draft",
+ "notes": {
+  "a04cfcf9-2c87-4521-a284-d9a8be9dc469": {
+   "ordinal": 16080,
+   "uuid": "a04cfcf9-2c87-4521-a284-d9a8be9dc469",
+   "sourceHash": "b15b809a944af16b60cdf6b95faf16b7f60001f894a8b24d2523ed50cccf49e4",
+   "label": "ישפוך",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "9e97c985-e636-4904-bc24-470ca805d6d5",
+     "source": "לׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "880ef182-be62-457d-ae17-a9acb60f7194": {
+   "ordinal": 16081,
+   "uuid": "880ef182-be62-457d-ae17-a9acb60f7194",
+   "sourceHash": "645fc58927c7890b0c40b92ad0c6411e8344adcb1a95b8a37f2e5b5de91fd078",
+   "label": "איכה",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "1cb8acd7-68e0-422c-9989-27a78983f1ce",
+     "source": "לׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "d923fc13-d6d5-4d8c-ad82-fa788dc8b8dd": {
+   "ordinal": 16082,
+   "uuid": "d923fc13-d6d5-4d8c-ad82-fa788dc8b8dd",
+   "sourceHash": "724e118dad014b85ed50330f84704e9bd781ea3cb96d57aa0997345ff6ba5b7e",
+   "label": "חגרת",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig, in diesem Buch.",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "c44b6d7b-8e73-4eaf-bf4a-8ffd9492ce00",
+     "source": "לׄ בסׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "84a041a7-79d9-48bc-bd04-a856edd51def": {
+   "ordinal": 16083,
+   "uuid": "84a041a7-79d9-48bc-bd04-a856edd51def",
+   "sourceHash": "0b609f250767923559c4a392cd38203f728fb187025870a589712ad3dfb674bb",
+   "label": "ותפקחנה",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "9dd0fa99-3c6b-4328-8348-7a9a5edb9942",
+     "source": "לׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "2f862e03-d15d-42a8-ad91-86f889a619f8": {
+   "ordinal": 16084,
+   "uuid": "2f862e03-d15d-42a8-ad91-86f889a619f8",
+   "sourceHash": "f520d7cebab8bf705d62ea5d80471951e4d657c55a107d32faf7c15821500a47",
+   "label": "גחנך",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Defektiv geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-working-translation",
+     "uuid": "9a804d90-f99c-4f86-9ac4-1ed7f068ece6",
+     "source": "חסׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "cd39fd95-6e4f-4e2e-bafe-d2eb96404b64": {
+   "ordinal": 16085,
+   "uuid": "cd39fd95-6e4f-4e2e-bafe-d2eb96404b64",
+   "sourceHash": "d0e66faba218ac49ab19fce50edf2ca694398235198a4e3a0a0acd2f565c68eb",
+   "label": "גחנך",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "deinem Bauche (defektiv geschrieben).",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 3:14",
+     "uuid": "b3c95dfd-6b50-41e4-a9ab-ffe89400ce93",
+     "source": "גחנך חס",
+     "sourceReferences": [
+      "Gen 3:14"
+     ]
+    }
+   ]
+  },
+  "b038944d-3e81-45d3-9f19-f0cd07f0ee38": {
+   "ordinal": 16086,
+   "uuid": "b038944d-3e81-45d3-9f19-f0cd07f0ee38",
+   "sourceHash": "e642bb4bb74c83f4cda6b96f49d9ccf1486764d7c39501ded9538f5546a3705a",
+   "label": "צויתיך",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Zweimal, voll geschrieben, in diesem Buch.",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "7ef1c3eb-9060-4ee0-a87f-b93c2e33a7bf",
+     "source": "בׄ מלׄ בסׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "Von dem Baume,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 3:11",
+     "uuid": "7353540d-9923-4540-8b52-47fb523f57a0",
+     "source": "המן העץ",
+     "sourceReferences": [
+      "Gen 3:11"
+     ]
+    }
+   ]
+  },
+  "b1b51f93-e4eb-408f-852c-e4ad3333f9b0": {
+   "ordinal": 16087,
+   "uuid": "b1b51f93-e4eb-408f-852c-e4ad3333f9b0",
+   "sourceHash": "5b8889a0268ec14746282ec452c5f03c71c8f4d070bde86d124431bbad96145f",
+   "label": "צויתיך",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Voll geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-working-translation",
+     "uuid": "b4653bba-16c6-43b9-ac12-7904404e2560",
+     "source": "מלׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "d736548c-938b-4b0d-843d-030bb7d6dc12": {
+   "ordinal": 16088,
+   "uuid": "d736548c-938b-4b0d-843d-030bb7d6dc12",
+   "sourceHash": "d0337664c56a4e8b93738207c98f78b5de95e3a5b076abe434b567fe09372b85",
+   "label": "צויתיך Ginsburg II Tsadi #91",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„צויתיך“: Zweimal; voll geschrieben",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "ca82c40a-d1d8-4fd6-a081-295c2639ee26",
+     "source": "צויתיך בׄ מלׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "Von dem Baume,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 3:11",
+     "uuid": "4c746194-e38c-4eb9-ad54-372ecc8d9ba7",
+     "source": "המן העץ",
+     "sourceReferences": [
+      "Gen 3:11"
+     ]
+    },
+    {
+     "de": "und gegessen von dem Baume, von dem ich dir gebot",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 3:17",
+     "uuid": "66f21454-e1a8-416e-818e-365d869bcb43",
+     "source": "ותאכל מן העץ אשר צויתיך",
+     "sourceReferences": [
+      "Gen 3:17"
+     ]
+    }
+   ]
+  },
+  "f5dde757-87ef-4ccb-878b-b24ecae41443": {
+   "ordinal": 16089,
+   "uuid": "f5dde757-87ef-4ccb-878b-b24ecae41443",
+   "sourceHash": "00ffa99b3527a0ea7ee5d4253bd72ef159278f42229560107665a6ed582a1072",
+   "label": "Okhla Paris #18 / Okhla Halle1 #19 / Ginsburg I Alef #18h",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "Dies bezieht sich auf das oben Genannte.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "e89661fa-b55b-42ca-9d22-81ed4bb7bc91",
+     "reviewRound": 2,
+     "source": "זה מוסב לעיל",
+     "sourceReferences": []
+    },
+    {
+     "de": "„ומפרי“: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "a424b0c9-fa82-4d38-be5d-63d82c07fd51",
+     "source": "ומפרי לׄ",
+     "sourceReferences": [
+      "Gen 3:3"
+     ]
+    },
+    {
+     "de": "„ומפניך“: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "2a845b55-f3ea-4843-96cb-84030303e05e",
+     "source": "ומפניך לׄ",
+     "sourceReferences": [
+      "Gen 4:14"
+     ]
+    },
+    {
+     "uuid": "1ea9b20e-d5f8-42bf-86cb-66ecf3b8771f",
+     "de": "und vor ihren Angesichtern: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "lemma-formula",
+     "source": "ומפניהם ל",
+     "sourceReferences": [
+      "Ezek 2:6"
+     ]
+    },
+    {
+     "uuid": "b8ab52f6-e347-45ff-94cb-b0a131618087",
+     "de": "von deinen Befehlen. [Lücke oder unsichere Zeichen in der Vorlage.]",
+     "ref": "Psalms 119:110",
+     "edition": "Philippson",
+     "method": "aligned-quotation",
+     "status": "partial",
+     "uncertain": [
+      "["
+     ],
+     "source": "ומפקוד[יך",
+     "sourceReferences": [
+      "Ps 119:110"
+     ]
+    },
+    {
+     "uuid": "9be7183d-fecf-41df-a0db-0b9c4f863f36",
+     "de": "öffnen sich: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "lemma-formula",
+     "source": "ומפתח ל",
+     "sourceReferences": [
+      "Prov 8:6"
+     ]
+    },
+    {
+     "de": "„ומפליא“: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "38c80424-3f51-4d73-b0d8-2afa402ce8ea",
+     "source": "ומפליא ל",
+     "sourceReferences": [
+      "Judg 13:19"
+     ]
+    },
+    {
+     "uuid": "bc0b1ac0-aba8-4abd-93bf-7713f96f4496",
+     "de": "und legte nieder: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "lemma-formula",
+     "source": "ומ֯פיל ל",
+     "sourceReferences": [
+      "Dan 9:20"
+     ]
+    },
+    {
+     "uuid": "14f56ca5-dc75-45d4-8e88-57bc2fb53ab3",
+     "de": "den Abfall: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "lemma-formula",
+     "source": "ומפל ל",
+     "sourceReferences": [
+      "Am 8:6"
+     ]
+    },
+    {
+     "de": "Einmalig; und jeder einzelne dieser Belege ist in seiner Art einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "11175a3a-68a8-479b-92aa-15f2d93c4c87",
+     "reviewRound": 2,
+     "source": " ל וכל חד וחד ל דכוותהון ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "a8855437-ef41-48b3-bd87-0b63ffc84933": {
+   "ordinal": 16090,
+   "uuid": "a8855437-ef41-48b3-bd87-0b63ffc84933",
+   "sourceHash": "1408f75df8ea079f59673ebf5cf10b10bf8132aea237315fcd75c028e490beb5",
+   "label": "ערומים Ginsburg II Ayin #779",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„ערומים“: Zweimal; voll geschrieben; [Unklar: ודגשין]",
+     "status": "partial",
+     "uncertain": [
+      "ודגשין"
+     ],
+     "method": "formula",
+     "uuid": "e237ed5f-92eb-45af-a5a1-9b2c54472aae",
+     "source": "ערומים בׄ מלׄ ודגשין ",
+     "sourceReferences": []
+    },
+    {
+     "de": "Aber sie waren",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 2:25",
+     "uuid": "d9fe3639-ab79-4bd1-a063-7142c8e8acc0",
+     "source": "ויהיו ",
+     "sourceReferences": [
+      "Gen 2:25"
+     ]
+    },
+    {
+     "de": "und ziehst die Kleider der Entblößten aus;",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Job 22:6",
+     "uuid": "6817fdd1-97fc-4cd7-b1db-3fd20bde5441",
+     "source": "ובגדי ערומים תפשיט",
+     "sourceReferences": [
+      "Job 22:6"
+     ]
+    }
+   ]
+  },
+  "9d6c4086-1d2f-4708-be64-aeb78682453c": {
+   "ordinal": 16091,
+   "uuid": "9d6c4086-1d2f-4708-be64-aeb78682453c",
+   "sourceHash": "c1748f5b0972cdb7318707b9b2d5fadd1c58ceac3b1da0ed6e5f7b3db83d6dcb",
+   "label": "עשית Okhla Halle2 Margin List #96 / Ginsburg II Ayin #816",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„עשית“: 5-mal in der Schrift. Die Erkennungszitate sind:",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "5cdc4cfa-f9af-44d5-9ce3-cec9ed068b1b",
+     "method": "reviewed-rubric-pattern",
+     "source": "עשית הׄ בקריה וסימניׄ",
+     "sourceReferences": [],
+     "reviewRound": 2
+    },
+    {
+     "de": "und sprach:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 3:13",
+     "uuid": "01373c7c-9488-4f5e-8a2d-f58f4a7a611c",
+     "source": "ותאמר",
+     "sourceReferences": [
+      "Gen 3:13"
+     ]
+    },
+    {
+     "de": "magst du sprechen:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Jeremiah 2:23",
+     "uuid": "7a04456c-5349-4ed9-8f4c-989b84a95c94",
+     "source": "תאמרי",
+     "sourceReferences": [
+      "Jer 2:23"
+     ]
+    },
+    {
+     "de": "hast du gelesen,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Ruth 2:19",
+     "uuid": "c4e4c8b5-c51e-47ef-86cf-9c8958a01e63",
+     "source": "לקטת",
+     "sourceReferences": [
+      "Ruth 2:19"
+     ]
+    },
+    {
+     "de": "Boas",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Ruth 2:11",
+     "uuid": "47c1abfa-5e88-4e1f-97da-ef0465f8b827",
+     "source": "בעז",
+     "sourceReferences": [
+      "Ruth 2:11"
+     ]
+    },
+    {
+     "de": "und dich schämest",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Ezekiel 16:54",
+     "uuid": "1049b2d6-6090-400b-85b4-9edacab6d022",
+     "source": "ונכלמת",
+     "sourceReferences": [
+      "Ezek 16:54"
+     ]
+    }
+   ]
+  },
+  "2f0fd0ba-a4a9-4cee-9a07-dd8fd273a41c": {
+   "ordinal": 16092,
+   "uuid": "2f0fd0ba-a4a9-4cee-9a07-dd8fd273a41c",
+   "sourceHash": "ff9831c4811ef0bbe7e7439dc16bf8f7fb4af21ac4eac7ea6d57075c8e2ca5b8",
+   "label": "לאשה",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Sechsmal, in der Schrift.",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "d0510c12-f73a-43fc-8b3d-e11f345d352a",
+     "source": "וׄ בקׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "eb6ed80b-b98f-4598-8ffa-fbb35768e803": {
+   "ordinal": 16093,
+   "uuid": "eb6ed80b-b98f-4598-8ffa-fbb35768e803",
+   "sourceHash": "31a1d8a97c537a7dff5705b2a7453ef51ff9ef96b3b03126f1614f5f393a9e62",
+   "label": "לאשה Okhla Halle2 #31J / Ginsburg I Alef #1143",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„לָאשה“: 5-mal in der Schrift. Die Erkennungszitate sind:",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "916fb961-6e19-42ad-90e7-7b62187beca0",
+     "method": "reviewed-rubric-pattern",
+     "source": "לָאשה הׄ בקריה וסימניׄ",
+     "sourceReferences": [],
+     "reviewRound": 2
+    },
+    {
+     "de": "hast du gethan?",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 3:13",
+     "uuid": "114b4952-7171-4a62-952f-a4dfb68f5f69",
+     "source": "עשית",
+     "sourceReferences": [
+      "Gen 3:13"
+     ]
+    },
+    {
+     "de": "da beschwöre",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Numbers 5:21",
+     "uuid": "a1d3aa68-fb91-46be-8d1e-d32d8c174d6b",
+     "source": "והשביע",
+     "sourceReferences": [
+      "Num 5:21"
+     ]
+    },
+    {
+     "de": "Und er ging hinab",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Judges 14:7",
+     "uuid": "1e8aab8c-e30c-494c-8842-0c76e9794efc",
+     "source": "וירד",
+     "sourceReferences": [
+      "Judg 14:7"
+     ]
+    },
+    {
+     "de": "und forschte",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "II Samuel 11:3",
+     "uuid": "d1b32127-671c-4042-bb21-8d004ad1dafe",
+     "source": "וידרש",
+     "sourceReferences": [
+      "2 Sam 11:3"
+     ]
+    },
+    {
+     "de": "Und befragte",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "II Kings 8:6",
+     "uuid": "9f0c889e-28f6-483b-9356-5e946fb03552",
+     "source": "וישאל",
+     "sourceReferences": [
+      "2 Kings 8:6"
+     ]
+    },
+    {
+     "de": "[Unklar: וחד] / Und das Weib hatte / [Unklar: עגל]",
+     "status": "partial",
+     "uncertain": [
+      "וחד ולאשה עגל"
+     ],
+     "uuid": "d9e3b044-4b9c-401d-93ae-97a169f6a31c",
+     "source": "וחד ולאשה עגל",
+     "sourceReferences": [
+      "1 Sam 28:24"
+     ]
+    }
+   ]
+  },
+  "004317f4-e996-4a5c-9f6e-76e1845a2fa3": {
+   "ordinal": 16094,
+   "uuid": "004317f4-e996-4a5c-9f6e-76e1845a2fa3",
+   "sourceHash": "a1b336f4e706f6b1b714bbe8fb37a76a9ffade244f83bda80f892060a3b4beb2",
+   "label": "המן Ginsburg II Mem #536",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„המן“: Dreimal; ohne Dagesch und ihre Erkennungszitate:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "188d6d4a-c2fa-4693-8f6e-aac8492f53ab",
+     "source": " הַמִן גׄ רפיין וסימניהון",
+     "sourceReferences": []
+    },
+    {
+     "de": "Von dem Baume,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 3:11",
+     "uuid": "971f1c7d-00ff-4013-91b9-6b0215c84917",
+     "source": "המן העץ",
+     "sourceReferences": [
+      "Gen 3:11"
+     ]
+    },
+    {
+     "de": "aus Felsen",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Numbers 20:10",
+     "uuid": "86732133-d16b-4cd6-a1f1-5d591f4585ed",
+     "source": "המן הסלע",
+     "sourceReferences": [
+      "Num 20:10"
+     ]
+    },
+    {
+     "de": "Aus der Tenne,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "II Kings 6:27",
+     "uuid": "07becaf3-b776-4b13-b689-37c3889d8091",
+     "source": "המן הגרן",
+     "sourceReferences": [
+      "2 Kings 6:27"
+     ]
+    }
+   ]
+  },
+  "bb4e340d-bdd3-41a4-9d63-b3562a290c59": {
+   "ordinal": 16095,
+   "uuid": "bb4e340d-bdd3-41a4-9d63-b3562a290c59",
+   "sourceHash": "150f2045f981f55fed0ba78403bc9fa34286dacd05a6ef0d54a6da53fb4fe54e",
+   "label": "לך",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Vierzehnmal mit Qametz.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "1755f1bc-a0d5-4da4-8bd9-f2f51ee1444c",
+     "reviewRound": 2,
+     "source": "יׄדׄ קמצׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "129594bc-16c0-4293-b3ad-1be252bc97bf": {
+   "ordinal": 16096,
+   "uuid": "129594bc-16c0-4293-b3ad-1be252bc97bf",
+   "sourceHash": "0e2ff48ce2831946eb9fcc22fafd8cd830738dab602194f951d14dfd8a81c989",
+   "label": "לך Okhla Halle2 #19A / Ginsburg II Lamed #33",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„לך“: 14-mal, mit Qamets, und ihre Erkennungsstellen.",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "45162edc-b43a-4052-a20f-326a1f51d32f",
+     "source": "לך יׄדׄ קמצין וסימניהון",
+     "sourceReferences": []
+    },
+    {
+     "de": "wer hinterbrachte dir,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 3:11",
+     "uuid": "d974e323-5c5c-4ead-a2ac-2f132921315d",
+     "source": "מי הגיד לך",
+     "sourceReferences": [
+      "Gen 3:11"
+     ]
+    },
+    {
+     "de": "Nimm doch",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Genesis 22:2",
+     "uuid": "f2d00183-b563-4933-b48b-f6498a37facb",
+     "source": "קח נא",
+     "sourceReferences": [
+      "Gen 22:2"
+     ]
+    },
+    {
+     "de": "„פן תכרת“: Zweimal, darin.",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "73866c52-99bb-4a28-ae39-de7c90008045",
+     "source": "פן תכרת  בׄ בו",
+     "sourceReferences": [
+      "Ex 34:12"
+     ]
+    },
+    {
+     "de": "Das Wochenfest.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "9f9b5c3a-de1f-4797-80b4-aa5d4e1ca2d3",
+     "reviewRound": 2,
+     "source": "חג שבועות",
+     "sourceReferences": [
+      "Ex 34:22"
+     ]
+    },
+    {
+     "de": "Und der Ewige redete zu Ahron:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Numbers 18:8",
+     "uuid": "11eaf748-750e-4974-a106-0c53820341ea",
+     "source": "וידבר ייי אל אהרן",
+     "sourceReferences": [
+      "Num 18:8"
+     ]
+    },
+    {
+     "de": "der Eselin den Mund",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Goldschmidt",
+     "ref": "Numbers 22:28",
+     "uuid": "4b8172bd-8c44-4162-8213-0efaac592f30",
+     "source": "פי האתון",
+     "sourceReferences": [
+      "Num 22:28"
+     ]
+    },
+    {
+     "de": "In werdenden Bedrängnis,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Hirsch",
+     "ref": "Deuteronomy 4:30",
+     "uuid": "1704dcee-dbae-4e95-a588-63df2d71ab78",
+     "source": "בצר",
+     "sourceReferences": [
+      "Deut 4:30"
+     ]
+    },
+    {
+     "de": "Und wahre",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 4:40",
+     "uuid": "c0605b59-6026-419b-b1dc-50b919249013",
+     "source": "ושמרת",
+     "sourceReferences": [
+      "Deut 4:40"
+     ]
+    },
+    {
+     "de": "So höre,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 6:3",
+     "uuid": "cd31541c-493f-4320-bfb5-e78e78637a52",
+     "source": "ושמעת",
+     "sourceReferences": [
+      "Deut 6:3"
+     ]
+    },
+    {
+     "de": "Denn es wird zu fern sein",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 12:21",
+     "uuid": "44f56c15-92bc-49fe-bd26-f8f7ebcea9bd",
+     "source": "כי ירחק",
+     "sourceReferences": [
+      "Deut 12:21"
+     ]
+    },
+    {
+     "de": "Und du sollst zum Priester kommen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "9631688a-53ff-4271-b66e-cf5930544f82",
+     "reviewRound": 2,
+     "source": "ובאת אל הכהן",
+     "sourceReferences": [
+      "Deut 17:9"
+     ]
+    },
+    {
+     "de": "Gemäß der Belehrung,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 17:11",
+     "uuid": "d514c21e-b3d1-456d-ad22-99d18bd9cef9",
+     "source": "על פי התורה",
+     "sourceReferences": [
+      "Deut 17:11"
+     ]
+    },
+    {
+     "de": "Und einen Platz",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 23:13",
+     "uuid": "7272bc77-464c-45c6-9fda-cdf98861f7fd",
+     "source": "ויד",
+     "sourceReferences": [
+      "Deut 23:13"
+     ]
+    },
+    {
+     "de": "und einen Spaten",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 23:14",
+     "uuid": "45a2d360-f2f9-4eeb-8ba7-1349c2345639",
+     "source": "ויתד",
+     "sourceReferences": [
+      "Deut 23:14"
+     ]
+    },
+    {
+     "uuid": "4ae9e030-c428-4996-9ca2-cb38757ce8f3",
+     "de": "Und alle, [Unklar: שְמור], [Unklar: השמר], [Unklar: כוותהון] und alle, [Unklar: אתנחת], [Unklar: ואלה], [Unklar: הדברים], [Unklar: דכווׄ], mit 3 Ausnahmen, [Unklar: וסׄ].",
+     "uncertain": [
+      "שְמור",
+      "השמר",
+      "כוותהון",
+      "אתנחת",
+      "ואלה",
+      "הדברים",
+      "דכווׄ",
+      "וסׄ"
+     ],
+     "method": "formula-translation",
+     "status": "partial",
+     "source": "וכל שְמור השמר כוותהון וכל אתנחת ואלה הדברים דכווׄ במׄגׄ וסׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "Iss!",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "f8163d6e-c51c-4191-a96c-f8ff2effa2c4",
+     "reviewRound": 2,
+     "source": "אכל",
+     "sourceReferences": [
+      "Deut 7:16"
+     ]
+    },
+    {
+     "de": "Der König.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "72ff5fe4-9e1f-4cec-bc2a-b9a085d21ae2",
+     "reviewRound": 2,
+     "source": "מלכא",
+     "sourceReferences": [
+      "Deut 17:14"
+     ]
+    },
+    {
+     "de": "Im Korb.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "5a66a2bc-c81d-43df-b707-d32f78a89d3d",
+     "reviewRound": 2,
+     "source": "בסלא",
+     "sourceReferences": [
+      "Deut 26:2"
+     ]
+    }
+   ]
+  },
+  "c5f0dcae-27c8-49e2-bc2b-9a6c21238f7b": {
+   "ordinal": 16097,
+   "uuid": "c5f0dcae-27c8-49e2-bc2b-9a6c21238f7b",
+   "sourceHash": "276de92602ffbfc0c5221c546a34106f444990c62ce3cecac32621d2817c09a6",
+   "label": "ולאדם",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig; am Versanfang",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "392d809c-5ad1-4339-9840-bf14f4b43d00",
+     "source": "לׄ ראׄ פסׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "9543ea9f-68aa-4462-ab12-8104e09a2f89": {
+   "ordinal": 16098,
+   "uuid": "9543ea9f-68aa-4462-ab12-8104e09a2f89",
+   "sourceHash": "629efc974661030aaa0f5e57b127c338702ea2d1271b9834693a1c4335beda67",
+   "label": "אנכי",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Siebenmal, mit dieser Akzentuierung, [Unklar: בנון].",
+     "status": "partial",
+     "uncertain": [
+      "זׄ בטׄ בנון"
+     ],
+     "uuid": "260aa76d-8df1-4faf-90f1-b37da038df02",
+     "source": "זׄ בטׄ בנון",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "bd1e5d2d-fb50-4c0b-800e-45ebb975cecd": {
+   "ordinal": 16099,
+   "uuid": "bd1e5d2d-fb50-4c0b-800e-45ebb975cecd",
+   "sourceHash": "52ae81632f2826ae443e8a9529fc222a390654c28b785bfd661d9ed7edfc99d9",
+   "label": "והרונך",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "06e52b0d-6b30-464f-9cc4-81b0c4e659bc",
+     "source": "לׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "54ba40d2-ec95-46a5-9be4-d1e9696180ed": {
+   "ordinal": 16100,
+   "uuid": "54ba40d2-ec95-46a5-9be4-d1e9696180ed",
+   "sourceHash": "30e5092929836afe9fec3cc678b83f46e75f69aed8701f305e77252c4c1ff6a8",
+   "label": "אנכי Okhla Halle2 Margin List #184 / Ginsburg I Alef #966",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„אנכי“: Siebenmal, mit dieser Akzentuierung, [Unklar: בנון], und ihre Erkennungsstellen.",
+     "status": "partial",
+     "uncertain": [
+      "אנכי זׄ בטעׄ בנון  וסימניהון"
+     ],
+     "uuid": "80186714-e322-4b6e-9fe3-32bc62a1129c",
+     "source": "אנכי זׄ בטעׄ בנון  וסימניהון",
+     "sourceReferences": []
+    },
+    {
+     "de": "denn / [Unklar: ערום] / bin ich,",
+     "status": "partial",
+     "uncertain": [
+      "כי ערום אנכי"
+     ],
+     "uuid": "ede9ec0e-76f0-4668-83b5-869b8d3191e5",
+     "source": "כי ערום אנכי",
+     "sourceReferences": [
+      "Gen 3:10"
+     ]
+    },
+    {
+     "de": "von Worten,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Exodus 4:10",
+     "uuid": "56d3d3bd-1262-4d7a-8504-cfd52bd7634a",
+     "source": "דברים",
+     "sourceReferences": [
+      "Ex 4:10"
+     ]
+    },
+    {
+     "uuid": "e309fb49-427f-42bc-82e8-d9faf7b1c7fd",
+     "de": "Ein Levi [Lücke oder unsichere Zeichen in der Vorlage.]",
+     "ref": "Judges 17:9",
+     "edition": "Philippson",
+     "method": "aligned-quotation",
+     "status": "partial",
+     "uncertain": [
+      "[",
+      "]"
+     ],
+     "source": "לו[י]",
+     "sourceReferences": [
+      "Judg 17:9"
+     ]
+    },
+    {
+     "de": "[Unklar: ימיני]",
+     "status": "partial",
+     "uncertain": [
+      "ימיני"
+     ],
+     "method": "unresolved",
+     "uuid": "b75841e2-d688-4dc9-85ba-a103ce58ae19",
+     "source": "ימיני",
+     "sourceReferences": [
+      "1 Sam 9:21"
+     ]
+    },
+    {
+     "de": "Ein mizrischer",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "I Samuel 30:13",
+     "uuid": "89540d9a-1c34-4dba-9ff7-f361c1296746",
+     "source": "מצרי",
+     "sourceReferences": [
+      "1 Sam 30:13"
+     ]
+    },
+    {
+     "de": "[Unklar: בקר]",
+     "status": "partial",
+     "uncertain": [
+      "בקר"
+     ],
+     "method": "unresolved",
+     "uuid": "37b1c0ec-ff1f-4cbf-81f0-5d3fe1a42f7b",
+     "source": "בקר",
+     "sourceReferences": [
+      "Am 7:14"
+     ]
+    },
+    {
+     "de": "diese Nacht,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Ruth 3:13",
+     "uuid": "f4469d5c-ee30-463e-994a-8020ca71d819",
+     "source": "הלילה",
+     "sourceReferences": [
+      "Ruth 3:13"
+     ]
+    },
+    {
+     "uuid": "abc2fb7e-456f-45dd-8dae-35f249219508",
+     "de": "Und alle, [Unklar: אתנחתא], [Unklar: וסוף], Vers, [Unklar: דכווׄ].",
+     "uncertain": [
+      "אתנחתא",
+      "וסוף",
+      "דכווׄ"
+     ],
+     "method": "formula-translation",
+     "status": "partial",
+     "source": "וכל אתנחתא וסוף פסוק דכווׄ ",
+     "sourceReferences": []
+    },
+    {
+     "de": "[Unklar: במא] / fleckenlos bin ich,",
+     "status": "partial",
+     "uncertain": [
+      "במׄאׄ חף אנ֑כי"
+     ],
+     "uuid": "d508f60d-9793-4822-8c6b-dfa2c14b4792",
+     "source": "במׄאׄ חף אנ֑כי",
+     "sourceReferences": [
+      "Job 33:9"
+     ]
+    }
+   ]
+  },
+  "03c0251b-978d-42b1-b659-da32d643f94d": {
+   "ordinal": 16101,
+   "uuid": "03c0251b-978d-42b1-b659-da32d643f94d",
+   "sourceHash": "53b244f560e951664bdab4d0a079d35505350c54acc88b762936d2a9a4594792",
+   "label": "תלדי בנים",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "53f53e62-272c-4689-b043-1f0e102eabd1",
+     "source": "לׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "72476bad-410c-4207-ac7f-197faced2b3f": {
+   "ordinal": 16102,
+   "uuid": "72476bad-410c-4207-ac7f-197faced2b3f",
+   "sourceHash": "72fbc895ad17f9123ef21a7dd7185bf3293d3daed0abe7751e1f268df8a90c83",
+   "label": "עירמם",
+   "type": "mp",
+   "readings": [
+    {
+     "uuid": "dbafc9ee-af96-4413-a21c-2f7ac8100c08",
+     "de": "Im Sinn von „nackt“ mit Dagesch, im Sinn von „weise“ ohne Dagesch.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "ערטילין דגשׄ חכימין רפיׄין",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "ee9be330-f9eb-48f9-9942-b2e85d09815e": {
+   "ordinal": 16103,
+   "uuid": "ee9be330-f9eb-48f9-9942-b2e85d09815e",
+   "sourceHash": "4df06c4d906e6585a2f4cd72188e1aa08e9ee1478aa9e7bd9351d9a13f9500e9",
+   "label": "עצבונך",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„עצבונך“: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "3b75a3c1-ab84-498b-ad51-42cb2219c02d",
+     "source": "עצבונך ל",
+     "sourceReferences": [
+      "Gen 3:16"
+     ]
+    }
+   ]
+  },
+  "27b09a10-73f8-4138-be7e-8199b24d76a2": {
+   "ordinal": 16104,
+   "uuid": "27b09a10-73f8-4138-be7e-8199b24d76a2",
+   "sourceHash": "76f2793c773d4dd48a983b32412d4f1cc3ed59bc62fe9cccfe56640cb7055e2a",
+   "label": "והרונך",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„והרונך“: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "5f9adde0-8101-4f3f-bab5-bf89f3712b76",
+     "source": "והרונך ל",
+     "sourceReferences": [
+      "Gen 3:16"
+     ]
+    }
+   ]
+  },
+  "484799a8-b4fc-4ca1-ad2e-76903ec3f516": {
+   "ordinal": 16105,
+   "uuid": "484799a8-b4fc-4ca1-ad2e-76903ec3f516",
+   "sourceHash": "779aed7d017389231a0350109284500a9abff72c3300fdec3af4989f20ee5b2b",
+   "label": "תלדי",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„תלדי“: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "6ccff65d-07ff-4188-b625-b31cd8f8cb09",
+     "source": "תלדי ל",
+     "sourceReferences": [
+      "Gen 3:16"
+     ]
+    }
+   ]
+  },
+  "b0b1c822-1c55-46a2-9203-9a1953a0dd3b": {
+   "ordinal": 22981,
+   "uuid": "b0b1c822-1c55-46a2-9203-9a1953a0dd3b",
+   "sourceHash": "f4998278019a4cd37fa5afe304808071c65950bd56a332b80f8bd242c8494cc8",
+   "label": "האלות",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "ce40b9fd-8177-40d6-af2f-10b7d3353f18",
+     "source": "לׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "81b02c2e-a11c-4e35-bc00-f4a81f4b154f": {
+   "ordinal": 22982,
+   "uuid": "81b02c2e-a11c-4e35-bc00-f4a81f4b154f",
+   "sourceHash": "202dc064afbaa6b8e2b856b788842a2154449c61c89128071c31275b5a055fed",
+   "label": "וירשתה",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„וירשתה“: Dreimal.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "a2817afa-bdff-47ff-87f0-9fc2a7fb8120",
+     "source": "וירשתה   גׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "und darin wohnest,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 17:14",
+     "uuid": "529bffd1-b542-4a7f-ba6f-9ce6dbd7864a",
+     "source": "וישבתה בה",
+     "sourceReferences": [
+      "Deut 17:14"
+     ]
+    },
+    {
+     "uuid": "58ffaf2d-941d-48b0-83dd-f7920a7458c6",
+     "de": "Deine Väter nahmen es in Besitz, und du wirst es in Besitz nehmen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "ירשו אבותיך וירשתה  ",
+     "sourceReferences": [
+      "Deut 30:5"
+     ]
+    }
+   ]
+  },
+  "4b53747d-e3ac-4b42-90b8-c8a7fca61bdc": {
+   "ordinal": 22983,
+   "uuid": "4b53747d-e3ac-4b42-90b8-c8a7fca61bdc",
+   "sourceHash": "e79e1cbcb0f2d9eb00e72a1a2a59d0f84dde8680e2a0b7cebb042dd6ee7c0645",
+   "label": "הפיצך ייי",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Elfmal, Wortpaare.",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "ec4a6745-ce21-4167-978c-985cc3f7a138",
+     "source": "יׄאׄ זוגין",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "d83c59e6-4d15-433f-8d3c-51cd98701e45": {
+   "ordinal": 22984,
+   "uuid": "d83c59e6-4d15-433f-8d3c-51cd98701e45",
+   "sourceHash": "52a4302e96f4cf7646c2999b6f0bc67fe339b292465e1f76822208737fc853a3",
+   "label": "עד ייי",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Fünfmal.",
+     "status": "draft",
+     "uncertain": [],
+     "uuid": "a00cad2d-3395-4a21-9f87-faf37a814ab7",
+     "source": "הׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "a4768eda-f72f-4296-b36f-d0149f719695": {
+   "ordinal": 22985,
+   "uuid": "a4768eda-f72f-4296-b36f-d0149f719695",
+   "sourceHash": "0f0e4bf9514901350deb299da22071fb1aed36c1a149c0376922759489548de2",
+   "label": "שמה",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Achtzehnmal am Versende.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "3085ac55-7e97-4f66-b223-5d43e5170bcb",
+     "reviewRound": 2,
+     "source": "יׄחׄ סופׄ פסׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "635c72af-0276-4db9-a66d-53c643070dd1": {
+   "ordinal": 22986,
+   "uuid": "635c72af-0276-4db9-a66d-53c643070dd1",
+   "sourceHash": "2751d63f75dc704a7126bf8121987962ebc74f6156c65706cbfc2eb1fe96cfb1",
+   "label": "והנגלת לנו",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "15-mal; [Unklar: נקוד]",
+     "status": "partial",
+     "uncertain": [
+      "נקוד"
+     ],
+     "method": "formula",
+     "uuid": "10ad2968-a109-4601-81cd-8d6756ab9952",
+     "source": "טׄוׄ נקודׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "408878e4-5a7a-4800-85b2-a0df933166da": {
+   "ordinal": 22987,
+   "uuid": "408878e4-5a7a-4800-85b2-a0df933166da",
+   "sourceHash": "25b8b9804b8f1cf50b1856f3aac2d86e4507e40165d4dee1fc919ef0ecc1316f",
+   "label": "וישלכם",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "25ec399b-8942-4c85-935e-c4f46b5cd7dc",
+     "source": "לׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "Großes Lamed.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "6b7ccf58-0f92-43f7-ba45-c4616c3bb9f5",
+     "reviewRound": 2,
+     "source": "לׄ רבתי",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "6562a5c1-63bf-4256-bf72-35a0e65970e8": {
+   "ordinal": 22988,
+   "uuid": "6562a5c1-63bf-4256-bf72-35a0e65970e8",
+   "sourceHash": "8009df16256235010169203279b848903533389bfb357e418dea54af460253ba",
+   "label": "ויתשם",
+   "type": "mp",
+   "readings": [
+    {
+     "de": "Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "4c9026e5-aa9d-4509-9b04-d761a5b00086",
+     "source": "לׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "03d30c3e-655e-4019-84c7-d9b44af98bfc": {
+   "ordinal": 22989,
+   "uuid": "03d30c3e-655e-4019-84c7-d9b44af98bfc",
+   "sourceHash": "adc5102129c012a0cb03e681016ade0baee0b3243e1bd9ac63a82c4b71a343c9",
+   "label": "ויתשם",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "„ויתשם“: Einmalig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "formula",
+     "uuid": "43398faf-dc99-4c1f-933a-a18aa7bcb419",
+     "source": "ויתשם     לׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "und schleuderte sie",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 29:27",
+     "uuid": "9c94950a-68f1-4ba6-9bac-53463a1277eb",
+     "source": "וישלכם",
+     "sourceReferences": [
+      "Deut 29:27"
+     ]
+    }
+   ]
+  },
+  "5a6e79b6-c85c-4855-9c07-7995ffd1609f": {
+   "ordinal": 22990,
+   "uuid": "5a6e79b6-c85c-4855-9c07-7995ffd1609f",
+   "sourceHash": "51b3387c7a75b51429f3b35470551d743c8e9c1bc1ef7f0b79d12a9eaaa73d4d",
+   "label": "הפיצך ייי OH4 #152 FF / OP #186",
+   "type": "mm",
+   "readings": [
+    {
+     "de": "11-mal; Paare; [Unklar: מן]; ein Vorkommen und ein Vorkommen; nicht; [Unklar: נסיב]; Waw; und ihre Erkennungsstellen:",
+     "status": "partial",
+     "uncertain": [
+      "יׄאׄ זוגין מן חד וחד לא נסיב וׄ וסימניׄ"
+     ],
+     "method": "source-rubric-fragment-review",
+     "uuid": "843ca776-fd1d-427c-b090-eb8c4f514aa4",
+     "fragmentTranslations": [
+      {
+       "source": "וסימני",
+       "de": "und ihre Erkennungsstellen:"
+      }
+     ],
+     "reviewRound": 2,
+     "source": "יׄאׄ זוגין מן חד וחד לא נסיב וׄ וסימניׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "9e1c08ad-a489-412c-8b7b-b7ff042db0bc",
+     "de": "Die Wolke des HERRN — denn die Wolke des HERRN war auf …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "ענן ייי כי ענן ייי על",
+     "sourceReferences": [
+      "Ex 40:38"
+     ]
+    },
+    {
+     "source": "שמי ייי לכן הנני מודיעם",
+     "de": "Mein Name ist der HERR; darum, siehe, lasse ich sie erkennen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-working-translation",
+     "uuid": "53ce76a9-af59-4968-bb5b-5e449e306f4a",
+     "sourceReferences": [
+      "Jer 16:21"
+     ]
+    },
+    {
+     "de": "Die Wolke des Ewigen aber war über ihnen des Tages,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Numbers 10:34",
+     "uuid": "aaed7f7e-a46e-48ed-aaf4-942ada544f8a",
+     "source": "וענן ייי עליהם יומם",
+     "sourceReferences": [
+      "Num 10:34"
+     ]
+    },
+    {
+     "source": "שמי ייי לכן הנני מודיעם",
+     "de": "Mein Name ist der HERR; darum, siehe, lasse ich sie erkennen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-working-translation",
+     "uuid": "e9c915e2-bbc7-4a60-9282-e45017ae1419",
+     "sourceReferences": [
+      "Jer 16:21"
+     ]
+    },
+    {
+     "de": "doch in meinem Namen Ewiger / Ich bin aber erschienen dem",
+     "status": "partial",
+     "uncertain": [
+      "ושמי ייי וארא אל"
+     ],
+     "uuid": "f01122be-0d4f-4094-8b37-6432649f669e",
+     "source": "ושמי ייי וארא אל",
+     "sourceReferences": [
+      "Ex 6:3"
+     ]
+    },
+    {
+     "uuid": "9bdbcb48-522e-4769-8f45-526682eebe13",
+     "de": "Der HERR hat geschaffen — wie lange willst du dich entziehen?",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "ברא ייי עד מתי תתחמקין",
+     "sourceReferences": [
+      "Jer 31:22"
+     ]
+    },
+    {
+     "de": "dann schafft der Ewige über die ganze Veste des Berges Zijon's",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Isaiah 4:5",
+     "uuid": "bfb851cf-e31e-402a-89b8-618327a4a0b6",
+     "source": "וברא ייי על כל מכון הר ציון",
+     "sourceReferences": [
+      "Isa 4:5"
+     ]
+    },
+    {
+     "uuid": "be87eb9c-53ce-4ab6-9e66-fd17e9e3ff5e",
+     "de": "Der HERR hat dich zerstreut — und der HERR, dein Gott, wird zurückbringen …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "הפיצך ייי ושב ייי אלהיך את",
+     "sourceReferences": [
+      "Deut 30:3"
+     ]
+    },
+    {
+     "de": "So wird der Ewige dich zerstreuen unter alle Völker, vom Ende",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Deuteronomy 28:64",
+     "uuid": "86318ca4-7358-4f58-91ea-b8f6d9ee8cce",
+     "source": "והפיצך ייי בכל העמים מקצה",
+     "sourceReferences": [
+      "Deut 28:64"
+     ]
+    },
+    {
+     "uuid": "3095e7c0-5a61-4f60-b557-bc5b763e9988",
+     "de": "Nicht der HERR — wenn sie wie alle Menschen sterben …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "לא ייי אם כמות כל האדם",
+     "sourceReferences": [
+      "Num 16:29"
+     ]
+    },
+    {
+     "uuid": "0d8c5cb9-19e8-4693-bee7-47729c31f6ef",
+     "de": "Und nicht der HERR — wäre nicht der Ärger des Feindes …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "ולא ייי לולי כעס אויב",
+     "sourceReferences": [
+      "Deut 32:27"
+     ]
+    },
+    {
+     "uuid": "ff79b41b-94f0-4a53-b58c-5b657bc60951",
+     "de": "Der HERR ist gegenwärtig — und Jakob erwachte aus seinem Schlaf.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "יש ייי ויקץ יעקב משנתו",
+     "sourceReferences": [
+      "Gen 28:16"
+     ]
+    },
+    {
+     "de": "So der Ewige ist, / Und sprach zu ihm:",
+     "status": "partial",
+     "uncertain": [
+      "ויש ייי ויאמר אליו"
+     ],
+     "uuid": "ad61dc6e-99eb-42e7-80a1-01e18961249f",
+     "source": "ויש ייי ויאמר אליו",
+     "sourceReferences": [
+      "Judg 6:13"
+     ]
+    },
+    {
+     "uuid": "c5f815e6-85e5-4d12-affd-1be0430aae88",
+     "de": "Der HERR wird herrschen — [Unklar: וח וח] und der Mond wird beschämt werden.",
+     "status": "partial",
+     "uncertain": [
+      "מלך ייי וח וח וחפרה הלבנה"
+     ],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "מלך ייי וח וח וחפרה הלבנה",
+     "sourceReferences": [
+      "Isa 24:23"
+     ]
+    },
+    {
+     "uuid": "fe894e5b-558a-4b89-9f66-3fbb872320a2",
+     "de": "Und der HERR wird herrschen — und ich werde die Hinkende bestimmen …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "ומלך ייי ושמתי הצולעה",
+     "sourceReferences": [
+      "Mic 4:7"
+     ]
+    },
+    {
+     "uuid": "ae410ec8-f953-4495-b889-2a7a6fbe7804",
+     "de": "Der HERR setzte ein — und wenn der HERR einsetzte …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "הקים ייי וכי הקים ייי",
+     "sourceReferences": [
+      "Judg 2:18"
+     ]
+    },
+    {
+     "uuid": "9ca53e65-ca4b-44cb-a73f-03f602a6433a",
+     "de": "Und der HERR wird sich einen König über Israel erwecken. [Die Quelle hat למלך.]",
+     "status": "partial",
+     "uncertain": [
+      "והקים ייי לו למלך על ישראל"
+     ],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "והקים ייי לו למלך על ישראל",
+     "sourceReferences": [
+      "1 Kings 14:14"
+     ]
+    },
+    {
+     "uuid": "f857e031-36b6-48c1-8ee2-ea36a06b013d",
+     "de": "Arm des HERRN — erwache, kleide dich in deine Stärke!",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "זרוע ייי עורי לבשי עוזך",
+     "sourceReferences": [
+      "Isa 51:9"
+     ]
+    },
+    {
+     "de": "und des Ewigen Arm,",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Isaiah 53:1",
+     "uuid": "25c5f8a9-718c-422d-9b7d-17e8654e7612",
+     "source": "וזרוע ייי",
+     "sourceReferences": [
+      "Isa 53:1"
+     ]
+    },
+    {
+     "de": "Kund ward der Ewige, hielt Gericht:",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Philippson",
+     "ref": "Psalms 9:17",
+     "uuid": "c8252196-866d-4138-9b13-b2d20eeb53cf",
+     "source": "נודע ייי משפט עשה",
+     "sourceReferences": [
+      "Ps 9:17"
+     ]
+    },
+    {
+     "uuid": "be031d67-1c58-4276-9358-cde235d4051d",
+     "de": "Er hat gerettet; der HERR hat gerettet — jetzt weiß ich.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "הושיע הושיע ייי עתה ידעתי",
+     "sourceReferences": [
+      "Ps 20:7"
+     ]
+    },
+    {
+     "de": "Und der Ewige wird aufhelfen den Zelten Jehudah's",
+     "status": "draft",
+     "uncertain": [],
+     "method": "aligned-quotation",
+     "edition": "Zunz",
+     "ref": "Zechariah 12:7",
+     "uuid": "0abecd45-866a-4783-b798-4409c8d6c128",
+     "source": "והושיע ייי את אהלי יהודה",
+     "sourceReferences": [
+      "Zech 12:7"
+     ]
+    }
+   ]
+  }
+ }
+}

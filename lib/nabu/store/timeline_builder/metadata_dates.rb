@@ -92,6 +92,10 @@ module Nabu
           "africa-pd" => :structured, # P124-1: each work's edition year (the slavistics-pd
           #                             mold); the imprint rides "imprint" — no place claim
           "agricola" => :structured, # the Korp text's text_datefrom/text_dateto — the work's print year
+          "ainu-ud" => :structured, # each work's own year from upstream's # doc line (the 1898
+          #                           dictionary, Chiri 1923, Dobrotvorsky 1875, the museum's
+          #                           2020–2024 publications), class composition; the Kaga
+          #                           manuscript's century band (class artifact); place = imprint
           "aio" => :structured, # P154: the inscription page's Date field (archon years, ranges,
           #                       centuries — AioDate); place = the Pleiades-linked Original
           #                       location/Findspot. The axis fields ride ONE document per
@@ -467,6 +471,10 @@ module Nabu
           "inel-nganasan" => :structured, # the inel-kamas shape (its coma says Year of recording)
           "inel-nenets" => :structured, # the inel-kamas shape (the same coma keys)
           "inel-selkup" => :structured, # the inel-kamas shape (the same coma keys)
+          "iospe" => :structured, # the origDate envelope (notBefore/notAfter; the template's 0001
+          #                         placeholder gives way to the editor's prose, basis "prose");
+          #                         place = the origin place + its Pleiades id (authority list),
+          #                         the findspot's GeoNames URL beside
           "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
           #                         each text (one-year envelope; a differing tree-ID year rides
           #                         id_year)
@@ -627,7 +635,8 @@ module Nabu
           "ocp" => :structured, # each work's composition span from its introduction (class
           #                       composition, basis introduction) on the version in the
           #                       work's original language; 4Q548's manuscript hand (artifact)
-          "ogham" => :century_prose,
+          "ogham" => :ogham_date, # upstream's typed origDate bounds (notBefore/notAfter), else
+          #                         the century prose of the same element
           "openampd" => :structured, # the header's Julian date (the editors' conversion of the
           #                            Pahlavi date): its year, raw = the Julian prose; the
           #                            Pahlavi date rides date_pahlavi; "Undated" mints none
@@ -643,6 +652,9 @@ module Nabu
           "opengnt" => :work_era, # each NT book's attributed composition era (config/work_eras.yml,
           #                         the rp-byzantine rows, same_as; keyed on metadata "book")
           "openmgh" => :printed_year_text,
+          "or-wikisource" => :structured, # each censused work's composition date (class
+          #                                 composition, the basis in raw: the poem's own dating
+          #                                 or the poet's working life); place = attributed, named
           "otdo" => :date_text_prose, # the header's free-prose Date ("ca. 797, end of the reign of
           #                             Khri srong lde brtsan", "780-800?", "post 763") read into
           #                             an envelope, the prose riding verbatim as the raw
@@ -695,6 +707,8 @@ module Nabu
           #                         19xx, the court testimony's range); place = the dialect's
           #                         town/region localization (Regensburg, Cracow, Prague …)
           "prague-bible-1488" => :structured,
+          "lupac-nt-1440" => :structured, # the manuscript's own 1440 on every run of folios (no
+          #                                 class — the artifact's date); orig_place Bohemia
           "prakrit-texts" => :source_edition_year, # the printed edition each TEI follows
           #                                         (sourceDesc → source_edition.date: Pischel
           #                                         1880, Jacobi 1962), class edition; its
@@ -871,6 +885,8 @@ module Nabu
           #                        composition), else its manuscript period
           "barhebraeus" => :structured, # the Chronography's composition, attributed (1264–1286,
           #                               class composition); place = Maragha, attributed
+          "field-hexapla" => :structured, # the readings' attributed composition (the LXX from c. 280
+          #                               BCE to the 4th-c. notes, class composition); unplaced
           "omoro-soshi" => :structured, # each book's compilation date as the index page states it
           #                               (1531, 1613, 1623; the anthology's span for the two it
           #                               leaves undated; class composition); place = Shuri
@@ -1582,6 +1598,28 @@ module Nabu
           [mentions.map(&:first).min, mentions.map(&:last).max, text.strip]
         end
 
+        # ogham: the stone's origDate carries typed bounds on about one in
+        # five records (notBefore="0400" notAfter="0470"), kept verbatim by
+        # the adapter beside the prose; they are the envelope. A bound that
+        # is no year — "0" (there is no year 0, Nabu::Timeline) or none —
+        # leaves the prose to date the stone.
+        def ogham_date(meta)
+          date = meta["date"]
+          return century_prose(meta) unless date.is_a?(Hash)
+
+          from = typed_year(date["notBefore"])
+          to = typed_year(date["notAfter"])
+          return century_prose(meta) unless from && to && from <= to
+
+          [from, to, date["text"] || "#{date['notBefore']}–#{date['notAfter']}"]
+        end
+
+        def typed_year(raw)
+          Nabu::Timeline.parse_year(raw)
+        rescue Nabu::Timeline::InvalidYear
+          nil
+        end
+
         # "first/second half of the Nth century" folds into the
         # early/late vocabulary BEFORE scanning — otherwise "Second"
         # would read as the 2nd century (the syriac-corpus prose,
@@ -1592,10 +1630,15 @@ module Nabu
               .gsub(/middle\s+of\s+(?:the\s+)?/i, "mid ")
         end
 
+        # An optional half word, then a digit or word ordinal; an ordinal
+        # followed by "half" ("First half, or …", "Second half or late fifth
+        # century") qualifies a century, it names none.
+        CENTURY_MENTION = /(?:(early|mid|late)[- ])?(?:(\d{1,2})(?:st|nd|rd|th)\b|\b([A-Za-z]+)\b)(?!\s+half\b)/i
+
         def century_mentions(text)
           text = fold_half_phrases(text)
           found = []
-          text.scan(/(?:(early|mid|late)[- ])?(?:(\d{1,2})(?:st|nd|rd|th)\b|\b([A-Za-z]+)\b)/i) do |half, digit, word|
+          text.scan(CENTURY_MENTION) do |half, digit, word|
             n = digit ? Integer(digit, 10) : ORDINAL_WORDS.index(word.to_s.downcase)
             next if n.nil? || n.zero?
 

@@ -2,12 +2,12 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes nineteen tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes twenty-one tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
 sign desk, the reference normalizer, passages naming a person, the lemma
-card, browsing documents, authors and works, and coverage —
+card, collocates, keywords, frequency lists, browsing documents, authors, works and the sources, the language desk, and coverage —
 so a model can look things up in your texts, quote them, and cite them,
 without any ability to change the collection.
 
@@ -85,7 +85,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The nineteen tools
+## 2. The twenty-one tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -620,6 +620,23 @@ level, gloss, citations, citations_more?}`, capped (`senses_more` counts
 the senses beyond the cap) — the CLI card's "attestations by sense" block,
 one selection (`Query::Define.held_senses`).
 
+`attest: true` (the CLI's `define --senses`) adds to every entry an
+`attestations` record (`Query::SenseAttestations`), and `nabu_show` of an
+entry urn carries the same record whenever the entry cites anything:
+`{sensed, senses, senses_more?, note?, coverage}`. Each `senses` row is
+one numbered sense — or, where the dictionary attaches no citation to a
+sense, the entry's one flat list (`sensed: false`, said in `note`), and in
+a sensed entry the citations before its first sense (no `path`) —
+`{label?, path?, level?, gloss?, cited, resolved, earliest?, passages?,
+passages_more?}`: `earliest` is the resolved passage with the earliest
+date (`{label, urn, date, date_basis?}`, placed by the midpoint of its
+document's primary date; an edition's print year never orders), `passages`
+the first five oldest first, each with `date`, `date_basis` (present when
+the basis is not the composition date) and `snippet` (the word marked
+`⟪…⟫`). `coverage` is `{citations, resolved, unresolved}`, the unresolved
+counted by reason: "work not held", "reference not parsed", "passage not
+in the held edition".
+
 `root` (contract bump 2026-11-27, the CLI's `define --root`) replaces
 `lemma` with a consonantal Arabic root — Arabic script, Buckwalter as the
 Quranic Arabic Corpus writes it (`rHm`), or DMG as Corpus Coranicum writes
@@ -791,7 +808,11 @@ PlaceRefs reader, one count per document, labeled apart because the
 provenance differs. Counts are **aggregate only** — reading the texts is
 `nabu_search`/`nabu_show`'s job. An honest labelled `unlinked` tail counts
 id-less documents whose captured findspot **text** mentions the name
-(exact substring), never merged into the id-matched holdings. Degradation is the CLI's exactly: with the dump absent on
+(exact substring), never merged into the id-matched holdings. Each card
+also counts its documents by century: `centuries`, each `{century,
+label, documents}`, every document of both lanes counted once in the
+century of its earliest upstream date, and `undated` apart (the command
+prints the same line under the card). Degradation is the CLI's exactly: with the dump absent on
 this box, a numeric id still counts holdings (fact-less card, honest note),
 and a name lookup returns a graceful state note with the sync hint — never an
 error. Since P45-6 lookups read the derived catalog place index (instant;
@@ -1036,6 +1057,23 @@ bounded text; research_private/restricted passages are left out unless
 from the lemma index and its precompiled frequency table; an index
 without that table answers a note, never a scan.
 
+`window` (or `left`/`right`) counts a lemma collocate only within that
+many words of the lemma in the passage's annotation, still once per
+passage; `together` says so. `words: true` reads word forms instead — the
+text as the search index folds it, in a window of five words either side
+by default — and is chosen by itself when no passage carries the lemma
+(`note` says so); `measure` is `logdice` (default), `ll`
+(log-likelihood) or `mi`, and `source`, `from`/`to`/`century` and `tier`
+(`core`, `print`, `all`) narrow the words read. The word-form record
+(`unit: "word forms"`) gives each row's `together`, `passages`, `total`
+(`total_exact: false` where estimated from a seeded sample of the
+scope) and `score`, with the node's `occurrences`, the lines read
+(`read_passages`, `seed`, `cap`), the scope's size, and `partial`: what
+the time budget cut short (an answer is returned as it stands within
+about two seconds of work, and `exact: true` counts the shown totals
+within a ceiling of five and a half). Word counts are aggregate across
+every licence class; no text is returned.
+
 ### `nabu_keywords`
 
 Keywords of one subcorpus against another — the `nabu keywords` list for
@@ -1051,6 +1089,34 @@ lemmas left out by form and, where a part of speech is held (Latin,
 LiLa), closed-class lemmas by it, `left_out` counted, `kept: true` under
 `all_words`; `ranked_by`. `unit` names what is counted. Read from the
 precompiled lemma rollup; an unbuilt rollup answers a note. The record
+carries the equivalent `command`.
+
+`of` and `against_of` (lists of document urns; `lang` not needed) set
+documents against documents, read from the lemma index, every passage,
+one attestation per lemma per passage; `measure` ranks by `ll` (default)
+or `logratio`. A document with no lemma layer is read in an edition of
+the same book that has one, where the alignment registry
+(`config/alignments.yml`) holds both as witnesses of one work:
+`lemmas_from` names, per document asked, the `edition` and `document`
+that gave the lemmas (the SBL Greek New Testament's John is read in the
+TAGNT's). Only where a side still has no lemma are both read as word
+forms, and `unit` says so.
+
+### `nabu_freq`
+
+The commonest words or lemmas of a language (`lang`), a source
+(`source`) or one document (`urn`) — the `nabu freq` list for the
+assistant. Each row carries `count` and `per_million`. Word forms are
+counted as the search index folds the text: exact (`whole: true`) for a
+document or a scope of up to 4,000 passages; past that, a seeded sample
+of 4,000 passages (`sample` gives its size and `seed`; the counts are
+the sample's, the rates read off its words). `from`/`to`/`century` and
+`tier` (`core`, `print`, `all`) narrow the words. `lemma: true` counts
+dictionary forms: a language's from the prepared lemma rollup (exact;
+`century` and `source` narrow, `tier` `gold`/`silver` reads one grade),
+a document's from its passages' lemmas (one attestation per lemma per
+passage). `counted` names the unit, `copies` says that a text held in
+several sources is counted in each. Counts only, no text. The record
 carries the equivalent `command`.
 
 ### `nabu_list`
@@ -1070,6 +1136,43 @@ A held-out licence class is never listed or counted unless
 the equivalent `command` (`nabu list SOURCE --documents|--authors|--works
 … --offset N`).
 
+Two more answers are whole, not paged. `browse: "sources"` is the census:
+every source this box shows (the enabled set and the owner's shelves, as
+`nabu_status` gives them) with its documents, passages, dictionary
+entries, languages and licence classes, each under its heading on the map
+of sources (Greek & Latin, Slavic, Reference & dictionaries, …) with its
+description; the headings come in `groups`, in the map's order. Its
+command is the bare `nabu list` (the counts; `--sources` prints the same
+headings with the descriptions). `browse: "card"` with a `source` is that
+source's card, the bare `nabu list SOURCE`: name, description, the
+licence wording and classes, counts, passages per language (each language
+named), its dictionaries, the dated span (`dated`: documents, from, to)
+and the facets. A private source's card answers a note, like its
+documents.
+
+### `nabu_language`
+
+The language desk — `nabu language CODE` for the assistant. `code` is any
+code the library surfaces: a held language (`lat`), a lect id (`grc:koi`)
+or a code from an etymology list (`zle-ort`). The card carries `name`,
+`family` (or `family_hint`, the family a hyphenated code falls under),
+`descent` — the nabu-lects parent arc, code → root, each step `{code,
+name}` — the curated `note` (or `note_from_family`, the family's note,
+when the code has none of its own), accreted `extras` and per-source
+`witnesses`, `readings` (a collection that reads this code as another
+lect), `holdings` (documents, passages, gold lemma rows, the
+`dictionaries` on its shelf with their entries, etymology edges, documents
+per source), `axes` (the research desks whose dedicated sources hold it),
+and the stage ladder: `stages`, each `{id, tag, name, band, circa,
+reconstructed, documents}` — an empty rung listed with 0 — `registers`
+beside them and `unstaged`, the documents under the bare code. A code the
+library knows nothing of answers a note. `list: true` instead lists every
+held language (corpus documents, gold lemma rows or a dictionary): `code`,
+`name`, `documents`, `lemma_rows`, `dictionaries` (a count), `stored_as`
+when the row sums several stored codes, and the `family`/`branch` the
+pages colour by. Counts only. The record carries the equivalent `command`
+(`nabu language CODE`, `nabu language --list`).
+
 ### `nabu_status`
 
 Coverage of the corpus, and the tool to call to interpret an empty search
@@ -1079,7 +1182,7 @@ state, and what is excluded by default. Each source also carries its
 `description` when the owner's local-source dossier has one (P24-0,
 architecture §16) — a 1–3 sentence account of what the shelf holds, served
 by default because the library's own metadata is useful context for
-deciding where to search. Takes no arguments. The counts are read from
+deciding where to search. `source` (a slug) answers that source's row alone, the CLI's `nabu status SOURCE`, without the census. The counts are read from
 the precompiled aggregates — `source_stats` (its licence-override passage
 counts included, migration 065) and `dictionary_stats` for the per-source
 `entries` and the `dictionary_entries` total (a source whose dictionaries
@@ -1440,6 +1543,7 @@ is the capability-level history.
 | Token senses on a shown passage | `nabu show URN --senses` | `nabu_show` `senses: true` — present-only `senses` per passage record + `sense_entries` | **added 2026-10-22** (pinned, incl. the flag-off byte-identical case) |
 | Arabic root lookup | `nabu define --root ROOT [--scheme]` | `nabu_define` `root` (+ `scheme`) — `Query::Define#by_root` over `Query::RootLink` | **added 2026-11-27** (pinned) |
 | Attestations of one sense of a dictionary entry | `nabu define` "attestations by sense" block (`--long` lifts the per-sense cap) | `nabu_define` / `nabu_show` — present-only `senses` per entry, the same `Query::Define.held_senses` | **added 2026-12-26** (pinned) |
+| Attestations per sense, dated, with coverage | `nabu define --senses` (alias `--attest`; `--long`: every passage) | `nabu_define` `attest: true`; `nabu_show` of an entry urn — `attestations`, the same `Query::SenseAttestations` | **added 2026-12-28** (pinned) |
 | Lookup by meaning | `nabu define --meaning WORD [--lang L]` | `nabu_define` `meaning` (+ `lang`) — the same `Query::MeaningLookup`, headwords only, restricted shelves held out unless `include_restricted` | **added 2026-12-21** (pinned) |
 | Token roots on a shown Quranic passage | `nabu show URN --roots` | — (a `nabu_show` flag would be a further schema bump; the stored tokens already carry `root`, and `nabu_define` `root` answers each) | **documented gap** — MCP exposure pending |
 | Meter line | `nabu show` meter (P44-6/7 enrichments) | `nabu_show` — additive `meter` key on scanned passages | **added P44-3** (pinned) |
@@ -1464,6 +1568,7 @@ is the capability-level history.
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` is the tool's `earliest` (also `nabu_search` `lemma` + `sort: "date"`); spellings, dictionaries and a form's lemma beside the card | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides); **2026-12-27** — `earliest`, `forms`, `dictionaries`, `form_of` for the lemma page |
 | A lemma's collocates | `nabu collocates LEMMA --lang CODE [--with LEMMA] [--tier] [--min] [--limit]` (2026-12-26) | `nabu_collocates` — the same `Query::Collocates`; `with` lists the passages holding both, restricted classes left out unless `include_restricted` | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` ranks the same rows) |
+| A frequency list of words or lemmas | `nabu freq [URN] [--lang CODE] [--source SLUG] [--lemma] [--century N] [--tier] [--limit]` (2026-12-28) | `nabu_freq` — the same `Query::WordFreq` | **added 2026-12-28** — new tool, read-only; the command prints the tool's record |
 | Keywords of one subcorpus against another | `nabu keywords --lang CODE [--century N] [--source SLUG] --against N [--against-lang CODE] [--against-source SLUG] [--min-ratio] [--all-words]` (2026-12-26) | `nabu_keywords` — the same `Query::Keywords`; `reading` states every rule | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` lists the same rows) |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | Tibetan word-segmented rendering | `nabu show <urn> --segmented` (P54-2) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added P54-2** (pinned, incl. the flag-off byte-identical case) |

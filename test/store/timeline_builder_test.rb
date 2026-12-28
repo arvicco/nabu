@@ -546,6 +546,30 @@ module Store
       assert_equal [1200, 1300], [s1[:not_before], s1[:not_after]]
     end
 
+    # Three ogham stones dated to year 0 on the live library: the century
+    # grammar read the "First" of "First half, …" as the first century
+    # (0–100). Upstream's own typed bounds (origDate notBefore/notAfter,
+    # verbatim as the adapter keeps them; strings of the live I-COR-004)
+    # win; an ordinal followed by "half" is no century; a bound of "0" is
+    # no date (there is no year 0) and falls back to the prose.
+    def test_metadata_dates_ogham_typed_bounds_and_half_phrases
+      text = "First half, or the early second half, of the fifth century"
+      seed_metadata_doc("ogham", "urn:nabu:ogham:t1",
+                        { "date" => { "notBefore" => "0400", "notAfter" => "0470", "evidence" => "linguistic",
+                                      "text" => text } })
+      seed_metadata_doc("ogham", "urn:nabu:ogham:t2", { "date" => { "text" => text } })
+      seed_metadata_doc("ogham", "urn:nabu:ogham:t3", { "date" => { "text" => "Second half or late fifth century" } })
+      seed_metadata_doc("ogham", "urn:nabu:ogham:t4",
+                        { "date" => { "notBefore" => "0", "notAfter" => "0", "text" => "Sixth century" } })
+      build!
+      assert_equal [400, 470], timeline_for("urn:nabu:ogham:t1").values_at(:not_before, :not_after)
+      assert_equal [400, 500], timeline_for("urn:nabu:ogham:t2").values_at(:not_before, :not_after),
+                   "the halves qualify the fifth century; no first or second century"
+      assert_equal [450, 500], timeline_for("urn:nabu:ogham:t3").values_at(:not_before, :not_after)
+      assert_equal [500, 600], timeline_for("urn:nabu:ogham:t4").values_at(:not_before, :not_after),
+                   "a bound of 0 is no date: the prose dates the stone"
+    end
+
     def test_metadata_dates_local_library_year_key
       seed_metadata_doc("local-library", "urn:nabu:local-library:b1", { "year" => 2023 })
       build!

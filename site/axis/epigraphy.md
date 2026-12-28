@@ -76,7 +76,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 70 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 74 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
@@ -104,6 +104,7 @@ A source wears every desk it serves — these 70 answer this desk. Holdings are 
 | `extrabiblical` | ETCBC extrabiblical | texts | nc | 13 docs / 1,800 passages |
 | `ig-cyprus` | IG XV 1,1 | inscriptions | attribution | 982 docs / 1,680 passages |
 | `iip` | Inscriptions of Israel/Palestine | inscriptions | nc | 5,499 docs / 17,823 passages |
+| `iospe` | IOSPE³ — Ancient Inscriptions of the Northern Black Sea, third edition (King's College London and the Institute for the History of Material Culture, St Petersburg) | texts | attribution | 3,462 docs / 7,600 passages |
 | `ircyr` | IRCyr2020 | texts | attribution | 5,342 docs / 15,209 passages |
 | `irt` | IRT2021 | texts | attribution | 3,285 docs / 10,465 passages |
 | `isicily` | I.Sicily — the inscriptions of ancient Sicily (Prag, Oxford / ERC Crossreads) | inscriptions | attribution | 6,784 docs / 18,056 passages |
@@ -111,6 +112,7 @@ A source wears every desk it serves — these 70 answer this desk. Holdings are 
 | `kyprianos` | Kyprianos — the Würzburg database of ancient ritual texts and objects (Coptic magical papyri) | texts | attribution | 1,766 docs / 13,428 passages |
 | `latinnow` | LatinNow — inscribed objects of the north-western Roman provinces (LatinNowProjectData) | texts | attribution | 37,106 docs / 37,106 passages |
 | `lexlep` | Lexicon Leponticum | inscriptions | nc | 494 docs / 570 passages |
+| `lexlep-characters` | Lexicon Leponticum | feature module | nc | Lepontic letters — names, sounds and alphabet order on the sign card |
 | `lexlep-words` | Lexicon Leponticum | dictionary | nc | 831 entries |
 | `linear-a-accounting` | An accounting edition of the Linear A administrative documents | texts | attribution | 1,418 docs / 2,376 passages |
 | `memis` | MEMIS — Epigraphic corpus of Medieval and Early Modern inscriptions in Slovenia 1.0 (Pobežin, ZRC SAZU) | inscriptions | attribution | 51 docs / 473 passages |
@@ -131,11 +133,13 @@ A source wears every desk it serves — these 70 answer this desk. Holdings are 
 | `pleiades` | Pleiades — ancient-world gazetteer (place resolver instrument) | feature module | attribution | ancient-world gazetteer behind nabu place and the findspot line |
 | `riig` | RIIG — Recueil informatisé des inscriptions gauloises (Ausonius/ANR) | inscriptions | attribution | 495 docs / 1,357 passages / 1,599 entries |
 | `rundata` | Rundata — Scandinavian Runic-text Database (SRDB, via rundata.info) | inscriptions | odbl | 30,647 docs / 30,645 passages |
+| `rune-poems` | The Norwegian and Icelandic Rune Poems | texts | attribution | 2 docs / 32 passages |
 | `runesdb` | RuneS-DB — runic inscriptions of the Göttingen Academy project RuneS (TEI) | texts | attribution | 983 docs / 1,981 passages |
 | `siddham` | Siddham Epigraphic Archive | texts | attribution | 427 docs / 6,334 passages |
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | inscriptions | nc | 787 docs / 3,097 passages |
 | `sii-clean` | South Indian Inscriptions | texts | attribution | 18,857 docs / 318,813 passages |
 | `tir` | Thesaurus Inscriptionum Raeticarum | inscriptions | nc | 389 docs / 434 passages |
+| `tir-characters` | Thesaurus Inscriptionum Raeticarum | feature module | nc | Raetic letters — names, sounds and alphabet order on the sign card |
 | `tir-words` | Thesaurus Inscriptionum Raeticarum | dictionary | nc | 165 entries |
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | tablets | attribution | 25,287 docs / 433,762 passages |
 | `trismegistos` | Trismegistos TexRelations | feature module | attribution | concordance resolving Trismegistos references across corpora |
@@ -151,7 +155,7 @@ A source wears every desk it serves — these 70 answer this desk. Holdings are 
 | `wiktionary-xpg` | Wiktionary Phrygian | dictionary | attribution | 117 entries |
 | `wiktionary-xpu` | Wiktionary Punic | dictionary | attribution | 119 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `mul` 46,936 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,753 · `xcl` 7,159 · `ett` 6,717 … and 120 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `lat` 770,568 · `grc` 141,817 · `mul` 46,936 · `xna` 36,758 · `eng` 34,915 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,753 · `xcl` 7,159 · `ett` 6,717 … and 123 more (`nabu axis epigraphy` lists all).
 
 ## Terminal setup
 

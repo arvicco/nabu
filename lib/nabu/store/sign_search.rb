@@ -6,6 +6,8 @@ require_relative "../cdli_sign_readings"
 require_relative "../hieroglyphs"
 require_relative "../catalog_write_lock"
 require_relative "indexer"
+require_relative "sign_lists"
+require_relative "sign_search_descent"
 
 module Nabu
   module Store
@@ -35,6 +37,9 @@ module Nabu
     #               description, what the sign depicts (depth 1);
     #               components — the signs a description names by code
     #               ("A ripple of water (N35), written within an oval").
+    #   letter      descent-up / descent-down — a letter's parent and child
+    #               letters across scripts as the Translingual Wiktionary
+    #               entries state them (Store::SignSearchDescent).
     #
     # The build counts first and replaces in one step: every row is staged
     # in a temporary table, and only a non-empty stage replaces the index —
@@ -163,8 +168,21 @@ module Nabu
           end
 
           replace!(catalog, parts, wait)
-          Summary.new(rows: staged, parts: parts, seconds: clock - started)
+          problem = sign_lists!(catalog, canonical_dir, parts)
+          Summary.new(rows: staged, parts: parts, seconds: clock - started, problem: problem)
         end
+      end
+
+      # The per-system sign lists ride the same build (Store::SignLists):
+      # their row count joins the parts; a list build that came out empty
+      # where rows were held is the summary's problem (its rows are kept).
+      def sign_lists!(catalog, canonical_dir, parts)
+        return nil unless SignLists.available?(catalog)
+
+        parts["sign lists"] = SignLists.rebuild!(catalog: catalog, canonical_dir: canonical_dir)
+        nil
+      rescue BuilderWrite::EmptyBuild => e
+        e.message
       end
 
       def report_line(summary)
@@ -282,6 +300,7 @@ module Nabu
         cuneiform(catalog, list, CdliSignReadings.load_default(config: Config.new(canonical_dir)), shelves, &) if list
         signs = Hieroglyphs.load_default(config: Config.new(canonical_dir))
         hieroglyphs(signs, &) if signs
+        SignSearchDescent.each_row(catalog, canonical_dir, &)
       end
 
       # The config shape the sign lists' load_default reads.

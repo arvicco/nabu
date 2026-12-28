@@ -39,10 +39,14 @@ module Nabu
           min: { type: "integer", minimum: 1, description: "Fewest attestations in A (default 5)." },
           min_ratio: { type: "number", description: "Lowest log ratio kept (default 1: twice as frequent)." },
           all_words: { type: "boolean", description: "Keep closed-class words (default false)." },
+          of: { type: "array", items: { type: "string" },
+                description: "A's documents (urns): set documents against documents instead of a language." },
+          against_of: { type: "array", items: { type: "string" }, description: "B's documents (urns), with `of`." },
+          measure: { type: "string", enum: Query::Association::KEYNESS_MEASURES,
+                     description: "With documents: rank by ll (G², default) or logratio." },
           limit: { type: "integer", minimum: 1, maximum: KEYWORDS_MAX_LIMIT,
                    description: "Rows returned (default #{KEYWORDS_DEFAULT_LIMIT})." }
         },
-        required: %w[lang],
         additionalProperties: false
       }.freeze
 
@@ -58,6 +62,8 @@ module Nabu
       # nabu_keywords: Query::Keywords under an MCP shape. An unbuilt rollup
       # is a corpus STATE (a note, never isError).
       def keywords(args)
+        return document_keywords(args) if args.key?("of") || args.key?("against_of")
+
         target, reference = keyword_sides(args)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         grade = string_arg(args, "tier")
@@ -111,6 +117,59 @@ module Nabu
                           { lemma: row.lemma, in_a: row.count_a, in_b: row.count_b, g2: row.g2.round(1),
                             log_ratio: row.log_ratio.round(2) }
                         end))
+      end
+
+      # Documents against documents: Query::DocumentKeywords, a document
+      # with no lemma read in a lemmatized edition of the same book where
+      # the alignment registry knows one (`lemmas_from` names it).
+      def document_keywords(args)
+        of, against = %w[of against_of].map { |key| urn_list(args, key) }
+        raise InvalidArguments, "of and against_of each name one document or more" if of.empty? || against.empty?
+
+        measure = string_arg(args, "measure") || "ll"
+        unless Query::Association::KEYNESS_MEASURES.include?(measure)
+          raise InvalidArguments, "measure is one of #{Query::Association::KEYNESS_MEASURES.join(', ')}"
+        end
+
+        catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
+        fulltext = resolve(@fulltext) or return note(LEMMA_REBUILDING_NOTE)
+        result = Query::DocumentKeywords.new(catalog: catalog, fulltext: fulltext, alignments: resolve(@alignments))
+                                        .run(of: of, against: against, measure: measure,
+                                             min: clamp(args["min"], default: Query::Keywords::DEFAULT_MIN,
+                                                                     max: Float::INFINITY),
+                                             limit: clamp(args["limit"], default: KEYWORDS_DEFAULT_LIMIT,
+                                                                         max: KEYWORDS_MAX_LIMIT))
+        raise InvalidArguments, "no document #{result.missing.join(', ')}" if result.status == :missing
+
+        json(document_keywords_payload(result))
+      end
+
+      def urn_list(args, key)
+        values = args[key]
+        return [] if values.nil?
+        raise InvalidArguments, "#{key} is a list of document urns" unless values.is_a?(Array) && values.all?(String)
+
+        values.map(&:strip).reject(&:empty?)
+      end
+
+      def document_keywords_payload(result)
+        words = result.unit == :words
+        side = ->(one) { { documents: one.urns, passages: one.passages, counted: one.attestations } }
+        record = { type: "keywords", status: result.status.to_s, a: side.call(result.a), b: side.call(result.b),
+                   unit: words ? "running words (no lemma layer covers these documents)" : "passage attestations",
+                   measures: "G² (log-likelihood, Dunning 1993) and the log ratio (Hardie 2014)",
+                   ranked_by: result.measure == "logratio" ? "log ratio, among G² 3.84 or more" : "G²",
+                   lemmas_from: result.lemmas_from.to_h do |urn, choice|
+                     [urn, { edition: choice.label, document: choice.urn }]
+                   end }
+        return record.merge(note: "a side holds no lemmatized passage") if result.status == :empty
+
+        record.merge(passing: result.candidates, min: result.min,
+                     rows: result.rows.map do |row|
+                       { (words ? :word : :lemma) => row.lemma, in_a: row.count_a, in_b: row.count_b,
+                         per_million_a: row.rate_a.round(1), per_million_b: row.rate_b.round(1),
+                         g2: row.log_likelihood.round(1), log_ratio: row.log_ratio.round(2) }
+                     end)
       end
 
       def keyword_side(side, labels)

@@ -7353,10 +7353,10 @@ class CLITest < Minitest::Test
 
       out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:a:1]) }
       assert_nil status
-      assert_match(/lect: grc:koi \(probable — rule pap-stage, approximation\)/, out)
+      assert_match(/lect: grc:koi \(probable — rule pap-stage\)$/, out)
 
       out_doc, _err_d, = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:a]) }
-      assert_match(/facets: genre=epitaph \(titsep\?\) · lect=grc:koi \(probable — rule pap-stage, approximation\)/,
+      assert_match(/facets: genre=epitaph \(titsep\?\) · lect=grc:koi \(probable — rule pap-stage\)/,
                    out_doc, "the document facets line glosses the lect facet the same way")
 
       out_b, _err_b, = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b:1]) }
@@ -7876,6 +7876,19 @@ class CLITest < Minitest::Test
       assert_match(/clarify "urn:h:od:1\.1" — a reference/, out)
       assert_match(/resolves to urn:h:od:1\.1 \(passage\)/, out)
       assert_match(/citation shape: 1 passage/, out)
+    end
+  end
+
+  # The one box's decision, printed first: what the input was taken for and
+  # the command that answers it, then the other readings.
+  def test_clarify_prints_what_it_took_the_input_for_and_its_command
+    with_parallels_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[clarify urn:h:od:1.1]) }
+      assert_nil status
+      assert_match(/^taken as a passage address.* → nabu show urn:h:od:1\.1$/, out)
+      out, _err, status = with_config(config) { run_cli(%w[clarify zzyzx]) }
+      assert_nil status
+      assert_match(/^taken as a word → nabu search zzyzx --limit 20$/, out)
     end
   end
 

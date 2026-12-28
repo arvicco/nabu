@@ -1,0 +1,17 @@
+rune-poems:
+  adapter: Nabu::Adapters::RunePoems
+  adopted: "2026-12-28"
+  axes: [germanic, epigraphy]
+  wired: true
+  # The Norwegian and Icelandic Rune Poems (Bruce Dickins, Runic and
+  # Heroic Poems of the Old Teutonic Peoples, Cambridge 1915) from English
+  # Wikisource's "Rune poems" page, fetched raw under /wiki/ (the robots
+  # file disallows /w/ and the API for all agents). Two documents of 16
+  # stanzas, one per rune of the younger futhark, each with Dickins'
+  # translation; the page's Anglo-Saxon poem (held as aspr A12) and the
+  # Abecedarium Nordmannicum are skipped by rule. {{PD-US}} text, CC BY-SA
+  # transcription → attribution. Linked from the runic sign card at each
+  # rune's stanza (config/sign_texts.yml).
+  sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date; medieval poems (the Norwegian of the late 12th–13th century, the Icelandic in 15th-century manuscripts)"

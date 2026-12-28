@@ -166,6 +166,20 @@ module Nabu
         lead + results.reject { |result| led.include?(result.urn) }
       end
 
+      # The search tier on any page +searcher+ served: a ranked page whole
+      # (#search_order); a page too common to rank whose leading hits hold
+      # the query as one phrase (Search#phrase_lead) on those hits only,
+      # the sample after them as drawn; any other sampled page as it is.
+      def page_order(results, searcher:, **)
+        lead = searcher.respond_to?(:phrase_lead) ? searcher.phrase_lead : nil
+        return search_order(results, searcher: searcher, **) if searcher.rank_note.nil?
+        return results unless lead&.positive?
+
+        head = search_order(results.first(lead), searcher: searcher, **)
+        shown = head.to_set(&:urn)
+        head + results.drop(lead).reject { |result| shown.include?(result.urn) }
+      end
+
       # The earliest-composed holders in +pool+, the work's own line first
       # (#own_line_first); [] when no holder is dated.
       def leading(pool, keys, catalog:, copies:)

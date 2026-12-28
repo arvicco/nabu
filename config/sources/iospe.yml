@@ -1,0 +1,28 @@
+iospe:   # 02-sources row 970
+  adapter: Nabu::Adapters::Iospe
+  adopted: "2026-12-28"
+  axes: [epigraphy, classical]
+  siblings: ["-en", "-ru", "-uk"]  # record ids are <vol>.<n>[a-z] (2.1.1.15) — never these tails
+  translations: true  # the -en/-ru/-uk translation siblings (English on 913 records, Russian 933)
+  wired: true
+                 # bin/nabu sync iospe — a sparse clone of
+                 # kiln/webapps/ROOT/content/xml/tei/inscriptions/ and the two place
+                 # authority lists (not the 87 MB Kiln application). EXPECT 3,462 docs
+                 # (1,605 records — 408 metadata-only — + 1,857 translation siblings:
+                 # eng 913 · rus 933 · ukr 11) / 7,600 passages (5,322 edition lines +
+                 # 2,278 translation paragraphs), 0 errored, 1 skipped by rule
+                 # (encoding-desc.xml). Eyeball nabu show urn:nabu:iospe:3.100 (the
+                 # Chersonesos oath) and urn:nabu:iospe:3.100-en, probe nabu search
+                 # "Χερσονασιτᾶν", then flip.
+  # IOSPE³ — Ancient Inscriptions of the Northern Black Sea, third edition
+  # (King's College London with the Institute for the History of Material
+  # Culture, St Petersburg; kingsdigitallab/iospe; iospe.kcl.ac.uk): the Greek
+  # and Latin inscriptions of Tyras, Olbia and Berezan, Chersonesos and the
+  # Byzantine Crimea. One EpiDoc record per inscription; line passages; origDate
+  # envelope (the template's 0001 placeholder read from the editor's prose);
+  # origin place → Pleiades and findspot → GeoNames through the upstream
+  # authority lists; summary genre. Licence: the repository root's MIT
+  # License (King's Digital Lab, 2023), taken at face value → attribution.
+  sync_policy: manual
+  tier: core
+  tier_reason: "date line: 48 of 1,508 dated records have an upper bound of 1500 or later (late Byzantine Crimea, a few to the 18th century; dry parse 2026-12-28), far under the 90% line"
