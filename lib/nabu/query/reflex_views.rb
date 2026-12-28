@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative "mimation"
 require_relative "../store/indexer"
 require_relative "../store/reflex_descent"
 require_relative "../store/lemma_frequencies"
@@ -87,7 +88,9 @@ module Nabu
         counts = attestation_counts(rows)
         dedupe(rows).map do |row|
           by_word = counts[[row.fetch(:language), row.fetch(:word_folded)]]
-          tiers = by_word || counts[[row.fetch(:language), row.fetch(:roman_folded)]] || {}
+          by_roman = counts[[row.fetch(:language), row.fetch(:roman_folded)]] unless by_word
+          other, by_other = other_spelling(row, counts) unless by_word || by_roman
+          tiers = by_word || by_roman || by_other || {}
           View.new(
             lang_code: row.fetch(:lang_code), language: row.fetch(:language),
             word: row.fetch(:word), roman: row.fetch(:roman),
@@ -96,7 +99,8 @@ module Nabu
             equivalence_count: tiers[Store::Indexer::EQUIVALENCE_TIER],
             borrowed: row[:borrowed], uncertain: row[:uncertain], relation: row[:relation],
             counted_form: if by_word then row.fetch(:word)
-                          elsif tiers.any? then row.fetch(:roman)
+                          elsif by_roman&.any? then row.fetch(:roman)
+                          elsif by_other then other
                           end
           )
         end
@@ -145,11 +149,26 @@ module Nabu
         rows.group_by { |row| row.fetch(:language) }.each_with_object({}) do |(language, group), out|
           next if language.nil?
 
-          folded = group.flat_map { |row| [row.fetch(:word_folded), row.fetch(:roman_folded)] }.compact.uniq
+          folded = group.flat_map { |row| [row.fetch(:word_folded), row.fetch(:roman_folded)] }.compact
+                        .flat_map { |form| Mimation.variants(form, language: language) }.uniq
           next if folded.empty?
 
           count_tiers(language, folded, out)
         end
+      end
+
+      # An Akkadian reflex cited with mimation (kalbum) counts under the
+      # lemma spelled without it (kalbu), and the reverse (Query::Mimation):
+      # [the spelling counted, its tiers], or nil.
+      def other_spelling(row, counts)
+        language = row.fetch(:language)
+        [row.fetch(:word_folded), row.fetch(:roman_folded)].compact.each do |form|
+          Mimation.variants(form, language: language).drop(1).each do |other|
+            tiers = counts[[language, other]]
+            return [other, tiers] if tiers
+          end
+        end
+        nil
       end
 
       def count_tiers(language, folded, out)

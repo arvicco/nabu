@@ -161,6 +161,34 @@ module Query
       views.find { |v| v.language == "lat" && v.word == word } || flunk("lat #{word} view missing")
     end
 
+    # Akkadian citation forms are written with and without mimation:
+    # Wiktionary's Proto-Semitic *kalb- lists 𒌨 (kalbum), ORACC's gold
+    # lemma is kalbu. The reflex counts under the form without the final
+    # m, and says that is the spelling counted.
+    def test_an_akkadian_reflex_with_mimation_counts_under_the_citation_form_without_it
+      @catalog[:dictionary_reflexes].insert(
+        dictionary_entry_id: bog_entry_id, seq: 98, lang_code: "akk", language: "akk",
+        word: "𒌨", roman: "kalbum", word_folded: Nabu::Normalize.search_form("𒌨", language: "akk"),
+        roman_folded: "kalbum"
+      )
+      make_passages(source: @gold, language: "akk", lemma: "kalbu", form: "kal-bu", count: 4)
+      rebuild!
+
+      views = Nabu::Query::ReflexViews.new(catalog: @catalog, fulltext: @fulltext).for_entry(bog_entry_id)
+      kalbum = views.find { |v| v.language == "akk" } || flunk("akk view missing")
+      assert_equal 4, kalbum.attested_count
+      assert_equal "kalbu", kalbum.counted_form
+
+      # And the walk from the attested word reaches the entry that lists it
+      # with mimation: etym kalbu → the root listing 𒌨 (kalbum).
+      reached = Nabu::Query::Etym.new(catalog: @catalog, fulltext: @fulltext, lects: nil).run("kalbu", lang: "akk")
+      assert_includes reached.map(&:urn), BOG_URN
+      everywhere = Nabu::Query::Etym.new(catalog: @catalog, fulltext: @fulltext, lects: nil).run("kalbu")
+      assert_includes everywhere.map(&:urn), BOG_URN
+      latin = Nabu::Query::Etym.new(catalog: @catalog, fulltext: @fulltext, lects: nil).run("kalbu", lang: "lat")
+      refute_includes latin.map(&:urn), BOG_URN, "only Akkadian rows are asked the other spelling"
+    end
+
     def test_equivalence_count_rides_labeled_beside_the_gold_count
       seed_lat_reflex("deus")
       make_passages(source: @gold, language: "lat", lemma: "deus", form: "dei", count: 2)

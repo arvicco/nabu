@@ -3,6 +3,7 @@
 require_relative "../normalize"
 require_relative "reflex_views"
 require_relative "record_labels"
+require_relative "mimation"
 
 module Nabu
   module Query
@@ -146,6 +147,7 @@ module Nabu
         return nil if results.empty?
 
         @nodes = {}
+        @aliases = {}
         @edges = []
         @parents = @depths = @tree_edges = @children = nil
         @entered = Set.new
@@ -203,10 +205,12 @@ module Nabu
       end
 
       def joins?(result, query)
-        return true if @nodes.key?(entry_key(result))
+        return true if known_id(result.language, result.headword, nil)
 
         matched = result.matched_reflex
-        matched && key(matched.language, matched.word) == query.id
+        return false unless matched
+
+        (known_id(matched.language, matched.word, matched.roman) || key(matched.language, matched.word)) == query.id
       end
 
       def add_entry(result, depth = 0)
@@ -327,12 +331,36 @@ module Nabu
       end
 
       def fetch_node(language, word, roman, lang_code:)
-        id = key(language || lang_code, word)
+        code = language || lang_code
+        id = known_id(code, word, roman) || key(code, word)
         @nodes[id] ||= Node.new(id: id, form: word, roman: roman, language: language, lang_code: lang_code,
                                 reconstructed: word.to_s.start_with?("*") || reconstructed_code?(language),
                                 order: @nodes.size)
         @nodes[id].roman ||= roman
+        citation_keys(code, word, roman).each { |alias_key| @aliases[alias_key] ||= id }
         @nodes[id]
+      end
+
+      # The id of the node already holding this word, or nil: its own key,
+      # else (Akkadian) a node holding the same citation form with or
+      # without mimation, in transliteration or as the romanization of a
+      # cuneiform spelling (kalbu, 𒌨 kalbum).
+      def known_id(language, word, roman)
+        id = key(language, word)
+        return id if @nodes.key?(id)
+
+        citation_keys(language, word, roman).lazy.filter_map { |alias_key| @aliases[alias_key] }.first
+      end
+
+      # "language|citation form" for an Akkadian word and its romanization
+      # (Query::Mimation); none for any other language.
+      def citation_keys(language, word, roman)
+        return [] unless Mimation.akkadian?(language)
+
+        [word, roman].compact.map do |form|
+          code, folded = key(language, form).split("|", 2)
+          "#{code}|#{Mimation.citation(folded, language: code)}"
+        end.uniq
       end
 
       # "language|folded form" — the asterisk and a trailing hyphen are
