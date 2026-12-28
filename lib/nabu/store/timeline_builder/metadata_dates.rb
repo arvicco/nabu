@@ -58,9 +58,8 @@ module Nabu
       #     archive: reign volume → regnal span, stated span, corpus band,
       #     and the archive's findspot).
       #   :place_only — no date reading at all; the source registers for
-      #     the PLACE lane below (ogham P104-1: its "date" is free prose,
-      #     honestly unparsed, but the place hash carries townland/county/
-      #     country + WGS84 "geo" + logainm refs).
+      #     the PLACE lane below (rsti, etrulab, the TITUS findspot pages:
+      #     no date upstream, but a place the lane reads).
       #
       # == The composition class (aggressive-mining law grade 2, ruled 2026-09-26)
       #
@@ -76,8 +75,9 @@ module Nabu
       #     arithmetic stays deliberately out — accession conventions are
       #     judgment, the envelope is upstream's claim); broken/uncertain
       #     years fall through to the period band.
-      # (Ogham's free-prose "date" stays deliberately unparsed — the source
-      # registers :place_only for its coordinates lane, P104-1.)
+      # (Ogham reads :ogham_date — upstream's typed origDate bounds, else the
+      # century prose of the same element; its place hash still feeds the
+      # place lane.)
       module MetadataDates
         # slug => shape (the audit roster; a new metadata-dating source
         # registers here and the health lane-drift check flags it if it
@@ -1948,9 +1948,8 @@ module Nabu
           [band["not_before"], band["not_after"], band["raw"], "era"]
         end
 
-        # ogham (P104-1): no date lane at all — the "date" is free prose
-        # ("Fifth century…"), honestly unparsed; registration serves the
-        # place hash (townland/county/country + geo + logainm) alone.
+        # No date lane at all: registration serves the source's place
+        # alone (the :place_only shape above).
         def place_only(_meta)
           [nil, nil, nil]
         end
