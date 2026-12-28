@@ -42,7 +42,12 @@ module Nabu
       bucketed by EARLIEST year (a ranged papyrus lands in its first century), so
       the footer names how many span more than one century. Most of the corpus is
       undated (papyri via HGV, Slovene goo300k/IMP carry dates); undated
-      documents are simply absent here, never an error.
+      documents are simply absent here, never an error. Under --lang, a
+      reference work about the language written in another (a grammar,
+      dictionary or word list on the kind axis, dated from 1500 on, filed
+      with a second language: Wright's Gothic grammar of 1910) is no text
+      of its century: it is left out, its words out of the rate too, and a
+      line says how many.
 
       Per million words: for a query of one word, or one prefix (στρατηγ*
       counts every word beginning with στρατηγ), each century also shows the
@@ -302,7 +307,17 @@ module Nabu
         end
         multi = result.multi_century.positive? ? "; #{commafy(result.multi_century)} span multiple centuries" : ""
         say "  #{commafy(result.total_documents)} dated documents (bucketed by earliest year#{multi})"
+        print_century_reference_works(result.reference_works)
         print_century_rate_basis(result, language_name)
+      end
+
+      # The modern reference works about the language left out
+      # (Query::ReferenceWorks), counted.
+      def print_century_reference_works(count)
+        return unless count.positive?
+
+        say "  #{commafy(count)} #{count == 1 ? 'reference work' : 'reference works'} about the language left out " \
+            "(a grammar, dictionary or word list from 1500 on, written in another language: no text of its century)"
       end
 
       def century_documents(count)

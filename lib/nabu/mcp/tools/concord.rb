@@ -329,6 +329,10 @@ module Nabu
         block = { centuries: centuries, total_documents: result.total_documents,
                   multi_century: result.multi_century,
                   dated: "a document counts in the century of its earliest year; undated documents are absent" }
+        # reference_works_left_out: present when a language was given and
+        # modern grammars, dictionaries or word lists about it, written in
+        # another language, were left out (Query::ReferenceWorks).
+        block[:reference_works_left_out] = result.reference_works if result.reference_works.positive?
         if rated
           block[:per_million] = "matching words (#{result.terms.join(', ')}; a repeat counted each time) ÷ every " \
                                 "word of the dated documents of the same century, language and licence × " \

@@ -8073,3 +8073,19 @@ sources:
       "indulgence treatise": theology/treatise  # the treatise on the Portiuncula indulgence
       "papal rule": legal/law                 # the bulls Supra montem (1289) and Felicis
       #                                         recordationis (1309): the rule of the Third Order
+  local-library:      # the owner's shelf: each collection's manifest.yml files its items under a
+    #                   collection named for what they are (census 2026-12-28, 159 live documents).
+    #                   The grammars, dictionaries and lexica are modern reference works about the
+    #                   languages they are filed under; the kind lets the diachrony tell them from
+    #                   the languages' texts (Query::ReferenceWorks).
+    metadata: collection
+    map:
+      "grammars": lexical/grammar             # 29 — grammars, handbooks, paradigms (Wright's Gothic)
+      "dictionaries": lexical/word-list       # 34 — dictionaries and lexicons
+      "lexica": lexical/word-list             # 3
+      "articles": scholarly                   # 29 — articles and monographs of the field
+    deliberate:
+      "editions": "an edition of texts of every kind (inscriptions, chronicles, poetry) — the shelf
+        names the item's form, not what the text is (59)"
+      "translations": "translations of texts of every kind — the shelf names the item's form, not
+        what the text is (5)"
