@@ -95,13 +95,20 @@ each item carries the label strip and opens in Read.
   with this one (`nabu parallels`), the ten closest, those composed
   earlier marked "written earlier", copies held in several sources
   folded into one line, the shared words under each. A passage of up to
-  fifteen words is compared when the page opens; a longer one waits for
-  the *Look for passages sharing its wording* button, since every four
-  words are looked up across the whole library (an Iliad line takes about
-  two seconds, a 21-word sentence of Caesar about thirty, a page-long
-  translation block several minutes), and the other screens wait
-  meanwhile. Where the passage carries gold lemmas, *Sharing its rare
-  words* adds passages that share two or more of its rare words.
+  forty words is compared when the page opens; a longer one waits for
+  the *Look for passages sharing its wording* button. Up to 64 runs of
+  four words are all looked up; a longer passage has its rarest runs
+  looked up first, at most 320, within about four seconds, and the
+  rare-word comparison is bounded too, so any passage answers within ten
+  seconds (measured on the full library: Matthew 4.4 under half a second,
+  a 21-word sentence of Caesar about two, a 180-word paragraph of Cicero
+  about eight, against a minute before; Butler's page-long Iliad 1.1
+  about five, against ninety). A passage compared only in part says so
+  under the list ("compared on its 320 rarest runs of four words out of
+  640"). The comparison runs on a tool table of its own, so the other
+  screens answer while it looks. Where the passage carries gold lemmas,
+  *Sharing its rare words* adds passages that share two or more of its
+  rare words.
 - *Links*: what the link-mining runs recorded (`nabu links`), one group
   per kind — cross-references, parallels found by a mining run, text
   reuse, shared formulas, cognate lines, translations and the rest —

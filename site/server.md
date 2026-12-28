@@ -96,9 +96,11 @@ count, each item with its label strip and a link that opens it in Read:
 - **Sharing its wording** — the passages held elsewhere that share four
   words in a row with this one, closest first, those written earlier
   marked: beside Matthew 4.4, the Septuagint's Deuteronomy 8.3 and Philo.
-  A short passage is compared at once; a longer one waits for the
-  **Look for passages sharing its wording** button, because comparing a
-  long passage across the whole library can take a minute or more.
+  A passage of up to forty words is compared at once; a longer one waits
+  for the **Look for passages sharing its wording** button. A long
+  passage is compared on its rarest runs of four words first and answers
+  within about ten seconds; when it could compare only part, the panel
+  says how much. The other screens keep answering while it looks.
 - **Links** — what the library's link-mining runs recorded:
   cross-references, text reuse, shared formulas, cognate lines and the
   other kinds.

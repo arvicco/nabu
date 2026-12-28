@@ -114,6 +114,10 @@ Eight screens:
   (cross-references, text reuse and the other kinds, each counted) and
   the dictionary entries that cite it, each opening in Read; it says so
   where none is held, or where no link-mining run has read the source.
+  A passage of up to forty words is compared at once, a longer one on a
+  button, and a long passage is compared on its rarest wording first,
+  within ten seconds, saying when it compared only part; the other
+  screens keep answering meanwhile.
 - **Dictionary** — a word in every dictionary held, grouped: your word
   first, then the similar words a lookup also reached, each named; inside
   each, the languages, and inside a language the senses, glosses that say

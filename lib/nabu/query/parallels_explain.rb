@@ -40,7 +40,8 @@ module Nabu
       # served score exactly). +status+: shared · not_shared (scored gram
       # this passage lacks) · too_common (df at/over the corpus-relative
       # cutoff — the probe stopped there, so df reads as that floor) · stop
-      # (an all-stop-token gram, never probed).
+      # (an all-stop-token gram, never probed) · not_compared (a run the
+      # bounded engine, ParallelsBoundedExplain, did not look up).
       Contribution = Data.define(:gram, :position, :positions, :df, :weight, :contribution, :status)
 
       # The decimal grain of a served score (Parallels#document_hit rounds
@@ -106,6 +107,7 @@ module Nabu
           probed = @gram_index.key?(entry[:gram])
           df = @dfs[entry[:gram]]
           status = if !probed then "stop"
+                   elsif df.nil? then "not_compared"
                    elsif df.zero? || df >= @common_gram_df then "too_common"
                    else "scored"
                    end

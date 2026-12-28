@@ -21,6 +21,9 @@ module Nabu
         "allusion verbatim grams miss). Bounded (default #{PARALLELS_DEFAULT_LIMIT}, max " \
         "#{PARALLELS_MAX_LIMIT}) with an honest note; every hit carries urn, language, license_class, " \
         "and source — PRESERVE the license fields when quoting. `lang`/`license` scope candidates. " \
+        "A long passage has its RAREST runs looked up first, within a time allowed; `compared` says how " \
+        "many runs and rare words were compared of how many, and a cut-short answer carries " \
+        "`partial: true` and says so in its note. " \
         "`explain: true` adds each hit's per-gram score decomposition (gram → df → weight → " \
         "contribution; rows sum to the score exactly, non-contributing grams as zero rows). Hits and " \
         "lemma echoes carry the label fields where held (language_name, lect, family, date, kind, " \
@@ -50,7 +53,7 @@ module Nabu
                                   "per distinct anchor gram — gram, position, positions (anchor " \
                                   "occurrences), df (probe document frequency), weight (1/df), " \
                                   "contribution, status (shared · not_shared · too_common · " \
-                                  "stop). Contributions sum to the hit's score EXACTLY; grams " \
+                                  "stop · not_compared). Contributions sum to the hit's score EXACTLY; grams " \
                                   "adding nothing are explicit zero rows." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
@@ -87,7 +90,9 @@ module Nabu
         end
         # explain: the same engine observed (Query::ParallelsExplain) — every
         # hit additionally decomposed; the plain engine otherwise.
-        engine = args["explain"] == true ? Query::ParallelsExplain : Query::Parallels
+        # Bounded (Query::ParallelsBounded): a long passage's rarest runs
+        # first, inside a time allowed — the answer says what it compared.
+        engine = args["explain"] == true ? Query::ParallelsBoundedExplain : Query::ParallelsBounded
         result = engine.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
                        .run(urn, limit: (limit + 1) * Query::PassageCopies::FOLD_FETCH, lang: args["lang"],
                                  license: license, lect: lect)
@@ -130,8 +135,23 @@ module Nabu
           # Each with its label fields (tools/passage_connections.rb, additive).
           hits: with_urn_labels(catalog, shown.map { |group| parallels_group_payload(group, sources, folded.earlier) }),
           lemma_echoes: with_urn_labels(catalog, shown_echoes.map { |echo| lemma_echo_payload(echo, sources) }),
-          note: parallels_note(result, hits: groups, echoes: echoes, limit: limit)
+          note: parallels_note(result, hits: groups, echoes: echoes, limit: limit),
+          **parallels_compared(result)
         )
+      end
+
+      # What the bounded engine compared (additive): the four-word runs and
+      # the rare words looked up, each of its total, and `partial: true`
+      # when either was cut short (the note says how).
+      def parallels_compared(result)
+        coverage = result.respond_to?(:coverage) ? result.coverage : nil
+        return {} if coverage.nil?
+
+        fields = { compared: { runs: coverage.runs_compared, runs_total: coverage.runs_total,
+                               rarest_first: coverage.ranked,
+                               rare_words: coverage.lemmas_compared, rare_words_total: coverage.lemmas_total } }
+        fields[:partial] = true if coverage.partial?
+        fields
       end
 
       def parallels_group_payload(group, sources, earlier)
@@ -164,7 +184,9 @@ module Nabu
         return "anchor too short for #{Query::Parallels::GRAM_SIZE}-word grams — no parallels" \
           if result.gram_count.zero?
 
+        partial = result.respond_to?(:coverage) ? result.coverage.sentence : nil
         parts = [
+          partial,
           if hits.size > limit
             "more than #{limit} parallels, showing #{limit} — raise limit (max #{PARALLELS_MAX_LIMIT})"
           else
@@ -175,7 +197,7 @@ module Nabu
           "anchor's own copies under anchor.also_held_in; loci = matching passages of its document); " \
           "hits composed before the anchor — its possible sources — come first, flagged composed_earlier; " \
           "PRESERVE the license fields when quoting"
-        ]
+        ].compact
         unless echoes.empty?
           parts << "lemma_echoes: rare-lemma co-occurrence for re-inflected/reordered allusion " \
                    "(present only when the anchor is gold-lemmatized)"

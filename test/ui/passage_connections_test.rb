@@ -197,6 +197,24 @@ module UI
       assert_includes js, 'const parallels = long ? Promise.resolve(null) : api("parallels"'
     end
 
+    # A passage up to forty words is compared at once (measured: such a
+    # sentence answers in about three seconds); a long one compared on
+    # part of its wording says so under the list.
+    def test_a_passage_compared_on_part_of_its_wording_says_so
+      answers = panel("#{GRC}:1.1")
+      data = answers[:parallels].fetch("data").merge(
+        "partial" => true,
+        "compared" => { "runs" => 320, "runs_total" => 640, "rarest_first" => true, "rare_words" => 30,
+                        "rare_words_total" => 41 }
+      )
+      blocks = rendered(answers.merge(parallels: answers[:parallels].merge("data" => data))).fetch("blocks")
+      assert_includes notes(blocks).join("\n"),
+                      "This long passage was compared on its 320 rarest runs of four words out of 640, " \
+                      "and on 30 of its 41 rare words."
+      js = File.read(APP_JS, encoding: Encoding::UTF_8)
+      assert_includes js, "const CONN_AUTO_WORDS = 40;"
+    end
+
     def test_the_panel_says_nothing_a_reader_should_not_see
       text = rendered(panel("#{GRC}:1.1")).fetch("blocks").map { |b| b["text"] }.join("\n")
       refute_match(/--[a-z]|nabu_|MCP|contract/, text)

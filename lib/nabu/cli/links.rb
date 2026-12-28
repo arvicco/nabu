@@ -6,6 +6,7 @@
 # (Query::ParallelsExplain's class note) — only the interactive surfaces
 # require it.
 require_relative "../query/parallels_explain"
+require_relative "../query/parallels_bounded"
 
 module Nabu
   class CLI < Thor
@@ -62,6 +63,14 @@ module Nabu
       TOROT), a second section lists passages sharing ≥2 of its RARE lemmas —
       re-inflected or reordered allusion that verbatim grams miss. Absent (and
       free) for non-lemmatized anchors.
+
+      LONG PASSAGES: a passage of up to 64 distinct grams is compared in full. A
+      longer one has its RAREST grams probed first — they are the selective ones
+      — at most 320, stopping once enough close parallels fill the page or after
+      about 5 seconds; past a row budget the lemma echoes compare only the
+      rarest lemmas. Such an answer ends with a "note: partial —" line saying
+      what was compared ("compared the 320 rarest of 640 four-word runs").
+      (--batch keeps every gram.)
 
       Filters: --lang / --license (exact class) scope candidates; --limit caps
       each list (default 15). --long expands every truncated list — all shared
@@ -200,7 +209,8 @@ module Nabu
       fulltext = open_fulltext(config)
       raise Thor::Error, "no index — run nabu sync or nabu rebuild" unless catalog && fulltext
 
-      engine = options[:explain] ? Nabu::Query::ParallelsExplain : Nabu::Query::Parallels
+      # The bounded interactive engine (Query::ParallelsBounded), as the tool.
+      engine = options[:explain] ? Nabu::Query::ParallelsBoundedExplain : Nabu::Query::ParallelsBounded
       limit = options[:limit].to_i
       result = engine.new(catalog: catalog, fulltext: fulltext)
                      .run(urn, limit: limit * Nabu::Query::PassageCopies::FOLD_FETCH,
@@ -557,6 +567,8 @@ module Nabu
         say "#{groups.size} #{groups.size == 1 ? 'parallel' : 'parallels'} " \
             "from #{result.gram_count} grams (evidence is diacritic-folded)"
         print_parallels_fold_note(folded, groups)
+        partial = result.respond_to?(:coverage) ? result.coverage.sentence : nil
+        say "note: partial — #{partial}" if partial
         echoes = folded.lemma_echoes.first(limit)
         print_lemma_echoes(echoes, long: long) unless echoes.empty?
       end

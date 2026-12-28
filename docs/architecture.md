@@ -2399,6 +2399,25 @@ translations self-exclude (no shared folded tokens across languages), and a
 same-language other edition of the anchor's work is a wanted corroborating
 hit, not excluded.
 
+**Bounds of the interactive engine (`Query::ParallelsBounded`).** The
+interactive surfaces (CLI, the tool, the Read panel) run the engine under
+bounds; the batch miner keeps the unbounded engine (the bounds live in
+their own file, outside the miner's stamped code closure). A passage of up
+to 64 distinct grams is compared in full, its answer the unbounded
+engine's byte for byte; a longer one has its grams ranked by rarity (each
+word's frequency counted up to 20,000 passages, the gram ranked by its
+rarest word) and probed rarest first — at most 320, stopping once enough
+passages share eight grams to fill the page, or after about four seconds.
+The lemma echoes read only (passage, lemma) pairs from the postings index,
+rank their candidates before joining them to the catalogue and join them
+best first in batches until no candidate left can enter the page (the same
+answer as joining all — this was most of the time, 10–45 s on a Latin
+sentence), count each lemma's frequency only up to the cutoff, and past
+800,000 lemma rows compare the rarest lemmas only. Whatever was cut short
+is said: the result's `coverage` (`compared` and `partial: true` on the
+tool, a "note: partial —" line on the command line, a note under the
+panel's list).
+
 **Second signal — rare-lemma co-occurrence (design §1 option c).** For the
 gold-lemmatized slice, `lemma_echoes` lists passages sharing ≥2 of the
 anchor's RARE lemmas (global df ≤ `RARE_LEMMA_DF`), rarity-weighted — the
