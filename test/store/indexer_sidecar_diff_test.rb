@@ -132,7 +132,7 @@ module Store
       db[table].all.map { |row| row.sort_by { |key, _| key } }.sort_by(&:inspect)
     end
 
-    COMPARED = %i[passage_lemmas lemma_frequencies fts_row_shas char_postings passage_chars
+    COMPARED = %i[passage_lemmas lemma_frequencies lemma_frequency_totals fts_row_shas char_postings passage_chars
                   reflex_root_stats].freeze
 
     # +postings_stale+: the run revised rows of a mixed-script source (or

@@ -141,8 +141,9 @@ module Query
       assert_equal 0, without.lemma_rows, "no fulltext handle degrades to zero, honestly"
       # The cell is the precompiled silver total (42.6M rows on the live
       # library: the count over passage_lemmas cost ~17 s); a fulltext
-      # predating the rollup counts the rows live.
-      fulltext[:lemma_frequencies].where(tier: "silver").update(passage_count: 50)
+      # predating the rollup counts the rows live. It is read from the
+      # rollup's totals (one row per language and tier).
+      fulltext[:lemma_frequency_totals].where(tier: "silver").update(passage_count: 100)
       planted = Nabu::Query::List.new(catalog: @catalog, fulltext: fulltext)
                                  .census.find { |r| r.slug == "local-lemmas" }
       assert_equal 100, planted.lemma_rows, "read from the rollup, never re-counted"

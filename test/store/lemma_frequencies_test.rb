@@ -202,6 +202,121 @@ module Store
       refute(freq_rows.any? { |r| r[:lemma_folded] == "unicum" }, "a zeroed row is pruned")
     end
 
+    # -- the totals: one row per (language, tier) ------------------------------
+
+    def totals_rows
+      @fulltext[Nabu::Store::LemmaFrequencies::TOTALS_TABLE]
+        .order(:language, :tier).select(:language, :tier, :passage_count).all
+    end
+
+    # The totals the readers would sum from the big table, grouped the same way.
+    def summed_totals
+      @fulltext[Nabu::Store::LemmaFrequencies::TABLE]
+        .group(:language, :tier).order(:language, :tier)
+        .select(:language, :tier, Sequel.function(:sum, :passage_count).as(:passage_count)).all
+    end
+
+    def reader_answers
+      freq = Nabu::Store::LemmaFrequencies
+      { gold_total: freq.gold_total(@fulltext),
+        silver: freq.tier_total(@fulltext, "silver"),
+        none: freq.tier_total(@fulltext, "equivalence"),
+        languages: freq.gold_language_totals(@fulltext),
+        lat: freq.gold_language_total(@fulltext, "lat"),
+        missing: freq.gold_language_total(@fulltext, "xxx"),
+        ranked: freq.gold_languages(@fulltext),
+        layer: freq.language_total(@fulltext, language: "grc", tiers: %w[gold silver]) }
+    end
+
+    def seed_three_languages
+      seed_two_docs
+      make_passage(make_document(urn: "urn:g", language: "grc"),
+                   urn: "urn:g:1", sequence: 0, language: "grc", lemmas: %w[λογος και])
+    end
+
+    def test_rebuild_derives_the_totals_per_language_and_tier
+      seed_three_languages
+      rebuild!
+
+      assert_equal summed_totals, totals_rows
+      assert_equal [{ language: "grc", tier: "gold", passage_count: 2 },
+                    { language: "grc", tier: "silver", passage_count: 1 },
+                    { language: "lat", tier: "gold", passage_count: 4 }], totals_rows
+    end
+
+    # The readers answer from the totals: a changed total is what they
+    # return (proof that the big table is not summed).
+    def test_readers_answer_from_the_totals
+      seed_three_languages
+      rebuild!
+      @fulltext[Nabu::Store::LemmaFrequencies::TOTALS_TABLE].where(language: "lat").update(passage_count: 40)
+
+      answers = reader_answers
+      assert_equal 42, answers[:gold_total]
+      assert_equal 40, answers[:lat]
+      assert_equal [["lat", 40], ["grc", 2]], answers[:ranked]
+    end
+
+    # A fulltext without the totals (or with an empty totals table)
+    # answers as before, from the sum over the big table — the same numbers.
+    def test_readers_fall_back_to_the_sum_when_the_totals_are_missing_or_empty
+      seed_three_languages
+      rebuild!
+      with_totals = reader_answers
+      assert_equal({ gold_total: 6, silver: 1, none: 0, languages: { "grc" => 2, "lat" => 4 }, lat: 4,
+                     missing: 0, ranked: [["lat", 4], ["grc", 2]], layer: 3 }, with_totals)
+
+      @fulltext[Nabu::Store::LemmaFrequencies::TOTALS_TABLE].delete
+      assert_equal with_totals, reader_answers, "an empty totals table falls back to the sum"
+      @fulltext.drop_table(Nabu::Store::LemmaFrequencies::TOTALS_TABLE)
+      assert_equal with_totals, reader_answers, "a missing totals table falls back to the sum"
+    end
+
+    # The indexer keeps the totals: a source re-indexed through the
+    # incremental path leaves them equal to a wholesale derivation.
+    def test_refresh_source_keeps_the_totals_equal_to_wholesale
+      seed_three_languages
+      rebuild!
+      before = totals_rows
+      Nabu::Store::Passage.first(urn: "urn:d1:2").update(withdrawn: true)
+      make_passage(Nabu::Store::Document.first(urn: "urn:d1"), urn: "urn:d1:3", sequence: 2, lemmas: %w[castra])
+      Nabu::Store::Indexer.refresh_source!(catalog: @catalog, fulltext: @fulltext,
+                                           slug: "proiel", lemma_tiers: { "auto" => "silver" })
+
+      refute_equal before, totals_rows, "the change must move a total"
+      assert_equal summed_totals, totals_rows
+      incremental = totals_rows
+      rebuild!
+      assert_equal totals_rows, incremental
+    end
+
+    # The silver layer's own frequency upserts move the totals too.
+    def test_added_counts_move_the_totals
+      seed_three_languages
+      rebuild!
+      Nabu::Store::LemmaFrequencies.add_counts!(@fulltext, { %w[frons lat silver] => 2, %w[sum lat gold] => 1 })
+
+      assert_equal summed_totals, totals_rows
+      assert_equal({ language: "lat", tier: "silver", passage_count: 2 },
+                   totals_rows.find { |row| row[:language] == "lat" && row[:tier] == "silver" })
+    end
+
+    # The builder alone (rake builders:lemma_totals): fills a fulltext
+    # whose frequency table predates the totals.
+    def test_rebuild_totals_fills_a_fulltext_that_lacks_them
+      seed_three_languages
+      rebuild!
+      @fulltext.drop_table(Nabu::Store::LemmaFrequencies::TOTALS_TABLE)
+
+      assert_equal 3, Nabu::Store::LemmaFrequencies.rebuild_totals!(@fulltext)
+      assert_equal summed_totals, totals_rows
+    end
+
+    def test_rebuild_totals_without_a_frequency_table_returns_nil
+      assert_nil Nabu::Store::LemmaFrequencies.rebuild_totals!(@fulltext)
+      refute @fulltext.table_exists?(Nabu::Store::LemmaFrequencies::TOTALS_TABLE)
+    end
+
     def builder_law_catalog
       seed_two_docs
       rebuild!
@@ -213,5 +328,34 @@ module Store
     def builder_law_starve!(db) = db.drop_table(Nabu::Store::Indexer::LEMMA_TABLE)
 
     def builder_law_rows(db) = db[Nabu::Store::LemmaFrequencies::TABLE]
+  end
+
+  # The totals builder on its own (rake builders:lemma_totals) obeys the
+  # builder law: starved of its frequency rows, it keeps the old totals.
+  class LemmaFrequencyTotalsBuilderTest < Minitest::Test
+    include StoreTestDB
+    include BuilderWriteLaw
+
+    def builder_law_catalog
+      store_test_db
+      fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+      source = Nabu::Store::Source.create(slug: "proiel", name: "PROIEL", adapter_class: "TestAdapter",
+                                          license_class: "open")
+      document = Nabu::Store::Document.create(source_id: source.id, urn: "urn:d", title: "T", language: "lat",
+                                              content_sha256: "x", revision: 1)
+      Nabu::Store::Passage.create(
+        document_id: document.id, urn: "urn:d:1", sequence: 0, language: "lat", text: "sum", text_normalized: "sum",
+        annotations_json: JSON.generate({ "tokens" => [{ "lemma" => "sum", "form" => "sum" }] }),
+        content_sha_raw: "x", revision: 1
+      )
+      Nabu::Store::Indexer.rebuild!(catalog: Nabu::Store::Source.db, fulltext: fulltext, lemma_tiers: {})
+      fulltext
+    end
+
+    def builder_law_build!(db) = Nabu::Store::LemmaFrequencies.rebuild_totals!(db)
+
+    def builder_law_starve!(db) = db[Nabu::Store::LemmaFrequencies::TABLE].delete
+
+    def builder_law_rows(db) = db[Nabu::Store::LemmaFrequencies::TOTALS_TABLE]
   end
 end

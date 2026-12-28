@@ -189,6 +189,29 @@ class BuilderRefreshTest < Minitest::Test
     assert_equal "akk", @catalog[:language_mix].where(document_id: @doc.id).get(:languages)
   end
 
+  # The gold and silver lemma totals ride the refresh: re-summed from the
+  # live index's frequency table (a fulltext that lacks them is filled).
+  def test_refresh_rederives_the_lemma_totals
+    Nabu::Store::Passage.create(document_id: @doc.id, urn: "urn:nabu:seal:1:1", sequence: 1, language: "akk",
+                                text: "t", text_normalized: "t", content_sha_raw: "x",
+                                annotations_json: JSON.generate("tokens" => [{ "lemma" => "šarru", "form" => "t" }]))
+    Dir.mktmpdir do |dir|
+      config = hybrid_config(dir)
+      assert_nil Nabu::Ops::BuilderRefresh.run(catalog: @catalog, config: config).lemma_totals,
+                 "no fulltext file: nothing to sum"
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: fulltext, lemma_tiers: {})
+      fulltext.drop_table(Nabu::Store::LemmaFrequencies::TOTALS_TABLE)
+      fulltext.disconnect
+
+      assert_equal 1, Nabu::Ops::BuilderRefresh.run(catalog: @catalog, config: config).lemma_totals
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+      assert_equal [["akk", "gold", 1]],
+                   fulltext[Nabu::Store::LemmaFrequencies::TOTALS_TABLE].select_map(%i[language tier passage_count])
+      fulltext.disconnect
+    end
+  end
+
   # The artifact-script lane rides the refresh (the replay-hole fix,
   # 2026-10-13): the timeline builder drops EVERY axis row, and before
   # this the refresh never re-derived the artifact-script rows — only a

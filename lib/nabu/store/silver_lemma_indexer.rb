@@ -373,9 +373,8 @@ module Nabu
 
         LemmaFrequencies.create_table!(fulltext) unless fulltext.table_exists?(LemmaFrequencies::TABLE)
         fulltext.transaction do
-          frequencies.each do |(folded, language), count|
-            LemmaFrequencies.upsert(fulltext, [folded, language, TIER], count)
-          end
+          counts = frequencies.to_h { |(folded, language), count| [[folded, language, TIER], count] }
+          LemmaFrequencies.add_counts!(fulltext, counts)
         end
       end
     end

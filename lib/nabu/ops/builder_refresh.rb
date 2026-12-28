@@ -17,7 +17,7 @@ module Nabu
                             :dictionary_stats, :derge_titles,
                             :aes_titles,
                             :lemma_rollups, :works, :form_tables, :century_words, :century_terms,
-                            :passage_strata, :sign_search, :tier_runs)
+                            :passage_strata, :sign_search, :tier_runs, :lemma_totals)
 
       # The builders in run order — each one's wall time is a stage_timings
       # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
@@ -39,6 +39,7 @@ module Nabu
         "derge titles",
         "aes titles",
         "works",
+        "lemma totals",
         "lemma rollups",
         "century words",
         "century terms",
@@ -176,6 +177,10 @@ module Nabu
         aes_titles = AesAedTitles.new(catalog: catalog, canonical_dir: canonical_dir).run
         timer.stage("works")
         works = Store::WorkRegistry.rebuild!(catalog: catalog)
+        # The gold and silver totals per language (Store::LemmaFrequencies
+        # totals), re-summed from the live index's frequency table.
+        timer.stage("lemma totals")
+        lemma_totals = lemma_totals!(config.fulltext_path)
         # P121-2: the lemma attestation rollups LAST — they read the
         # timeline just re-projected (and the live fulltext index), so the
         # `lemma` / `language --curve/--mixing` desks follow every refresh.
@@ -219,7 +224,19 @@ module Nabu
                     aes_titles: aes_titles,
                     lemma_rollups: lemma_rollups, works: works, form_tables: form_tables,
                     century_words: century_words, century_terms: century_terms, passage_strata: passage_strata,
-                    sign_search: sign_search, tier_runs: tier_runs)
+                    sign_search: sign_search, tier_runs: tier_runs, lemma_totals: lemma_totals)
+      end
+
+      # The totals of the live index's lemma-frequency table re-derived
+      # (Store::LemmaFrequencies.rebuild_totals!): the row count, or nil
+      # where no index file or no frequency table exists yet.
+      def lemma_totals!(fulltext_path)
+        return nil unless fulltext_path && File.file?(fulltext_path.to_s)
+
+        fulltext = Store.connect_fulltext(fulltext_path.to_s)
+        Store::LemmaFrequencies.rebuild_totals!(fulltext)
+      ensure
+        fulltext&.disconnect
       end
     end
   end

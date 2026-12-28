@@ -57,10 +57,24 @@ module Nabu
     # readers never meet a pre-tier freq table (a pre-tier fulltext has no freq
     # table at all, and the reader falls back). vocab's corpus reads collapse
     # across languages (#gold_total, #gold_frequencies); etym reads per language
-    # split by tier (#language_tier_counts). No stored global roll-up — the
-    # gold total is a SUM over the (tiny, ~1-2M-row-max) table.
+    # split by tier (#language_tier_counts).
+    #
+    # == The totals (TOTALS_TABLE)
+    #
+    # The gold and silver totals — per language, per tier, and the corpus
+    # sums of both — were once a SUM over this table at every call (1.8
+    # million rows on the live library by 2026-12: `vocab URN`, `language X
+    # --long`, `info X` and `list` each walked it whole). They now live in a
+    # second table of one row per (language, tier), kept by the same writers
+    # in the same transactions: derived wholesale beside the frequency rows
+    # (#rebuild!), moved by every delta (#apply_delta, #add_counts!), filled
+    # on its own by #rebuild_totals! (rake builders:lemma_totals, and every
+    # builders:refresh). A frequency table re-created without it drops it,
+    # so the totals are never stale; a fulltext without them — or with an
+    # empty one — answers from the sum, the same numbers.
     module LemmaFrequencies
       TABLE = :lemma_frequencies
+      TOTALS_TABLE = :lemma_frequency_totals
 
       # The insert/scan slice — matches the Indexer's so a source's passage-keyed
       # snapshot batches identically.
@@ -89,11 +103,46 @@ module Nabu
                                         allow_empty: fulltext.table_exists?(Indexer::LEMMA_TABLE)) do
           fulltext.drop_table?(TABLE)
           create_table!(fulltext)
-          derive!(fulltext)
+          count = derive!(fulltext)
+          rebuild_totals!(fulltext)
+          count
         end
       end
 
+      # Re-derive the totals (class note) from the frequency table, one row
+      # per (language, tier). Returns the row count, or nil (nothing
+      # touched) on a fulltext with no frequency table. Joins a transaction
+      # the caller holds (#rebuild!); on its own it is a builder of its own
+      # (BuilderWrite): a frequency table emptied where totals were held
+      # fails and keeps them.
+      def rebuild_totals!(fulltext)
+        return nil unless fulltext.table_exists?(TABLE)
+
+        rows = -> { BuilderWrite.rows_of(fulltext, TOTALS_TABLE) }
+        BuilderWrite.replace!(fulltext, builder: "lemma totals", rows: rows) do
+          fulltext.drop_table?(TOTALS_TABLE)
+          create_totals_table!(fulltext)
+          source = fulltext[TABLE].group(:language, :tier)
+                                  .select(:language, :tier, Sequel.function(:sum, :passage_count).as(:passage_count))
+          fulltext[TOTALS_TABLE].import(%i[language tier passage_count], source)
+          fulltext[TOTALS_TABLE].count
+        end
+      end
+
+      def create_totals_table!(fulltext)
+        fulltext.create_table(TOTALS_TABLE) do
+          String :language, null: false
+          String :tier, null: false
+          Integer :passage_count, null: false
+          index %i[language tier], unique: true
+        end
+      end
+
+      # A frequency table created afresh outside #rebuild! (the silver
+      # layer's first upsert) drops the totals: they would no longer match,
+      # and the readers fall back to the sum until the next build.
       def create_table!(fulltext)
+        fulltext.drop_table?(TOTALS_TABLE)
         fulltext.create_table(TABLE) do
           String :lemma_folded, null: false
           String :language, null: false
@@ -146,11 +195,39 @@ module Nabu
       # wholesale derivation (the equivalence contract). Caller runs this inside
       # the same transaction as the passage_lemmas rewrite.
       def apply_delta(fulltext, before:, after:)
+        deltas = {}
         (before.keys | after.keys).each do |key|
           delta = after.fetch(key, 0) - before.fetch(key, 0)
+          deltas[key] = delta unless delta.zero?
+        end
+        add_counts!(fulltext, deltas)
+      end
+
+      # Add +counts+ ({ [folded, language, tier] => delta }) to the table
+      # and the same deltas, summed per (language, tier), to the totals
+      # when they exist. The caller holds the transaction.
+      def add_counts!(fulltext, counts)
+        totals = Hash.new(0)
+        counts.each do |key, delta|
+          upsert(fulltext, key, delta)
+          totals[key.drop(1)] += delta
+        end
+        add_totals!(fulltext, totals)
+      end
+
+      def add_totals!(fulltext, totals)
+        return unless fulltext.table_exists?(TOTALS_TABLE)
+
+        totals.each do |(language, tier), delta|
           next if delta.zero?
 
-          upsert(fulltext, key, delta)
+          scope = fulltext[TOTALS_TABLE].where(language: language, tier: tier)
+          total = scope.get(:passage_count).to_i + delta
+          if total <= 0
+            scope.delete
+          elsif scope.update(passage_count: total).zero?
+            fulltext[TOTALS_TABLE].insert(language: language, tier: tier, passage_count: total)
+          end
         end
       end
 
@@ -173,14 +250,25 @@ module Nabu
       # vocab's log-odds denominator: total GOLD passage-lemma rows across the
       # whole corpus (== gold_corpus_rows.count on passage_lemmas, exactly).
       def gold_total(fulltext)
-        fulltext[TABLE].where(tier: Indexer::GOLD_TIER).sum(:passage_count) || 0
+        totals_or_table(fulltext).where(tier: Indexer::GOLD_TIER).sum(:passage_count) || 0
+      end
+
+      # The dataset the totals are read from: the totals table when it
+      # holds rows (class note), else the frequency table itself — the
+      # same sums either way.
+      def totals_or_table(fulltext)
+        totals?(fulltext) ? fulltext[TOTALS_TABLE] : fulltext[TABLE]
+      end
+
+      def totals?(fulltext)
+        fulltext.table_exists?(TOTALS_TABLE) && !fulltext[TOTALS_TABLE].empty?
       end
 
       # One tier's total passage-lemma rows (== the tier's row count on
       # passage_lemmas, exactly) — the list census's silver-shelf cell,
       # a sum over this small table instead of a count over the big one.
       def tier_total(fulltext, tier)
-        fulltext[TABLE].where(tier: tier).sum(:passage_count).to_i
+        totals_or_table(fulltext).where(tier: tier).sum(:passage_count).to_i
       end
 
       # Per-language gold totals for the language/axis cards (P45-r3 — the
@@ -189,16 +277,16 @@ module Nabu
       # language's sum here == its gold row count on the live index, exactly.
       def gold_language_totals(fulltext)
         out = {}
-        fulltext[TABLE].where(tier: Indexer::GOLD_TIER)
-                       .group(:language)
-                       .select(:language, Sequel.function(:sum, :passage_count).as(:count))
-                       .each { |row| out[row[:language]] = row[:count].to_i }
+        totals_or_table(fulltext).where(tier: Indexer::GOLD_TIER)
+                                 .group(:language)
+                                 .select(:language, Sequel.function(:sum, :passage_count).as(:count))
+                                 .each { |row| out[row[:language]] = row[:count].to_i }
         out
       end
 
       def gold_language_total(fulltext, code)
-        fulltext[TABLE].where(tier: Indexer::GOLD_TIER, language: code)
-                       .sum(:passage_count).to_i
+        totals_or_table(fulltext).where(tier: Indexer::GOLD_TIER, language: code)
+                                 .sum(:passage_count).to_i
       end
 
       # vocab's corpus_frequencies: GOLD passage-frequency per folded lemma,
@@ -231,7 +319,7 @@ module Nabu
 
       # The matching denominator: the language's passage-lemma rows in +tiers+.
       def language_total(fulltext, language:, tiers:)
-        fulltext[TABLE].where(language: language, tier: tiers).sum(:passage_count).to_i
+        totals_or_table(fulltext).where(language: language, tier: tiers).sum(:passage_count).to_i
       end
 
       # etym's per-reflex counts for ONE language: { folded => { tier => count } }
@@ -252,11 +340,11 @@ module Nabu
       # group_and_count(:language) over gold passage_lemmas, exactly). Removes
       # vocab's last O(corpus) scan.
       def gold_languages(fulltext)
-        fulltext[TABLE].where(tier: Indexer::GOLD_TIER)
-                       .group(:language)
-                       .select(:language, Sequel.function(:sum, :passage_count).as(:count))
-                       .order(Sequel.desc(:count))
-                       .map { |row| [row[:language], row[:count].to_i] }
+        totals_or_table(fulltext).where(tier: Indexer::GOLD_TIER)
+                                 .group(:language)
+                                 .select(:language, Sequel.function(:sum, :passage_count).as(:count))
+                                 .order(Sequel.desc(:count))
+                                 .map { |row| [row[:language], row[:count].to_i] }
       end
     end
   end

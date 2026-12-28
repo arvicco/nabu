@@ -1834,6 +1834,7 @@ namespace :builders do
          "language mix #{summary.lemma_rollups.mix_rows} docs"
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
+    puts "  lemma totals #{summary.lemma_totals || 'n/a (no lemma-frequency table)'} rows"
     puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
     puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
     puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
@@ -1843,6 +1844,30 @@ namespace :builders do
     abort "builders:refresh: #{failures.size} stage(s) did not write — #{failures.join('; ')}" if failures.any?
   ensure
     catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The gold and silver lemma totals alone (Store::LemmaFrequencies
+  # totals): one row per language and tier, re-summed from the live index's
+  # frequency table, which `vocab`, the language cards and the `list` census
+  # read instead of summing that table at each call. No rebuild, no stamp
+  # moved; a fulltext without the table answers from the sum as before.
+  # Timed into the ledger like a builder stage.
+  desc "Re-sum the gold and silver lemma totals per language from the index's frequency table (no rebuild)"
+  task :lemma_totals do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    rows = Nabu::Ops::BuilderRefresh.lemma_totals!(config.fulltext_path)
+    seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+    abort "builders:lemma_totals: the index carries no lemma-frequency table" if rows.nil?
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "lemma totals",
+                                              seconds: seconds, rows: rows)
+    puts "builders:lemma_totals — #{rows} language and tier rows in #{seconds.round(1)}s"
+  ensure
     ledger&.disconnect
   end
 

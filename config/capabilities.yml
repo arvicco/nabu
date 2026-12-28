@@ -275,7 +275,7 @@ layers:
     producer: rebuild
     cost: derived
   passage_lemmas:
-    home: db/fulltext.sqlite3 (passage_lemmas, lemma_frequencies)
+    home: db/fulltext.sqlite3 (passage_lemmas, lemma_frequencies, lemma_frequency_totals)
     producer: rebuild
     cost: derived
     desc: gold/silver/equivalence tiers; silver rows project from lemma_shelf

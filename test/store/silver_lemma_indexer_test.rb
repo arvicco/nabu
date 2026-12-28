@@ -199,6 +199,8 @@ module Store
       apply!(update_frequencies: true)
       row = @fulltext[:lemma_frequencies].where(lemma_folded: "frons", tier: "silver").first
       assert_equal 2, row[:passage_count]
+      assert_equal 2, @fulltext[:lemma_frequency_totals].where(tier: "silver").sum(:passage_count),
+                   "the silver upserts move the totals too"
     end
 
     # The surface-form table (Store::LemmaForms) rides the same switch:

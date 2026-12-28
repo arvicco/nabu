@@ -313,6 +313,10 @@ module Nabu
             "Builds the search index from scratch over every live passage — folded text, lemma postings, " \
             "fuzzy trigrams, character and sign coverage, alignment references, the reflex closure — " \
             "everything `nabu search` and the desks look up."
+      stage :lemma_totals, "lemma totals",
+            "Re-sums the gold and silver lemma totals of every language from the search index's lemma " \
+            "frequencies, so `vocab`, the language cards and the `list` census read one small table instead " \
+            "of adding up the whole frequency table at each call."
       stage :lemma_rollups, "lemma rollups",
             "Re-aggregates lemma attestations by language, century, grade and source — the precompiled " \
             "tables behind `nabu lemma` and `language --curve/--mixing`."
