@@ -73,13 +73,15 @@ module Nabu
       Boolean OR/NOT are not supported: operators are folded to lowercase
       and become ordinary search terms.
 
-      Each hit prints the passage urn, its language, and a folded snippet
-      with every query word marked ⟪so⟫ — a mark no edition uses, so the
-      text's own [brackets] stay the editor's (on a colour terminal the marks
-      become a reverse-video highlight; piped output keeps them). The snippet
-      opens at the query's rarest word. The snippet is the SEARCH form, not the
-      edition text — `nabu show <urn>` gives the pristine passage. DDbDP
-      papyri render lost text as the […] gap marker.
+      Each hit prints the passage urn, its language, and a snippet of the
+      stored text with every query word marked ⟪so⟫ — a mark no edition uses,
+      so the text's own [brackets] stay the editor's (on a colour terminal the
+      marks become a reverse-video highlight; piped output keeps them). The
+      words are located fold-aware, as they matched. The snippet opens at the
+      query's rarest word; a query word the window does not reach is named on
+      an "also in the passage" line (every word is in the passage).
+      `nabu show <urn>` gives the whole passage. DDbDP papyri render lost
+      text as the […] gap marker.
 
       Filters (combinable):
         --lang     ISO-639-3 passage language: grc, lat, got, chu, orv, san, …
@@ -1517,6 +1519,7 @@ module Nabu
           say "#{result.urn}#{" [#{result.language}]" if result.language}#{tail}"
           say "  from: #{works[result.urn]}" if works[result.urn]
           say "  #{display_snippet(result.snippet, result.language)}"
+          print_elsewhere(result)
           print_parra_reading(result)
           print_by_work_fold(folded[result.urn])
         end
@@ -1653,6 +1656,13 @@ module Nabu
       # more line: the snippet with those letters spelled out in the
       # standard letters (tz, tzʼ, qʼ, kʼ) — what a reader who typed the
       # standard letters matched (Query::ColonialSpelling).
+      # The query's words the snippet's window does not show (every one is
+      # in the passage: a plain query requires them all).
+      def print_elsewhere(result)
+        elsewhere = result.respond_to?(:elsewhere) ? result.elsewhere : []
+        say "  also in the passage, outside this window: #{elsewhere.join(', ')}" if elsewhere.any?
+      end
+
       def print_parra_reading(result)
         reading = Nabu::Query::ColonialSpelling.parra_reading(result.snippet)
         say "  in standard letters: #{display_snippet(reading, result.language)}" if reading

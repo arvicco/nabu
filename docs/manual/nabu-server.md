@@ -44,7 +44,9 @@ across every text in the library. Accents and other marks are optional:
 `μηνιν` finds μῆνιν. Below the box you can narrow by language (a code such
 as `grc` or `lat`), by source, and by years (`From` and `To`; a year before
 the common era is negative, `-300`). Each hit shows its work, date, source
-and licence, and opens in Read.
+and licence, and opens in Read. Every word you give must be in the
+passage; when some of them stand further on than the lines shown, the hit
+names them under the lines (*Also in the passage, outside this window*).
 
 ### Read
 

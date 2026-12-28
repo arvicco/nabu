@@ -57,7 +57,8 @@ changes as you go, so a search or a passage can be bookmarked.
 Words, a phrase in double quotes, or the start of a word with `*`, across
 every text held. Accents are optional (μηνιν finds μῆνιν). Narrow by
 language, source and years; each hit names its work, date, source and
-licence, and opens in Read.
+licence, and opens in Read. Every word given must be in the passage; a
+hit names the words that stand beyond the lines it shows.
 
 ![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, then the four matches, the words found highlighted — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source, and the count above them naming the part of the library searched]({{ '/assets/img/server/search.png' | relative_url }})
 

@@ -24,7 +24,8 @@ module Nabu
         "relevance-ranked and bounded (default " \
         "#{SEARCH_DEFAULT_LIMIT}, max #{SEARCH_MAX_LIMIT}) with an honest 'showing k' note; " \
         "each carries urn, language, license_class, and source — PRESERVE the license fields " \
-        "when quoting — and, when its document is dated, `date` {span, basis, century, the signed " \
+        "when quoting — `elsewhere` when some query words stand in the passage outside the snippet's " \
+        "window — and, when its document is dated, `date` {span, basis, century, the signed " \
         "not_before/not_after, and `edition` — the print year — when the date is the text's}. " \
         "`meter`/`meter_pattern` (text search only) restrict hits to metrically " \
         "SCANNED passages — the pedecerto (Latin) / hypotactic (Greek) meter enrichment layer; " \
@@ -1505,6 +1506,9 @@ module Nabu
           # CLI's "in standard letters" line).
           reading = Nabu::Query::ColonialSpelling.parra_reading(result.snippet)
           hit = base.merge(snippet: result.snippet)
+          # elsewhere: the query's words in the passage that the snippet's
+          # window does not show, present only when there are some.
+          hit = hit.merge(elsewhere: result.elsewhere) if result.respond_to?(:elsewhere) && result.elsewhere.any?
           reading ? hit.merge(reading: reading) : hit
         end
       end

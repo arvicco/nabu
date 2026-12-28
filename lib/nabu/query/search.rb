@@ -9,6 +9,7 @@ require_relative "../tibetan_words"
 require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
 require_relative "tier_scope"
+require_relative "snippet_elsewhere"
 require_relative "colonial_spelling"
 require_relative "tibetan_romanization"
 require_relative "lect_filter"
@@ -97,8 +98,12 @@ module Nabu
       # effective class after override.
       # +credit+ (P43-2): the source's optional attribution line (nil on every
       # ordinary source), for the credit duty a hit's text render carries.
-      Result = Data.define(:urn, :language, :text, :snippet, :document_title, :license_class, :credit) do
-        def initialize(credit: nil, **) = super
+      # +elsewhere+: the query's words (or quoted phrases) the snippet's
+      # window does not show — every one of them stands in the passage
+      # (Query::SnippetElsewhere); [] when the window shows them all.
+      Result = Data.define(:urn, :language, :text, :snippet, :document_title, :license_class, :credit,
+                           :elsewhere) do
+        def initialize(credit: nil, elsewhere: [], **) = super
       end
 
       # The hit's document title as a reader's title, or nil: empty, the
@@ -1767,14 +1772,16 @@ module Nabu
       end
 
       def build_result(row, query, exact:, word:, snippet: true)
+        shown = (stored_snippet(row, query, exact: exact, word: word) if snippet)
         Result.new(
           urn: row.fetch(:urn),
           language: row.fetch(:language),
           text: row.fetch(:text),
-          snippet: (stored_snippet(row, query, exact: exact, word: word) if snippet),
+          snippet: shown,
           document_title: row.fetch(:document_title),
           license_class: row.fetch(:license_class),
-          credit: row.fetch(:credit)
+          credit: row.fetch(:credit),
+          elsewhere: SnippetElsewhere.words(snippet: shown, query: query, language: row.fetch(:language))
         )
       end
 

@@ -101,7 +101,9 @@ Read-only. Stop it with Ctrl-C.
 Eight screens:
 
 - **Search** — words, a phrase in quotes or a prefix, across every text
-  held; accents optional; narrow by language, source and years.
+  held; accents optional; every word must be in the passage, and a hit
+  names those beyond the lines it shows; narrow by language, source and
+  years.
 - **Read** — a passage with the lines around it, its own counterpart
   beside it (the original from a translation, the translation from an
   original, named on the button; a parallel another source states — the
