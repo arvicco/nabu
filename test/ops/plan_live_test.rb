@@ -31,7 +31,9 @@ class PlanLiveTest < Minitest::Test
     declared = budget(probes: [%w[list --by-date]],
                       scans: [{ "table" => "date_census", "reason" => "the dated census reads its whole small table" }])
     report = plan_live(declared, threshold: 1).run
-    assert(report.lines.any? { |line| line.include?("declared: date_census — the dated census reads its whole small table") },
+    assert(report.lines.any? do |line|
+      line.include?("declared: date_census — the dated census reads its whole small table")
+    end,
            report.lines.join("\n"))
   end
 
