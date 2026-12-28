@@ -98,15 +98,23 @@ class ToolJsonCliTest < Minitest::Test
 
   def test_search_prints_the_search_tools_record
     out = json_of(%w[search arma --lang lat --json])
-    assert_equal tool_record("nabu_search", "query" => "arma", "lang" => "lat", "limit" => 20,
+    assert_equal tool_record("nabu_search", "query" => "arma", "lang" => "lat", "limit" => 20, "total" => true,
                                             "include_restricted" => true), out
     assert_equal(["#{AENEID}:1.1"], out.fetch("matches").map { |hit| hit.fetch("urn") })
+    assert_equal 1, out.fetch("total"), "the page carries its exact total, as the front end's does"
+  end
+
+  # The total goes only where the tool counts one: a count, a near search
+  # or a lane answers without it, never with a refusal.
+  def test_search_asks_for_the_total_only_where_it_is_counted
+    refute json_of(%w[search arma --near cano --json]).key?("total")
+    assert_equal 1, json_of(%w[search arma --count --json]).fetch("count")
   end
 
   def test_search_carries_its_filters_and_flags_into_the_tools_arguments
     out = json_of(["search", "μηνιν", "--source", "texts", "--limit", "5", "--by-work", "--json"])
     assert_equal tool_record("nabu_search", "query" => "μηνιν", "source" => "texts", "limit" => 5,
-                                            "by_work" => true, "include_restricted" => true), out
+                                            "by_work" => true, "total" => true, "include_restricted" => true), out
   end
 
   def test_concord_prints_the_concord_tools_record

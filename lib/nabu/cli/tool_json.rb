@@ -67,7 +67,22 @@ module Nabu
         end
         refuse_unsupported!(table, options, used, command)
         args["include_restricted"] = true if properties.key?(:include_restricted)
+        args["total"] = true if tool == "nabu_search" && search_total?(args)
         args
+      end
+
+      # const: the search arguments under which the tool counts no total
+      # beside its page (a count, a walk, near, words and the lanes)
+      UNTOTALLED = %w[count scan near words similar_to sense fuzzy translations annotations].freeze
+
+      # A search page carries its exact total, as the front end's does: a
+      # plain query or lemma page, counted within the tool's time budget
+      # (past it, `total_note` says so in place of the number).
+      def self.search_total?(args)
+        return false unless args["query"] || args["lemma"]
+        return false if args["gloss"] && !args["lemma"]
+
+        UNTOTALLED.none? { |key| args.key?(key) }
       end
 
       # The record a tool result carries: its JSON payload, or — for an
@@ -123,7 +138,7 @@ module Nabu
         raise Thor::Error, "#{command} --json does not take #{given.join(', ')}: the record the assistant tool " \
                            "gives has no place for it — drop it, or run the command without --json"
       end
-      private_class_method :convert, :integer, :facets, :refuse_unsupported!
+      private_class_method :convert, :integer, :facets, :refuse_unsupported!, :search_total?
     end
 
     no_commands do
