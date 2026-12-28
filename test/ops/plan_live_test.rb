@@ -25,13 +25,13 @@ class PlanLiveTest < Minitest::Test
     flagged = plan_live(budget(probes: [%w[list --by-date]]), threshold: 1).run
     refute flagged.clean?
     assert(flagged.lines.any? do |line|
-      line.match?(/FLAG.*full scan of documents \(up to \d+ rows\)/)
+      line.match?(/FLAG.*full scan of date_census \(up to \d+ rows\)/)
     end, flagged.lines.join("\n"))
 
     declared = budget(probes: [%w[list --by-date]],
-                      scans: [{ "table" => "documents", "reason" => "the dated census counts every document" }])
+                      scans: [{ "table" => "date_census", "reason" => "the dated census reads its whole small table" }])
     report = plan_live(declared, threshold: 1).run
-    assert(report.lines.any? { |line| line.include?("declared: documents — the dated census counts every document") },
+    assert(report.lines.any? { |line| line.include?("declared: date_census — the dated census reads its whole small table") },
            report.lines.join("\n"))
   end
 
