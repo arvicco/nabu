@@ -222,6 +222,18 @@ module Query
       assert_equal "urn:cts:greekLit:tlg0086.tlg010.cllg-grc1:1104a", cite.resolved_urn
     end
 
+    # An English translation numbering the chapter exactly never wins over
+    # the original edition numbering its sections (Lewis & Short's "Caes.
+    # B. G. 1, 1" reached the English 1.1, not the Latin 1.1.1).
+    def test_the_original_edition_wins_over_a_translation_holding_the_exact_form
+      eng = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-eng1", language: "eng")
+      make_passage(eng, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-eng1:7.134")
+      grc = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", language: "grc")
+      make_passage(grc, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134.1")
+      cite = define("μῆνις").first.citations.find { |c| c.label == "Hdt. 7.134" }
+      assert_equal "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134.1", cite.resolved_urn
+    end
+
     # The exact passage still wins over every fallback.
     def test_the_exact_passage_wins_over_the_fallbacks
       hdt = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", language: "grc")
@@ -938,6 +950,20 @@ module Query
       assert_match(/one of the spellings the entry lists/, lookup.entries.first.matched)
       assert_empty Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: nil).lookup("איפטי").entries,
                    "a part of a spelling is not a spelling"
+    end
+
+    # A library parsed before the Sefaria shelves dropped the superscript
+    # homograph numeral from their keys holds BDB's father as "אב²": the
+    # plain word still reaches it.
+    def test_a_hebrew_word_reaches_a_key_stored_with_its_superscript_numeral
+      dict = Nabu::Store::Dictionary.create(source_id: @source.id, slug: "test-hbo", title: "Test", language: "hbo")
+      father = Nabu::Store::DictionaryEntry.create(
+        dictionary_id: dict.id, urn: "urn:nabu:dict:test-hbo:BDB00019", entry_id: "BDB00019", key_raw: "אָב²",
+        headword: "אָב²", headword_folded: "אב²", gloss: "n.m. father", body: "n.m. father",
+        content_sha256: "x", revision: 1, withdrawn: false
+      )
+      assert_equal [father.urn], Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: nil)
+                                                    .lookup("אב").entries.map(&:urn)
     end
 
     # -- the LiGre fallback: the Greek lemma bank ------------------------------

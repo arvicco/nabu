@@ -259,12 +259,15 @@ module Nabu
       #   deterministic query-side transliteration (Tamil → ISO 15919,
       #   Nabu::Taml: முறம் → muṟam), scoped to those shelves alone.
       #   Joined to the direct hits.
-      # - FINAL_ALTERNATION: Hebrew script, on a MISS only — a word ending
-      #   in he retries with final aleph and the reverse (אכסדרה ↔
-      #   אכסדרא: Rabbinic Hebrew and Aramaic write the final -a both
-      #   ways, and the dictionaries file the word under one). A miss
-      #   only, because the alternation also joins different words
-      #   (מלכה 'queen' ≠ מלכא 'the king').
+      # - FINAL_ALTERNATION: Hebrew script — a word ending in he retries
+      #   with final aleph and the reverse (אכסדרה ↔ אכסדרא: Rabbinic
+      #   Hebrew and Aramaic write the final -a both ways, and the
+      #   dictionaries file the word under one). On a miss; and on a hit,
+      #   for the dictionaries that hold nothing under the typed spelling
+      #   (the Arukh files אכסדרא where Jastrow and Klein file אַכְסַדְרָה),
+      #   each such row saying the spelling that reached it. Never inside a
+      #   dictionary that answered, because the alternation also joins
+      #   different words (מלכה 'queen' ≠ מלכא 'the king').
       ROMANIZATION_FACET = "romanization"
       # The romanization-keyed facets, probed together, each with the words
       # its match note opens with: the dictionary's own romanization, and
@@ -280,6 +283,9 @@ module Nabu
       HEBREW = /\p{Hebrew}/
       FINAL_ALTERNATION = { "ה" => ["א", "final aleph for the final he"],
                             "א" => ["ה", "final he for the final aleph"] }.freeze
+      # const: the superscript homograph numerals stored keys carried (the
+      # Sefaria shelves, before their re-parse) — a notation, not a census.
+      SUPERSCRIPT_HOMOGRAPHS = %w[¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹].freeze
       # const: the shelf languages whose entries list several spellings
       # (Levy's two dictionaries and Krauss: heb and arc) — the languages
       # #listed_spelling_rows scans, not a census.
@@ -420,6 +426,11 @@ module Nabu
         variants = Nabu::LemmaKeys.query_variants(bare)
         return empty if variants.first.strip.empty?
 
+        # A Hebrew-script word also reaches the keys a library parsed before
+        # the Sefaria shelves dropped the superscript homograph numeral from
+        # their fold (BDB's father keyed "אב²"); the same word, its numeral
+        # display only.
+        variants += variants.product(SUPERSCRIPT_HOMOGRAPHS).map(&:join) if bare.match?(HEBREW)
         rules = {}
         note_rule(rules, variants, :exact)
 
@@ -461,6 +472,7 @@ module Nabu
         matched = {}
         spelled = {}
         rows = join_script_keys(rows, bare, matched, spelled, **scope) unless recon_only
+        rows += alternation_joins(rows, bare, matched, spelled, **scope) unless recon_only || rows.empty?
         typed = bare
         via = {}
         if rows.empty?
@@ -469,13 +481,10 @@ module Nabu
           rows = listed_spelling_rows(bare, matched, spelled, **scope)
           rows = final_alternation_rows(bare, matched, spelled, **scope) if rows.empty?
           rows, via, bare = lila_rows(term, **scope) if rows.empty?
-          if rows.empty?
-            rows, via, bare, known = ligre_rows(term, **scope)
-            return empty.with(lemma_bank: known) if rows.empty?
-          end
+          rows, via, bare, known = ligre_rows(term, **scope) if rows.empty?
         end
         rows += kin_rows(variants, rows, rules, **scope) if lang && !recon_only
-        return empty if rows.empty?
+        return empty.with(lemma_bank: known || []) if rows.empty?
 
         rows = rows.reject { |row| exclude_license.include?(row.fetch(:license_class)) } unless exclude_license.empty?
         return empty if rows.empty?
@@ -1100,6 +1109,25 @@ module Nabu
         @annotations_column
       end
 
+      # On a hit, the final he/aleph alternation's rows from the
+      # dictionaries that hold nothing under the typed spelling (class
+      # note, FINAL_ALTERNATION); their notes join +matched+/+spelled+.
+      def alternation_joins(rows, term, matched, spelled, **scope)
+        return [] unless term.match?(HEBREW)
+
+        answered = rows.to_set { |row| row.fetch(:dictionary_slug) }
+        notes = {}
+        spellings = {}
+        joined = final_alternation_rows(term, notes, spellings, **scope)
+                 .reject { |row| answered.include?(row.fetch(:dictionary_slug)) }
+        joined.each do |row|
+          id = row.fetch(:entry_row_id)
+          matched[id] = notes.fetch(id)
+          spelled[id] = spellings.fetch(id)
+        end
+        joined
+      end
+
       # A Hebrew-script miss retried with the final he/aleph alternated
       # (FINAL_ALTERNATION); +matched+ gains the note. [] when the term is
       # not Hebrew script, ends in neither letter, or the other spelling
@@ -1385,8 +1413,13 @@ module Nabu
         # work reference there names an abstract work, not a show-able doc.
         return document_urn?(work) ? edition_urns.first : nil if citation.nil?
 
-        candidates = candidate_forms(work, citation, previous: row[:previous]).flat_map do |form|
-          edition_urns.map { |urn| "#{urn}:#{form}" }
+        # Every form in the original-language editions before any form in
+        # an English translation: a lexicon cites the source text, so a
+        # translation answers only when no original edition holds the place.
+        forms = candidate_forms(work, citation, previous: row[:previous])
+        originals, translations = edition_urns.partition { |urn| !translation?(urn) }
+        candidates = [originals, translations].flat_map do |urns|
+          forms.flat_map { |form| urns.map { |urn| "#{urn}:#{form}" } }
         end
         existing ||= @catalog[:passages]
                      .where(urn: candidates, withdrawn: false)
@@ -1489,13 +1522,22 @@ module Nabu
       def editions_of(work)
         return @catalog[:documents].where(urn: work, withdrawn: false).select_map(:urn) if document_urn?(work)
 
-        @catalog[:documents]
-          .where(Sequel.like(:urn, "#{work.gsub(/[%_]/) { |ch| "\\#{ch}" }}.%"))
-          .where(withdrawn: false)
-          .select_map(%i[urn language])
-          .sort_by { |urn, language| [language == "eng" ? 1 : 0, urn] }
-          .map(&:first)
+        rows = @catalog[:documents]
+               .where(Sequel.like(:urn, "#{work.gsub(/[%_]/) { |ch| "\\#{ch}" }}.%"))
+               .where(withdrawn: false)
+               .select_map(%i[urn language])
+        ordered_editions(rows)
       end
+
+      # Edition urns, original language first then urn order; the English
+      # translations among them are remembered (#translation?).
+      def ordered_editions(rows)
+        @translations ||= Set.new
+        rows.each { |urn, language| @translations << urn if language == "eng" }
+        rows.sort_by { |urn, language| [language == "eng" ? 1 : 0, urn] }.map(&:first)
+      end
+
+      def translation?(urn) = @translations&.include?(urn) || false
     end
   end
 end

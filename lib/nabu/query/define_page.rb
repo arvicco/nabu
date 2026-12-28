@@ -108,9 +108,7 @@ module Nabu
           likes = slice.map { |work| Sequel.like(:urn, "#{work.gsub(/[%_]/) { |ch| "\\#{ch}" }}.%") }
           rows = @catalog[:documents].where(Sequel.|(*likes)).where(withdrawn: false).select_map(%i[urn language])
           slice.each do |work|
-            out[work] = rows.select { |urn, _| urn.start_with?("#{work}.") }
-                            .sort_by { |urn, language| [language == "eng" ? 1 : 0, urn] }
-                            .map(&:first)
+            out[work] = ordered_editions(rows.select { |urn, _| urn.start_with?("#{work}.") })
           end
         end
         out
