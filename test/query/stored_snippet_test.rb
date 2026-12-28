@@ -55,5 +55,24 @@ module Query
                       language: "eng", preferred: ["conjured up a miraculous city"])
       assert_equal "he ⟪conjured up a miraculous city⟫", snippet
     end
+
+    # Greek in capitals ends in Σ, which lower-cases to σ: the index matched
+    # it on the Greek fold whatever language the passage is filed under, so
+    # the snippet locates it on every fold the query has, not only the
+    # passage language's own.
+    def test_greek_capitals_with_a_final_sigma_are_marked_under_any_language
+      assert_equal "ὁ ⟪ΛΟΓΟΣ⟫ ἦν", build("ὁ ΛΟΓΟΣ ἦν", ["λόγος"], language: "ell")
+      assert_equal "ὁ ⟪ΛΟΓΟΣ⟫ ἦν", build("ὁ ΛΟΓΟΣ ἦν", ["λόγος"], language: "grc")
+    end
+
+    # A word the stored text splits with a slash or an editor's brackets
+    # (λ/όγος, (λ)όγος, λ(όγος)) is still the word the reader asked for.
+    def test_a_word_split_by_a_slash_or_brackets_is_marked_whole
+      assert_equal "ὁ ⟪λ/όγος⟫ ἦν", build("ὁ λ/όγος ἦν", ["λόγος"])
+      assert_equal "ὁ ⟪(λ)όγος⟫ ἦν", build("ὁ (λ)όγος ἦν", ["λόγος"])
+      assert_equal "θ(εο)υ ⟪λ(όγος)⟫", build("θ(εο)υ λ(όγος)", ["λόγος"])
+      assert_equal "ὁ ⟪λόγος⟫ καὶ λ/όγος", build("ὁ λόγος καὶ λ/όγος", ["λόγος"]),
+                   "a whole occurrence is preferred; the split one is read only when none stands"
+    end
   end
 end
