@@ -95,9 +95,30 @@ class LexiconTeiParserTest < Minitest::Test
     assert_equal [0], aaron.citations.map(&:sense)
   end
 
+  # Lewis & Short's head definition is encoded as a first sense numbered
+  # "I" at the level of the "I" that follows it (offĭcĭum: "a service …",
+  # then "I. Lit."): the print carries no numeral there, so the head is an
+  # unnumbered sense and the entry no longer shows two senses "I".
   def test_lewis_short_senses_follow_its_levels
     officium = parse(LS, language: "lat").find { |e| e.entry_id == "n32391" }
-    assert_equal %w[I I I.A I.B I.B.1 I.B.2 II II.B II.B.1], officium.senses.first(9).map(&:path)
+    assert_equal %w[· I I.A I.B I.B.1 I.B.2 II II.B II.B.1], officium.senses.first(9).map(&:path)
+    assert_nil officium.senses.first.label
+    assert_equal(1, officium.senses.count { |sense| sense.path == "I" })
+  end
+
+  # Only a head repeated by the NEXT sense of its level is unnumbered: a
+  # first "A" that returns after a "B" (LSJ πειράω: A, B, A.II …) stays.
+  def test_a_label_that_returns_later_is_not_a_head_definition
+    xml = <<~XML
+      <TEI.2><text><body><div0><entryFree id="n1" key="x" type="main"><orth>x</orth>
+      <sense n="A" level="1">one</sense><sense n="B" level="1">two</sense><sense n="A" level="1">three</sense>
+      </entryFree></div0></body></text></TEI.2>
+    XML
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "x.xml")
+      File.write(path, xml)
+      assert_equal %w[A B A], parse(path, language: "lat").first.senses.map(&:path)
+    end
   end
 
   def test_parses_the_lewis_short_fixture_without_betacode

@@ -243,17 +243,36 @@ module Nabu
 
       # -- senses (class note) --------------------------------------------------------
 
+      # The entry's head definition: Lewis & Short (and LSJ's "A" in a few
+      # hundred entries) encode it as a first sense carrying the numeral of
+      # the next sense of its level ("I" … "I. Lit."; 6,763 Lewis & Short
+      # entries), where the print has no numeral. That first sense is
+      # unnumbered (label nil, path "·"), so no entry shows two senses "I";
+      # a label that returns only after another (A, B, A) is left as it is.
       def senses(nodes, betacode:)
+        head = head_definition(nodes)
         stack = [] # [[level, label], …] down to the current sense
         nodes.map do |node|
           level = sense_level(node)
           stack.pop while stack.any? && stack.last.first >= level
-          label = node["n"].to_s.strip
+          label = node.equal?(head) ? "" : node["n"].to_s.strip
           label = nil if label.empty?
           stack << [level, label || "·"]
           Nabu::DictionarySense.new(label: label, path: stack.map(&:last).join("."), level: level,
                                     gloss: sense_gloss(node, betacode: betacode))
         end
+      end
+
+      def head_definition(nodes)
+        first = nodes.first or return nil
+        label = first["n"].to_s.strip
+        return nil if label.empty?
+
+        level = sense_level(first)
+        following = nodes.drop(1).find { |node| sense_level(node) <= level }
+        return nil unless following && sense_level(following) == level
+
+        following["n"].to_s.strip == label ? first : nil
       end
 
       def sense_level(node)
