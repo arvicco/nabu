@@ -765,7 +765,7 @@ module Nabu
           super(reader: reader, path: path)
           @urn = urn
           @apparatus = apparatus
-          @page_split = page_split
+          @page_split = TeiPageSplit.rule(page_split)
           @page = nil # the edition's current printed page (the last primary pb @n)
           @division_types = division_types
           @structural = structural
@@ -1221,7 +1221,7 @@ module Nabu
         end
 
         def finish_capture
-          return finish_pages if @capture.pages && @capture.pages.size > @page_split
+          return finish_pages if @capture.pages && @capture.pages.size > @page_split.pages
 
           finish_whole
         end
@@ -1247,7 +1247,7 @@ module Nabu
           pages = @capture.pages
           texts = page_texts(pages)
           kept = texts.each_index.reject { |index| texts[index].empty? }
-          return finish_whole if kept.size <= @page_split
+          return finish_whole unless @page_split.split?(kept.size, @capture.buffer)
 
           capture = @capture
           @capture = nil

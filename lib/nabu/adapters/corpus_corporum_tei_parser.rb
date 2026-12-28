@@ -162,7 +162,7 @@ module Nabu
 
         def initialize(reader:, path:, page_split: nil)
           super(reader: reader, path: path)
-          @page_split = page_split
+          @page_split = TeiPageSplit.rule(page_split)
           @seen_body = false
           @in_body = false
           @drop_depth = nil
@@ -409,7 +409,7 @@ module Nabu
         # A unit over more than @page_split Migne columns that hold text, one
         # unit per column (TeiPageSplit); false when it stays whole.
         def emitted_by_column?(unit, frame, citation)
-          return false unless @page_split && unit[:columns].size > @page_split
+          return false unless @page_split && unit[:columns].size > @page_split.pages
 
           columns = unit[:columns]
           kept = columns.each_with_index.filter_map do |(column, start), index|
@@ -417,7 +417,7 @@ module Nabu
             text = unit[:text][start...(following ? following[1] : unit[:text].length)]
             [column, text] unless text.strip.empty?
           end
-          return false if kept.size <= @page_split
+          return false unless @page_split.split?(kept.size, unit[:text])
 
           citations = TeiPageSplit.citations(citation, kept.map(&:first), mark: "c")
           kept.each_with_index do |(column, text), at|

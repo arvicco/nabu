@@ -300,7 +300,7 @@ module Nabu
         header ||= self.class.header(path)
         raise NoCitationTree, "#{path}: the teiHeader declares no citeStructure" unless header.cited?
 
-        pages = page_split && header.pages ? { level: header.pages, limit: page_split } : nil
+        pages = page_split && header.pages ? { level: header.pages, limit: TeiPageSplit.rule(page_split) } : nil
         units = extract(source, path: path, levels: header.tree, keep_deleted: keep_deleted, pages: pages)
                 .select { |unit| searchable?(unit, language) }
         units = disambiguate_collisions(units)
@@ -543,7 +543,7 @@ module Nabu
 
         def emit(unit)
           return if unit.buffer.gsub(/[[:space:]]+/, "").empty?
-          return if @page_limit && unit.pages.size > @page_limit && emitted_by_page?(unit)
+          return if @page_limit && unit.pages.size > @page_limit.pages && emitted_by_page?(unit)
 
           @units << Unit.new(citation: unit.citation, text: unit.buffer, annotations: unit.annotations)
         end
@@ -560,7 +560,7 @@ module Nabu
             text = unit.buffer[start...(following ? following[1] : unit.buffer.length)]
             [page, text, counts] unless text.gsub(/[[:space:]]+/, "").empty?
           end
-          return false if kept.size <= @page_limit
+          return false unless @page_limit.split?(kept.size, unit.buffer)
 
           mark = @page_level.xpath.leaf_name == "cb" ? "c" : "p"
           citations = TeiPageSplit.citations(unit.citation, kept.map(&:first), mark: mark)

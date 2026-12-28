@@ -8,19 +8,24 @@ require "test_helper"
 # header's page tree declares). Off the two real page-split samples:
 # the Chronicon Paschale (First1K, chapter 2 kept over Dindorf's pages
 # 32-35) and the De virtutibus et vitiis (CLLG, section 14 kept over
-# Büttner-Wobst's pages 3-7). A small limit stands in for the real one.
+# Büttner-Wobst's pages 3-7). A small limit, with no length gate, stands
+# in for the real rule; the samples are short, so the real rule's length
+# gate keeps them whole.
 class TeiPageSplitTest < Minitest::Test
   FIRST1K = File.join(Nabu::TestSupport.fixtures("first1k"), "pages", "tlg2371.tlg001.1st1K-grc1.xml")
   FIRST1K_URN = "urn:cts:greekLit:tlg2371.tlg001.1st1K-grc1"
   CLLG = File.join(Nabu::TestSupport.fixtures("cllg-freed"), "pages", "tlg3023.tlg002.cllg-grc1.xml")
   CLLG_URN = "urn:cts:greekLit:tlg3023.tlg002.cllg-grc1"
 
+  # A page limit with no length gate (nil: never split).
+  def rule(pages) = pages && Nabu::Adapters::TeiPageSplit::Rule.new(pages: pages, length: 0)
+
   def epidoc(page_split)
-    Nabu::Adapters::EpidocParser.new.parse(FIRST1K, urn: FIRST1K_URN, language: "grc", page_split: page_split)
+    Nabu::Adapters::EpidocParser.new.parse(FIRST1K, urn: FIRST1K_URN, language: "grc", page_split: rule(page_split))
   end
 
   def cllg(page_split)
-    Nabu::Adapters::CllgTeiParser.new.parse(CLLG, urn: CLLG_URN, language: "grc", page_split: page_split)
+    Nabu::Adapters::CllgTeiParser.new.parse(CLLG, urn: CLLG_URN, language: "grc", page_split: rule(page_split))
   end
 
   def citations(document) = document.map { |passage| passage.urn.delete_prefix("#{document.urn}:") }
@@ -89,7 +94,7 @@ class TeiPageSplitTest < Minitest::Test
 
   def tcp(path, page_split)
     Nabu::Adapters::TcpXmlParser.new.parse(path, urn: "urn:nabu:eebo-tcp:#{File.basename(path, '.P4.xml')}",
-                                                 language: "eng", notes: true, page_split: page_split)
+                                                 language: "eng", notes: true, page_split: rule(page_split))
   end
 
   def test_a_tcp_unit_over_the_limit_is_cited_by_its_page_images_when_no_page_is_numbered
@@ -121,7 +126,8 @@ class TeiPageSplitTest < Minitest::Test
 
   def test_a_bfm_prose_block_over_the_limit_is_cited_page_by_page
     whole = Nabu::Adapters::BfmTeiParser.new.parse(BFM, urn: "urn:nabu:bfm:escoufle", language: "fro")
-    split = Nabu::Adapters::BfmTeiParser.new.parse(BFM, urn: "urn:nabu:bfm:escoufle", language: "fro", page_split: 2)
+    split = Nabu::Adapters::BfmTeiParser.new.parse(BFM, urn: "urn:nabu:bfm:escoufle", language: "fro",
+                                                        page_split: rule(2))
 
     assert_equal %w[d1.p1], citations(whole)
     assert_equal %w[d1.p1.pg1 d1.p1.pg2 d1.p1.pg3], citations(split), "the body opens on page 1, marked before <body>"
@@ -133,7 +139,7 @@ class TeiPageSplitTest < Minitest::Test
   def test_a_corpus_corporum_unit_over_the_limit_is_cited_column_by_column
     parse = lambda do |limit|
       Nabu::Adapters::CorpusCorporumTeiParser.new.parse(CORPORUM, urn: "urn:nabu:corpus-corporum:6931",
-                                                                  language: "lat", page_split: limit)
+                                                                  language: "lat", page_split: rule(limit))
     end
     whole = parse.call(nil)
     split = parse.call(3)
@@ -143,6 +149,19 @@ class TeiPageSplitTest < Minitest::Test
     assert_equal(%w[0935C 0936C 0937A 0937B], split.map { |passage| passage.annotations["column"] })
     assert_equal whole.to_a.first.text, split.map(&:text).join(" ")
     assert_equal whole.to_a, parse.call(4).to_a
+  end
+
+  def test_a_unit_shorter_than_the_length_gate_keeps_its_citation_however_many_pages
+    gated = Nabu::Adapters::EpidocParser.new.parse(FIRST1K, urn: FIRST1K_URN, language: "grc", page_split: 3)
+    rule = Nabu::Adapters::TeiPageSplit::Rule.new(pages: 3)
+
+    assert_equal %w[1 2], citations(gated), "6,489 characters over four pages: the gate holds"
+    assert_equal 100_000, rule.length
+    refute rule.split?(4, "x" * 99_999)
+    assert rule.split?(4, "x" * 100_000)
+    refute rule.split?(3, "x" * 100_000)
+    assert_equal 12, Nabu::Adapters::TeiPageSplit.rule(12).pages
+    assert_nil Nabu::Adapters::TeiPageSplit.rule(nil)
   end
 
   def test_a_page_label_and_its_belt

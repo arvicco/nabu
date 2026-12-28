@@ -89,8 +89,11 @@ module Nabu
       # is cited page by page (TeiPageSplit; the EEBO/ECCO/Evans adapters
       # pass it, CME does not) — every EEBO, ECCO and Evans reading unit of
       # 100,000 characters or more runs over 13 printed pages or more (census
-      # of 2026-12-28: 118 units, the fewest 13 dense folio pages); in Evans
-      # 122 of 1,724,124 units exceed the limit, 121 of them shorter.
+      # of 2026-12-28: 118 units, the fewest 13 dense folio pages). A page
+      # count this low alone would re-cite about 5,000 shorter paragraphs
+      # (4,702 EEBO, 190 ECCO, 121 Evans), so the rule also asks the length
+      # gate (TeiPageSplit::SPLIT_LENGTH): only a unit of 100,000 characters
+      # or more is split.
       SPLIT_PAGES = 12
 
       # One emitted unit: citation suffix, raw accumulated text, annotations.
@@ -163,7 +166,7 @@ module Nabu
         def initialize(reader:, path:, notes: false, page_split: nil)
           super(reader: reader, path: path)
           @keep_notes = notes
-          @page_split = page_split
+          @page_split = TeiPageSplit.rule(page_split)
           @page_label = nil # the citation label of the last labelled <PB> (TeiPageSplit)
           @note = nil # the open body <NOTE> capture (P118-R4 S6)
           @pending_notes = [] # notes met between units ride the next unit
@@ -373,7 +376,7 @@ module Nabu
         # one unit per page (TeiPageSplit): each page's text, the notes met
         # on it, the printed page in force on it. False when it stays whole.
         def emitted_by_page?(unit, frame, citation)
-          return false unless @page_split && unit[:pages].size > @page_split
+          return false unless @page_split && unit[:pages].size > @page_split.pages
 
           pages = unit[:pages]
           kept = pages.each_with_index.filter_map do |(label, start, notes, page), index|
@@ -381,7 +384,7 @@ module Nabu
             text = unit[:text][start...(following ? following[1] : unit[:text].length)]
             [label, text, notes, page] unless blank?(text)
           end
-          return false if kept.size <= @page_split
+          return false unless @page_split.split?(kept.size, unit[:text])
 
           citations = TeiPageSplit.citations(citation, kept.map(&:first), mark: "")
           kept.each_with_index do |(_label, text, notes, page), at|

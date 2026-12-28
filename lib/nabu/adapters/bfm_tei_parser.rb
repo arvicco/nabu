@@ -151,7 +151,7 @@ module Nabu
 
         def initialize(reader:, path:, page_split: nil)
           super(reader: reader, path: path)
-          @page_split = page_split
+          @page_split = TeiPageSplit.rule(page_split)
           @page = nil # the last <pb n> of the body
           @seen_body = false
           @in_body = false
@@ -460,7 +460,7 @@ module Nabu
         # one unit per page (TeiPageSplit), each with its own tokens and its
         # page; false when it stays whole.
         def emitted_by_page?(segment, frame, citation)
-          return false unless @page_split && segment[:pages].size > @page_split
+          return false unless @page_split && segment[:pages].size > @page_split.pages
 
           pages = segment[:pages]
           kept = pages.each_with_index.filter_map do |(page, start, tokens), index|
@@ -468,7 +468,7 @@ module Nabu
             text = segment[:text][start...(following ? following[1] : segment[:text].length)]
             [page, text, tokens] unless text.strip.empty?
           end
-          return false if kept.size <= @page_split
+          return false unless @page_split.split?(kept.size, segment[:text])
 
           citations = TeiPageSplit.citations(citation, kept.map(&:first), mark: "pg")
           kept.each_with_index do |(page, text, tokens), at|
