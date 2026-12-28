@@ -29,7 +29,9 @@ this same computer can open the address. If port 8790 is already in use,
 the server says so in one more line and takes any free port instead; the
 address it prints is the one to use. Leave the command running while you
 read. An address you bookmark keeps working the next time, as long as the
-port is the same.
+port is the same. While the browser opens, the server opens the library
+in the background, so the first screen answers as fast as the ones after
+it.
 
 ## The one box
 

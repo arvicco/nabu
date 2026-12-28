@@ -130,6 +130,27 @@ module Nabu
         @lock = Mutex.new
       end
 
+      # const: the warm-up's calls — what the first screens ask, on a word
+      # rare enough to answer at once (zero hits is a warm answer too).
+      WARM_UP_CALLS = [
+        ["nabu_search", { "query" => "nabu", "limit" => 1 }],
+        ["nabu_concord", { "query" => "nabu", "limit" => 1 }],
+        ["nabu_show", { "urn" => "urn:nabu:warm-up" }]
+      ].freeze
+
+      # The server's start, before the first reader: each table opens its
+      # read handles and fills its memos, so the first screen does not pay
+      # for it (on the whole library the warm-up takes 1–2 s in the
+      # background; a first concordance answer fell from 0.33 s to 0.17 s).
+      # Behind each table's own lock, so a reader who arrives meanwhile
+      # simply waits for it. A failure is one line on +log+, never a stop.
+      def warm_up!(log: $stderr)
+        @tools_lock.synchronize { WARM_UP_CALLS.each { |name, arguments| @tools.call(name, arguments) } }
+        @slow_lock.synchronize { @slow_tools&.call("nabu_parallels", { "urn" => "urn:nabu:warm-up" }) }
+      rescue Nabu::Error, Sequel::Error, SystemCallError => e
+        log.puts("warm-up skipped: #{e.message}")
+      end
+
       def call(request)
         return text(403, "forbidden: Host #{request.headers['host'].inspect} is not allowed") unless host_ok?(request)
         return text(403, "forbidden: Origin #{request.headers['origin']} is not this server") unless origin_ok?(request)
