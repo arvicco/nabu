@@ -109,10 +109,18 @@ module Nabu
         raise InvalidArguments, e.message
       end
 
+      def entity_copies_note(result)
+        return "a text held in several sources is counted in each of them" unless result.folded?
+
+        "total_once leaves out #{result.total - result.once} passages that copy a text held elsewhere (another " \
+          "edition of a work, a treebank's copy of a sentence); documents lists each text once"
+      end
+
       def entity_payload(names, result)
         {
           type: "entity", names: names, total: result.total, documents_total: result.document_total,
-          withheld: result.withheld,
+          withheld: result.withheld, total_once: result.once, documents_total_once: result.documents_once,
+          copies: entity_copies_note(result),
           lanes: { marked: result.marked_passages, lemma: result.lemma_passages,
                    lemma_sources: result.lemma_sources, form: result.form_passages },
           forms: result.forms, forms_clipped: result.forms_clipped,

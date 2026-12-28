@@ -221,5 +221,37 @@ module Query
       refute Nabu::Query::NameForms.askable?("pers:12")
       refute Nabu::Query::NameForms.askable?("ab")
     end
+
+    # With the copies built (Store::SourceWords), the tally counts each
+    # text once: GLAUx's Herodotus filed as a copy of Perseus' leaves its
+    # passages out of the once-count and of the document list; the exact
+    # total stays. Not built, or a source named: nothing is folded.
+    def test_copies_of_a_text_held_elsewhere_fold_in_the_tally
+      refute_predicate @query.run("Κροῖσος"), :folded?
+      copies_built!(@glaux, of: @perseus)
+      result = @query.run("Κροῖσος")
+      assert_predicate result, :folded?
+      assert_equal [8, 4, 2], [result.total, result.once, result.documents_once]
+      refute_includes result.documents.map(&:source), "glaux"
+      refute_predicate @query.run("Κροῖσος", source: "glaux"), :folded?
+    end
+
+    private
+
+    # The tables Store::SourceWords writes, filled by hand: every passage
+    # of +copy+'s source a copy of +of+, each source stamped current.
+    def copies_built!(copy, of:)
+      counts = @catalog[:sources].select_map(:id).to_h { |id| [id, [1, 1]] }
+      Nabu::Store::SourceAggregates.set_counts!(@catalog, counts)
+      Nabu::Store::SourceAggregates.index_rebuilt!(@catalog)
+      @catalog[:source_aggregates].select_map(%i[source_id last_index_refresh_at fts_member_count])
+                                  .each do |id, at, members|
+        @catalog[:source_word_stamps].insert(source_id: id, refreshed_at: at.to_s, members: members, high_water: 99)
+      end
+      ids = @catalog[:passages].where(document_id: @catalog[:documents].where(source_id: copy.id).select(:id))
+                               .order(:id).select_map(:id)
+      @catalog[:word_copy_runs].insert(lo: ids.first, hi: ids.last, source_id: copy.id, primary_source_id: of.id,
+                                       language: "grc", passages: ids.size, words: 10)
+    end
   end
 end

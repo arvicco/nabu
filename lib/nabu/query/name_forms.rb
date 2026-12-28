@@ -8,6 +8,7 @@ require_relative "../store"
 require_relative "catalog_join"
 require_relative "fork_map"
 require_relative "../store/source_aggregates"
+require_relative "../store/source_words"
 
 module Nabu
   module Query
@@ -68,10 +69,17 @@ module Nabu
 
       Document = Data.define(:urn, :title, :source, :passages)
       Hit = Data.define(:urn, :text, :language, :source, :license_class, :lanes)
+      # +once+ / +documents_once+: the passages and documents with copies of
+      # a text held elsewhere left out (#run; nil when not folded), and
+      # +documents+ then lists the documents counted once.
       Result = Data.define(:names, :forms, :forms_clipped, :lemma_passages, :lemma_sources,
                            :form_passages, :marked_passages, :total, :withheld, :documents,
-                           :document_total, :hits) do
+                           :document_total, :hits, :once, :documents_once) do
+        def initialize(once: nil, documents_once: nil, **) = super
+
         def empty? = total.zero?
+
+        def folded? = !once.nil?
       end
 
       def self.askable?(name)
@@ -115,6 +123,7 @@ module Nabu
         rows = visible_rows(union, source: source, indexed: lanes[:form])
         kept = rows.reject { |row| exclude_licenses.include?(row[:license_class]) }
         kept_ids = Set.new(kept.map { |row| row[:id] })
+        once = source ? nil : without_copies(kept, exclude_licenses)
 
         Result.new(
           names: names, forms: forms, forms_clipped: all_forms.size > forms.size,
@@ -123,10 +132,29 @@ module Nabu
           form_passages: lanes[:form].count { |id| kept_ids.include?(id) },
           marked_passages: lanes[:marked].count { |id| kept_ids.include?(id) },
           total: kept.size, withheld: rows.size - kept.size,
-          documents: documents(kept, document_limit),
+          documents: documents(once || kept, document_limit),
           document_total: kept.map { |row| row[:document_id] }.uniq.size,
-          hits: hits(kept.first(limit), lanes, forms)
+          hits: hits(kept.first(limit), lanes, forms),
+          once: once&.size, documents_once: once&.map { |row| row[:document_id] }&.uniq&.size
         )
+      end
+
+      # +rows+ less the passages Store::SourceWords keeps as copies of a
+      # text another holding carries — the work registry's other editions
+      # of a work, the same-sentence copies that are not the counted ones —
+      # when the holding copied is itself readable here (its licence not
+      # left out) and the copy's source is as the table counted it; nil
+      # when the copies are not built. A tally of a name then counts each
+      # text once, as the word commands do.
+      def without_copies(rows, exclude_licenses)
+        return nil unless Store::SourceWords.built?(@catalog)
+
+        current = Store::SourceWords.current_source_ids(@catalog)
+        readable = @catalog[:sources].exclude(license_class: exclude_licenses).select_map(:id).to_set
+        held = @catalog[:sources].where(slug: rows.map { |row| row[:source] }.uniq).select_map(:id)
+        ranges = Store::SourceWords.ranges(@catalog, source_ids: current & held, copied: readable)
+        kept = Store::SourceWords.outside(rows.map { |row| row[:id] }.sort, ranges).to_set
+        rows.select { |row| kept.include?(row[:id]) }
       end
 
       private
