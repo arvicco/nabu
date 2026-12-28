@@ -46,7 +46,10 @@ module Nabu
     # annotations: "tag" (p/ab/lg/l/head), "n" (the block's own number
     # when upstream gives one), "divs" (the enclosing div path as
     # [type, n] pairs, nils preserved), "notes" (apparatus, verbatim,
-    # stripped from text by the family). Refs are stable for fixed bytes;
+    # stripped from text by the family). A block over
+    # SropheTeiParser::SPLIT_PAGES page breaks — a whole work set as one
+    # <p> — is cited page by page, <ordinal>.<page> (#append_pages); every
+    # other block keeps its ordinal. Refs are stable for fixed bytes;
     # an upstream re-edit revises the document (the loader's content
     # hash), never silently reshuffles.
     #
@@ -132,15 +135,25 @@ module Nabu
         )
       end
 
+      # +split_pages+: the page breaks a block may run over before it is
+      # cited page by page (SropheTeiParser::SPLIT_PAGES; a test passes a
+      # small number).
+      def initialize(split_pages: SropheTeiParser::SPLIT_PAGES)
+        super()
+        @split_pages = split_pages
+      end
+
       def parse(document_ref)
-        edition = SropheTeiParser.parse(document_ref.path)
+        edition = SropheTeiParser.parse(document_ref.path, split_pages: @split_pages)
         license!(edition)
         document = Nabu::Document.new(
           urn: document_ref.id, language: "syc", title: edition.title,
           canonical_path: document_ref.path, metadata: metadata(edition)
         )
         edition.blocks.each_with_index do |block, index|
-          document << passage(block, urn: document_ref.id, index: index)
+          next append_pages(document, block, urn: "#{document_ref.id}:#{index + 1}") if block.pages
+
+          document << passage(block, urn: document_ref.id, index: index, sequence: document.size)
         end
         document
       end
@@ -198,18 +211,47 @@ module Nabu
         metadata["parent_work_refs"] = refs unless refs.empty?
       end
 
-      def passage(block, urn:, index:)
-        annotations = { "tag" => block.tag }
-        annotations["n"] = block.n if block.n
-        annotations["divs"] = block.divs
-        annotations["notes"] = block.notes unless block.notes.empty?
+      def passage(block, urn:, index:, sequence:)
         Nabu::Passage.new(
           urn: "#{urn}:#{index + 1}",
           language: language(block),
           text: Nabu::Normalize.nfc(block.text),
-          annotations: annotations,
-          sequence: index
+          annotations: block_annotations(block, notes: true),
+          sequence: sequence
         )
+      end
+
+      # A block over SropheTeiParser::SPLIT_PAGES page breaks — a whole work
+      # set as one <p> — one passage per page of the edition, cited
+      # <ordinal>.<page> (urn:nabu:syriac-corpus:526:16.312; the page's @n,
+      # anything but letters, digits and hyphens made a hyphen), the text
+      # before its first break <ordinal>.0. The block's notes ride its first
+      # page, its tag/n/divs every page; a page met twice takes the :b2 belt.
+      def append_pages(document, block, urn:)
+        seen = Hash.new(0)
+        block.pages.each_with_index do |(label, text), index|
+          citation = "#{urn}.#{page_label(label)}"
+          count = (seen[citation] += 1)
+          annotations = block_annotations(block, notes: index.zero?)
+          annotations["page"] = label
+          document << Nabu::Passage.new(
+            urn: count == 1 ? citation : "#{citation}:b#{count}", language: language(block),
+            text: Nabu::Normalize.nfc(text), annotations: annotations, sequence: document.size
+          )
+        end
+      end
+
+      def page_label(label)
+        cleaned = label.gsub(/[^0-9A-Za-z-]+/, "-").gsub(/\A-+|-+\z/, "")
+        cleaned.empty? ? "0" : cleaned
+      end
+
+      def block_annotations(block, notes:)
+        annotations = { "tag" => block.tag }
+        annotations["n"] = block.n if block.n
+        annotations["divs"] = block.divs
+        annotations["notes"] = block.notes if notes && !block.notes.empty?
+        annotations
       end
 
       def language(block)

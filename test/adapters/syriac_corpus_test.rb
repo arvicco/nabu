@@ -137,6 +137,27 @@ module Adapters
       assert_equal 7, parse_urn("urn:nabu:syriac-corpus:687").size
     end
 
+    # A block over the page-break limit — a whole work set as one <p>, as
+    # 526.xml sets the Julian romance (201,195 characters over 145 <pb>) —
+    # is cited page by page of the edition, <ordinal>.<page>. The Letter of
+    # Helena (687.xml) breaks its body <p> at four witnesses' pages; a test
+    # limit of 3 makes it over-long, the real limit leaves it whole.
+    def test_a_block_over_the_page_limit_is_cited_page_by_page
+      whole = parse_urn("urn:nabu:syriac-corpus:687")
+      body = whole.passages.find { |p| p.urn == "urn:nabu:syriac-corpus:687:3" }
+      adapter = Nabu::Adapters::SyriacCorpus.new(split_pages: 3)
+      split = adapter.parse(adapter.discover(FIXTURES).find { |r| r.id == "urn:nabu:syriac-corpus:687" })
+      pages = split.passages.select { |p| p.urn.start_with?("urn:nabu:syriac-corpus:687:3.") }
+      assert_equal(%w[3.0 3.M1-35v 3.B-115v-230 3.M3-104r 3.C-13v], pages.map { |p| p.urn.split(":").last })
+      assert_equal "M1 35v", pages[1].annotations["page"], "the page as the edition writes it"
+      assert_equal body.text.delete(" "), pages.map(&:text).join.delete(" "), "nothing lost"
+      assert_equal body.annotations["notes"], pages.first.annotations["notes"]
+      refute pages[1].annotations.key?("notes"), "the block's notes ride its first page"
+      others = split.passages.reject { |p| pages.include?(p) }.map(&:urn)
+      assert_equal(whole.passages.map(&:urn) - [body.urn], others, "every other block keeps its ordinal")
+      assert_equal (0...split.size).to_a, split.passages.map(&:sequence)
+    end
+
     def test_verse_corpora_keep_line_grain_and_stanza_structure
       memra = parse_urn("urn:nabu:syriac-corpus:116")
       line = memra.passages.find { |p| p.annotations["n"] == "1" }

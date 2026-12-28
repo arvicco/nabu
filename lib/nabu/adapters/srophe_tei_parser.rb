@@ -48,7 +48,20 @@ module Nabu
       # One text-bearing block in document order. +divs+ is the enclosing
       # div path as [type, n] pairs (nil entries preserved — 1,958 divs
       # are unnumbered upstream); +lang+ is the RAW resolved xml:lang.
-      Block = Data.define(:tag, :n, :lang, :divs, :text, :notes)
+      # +pages+ is nil, or — a block over more than SPLIT_PAGES page breaks —
+      # its [page label, text] runs, cut at its own <pb>s.
+      Block = Data.define(:tag, :n, :lang, :divs, :text, :notes, :pages)
+
+      # const: the page breaks a block may run over before it is cited page
+      # by page. A few editions set a whole work as one <p> — the Syriac
+      # Julian romance of 526.xml as 201,195 characters over 145 <pb> of
+      # the printed edition; four blocks of 100,000 characters or more on
+      # the census of 2026-12-28, each over 56 page breaks or more, and no
+      # block within the limit reaches 100,000 (the longest 90,709, 50
+      # breaks; two shorter blocks over the limit are cut too, 334.xml and
+      # 521.xml). The runs are cut at the edition's own <pb n="…">; text
+      # before the block's first break is run "0".
+      SPLIT_PAGES = 55
 
       # One parsed file: header identity + rights + ordered blocks.
       # +parent_works+ is the titleStmt series ladder above the document —
@@ -64,12 +77,15 @@ module Nabu
       BLOCK_TAGS = %w[p ab l head].freeze
       private_constant :BLOCK_TAGS
 
-      def self.parse(path)
-        new(path).parse
+      # +split_pages+: the page breaks a block may run over before it is
+      # cited page by page (SPLIT_PAGES; a test passes a small number).
+      def self.parse(path, split_pages: SPLIT_PAGES)
+        new(path, split_pages: split_pages).parse
       end
 
-      def initialize(path)
+      def initialize(path, split_pages: SPLIT_PAGES)
         @path = path
+        @split_pages = split_pages
       end
 
       def parse
@@ -169,15 +185,39 @@ module Nabu
         return if lines.empty?
 
         blocks << Block.new(tag: "lg", n: elem["n"], lang: lang_of(elem, lang), divs: divs,
-                            text: lines.join("\n"), notes: notes_of(elem))
+                            text: lines.join("\n"), notes: notes_of(elem), pages: nil)
       end
 
       def emit(elem, tag:, divs:, lang:, blocks:)
         text = flatten(elem)
         return if text.empty? # 1,389 blocks corpus-wide flatten to nothing
 
+        pages = page_runs(elem) if elem.xpath(".//tei:pb[not(ancestor::tei:note)]", TEI_NS).size > @split_pages
         blocks << Block.new(tag: tag, n: elem["n"], lang: lang_of(elem, lang), divs: divs,
-                            text: text, notes: notes_of(elem))
+                            text: text, notes: notes_of(elem), pages: pages)
+      end
+
+      # The block's text cut at its <pb>s: [label, text] per page, label the
+      # break's @n ("0" before the first), empty runs dropped.
+      def page_runs(elem)
+        runs = [["0", []]]
+        gather_pages(elem, runs)
+        runs.filter_map do |label, parts|
+          text = collapse(parts.join)
+          [label, text] unless text.empty?
+        end
+      end
+
+      def gather_pages(node, runs)
+        node.children.each do |child|
+          if child.text?
+            runs.last.last << child.text
+          elsif child.element? && child.name == "pb"
+            runs << [child["n"].to_s.strip.empty? ? "0" : child["n"].strip, []]
+          elsif child.element? && child.name != "note"
+            gather_pages(child, runs)
+          end
+        end
       end
 
       def lang_of(elem, inherited)
