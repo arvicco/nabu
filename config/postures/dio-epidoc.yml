@@ -2,13 +2,19 @@ sources:
   dio-epidoc:
     # kind: machine-postured by the kind_map.yml dio-epidoc genre fold (the
     # inscriptions' own Textsorte labels).
-    lect: {posture: dates, note: "per inscription from langUsage (German labels, the first named
-        language decides): lateinisch → lat, hochdeutsch/deutsch → deu, niederdeutsch → gml,
-        griechisch → grc, hebräisch → heb; date-band inference stages the dated lat
-        (med/ren/new) and deu (de:early 1350–1650) documents whose interval sits in one band.
-        gml has no stages (Middle Low German is the whole corpus period); 11 High German
-        passages dated before 1350 stay bare de (gmh is the candidate). Textparts upstream gives
-        no language (numbers, initials, names — 775 of 2,699) are und"}
+    # lect: machine-postured — per inscription from langUsage (German
+    # labels, the first named language decides): lateinisch → lat,
+    # hochdeutsch/deutsch → deu, niederdeutsch → gml, griechisch → grc,
+    # hebräisch → heb; date-band inference stages the dated lat
+    # (med/ren/new) and deu (de:early 1350–1650) documents whose interval
+    # sits in one band; the heb → hbo override in config/lect_overrides.yml
+    # puts the one Hebrew stone (the Decalogue) on Biblical Hebrew. gml has
+    # no stages (Middle Low German is the whole corpus period). The German
+    # lines on stones dated before 1350 are NOT Middle High German: read
+    # one by one, they are the 17th-century owners' inscriptions cut on
+    # re-used medieval slabs ("DIESER STEIN GEHORET … ANNO 1627"), so they
+    # stay bare de. Textparts upstream gives no language (numbers,
+    # initials, names — 775 of 2,699) are und.
     dating: {posture: dated, note: "978/978 carry origDate German prose: 901 closed intervals
         (years, ranges, centuries with A./M./E. and n.H./n.V./n.D. fractions), 77 open-ended
         (vor/nach, 'o. früher'/'o. später'); 'um' and '?' ride as circa/uncertain flags"}

@@ -460,23 +460,47 @@ rules:
   # the Targum side (53 docs) composes the ratified jud Targumic sociolect
   # → arc:mid/jud. Tier approximation: a few Hebrew-mixed tractates ride
   # arc wholesale.
+  #
+  # Re-cut after the registry's Aramaic dialect fan: the subshelf grain
+  # now carries the Targums only, and the Talmud side moved to the shelf
+  # grain below (the sedarim subshelves are shared by the Babylonian and
+  # the Jerusalem Talmud, so only the shelf tells them apart). The
+  # Jerusalem Targum (Sefaria's "Targum Jerusalem", the Fragment Targum
+  # of the Pentateuch: 868 Aramaic passages) is a Palestinian targum —
+  # the registry's arc:late note names "the Palestinian targums" as
+  # Jewish Palestinian Aramaic's corpus — so it takes jpa. Run order
+  # matters on a live journal: this rule first (it releases its old
+  # Talmud rows), then sefaria-arc-talmud.
   - id: sefaria-arc-subshelf
     tier: approximation
     sources: [sefaria]
     code: arc
     facet: subshelf
     map:
-      "seder-zeraim": "arc:mid"
-      "seder-moed": "arc:mid"
-      "seder-nashim": "arc:mid"
-      "seder-nezikin": "arc:mid"
-      "seder-kodashim": "arc:mid"
-      "seder-tahorot": "arc:mid"
-      "minor-tractates": "arc:mid"
       "onkelos": "arc:mid/jud"
       "targum-jonathan": "arc:mid/jud"
-      "targum-jerusalem": "arc:mid/jud"
+      "targum-jerusalem": "jpa"
       "aramaic-targum": "arc:mid/jud"
+
+  # The Talmud side by Sefaria's own shelf: the Babylonian Talmud and its
+  # minor tractates stay on Middle (Jewish Literary) Aramaic, as ruled in
+  # D59-b; the Jerusalem Talmud (shelf yerushalmi, 39 tractates, 12,246
+  # Aramaic-coded passages) is Jewish Palestinian Aramaic — the registry's
+  # arc:late note: "Jewish Palestinian Aramaic (jpa: the Jerusalem Talmud,
+  # the Palestinian targums and midrashim)"; Sokoloff, A Dictionary of
+  # Jewish Palestinian Aramaic (1990), is built on it. Tier approximation:
+  # each tractate also quotes its Mishnah and baraitot in Mishnaic Hebrew,
+  # which rides the document's Aramaic claim (a passage-grain split is not
+  # drawn — the lect grain is the document).
+  - id: sefaria-arc-talmud
+    tier: approximation
+    sources: [sefaria]
+    code: arc
+    facet: shelf
+    map:
+      "bavli": "arc:mid"
+      "bavli-minor": "arc:mid"
+      "yerushalmi": "jpa"
 
   # ── Owner-ruled 2026-08-13 (option a): the whole-source Old
   # Swedish claim — every fornsvenska part IS fornsvenska (the adapter's
@@ -1444,6 +1468,285 @@ rules:
     facet: dialect
     map:
       "Sakhalin Ainu": "ain/sak"
+
+  # ── IIP's Georgian inscriptions from the Holy Land monasteries (the Bir
+  # el-Qutt mosaics of 532, a 6th-century Bethlehem stone, a Jerusalem
+  # epitaph of 475–550) are coded kat → ka, whose one stage is Middle
+  # Georgian [1100, 1800]; Old Georgian is the registry's sister anchor
+  # oge [430, 1100], which date-band inference over ka cannot reach. The
+  # stones whose own upstream date sits inside oge's band take it, the
+  # journal note transcribing the date. (The Epigraphic Corpus of Georgia
+  # already codes its early stones oge at parse, by the same band.) Tier
+  # certain: the band is the registry's own.
+  - id: georgian-old-georgian
+    tier: certain
+    kind: dates
+    sources: [iip]
+    code: kat
+    target: oge
+    years: [430, 1100]
+
+  # ── The Base de français médiéval tags all its texts fro, but Old
+  # French closes at 1330 in the registry (fro [842, 1330]; frm, Middle
+  # French, [1330, 1600], a sister anchor the inference over fro cannot
+  # reach). The texts whose own BFM date (the composition date of the
+  # corpus's catalogue) sits after 1330 take Middle French: 77 of 219 at
+  # the 2026-12-28 census. The window opens at 1331 so a text dated on
+  # the shared 1330 seam stays Old French (the containment law's edge
+  # rule). Tier certain: the BFM's own dating, the registry's own band.
+  - id: bfm-middle-french
+    tier: certain
+    kind: dates
+    sources: [bfm]
+    code: fro
+    target: frm
+    years: [1331, 1600]
+
+  # ── MeMo (Danish and Norwegian novels 1870–1899) codes every novel da,
+  # but its catalogue names each author's nationality: the 127 novels by
+  # Norwegian authors (Lie, Kielland, Skram, Hamsun, Bjørnson …; no
+  # landsmål novel is among them, read title by title) are written in the
+  # Dano-Norwegian norm of their day, the registry's nb:dano [1814, 1907]
+  # (Bokmål's stage "the written standard that continues the Danish norm
+  # ... over a Norwegian substrate"), the node Ibsen's writings resolve
+  # to. Tier approximation: a Norwegian author published in Copenhagen
+  # could follow the Danish house spelling of his printer; the claim is
+  # the author's, not a reading of each book's orthography.
+  - id: memo-norwegian-authors
+    tier: approximation
+    sources: [memo]
+    code: da
+    facet: author_nationality
+    map:
+      "Norwegian": "nb:dano"
+
+  # ── The Saga Corpus (the sagas of Icelanders, Heimskringla, Sturlunga,
+  # Landnámabók) codes every text isl and dates only its modern source
+  # editions, so date-band inference has nothing to read. Each work is
+  # staged here by its composition date in the handbooks — Jónas
+  # Kristjánsson, Eddas and Sagas (Reykjavík 1988); Vésteinn Ólason,
+  # Dialogues with the Viking Age (Reykjavík 1998); the Íslenzk fornrit
+  # introductions — onto Old Icelandic, isl:old [1100, 1350], when that
+  # date closes before 1350: the classical sagas of the 13th century and
+  # the early 14th (Grettis saga, Kjalnesinga, Flóamanna, Finnboga, Gull-
+  # Þóris), Heimskringla (c. 1230), Landnámabók's Sturlubók (c. 1275–80)
+  # and Sturlunga (compiled c. 1300). Left bare isl: the post-classical
+  # sagas dated about or after 1350 (Bárðar, Fljótsdæla, Gunnars saga
+  # Keldugnúpsfífls, Króka-Refs, Víglundar, Þórðar saga hreðu, Jökuls
+  # þáttur), those whose extant version is a later reworking (Harðar,
+  # Hávarðar, Svarfdæla, the longer Gísla saga), Grænlendinga þáttur and
+  # the mixed Íslendinga þættir collection. Tier APPROXIMATION twice over:
+  # composition dates are approximate, and the release normalizes the
+  # spelling to Modern Icelandic and some endings to modern forms — the
+  # stage names the language of the works, not the surface of this
+  # edition (its script posture says so).
+  - id: saga-corpus-old-icelandic
+    tier: approximation
+    sources: [saga-corpus]
+    code: isl
+    facet: work
+    map:
+      "Bandamanna saga - Konungsbók": "isl:old"
+      "Bjarnar saga Hítdælakappa": "isl:old"
+      "Brennu-Njáls saga": "isl:old"
+      "Droplaugarsona saga": "isl:old"
+      "Egils saga Skalla-Grímssonar": "isl:old"
+      "Eiríks saga rauða": "isl:old"
+      "Eyrbyggja saga": "isl:old"
+      "Finnboga saga ramma": "isl:old"
+      "Flóamanna saga": "isl:old"
+      "Fóstbræðra saga": "isl:old"
+      "Gísla saga Súrssonar - styttri gerð": "isl:old"
+      "Grettis saga Ásmundarsonar": "isl:old"
+      "Grænlendinga saga": "isl:old"
+      "Gull-Þóris saga": "isl:old"
+      "Gunnlaugs saga ormstungu": "isl:old"
+      "Hallfreðar saga (eftir Möðruvallabók)": "isl:old"
+      "Hallfreðar saga (úr Ólafs sögu Tryggvasonar hinni mestu)": "isl:old"
+      "Heiðarvíga saga": "isl:old"
+      "Hrafnkels saga Freysgoða": "isl:old"
+      "Hænsna-Þóris saga": "isl:old"
+      "Kjalnesinga saga": "isl:old"
+      "Kormáks saga": "isl:old"
+      "Laxdæla saga": "isl:old"
+      "Ljósvetninga saga - C-gerð": "isl:old"
+      "Ljósvetninga saga - A-gerð": "isl:old"
+      "Reykdæla saga": "isl:old"
+      "Valla-Ljóts saga": "isl:old"
+      "Vatnsdæla saga": "isl:old"
+      "Víga-Glúms saga": "isl:old"
+      "Vopnfirðinga saga": "isl:old"
+      "Þorsteins saga hvíta": "isl:old"
+      "Þorsteins saga Síðu-Hallssonar": "isl:old"
+      "Ölkofra saga": "isl:old"
+      "Heimskringla": "isl:old"
+      "Sturlunga": "isl:old"
+      "Landnámabók - Sturlubók": "isl:old"
+
+  # ── Works after Old Tamil's close, onto Middle Tamil [700, 1600] (the
+  # registry's ta:mid: "the language of the Śaiva Tirumuṟai and the
+  # Vaiṣṇava Āḻvār canon, Kampaṉ's Irāmāvatāram (12th c.), the great
+  # commentaries"), work by work on the same handbooks as the Old Tamil
+  # rules (Zvelebil 1973 and 1975). Certain: the Naṉṉūl (Pavaṇanti, early
+  # 13th c.; TAMILEX's files carry the sūtras without commentary), the
+  # Tivākaram (8th–9th c.), the Puṟapporuḷ Veṇpāmālai (9th c.), the
+  # Taṇṭiyalaṅkāram (12th c.), the Tamiḻneṟi Viḷakkam (after the
+  # Tolkāppiyam, c. 10th–12th c.) and the Irāmāṉuca Nūṟṟantāti
+  # (Tiruvaraṅkattu Amutaṉār, 12th c.). The Tamiḻneṟi Viḷakkam's and the
+  # Taṇṭiyalaṅkāram's old anonymous commentaries ride their files
+  # (declared coarse: both are medieval by every account).
+  - id: tamilex-middle-tamil
+    tier: certain
+    sources: [tamilex]
+    code: tam-Latn
+    facet: work
+    map:
+      "Naṉṉūl Eḻuttatikāram": "ta:mid~latn"
+      "Naṉṉul Eḻuttatikāram": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 7.": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 8.": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 9.": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 10.": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 11": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 12": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 31": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 32": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 33": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 34": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 35": "ta:mid~latn"
+      "Naṉṉūl Eḻuttatikāram 213": "ta:mid~latn"
+      "Naṉṉūl Collatikāram": "ta:mid~latn"
+      "Tivākaram": "ta:mid~latn"
+      "Puṟapporuḷveṇpāmālai": "ta:mid~latn"
+      "Taṇṭiyalaṅkāravurai": "ta:mid~latn"
+      "Tamiḻneṟi Viḷakkam": "ta:mid~latn"
+      "Irāmāṉuca Nūṟṟantāti": "ta:mid~latn"
+
+  # Approximation: the Āḻvār hymns whose authors the handbooks place in
+  # the 8th and 9th centuries, inside the band (Zvelebil 1975): Nammāḻvār
+  # (Tiruvāymoḻi, Tiruviruttam, Tiruvāciriyam, Periya Tiruvantāti),
+  # Tirumaṅkai (Periya Tirumoḻi, the two Tāṇṭakams, the two Maṭals, the
+  # Tiruveḻukūṟṟirukkai), Periyāḻvār (his Tirumoḻi, the Tiruppallāṇṭu),
+  # Āṇṭāḷ (Tiruppāvai, Nācciyār Tirumoḻi), Kulacēkara (Perumāḷ Tirumoḻi),
+  # Toṇṭaraṭippoṭi (Tirumālai, Tiruppaḷḷiyeḻucci), Tiruppāṇ (Amalaṉ Āti
+  # Pirāṉ) and Maturakavi (Kaṇṇinuṇ Ciṟuttāmpu). Left bare as on the
+  # band's opening seam: the first three Āḻvārs' Antātis and Tirumaḻicai's
+  # works (6th–8th c.), and Kāraikkāl Ammaiyār's hymns (6th c.).
+  - id: tamilex-alvar-middle-tamil
+    tier: approximation
+    sources: [tamilex]
+    code: tam-Latn
+    facet: work
+    map:
+      "Tiruvāymoḻi": "ta:mid~latn"
+      "Tiruvāymoli": "ta:mid~latn"
+      "Tiruvāvmoḻi": "ta:mid~latn"
+      "Tiruviruttam": "ta:mid~latn"
+      "Tiruvāciriyam": "ta:mid~latn"
+      "Periyatiruvantāti": "ta:mid~latn"
+      "Periya Tirumoḻi": "ta:mid~latn"
+      "Tirukkuṟuntāṇṭakam": "ta:mid~latn"
+      "Tiruneṭuntāṇṭakam": "ta:mid~latn"
+      "Ciṟiya Tirumaṭal": "ta:mid~latn"
+      "Periya Tirumaṭal": "ta:mid~latn"
+      "Tiruveḻukūṟṟirukkai": "ta:mid~latn"
+      "Periyāḻvār Tirumoḻi": "ta:mid~latn"
+      "Tiruppallāṇṭu": "ta:mid~latn"
+      "Tiruppāvai": "ta:mid~latn"
+      "Nācciyār Tirumoḻi": "ta:mid~latn"
+      "Perumāḷ Tirumoḻi": "ta:mid~latn"
+      "Tirumālai": "ta:mid~latn"
+      "Tiruppaḷḷiyeḻucci": "ta:mid~latn"
+      "Amalaṉ Āti Pirāṉ": "ta:mid~latn"
+      "Kaṇṇinuṇ Ciṟuttāmpu": "ta:mid~latn"
+
+  # Project Madurai's bare Naṉṉūl (two editions, sūtras without
+  # commentary: pmuni0147, pmuni0152). Its Divya Prabandham files hold
+  # several works each under one part title and are not keyed.
+  - id: madurai-middle-tamil
+    tier: certain
+    sources: [madurai]
+    code: tam
+    facet: work
+    map:
+      "நன்னூல்": "ta:mid"   # Naṉṉūl (pmuni0147)
+      "நன்னூல் - மற்றொரு பதிப்பு": "ta:mid"   # Naṉṉūl, another edition (pmuni0152)
+
+  # ── The Prakrit editions work by work (the work facet projects
+  # prakrit-texts' title and GRETIL's own text id, config/facet_map.yml).
+  # Both sources code every text with the collective pra-Latn; the
+  # registry's pmh note names this per-work claim ("Corpus: prakrit-texts'
+  # kāvya and gāhā editions and GRETIL's Sattasaī and Dhuttakkhāṇa ... a
+  # per-work consumer claim"). Certain: the four classics of Māhārāṣṭrī
+  # verse the note itself lists — Hāla's Sattasaī, Vākpatirāja's
+  # Gaüḍavaha, Kautūhala's Līlāvaī and the Vajjālagga anthology.
+  - id: prakrit-texts-maharastri
+    tier: certain
+    sources: [prakrit-texts]
+    code: pra-Latn
+    facet: work
+    map:
+      "Sattasaī": "pmh~latn"
+      "Gaüḍavahaṁ": "pmh~latn"
+      "Līlāvaī": "pmh~latn"
+      "Vajjālaggaṁ": "pmh~latn"
+
+  # Approximation: the later gāhā anthologies (the Chappaṇṇayagāhāō, the
+  # Gāhārayaṇakōsa of Jineśvara, the two Subhāsiya collections), verse of
+  # the same Māhārāṣṭrī gāthā tradition gathered by Śvetāmbara compilers.
+  # Bappabhaṭṭi's Tārāyaṇa (half its lines Sanskrit) is left bare.
+  - id: prakrit-texts-maharastri-gaha
+    tier: approximation
+    sources: [prakrit-texts]
+    code: pra-Latn
+    facet: work
+    map:
+      "Chappaṇṇayagāhāō": "pmh~latn"
+      "Gāhārayaṇakōsō": "pmh~latn"
+      "Subhāsiyagāhāsaṅgahō": "pmh~latn"
+      "Subhāsiyapajjasaṅgahō": "pmh~latn"
+
+  # Certain: the Jain narrative works the registry's pmh/jain variety
+  # names — Vimala's Paümacariya, Haribhadra's Samarāiccakahā and
+  # Dhuttakkhāṇa (Jacobi's own examples of Jaina Māhārāṣṭrī).
+  - id: prakrit-texts-jain-maharastri
+    tier: certain
+    sources: [prakrit-texts]
+    code: pra-Latn
+    facet: work
+    map:
+      "Paümacariyaṁ": "pmh/jain~latn"
+      "Samarāiccakahā": "pmh/jain~latn"
+      "Dhuttakkhāṇaṁ": "pmh/jain~latn"
+
+  # Approximation: Dhaneśvara's Surasundarīcariya (1038 CE, Jain narrative
+  # verse), the Piṇḍaniryukti (a niryukti on the canon) and the
+  # Jyotiṣkaraṇḍaka (a Paiṇṇaya) — the classes the variety's note names.
+  # Not mapped: the Vyavahārabhāṣya, the two lexica of deśī words
+  # (Dēśīnāmamālā, Pāiyalacchīnāmamālā) and the Prākr̥tapaiṅgala, whose
+  # examples are largely Apabhraṃśa.
+  - id: prakrit-texts-jain-canon
+    tier: approximation
+    sources: [prakrit-texts]
+    code: pra-Latn
+    facet: work
+    map:
+      "Surasuṁdarīcariyaṁ": "pmh/jain~latn"
+      "Piṇḍanijjuttī": "pmh/jain~latn"
+      "Jōisakaraṇḍagaṁ": "pmh/jain~latn"
+
+  # GRETIL's legacy Prakrit files, keyed by GRETIL's own text id: the
+  # Sattasaī (halsatsu, Weber's edition) and Haribhadra's Dhuttakkhāṇa
+  # (hadhut_u). Svayambhū's Paumacariu (spaucaru) is Apabhraṃśa and stays
+  # bare. Tier certain, as above.
+  - id: gretil-legacy-maharastri
+    tier: certain
+    sources: [gretil-legacy]
+    code: pra-Latn
+    facet: work
+    map:
+      "halsatsu": "pmh~latn"
+      "hadhut_u": "pmh/jain~latn"
 
 # ── The dictionary SHELF grain (Nabu::LectShelfDates). Dictionary lect
 # resolution otherwise runs at (shelf language, source) grain only, so a

@@ -604,6 +604,18 @@ sources:
       author: author          # 427 — the titleStmt <author> (Nāgārjuna 24, Dharmakīrti 13 …)
       genre: genre            # 784 — the keywords ladder verbatim ("Sanskrit -- Poetry --
       #                         Kāvya"); config/kind_map.yml folds it onto the house kinds
+  gretil-legacy:              # 22 files (census 2026-12-28)
+    fields:
+      work: work              # GRETIL's own text id, the file stem (halsatsu = Hāla's Sattasaī,
+      #                         hadhut_u = Haribhadra's Dhuttakkhāṇa …) — the key the Prakrit
+      #                         lect rules stage work by work
+  saga-corpus:                # 49 texts (census 2026-12-28)
+    fields:
+      work_title: work        # the header's work title verbatim (Brennu-Njáls saga, Heimskringla …)
+      #                         — the key the saga-corpus-old-icelandic lect rule stages by
+  prakrit-texts:              # 19 TEI editions (census 2026-12-28)
+    fields:
+      title: work             # the edition's work title verbatim (Sattasaī, Gaüḍavahaṁ, Līlāvaī …)
   sarit:                      # 66 of 78 loaded editions
     fields:
       author: author          # the fileDesc titleStmt <author> names, array (Jitāri 6 ·

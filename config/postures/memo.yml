@@ -2,13 +2,13 @@ sources:
   memo:   # 02-sources row 487
     # kind machine-postured — kind_map.yml source_kind literary/narrative/novel
     # (the corpus is novels by construction).
-    lect: {posture: identity, note: "da, the modern bare anchor, on every volume — the card's own
-        claim (language: da; 'late nineteenth century Danish'), and for the ~16 % by Norwegian
-        authors its data statement: 'until 1907, written Norwegian was practically identical to
-        written Danish'. The catalogue's author nationality (dk/no) rides as metadata and a
-        facet, not as a code: the registry holds no Dano-Norwegian node (declared coarse; the
-        Norwegian anchor's own note places Bokmål's descent from the Danish written norm in
-        prose, never an edge)"}
+    # lect: machine-postured — the memo-norwegian-authors rule in
+    # config/lect_facet_rules.yml puts the 127 novels the catalogue's
+    # author nationality marks Norwegian on nb:dano (Dano-Norwegian, the
+    # registry's Bokmål stage of 1814–1907; MeMo's own data statement:
+    # 'until 1907, written Norwegian was practically identical to written
+    # Danish'); every other volume stays da, the bare anchor, the card's
+    # own claim ('late nineteenth century Danish').
     dating: {posture: dated, note: "each volume's catalogue year — the publication year of a
         first edition (MeMo admits original novels only, no reprints), a one-year envelope with
         no class on the :structured lane"}

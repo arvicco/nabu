@@ -411,6 +411,15 @@ sources:
     # also keeps date-band inference from staging the Missale's 1519 print
     # year to lat:ren.
     lat: { lect: "lat/ecc", tier: certain }
+  dio-epidoc:
+    # The one Hebrew-coded inscription of the Deutsche Inschriften volumes
+    # (DI 102 no. 245, an epitaph fragment) carries the pointed Decalogue,
+    # Exodus 20 ("לֹא יִהיה לךָ אלוהים אֲחרים על פָנַי …") — the text is
+    # Biblical Hebrew, the registry's hbo, whatever the stone's 16th-century
+    # date. Tier certain: read. (The stored code and its NFC form stay as
+    # the adapter writes them; the Hebrew lines inside Latin-coded stones
+    # are passage-grain and are not reached by this row.)
+    heb: { lect: "hbo", tier: certain }
   mazarinades:
     # The mazarinades ARE the pamphlets of the Fronde, 1648–1653, by the
     # corpus's own definition (Moreau's Bibliographie des mazarinades and
@@ -716,15 +725,16 @@ sources:
     # the Pentateuch (upstream's own title: "Graph Datasets of the Jewish
     # Aramaic Pentateuch") — the registry's Jewish (Targumic) sociolect of
     # Middle Aramaic, arc:mid/jud, the node the sefaria targum shelves
-    # already resolve to (the sefaria-arc-subshelf rule, Onkelos /
-    # Jonathan / Jerusalem alike). The adapter codes the whole corpus bare
+    # already resolve to (the sefaria-arc-subshelf rule, Onkelos and
+    # Jonathan; Sefaria's Jerusalem Targum alone has since moved to jpa,
+    # one whole document of a Palestinian targum). The adapter codes the whole corpus bare
     # arc (the bhsa/sefaria stance — byte-verbatim pointing); this row
     # transcribes upstream's own self-description onto the existing node —
     # parse-time work, the 2026-10-18 generalization. The finer Palestinian
     # (Neofiti, Fragment and Genizah targums → jpa) vs literary (Onqelos)
-    # split is deliberately NOT drawn here: the house targum precedent
-    # files Targum Jerusalem under arc:mid/jud too, and re-filing would be
-    # a classification change.
+    # split is deliberately NOT drawn here: the corpus is one source-grain
+    # claim, and a per-targum split of its documents is not carried by any
+    # upstream field.
     arc: { lect: "arc:mid/jud", tier: certain }
   dicta-bavli:
     # Dicta's vocalized Babylonian Talmud — the same text the sefaria bavli
@@ -1088,6 +1098,12 @@ sources:
     # the corpus can carry is of the classical period. Tier certain.
     gla: { lect: "ghc", tier: certain }
     iri: { lect: "ghc", tier: certain }
+    # One book declares LANGUSAGE new (MARC's Newari): William Cave's
+    # sermon preached before the King at Whitehall, 18 January 1684/5
+    # (A31429, London: Chiswel, 1685), English throughout — the code is a
+    # cataloguing slip. Its imprint year sits in en:early [1500, 1700],
+    # the stage the corpus's English books take. Tier certain: read.
+    new: { lect: "en:early", tier: certain }
   old-serbian-diac:
     # The Universal Dependencies Old Serbian treebank (Polomac's DiaC: the
     # eight oldest charters, 1186–1235) is the consumer the registry's

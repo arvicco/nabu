@@ -212,6 +212,16 @@ class LectsTest < Minitest::Test
                  "rundata's urnordisk inscriptions are attested epigraphy, not the reconstruction"
   end
 
+  # Two single-document corrections read off the texts: dio-epidoc's one
+  # Hebrew-coded stone carries the Decalogue (Exodus 20, Biblical Hebrew);
+  # EEBO's one Newar-coded book is an English sermon of 1685.
+  def test_the_misleading_single_document_codes_resolve_to_what_the_text_is
+    assert_equal "heb", lects.resolve("heb", source: "iip"), "other sources keep Hebrew"
+    assert_equal "hbo", lects.resolve("heb", source: "dio-epidoc")
+    assert_equal "new", lects.resolve("new", source: "newar-wikisource")
+    assert_equal "en:early", lects.resolve("new", source: "eebo-tcp")
+  end
+
   def test_a_source_with_no_override_falls_through_to_the_codemap
     assert_equal "gmq:pro", lects.resolve("gmq-pro", source: "some-other-source")
   end
