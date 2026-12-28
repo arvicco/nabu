@@ -219,4 +219,37 @@ class HsmsParserTest < Minitest::Test
     end
     assert_match(/no passages/, error.message)
   end
+
+  # --- a section over a whole book: cited folio by folio (HsmsFolioSplit) ---
+
+  # The Fuero de Alcaraz's one section runs over folios 1v and 166r; with
+  # the limit at one folio it is cited per folio, the text and the search
+  # form unchanged in sum, the section's id and title on every run.
+  def test_a_section_over_the_folio_limit_is_cited_folio_by_folio
+    path = File.join(FIXTURES, "transcriptions", "TEXT.ALC.txt")
+    whole = Nabu::Adapters::HsmsParser.new.parse(path, urn: "urn:nabu:osta:alc", language: "osp",
+                                                       fallback_title: "ALC")
+    split = Nabu::Adapters::HsmsParser.new(split_folios: 1).parse(path, urn: "urn:nabu:osta:alc", language: "osp",
+                                                                        fallback_title: "ALC")
+    section = whole.to_a.find { |passage| passage.urn == "urn:nabu:osta:alc:1" }
+    runs = split.to_a.select { |passage| passage.annotations["hsms"] == "HSMS-0471-0001" }
+
+    assert_equal %w[urn:nabu:osta:alc:1.1v urn:nabu:osta:alc:1.166r], runs.map(&:urn)
+    assert_equal section.text, runs.map(&:text).join("\n")
+    assert_equal([["1v"], ["166r"]], runs.map { |run| run.annotations["folios"] })
+    assert(runs.all? { |run| run.annotations["title"] == "Fuero de Alcaraz" })
+    assert_equal whole.metadata["sections"], split.metadata["sections"], "one section, however cited"
+    assert_equal (0...split.size).to_a, split.map(&:sequence)
+  end
+
+  def test_a_section_within_the_folio_limit_keeps_its_citation
+    assert_equal(%w[urn:nabu:osta:rhj:head urn:nabu:osta:rhj:1], rhj.map(&:urn))
+    assert_equal 20, Nabu::Adapters::HsmsFolioSplit::SPLIT_FOLIOS
+  end
+
+  def test_a_folio_label_is_cited_without_its_full_stop
+    assert_equal "1.8r", Nabu::Adapters::HsmsFolioSplit.citation("1", "8r.")
+    assert_equal "1.168v-a", Nabu::Adapters::HsmsFolioSplit.citation("1", "168v-a")
+    assert_equal "1.0", Nabu::Adapters::HsmsFolioSplit.citation("1", nil)
+  end
 end

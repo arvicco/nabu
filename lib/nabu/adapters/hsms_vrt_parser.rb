@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "nokogiri"
+require_relative "hsms_folio_split"
 
 module Nabu
   module Adapters
@@ -28,7 +29,9 @@ module Nabu
     # == Grain and the lemma contract
     #
     # Passage = the HSMS numbered section (the transcription lane's
-    # grain; honest `head` for pre-section text, :b2 for collisions).
+    # grain; honest `head` for pre-section text, :b2 for collisions; a
+    # section over more than HsmsFolioSplit::SPLIT_FOLIOS folios cited folio
+    # by folio, exactly as the transcription splits it — HsmsFolioSplit).
     # Passage text = the diplomatic surfaces in <LN> line layout. The
     # clean (token, lemma, pos) triples ride the "tokens" annotation —
     # exactly what the Indexer's lemma pass consumes — with lemma/pos
@@ -51,6 +54,11 @@ module Nabu
         tokens = annotations["tokens"] or return text
         forms = tokens.filter_map { |token| token["form"] }
         forms.empty? ? text : forms.join(" ")
+      end
+
+      # +split_folios+: as HsmsParser's (HsmsFolioSplit).
+      def initialize(split_folios: HsmsFolioSplit::SPLIT_FOLIOS)
+        @split_folios = split_folios
       end
 
       def parse(path, urn:, language:, siglum:, extra_metadata: {})
@@ -85,12 +93,29 @@ module Nabu
 
       def append_passages(document, handler, urn, language)
         citations = Hash.new(0)
-        handler.passages.each do |raw|
+        handler.passages.flat_map { |raw| folio_runs(raw) }.each do |raw|
           citations[raw[:citation]] += 1
           count = citations[raw[:citation]]
           citation = count == 1 ? raw[:citation] : "#{raw[:citation]}:b#{count}"
           document << passage(raw, urn: urn, language: language, citation: citation,
                                    sequence: document.size)
+        end
+      end
+
+      # +raw+ as it stands, or — a section over more than @split_folios
+      # folios — one raw passage per folio run: its lines, their tokens and
+      # columns; the section's annotations (notes on the first run).
+      def folio_runs(raw)
+        runs = HsmsFolioSplit.runs(raw[:line_folios], limit: @split_folios) or return [raw]
+
+        offsets = raw[:line_tokens].each_with_object([0]) { |count, sums| sums << (sums.last + count) }
+        runs.each_with_index.map do |(folio, lines), index|
+          annotations = raw[:annotations].dup
+          annotations.delete("notes") unless index.zero?
+          { citation: HsmsFolioSplit.citation(raw[:citation], folio), annotations: annotations,
+            lines: lines.map { |line| raw[:lines][line] },
+            tokens: lines.flat_map { |line| raw[:tokens][offsets[line], raw[:line_tokens][line]] },
+            folios: folio ? [folio] : [], columns: lines.flat_map { |line| raw[:line_columns][line] } }
         end
       end
 
@@ -282,7 +307,8 @@ module Nabu
 
         def open_passage(citation, annotations)
           { citation: citation, annotations: annotations,
-            lines: [], tokens: [], folios: [], columns: [] }
+            lines: [], tokens: [], folios: [], columns: [],
+            line_folios: [], line_tokens: [], line_columns: [] }
         end
 
         def ensure_current
@@ -300,6 +326,9 @@ module Nabu
           ensure_current
           @current[:lines] << line[:displays].join(" ")
           @current[:tokens].concat(line[:tokens])
+          @current[:line_folios] << @folio
+          @current[:line_tokens] << line[:tokens].size
+          @current[:line_columns] << @pending_columns
           @current[:folios] << @folio if @folio && @current[:folios].last != @folio
           @current[:columns].concat(@pending_columns)
           @pending_columns = []

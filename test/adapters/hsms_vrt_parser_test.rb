@@ -114,4 +114,22 @@ class HsmsVrtParserTest < Minitest::Test
       assert_match(/data1/, error.message)
     end
   end
+
+  # The verticalized lane splits a long section exactly as the
+  # transcription does (HsmsFolioSplit): per folio run, each run carrying
+  # its own lines' tokens. With the limit at none, AC2's one section on
+  # folio 429r (HSMS ordinal 2) is cited 2.429r and keeps every token.
+  def test_a_section_over_the_folio_limit_is_cited_folio_by_folio
+    split = Nabu::Adapters::HsmsVrtParser.new(split_folios: 0).parse(
+      File.join(FIXTURES, "verticalized", "TEXT.AC2.vrt.html"),
+      urn: "urn:nabu:osta:ac2-vrt", language: "osp", siglum: "AC2"
+    )
+    whole = ac2.to_a.find { |passage| passage.annotations.key?("hsms") }
+    run = split.to_a.find { |passage| passage.annotations.key?("hsms") }
+
+    assert_equal "urn:nabu:osta:ac2-vrt:2.429r", run.urn
+    assert_equal whole.text, run.text
+    assert_equal whole.annotations["tokens"], run.annotations["tokens"]
+    assert_equal ["429r"], run.annotations["folios"]
+  end
 end
