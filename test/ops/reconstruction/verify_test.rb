@@ -503,6 +503,7 @@ class ReconstructionVerifyTest < Minitest::Test
     )
     Nabu::Store::Source.create(slug: "lects", name: "Lects", adapter_class: "TestAdapter", license_class: "open")
     hash = manifest("lects" => manifest_source("resynced", 0, 0).merge("kind" => "module"))
+    hash["reference"]["as_of"] = Verify::TREE_MARK_SINCE # a record that marks module trees
 
     result = against_with(hash, homes: module_homes)
     assert_equal :missing, result.source_rows.first.status, "no canonical/lects here"
@@ -522,6 +523,32 @@ class ReconstructionVerifyTest < Minitest::Test
     result = against_with(hash, homes: module_homes)
     assert_equal :empty, result.source_rows.first.status
     refute result.failed?(strict: true)
+  end
+
+  # A record written before module rows carried the tree mark cannot say
+  # whether the sender held the tree: a module absent here is then not
+  # recorded either way — stated as a note naming the sync, never a miss.
+  # A record written since the mark keeps judging the unmarked row as held.
+  def test_a_module_row_of_a_record_older_than_the_tree_mark_is_unrecorded_not_missing
+    @registry = Nabu::SourceRegistry.new(
+      @registry.each_source.to_a +
+        [Nabu::SourceRegistry::Entry.new(slug: "lects", adapter_class_name: "TestAdapter", wired: true,
+                                         sync_policy: "manual", kind: "module")]
+    )
+    Nabu::Store::Source.create(slug: "lects", name: "Lects", adapter_class: "TestAdapter", license_class: "open")
+    older = manifest("lects" => manifest_source("resynced", 0, 0).merge("kind" => "module"))
+    older["reference"]["as_of"] = "2026-12-09"
+
+    result = against_with(older, homes: module_homes)
+    row = result.source_rows.first
+    assert_equal :unrecorded, row.status
+    refute result.failed?(strict: true), "an unrecorded tree is never a failure"
+    assert_includes result.notes.join("\n"),
+                    "lects: a module the reference's record (as of 2026-12-09) does not mark as held or not"
+    assert_match(%r{sync it here: bin/nabu sync lects}, result.notes.join("\n"))
+
+    newer = older.merge("reference" => older["reference"].merge("as_of" => "2026-12-20"))
+    assert_equal :missing, against_with(newer, homes: module_homes).source_rows.first.status
   end
 
   # A crawl source loads only after its crawl ends, so the reference's

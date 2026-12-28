@@ -5718,7 +5718,10 @@ the reference recorded holding nothing (no documents, passages, crawl
 payloads or pin; a module whose tree the reference lacked, recorded
 `tree: false`) and absent here is counted as empty in
 the reference, never a miss; a source the reference held anything of
-and absent here stays a failure. Carried
+and absent here stays a failure. A module row of a record written before
+the mark (`Verify::TREE_MARK_SINCE`, 2026-12-11) carries no `tree` key
+either way, so a module absent here is "not recorded": a `note` naming
+the sync, never a failure. Carried
 trees and pinned downloads must match the reference's counts exactly. A
 re-synced source may drift — upstream moved since the stamp — but three
 things fail it whatever upstream did, each printed as one `FAIL` line

@@ -150,12 +150,15 @@ module Nabu
         # at all (no documents, no passages, no crawl payloads, no pinned
         # download; for a module, no tree) — absent here, it is :empty, a
         # faithful copy of an empty row, never a miss.
+        # unrecorded: a module row of a record older than the tree mark
+        # (TREE_MARK_SINCE) — whether the reference held its tree is not
+        # recorded, so its absence here is :unrecorded, stated, never a miss.
         SourceRow = Data.define(:slug, :transport, :expected_documents, :expected_passages, :documents,
                                 :passages, :present, :expected_held, :held, :expected_pins, :pins,
-                                :held_nothing) do
+                                :held_nothing, :unrecorded, :as_of) do
           def initialize(slug:, transport:, expected_documents:, expected_passages:, documents:, passages:,
                          present:, expected_held: nil, held: nil, expected_pins: nil, pins: nil,
-                         held_nothing: false)
+                         held_nothing: false, unrecorded: false, as_of: nil)
             super
           end
 
@@ -170,7 +173,7 @@ module Nabu
           def exact_required? = !resynced? || pinned?
 
           def status
-            return held_nothing ? :empty : :missing unless present
+            return absent_status unless present
             return :pin_mismatch if pinned? && pins.to_h != expected_pins
             return :unknown if pairs.nil?
             return :exact if pairs.all? { |_, expected, live| expected.to_i == live.to_i }
@@ -203,9 +206,21 @@ module Nabu
 
           def failure? = %i[missing unknown mismatch short pin_mismatch].include?(status)
 
-          # A resynced shortfall inside the line: passes, said so.
-          def note? = status == :drift && shortfall.positive?
+          def absent_status
+            return :empty if held_nothing
+
+            unrecorded ? :unrecorded : :missing
+          end
+
+          # A resynced shortfall inside the line, or a module tree the
+          # record does not mark: passes, said so.
+          def note? = (status == :drift && shortfall.positive?) || status == :unrecorded
         end
+
+        # const: the day the export began to mark a module row whose tree
+        # the reference lacked (`tree: false`); an older record's unmarked
+        # module row says nothing either way.
+        TREE_MARK_SINCE = "2026-12-11"
 
         Result = Data.define(:census_path, :as_of, :census, :live_sources, :missing_sources, :canaries,
                              :capability_gaps, :tools_checked, :reference, :source_rows, :new_sources,
@@ -306,6 +321,9 @@ module Nabu
           slug = row.slug
           case row.status
           when :missing then "#{slug}: missing — the reference held it; this box holds no such source"
+          when :unrecorded
+            "#{slug}: a module the reference's record (as of #{row.as_of}) does not mark as held or not — " \
+            "absent here, not judged; the record predates the mark, so sync it here: bin/nabu sync #{slug}"
           when :unknown then "#{slug}: its counts cannot be read here (no source_stats) — never a pass"
           when :pin_mismatch then "#{slug}: pinned download differs — #{pin_differences(row).join('; ')}"
           when :mismatch
@@ -573,7 +591,8 @@ module Nabu
                           expected_passages: row["passages"], documents: documents, passages: passages,
                           present: !id.nil? && module_tree?(slug, row), expected_held: expected_held,
                           held: expected_held.nil? ? nil : @held_count.call(slug), expected_pins: expected_pins,
-                          pins: expected_pins && @pins.call(slug), held_nothing: held_nothing?(row))
+                          pins: expected_pins && @pins.call(slug), held_nothing: held_nothing?(row),
+                          unrecorded: tree_unrecorded?(row), as_of: reference_as_of)
           end
         end
 
@@ -586,6 +605,14 @@ module Nabu
 
           row["pins"].nil? && %w[documents passages held].all? { |key| row[key].to_i.zero? }
         end
+
+        # A module row with no tree mark in a record written before the
+        # mark existed (TREE_MARK_SINCE): the sender's tree is not recorded.
+        def tree_unrecorded?(row)
+          row["kind"] == "module" && !row.key?("tree") && reference_as_of.to_s < TREE_MARK_SINCE
+        end
+
+        def reference_as_of = @against&.dig("reference", "as_of")&.to_s
 
         # A module row arrives as its canonical tree (it holds no
         # documents); a box with no canonical root to look in cannot say.
@@ -762,6 +789,7 @@ module Nabu
                    "#{tally[:mismatch].to_i} MISMATCH, #{tally[:short].to_i} SHORT, " \
                    "#{tally[:pin_mismatch].to_i} PIN MISMATCH, #{tally[:missing].to_i} missing" \
                    "#{", #{tally[:empty]} empty in the reference (nothing to compare)" if tally[:empty]}" \
+                   "#{", #{tally[:unrecorded]} not recorded (an older record)" if tally[:unrecorded]}" \
                    "#{", #{tally[:unknown]} unknown (no source_stats)" if tally[:unknown]}; " \
                    "#{@result.new_sources.size} new since the reference"
             # Crawl rows always print: their loaded counts differ from the
@@ -787,6 +815,7 @@ module Nabu
 
             case row.status
             when :missing then "missing (no live counterpart)"
+            when :unrecorded then "absent — the record does not say whether the reference held it"
             when :unknown then "unknown (no source_stats)"
             else
               documents = count_pair(row, row.expected_documents, row.documents)
