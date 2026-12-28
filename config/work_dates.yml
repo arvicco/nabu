@@ -1676,6 +1676,204 @@ works:
     {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
      note: "Historia Augusta, Carus et Carinus et Numerianus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
      verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  # -- The Latin Church Fathers of the CSEL editions: Augustine (the handbook's table of his works) --
+  urn:cts:latinLit:stoa0040.stoa016:
+    {not_before: 386, not_after: 387, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "386—387 in Cassiciacum. Contra Academicos", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa034:
+    {not_before: 386, not_after: 387, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "386—387 in Cassiciacum ... De beata vita", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa056:
+    {not_before: 386, not_after: 387, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "386—387 in Cassiciacum ... De ordine", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa064:
+    {not_before: 391, not_after: 392, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "391 (392) in Hippo. De utilitate credendi", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa040:
+    {not_before: 391, not_after: 392, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "391 (392) in Hippo ... De duabus animabus", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa024b:
+    {not_before: 392, not_after: 392, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "392, 28. und 29. August. Acta seu disputatio ctr. Fortunatum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa006:
+    {not_before: 393, not_after: 393, basis: delivered, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "393, 8. Oktober. De fide et symbolo", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa042:
+    {not_before: 394, not_after: 395, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "394—395. De genesi ad litteram imperfectus liber", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa072:
+    {not_before: 394, not_after: 395, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "394—395 ... Psalmus ctr. partem Donati", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa017:
+    {not_before: 394, not_after: 395, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "394—395 ... Contra Adimantum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa050:
+    {not_before: 394, not_after: 395, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "394—395 ... De mendacio", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa037a:
+    {not_before: 395, not_after: 396, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "395 (396). De continentia", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa021a:
+    {not_before: 397, not_after: 397, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "397 Contra epistulam Manichaei, quam vocant fundamenti", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa032:
+    {not_before: 397, not_after: 397, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "397 ... De agone christiano", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa001:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... Confessiones", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa024:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... Contra Faustum Manichaeum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa001a:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... Adnotationes in Job", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa037:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... De consensu evangelistarum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa023:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... Contra epistulam Parmeniani", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa033a:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... De baptismo", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa055:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... De opere monachorum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa035:
+    {not_before: 399, not_after: 403, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 401. De bono coniugali", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa060:
+    {not_before: 399, not_after: 403, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 401 ... De sancta virginitate", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa042a:
+    {not_before: 401, not_after: 415, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "401—415. De genesi ad litteram", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa027:
+    {not_before: 401, not_after: 403, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "401—403. Contra litteras Petiliani", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa020:
+    {not_before: 401, not_after: 403, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "its authenticity doubted by the handbook",
+     verified: {status: verified, source: "S4b", read: "401—403 ... Epistula ad catholicos ... Echtheit zweifelhaft", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa031a:
+    {not_before: 404, not_after: 404, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "404, 7. und 12. Dezember. Contra Felicem Manichaeum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa053:
+    {not_before: 405, not_after: 405, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook queries the year",
+     verified: {status: verified, source: "S4b", read: "405 (?). De natura boni", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa031:
+    {not_before: 405, not_after: 405, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook queries the year",
+     verified: {status: verified, source: "S4b", read: "405 (?) ... Contra Secundinum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa019:
+    {not_before: 404, not_after: 408, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 406. Contra Cresconium", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa038a:
+    {not_before: 406, not_after: 411, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "406—411. De divinatione daemonum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa063:
+    {not_before: 410, not_after: 411, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "410 oder 411. De unico baptismo", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa014a:
+    {not_before: 411, not_after: 411, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "411 Ende. Breviculus collationis cum Donatistis", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa029a:
+    {not_before: 412, not_after: 412, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "412. Contra partem Donati post gesta", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa057:
+    {not_before: 412, not_after: 412, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "412. De peccatorum meritis et remissione", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa062:
+    {not_before: 412, not_after: 412, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "412 ... De spiritu et littera", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa041:
+    {not_before: 413, not_after: 413, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "413. De fide et operibus", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa003:
+    {not_before: 413, not_after: 426, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "Um 413—426. De civitate dei", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa035a:
+    {not_before: 414, not_after: 414, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "414. De bono viduitatis", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa054:
+    {not_before: 415, not_after: 415, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "415. De natura et gratia", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa057a:
+    {not_before: 415, not_after: 415, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "415 ... Ende. De perfectione iustitiae hominis", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa044:
+    {not_before: 417, not_after: 417, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "417. De gestis Pelagii", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa046:
+    {not_before: 418, not_after: 418, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "418. De gratia Christi et de peccato originali", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa056c:
+    {not_before: 418, not_after: 418, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "418. De gratia Christi et de peccato originali", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa077c:
+    {not_before: 418, not_after: 418, basis: delivered, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "418 ... Sermo ad Caesareensis plebis ecclesiam", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa066c:
+    {not_before: 418, not_after: 418, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "418 ... 20. September. Gesta ad Emeritum Donatistarum episcopum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa056a:
+    {not_before: 419, not_after: 420, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "419—420. De nuptiis et concupiscentia", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa033:
+    {not_before: 419, not_after: 419, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "419 Ende. De natura et origine animae", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa074:
+    {not_before: 417, not_after: 421, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 419. Quaestiones in Pentateuchum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa070:
+    {not_before: 417, not_after: 421, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 419 ... Locutiones in Heptateuchum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa036:
+    {not_before: 418, not_after: 422, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 420. De adulterinis coniugiis", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa025:
+    {not_before: 418, not_after: 422, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 420 ... Contra Gaudentium", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa029:
+    {not_before: 418, not_after: 422, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 420 ... Contra mendacium", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa021:
+    {not_before: 418, not_after: 422, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 420 ... Contra duas epistulas Pelagianorum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa037c:
+    {not_before: 419, not_after: 423, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 421 ... De cura pro mortuis gerenda", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa077:
+    {not_before: 426, not_after: 427, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "426 oder 427 ... Retractationes", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa080:
+    {not_before: 425, not_after: 429, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 427. Speculum de scriptura sacra", day: "2026-12-28"}}
+  # -- Orosius --
+  urn:cts:latinLit:stoa0215c.stoa001:
+    {not_before: 416, not_after: 418, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as one year either side",
+     verified: {status: verified, source: "S4b", read: "auf Augustins Veranlassung um 417 geschrieben", day: "2026-12-28"}}
 siblings:
   urn:cts:latinLit:phi0119.phi016: [urn:nabu:mqdq:PLAVT-pseu]
   urn:cts:latinLit:phi0119.phi018: [urn:nabu:mqdq:PLAVT-stic]

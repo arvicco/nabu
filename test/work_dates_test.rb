@@ -32,6 +32,17 @@ class WorkDatesTest < Minitest::Test
     end
   end
 
+  # The CSEL editions number some works and textgroups with a letter
+  # (Augustine's Contra Fortunatum is stoa0040.stoa024b, Cyprian's group
+  # stoa0104a): a work urn may end either part in one letter, and its
+  # prefix still never reaches the unlettered work beside it.
+  def test_a_lettered_work_number_is_a_work_urn
+    dates = table("urn:cts:latinLit:stoa0040.stoa024b" => row, "urn:cts:latinLit:stoa0104a.stoa001" => row)
+    assert_equal "urn:cts:latinLit:stoa0040.stoa024b.", dates.rows.first.prefix
+    assert_equal %w[lat lat], dates.rows.map(&:language)
+    assert_raises(Nabu::WorkDates::ConfigError) { table("urn:cts:latinLit:stoa0040.stoa024bc" => row) }
+  end
+
   def test_the_language_is_the_namespaces
     dates = table("urn:cts:greekLit:tlg0085.tlg002" => row, "urn:cts:latinLit:phi0690.phi003" => row)
     assert_equal %w[grc lat], dates.rows.map(&:language)
