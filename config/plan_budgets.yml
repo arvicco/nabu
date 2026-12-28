@@ -249,6 +249,9 @@ surfaces:
       - [freq, "urn:nabu:sblgnt:john", --lemma]
       - [freq, "urn:nabu:sblgnt:john"]
       - [freq, --lang, grc]
+    per_row:
+      - match: 'SELECT `id`, `text_search` FROM `passages` WHERE ((`id` IN (?…)) AND (`withdrawn` = ?))'
+        reason: 'a language''s word forms are read through the seeded sample a slice of ids per statement, so the time budget is seen between slices; the sample is capped (4,000 passages, two slices of 2,000), so the statements stop growing past it'
   collocates:
     probes:
       - [collocates, λόγος, --lang, grc]
