@@ -118,9 +118,13 @@ module Nabu
       CARD_HEARTBEAT = 120
       TRANSIENT_HTTP = /\bHTTP 5\d\d\b/
       RATE_LIMITED = /\bHTTP 429\b/
-      TRANSIENT_TRANSPORT = Regexp.new(
-        "transport error for .*(?:#{['timeout', 'timed out', 'execution expired', 'reset', 'refused', 'broken pipe',
-                                     'end of file', 'EOFError', 'Failed to open TCP connection'].join('|')})", Regexp::IGNORECASE
+      # The one wait the runner takes OUTSIDE the shared dropped-wire rule
+      # (Nabu::DroppedWire, which reads every timeout, reset, broken pipe
+      # and early end): a connection that could not be opened at all — the
+      # box offline or asleep, or upstream restarting — is waited out here
+      # too, where the shared rule never asks again.
+      UNOPENED_TRANSPORT = Regexp.new(
+        "transport error for .*(?:#{['refused', 'Failed to open TCP connection'].join('|')})", Regexp::IGNORECASE
       )
 
       # const: the RECOVERY LADDER (seconds) — the longer waits an APPROVED
@@ -147,7 +151,7 @@ module Nabu
         message = error.message
         return false if message.match?(RATE_LIMITED)
 
-        message.match?(TRANSIENT_HTTP) || message.match?(TRANSIENT_TRANSPORT) || Nabu::PacedCrawl.dropped_wire?(error)
+        message.match?(TRANSIENT_HTTP) || Nabu::PacedCrawl.dropped_wire?(error) || message.match?(UNOPENED_TRANSPORT)
       end
 
       # One source's state files under local/trickle/.
