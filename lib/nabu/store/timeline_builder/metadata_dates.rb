@@ -652,6 +652,9 @@ module Nabu
           "opengnt" => :work_era, # each NT book's attributed composition era (config/work_eras.yml,
           #                         the rp-byzantine rows, same_as; keyed on metadata "book")
           "openmgh" => :printed_year_text,
+          "or-wikisource" => :structured, # each censused work's composition date (class
+          #                                 composition, the basis in raw: the poem's own dating
+          #                                 or the poet's working life); place = attributed, named
           "otdo" => :date_text_prose, # the header's free-prose Date ("ca. 797, end of the reign of
           #                             Khri srong lde brtsan", "780-800?", "post 763") read into
           #                             an envelope, the prose riding verbatim as the raw

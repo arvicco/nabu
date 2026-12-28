@@ -1450,6 +1450,14 @@ or modern Newar by its colophon's date (37 / 1,632; CC BY-SA 4.0) ·
 `pracalit-htr-gt` — the Newar Vetāla tales in the Berlin manuscript of
 1675, keyed line by line in Newa script (1 / 213; CC BY 4.0).
 
+**Odia.** `or-wikisource` — the first Odia texts: Sāraḷā Dāsa's
+Mahābhārata (its Ādi Parba, 15th century), the 16th-century Pañcasakhā
+— Jagannātha Dāsa's Bhāgabata, Baḷarāma Dāsa's Jagamohana Rāmāyaṇa,
+Acyutānanda Dāsa's Harivaṃśa — and the Middle Odia kāvya and song of
+Upendra Bhañja, Dīnakṛṣṇa Dāsa, Abhimanyu Sāmanta Siṅghāra and
+Kavisūrya Baladeva Ratha, keyed by hand on Odia Wikisource, each on the
+Middle Odia stage by its date of composition (CC BY-SA 4.0).
+
 **The scan-indexed cones.** `ban-wikisource` — the Balinese lontars,
 manuscript-direct (1,252 / 21,491) · `gu-wikisource` — the Gujarati
 bhakti prints (207 / 1,462) · `ms-wikisource` — the Jawi manuscript

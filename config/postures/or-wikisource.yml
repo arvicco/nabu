@@ -1,0 +1,20 @@
+sources:
+  or-wikisource:
+    # kind: machine-postured — kind_map.yml genre facet fold.
+    lect: {posture: dates, note: "or:mid (Middle Odia, band 1300–1850) by the date band: every
+        censused work carries its composition date (1435–1845), all inside the band, so the rule
+        stages every document there. Sāraḷā Dāsa's 15th-century Mahābhārata sits in the band's
+        early phase (the 'Early Middle' of the periodization the band note cites), Kavisūrya's
+        campūs at its end; no Old Odia (900–1300) text is held. Declared coarse: the Sanskrit
+        invocation verses some works open with carry the work's Odia code"}
+    dating: {posture: dated, note: "every censused work carries its composition date (class
+        composition, the basis in raw): Sāraḷā 1435–1467 by his praise of Kapilendra Deva; the
+        Pañcasakhā 1490–1600 (traditional); Sālabega the 17th century; the later poets their
+        working lives from the wiki's author pages (Dīnakṛṣṇa 1670–1710, Upendra Bhañja
+        1690–1740, Banamālī 1740–1793, Bhakta Caraṇa 1750–1813, Abhimanyu 1780–1806, Kavisūrya
+        1805–1845) — :structured lane"}
+    places: {posture: named, note: "the attributed place per poet, named, no gazetteer ref:
+        Kanakavati Patana / Jhankad (Sāraḷā, his own statement), Puri (Jagannātha, Baḷarāma,
+        Sālabega), Nemala (Acyutānanda), Ghumusar (Upendra Bhañja), Athagada (Kavisūrya);
+        Yaśovanta, Dīnakṛṣṇa, Banamālī, Bhakta Caraṇa and Abhimanyu carry none"}
+    script: {posture: implied, note: "Orya throughout, the Odia script as keyed (NFC)"}

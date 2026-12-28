@@ -1,0 +1,32 @@
+or-wikisource:
+  adapter: Nabu::Adapters::OrWikisource
+  adopted: "2026-12-28"
+  # indic: the first Odia text held.
+  axes: [indic]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual
+  # The pre-modern works on the Odia Wikisource, census 2026-12-28 read
+  # first-hand on the API: 76 works by twelve poets whose working lives
+  # end before 1850 — Sāraḷā Dāsa's Mahābhārata (the Ādi Parba, one page,
+  # keyed from a critical edition with its variant apparatus), the
+  # Pañcasakhā (Jagannātha Dāsa's Bhāgabata in 13 books, Baḷarāma Dāsa's
+  # Jagamohana Rāmāyaṇa and Lakṣmī Purāṇa, Acyutānanda Dāsa's Harivaṃśa
+  # and cautiśās, Yaśovanta Dāsa), Sālabega, Dīnakṛṣṇa Dāsa, Upendra
+  # Bhañja, Banamālī Dāsa, Bhakta Caraṇa Dāsa, Abhimanyu Sāmanta Siṅghāra,
+  # Kavisūrya Baladeva Ratha. Cone: the works' root titles + their
+  # subpages = 229 pages, 13.9 MB of wikitext: 213 pass the rules, 16
+  # SKIPPED BY RULE (contents pages; two of them stub works whose text is
+  # not keyed); of the 213, four scan transclusions render no text (their
+  # scan sections do not exist upstream) and skip as empty.
+  # EXPECT: 209 documents / about 72,000 verse passages (the census's
+  # wikitext estimate; a sample of 14 renderings parsed within 1% of it);
+  # 20 skipped by rule, 0 unrecognized. Language ory (→ or); composition
+  # dates 1435–1845, staged or:mid by the date band. Fetch: about 255
+  # api.php requests at 3 s (about 15 minutes with the transfer of ~14 MB
+  # of wikitext and ~30 MB of renderings). Probe nabu search
+  # "ଯାହାର ପ୍ରସନ୍ନେ ସିଦ୍ଧ ହୁଅଇ ସର୍ବକାର୍ଯ୍ୟ" (→ urn:nabu:or-wikisource:7155:1).
+  # Licence: texts public domain; the transcription layer "Creative
+  # Commons Attribution-Share Alike 4.0" (the site's rightsinfo) →
+  # attribution.
+  tier: core
+  tier_reason: "older work: Odia literature of the 15th to the early 19th century, keyed by hand"

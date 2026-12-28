@@ -3492,6 +3492,31 @@ sources:
       #                                            dead king on the soul and on women
       "novella": literary/narrative/tale         # 1 — Metge's Valter e Griselda, after Petrarch
       "chivalric romance": literary/narrative/novel # 103 — Tirant lo Blanch, volume I
+  or-wikisource:      # the census's own per-work genre label (OrWikisource::WORKS), one per document;
+    #                   counts = admitted pages with text, census 2026-12-28 (209)
+    facet: genre
+    map:
+      "epic": literary/narrative/epic            # 3 — Sāraḷā Dāsa's Mahābhārata (its Ādi Parba) and
+      #                                            Baḷarāma Dāsa's Jagamohana Rāmāyaṇa, the Odia epics
+      "purāṇa": literary/narrative/myth          # 18 — Jagannātha Dāsa's Bhāgabata, Acyutānanda's
+      #                                            Harivaṃśa, the Lakṣmī Purāṇa (the ambuda Purāṇa fold)
+      "kāvya": literary/poetry                   # 81 — the chānda kāvya in cantos sung to named rāgas:
+      #                                            Upendra Bhañja, Dīnakṛṣṇa, Abhimanyu, Bhakta Caraṇa
+      "campū": literary/poetry                   # 34 — Kavisūrya's campūs: in Odia a cycle of songs,
+      #                                            one per letter of the alphabet, not the Sanskrit
+      #                                            prose-and-verse form
+      "cautiśā": literary/poetry/lyric           # 10 — the thirty-four-letter acrostic poem, each
+      #                                            couplet opening with the next consonant
+      "koili": literary/poetry/lyric             # 0 today — the cuckoo-address poem (Kānta Koili,
+      #                                            Artha Koili: their scan sections render empty)
+      "song": literary/poetry/lyric              # 35 — Rādhā–Kṛṣṇa love songs (Banamālī, Abhimanyu,
+      #                                            Kavisūrya's Saṅgīta Kalpalatā)
+      "bhajana": hymn-prayer/hymn                # 27 — devotional songs to Jagannātha and Kṛṣṇa
+      #                                            (Sālabega, Banamālī, the Pañcasakhā)
+      "stuti": hymn-prayer/hymn                  # 0 today — the Mṛguṇī Stuti, a hymn of praise (its scan
+      #                                            sections render empty)
+      "saṃhitā": theology                        # 1 — Acyutānanda's Aṇākāra Brahma Saṃhitā, the
+      #                                            Pañcasakhā doctrine of the formless (śūnya) Brahman
   barhebraeus:        # one label for every page (Barhebraeus), counts = page documents 2026-12-26 (599)
     facet: genre
     map:
