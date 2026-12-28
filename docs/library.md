@@ -1034,6 +1034,15 @@ six-norm Occitan variation matrix, living Latin-script Ladino press,
 modern Sardinian — with the Aranese pair held honestly as synthetic
 parallel data.
 
+**Old Occitan in its manuscripts.** `cao` — the Corpus dell'antico
+occitano: twenty-two troubadour chansonniers in diplomatic transcription,
+column by column, with the poets' rubrics, the vidas and razos, every
+poem tagged with its number in the Bibliographie der Troubadours, and
+four Occitan prose translations (25 / 9,082; CC BY 4.0) · `bomm` — the
+accounts of the consuls of Montferrand in Auvergne, 1273–1319, every
+word lemmatised by hand against the Dictionnaire de l'occitan médiéval
+(8 / 2,298; CC BY-SA 4.0).
+
 ## 8aj. The P82 wave — the granted doors (`menota`, `cme`; P82 — first syncs owner-fired 2026-08-24, both wired 2026-08-26)
 
 | | |
@@ -1413,6 +1422,14 @@ Māhārāṣṭrī, as Muni Dīparatnasāgara keyed them, read from Pramāṇa:
 the Viyāhapannatti, the Upāṅgas, the Kalpasūtra and thirty-five more
 works not held from another source (38 / 9,428; research use by
 permission, held for private research).
+
+**Newar.** `newar-wikisource` — manuscripts of the Kathmandu valley
+typed by the volunteers of "Wikisource Loves Manuscript in Nepal": the
+Svasthānī and Aṣṭamīvrata stories, a Rāgamālā songbook, the Caryāgīti,
+avadānas and about twenty bhajan books, each placed on Classical, Middle
+or modern Newar by its colophon's date (37 / 1,632; CC BY-SA 4.0) ·
+`pracalit-htr-gt` — the Newar Vetāla tales in the Berlin manuscript of
+1675, keyed line by line in Newa script (1 / 213; CC BY 4.0).
 
 **The scan-indexed cones.** `ban-wikisource` — the Balinese lontars,
 manuscript-direct (1,252 / 21,491) · `gu-wikisource` — the Gujarati

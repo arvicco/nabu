@@ -8589,6 +8589,8 @@ shelves:
     size_display: 179,970 / 407,609
   latin-romance:
     sources:
+    - cao
+    - bomm
     - htromance-french
     - htromance-latin
     - htromance-spain
@@ -8640,11 +8642,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 86237
-    documents_display: '86,237'
-    passages: 17423373
-    passages_display: '17,423,373'
-    size_display: 86,237 / 17,423,373
+    documents: 86270
+    documents_display: '86,270'
+    passages: 17434753
+    passages_display: '17,434,753'
+    size_display: 86,270 / 17,434,753
   papyri:
     sources:
     - papyri-ddbdp
@@ -8785,14 +8787,16 @@ shelves:
     - kannada-texts
     - prakrit-texts
     - pramana-jaina
+    - newar-wikisource
+    - pracalit-htr-gt
     - shabados
     - gu-wikisource
     - te-wikisource
-    documents: 32909
-    documents_display: '32,909'
-    passages: 2433783
-    passages_display: '2,433,783'
-    size_display: 32,909 / 2,433,783
+    documents: 32947
+    documents_display: '32,947'
+    passages: 2435628
+    passages_display: '2,435,628'
+    size_display: 32,947 / 2,435,628
   treebanks:
     sources:
     - proiel

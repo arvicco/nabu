@@ -63,7 +63,7 @@ class WiktionaryMulTest < Minitest::Test
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wiktionary-mul"]
     assert_equal Nabu::Adapters::WiktionaryMul, entry.adapter_class
-    refute entry.wired, "unwired until the first sync is verified"
+    assert entry.wired, "wired after its first sync was verified"
     assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "mul"
   end
 end
