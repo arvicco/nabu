@@ -249,6 +249,16 @@ class RunsCommandTest < Minitest::Test
     ENV[name] = original
   end
 
+  # The help describes the crawl's end-of-run load by today's rule: the
+  # backlog decides (disk beyond the loaded), not what this run added.
+  def test_runs_start_help_names_the_backlog_rule_for_the_crawls_load
+    out, = run_cli(%w[runs help start])
+    assert_match(/holds more of SLUG than\s+the library has loaded/, out)
+    assert_match(/whatever this run added/, out)
+    refute_match(/ends having added payloads/, out)
+    assert_match(/loads between\s+slices/, out, "the periodic load is described")
+  end
+
   def test_runs_start_load_detaches_the_load_and_lists_its_card
     with_cards_env do |config, cards|
       with_source(config)

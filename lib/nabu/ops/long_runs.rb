@@ -29,8 +29,10 @@ module Nabu
     #
     #   crawl     the trickle (Ops::Trickle) — its checks, pidfile, log, stop
     #             flag and messages unchanged under local/trickle/; its child
-    #             writes its own crawl card. A crawl that ends having added
-    #             payloads loads them itself when it was APPROVED (started
+    #             writes its own crawl card. A crawl that ends while its
+    #             source's unloaded backlog stands (held on disk beyond what
+    #             is loaded, whatever this run added) loads it itself when
+    #             it was APPROVED (started
     #             by the owner, or under a written approval) and nothing
     #             else writes (CrawlFollowUp); otherwise it leaves a QUEUED
     #             load card, the reason on it

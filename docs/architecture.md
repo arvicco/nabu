@@ -5081,7 +5081,9 @@ stays `runs stop`'s to close as died.
 
 **A finished crawl loads what it fetched (owner ruling 2026-11-29).** When
 an APPROVED crawl — started by the owner, or under a written approval —
-ends having added payloads, its detached child, once the runner is done and
+ends while its source's unloaded backlog stands (the disk holds more than
+the library has loaded, whatever this run added and however it ended), its
+detached child, once the runner is done and
 the `FetchLock` released, runs that ONE source's load itself
 (`LongRuns::CrawlFollowUp`: the crawl's queued load card primed with the
 crawl's starter and taken by the same process, `LoadRun` writing into the

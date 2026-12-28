@@ -144,11 +144,18 @@ module Nabu
         crawl SLUG       the trickle: a standing paced crawl of SLUG at its
                          declared pace (the same runner, checks, files and
                          messages as `rake "trickle:start[SLUG]"`). A crawl
-                         that ends having added payloads loads them itself
-                         when it was approved (started by the owner, or
-                         under a written approval) and nothing else writes;
+                         that ends while the disk holds more of SLUG than
+                         the library has loaded — whatever this run added,
+                         however it ended — loads that backlog itself when
+                         it was approved (started by the owner, or under a
+                         written approval) and nothing else writes;
                          otherwise it leaves a QUEUED load card for SLUG,
-                         the reason on the card.
+                         the reason on the card. A long crawl whose source
+                         declares a periodic load also loads between
+                         slices when that load is due, fetching paused
+                         (never one whose index step would rebuild the
+                         whole index, nor one priced past the hours its
+                         approval still leaves).
         load SLUG        load what SLUG has fetched: `nabu sync SLUG
                          --parse-only`, then `nabu index refresh SLUG` when
                          the source's index policy is deferred.
