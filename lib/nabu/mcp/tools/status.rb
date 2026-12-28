@@ -10,14 +10,21 @@ module Nabu
         "recency, passage counts by language and by license class, index state, and what is " \
         "excluded by default (research_private/restricted). Call this to interpret an empty " \
         "search — is the language, source, or period even ingested here? — before concluding " \
-        "a text is unattested. Takes no arguments."
+        "a text is unattested. With `source` (a slug), that source's row alone — the CLI's " \
+        "`nabu status SOURCE` — without the census."
 
-      STATUS_SCHEMA = { type: "object", properties: {}, additionalProperties: false }.freeze
+      STATUS_SCHEMA = {
+        type: "object",
+        properties: { source: { type: "string", description: "One source's row alone (a source slug)." } },
+        additionalProperties: false
+      }.freeze
 
       private
 
-      def status(_args)
+      def status(args)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
+        source = string_arg(args, "source")
+        return json(status_of_source(catalog, source)) if source
 
         census = corpus_census(catalog)
         languages, stored = fold_language_counts(census.fetch(:languages))
@@ -59,11 +66,21 @@ module Nabu
         [folded, stored.to_h]
       end
 
-      def source_rows(catalog, entries)
+      # One source's row (the slug checked against the catalogue first).
+      def status_of_source(catalog, slug)
+        validate_entity_source!(catalog, slug)
+        { sources: source_rows(catalog, dictionary_entry_counts(catalog), only: slug),
+          note: "one source's live documents and passages (withdrawn excluded); its upstream fields are " \
+                "the cached verdict of the last remote check" }
+      end
+
+      # +only+: one slug's row, whatever the enabled set says.
+      def source_rows(catalog, entries, only: nil)
         descriptions = source_descriptions(catalog)
         probes = probe_cache
         stats = Store::SourceStats.available?(catalog)
-        catalog[:sources].order(:slug).to_a.select { |source| enabled_row?(source[:slug]) }.map do |source|
+        shown = ->(slug) { only ? slug == only : enabled_row?(slug) }
+        catalog[:sources].order(:slug).to_a.select { |source| shown.call(source[:slug]) }.map do |source|
           holdings = source_holdings(catalog, source[:id], stats: stats)
           row = { slug: source[:slug], enabled: enabled_field(source),
                   license_class: source[:license_class],

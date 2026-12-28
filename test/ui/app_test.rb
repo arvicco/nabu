@@ -83,7 +83,7 @@ module UI
     def test_unknown_paths_are_not_found
       assert_equal 404, app.call(get("/admin")).status
       assert_equal 404, app.call(post("/api/sync", {})).status
-      assert_equal 404, app.call(post("/api/status", {})).status, "only the four reading endpoints exist"
+      assert_equal 404, app.call(post("/api/rebuild", {})).status, "only the reading endpoints exist"
     end
 
     def test_a_path_that_leaves_the_asset_folder_is_refused

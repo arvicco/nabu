@@ -37,7 +37,7 @@ pairs:
   nabu_collocates: {command: collocates, positional: [lemma]}
   nabu_keywords: {command: keywords}
   nabu_list: {command: list, positional: [source], aliases: {browse: [documents, authors, works, sources]}}
-  nabu_status: {command: status}
+  nabu_status: {command: status, positional: [source]}
   nabu_language: {command: language, positional: [code]}
 
 every_tool:

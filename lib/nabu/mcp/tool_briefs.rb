@@ -385,9 +385,9 @@ module Nabu
             "Coverage of the local nabu corpus: per-source document/passage counts and last-sync recency, " \
             "passage counts by language and by license class, index state, and what is excluded by default " \
             "(research_private/restricted). Call this to interpret an empty search — is the language, " \
-            "source, or period even ingested here? — before concluding a text is unattested. Takes no " \
-            "arguments but `help`.",
-          params: {}
+            "source, or period even ingested here? — before concluding a text is unattested. `source` " \
+            "gives one source's row alone; `help` the full guide.",
+          params: { source: "One source slug: its row alone, without the census." }
         }
       }.freeze
 

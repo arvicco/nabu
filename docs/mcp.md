@@ -1137,7 +1137,7 @@ state, and what is excluded by default. Each source also carries its
 `description` when the owner's local-source dossier has one (P24-0,
 architecture §16) — a 1–3 sentence account of what the shelf holds, served
 by default because the library's own metadata is useful context for
-deciding where to search. Takes no arguments. The counts are read from
+deciding where to search. `source` (a slug) answers that source's row alone, the CLI's `nabu status SOURCE`, without the census. The counts are read from
 the precompiled aggregates — `source_stats` (its licence-override passage
 counts included, migration 065) and `dictionary_stats` for the per-source
 `entries` and the `dictionary_entries` total (a source whose dictionaries

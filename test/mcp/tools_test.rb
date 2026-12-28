@@ -2286,6 +2286,20 @@ module MCP
       assert_equal({ "open" => 4 }, body.fetch("license_classes"))
     end
 
+    # One source's row alone (`nabu status SOURCE`): the holdings page asks
+    # it without the whole census; an unknown slug is refused by name.
+    def test_status_of_one_source_answers_its_row_alone
+      seed_corpus
+      body = payload(call("nabu_status", { "source" => "perseus" }))
+
+      assert_equal(["perseus"], body.fetch("sources").map { |s| s.fetch("slug") })
+      assert_equal 2, body.fetch("sources").first.fetch("documents")
+      refute body.key?("languages"), "the census is not computed for one source"
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_status", { "source" => "persues" }) }
+
+      assert_match(/perseus/, error.message)
+    end
+
     # P42-7: the per-source holdings read the source_stats derived table (a
     # write-time aggregate) when present, sinking the O(corpus) live passage
     # aggregation this casually-callable surface otherwise ran per call. The
