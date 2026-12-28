@@ -303,12 +303,6 @@ sources:
   # approximation (394 sux docs at ruling; the eng siblings stay bare).
   etcsl:
     sux: { lect: "sux:post", tier: approximation }
-  # Owner ruling 2026-08-09: the CCMH corpus IS Croatian Church
-  # Slavonic — the chu/cro recension minted upstream for exactly this
-  # (19 chu docs at ruling). torot's six canonical mss stay BARE chu:
-  # the registry's bare anchor names the canonical corpus itself.
-  ccmh:
-    chu: { lect: "chu/cro", tier: certain }
   # Owner ruling 2026-08-09: the Freising Fragments are literally the
   # exemplar the registry's sl:old note names (12 sl docs at ruling).
   freising:
