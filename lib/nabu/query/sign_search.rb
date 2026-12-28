@@ -151,14 +151,32 @@ module Nabu
           "scripts" => result.scripts.map do |script|
             { "script" => script.script, "label" => script.label, "as" => script.as, "count" => script.count,
               "hits" => script.hits.map do |hit|
-                { "sign" => hit.sign, "glyph" => hit.glyph, "codepoint" => codepoints(hit.glyph),
-                  "field" => FIELD_LABELS.fetch(hit.field, hit.field),
-                  "text" => hit.text, "depth" => hit.depth }
+                glyph = shown_glyph(hit.glyph)
+                row = { "sign" => hit.sign, "glyph" => glyph, "codepoint" => codepoints(glyph),
+                        "field" => FIELD_LABELS.fetch(hit.field, hit.field),
+                        "text" => hit.text, "depth" => hit.depth }
+                partial_glyph?(hit.glyph) ? row.merge("glyph_partial" => true) : row
               end }
           end,
           "sources" => result.sources, "note" => result.note
         }
       end
+
+      # The sign list writes a part of a compound's glyph that Unicode does
+      # not encode as a Latin letter (|AN.GU×KAK| is "𒀭X"); the letter is no
+      # character of the sign.
+      GLYPH_PLACEHOLDER = /[A-Za-z]/
+
+      # The glyph with the placeholder letters taken out (nil when nothing
+      # encoded is left).
+      def self.shown_glyph(glyph)
+        shown = glyph&.gsub(GLYPH_PLACEHOLDER, "")
+        shown.nil? || shown.empty? ? nil : shown
+      end
+
+      # Whether part of the glyph has no character (the record's
+      # glyph_partial).
+      def self.partial_glyph?(glyph) = glyph.to_s.match?(GLYPH_PLACEHOLDER)
 
       # "U+6E05", or the code points of a compound's glyphs; nil without a glyph.
       def self.codepoints(glyph)

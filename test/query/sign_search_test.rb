@@ -54,6 +54,26 @@ module Query
       assert_equal "6 Han characters contain 木", group.summary
     end
 
+    # The sign list writes a part of a compound's glyph that Unicode does
+    # not encode as a Latin X (|AN.GU×KAK| is "𒀭X"): the record shows the
+    # encoded part, never the letter as a character of the sign, and says
+    # the glyph is partial.
+    def test_a_glyph_part_the_sign_list_writes_as_x_is_no_character_of_the_sign
+      hit = Nabu::Query::SignSearch::Hit.new(sign: "|AN.GU×KAK|", glyph: "𒀭X", field: "osl", text: nil, depth: 1,
+                                             rank: 0, weight: 0)
+      script = Nabu::Query::SignSearch::Script.new(script: "cuneiform", label: "cuneiform signs", as: "sign-name",
+                                                   count: 1, hits: [hit])
+      result = Nabu::Query::SignSearch::Result.new(search: "component", input: "AN", language: nil, terms: ["AN"],
+                                                   scripts: [script], total: 1, offset: 0, limit: 10, note: nil,
+                                                   order: nil, sources: [])
+      row = Nabu::Query::SignSearch.json_payload(result).fetch("scripts").first.fetch("hits").first
+      assert_equal "𒀭", row["glyph"]
+      assert_equal "U+1202D", row["codepoint"]
+      assert_equal true, row["glyph_partial"]
+      lines = Nabu::Query::SignSearchLens.hit_lines("component", script)
+      refute_match(/X/, lines.first.sub("|AN.GU×KAK|", ""))
+    end
+
     def test_several_components_at_once_keep_the_characters_holding_all
       group = only_group(lookup.run("木亠", as: "component"))
       assert_equal %w[校 棄], signs(group, "han").sort

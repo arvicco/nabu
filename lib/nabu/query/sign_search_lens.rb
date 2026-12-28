@@ -143,7 +143,8 @@ module Nabu
         end
 
         script.hits.map do |hit|
-          name = script.script == "cuneiform" ? [hit.glyph, hit.sign].compact.join(" ") : hit.glyph || hit.sign
+          glyph = SignSearch.shown_glyph(hit.glyph)
+          name = script.script == "cuneiform" ? [glyph, hit.sign].compact.join(" ") : glyph || hit.sign
           detail = if search == "sense"
                      "#{SignSearch::FIELD_LABELS.fetch(hit.field, hit.field)}: #{hit.text}"
                    else

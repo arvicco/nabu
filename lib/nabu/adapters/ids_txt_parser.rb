@@ -28,6 +28,10 @@ module Nabu
       # Fullwidth question mark: the file's marker for a component with no
       # Unicode representative (header §5) — structural, not a real component.
       UNREPRESENTABLE = "？"
+      # A numbered placeholder for an unencoded component ({1} "bottom of
+      # 廌焉舃", the header's list) — one component with no character, never
+      # its braces and digits as components.
+      UNENCODED = /\{\d+\}/
 
       # One DictionaryEntry per data line, file order (numeric codepoint —
       # the file already sorts URO before the extensions).
@@ -40,7 +44,7 @@ module Nabu
       # operators and the unrepresentable marker. Class method so the query
       # layer can rebuild the containment graph from stored `body`.
       def self.components(ids_field)
-        sequence(ids_field).each_char.reject do |char|
+        sequence(ids_field).gsub(UNENCODED, "").each_char.reject do |char|
           IDC_RANGE.cover?(char.ord) || char == UNREPRESENTABLE
         end
       end
