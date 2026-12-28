@@ -95,6 +95,37 @@ class SignGradedTest < Minitest::Test
     assert_equal %w[urn:d:1 urn:d:5 urn:d:2], @graded.run(signset: "SZESZ, AK").results.map(&:urn)
   end
 
+  # The page is cut from the verified candidates in their own order
+  # (fewest signs, then passage) and only that head is read from the
+  # catalogue — never every verified candidate (200,000 on the live
+  # library, 3 s of catalogue reads for a five-line page). The order is
+  # the one a full read gives.
+  def test_only_the_head_of_the_verified_candidates_is_read_from_the_catalogue
+    40.times do |i|
+      Nabu::Store::Passage.create(
+        document_id: @doc.id, urn: "urn:d:x#{i}", sequence: 10 + i, language: "sux",
+        text: "ses ak", text_normalized: "ses ak", content_sha_raw: "x", revision: 1
+      )
+    end
+    Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext, sign_list: @sign_list)
+    full = @graded.run(signset: "ŠEŠ, AK", limit: 100).results.map(&:urn)
+    read = []
+    verified = 0
+    @graded.define_singleton_method(:catalog_rows) do |ids, **filters|
+      read.concat(ids)
+      super(ids, **filters)
+    end
+    @graded.define_singleton_method(:foreign_signs) do |*args|
+      verified += 1
+      super(*args)
+    end
+
+    page = @graded.run(signset: "ŠEŠ, AK", limit: 3).results.map(&:urn)
+    assert_equal full.first(3), page, "the head of the full order"
+    assert_operator read.size, :<, 43, "the catalogue reads the page's head, not all 43 verified candidates"
+    assert_operator verified, :<, 44, "candidates are verified in order and only until the page's head is full"
+  end
+
   def test_unknown_signset_entries_error_loudly
     error = assert_raises(Nabu::Error) { @graded.run(signset: "ŠEŠ, NOPESIGN") }
     assert_includes error.message, "NOPESIGN", "a curriculum typo must never silently shrink coverage"
