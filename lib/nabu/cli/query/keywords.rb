@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../../query/keywords"
+require_relative "../../query/document_keywords"
 require_relative "../../query/word_classes"
 require_relative "../../query/record_labels"
 require_relative "../../query/language_stage"
@@ -56,8 +57,15 @@ module Nabu
       answer says so. Gold (checked by hand) and silver (automatic) lemmas
       are read together unless --tier names one.
 
+      DOCUMENTS AGAINST DOCUMENTS. --of URN (repeatable) names the
+      documents of A and --against-of URN those of B; their lemmas are read
+      from the lemma index, every passage, the unit the lemma attestation
+      as above. --measure ll (default) ranks by G², logratio by the log
+      ratio among the lemmas whose G² reaches 3.84.
+
       Examples:
         nabu keywords --lang grc --century -4 --against 2
+        nabu keywords --of urn:nabu:sblgnt:john --against-of urn:nabu:sblgnt:mark
         nabu keywords --lang gmh --against-lang goh
         nabu keywords --lang lat --source perseus --against-source proiel
     HELP
@@ -75,7 +83,13 @@ module Nabu
     option :all_words, type: :boolean, default: false,
                        desc: "Keep closed-class words (one-letter lemmas; prepositions, conjunctions… where held)"
     option :limit, type: :numeric, default: Nabu::Query::Keywords::DEFAULT_LIMIT, desc: "Rows shown"
+    option :of, type: :string, repeatable: true, banner: "URN", desc: "A's documents (repeatable)"
+    option :against_of, type: :string, repeatable: true, banner: "URN", desc: "B's documents (repeatable)"
+    option :measure, type: :string, enum: Nabu::Query::Association::KEYNESS_MEASURES,
+                     desc: "With --of: rank by ll (G², default) or logratio"
     def keywords
+      return document_keywords if options[:of] || options[:against_of]
+
       a, b = keyword_sides
       tier = options[:tier]
       raise Thor::Error, "keywords: --tier is gold or silver" if tier && !Nabu::Query::Keywords::GRADES.include?(tier)
@@ -94,6 +108,67 @@ module Nabu
     ensure
       catalog&.disconnect
       fulltext&.disconnect
+    end
+
+    no_commands do
+      def document_keywords
+        of = Array(options[:of])
+        against = Array(options[:against_of])
+        if of.empty? || against.empty?
+          raise Thor::Error,
+                "keywords: --of and --against-of each name one document or more"
+        end
+
+        config = Nabu::Config.load
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        raise Thor::Error, "keywords: no index — run nabu sync or nabu rebuild" unless catalog && fulltext
+
+        measure = options[:measure] || "ll"
+        result = Nabu::Query::DocumentKeywords.new(catalog: catalog, fulltext: fulltext)
+                                              .run(of: of, against: against, measure: measure,
+                                                   min: options[:min].to_i, limit: options[:limit].to_i)
+        print_document_keywords(result)
+      ensure
+        catalog&.disconnect
+        fulltext&.disconnect
+      end
+
+      def print_document_keywords(result)
+        raise Thor::Error, "keywords: no document #{result.missing.join(', ')}" if result.status == :missing
+        return say("keywords: a side holds no lemmatized passage — nothing to compare") if result.status == :empty
+
+        ranked = result.measure == "logratio" ? "the log ratio (G² 3.84 or more)" : "log-likelihood (G²)"
+        words = result.unit == :words
+        what = words ? "word forms (no lemma layer covers these documents)" : "gold + silver lemmas"
+        say "keywords of A against B — #{what}, ranked by #{ranked}, with the log ratio beside it"
+        [[:a, "A"], [:b, "B"]].each do |key, name|
+          side = result.public_send(key)
+          say "  #{name}: #{side.urns.join(', ')} — #{commafy(side.passages)} passages, " \
+              "#{commafy(side.attestations)} #{words ? 'running words' : 'lemma attestations'}"
+        end
+        unit = if words
+                 "counted in running words, as the search index tokenizes the text"
+               else
+                 "counted per passage: one attestation = one lemma in one passage"
+               end
+        say "  #{unit}; every passage read"
+        say ""
+        width = [result.rows.map { |row| Nabu::Display.width(row.lemma) }.max.to_i, 5].max
+        say "    #{Nabu::Display.ljust(words ? 'word' : 'lemma',
+                                       width)}  #{'in A'.rjust(7)}  #{'A /M'.rjust(8)}  #{'in B'.rjust(7)}  " \
+            "#{'B /M'.rjust(8)}  #{'G²'.rjust(8)}  log ratio"
+        result.rows.each do |row|
+          say "    #{Nabu::Display.ljust(row.lemma, width)}  #{commafy(row.count_a).rjust(7)}  " \
+              "#{format('%.0f', row.rate_a).rjust(8)}  #{commafy(row.count_b).rjust(7)}  " \
+              "#{format('%.0f', row.rate_b).rjust(8)}  #{format('%.1f', row.log_likelihood).rjust(8)}  " \
+              "#{format('%.2f', row.log_ratio).rjust(9)}"
+        end
+        say ""
+        say "  #{result.rows.size} shown of #{commafy(result.candidates)} #{words ? 'words' : 'lemmas'} commoner " \
+            "in A, #{result.min} or more times there · /M = per million #{words ? 'words' : 'attestations'} · " \
+            "#{result.seconds.round(1)}s"
+      end
     end
 
     KEYWORD_STATES = {

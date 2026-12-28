@@ -193,7 +193,7 @@ module Nabu
         spec = LemmaKeys.spec_for(row[:slug])
         words = tokens.filter_map do |token|
           folded = LemmaKeys.lemmas(token, spec).map { |lemma| LemmaKeys.fold(lemma, language: language) }
-          folded = folded.select { |key| Store::Indexer::WORD_LEMMA.match?(key) }
+          folded = folded.grep(Store::Indexer::WORD_LEMMA)
           folded unless folded.empty?
         end
         found = Set.new
