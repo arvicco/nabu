@@ -2,7 +2,6 @@
 
 require_relative "openiti_markdown_parser"
 require_relative "openiti_sidecar"
-require_relative "openiti_milestone_split"
 
 module Nabu
   module Adapters
@@ -226,13 +225,15 @@ module Nabu
 
       # +split_milestones+: the milestones a unit may run over before it is
       # cited milestone by milestone (OpenitiMilestoneSplit; a test passes a
-      # small number).
-      def initialize(zip_md5: RELEASE_ZIP_MD5, tsv_md5: RELEASE_TSV_MD5,
-                     split_milestones: OpenitiMilestoneSplit::SPLIT_MILESTONES)
+      # small number). The rule's file loads here, with the reader: the date
+      # builder under store/ requires this file, so a reader command that
+      # boots the core loads it, and never parses a version.
+      def initialize(zip_md5: RELEASE_ZIP_MD5, tsv_md5: RELEASE_TSV_MD5, split_milestones: nil)
         super()
+        require_relative "openiti_milestone_split"
         @zip_md5 = zip_md5
         @tsv_md5 = tsv_md5
-        @split_milestones = split_milestones
+        @split_milestones = split_milestones || OpenitiMilestoneSplit::SPLIT_MILESTONES
       end
 
       # One DocumentRef per in-scope TSV row (status pri, not MSS), sorted by

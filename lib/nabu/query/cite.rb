@@ -208,8 +208,10 @@ module Nabu
       # (a new family member is added here with its header checked).
       EDITION_ADAPTERS = %w[Perseus PerseusLatin PerseusAnglit PerseusFarsilit First1kGreek Csel]
                          .map { |name| "Nabu::Adapters::#{name}" }.freeze
-      # The Patristic Text Archive's reader (#pta_printed).
-      PTA_ADAPTER = "Nabu::Adapters::Pta"
+      # The Patristic Text Archive's reader (#pta_printed): a class name
+      # matched against the catalogue's adapter_class, never the class
+      # itself (a reader boot leaves the adapter tree unloaded).
+      PTA_ADAPTER = %w[Pta].map { |name| "Nabu::Adapters::#{name}" }.first.freeze
 
       private
 
