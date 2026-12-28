@@ -2303,6 +2303,30 @@ namespace :builders do
     catalog&.disconnect
   end
 
+  # The document-grain twin: one source's catalog-metadata date and place
+  # rows (Store::TimelineBuilder::MetadataDates.refresh_source! — the
+  # post-sync seam), for a repair-rule change over metadata the catalog
+  # already holds. Prints the rows written and any range refused as
+  # reversed.
+  desc "Re-project ONE source's document dates and places from the loaded metadata (TimelineBuilder::MetadataDates)"
+  task :metadata_dates, [:slug] do |_task, args|
+    abort "usage: rake builders:metadata_dates[SLUG]" if args[:slug].to_s.strip.empty?
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    dates = Nabu::Store::TimelineBuilder::MetadataDates
+    rows = Nabu::Store::BuilderWrite.write!(catalog, builder: "timeline") do
+      written = dates.refresh_source!(catalog: catalog, slug: args[:slug], canonical_dir: config.canonical_dir)
+      Nabu::Store::DateCensus.refresh_sources!(catalog: catalog, slugs: [args[:slug]])
+      written
+    end
+    refused = dates.reversed_refused.fetch(args[:slug], 0)
+    puts "builders:metadata_dates #{args[:slug]} — #{rows} axis rows, #{refused} reversed ranges refused"
+  ensure
+    catalog&.disconnect
+  end
+
   # The narrow sibling: one source's dictionary-entry facet slice
   # (Store::EntryFacetBuilder.refresh_source! — the post-sync seam), for a
   # facet_map.yml entry_fields edit (a keyed rule's derived keys included)
