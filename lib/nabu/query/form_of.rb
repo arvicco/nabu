@@ -114,6 +114,10 @@ module Nabu
       # A lemma that is a word carries a letter; a lemmatizer's mark for an
       # unknown token ("[!]") does not and is never listed.
       WORD = /\p{L}/
+      # const: a ruled threshold, not a census — under a language, a lemma
+      # with less than this share of its attestations there is a stray of
+      # another language (#drop_noise)
+      STRAY_SHARE = 0.05
 
       INDEX_HINT = "the lemma index's form lookup is not built on this box — " \
                    "`bundle exec rake index:lemma_form_index` builds it (seconds; the next rebuild builds it too)"
@@ -137,6 +141,8 @@ module Nabu
 
         notes << STALE_NOTE unless Store::LemmaForms.usable?(@fulltext)
         candidates = corpus_candidates(form, language)
+        noise = noise_note(language)
+        notes << noise if noise
         status = candidates.empty? && published.empty? ? :not_held : :ok
         result(status, form, language, candidates, published, notes, started)
       end
@@ -177,11 +183,67 @@ module Nabu
                         sources: top_sources(own, slugs), share: share)
         end
         ranked = language ? candidates.sort_by(&:scoped_rank) : candidates.sort_by { |c| [-c.passages, c.key] }
+        ranked = drop_noise(ranked)
         ranked.first(MAX_CANDIDATES).map do |candidate|
           scope = kept.find { |entry| entry.first == candidate.key }.last
           languages = (candidate.languages if scope)
           candidate.with(lemma: display_lemma(candidate.key, languages: languages))
         end
+      end
+
+      # The noise rules (#drop_noise), applied only when a lemma some source
+      # verified is listed: then a candidate is set aside, in this order,
+      # when
+      # - :echo — no source verified it and every attestation of it is a
+      #   passage carrying this spelling (a lemmatizer naming the token
+      #   after itself or after a look-alike: ṯuluṯ for tulit);
+      # - :stray — under a language, under STRAY_SHARE of its attestations
+      #   lie in that language (a Finnish tulla attested once in Latin);
+      # - :form — its own spelling is a form of a lemma listed above it in
+      #   more passages than it is attested as a lemma (ferre standing as
+      #   a lemma beside fero, whose infinitive it is); a spelling a few
+      #   misaligned rows hang on a big lemma (et under sum) is no such
+      #   form. One read of the form index per candidate.
+      # What was set aside is named in a note (#run).
+      def drop_noise(ranked)
+        @set_aside = []
+        return ranked unless ranked.any? { |candidate| candidate.gold.positive? }
+
+        kept = []
+        ranked.each do |candidate|
+          reason = noise_reason(candidate, kept)
+          reason ? @set_aside << [candidate, reason] : kept << candidate
+        end
+        kept
+      end
+
+      def noise_reason(candidate, above)
+        attested = candidate.gold + candidate.silver
+        return :echo if candidate.gold.zero? && attested.positive? && attested <= candidate.passages
+        return :stray if candidate.share < STRAY_SHARE
+        return nil if above.empty?
+
+        heads = LemmaFormIndex.lemmas_of(@fulltext, [candidate.key]).to_h
+        head = above.find { |kept| kept.key != candidate.key && heads.fetch(kept.key, 0) > attested }
+        head && [:form, head.key]
+      end
+
+      def noise_note(language)
+        return nil if @set_aside.nil? || @set_aside.empty?
+
+        languages = language && LanguageAliases.variants(language)
+        named = @set_aside.map do |candidate, reason|
+          kind, head = reason
+          attested = candidate.gold + candidate.silver
+          why = case kind
+                when :echo then "automatic, this spelling only"
+                when :stray then "mostly another language, #{FormOf.delimit(attested)} " \
+                                 "#{attested == 1 ? 'attestation' : 'attestations'} here"
+                else "itself a form of #{display_lemma(head, languages: languages)}"
+                end
+          "#{display_lemma(candidate.key)} (#{why})"
+        end
+        "set aside as noise: #{named.join(', ')}"
       end
 
       # [[lemma, passages, scope-or-nil]] off the form index, per key scope.

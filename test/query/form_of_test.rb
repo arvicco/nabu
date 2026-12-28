@@ -41,12 +41,36 @@ module Query
     # Without a language the lemmas are grouped by the language that
     # attests each most, the passages carrying the spelling deciding the
     # order inside a group and the order of the groups.
+    # Noise is set aside, by rule, and the answer names what it set aside
+    # and why: a lemma the lemmatizer proposed for this spelling alone
+    # (automatic only, every attestation this spelling — ṯuluṯ for
+    # tulit); a lemma of another language with under one in twenty of its
+    # attestations here (tullo); a lemma that is itself a form of a lemma
+    # listed above it (fert, a form of fero). The rules apply only when a
+    # verified lemma heads the list, with a language named or not.
+    def test_noise_is_set_aside_by_rule_and_named
+      with_corpus do |catalog, fulltext|
+        result = form_of(catalog, fulltext).run("tulit", language: "lat")
+        lemmas = result.candidates.map(&:lemma)
+        %w[ṯuluṯ tullo fert].each { |junk| refute_includes lemmas, junk }
+        assert_includes lemmas, "tulo", "a silver lemma with spellings of its own stays"
+        note = result.notes.find { |line| line.start_with?("set aside") }
+        refute_nil note
+        assert_match(/ṯuluṯ \(automatic, this spelling only\)/, note)
+        assert_match(/tullo \(mostly another language/, note)
+        assert_match(/fert \(itself a form of fero\)/, note)
+        everywhere = form_of(catalog, fulltext).run("tulit").candidates.map(&:lemma)
+        %w[ṯuluṯ fert].each { |junk| refute_includes everywhere, junk }
+      end
+    end
+
     def test_without_a_language_the_lemmas_are_grouped_by_language
       with_corpus do |catalog, fulltext|
         groups = form_of(catalog, fulltext).run("tulit").by_language
         assert_equal %w[fin lat], groups.keys
         assert_equal %w[tulo fero fio tollo], groups.fetch("lat").map(&:lemma)
-        assert_equal %w[tuli tulla], groups.fetch("fin").map(&:lemma)
+        assert_equal %w[tuli tulla tullo], groups.fetch("fin").map(&:lemma),
+                     "with no language named, a lemma of Finnish is no stray"
       end
     end
 
@@ -175,6 +199,17 @@ module Query
       passage(document(silver, "urn:s:lat"), 1, [%w[fero tulit]])
       (2..4).each { |n| passage(document(silver, "urn:s:lat#{n}"), 1, [%w[tulo tulit]]) }
       passage(document(silver, "urn:s:noise"), 1, [["[!]", "tulit"]])
+      passage(document(silver, "urn:s:tulo"), 1, [%w[tulo tulo]])
+      # Noise of three kinds (FormOf#drop_noise): a lemma a lemmatizer
+      # proposed for this one spelling only (an echo); a lemma of another
+      # language straying into Latin by one attestation; a form of fero
+      # standing as its own lemma.
+      passage(document(silver, "urn:s:echo"), 1, [%w[ṯuluṯ tulit]])
+      (1..30).each do |n|
+        passage(document(gold, "urn:t:stray#{n}", language: "fin"), 1, [%w[tullo tullo]], language: "fin")
+      end
+      passage(document(gold, "urn:t:stray"), 1, [%w[tullo tulit]])
+      passage(document(gold, "urn:t:fert"), 1, [%w[fert tulit]])
       (1..4).each do |n|
         passage(document(gold, "urn:t:fin#{n}", language: "fin"), 1, [%w[tuli tulit]], language: "fin")
       end
