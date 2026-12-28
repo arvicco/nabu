@@ -89,6 +89,7 @@ module Nabu
 end
 
 require_relative "query/search"
+require_relative "query/tier_lanes"
 require_relative "query/concord"
 require_relative "query/show"
 require_relative "query/note"

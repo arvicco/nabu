@@ -928,6 +928,33 @@ class SyncRunnerTest < Minitest::Test
     assert_equal(0, counting_metadata_date_refreshes { runner.sync("breaker", parse_only: true) })
   end
 
+  # The kind-map twin (the owner's shelf, 2026-12-28): a kind_map.yml rule
+  # added for a source whose documents are unchanged met a no-op load, and
+  # the kind rows it rules were never projected. A source the kind map
+  # rules that holds no kind row and no kind census row, while a live
+  # document carries a field the rule reads, now reads dark and the no-op
+  # sync projects it.
+  def test_idempotent_resync_projects_a_newly_ruled_kind
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2], doc_metadata: { "collection" => "grammars" })
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker", parse_only: true)
+    assert_equal 0, @db[:document_facets].where(facet: "kind").count
+
+    write_kind_map("breaker" => { "metadata" => "collection", "map" => { "grammars" => "lexical/grammar" } })
+    outcome = runner.sync("breaker", parse_only: true)
+
+    assert_equal 2, outcome.load_report.skipped, "the load itself is still a no-op"
+    assert_equal ["lexical/grammar"] * 2, @db[:document_facets].where(facet: "kind").select_map(:value)
+    assert_equal 0, counting_metadata_date_refreshes { runner.sync("breaker", parse_only: true) },
+                 "once projected, the ruled kind reads lit — no standing cost"
+  end
+
+  def write_kind_map(sources)
+    FileUtils.mkdir_p(File.join(@root, "config"))
+    FileUtils.cp(File.expand_path("../config/kind_classes.yml", __dir__), File.join(@root, "config"))
+    File.write(File.join(@root, "config", "kind_map.yml"), { "sources" => sources }.to_yaml)
+  end
+
   def write_facet_map(sources)
     FileUtils.mkdir_p(File.join(@root, "config"))
     File.write(File.join(@root, "config", "facet_map.yml"), { "sources" => sources }.to_yaml)

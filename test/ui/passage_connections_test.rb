@@ -197,6 +197,40 @@ module UI
       assert_includes js, 'const parallels = long ? Promise.resolve(null) : api("parallels"'
     end
 
+    # A passage up to forty words is compared at once (measured: such a
+    # sentence answers in about three seconds); a long one compared on
+    # part of its wording says so under the list.
+    def test_a_passage_compared_on_part_of_its_wording_says_so
+      answers = panel("#{GRC}:1.1")
+      data = answers[:parallels].fetch("data").merge(
+        "partial" => true,
+        "compared" => { "runs" => 320, "runs_total" => 640, "rarest_first" => true, "rare_words" => 30,
+                        "rare_words_total" => 41 }
+      )
+      blocks = rendered(answers.merge(parallels: answers[:parallels].merge("data" => data))).fetch("blocks")
+      assert_includes notes(blocks).join("\n"),
+                      "This long passage was compared on its 320 rarest runs of four words out of 640, " \
+                      "and on 30 of its 41 rare words."
+      js = File.read(APP_JS, encoding: Encoding::UTF_8)
+      assert_includes js, "const CONN_AUTO_WORDS = 40;"
+    end
+
+    # A hit names its text's other passages sharing the wording, each a
+    # link into Read, the rest counted; a text of the passage's own date
+    # says so.
+    def test_a_hit_names_its_texts_other_passages_sharing_the_wording
+      answers = panel("#{GRC}:1.1")
+      data = answers[:parallels].fetch("data")
+      also = (1..4).map { |i| { "urn" => "urn:nabu:sblgnt:luke:22.3#{i}", "runs" => 3, "words" => "δωδεκα φυλασ" } }
+      hit = data.fetch("hits").first.merge("also" => also, "also_total" => 6, "contemporary" => true)
+      answers = answers.merge(parallels: answers[:parallels].merge("data" => data.merge("hits" => [hit])))
+      item = rendered(answers).fetch("blocks").find { |b| b["tag"] == "ul" }.fetch("items").first
+
+      assert_includes item["text"], "of the same date"
+      assert_includes item["text"], "Also in this text: 22.31, 22.32, 22.33 and 3 more"
+      assert_includes item["links"].map { |l| l["href"] }, read_href("urn:nabu:sblgnt:luke:22.31")
+    end
+
     def test_the_panel_says_nothing_a_reader_should_not_see
       text = rendered(panel("#{GRC}:1.1")).fetch("blocks").map { |b| b["text"] }.join("\n")
       refute_match(/--[a-z]|nabu_|MCP|contract/, text)

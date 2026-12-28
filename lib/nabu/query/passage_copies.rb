@@ -47,7 +47,13 @@ module Nabu
       # passage (Works::Group, best first by the precedence rule), the
       # lemma echoes with the anchor's copies removed, and which hit groups
       # were composed before the anchor.
-      FoldedParallels = Data.define(:anchor_copies, :groups, :lemma_echoes, :earlier)
+      # +contemporaries+: the hit groups composed at the anchor's own date
+      # (its sibling witnesses), which follow the earlier ones.
+      FoldedParallels = Data.define(:anchor_copies, :groups, :lemma_echoes, :earlier, :contemporaries) do
+        def initialize(contemporaries: [], **fields)
+          super
+        end
+      end
 
       # const: `parallels` (command line and MCP) reads this many document-grain
       # hits per shown hit before folding: a fetch multiplier, not a corpus
@@ -130,7 +136,10 @@ module Nabu
 
       # A Query::Parallels result folded: the anchor's copies out of the
       # hits and echoes, the rest one per passage, then the precedence rule
-      # (hits composed before the anchor first).
+      # (hits composed before the anchor first), then the hits of the
+      # anchor's own date — its contemporaries, sibling witnesses of a
+      # shared tradition (Luke and Mark beside Matthew), which cannot be
+      # its later reception — before the rest; each tier by score.
       def fold_parallels(result)
         hits = result.hits
         echoes = result.lemma_echoes
@@ -140,14 +149,24 @@ module Nabu
         groups = group(rest, roots: roots)
         points = group_points(groups, [result.anchor_urn, *copies.map(&:urn)])
         before = points.delete(:anchor)
-        ordered = Precedence.sources_first(groups, before: before) { |group| points[group.hit.urn] }
-        earlier = before ? ordered.select { |group| (point = points[group.hit.urn]) && point < before } : []
-        FoldedParallels.new(anchor_copies: copies, groups: ordered,
+        earlier, same, rest = date_tiers(groups, points, before)
+        FoldedParallels.new(anchor_copies: copies, groups: earlier + same + rest,
                             lemma_echoes: echoes.reject { |echo| roots[echo.urn] == anchor },
-                            earlier: earlier.map { |group| group.hit.urn })
+                            earlier: earlier.map { |group| group.hit.urn },
+                            contemporaries: same.map { |group| group.hit.urn })
       end
 
       private
+
+      # [earlier, contemporaries, rest] by each group's point against the
+      # anchor's +before+ (nil: an undated anchor reorders nothing).
+      def date_tiers(groups, points, before)
+        return [[], [], groups] if before.nil?
+
+        earlier = groups.select { |group| (point = points[group.hit.urn]) && point < before }
+        same = groups.select { |group| points[group.hit.urn] == before }
+        [earlier, same, groups - earlier - same]
+      end
 
       # Each group's earliest point by its stand-in's urn, and the anchor
       # component's under :anchor.

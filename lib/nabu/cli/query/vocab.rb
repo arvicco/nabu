@@ -42,7 +42,12 @@ module Nabu
       bucketed by EARLIEST year (a ranged papyrus lands in its first century), so
       the footer names how many span more than one century. Most of the corpus is
       undated (papyri via HGV, Slovene goo300k/IMP carry dates); undated
-      documents are simply absent here, never an error.
+      documents are simply absent here, never an error. Under --lang, a
+      reference work about the language written in another (a grammar,
+      dictionary or word list on the kind axis, dated from 1500 on, filed
+      with a second language: Wright's Gothic grammar of 1910) is no text
+      of its century: it is left out, its words out of the rate too, and a
+      line says how many.
 
       Per million words: for a query of one word, or one prefix (στρατηγ*
       counts every word beginning with στρατηγ), each century also shows the
@@ -54,6 +59,12 @@ module Nabu
       library's other derived tables; where they are not built yet the
       command says so and shows the documents only. No rate is given for a
       phrase, under --place, or for a century the date window cuts.
+
+      TIERS: --by-century counts the core library by default — everything
+      outside the printed books of 1500–1800; --tier print counts those
+      books alone, --tier all both. The words of the most frequent words are
+      counted ahead for the whole library only, so under core or print such
+      a word is counted at question time; the answer is the same either way.
 
       Examples:
         nabu vocab urn:nabu:proiel:caes-gal          # Caesar's Gallic War
@@ -77,6 +88,9 @@ module Nabu
     option :to, type: :numeric, banner: "YEAR", desc: "With --by-century: latest year"
     option :century, type: :numeric, banner: "N", desc: "With --by-century: one century's window (6, -2)"
     option :place, type: :string, banner: "PATTERN", desc: "With --by-century: provenance place LIKE filter"
+    option :tier, type: :string, enum: Nabu::Query::TierScope::TIERS,
+                  desc: "With --by-century: which part of the library is counted — core (the default: " \
+                        "everything outside the printed books of 1500–1800), print (those books alone) or all"
     option :chars, type: :boolean, default: false,
                    desc: "Character-grain profile (P72-4): per-document Han character frequencies " \
                          "— the sinograph instrument for unlemmatized documents (kanripo/cbeta/aozora)"
@@ -88,6 +102,8 @@ module Nabu
     def vocab(urn = nil)
       urn = urn.to_s.strip
       return vocab_by_century(urn) if options[:by_century]
+      raise Thor::Error, "vocab: --tier chooses what --by-century counts; a urn profiles its own text" if
+        options[:tier]
       raise Thor::Error, "vocab: give a document, range, or passage urn" if urn.empty?
       return char_vocab(urn) if options[:chars]
       raise Thor::Error, "vocab: --coverage/--json ride the --chars profile" if options[:coverage] || options[:json]
@@ -269,13 +285,17 @@ module Nabu
         fulltext = open_fulltext(config) unless query.empty?
         raise Thor::Error, "no index — run nabu sync or nabu rebuild" if !query.empty? && fulltext.nil?
 
-        result = Nabu::Query::Century.new(catalog: catalog, fulltext: fulltext).run(
-          query: query.empty? ? nil : query, lang: options[:lang], license: options[:license],
-          from: from, to: to, place: options[:place]
-        )
+        registry = Nabu::TierList.load(config.sources_path)
+        tier = search_tier_scope(registry)
+        century = { query: query.empty? ? nil : query, lang: options[:lang], license: options[:license],
+                    from: from, to: to, place: options[:place] }
+        result = Nabu::Query::Century.new(catalog: catalog, fulltext: fulltext).run(**century, tier: tier)
         language = options[:lang] && Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
                                                               .language_name(options[:lang])
         print_century(result, language_name: language)
+        say_lane_tier(tier, registry, short: result.buckets.empty?) do |other|
+          Nabu::Query::Century.new(catalog: catalog, fulltext: fulltext).run(**century, tier: other).buckets.any?
+        end
         say_window_left_out(license: options[:license], place: options[:place])
       ensure
         catalog&.disconnect
@@ -302,7 +322,26 @@ module Nabu
         end
         multi = result.multi_century.positive? ? "; #{commafy(result.multi_century)} span multiple centuries" : ""
         say "  #{commafy(result.total_documents)} dated documents (bucketed by earliest year#{multi})"
+        print_century_reference_works(result.reference_works)
+        print_century_year_zero(result.year_zero)
         print_century_rate_basis(result, language_name)
+      end
+
+      # The modern reference works about the language left out
+      # (Query::ReferenceWorks), counted.
+      def print_century_reference_works(count)
+        return unless count.positive?
+
+        say "  #{commafy(count)} #{count == 1 ? 'reference work' : 'reference works'} about the language left out " \
+            "(a grammar, dictionary or word list from 1500 on, written in another language: no text of its century)"
+      end
+
+      # The documents a date row of year 0 left out (Query::Century), counted.
+      def print_century_year_zero(count)
+        return unless count.positive?
+
+        say "  #{commafy(count)} #{count == 1 ? 'document' : 'documents'} left out: dated to year 0, which the " \
+            "calendar does not have (1 BCE is followed by 1 CE)"
       end
 
       def century_documents(count)

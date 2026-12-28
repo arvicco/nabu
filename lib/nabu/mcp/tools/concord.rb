@@ -32,7 +32,7 @@ module Nabu
 
       # The document filters nabu_concord shares with nabu_search — the
       # same argument schema, the same resolution helpers and refusals.
-      CONCORD_FILTER_ARGS = %i[source axis from to century date_basis place script kind facets lect].freeze
+      CONCORD_FILTER_ARGS = %i[source axis tier from to century date_basis place script kind facets lect].freeze
 
       # The filters the per-century view composes with (Query::Century).
       BY_CENTURY_FILTERS = %w[lang license from to century place].freeze
@@ -110,7 +110,10 @@ module Nabu
         limit = clamp(args["limit"], default: CONCORD_DEFAULT_LIMIT, max: CONCORD_MAX_LIMIT)
         width = clamp(args["width"], default: CONCORD_DEFAULT_WIDTH, max: CONCORD_MAX_WIDTH)
         offset = concord_offset(args, sample)
-        page = Query::Concord.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto).page(
+        concordance = Query::Concord.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
+        tier = lane_tier_scope(args, source, catalog)
+        concordance.tier_scope = tier
+        page = concordance.page(
           mode == :lemma ? nil : term, lemma: mode == :lemma ? term : nil,
                                        lang: args["lang"], license: license, limit: offset + limit + 1,
                                        width: width, filters: filters, sort: sort, sample: sample, seed: seed,
@@ -120,9 +123,16 @@ module Nabu
                     filters: { lang: args["lang"], license: license }.merge(filters) }
         left_out = window_left_out(catalog, filters.merge(lang: args["lang"], license: license, lects: lects),
                                    include_restricted: include_restricted)
-        by_century = concord_by_century(args, term, mode, catalog: catalog, fulltext: fulltext, license: license)
+        by_century = concord_by_century(args, term, mode, catalog: catalog, fulltext: fulltext, license: license,
+                                                          tier: tier)
+        record = lane_tier_record(tier, catalog, short: page.rows.size <= offset + limit, source: source,
+                                                 note: concordance.tier_note) do |other|
+          concord_other_tier?(other, term, mode, catalog: catalog, fulltext: fulltext, lang: args["lang"],
+                                                 license: license)
+        end
         render_concord(page, limit: sample || limit, offset: offset, width: width, catalog: catalog,
-                             request: request, format: format, left_out: left_out, by_century: by_century)
+                             request: request, format: format, left_out: left_out, by_century: by_century,
+                             tier: record)
       rescue Nabu::Error => e
         raise InvalidArguments, e.message
       end
@@ -176,12 +186,26 @@ module Nabu
         [filters, lects]
       end
 
+      # Does +other+ (a tier scope) hold a line for the term? One capped
+      # count, or a one-hit lemma read.
+      def concord_other_tier?(other, term, mode, catalog:, fulltext:, lang:, license:)
+        if mode == :lemma
+          probe = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+          probe.tier_scope = other
+          return probe.run(term, limit: 1, lang: lang, license: license).any?
+        end
+
+        probe = Query::Search.new(catalog: catalog, fulltext: fulltext)
+        probe.tier_scope = other
+        probe.count(term, lang: lang, license: license, cap: 1).positive?
+      end
+
       def render_concord(page, limit:, width:, catalog:, request:, format:, offset: 0, left_out: nil,
-                         by_century: nil)
+                         by_century: nil, tier: nil)
         manifest = concord_manifest(page, request, catalog: catalog, format: format)
         if page.rows.empty?
-          empty = { rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
-                    coverage: coverage_hint(catalog), manifest: manifest }
+          empty = with_tier({ rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
+                              coverage: coverage_hint(catalog), manifest: manifest }, tier)
           empty[:by_century] = by_century if by_century
           concord_withheld(empty, page)
           empty[:stage] = { lect: page.stage.lect, name: page.stage.name } if page.stage
@@ -194,10 +218,10 @@ module Nabu
         # labels: date, names, family, lect, kind, place).
         labels = record_labels(catalog)
         facts = labels.passages(shown.map(&:urn))
-        payload = { width: width, total: page.total, total_bounded: page.bounded,
-                    rows: shown.map { |row| concord_row_payload(row, sources, labels, facts) },
-                    note: concord_note(page, shown, limit, offset),
-                    counts: concord_counts(page) }
+        payload = with_tier({ width: width, total: page.total, total_bounded: page.bounded,
+                              rows: shown.map { |row| concord_row_payload(row, sources, labels, facts) },
+                              note: concord_note(page, shown, limit, offset),
+                              counts: concord_counts(page) }, tier)
         unlocated = shown.count { |row| !row.located }
         if unlocated.positive?
           payload[:unlocated] = unlocated
@@ -298,13 +322,13 @@ module Nabu
       # diachrony (Query::Century): every dated document that attests the
       # query, and for one word or one prefix the matching words and the
       # rate per million words of the century.
-      def concord_by_century(args, term, mode, catalog:, fulltext:, license:)
+      def concord_by_century(args, term, mode, catalog:, fulltext:, license:, tier: nil)
         return nil unless args["by_century"] == true
         if mode == :lemma
           raise InvalidArguments, "by_century counts the words of a text query — for a lemma, ask nabu_lemma"
         end
 
-        given = (CONCORD_FILTER_ARGS.map(&:to_s) - BY_CENTURY_FILTERS).reject { |key| args[key].nil? }
+        given = (CONCORD_FILTER_ARGS.map(&:to_s) - BY_CENTURY_FILTERS - ["tier"]).reject { |key| args[key].nil? }
         unless given.empty?
           raise InvalidArguments, "by_century composes with lang, license, from/to/century and place, " \
                                   "not with #{given.join(', ')}"
@@ -313,7 +337,7 @@ module Nabu
         from, to, place = search_date(args)
         result = Query::Century.new(catalog: catalog, fulltext: fulltext)
                                .run(query: term, lang: args["lang"], license: license, from: from, to: to,
-                                    place: place)
+                                    place: place, tier: tier)
         by_century_payload(result)
       end
 
@@ -329,6 +353,13 @@ module Nabu
         block = { centuries: centuries, total_documents: result.total_documents,
                   multi_century: result.multi_century,
                   dated: "a document counts in the century of its earliest year; undated documents are absent" }
+        # reference_works_left_out: present when a language was given and
+        # modern grammars, dictionaries or word lists about it, written in
+        # another language, were left out (Query::ReferenceWorks).
+        block[:reference_works_left_out] = result.reference_works if result.reference_works.positive?
+        # year_zero_left_out: present when date rows naming year 0 (no such
+        # year) left documents out.
+        block[:year_zero_left_out] = result.year_zero if result.year_zero.positive?
         if rated
           block[:per_million] = "matching words (#{result.terms.join(', ')}; a repeat counted each time) ÷ every " \
                                 "word of the dated documents of the same century, language and licence × " \

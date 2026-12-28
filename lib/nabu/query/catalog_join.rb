@@ -107,12 +107,13 @@ module Nabu
       # (P22-1) scopes to one source slug.
       def catalog_rows(passage_ids, lang:, license:, from: nil, to: nil, place: nil, facets: nil, source: nil,
                        sources: nil, loans: nil, meter: nil, meter_pattern: nil, lect_pairs: nil,
-                       lect_target: nil, script: nil, within: nil, date_basis: nil)
+                       lect_target: nil, script: nil, within: nil, date_basis: nil, exclude_sources: nil,
+                       only_sources: nil)
         visible_passages(lang: lang, license: license, from: from, to: to, place: place,
                          facets: facets, source: source, sources: sources, loans: loans,
                          meter: meter, meter_pattern: meter_pattern, lect_pairs: lect_pairs,
                          lect_target: lect_target, script: script, within: within,
-                         date_basis: date_basis)
+                         date_basis: date_basis, exclude_sources: exclude_sources, only_sources: only_sources)
           .where(Sequel[:passages][:id] => passage_ids)
           .select(*catalog_columns).all
       end
@@ -361,12 +362,17 @@ module Nabu
       # applies every conjunct. So this read only ever prunes documents the
       # full filter would drop too.
       def visible_documents(license: nil, from: nil, to: nil, place: nil, facets: nil, source: nil, sources: nil,
-                            lect_target: nil, script: nil, within: nil, date_basis: nil, **_passage_grain)
+                            lect_target: nil, script: nil, within: nil, date_basis: nil, exclude_sources: nil,
+                            only_sources: nil, **_passage_grain)
         dataset = @catalog[:documents]
                   .join(:sources, id: Sequel[:documents][:source_id])
                   .where(Sequel[:documents][:withdrawn] => false)
         dataset = dataset.where(Sequel[:sources][:slug] => source) if source
         dataset = dataset.where(Sequel[:sources][:slug] => sources) if sources && !sources.empty?
+        # The index tier is a document's (its source's): the same filter as
+        # visible_passages applies.
+        dataset = dataset.exclude(Sequel[:sources][:slug] => exclude_sources) if exclude_sources&.any?
+        dataset = dataset.where(Sequel[:sources][:slug] => only_sources) if only_sources
         dataset = dataset.where(license_expr => license) if license
         dataset = timeline_conjuncts(dataset, from: from, to: to, place: place, date_basis: date_basis)
         dataset = dataset.where(script_exists(script)) if script

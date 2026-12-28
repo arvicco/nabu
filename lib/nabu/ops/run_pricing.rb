@@ -651,6 +651,7 @@ module Nabu
           case kind
           when "load" then load_price(scope, passages)
           when "crawl" then RunPricing.crawl(slug: scope, lanes: @lanes.call(scope))
+          when "sync" then sync_price(scope)
           else command_price(kind, scope, passages)
           end
         end
@@ -665,6 +666,13 @@ module Nabu
             RunPricing.load(ledger: ledger, slug: slug, measure: measure, rates: rates, passages: passages,
                             index: index)
           end
+        end
+
+        # A fetching sync: the adapter's declared read (LongRuns.sync_price).
+        def sync_price(slug)
+          require_relative "long_runs"
+          entry = @registry[slug] or return Price.new(seconds: nil, note: "unpriced — unknown source: #{slug}")
+          LongRuns.sync_price(entry)
         end
 
         def command_price(kind, scope, passages)

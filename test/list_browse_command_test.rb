@@ -45,6 +45,12 @@ class ListBrowseCommandTest < Minitest::Test
                   "Odyssey (urn:cts:greekLit:tlg0012.tlg002.perseus-grc2) [grc] — 1"], out.lines.map(&:chomp)
   end
 
+  def test_a_name_merely_containing_the_one_asked_for_is_labelled
+    out = run_browse(works: true, author: "hom")
+
+    assert_equal "Iliad (cts:tlg0012.tlg001) [grc] — 2  · by Homer (a name containing \"hom\")", out.lines.first.chomp
+  end
+
   def test_offset_reads_on_and_counts_what_is_left
     out = run_browse(works: true, author: "homer", limit: 1, offset: 0)
 

@@ -36,8 +36,9 @@ module Nabu
 
           slugs = catalog[:sources].select_hash(:id, :slug)
           counts = Hash.new(0)
+          claimed = claimed(table)
           rows = table.rows.flat_map do |work|
-            documents(catalog, work).map do |id, source_id|
+            documents(catalog, work, claimed).map do |id, source_id|
               counts[slugs.fetch(source_id, source_id.to_s)] += 1
               row(id, work)
             end
@@ -75,20 +76,34 @@ module Nabu
           table.rows.flat_map(&:siblings).filter_map { |urn| urn.split(":")[2] }.uniq
         end
 
+        # {document urn => work urn} of every exact sibling: a document the
+        # table names as one work's sibling is that work, whatever number its
+        # own urn carries (an upstream file numbered as the wrong work).
+        def claimed(table)
+          table.rows.each_with_object({}) do |work, map|
+            work.siblings.each { |urn| map[urn] = work.urn unless urn.end_with?("*") }
+          end
+        end
+
         # [document id, source id] of every live original-language document
         # of +work+: the CTS editions (an index range on urn — the work's
         # prefix up to the character after ".") and the siblings (an exact
         # urn, or a "*" prefix range), the language kept in Ruby — a LIKE on
         # it would steer the planner onto the language index (a scan of
         # every Latin document per work, measured on the live catalog).
-        def documents(catalog, work)
+        def documents(catalog, work, claimed = {})
           ranges = [[work.prefix, "#{work.prefix.chomp('.')}/"]] +
                    work.siblings.map do |urn|
                      urn.end_with?("*") ? [urn.chomp("*"), "#{urn.chomp('*')}\u{10FFFF}"] : urn
                    end
-          ranges.flat_map { |range| live(catalog, range) }
-                .select { |_, _, language| language.to_s.start_with?(work.language) }
-                .map { |id, source_id, _| [id, source_id] }.uniq
+          found = ranges.flat_map { |range| live(catalog, range) }
+          found.select { |_, _, language, urn| own?(work, language, urn, claimed) }
+               .map { |id, source_id, _, _| [id, source_id] }.uniq
+        end
+
+        # An original-language document no other work names as its sibling.
+        def own?(work, language, urn, claimed)
+          language.to_s.start_with?(work.language) && claimed.fetch(urn, work.urn) == work.urn
         end
 
         def live(catalog, range)
@@ -99,7 +114,7 @@ module Nabu
                       else
                         documents.where(urn: range)
                       end
-          documents.select_map(%i[id source_id language])
+          documents.select_map(%i[id source_id language urn])
         end
 
         def row(document_id, work)

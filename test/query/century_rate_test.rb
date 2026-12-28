@@ -72,6 +72,33 @@ module Query
       result.buckets.each { |bucket| assert_equal bucket.words, (bucket.per_million * bucket.denominator / 1e6).round }
     end
 
+    # Under a tier the rate divides by the words of that tier's DATED
+    # documents of the century: an undated document of the tier, and the
+    # other tier's dated words, stay out of the denominator.
+    def test_a_tiers_rate_divides_by_the_words_of_its_dated_documents
+      corpus
+      books = Nabu::Store::Source.create(slug: "books", name: "B", adapter_class: "T", license_class: "open")
+      dated = Nabu::Store::Document.create(source_id: books.id, urn: "urn:book", title: "b", language: "grc",
+                                           content_sha256: "b", revision: 1, withdrawn: false)
+      undated = Nabu::Store::Document.create(source_id: books.id, urn: "urn:undated", title: "u", language: "grc",
+                                             content_sha256: "u", revision: 1, withdrawn: false)
+      [[dated, "στρατηγὸς ἐν βιβλίῳ"], [undated, "στρατηγὸς καὶ ἄλλα πολλὰ ῥήματα ἐνθάδε"]].each do |doc, text|
+        Nabu::Store::Passage.create(document_id: doc.id, urn: "#{doc.urn}:1", sequence: 1, language: "grc", text: text,
+                                    text_normalized: Nabu::Normalize.search_form(text, language: "grc"),
+                                    content_sha_raw: doc.urn, revision: 1, withdrawn: false)
+      end
+      @catalog[:document_axes].insert(document_id: dated.id, not_before: 1620, not_after: 1620, precision: "x",
+                                      axis_source: "hgv")
+      index!
+      print = Nabu::Query::TierScope.resolve(tier: "print", print_slugs: %w[books])
+      buckets = run_century(query: "στρατηγ*", lang: "grc", tier: print).buckets
+      assert_equal [["17th c. CE", 1, 1, 3]], buckets.map { |b| [b.label, b.documents, b.words, b.denominator] },
+                   "the dated book's three words, not the undated one's seven"
+      core = Nabu::Query::TierScope.resolve(tier: "core", print_slugs: %w[books])
+      assert_equal [7, 8], run_century(query: "στρατηγ*", lang: "grc", tier: core).buckets.map(&:denominator),
+                   "the core's own dated words, the book left out"
+    end
+
     # A bare word is the whole word only — as the index matches it.
     def test_a_bare_word_counts_that_word_only
       corpus

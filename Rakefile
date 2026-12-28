@@ -1970,6 +1970,35 @@ namespace :builders do
     ledger&.disconnect
   end
 
+  # Each source's runs of passage ids alone (Store::TierRuns): what the
+  # search lanes bound their index reads with to read one tier. Files the
+  # passages added since the last build onto it (a whole build when none is
+  # usable); FULL=1 builds whole. Applies pending migrations first (077
+  # creates the tables). Timed into the ledger like a builder stage.
+  desc "Re-derive the tier runs (each source's passage-id runs: search by tier on every lane)"
+  task :tier_runs do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    $stdout.sync = true
+    config = Nabu::Config.load
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # the house busy timeout
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "tier runs")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    builder = Nabu::Store::TierRuns
+    summary = ENV["FULL"] == "1" ? builder.rebuild!(catalog: catalog) : builder.refresh!(catalog: catalog)
+    abort builder.report_line(summary) if summary.nil?
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "tier runs",
+                                              seconds: summary.seconds, rows: summary.runs)
+    puts builder.report_line(summary)
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
   # The precompiled form tables behind define's Sanskrit and Latin
   # fallbacks (Query::FormTables) alone — no catalog read, no rebuild:
   # each lane is parsed from its canonical file (nabu-data's form-lemma

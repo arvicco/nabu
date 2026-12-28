@@ -100,6 +100,30 @@ module Query
       assert_empty @browse.works(author: "Secretus", exclude: HELD_OUT).rows, "a private author's works stay out"
     end
 
+    # The author is matched as a name first: "Vergil" is Vergil, and the
+    # names merely containing it (the Appendix Vergiliana, Polydore
+    # Vergil — live facet values) follow, each row naming the author it
+    # was matched on and whether the name was the one asked for.
+    def test_an_exact_author_name_comes_first_and_wider_matches_are_labelled
+      latin = Nabu::Store::Source.create(slug: "perseus-latin", name: "L", adapter_class: "TestAdapter",
+                                         license_class: "open")
+      [["urn:x:aeneid", "Aeneid", "Vergil"], ["urn:x:culex", "Culex", "Appendix Vergiliana"],
+       ["urn:x:ciris", "Ciris", "Appendix Vergiliana"], ["urn:x:anglica", "Anglica Historia", "Polydore Vergil"]]
+        .each do |urn, title, author|
+          doc = Nabu::Store::Document.create(source_id: latin.id, urn: urn, title: title, language: "lat",
+                                             content_sha256: "x", revision: 1)
+          @catalog[:document_facets].insert(document_id: doc.id, facet: "author", value: author)
+        end
+
+      rows = @browse.works(author: "vergil", exclude: HELD_OUT).rows
+      assert_equal(["Aeneid", "Anglica Historia", "Ciris", "Culex"], rows.map(&:title))
+      assert_equal([true, false, false, false], rows.map(&:exact))
+      assert_equal(["Vergil", "Polydore Vergil", "Appendix Vergiliana", "Appendix Vergiliana"], rows.map(&:author))
+      plato = @browse.works(author: "Plato", exclude: HELD_OUT).rows.first
+      assert plato.exact
+      assert_equal "Plato", plato.author
+    end
+
     def test_an_unknown_source_names_the_nearest
       error = assert_raises(Nabu::Query::Browse::Error) { @browse.authors(source: "perseus-gree") }
 

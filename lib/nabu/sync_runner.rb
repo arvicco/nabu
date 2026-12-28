@@ -735,7 +735,26 @@ module Nabu
       lane_dark?(live, Health::Invariants::DATE_BOUNDS_MARKER,
                  Store::SilverDates.upstream(@db[:document_axes]).where(document_id: ids)) ||
         lane_dark?(live, '"facets"', @db[:document_facets].where(document_id: ids)) ||
-        mapped_facets_dark?(slug, live, ids)
+        mapped_facets_dark?(slug, live, ids) ||
+        ruled_kinds_dark?(slug, source_id, live, ids)
+    end
+
+    # The kind-map twin of #mapped_facets_dark?: a kind_map.yml rule added
+    # for a source whose documents are unchanged meets a no-op load, and
+    # its kind rows were never projected. Dark when the map rules +slug+,
+    # the source holds no kind row and no kind census row, and a live
+    # document carries what the rule reads (a metadata rule: one of its
+    # fields, the LIKE ore probe; any other rule: a live document).
+    def ruled_kinds_dark?(slug, source_id, live, ids)
+      kinds = Nabu::Kinds.load_default(config: @config)
+      return false unless kinds&.sources&.include?(slug)
+      return false unless @db[:document_facets].where(document_id: ids, facet: "kind").empty?
+      return false if @db.table_exists?(:kind_stats) && !@db[:kind_stats].where(source_id: source_id).empty?
+
+      fields = kinds.metadata_for(slug)
+      return !live.empty? if fields.nil?
+
+      fields.any? { |field| !live.where(Sequel.like(:metadata_json, %(%"#{field}"%))).empty? }
     end
 
     # The facet-map twin of the ore probes (the dacon century facet,

@@ -665,6 +665,18 @@ sources:
     entries_display: '0'
     holdings: 80 documents / 705 passages
     canonical_display: 74 MB
+  ca-wikisource:
+    name: Catalan Wikisource — the medieval works (Desclot · Muntaner · Pere el Cerimoniós
+      · Llull · Ausiàs March · Metge · Tirant lo Blanch)
+    license_class: attribution
+    documents: 814
+    documents_display: '814'
+    passages: 7766
+    passages_display: '7,766'
+    entries: 0
+    entries_display: '0'
+    holdings: 814 documents / 7,766 passages
+    canonical_display: 13 MB
   cab-corpus:
     name: CAB Linguistic Corpus — the Avestan texts, Corpus Avesticum Berolinense
       edition
@@ -8591,6 +8603,7 @@ shelves:
     sources:
     - cao
     - bomm
+    - ca-wikisource
     - htromance-french
     - htromance-latin
     - htromance-spain
@@ -8642,11 +8655,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 86270
-    documents_display: '86,270'
-    passages: 17434753
-    passages_display: '17,434,753'
-    size_display: 86,270 / 17,434,753
+    documents: 87084
+    documents_display: '87,084'
+    passages: 17442519
+    passages_display: '17,442,519'
+    size_display: 87,084 / 17,442,519
   papyri:
     sources:
     - papyri-ddbdp

@@ -40,9 +40,9 @@ uncataloged: [help, tree]
 
 capabilities:
   search:
-    desc: full-text, lemma, fragment, translation, gloss and semantic search with KWIC concordance; plain text search reads the core tier by default (--tier print|all); --json prints the assistant tool's record
+    desc: full-text, lemma, fragment, translation, gloss and semantic search with KWIC concordance; every lane reads the core tier by default (--tier print|all); --json prints the assistant tool's record
     surfaces: {cli: [search, concord], mcp: [nabu_search, nabu_concord]}
-    layers: [catalog, facets_timeline, passages_fts, passage_lemmas, trigram_lane, cjk_lane,
+    layers: [catalog, facets_timeline, tier_runs, passages_fts, passage_lemmas, trigram_lane, cjk_lane,
              translations_lane, annotation_lanes, char_postings, entity_index, loan_index, lects_journal,
              lemma_shelf, dates_shelf, meter_shelf, vectors]
   read:
@@ -125,7 +125,7 @@ capabilities:
                      runs start, runs stop, runs watch, runs changed, runs approve, runs approvals, runs revoke,
                      runs requests, runs release, "yes", "no", runs reconcile, runs roster, runs blocks,
                      requests list, requests show, requests render, requests migrate, requests withdraw,
-                     requests gate, requests board, requests reprice, runs price]}
+                     requests gate, requests board, requests reprice, runs price, runs others]}
     layers: [canonical, catalog, passages_fts, ledger, run_cards, project_config, instance_config]
   integrity:
     desc: health checks, bitrot verification, backups and instance migration
@@ -236,6 +236,11 @@ layers:
     producer: rebuild
     cost: derived
     desc: the prepared sample strata — each live passage's sample cell and a uniform pool per cell (rake builders:passage_strata alone)
+  tier_runs:
+    home: db/catalog.sqlite3 (tier_runs, tier_runs_stamps)
+    producer: rebuild
+    cost: derived
+    desc: each source's runs of passage ids, what every search lane bounds its index reads with to read one tier (rake builders:tier_runs alone)
   place_index:
     home: db/catalog.sqlite3 (place_index, place_index_names, place_crosswalk)
     producer: rebuild

@@ -9,6 +9,7 @@ require_relative "../tibetan_words"
 require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
 require_relative "tier_scope"
+require_relative "snippet_elsewhere"
 require_relative "colonial_spelling"
 require_relative "tibetan_romanization"
 require_relative "lect_filter"
@@ -97,8 +98,12 @@ module Nabu
       # effective class after override.
       # +credit+ (P43-2): the source's optional attribution line (nil on every
       # ordinary source), for the credit duty a hit's text render carries.
-      Result = Data.define(:urn, :language, :text, :snippet, :document_title, :license_class, :credit) do
-        def initialize(credit: nil, **) = super
+      # +elsewhere+: the query's words (or quoted phrases) the snippet's
+      # window does not show — every one of them stands in the passage
+      # (Query::SnippetElsewhere); [] when the window shows them all.
+      Result = Data.define(:urn, :language, :text, :snippet, :document_title, :license_class, :credit,
+                           :elsewhere) do
+        def initialize(credit: nil, elsewhere: [], **) = super
       end
 
       # The hit's document title as a reader's title, or nil: empty, the
@@ -486,6 +491,17 @@ module Nabu
                                  source: source, sources: sources, loans: loans, meter: meter,
                                  meter_pattern: meter_pattern, lect: lect, script: script, within: within,
                                  date_basis: date_basis)
+        # Under a stage the count is a catalog walk already: the tier
+        # rides it as a catalog filter, inside the walk's own ceiling.
+        parts = @language_stage ? [[nil, filters]] : tier_parts(filters)
+        parts.sum do |segments, part|
+          within_rowids(segments) { count_part(variants, part, cap: cap, scan_page: scan_page) }
+        end
+      end
+
+      # #count over one tier part (#tier_parts): the one FTS count, the
+      # staged count or the counted walk, as the filters ask.
+      def count_part(variants, filters, cap:, scan_page:)
         index_match = index_match_filter(filters)
         filters = catalog_side_filters(filters)
         cjk = cjk_lane_expression(variants)
@@ -498,6 +514,120 @@ module Nabu
         end
 
         counted_walk(walk_lanes(variants, cjk), filters, scan_page: scan_page, index_match: index_match)
+      end
+      private :count_part
+
+      # == The tier on the counting and walking lanes
+      #
+      # #count, #run_scan (and Concord, which reads through them) read one
+      # index tier by rowid ranges (TierScope::Scope#segments, from
+      # Store::TierRuns): each stretch of the tier is counted or walked
+      # with the index read bounded to it — the other tier's postings are
+      # never read — and the passages filed since the tier table was built
+      # are read through the catalogue's tier filter. Without a usable
+      # table (or on an index whose rowid is not the passage id) these
+      # lanes read the whole library, as before tiers, and #tier_note says
+      # so; plain #run keeps its catalog-side over-fetch either way.
+
+      # const: below this many matches a tier count is one read with the
+      # stretches as an OR of rowid ranges, above it one bounded read per
+      # stretch (measured 2026-12-28 on the live index: 18 bounded reads of
+      # a rare phrase cost about 10 ms, one filtered read of its few
+      # hundred matches under 1 ms; "love", 1 M matches, 9 ms bounded
+      # against 190 ms filtered; the test whether a term is rare reads at
+      # most this many postings, so it stays small)
+      FEW_MATCHES = 2_000
+
+      # The keys a tier adds to a filter set (TierScope.build).
+      TIER_FILTER_KEYS = %i[exclude_sources only_sources].freeze
+
+      # nil, or the line the last #count / #run_scan leaves when its tier
+      # could not be bounded and it read the whole library. Reset every run.
+      attr_reader :tier_note
+
+      # [[segments, filters]] — the parts a counting or walking lane reads
+      # for +filters+ (which carry the tier's catalog filter), in corpus
+      # order: one unbounded part (segments nil) with the filters as they
+      # are when the scope narrows nothing or was never bounded; when
+      # bounded, the tier's stretches together without the tier filter
+      # (every id in them is the tier's) and then the live tail with it;
+      # when the tier table cannot be used, one unbounded part without the
+      # tier filter, #tier_note set.
+      def tier_parts(filters)
+        scope = @tier_scope
+        return [[nil, filters]] unless scope&.narrowing?
+
+        bare = filters.except(*TIER_FILTER_KEYS)
+        segments = scope.segments
+        # A scope never bounded (no tier table asked for) keeps its
+        # catalogue filter whole: exact, if not quick.
+        return [[nil, filters]] if segments.nil? && scope.unbounded.nil?
+
+        unless segments && rowid_is_passage_id?
+          @tier_note = scope.unbounded_note ||
+                       scope.with(unbounded: "the search index does not key its rows by passage").unbounded_note
+          return [[nil, bare]]
+        end
+
+        stretches, tail = segments.partition { |_lo, _hi, live| !live }
+        [[stretches.map { |lo, hi, _| [lo, hi] }, bare], [tail.map { |lo, hi, _| [lo, hi] }, filters]]
+      end
+
+      # Run +block+ with every index read bounded to +segments+ ([[lo, hi]]
+      # ascending, hi nil = open; nil = the whole index).
+      def within_rowids(segments)
+        saved = @rowid_segments
+        @rowid_segments = segments
+        yield
+      ensure
+        @rowid_segments = saved
+      end
+
+      # The rows +read+ (called with a rowid floor, a ceiling or nil, and a
+      # row budget) gives across the current segments in rowid order, from
+      # past +after+, at most +limit+ — one bounded read per segment
+      # reached, so the index seeks each stretch and never reads between;
+      # or, when +matching+ (the read's MATCH dataset) has FEW_MATCHES or
+      # fewer rows, one read kept to the segments by an OR of rowid ranges
+      # (the block's fourth argument).
+      def segment_rows(matching, after:, limit:, &read)
+        segments = @rowid_segments or return read.call(after, nil, limit, nil)
+        return read.call(after, nil, limit, rowid_ranges(segments)) if few_matches?(matching)
+
+        rows = []
+        segments.each do |low, high|
+          next if after && high && high <= after
+
+          floor = [after, low - 1].compact.max
+          rows.concat(read.call(floor, high, limit - rows.size, nil))
+          break if rows.size >= limit
+        end
+        rows
+      end
+
+      # Does +matching+ hold FEW_MATCHES rows or fewer? Kept per statement
+      # for the searcher's life (a walk asks once per page).
+      def few_matches?(matching)
+        (@few_matches ||= {}).fetch(matching.sql) do |key|
+          @few_matches[key] = matching.limit(self.class::FEW_MATCHES + 1).count <= self.class::FEW_MATCHES
+        end
+      end
+
+      # +dataset+ (an fts table) bounded to rowids (floor, high].
+      def rowid_window(dataset, floor, high)
+        dataset = dataset.where(Sequel.lit("rowid > ?", floor)) if floor
+        dataset = dataset.where(Sequel.lit("rowid <= ?", high)) if high
+        dataset
+      end
+
+      # Is the main table's rowid the catalog passage id (the contentless
+      # shape)? Memoized.
+      def rowid_is_passage_id?
+        return @rowid_is_passage_id unless @rowid_is_passage_id.nil?
+
+        @rowid_is_passage_id = Store::Indexer.fts_contentless?(@fulltext)
+      rescue Sequel::DatabaseError
+        @rowid_is_passage_id = false
       end
 
       # nil, or the line a #count leaves when its total holds copies the
@@ -628,12 +758,35 @@ module Nabu
                                    meter: meter, meter_pattern: meter_pattern,
                                    script: script_code(script), within: within_spec(within),
                                    date_basis: Nabu::Query::DateBasis.parse(date_basis),
-                                   **lect_filter(lect))
+                                   **lect_filter(lect), **(@tier_scope&.filters || {}))
                   .order(Sequel[:passages][:id])
                   .select(*catalog_columns)
-        rows = posted ? loan_posting_page(dataset, loans, limit) : dataset.limit(limit).all
+        rows = if posted
+                 loan_posting_page(dataset, loans, limit)
+               else
+                 browse_page(dataset, limit)
+               end
         note_meter(meter, meter_pattern, empty: rows.empty?)
         rows.map { |row| build_result(row, "", exact: false, word: false) }
+      end
+
+      # The browse page in corpus order: under a bounded tier, read stretch
+      # by stretch (each a passage-id range of the tier, the live tail
+      # last), so the walk never steps through the other tier's passages;
+      # the tier's catalogue filter rides every read (a no-op inside the
+      # stretches).
+      def browse_page(dataset, limit)
+        segments = @tier_scope&.narrowing? ? @tier_scope.segments : nil
+        return dataset.limit(limit).all unless segments
+
+        id = Sequel[:passages][:id]
+        segments.each_with_object([]) do |(low, high, _live), rows|
+          break rows if rows.size >= limit
+
+          part = dataset.where(id >= low)
+          part = part.where(id <= high) if high
+          rows.concat(part.limit(limit - rows.size).all)
+        end
       end
 
       # The loans posting's read grain: passage ids per catalog probe.
@@ -707,12 +860,8 @@ module Nabu
                                  source: source, sources: sources, loans: loans, meter: meter,
                                  meter_pattern: meter_pattern, lect: lect, script: script, within: within,
                                  date_basis: date_basis)
-        index_match = index_match_filter(filters)
-        filters = catalog_side_filters(filters)
-
-        page, walked = lanes_walk(walk_lanes(variants, cjk_lane_expression(variants)), filters,
-                                  limit: limit, page_size: scan_page, ceiling: scan_ceiling,
-                                  index_match: index_match)
+        page, walked = tiered_walk(variants, filters, limit: limit, page_size: scan_page, ceiling: scan_ceiling)
+        @folded_run = { query: query, variants: variants, filters: filters }
         if walked
           @incomplete_hint = "--scan walked the first #{walked} matches in corpus order — " \
                              "deeper matches were not checked (narrow the filters or the term)"
@@ -845,6 +994,7 @@ module Nabu
         @copies_note = nil
         @count_bounded = nil
         @count_note = nil
+        @tier_note = nil
       end
 
       # A suffix/infix/single-character pattern the word index cannot answer
@@ -1261,6 +1411,34 @@ module Nabu
                                             ranked: ranked, index_match: index_match)
       end
 
+      # #run_scan's walk over the tier parts (#tier_parts) in corpus
+      # order: each part walked bounded to its rowids, one +seen+ across
+      # them, the ceiling shared. Returns [rows, walked] as #lanes_walk.
+      def tiered_walk(variants, filters, limit:, page_size:, ceiling:)
+        lanes = walk_lanes(variants, cjk_lane_expression(variants))
+        rows = []
+        seen = {}
+        read = 0
+        @walk_read = 0
+        tier_parts(filters).each do |segments, part|
+          break if rows.size >= limit
+
+          left = ceiling && (ceiling - read)
+          break if left && left <= 0
+
+          found, walked = within_rowids(segments) do
+            lanes_walk(lanes, catalog_side_filters(part), limit: limit - rows.size, page_size: page_size,
+                                                          ceiling: left, index_match: index_match_filter(part),
+                                                          seen: seen)
+          end
+          rows.concat(found)
+          return [rows, read + walked] if walked
+
+          read = @walk_read
+        end
+        [rows, nil]
+      end
+
       # The posting lanes a walk reads, each in rowid (= corpus) order: the
       # main fts table, plus the CJK bigram lane when the query rides it
       # (its substring matches are invisible to the main table).
@@ -1305,6 +1483,7 @@ module Nabu
           collect_scan_survivors(hits.reject { |hit| seen[hit.fetch(:passage_id)] }, filters,
                                  into: rows, limit: limit, seen: seen)
           walked += hits.size
+          @walk_read = @walk_read.to_i + hits.size
           after = hits.last.fetch(:scan_rowid)
           break if rows.size >= limit || hits.size < size
           return [rows, walked] if ceiling && walked >= ceiling
@@ -1321,12 +1500,22 @@ module Nabu
         ordered_ids = document_first(hits.map { |row| row.fetch(:passage_id) }, filters)
         return if ordered_ids.empty?
 
-        rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
-        ordered_ids.each do |id|
-          row = rows[id] or next
-          seen[id] = true
-          into << row
-          break if into.size >= limit
+        # The page's head first (INNER_LIMIT_FACTOR rows a row wanted), the
+        # rest only when the head leaves the page short: a walk page holds
+        # SCAN_MODE_PAGE postings, and reading every one's catalogue row
+        # (text included) for a page of twenty cost 0.19 s on the live
+        # library where the head cost a few ms.
+        head = [(limit - into.size) * INNER_LIMIT_FACTOR, 1].max
+        [ordered_ids.first(head), ordered_ids.drop(head)].each do |ids|
+          break if into.size >= limit || ids.empty?
+
+          rows = catalog_rows(ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
+          ids.each do |id|
+            row = rows[id] or next
+            seen[id] = true
+            into << row
+            break if into.size >= limit
+          end
         end
       end
 
@@ -1469,7 +1658,39 @@ module Nabu
       def count_match(match, index_match, cap: nil)
         match = "(#{match}) AND #{index_match}" if index_match
         dataset = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match))
-        (cap ? dataset.limit(cap + 1) : dataset).count
+        return (cap ? dataset.limit(cap + 1) : dataset).count unless @rowid_segments
+
+        # A rare term: its whole match list is shorter than a stretch read
+        # costs, so one read kept to the stretches by an OR of rowid ranges
+        # counts it (each bounded read re-parses the MATCH and seeks again).
+        rare = rare_count(dataset)
+        return rare if rare
+
+        @rowid_segments.sum do |low, high|
+          part = rowid_window(dataset, low - 1, high)
+          (cap ? part.limit(cap + 1) : part).count
+        end
+      end
+
+      # rowid (or +column+) inside one of +segments+ ([[low, high]], high
+      # nil = open).
+      def rowid_ranges(segments, column = "rowid")
+        Sequel.|(*segments.map do |low, high|
+          high ? Sequel.lit("#{column} BETWEEN ? AND ?", low, high) : Sequel.lit("#{column} >= ?", low)
+        end)
+      end
+
+      # The tier count of a rare match in ONE statement: the first
+      # FEW_MATCHES + 1 matches read, counted whole and inside the
+      # segments; the inside count when the whole was read, else nil (a
+      # common term, counted stretch by stretch).
+      def rare_count(dataset)
+        few = self.class::FEW_MATCHES
+        head = dataset.select(Sequel.lit("rowid").as(:hit)).limit(few + 1)
+        inside = Sequel.case([[rowid_ranges(@rowid_segments, "hit"), 1]], 0)
+        row = @fulltext.from(Sequel.as(head, :head))
+                       .select(Sequel.function(:count).*.as(:read), Sequel.function(:sum, inside).as(:inside)).first
+        row[:read] <= few ? row[:inside].to_i : nil
       end
 
       def lane_posting_page(lane, after_rowid:, page_size:, index_match:)
@@ -1484,13 +1705,14 @@ module Nabu
       # The CJK lane's corpus-order posting page (rowid = passages.id).
       def cjk_scan_hits(expression, after_rowid:, page_size:, index_match:)
         expression = "(#{expression}) AND #{index_match}" if index_match
-        @fulltext[Store::Indexer::CJK_TABLE]
-          .where(Sequel.lit("passages_cjk MATCH ?", expression))
-          .where(Sequel.lit("rowid > ?", after_rowid))
-          .select(Sequel.lit("rowid").as(:passage_id), Sequel.lit("rowid").as(:scan_rowid))
-          .order(Sequel.lit("rowid"))
-          .limit(page_size)
-          .all
+        matching = @fulltext[Store::Indexer::CJK_TABLE].where(Sequel.lit("passages_cjk MATCH ?", expression))
+        segment_rows(matching, after: after_rowid, limit: page_size) do |floor, high, size, ranges|
+          rowid_window(ranges ? matching.where(ranges) : matching, floor, high)
+            .select(Sequel.lit("rowid").as(:passage_id), Sequel.lit("rowid").as(:scan_rowid))
+            .order(Sequel.lit("rowid"))
+            .limit(size)
+            .all
+        end
       end
 
       def scan_posting_page(variants, after_rowid:, page_size:, index_match:)
@@ -1506,14 +1728,15 @@ module Nabu
 
       def scan_hits(match, after_rowid:, page_size:, index_match:)
         match = "(#{match}) AND #{index_match}" if index_match
-        @fulltext[Store::Indexer::TABLE]
-          .where(Sequel.lit("passages_fts MATCH ?", match))
-          .where(Sequel.lit("rowid > ?", after_rowid))
-          .select(Store::Indexer.fts_passage_id_expression(@fulltext),
-                  Sequel.lit("rowid").as(:scan_rowid))
-          .order(Sequel.lit("rowid"))
-          .limit(page_size)
-          .all
+        matching = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match))
+        segment_rows(matching, after: after_rowid, limit: page_size) do |floor, high, size, ranges|
+          rowid_window(ranges ? matching.where(ranges) : matching, floor, high)
+            .select(Store::Indexer.fts_passage_id_expression(@fulltext),
+                    Sequel.lit("rowid").as(:scan_rowid))
+            .order(Sequel.lit("rowid"))
+            .limit(size)
+            .all
+        end
       end
 
       # The sampled guarded window (P42-r3), with the same literal-fallback
@@ -1767,14 +1990,16 @@ module Nabu
       end
 
       def build_result(row, query, exact:, word:, snippet: true)
+        shown = (stored_snippet(row, query, exact: exact, word: word) if snippet)
         Result.new(
           urn: row.fetch(:urn),
           language: row.fetch(:language),
           text: row.fetch(:text),
-          snippet: (stored_snippet(row, query, exact: exact, word: word) if snippet),
+          snippet: shown,
           document_title: row.fetch(:document_title),
           license_class: row.fetch(:license_class),
-          credit: row.fetch(:credit)
+          credit: row.fetch(:credit),
+          elsewhere: SnippetElsewhere.words(snippet: shown, query: query, language: row.fetch(:language))
         )
       end
 

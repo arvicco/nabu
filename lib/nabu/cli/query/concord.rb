@@ -61,6 +61,12 @@ module Nabu
       read in the lemma's own date order, so the lines are the oldest
       attestations.
 
+      TIERS: the lines and the exact total come from the core library by
+      default — everything outside the printed books of 1500–1800; --tier
+      print reads those books alone, --tier all both (the core and print
+      totals add up to the whole). The footer names the tier, and a short
+      page says once when the other tier has lines too.
+
       A STAGE IN --lang: `--lang lat:med` keeps the Latin passages of
       documents at the Medieval Latin stage (or a more specific one under
       it) — the stage applied exactly as --lect applies it — and the total
@@ -99,6 +105,10 @@ module Nabu
     option :license, type: :string,
                      desc: "Restrict to an exact license class (open, attribution, nc, …)"
     option :source, type: :string, banner: "SLUG", desc: "Restrict to one source (`nabu list` names the slugs)"
+    option :tier, type: :string, enum: Nabu::Query::TierScope::TIERS,
+                  desc: "Which part of the library the lines and the total come from: core (the default — " \
+                        "everything outside the printed books of 1500–1800), print (those books alone) or all; " \
+                        "--source reads its own source's tier"
     option :axis, type: :string, banner: "NAME[,NAME...]",
                   desc: "Restrict to the members of one or more research axes (config/axes.yml)"
     option :from, type: :numeric, banner: "YEAR",
@@ -161,6 +171,8 @@ module Nabu
         catalog: catalog, fulltext: fulltext, lects: require_lects!(config, options[:lect]) || :auto,
         places: (Nabu::Places.load_default(canonical_dir: config.canonical_dir) if options[:place])
       )
+      registry = Nabu::TierList.load(config.sources_path)
+      concordance.tier_scope = lane_tier_scope(catalog, registry)
       offset = request[:offset]
       page = concordance.page(
         query.empty? ? nil : query, lemma: lemma, lang: options[:lang], license: options[:license],
@@ -173,6 +185,10 @@ module Nabu
         write_concordance(page, request, catalog: catalog, config: config)
       else
         print_concord_page(page, offset: offset)
+        short = page.rows.size < offset + options[:limit].to_i
+        say_lane_tier(concordance.tier_scope, registry, note: concordance.tier_note, short: short) do |other|
+          concord_other_tier?(catalog, fulltext, registry, other, query, lemma)
+        end
         print_display_footer
       end
       say_window_left_out(**filters.except(:from, :to, :lect, :loans, :script),
@@ -186,6 +202,22 @@ module Nabu
     end
 
     no_commands do
+      # Does the other tier (+other+, an unbounded scope) hold a line? One
+      # capped count (a text query) or a one-hit lemma read.
+      def concord_other_tier?(catalog, fulltext, registry, other, query, lemma)
+        scope = Nabu::Query::TierScope.bounded(other, Nabu::Store::TierRuns.snapshot(catalog),
+                                               registry.tier_slugs("print"))
+        if lemma
+          probe = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+          probe.tier_scope = scope
+          return probe.run(lemma, limit: 1, lang: options[:lang], license: options[:license]).any?
+        end
+
+        probe = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext)
+        probe.tier_scope = scope
+        probe.count(query, lang: options[:lang], license: options[:license], cap: 1).positive?
+      end
+
       # The --lemma value (nil without one), refusing a lemma beside a text
       # query and an empty query.
       def concord_lemma(query)

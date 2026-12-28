@@ -19,6 +19,8 @@ require_relative "../query/works"
 require_relative "../query/parallel"
 require_relative "../query/parallels"
 require_relative "../query/parallels_explain"
+require_relative "../query/parallels_bounded"
+require_relative "../query/passage_connections"
 require_relative "../query/passage_copies"
 require_relative "../query/clarify"
 require_relative "../query/lemma_profile"
@@ -261,6 +263,7 @@ module Nabu
       # loaded here because their constants read the shared limits above and
       # the TOOLS registry below reads their constants.
       require_relative "tools/search"
+      require_relative "tools/search_tier"
       require_relative "tools/show"
       require_relative "tools/concord"
       require_relative "tools/align"

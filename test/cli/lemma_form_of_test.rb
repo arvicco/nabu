@@ -25,6 +25,30 @@ module CLI
       end
     end
 
+    # Without a language the lemmas the spelling belongs to are grouped
+    # under the language attesting each.
+    def test_lemma_on_a_form_without_a_language_groups_the_lemmas_by_language
+      with_corpus do |config|
+        out, err, status = with_config(config) { run_cli(%w[lemma tulit]) }
+        assert_nil status, err
+        lines = out.lines.map(&:rstrip)
+        latin = lines.index("  lat:")
+        finnish = lines.index("  fin:")
+        assert latin && finnish, out
+        assert_operator latin, :<, finnish
+        assert_match(/^    fero\s+2 passages/, lines[latin + 1])
+        assert_match(/^    tulla\s+1 passage/, lines[finnish + 1])
+      end
+    end
+
+    def test_also_a_form_of_without_a_language_is_grouped_by_language
+      with_corpus do |config|
+        out, _err, status = with_config(config) { run_cli(%w[lemma fert]) }
+        assert_nil status
+        assert_match(/^  spelled fert, also a form of: lat: fero \(2 passages\)/, out)
+      end
+    end
+
     def test_lemma_on_a_form_nobody_carries_says_so
       with_corpus do |config|
         out, _err, status = with_config(config) { run_cli(%w[lemma nusquamque --lang lat]) }

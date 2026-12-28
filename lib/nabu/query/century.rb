@@ -8,6 +8,7 @@ require_relative "../store/fts5_tokens"
 require_relative "date_basis"
 require_relative "catalog_join"
 require_relative "century_counts"
+require_relative "reference_works"
 
 module Nabu
   module Query
@@ -76,8 +77,15 @@ module Nabu
       # not — :unbuilt (no word counts yet), :phrase (more than one word),
       # :place (no denominator by place); nil without a query. +terms+ are
       # the folded words counted (a trailing * marks a prefix).
-      Result = Data.define(:buckets, :total_documents, :multi_century, :query, :rate, :terms) do
-        def initialize(buckets:, total_documents:, multi_century:, query:, rate: nil, terms: [])
+      # +reference_works+: the modern reference works about the language
+      # asked for (Query::ReferenceWorks) left out of the count.
+      # +year_zero+: the documents left out because a date row names year 0,
+      # which the timeline does not have (Nabu::Timeline: signed historical
+      # years, 1 BCE = -1, 1 CE = +1) — bad upstream data, counted.
+      Result = Data.define(:buckets, :total_documents, :multi_century, :query, :rate, :terms, :reference_works,
+                           :year_zero) do
+        def initialize(buckets:, total_documents:, multi_century:, query:, rate: nil, terms: [], reference_works: 0,
+                       year_zero: 0)
           super
         end
 
@@ -112,14 +120,22 @@ module Nabu
         @moved_share = moved_share
       end
 
-      def run(query: nil, lang: nil, license: nil, from: nil, to: nil, place: nil)
+      # +tier+ (Query::TierScope::Scope, nil = the whole library): the
+      # dated documents counted, and the words the rate divides by, are
+      # the tier's — a document's tier is its source's. The terms counted
+      # ahead (Store::CenturyTermWords) carry no source, so under a tier
+      # that narrows anything the word is counted at question time.
+      def run(query: nil, lang: nil, license: nil, from: nil, to: nil, place: nil, tier: nil)
+        @references = ReferenceWorks.ids(@catalog, lang)
+        @left_out = Set.new
+        @tier_sources = tier_sources(tier)
         dated = -> { dated_documents(lang: lang, license: license, from: from, to: to, place: place) }
         term = query.to_s.strip
-        return build_result(dated.call, nil) if term.empty?
+        return left_out(build_result(without_references(dated.call), nil)) if term.empty?
 
         terms = word_terms(term)
         rate = rate_status(terms, place: place)
-        if rate == :given && from.nil? && to.nil?
+        if rate == :given && from.nil? && to.nil? && @references.empty? && @tier_sources.nil?
           ahead = counted_ahead(term, terms, lang: lang, license: license)
           return ahead if ahead
         end
@@ -127,20 +143,78 @@ module Nabu
         rows = nil
         counted = (counts.document_words(terms, lang: lang) { rows = dated.call } if rate == :given)
         rows ||= dated.call
+        all_rows = rows
         rows = if counted
                  rows.select { |row| counted.key?(row.fetch(:document_id)) }
                else
                  restrict_to_term(rows, term, lang: lang)
                end
-        return build_result(rows, term).with(rate: rate, terms: terms || []) unless rate == :given
+        rows = without_references(rows)
+        return left_out(build_result(rows, term).with(rate: rate, terms: terms || [])) unless rate == :given
 
         words = words_by_century(rows, counted || word_counts(terms, lang: lang))
-        denominators = denominators(lang: lang, license: license)
-        build_result(rows, term, words: words, denominators: denominators, window: [from, to])
-          .with(rate: rate, terms: terms)
+        denominators = less_references(denominators(lang: lang, license: license), all_rows, lang: lang)
+        left_out(build_result(rows, term, words: words, denominators: denominators, window: [from, to])
+          .with(rate: rate, terms: terms))
       end
 
       private
+
+      # +rows+ less those of the modern reference works about the language
+      # asked for (Query::ReferenceWorks), which are remembered for the
+      # count the result carries.
+      def without_references(rows)
+        return rows if @references.empty?
+
+        modern = Set.new
+        rows.each do |row|
+          id = row.fetch(:document_id)
+          if @references.include?(id) && ReferenceWorks.modern?(row.fetch(:not_before) || row.fetch(:not_after))
+            modern << id
+          end
+        end
+        @left_out.merge(modern)
+        rows.reject { |row| modern.include?(row.fetch(:document_id)) }
+      end
+
+      def left_out(result) = result.with(reference_works: @left_out.size)
+
+      # The century denominators less the words of the reference works
+      # left out (read from the index's size record of their passages, the
+      # denominator's own count), so the rate divides by the language's
+      # texts only.
+      def less_references(denominators, rows, lang:)
+        excluded = rows.select { |row| @left_out.include?(row.fetch(:document_id)) }
+        return denominators if excluded.empty? || @fulltext.nil?
+
+        words = document_sizes(excluded.map { |row| row.fetch(:document_id) }.uniq, lang: lang)
+        less = words_by_century(excluded, words)
+        denominators.to_h { |century, n| [century, [n.to_i - less.fetch(century, 0), 0].max] }
+      end
+
+      # { document_id => words of its live passages in +lang+ } by the
+      # index's size record (the first varint of each passage's sz).
+      def document_sizes(document_ids, lang:)
+        passages = @catalog[:passages].where(document_id: document_ids, withdrawn: false)
+        passages = passages.where(language: LanguageAliases.variants(lang)) if lang
+        owner = passages.select_hash(:id, :document_id)
+        owner.keys.each_slice(SLICE).with_object(Hash.new(0)) do |slice, sizes|
+          @fulltext[:passages_fts_docsize].where(id: slice).select_map(%i[id sz]).each do |id, sz|
+            sizes[owner.fetch(id)] += first_varint(sz.to_s.b)
+          end
+        end
+      end
+
+      # A SQLite varint (big-endian 7-bit groups, the high bit marking a
+      # following byte).
+      def first_varint(bytes)
+        value = 0
+        bytes.each_byte do |byte|
+          value = (value << 7) | (byte & 0x7F)
+          return value if byte < 0x80
+        end
+        value
+      end
 
       # The answer read from the terms counted ahead
       # (Store::CenturyTermWords) — one word, no date window or place, the
@@ -244,9 +318,31 @@ module Nabu
         ds = ds.where(Store::CenturyWords.license_expr => license) if license
         ds = ds.where(CatalogJoin.window_match(axes, from: from, to: to)) if from || to
         ds = ds.where(Sequel.ilike(axes[:place_name], place)) if place
+        ds = in_tier(ds, Sequel[:documents][:source_id])
         ds.select(axes[:document_id].as(:document_id),
                   axes[:not_before].as(:not_before),
                   axes[:not_after].as(:not_after)).all
+      end
+
+      # [:exclude | :only, source ids] for a tier that narrows, else nil.
+      def tier_sources(tier)
+        return nil unless tier&.narrowing?
+
+        if (excluded = tier.filters[:exclude_sources])
+          [:exclude, @catalog[:sources].where(slug: excluded).select_map(:id)]
+        else
+          [:only, @catalog[:sources].where(slug: tier.filters.fetch(:only_sources)).select_map(:id)]
+        end
+      end
+
+      # +dataset+ kept to the tier's sources by +column+ (a source id).
+      def in_tier(dataset, column)
+        mode, ids = @tier_sources
+        case mode
+        when :exclude then ids.empty? ? dataset : dataset.exclude(column => ids)
+        when :only then dataset.where(column => ids)
+        else dataset
+        end
       end
 
       # Keep only timeline rows whose document attests the term (any live passage,
@@ -376,6 +472,7 @@ module Nabu
         ds = @catalog[Store::CenturyWords::TABLE]
         ds = ds.where(language: lang, document_language: lang) if lang
         ds = ds.where(license_class: license) if license
+        ds = in_tier(ds, :source_id)
         ds.group(:century).select_hash(:century, Sequel.function(:sum, :words).as(:words))
       end
 
@@ -395,11 +492,13 @@ module Nabu
         pairs = Set.new
         documents = Set.new
         spanning = Set.new
+        zero = Set.new
         rows.each do |row|
           nb = row.fetch(:not_before)
           na = row.fetch(:not_after)
           year = nb || na
           next if year.nil?
+          next zero << row.fetch(:document_id) if nb&.zero? || na&.zero?
 
           id = row.fetch(:document_id)
           pairs << [id, Nabu::Timeline.century_index(year)]
@@ -414,7 +513,8 @@ module Nabu
           Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: n,
                      words: words&.fetch(index, 0), denominator: denominator)
         end
-        Result.new(buckets: ordered, total_documents: total, multi_century: multi, query: query)
+        Result.new(buckets: ordered, total_documents: total, multi_century: multi, query: query,
+                   year_zero: (zero - documents).size)
       end
     end
   end

@@ -28,7 +28,17 @@ module Nabu
     # carry the CTS urn — exact, or a prefix when it ends with "*".
     SIBLING = /\Aurn:[^*\s]+\*?\z/
 
-    Row = Data.define(:urn, :not_before, :not_after, :basis, :citation, :note, :siblings) do
+    # The record of a row's re-reading (the `verified:` block): its status,
+    # the source opened (keys of the table's `sources:` legend, joined by
+    # "+"), the phrase read on it and the day. "verified": the source gives
+    # the row's date or a date inside it; "adjusted": it gave another and the
+    # row now follows it; "disputed": the sources read disagree and the row
+    # is their envelope; "unverified": no source could be opened, and the
+    # row stands as the handbooks were remembered.
+    STATUSES = %w[verified adjusted disputed unverified].freeze
+    Verification = Data.define(:status, :source, :read, :day)
+
+    Row = Data.define(:urn, :not_before, :not_after, :basis, :citation, :note, :siblings, :verification) do
       def language = LANGUAGE.fetch(WORK_URN.match(urn)[1])
 
       # The prefix every document urn of the work begins with.
@@ -52,7 +62,7 @@ module Nabu
       remove_instance_variable(:@default) if defined?(@default)
     end
 
-    attr_reader :rows
+    attr_reader :rows, :sources
 
     # The Greek siblings every greekLit work has by its TLG numbers: GLAUx
     # ("urn:nabu:glaux:0085-002", lettered parts "…-002a" included) and
@@ -65,6 +75,7 @@ module Nabu
     end
 
     def initialize(doc)
+      @sources = (doc["sources"] || {}).to_h { |key, text| [key.to_s, text.to_s] }.freeze
       siblings = parse_siblings(doc["siblings"] || {}, (doc["works"] || {}).keys.map(&:to_s))
       @rows = (doc["works"] || {}).map do |urn, spec|
         parse_row(urn.to_s, spec || {}, siblings.fetch(urn.to_s, []) + self.class.greek_siblings(urn.to_s))
@@ -113,7 +124,36 @@ module Nabu
       end
 
       Row.new(urn: urn, not_before: not_before, not_after: not_after, basis: basis, citation: citation,
-              note: spec["note"]&.to_s, siblings: siblings.freeze)
+              note: spec["note"]&.to_s, siblings: siblings.freeze, verification: verification(urn, spec["verified"]))
+    end
+
+    def verification(urn, spec)
+      return nil if spec.nil?
+
+      status = spec["status"].to_s
+      unless STATUSES.include?(status)
+        raise ConfigError, "work_dates: #{urn} verified status #{status.inspect} is not one of #{STATUSES.join(', ')}"
+      end
+
+      record = Verification.new(status: status, source: spec["source"]&.to_s, read: spec["read"]&.to_s,
+                                day: spec["day"]&.to_s)
+      checked!(urn, record) unless status == "unverified"
+      record
+    end
+
+    # A checked row names the source it read (every key in the legend) and
+    # the phrase it read there.
+    def checked!(urn, record)
+      raise ConfigError, "work_dates: #{urn} is #{record.status} but names no source" if record.source.to_s.strip.empty?
+      if record.read.to_s.strip.empty?
+        raise ConfigError,
+              "work_dates: #{urn} is #{record.status} but quotes nothing read"
+      end
+
+      unknown = record.source.split("+").reject { |key| @sources.key?(key) }
+      return if unknown.empty?
+
+      raise ConfigError, "work_dates: #{urn} cites #{unknown.join(', ')}, which the sources legend does not define"
     end
 
     def year(urn, spec, key)

@@ -72,7 +72,7 @@ A source wears every desk it serves — these 78 answer this desk. Holdings are 
 | `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | texts | attribution | 456 docs / 215,662 passages |
 | `bim-sahcoba` | BIM/SAHCOBA — Syntactically Annotated Historical Corpus in Basque (HiTZ, University of the Basque Country) | texts | attribution | 15 docs / 19,361 passages |
 | `bomm` | BOMM — the accounts of the consuls of Montferrand (1273–1319), lemmatised Old Occitan | texts | attribution | 8 docs / 2,298 passages |
-| `ca-wikisource` | Catalan Wikisource | texts | attribution | not yet synchronized |
+| `ca-wikisource` | Catalan Wikisource | texts | attribution | 814 docs / 7,766 passages |
 | `cantigas` | Cantigas Medievais Galego-Portuguesas | texts | attribution | 1,682 docs / 34,162 passages |
 | `cantus` | Cantus Database | texts | nc | 156,519 docs / 156,519 passages |
 | `cao` | CAO — Corpus dell'antico occitano: diplomatic editions of the troubadour chansonniers | texts | attribution | 25 docs / 9,082 passages |
@@ -143,7 +143,7 @@ A source wears every desk it serves — these 78 answer this desk. Holdings are 
 | `wiktionary-osp` | Wiktionary Old Spanish | dictionary | attribution | 1,501 entries |
 | `wiktionary-pro` | Wiktionary Old Occitan | dictionary | attribution | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `lat` 332,367 · `cat` 199,652 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `lat` 332,367 · `cat` 200,466 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 

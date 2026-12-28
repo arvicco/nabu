@@ -95,7 +95,7 @@ module UI
         passage: passage, document: call("nabu_show", { "urn" => LETTER }),
         parallel: call("nabu_show", { "urn" => "#{AENEID}:1.1", "parallel" => true }),
         works: passage.fetch("works"), entries: define.fetch("entries"), overview: define.fetch("overview"),
-        define: define }
+        define: define, panel: call("nabu_show", { "urn" => "#{LETTER}:1.1" }) }
     end
 
     def rendered
@@ -114,7 +114,7 @@ module UI
     end
 
     def test_no_card_of_text_or_entry_renders_without_a_language_label
-      cards = rendered
+      cards = rendered.reject { |card| card["panel"] }
       assert_operator cards.size, :>=, 9
       cards.each do |card|
         labels = language_labels(card)
@@ -123,6 +123,14 @@ module UI
       end
       translation = cards.find { |card| card.fetch("card") == "translation view" }
       assert_equal 2, language_labels(translation).size, "both sides of the translation view are labelled"
+    end
+
+    # The read screen's side panel names the language and its stage, never
+    # the bare codes ("akk (akk:ob — approximation)").
+    def test_the_side_panel_names_the_language_and_its_stage
+      panel = rendered.find { |card| card["panel"] }.fetch("text")
+      assert_match(/Language Akkadian — Old Babylonian Akkadian \(\w+\)/, panel.sub("Language", "Language "))
+      refute_includes panel, "akk:ob"
     end
 
     def test_the_labels_name_the_lect_and_keep_their_order

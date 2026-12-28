@@ -7,6 +7,7 @@
 require_relative "../ops/long_runs"
 require_relative "../ops/run_watch"
 require_relative "../ops/run_roster"
+require_relative "../ops/library_processes"
 require_relative "requests"
 
 module Nabu
@@ -28,7 +29,15 @@ module Nabu
       attr_writer :control_seams
 
       def control_seams = @control_seams || {}
+
+      # The suite's seam into `runs others`: → the ps listing's text.
+      attr_writer :ps_seam
+
+      def ps_seam = @ps_seam || -> { Nabu::Ops::LibraryProcesses.ps_text }
     end
+
+    # const: the exit status of `runs others` when another library process runs
+    OTHERS_FOUND = 3
 
     def self.exit_on_failure?
       true
@@ -89,8 +98,45 @@ module Nabu
       say "  (#{cards.unreadable.size} unreadable card file(s) skipped)" if cards.unreadable.any?
     end
 
-    desc "start KIND SCOPE | start ID", "Start a detached long run (crawl, load, embed, lemma, reuse, maintain) " \
-                                        "or a queued card"
+    desc "others", "Every other process on this box that writes or holds the library; exit 3 when any runs"
+    long_desc <<~HELP, wrap: false
+      Looks at the box's process list (ps) for every OTHER process that
+      writes or holds the library — nabu sync / ingest, rebuild, index
+      refresh / maintain, embed, backup, the lect writers (apply-rules,
+      infer-dates, …), lemma-enrich, reuse build, rake builders:*, a paced
+      crawl, a run the run register detached — whether or not it was
+      started through the register. One line each: pid, start time (UTC),
+      the terminal it runs from, what it is and its command line; a run
+      card naming its pid is named too. Readers (search, show, the server,
+      the assistant tools), --dry-run and --help runs are left out.
+
+      Read-only. Exit status 0 when none runs, #{OTHERS_FOUND} when at least one does,
+      so a script can stop on it before it cuts a branch, merges or starts
+      a live step.
+
+      Examples:
+        nabu runs others
+        nabu runs others --json
+    HELP
+    option :json, type: :boolean, default: false, desc: "Machine-readable output"
+    def others
+      holders = Nabu::Ops::LibraryProcesses.find(self.class.ps_seam.call)
+      alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
+      cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(Nabu::Config.load.local_dir), alive: alive)
+      by_pid = cards.live.to_h { |card| [card.pid, card.id] }
+      if options[:json]
+        say JSON.pretty_generate(holders.map { |h| Nabu::Ops::LibraryProcesses.to_json_h(h, card: by_pid[h.pid]) })
+      elsif holders.empty?
+        say "no other library process runs on this box"
+      else
+        say "other library processes on this box: #{holders.size}"
+        holders.each { |h| say "  #{Nabu::Ops::LibraryProcesses.line(h, card: by_pid[h.pid])}" }
+      end
+      exit(OTHERS_FOUND) if holders.any?
+    end
+
+    desc "start KIND SCOPE | start ID", "Start a detached long run (crawl, load, embed, lemma, reuse, maintain, " \
+                                        "sync) or a queued card"
     long_desc <<~HELP, wrap: false
       Detaches ONE long run from this terminal — it survives the session
       that started it — and records its run card (local/runs/):
@@ -111,6 +157,10 @@ module Nabu
         lemma LANGUAGE   `nabu lemma-enrich LANGUAGE`.
         reuse SCOPE      `nabu reuse build SCOPE`.
         maintain corpus  `nabu index maintain`.
+        sync SLUG        `nabu sync SLUG --accept-long`: the fetching first
+                         read of a source that is no paced crawl, priced
+                         from the request count and pace its adapter
+                         declares (unpriced, said plainly, otherwise).
         ID               start a queued card (a crawl's load follow-up).
 
       Each run is priced at start from the stage-timings ledger

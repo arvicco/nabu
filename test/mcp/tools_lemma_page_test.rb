@@ -68,6 +68,25 @@ module MCP
       end
     end
 
+    # The curve's undated row is counted when the lemma tables are built;
+    # the earliest passages read the documents' dates as they stand. When
+    # a document's dating changed since, the two counts differ, and the
+    # record says what each counts instead of leaving the reader with two
+    # numbers for one thing.
+    def test_an_undated_count_that_differs_from_the_tables_says_what_each_counts
+      with_corpus do |tools, catalog|
+        same = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat", "earliest" => 2 }))
+        refute same.key?("earliest_undated_note"), "the counts agree: nothing to say"
+
+        early = catalog[:documents].where(urn: "urn:t:early").get(:id)
+        catalog[:document_axes].where(document_id: early).delete
+        body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat", "earliest" => 2 }))
+        assert_equal 1, body.fetch("earliest_undated")
+        assert_match(/the table's undated row counts 0 .*last built.* reads the documents' dates as they stand now/,
+                     body.fetch("earliest_undated_note"))
+      end
+    end
+
     def test_earliest_is_bounded
       with_corpus do |tools|
         [0, 21, "3"].each do |bad|
@@ -118,7 +137,7 @@ module MCP
         Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext)
         Nabu::Query::LemmaFormIndex.ensure!(fulltext)
         Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: fulltext_path)
-        yield Nabu::MCP::Tools.new(catalog: catalog, fulltext: fulltext, lects: LabelRegistry.lects)
+        yield Nabu::MCP::Tools.new(catalog: catalog, fulltext: fulltext, lects: LabelRegistry.lects), catalog
       ensure
         fulltext&.disconnect
         catalog&.disconnect

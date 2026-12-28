@@ -17,6 +17,7 @@ require_relative "form_tables"
 require_relative "gloss_mend"
 require_relative "define_groups"
 require_relative "language_kin"
+require_relative "define_page"
 
 module Nabu
   module Query
@@ -58,6 +59,7 @@ module Nabu
     # has no shelf — run returns [], the MCP layer words the state.
     class Define
       include LectFilter
+      include DefinePage
 
       # One dictionary entry hit. +citations+ are CitationView values in
       # entry order; +license_class+/+license+ come from the owning source;
@@ -547,6 +549,7 @@ module Nabu
                .where(Sequel[:dictionary_entries][:id] => ids)
                .select(*entry_columns).all
                .to_h { |row| [row.fetch(:entry_row_id), row] }
+        prefetch_parts(rows.keys)
         [link, ids.filter_map { |id| rows[id] && build_result(rows[id]) }]
       end
 
@@ -760,8 +763,9 @@ module Nabu
       def mend_cut_notes(rows) = GlossMend.rows(@catalog, rows, id_key: :entry_row_id)
 
       def build_result(row, via_lila: nil)
-        senses = senses_of(row.fetch(:entry_row_id))
-        citations = resolve_citations(row.fetch(:entry_row_id), senses)
+        id = row.fetch(:entry_row_id)
+        senses = page_part(:senses, id, {}) { senses_of(id) }
+        citations = resolve_citations(id, senses)
         recon = row.fetch(:language).end_with?("-pro")
         base_headword = recon ? "*#{row.fetch(:headword)}" : row.fetch(:headword)
         Result.new(
@@ -780,9 +784,9 @@ module Nabu
           reflexes: recon ? @reflex_views.for_entry(row.fetch(:entry_row_id)) : [],
           withdrawn: row[:withdrawn] ? true : false,
           via_lila: via_lila,
-          crossrefs: crossrefs_for(row.fetch(:entry_row_id)),
-          etymons: @etymons.for_entry(row.fetch(:entry_row_id)),
-          facets: facets_for(row.fetch(:entry_row_id))
+          crossrefs: page_part(:crossrefs, id, []) { crossrefs_for(id) },
+          etymons: @etymons.for_entry(id),
+          facets: page_part(:facets, id, []) { facets_for(id) }
         )
       end
 
@@ -825,17 +829,20 @@ module Nabu
       def crossrefs_for(entry_row_id)
         return [] unless crossrefs_table?
 
+        crossref_dataset.where(Sequel[:dictionary_crossrefs][:dictionary_entry_id] => entry_row_id)
+                        .order(Sequel[:dictionary_crossrefs][:seq])
+                        .all
+                        .map { |row| CrossrefView.new(**row) }
+      end
+
+      def crossref_dataset
         @catalog[:dictionary_crossrefs]
           .left_join(Sequel[:dictionary_entries].as(:target_entry),
                      id: Sequel[:dictionary_crossrefs][:to_entry_id], withdrawn: false)
-          .where(Sequel[:dictionary_crossrefs][:dictionary_entry_id] => entry_row_id)
-          .order(Sequel[:dictionary_crossrefs][:seq])
           .select(Sequel[:dictionary_crossrefs][:kind], Sequel[:dictionary_crossrefs][:label],
                   Sequel[:dictionary_crossrefs][:target],
                   Sequel[:target_entry][:urn].as(:resolved_urn),
                   Sequel[:target_entry][:headword].as(:resolved_headword))
-          .all
-          .map { |row| CrossrefView.new(**row) }
       end
 
       def crossrefs_table?
@@ -1012,6 +1019,9 @@ module Nabu
           keep.map { |row| [row, group] }
         end
         picked = picked.first(limit) if limit
+        prefetch_parts(picked.flat_map do |row, group|
+          [row, *group.supplements.fetch(row.fetch(:entry_row_id), [])].map { |entry| entry.fetch(:entry_row_id) }
+        end)
         entries = picked.map do |row, group|
           supplements = group.supplements.fetch(row.fetch(:entry_row_id), []).map { |extra| build_result(extra) }
           build_result(row, via_lila: via[row.fetch(:entry_row_id)])
@@ -1161,14 +1171,18 @@ module Nabu
       def resolve_citations(entry_row_id, senses = {})
         columns = %i[urn_raw cts_work citation label]
         columns << :sense_seq if senses_table?
-        rows = @catalog[:dictionary_citations]
-               .where(dictionary_entry_id: entry_row_id)
-               .order(:seq)
-               .select(*columns)
-               .all
-        editions = {}
+        rows = page_part(:citations, entry_row_id, []) do
+          @catalog[:dictionary_citations]
+            .where(dictionary_entry_id: entry_row_id)
+            .order(:seq)
+            .select(*columns)
+            .all
+        end
+        paged = paged?(entry_row_id)
+        editions = paged ? @page[:editions] : {}
+        existing = paged ? @page[:existing] : nil
         rows.map do |row|
-          resolved = resolve(row, editions)
+          resolved = resolve(row, editions, existing: existing)
           scan = @scan_resolver.anchor(row.fetch(:label)) if resolved.nil? && @scan_resolver
           seq = row[:sense_seq]
           [seq, CitationView.new(label: row.fetch(:label), urn_raw: row.fetch(:urn_raw),
@@ -1202,7 +1216,9 @@ module Nabu
         @senses_table
       end
 
-      def resolve(row, editions)
+      # +existing+: the live passage urns among the candidates, when the
+      # page read them already (DefinePage); nil reads them here.
+      def resolve(row, editions, existing: nil)
         work = row.fetch(:cts_work)
         citation = row.fetch(:citation)
         return nil if work.nil?
@@ -1219,9 +1235,9 @@ module Nabu
         candidates = candidate_forms(work, citation).flat_map do |form|
           edition_urns.map { |urn| "#{urn}:#{form}" }
         end
-        existing = @catalog[:passages]
-                   .where(urn: candidates, withdrawn: false)
-                   .select_map(:urn).to_set
+        existing ||= @catalog[:passages]
+                     .where(urn: candidates, withdrawn: false)
+                     .select_map(:urn).to_set
         found = candidates.find { |urn| existing.include?(urn) }
         return found if found
 

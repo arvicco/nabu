@@ -133,14 +133,16 @@ module Nabu
     # their own stamps refuse a build made by other code. The sign search
     # index (store/sign_search.rb) joins on the century-terms footing: a
     # whole-table projection of the shelves and sign lists, re-derived in
-    # both rebuild flavours and every builder pass.
+    # both rebuild flavours and every builder pass. The tier runs
+    # (store/tier_runs.rb) join on the strata's footing: a whole-table
+    # projection of the passage ids, stamped with its own code.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
       store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb store/loan_index.rb
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
       store/sentence_identity.rb store/work_registry.rb store/century_words.rb store/passage_strata.rb
-      store/century_term_words.rb store/sign_search.rb store/han_keys.rb
+      store/century_term_words.rb store/sign_search.rb store/han_keys.rb store/tier_runs.rb
       store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb work_dates.rb
     ].freeze
 

@@ -563,7 +563,11 @@ module Nabu
       and the command to open the lemma's card. Read from the lemma index's
       precompiled form lookup (and, for Sanskrit, the published nabu-data
       form–lemma table with its part of speech); an ambiguous form lists
-      every lemma. A word that IS a lemma but whose spelling also belongs to
+      every lemma. Under --lang, a lemma some source verified (gold) comes
+      before one only a lemmatizer proposed (silver), then the most
+      passages spelled so, taken in the lemma's share of the language (the
+      spelling counts are kept across every language); with no --lang the
+      lemmas are grouped under the language attesting each. A word that IS a lemma but whose spelling also belongs to
       other lemmas gets one "also a form of" line under its card. On a box
       whose index predates the form lookup the answer names
       `bundle exec rake index:lemma_form_index`, never a scan.
@@ -675,7 +679,7 @@ module Nabu
 
         scope = result.language ? " [#{result.language}]" : ""
         say "lemma #{result.form}#{scope}: not a lemma — #{result.form} is a form of:"
-        print_form_of_candidates(found)
+        print_form_of_candidates(found, catalog: catalog)
         found.notes.each { |note| say "  note: #{note}" }
         first = found.lemmas.first
         say "  the lemma's card: nabu lemma #{first}#{" --lang #{result.language}" if result.language}"
@@ -697,7 +701,14 @@ module Nabu
         others = found.others
         return if others.empty?
 
-        say "  spelled #{result.form}, also a form of: #{found.listing(others)} — nabu lemma #{others.first.lemma}" \
+        listing = if result.language
+                    found.listing(others)
+                  else
+                    names = Nabu::Languages.new(catalog: catalog)
+                    groups = found.by_language(others)
+                    groups.map { |code, group| "#{form_of_language(names, code)}: #{found.listing(group)}" }.join("; ")
+                  end
+        say "  spelled #{result.form}, also a form of: #{listing} — nabu lemma #{others.first.lemma}" \
             "#{" --lang #{result.language}" if result.language}"
       ensure
         fulltext&.disconnect
@@ -709,10 +720,19 @@ module Nabu
         found.notes.each { |note| say "  note: #{note}" }
       end
 
-      def print_form_of_candidates(found)
+      def print_form_of_candidates(found, catalog: nil)
         width = found.lemmas.map(&:length).max
-        found.candidates.each do |candidate|
-          say "  #{candidate.lemma.ljust(width)}  #{form_of_line(candidate, found)}"
+        if found.language
+          found.candidates.each do |candidate|
+            say "  #{candidate.lemma.ljust(width)}  #{form_of_line(candidate, found)}"
+          end
+        else
+          # No language given: the lemmas under the language attesting each.
+          names = Nabu::Languages.new(catalog: catalog)
+          found.by_language.each do |code, group|
+            say "  #{form_of_language(names, code)}:"
+            group.each { |candidate| say "    #{candidate.lemma.ljust(width)}  #{form_of_line(candidate, found)}" }
+          end
         end
         found.published.each do |row|
           say "  #{row.lemma.ljust(width)}  #{row.pos || 'pos not given'} · #{commafy(row.count)} " \
@@ -723,6 +743,14 @@ module Nabu
         say "  source: the lemma index of the lemmatized texts — \"passages spelled\" counts the spelling under " \
             "that lemma in every language; attestations are the lemma's own (gold = verified annotation, " \
             "silver = automatic)"
+      end
+
+      # "Latin (lat)", or the bare code when the library holds no name for it.
+      def form_of_language(names, code)
+        return "not in the lemma rollup" if code.empty?
+
+        name = names.name(code)
+        name ? "#{name} (#{code})" : code
       end
 
       def form_of_line(candidate, found)
@@ -1415,11 +1443,13 @@ module Nabu
         end
 
         crosswalk = define_crosswalk(results)
+        # The owner notes of every entry, one read (Notes#for_urns).
+        notes = catalog ? Nabu::Query::Notes.new(catalog: catalog).for_urns(results.map(&:urn)) : {}
         results.each_with_index do |result, index|
           say "" if index.positive?
           print_define_entry(result)
           print_define_crosswalk(result, crosswalk, catalog)
-          print_notes_footer(catalog, result) if catalog
+          print_owner_notes(notes.fetch(result.urn, []))
         end
       end
 

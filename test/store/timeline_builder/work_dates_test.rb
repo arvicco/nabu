@@ -156,6 +156,28 @@ module Store
       assert_equal({ "diorisis" => 1, "glaux" => 2, "lasla" => 1, "mqdq" => 1 }, counts)
     end
 
+    # A document whose urn carries one work's number but whose text is
+    # another work (the treebank's Tacitus file: numbered as the Annals,
+    # its text the Histories) is named a sibling of the work it is; the
+    # number it carries then dates it no more.
+    def test_a_document_named_another_works_sibling_takes_that_works_date_only
+      table = Nabu::WorkDates.new(
+        "works" => {
+          "urn:cts:latinLit:phi1351.phi004" => { "not_before" => 100, "not_after" => 110, "basis" => "written",
+                                                 "citation" => "Schanz-Hosius II" },
+          "urn:cts:latinLit:phi1351.phi005" => { "not_before" => 110, "not_after" => 120, "basis" => "written",
+                                                 "citation" => "Schanz-Hosius II" }
+        },
+        "siblings" => { "urn:cts:latinLit:phi1351.phi004" => ["urn:cts:latinLit:phi1351.phi005.perseus-lat1.tb"] }
+      )
+      treebank = seed("perseus-latin-treebank", "urn:cts:latinLit:phi1351.phi005.perseus-lat1.tb")
+      annals = seed("perseus-latin", "urn:cts:latinLit:phi1351.phi005.perseus-lat2")
+      LANE.build(catalog: @db, table: table)
+
+      assert_equal([[100, 110]], lane_rows(treebank).map { |row| row.values_at(:not_before, :not_after) })
+      assert_equal([[110, 120]], lane_rows(annals).map { |row| row.values_at(:not_before, :not_after) })
+    end
+
     def test_a_sync_of_a_sibling_source_re_derives_the_lane
       mqdq = seed("mqdq", "urn:nabu:mqdq:VERG-aene")
       assert_equal 1, LANE.refresh_source!(catalog: @db, slug: "mqdq", table: TABLE)

@@ -32,7 +32,12 @@ module Nabu
 
       Page = Data.define(:rows, :total)
       AuthorRow = Data.define(:author, :documents)
-      WorkRow = Data.define(:key, :title, :language, :documents)
+      # +author+ / +exact+ (only on an author's works): the author name the
+      # row was matched on, and whether that name is the one asked for
+      # (any case) or merely contains it.
+      WorkRow = Data.define(:key, :title, :language, :documents, :author, :exact) do
+        def initialize(author: nil, exact: nil, **) = super
+      end
 
       def initialize(catalog:)
         @catalog = catalog
@@ -86,48 +91,68 @@ module Nabu
 
       private
 
+      # The name asked for is matched as a whole name first (any case):
+      # its works lead, then the works of every name merely containing it
+      # ("Vergil" in Polydore Vergil, the Appendix Vergiliana), each row
+      # naming the author it was matched on.
       def works_by_author(author, source:, lang:, prefix:, limit:, offset:, exclude:)
         facet = Sequel[:document_facets]
-        docs = visible_documents(source: source, lang: nil, exclude: exclude)
-               .join(:document_facets, document_id: Sequel[:documents][:id])
-               .where(facet[:facet] => AUTHOR_FACET)
-               .where(Sequel.ilike(facet[:value], "%#{escape_like(author)}%"))
-               .distinct
-               .select(Sequel[:documents][:id], Sequel[:documents][:urn], Sequel[:documents][:title],
-                       Sequel[:documents][:language])
-               .all
+        matched = visible_documents(source: source, lang: nil, exclude: exclude)
+                  .join(:document_facets, document_id: Sequel[:documents][:id])
+                  .where(facet[:facet] => AUTHOR_FACET)
+                  .where(Sequel.ilike(facet[:value], "%#{escape_like(author)}%"))
+                  .select(Sequel[:documents][:id], Sequel[:documents][:urn], Sequel[:documents][:title],
+                          Sequel[:documents][:language], facet[:value].as(:author))
+                  .all
+        wanted = author.to_s.strip.downcase
+        names = matched.group_by { |doc| doc[:id] }.transform_values do |group|
+          values = group.map { |doc| doc[:author] }.uniq
+          values.find { |value| value.downcase == wanted } || values.min
+        end
+        docs = matched.uniq { |doc| doc[:id] }
         ids = docs.map { |doc| doc[:id] }
-        filed, filed_ids = author_registry_works(ids, source: source, exclude: exclude)
+        filed, filed_ids = author_registry_works(ids, source: source, exclude: exclude, names: names, wanted: wanted)
         rows = filed + docs.reject { |doc| filed_ids.include?(doc[:id]) }.map do |doc|
-          WorkRow.new(key: doc[:urn], title: doc[:title], language: doc[:language], documents: 1)
+          name = names.fetch(doc[:id])
+          WorkRow.new(key: doc[:urn], title: doc[:title], language: doc[:language], documents: 1,
+                      author: name, exact: name.downcase == wanted)
         end
         rows = rows.select { |row| LanguageAliases.variants(lang).include?(row.language) } if lang
         if prefix
           start = prefix.to_s.strip.downcase
           rows = rows.select { |row| [row.title, row.key].any? { |name| name.to_s.downcase.start_with?(start) } }
         end
-        rows = rows.sort_by { |row| [-row.documents, row.title.to_s, row.key] }
+        rows = rows.sort_by { |row| [row.exact ? 0 : 1, -row.documents, row.title.to_s, row.key] }
         shown = rows.drop(offset.to_i)
         Page.new(rows: limit.to_i.positive? ? shown.first(limit.to_i) : shown, total: rows.size)
       end
 
       # The registered works holding any of +ids+, with their live
-      # holdings, and the ids they hold.
-      def author_registry_works(ids, source:, exclude:)
+      # holdings, and the ids they hold; each work under the author name
+      # of its documents (+names+: id => name), the asked-for one when a
+      # document carries it.
+      def author_registry_works(ids, source:, exclude:, names:, wanted:)
         return [[], Set.new] if ids.empty? || !works_available?
 
         work = Sequel[:works]
-        filed_ids = @catalog[:work_documents].where(document_id: ids).select_map(:document_id).to_set
+        held = @catalog[:work_documents].where(document_id: ids).select_map(%i[work_id document_id])
+        filed_ids = held.to_set(&:last)
+        by_work = held.group_by(&:first).transform_values do |pairs|
+          values = pairs.map { |_, id| names.fetch(id) }.uniq
+          values.find { |value| value.downcase == wanted } || values.min
+        end
         work_ids = @catalog[:work_documents].where(document_id: ids).select(:work_id)
         rows = visible_documents(source: source, lang: nil, exclude: exclude)
                .join(:work_documents, document_id: Sequel[:documents][:id])
                .join(:works, id: Sequel[:work_documents][:work_id])
                .where(work[:id] => work_ids)
                .group(work[:id])
-               .select(work[:key], work[:title], work[:language],
+               .select(work[:id].as(:work_id), work[:key], work[:title], work[:language],
                        Sequel.function(:count, Sequel[:documents][:id]).distinct.as(:documents))
                .all.map do |row|
-                 WorkRow.new(key: row[:key], title: row[:title], language: row[:language], documents: row[:documents])
+                 name = by_work.fetch(row[:work_id])
+                 WorkRow.new(key: row[:key], title: row[:title], language: row[:language], documents: row[:documents],
+                             author: name, exact: name.downcase == wanted)
                end
         [rows, filed_ids]
       end

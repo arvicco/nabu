@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba bomm cantigas cantus cao capitularia castilian-htr ciham-fabliaux ciham-liber cometa comma corpus-corporum corpus-thomisticum cremma-medieval cremma-medii-aevi croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-ndp e-rara formulae-open freem gallicorpora-incunabula gallicorpora-manuscripts geste gregobase hab-edoc hrcak-marulana htromance-french htromance-italian htromance-latin htromance-spain iforal josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books pmh saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-mxi wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba bomm ca-wikisource cantigas cantus cao capitularia castilian-htr ciham-fabliaux ciham-liber cometa comma corpus-corporum corpus-thomisticum cremma-medieval cremma-medii-aevi croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-ndp e-rara formulae-open freem gallicorpora-incunabula gallicorpora-manuscripts geste gregobase hab-edoc hrcak-marulana htromance-french htromance-italian htromance-latin htromance-spain iforal josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books pmh saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-mxi wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -31,6 +31,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | attribution |
 | `bim-sahcoba` | BIM/SAHCOBA — Syntactically Annotated Historical Corpus in Basque (HiTZ, University of the Basque Country) | attribution |
 | `bomm` | BOMM — the accounts of the consuls of Montferrand (1273–1319), lemmatised Old Occitan | attribution |
+| `ca-wikisource` | Catalan Wikisource — the medieval works (Desclot · Muntaner · Pere el Cerimoniós · Llull · Ausiàs March · Metge · Tirant lo Blanch) | attribution |
 | `cantigas` | Cantigas Medievais Galego-Portuguesas (Projeto Littera) | attribution |
 | `cantus` | Cantus Database — inventories of chant in medieval manuscripts | nc |
 | `cao` | CAO — Corpus dell'antico occitano: diplomatic editions of the troubadour chansonniers | attribution |

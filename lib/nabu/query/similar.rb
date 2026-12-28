@@ -63,7 +63,13 @@ module Nabu
       # is refused naming it — cross-language retrieval is never served, so
       # a foreign language can neither widen the pool nor be silently
       # ignored.
-      def run(urn, limit: 10, language: nil)
+      # +tier_scope+ (Query::TierScope::Scope, nil = the whole library):
+      # the neighbours kept are the tier's, judged by each one's source.
+      # The scan orders the whole same-language subpool by distance
+      # whatever the limit, so the tier costs no second scan: the nearest
+      # TIER_FETCH × limit are read and the tier's kept; a page they leave
+      # short is read once more TIER_WIDE deep.
+      def run(urn, limit: 10, language: nil, tier_scope: nil)
         model = store_model!
         anchor = @vectors[Nabu::Embed::VECTORS_TABLE].where(model: model, urn: urn).first
         raise Nabu::Error, missing_anchor_message(urn) if anchor.nil?
@@ -73,10 +79,18 @@ module Nabu
         end
 
         load_extension!
-        rows = neighbor_rows(model, anchor, limit)
-        Page.new(anchor_urn: urn, language: anchor[:language], model: model,
-                 results: decorate(rows))
+        results = if tier_scope&.narrowing?
+                    tier_neighbors(model, anchor, limit, tier_scope)
+                  else
+                    decorate(neighbor_rows(model, anchor, limit))
+                  end
+        Page.new(anchor_urn: urn, language: anchor[:language], model: model, results: results)
       end
+
+      # const: the over-read of a tiered page (rows read per row wanted) — the scan costs the same either way
+      TIER_FETCH = 8
+      # const: the second, deeper read when the first leaves a tiered page short
+      TIER_WIDE = 2_000
 
       private
 
@@ -135,11 +149,23 @@ module Nabu
           .all
       end
 
-      def decorate(rows)
+      # The nearest neighbours of the tier (#run's tier_scope note).
+      def tier_neighbors(model, anchor, limit, scope)
+        kept = []
+        [limit * TIER_FETCH, TIER_WIDE].uniq.each do |depth|
+          rows = neighbor_rows(model, anchor, depth)
+          kept = decorate(rows, scope: scope)
+          break if kept.size >= limit || rows.size < depth
+        end
+        kept.first(limit)
+      end
+
+      def decorate(rows, scope: nil)
         catalog_rows = passages_by_urn(rows.map { |row| row[:urn] })
         rows.filter_map do |row|
           passage = catalog_rows[row[:urn]]
           next nil if passage.nil? # a vector whose passage left the catalog — skip honestly
+          next nil if scope && !in_tier?(passage[:slug], scope)
 
           Result.new(
             urn: row[:urn], language: passage[:language], band: band(row[:distance]),
@@ -167,8 +193,14 @@ module Nabu
                   Sequel[:passages][:text], Sequel[:documents][:title],
                   Sequel.function(:coalesce, Sequel[:documents][:license_override],
                                   Sequel[:sources][:license_class]).as(:license_class),
-                  Sequel[:sources][:credit])
+                  Sequel[:sources][:credit], Sequel[:sources][:slug])
           .to_h { |row| [row[:urn], row] }
+      end
+
+      def in_tier?(slug, scope)
+        excluded = scope.filters[:exclude_sources]
+        only = scope.filters[:only_sources]
+        (excluded.nil? || !excluded.include?(slug)) && (only.nil? || only.include?(slug))
       end
     end
   end

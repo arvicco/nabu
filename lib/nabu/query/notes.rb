@@ -39,6 +39,16 @@ module Nabu
         dataset.order(:added, :id).all.map { |row| build(row) }
       end
 
+      # Every note on each of +urns+, one read for all: { urn => [Note] },
+      # oldest first within a urn (#for_urn's order); a urn without notes
+      # is absent.
+      def for_urns(urns)
+        return {} if urns.empty? || !available?
+
+        @catalog[:urn_notes].where(urn: urns.uniq).order(:added, :id).all
+                            .map { |row| build(row) }.group_by(&:urn)
+      end
+
       # How many notes sit on CHILDREN of +urn+ (passage notes under a
       # document, page notes under an article): urns extending it by a
       # citation suffix.

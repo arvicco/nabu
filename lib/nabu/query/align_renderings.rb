@@ -54,6 +54,8 @@ module Nabu
       SHOWN = 5
       # const: the --long row count per witness
       LONG_SHOWN = 20
+      # const: a statement-size bound (documents probed per read), not a census
+      PROBES_PER_READ = 2_000
 
       Rendering = Data.define(:lemma, :verses, :dice)
       # +status+: :ok | :no_lemmas (form-only tokens) | :not_synced (no
@@ -133,6 +135,8 @@ module Nabu
         documents = documents_by_urn(target)
         raise Error, "#{base_witness.label} is not in the catalogue" unless header(base_witness, documents)
 
+        others = (chosen.empty? ? target.witnesses : chosen).reject { |witness| witness.equal?(base_witness) }
+        @probes = lemma_probes([base_witness, *others], documents)
         base_verses = verses(target, base_witness, documents) ||
                       raise(Error, "#{base_witness.label} stores no lemmas — name a lemmatized witness as the base")
         matched = matching_lemmas(base_verses, wanted)
@@ -142,7 +146,6 @@ module Nabu
         end
 
         lemma_refs = matched.flat_map { |each| base_verses.by_lemma[each].to_a }.to_set
-        others = (chosen.empty? ? target.witnesses : chosen).reject { |witness| witness.equal?(base_witness) }
         Result.new(work: target.id, title: target.title, lemma: wanted, base: base_witness.label,
                    base_language: header(base_witness, documents)&.fetch(:language), base_lemmas: matched,
                    verses: lemma_refs.size,
@@ -213,7 +216,7 @@ module Nabu
       # are absent or carry no lemma (the one-passage probe).
       def verses(work, witness, documents)
         live = witness.document_urns.filter_map { |urn| documents[urn] }
-        return nil if live.empty? || live.none? { |document| lemmatized?(document) }
+        return nil if live.empty? || !lemmatized_any?(live)
 
         spec = LemmaKeys.spec_for(live.first[:source_slug])
         by_lemma = Hash.new { |hash, lemma| hash[lemma] = Set.new }
@@ -247,9 +250,36 @@ module Nabu
         Verses.new(by_lemma: by_lemma, refs: refs)
       end
 
-      def lemmatized?(document)
-        json = @catalog[:passages].where(document_id: document[:id], withdrawn: false)
-                                  .exclude(annotations_json: nil).get(:annotations_json)
+      # Whether any of +documents+ stores lemmas, by each document's first
+      # annotated passage (the one-passage probe; #lemma_probes).
+      def lemmatized_any?(documents)
+        missing = documents.reject { |document| @probes&.key?(document[:id]) }
+        probes = missing.empty? ? @probes : (@probes || {}).merge(probe_reads(missing.map { |document| document[:id] }))
+        documents.any? { |document| lemmatized?(document, probes[document[:id]]) }
+      end
+
+      # { document id => its first annotated passage's annotations, or
+      # nil } for the live documents of +witnesses+: the probe of every
+      # document the run reads, in one statement (a correlated read per
+      # document) instead of one statement per document.
+      def lemma_probes(witnesses, documents)
+        ids = witnesses.flat_map { |witness| witness.document_urns.filter_map { |urn| documents[urn]&.fetch(:id) } }
+        probe_reads(ids.uniq)
+      end
+
+      def probe_reads(ids)
+        first = @catalog[:passages].where(Sequel[:passages][:document_id] => Sequel[:documents][:id],
+                                          Sequel[:passages][:withdrawn] => false)
+                                   .exclude(Sequel[:passages][:annotations_json] => nil)
+                                   .select(Sequel[:passages][:annotations_json]).limit(1)
+        out = ids.to_h { |id| [id, nil] }
+        ids.each_slice(PROBES_PER_READ) do |slice|
+          out.merge!(@catalog[:documents].where(id: slice).select_hash(:id, first.as(:probe)))
+        end
+        out
+      end
+
+      def lemmatized?(document, json)
         json.to_s.include?('"lemma"') || LemmaKeys.spec_for(document[:source_slug]).keys.any? do |key|
           json.to_s.include?("\"#{key}\"")
         end

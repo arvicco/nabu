@@ -3,17 +3,17 @@
 as_of: 28 December 2026
 classes:
 - head: literary
-  documents: 1010521
-  documents_display: '1,010,521'
-  sources: 152
+  documents: 1010814
+  documents_display: '1,010,814'
+  sources: 153
 - head: administrative
   documents: 539672
   documents_display: '539,672'
   sources: 50
 - head: historiography
-  documents: 362093
-  documents_display: '362,093'
-  sources: 84
+  documents: 362568
+  documents_display: '362,568'
+  sources: 85
 - head: funerary
   documents: 356079
   documents_display: '356,079'
@@ -51,9 +51,9 @@ classes:
   documents_display: '40,409'
   sources: 25
 - head: scholarly
-  documents: 35154
-  documents_display: '35,154'
-  sources: 76
+  documents: 35183
+  documents_display: '35,183'
+  sources: 77
 - head: royal
   documents: 34660
   documents_display: '34,660'
@@ -75,9 +75,9 @@ classes:
   documents_display: '22,907'
   sources: 13
 - head: lexical
-  documents: 20576
-  documents_display: '20,576'
-  sources: 51
+  documents: 20642
+  documents_display: '20,642'
+  sources: 52
 - head: paratext
   documents: 18629
   documents_display: '18,629'
@@ -91,9 +91,9 @@ classes:
   documents_display: '9,221'
   sources: 41
 - head: theology
-  documents: 8780
-  documents_display: '8,780'
-  sources: 41
+  documents: 8826
+  documents_display: '8,826'
+  sources: 42
 - head: school
   documents: 5850
   documents_display: '5,850'
@@ -122,10 +122,10 @@ classes:
   documents: 48
   documents_display: '48'
   sources: 4
-unclassified_sources: 136
+unclassified_sources: 135
 unknown_documents: 50423
 unknown_documents_display: '50,423'
 unmapped_documents: 16931
 unmapped_documents_display: '16,931'
-unclassified_documents: 768903
-unclassified_documents_display: '768,903'
+unclassified_documents: 768808
+unclassified_documents_display: '768,808'

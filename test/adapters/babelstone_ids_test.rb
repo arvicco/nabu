@@ -77,6 +77,14 @@ class BabelstoneIdsTest < Minitest::Test
     assert_equal %w[亠 厶 廿 木], components, "IDCs (⿳⿻) dropped, the four components kept"
   end
 
+  # The file writes an unencoded component as a number in braces ({1}
+  # "bottom of 廌焉舃", header list): a placeholder, never the brace and
+  # digit characters as components of their own.
+  def test_an_unencoded_component_placeholder_is_no_component
+    assert_equal %w[木], Nabu::Adapters::IdsTxtParser.components("^⿰{51}木$(G)")
+    assert_equal %w[一 灬], Nabu::Adapters::IdsTxtParser.components("^⿹⿺{1}一灬$(G)")
+  end
+
   def test_ext_b_components_survive_as_full_codepoints
     # 木 = ⿻十𠆢 — 𠆢 (U+201A2) is a plane-2 CJK Ext-B component: the honest
     # Ext-B census the fonts doc rider records (Jigmo territory).

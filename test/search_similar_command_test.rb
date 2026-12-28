@@ -29,7 +29,7 @@ class SearchSimilarCommandTest < Minitest::Test
      %w[--meter hex], %w[--gold-only]].each do |flag|
       _out, err, status = run_cli(["search", "--similar", ANCHOR, *flag])
       assert_equal 1, status, flag.first
-      assert_match(%r{--similar composes with --lang/--limit only \(not #{Regexp.escape(flag.first)}\)}, err,
+      assert_match(%r{--similar composes with --lang/--tier/--limit only \(not #{Regexp.escape(flag.first)}\)}, err,
                    flag.first)
     end
   end

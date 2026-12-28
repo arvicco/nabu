@@ -79,6 +79,15 @@ module Nabu
       # The wiki answered 429 to short bursts (the 2026-12 scout): a slower
       # pace than the house wiki delay.
       DELAY = 3.0
+      # const: the first read's requests, about — the census of 2026-12-27:
+      # one rendering per admitted page (814) beside the cone's listings,
+      # the batched revisions and the nine Indexes' evidence
+      FETCH_REQUESTS = 985
+
+      # The whole read as this adapter declares it — what the run register
+      # prices a fetching sync from (`nabu runs start sync ca-wikisource`).
+      def self.fetch_declaration = { requests: FETCH_REQUESTS, delay: DELAY }
+
       # The scan-page mark (a control character no text carries) and the
       # length past which a passage is cut at its scan pages (#passages_for).
       PAGE_MARK = "\u0003"

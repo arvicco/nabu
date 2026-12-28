@@ -6,6 +6,8 @@
 # (Query::ParallelsExplain's class note) — only the interactive surfaces
 # require it.
 require_relative "../query/parallels_explain"
+require_relative "../query/parallels_bounded"
+require_relative "../query/passage_connections"
 
 module Nabu
   class CLI < Thor
@@ -54,7 +56,9 @@ module Nabu
 
       ORDER: a text cannot quote what was written after it, so hits composed
       BEFORE the anchor — its possible sources — come first (marked "composed
-      earlier"), then its reception; each tier in score order. Dates are
+      earlier"), then the texts of its own date ("same date" — Luke and Mark
+      beside Matthew: sibling witnesses, never its later reception), then
+      its reception; each tier in score order. Dates are
       composition dates (never an edition's print year); an undated anchor
       reorders nothing.
 
@@ -62,6 +66,19 @@ module Nabu
       TOROT), a second section lists passages sharing ≥2 of its RARE lemmas —
       re-inflected or reordered allusion that verbatim grams miss. Absent (and
       free) for non-lemmatized anchors.
+
+      ALSO: when a hit's text shares the wording in other places too, an
+      indented "also:" line names them (urn, runs, the shared words), three
+      and a count (--long lists all) — Luke 22:30 under Luke 18:29 for
+      Matthew 19:28.
+
+      LONG PASSAGES: a passage of up to 64 distinct grams is compared in full. A
+      longer one has its RAREST grams probed first — they are the selective ones
+      — at most 320, stopping once enough close parallels fill the page or after
+      about 5 seconds; past a row budget the lemma echoes compare only the
+      rarest lemmas. Such an answer ends with a "note: partial —" line saying
+      what was compared ("compared the 320 rarest of 640 four-word runs").
+      (--batch keeps every gram.)
 
       Filters: --lang / --license (exact class) scope candidates; --limit caps
       each list (default 15). --long expands every truncated list — all shared
@@ -200,14 +217,16 @@ module Nabu
       fulltext = open_fulltext(config)
       raise Thor::Error, "no index — run nabu sync or nabu rebuild" unless catalog && fulltext
 
-      engine = options[:explain] ? Nabu::Query::ParallelsExplain : Nabu::Query::Parallels
+      # The bounded interactive engine (Query::ParallelsBounded), as the tool.
+      engine = options[:explain] ? Nabu::Query::ParallelsBoundedExplain : Nabu::Query::ParallelsBounded
       limit = options[:limit].to_i
       result = engine.new(catalog: catalog, fulltext: fulltext)
                      .run(urn, limit: limit * Nabu::Query::PassageCopies::FOLD_FETCH,
                                lang: options[:lang], license: options[:license],
                                lect: options[:lect])
-      folded = result && Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext).fold_parallels(result)
-      print_parallels(result, urn: urn, long: options[:long], folded: folded, limit: limit)
+      copies = Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
+      folded = result && copies.fold_parallels(result)
+      print_parallels(result, urn: urn, long: options[:long], folded: folded, limit: limit, copies: copies)
       print_display_footer
     ensure
       catalog&.disconnect
@@ -401,6 +420,7 @@ module Nabu
       raise Thor::Error, "links: unknown urn #{urn} (no catalog entry, no edges)" if result.nil?
 
       print_links(result, long: options[:long])
+      print_links_connections(catalog, journal, urn, long: options[:long], links_found: result.total.positive?)
       print_links_notes_lane(catalog, urn)
     ensure
       catalog&.disconnect
@@ -536,8 +556,10 @@ module Nabu
       # gold-lemmatized. `--long` expands every truncated list.
       # +folded+ (Query::PassageCopies#fold_parallels): the anchor's copies
       # on one "also held in" line, each hit's copies under it, the hits
-      # composed before the anchor first (Query::Precedence), +limit+ hits.
-      def print_parallels(result, urn:, long:, folded:, limit:)
+      # composed before the anchor first (Query::Precedence), then those of
+      # its own date, +limit+ hits. +copies+ (the PassageCopies that folded
+      # them) folds each hit's "also:" line of other matching passages.
+      def print_parallels(result, urn:, long:, folded:, limit:, copies: nil)
         raise Thor::Error, "parallels: no live passage at #{urn} (check `nabu show #{urn}`)" if result.nil?
 
         title = result.anchor_title ? " — #{result.anchor_title}" : ""
@@ -551,12 +573,16 @@ module Nabu
         groups = folded.groups.first(limit)
         say "  no surface-gram parallels" if groups.empty?
         groups.each do |group|
-          print_parallel_hit(group.hit, long: long, earlier: folded.earlier.include?(group.hit.urn))
+          print_parallel_hit(group.hit, long: long, earlier: folded.earlier.include?(group.hit.urn),
+                                        contemporary: folded.contemporaries.include?(group.hit.urn))
           print_held_also("  = also", group.others, long: long)
+          print_parallel_also(result, group, copies, long: long)
         end
         say "#{groups.size} #{groups.size == 1 ? 'parallel' : 'parallels'} " \
             "from #{result.gram_count} grams (evidence is diacritic-folded)"
         print_parallels_fold_note(folded, groups)
+        partial = result.respond_to?(:coverage) ? result.coverage.sentence : nil
+        say "note: partial — #{partial}" if partial
         echoes = folded.lemma_echoes.first(limit)
         print_lemma_echoes(echoes, long: long) unless echoes.empty?
       end
@@ -572,17 +598,35 @@ module Nabu
       def print_parallels_fold_note(folded, groups)
         copies = folded.anchor_copies.size + groups.sum { |group| group.others.size }
         earlier = groups.count { |group| folded.earlier.include?(group.hit.urn) }
-        return if copies.zero? && earlier.zero?
+        same = groups.count { |group| folded.contemporaries.include?(group.hit.urn) }
+        return if copies.zero? && earlier.zero? && same.zero?
 
         say "note: copies of one passage held in several sources stand on one line; " \
-            "texts composed before the anchor — its possible sources — come first"
+            "texts composed before the anchor — its possible sources — come first" \
+            "#{', then texts of its own date' if same.positive?}"
       end
 
-      def print_parallel_hit(hit, long:, earlier: false)
+      # "  also: urn (3 runs: words), … and N more" — the other matching
+      # passages of a hit's document and its copies' (bounded engine only).
+      def print_parallel_also(result, group, copies, long:)
+        return if copies.nil? || !result.respond_to?(:also)
+
+        loci, = Nabu::Query::ParallelsBounds.group_also(result, group, copies: copies)
+        return if loci.empty?
+
+        items = compact_list(loci, long: long) do |locus|
+          "#{locus.urn} (#{plural(locus.runs, 'run')}: #{locus.words})"
+        end
+        tail = items.last.start_with?("… and") ? " #{items.pop}" : ""
+        say "  also: #{items.join(', ')}#{tail}"
+      end
+
+      def print_parallel_hit(hit, long:, earlier: false, contemporary: false)
         loci = hit.loci > 1 ? " · #{hit.loci} loci" : ""
         grams = "#{hit.shared_gram_count} #{hit.shared_gram_count == 1 ? 'gram' : 'grams'}"
         say "#{hit.urn}#{" [#{hit.language}]" if hit.language}  " \
-            "score #{format('%.2f', hit.score)} · #{grams}#{loci}#{' · composed earlier' if earlier}"
+            "score #{format('%.2f', hit.score)} · #{grams}#{loci}#{' · composed earlier' if earlier}" \
+            "#{' · same date' if contemporary}"
         lines = compact_list(hit.evidence, long: long) do |span|
           display_text(long ? span : truncate_line(span, PARALLELS_SPAN_CHARS), hit.language)
         end
@@ -973,6 +1017,42 @@ module Nabu
 
       # The `links` owner-notes lane: the urn's own notes beside its mined
       # edges (curation next to discovery), silent when unnoted.
+      # What the read page's panel shows beside the links, from the links
+      # tool's own reader (Query::PassageConnections): the dictionary
+      # entries citing the passage, and whether a link-mining run has read
+      # its source (an empty list proves nothing when none has).
+      def print_links_connections(catalog, journal, urn, long:, links_found: false)
+        connections = Nabu::Query::PassageConnections.new(catalog: catalog, journal: journal)
+        cited = connections.cited_by(urn, limit: long ? Nabu::Query::CitedBy::CANDIDATE_CAP : LINKS_COMPACT_ITEMS)
+        if cited.total.zero?
+          say "cited in dictionaries: none held cite this passage"
+        else
+          say "cited in dictionaries (#{cited.total}):"
+          cited.entries.each do |entry|
+            say "  #{entry.headword} — #{entry.dictionary_title}#{" · cited as #{entry.label}" if entry.label}"
+          end
+          hidden = cited.total - cited.entries.size
+          say "  … and #{hidden} more (--long lists all)" if hidden.positive?
+        end
+        print_links_coverage(connections.coverage(urn), links_found: links_found)
+      end
+
+      # The page's coverage line: a source no run has read is said, in the
+      # page's two forms (no links shown / links found from the other end).
+      def print_links_coverage(coverage, links_found:)
+        return if coverage.nil?
+
+        if coverage.covered
+          say "read for links by the runs over: #{coverage.scopes.join(', ')}"
+        elsif links_found
+          say "note: no link-mining run has read the texts of #{coverage.source} itself; the links above " \
+              "were found from the passages they come from"
+        else
+          say "note: no link-mining run has read the texts of #{coverage.source}, so an empty list here " \
+              "does not mean this passage has no links"
+        end
+      end
+
       def print_links_notes_lane(catalog, urn)
         rows = Nabu::Query::Notes.new(catalog: catalog).for_urn(urn)
         return if rows.empty?

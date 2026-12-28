@@ -62,7 +62,8 @@ module Nabu
       end
 
       def available?
-        @catalog.table_exists?(:dictionary_reflexes)
+        @available = @catalog.table_exists?(:dictionary_reflexes) if @available.nil?
+        @available
       end
 
       # The entry's reflexes in stored (depth-first) order, counts resolved.

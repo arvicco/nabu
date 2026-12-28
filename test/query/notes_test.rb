@@ -33,6 +33,21 @@ module Query
       assert_equal "notes", rows.first.topic
     end
 
+    # A page of records reads its notes in one statement, each urn's in
+    # for_urn's order.
+    def test_for_urns_reads_every_urns_notes_at_once_in_for_urn_order
+      seed(urn: "urn:d:1", note: "second", added: "2026-07-16")
+      seed(urn: "urn:d:1", note: "first", added: "2026-07-14")
+      seed(urn: "urn:d:2", note: "other urn")
+      seed(urn: "urn:d:3", note: "not asked")
+
+      by_urn = notes.for_urns(%w[urn:d:1 urn:d:2 urn:d:4])
+      assert_equal %w[urn:d:1 urn:d:2], by_urn.keys.sort
+      assert_equal notes.for_urn("urn:d:1"), by_urn["urn:d:1"]
+      assert_equal ["other urn"], by_urn["urn:d:2"].map(&:note)
+      assert_equal({}, notes.for_urns([]))
+    end
+
     def test_for_urn_narrows_by_topic
       seed(urn: "urn:d:1", note: "general")
       seed(urn: "urn:d:1", note: "logged", topic: "reading-log")

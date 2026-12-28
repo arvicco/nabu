@@ -166,13 +166,58 @@ module Nabu
           end
         else
           folded, map = Nabu::Normalize.fold_with_map(display, language: language)
+          joined = nil
           lambda do |stem|
-            needle = Nabu::Normalize.search_form(stem, language: language)
-            occurrences(folded, needle).map do |index|
-              [map[index], extend_over_marks(display, map[index + needle.length - 1] + 1)]
-            end
+            needles = folded_needles(stem, language)
+            spans = folded_spans(display, folded, map, needles)
+            next spans unless spans.empty?
+
+            joined ||= without_split_marks(folded, map)
+            folded_spans(display, *joined, needles).map { |span| balanced(display, span) }.uniq
           end
         end
+      end
+
+      # The folded forms of a query word the index may have matched: the
+      # passage language's own fold, then every fold of the query
+      # (Normalize.query_forms) — Greek capitals filed under another
+      # language lower-case to a final σ only the Greek fold writes.
+      def folded_needles(stem, language)
+        [Nabu::Normalize.search_form(stem, language: language),
+         *Nabu::Normalize.query_forms(stem)].uniq.reject(&:empty?)
+      end
+
+      def folded_spans(display, folded, map, needles)
+        needles.flat_map do |needle|
+          occurrences(folded, needle).map do |index|
+            [map[index], extend_over_marks(display, map[index + needle.length - 1] + 1)]
+          end
+        end.uniq.sort
+      end
+
+      # Marks a stored text may write inside a word — a slash (λ/όγος), an
+      # editor's brackets round letters supplied or expanded ((λ)όγος,
+      # λ(όγος)), a vertical bar. Read only when a word locates nowhere
+      # whole.
+      SPLIT_MARK = %r{[/|()\[\]⟨⟩{}]}
+      OPENERS = { ")" => "(", "]" => "[", "⟩" => "⟨", "}" => "{" }.freeze
+
+      # +folded+ and its +map+ with the split marks taken out.
+      def without_split_marks(folded, map)
+        kept = folded.each_char.with_index.reject { |char, _| char.match?(SPLIT_MARK) }
+        [kept.map(&:first).join, kept.map { |_, index| map[index] }]
+      end
+
+      # A span read across split marks, widened so a bracket it opens or
+      # closes is marked with its pair: (λ)όγος, never (⟪λ)όγος⟫.
+      def balanced(display, (start, finish))
+        chars = display.chars
+        OPENERS.each do |closer, opener|
+          inside = chars[start...finish]
+          finish += 1 if inside.count(opener) > inside.count(closer) && chars[finish] == closer
+          start -= 1 if inside.count(closer) > inside.count(opener) && start.positive? && chars[start - 1] == opener
+        end
+        [start, finish]
       end
 
       def occurrences(haystack, needle)

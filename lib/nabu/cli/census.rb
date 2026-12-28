@@ -255,7 +255,7 @@ module Nabu
                    desc: "Maximum rows per enumeration (default #{Nabu::Query::List::DEFAULT_LIMIT}; 0 = all)"
     option :author, type: :string, banner: "NAME",
                     desc: "With --works: one author's works (the name or part of it, any case), works held once " \
-                          "included"
+                          "included; the exact name's first, then names containing it, labelled"
     option :offset, type: :numeric, default: 0,
                     desc: "Skip this many rows of an enumeration first (the next page: --offset 50)"
     option :prefix, type: :string, banner: "STR",
@@ -1159,7 +1159,10 @@ module Nabu
       def list_browse_line(row)
         return "#{row.author} — #{row.documents}" if row.is_a?(Nabu::Query::Browse::AuthorRow)
 
-        "#{row.title} (#{row.key})#{" [#{row.language}]" if row.language} — #{row.documents}"
+        line = "#{row.title} (#{row.key})#{" [#{row.language}]" if row.language} — #{row.documents}"
+        # An author's works: those of a name merely containing the one
+        # asked for follow the exact name's, labelled.
+        row.author && !row.exact ? "#{line}  · by #{row.author} (a name containing \"#{options[:author]}\")" : line
       end
 
       # House-width prose wrap for the card's description lane (P24-0) —

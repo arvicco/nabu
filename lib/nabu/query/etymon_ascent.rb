@@ -66,10 +66,19 @@ module Nabu
         @available = Store::ReflexDescent.relation_column?(@catalog)
       end
 
+      # Read the own etymon rows of a page of entries in one statement;
+      # #for_entry then answers those ids from what is held.
+      def prefetch(entry_ids)
+        return unless available?
+
+        @own = entry_ids.to_h { |id| [id, []] }
+        etymon_rows(entry_ids).each { |row| @own[row[:dictionary_entry_id]] << row } unless entry_ids.empty?
+      end
+
       def for_entry(entry_row_id)
         return [] unless available?
 
-        own = etymon_rows([entry_row_id])
+        own = @own&.key?(entry_row_id) ? @own[entry_row_id] : etymon_rows([entry_row_id])
         return [] if own.empty? # the common case: one indexed probe, done
 
         start = start_row(entry_row_id)

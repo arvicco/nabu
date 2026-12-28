@@ -21,7 +21,11 @@ module PlanLibrary
     "perseus-greek" => ["Nabu::Adapters::Perseus", "perseus/greekLit", { "translations" => true }],
     "perseus-latin" => ["Nabu::Adapters::PerseusLatin", "perseus/latinLit", { "translations" => true }],
     "proiel" => ["Nabu::Adapters::Proiel", "proiel", {}],
-    "glaux" => ["Nabu::Adapters::Glaux", "glaux", {}],
+    # One source stands in the print tier, so the search lanes' tier
+    # reads (default core, --tier print, --tier all) are planned as on
+    # the live library, whose 21 print sources sit between core runs.
+    "glaux" => ["Nabu::Adapters::Glaux", "glaux",
+                { "tier" => "print", "tier_reason" => "early-modern print: the plan library's print stand-in" }],
     "sblgnt" => ["Nabu::Adapters::Sblgnt", "sblgnt", {}],
     "wulfila" => ["Nabu::Adapters::Wulfila", "wulfila/release", {}],
     "suttacentral" => ["Nabu::Adapters::Suttacentral", "suttacentral", { "translations" => true }],

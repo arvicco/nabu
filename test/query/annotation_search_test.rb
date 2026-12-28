@@ -76,6 +76,15 @@ module Query
       refute_empty search.run("prasnik", sources: %w[korpus16 cantus])
     end
 
+    # The index tier's core read: the lane's print sources (korpus16 is
+    # print) left out inside the MATCH.
+    def test_excluded_sources_are_left_out_inside_the_index
+      build!
+      assert_empty search.run("prasnik", exclude_sources: %w[korpus16])
+      refute_empty search.run("praesul", exclude_sources: %w[korpus16])
+      assert_empty search.run("praesul", lang: "lat", exclude_sources: %w[cantus])
+    end
+
     def test_operator_shaped_input_is_matched_literally_never_an_fts_error
       build!
       assert_kind_of Array, search.run("praesul NOT")

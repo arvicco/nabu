@@ -86,6 +86,7 @@ gaps:
       tokens: prints the stored token annotations verbatim, an inspection view
       entities: prints the names an edition marks, an inspection view
       roots: Quranic token roots, not yet a tool argument
+      long: lists every upstream pin; the tool lists the first ten and gives the total beside them
     tool:
       parallel_lang: the command takes the language as the value of --parallel itself
   nabu_concord:

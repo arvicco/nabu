@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "time"
+require_relative "query/status_batch"
 
 module Nabu
   # Renders `nabu status`. The DEFAULT is the COMPACT v2 (P40-s, owner-designed):
@@ -46,12 +47,12 @@ module Nabu
 
     # Pre-computed COMPACT column widths (global, so alignment is stable across
     # groups) plus the per-slug mark/holdings maps and the db/ledger handles.
-    Layout = Data.define(:slug_w, :col2_w, :tier_w, :mark_w, :holdings_w, :marks, :holdings, :db, :ledger)
+    Layout = Data.define(:slug_w, :col2_w, :tier_w, :mark_w, :holdings_w, :marks, :holdings, :db, :ledger, :batch)
     private_constant :Layout
 
     # Pre-computed LONG-table column widths + per-slug label/count/license maps.
     LongLayout = Data.define(:slug_w, :enable_w, :kind_w, :up_w, :counts_w, :license_w,
-                             :labels, :counts, :licenses, :db, :ledger)
+                             :labels, :counts, :licenses, :db, :ledger, :batch)
     private_constant :LongLayout
 
     # `nabu status` (COMPACT v2 default) / `nabu status --long` (labeled detail
@@ -137,11 +138,13 @@ module Nabu
       cache = probe_cache(ledger)
       marks = {}
       holdings = {}
+      # The table's per-row reads, made once (Query::StatusBatch).
+      batch = Query::StatusBatch.read(db: db, ledger: ledger) if db
       if db
         entries.each do |entry|
-          code, age = upstream_verdict(entry, cache[entry.slug], ledger)
+          code, age = upstream_verdict(entry, cache[entry.slug], ledger, batch: batch)
           marks[entry.slug] = liveness_mark(code, age) || ""
-          holdings[entry.slug] = holdings_compact(entry, Store::Source.first(slug: entry.slug))
+          holdings[entry.slug] = holdings_compact(entry, batch.sources[entry.slug], batch: batch)
         end
       end
       Layout.new(
@@ -152,7 +155,7 @@ module Nabu
         tier_w: entries.any?(&:print_tier?) ? "print".length : 0,
         mark_w: marks.values.map(&:length).max || 0,
         holdings_w: holdings.values.map(&:length).max || 0,
-        marks: marks, holdings: holdings, db: db, ledger: ledger
+        marks: marks, holdings: holdings, db: db, ledger: ledger, batch: batch
       )
     end
 
@@ -164,7 +167,7 @@ module Nabu
       cells << (entry.print_tier? ? "print" : "").ljust(layout.tier_w) if layout.tier_w.positive?
       cells << layout.marks[entry.slug].ljust(layout.mark_w) if layout.mark_w.positive?
       cells << layout.holdings[entry.slug].rjust(layout.holdings_w) if layout.holdings_w.positive?
-      cells << last_run_compact(entry.slug, layout.ledger)
+      cells << last_run_compact(entry.slug, layout.ledger, batch: layout.batch)
       cells.join("  ")
     end
 
@@ -219,17 +222,17 @@ module Nabu
     # shelf kinds (language/notes/source) count a catalog-wide table, so
     # without this row's own sources row a fresh catalog would print their
     # zero as if the shelf held nothing — absence must read as absence.
-    def holdings_compact(entry, source)
+    def holdings_compact(entry, source, batch: nil)
       return "" if entry.feature_module?
       return "—" if source.nil?
 
       case content_kind(entry)
-      when :dictionary then humanize(dictionary_entry_count(source))
+      when :dictionary then humanize(dictionary_entry_count(source, batch: batch))
       when :language then humanize(language_record_count)
       when :notes then humanize(urn_note_count)
       when :source then humanize(source_record_count)
       else
-        counts = corpus_counts(source)
+        counts = corpus_counts(source, batch: batch)
         "#{humanize(counts.fetch(:docs))}/#{humanize(counts.fetch(:passages))}"
       end
     end
@@ -253,10 +256,10 @@ module Nabu
 
     # The bare compact stamp + zero-suppressed delta (P40-s). A non-succeeded
     # run keeps its status word INLINE so errors show on the row.
-    def last_run_compact(slug, ledger)
+    def last_run_compact(slug, ledger, batch: nil)
       return "no run history" if ledger.nil?
 
-      run = Store::Run.where(source_slug: slug).order(Sequel.desc(:id)).first
+      run = latest_run(slug, batch)
       return "never" if run.nil?
 
       parts = [timestamp(run.finished_at || run.started_at)]
@@ -304,13 +307,16 @@ module Nabu
       labels = {}
       counts = {}
       licenses = {}
+      batch = Query::StatusBatch.read(db: db, ledger: ledger) if db
       if db
         entries.each do |entry|
-          source = Store::Source.first(slug: entry.slug)
-          code, age = upstream_verdict(entry, cache[entry.slug], ledger)
+          source = batch.sources[entry.slug]
+          code, age = upstream_verdict(entry, cache[entry.slug], ledger, batch: batch)
           labels[entry.slug] = "up=#{upstream_label(code, age)}"
           counts[entry.slug] =
-            entry.feature_module? ? module_summary(entry, source, canonical_dir) : counts_long(entry, source)
+            if entry.feature_module? then module_summary(entry, source, canonical_dir)
+            else counts_long(entry, source, batch: batch)
+            end
           licenses[entry.slug] = license_class(entry, source)
         end
       end
@@ -321,7 +327,7 @@ module Nabu
         up_w: labels.values.map(&:length).max || 0,
         counts_w: counts.values.map(&:length).max || 0,
         license_w: licenses.values.map(&:length).max || 0,
-        labels: labels, counts: counts, licenses: licenses, db: db, ledger: ledger
+        labels: labels, counts: counts, licenses: licenses, db: db, ledger: ledger, batch: batch
       )
     end
 
@@ -333,7 +339,7 @@ module Nabu
       cells = [head, layout.labels[entry.slug].ljust(layout.up_w)]
       cells << layout.counts[entry.slug].ljust(layout.counts_w) if layout.counts_w.positive?
       cells << layout.licenses[entry.slug].ljust(layout.license_w) if layout.license_w.positive?
-      cells << last_run_long(entry.slug, layout.ledger)
+      cells << last_run_long(entry.slug, layout.ledger, batch: layout.batch)
       cells.join("  ")
     end
 
@@ -356,8 +362,8 @@ module Nabu
 
     # The labeled, thousands-separated counts string for the long table (a
     # module's cell is its module_summary instead — it mints no catalog rows).
-    def counts_long(entry, source)
-      count_pairs(entry, source).map { |label, value| "#{label}=#{group_thousands(value)}" }.join(" ")
+    def counts_long(entry, source, batch: nil)
+      count_pairs(entry, source, batch: batch).map { |label, value| "#{label}=#{group_thousands(value)}" }.join(" ")
     end
 
     # The full stamp + full delta (all four components, zeros included) + a
@@ -375,10 +381,10 @@ module Nabu
                                      pin: source&.last_sync_sha)
     end
 
-    def last_run_long(slug, ledger)
+    def last_run_long(slug, ledger, batch: nil)
       return "no run history" if ledger.nil?
 
-      run = Store::Run.where(source_slug: slug).order(Sequel.desc(:id)).first
+      run = latest_run(slug, batch)
       return "never synced" if run.nil?
 
       at = (run.finished_at || run.started_at).strftime("%Y-%m-%d %H:%M")
@@ -447,16 +453,16 @@ module Nabu
     #   :indeterminate                 probed, drift not computable (age = probe age)
     #   :unprobed_synced               never probed but a last successful sync (age)
     #   :unprobed                      never probed AND never synced
-    def upstream_verdict(entry, probe, ledger)
+    def upstream_verdict(entry, probe, ledger, batch: nil)
       return [:module, nil] if entry.feature_module?
       return [:local, nil] if entry.shelf?
       return [:frozen, nil] if entry.sync_policy == "frozen"
-      return unprobed_verdict(entry, ledger) if probe.nil?
+      return unprobed_verdict(entry, ledger, batch: batch) if probe.nil?
 
       age = age_days(probe.checked_at)
       case probe.drift
       when "behind"
-        synced_since?(entry.slug, probe.checked_at, ledger) ? [:reprobe, nil] : [:behind, age]
+        synced_since?(entry.slug, probe.checked_at, ledger, batch: batch) ? [:reprobe, nil] : [:behind, age]
       when "current"
         age > STALE_AFTER_DAYS ? [:stale, age] : [:ok, age]
       else
@@ -464,8 +470,8 @@ module Nabu
       end
     end
 
-    def unprobed_verdict(entry, ledger)
-      age = last_contact_age(entry.slug, ledger)
+    def unprobed_verdict(entry, ledger, batch: nil)
+      age = last_contact_age(entry.slug, ledger, batch: batch)
       age ? [:unprobed_synced, age] : [:unprobed, nil]
     end
 
@@ -488,20 +494,25 @@ module Nabu
     # The age of the last successful sync (its last contact with upstream).
     # Runs live in the ledger (P7-1), so this must not touch Store::Run when
     # there is no ledger: no ledger means no known contact.
-    def last_contact_age(slug, ledger)
+    def last_contact_age(slug, ledger, batch: nil)
       return nil if ledger.nil?
 
-      run = Store::Run.where(source_slug: slug, status: %w[succeeded ok]).order(Sequel.desc(:id)).first
+      run = if batch&.latest_ok_runs then batch.latest_ok_runs[slug]
+            else Store::Run.where(source_slug: slug, status: %w[succeeded ok]).order(Sequel.desc(:id)).first
+            end
       run && age_days(run.finished_at || run.started_at)
     end
 
     # True when the source has a SUCCEEDED run newer than the probe.
-    def synced_since?(slug, checked_at, ledger)
+    def synced_since?(slug, checked_at, ledger, batch: nil)
       return false unless ledger&.table_exists?(:runs)
 
       probe_time = checked_at.is_a?(Time) ? checked_at : Time.parse(checked_at.to_s)
-      last_ok = ledger[:runs].where(source_slug: slug, status: %w[ok succeeded])
-                             .order(Sequel.desc(:id)).get(:finished_at)
+      last_ok = if batch&.latest_ok_runs then batch.latest_ok_runs[slug]&.finished_at
+                else
+                  ledger[:runs].where(source_slug: slug, status: %w[ok succeeded])
+                               .order(Sequel.desc(:id)).get(:finished_at)
+                end
       return false unless last_ok
 
       (last_ok.is_a?(Time) ? last_ok : Time.parse(last_ok.to_s)) > probe_time
@@ -525,31 +536,32 @@ module Nabu
     # The ordered [label, exact_count] pairs for this row, shaped by the
     # source's content_kind (P11-10). Empty for a module. A passage source
     # keeps the docs/passages pair, plus retired when non-zero (P5-2).
-    def count_pairs(entry, source)
+    def count_pairs(entry, source, batch: nil)
       return [] if entry.feature_module?
 
       case content_kind(entry)
       when :dictionary
         return [["entries", 0]] if source.nil?
 
-        [["dicts", dictionary_count(source)], ["entries", dictionary_entry_count(source)]]
+        [["dicts", dictionary_count(source, batch: batch)],
+         ["entries", dictionary_entry_count(source, batch: batch)]]
       when :language then [["records", language_record_count]]
       when :notes then [["notes", urn_note_count]]
       when :source then [["records", source_record_count]]
-      else passage_pairs(source)
+      else passage_pairs(source, batch: batch)
       end
     end
 
-    def passage_pairs(source)
+    def passage_pairs(source, batch: nil)
       return [["docs", 0], ["pass", 0]] if source.nil?
 
-      counts = corpus_counts(source)
+      counts = corpus_counts(source, batch: batch)
       pairs = [["docs", counts.fetch(:docs)], ["pass", counts.fetch(:passages)]]
       pairs << ["retired", counts.fetch(:retired)] if counts.fetch(:retired).positive?
       # A dictionary lane (dcs-shaped): the dicts/entries pair rides beside
       # docs/pass; a source holding no dictionary is unchanged.
-      dicts = dictionary_count(source)
-      pairs.push(["dicts", dicts], ["entries", dictionary_entry_count(source)]) if dicts.positive?
+      dicts = dictionary_count(source, batch: batch)
+      pairs.push(["dicts", dicts], ["entries", dictionary_entry_count(source, batch: batch)]) if dicts.positive?
       pairs
     end
 
@@ -558,10 +570,10 @@ module Nabu
     # probes), never from a per-invocation aggregate over 60M+ passages. A
     # catalog predating migration 019 falls back to the live aggregates with
     # identical semantics.
-    def corpus_counts(source)
+    def corpus_counts(source, batch: nil)
       db = Store::Source.db
-      if Store::SourceStats.available?(db)
-        stats = Store::SourceStats.fetch(db, source.id)
+      if batch&.stats || (batch.nil? && Store::SourceStats.available?(db))
+        stats = batch ? batch.stats_row(source.id) : Store::SourceStats.fetch(db, source.id)
         { docs: stats.fetch(:live_documents), passages: stats.fetch(:live_passages),
           retired: stats.fetch(:retired_documents) }
       else
@@ -618,10 +630,12 @@ module Nabu
     # to count live dated from ~1.3M entries; at 7.2M the live counts walked
     # every entry row (withdrawn is not in the index) and cost the bare
     # table ~11 s. A source whose rows were never derived still counts live.
-    def dictionary_entry_count(source)
+    def dictionary_entry_count(source, batch: nil)
       return 0 if source.nil?
 
-      stats = Store::DictionaryStats.source_entries(Store::Dictionary.db, source.id)
+      stats = if batch then batch.dictionary_entries&.[](source.id)
+              else Store::DictionaryStats.source_entries(Store::Dictionary.db, source.id)
+              end
       return stats if stats
 
       dictionaries = Store::Dictionary.where(source_id: source.id).select(:id)
@@ -650,8 +664,17 @@ module Nabu
       "#{group_thousands(count)} #{count == 1 ? singular : plural}"
     end
 
-    def dictionary_count(source)
+    def dictionary_count(source, batch: nil)
+      return batch.dictionaries.fetch(source.id, 0) if batch&.dictionaries
+
       Store::Dictionary.where(source_id: source.id).count
+    end
+
+    # The latest run of +slug+ (the batch's when it read the runs).
+    def latest_run(slug, batch)
+      return batch.latest_runs[slug] if batch&.latest_runs
+
+      Store::Run.where(source_slug: slug).order(Sequel.desc(:id)).first
     end
 
     # The pre-019 fallback for #corpus_counts (and nothing else).

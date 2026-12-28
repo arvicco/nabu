@@ -17,7 +17,7 @@ module Nabu
                             :dictionary_stats, :derge_titles,
                             :aes_titles,
                             :lemma_rollups, :works, :form_tables, :century_words, :century_terms,
-                            :passage_strata, :sign_search)
+                            :passage_strata, :sign_search, :tier_runs)
 
       # The builders in run order — each one's wall time is a stage_timings
       # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
@@ -44,6 +44,7 @@ module Nabu
         "century terms",
         "passage strata",
         "sign search",
+        "tier runs",
         "form tables"
       ].freeze
       KIND = "builders"
@@ -200,6 +201,10 @@ module Nabu
         timer.stage("sign search")
         sign_search = Store::SignSearch.rebuild!(catalog: catalog, canonical_dir: canonical_dir,
                                                  fulltext_path: config.fulltext_path)
+        # Each source's runs of passage ids (Store::TierRuns): the
+        # passages added since the last build filed onto the runs.
+        timer.stage("tier runs")
+        tier_runs = Store::TierRuns.refresh!(catalog: catalog)
         # The precompiled form tables behind define's Sanskrit and Latin
         # fallbacks (Query::FormTables): f(canonical) only, self-stamped —
         # rebuilt when a canonical file or the shaping code moved, kept
@@ -214,7 +219,7 @@ module Nabu
                     aes_titles: aes_titles,
                     lemma_rollups: lemma_rollups, works: works, form_tables: form_tables,
                     century_words: century_words, century_terms: century_terms, passage_strata: passage_strata,
-                    sign_search: sign_search)
+                    sign_search: sign_search, tier_runs: tier_runs)
       end
     end
   end

@@ -57,7 +57,8 @@ changes as you go, so a search or a passage can be bookmarked.
 Words, a phrase in double quotes, or the start of a word with `*`, across
 every text held. Accents are optional (μηνιν finds μῆνιν). Narrow by
 language, source and years; each hit names its work, date, source and
-licence, and opens in Read.
+licence, and opens in Read. Every word given must be in the passage; a
+hit names the words that stand beyond the lines it shows.
 
 ![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, then the four matches, the words found highlighted — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source, and the count above them naming the part of the library searched]({{ '/assets/img/server/search.png' | relative_url }})
 
@@ -94,11 +95,17 @@ what points to and from it, each kind under its own heading with its
 count, each item with its label strip and a link that opens it in Read:
 
 - **Sharing its wording** — the passages held elsewhere that share four
-  words in a row with this one, closest first, those written earlier
-  marked: beside Matthew 4.4, the Septuagint's Deuteronomy 8.3 and Philo.
-  A short passage is compared at once; a longer one waits for the
-  **Look for passages sharing its wording** button, because comparing a
-  long passage across the whole library can take a minute or more.
+  words in a row with this one: those written earlier first, marked
+  (beside Matthew 4.4, the Septuagint's Deuteronomy 8.3 and Philo), then
+  those of the passage's own date, marked "of the same date" (Luke and
+  Mark beside Matthew), then the later texts, each tier closest first.
+  Under a text, **Also in this text** links its other places that share
+  the wording — beside Matthew 19.28, Luke 22.30 under Luke 18.29.
+  A passage of up to forty words is compared at once; a longer one waits
+  for the **Look for passages sharing its wording** button. A long
+  passage is compared on its rarest runs of four words first and answers
+  within about ten seconds; when it could compare only part, the panel
+  says how much. The other screens keep answering while it looks.
 - **Links** — what the library's link-mining runs recorded:
   cross-references, text reuse, shared formulas, cognate lines and the
   other kinds.

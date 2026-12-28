@@ -44,7 +44,9 @@ across every text in the library. Accents and other marks are optional:
 `μηνιν` finds μῆνιν. Below the box you can narrow by language (a code such
 as `grc` or `lat`), by source, and by years (`From` and `To`; a year before
 the common era is negative, `-300`). Each hit shows its work, date, source
-and licence, and opens in Read.
+and licence, and opens in Read. Every word you give must be in the
+passage; when some of them stand further on than the lines shown, the hit
+names them under the lines (*Also in the passage, outside this window*).
 
 ### Read
 
@@ -92,16 +94,28 @@ points to and from the passage. Each group is headed with its count;
 each item carries the label strip and opens in Read.
 
 - *Sharing its wording*: the passages that share four words in a row
-  with this one (`nabu parallels`), the ten closest, those composed
-  earlier marked "written earlier", copies held in several sources
-  folded into one line, the shared words under each. A passage of up to
-  fifteen words is compared when the page opens; a longer one waits for
-  the *Look for passages sharing its wording* button, since every four
-  words are looked up across the whole library (an Iliad line takes about
-  two seconds, a 21-word sentence of Caesar about thirty, a page-long
-  translation block several minutes), and the other screens wait
-  meanwhile. Where the passage carries gold lemmas, *Sharing its rare
-  words* adds passages that share two or more of its rare words.
+  with this one (`nabu parallels`), the ten closest: those composed
+  earlier first, marked "written earlier", then those of the passage's
+  own date, marked "of the same date" (Luke and Mark beside Matthew:
+  sibling witnesses, never its later reception), then the rest; copies
+  held in several sources folded into one line, the shared words under
+  each, and "Also in this text:" linking the text's other places that
+  share the wording (three shown, the rest counted; Luke 22.30 under
+  Luke 18.29 beside Matthew 19.28). A passage of up to
+  forty words is compared when the page opens; a longer one waits for
+  the *Look for passages sharing its wording* button. Up to 64 runs of
+  four words are all looked up; a longer passage has its rarest runs
+  looked up first, at most 320, within about four seconds, and the
+  rare-word comparison is bounded too, so any passage answers within ten
+  seconds (measured on the full library: Matthew 4.4 under half a second,
+  a 21-word sentence of Caesar about two, a 180-word paragraph of Cicero
+  about eight, against a minute before; Butler's page-long Iliad 1.1
+  about five, against ninety). A passage compared only in part says so
+  under the list ("compared on its 320 rarest runs of four words out of
+  640"). The comparison runs on a tool table of its own, so the other
+  screens answer while it looks. Where the passage carries gold lemmas,
+  *Sharing its rare words* adds passages that share two or more of its
+  rare words.
 - *Links*: what the link-mining runs recorded (`nabu links`), one group
   per kind — cross-references, parallels found by a mining run, text
   reuse, shared formulas, cognate lines, translations and the rest —
@@ -379,9 +393,10 @@ any form of it and, if you know it, its language (`lat`, `grc`); a word
 looked up on the Dictionary screen has a *Lemma* link to the same page.
 
 - **A form opens its lemma.** A word that is no lemma (`tulit`) is read
-  as a form: the page opens the lemma it is most often a form of
+  as a form: the page opens the first lemma it is a form of
   (`fero`), says so in a line at the top, and links the other lemmas the
-  same spelling belongs to.
+  same spelling belongs to — under a language, a lemma some source
+  verified before one only a lemmatizer proposed.
 - **The chart by century** runs from the first attested century to the
   last, a century with nothing held left as an empty slot. It is drawn
   as occurrences per million lemmatized words of the same language and
@@ -408,8 +423,10 @@ looked up on the Dictionary screen has a *Lemma* link to the same page.
   their document, each with that date and its kind (composition, the
   object's own date, edition…), its labels and the word marked in the line;
   each opens in Read. They arrive a moment after the rest of the page.
-  The count of attesting passages in undated documents follows; a
-  passage marked *automatic* rests on automatic lemmatization — check
+  The count of attesting passages in undated documents follows; when it
+  differs from the table's undated row, a line says why (the table is
+  counted when the lemma tables are built, the count reads today's dates
+  and only the passages the page shows); a passage marked *automatic* rests on automatic lemmatization — check
   the reading before citing it as the earliest. Restricted texts are
   never among them.
 
