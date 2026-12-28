@@ -96,12 +96,14 @@ module Nabu
       end
 
       # A typed form that is no lemma: the lemma(s) it is a form of, most
-      # attested first (Query::FormOf, the command line's own read).
+      # attested first, gold before silver (Query::FormOf, the command
+      # line's own read); +language+ is the language attesting it most.
       def lemma_page_form_of(catalog, fulltext, result)
         found = Query::FormOf.new(catalog: catalog, fulltext: fulltext).run(result.form, language: result.language)
         found.candidates.map do |candidate|
           { lemma: candidate.lemma, passages: candidate.passages, gold: candidate.gold, silver: candidate.silver,
-            languages: candidate.languages.sort, sources: candidate.sources }
+            languages: candidate.languages.sort, language: candidate.main_language,
+            sources: candidate.sources }.compact
         end
       end
 
@@ -121,7 +123,22 @@ module Nabu
           row = row.merge(tier: hit.tier) unless row.key?(:tier)
           row.merge(hit_label_fields(labels, hit.language, facts.fetch(hit.urn, {})))
         end
-        { earliest: rows, earliest_undated: searcher.undated_count.to_i }
+        undated = searcher.undated_count.to_i
+        { earliest: rows, earliest_undated: undated,
+          earliest_undated_note: lemma_page_undated_note(result, undated) }.compact
+      end
+
+      # Said only when the curve's undated row and the earliest passages'
+      # undated count differ: what each counts (the row is the lemma
+      # tables' last build; the count reads today's dates, and only the
+      # passages the page may show).
+      def lemma_page_undated_note(result, undated)
+        row = result.curve.find { |point| point.century.nil? }
+        table = row ? row.gold.fetch(:occurrences, 0) + row.silver.fetch(:occurrences, 0) : 0
+        return nil if table == undated
+
+        "the table's undated row counts #{table} attestations, as the lemma tables were last built; " \
+          "this count reads the documents' dates as they stand now, and only the passages this page may show"
       end
 
       # The command line's rule (Nabu::CLI#earliest_language): the asked

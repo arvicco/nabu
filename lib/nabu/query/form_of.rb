@@ -32,16 +32,37 @@ module Nabu
     #
     # The query folds like `lemma` and `search --lemma` (Normalize.query_forms
     # plus the language's own fold). An ambiguous form lists every lemma
-    # with its counts, most-attested spelling first.
+    # with its counts, ranked by the lemma's own attestation in the scope:
+    # gold before silver, then the most attested (Candidate#rank_key) —
+    # never by the spelling's count, which the surface-form table keeps
+    # across every language.
     class FormOf
       # One lemma the spelling belongs to. +passages+: passages whose lemma
       # rows carry the spelling under this lemma (every language);
       # +attestations+: { language => { "gold" => n, "silver" => n } } of
       # the lemma in the scope; +sources+: the top source slugs.
-      Candidate = Data.define(:lemma, :key, :passages, :attestations, :sources) do
+      # +share+: the part of the lemma's attestations, every language, that
+      # lies in the scope (1.0 with no language given).
+      Candidate = Data.define(:lemma, :key, :passages, :attestations, :sources, :share) do
+        def initialize(share: 1.0, **) = super
+
         def gold = attestations.values.sum { |grades| grades.fetch("gold", 0) }
         def silver = attestations.values.sum { |grades| grades.fetch("silver", 0) }
         def languages = attestations.keys
+
+        # The language attesting the lemma most (nil when the rollup holds
+        # no attestation of it).
+        def main_language
+          attestations.max_by { |language, grades| [grades.values.sum, language] }&.first
+        end
+
+        # The rank under a language: a lemma some source verified (gold)
+        # before one only a lemmatizer proposed, then the spelling's
+        # passages taken in the lemma's share of the language — the
+        # surface-form table counts a spelling across every language, so a
+        # Finnish tulla's 212 passages spelled tulit weigh in Latin by the
+        # one Latin attestation of tulla among its thousands.
+        def scoped_rank = [gold.positive? ? 0 : 1, -(passages * share), lemma]
       end
 
       # One row of a published form–lemma table.
@@ -52,6 +73,15 @@ module Nabu
       Result = Data.define(:status, :form, :language, :candidates, :published, :notes, :seconds) do
         def found? = status == :ok
         def lemmas = candidates.map(&:lemma) | published.map(&:lemma)
+
+        # { language => candidates }, each candidate under the language
+        # attesting it most, in the candidates' order (with no language
+        # given: the passages carrying the spelling, most first), the
+        # languages in the order of their first candidate; a candidate the
+        # rollup does not attest under "".
+        def by_language(rows = candidates)
+          rows.group_by { |candidate| candidate.main_language.to_s }
+        end
 
         # The corpus candidates other than the typed word itself (a word
         # that is a lemma AND, spelled so, a form of others).
@@ -80,6 +110,9 @@ module Nabu
       MAX_CANDIDATES = 12
       # const: render ceiling on the sources named per lemma
       TOP_SOURCES = 3
+      # A lemma that is a word carries a letter; a lemmatizer's mark for an
+      # unknown token ("[!]") does not and is never listed.
+      WORD = /\p{L}/
 
       INDEX_HINT = "the lemma index's form lookup is not built on this box — " \
                    "`bundle exec rake index:lemma_form_index` builds it (seconds; the next rebuild builds it too)"
@@ -124,7 +157,7 @@ module Nabu
         merged = scoped.group_by(&:first).map do |lemma, group|
           [lemma, group.sum { |entry| entry[1] }, group.map(&:last).reduce { |a, b| a && b && (a | b) }]
         end
-        merged.sort_by! { |lemma, passages, _| [-passages, lemma] }
+        merged.select! { |lemma, _, _| lemma.match?(WORD) }
         rows = rollup_rows(merged.map(&:first), language && LanguageAliases.variants(language))
         by_lemma = rows.group_by { |row| row[:lemma] }
         slugs = source_slugs(rows)
@@ -135,10 +168,18 @@ module Nabu
 
           [lemma, passages, own, scope]
         end
-        kept.first(MAX_CANDIDATES).map do |lemma, passages, own, scope|
-          languages = (own.map { |row| row[:language] }.uniq if scope)
-          Candidate.new(lemma: display_lemma(lemma, languages: languages), key: lemma, passages: passages,
-                        attestations: attestations(own), sources: top_sources(own, slugs))
+        totals = (rollup_totals(kept.map(&:first)) if language)
+        candidates = kept.map do |lemma, passages, own, _|
+          held = own.sum { |row| row[:n] }
+          share = totals && totals[lemma].to_i.positive? ? held.fdiv(totals[lemma]) : 1.0
+          Candidate.new(lemma: lemma, key: lemma, passages: passages, attestations: attestations(own),
+                        sources: top_sources(own, slugs), share: share)
+        end
+        ranked = language ? candidates.sort_by(&:scoped_rank) : candidates.sort_by { |c| [-c.passages, c.key] }
+        ranked.first(MAX_CANDIDATES).map do |candidate|
+          scope = kept.find { |entry| entry.first == candidate.key }.last
+          languages = (candidate.languages if scope)
+          candidate.with(lemma: display_lemma(candidate.key, languages: languages))
         end
       end
 
@@ -158,6 +199,16 @@ module Nabu
         ds.group(:lemma, :language, :grade, :source_id)
           .select(:lemma, :language, :grade, :source_id, Sequel.function(:sum, :occurrences).as(:n))
           .all
+      end
+
+      # { lemma => its attestations in every language } — one grouped read
+      # of the rollup for the candidates.
+      def rollup_totals(lemmas)
+        table = Store::LemmaRollup::LEMMA_TABLE
+        return {} if lemmas.empty? || !@catalog.table_exists?(table)
+
+        @catalog[table].where(lemma: lemmas).group(:lemma)
+                       .select_hash(:lemma, Sequel.function(:sum, :occurrences).as(:n))
       end
 
       def attestations(rows)

@@ -388,9 +388,10 @@ any form of it and, if you know it, its language (`lat`, `grc`); a word
 looked up on the Dictionary screen has a *Lemma* link to the same page.
 
 - **A form opens its lemma.** A word that is no lemma (`tulit`) is read
-  as a form: the page opens the lemma it is most often a form of
+  as a form: the page opens the first lemma it is a form of
   (`fero`), says so in a line at the top, and links the other lemmas the
-  same spelling belongs to.
+  same spelling belongs to — under a language, a lemma some source
+  verified before one only a lemmatizer proposed.
 - **The chart by century** runs from the first attested century to the
   last, a century with nothing held left as an empty slot. It is drawn
   as occurrences per million lemmatized words of the same language and
@@ -417,8 +418,10 @@ looked up on the Dictionary screen has a *Lemma* link to the same page.
   their document, each with that date and its kind (composition, the
   object's own date, edition…), its labels and the word marked in the line;
   each opens in Read. They arrive a moment after the rest of the page.
-  The count of attesting passages in undated documents follows; a
-  passage marked *automatic* rests on automatic lemmatization — check
+  The count of attesting passages in undated documents follows; when it
+  differs from the table's undated row, a line says why (the table is
+  counted when the lemma tables are built, the count reads today's dates
+  and only the passages the page shows); a passage marked *automatic* rests on automatic lemmatization — check
   the reading before citing it as the earliest. Restricted texts are
   never among them.
 

@@ -21,10 +21,32 @@ module Query
       end
     end
 
-    def test_an_ambiguous_form_lists_every_lemma_with_counts
+    # Under a language the lemmas rank by their attestation in it: a lemma
+    # some source verified (gold) before one only a lemmatizer proposed
+    # (silver) — tulo, silver only, comes last though its spelling count
+    # is high — and the spelling's passages taken in the lemma's share of
+    # the language: tuli carries tulit in five passages, four of them
+    # Finnish, so in Latin it weighs one; fio, the most attested Latin
+    # lemma here, carries the spelling once and stays below fero. A lemma
+    # that is no word ("[!]", a lemmatizer's mark for an unknown token) is
+    # never listed.
+    def test_under_a_language_lemmas_rank_by_attestation_gold_before_silver
       with_corpus do |catalog, fulltext|
         result = form_of(catalog, fulltext).run("tulit", language: "lat")
-        assert_equal([["fero", 2], ["tollo", 1]], result.candidates.map { |c| [c.lemma, c.passages] })
+        assert_equal([["fero", 2], ["fio", 1], ["tollo", 1], ["tuli", 5], ["tulo", 3]],
+                     result.candidates.map { |c| [c.lemma, c.passages] })
+      end
+    end
+
+    # Without a language the lemmas are grouped by the language that
+    # attests each most, the passages carrying the spelling deciding the
+    # order inside a group and the order of the groups.
+    def test_without_a_language_the_lemmas_are_grouped_by_language
+      with_corpus do |catalog, fulltext|
+        groups = form_of(catalog, fulltext).run("tulit").by_language
+        assert_equal %w[fin lat], groups.keys
+        assert_equal %w[tulo fero fio tollo], groups.fetch("lat").map(&:lemma)
+        assert_equal %w[tuli tulla], groups.fetch("fin").map(&:lemma)
       end
     end
 
@@ -151,6 +173,14 @@ module Query
       passage(doc, 2, [%w[fero fert], %w[tollo tulit]])
       passage(doc, 3, [%w[fero fert]])
       passage(document(silver, "urn:s:lat"), 1, [%w[fero tulit]])
+      (2..4).each { |n| passage(document(silver, "urn:s:lat#{n}"), 1, [%w[tulo tulit]]) }
+      passage(document(silver, "urn:s:noise"), 1, [["[!]", "tulit"]])
+      (1..4).each do |n|
+        passage(document(gold, "urn:t:fin#{n}", language: "fin"), 1, [%w[tuli tulit]], language: "fin")
+      end
+      passage(document(gold, "urn:t:latuli"), 1, [%w[tuli tulit]])
+      (1..6).each { |n| passage(document(gold, "urn:t:fio#{n}"), 1, [%w[fio fit]]) }
+      passage(document(gold, "urn:t:fio7"), 1, [%w[fio tulit]])
       passage(document(gold, "urn:t:fin", language: "fin"), 1, [%w[tulla tulit]], language: "fin")
       passage(document(gold, "urn:t:grc", language: "grc"), 1, [%w[λέγω ἔλεγε]], language: "grc")
       passage(document(gold, "urn:t:cos", language: "lat"), 1, [%w[cos cos]])
