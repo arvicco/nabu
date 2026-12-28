@@ -2,6 +2,7 @@
 
 require "strscan"
 
+require_relative "../lemma_keys"
 require_relative "../normalize"
 require_relative "../store"
 require_relative "catalog_join"
@@ -103,7 +104,7 @@ module Nabu
       def run(names, marked: nil, source: nil, exclude_licenses: [], limit: 20,
               document_limit: DOCUMENT_LIMIT)
         names = Array(names).map { |name| name.to_s.strip }.reject(&:empty?)
-        variants = names.flat_map { |name| Nabu::Normalize.query_forms(name) }.uniq.reject(&:empty?)
+        variants = names.flat_map { |name| Nabu::LemmaKeys.query_variants(name) }.uniq.reject(&:empty?)
         lemma_ids = lemma_passage_ids(variants)
         all_forms = form_list(names, variants)
         forms = all_forms.first(MAX_FORMS)

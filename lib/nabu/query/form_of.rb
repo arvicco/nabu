@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative "../lemma_keys"
 require_relative "../normalize"
 require_relative "lemma_form_index"
 require_relative "../store/lemma_rollup"
@@ -86,7 +87,7 @@ module Nabu
         # The corpus candidates other than the typed word itself (a word
         # that is a lemma AND, spelled so, a form of others).
         def others
-          folded = Nabu::Normalize.query_forms(form.to_s)
+          folded = Nabu::LemmaKeys.query_variants(form.to_s)
           candidates.reject { |candidate| folded.include?(candidate.key) }
         end
 

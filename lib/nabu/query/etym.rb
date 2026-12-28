@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative "../lemma_keys"
 require_relative "../lects"
 require_relative "../normalize"
 require_relative "../store/reflex_descent"
@@ -167,7 +168,7 @@ module Nabu
       # query_forms union, deduplicated to entries (first matching reflex in
       # stored order wins as the MatchedVia).
       def proto_rows_by_reflex(term, lang:, limit:)
-        variants = Nabu::Normalize.query_forms(term)
+        variants = Nabu::LemmaKeys.query_variants(term)
         dataset = descent(entry_dataset.join(:dictionary_reflexes,
                                              dictionary_entry_id: Sequel[:dictionary_entries][:id]))
                   .where(
@@ -256,7 +257,7 @@ module Nabu
         # The form as typed outranks its hyphen variants: *kalb- is the
         # Proto-Semitic root before the Proto-West Germanic *kalb "calf"
         # its stripped variant also reaches (stable within each group).
-        exact = Nabu::Normalize.query_forms(headword)
+        exact = Nabu::LemmaKeys.query_variants(headword)
         rows.each_with_index.sort_by { |row, index| [exact.include?(row.fetch(:headword_folded)) ? 0 : 1, index] }
                             .map(&:first).first(limit)
       end
@@ -267,7 +268,7 @@ module Nabu
       # reach the entry — and vice versa. Try each §9 fold variant as-is, with
       # a trailing hyphen appended, and with one stripped.
       def headword_variants(headword)
-        Nabu::Normalize.query_forms(headword)
+        Nabu::LemmaKeys.query_variants(headword)
                        .flat_map { |form| [form, "#{form}-", form.chomp("-")] }
                        .uniq
       end

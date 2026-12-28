@@ -2,6 +2,7 @@
 
 require "json"
 
+require_relative "../lemma_keys"
 require_relative "../normalize"
 require_relative "../timeline"
 require_relative "../store/loan_index"
@@ -972,7 +973,7 @@ module Nabu
       # prefix per variant (rides the headword_folded index, nothing to
       # escape — the Scope#prefix_match precedent).
       def prefix_expr(prefix)
-        variants = Nabu::Normalize.query_forms(prefix.to_s.strip.delete_prefix("*"))
+        variants = Nabu::LemmaKeys.query_variants(prefix.to_s.strip.delete_prefix("*"))
         variants.reject { |variant| variant.strip.empty? }
                 .map { |variant| byte_prefix(Sequel[:dictionary_entries][:headword_folded], variant) }
                 .reduce { |a, b| Sequel.|(a, b) } || Sequel.lit("1 = 0")

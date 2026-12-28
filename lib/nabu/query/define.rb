@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../normalize"
+require_relative "../lemma_keys"
 require_relative "../taml"
 require_relative "../romanization_keys"
 require_relative "../lects"
@@ -379,7 +380,10 @@ module Nabu
         term = lemma.to_s.strip
         recon_only = term.start_with?("*")
         bare = term.delete_prefix("*")
-        variants = Nabu::Normalize.query_forms(bare)
+        # The one lemma fold (LemmaKeys.query_variants): the generic folds
+        # of the word as typed, plus — for a Tibetan lemma typed with its
+        # closing tsheg — those of the citation form the shelves store.
+        variants = Nabu::LemmaKeys.query_variants(bare)
         return empty if variants.first.strip.empty?
 
         rules = {}
@@ -564,7 +568,7 @@ module Nabu
         # standard dictionary's main entry, never a supplement's editorial
         # opening (Toller's "Add: , cynig (-eg)" for cyning).
         pairs.uniq.group_by(&:last).each_with_object({}) do |(language, group), out|
-          folded = group.to_h { |lemma, _| [Nabu::Normalize.search_form(lemma, language: language), lemma] }
+          folded = group.to_h { |lemma, _| [Nabu::LemmaKeys.fold(lemma, language: language), lemma] }
           ranked_glosses(gloss_rows(folded.keys, language), folded) { |lemma, gloss| out[[lemma, language]] = gloss }
           kin_glosses(folded.reject { |_, lemma| out.key?([lemma, language]) }, language, out)
         end
