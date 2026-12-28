@@ -29,9 +29,18 @@ open paragraph/page tags around the kept sentences, and the closing tags.
   Krönika, stil A (sentences 1–2): upstream dates 1585 / 1530.
 - `fsv-nysvensklagar/` — Giftermåls balk (1734), sentences 1–2: the same law
   chapter as in `lag1734/` (two digitizations; the part rides the urn).
-- `vasabibel-nt/` — the one text, sentence 1109 ("Förspråk på thet Nyia
-  Testamentet ."), the first sentence after Lindqvist's 1941 introduction;
-  upstream year 1526, published 1941.
+- `vasabrev/` — Konung Gustaf den förstes registratur del 1 (text 1),
+  sentences 200, 201, 202, 208, 209, 215 and 216 (added 2026-12-28), each
+  in its own paragraph tags: the editors' regest of a letter, their source
+  note ("Efter det i k. Kammar-Archivet …"), the letter's first line, the
+  seal note ("Sigillet pä baksidan …"), a dating heading ("Söderköping den
+  29 December ."), a running head ("1521 .") and a page number ("9") — the
+  editorial marks.
+- `vasabibel-nt/` — the one text, sentences 1100 (Lindqvist's 1941
+  introduction, added 2026-12-28), 1109 ("Förspråk på thet Nyia
+  Testamentet ."), the first sentence after that introduction, and 1181
+  (the page marker ") 2 (", added 2026-12-28), each with its paragraph
+  tags; upstream year 1526, published 1941.
 - `tankebok/` — Stockholms stads tänkebok - Koncept, sentences 9–10: the
   second in a paragraph with a `marginal` heading.
 - `bellman/` — Bacchi Tempel (text 2), sentences 1–3: page 1 paragraph, a

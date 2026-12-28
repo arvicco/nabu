@@ -1,6 +1,33 @@
 <corpus id="vasabibel-nt">
 <text title="Gustaf Vasas Bibel - Nya Testamentet" publisher="Natan Lindqvist" published="1941" year="1526" datefrom="15260101" dateto="15261231" timefrom="000000" timeto="235959">
 <paragraph>
+<sentence id="4ed82cc-4426009">
+<w pos="AB" msd="AB" posset="|AB|" lemma="|här|" lex="|här..ab.1|" dalinlex="|dalinm--här..ab.2|dalinm--här..nn.1|" saldo="|här..1|" prefix="|" suffix="|" ref="01" dephead="02" deprel="RA">Här</w>
+<w pos="VB" msd="VB.PRS.SFO" posset="|VB|" lemma="|saknas|sakna|" lex="|saknas..vb.1|sakna..vb.2|sakna..vb.1|" dalinlex="|dalinm--sakna..vb.1|" saldo="|saknas..1|sakna..2|sakna..1|" prefix="|" suffix="|" ref="02" dephead="10" deprel="MS">saknas</w>
+<w pos="AB" msd="AB" posset="|AB|" lemma="|alltså|" lex="|alltså..ab.1|" dalinlex="|dalinm--alltså..ab.1|" saldo="|alltså..1|alltså..2|" prefix="|allt..nn.1|" suffix="|så..ab.1|" ref="03" dephead="02" deprel="+A">alltså</w>
+<w pos="JJ" msd="JJ.POS.UTR.SIN.IND.NOM" posset="|JJ|" lemma="|egentlig|" lex="|egentlig..av.1|" dalinlex="|dalinm--egentlig..av.1|" saldo="|egentlig..1|" prefix="|" suffix="|" ref="04" dephead="05" deprel="AA">egentlig</w>
+<w pos="AB" msd="AB.SMS" posset="|AB|" lemma="|över|" lex="|över..ab.1|" dalinlex="|" saldo="|över..3|" prefix="|" suffix="|" ref="05" dephead="02" deprel="AA">över-</w>
+<w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|NN|" lemma="|skrift|" lex="|skrift..nn.1|" dalinlex="|dalinm--skrift..nn.1|" saldo="|skrift..1|skrift..2|skrift..3|" prefix="|" suffix="|" ref="06" dephead="02" deprel="OO">skrift</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|till|" lex="|till..pp.1|" dalinlex="|dalinm--till..pp.1|" saldo="|till..1|" prefix="|" suffix="|" ref="07" dephead="02" deprel="OA">till</w>
+<w pos="NN" msd="NN.NEU.SIN.DEF.NOM" posset="|NN|" lemma="|evangelium|" lex="|evangelium..nn.1|" dalinlex="|" saldo="|evangelium..1|" prefix="|" suffix="|" ref="08" dephead="07" deprel="PA">evangeliet</w>
+<w pos="MID" msd="MID" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="09" dephead="10" deprel="IK">,</w>
+<w pos="KN" msd="KN" posset="|KN|" lemma="|och|" lex="|och..kn.1|" dalinlex="|dalinm--och..kn.1|" saldo="|och..1|" prefix="|" suffix="|" ref="10" dephead="" deprel="ROOT">och</w>
+<w pos="PN" msd="PN.UTR.SIN.DEF.SUB+OBJ" posset="|PN|" lemma="|denna|" lex="|denna..pn.1|" dalinlex="|" saldo="|denna..1|" prefix="|" suffix="|" ref="11" dephead="12" deprel="SS">denna</w>
+<w pos="VB" msd="VB.PRS.AKT" posset="|VB|" lemma="|ha|" lex="|ha..vb.1|" dalinlex="|dalinm--hare..nn.1|" saldo="|ha..1|ha..3|" prefix="|" suffix="|" ref="12" dephead="10" deprel="MS">har</w>
+<w pos="VB" msd="VB.SUP.SFO" posset="|VB|" lemma="|ersätta|" lex="|ersätta..vb.1|" dalinlex="|" saldo="|ersätta..1|ersätta..2|" prefix="|era..nn.1|" suffix="|sitta..vb.1|sätta..vb.1|" ref="13" dephead="12" deprel="VG">ersatts</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|med|" lex="|med..pp.1|" dalinlex="|dalinm--med..pp.1|dalinm--mede..nn.1|" saldo="|med..1|med..2|" prefix="|" suffix="|" ref="14" dephead="13" deprel="OA">med</w>
+<w pos="DT" msd="DT.UTR.SIN.DEF" posset="|DT|PN|" lemma="|en|den|" lex="|en..al.1|den..pn.1|" dalinlex="|dalinm--den..nn.4|dalinm--den..nn.3|dalinm--den..nn.2|dalinm--den..nn.1|dalinm--d..nn.1|" saldo="|den..1|en..2|den..2|" prefix="|" suffix="|" ref="15" dephead="17" deprel="DT">den</w>
+<w pos="JJ" msd="JJ.POS.UTR+NEU.SIN.DEF.NOM" posset="|JJ|" lemma="|vanlig|" lex="|vanlig..av.1|" dalinlex="|dalinm--vanlig..av.1|" saldo="|vanlig..1|" prefix="|" suffix="|" ref="16" dephead="17" deprel="AT">vanliga</w>
+<w pos="NN" msd="NN.NEU.-.-.SMS" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="17" dephead="18" deprel="DT">sidoöver-</w>
+<w pos="NN" msd="NN.UTR.SIN.DEF.NOM" posset="|NN|" lemma="|skrift|" lex="|skrift..nn.1|" dalinlex="|dalinm--skrift..nn.1|dalinm--skrifta..vb.1|" saldo="|skrift..1|skrift..2|skrift..3|" prefix="|" suffix="|" ref="18" dephead="14" deprel="PA">skriften</w>
+<w pos="MID" msd="MID" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="19" dephead="18" deprel="IK">,</w>
+<w pos="HP" msd="HP.-.-.-" posset="|" lemma="|" lex="|" dalinlex="|dalinm--som..pn.1|dalinm--så..vb.3|dalinm--som..kn.3|dalinm--som..ab.2|" saldo="|" prefix="|" suffix="|" ref="20" dephead="21" deprel="SS">som</w>
+<w pos="VB" msd="VB.PRS.AKT" posset="|VB|" lemma="|ange|" lex="|ange..vb.1|" dalinlex="|" saldo="|ange..1|ange..2|ange..3|" prefix="|an..ab.1|" suffix="|ge..vb.1|" ref="21" dephead="18" deprel="ET">anger</w>
+<w pos="NN" msd="NN.UTR.SIN.DEF.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|bibel..nn.1|" suffix="|bok..nn.2|bok..nn.1|" ref="22" dephead="21" deprel="OO">bibelboken</w>
+<w pos="MAD" msd="MAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="23" dephead="10" deprel="IP">.</w>
+</sentence>
+</paragraph>
+<paragraph>
 <sentence id="46d4111-4b5c451">
 <w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|" lemma="|" lex="|" dalinlex="|dalinm--förspråk..vb.1|" saldo="|" prefix="|föra..vb.1|för..nn.1|" suffix="|språk..nn.1|" ref="1" dephead="" deprel="ROOT">Förspråk</w>
 <w pos="PP" msd="PP" posset="|PP|" lemma="|på|" lex="|på..pp.1|" dalinlex="|dalinm--på..pp.1|" saldo="|på..1|" prefix="|" suffix="|" ref="2" dephead="1" deprel="ET">på</w>
@@ -8,6 +35,13 @@
 <w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="4" dephead="5" deprel="DT">Nyia</w>
 <w pos="NN" msd="NN.NEU.SIN.DEF.NOM" posset="|NN|" lemma="|testamente|" lex="|testamente..nn.1|" dalinlex="|dalinm--testamente..nn.1|" saldo="|testamente..1|" prefix="|" suffix="|" ref="5" dephead="2" deprel="PA">Testamentet</w>
 <w pos="MAD" msd="MAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="6" dephead="1" deprel="IP">.</w>
+</sentence>
+</paragraph>
+<paragraph>
+<sentence id="46263aa-40300fa">
+<w pos="PAD" msd="PAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="1" dephead="2" deprel="IR">)</w>
+<w pos="RG" msd="RG.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="2" dephead="" deprel="ROOT">2</w>
+<w pos="PAD" msd="PAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="3" dephead="2" deprel="IR">(</w>
 </sentence>
 </paragraph>
 </text>
