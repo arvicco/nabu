@@ -7,7 +7,7 @@ ainu-ud:
   # The Kaga family Ainu is unspaced katakana (a sentence is one run of kana):
   # the bigram lane is what makes its words findable.
   cjk_index: true
-  wired: false  # EXPECT (dry parse 2026-12-28 of upstream HEAD 16e578aa, 2026-03-27):
+  wired: true
                 # 13 documents / 4,324 passages / 23,919 words, 0 errored, 1 skipped by
                 # rule (ja_syos, the Japanese treebank). kanazawa 3,884 · syos 103 ·
                 # kagake 76 · dobrotvorsky 8 · nine museum publications 253 (133 of them

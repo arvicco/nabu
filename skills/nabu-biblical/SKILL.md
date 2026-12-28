@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr compaul coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web erzya-nt-1821 etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla igntp igntp-coptic levita-animadversions macula-greek mam ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
+  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr compaul coptic-scriptorium corpus-masoreticum dss dtucph-sp ebible-pacific elizabeth-bible eng-web erzya-nt-1821 etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical field-hexapla hebrew-lexicon hexapla igntp igntp-coptic levita-animadversions macula-greek mam ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -34,6 +34,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | attribution |
 | `compaul` | COMPAUL — the Old Latin witnesses of Romans, 1–2 Corinthians and Galatians | attribution |
 | `coptic-scriptorium` | Coptic Scriptorium corpora (release v6.3.1) | nc |
+| `corpus-masoreticum` | Masorah notes of Corpus Masoreticum (BIMA), with German working translations | attribution |
 | `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0.6) | nc |
 | `dtucph-sp` | The CACCHT Samaritan Pentateuch (DT-UCPH, Text-Fabric tf/7.5.0) | nc |
 | `ebible-pacific` | eBible.org Pacific Bibles — Hawaiian 1868, Chamorro (ABS 1908), Pohnpeian (old alphabet) | open |
@@ -44,6 +45,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `etcbc-syrnt` | ETCBC SyrNT — the Syriac New Testament (SEDRA III export, Text-Fabric tf/0.1) | nc |
 | `etcbc-targum` | ETCBC Targum Corpus — Jewish Aramaic Pentateuch targums (Text-Fabric tf/0.1) | nc |
 | `extrabiblical` | ETCBC extrabiblical — Non-Masoretic texts related to the Hebrew Bible (Text-Fabric tf/0.2) | nc |
+| `field-hexapla` | Field's Hexapla (Oxford 1875), all 39 books — a machine transcription (I. M. Itkin, 1.1.0) | attribution |
 | `hebrew-lexicon` | OSHB Hebrew Lexicon — augmented Strong's + BDB outline (openscriptures) | attribution |
 | `hexapla` | Göttingen Hexapla Database (NAWG) — 2 Samuel and the Psalms (Text-Fabric tf/0.1) | nc |
 | `igntp` | IGNTP — transcriptions of Greek New Testament manuscripts (Ephesians, Galatians, Romans; GA 655) | attribution |

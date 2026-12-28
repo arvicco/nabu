@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "bardic br-wikisource celt corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-words llyfr-ancr manx-texts ogham pomic rhyddiaith riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-gau wiktionary-cel-pro wiktionary-cnx wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-ghc wiktionary-gv wiktionary-kw wiktionary-oco wiktionary-pgl wiktionary-recon wiktionary-xce wiktionary-xlp wiktionary-xpi wurzburg-glosses"
+  sources: "bardic br-wikisource celt corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-characters lexlep-words llyfr-ancr manx-texts ogham pomic rhyddiaith riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-gau wiktionary-cel-pro wiktionary-cnx wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-ghc wiktionary-gv wiktionary-kw wiktionary-oco wiktionary-pgl wiktionary-recon wiktionary-xce wiktionary-xlp wiktionary-xpi wurzburg-glosses"
 ---
 
 # The Celticist — the `celtic` desk
@@ -35,6 +35,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `gutorglyn` | Gwaith Guto'r Glyn — the poems of Guto'r Glyn, edited text, paraphrase and translation | research_private |
 | `kw-wikisource` | Multilingual Wikisource — the traditional Cornish texts (the Ordinalia, Pascon agan Arluth, Beunans Meriasek, Tregear, the Creacon, the Vocabularium Cornicum, Late Cornish) | attribution |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
+| `lexlep-characters` | Lexicon Leponticum — Character pages: the letters of the Lepontic alphabet (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
 | `llyfr-ancr` | Llyfr Ancr Llanddewibrefi — Jesus College MS 119, PoS-tagged (Marburg) | attribution |
 | `manx-texts` | Manx texts — the classical Manx Gaelic corpus of the Manx corpus search (works before 1930, anonymous works to 1955) | attribution |

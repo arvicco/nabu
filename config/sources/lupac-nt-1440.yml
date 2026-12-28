@@ -2,7 +2,7 @@ lupac-nt-1440:
   adapter: Nabu::Adapters::LupacNt1440
   adopted: "2026-12-28"
   axes: [slavic]
-  wired: false   # Built against fixtures; the first sync is the main session's.
+  wired: true
   sync_policy: manual
   # The HTR Winter School 2023/2024 Medieval Czech ground truth over the
   # New Testament of Martin Lupáč (1440; ÖNB Cod. 3304) — Zenodo

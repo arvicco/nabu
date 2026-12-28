@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine etrulab extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words linear-a-accounting memis meroitic-griffith nabu-places neopunic-jongeling nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp papyri-wl paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tir-words tlhdig trismegistos trismegistos-geo ucd usep wiktionary-mul wiktionary-obm wiktionary-phn wiktionary-sem-amm wiktionary-xib wiktionary-xls wiktionary-xpg wiktionary-xpu"
+  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine etrulab extrabiblical ig-cyprus iip iospe ircyr irt isicily itant kyprianos latinnow lexlep lexlep-characters lexlep-words linear-a-accounting memis meroitic-griffith nabu-places neopunic-jongeling nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp papyri-wl paramara pathyris-topography pgp-geniza pleiades riig rundata rune-poems runesdb siddham sigla sii-clean tir tir-characters tir-words tlhdig trismegistos trismegistos-geo ucd usep wiktionary-mul wiktionary-obm wiktionary-phn wiktionary-sem-amm wiktionary-xib wiktionary-xls wiktionary-xpg wiktionary-xpu"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -47,6 +47,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `extrabiblical` | ETCBC extrabiblical — Non-Masoretic texts related to the Hebrew Bible (Text-Fabric tf/0.2) | nc |
 | `ig-cyprus` | IG XV 1,1 — Inscriptiones Cypri syllabicae (BBAW Inscriptiones Graecae digital edition) | attribution |
 | `iip` | Inscriptions of Israel/Palestine (Brown University) | nc |
+| `iospe` | IOSPE³ — Ancient Inscriptions of the Northern Black Sea, third edition (King's College London and the Institute for the History of Material Culture, St Petersburg) | attribution |
 | `ircyr` | IRCyr2020 — Inscriptions of Roman Cyrenaica (Reynolds, Roueché, Bodard et al.; King's College London) | attribution |
 | `irt` | IRT2021 — Inscriptions of Roman Tripolitania (Reynolds, Ward-Perkins, Bodard, Roueché et al.; King's College London) | attribution |
 | `isicily` | I.Sicily — the inscriptions of ancient Sicily (Prag, Oxford / ERC Crossreads) | attribution |
@@ -54,6 +55,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `kyprianos` | Kyprianos — the Würzburg database of ancient ritual texts and objects (Coptic magical papyri) | attribution |
 | `latinnow` | LatinNow — inscribed objects of the north-western Roman provinces (LatinNowProjectData) | attribution |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
+| `lexlep-characters` | Lexicon Leponticum — Character pages: the letters of the Lepontic alphabet (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
 | `linear-a-accounting` | An accounting edition of the Linear A administrative documents (Goi, v0.3) | attribution |
 | `memis` | MEMIS — Epigraphic corpus of Medieval and Early Modern inscriptions in Slovenia 1.0 (Pobežin, ZRC SAZU) | attribution |
@@ -74,11 +76,13 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `pleiades` | Pleiades — ancient-world gazetteer (place resolver instrument) | attribution |
 | `riig` | RIIG — Recueil informatisé des inscriptions gauloises (Ausonius/ANR) | attribution |
 | `rundata` | Rundata — Scandinavian Runic-text Database (SRDB, via rundata.info) | odbl |
+| `rune-poems` | The Norwegian and Icelandic Rune Poems (Dickins 1915, English Wikisource) | attribution |
 | `runesdb` | RuneS-DB — runic inscriptions of the Göttingen Academy project RuneS (TEI) | attribution |
 | `siddham` | Siddham Epigraphic Archive — texts in EpiDoc (Gupta-age Sanskrit epigraphy) | attribution |
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | nc |
 | `sii-clean` | South Indian Inscriptions — DHARMA editions and conversions | attribution |
 | `tir` | Thesaurus Inscriptionum Raeticarum (TIR) — Raetic corpus of record (Univ. Vienna) | nc |
+| `tir-characters` | Thesaurus Inscriptionum Raeticarum — Character pages: the letters of the Raetic alphabets (Univ. Vienna) | nc |
 | `tir-words` | Thesaurus Inscriptionum Raeticarum — Raetic words and morphemes (Univ. Vienna) | nc |
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
 | `trismegistos` | Trismegistos TexRelations — the cross-project concordance crosswalk (links instrument) | attribution |

@@ -2,7 +2,7 @@ corpus-masoreticum:   # 02-sources row 970
   adapter: Nabu::Adapters::CorpusMasoreticum
   adopted: "2026-12-28"
   axes: [biblical, hebrew]
-  wired: false  # flip after the first real sync is verified
+  wired: true
                  # EXPECT 18 docs (one per manuscript; the record's "18 Hebrew
                  # Bible manuscripts") / 26,969 passages (one per transcribed
                  # Masorah note: mp 16,813 · mm 10,147 · mf 9; the record's

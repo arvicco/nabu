@@ -70,7 +70,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 72 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 73 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
@@ -113,6 +113,7 @@ A source wears every desk it serves — these 72 answer this desk. Holdings are 
 | `htromance-latin` | HTRomance | texts | attribution | 27 docs / 8,812 passages |
 | `hypotactic` | Hypotactic — Greek metrical scansions (D. Chamberlain) | feature module | attribution | Greek metrical scansion annotated onto held verse |
 | `ig-cyprus` | IG XV 1,1 | inscriptions | attribution | 982 docs / 1,680 passages |
+| `iospe` | IOSPE³ — Ancient Inscriptions of the Northern Black Sea, third edition (King's College London and the Institute for the History of Material Culture, St Petersburg) | texts | attribution | 3,462 docs / 7,600 passages |
 | `ircyr` | IRCyr2020 | texts | attribution | 5,342 docs / 15,209 passages |
 | `irt` | IRT2021 | texts | attribution | 3,285 docs / 10,465 passages |
 | `josephus-latin` | The Latin Josephus | texts | attribution | 35 docs / 3,526 passages |
@@ -147,7 +148,7 @@ A source wears every desk it serves — these 72 answer this desk. Holdings are 
 | `wiktionary-grk-pro` | Wiktionary Proto-Hellenic | dictionary | attribution | 253 entries |
 | `wiktionary-la` | Wiktionary Latin | dictionary | attribution | 54,642 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `grc` 567,514 · `lat` 390,068 · `eng` 55,523 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `lab` 787 … and 36 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `grc` 569,117 · `lat` 390,070 · `eng` 56,436 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `rus` 946 … and 37 more (`nabu axis classical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
 

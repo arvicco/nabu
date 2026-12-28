@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cag-tei capitularia cgpg ciham-liber cllg-freed cllg-sc comma corpus-corporum corpus-thomisticum cremma-medii-aevi croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt htromance-latin hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek papyri-wl pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-grk-pro wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cag-tei capitularia cgpg ciham-liber cllg-freed cllg-sc comma corpus-corporum corpus-thomisticum cremma-medii-aevi croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt htromance-latin hypotactic ig-cyprus iospe ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek papyri-wl pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-grk-pro wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -62,6 +62,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `htromance-latin` | HTRomance — medieval Latin manuscript transcriptions, 9th–16th c. | attribution |
 | `hypotactic` | Hypotactic — Greek metrical scansions (D. Chamberlain) | attribution |
 | `ig-cyprus` | IG XV 1,1 — Inscriptiones Cypri syllabicae (BBAW Inscriptiones Graecae digital edition) | attribution |
+| `iospe` | IOSPE³ — Ancient Inscriptions of the Northern Black Sea, third edition (King's College London and the Institute for the History of Material Culture, St Petersburg) | attribution |
 | `ircyr` | IRCyr2020 — Inscriptions of Roman Cyrenaica (Reynolds, Roueché, Bodard et al.; King's College London) | attribution |
 | `irt` | IRT2021 — Inscriptions of Roman Tripolitania (Reynolds, Ward-Perkins, Bodard, Roueché et al.; King's College London) | attribution |
 | `josephus-latin` | The Latin Josephus — Antiquitates, Bellum, Contra Apionem, De excidio (latinjosephus.org v3.0) | attribution |

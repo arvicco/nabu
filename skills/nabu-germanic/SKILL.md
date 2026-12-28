@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "adl aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar koenigsfelden leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oedt oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm transcriboquest-2025 ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-gmq-pro wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar koenigsfelden leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oedt oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata rune-poems runesdb saga-corpus sdhk sks stationers-register statutes-realm transcriboquest-2025 ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-gmq-pro wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -80,6 +80,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `rem` | ReM — Referenzkorpus Mittelhochdeutsch (1050–1350), v2.1 | attribution |
 | `ren` | ReN — Referenzkorpus Mittelniederdeutsch/Niederrheinisch (1200–1650), v1.1 | attribution |
 | `rundata` | Rundata — Scandinavian Runic-text Database (SRDB, via rundata.info) | odbl |
+| `rune-poems` | The Norwegian and Icelandic Rune Poems (Dickins 1915, English Wikisource) | attribution |
 | `runesdb` | RuneS-DB — runic inscriptions of the Göttingen Academy project RuneS (TEI) | attribution |
 | `saga-corpus` | The Saga Corpus (Fornritin) — Old Icelandic sagas, tagged and lemmatized, modern spelling | attribution |
 | `sdhk` | SDHK medieval charters — Latin, Swedish, German and Norwegian (Riksarkivet via Språkbanken Text) | attribution |

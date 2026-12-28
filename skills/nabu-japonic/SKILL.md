@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: japonic
   origin: generated
-  sources: "aozora edrdg engishiki hachidaishu haga-jinmei hdic honkoku ja-wikisource kokubunken kouigenji kradfile ndl-kotenseki ninjal-textdb nrct okinawa-go-jiten omoro-soshi oncoj oncoj-lexicon robbeetstriangulation ud unihan wiktionary-ain wiktionary-jpx-pro wiktionary-jpx-ryu-pro wiktionary-recon wiktionary-ryu"
+  sources: "ainu-ud aozora edrdg engishiki hachidaishu haga-jinmei hdic honkoku ja-wikisource kokubunken kouigenji kradfile ndl-kotenseki ninjal-textdb nrct okinawa-go-jiten omoro-soshi oncoj oncoj-lexicon robbeetstriangulation ud unihan wiktionary-ain wiktionary-jpx-pro wiktionary-jpx-ryu-pro wiktionary-recon wiktionary-ryu"
 ---
 
 # The Japanologist — the `japonic` desk
@@ -23,6 +23,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `ainu-ud` | Universal Dependencies for Ainu (Koichi Yasuoka) | attribution |
 | `aozora` | Aozora Bunko 青空文庫 — Japanese public-domain library (ruby-annotated text) | open |
 | `edrdg` | EDRDG — KANJIDIC2 + JMdict (Electronic Dictionary Research and Development Group) | attribution |
 | `engishiki` | Engishiki (延喜式) — the critical text of the National Museum of Japanese History, with translations | attribution |

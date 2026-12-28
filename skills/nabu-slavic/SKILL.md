@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: slavic
   origin: generated
-  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys mdz-protestant mk-wikisource old-serbian-diac pl-wikisource ponomar prague-bible-1488 prilit proiel pvl-collation ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-orv wiktionary-pox wiktionary-sh wiktionary-zle-ort wiktionary-zlw-ocs wiktionary-zlw-opl wiktionary-zlw-osk wiktionary-zlw-slv"
+  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys lupac-nt-1440 mdz-protestant mk-wikisource old-serbian-diac pl-wikisource ponomar prague-bible-1488 prilit proiel pvl-collation ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-orv wiktionary-pox wiktionary-sh wiktionary-zle-ort wiktionary-zlw-ocs wiktionary-zlw-opl wiktionary-zlw-osk wiktionary-zlw-slv"
 ---
 
 # The Slavicist — the `slavic` desk
@@ -43,6 +43,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `korba` | KorBa — manually annotated subcorpus 2.0 (17th–18th-c. Polish, IJP PAN) | attribution |
 | `korpus16` | Korpus 16 — the 16th-century Slovene Protestant writers (ZRC SAZU, fran.si) | attribution |
 | `litopys` | Izbornyk (litopys.org.ua) — the PD-edition subset: the Ipatiev chronicle + glossaries | open |
+| `lupac-nt-1440` | New Testament of Martin Lupáč (1440; ÖNB Cod. 3304) — HTR Winter School 2023/2024 Medieval Czech ground truth | attribution |
 | `mdz-protestant` | MDZ — 16th-century Slovene/Croatian Protestant prints, page OCR (Bayerische Staatsbibliothek) | open |
 | `mk-wikisource` | Macedonian Wikisource — the 19th-century cone (Миладиновци · Шапкарев · Цепенков · Пејчиновиќ · Крчовски · Пулевски) | attribution |
 | `old-serbian-diac` | UD_Old_Serbian-DiaC — the oldest Old Serbian charters, lemmatized and morphologically annotated (Vladimir Polomac) | attribution |

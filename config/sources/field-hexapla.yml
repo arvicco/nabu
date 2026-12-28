@@ -2,7 +2,7 @@ field-hexapla:   # 02-sources row 934
   adapter: Nabu::Adapters::FieldHexapla
   adopted: "2026-12-28"
   axes: [biblical]
-  wired: false  # flip after the first real sync is verified
+  wired: true
                  # bin/nabu enable field-hexapla, then bin/nabu sync
                  # field-hexapla (git, tag 1.1.0, sparse cone data/ +
                  # README.md + LICENSE.md + CITATION.cff, ~20 MB of JSON).

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: italic
   origin: generated
-  sources: "burman-concordance ceipom etruscan-loans isicily itant larth-etp lexicon-itant lexlep lexlep-words open-etruscan sabellic-loans tir tir-words ud wiktionary-cms wiktionary-osc wiktionary-recon wiktionary-spx wiktionary-xfa wiktionary-xlp wiktionary-xly wiktionary-xve"
+  sources: "burman-concordance ceipom etruscan-loans isicily itant larth-etp lexicon-itant lexlep lexlep-characters lexlep-words open-etruscan sabellic-loans tir tir-characters tir-words ud wiktionary-cms wiktionary-osc wiktionary-recon wiktionary-spx wiktionary-xfa wiktionary-xlp wiktionary-xly wiktionary-xve"
 ---
 
 # The Italicist — the `italic` desk
@@ -31,10 +31,12 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `larth-etp` | Larth ETP glossary — Etruscan vocabulary with POS and translations | attribution |
 | `lexicon-itant` | Lexicon ItAnt — the languages of ancient Italy (DigItAnt, CNR-ILC/UniFI; OntoLex-Lemon) | nc |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
+| `lexlep-characters` | Lexicon Leponticum — Character pages: the letters of the Lepontic alphabet (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
 | `open-etruscan` | OpenEtruscan — Etruscan Machine Learning Corpus (Zenodo 20075836) | attribution |
 | `sabellic-loans` | Sabellic → Latin loans — en.wiktionary curation (Oscan/Umbrian/Sabine) | attribution |
 | `tir` | Thesaurus Inscriptionum Raeticarum (TIR) — Raetic corpus of record (Univ. Vienna) | nc |
+| `tir-characters` | Thesaurus Inscriptionum Raeticarum — Character pages: the letters of the Raetic alphabets (Univ. Vienna) | nc |
 | `tir-words` | Thesaurus Inscriptionum Raeticarum — Raetic words and morphemes (Univ. Vienna) | nc |
 | `ud` | Universal Dependencies treebanks | nc |
 | `wiktionary-cms` | Wiktionary Messapic — kaikki.org machine-readable extract | attribution |

@@ -2,7 +2,7 @@ levy:   # 02-sources row 981
   adapter: Nabu::Adapters::Levy
   adopted: "2026-12-28"
   axes: [hebrew]
-  wired: false  # flip after the first real sync is verified
+  wired: true
                  # EXPECT 2 dictionary docs → levy-talmudim 19,503 entries
                  # (16,667 heb + 2,836 arc by Levy's "ch." label), 53,094
                  # citation rows (8,176 Tanakh verses onto oshb), 474 see

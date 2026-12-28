@@ -62,7 +62,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 50 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 52 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
@@ -77,6 +77,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | texts | attribution | 189 docs / 42,228 passages |
 | `compaul` | COMPAUL — the Old Latin witnesses of Romans, 1–2 Corinthians and Galatians | texts | attribution | 112 docs / 19,208 passages |
 | `coptic-scriptorium` | Coptic Scriptorium corpora | texts | nc | 502 docs / 74,778 passages |
+| `corpus-masoreticum` | Masorah notes of Corpus Masoreticum | texts | attribution | 18 docs / 26,969 passages |
 | `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0.6) | texts | nc | 1,001 docs / 52,895 passages |
 | `dtucph-sp` | The CACCHT Samaritan Pentateuch | texts | nc | 5 docs / 5,841 passages |
 | `ebible-pacific` | eBible.org Pacific Bibles | texts | open | 100 docs / 48,762 passages |
@@ -87,6 +88,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `etcbc-syrnt` | ETCBC SyrNT — the Syriac New Testament (SEDRA III export, Text-Fabric tf/0.1) | texts | nc | 27 docs / 7,957 passages |
 | `etcbc-targum` | ETCBC Targum Corpus | texts | nc | 47 docs / 26,077 passages |
 | `extrabiblical` | ETCBC extrabiblical | texts | nc | 13 docs / 1,800 passages |
+| `field-hexapla` | Field's Hexapla | texts | attribution | 39 docs / 15,791 passages |
 | `hebrew-lexicon` | OSHB Hebrew Lexicon | dictionary | attribution | 21,144 entries |
 | `hexapla` | Göttingen Hexapla Database | texts | nc | 19 docs / 16,302 passages |
 | `igntp` | IGNTP — transcriptions of Greek New Testament manuscripts (Ephesians, Galatians, Romans; GA 655) | texts | attribution | 560 docs / 115,710 passages |
@@ -117,7 +119,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `vulgate` | Biblia Sacra Vulgata Clementina | texts | open | 73 docs / 35,809 passages |
 | `wulfila` | Project Wulfila | texts | nc | 21 docs / 4,340 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `hbo` 56,151 · `grc` 17,979 · `gez` 3,999 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 763 · `osp` 456 · `lat` 222 · `chu` 153 … and 14 more (`nabu axis biblical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `hbo` 56,169 · `grc` 18,018 · `gez` 3,999 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 763 · `osp` 456 · `lat` 222 · `chu` 153 … and 14 more (`nabu axis biblical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 … and 35 more (`nabu axis biblical` lists all).
 

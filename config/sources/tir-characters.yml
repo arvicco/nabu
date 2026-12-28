@@ -5,7 +5,7 @@ tir-characters:
   kind: module   # machinery-only — the Raetic alphabets' letters on the sign card, zero document rows
   function: "Raetic letters — names, sounds and alphabet order on the sign card"   # the site's holdings cell (no numbers)
   axes: [epigraphy, italic]
-  wired: false   # awaiting the first real sync (2 api.php requests: the member list and one batch of 37 pages)
+  wired: true
   # The Character pages of the Thesaurus Inscriptionum Raeticarum
   # (tir.univie.ac.at): 37 pages of Category:Character (api.php
   # categoryinfo 2026-12-28), 35 with a {{character}} block — each letter,

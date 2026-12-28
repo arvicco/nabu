@@ -2,7 +2,7 @@ rune-poems:
   adapter: Nabu::Adapters::RunePoems
   adopted: "2026-12-28"
   axes: [germanic, epigraphy]
-  wired: false   # awaiting the first real sync (one GET of the raw page, ~15 KB)
+  wired: true
   # The Norwegian and Icelandic Rune Poems (Bruce Dickins, Runic and
   # Heroic Poems of the Old Teutonic Peoples, Cambridge 1915) from English
   # Wikisource's "Rune poems" page, fetched raw under /wiki/ (the robots

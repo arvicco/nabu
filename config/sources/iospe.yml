@@ -4,7 +4,7 @@ iospe:   # 02-sources row 9xx
   axes: [epigraphy, classical]
   siblings: ["-en", "-ru", "-uk"]  # record ids are <vol>.<n>[a-z] (2.1.1.15) — never these tails
   translations: true  # the -en/-ru/-uk translation siblings (English on 913 records, Russian 933)
-  wired: false   # first sync pending. Dry parse of commit e0d1215ffe9c (2026-12-28):
+  wired: true
                  # bin/nabu sync iospe — a sparse clone of
                  # kiln/webapps/ROOT/content/xml/tei/inscriptions/ and the two place
                  # authority lists (not the 87 MB Kiln application). EXPECT 3,462 docs

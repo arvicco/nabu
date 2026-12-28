@@ -60,7 +60,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-four answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
@@ -72,10 +72,12 @@ A source wears every desk it serves — these twenty-two answer this desk. Holdi
 | `larth-etp` | Larth ETP glossary | dictionary | attribution | 1,122 entries |
 | `lexicon-itant` | Lexicon ItAnt — the languages of ancient Italy (DigItAnt, CNR-ILC/UniFI; OntoLex-Lemon) | dictionary | nc | 809 entries |
 | `lexlep` | Lexicon Leponticum | inscriptions | nc | 494 docs / 570 passages |
+| `lexlep-characters` | Lexicon Leponticum | feature module | nc | Lepontic letters — names, sounds and alphabet order on the sign card |
 | `lexlep-words` | Lexicon Leponticum | dictionary | nc | 831 entries |
 | `open-etruscan` | OpenEtruscan — Etruscan Machine Learning Corpus (Zenodo 20075836) | inscriptions | attribution | 8,047 docs / 8,047 passages |
 | `sabellic-loans` | Sabellic → Latin loans | dictionary | attribution | 85 entries |
 | `tir` | Thesaurus Inscriptionum Raeticarum | inscriptions | nc | 389 docs / 434 passages |
+| `tir-characters` | Thesaurus Inscriptionum Raeticarum | feature module | nc | Raetic letters — names, sounds and alphabet order on the sign card |
 | `tir-words` | Thesaurus Inscriptionum Raeticarum | dictionary | nc | 165 entries |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `wiktionary-cms` | Wiktionary Messapic | dictionary | attribution | 14 entries |

@@ -106,6 +106,17 @@ sources:
     entries_display: '0'
     holdings: 73 documents / 24,834 passages
     canonical_display: 55 MB
+  ainu-ud:
+    name: Universal Dependencies for Ainu (Koichi Yasuoka)
+    license_class: attribution
+    documents: 13
+    documents_display: '13'
+    passages: 4324
+    passages_display: '4,324'
+    entries: 0
+    entries_display: '0'
+    holdings: 13 documents / 4,324 passages
+    canonical_display: 21 MB
   aio:
     name: AIO — Attic Inscriptions Online (British School at Athens)
     license_class: attribution
@@ -1139,6 +1150,17 @@ sources:
     entries_display: '0'
     holdings: 2,226 documents / 207,793 passages
     canonical_display: 9 MB
+  corpus-masoreticum:
+    name: Masorah notes of Corpus Masoreticum (BIMA), with German working translations
+    license_class: attribution
+    documents: 18
+    documents_display: '18'
+    passages: 26969
+    passages_display: '26,969'
+    entries: 0
+    entries_display: '0'
+    holdings: 18 documents / 26,969 passages
+    canonical_display: 256 MB
   corpus-oudfries:
     name: Corpus Oudfries — Old Frisian text witnesses c. 1200–1550, lemma+POS (INT/IvdNT)
     license_class: research_private
@@ -2176,6 +2198,18 @@ sources:
     entries_display: '0'
     holdings: 3 documents / 3,713 passages
     canonical_display: 2 MB
+  field-hexapla:
+    name: Field's Hexapla (Oxford 1875), all 39 books — a machine transcription (I.
+      M. Itkin, 1.1.0)
+    license_class: attribution
+    documents: 39
+    documents_display: '39'
+    passages: 15791
+    passages_display: '15,791'
+    entries: 0
+    entries_display: '0'
+    holdings: 39 documents / 15,791 passages
+    canonical_display: 24 MB
   first1k-greek:
     name: Open Greek and Latin — First1KGreek
     license_class: attribution
@@ -2950,6 +2984,18 @@ sources:
     entries_display: '0'
     holdings: 352 documents / 14,506 passages
     canonical_display: 61 MB
+  iospe:
+    name: IOSPE³ — Ancient Inscriptions of the Northern Black Sea, third edition (King's
+      College London and the Institute for the History of Material Culture, St Petersburg)
+    license_class: attribution
+    documents: 3462
+    documents_display: '3,462'
+    passages: 7600
+    passages_display: '7,600'
+    entries: 0
+    entries_display: '0'
+    holdings: 3,462 documents / 7,600 passages
+    canonical_display: 27 MB
   ipchg:
     name: IPCHG — Indiana Parsed Corpus of Historical (High) German
     license_class: attribution
@@ -3260,6 +3306,18 @@ sources:
     entries_display: '6,355'
     holdings: 6,355 entries
     canonical_display: "<1 MB"
+  krauss-lehnwoerter:
+    name: Krauss, Griechische und lateinische Lehnwörter im Talmud, Midrasch und Targum
+      (1899) — digital edition (Itkin)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 6329
+    entries_display: '6,329'
+    holdings: 6,329 entries
+    canonical_display: 38 MB
   krupnik:
     name: Krupnik & Silbermann, A Dictionary of the Talmud (London, 1927) — Sefaria
     license_class: open
@@ -3432,6 +3490,18 @@ sources:
     entries_display: '501'
     holdings: 501 entries
     canonical_display: "<1 MB"
+  levy:
+    name: Levy, Wörterbuch über die Talmudim und Midraschim and Chaldäisches Wörterbuch
+      über die Targumim — digital edition (Itkin)
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 26735
+    entries_display: '26,735'
+    holdings: 26,735 entries
+    canonical_display: 79 MB
   lexica:
     name: Perseus Lexica — LSJ + Lewis & Short
     license_class: attribution
@@ -3602,6 +3672,18 @@ sources:
     entries_display: '31,398'
     holdings: 31,398 entries
     canonical_display: 3 MB
+  lupac-nt-1440:
+    name: New Testament of Martin Lupáč (1440; ÖNB Cod. 3304) — HTR Winter School
+      2023/2024 Medieval Czech ground truth
+    license_class: attribution
+    documents: 10
+    documents_display: '10'
+    passages: 7686
+    passages_display: '7,686'
+    entries: 0
+    entries_display: '0'
+    holdings: 10 documents / 7,686 passages
+    canonical_display: 10 MB
   lzh-collection:
     name: nk2028 Classical Chinese Collection — Ming–Qing poetry collections (別集)
     license_class: open
@@ -5088,6 +5170,17 @@ sources:
     entries_display: '0'
     holdings: 30,647 documents / 30,645 passages
     canonical_display: 91 MB
+  rune-poems:
+    name: The Norwegian and Icelandic Rune Poems (Dickins 1915, English Wikisource)
+    license_class: attribution
+    documents: 2
+    documents_display: '2'
+    passages: 32
+    passages_display: '32'
+    entries: 0
+    entries_display: '0'
+    holdings: 2 documents / 32 passages
+    canonical_display: "<1 MB"
   runesdb:
     name: RuneS-DB — runic inscriptions of the Göttingen Academy project RuneS (TEI)
     license_class: attribution
@@ -8560,11 +8653,12 @@ shelves:
     - cllg-sc
     - dbbe
     - cag-tei
-    documents: 22705
-    documents_display: '22,705'
-    passages: 998907
-    passages_display: '998,907'
-    size_display: 22,705 / 998,907
+    - field-hexapla
+    documents: 22744
+    documents_display: '22,744'
+    passages: 1014698
+    passages_display: '1,014,698'
+    size_display: 22,744 / 1,014,698
   greek-silver:
     sources:
     - diorisis
@@ -8688,11 +8782,12 @@ shelves:
     sources:
     - aio
     - ircyr
-    documents: 9344
-    documents_display: '9,344'
-    passages: 82638
-    passages_display: '82,638'
-    size_display: 9,344 / 82,638
+    - iospe
+    documents: 12806
+    documents_display: '12,806'
+    passages: 90238
+    passages_display: '90,238'
+    size_display: 12,806 / 90,238
   armenian-inscriptions:
     sources:
     - armepic
@@ -8883,11 +8978,12 @@ shelves:
     - digital-mishnah
     - digital-mishnah-tosefta
     - ginza
-    documents: 26563
-    documents_display: '26,563'
-    passages: 2105838
-    passages_display: '2,105,838'
-    size_display: 26,563 / 2,105,838
+    - corpus-masoreticum
+    documents: 26581
+    documents_display: '26,581'
+    passages: 2132807
+    passages_display: '2,132,807'
+    size_display: 26,581 / 2,132,807
   elephantine:
     sources:
     - elephantine
@@ -9076,11 +9172,12 @@ shelves:
     - archiv-slav-phil
     - korpus16
     - birchbark
-    documents: 15961
-    documents_display: '15,961'
-    passages: 2413549
-    passages_display: '2,413,549'
-    size_display: 15,961 / 2,413,549
+    - lupac-nt-1440
+    documents: 15971
+    documents_display: '15,971'
+    passages: 2421235
+    passages_display: '2,421,235'
+    size_display: 15,971 / 2,421,235
   baltic-basque:
     sources:
     - senie
@@ -9250,11 +9347,12 @@ shelves:
     - farpahc
     - oic-htr
     - lnb-newspapers
-    documents: 136331
-    documents_display: '136,331'
-    passages: 8873278
-    passages_display: '8,873,278'
-    size_display: 136,331 / 8,873,278
+    - rune-poems
+    documents: 136333
+    documents_display: '136,333'
+    passages: 8873310
+    passages_display: '8,873,310'
+    size_display: 136,333 / 8,873,310
   africa:
     sources:
     - africa-pd
@@ -9290,12 +9388,13 @@ shelves:
     sources:
     - kytexts
     - nivkh-corpus
-    documents: 69
-    documents_display: '69'
-    passages: 4789
-    passages_display: '4,789'
-    size_display: 69 / 4,789
+    - ainu-ud
+    documents: 82
+    documents_display: '82'
+    passages: 9113
+    passages_display: '9,113'
+    size_display: 82 / 9,113
 disk:
-  canonical_display: 223 GB
+  canonical_display: 224 GB
   derived_display: 290 GB
   starter_display: 779 MB
