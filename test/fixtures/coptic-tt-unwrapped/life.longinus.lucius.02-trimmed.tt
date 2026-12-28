@@ -1,0 +1,78 @@
+<meta annotation="Julian Bogdani, Caroline Schroeder, Randy Komforty, Lance Martin, Amir Zeldes" author="unknown" Coptic_edition="Tito Orlandi, A. Campagnano, Vite dei monaci Phif e Longino. Milano, Cisalpino Goliardica, 1975, pp. 47-93 (Vita Longinis)" corpus="life.longinus.lucius" country="Egypt" document_cts_urn="urn:cts:copticLit:lives.longinus_lucius.paths_ed:10-16" entities="automatic" identities="checked" language="Sahidic Coptic" license="&lt;a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'&gt;CC BY-NC-SA 4.0&lt;/a&gt;" msItem_title="The Life of Longinus and Lucius" next="urn:cts:copticLit:lives.longinus_lucius.paths_ed:17-23" note="Digital, TEI-XML encoded text from the PATHS GitHub Repository September 2019." order="2" origDate_precision="accurate" parsing="automatic" paths_manuscripts="&lt;a href='http://paths.uniroma1.it/atlas/manuscripts/237'&gt;237&lt;/a&gt;" paths_works="&lt;a href='https://atlas.paths-erc.eu/works/418'&gt;418&lt;/a&gt;" people="Anthony the Great; Lazarus of Bethany; Paul of Thebes" places="Alexandria" previous="urn:cts:copticLit:lives.longinus_lucius.paths_ed:0-9" project="Coptic SCRIPTORIUM, CMCL, PATHS" redundant="no" segmentation="checked" source="PATHS, CMCL" source_info="&lt;a href='https://atlas.paths-erc.eu'&gt;PATHS&lt;/a&gt;, PATHS &lt;a href='https://github.com/paths-erc/coptic-texts/blob/master/cc0418.xml'&gt;GitHub Repository&lt;/a&gt;" tagging="automatic" title="Life of Longinus and Lucius part 2" translation="Randy Komforty" version_date="2025-11-25" version_n="6.2.0">
+<p_n p_n="15">
+<chapter_n chapter_n="15">
+<lb_n lb_n="12">
+<verse_n verse_n="8">
+<translation translation="...">
+<orig_group orig_group="ⲛⲉϣⲁϥϭⲛⲧϥ">
+<norm_group norm_group="ⲛⲉϣⲁϥϭⲛⲧϥ">
+<orig orig="ⲛⲉ">
+<norm xml:id="u1716" func="aux" head="#u1719" new_sent="true" pos="CPRET" lemma="ⲛⲉⲣⲉ" norm="ⲛⲉ">
+ⲛⲉ
+</norm>
+</orig>
+<orig orig="ϣⲁ">
+<norm xml:id="u1717" func="aux" head="#u1719" pos="AAOR" lemma="ϣⲁⲣⲉ" norm="ϣⲁ">
+ϣⲁ
+</norm>
+</orig>
+<orig orig="ϥ">
+<norm xml:id="u1718" func="nsubj" head="#u1719" pos="PPERS" lemma="ⲛⲧⲟϥ" norm="ϥ">
+ϥ
+</norm>
+</orig>
+<orig orig="ϭⲛⲧ">
+<norm xml:id="u1719" func="root" pos="V" lemma="ϭⲓⲛⲉ" norm="ϭⲛⲧ">
+ϭⲛⲧ
+</norm>
+</orig>
+<orig orig="ϥ">
+<norm xml:id="u1720" func="obj" head="#u1719" pos="PPERO" lemma="ⲛⲧⲟϥ" norm="ϥ">
+ϥ
+</norm>
+</orig>
+</norm_group>
+</orig_group>
+</orig_group>
+</translation>
+</verse_n>
+<translation translation="...">
+<lb_n lb_n="13">
+<orig_group orig_group="ⲁϥϫⲓ">
+<norm_group norm_group="ⲁϥϫⲓ">
+<orig orig="ⲁ">
+<norm xml:id="u1733" func="aux" head="#u1735" new_sent="true" pos="APST" lemma="ⲁ" norm="ⲁ">
+ⲁ
+</norm>
+</orig>
+<orig orig="ϥ">
+<norm xml:id="u1734" func="nsubj" head="#u1735" pos="PPERS" lemma="ⲛⲧⲟϥ" norm="ϥ">
+ϥ
+</norm>
+</orig>
+<multiword multiword="ϫⲓ ⲡ ⲟⲩⲱ">
+<orig orig="ϫⲓ">
+<norm xml:id="u1735" func="root" pos="V" lemma="ϫⲓ" norm="ϫⲓ">
+ϫⲓ
+</norm>
+</orig>
+</norm_group>
+</orig_group>
+</translation>
+<verse_n verse_n="9">
+<translation translation="...">
+<orig_group orig_group="ⲁⲛⲟⲕ">
+<norm_group norm_group="ⲁⲛⲟⲕ">
+<orig orig="ⲁⲛⲟⲕ">
+<norm xml:id="u1781" func="dislocated" head="#u1785" new_sent="true" pos="PPERI" lemma="ⲁⲛⲟⲕ" norm="ⲁⲛⲟⲕ">
+ⲁⲛⲟⲕ
+</norm>
+</orig>
+</norm_group>
+</orig_group>
+</lb_n>
+</translation>
+</verse_n>
+</chapter_n>
+</p_n>
+</meta>

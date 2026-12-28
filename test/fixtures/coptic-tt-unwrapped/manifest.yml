@@ -1,0 +1,10 @@
+# Nabu fixture manifest (schema: test/fixtures/perseus/manifest.yml). Built
+# from this directory's README.md.
+source: coptic-tt-unwrapped
+adapter_test: test/adapters/coptic_tt_parser_test.rb
+retrieved: 2026-12-28
+files:
+  - path: life.longinus.lucius.02-trimmed.tt
+    url: https://raw.githubusercontent.com/CopticScriptorium/corpora/v6.3.1/life-longinus-lucius/life.longinus.lucius_TT/life.longinus.lucius.02.tt
+    whole: false
+    trim: "upstream lines 1, 11485-11486, 13043, 13089-13119, 13205-13207, 13209-13230, 13580-13591, 16256-16261, each byte-identical (16,261 lines -> 78); cut from the local canonical tree at the v6.3.1 tag"
