@@ -6,6 +6,10 @@ require "json"
 require "uri"
 
 require_relative "ko_wikisource_mk_parser"
+require_relative "ko_wikisource_mk_markup"
+require_relative "ko_wikisource_mk_works"
+require_relative "ko_wikisource_mk_pages_tag"
+require_relative "source_read"
 require_relative "../fetch/wiki_fetch"
 require_relative "../fetch/zip_fetch"
 require_relative "../redirect_follow"
@@ -13,46 +17,61 @@ require_relative "../normalize"
 
 module Nabu
   module Adapters
-    # The Middle Korean vernacular shelf (P78-4 — the korean axis's
-    # vernacular leg, survey P47-s4): 용비어천가 (龍飛御天歌, Songs of the
-    # Dragons Flying to Heaven, 1447 — the first work ever printed in
-    # hangul) from Korean Wikisource. The hosted 1447 text is public
-    # domain ({{PD-old-100}} on the page); the wiki's transcription layer
-    # is CC BY-SA 4.0 → license_class attribution, credit the Wikisource
-    # contributors.
+    # The Middle Korean vernacular shelf (the korean axis's vernacular leg):
+    # the hangul prints of the fifteenth century, and one seventeenth-
+    # century recut, as Korean Wikisource keys them. The hosted texts are
+    # public domain ({{PD-old-100}} / {{PD-old}} on the pages); the wiki's
+    # transcription layer is CC BY-SA 4.0 → license_class attribution,
+    # credit the Wikisource contributors.
     #
-    # == Scoping: a curated title list, not a category crawl
+    # == Scoping: a curated census, not a category crawl
     #
-    # ko.wikisource hangs no usable category over these works; WORKS maps
-    # our stable slug → the page title. The 2026-08-18 census: the WHOLE
-    # 용비어천가 lives on ONE page — {{머리말}} header (연도 = 1447, the
-    # machine date), a hanmun preface (序 + 進箋: paratext, outside the
-    # canto grain — a future revisit, not a claim), then all 125 cantos as
-    # == 제N장 == sections. 월인천강지곡 and 석보상절 stay OUT: their
-    # pages are <pages index=…/> scan transclusions or fragmentary
-    # (per-text audit in the P78-4 report) — they ride only when a
-    # completeness census passes.
+    # ko.wikisource hangs no usable category over these works; the census
+    # (KoWikisourceMkWorks — what is taken, skipped by rule and left out,
+    # with each work's date and its handbook) names the work pages. Two
+    # kinds of page hold the text: a WORK PAGE keyed in full (the Yongbi
+    # ŏch'ŏn'ga, the Sŏkpo sangjŏl vols. 20–21, the Kugŭppang ŏnhae), or a
+    # work page whose <pages index=… from=… to=…/> tags transclude the
+    # keyed SCAN PAGES (페이지:, ProofreadPage) of a facsimile (the Sŏkpo
+    # sangjŏl vol. 23, the Wŏrin sŏkpo vol. 25, the Hunmin chŏngŭm ŏnhae,
+    # the Naehun). The 1632 Tusi ŏnhae is read by its 24 volume Indexes
+    # directly (its work pages are one per poem; the Index is the volume).
     #
     # == The grain
     #
-    # Document = one work page (urn:nabu:ko-wikisource-mk:<slug>) — the
-    # page is the upstream unit of revision and fetch, and the canto (장)
-    # is the citation unit WITHIN the work, so cantos are passages, not
-    # 125 documents re-minted from one file. Per canto, in page order:
-    # the hanmun ruby verse ({{윗주|漢字|reading}} pairs, the 1447 print's
-    # parallel Chinese — language "lzh", the sillok/kanripo precedent,
-    # reading gloss riding as annotation), then the Middle Korean verse
-    # ({{옛한글 인라인|…}} lines — language "okm", ISO 639-3 Middle
-    # Korean, THE text of this shelf), urns <doc>:<n>:hanmun / <doc>:<n>.
-    # The MODERN Korean rendering (=== 현대어 ===) is part of the licensed
-    # page and is carried — as a translation ANNOTATION ("modern") on the
-    # MK passage, never as passage text: modern Korean must not masquerade
-    # as Middle Korean. The MK layer is complete across all 125 cantos;
-    # hanmun/modern coverage is per-canto community reality (34/29 of 125,
-    # content-based — cantos 32–34 carry empty layer-heading scaffolding).
+    # Document = one work page, or one Tusi volume
+    # (urn:nabu:ko-wikisource-mk:<slug>). Passages, per the work's grain:
+    #   cantos      the Yongbi ŏch'ŏn'ga (KoWikisourceMkParser): per canto
+    #               the hanmun ruby verse (<doc>:<n>:hanmun, lzh, reading
+    #               gloss as annotation) then the Middle Korean verse
+    #               (<doc>:<n>, okm; the modern rendering rides "modern",
+    #               never passage text)
+    #   lines       one keyed line of the work page (<doc>:<n>, the n-th
+    #               text line; the keyed lines run about a page side each
+    #               and can end mid-word, as upstream breaks them)
+    #   paragraphs  one blank-line paragraph (a prescription with its
+    #               rendering; a chapter heading is its own)
+    #   pages       one scan page (<doc>:<page>, "page" and "scan" ride);
+    #               a leaf the scans lack, keyed on the work page itself,
+    #               is <doc>:k<n> in page order
+    # Each unit splits into the print's layers (KoWikisourceMkMarkup): the
+    # vernacular main text (<doc>:<unit>, the work's language), the
+    # Chinese original where the print gives it (<doc>:<unit>:hanmun, lzh)
+    # and the interlinear commentary (<doc>:<unit>:note, the work's
+    # language) — the commentary never mixes into the main text. A unit
+    # with no text in any layer mints nothing.
+    #
+    # == Language and dates
+    #
+    # The Middle Korean works are okm with their composition dates (class
+    # composition), so the registry's date band stages them okm:lmk
+    # (1392–1599). The 1632 Tusi ŏnhae is "ko" dated 1632 from its Index's
+    # year field: the date band stages it ko:emod (Early Modern Korean,
+    # 1600–1893). Hanja keep their small-type readings inline as the
+    # prints set them (法법〮); kugyŏl particles likewise.
     #
     # == NFC facts (binding; verified empirically, survey P47-s4 + the
-    #    2026-08-18 fixture check)
+    #    2026-08-18 and 2026-12-28 fixture checks)
     #
     # - Hangul NFC is SAFE for Middle Korean: NO addition to
     #   Normalize::NFC_EXEMPT_LANGUAGES.
@@ -61,24 +80,25 @@ module Nabu
     #   U+302E/302F ride verbatim.
     # - Modern-L+V+archaic-T sequences PARTIALLY compose under NFC
     #   (U+1100 U+1161 U+11F0 → U+AC00 U+11F0) — canonically equivalent
-    #   and lossless, but codepoints can change at this boundary. On the
-    #   fixture revision all 250 MK lines are already NFC (byte-stable).
+    #   and lossless, but codepoints can change at this boundary.
     # - NEVER NFKC: it folds compatibility jamo (U+31xx) into conjoining
     #   jamo — destructive.
     # - Compatibility-jamo input (ㆍ typed as U+318D) is NOT NFC-equal to
     #   conjoining U+119E. Boundary decision: store what upstream has,
-    #   verbatim + NFC — no folding, no repair; if upstream ever mixes
-    #   jamo repertoires that is upstream reality, visible in the text.
+    #   verbatim + NFC — no folding, no repair.
     #
     # == Fetch
     #
-    # One batched api.php revisions GET for the curated titles (WikiFetch's
-    # envelope shape: title/pageid/ns/revid/timestamp/wikitext verbatim),
-    # written tmp+rename to pages/<slug>.json. A curated-title fetch only
-    # ever adds or replaces — nothing is upstream-doomed, so the
-    # mass-deletion breaker is passed an honest empty set. The pin is the
-    # sha256 of the slug→revid map (revid-driven change detection, the
-    # WikiFetch doctrine).
+    # api.php, sequential, WikiFetch's pause between requests: one batched
+    # revisions GET for the work pages; the Tusi Indexes' scan pages listed
+    # (list=allpages, the Page namespace, the Indexes' common prefix); the
+    # scan pages the tags name and the listing found, 50 titles a request.
+    # Envelopes (pages/<slug>.json: the work page's title/pageid/ns/revid/
+    # timestamp/wikitext verbatim, and "transcluded" — each scan page the
+    # same way — and "absent", the scan pages named but never created) are
+    # written tmp+rename. A curated census only ever adds or replaces —
+    # nothing is upstream-doomed, so the mass-deletion breaker is passed an
+    # honest empty set. The pin is the sha256 of every revid read.
     class KoWikisourceMk < Nabu::Adapter
       LANGUAGE = "okm"
       HANMUN_LANGUAGE = "lzh"
@@ -86,22 +106,38 @@ module Nabu
       API_URL = "https://ko.wikisource.org/w/api.php"
       STATE_FILE = ".ko-wikisource-fetch.json"
       PAGES_DIRNAME = "pages"
+      Works = KoWikisourceMkWorks
+      PagesTag = KoWikisourceMkPagesTag
 
-      # The curated scope (owner-adopted survey P47-s4): slug → page title.
-      # Adding a work = one row here + its completeness census in the PR.
-      WORKS = { "yongbieocheonga" => "용비어천가" }.freeze
+      # The read as the adapter declares it — what the run register prices
+      # a fetching sync from (`nabu runs price sync ko-wikisource-mk`).
+      def self.fetch_declaration = { requests: Works::FETCH_REQUESTS, delay: Nabu::WikiFetch::DELAY }
+
+      # One reading unit of a document: its id in the urn, its rendered text
+      # (layer marks in), the annotations it carries.
+      Unit = Data.define(:id, :text, :annotations)
+
+      # Keys that say where a unit stands (every layer's passage carries
+      # them); the rest ("sic", "editorial") ride the passage they concern.
+      PLACE_KEYS = %w[line page scan keyed_on_work_page].freeze
+
+      # const: api.php's anonymous cap of titles per revisions-content request
+      CONTENT_BATCH = 50
+      # const: api.php's anonymous cap of a list request
+      LIST_LIMIT = 500
 
       MANIFEST = Nabu::SourceManifest.new(
         id: "ko-wikisource-mk",
-        name: "용비어천가 — Middle Korean vernacular shelf (Korean Wikisource)",
-        license: "1447 text PD ({{PD-old-100}} on the page); transcription layer " \
+        name: "Middle Korean hangul prints — Korean Wikisource",
+        license: "texts PD ({{PD-old-100}} / {{PD-old}} on the pages); transcription layer " \
                  "Creative Commons Attribution-Share Alike 4.0 (api.php rightsinfo " \
                  "verbatim, verified 2026-08-18) — attribution, credit the contributors",
         license_class: "attribution",
         upstream_url: "https://ko.wikisource.org/wiki/용비어천가",
         parser_family: "ko-wikisource",
-        credit: "Korean Wikisource (ko.wikisource.org) contributors — 용비어천가 " \
-                "transcription, CC BY-SA 4.0"
+        credit: "Korean Wikisource (ko.wikisource.org) contributors — transcriptions of the " \
+                "Yongbi ŏch'ŏn'ga, Sŏkpo sangjŏl, Wŏrin sŏkpo, Hunmin chŏngŭm ŏnhae, Naehun, " \
+                "Kugŭppang ŏnhae and Tusi ŏnhae, CC BY-SA 4.0"
       )
 
       def self.manifest
@@ -120,28 +156,38 @@ module Nabu
       end
 
       # +http+ exists for construction-time injection symmetry; tests stub
-      # HTTP with WebMock (no network in tests, ever).
-      def initialize(http: Nabu::ZipFetch.default_http)
+      # HTTP with WebMock (no network in tests, ever). +delay+ is the pause
+      # between requests.
+      def initialize(http: Nabu::ZipFetch.default_http, delay: Nabu::WikiFetch::DELAY)
         super()
         @http = http
+        @delay = delay
+        @requests = 0
       end
 
       def fetch(workdir, progress: nil, force: false)
-        pages = fetch_pages
-        guard_mass_deletion!(workdir, [], force: force) # curated list: nothing is ever doomed
-        revids = WORKS.to_h { |slug, title| [slug, write_envelope!(workdir, slug, pages.fetch(title))] }
+        work_pages = fetch_work_pages
+        named = Works::WORKS.select { |work| work.grain == :pages }
+                            .to_h { |work| [work.slug, scan_titles(work_pages.fetch(work.title))] }
+        listed = list_tusi_pages
+        scans = fetch_revisions((named.values.flatten + listed.values.flatten).uniq)
+        guard_mass_deletion!(workdir, [], force: force) # curated census: nothing is ever doomed
+        revids = write_all!(workdir, work_pages, named, listed, scans)
         sha = Digest::SHA256.hexdigest(JSON.generate(revids.sort.to_h))
         write_state!(workdir, sha)
-        progress&.call("Fetched #{revids.size} curated page(s) from ko.wikisource\n")
+        progress&.call("Fetched #{work_pages.size} work page(s) and #{scans.size} scan page(s) " \
+                       "from ko.wikisource in #{@requests} request(s)\n")
         Nabu::FetchReport.new(sha: sha, fetched_at: Time.now,
-                              notes: "pages: #{revids.size} curated title(s), revid-pinned")
+                              notes: "#{work_pages.size} work pages, #{scans.size} scan pages, " \
+                                     "#{@requests} requests, revid-pinned")
       end
 
       def discover(workdir, &block)
         return enum_for(:discover, workdir) unless block
 
-        Dir.glob(File.join(workdir, PAGES_DIRNAME, "*.json")).each do |path|
-          slug = File.basename(path, ".json")
+        envelope_paths(workdir).each do |slug, path|
+          next if scans_only?(path)
+
           yield Nabu::DocumentRef.new(
             source_id: MANIFEST.id, id: "urn:nabu:#{MANIFEST.id}:#{slug}",
             path: File.expand_path(path), metadata: { "work" => slug }
@@ -150,21 +196,32 @@ module Nabu
       end
 
       # pages/*.json is the corpus; state file and attics are mechanics;
-      # anything else non-dot is a stray — loud.
+      # anything else non-dot is a stray — loud. Skipped by rule: a Tusi
+      # volume with no keyed scan page (the whole document), and within the
+      # envelopes each scan page without text (quality 0) or never created.
       def discovery_skips(workdir)
         strays = stray_files(workdir)
+        rules = rule_skips(workdir)
         Nabu::Adapter::DiscoverySkips.new(
-          unrecognized: strays.size,
-          notes: strays.map { |path| "non-corpus file: #{path}" }
+          skipped_by_rule: rules.size, unrecognized: strays.size,
+          notes: rules + strays.map { |path| "non-corpus file: #{path}" }
         )
       end
 
       def parse(document_ref)
         envelope = read_envelope(document_ref.path)
-        work = parser.parse(envelope.fetch("wikitext"))
-        raise Nabu::ParseError, "#{document_ref.path}: no cantos parsed" if work.cantos.empty?
+        slug = document_ref.metadata&.fetch("work", nil) || File.basename(document_ref.path, ".json")
+        work = Works::BY_SLUG[slug] or raise Nabu::ParseError, "#{document_ref.path}: no census row for #{slug}"
+        return parse_cantos(document_ref, envelope) if work.grain == :cantos
 
-        build_document(document_ref, envelope, work)
+        document = new_document(document_ref, work)
+        units = units_for(work, envelope)
+        layers = markup.layers(units.map(&:text), layout: work.layout)
+        units.zip(layers).flat_map { |unit, layer| unit_passages(document_ref, work, unit, layer) }
+                         .each_with_index { |passage, sequence| document << passage.call(sequence) }
+        raise Nabu::ParseError, "#{document_ref.path}: no text in any unit" if document.none?
+
+        document
       rescue Nabu::ValidationError => e
         raise Nabu::ParseError, "#{document_ref.path}: #{e.message}"
       end
@@ -175,37 +232,106 @@ module Nabu
         @parser ||= KoWikisourceMkParser.new
       end
 
+      def markup
+        @markup ||= KoWikisourceMkMarkup.new
+      end
+
       # -- fetch -----------------------------------------------------------------
 
-      # One batched revisions request (≤50 titles — the api.php cap; WORKS
-      # stays far under it), title → page hash.
-      def fetch_pages
-        payload = get_json(
-          "action" => "query", "format" => "json", "prop" => "revisions",
-          "rvprop" => "content|ids|timestamp", "rvslots" => "main",
-          "titles" => WORKS.values.join("|")
-        )
-        pages = (payload.dig("query", "pages") || {}).values.to_h { |page| [page["title"], page] }
-        missing = WORKS.values - pages.keys
+      # The work pages, one batched request (title → page hash).
+      def fetch_work_pages
+        titles = Works::WORKS.map(&:title)
+        pages = query_pages(titles)
+        missing = titles - pages.keys
         raise Nabu::FetchError, "ko.wikisource is missing curated page(s): #{missing.join(', ')}" unless missing.empty?
 
         pages
       end
 
-      def write_envelope!(workdir, slug, page)
+      # The scan pages a work page's <pages> tags name, in tag order.
+      def scan_titles(page)
+        PagesTag.scan(wikitext_of(page)).flat_map(&:titles).uniq
+      end
+
+      # The Tusi Indexes' scan pages that exist upstream, slug → titles.
+      def list_tusi_pages
+        titles = []
+        continue = {}
+        loop do
+          payload = get_json({ "action" => "query", "format" => "json", "list" => "allpages",
+                               "apnamespace" => Works::PAGE_NS.to_s, "apprefix" => Works::TUSI_PREFIX,
+                               "aplimit" => LIST_LIMIT.to_s }.merge(continue))
+          titles.concat((payload.dig("query", "allpages") || []).map { |row| row["title"] })
+          continue = payload["continue"] or break
+        end
+        Works::TUSI.to_h do |work|
+          index = work.title.delete_prefix("색인:")
+          [work.slug, titles.select { |t| t.start_with?("#{Works::PAGE_PREFIX}#{index}/") }
+                            .sort_by { |t| t[%r{/(\d+)\z}, 1].to_i }]
+        end
+      end
+
+      # Revisions of +titles+, 50 a request: title → page hash (a title
+      # upstream never created comes back "missing" and stays out).
+      def fetch_revisions(titles)
+        titles.each_slice(CONTENT_BATCH).with_object({}) do |batch, out|
+          query_pages(batch).each { |title, page| out[title] = page unless page.key?("missing") }
+        end
+      end
+
+      def query_pages(titles)
+        payload = get_json("action" => "query", "format" => "json", "prop" => "revisions",
+                           "rvprop" => "content|ids|timestamp", "rvslots" => "main",
+                           "titles" => titles.join("|"))
+        pages = (payload.dig("query", "pages") || {}).values.to_h { |page| [page["title"], page] }
+        (payload.dig("query", "normalized") || []).each do |row|
+          pages[row["from"]] = pages[row["to"]] if pages.key?(row["to"])
+        end
+        pages
+      end
+
+      def write_all!(workdir, work_pages, named, listed, scans)
+        revids = {}
+        Works::WORKS.each do |work|
+          envelope = page_envelope(work_pages.fetch(work.title))
+          if work.grain == :pages
+            titles = named.fetch(work.slug)
+            envelope["transcluded"] = titles.filter_map { |t| scans[t] && page_envelope(scans[t]) }
+            envelope["absent"] = titles.reject { |t| scans.key?(t) }
+          end
+          revids[work.slug] = envelope_revids(envelope)
+          write_envelope!(workdir, work.slug, envelope)
+        end
+        Works::TUSI.each do |work|
+          envelope = { "title" => work.title, "wikitext" => "",
+                       "transcluded" => listed.fetch(work.slug).filter_map { |t| scans[t] && page_envelope(scans[t]) },
+                       "absent" => [] }
+          revids[work.slug] = envelope_revids(envelope)
+          write_envelope!(workdir, work.slug, envelope)
+        end
+        revids
+      end
+
+      def page_envelope(page)
         revision = page.dig("revisions", 0) or
           raise Nabu::FetchError, "ko.wikisource returned no revision for #{page['title']}"
-        envelope = {
-          "title" => page.fetch("title"), "pageid" => page["pageid"], "ns" => page["ns"] || 0,
+        { "title" => page.fetch("title"), "pageid" => page["pageid"], "ns" => page["ns"] || 0,
           "revid" => revision["revid"], "timestamp" => revision["timestamp"],
-          "wikitext" => revision.dig("slots", "main", "*").to_s
-        }
+          "wikitext" => revision.dig("slots", "main", "*").to_s }
+      end
+
+      def envelope_revids(envelope)
+        [envelope["revid"], *Array(envelope["transcluded"]).map { |page| page["revid"] }]
+      end
+
+      def wikitext_of(page) = page.dig("revisions", 0, "slots", "main", "*").to_s
+
+      def write_envelope!(workdir, slug, envelope)
         dir = File.join(workdir, PAGES_DIRNAME)
         FileUtils.mkdir_p(dir)
         target = File.join(dir, "#{slug}.json")
         File.binwrite("#{target}.tmp", "#{JSON.pretty_generate(envelope)}\n")
         File.rename("#{target}.tmp", target)
-        envelope["revid"]
       end
 
       def write_state!(workdir, sha)
@@ -215,6 +341,8 @@ module Nabu
       end
 
       def get_json(params)
+        sleep(@delay) if @requests.positive? && @delay.positive?
+        @requests += 1
         url = "#{API_URL}?#{URI.encode_www_form(params)}"
         response, = Nabu::RedirectFollow.get(url, http: @http, error: Nabu::FetchError,
                                                   headers: { "User-Agent" => Nabu::WikiFetch::USER_AGENT })
@@ -228,6 +356,29 @@ module Nabu
 
       # -- discovery mechanics -----------------------------------------------------
 
+      def envelope_paths(workdir)
+        Dir.glob(File.join(workdir, PAGES_DIRNAME, "*.json")).map { |path| [File.basename(path, ".json"), path] }
+      end
+
+      # A Tusi volume whose Index has no keyed scan page (scans only).
+      def scans_only?(path)
+        return false unless File.basename(path).start_with?("tusi-")
+
+        envelope = read_envelope(path)
+        envelope["wikitext"].strip.empty? && Array(envelope["transcluded"]).empty?
+      end
+
+      def rule_skips(workdir)
+        envelope_paths(workdir).flat_map do |slug, path|
+          next ["scans only, no keyed page: #{slug}"] if scans_only?(path)
+
+          envelope = read_envelope(path)
+          blank = Array(envelope["transcluded"]).select { |page| PagesTag.blank?(page["wikitext"]) }
+          blank.map { |page| "scan page without text (quality 0): #{page['title']}" } +
+            Array(envelope["absent"]).map { |title| "scan page never created upstream: #{title}" }
+        end
+      end
+
       def stray_files(workdir)
         Dir.glob(File.join(workdir, "**", "*"))
            .select { |path| File.file?(path) }
@@ -239,10 +390,10 @@ module Nabu
            .sort
       end
 
-      # -- parse -----------------------------------------------------------------
+      # -- parse: units ----------------------------------------------------------
 
       def read_envelope(path)
-        envelope = JSON.parse(File.read(path))
+        envelope = JSON.parse(SourceRead.utf8_file(path, label: "ko-wikisource-mk envelope"))
         raise Nabu::ParseError, "#{path}: page envelope has no wikitext" unless envelope["wikitext"].is_a?(String)
 
         envelope
@@ -250,7 +401,150 @@ module Nabu
         raise Nabu::ParseError, "#{path}: unreadable page envelope: #{e.message}"
       end
 
-      def build_document(document_ref, envelope, work)
+      # The page's text before its licence section.
+      def body_of(wikitext) = wikitext.split(/^==\s*(?:저작권|라이선스)\s*==/).first.to_s
+
+      def units_for(work, envelope)
+        case work.grain
+        when :lines then line_units(envelope)
+        when :paragraphs then paragraph_units(envelope)
+        when :pages then page_units(envelope)
+        when :index then index_units(envelope)
+        end
+      end
+
+      # The keyed lines of the page (rendered whole: a template may run on
+      # across a line end).
+      def line_units(envelope)
+        rendered = markup.render(body_of(envelope["wikitext"]))
+        visible(rendered.text.split("\n")).each_with_index.map do |text, i|
+          Unit.new(id: (i + 1).to_s, text: text, annotations: { "line" => i + 1 })
+        end
+      end
+
+      # A chapter heading stands apart from the paragraph under it; each
+      # paragraph is rendered on its own (its "sic" forms ride it).
+      def paragraph_units(envelope)
+        body = body_of(envelope["wikitext"]).gsub(/^(=+[^=\n].*?=+)[ \t]*$/) { "\n#{Regexp.last_match(1)}\n" }
+        paragraphs = body.split(/\n[ \t]*\n/).map { |raw| markup.render(raw) }
+        paragraphs.reject { |rendered| blank?(rendered.text) }.each_with_index.map do |rendered, i|
+          unit_for((i + 1).to_s, [rendered], {})
+        end
+      end
+
+      def visible(texts) = texts.reject { |text| blank?(text) }
+
+      def blank?(text) = text.delete(KoWikisourceMkMarkup::MARKS).strip.empty?
+
+      # The work page in order: each <pages> tag's scan pages (a page named
+      # twice — two sections of one leaf — is one unit), and the keyed
+      # stretches between tags (a leaf the scans lack, keyed from another
+      # copy on the work page itself).
+      def page_units(envelope)
+        scans = Array(envelope["transcluded"]).to_h { |page| [page["title"], page] }
+        parts = {}
+        keyed = 0
+        PagesTag.split(body_of(envelope["wikitext"])).each do |piece|
+          if piece.is_a?(PagesTag)
+            piece.slices(scans).each { |title, text| add_scan_part(parts, title, text) }
+          else
+            rendered = keyed_render(piece) or next
+            keyed += 1
+            parts["k#{keyed}"] = { annotations: { "keyed_on_work_page" => true }, rendered: [rendered] }
+          end
+        end
+        parts.map { |id, part| unit_for(id, part[:rendered], part[:annotations]) }
+      end
+
+      def index_units(envelope)
+        parts = {}
+        Array(envelope["transcluded"]).each do |page|
+          add_scan_part(parts, page["title"], PagesTag.content(page["wikitext"]))
+        end
+        parts.map { |id, part| unit_for(id, part[:rendered], part[:annotations]) }
+      end
+
+      def add_scan_part(parts, title, text)
+        number = title[%r{/(\d+)\z}, 1] or return
+        rendered = markup.render(text)
+        if parts.key?(number)
+          parts[number][:rendered] << rendered
+        else
+          scan = title.delete_prefix(Works::PAGE_PREFIX).sub(%r{/\d+\z}, "")
+          parts[number] = { annotations: { "page" => number.to_i, "scan" => scan }, rendered: [rendered] }
+        end
+      end
+
+      # Work-page text between tags: the wiki's own headings and header go;
+      # what is left, if anything, is keyed text.
+      def keyed_render(piece)
+        stripped = piece.gsub(/\{\{(?:판본 )?머리말.*?^\}\}/m, "").gsub(/^=+[^=\n].*?=+[ \t]*$/, "")
+        rendered = markup.render(stripped)
+        blank?(rendered.text) ? nil : rendered
+      end
+
+      def unit_for(id, rendered, annotations)
+        notes = annotations.dup
+        sic = rendered.flat_map(&:sic)
+        editorial = rendered.flat_map(&:editorial)
+        notes["sic"] = sic.join("\n") if sic.any?
+        notes["editorial"] = editorial.join("\n") if editorial.any?
+        Unit.new(id: id, text: rendered.map(&:text).join("\n"), annotations: notes)
+      end
+
+      # -- parse: passages -------------------------------------------------------
+
+      def new_document(document_ref, work)
+        metadata = { "date" => work.date, "witness" => work.witness }.compact
+        Nabu::Document.new(
+          urn: document_ref.id, language: work.language, canonical_path: document_ref.path,
+          title: Nabu::Normalize.nfc(document_title(work)), metadata: metadata
+        )
+      end
+
+      # The work page's title with its volume (석보상절 권20); a Tusi
+      # volume by its number.
+      def document_title(work)
+        return "두시언해 중간본 권#{work.slug[/\d+\z/].to_i}" if work.grain == :index
+
+        work.title.tr("/", " ")
+      end
+
+      # The unit's non-empty layers in page order — the Chinese original,
+      # the vernacular main text, the commentary — as passage builders
+      # awaiting their sequence. The keyer's "sic" forms and the editors'
+      # notes ride the main text (else the unit's first layer).
+      def unit_passages(document_ref, work, unit, layer)
+        base = "#{document_ref.id}:#{unit.id}"
+        layers = [[layer.hanmun, "#{base}:hanmun", HANMUN_LANGUAGE],
+                  [layer.main, base, work.language],
+                  [layer.note, "#{base}:note", work.language]].reject { |text, _, _| text.empty? }
+        host = layers.find { |_, urn, _| urn == base } || layers.first
+        place = nfc_values(unit.annotations.slice(*PLACE_KEYS))
+        full = nfc_values(unit.annotations)
+        layers.map do |text, urn, language|
+          annotations = urn == host&.at(1) ? full : place
+          lambda do |sequence|
+            Nabu::Passage.new(urn: urn, language: language, text: Nabu::Normalize.nfc(text),
+                              sequence: sequence, annotations: annotations)
+          end
+        end
+      end
+
+      def nfc_values(annotations)
+        annotations.transform_values { |value| value.is_a?(String) ? Nabu::Normalize.nfc(value) : value }
+      end
+
+      # -- parse: the Yongbi ŏch'ŏn'ga --------------------------------------------
+
+      def parse_cantos(document_ref, envelope)
+        work = parser.parse(envelope.fetch("wikitext"))
+        raise Nabu::ParseError, "#{document_ref.path}: no cantos parsed" if work.cantos.empty?
+
+        build_canto_document(document_ref, envelope, work)
+      end
+
+      def build_canto_document(document_ref, envelope, work)
         document = Nabu::Document.new(
           urn: document_ref.id, language: LANGUAGE, canonical_path: document_ref.path,
           title: Nabu::Normalize.nfc(work.title || envelope.fetch("title")),

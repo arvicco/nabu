@@ -1,17 +1,20 @@
 # Nabu fixture manifest (P5-4). Schema documented in
 # test/fixtures/perseus/manifest.yml.
 #
-# API-ENVELOPE PROVENANCE (the lexlep precedent). Retrieved 2026-08-18
-# from https://ko.wikisource.org/w/api.php in the fetcher's own shape
-# (prop=revisions&rvprop=content|ids|timestamp&rvslots=main); the page
-# file is the adapter's per-page envelope with the API's wikitext
-# byte-verbatim inside. A raw re-GET returns upstream's CURRENT revid —
-# a living wiki — so the entry is refetchable: false: `fixtures:check`
-# skips it and `fixtures:refresh` refuses to touch it; drift is caught
-# by the revid-driven fetch itself at any real re-sync.
+# API-ENVELOPE PROVENANCE (the lexlep precedent). Every page file is the
+# adapter's per-document envelope with upstream's wikitext byte-verbatim
+# inside. A raw re-GET returns upstream's CURRENT revid — a living wiki —
+# so every entry is refetchable: false: `fixtures:check` skips it and
+# `fixtures:refresh` refuses to touch it; drift is caught by the
+# revid-driven fetch itself at any real re-sync. The yongbieocheonga
+# envelope came from api.php (2026-08-18); the others (2026-12-28) were
+# pinned through the article path (/wiki/<title> for the ids,
+# /wiki/<title>?action=raw&oldid=<revid> for that revision's wikitext),
+# so their "timestamp" is null. adapter_test stays null: the 2026-12-28
+# members are trims (README "The members").
 source: ko-wikisource-mk
-adapter_test: test/adapters/ko_wikisource_mk_test.rb
-retrieved: 2026-08-18
+adapter_test: null
+retrieved: 2026-12-28
 files:
   - path: pages/yongbieocheonga.json
     refetchable: false
@@ -20,4 +23,77 @@ files:
       upstream serves current revids, not this snapshot
     upstream: https://ko.wikisource.org/wiki/용비어천가
     copied: 2026-08-18
+    whole: true
+  - path: pages/seokbo-sangjeol-20.json
+    refetchable: false
+    provenance: api-envelope
+    reason: adapter envelope around revid 415985 of 석보상절/권20; upstream serves current revids
+    upstream: https://ko.wikisource.org/wiki/석보상절/권20
+    copied: 2026-12-28
+    whole: false
+    trim: the header, keyed lines 1–4 and the last four of the 106 (lines 5–102 cut), the licence
+  - path: pages/seokbo-sangjeol-23.json
+    refetchable: false
+    provenance: api-envelope
+    reason: adapter envelope around revid 418883 of 석보상절/권23 and its scan pages; current revids differ
+    upstream: https://ko.wikisource.org/wiki/석보상절/권23
+    copied: 2026-12-28
+    whole: false
+    trim: the <pages> tag cut from "from=3 to=120" to "from=3 to=7"; scan pages 3–7 verbatim
+  - path: pages/hunmin-jeongeum-eonhae.json
+    refetchable: false
+    provenance: api-envelope
+    reason: adapter envelope around revid 460083 of 훈민정음언해 and its scan pages; current revids differ
+    upstream: https://ko.wikisource.org/wiki/훈민정음언해
+    copied: 2026-12-28
+    whole: false
+    trim: the <pages> tag cut from "from=3 to=32" to "from=3 to=4"; scan pages 3–4 verbatim
+  - path: pages/naehun-seo.json
+    refetchable: false
+    provenance: api-envelope
+    reason: adapter envelope around revid 414426 of 내훈/서 and its scan pages; current revids differ
+    upstream: https://ko.wikisource.org/wiki/내훈/서
+    copied: 2026-12-28
+    whole: false
+    trim: tags cut to pages 2–2 (was 2–8) and 11–11 (was 10–11); the keyed leaf and page 9 whole
+  - path: pages/naehun-1.json
+    refetchable: false
+    provenance: api-envelope
+    reason: adapter envelope around revid 413668 of 내훈/권1 and its scan pages; current revids differ
+    upstream: https://ko.wikisource.org/wiki/내훈/권1
+    copied: 2026-12-28
+    whole: false
+    trim: the 언행장 tag (11–45) cut to page 11 plus a page-45 tag ending at the section; the 효친장 tag
+      (45–76) cut to page 45; the 혼례장 tag dropped
+  - path: pages/gugeupbang-eonhae-sang.json
+    refetchable: false
+    provenance: api-envelope
+    reason: adapter envelope around revid 465026 of 구급방언해/상; upstream serves current revids
+    upstream: https://ko.wikisource.org/wiki/구급방언해/상
+    copied: 2026-12-28
+    whole: false
+    trim: the header, the first chapter heading and its first paragraphs, and the 壽域神方 paragraph of
+      chapter 3; the rest cut
+  - path: pages/gugeupbang-eonhae-ha.json
+    refetchable: false
+    provenance: api-envelope
+    reason: adapter envelope around revid 458786 of 구급방언해/하; upstream serves current revids
+    upstream: https://ko.wikisource.org/wiki/구급방언해/하
+    copied: 2026-12-28
+    whole: false
+    trim: the header, the first chapter heading and its first paragraphs; the rest cut
+  - path: pages/tusi-eonhae-1632-01.json
+    refetchable: false
+    provenance: api-envelope
+    reason: adapter envelope around the scan pages 9 and 10 of 언역 분류두공부시 (001).pdf; current revids differ
+    upstream: https://ko.wikisource.org/wiki/색인:언역_분류두공부시_(001).pdf
+    copied: 2026-12-28
+    whole: false
+    trim: two of the Index's 63 scan pages
+  - path: pages/tusi-eonhae-1632-13.json
+    refetchable: false
+    provenance: api-envelope
+    reason: the adapter's envelope for a volume whose Index holds no keyed page (no upstream bytes)
+    upstream: https://ko.wikisource.org/wiki/색인:언역_분류두공부시_(013).pdf
+    copied: 2026-12-28
     whole: true
