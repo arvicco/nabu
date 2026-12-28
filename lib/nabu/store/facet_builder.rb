@@ -192,6 +192,14 @@ module Nabu
             rows.insert(document_id: document_id, facet: facet, value: entry, raw: nil)
             next
           end
+          # A bare array is the plural claim without a raw (the DIGAR
+          # books' genre headings): one row per distinct non-empty value.
+          if entry.is_a?(Array)
+            entry.map(&:to_s).reject { |value| value.strip.empty? }.uniq.each do |value|
+              rows.insert(document_id: document_id, facet: facet, value: value, raw: nil)
+            end
+            next
+          end
           next unless entry.is_a?(Hash)
 
           values = entry.key?("values") ? Array(entry["values"]) : [entry["value"]]
