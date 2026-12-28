@@ -84,8 +84,8 @@ module Nabu
                    gram_size: Parallels::GRAM_SIZE, pool: nil)
         @admitted = []
         page = super
-        return page if scores.empty?
-
+        # Read even for an empty answer: the same statements whatever the
+        # library's size (two indexed reads).
         below = contemporaries_below(page, scores, matched, anchor_document_id: anchor_document_id,
                                                             lang: lang, license: license, limit: limit, scope: scope)
         return page if below.empty?
@@ -96,20 +96,19 @@ module Nabu
       end
 
       # The rows (candidate_rows) of the strong passages below the cut whose
-      # document is dated at the anchor's point, at most +limit+ documents.
+      # document is dated inside the anchor's own date, at most +limit+
+      # documents. The anchor and the candidates are dated in one read.
       def contemporaries_below(page, scores, matched, anchor_document_id:, lang:, license:, limit:, scope:)
-        span = anchor_span(anchor_document_id) or return []
-
         weakest = page.map(&:score).min
         strong = scores.select { |pid, score| ParallelsContemporaries.strong?(matched[pid], score, weakest: weakest) }
                        .keys.sort_by { |pid| [-scores[pid], pid] }.first(CHECKED)
-        return [] if strong.empty?
-
         documents = passage_documents(strong)
         held = passage_documents_by_urn(page.map(&:urn)).values.to_set << anchor_document_id
         documents.reject! { |_pid, document_id| held.include?(document_id) }
-        dates = Precedence.points(@catalog, documents.values.uniq)
-        same = documents.select { |_pid, document_id| (point = dates[document_id]) && span.cover?(point) }.keys
+        dates = Precedence.point_details(@catalog, [anchor_document_id, *documents.values].uniq)
+        span = era(dates[anchor_document_id]) or return []
+
+        same = documents.select { |_pid, document_id| (point = dates[document_id]) && span.cover?(point.year) }.keys
         return [] if same.empty?
 
         rows = candidate_rows(same, lang: lang, license: license, scope: scope)
@@ -118,13 +117,11 @@ module Nabu
             .flat_map(&:last)
       end
 
-      # The anchor's own date as a range of years: from the point that dates
-      # it to the latest bound of that tier's rows (an era's end), or nil
-      # when nothing dates it.
-      def anchor_span(document_id)
-        point = Precedence.point_details(@catalog, [document_id])[document_id] or return nil
-
-        point.year..[point.last || point.year, point.year].max
+      # A Precedence::Point as a range of years: from the point that dates
+      # the text to the latest bound of that tier's rows (an era's end), or
+      # nil when nothing dates it.
+      def era(point)
+        point && (point.year..[point.last || point.year, point.year].max)
       end
 
       # One hit per document of +rows+, best first (Parallels#document_hit).
@@ -134,18 +131,12 @@ module Nabu
             .sort_by { |hit| [-hit.score, hit.urn] }
       end
 
-      # passage id => document id.
-      def passage_documents(ids)
-        ids.each_slice(Precedence::SLICE).with_object({}) do |slice, out|
-          out.merge!(@catalog[:passages].where(id: slice).select_hash(:id, :document_id))
-        end
-      end
+      # passage id => document id: one read (at most CHECKED ids), made
+      # whether or not any passage is strong, so an answer reads the same
+      # statements whatever the library's size.
+      def passage_documents(ids) = @catalog[:passages].where(id: ids).select_hash(:id, :document_id)
 
-      def passage_documents_by_urn(urns)
-        return {} if urns.empty?
-
-        @catalog[:passages].where(urn: urns).select_hash(:urn, :document_id)
-      end
+      def passage_documents_by_urn(urns) = @catalog[:passages].where(urn: urns).select_hash(:urn, :document_id)
     end
   end
 end
