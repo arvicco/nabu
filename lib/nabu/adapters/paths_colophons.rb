@@ -2,6 +2,7 @@
 
 require "nokogiri"
 require_relative "source_read"
+require_relative "../calendar_eras"
 require_relative "../fetch/zip_fetch"
 
 module Nabu
@@ -75,11 +76,17 @@ module Nabu
     #   numeral beside it. CONVERSION: AM year Y began 1 Thoth (29 August)
     #   of 283+Y CE and ended in 284+Y, so the envelope is the signed-year
     #   pair (283+Y, 284+Y); several stated era years envelope min..max.
-    #   Month and day ride raw (never a sub-year bound); the Hijra
-    #   (ⲥⲁⲣⲁⲕⲏⲛⲱⲛ), world-era and indiction dates beside them are NOT
-    #   converted (declared: the era-of-the-martyrs year is the copy date;
-    #   the others ride in the raw snippet). An era formula whose numeral
-    #   is lost or unreadable dates nothing.
+    #   The editors' expanded abbreviation ("ⲙ(ⲁ)ⲣ(ⲧⲩⲣⲱⲛ)") reads whole.
+    #   Month and day ride raw (never a sub-year bound). The Hijra
+    #   ("ἔτους Σαρακηνῶν", ⲥⲁⲣⲁⲕⲏⲛⲱⲛ) and the Alexandrian world era ("τοῦ
+    #   κόσμου", "ⲭⲣ(ⲟⲛⲟⲥ) ⲁⲇⲁⲙ") convert through Nabu::CalendarEras: they
+    #   bound a colophon that states no martyrs' year (seven do), and
+    #   beside a martyrs' year they ride converted in the raw without
+    #   moving the bounds (two colophons disagree by one to eight years —
+    #   colophon 80's AH 560 against its AM 883/889). An indiction states
+    #   the year's place in a fifteen-year cycle, not a year: it converts
+    #   to nothing and stays in the text. An era formula whose numeral is
+    #   lost, unreadable or behind an emptied lacuna dates nothing.
     # - Places: every <placeName> with its type (city_village,
     #   district_nomos, monastery …) and its PAThs place id as "paths_id"
     #   (paths.places.N — the PAThs gazetteer, no Trismegistos or Pleiades
@@ -104,8 +111,10 @@ module Nabu
     # one <p>, 16 two, 104 eight), 0 errors; 7 skipped by rule (the 4
     # Scriptorium-held lives + paths-schema.xsd, README.md, .gitignore),
     # 0 unrecognized. 43 documents dated by their era year (AM 539–1074 =
-    # 822–1358 CE); 126 name a tagged place; 4 documents and 4 passages are
-    # wholly Greek; 8 recovered from malformed XML.
+    # 822–1358 CE) — 66 after the dry parse of 2026-12-28 read the
+    # expanded martyrs' abbreviation and the Hijra and world years; 126
+    # name a tagged place; 4 documents and 4 passages are wholly Greek; 8
+    # recovered from malformed XML.
     #
     # == Licence
     #
@@ -469,14 +478,72 @@ module Nabu
 
         module_function
 
-        # The signed-year envelope of every era year stated, or nil.
-        def envelope(text)
-          found = years(text)
-          return nil if found.empty?
+        # The Saracens' year (the Hijra: "ἔτους Σαρακηνῶν", "ⲥⲁⲣⲁⲕⲏⲛⲱⲛ",
+        # "ⲥⲁⲣⲁⲕⲓⲛⲥ") and the year of the world or of Adam ("τοῦ κόσμου",
+        # "ⲭⲣ(ⲟⲛⲟⲥ) ⲁⲇⲁⲙ"), each with its numeral AFTER it.
+        HIJRA = /\A(?:σαρακ|ⲥⲁⲣⲁⲕ)/
+        WORLD = /\A(?:κοσμου|ⲕⲟⲥⲙⲟⲩ|ⲕⲟⲥⲙⲟⲥ|ⲁⲇⲁⲙ)\z/
+        HIJRA_RANGE = (100..900)   # AH 100–900 = 718–1495 CE
+        WORLD_RANGE = (5800..7000) # the Alexandrian count, 307–1508 CE
+        # An emptied lacuna ("[   ]", "[ ̣ ̣]" once the dots fold away)
+        # between the formula and a numeral: the numeral is not the era's.
+        LACUNA = /\[[^\p{L}\]]*\]/
 
-          stated = found.map(&:first).uniq
-          { "not_before" => stated.min + 283, "not_after" => stated.max + 284,
-            "raw" => found.map { |year, snippet| "AM #{year}: #{snippet}" }.uniq.join(" · ") }
+        # The signed-year envelope of the colophon's date, or nil. The
+        # martyrs' years bound it (several stated: min..max); a colophon
+        # stating none is bounded by its Hijra and world years instead. A
+        # Hijra or world year beside a martyrs' year converts into the raw
+        # and never moves the bounds — the eras disagree in places (an
+        # upstream slip or a lost letter), and the copy date is the
+        # martyrs' year the Coptic colophons are written in. An indiction
+        # is the year's place in a fifteen-year cycle, not a year: it
+        # converts to nothing and stays in the text.
+        def envelope(text)
+          martyrs = years(text).map { |year, snippet| [Nabu::CalendarEras.diocletian(year), "AM #{year}: #{snippet}"] }
+          others = hijri_years(text).map do |year, snippet|
+            converted("AH", year, Nabu::CalendarEras.hijri(year), snippet)
+          end
+          others += world_years(text).map do |year, snippet|
+            converted("AW", year, Nabu::CalendarEras.alexandrian_world(year), snippet)
+          end
+          bounding = martyrs.empty? ? others : martyrs
+          return nil if bounding.empty?
+
+          years = bounding.flat_map(&:first)
+          { "not_before" => years.min, "not_after" => years.max,
+            "raw" => (martyrs + others).map(&:last).uniq.join(" · ") }
+        end
+
+        def converted(label, year, bounds, snippet)
+          [bounds, "#{label} #{year} (#{bounds.uniq.join('–')}): #{snippet}"]
+        end
+
+        # [[Hijri year, snippet], …]: the numeral within three words after
+        # the Saracens' word, no emptied lacuna between.
+        def hijri_years(text) = era_after(text, HIJRA, HIJRA_RANGE)
+
+        # [[world year, snippet], …]: a thousands numeral within two words
+        # after the world word (a prayer's "this world" carries none).
+        def world_years(text) = era_after(text, WORLD, WORLD_RANGE, window: 2)
+
+        def era_after(text, formula, range, window: 3)
+          folded = fold(text)
+          spans = folded.to_enum(:scan, TOKEN).map { [Regexp.last_match[0], Regexp.last_match.begin(0)] }
+          found = []
+          spans.each_with_index do |(token, start), index|
+            next unless formula.match?(token)
+
+            spans[(index + 1), window].to_a.each do |word, at|
+              break if folded[start...at].match?(LACUNA)
+
+              value = numeral(word)
+              next unless value && range.cover?(value)
+
+              found << [value, spans[[index - 2, 0].max..(index + 2)].map(&:first).join(" ")]
+              break
+            end
+          end
+          found.uniq(&:first)
         end
 
         # [[era year, snippet], …] in text order, one per era formula read.
@@ -494,7 +561,8 @@ module Nabu
 
         def era?(tokens, token, index)
           return true if DIOCLETIAN.match?(token)
-          return false unless MARTYRS.match?(token)
+          # The editors' expansions split the word ("ⲙ(ⲁ)ⲣ(ⲧⲩⲣⲱⲛ)"): read it whole.
+          return false unless MARTYRS.match?(token.delete("()"))
 
           token.include?("(") || tokens[[index - 6, 0].max...index].any? { |word| TIME_WORD.match?(word) }
         end

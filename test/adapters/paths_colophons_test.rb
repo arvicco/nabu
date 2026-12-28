@@ -18,7 +18,7 @@ class PathsColophonsTest < Minitest::Test
   FIXTURES = Nabu::TestSupport.fixtures("paths-colophons")
   ADAPTER = Nabu::Adapters::PathsColophons
   URN = "urn:nabu:paths-colophons:colophon"
-  NUMBERS = [1, 2, 16, 80, 83, 85, 104, 148, 184, 230].freeze
+  NUMBERS = [1, 2, 16, 31, 80, 83, 85, 104, 115, 148, 184, 230].freeze
 
   def conformance_adapter
     ADAPTER.new
@@ -36,6 +36,8 @@ class PathsColophonsTest < Minitest::Test
     adapter = ADAPTER.new
     adapter.parse(adapter.discover(FIXTURES).find { |ref| ref.id == "#{URN}.#{number}" })
   end
+
+  def document_text(number) = document(number).passages.map(&:text).join(" ")
 
   # --- manifest and pin -------------------------------------------------------
 
@@ -121,13 +123,54 @@ class PathsColophonsTest < Minitest::Test
   def test_the_numeral_before_the_era_and_the_fused_ordinal_are_read
     # "ϩⲛ̄ⲧⲙⲉϩ ⲯⲋ̇ ⲛ̇ⲣⲟⲙⲡⲉ ⲛ̇ⲇⲓⲟⲕⲗ(ⲏⲧⲓⲁⲛⲟⲥ)" — AM 706
     assert_equal [989, 990], document(2).metadata.fetch("date").values_at("not_before", "not_after")
-    # "ϩⲱ︦ⲡ︦ⲅ︦" fused to the ordinal ⲧⲙⲉϩ — AM 883
-    assert_equal [1166, 1167], document(80).metadata.fetch("date").values_at("not_before", "not_after")
+    # "ϩⲱ︦ⲡ︦ⲅ︦" fused to the ordinal ⲧⲙⲉϩ — AM 883 (1166/1167); the same
+    # colophon's second date, "ⲭⲣ(ⲓⲥⲧⲓⲁⲛⲱⲛ) ⲙ(ⲁ)ⲣ(ⲧⲩⲣⲱⲛ) ⲱⲡⲑ", reads in its
+    # editors' expansion — AM 889 (1172/1173) — so both bound the date.
+    assert_equal [1166, 1173], document(80).metadata.fetch("date").values_at("not_before", "not_after")
+    assert_match(/AM 889: /, document(80).metadata.fetch("date")["raw"])
   end
 
   def test_a_thousands_numeral_reads_with_the_lower_numeral_sign
     # Bohairic "ⲛⲓⲣⲟⲙⲡⲓ ⲛ̇ⲛⲓⲙⲁⲣⲧⲩⲣⲟⲥ ͵ⲁ︦ⲟ︦ⲇ︦" — AM 1074
     assert_equal [1357, 1358], document(184).metadata.fetch("date").values_at("not_before", "not_after")
+  end
+
+  # Colophon 31 dates itself by the Hijra only ("ἔτους Σαρακη[νῶν] τμθ"):
+  # AH 349, which opens in March 960 and closes in February 961.
+  def test_a_hijra_year_dates_a_colophon_that_states_no_martyrs_year
+    date = document(31).metadata.fetch("date")
+    assert_equal [960, 961], date.values_at("not_before", "not_after")
+    assert date["raw"].start_with?("AH 349 (960–961): "), date["raw"]
+  end
+
+  # Colophon 115 states the world year 6517 (Alexandrian count, 1024/1025)
+  # beside the martyrs' year 741 (1024/1025): the martyrs' year bounds the
+  # date and the world year rides converted in the raw.
+  def test_the_world_year_beside_the_martyrs_year_rides_converted_in_the_raw
+    date = document(115).metadata.fetch("date")
+    assert_equal [1024, 1025], date.values_at("not_before", "not_after")
+    assert_match(/AM 741: /, date["raw"])
+    assert_match(/AW 6517 \(1024–1025\): /, date["raw"])
+  end
+
+  # Colophon 80 names the Saracens' year 560 (1164/1165) after its
+  # martyrs' years: the Hijra converts into the raw, the bounds stay.
+  def test_a_hijra_year_beside_the_martyrs_year_never_moves_the_bounds
+    date = document(80).metadata.fetch("date")
+    assert_equal [1166, 1173], date.values_at("not_before", "not_after")
+    assert_match(/AH 560 \(1164–1165\): /, date["raw"])
+  end
+
+  # Colophon 85's Saracens' year is lost in a lacuna ("Σαρακινός [ ̣ ̣]"):
+  # nothing beyond the gap is read as its numeral.
+  def test_a_hijra_formula_before_a_lacuna_dates_nothing
+    assert_empty ADAPTER::EraDates.hijri_years(document_text(85))
+  end
+
+  # An indiction is the year's place in a fifteen-year cycle, never a year:
+  # it converts to nothing and stays in the text.
+  def test_an_indiction_alone_converts_to_nothing
+    assert_nil ADAPTER::EraDates.envelope("ἐγράφη μηνὶ Παῦνι ιε ἰνδικτιῶνος ἕκτης")
   end
 
   def test_an_era_less_colophon_is_undated
