@@ -128,6 +128,22 @@ module Query
       assert_equal "gate", gate.token_gloss
     end
 
+    # `search --lemma X --gloss Y` reads a crosswalk source's borrowed
+    # gloss, as it reads an upstream one: the Dead Sea Scrolls' and the
+    # Iron Age inscriptions' words are kept or left by the gloss they show.
+    def test_the_gloss_filter_reads_the_borrowed_gloss
+      load_source("bhsa", "Bhsa")
+      load_source("dss", "Dss")
+      load_source("extrabiblical", "Extrabiblical")
+      assert_includes search("עשה", gloss: "make").map(&:urn), "urn:nabu:dss:11q19:10.9"
+      refute_includes search("עשה", gloss: "gate").map(&:urn), "urn:nabu:dss:11q19:10.9"
+      kings = search("מלך", gloss: "king")
+      assert_includes kings.map(&:urn), "urn:nabu:extrabiblical:mesa:1.1"
+      assert(kings.select { |hit| hit.urn.start_with?("urn:nabu:extrabiblical:") }
+                  .all? { |hit| hit.token_gloss.include?("king") })
+      refute_includes search("מלך", gloss: "counsel").map(&:urn), "urn:nabu:extrabiblical:mesa:1.1"
+    end
+
     # The crosswalk joins on the EXACT lex, never the consonantal lemma
     # key: 3Q15 1:12 עד is lex_etcbc <D ("unto"), while the bhsa fixture
     # also carries the homograph <D=/ ("witness", Ruth 4:9).

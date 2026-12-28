@@ -999,7 +999,9 @@ module Nabu
         slug = row[:source_slug]
         spec, = lemma_reading(slug, tier, row.fetch(:language))
         tokens = passage_tokens(row.fetch(:annotations_json), spec)
-        matches = tokens.select { |token| token_passes?(token, filter, slug) }
+        matches = tokens.select do |token|
+          token_passes?(token, filter, slug) && borrowed_gloss_passes?(token, filter, row)
+        end
         return nil if matches.empty?
 
         forms = matches.filter_map { |token| token["form"] }.reject(&:empty?).uniq
@@ -1056,16 +1058,18 @@ module Nabu
           spec, language = lemma_reading(row[:source_slug], result.tier, row.fetch(:language))
           tokens = passage_tokens(row.fetch(:annotations_json), spec)
                    .select { |token| lemma_in?(token, variant_set, language, spec) }
-          result.with(token_gloss: token_gloss(tokens, row[:source_slug], language: row.fetch(:language)))
+          gloss = token_gloss(tokens, row[:source_slug], language: row.fetch(:language), urn: result.urn)
+          result.with(token_gloss: gloss)
         end
       end
 
       # The distinct glosses of +tokens+, "; "-joined; nil when none carries
       # one. A crosswalk source's tokens resolve through the crosswalk
       # (+language+ = the passage language, its fold key).
-      def token_gloss(tokens, slug, language:)
+      def token_gloss(tokens, slug, language:, urn: nil)
         glosses = tokens.filter_map do |token|
-          TokenGlosses.gloss(token, source: slug) || crosswalk.gloss(token, source: slug, language: language)
+          TokenGlosses.gloss(token, source: slug) ||
+            crosswalk.gloss(token, source: slug, language: language, urn: urn)
         end.uniq
         glosses.empty? ? nil : glosses.join("; ")
       end
@@ -1160,7 +1164,8 @@ module Nabu
         return nil if tokens.empty?
 
         matches = tokens.select do |token|
-          token_passes?(token, filter, slug) && lemma_in?(token, variant_set, language, spec)
+          token_passes?(token, filter, slug) && lemma_in?(token, variant_set, language, spec) &&
+            borrowed_gloss_passes?(token, filter, row)
         end
         return nil if matches.empty?
 
@@ -1182,9 +1187,25 @@ module Nabu
         [LemmaKeys.spec_for(slug), language]
       end
 
+      # A crosswalk source's tokens carry no gloss of their own: the gloss
+      # filter reads their borrowed gloss in #borrowed_gloss_passes?, after
+      # the lemma test, so only the anchored lemma's tokens are resolved.
       def token_passes?(token, filter, slug)
         (filter.facets.nil? || MorphFacets.match?(token, filter.facets, source: slug)) &&
-          (filter.gloss.nil? || TokenGlosses.match?(token, filter.gloss, source: slug))
+          (filter.gloss.nil? || TokenGlossCrosswalk.sources.include?(slug) ||
+           TokenGlosses.match?(token, filter.gloss, source: slug))
+      end
+
+      # The gloss filter on a crosswalk source (dss, the Iron Age
+      # inscriptions): the token's borrowed gloss (TokenGlossCrosswalk),
+      # matched like an upstream one. True for every other source (its own
+      # gloss was matched in #token_passes?).
+      def borrowed_gloss_passes?(token, filter, row)
+        slug = row[:source_slug]
+        return true if filter.gloss.nil? || !TokenGlossCrosswalk.sources.include?(slug)
+
+        borrowed = crosswalk.gloss(token, source: slug, language: row.fetch(:language), urn: row[:urn])
+        !borrowed.nil? && filter.gloss.match?(Normalize.nfc(borrowed).downcase)
       end
 
       def passage_tokens(json, spec)
@@ -1212,7 +1233,7 @@ module Nabu
                            .uniq.join("; ")
                   end),
           tier: tier || Store::Indexer::GOLD_TIER,
-          token_gloss: token_gloss(matches, slug, language: row.fetch(:language))
+          token_gloss: token_gloss(matches, slug, language: row.fetch(:language), urn: row[:urn])
         )
       end
 
