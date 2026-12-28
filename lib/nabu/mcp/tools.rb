@@ -284,7 +284,9 @@ module Nabu
       require_relative "tools/entity"
       require_relative "tools/lemma"
       require_relative "tools/collocates"
+      require_relative "tools/collocates_words"
       require_relative "tools/keywords"
+      require_relative "tools/freq"
       require_relative "tools/status"
       require_relative "tools/labels"
       require_relative "tools/passage_connections"
@@ -343,6 +345,8 @@ module Nabu
                                input_schema: COLLOCATES_SCHEMA, handler: :collocates },
         "nabu_keywords" => { title: "Keywords of one subcorpus against another", description: KEYWORDS_DESCRIPTION,
                              input_schema: KEYWORDS_SCHEMA, handler: :keywords },
+        "nabu_freq" => { title: "Frequency list of a language, source or document", description: FREQ_DESCRIPTION,
+                         input_schema: FREQ_SCHEMA, handler: :freq },
         "nabu_list" => { title: "Browse documents, authors and works", description: LIST_DESCRIPTION,
                          input_schema: LIST_SCHEMA, handler: :list_browse },
         "nabu_language" => { title: "Language desk", description: LANGUAGE_DESCRIPTION,

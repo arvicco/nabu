@@ -6,6 +6,7 @@ require_relative "../../query/word_classes"
 require_relative "../../query/record_labels"
 require_relative "../../query/language_stage"
 require_relative "../../lects"
+require_relative "../tool_json"
 
 # Nabu::CLI — `nabu keywords` (keyness: one subcorpus against another).
 # A partial of lib/nabu/cli/query.rb, which loads it.
@@ -87,7 +88,10 @@ module Nabu
     option :against_of, type: :string, repeatable: true, banner: "URN", desc: "B's documents (repeatable)"
     option :measure, type: :string, enum: Nabu::Query::Association::KEYNESS_MEASURES,
                      desc: "With --of: rank by ll (G², default) or logratio"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def keywords
+      return print_tool_json("keywords", nil) if options[:json]
+
       return document_keywords if options[:of] || options[:against_of]
 
       a, b = keyword_sides
@@ -125,13 +129,22 @@ module Nabu
         raise Thor::Error, "keywords: no index — run nabu sync or nabu rebuild" unless catalog && fulltext
 
         measure = options[:measure] || "ll"
-        result = Nabu::Query::DocumentKeywords.new(catalog: catalog, fulltext: fulltext)
+        alignments = Nabu::AlignmentRegistry.load(config.alignments_path)
+        result = Nabu::Query::DocumentKeywords.new(catalog: catalog, fulltext: fulltext, alignments: alignments)
                                               .run(of: of, against: against, measure: measure,
                                                    min: options[:min].to_i, limit: options[:limit].to_i)
         print_document_keywords(result)
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+
+      # One line per edition that gave lemmas for a document with none.
+      def document_keyword_stand_ins(result)
+        result.lemmas_from.group_by { |_, choice| choice.label }.map do |label, pairs|
+          "lemmas of #{pairs.map(&:first).join(', ')} read in #{label} (#{pairs.map { |_, c| c.urn }.join(', ')}): " \
+            "the same books in the alignment registry, an edition that carries lemmas where the one named has none"
+        end
       end
 
       def print_document_keywords(result)
@@ -153,6 +166,7 @@ module Nabu
                  "counted per passage: one attestation = one lemma in one passage"
                end
         say "  #{unit}; every passage read"
+        document_keyword_stand_ins(result).each { |line| say "  #{line}" }
         say ""
         width = [result.rows.map { |row| Nabu::Display.width(row.lemma) }.max.to_i, 5].max
         say "    #{Nabu::Display.ljust(words ? 'word' : 'lemma',

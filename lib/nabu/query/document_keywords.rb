@@ -4,6 +4,7 @@ require_relative "association"
 require_relative "../normalize"
 require_relative "../store/indexer"
 require_relative "../store/fts5_tokens"
+require_relative "lemma_witness"
 
 module Nabu
   module Query
@@ -16,7 +17,14 @@ module Nabu
     # Measured by Query::Association's G² (Dunning 1993) and log ratio
     # (Hardie 2014), ranked by G² or by the log ratio (then only where G²
     # reaches 3.84); commoner in A only; --min attestations in A.
+    #
+    # A document with no lemma layer is read in another edition of the
+    # same book that has one, when the alignment registry knows the two are
+    # the same text (Query::LemmaWitness); +lemmas_from+ names each such
+    # edition. Only where a side still has no lemma are both sides read as
+    # word forms.
     class DocumentKeywords
+      # const: ids read per statement (SQLite bound-parameter comfort)
       SLICE = 2_000
       # const: the grades a reading counts — equivalence keys are never attestation
       GRADES = %w[gold silver].freeze
@@ -28,24 +36,32 @@ module Nabu
       # +unit+ :attestations (lemmas) or :words (word forms, read where a
       # side carries no lemma: the text as the search index tokenizes it,
       # every running word, each shown in its commonest written spelling).
-      Result = Data.define(:status, :a, :b, :measure, :min, :rows, :candidates, :missing, :unit, :seconds)
+      # +lemmas_from+ { asked urn => LemmaWitness::Choice } for the
+      # documents whose lemmas were read in another edition.
+      Result = Data.define(:status, :a, :b, :measure, :min, :rows, :candidates, :missing, :unit, :seconds,
+                           :lemmas_from)
 
-      def initialize(catalog:, fulltext:)
+      # +alignments+ an AlignmentRegistry (nil: no edition stands in for
+      # another).
+      def initialize(catalog:, fulltext:, alignments: nil)
         @catalog = catalog
         @fulltext = fulltext
         @spelled = {}
+        @witness = LemmaWitness.new(catalog: catalog, fulltext: fulltext, registry: alignments) if alignments
       end
 
       def run(of:, against:, measure: "ll", min: 5, limit: 20)
         started = clock
         missing = (of + against).reject { |urn| @catalog[:documents].where(urn: urn).any? }
-        (a, freq_a), (b, freq_b) = [of, against].map { |urns| read(urns) }
+        lemmas_from = missing.empty? ? stand_ins(of + against) : {}
+        (a, freq_a), (b, freq_b) = [of, against].map { |urns| read(urns, lemmas_from) }
         unit = :attestations
         if [a, b].any? { |side| side.attestations.zero? } && missing.empty?
           (a, freq_a), (b, freq_b) = [of, against].map { |urns| read_words(urns) }
           unit = :words
+          lemmas_from = {}
         end
-        head = { a: a, b: b, measure: measure, min: min, missing: missing, unit: unit }
+        head = { a: a, b: b, measure: measure, min: min, missing: missing, unit: unit, lemmas_from: lemmas_from }
         if missing.any? || [a, b].any? { |side| side.attestations.zero? }
           return Result.new(status: missing.any? ? :missing : :empty, rows: [], candidates: 0,
                             seconds: clock - started, **head)
@@ -57,8 +73,21 @@ module Nabu
 
       private
 
-      def read(urns)
-        documents = @catalog[:documents].where(urn: urns).select_map(:id)
+      # { urn => Choice } of the documents of +urns+ with no lemma that
+      # another edition of the same book stands in for.
+      def stand_ins(urns)
+        return {} unless @witness
+
+        urns.each_with_object({}) do |urn, out|
+          next if @witness.lemmatized?(urn)
+
+          choice = @witness.find(urn)
+          out[urn] = choice if choice
+        end
+      end
+
+      def read(urns, lemmas_from = {})
+        documents = @catalog[:documents].where(urn: urns.map { |urn| lemmas_from[urn]&.urn || urn }).select_map(:id)
         ids = @catalog[:passages].where(document_id: documents, withdrawn: false).select_map(:id)
         counts = Hash.new(0)
         ids.each_slice(SLICE) do |slice|

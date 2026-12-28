@@ -2,12 +2,12 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes twenty tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes twenty-one tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
 sign desk, the reference normalizer, passages naming a person, the lemma
-card, browsing documents, authors, works and the sources, the language desk, and coverage —
+card, collocates, keywords, frequency lists, browsing documents, authors, works and the sources, the language desk, and coverage —
 so a model can look things up in your texts, quote them, and cite them,
 without any ability to change the collection.
 
@@ -85,7 +85,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The twenty tools
+## 2. The twenty-one tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -1057,6 +1057,23 @@ bounded text; research_private/restricted passages are left out unless
 from the lemma index and its precompiled frequency table; an index
 without that table answers a note, never a scan.
 
+`window` (or `left`/`right`) counts a lemma collocate only within that
+many words of the lemma in the passage's annotation, still once per
+passage; `together` says so. `words: true` reads word forms instead — the
+text as the search index folds it, in a window of five words either side
+by default — and is chosen by itself when no passage carries the lemma
+(`note` says so); `measure` is `logdice` (default), `ll`
+(log-likelihood) or `mi`, and `source`, `from`/`to`/`century` and `tier`
+(`core`, `print`, `all`) narrow the words read. The word-form record
+(`unit: "word forms"`) gives each row's `together`, `passages`, `total`
+(`total_exact: false` where estimated from a seeded sample of the
+scope) and `score`, with the node's `occurrences`, the lines read
+(`read_passages`, `seed`, `cap`), the scope's size, and `partial`: what
+the time budget cut short (an answer is returned as it stands within
+about two seconds of work, and `exact: true` counts the shown totals
+within a ceiling of five and a half). Word counts are aggregate across
+every licence class; no text is returned.
+
 ### `nabu_keywords`
 
 Keywords of one subcorpus against another — the `nabu keywords` list for
@@ -1072,6 +1089,34 @@ lemmas left out by form and, where a part of speech is held (Latin,
 LiLa), closed-class lemmas by it, `left_out` counted, `kept: true` under
 `all_words`; `ranked_by`. `unit` names what is counted. Read from the
 precompiled lemma rollup; an unbuilt rollup answers a note. The record
+carries the equivalent `command`.
+
+`of` and `against_of` (lists of document urns; `lang` not needed) set
+documents against documents, read from the lemma index, every passage,
+one attestation per lemma per passage; `measure` ranks by `ll` (default)
+or `logratio`. A document with no lemma layer is read in an edition of
+the same book that has one, where the alignment registry
+(`config/alignments.yml`) holds both as witnesses of one work:
+`lemmas_from` names, per document asked, the `edition` and `document`
+that gave the lemmas (the SBL Greek New Testament's John is read in the
+TAGNT's). Only where a side still has no lemma are both read as word
+forms, and `unit` says so.
+
+### `nabu_freq`
+
+The commonest words or lemmas of a language (`lang`), a source
+(`source`) or one document (`urn`) — the `nabu freq` list for the
+assistant. Each row carries `count` and `per_million`. Word forms are
+counted as the search index folds the text: exact (`whole: true`) for a
+document or a scope of up to 4,000 passages; past that, a seeded sample
+of 4,000 passages (`sample` gives its size and `seed`; the counts are
+the sample's, the rates read off its words). `from`/`to`/`century` and
+`tier` (`core`, `print`, `all`) narrow the words. `lemma: true` counts
+dictionary forms: a language's from the prepared lemma rollup (exact;
+`century` and `source` narrow, `tier` `gold`/`silver` reads one grade),
+a document's from its passages' lemmas (one attestation per lemma per
+passage). `counted` names the unit, `copies` says that a text held in
+several sources is counted in each. Counts only, no text. The record
 carries the equivalent `command`.
 
 ### `nabu_list`
@@ -1523,6 +1568,7 @@ is the capability-level history.
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` is the tool's `earliest` (also `nabu_search` `lemma` + `sort: "date"`); spellings, dictionaries and a form's lemma beside the card | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides); **2026-12-27** — `earliest`, `forms`, `dictionaries`, `form_of` for the lemma page |
 | A lemma's collocates | `nabu collocates LEMMA --lang CODE [--with LEMMA] [--tier] [--min] [--limit]` (2026-12-26) | `nabu_collocates` — the same `Query::Collocates`; `with` lists the passages holding both, restricted classes left out unless `include_restricted` | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` ranks the same rows) |
+| A frequency list of words or lemmas | `nabu freq [URN] [--lang CODE] [--source SLUG] [--lemma] [--century N] [--tier] [--limit]` (2026-12-28) | `nabu_freq` — the same `Query::WordFreq` | **added 2026-12-28** — new tool, read-only; the command prints the tool's record |
 | Keywords of one subcorpus against another | `nabu keywords --lang CODE [--century N] [--source SLUG] --against N [--against-lang CODE] [--against-source SLUG] [--min-ratio] [--all-words]` (2026-12-26) | `nabu_keywords` — the same `Query::Keywords`; `reading` states every rule | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` lists the same rows) |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | Tibetan word-segmented rendering | `nabu show <urn> --segmented` (P54-2) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added P54-2** (pinned, incl. the flag-off byte-identical case) |

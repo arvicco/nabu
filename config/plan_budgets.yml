@@ -239,13 +239,24 @@ surfaces:
   keywords:
     probes:
       - [keywords, --lang, grc, --against, 1]
+      - [keywords, --of, "urn:nabu:sblgnt:john", --against-of, "urn:nabu:proiel:cic-off"]
     per_row:
       - match: 'SELECT `lemma_raw` FROM `passage_lemmas` WHERE ((`lemma_folded` = ?) AND (`language` IN (?…))) LIMIT ?'
         reason: 'one lookup of the printed spelling per lemma printed; the printed list is capped'
+  freq:
+    probes:
+      - [freq, --lang, grc, --lemma]
+      - [freq, "urn:nabu:sblgnt:john", --lemma]
+      - [freq, "urn:nabu:sblgnt:john"]
+      - [freq, --lang, grc]
   collocates:
     probes:
       - [collocates, λόγος, --lang, grc]
+      - [collocates, λόγος, --lang, grc, --window, 2]
+      - [collocates, λόγος, --lang, grc, --words]
     per_row:
+      - match: 'SELECT `id`, `text_search` FROM `passages` WHERE ((`id` IN (?…)) AND (`withdrawn` = ?))'
+        reason: 'word forms read the node''s passages and the scope sample a slice of ids per statement, so the time budget is seen between slices; both are capped (the node cap, the sample size), so the statements stop growing past them'
       - match: 'SELECT `lemma_raw` FROM `passage_lemmas` WHERE ((`lemma_folded` = ?) AND (`language` IN (?…))) LIMIT ?'
         reason: 'one lookup of the printed spelling per collocate printed; the printed list is capped'
   export:

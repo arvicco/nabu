@@ -65,6 +65,8 @@ module Nabu
       # const: mirrors the command's own default; the law test pins it.
       LIST_CLI_LIMIT = 50
       # const: mirrors the command's own default; the law test pins it.
+      FREQ_CLI_LIMIT = 30
+      # const: mirrors the command's own default; the law test pins it.
       ENTITY_CLI_LIMIT = 20
       # const: mirrors the command's own default; the law test pins it.
       CLARIFY_CLI_LIMIT = 10
@@ -125,7 +127,9 @@ module Nabu
         },
         "nabu_collocates" => {
           command: "collocates", positional: "lemma",
-          options: [option("lang"), option("with"), option("tier"), option("min"),
+          options: [option("lang"), option("with"), option("tier"), option("window"), option("left"), option("right"),
+                    option("words", kind: :flag), option("measure"), option("source"), option("from"), option("to"),
+                    option("century"), option("exact", kind: :flag), option("seed"), option("min"),
                     option("limit", tool_default: Tools::COLLOCATES_DEFAULT_LIMIT, cli_default: COLLOCATES_CLI_LIMIT,
                                     max: Tools::COLLOCATES_MAX_LIMIT)]
         },
@@ -133,9 +137,17 @@ module Nabu
           command: "keywords", positional: nil,
           options: [option("lang"), option("century"), option("source"), option("against"), option("against_lang"),
                     option("against_source"), option("tier"), option("min"), option("min_ratio"),
-                    option("all_words", kind: :flag),
+                    option("all_words", kind: :flag), option("of", kind: :repeat),
+                    option("against_of", kind: :repeat), option("measure"),
                     option("limit", tool_default: Tools::KEYWORDS_DEFAULT_LIMIT, cli_default: KEYWORDS_CLI_LIMIT,
                                     max: Tools::KEYWORDS_MAX_LIMIT)]
+        },
+        "nabu_freq" => {
+          command: "freq", positional: "urn",
+          options: [option("lang"), option("source"), option("lemma", kind: :flag), option("from"), option("to"),
+                    option("century"), option("tier"), option("seed"),
+                    option("limit", tool_default: Tools::FREQ_DEFAULT_LIMIT, cli_default: FREQ_CLI_LIMIT,
+                                    max: Tools::FREQ_MAX_LIMIT)]
         },
         "nabu_list" => {
           command: "list", positional: "source",
@@ -250,6 +262,7 @@ module Nabu
         when :facets then facet_words(opt[:switch], value)
         when :list then list_words(opt[:switch], value)
         when :words then several_words(opt[:switch], value)
+        when :repeat then Array(value).filter_map { |one| text(one) }.map { |one| switch(opt[:switch], one) }
         else
           # A size the request named is always written (the reader sees
           # every field asked as its option); one it left to the tool is
@@ -435,6 +448,8 @@ module Nabu
       def refine_collocates(positional, options) = [positional, options]
 
       def refine_keywords(positional, options) = [positional, options]
+
+      def refine_freq(positional, options) = [positional, options]
 
       def refine_align(positional, options) = [positional, options]
 

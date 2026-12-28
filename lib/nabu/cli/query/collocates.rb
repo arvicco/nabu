@@ -6,6 +6,7 @@ require_relative "collocates_words"
 require_relative "../../query/record_labels"
 require_relative "../../lects"
 require_relative "../../mcp/equivalent_command"
+require_relative "../tool_json"
 
 # Nabu::CLI — `nabu collocates` (a lemma's company, ranked by logDice).
 # A partial of lib/nabu/cli/query.rb, which loads it.
@@ -86,7 +87,10 @@ module Nabu
     option :century, type: :numeric, banner: "N", desc: "With word forms: one century (6, -2)"
     option :exact, type: :boolean, default: false, desc: "With word forms: count the shown rows' totals exactly"
     option :seed, type: :numeric, banner: "N", desc: "With word forms: the sample's seed"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def collocates(lemma)
+      return print_tool_json("collocates", lemma) if options[:json]
+
       language = options[:lang].to_s.strip
       if language.empty? && !(options[:words] && options[:source])
         raise Thor::Error, "collocates: name the language with --lang (grc, lat…)"

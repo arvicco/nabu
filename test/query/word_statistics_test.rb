@@ -225,6 +225,23 @@ module Query
       refute(result.rows.any? { |row| row.word == "et" }, "et is commoner in B")
     end
 
+    # A document's lemmas: every passage's lemmas from the lemma index, one
+    # attestation per lemma per passage, shown in their written spelling.
+    def test_lemma_frequency_list_of_a_document
+      doc = document("lem", "urn:d:lem")
+      [%w[Rex magnus], %w[rex], %w[magnus magnus pater]].each do |words|
+        tokens = words.map { |word| { "lemma" => word, "form" => word } }
+        passage(doc, words.join(" ")).update(annotations_json: JSON.generate({ "tokens" => tokens }))
+      end
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      result = Nabu::Query::WordFreq.new.document_lemmas(@catalog, @fulltext, urn: "urn:d:lem")
+      assert_equal :ok, result.status
+      assert_equal :attestations, result.unit
+      assert_equal([["magnus", 2], ["rex", 2], ["pater", 1]], result.rows.map { |row| [row.word.downcase, row.count] })
+      assert_in_delta 400_000.0, result.rows.first.per_million, 1e-6
+      assert_equal :missing, Nabu::Query::WordFreq.new.document_lemmas(@catalog, @fulltext, urn: "urn:d:none").status
+    end
+
     def test_frequency_list_of_a_document
       seed
       result = Nabu::Query::WordFreq.new.words(scope(document: "urn:d:two"))

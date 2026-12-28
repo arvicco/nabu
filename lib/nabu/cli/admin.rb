@@ -169,14 +169,15 @@ module Nabu
     desc "mcp", "Serve the corpus to an AI client over MCP (stdio, read-only) — see docs/mcp.md"
     long_desc <<~HELP, wrap: false
       Run the Model Context Protocol server on stdin/stdout: a READ-ONLY
-      conversational surface over the local nabu corpus, exposing twenty
+      conversational surface over the local nabu corpus, exposing twenty-one
       tools — nabu_search (full-text, lemma, morph, similar), nabu_show,
       nabu_concord (KWIC), nabu_align, nabu_parallels, nabu_links,
       nabu_define (the dictionary shelves), nabu_etym, nabu_cognates,
       nabu_char, nabu_signs, nabu_place, nabu_clarify (the reference
       normalizer), nabu_entity (passages naming a person), nabu_lemma (the
       lemma card, rates per million words), nabu_collocates (a lemma's
-      collocates by logDice), nabu_keywords (keywords of one subcorpus
+      collocates by logDice), nabu_freq (the commonest words or lemmas of a language, source
+      or document), nabu_keywords (keywords of one subcorpus
       against another), nabu_list (a source's documents, authors, works, the
       sources), nabu_language (the language desk),
       and nabu_status (coverage) — to

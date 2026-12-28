@@ -37,7 +37,7 @@ The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url 
 | Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
 | Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
 | A word's history | `nabu lemma FORM` | `nabu_lemma` | `nabu lemma tulit --lang lat` — a form of *fero*, with the card's command |
-| A word's company · a period's words | `nabu collocates LEMMA` · `nabu keywords` | `nabu_collocates` · `nabu_keywords` | `nabu keywords --lang grc --century -4 --against 2` — *nomos*, *dikaios*, *dikastes* mark fourth-century BCE Greek off from the second century CE |
+| A word's company · a period's words · a frequency list | `nabu collocates LEMMA` · `nabu keywords` · `nabu freq` | `nabu_collocates` · `nabu_keywords` · `nabu_freq` | `nabu keywords --lang grc --century -4 --against 2` — *nomos*, *dikaios*, *dikastes* mark fourth-century BCE Greek off from the second century CE |
 | Names of people and places | `nabu entity NAME` · `nabu person NAME` | `nabu_entity` | `nabu entity Κροῖσος` — every passage naming Croesus, counted exactly |
 | Word senses | `nabu sense TERM` | command line only | `nabu sense finger` — the finger of the hand apart from the measure |
 | Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
@@ -838,6 +838,30 @@ $ bin/nabu keywords --lang goh --against-lang gmh
 Both read only precompiled data (the lemma index and its frequency
 table; the lemma rollup). The assistant reads them as
 `nabu_collocates` and `nabu_keywords`.
+
+`--window N` counts a collocate only within N words of the lemma, and
+`--words` reads the word forms of the text itself, in a window of five
+words either side, ranked by logDice, log-likelihood (`--measure ll`) or
+mutual information (`--measure mi`), with the sample, the seed and
+anything the time budget cut short said under the list. `keywords --of
+URN --against-of URN` sets books against books; an edition with no
+lemmas is read in a lemmatized edition of the same book, and the answer
+names it:
+
+```
+$ bin/nabu collocates γλαυκῶπις --lang grc --window 2
+$ bin/nabu keywords --of urn:nabu:sblgnt:john --against-of urn:nabu:sblgnt:mark
+```
+
+**Frequency lists.** `nabu freq` lists the commonest word forms or
+lemmas (`--lemma`) of a language, a source or one document, with counts
+and rates per million — exact for a document or a small source, a seeded
+sample past that, said so. The assistant reads it as `nabu_freq`.
+
+```
+$ bin/nabu freq --lang grc --lemma
+$ bin/nabu freq urn:nabu:diorisis:0012:001 --lemma
+```
 
 ## Ask your model
 

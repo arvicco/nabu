@@ -339,20 +339,40 @@ module Nabu
         "nabu_collocates" => {
           description:
             "The strongest collocates of a lemma — the `nabu collocates` ranking: the lemmas found together " \
-            "with it in the same passage, ranked by logDice. Pass `with` for the passages holding both. " \
+            "with it in the same passage (or within `window` words), ranked by logDice. `words` reads word " \
+            "forms in a window, with `measure` logdice, ll or mi. Pass `with` for the passages holding both. " \
             "E.g. {\"lemma\": \"λόγος\", \"lang\": \"grc\"}; {\"lemma\": \"hostis\", \"lang\": \"lat\", " \
-            "\"with\": \"bellum\"}. #{HELP_HINT}",
+            "\"words\": true, \"measure\": \"ll\"}. #{HELP_HINT}",
           params: {
-            lang: "The language code (grc, lat…); required."
+            lang: "The language code (grc, lat…); required.",
+            window: "Words either side a collocate is counted within.",
+            words: "Read word forms, not lemmas.",
+            measure: "logdice, ll or mi (word forms)."
           }
         },
         "nabu_keywords" => {
           description:
             "Keywords of one subcorpus against another — the `nabu keywords` list: the lemmas commoner in " \
             "subcorpus A than in B. A is `lang` with `century`/`source`; B is `against` (a century), " \
-            "`against_lang`, `against_source`. Rows carry counts, G² and log ratio. E.g. {\"lang\": \"lat\", " \
-            "\"century\": 1, \"against\": 4}. #{HELP_HINT}",
-          params: {}
+            "`against_lang`, `against_source`; or documents against documents with `of` and `against_of`. " \
+            "Rows carry counts, G² and log ratio. E.g. {\"lang\": \"lat\", \"century\": 1, \"against\": 4}. " \
+            "#{HELP_HINT}",
+          params: {
+            of: "A's documents (urns).",
+            against_of: "B's documents (urns)."
+          }
+        },
+        "nabu_freq" => {
+          description:
+            "The commonest words or lemmas of a language, a source or one document — the `nabu freq` list, " \
+            "each with its count and its rate per million; word forms as search folds them (a seeded sample past " \
+            "#{Query::WordFreq::SAMPLE} passages, said so), lemmas from the prepared tables or the document's " \
+            "passages. E.g. {\"lang\": \"grc\", \"lemma\": true}; {\"urn\": \"urn:nabu:sblgnt:john\"}. " \
+            "#{HELP_HINT}",
+          params: {
+            urn: "One document's own list.",
+            lemma: "Count lemmas instead of word forms."
+          }
         },
         "nabu_list" => {
           description:

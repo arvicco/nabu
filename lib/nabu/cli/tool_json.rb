@@ -26,7 +26,8 @@ module Nabu
     module ToolJson
       # const: the commands that print the assistant tool's record — code, not corpus
       TOOLS = { "search" => "nabu_search", "concord" => "nabu_concord", "lemma" => "nabu_lemma",
-                "define" => "nabu_define", "etym" => "nabu_etym" }.freeze
+                "define" => "nabu_define", "etym" => "nabu_etym", "collocates" => "nabu_collocates",
+                "keywords" => "nabu_keywords", "freq" => "nabu_freq" }.freeze
 
       # The lemma card has no line in the command-line builder's table
       # (the tool gives no command line); its one argument and switch.
@@ -101,6 +102,7 @@ module Nabu
       def self.convert(opt, value, property, command)
         return facets(value, command) if opt[:kind] == :facets
         return true if opt[:kind] == :flag
+        return Array(value).map(&:to_s) if opt[:kind] == :repeat
 
         case property && property[:type]
         when "integer" then integer(value, opt[:switch], command)
