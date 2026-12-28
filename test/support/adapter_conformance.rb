@@ -156,15 +156,16 @@ module AdapterConformance
   end
 
   # P6-4: text_normalized is minted at the ONE folding boundary
-  # (Normalize.search_form with the passage's own language). An adapter that
+  # (Normalize.passage_form with the passage's own language: the search form,
+  # split words joined). An adapter that
   # folded text its own way would bypass the per-language rule table; this
   # pins every adapter's output to the minted form of the (default: pristine,
   # else documented — see conformance_search_source) derivation source.
   def test_conformance_text_normalized_is_the_minted_search_form
     each_parsed_document(conformance_adapter) do |_ref, document|
       document.each do |passage|
-        expected = Nabu::Normalize.search_form(conformance_search_source(passage),
-                                               language: passage.language)
+        expected = Nabu::Normalize.passage_form(conformance_search_source(passage),
+                                                language: passage.language, urn: passage.urn)
         assert_equal expected, passage.text_normalized,
                      "passage #{passage.urn.inspect} text_normalized must be the per-language search form"
       end

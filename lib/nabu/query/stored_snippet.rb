@@ -186,9 +186,13 @@ module Nabu
       # passage language's own fold, then every fold of the query
       # (Normalize.query_forms) — Greek capitals filed under another
       # language lower-case to a final σ only the Greek fold writes.
+      # A word typed with a line stroke (Φρον/τείνου) is also looked for
+      # joined, as the search read it (Normalize.join_split_words).
       def folded_needles(stem, language)
-        [Nabu::Normalize.search_form(stem, language: language),
-         *Nabu::Normalize.query_forms(stem)].uniq.reject(&:empty?)
+        needles = [Nabu::Normalize.search_form(stem, language: language),
+                   *Nabu::Normalize.query_forms(stem)]
+        needles.flat_map { |needle| [needle, Nabu::Normalize.join_split_words(needle, language: language)] }
+               .uniq.reject(&:empty?)
       end
 
       def folded_spans(chars, folded, map, needles)

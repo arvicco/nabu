@@ -583,6 +583,52 @@ module Nabu
     def self.tr_set(chars) = chars.map { |char| "^-\\".include?(char) ? "\\#{char}" : char }.join
     private_class_method :substituted_fold, :translated_fold, :tr_set
 
+    # == Words split by a line stroke or an editor's bracket (the index form)
+    #
+    # A stored text may write a mark INSIDE a word: an inscription's line
+    # division (ὑπογραμ/ματεύς, ἀπόμ|ετρα — Attic Inscriptions Online), an
+    # editor's supplement or expansion (βρα/τειϲ δατ[α]ϲ on the Oscan
+    # stones of CEIPoM; "[Caesar L]ucius" in a papyrus translation). The
+    # index's tokenizer reads letters, marks and digits only, so such a
+    # word became two tokens and a plain search for it missed the passage.
+    # The passage's index form (Passage#text_normalized) deletes every run
+    # of these marks that stands between two letters; a mark with a space
+    # or a digit on either side keeps separating ("Dis Manibus / sacrum",
+    # "194/5"). The pristine text keeps every mark; the snippet reads the
+    # word across them (Query::StoredSnippet::SPLIT_MARK).
+    #
+    # The stroke is a reading mark in some transcriptions, and there only
+    # the brackets join: cuneiform transliteration writes alternative
+    # readings with it (ki/di, AL/IL — the achemenet tablets), and the
+    # Tibetan and Devanagari transcodes write the shad and the danda as /
+    # and |. Elsewhere a stroke between letters is joined, an editor's
+    # alternative included (LatinNow's deo/ea indexes as one token).
+    SPLIT_WORD_MARKS = %r{(?<=[\p{L}\p{M}])[/|()\[\]⟨⟩{}]+(?=\p{L})}
+    SPLIT_WORD_BRACKETS = /(?<=[\p{L}\p{M}])[()\[\]⟨⟩{}]+(?=\p{L})/
+    # census: 2026-12-28 — the languages whose stored or transcoded text
+    # writes / or | as a reading mark, not a line division.
+    STROKE_READING_LANGUAGES = %w[akk sux san xct bod otb].freeze
+    # census: 2026-12-28 — the sources whose stored text is an ASCII
+    # transcription that writes LETTERS with these marks, joined nowhere:
+    # ccmh (the Corpus Cyrillicum Medii Aevi's txt texts, where "(" "&" "@"
+    # stand for Cyrillic letters — my(ix&, (ot&, (jesv@).
+    SPLIT_WORD_LETTER_SOURCES = %w[ccmh].freeze
+
+    # +folded+ (a search form) with the split marks inside words deleted;
+    # +urn+ names the passage, whose source may write letters with them.
+    def self.join_split_words(folded, language:, urn: nil)
+      return folded if SPLIT_WORD_LETTER_SOURCES.include?(urn_source(urn))
+
+      marks = STROKE_READING_LANGUAGES.include?(primary_subtag(language)) ? SPLIT_WORD_BRACKETS : SPLIT_WORD_MARKS
+      folded.match?(marks) ? folded.gsub(marks, "") : folded
+    end
+
+    # The passage's index form: the search form with split words joined —
+    # what Passage.new stores as text_normalized for the passage +urn+.
+    def self.passage_form(text, language:, urn: nil)
+      join_split_words(search_form(text, language: language), language: language, urn: urn)
+    end
+
     # Query-side folding (P4-2's Search): queries carry NO language, so one
     # per-language fold cannot be picked. Instead return the UNION — the
     # generic form first, then each language rule's variant when it differs.

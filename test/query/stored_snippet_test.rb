@@ -98,5 +98,12 @@ module Query
       assert_equal "ὁ ⟪λόγος⟫ καὶ λ/όγος", build("ὁ λόγος καὶ λ/όγος", ["λόγος"]),
                    "a whole occurrence is preferred; the split one is read only when none stands"
     end
+
+    # The other way round: a query typed as one stone writes the word
+    # (Φρον/τείνου, edcs 66200108) marks it where another writes it whole
+    # (edh hd068319) — the search read the typed word joined.
+    def test_a_word_typed_with_a_stroke_is_marked_where_the_text_writes_it_whole
+      assert_equal "⟪Φροντείνου⟫", build("Φροντείνου", ["Φρον/τείνου"])
+    end
   end
 end

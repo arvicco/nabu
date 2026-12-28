@@ -17,8 +17,9 @@ module Nabu
   #   )
   #
   # text_normalized — the search form ("μηνιν αειδε θεα" above) — is minted
-  # HERE by default, via Normalize.search_form with the passage's own
-  # language: construction is the one folding boundary (P6-4), so the
+  # HERE by default, via Normalize.passage_form (the search form, a word
+  # split by a line stroke or an editor's bracket joined) with the passage's
+  # own language: construction is the one folding boundary (P6-4), so the
   # per-language rule table lives in exactly one place instead of being
   # duplicated across adapters. An adapter may pass an explicit value ONLY
   # as Normalize.search_form over a documented, deterministic derivation of
@@ -43,7 +44,12 @@ module Nabu
              else
                Model::Validation.nfc_text!(text, field: "text")
              end
-      text_normalized ||= Normalize.search_form(text, language: language)
+      # The index form joins a word an inscription's line stroke or an
+      # editor's bracket splits (ὑπογραμ/ματεύς, δατ[α]ϲ —
+      # Normalize.join_split_words), over the default and an adapter's
+      # documented derivation alike.
+      text_normalized = Normalize.join_split_words(text_normalized || Normalize.search_form(text, language: language),
+                                                   language: language, urn: urn)
       super(
         urn: Model::Validation.urn!(urn),
         language: language,

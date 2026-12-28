@@ -1097,6 +1097,7 @@ module Nabu
       # query needs no variant: the shelf's form is already Arabic.
       def query_variants(query, lang:, source:, sources:)
         variants = Nabu::Normalize.query_forms(query.to_s, language: lang)
+        variants = joined_variants(variants, lang: lang)
         variants = colonial_variants(variants, query, lang: lang, source: source, sources: sources)
         variants = wylie_variants(variants, query, lang: lang, source: source, sources: sources)
         return variants unless buckwalter_scope?(lang, source, sources)
@@ -1104,6 +1105,15 @@ module Nabu
         reading = Nabu::Normalize.search_form(Nabu::Adapters::Buckwalter.to_arabic(query.to_s),
                                               language: BUCKWALTER_LANGUAGE)
         reading.strip.empty? ? variants : (variants | [reading])
+      end
+
+      # A query typed with a word's line stroke or bracket (ὑπογραμ/ματεύς,
+      # as the stone writes it) is also read with the word joined — the
+      # passage index form (Normalize.join_split_words), which the index
+      # holds for every passage loaded since the join: the stroke reading
+      # finds the passages indexed before it, the joined one those after.
+      def joined_variants(variants, lang:)
+        variants | variants.map { |variant| Nabu::Normalize.join_split_words(variant, language: lang) }
       end
 
       # The colonial-spelling readings (Query::ColonialSpelling), appended
