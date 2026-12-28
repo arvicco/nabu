@@ -136,9 +136,8 @@ module Nabu
 
         # compact: one line per path class instead of one per path — the
         # card an export prints before it copies (a whole library is
-        # hundreds of paths; the full list is the card on its own). dest:
-        # the folder an export is writing to (its restore order names it).
-        def self.render(result, compact: false, dest: nil)
+        # hundreds of paths; the full list is the card on its own).
+        def self.render(result, compact: false)
           title = "the combined path: back up these, re-sync the rest"
           title = "the whole library: every source tree carried" if result.whole
           lines = ["reconstruct backupset — #{title}", ""]
@@ -163,7 +162,7 @@ module Nabu
             lines << "threshold: a last sync at/past #{result.threshold / 60} min puts a tree in the set"
           end
           lines << ""
-          lines << restore_order(result, dest)
+          lines << restore_order(result)
           "#{lines.join("\n")}\n"
         end
 
@@ -190,20 +189,31 @@ module Nabu
         # source's first fetch clones into an empty directory. An attic
         # INSIDE a carried tree travels with the tree. The receiving box
         # finds the export on its mounted drive (receive and check with no
-        # argument); only a hand rsync needs the folder, named when known.
-        def self.restore_order(result, dest = nil)
+        # argument); the combined set comes in by `reconstruct receive`, its
+        # attic-only entries by `reconstruct receive --attics` after.
+        def self.restore_order(result)
           if result.whole && result.scope.nil?
             return "restore order: 1. clone + bundle install  2. in the clone, the drive plugged in: reconstruct " \
                    "receive (it finds the export on the mounted drive; checks the drive, copies the set in, checks " \
                    "the checkout)  3. rake tools:embed tools:hooks  " \
                    "4. the rebuild  5. reconstruct verify --against reconstruction-manifest.yml --strict"
           end
-          check = "1. reconstruct check (it finds the export on the mounted drive and checks its copy)  "
-          if result.scope.nil? && result.entries.none? { |entry| entry.kind == "attics" } && result.resync_count.zero?
-            return "restore order: #{check}2. clone + bundle install + rake tools:*  " \
-                   "3. rsync -a #{dest || "<the export's folder>"}/ into the checkout  4. reconstruct check " \
-                   "reconstruction-manifest.yml  5. the rebuild  6. reconstruct verify --against"
+          if result.scope.nil?
+            attics = result.entries.any? { |entry| entry.kind == "attics" }
+            aside = ", its attic-only entries aside (an attic inside a carried tree travels with it)" if attics
+            receive = "2. in the clone, the drive plugged in: reconstruct receive (it checks the drive, copies the " \
+                      "set in#{aside}, checks the checkout)  "
+            steps = [receive]
+            steps << "enable + sync the remainder desk by desk (the Book's command path)  " if
+              result.resync_count.positive?
+            steps << "reconstruct receive --attics (after each such source's first sync)  " if attics
+            numbered = steps.drop(1).each_with_index.map { |step, index| "#{index + 3}. #{step}" }
+            last = steps.size + 2
+            return "restore order: 1. clone + bundle install + rake tools:*  #{steps.first}#{numbered.join}" \
+                   "#{last}. the rebuild  #{last + 1}. reconstruct verify --against"
           end
+
+          check = "1. reconstruct check (it finds the export on the mounted drive and checks its copy)  "
 
           "restore order: #{check}2. clone + bundle install + rake tools:*  " \
             "3. restore the set, its attic-only entries aside (an attic inside a carried tree travels with it)  " \

@@ -1402,13 +1402,19 @@ After the load, `bin/nabu reconstruct verify --against
 compares that part alone with the sending machine — the receive prints
 this line with the drive's real folder.
 
-A combined-set or instance-carrying copy that is neither whole nor a
-scope of sources is restored by hand, as the export's closing line says
-(naming the real folder): `bin/nabu reconstruct check` (no argument: it
-finds the export on the mounted drive and checks the drive's copy),
-then `rsync -a /Volumes/Drive/nabu/ ./` in the checkout, then
-`bin/nabu reconstruct check reconstruction-manifest.yml`; the Book's §7
-gives the restore order for the combined set.
+The combined set (`backupset --export` with neither `--whole` nor a
+scope) comes in by the same command, in a fresh clone's checkout:
+`bin/nabu reconstruct receive` (no argument: it finds the export on the
+mounted drive) checks the drive's copy, takes the set in — all but its
+attic-only entries — with the record beside `db/`, checks the checkout,
+and names what follows. Once each re-synced source has had its first
+sync, `bin/nabu reconstruct receive --attics` takes the attic-only
+entries (it refuses an attic whose source has no tree yet); the Book's
+§7 gives the whole restore order. A scoped copy that takes the instance
+or the working notes is still restored by hand, as the export's closing
+line says (naming the real folder): `bin/nabu reconstruct check --scope
+SCOPE`, then `rsync -a /Volumes/Drive/nabu/ ./` in the checkout, then
+`bin/nabu reconstruct check reconstruction-manifest.yml --scope SCOPE`.
 
 ### Rehearsing on one machine
 

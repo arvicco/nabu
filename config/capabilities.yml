@@ -155,7 +155,7 @@ capabilities:
     surfaces: {cli: [data list, data build]}
     layers: [catalog, passage_lemmas, dictionaries, language_dossiers]
   reconstruction:
-    desc: the bare-clone bootstrap plan with measured estimates, the combined-path backup set, the probe battery against the published census, the portable reference manifest with its arrival check (whole or scoped), the crawl positions a box transfer carries, and the one-command receive of a scoped copy
+    desc: the bare-clone bootstrap plan with measured estimates, the combined-path backup set, the probe battery against the published census, the portable reference manifest with its arrival check (whole or scoped), the crawl positions a box transfer carries, and the one-command receive of a scoped copy, a whole copy or the combined set
     surfaces: {cli: [reconstruct plan, reconstruct backupset, reconstruct verify, reconstruct manifest, reconstruct check, reconstruct positions, reconstruct receive]}
     layers: [catalog, passages_fts, ledger, mined_links, vectors, site_data, project_config, instance_config, canonical]
   mcp_server:

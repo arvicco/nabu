@@ -348,16 +348,16 @@ module Nabu
            "what the copy still lacks. The sizing, the copy, the digest and `reconstruct check` each show " \
            "one live line — the path, its place among the paths, bytes done of the total, the rate and the " \
            "time left — rewritten in place on a terminal and printed every 30 seconds in a log.", "",
-           "Restore order, for the combined set (not `--whole`) on the receiving box: prove the bytes " \
-           "arrived with " \
-           "`bin/nabu reconstruct check` (with no argument it finds the export on the mounted drive and " \
-           "checks the drive's copy), then clone and tools " \
-           "(section 1), then restore the set — all but its attic-only entries (the `.attic/` of a tree the " \
-           "set does not carry; an attic inside a carried tree travels with it) — then enable and sync the " \
-           "remainder desk by desk (section 3), then restore the attic-only entries, each after its " \
-           "source's first sync (a git source's first fetch clones into an empty directory, and a restored " \
-           "attic alone makes it non-empty), then the rebuild (section 4), then `bin/nabu reconstruct verify " \
-           "--against` the same manifest."]
+           "Restore order, for the combined set (not `--whole`) on the receiving box: clone and tools " \
+           "(section 1), then, in the clone with the drive plugged in, `bin/nabu reconstruct receive` (with " \
+           "no argument it finds the export on the mounted drive and checks the drive's copy), which takes " \
+           "the set in — all but its attic-only entries (the `.attic/` of a tree the set does not carry; an " \
+           "attic inside a carried tree travels with it) — with the record beside `db/`, and checks the " \
+           "checkout; then enable and sync the remainder desk by desk (section 3); then " \
+           "`bin/nabu reconstruct receive --attics` takes the attic-only entries, after each such source's " \
+           "first sync (a git source's first fetch clones into an empty directory, and a restored " \
+           "attic alone makes it non-empty — the command refuses an attic whose source has no tree yet); " \
+           "then the rebuild (section 4), then `bin/nabu reconstruct verify --against` the same manifest."]
         end
 
         # The operator's commands for moving one source (and its crawl) to
