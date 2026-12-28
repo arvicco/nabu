@@ -35,9 +35,14 @@ class GretilTest < Minitest::Test
   VAMADEVA = "urn:nabu:gretil:sa_vAmadeva-janmamaraNavicAra-v1" # bare <l> in <body>, "… // N</l>"
   PARAMARTHASARA = "urn:nabu:gretil:sa_abhinavagupta-paramArthasAra-v1" # <lg>, "… || N ||</l>"
 
+  # Over-long prose paragraph fixtures (the passage-length census of 2026-12-28).
+  BRAHMAPURANA = "urn:nabu:gretil:sa_brahmapurANa-1-246-a1" # <lg xml:id> groups absorbed by a <p>
+  MAHABHASYA = "urn:nabu:gretil:sa_pataJjali-vyAkaraNamahAbhASya-p1" # line-initial "(Pas_1)" addresses
+
   ALL_FIXTURES = [
     RGVEDA, BRAHMABINDU, HEART_SUTRA, RGVIDHANA, BRAHMASUTRA, VALLALACARITA, DHVANYALOKA,
-    ABHIDHARMADIPA, SOMANANDA, MANUSMRTI, ASTADHYAYI, VAMADEVA, PARAMARTHASARA
+    ABHIDHARMADIPA, SOMANANDA, MANUSMRTI, ASTADHYAYI, VAMADEVA, PARAMARTHASARA,
+    BRAHMAPURANA, MAHABHASYA
   ].freeze
 
   # --- AdapterConformance hooks -------------------------------------------
@@ -362,6 +367,48 @@ class GretilTest < Minitest::Test
     assert_equal "ī3 cākravarmaṇasya", doc.find { |p| p.urn.end_with?(":6,1.130") }.text
   end
 
+  # A prose paragraph of 100,000 characters or more that carries the
+  # edition's marks is cited mark by mark (GretilParser::SPLIT_CHARACTERS).
+  # The Brahmapurāṇa's <lg xml:id="BrP_1.1"> groups carry no @n and no
+  # in-text marker, so every verse up to the first <p> (BrP_61.13) was filed
+  # as p1 — 393,482 characters in the held file. The fixture keeps three
+  # verse groups and that <p>, then the next <p> (BrP_61.24, its own p2); a
+  # test length of 0 (and more than 2 marks) makes p1 over-long, the real
+  # length keeps it.
+  def test_a_prose_paragraph_over_the_length_is_cited_by_its_verse_groups
+    whole = parse_with(BRAHMAPURANA)
+    assert_equal(%w[p1 p2], whole.map { |p| p.urn.split(":").last }, "within the real limit p1 keeps its citation")
+
+    split = parse_with(BRAHMAPURANA, split_characters: 0, split_marks: 2)
+    assert_equal(%w[p1.1.1 p1.1.2 p1.1.3 p1.61.13 p2], split.map { |p| p.urn.split(":").last },
+                 "p2 carries one mark and keeps its citation")
+    # Nothing lost; the one difference is a space: the paragraph fused the
+    # last verse's "//" to the <p> after it ("//oṃ"), the pieces part them.
+    assert_equal whole.first.text.delete(" "), split.first(4).map(&:text).join.delete(" ")
+    assert_includes whole.first.text, "//oṃ viṣṇave"
+    first = split.first
+    assert_equal({ "addressing" => "prose-ordinal", "mark" => "BrP_1.1" }, first.annotations)
+    assert first.text.start_with?("yasmāt sarvam idaṃ")
+    assert split.to_a[3].text.start_with?("oṃ viṣṇave namaḥ"), "the <p xml:id> opens its own piece"
+  end
+
+  # The Mahābhāṣya numbers no group: its address opens every line,
+  # "(Pas_1) KA_I,1.1-5 …", the sūtra or Paspaśā section the line discusses,
+  # and each adhyāya is one <p> (p7 846,566 characters). Consecutive lines of
+  # one address are one mark; a text node after an inline <hi> opens no line.
+  def test_a_prose_paragraph_is_cited_by_its_line_initial_addresses
+    whole = parse_with(MAHABHASYA)
+    assert_equal ["#{MAHABHASYA}:p1"], whole.map(&:urn)
+
+    split = parse_with(MAHABHASYA, split_characters: 0, split_marks: 2)
+    assert_equal(%w[p1.1 p1.2 p1.3 p1.4.1 p1.10.1], split.map { |p| p.urn.split(":").last })
+    assert_equal whole.first.text, split.map(&:text).join(" ")
+    assert split.first.text.start_with?("(Pas_1) KA_I,1.1-5 Ro_I,1-4 {1/10} atha śabdānuśāsanam ."),
+           "the text keeps its addresses verbatim"
+    assert_equal "Pas_10.1", split.to_a.last.annotations["mark"]
+    assert_includes split.to_a.last.text, "siddhe śabdārthasambandhe"
+  end
+
   # Guard: a GENUINE one-paragraph prose text (no verse addressing anywhere)
   # keeps its p1 — the degenerate-blob gate only swaps in a fallback that
   # actually addresses more than one passage.
@@ -471,6 +518,11 @@ class GretilTest < Minitest::Test
     adapter = Nabu::Adapters::Gretil.new
     ref = adapter.discover(FIXTURES).find { |r| r.id == urn } or flunk "no ref for #{urn}"
     adapter.parse(ref)
+  end
+
+  def parse_with(urn, **)
+    ref = Nabu::Adapters::Gretil.new.discover(FIXTURES).find { |r| r.id == urn } or flunk "no ref for #{urn}"
+    Nabu::Adapters::GretilParser.new(**).parse(ref.path, urn: urn, language: ref.metadata["language"])
   end
 
   def gretil_pointing_at(upstream)

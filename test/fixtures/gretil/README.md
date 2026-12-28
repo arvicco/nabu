@@ -200,3 +200,29 @@ REAL slices from the same local canonical clone
 Whole-corpus census (parse-level, 2026-11-13): the bare pass changes
 exactly these 4 files' results (quarantine → 318 + 87 + 35 + 105 verses);
 no other file's urns move.
+
+## Over-long prose paragraph fixtures (2 more, cut from local canonical)
+
+Verse text that carries no `@n` and no in-text marker accumulates until the
+next `</p>` and was filed whole as that paragraph's ordinal: the
+Brahmapurāṇa's 13,899 `<lg xml:id="BrP_…">` groups as `p1` (393,482
+characters), the Mahābhāṣya's adhyāyas as `p1`…`p9` (up to 846,566 — each
+line opens with its sūtra or Paspaśā address, `(P_1,1.1.1) KA_I,…`). The
+passage-length census of 2026-12-28 found 22 such paragraphs of 100,000
+characters or more. A paragraph of `GretilParser::SPLIT_CHARACTERS`
+(100,000) or more that carries the edition's own marks is cited mark by
+mark, `p<n>.<mark>`.
+Trimmed REAL slices from the same local canonical clone
+(`mmehner/gretil-corpus-tei@master`), cut **2026-12-28**, same CC BY-NC-SA
+4.0 notice (`license_class: nc`):
+
+14. **`sa_brahmapurANa-1-246-a1.xml`** — TRIM: upstream lines 1..331
+    (teiHeader + verse groups BrP_1.1-1.3) + 21707 (the `<p
+    xml:id="BrP_61.13">` that closed them all into `p1`) + 21760 (the next
+    `<p>`, BrP_61.24, its own `p2`) + 74222..74224 (closing tags). The
+    verse before the `<p>` ends "//" with no whitespace captured after it,
+    so the paragraph reads "//oṃ" — kept as upstream's bytes give it.
+15. **`sa_pataJjali-vyAkaraNamahAbhASya-p1.xml`** — TRIM: upstream lines
+    1..370 (teiHeader + adhyāya 1's lines addressed `(Pas_1)` … `(Pas_4.1)`)
+    + 560..562 (three `(Pas_10.1)` lines, one with an inline `<hi>`) + an
+    added `</p>` + the last three lines (closing tags).

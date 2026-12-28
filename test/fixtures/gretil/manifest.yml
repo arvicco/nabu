@@ -69,3 +69,12 @@ files:
     url: https://raw.githubusercontent.com/mmehner/gretil-corpus-tei/master/sa_abhinavagupta-paramArthasAra.xml
     whole: false
     trim: upstream lines 1..327 + 833..842 (teiHeader, verses 1-3 and 105 closed by "|| N ||", the body note, closing tags)
+  # --- over-long prose paragraph fixtures (the passage-length census of 2026-12-28; cut from local canonical) ---
+  - path: sa_brahmapurANa-1-246-a1.xml
+    url: https://raw.githubusercontent.com/mmehner/gretil-corpus-tei/master/sa_brahmapurANa-1-246.xml
+    whole: false
+    trim: upstream lines 1..331 + 21707 + 21760 + 74222..74224 (teiHeader, verse groups BrP_1.1-1.3 with no @n and no marker, the <p xml:id="BrP_61.13"> that closed them all into p1, the next <p> BrP_61.24, closing tags)
+  - path: sa_pataJjali-vyAkaraNamahAbhASya-p1.xml
+    url: https://raw.githubusercontent.com/mmehner/gretil-corpus-tei/master/sa_pataJjali-vyAkaraNamahAbhASya.xml
+    whole: false
+    trim: upstream lines 1..370 + 560..562 + </p> + the last 3 lines (teiHeader, the opening lines of adhyāya 1 addressed "(Pas_1)".."(Pas_4.1)", three "(Pas_10.1)" lines with an inline <hi>, closing tags)
