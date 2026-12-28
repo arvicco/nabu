@@ -363,6 +363,19 @@ class InvariantsTest < Minitest::Test
     assert_match(/language_names census is empty/, finding.message)
   end
 
+  # An etymon-only shelf (Ket, the Saami and Mordvin splits): its reflex rows
+  # are the entry's own etymology templates, which name no language — the
+  # parser leaves lang_name nil by design, so no load can fill the census and
+  # an empty one is the right state, never a resync remedy.
+  def test_etymon_only_reflexes_need_no_language_census
+    source = seed_source("wiktionary-ket")
+    entry_id = seed_dictionary(source, entries: 1).first
+    @db[:dictionary_reflexes].insert(dictionary_entry_id: entry_id, seq: 0, lang_code: "yeu-pro",
+                                     word: "*ʔes", relation: "inherited")
+
+    assert_nil find(:language_census_missing, entry("wiktionary-ket", adapter: "Nabu::Adapters::WiktionaryKet"))
+  end
+
   def test_census_present_is_silent
     source = seed_source("wiktionary-cu")
     entry_id = seed_dictionary(source, entries: 1).first

@@ -779,9 +779,13 @@ module Nabu
         )
       end
 
+      # Only DESCENDANT reflexes (relation NULL) carry a language name: the
+      # etymon edges (inherited/derived/borrowed) are read from etymology
+      # templates whose language name the parser leaves nil by design, so an
+      # etymon-only shelf has an empty census that no resync can fill.
       def language_names_vs_reflexes(entry)
         return nil unless reflex_bearing?(entry) && @catalog && table?(@catalog, :language_names)
-        return nil unless reflex_rows(entry.slug).positive?
+        return nil unless reflex_rows(entry.slug, descendants_only: true).positive?
 
         source = source_row(entry.slug)
         return nil if @catalog[:language_names].where(dictionary_id: dictionary_ids(source)).any?
@@ -1741,12 +1745,14 @@ module Nabu
         @catalog[:dictionary_entries].where(dictionary_id: dictionary_ids(source), withdrawn: false).count
       end
 
-      def reflex_rows(slug)
+      def reflex_rows(slug, descendants_only: false)
         source = source_row(slug)
         return 0 if source.nil? || !table?(@catalog, :dictionary_reflexes)
 
         entry_ids = @catalog[:dictionary_entries].where(dictionary_id: dictionary_ids(source)).select(:id)
-        @catalog[:dictionary_reflexes].where(dictionary_entry_id: entry_ids).count
+        rows = @catalog[:dictionary_reflexes].where(dictionary_entry_id: entry_ids)
+        rows = rows.where(relation: nil) if descendants_only
+        rows.count
       end
 
       def dictionary_ids(source)
