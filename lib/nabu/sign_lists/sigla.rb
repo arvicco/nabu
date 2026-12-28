@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "../adapters/ocaml_marshal_parser"
 require_relative "../normalize"
 require_relative "entry"
 
@@ -40,9 +39,16 @@ module Nabu
       # the sigla adapter's own reading of the file.
       JS_VARIABLE = /^var (\w+) = '"(.*)"';$/
       SUBSCRIPT = "₀₁₂₃₄₅₆₇₈₉"
-      P = Nabu::Adapters::OcamlMarshalParser
 
       module_function
+
+      # The OCaml Marshal decoder, loaded when a sign list is first read:
+      # the sign-list registry boots with every reader command, and the
+      # decoder belongs to the adapter tree a reader command leaves unloaded.
+      def marshal
+        require_relative "../adapters/ocaml_marshal_parser"
+        Nabu::Adapters::OcamlMarshalParser
+      end
 
       def list = SLUG
       def script = "Linear A"
@@ -53,9 +59,9 @@ module Nabu
         return [] unless File.file?(path)
 
         payloads = js_payloads(path)
-        signs = P.decode(payloads.fetch("signs"))
-        counts = payloads.key?("data") ? attestation_counts(P.decode(payloads.fetch("data"))) : {}
-        P.map_entries(signs[0]).each_with_index.map do |(_, record), index|
+        signs = marshal.decode(payloads.fetch("signs"))
+        counts = payloads.key?("data") ? attestation_counts(marshal.decode(payloads.fetch("data"))) : {}
+        marshal.map_entries(signs[0]).each_with_index.map do |(_, record), index|
           entry(record, index + 1, counts, ucd)
         end
       end
@@ -69,10 +75,10 @@ module Nabu
       # {"AB08" => n}: every read attestation of the corpus, by its sign.
       def attestation_counts(data)
         counts = Hash.new(0)
-        P.map_entries(data[0]).map(&:last).each do |wrapper|
+        marshal.map_entries(data[0]).map(&:last).each do |wrapper|
           wrapper[0][4].fields.each do |att|
             reading = att[1]
-            next unless reading.is_a?(P::Block)
+            next unless reading.is_a?(marshal::Block)
 
             counts[number(reading[0][0])] += 1
           end
@@ -84,7 +90,7 @@ module Nabu
 
       def entry(record, position, counts, ucd)
         num = number(record)
-        latin = text(P.option(record[4]))
+        latin = text(marshal.option(record[4]))
         latin = nil if latin == "num" # the abstract number sign's marker, not a name
         Entry.new(list: SLUG, script: script, number: num, codepoint: codepoint(record, ucd),
                   name: latin, value: value(record), fields: fields(record, latin),
@@ -92,9 +98,9 @@ module Nabu
       end
 
       def value(record)
-        pair = P.option(record[2]) or return nil
+        pair = marshal.option(record[2]) or return nil
         base, homophone = pair.fields
-        homophone = P.option(homophone)
+        homophone = marshal.option(homophone)
         text(homophone ? base + homophone.to_s.tr("0-9", SUBSCRIPT) : base)
       end
 
@@ -102,13 +108,13 @@ module Nabu
         rows = []
         rows << ["logogram", latin] if latin
         rows << ["Linear B counterpart", format("B%03d", record[1])] if record[0] == "AB"
-        variants = P.list_items(record[5]).map { |pair| text(pair[0]) }.compact
+        variants = marshal.list_items(record[5]).map { |pair| text(pair[0]) }.compact
         rows << ["variants", variants.join(" · ")] if variants.any?
-        composition = text(P.option(record[8]))
+        composition = text(marshal.option(record[8]))
         rows << ["composed of", composition] if composition
-        note = P.option(record[7])
+        note = marshal.option(record[7])
         rows << ["note", text(note[0])] if note && text(note[0])
-        drawing = text(P.option(record[3]))
+        drawing = text(marshal.option(record[3]))
         rows << ["drawing from", drawing] if drawing
         rows
       end
