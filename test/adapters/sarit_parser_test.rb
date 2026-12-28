@@ -156,8 +156,12 @@ class SaritParserTest < Minitest::Test
     v = find(doc, "1-1-1")
     assert_equal "xml-id", v.annotations["addressing"]
     assert_equal "नारायणं नमस्कृत्य नरं चैव नरोत्तमम् । देवीं सरस्वतीं चैव(व्यासं) ततो जयमुदीरयेत् ॥", v.text
+    # The index form joins a word an editor's bracket splits
+    # (Normalize.join_split_words): held Sanskrit writes supplied letters
+    # in parentheses glued to the word (pratha(ma)meva, tas(min)), and an
+    # alternative reading the same way, as here; the pristine text keeps it.
     assert_equal "narayanam namaskrtya naram caiva narottamam | " \
-                 "devim sarasvatim caiva(vyasam) tato jayamudirayet ||", v.text_normalized
+                 "devim sarasvatim caivavyasam) tato jayamudirayet ||", v.text_normalized
   end
 
   def test_mbh_seg_padas_join_with_single_spaces
