@@ -3864,6 +3864,15 @@ of 2022, each sentence segmented, glossed and translated into Russian
 Hokkaido and Sakhalin, grouped into cognate sets by Lee and Hasegawa
 (2013). CC BY 4.0.
 
+**`ainu-ud`** — the first Ainu texts in the library, parsed word by word
+(Koichi Yasuoka's Universal Dependencies for Ainu): Chiri Yukie's Ainu
+Shin'yōshū of 1923 (the owl god's song and two more kamuy yukar, with
+her Japanese), Jimbo and Kanazawa's conversation dictionary of 1898, the
+Ainu rendering of a Confucian primer in the Kaga family documents
+(19th century, katakana), Dobrotvorsky's Sakhalin Ainu sentences of 1875
+in Cyrillic, and the National Ainu Museum's publications of 2020–2024.
+CC BY-SA 4.0.
+
 **`northperulex`** — basic vocabulary of 35 languages of northern Peru,
 nine of them isolates, grouped into cognate sets (Blum, Barrientos,
 Zariquiey and List). CC BY 4.0.
