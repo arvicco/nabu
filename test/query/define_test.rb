@@ -920,6 +920,26 @@ module Query
                    "and direct lookups are entirely unchanged"
     end
 
+    # -- every spelling an entry lists is a way in ------------------------------
+
+    # Levy's and Krauss's entries list several spellings (upstream's
+    # "heads"; Krauss's איפטיא, איפטייא, איפטייאה); only the first is the
+    # headword key. A miss on another listed spelling reaches the entry.
+    def test_a_miss_on_a_listed_spelling_reaches_its_entry
+      dict = Nabu::Store::Dictionary.create(source_id: @source.id, slug: "test-heb", title: "Test", language: "heb")
+      entry = Nabu::Store::DictionaryEntry.create(
+        dictionary_id: dict.id, urn: "urn:nabu:dict:test-heb:a", entry_id: "a", key_raw: "איפטיא",
+        headword: "איפטיא", headword_folded: Nabu::Normalize.search_form("איפטיא", language: "heb"),
+        gloss: "das Consulat", body: "the body", content_sha256: "x", revision: 1, withdrawn: false,
+        annotations_json: '{"heads":["איפטיא","איפטייא","איפטייאה"]}'
+      )
+      lookup = Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: nil).lookup("אִיפְּטִייָא")
+      assert_equal [entry.urn], lookup.entries.map(&:urn)
+      assert_match(/one of the spellings the entry lists/, lookup.entries.first.matched)
+      assert_empty Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: nil).lookup("איפטי").entries,
+                   "a part of a spelling is not a spelling"
+    end
+
     # -- the LiGre fallback: the Greek lemma bank ------------------------------
 
     LIGRE_FIXTURE = File.join(Nabu::TestSupport.fixtures("ligre"), "ttl", "ligre_lemmabank.ttl")

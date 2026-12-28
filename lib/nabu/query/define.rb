@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "json"
 require_relative "../normalize"
 require_relative "../lemma_keys"
 require_relative "../taml"
@@ -279,6 +280,10 @@ module Nabu
       HEBREW = /\p{Hebrew}/
       FINAL_ALTERNATION = { "ה" => ["א", "final aleph for the final he"],
                             "א" => ["ה", "final he for the final aleph"] }.freeze
+      # const: the shelf languages whose entries list several spellings
+      # (Levy's two dictionaries and Krauss: heb and arc) — the languages
+      # #listed_spelling_rows scans, not a census.
+      SPELLING_LIST_LANGUAGES = %w[heb arc].freeze
       # A citation's work-name token Lewis & Short writes ahead of the
       # numbers ("Orat..3.36.145", "Rosc.28.77"; #candidate_forms).
       WORK_TOKEN = /\A\p{L}+\.+(?=\d)/
@@ -461,7 +466,8 @@ module Nabu
         if rows.empty?
           return empty if recon_only # the reconstruction shelves are not LiLa's domain
 
-          rows = final_alternation_rows(bare, matched, spelled, **scope)
+          rows = listed_spelling_rows(bare, matched, spelled, **scope)
+          rows = final_alternation_rows(bare, matched, spelled, **scope) if rows.empty?
           rows, via, bare = lila_rows(term, **scope) if rows.empty?
           if rows.empty?
             rows, via, bare, known = ligre_rows(term, **scope)
@@ -1054,6 +1060,44 @@ module Nabu
           @romanization_keys = @catalog.table_exists?(:entry_facet_values) && @catalog.table_exists?(:entry_facets)
         end
         @romanization_keys
+      end
+
+      # A Hebrew-script miss reaching an entry by another of the spellings
+      # it lists (its "heads" annotation: Levy's and Krauss's entries name
+      # every spelling, the first alone being the headword key — Krauss's
+      # איפטיא, איפטייא, איפטייאה). The typed word is matched unpointed
+      # against the listed spellings, whole; the scan reads the Hebrew and
+      # Aramaic shelves' annotations on a miss only. [] when nothing lists it.
+      def listed_spelling_rows(term, matched, spelled, **scope)
+        return [] unless term.match?(HEBREW) && annotations_column?
+
+        bare = Nabu::Normalize.nfc(term.unicode_normalize(:nfd).gsub(/\p{Mn}/, ""))
+        quoted = JSON.generate(bare)
+        ids = @catalog[:dictionary_entries]
+              .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
+              .where(Sequel[:dictionaries][:language] => SPELLING_LIST_LANGUAGES)
+              .where(Sequel.like(Sequel[:dictionary_entries][:annotations_json],
+                                 "%#{@catalog[:dictionary_entries].escape_like(quoted)}%"))
+              .select_map([Sequel[:dictionary_entries][:id], Sequel[:dictionary_entries][:annotations_json]])
+              .select { |_, json| Array(JSON.parse(json)["heads"]).include?(bare) }
+              .map(&:first)
+        return [] if ids.empty?
+
+        rows = entry_rows(nil, ids: ids, limit: nil, **scope)
+        rows.each do |row|
+          matched[row.fetch(:entry_row_id)] = "matched by #{bare}, one of the spellings the entry lists"
+          spelled[row.fetch(:entry_row_id)] = bare
+        end
+        rows
+      end
+
+      def annotations_column?
+        if @annotations_column.nil?
+          @annotations_column = @catalog.schema(:dictionary_entries).any? do |name, _|
+            name == :annotations_json
+          end
+        end
+        @annotations_column
       end
 
       # A Hebrew-script miss retried with the final he/aleph alternated
