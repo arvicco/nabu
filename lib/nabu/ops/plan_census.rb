@@ -2,6 +2,7 @@
 
 require "sqlite3"
 require "stringio"
+require "tmpdir"
 require "yaml"
 require_relative "../errors"
 
@@ -110,7 +111,29 @@ module Nabu
 
         # Run one CLI argv inside a capture, its output kept apart.
         # +cli+ is the Thor class (Nabu::CLI); an error is kept, not raised.
+        # An export that writes files (a table, a stratified sample) is
+        # pointed at a temporary folder of its own, removed afterwards: the
+        # read-only capture refuses SQL writes only, and a probe must never
+        # write into the checkout's exports/.
         def run(argv, cli:, read_only: false)
+          return run_captured(argv, cli: cli, read_only: read_only) unless writes_files?(argv)
+
+          Dir.mktmpdir("nabu-plans-live") do |dir|
+            run_captured(argv + ["--out", dir], cli: cli, read_only: read_only)
+          end
+        end
+
+        # An `export` probe that would write under exports/: a table
+        # command, or the passage sample (--stratum); the passage stream
+        # writes to stdout. A probe naming its own --out keeps it.
+        def writes_files?(argv)
+          args = argv.map(&:to_s)
+          return false unless args.first == "export" && !args.include?("--out")
+
+          args[1] != "passages" || args.include?("--stratum")
+        end
+
+        def run_captured(argv, cli:, read_only:)
           out = StringIO.new(String.new(encoding: Encoding::UTF_8))
           err = StringIO.new(String.new(encoding: Encoding::UTF_8))
           status = nil

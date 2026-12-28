@@ -45,6 +45,21 @@ class PlanLiveTest < Minitest::Test
     assert_equal before, File.mtime(@config.catalog_path)
   end
 
+  # The export probe draws a sample and writes it with a manifest: the
+  # live reading points it at a temporary folder of its own, removed
+  # afterwards, so the checkout's exports/ is never written.
+  def test_the_export_probe_writes_nothing_into_the_checkout
+    exports = @config.exports_dir
+    before = Dir.exist?(exports) ? Dir.children(exports).sort : []
+    temps = Dir.glob(File.join(Dir.tmpdir, "nabu-plans-live*"))
+    report = plan_live(budget(probes: [%w[export passages --lang grc --stratum century --per-cell 5 --seed 7
+                                          --format csv]]), threshold: 100_000).run
+    assert(report.lines.any? { |line| line.start_with?("ok   nabu export passages") }, report.lines.join("\n"))
+    assert_equal before, (Dir.exist?(exports) ? Dir.children(exports).sort : []),
+                 "the probe wrote into #{exports}"
+    assert_equal temps, Dir.glob(File.join(Dir.tmpdir, "nabu-plans-live*")), "the temporary folder is removed"
+  end
+
   private
 
   def budget(probes:, scans: [])
