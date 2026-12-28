@@ -115,6 +115,32 @@ class StatutesRealmPageParserTest < Minitest::Test
                  document.passages.first.annotations["heading"])
   end
 
+  # The aid act of 1697-8 names its commissioners county by county under
+  # section V — 242,935 characters under 125 sub-heads in the held page. A
+  # section over the sub-head limit is cited sub-head by sub-head, :s5.<n>.
+  # The fixture keeps the page through the third sub-head of s5; a test
+  # limit of 2 makes s5 over-long, the real limit keeps it whole.
+  def test_a_section_over_the_sub_head_limit_is_cited_sub_head_by_sub_head
+    path = File.join(FIXTURES, "oversized", "pp307-364.html")
+    urn = "urn:nabu:statutes-realm:vol7:pp307-364"
+    whole = Nabu::Adapters::StatutesRealmPageParser.new.parse(path, urn: urn)
+    assert_equal(%w[s1 s2 s3 s4 s5], whole.passages.map { |p| p.urn.split(":").last })
+
+    split = Nabu::Adapters::StatutesRealmPageParser.new(split_heads: 2).parse(path, urn: urn)
+    assert_equal(%w[s1 s2 s3 s4 s5.0 s5.1 s5.2 s5.3], split.passages.map { |p| p.urn.split(":").last },
+                 "sections within the limit keep their citation")
+    s5 = whole.passages.last
+    runs = split.passages.last(4)
+    assert_equal s5.text, runs.map(&:text).join("\n"), "the runs are the section, nothing lost"
+    assert runs[1].text.start_with?("For the Towne of Bedford.\n"), "a sub-head opens its run"
+    assert(runs.all? { |run| run.annotations["heading"] == s5.annotations["heading"] })
+    assert_equal s5.annotations["marginal_notes"], runs.first.annotations["marginal_notes"]
+    refute runs[1].annotations.key?("marginal_notes")
+    assert_equal s5.annotations["footnotes"], runs.flat_map { |run| run.annotations["footnotes"] || [] },
+                 "each footnote rides the run that anchors it"
+    assert_equal (1..split.size).to_a, split.passages.map(&:sequence)
+  end
+
   def test_tables_render_one_line_per_row
     passage = parse("vol5/pp255-259.html").passages.first
     lines = passage.text.split("\n")

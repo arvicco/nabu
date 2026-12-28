@@ -44,6 +44,16 @@ rows a page): **723 rows** — vol5 311 · vol6 192 · vol7 220.
 
 656 + 5 accepted + 62 rejected = 723 = upstream's own rows; residue 0.
 
+## The over-long section (cut 2026-12-28 from the held page)
+
+`oversized/pp307-364.html` — the aid act of 1697-8 (vol 7, ch. X), whose
+section V names its commissioners county by county under `<h4>` sub-heads
+("For the Towne of Bedford." …): 242,935 characters under 125 sub-heads in
+the full page. Kept: the page's `<main>` in the minimal shell, `div.inner`
+through the third sub-head of section V, every later block dropped (the
+footer footnotes kept whole). It sits outside `vol*/` so the adapter's
+discovery fixtures are unchanged; the parser test reads it by path.
+
 ## Upstream quirks these files document
 
 - **Rekeying losses**: the contraction marks of the record type were
