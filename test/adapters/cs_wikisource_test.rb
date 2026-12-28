@@ -45,13 +45,21 @@ module Adapters
                    conformance_adapter.discover(FIXTURES).map(&:id).sort
       notes = conformance_adapter.discovery_skips(FIXTURES).notes
       assert(notes.any? { |note| note.start_with?("1 versions/disambiguation shell") })
-      assert(notes.any? { |note| note.start_with?("1 page(s) excluded by EDITION_TAINT_POST_1930") })
+      assert(notes.any? { |note| note.start_with?("1 page(s) whose rendering carries no text") },
+             "the medieval hymn, held past the edition rule, awaits its rendering")
+      refute(notes.any? { |note| note.include?("EDITION_TAINT_POST_1930") })
     end
 
-    def test_the_1959_kancional_taints_the_medieval_hymn
+    # The hymn keys to the 1959 Český kancionál, but it was composed in the
+    # 10th–11th century: a pre-modern text is held whatever its edition.
+    # The fixture carries no rendering (the old rule never fetched one), so
+    # until a fetch renders it the page reads :empty.
+    def test_the_medieval_hymn_is_held_whatever_its_1959_edition
       hymn = envelope(41_239)
-      assert_equal :edition_taint, conformance_adapter.page_class(hymn)
       assert_includes conformance_adapter.edition_years(hymn["title"], hymn["wikitext"]), 1959
+      assert conformance_adapter.pre_modern?(hymn["title"], hymn["wikitext"])
+      assert_nil conformance_adapter.wikitext_class(hymn["title"], hymn["wikitext"])
+      assert_equal :empty, conformance_adapter.page_class(hymn)
     end
 
     def test_dalimil_chapter_is_verse_with_its_edition_verbatim

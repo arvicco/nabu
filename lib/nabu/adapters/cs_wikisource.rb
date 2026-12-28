@@ -23,9 +23,10 @@ module Nabu
     #   held in the 1613 orthography — two spellings, both declared).
     # - Labyrint světa a ráj srdce — Komenský, the 1663 text.
     # - Harant z Polžic, Cesta z Království Českého… (1608; Praha 1854–55).
-    # - Hospodine, pomiluj ny! — keys to the 1959 Český kancionál and is
-    #   EXCLUDED by EDITION_TAINT_POST_1930 (the family rule, applied here
-    #   as on ru).
+    # - Hospodine, pomiluj ny! — keys to the 1959 Český kancionál; composed
+    #   in the 10th–11th century, it is held whatever its edition (the
+    #   family rule's pre-modern exception, PRE_MODERN_WORKS), its first
+    #   load waiting on the fetch that renders it.
     #
     # The Textinfo ZDROJ/VYDÁNO statement rides verbatim (base_edition)
     # and, as "source_date", feeds the edition-year date lane
@@ -60,6 +61,12 @@ module Nabu
       # Textinfo's AUTOR and TITUL — the parent work of a ČÁST page.
       AUTHOR_FIELDS = %w[AUTOR].freeze
       WORK_FIELD = "TITUL"
+      # Pre-modern works whose pages state no composition date (the
+      # edition rule's exception, SlavicWikisourceHtml::PRE_MODERN_BEFORE).
+      PRE_MODERN_WORKS = {
+        "Hospodine, pomiluj ny!" => "the oldest Czech sacred song, of the 10th–11th century (first written " \
+                                    "down in 1397); keyed here from the 1959 Český kancionál"
+      }.freeze
       EXCLUDED_TITLES = {
         "Bible kralická (1918)" => "the edition root: the title leaf plus a section transclusion " \
                                    "({{#lst:}}) of the moderní-pravopis deuterocanon, which is held " \

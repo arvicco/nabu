@@ -117,6 +117,10 @@ module Nabu
         indexes = Array(envelope["indexes"])
         return :excluded_index if indexes.any? { |index| self.class::EXCLUDED_INDEXES.key?(index["name"]) }
 
+        # A text composed before PRE_MODERN_BEFORE is held whatever its
+        # edition, stated or not (the base rule's exception).
+        return nil if pre_modern?(envelope.fetch("title"), envelope.fetch("wikitext"))
+
         years = envelope_edition_years(envelope)
         return :edition_taint if years.any? { |year| year > TAINT_AFTER_YEAR }
         return :edition_unstated if self.class::REQUIRE_EDITION_YEAR && years.empty?

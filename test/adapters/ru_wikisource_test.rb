@@ -45,20 +45,48 @@ module Adapters
 
     # -- the edition filter (EDITION_TAINT_POST_1930) ------------------------
 
-    def test_the_pvl_1997_page_is_excluded_by_the_named_rule
-      assert_equal :edition_taint, classify(433_334)
+    # The ПВЛ in its 1997 edition: composed in the 13th century (its own
+    # ДАТАСОЗДАНИЯ "XIII век"), so the post-1930 edition rule no longer
+    # holds it out — a pre-modern text is held whatever its edition, the
+    # edition statement riding verbatim. The fixture carries no rendering
+    # (the old rule never fetched one), so until a fetch renders it the
+    # page reads :empty, never :edition_taint.
+    def test_the_pvl_in_its_1997_edition_is_held_as_a_pre_modern_text
       pvl = envelope(433_334)
       years = conformance_adapter.edition_years(pvl["title"], pvl["wikitext"])
       assert_includes years, 1997, "ИСТОЧНИК + ДАТАПУБЛИКАЦИИ + the title's dated segment all say 1997"
-      assert(years.all? { |year| year > Nabu::Adapters::SlavicWikisourceHtml::TAINT_AFTER_YEAR })
+      assert_equal({ "not_before" => 1201, "not_after" => 1300 },
+                   conformance_adapter.composition_window(pvl["title"], pvl["wikitext"])
+                                      .slice("not_before", "not_after"))
+      assert conformance_adapter.pre_modern?(pvl["title"], pvl["wikitext"])
+      assert_nil conformance_adapter.wikitext_class(pvl["title"], pvl["wikitext"])
+      assert_equal :empty, classify(433_334)
     end
 
-    def test_a_yearless_named_post_1930_series_taints_too
-      assert_equal :edition_taint, classify(54_545)
-      statement = envelope(54_545).then { |e| conformance_adapter.edition_statement(e["title"], e["wikitext"]) }
+    def test_a_yearless_named_series_taints_only_a_page_not_composed_before_the_line
+      slovo = envelope(54_545)
+      statement = conformance_adapter.edition_statement(slovo["title"], slovo["wikitext"])
       assert_includes statement, "Библиотека литературы Древней Руси, т. 5"
-      assert_empty envelope(54_545).then { |e| conformance_adapter.edition_years(e["title"], e["wikitext"]) },
+      assert_empty conformance_adapter.edition_years(slovo["title"], slovo["wikitext"]),
                    "no year at all — the TAINTED_SERIES arm is what catches it"
+      assert_nil conformance_adapter.wikitext_class(slovo["title"], slovo["wikitext"]),
+                 "composed 1238–1246 (its ДАТАСОЗДАНИЯ): held whatever its edition"
+      undated = slovo["wikitext"].sub(/ДАТАСОЗДАНИЯ=[^\n]*/, "ДАТАСОЗДАНИЯ=")
+      assert_equal :edition_taint, conformance_adapter.wikitext_class(slovo["title"], undated),
+                   "the same page with no composition date keeps the rule"
+    end
+
+    def test_a_censused_pre_modern_work_is_held_whatever_its_edition
+      assert conformance_adapter.pre_modern?("Сказание о Дракуле воеводе/Ефросин (ДО)", "")
+      assert_nil conformance_adapter.wikitext_class("Сказание о Дракуле воеводе/Ефросин (ДО)",
+                                                    "{{Отексте\n| ИСТОЧНИК = Библиотека литературы Древней Руси\n}}")
+    end
+
+    def test_a_modern_work_keeps_the_rule_whatever_its_composition_says
+      window = { "not_before" => 1450, "not_after" => 1520 }
+      adapter = conformance_adapter
+      adapter.define_singleton_method(:composition_window) { |_title, _wikitext| window }
+      refute adapter.pre_modern?("Пример", ""), "a window reaching past 1500 is not before it"
     end
 
     def test_a_body_head_imprint_taints_the_az_lib_ru_imports
@@ -124,7 +152,9 @@ module Adapters
                    conformance_adapter.discover(FIXTURES).map(&:id).sort
       skips = conformance_adapter.discovery_skips(FIXTURES)
       assert_equal 5, skips.skipped_by_rule
-      assert(skips.notes.any? { |note| note.start_with?("3 page(s) excluded by EDITION_TAINT_POST_1930") })
+      assert(skips.notes.any? { |note| note.start_with?("1 page(s) excluded by EDITION_TAINT_POST_1930") })
+      assert(skips.notes.any? { |note| note.start_with?("2 page(s) whose rendering carries no text") },
+             "the two pre-modern pages await their rendering")
     end
 
     def test_double_load_is_idempotent

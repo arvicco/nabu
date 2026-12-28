@@ -25,7 +25,13 @@ module Nabu
     # prayers, Азбучная молитва — verbatim), 31 edition-tainted (8 by
     # header, 23 by body head), 10 translations, 13 censused exclusions,
     # 2 encyclopedia articles, 2 modern-orthography duplicates, 1
-    # apparatus page, 1 versions shell.
+    # apparatus page, 1 versions shell. Since the owner's ruling on
+    # pre-modern texts, a page composed before 1500 is held whatever its
+    # edition — by its ДАТАСОЗДАНИЯ (#composition_window: the ПВЛ 1997, the
+    # Мономах of the 1969 Изборник, the Слово о погибели) or by a censused
+    # PRE_MODERN_WORKS entry (Нестор's Житие Феодосия, Даниил Заточник, the
+    # Сказание о Дракуле): 6 of the 31, read 2026-12-28 on the held
+    # envelopes, their first load waiting on the fetch that renders them.
     #
     # Language orv throughout — declared coarse: the cone spans the
     # 11th-c. Мономах to the 17th-c. syllabic вирши (the orv:mid stage
@@ -82,6 +88,18 @@ module Nabu
       BODY_EVIDENCE = /(?<!\p{L})(?:М|Л|Мн|СПб|К)\.?\s*[,:][^\n]{0,120}?(?<!\d)(?:1[5-9]\d\d|20\d\d)(?!\d)|
                        Подготовка\ текста[^\n=]*/x
 
+      # Pre-modern works whose pages state no ДАТАСОЗДАНИЯ (the edition
+      # rule's exception, SlavicWikisourceHtml::PRE_MODERN_BEFORE; a page
+      # that states one is read by #composition_window). Titles as held.
+      PRE_MODERN_WORKS = {
+        "Житие преподобнааго отьца нашего Феодосия, игумена Печерьскаго (Нестор)" =>
+          "Nestor's Life of Theodosius of the Caves, written in the 1080s",
+        "Слово Данила Заточеника, еже написа своему князю Ярославу Володимеровичю" =>
+          "the Supplication of Daniil the Exile, of the 12th–13th century",
+        "Сказание о Дракуле воеводе" =>
+          "the Tale of Dracula, written in the 1480s (Efrosin's copy of 1490)"
+      }.freeze
+
       # Censused 2026-10-10 — pages no header field marks but the census
       # read: each reason is the evidence.
       EDITIONS_INDEX = "the work's editions index (lists its редакции/translations, no text)"
@@ -124,6 +142,10 @@ module Nabu
       )
 
       def self.manifest = MANIFEST
+
+      # The page's composition, for the edition rule's pre-modern exception:
+      # the ДАТАСОЗДАНИЯ band.
+      def composition_window(_title, wikitext) = composition_band(wikitext)
 
       # ДАТАСОЗДАНИЯ → the composition-era band (grade 2, precision era):
       # explicit years span min..max; a century ("XIII век", "12 век")
