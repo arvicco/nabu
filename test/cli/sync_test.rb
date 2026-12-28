@@ -19,6 +19,16 @@ class SyncExitEaccesAdapter < TestAdapter
   end
 end
 
+# A fetch whose one request is a path its host's robots file disallows
+# for all agents.
+class SyncExitRobotsRefusedAdapter < TestAdapter
+  def fetch(_workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
+    url = "https://refusing.example/private/corpus.zip"
+    Nabu::RedirectFollow.get(url, http: Faraday.new, error: Nabu::FetchError)
+    Nabu::FetchReport.new(sha: "never", fetched_at: Time.now)
+  end
+end
+
 # A fetch that succeeds with nothing on the network.
 class SyncExitFetchOkAdapter < TestAdapter
   def fetch(_workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
@@ -100,6 +110,39 @@ class SyncExitStatusTest < Minitest::Test
       assert_match(/bad\s+FAILED — bad fetch failed/, out)
       assert_match(/good\s+deadbeefcafe/, out, "the rest of the batch still runs")
       assert_match(/sync --all: 1 of 2 failed — bad/, err)
+    end
+  end
+
+  REFUSAL = "robots: refused's fetch stops before requesting https://refusing.example/private/corpus.zip: " \
+            "the robots file of refusing.example disallows the path /private/corpus.zip for all agents " \
+            "(line 2: \"Disallow: /private/\"); declare `robots_ruling:` in config/sources/refused.yml " \
+            "with a reason and a date to record a ruling (or one for the host in config/robots_rulings.yml)"
+
+  def stub_refusing_host
+    stub_request(:get, "https://refusing.example/robots.txt")
+      .to_return(status: 200, body: "User-agent: *\nDisallow: /private/\n")
+    stub_request(:get, "https://refusing.example/private/corpus.zip")
+  end
+
+  def test_a_robots_refusal_is_one_plain_sentence_and_a_failed_sync
+    zip = stub_refusing_host
+    with_env("refused" => ["SyncExitRobotsRefusedAdapter", false, "manual"]) do
+      _out, err, status = run_cli(%w[sync refused])
+      assert_equal 1, status
+      assert_equal [REFUSAL], err.lines.map(&:strip).reject(&:empty?), "one sentence, nothing else on stderr"
+    end
+    assert_not_requested zip
+  end
+
+  def test_sync_all_goes_on_past_a_robots_refusal
+    stub_refusing_host
+    with_env("refused" => ["SyncExitRobotsRefusedAdapter", true, "auto"],
+             "good" => ["SyncExitFetchOkAdapter", true, "auto"]) do
+      out, err, status = run_cli(%w[sync --all])
+      assert_equal 1, status
+      assert_includes out, "FAILED — #{REFUSAL}"
+      assert_match(/good\s+deadbeefcafe/, out, "the next source still runs")
+      assert_match(/sync --all: 1 of 2 failed — refused/, err)
     end
   end
 

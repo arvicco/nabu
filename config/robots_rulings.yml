@@ -1,0 +1,15 @@
+# Robots rulings recorded once per host (read by Nabu::RobotsGate).
+#
+# A host's robots file binds the library's fetcher wherever its rules are
+# written for all agents. An owner's ruling can lift that for the paths
+# it names, for every source that fetches from the host. One entry per
+# ruling, as a list:
+#
+#   - host: example.org          # the host as the request names it
+#     paths: [/api/records/]     # path prefixes the ruling covers
+#     reason: the host's own terms invite programs like this one
+#     date: "YYYY-MM-DD"         # the date of the ruling
+#
+# A ruling for one source only goes in its row instead
+# (`robots_ruling:` in config/sources/<slug>.yml). No ruling is given:
+# the list is empty, and a test holds it so until one is.
