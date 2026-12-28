@@ -769,7 +769,9 @@ class PosturesTest < Minitest::Test
                  "newar-wikisource and pracalit-htr-gt ADDED — dates (the Newar ladder): 509→511; " \
                  "iospe ADDED — dates (the Black Sea inscriptions, grc/lat staged by date): 514→515; " \
                  "ainu-ud ADDED — identity ain (the first Ainu texts) and corpus-masoreticum ADDED — " \
-                 "identity hbo (the Masorah notes): 515→517"
+                 "identity hbo (the Masorah notes): 515→517; " \
+                 "ainu-ud RETIRED (machine-postured by its ainu-ud-dialect rule): 517→516; " \
+                 "or-wikisource ADDED — dates (Middle Odia by the date band): 516→517"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1140,6 +1142,10 @@ class PosturesTest < Minitest::Test
     # iospe joins dates (the Black Sea inscriptions, Greek and Latin staged by
     # each record's date): 81→82.
     # ainu-ud (bare ain) and corpus-masoreticum (bare hbo) join identity: 339→341.
-    assert_equal({ "dates" => 82, "codemap" => 93, "identity" => 341, "pending" => 1 }, by_posture)
+    # ainu-ud leaves identity for its ainu-ud-dialect rule (machine-postured):
+    # 341→340.
+    # or-wikisource joins dates (Middle Odia staged by each work's date band):
+    # 82→83.
+    assert_equal({ "dates" => 83, "codemap" => 93, "identity" => 340, "pending" => 1 }, by_posture)
   end
 end

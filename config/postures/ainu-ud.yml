@@ -1,11 +1,8 @@
 sources:
   ainu-ud:
     # kind machine-postured — kind_map.yml folds metadata genre.
-    lect: {posture: identity, note: "ain — every file is Ainu, and the registry's ain anchor names
-        the whole language; it holds no stage and no Hokkaido variety, so the bare code is the
-        claim for twelve of the thirteen documents. Dobrotvorsky's appendix texts (1875), the one
-        Sakhalin witness — the registry's own Sakhalin Ainu note names him — carry the dialect
-        facet 'Sakhalin Ainu', staged ain/sak by the ainu-ud-dialect rule (approximation)"}
+    # lect machine-postured — the ainu-ud-dialect rule in lect_facet_rules.yml
+    # stages Dobrotvorsky's Sakhalin appendix ain/sak; the rest is bare ain.
     dating: {posture: dated, note: "13 of 13 typed from upstream's own # doc lines: the
         conversation dictionary 1898, the Ainu Shin'yōshū 1923 (Chiri's written text; the songs
         are older oral tradition, undated), Dobrotvorsky 1875, each museum publication its own
