@@ -32,7 +32,8 @@ module Nabu
           prefix: { type: "string", description: "authors/works: the name's first letters, any case." },
           author: { type: "string",
                     description: "works: one author's works (the name or part of it, any case), works " \
-                                 "held once included." },
+                                 "held once included; the exact name's first, then names containing it, " \
+                                 "each row with its `author` and `match` (exact or contains)." },
           license: { type: "string", enum: LICENSE_CLASSES, description: "documents: one licence class." },
           from: { type: "integer", description: "documents: earliest year (BCE negative)." },
           to: { type: "integer", description: "documents: latest year (BCE negative)." },
@@ -142,7 +143,14 @@ module Nabu
         case row
         when Query::Browse::AuthorRow then { author: row.author, documents: row.documents }
         when Query::Browse::WorkRow
-          { title: row.title, key: row.key, language: row.language, documents: row.documents }
+          # author / match: present on an author's works — the name the row
+          # was matched on, "exact" (the name asked for) or "contains".
+          work = { title: row.title, key: row.key, language: row.language, documents: row.documents }
+          if row.author
+            work.merge(author: row.author, match: row.exact ? "exact" : "contains")
+          else
+            work
+          end
         when Query::List::DossierRow then { code: row.code, name: row.name, family: row.family }.compact
         else
           payload = { urn: row.urn, title: row.title, language: row.language, license_class: row.license_class }

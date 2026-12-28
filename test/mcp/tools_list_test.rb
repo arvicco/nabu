@@ -74,6 +74,13 @@ module MCP
       assert_equal([["Republic", 1]], works["rows"].map { |row| [row["title"], row["documents"]] })
     end
 
+    def test_an_authors_works_name_the_author_and_how_it_matched
+      exact = call({ "browse" => "works", "author" => "homer" })["rows"]
+      assert(exact.all? { |row| row["author"] == "Homer" && row["match"] == "exact" })
+      wider = call({ "browse" => "works", "author" => "hom" })["rows"]
+      assert(wider.all? { |row| row["author"] == "Homer" && row["match"] == "contains" })
+    end
+
     def test_a_private_source_is_withheld_unless_asked_for
       text = call({ "source" => "adhoc" })
 
