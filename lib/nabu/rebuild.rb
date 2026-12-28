@@ -443,6 +443,12 @@ module Nabu
       profile.measure(scope: RebuildProfile::CORPUS, stage: :sign_search) do
         Store::SignSearch.rebuild!(catalog: db, canonical_dir: @config.canonical_dir, fulltext_path: fulltext_path)
       end
+      # Each source's runs of passage ids (Store::TierRuns): what the
+      # search lanes bound their index reads with to read one tier.
+      progress&.stage("tier runs")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :tier_runs) do
+        Store::TierRuns.rebuild!(catalog: db)
+      end
       # P70-3b (the derivability contract): the links instrument is DERIVED —
       # every slug-scoped reference producer (the sync-time lane replayed
       # over the re-minted catalog) re-runs, and every CHEAP batch scope

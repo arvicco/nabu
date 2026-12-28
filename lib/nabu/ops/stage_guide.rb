@@ -333,6 +333,11 @@ module Nabu
             "by their components, glosses and Cantonese, Korean, Vietnamese, Middle and Old Chinese readings, " \
             "cuneiform compounds by their signs and glosses, hieroglyphs by their functions and descriptions — " \
             "so `char --as component|sense|<language>` answers in one indexed read."
+      stage :tier_runs, "tier runs",
+            "Files where each source's passages sit in the search index's id space, so text search, counts, " \
+            "concordances and the other search lanes read one index tier — the core or the printed books of " \
+            "1500–1800 — by id ranges instead of reading the other tier's matches; passages added since are " \
+            "filtered as they are read."
       stage :form_tables, "form tables",
             "Parses the Sanskrit form-to-lemma file and the LiLa Latin lemma bank into indexed lookup tables, " \
             "so `define` answers an inflected Sanskrit form or a Latin spelling variant without reading either " \

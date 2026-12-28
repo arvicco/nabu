@@ -421,6 +421,10 @@ module Nabu
         ledgered_stage(ledger, "sign_search") do
           Store::SignSearch.rebuild!(catalog: db, canonical_dir: @config.canonical_dir, fulltext_path: fulltext_path)
         end
+        # Each source's runs of passage ids: the replay's new passages
+        # (above the last build's mark) filed onto the runs.
+        progress&.stage("tier runs")
+        ledgered_stage(ledger, "tier_runs") { Store::TierRuns.refresh!(catalog: db) }
       end
       # The links stage rides AFTER the index has settled (heal + stage
       # reconciliation), exactly as in the full rebuild: parallels mines
