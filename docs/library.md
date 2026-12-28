@@ -1051,6 +1051,15 @@ Metge's Lo somni and Griselda, and the first volume of Tirant lo Blanch,
 each on the Old Catalan stage by its date of composition (814 / 7,766;
 CC BY-SA 4.0).
 
+**Sign lists and rune poems.** `rune-poems` — the Norwegian and Icelandic
+Rune Poems in Bruce Dickins' edition of 1915, one stanza for each of the
+sixteen runes of the younger futhark, with his English translation (2 / 32;
+public domain, transcription CC BY-SA 4.0); a rune's card quotes its
+stanzas. `tir-characters` and `lexlep-characters` — the Character pages
+of the Thesaurus Inscriptionum Raeticarum and the Lexicon Leponticum
+(University of Vienna; CC BY-NC-SA 4.0): the name, sound and alphabet
+place of every Raetic and Lepontic letter, read onto the sign cards.
+
 ## 8aj. The P82 wave — the granted doors (`menota`, `cme`; P82 — first syncs owner-fired 2026-08-24, both wired 2026-08-26)
 
 | | |
