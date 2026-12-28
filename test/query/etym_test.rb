@@ -423,6 +423,21 @@ module Query
                       "a new shelf with reflex rows enumerates itself — no code change"
     end
 
+    # A shelf whose only reflex-stating entry is withdrawn states none.
+    def test_crosswalk_shelves_leave_out_a_shelf_whose_stating_entries_are_withdrawn
+      dict_id = @catalog[:dictionaries].insert(source_id: @recon.id, slug: "gone-shelf",
+                                               title: "Gone shelf", language: "zz-pro")
+      entry_id = @catalog[:dictionary_entries].insert(
+        dictionary_id: dict_id, urn: "urn:nabu:dict:gone-shelf:1", entry_id: "1",
+        key_raw: "z", headword: "z", headword_folded: "z", body: "b",
+        content_sha256: "z", revision: 1, withdrawn: true
+      )
+      @catalog[:dictionary_reflexes].insert(dictionary_entry_id: entry_id, seq: 0,
+                                            lang_code: "yy", language: "yy",
+                                            word: "y", word_folded: "y")
+      refute_includes Nabu::Query::Etym.new(catalog: @catalog).crosswalk_shelves, "zz-pro"
+    end
+
     def test_crosswalk_shelves_are_empty_without_the_reflex_table
       assert_empty Nabu::Query::Etym.new(catalog: Sequel.sqlite).crosswalk_shelves
     end

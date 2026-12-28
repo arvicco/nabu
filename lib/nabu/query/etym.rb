@@ -125,17 +125,21 @@ module Nabu
       # message never rots into a hardcoded enumeration (the P11
       # DEFINE_LANGS lesson — a shelf added to the catalog appears with
       # zero code change). Sorted for determinism; [] on a catalog
-      # predating migration 007.
+      # predating migration 007. Read from the reflex rows' distinct
+      # entries (one walk of their entry index, then one lookup per entry
+      # that states reflexes): joined the other way, the planner walked
+      # every entry of every dictionary to find the few that state any.
       def crosswalk_shelves
         return [] unless shelf?
 
-        @catalog[:dictionary_reflexes]
-          .join(:dictionary_entries, id: Sequel[:dictionary_reflexes][:dictionary_entry_id])
-          .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
-          .where(Sequel[:dictionary_entries][:withdrawn] => false)
-          .distinct
-          .select_map(Sequel[:dictionaries][:language])
-          .sort
+        stating = @catalog[:dictionary_reflexes].distinct.select(Sequel[:dictionary_entry_id].as(:stating_id))
+        @catalog.from(stating.as(:stating))
+                .join(:dictionary_entries, id: Sequel[:stating][:stating_id])
+                .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
+                .where(Sequel[:dictionary_entries][:withdrawn] => false)
+                .distinct
+                .select_map(Sequel[:dictionaries][:language])
+                .sort
       end
 
       private
@@ -147,6 +151,14 @@ module Nabu
 
       def shelf?
         @catalog.table_exists?(:dictionary_entries) && @views.available?
+      end
+
+      # The ids of the reflex rows whose folded word or romanization is one
+      # of +variants+ (a subquery; each half read from its own index).
+      def reflexes_spelled(variants)
+        @catalog[:dictionary_reflexes].where(word_folded: variants).select(:id)
+                                      .union(@catalog[:dictionary_reflexes].where(roman_folded: variants).select(:id),
+                                             from_self: false)
       end
 
       # -- entry finders -----------------------------------------------------------
@@ -165,6 +177,11 @@ module Nabu
         # A language under any of its codes (Latin as la or lat): the alias
         # table every language filter expands through.
         dataset = dataset.where(Sequel[:dictionary_reflexes][:language] => LanguageAliases.variants(lang)) if lang
+        # Without a language the folded-word indexes (language first) are
+        # out of the planner's reach through the join, and it walked every
+        # entry of every dictionary: the matching reflex rows are named
+        # first, from those indexes alone, and the join starts from them.
+        dataset = dataset.where(Sequel[:dictionary_reflexes][:id] => reflexes_spelled(variants)) unless lang
         rows = dataset.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id],
                              Sequel[:dictionary_reflexes][:seq])
                       .select(*entry_columns,

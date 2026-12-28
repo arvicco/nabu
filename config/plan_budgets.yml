@@ -161,10 +161,10 @@ surfaces:
   etym:
     probes:
       - [etym, pater, --lang, lat]
+      - [etym, pater]
     scans:
-      - table: 'dictionary_entries'
-        reason: 'the languages that carry reflexes are listed by joining every dictionary entry with its reflexes at each call; on the live library the plan walks the entries dictionary by dictionary through an index, which reads them all the same; it belongs in a precompiled list'
-        mend: true
+      - table: 'dictionary_reflexes'
+        reason: 'two reads walk a reflex index whole (2.9 million short keys, a fraction of a second each on the live library, 2026-12-28): without a language, the romanized spellings are matched over the (language, romanization) index, the language being unknown (the folded words take a skip-scan of their own index); and on a word no crosswalk reaches, the miss names the dictionary languages that state reflexes from the distinct entries of the reflexes'' entry index. Both replace a walk through every dictionary entry (15 to 18 s); probes would need an index led by the romanization and a column of the dictionary census'
   align:
     probes:
       - [align, "MARK 1.1"]
@@ -188,9 +188,6 @@ surfaces:
       - [list, lexica, --entries, --prefix, λ]
       - [list, sblgnt, --documents]
     scans:
-      - table: 'documents'
-        reason: 'the dated census counts every live document at each call (810,000 on the live library); the total is held per source already'
-        mend: true
       - table: 'lemma_frequencies'
         reason: 'the census sums the silver tier over the whole frequency table (1.8 million rows) for its silver-shelf cell; the code takes the table for a small one; it belongs in a precompiled total'
         mend: true
@@ -211,7 +208,7 @@ surfaces:
       - [place, Segesta]
     scans:
       - table: 'documents'
-        reason: 'the place card counts the documents that carry an unmatched place by reading every live document''s metadata (810,000 on the live library) at each call; it belongs in a precompiled count'
+        reason: 'the place card counts the documents whose findspot text names the place without an identifier: a substring match, which walks the whole id-less findspot index at each call (810,677 entries on the live library, 2026-12-28, about 0.2 s; the rows themselves are not read); a probe needs the distinct findspot texts in a table of their own, which is a migration'
         mend: true
         live_only: true
   rerun:

@@ -5,6 +5,7 @@ require "json"
 require_relative "../normalize"
 require_relative "../timeline"
 require_relative "../store/loan_index"
+require_relative "../store/source_stats"
 require_relative "catalog_join"
 require_relative "dictionary_language"
 require_relative "gloss_mend"
@@ -381,8 +382,16 @@ module Nabu
         buckets = Hash.new { |hash, key| hash[key] = Hash.new(0) }
         cells.each { |slug, century, documents, _multi| buckets[century][slug] += documents }
         DateCensus.new(buckets: date_buckets(buckets), dated_documents: cells.sum { |cell| cell[2] },
-                       total_documents: @catalog[:documents].where(withdrawn: false).count,
+                       total_documents: live_document_total,
                        multi_century: cells.sum { |cell| cell[3] }, live: live)
+      end
+
+      # The live documents of the library: the per-source totals the
+      # loader keeps in the write transaction (Store::SourceStats), the
+      # live count on a catalog without them.
+      def live_document_total
+        held = @catalog[:source_stats].sum(:live_documents) if Store::SourceStats.available?(@catalog)
+        held || @catalog[:documents].where(withdrawn: false).count
       end
 
       # The dossier shelf's --documents: one row per language code (name and
@@ -789,8 +798,10 @@ module Nabu
           .fetch(source_id, [])
       end
 
+      # Probed once per census (it was asked once per source row).
       def dictionary_shelf?
-        @catalog.table_exists?(:dictionary_entries)
+        @dictionary_shelf = @catalog.table_exists?(:dictionary_entries) if @dictionary_shelf.nil?
+        @dictionary_shelf
       end
 
       def dictionary_source?(source_id)
