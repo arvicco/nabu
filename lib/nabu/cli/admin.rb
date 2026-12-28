@@ -396,7 +396,11 @@ module Nabu
       url = Nabu::UI::Launch.address(host, port)
       risk = Nabu::UI::Launch.risk_line(host)
       warn(risk) if risk
-      app = Nabu::UI::App.new(tools: mcp_tools(config, settle_vectors: false), port: port, bind: host,
+      # Two tool tables, each with its own read handles: the parallels
+      # lookup runs on the second, so it never holds up the other screens
+      # (UI::App's thread-safety note).
+      app = Nabu::UI::App.new(tools: mcp_tools(config, settle_vectors: false),
+                              slow_tools: mcp_tools(config, settle_vectors: false), port: port, bind: host,
                               allowed_hosts: Nabu::UI::Launch.allowed_hosts(host),
                               started_state: server_library_state(config))
       install_mcp_signal_traps

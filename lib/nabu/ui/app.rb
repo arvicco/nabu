@@ -45,9 +45,16 @@ module Nabu
     # Every answer carries a Content-Security-Policy of 'self' only, so a
     # page can fetch nothing from the network.
     #
-    # Thread safety: HttpServer answers each connection on its own thread;
-    # the tool table was built for one caller at a time, so tool calls run
-    # behind one mutex (the HttpTransport choice).
+    # Thread safety: HttpServer answers each connection on its own thread.
+    # A tool table keeps per-call working state in itself (the search
+    # tool's counter and total note, lazily filled memos), so one table
+    # serves one call at a time, behind its own mutex. The read handles
+    # under it are safe to share (Sequel's connection pool gives each
+    # thread its own SQLite connection; the openers lock), but the table
+    # is not. So the parallels call — the one that can run for seconds —
+    # gets a table of its own (+slow_tools+, built with its own read
+    # handles): every other screen answers while it runs. Without one,
+    # every call takes its turn on the one table.
     class App
       Response = MCP::HttpTransport::Response
 
@@ -77,6 +84,10 @@ module Nabu
         "works" => ["nabu_list", %w[author source lang prefix limit offset]]
       }.freeze
 
+      # const: the tools that run on the slow table when one is given —
+      # the parallels lookup, seconds on a long passage.
+      SLOW_TOOLS = %w[nabu_parallels].freeze
+
       # const: what a route asks of its tool unless the request says
       # otherwise — a search page carries its exact total; the works route
       # is the list tool's works browse.
@@ -96,10 +107,14 @@ module Nabu
       # +allowed_hosts+: Host names admitted (nil = no Host check, an open
       # bind). +port+: the bound port (the Origin check's own origin).
       # +started_state+: the library state id when the server started (nil =
-      # the first answer's state sets it).
+      # the first answer's state sets it). +slow_tools+: a second tool
+      # table for SLOW_TOOLS (nil = they share +tools+).
       def initialize(tools:, port:, allowed_hosts: MCP::HttpTransport::LOOPBACK_HOSTS, bind: Launch::DEFAULT_HOST,
-                     started_state: nil, version_file: VERSION_FILE)
+                     started_state: nil, version_file: VERSION_FILE, slow_tools: nil)
         @tools = tools
+        @tools_lock = Mutex.new
+        @slow_tools = slow_tools
+        @slow_lock = Mutex.new
         @port = port
         @allowed_hosts = allowed_hosts&.map(&:downcase)
         @bind = bind
@@ -146,9 +161,18 @@ module Nabu
         return error(400, "#{name} does not take #{stranger.sort.join(', ')} here") unless stranger.empty?
 
         arguments = ENDPOINT_DEFAULTS.fetch(name, {}).merge(arguments)
-        json(200, envelope(@lock.synchronize { @tools.call(tool, arguments) }))
+        json(200, envelope(run_tool(tool, arguments)))
       rescue MCP::Tools::InvalidArguments => e
         json(200, { ok: false, data: nil, note: e.message, error: e.message, library: library, version: version })
+      end
+
+      # One call on its table, behind that table's lock (class note).
+      def run_tool(tool, arguments)
+        if @slow_tools && SLOW_TOOLS.include?(tool)
+          @slow_lock.synchronize { @slow_tools.call(tool, arguments) }
+        else
+          @tools_lock.synchronize { @tools.call(tool, arguments) }
+        end
       end
 
       def about(request)

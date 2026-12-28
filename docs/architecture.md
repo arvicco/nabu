@@ -1095,7 +1095,12 @@ reader-side twin of §9 and adds no engine of its own.
   reader's filters pass — `include_restricted` and every other argument are
   a 400, so the browser can never ask for withheld text) and `GET
   /api/about`. Each answer wraps the tool result as `{ok, data, note,
-  library, version}`.
+  library, version}`. A tool table keeps per-call working state in itself
+  (the search tool's counter and total note), so each table serves one call
+  at a time behind its own lock; the read handles under it are shared
+  safely (Sequel's pool gives each thread its own SQLite connection). The
+  parallels lookup runs on a second table built with its own read handles
+  (`UI::App` `slow_tools:`), so the other screens answer while it runs.
 - **Pages.** `lib/nabu/ui/public/` holds `index.html`, `app.css`, `app.js` —
   plain files, no build step, served by exact name (no path is joined onto
   the folder). Screens are routed by the address after `#`, so a passage or
