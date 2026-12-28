@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Findspots Authority list for IOSPE</title>
+                <editor xml:id="GB">Gabriel Bodard</editor>
+                <editor xml:id="CB">Caroline Barron</editor>
+                <editor xml:id="AV">Athanasia Varveri</editor>
+            </titleStmt>
+            <publicationStmt>
+                <p>internal use only</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Generated from the tagged EpiDoc and <ref>https://iospe.kcl.ac.uk/indices/findspot.html</ref></p>
+            </sourceDesc>
+        </fileDesc>
+        <revisionDesc>
+            <change who="#GB" when="2015-05-01">Created outline, stubbed Alushta</change>
+        </revisionDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <listPlace>
+                <place xml:id="belgorod-dnestrovsky">
+                    <placeName xml:lang="en">Belgorod-Dnestrovsky</placeName>
+                    <placeName xml:lang="ru">Белгород-Днестровский</placeName>
+                    <placeName xml:lang="uk">Білгород-Дністровський </placeName>
+                    <idno type="geonames">http://www.geonames.org/712160/</idno>
+                    <idno type="pleiades">http://pleiades.stoa.org/places/226800</idno>
+                </place>
+                <place xml:id="sevastopol">
+                    <placeName xml:lang="en">Sevastopol (Chersonesos)</placeName>
+                    <placeName xml:lang="ru">Севастополь (Херсонес)</placeName>
+                    <placeName xml:lang="uk">Севастополь (Херсонес)</placeName>
+                    <idno type="geonames">http://www.geonames.org/694423/</idno>
+                    <idno type="pleiades">http://pleiades.stoa.org/places/930177</idno>
+                </place> 
+                </listPlace>
+        </body>
+    </text>
+</TEI>

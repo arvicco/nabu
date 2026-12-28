@@ -1328,7 +1328,10 @@ inscriptions / 5,342 documents); `irt` — the Inscriptions of Roman
 Tripolitania, Latin with Greek, Neo-Punic and Latino-Punic, and the Bu
 Njem ostraka (1,604 / 3,285); `usep` — the U.S. Epigraphy Project,
 ancient inscriptions in American collections (2,432 / 3,993; nc);
-`ashli` — the Latin inscriptions of the Ashmolean Museum (470 / 931).
+`ashli` — the Latin inscriptions of the Ashmolean Museum (470 / 931);
+`iospe` — the Greek and Latin inscriptions of the northern Black Sea,
+Tyras and Olbia, the Berezan graffiti, Chersonesos and Byzantine Crimea,
+with English and Russian translations (1,605 inscriptions).
 
 **Arabic.** `diccas` — the Disaster Corpus in Classical Arabic Sources
 (10 / 879; nc); instruments `kitab-reuse` (the KITAB text-reuse

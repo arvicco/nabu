@@ -467,6 +467,10 @@ module Nabu
           "inel-nganasan" => :structured, # the inel-kamas shape (its coma says Year of recording)
           "inel-nenets" => :structured, # the inel-kamas shape (the same coma keys)
           "inel-selkup" => :structured, # the inel-kamas shape (the same coma keys)
+          "iospe" => :structured, # the origDate envelope (notBefore/notAfter; the template's 0001
+          #                         placeholder gives way to the editor's prose, basis "prose");
+          #                         place = the origin place + its Pleiades id (authority list),
+          #                         the findspot's GeoNames URL beside
           "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
           #                         each text (one-year envelope; a differing tree-ID year rides
           #                         id_year)

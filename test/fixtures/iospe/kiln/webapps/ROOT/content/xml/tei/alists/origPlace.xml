@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.stoa.org/epidoc/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Controlled vocabulary for all original places</title>
+            </titleStmt>
+            <publicationStmt>
+                <p/>
+            </publicationStmt>
+            <sourceDesc>
+                <p/>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <listPlace>
+                <listPlace>
+                    <head xml:lang="en">Cherson and Herakleian Peninsula</head>
+                    <head xml:lang="ru">Херсон и Гераклейский полуостров</head>
+                    <head xml:lang="uk">Херсон та Гераклейський півострів</head>
+                    <place xml:id="p003">
+                        <placeName xml:lang="ru">Херсон/Херсонес</placeName>
+                        <placeName xml:lang="uk">Херсон/Херсонес</placeName>
+                        <placeName xml:lang="en">Cherson/Chersonesos</placeName>
+                        <placeName xml:lang="grc">Χερσόνησος</placeName>
+                        <idno type="pleiades">http://pleiades.stoa.org/places/226778</idno>
+                        <!--144 instances-->
+                    </place>
+                </listPlace>
+                <listPlace>
+                    <head xml:lang="ru">Тира и окрестности</head>
+                    <head xml:lang="uk">Тира й околиці</head>
+                    <head xml:lang="en">Tyras and vicinity</head>
+                    <place xml:id="p061">
+                        <placeName xml:lang="ru">Тира</placeName>
+                        <placeName xml:lang="uk">Тіра</placeName>
+                        <placeName xml:lang="en">Tyras</placeName>
+                        <idno type="pleiades">http://pleiades.stoa.org/places/226800</idno>
+                    </place>
+                </listPlace>
+            </listPlace>
+        </body>
+    </text>
+</TEI>

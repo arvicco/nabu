@@ -1350,6 +1350,75 @@ sources:
       "imperial titulature": "an emperor's titles standing alone — the edh 'Titel' precedent (8)"
       "libyan": "the Libyan script/language named, not a genre (2)"
       "numeral": "a numeral standing alone — not a genre (1)"
+  iospe:              # IOSPE's msContents summary, the English seg (full stop dropped; several
+    #                   msParts joined "; "); counts = records at the census pin (1,605 records,
+    #                   dry parse 2026-12-28). The vocabulary is the editors' free English, so the
+    #                   singleton tail stays worklist-visible (`nabu kind census --unmapped iospe`)
+    facet: genre
+    map:
+      "epitaph": funerary/epitaph                # 385
+      "metrical epitaph": funerary/epitaph       # 13 — the verse claim rides on the epitaph
+      "funerary inscription": funerary           # 4
+      "incertum (epitaph?)": funerary/epitaph    # 3 — the editor's own guess, the ? strip convention
+      "incertum": unknown                        # 174 — the editors' Latin "uncertain": no genre claimed
+      "unknown": unknown                         # 110
+      "uncertain": unknown                       # 2
+      "incertum (ownership or dedication?)": unknown   # 5 — forkful: two readings, neither ruled
+      "incertum (dedication or ownership?)": unknown   # 4 — the same fork
+      "incertum (dedication or ownership)": unknown    # 2
+      "decree": legal/law                        # 98 — the house decree fold
+      "honorific decree": honorific              # 11 — honours voted by decree (the ircyr honours fold)
+      "honorific inscription": honorific         # 23
+      "list of athletic victors": honorific      # 4 — victors' honours (the agonistic catalogue)
+      "building inscription": building           # 64
+      "dedication": dedicatory                   # 40
+      "dedicatory inscription": dedicatory       # 31
+      "dedicatory (?) inscription": dedicatory   # 2
+      "incertum (dedication?)": dedicatory       # 4 — the editor's own guess
+      "invocative inscription": hymn-prayer/prayer  # 39 — "Lord, help…": the Byzantine invocation
+      "commemoration": hymn-prayer/prayer        # 18 — the Byzantine "Remember, Lord…" prayer for a
+      #                                            person (volume 5), a prayer, not an epitaph
+      "commemorative inscription": hymn-prayer/prayer  # 3 — the same formula
+      "liturgical inscription": ritual/liturgy   # 8 — liturgical texts cut in the church fabric
+      "demonstrative": mark/label                # 29 — the Byzantine "this is…" naming of an image,
+      #                                            relic or cross (the iip label fold)
+      "image-related inscription": mark/label    # 6 — the caption naming an image (Bildbeischrift)
+      "list of names": administrative/list       # 17
+      "letter": letter                           # 4
+      "apotropaic inscription": magic            # 4 — averting harm
+      "commercial notation": mark                # 61 — merchants' marks on amphorae and pots
+      #                                            (Berezan): an object mark, no commercial sub-class
+      "commercial(?) notation": mark             # 48
+      "incertum (commercial?)": mark             # 49 — the editor's own guess
+      "commercial notation (trademark?)": mark/maker  # 7 — a trademark is a maker's mark
+      "commercial mark": mark                    # 5
+      "commercial(?) mark": mark                 # 7
+      "commercial": mark                         # 3
+      "production or commercial notation": mark  # 12 — either way an object mark (the isicily fold)
+      "production or commercial mark": mark      # 8
+      "production or commercial dipinto": mark   # 5
+      "production mark": mark/maker              # 12
+      "production mark, pre-firing": mark/maker  # 36 — cut before firing: the potter's own mark
+      "pre-firing graffito": mark/maker          # 6 — the same, called graffito
+      "unclassified mark": mark                  # 40
+      "unclassified (cross-shaped) mark": mark   # 20
+      "unclassified (chi-shaped) mark": mark     # 14
+      "unclassified (pentagram) mark": mark      # 5
+      "unclassified (star-shaped) mark": mark    # 4
+      "unclassified mark (commercial?)": mark    # 5
+      "ownership inscription": mark/ownership    # 8
+      "ownership(?) inscription": mark/ownership # 4
+      "ownership": mark/ownership                # 3
+      "incertum (ownership?)": mark/ownership    # 6 — the editor's own guess
+      "oval-shaped ostracon with graffito": mark/graffito  # 5
+      "writing exercise": school                 # 2
+      "treaty": legal/treaty                     # 1
+      "oath": legal                              # 1 — the citizens' oath of Chersonesos: a civic act
+      "hymn": hymn-prayer/hymn                   # 1
+    deliberate:
+      "drawing": "a drawing, not a text — no genre (2)"
+      "doodles": "doodles, not a text — no genre (2)"
+      "decorative pattern (geometric)": "an ornament, not a text — no genre (2)"
   isicily:
     facet: genre
     map:

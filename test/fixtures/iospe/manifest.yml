@@ -1,0 +1,60 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Files from github.com/kingsdigitallab/iospe at commit
+# e0d1215ffe9c16c342fe16fbbad74220a04840b5 (retrieved 2026-12-28): five
+# byte-identical whole inscription-folder files, two whole rejected-grain
+# specimens, and three trimmed authority lists. blob_sha = the git blob sha of
+# each whole file at that commit; url = the commit-pinned raw path.
+source: iospe
+adapter_test: null   # the trimmed authority lists disqualify a re-run against full upstream copies
+retrieved: '2026-12-28'
+commit: e0d1215ffe9c16c342fe16fbbad74220a04840b5
+files:
+- path: kiln/webapps/ROOT/content/xml/tei/inscriptions/1.24.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/content/xml/tei/inscriptions/1.24.xml
+  blob_sha: d62f1cf2d67508b15a9972f50f05e9fbc89d205e
+  whole: true
+  trim: none (the Latin building inscription of Trajan's garrison at Tyras)
+- path: kiln/webapps/ROOT/content/xml/tei/inscriptions/2.1.1.15.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/content/xml/tei/inscriptions/2.1.1.15.xml
+  blob_sha: f2754cc38aa92a8d5234bf1c9ed77328b5e47fa9
+  whole: true
+  trim: none (a Berezan graffito — the 0001 placeholder date, English and Ukrainian translations)
+- path: kiln/webapps/ROOT/content/xml/tei/inscriptions/3.100.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/content/xml/tei/inscriptions/3.100.xml
+  blob_sha: 8882604b58b6208bc8a1f272549507257f89ddeb
+  whole: true
+  trim: none (the oath of the citizens of Chersonesos)
+- path: kiln/webapps/ROOT/content/xml/tei/inscriptions/5.38.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/content/xml/tei/inscriptions/5.38.xml
+  blob_sha: e0c9133c97a7b9b6a7ff103075c81b42b5f79563
+  whole: true
+  trim: none (a Byzantine block with two textparts and textpart-nested translations)
+- path: kiln/webapps/ROOT/content/xml/tei/inscriptions/encoding-desc.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/content/xml/tei/inscriptions/encoding-desc.xml
+  blob_sha: 1c5d0e7d286198dcb1026b095499b36cf3a27b0a
+  whole: true
+  trim: none (REJECTED grain — the shared encodingDesc include, skipped by rule)
+- path: kiln/webapps/ROOT/content/xml/tei/alists/months.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/content/xml/tei/alists/months.xml
+  blob_sha: 286675a627b19971dd02662494100ed45768db13
+  whole: true
+  trim: none (REJECTED grain — an index authority list, outside the cone)
+- path: kiln/webapps/ROOT/stylesheets/example-p5-xslt/teiheader.xsl
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/stylesheets/example-p5-xslt/teiheader.xsl
+  blob_sha: 3b5f420fce12ee47e07fc2bfe303e6a297153b1e
+  whole: true
+  trim: none (REJECTED grain — a stylesheet, outside the cone)
+- path: kiln/webapps/ROOT/content/xml/tei/alists/origPlace.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/content/xml/tei/alists/origPlace.xml
+  whole: false
+  trim: header and listPlace nesting kept; only places p003 (Chersonesos) and p061 (Tyras) kept
+- path: kiln/webapps/ROOT/content/xml/tei/alists/findspot.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/content/xml/tei/alists/findspot.xml
+  whole: false
+  trim: header kept; only places sevastopol and belgorod-dnestrovsky kept
+- path: kiln/webapps/ROOT/content/xml/tei/alists/bibliography.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/iospe/e0d1215ffe9c16c342fe16fbbad74220a04840b5/kiln/webapps/ROOT/content/xml/tei/alists/bibliography.xml
+  whole: false
+  trim: REJECTED grain (outside the cone) — header and listBibl kept; only b0125 and b0849 (the oath's first editions) kept
