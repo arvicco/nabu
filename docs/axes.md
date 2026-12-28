@@ -123,7 +123,7 @@ The reconstruction shelves: the kaikki proto-extracts, IE-CoR cognacy, LIV, the 
 
 The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Greek NT, Vulgate and WEB, Peshitta and the Syriac corpus, Coptic Scriptorium, the Targums, and the OSHB-BHSA bridging module. The hebrew and syriac language desks coexist with this hat by design.
 
-**Members** (51): `abbott-smith`, `arak29-bible`, `bdb-aramaic`, `bdb-full`, `betamasaheft-works`, `bhsa`, `biblia-medieval`, `bridging`, `cntr`, `compaul`, `coptic-scriptorium`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `erzya-nt-1821`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `field-hexapla`, `hebrew-lexicon`, `hexapla`, `igntp`, `igntp-coptic`, `levita-animadversions`, `macula-greek`, `mam`, `ntvmr`, `ocp`, `opengnt`, `oshb`, `peshitta`, `rp-byzantine`, `sblgnt`, `sdbh`, `sefaria`, `sefer-hashorashim`, `sheneset`, `stepbible-lexicons`, `stepbible-tagnt`, `stepbible-tahot`, `syriac-corpus`, `syriac-htr-gt`, `theot`, `tischendorf`, `typikon-bible`, `ud`, `vulgate`, `wulfila`
+**Members** (52): `abbott-smith`, `arak29-bible`, `bdb-aramaic`, `bdb-full`, `betamasaheft-works`, `bhsa`, `biblia-medieval`, `bridging`, `cntr`, `compaul`, `coptic-scriptorium`, `corpus-masoreticum`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `erzya-nt-1821`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `field-hexapla`, `hebrew-lexicon`, `hexapla`, `igntp`, `igntp-coptic`, `levita-animadversions`, `macula-greek`, `mam`, `ntvmr`, `ocp`, `opengnt`, `oshb`, `peshitta`, `rp-byzantine`, `sblgnt`, `sdbh`, `sefaria`, `sefer-hashorashim`, `sheneset`, `stepbible-lexicons`, `stepbible-tagnt`, `stepbible-tahot`, `syriac-corpus`, `syriac-htr-gt`, `theot`, `tischendorf`, `typikon-bible`, `ud`, `vulgate`, `wulfila`
 
 ### hebrew
 
@@ -131,7 +131,7 @@ The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Gre
 
 The Hebrew-and-Aramaic language desk beside the cross-language biblical hat: OSHB, BHSA, DSS, SDBH and the lexicon shelf, the Sefaria Targums, the bridging crosswalk, and IIP's inscriptions of Israel/Palestine.
 
-**Members** (36): `arukh`, `bdb-aramaic`, `bdb-full`, `ben-yehuda`, `ben-yehuda-dictionary`, `bhsa`, `bridging`, `dicta-bavli`, `dicta-library`, `digital-mishnah`, `digital-mishnah-tosefta`, `dss`, `dtucph-sp`, `elephantine`, `etcbc-targum`, `extrabiblical`, `ginza`, `hebrew-lexicon`, `hexapla`, `iip`, `jastrow`, `klein`, `krupnik`, `levita-animadversions`, `mam`, `oshb`, `pgp-geniza`, `sdbh`, `sefaria`, `sefaria-lexicons`, `sefer-hashorashim`, `stepbible-lexicons`, `stepbible-tahot`, `ud`, `wiktionary-arc`, `wiktionary-myz`
+**Members** (37): `arukh`, `bdb-aramaic`, `bdb-full`, `ben-yehuda`, `ben-yehuda-dictionary`, `bhsa`, `bridging`, `corpus-masoreticum`, `dicta-bavli`, `dicta-library`, `digital-mishnah`, `digital-mishnah-tosefta`, `dss`, `dtucph-sp`, `elephantine`, `etcbc-targum`, `extrabiblical`, `ginza`, `hebrew-lexicon`, `hexapla`, `iip`, `jastrow`, `klein`, `krupnik`, `levita-animadversions`, `mam`, `oshb`, `pgp-geniza`, `sdbh`, `sefaria`, `sefaria-lexicons`, `sefer-hashorashim`, `stepbible-lexicons`, `stepbible-tahot`, `ud`, `wiktionary-arc`, `wiktionary-myz`
 
 ### syriac
 
