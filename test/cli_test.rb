@@ -10389,6 +10389,25 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The forward half of the audit: a source whose dated documents the
+  # inference would stage but that was never compiled is named, with the
+  # command that compiles it; after infer-dates the line is gone.
+  def test_lect_check_dates_names_sources_whose_inference_never_ran
+    with_lect_dates_cli_env do |config|
+      with_config(config) do
+        out, _err, status = run_cli(%w[lect check-dates])
+        assert_nil status
+        assert_match(/edh\s+1 document datable onto lat:late, never compiled/, out)
+        assert_match(/nabu lect infer-dates --source edh/, out)
+
+        run_cli(%w[lect infer-dates])
+        audit, = run_cli(%w[lect check-dates])
+        refute_match(/never compiled/, audit)
+        assert_match(/check-dates clean/, audit)
+      end
+    end
+  end
+
   def test_lect_check_dates_flags_a_contradicted_ruling
     with_lect_dates_cli_env do |config|
       with_config(config) do

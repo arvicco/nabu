@@ -111,6 +111,16 @@ module Nabu
       ApplyOutcome.new(assigned: fresh.size, skipped: held.size)
     end
 
+    # The forward audit: every document the inference would stage that
+    # carries NO journal row for its code — date-band inference never ran
+    # over it (a sync does not run it; only infer-dates and the rebuild do).
+    # A row of any basis means the document was ruled, so it is not
+    # pending. +journal+ nil (no journal yet) leaves every candidate pending.
+    def uncompiled(catalog:, journal:, source: nil)
+      taken = journal ? journal[:lect_assignments].select_map(%i[urn code]).to_set : Set.new
+      census(catalog: catalog, source: source).candidates.reject { |c| taken.include?([c.urn, c.code]) }
+    end
+
     # The reverse audit: every journal assignment whose stage carries a band
     # and whose document interval falls entirely outside it. Bandless lects,
     # undated documents, and half-open intervals that still touch the band

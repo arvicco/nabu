@@ -451,6 +451,32 @@ class LectDatesTest < Minitest::Test
     end
   end
 
+  # -- uncompiled: the forward audit -------------------------------------------
+
+  # A document the inference WOULD stage but that carries no journal row
+  # for its code at all: date-band inference was never run over its
+  # source (a sync does not run it). Documents ruled otherwise (any row,
+  # any basis) are not pending — the ruling won, by design.
+  def test_uncompiled_names_inferable_documents_without_any_journal_row
+    with_seeded_catalog do |catalog|
+      journal = Nabu::Store::LectJournal.connect("sqlite::memory:")
+      Nabu::Store::LectJournal.migrate!(journal)
+      pending = dates.uncompiled(catalog: catalog, journal: journal)
+      assert_equal([["urn:t:edh:late", "lat:late"]], pending.map { |c| [c.urn, c.lect_id] })
+
+      Nabu::Store::LectJournal.assign!(journal, urn: "urn:t:edh:late", code: "lat",
+                                                lect_id: "lat:med", basis: "owner")
+      assert_empty dates.uncompiled(catalog: catalog, journal: journal), "a ruled document is not pending"
+      journal.disconnect
+    end
+  end
+
+  def test_uncompiled_without_a_journal_is_every_candidate
+    with_seeded_catalog do |catalog|
+      assert_equal ["urn:t:edh:late"], dates.uncompiled(catalog: catalog, journal: nil).map(&:urn)
+    end
+  end
+
   private
 
   # The live overrides plus a test-only overlay file: dated-press opts its
