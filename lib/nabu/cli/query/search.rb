@@ -1451,7 +1451,7 @@ module Nabu
         extra = values.size - shown.size
         list = shown.join(" ")
         list += " … and #{extra} more" if extra.positive?
-        say "sign: #{[record.ucun, record.name].compact.join('  ')} — " \
+        say "sign: #{[Nabu::Query::SignGlyph.shown(record.ucun), record.name].compact.join('  ')} — " \
             "#{values.size} reading #{values.size == 1 ? 'value' : 'values'}: #{list}"
       end
 

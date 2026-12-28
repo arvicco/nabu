@@ -1070,7 +1070,7 @@ module Nabu
         card = result.card
         header = [card.glyph, card.name].compact.join("  ")
         header += "  (deprecated)" if card.deprecated
-        header += "  ·  #{(card.codepoints || ['unencoded']).join(' ')}"
+        header += "  ·  #{Nabu::Query::SignCard.codepoint_label(card)}"
         say header
         say card.uname if card.uname
         say "form of #{card.parent} — nabu char '#{card.parent}'" if card.parent
@@ -1116,7 +1116,7 @@ module Nabu
       def print_sign_card_search(card)
         return if card.values.empty?
 
-        say "search: nabu search --sign '#{card.glyph || card.name}'  (any reading value)"
+        say "search: nabu search --sign '#{Nabu::Query::SignCard.search_term(card)}'  (any reading value)"
       end
 
       def print_sign_card_senses(card)

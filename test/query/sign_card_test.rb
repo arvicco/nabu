@@ -52,6 +52,41 @@ module Query
       assert_equal %w[U+122C0 U+1200A], result.card.codepoints
     end
 
+    # The sign list writes a part of a compound that Unicode does not
+    # encode as a Latin X (|AN.GU×KAK|: @useq x1202D.X, @ucun 𒀭X — the
+    # block byte-verbatim from osl.asl). The card shows the encoded part,
+    # never the letter as a character or a code point of the sign, says
+    # the glyph is partial, and searches the sign by its name (its glyph
+    # alone would be AN).
+    PARTIAL_BLOCK = "@sign |AN.GU×KAK|\n@oid\to0221929\n@inote\tadmin/ed3b\n@useq\tx1202D.X\n" \
+                    "@ucun\t𒀭X\n@v\tušanₓ\n@end sign\n"
+
+    def test_a_glyph_part_the_sign_list_writes_as_x_is_no_character_of_the_card
+      Dir.mktmpdir do |dir|
+        path = File.join(dir, "osl.asl")
+        File.write(path, PARTIAL_BLOCK)
+        result = Nabu::Query::SignCard.new(sign_list: Nabu::SignList.load(path)).run("|AN.GU×KAK|")
+        card = result.card
+        assert_equal "𒀭", card.glyph
+        assert_equal ["U+1202D"], card.codepoints
+        assert card.glyph_partial
+        assert_equal "U+1202D + an unencoded part", Nabu::Query::SignCard.codepoint_label(card)
+        assert_equal "|AN.GU×KAK|", Nabu::Query::SignCard.search_term(card)
+        record = Nabu::Query::SignCard.json_payload(result)["card"]
+        assert_equal "𒀭", record["glyph"]
+        assert_equal ["U+1202D"], record["codepoints"]
+        assert_equal true, record["glyph_partial"]
+      end
+    end
+
+    def test_a_whole_glyph_keeps_its_label_and_search_term
+      card = card_for("|SZESZ.AB|").card
+      refute card.glyph_partial
+      assert_equal "U+122C0 U+1200A", Nabu::Query::SignCard.codepoint_label(card)
+      assert_equal "𒋀𒀊", Nabu::Query::SignCard.search_term(card)
+      refute Nabu::Query::SignCard.json_payload(card_for("ŠEŠ"))["card"].key?("glyph_partial")
+    end
+
     # -- the card sections ---------------------------------------------------
 
     def test_list_concordances_group_by_list_and_exclude_the_unicode_entry
