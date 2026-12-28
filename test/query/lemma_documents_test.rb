@@ -273,5 +273,64 @@ module Query
       assert_equal [@undated.id], dates.reject(&:dated?).map(&:document_id)
       refute rollup.key?(@undated.id), "the rollup leaves it undated too"
     end
+
+    # The streamed date order (what the earliest passages read) gives the
+    # same documents in the same order as the whole order, a slice at a
+    # time, the undated ones last.
+    def test_the_streamed_date_order_is_the_whole_order_a_slice_at_a_time
+      seed
+      ids = [@undated, @late, @classic, @old].map(&:id)
+      whole = scope.in_date_order(ids)
+      slices = scope.date_slices(ids, size: 2).to_a
+      assert_equal [2, 2], slices.map(&:size)
+      assert_equal whole, slices.flatten
+      assert_equal [@old.id, @classic.id], slices.first.map(&:document_id)
+    end
+
+    # A document's passage ids need not be one run: a document loaded
+    # beside another can interleave with it. The map from passage to
+    # document holds either way.
+    def test_passages_in_maps_interleaved_documents_exactly
+      seed
+      first = document(@gold, "urn:t:first")
+      second = document(@gold, "urn:t:second")
+      a1 = passage(first, 1, "λέγειν", [%w[λέγω λέγειν]])
+      b1 = passage(second, 1, "λέγειν", [%w[λέγω λέγειν]])
+      a2 = passage(first, 2, "εἰπεῖν", [%w[λέγω εἰπεῖν]])
+      b2 = passage(second, 2, "οἶδα", [%w[οἶδα οἶδα]])
+      wanted = [a1.id, b1.id, a2.id, @old.id].to_set
+      found = scope.passages_in([first.id, second.id], wanted)
+      assert_equal({ a1.id => first.id, b1.id => second.id, a2.id => first.id }, found)
+      refute found.key?(b2.id)
+    end
+
+    # The undated count of the date order counts what search shows: a
+    # retired edition's passage whose successor holds the same citation
+    # is no hit, so it is not counted either, though its document passes.
+    def test_the_undated_count_leaves_out_a_retired_copy
+      seed
+      perseus = Nabu::Store::Source.create(slug: "perseus-greek", name: "Perseus Greek",
+                                           adapter_class: "Nabu::Adapters::Perseus", license_class: "open")
+      work = "urn:cts:greekLit:tlg0012.tlg001"
+      old = Nabu::Store::Document.create(source_id: perseus.id, urn: "#{work}.perseus-grc1", title: "t",
+                                         language: "grc", content_sha256: "x", revision: 1, retired_upstream: true)
+      live = Nabu::Store::Document.create(source_id: perseus.id, urn: "#{work}.perseus-grc2", title: "t",
+                                          language: "grc", content_sha256: "x", revision: 1)
+      [old, live].each do |doc|
+        Nabu::Store::Passage.create(document_id: doc.id, urn: "#{doc.urn}:1.1", sequence: 1, language: "grc",
+                                    text: "λέγειν", text_normalized: "λεγειν", content_sha_raw: "x", revision: 1,
+                                    annotations_json: JSON.generate({ "tokens" => [{ "lemma" => "λέγω",
+                                                                                     "form" => "λέγειν" }] }))
+      end
+      @fulltext.disconnect
+      index!
+      Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path)
+      @fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+      search = searcher
+      hits = search.run("λέγω", sort: :date)
+      refute_includes hits.map(&:urn), "#{work}.perseus-grc1:1.1"
+      assert_includes hits.map(&:urn), "#{work}.perseus-grc2:1.1"
+      assert_equal 2, search.undated_count, "the undated document and the live edition, not the retired copy"
+    end
   end
 end
