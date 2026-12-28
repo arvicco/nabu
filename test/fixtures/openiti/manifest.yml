@@ -106,6 +106,16 @@ files:
       body trim — header kept through the metadata splitter (line 37), body
       truncated after line 60; its book sidecar carries a RELATED work edge
       (0458Bayhaqi.ShucabIman, ABR.mukhtasar). Full file 114,730 B / 1,171 lines.
+  - path: 1204SulaymanJamal.Hashiya.JK007041-ara1
+    url: https://raw.githubusercontent.com/OpenITI/RELEASE/master/data/1204SulaymanJamal/1204SulaymanJamal.Hashiya/1204SulaymanJamal.Hashiya.JK007041-ara1
+    whole: false
+    trim: >-
+      body trim, cut from the held release-2025.1.9 tree on 2026-12-28 — header
+      kept through the metadata splitter (line 37), body truncated after line
+      180: the opening of a book whose second "# " paragraph is wrapped by "~~"
+      to the end of volume 1 (one unit of 7,476,055 characters over 6,490
+      milestones in the full file); the head keeps ms0001-ms0006 and
+      PageV01P002-P004 inline. Full file 17,451,134 B / 135,169 lines.
   - path: sidecars/0001AbuTalibCabdManaf/0001AbuTalibCabdManaf.yml
     url: https://raw.githubusercontent.com/OpenITI/RELEASE/master/data/0001AbuTalibCabdManaf/0001AbuTalibCabdManaf.yml
     whole: true
