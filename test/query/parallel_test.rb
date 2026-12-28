@@ -803,6 +803,22 @@ module Query
       assert_match(/rūpaṃ śūnyatā/, result.groups.first.translation.text)
     end
 
+    # Three Greek editions of one commentary (the real shape: First1K's
+    # edition, the CLLG edition and the CAG-TEI page-and-line edition of
+    # the same work). When no edition carries the queried passage, the one
+    # whose citation keys the document shares is preferred before the
+    # version rule — never the page-and-line edition that shares none.
+    def test_sibling_choice_prefers_the_edition_sharing_the_documents_keys
+      work = "urn:cts:greekLit:tlg2001.tlg040"
+      load_edition("#{work}.1st1K-grc1", "grc", [%w[1 πρῶτον], %w[2 δεύτερον]])
+      load_edition("#{work}.cllg-grc1", "grc", [%w[pr προοίμιον], %w[2 δεύτερον]])
+      load_edition("#{work}.humanitext-grc1", "grc", [["1.1", "σελὶς α"], ["1.2", "σελὶς β"]])
+
+      result = run_parallel("#{work}.1st1K-grc1:1", lang: "grc")
+      assert_equal "#{work}.cllg-grc1", result.right&.urn,
+                   "neither carries :1; the CLLG edition shares :2, the page-and-line edition nothing"
+    end
+
     def test_unnamed_language_takes_english_when_held
       load_default_pair
 

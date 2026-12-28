@@ -35,7 +35,10 @@ module Nabu
       # accepts only the work's own document. +prefer+ (a predicate on a
       # row), when given and met by any qualifying edition, narrows the
       # choice to the editions that meet it before the rule above applies
-      # (show --parallel: the editions that carry the queried passage).
+      # (show --parallel: the editions that carry the queried passage). An
+      # Array of predicates is tried in order, the first one any edition
+      # meets narrowing the choice (show --parallel: the passage, then the
+      # document's own citation keys).
       def find(document, languages: nil, except_languages: nil, work_only: false, prefer: nil)
         work, candidates = candidates(document.fetch(:urn))
         return nil if candidates.nil?
@@ -49,8 +52,13 @@ module Nabu
             (languages.nil? || languages.include?(row.fetch(:language))) &&
             (except_languages.nil? || !except_languages.include?(row.fetch(:language)))
         end
-        preferred = prefer ? rows.select { |row| prefer.call(row) } : []
-        rows = preferred unless preferred.empty?
+        Array(prefer).each do |predicate|
+          preferred = rows.select { |row| predicate.call(row) }
+          next if preferred.empty?
+
+          rows = preferred
+          break
+        end
         own = rows.find { |row| row.fetch(:urn) == work }
         return own if own || work_only
 
