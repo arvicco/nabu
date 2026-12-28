@@ -9,7 +9,7 @@ module Nabu
     # counts). That table's primary key leads with the lemma, so the reverse
     # question — which lemmas does this spelling belong to? (`nabu lemma
     # tulit` → fero) — would walk all of it. A covering secondary index
-    # (form, lemma, count) makes it one range per spelling.
+    # (form, lemma, [language,] count) makes it one range per spelling.
     #
     # == Why it lives here and not in store/lemma_forms.rb
     #
@@ -25,9 +25,17 @@ module Nabu
     # 4.8-million-row table). SQLite maintains it on every incremental
     # upsert. Without it the reader answers with the build hint, never a
     # walk of the table.
+    #
+    # == Per language
+    #
+    # A table keyed by language (Store::LemmaForms.language_keyed?) gets
+    # the language in the index too, and #lemmas_of counts a spelling in
+    # the languages asked. A table built before the key answers for every
+    # language whatever is asked; #per_language? tells the caller which.
     module LemmaFormIndex
       NAME = :lemma_forms_form_index
       COLUMNS = %i[form_folded lemma_folded passage_count].freeze
+      KEYED_COLUMNS = %i[form_folded lemma_folded language passage_count].freeze
       BUILD_COMMAND = "bundle exec rake index:lemma_form_index"
 
       module_function
@@ -36,24 +44,29 @@ module Nabu
         Store::LemmaForms.available?(fulltext) && fulltext.indexes(Store::LemmaForms::TABLE).key?(NAME)
       end
 
+      # Whether #lemmas_of can count in one language.
+      def per_language?(fulltext) = Store::LemmaForms.language_keyed?(fulltext)
+
       # :built, :present (nothing to do) or :no_table.
       def ensure!(fulltext)
         return :no_table unless Store::LemmaForms.available?(fulltext)
         return :present if present?(fulltext)
 
-        fulltext.add_index(Store::LemmaForms::TABLE, COLUMNS, name: NAME)
+        fulltext.add_index(Store::LemmaForms::TABLE, per_language?(fulltext) ? KEYED_COLUMNS : COLUMNS, name: NAME)
         :built
       end
 
       # The lemmas whose attestations carry any of the folded +forms+:
-      # [[lemma_folded, passages], …], most-attested first (ties by lemma).
-      # Callers check #present? first.
-      def lemmas_of(fulltext, forms)
-        fulltext[Store::LemmaForms::TABLE].where(form_folded: forms)
-                                          .group(:lemma_folded)
-                                          .select(:lemma_folded, Sequel.function(:sum, :passage_count).as(:n))
-                                          .order(Sequel.desc(:n), :lemma_folded)
-                                          .map { |row| [row.fetch(:lemma_folded), row.fetch(:n)] }
+      # [[lemma_folded, passages], …], most-attested first (ties by lemma);
+      # +languages+, on a language-keyed table, counts only those
+      # languages' rows. Callers check #present? first.
+      def lemmas_of(fulltext, forms, languages: nil)
+        dataset = fulltext[Store::LemmaForms::TABLE].where(form_folded: forms)
+        dataset = dataset.where(language: languages) if languages && per_language?(fulltext)
+        dataset.group(:lemma_folded)
+               .select(:lemma_folded, Sequel.function(:sum, :passage_count).as(:n))
+               .order(Sequel.desc(:n), :lemma_folded)
+               .map { |row| [row.fetch(:lemma_folded), row.fetch(:n)] }
       end
     end
   end

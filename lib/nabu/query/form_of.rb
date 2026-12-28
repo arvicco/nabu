@@ -26,8 +26,10 @@ module Nabu
     #   lemma: its attestations per language and grade (gold = verified
     #   annotation, silver = automatic) and the sources behind them. With a
     #   language, a candidate the rollup never attests in that language is
-    #   dropped — the surface-form table is not keyed by language, so its
-    #   passage count is the spelling's count across every language;
+    #   dropped. The surface-form table is keyed by language, so under a
+    #   language the passages spelled are that language's (Result#counted_in);
+    #   a table built before that key counts every language, and the
+    #   lemma's share of the language weighs the rank instead;
     # - the published Sanskrit form–lemma table (nabu-data, precompiled in
     #   db/form-tables.sqlite3 — Query::FormTables), with its part of
     #   speech, when the lane is fresh and the scope admits Sanskrit; and
@@ -75,7 +77,12 @@ module Nabu
 
       # +status+ :ok | :not_held (no lemma carries the spelling) |
       # :unindexed (the surface-form table or its form index is absent).
-      Result = Data.define(:status, :form, :language, :candidates, :published, :notes, :seconds) do
+      # +counted_in+: the language the passages spelled are counted in, or
+      # nil when they are every language's (no language named, or a
+      # surface-form table built before its language key).
+      Result = Data.define(:status, :form, :language, :candidates, :published, :notes, :seconds, :counted_in) do
+        def initialize(counted_in: nil, **) = super
+
         def found? = status == :ok
         def lemmas = candidates.map(&:lemma) | published.map(&:lemma)
 
@@ -168,7 +175,8 @@ module Nabu
 
       def result(status, form, language, candidates, published, notes, started)
         Result.new(status: status, form: form, language: language, candidates: candidates,
-                   published: published, notes: notes, seconds: clock - started)
+                   published: published, notes: notes, seconds: clock - started,
+                   counted_in: (language if language && LemmaFormIndex.per_language?(@fulltext)))
       end
 
       # The folded keys group by their language scope (Query::LemmaKeyScope):
@@ -199,7 +207,14 @@ module Nabu
           Candidate.new(lemma: lemma, key: lemma, passages: passages, attestations: attestations(own),
                         sources: top_sources(own, slugs), share: share)
         end
-        ranked = language ? candidates.sort_by(&:scoped_rank) : candidates.sort_by { |c| [-c.passages, c.key] }
+        ranked = if language && LemmaFormIndex.per_language?(@fulltext)
+                   # The passages are the language's own: no share to weigh.
+                   candidates.sort_by { |c| [c.gold.positive? ? 0 : 1, -c.passages, c.lemma] }
+                 elsif language
+                   candidates.sort_by(&:scoped_rank)
+                 else
+                   candidates.sort_by { |c| [-c.passages, c.key] }
+                 end
         ranked = drop_noise(ranked)
         ranked.first(MAX_CANDIDATES).map do |candidate|
           scope = kept.find { |entry| entry.first == candidate.key }.last
@@ -264,9 +279,14 @@ module Nabu
       end
 
       # [[lemma, passages, scope-or-nil]] off the form index, per key scope.
+      # The passages are counted in the language named (or the key's script
+      # scope) where the surface-form table is keyed by language.
       def scoped_pairs(form, language)
+        named = language && LanguageAliases.variants(language)
         LemmaKeyScope.keys(form, language: language).group_by { |_, scope| scope }.flat_map do |scope, keys|
-          LemmaFormIndex.lemmas_of(@fulltext, keys.map(&:first)).map { |lemma, passages| [lemma, passages, scope] }
+          languages = named || scope&.to_a
+          LemmaFormIndex.lemmas_of(@fulltext, keys.map(&:first), languages: languages)
+                        .map { |lemma, passages| [lemma, passages, scope] }
         end
       end
 

@@ -1575,7 +1575,8 @@ module Nabu
         end
         { rows: rows,
           clause: "#{term} is not a lemma here — it is a form of #{found.listing(candidates)} " \
-                  "(passages whose lemma rows carry the spelling, every language): search lemma: " \
+                  "(passages whose lemma rows carry the spelling, " \
+                  "#{found.counted_in ? "in #{found.counted_in} only" : 'every language'}): search lemma: " \
                   "\"#{candidates.first.lemma}\"" }
       end
 

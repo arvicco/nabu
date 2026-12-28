@@ -825,20 +825,23 @@ fulltext.sqlite3 (so it is index-maintained, not migrated), read by `vocab`'s
 log-odds denominator (17.9s → ms) and `etym`'s per-reflex attestation counts
 (9.0s: the per-language passage_lemmas scan the planner picked, gone).
 `lemma_forms` follows the same pattern — per folded lemma its folded surface
-forms with passage counts (primary key (lemma_folded, form_folded), WITHOUT
-ROWID), derived by `Indexer.rebuild!` beside `lemma_frequencies`, moved by the
+forms with passage counts per language (primary key (lemma_folded,
+form_folded, language), WITHOUT ROWID; a file built before the language key
+keeps (lemma_folded, form_folded) and every write collapses the language for
+it until its rebuild), derived by `Indexer.rebuild!` beside `lemma_frequencies`, moved by the
 sync slice's before/after delta at the same passage-keyed grain (flagged stale
 in `stale_aggregates` on the whole-contribution grain, re-derived by `nabu
 index maintain`), incremented by the silver projection. It serves the
 `search --lemma X --near Y` anchor expansion, which otherwise read every
 passage_lemmas row of the lemma (λέγω: 175,000 rows). Readers fall back to
-that live read while the table is absent or stale; it is not an
-incremental-readiness prerequisite. A covering secondary index
-`(form_folded, lemma_folded, passage_count)` (`Query::LemmaFormIndex`)
+that live read while the table is absent; a stale table is still read, the
+answer noting that it lags; it is not an incremental-readiness prerequisite. A covering secondary index
+`(form_folded, lemma_folded, language, passage_count)` (`Query::LemmaFormIndex`;
+without the language on an older file)
 serves the reverse question — which lemmas a spelling belongs to — for
 `nabu lemma FORM`, `search --lemma`'s miss and the MCP `form_of` key
 (`Query::FormOf`, which joins the catalog lemma rollup for per-language
-attestations). It shapes no row, so it sits outside the index derivation
+attestations and, under a language, counts the spelling's passages in it). It shapes no row, so it sits outside the index derivation
 (an edit there would re-derive the whole fulltext index): both rebuild
 flavors ensure it at their close (`Ops::RebuildEntry.lemma_form_index!`),
 `nabu index maintain` after a recompute that re-created the table bare,

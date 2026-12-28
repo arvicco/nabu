@@ -768,8 +768,9 @@ module Nabu
         end
         return if found.candidates.empty?
 
+        counted = found.counted_in ? "in #{found.counted_in} only" : "in every language"
         say "  source: the lemma index of the lemmatized texts — \"passages spelled\" counts the spelling under " \
-            "that lemma in every language; attestations are the lemma's own (gold = verified annotation, " \
+            "that lemma #{counted}; attestations are the lemma's own (gold = verified annotation, " \
             "silver = automatic)"
       end
 

@@ -107,6 +107,49 @@ module Store
       assert_equal "λεγει", Forms.forms(@fulltext, ["λεγω"]).first, "most-attested form first"
     end
 
+    # The rows are keyed by the lemma row's language too, so a reader can
+    # count a spelling in one language (`nabu lemma tulit --lang lat`);
+    # #forms still unions every language.
+    def test_rows_are_keyed_by_the_language_of_the_lemma_row
+      seed
+      lat = make_document(urn: "urn:l", language: "lat")
+      make_passage(lat, urn: "urn:l:1", sequence: 0, pairs: [%w[λέγω λέγει]], language: "lat")
+      rebuild!
+
+      assert Forms.language_keyed?(@fulltext)
+      rows = @fulltext[Forms::TABLE].where(lemma_folded: "λεγω", form_folded: "λεγει")
+                                    .select_map(%i[language passage_count]).sort
+      assert_equal [["grc", 2], ["lat", 1]], rows
+      assert_equal "λεγει", Forms.forms(@fulltext, ["λεγω"]).first
+    end
+
+    # A fulltext built before the language key (the live file until its
+    # rebuild) keeps taking the sync slice's deltas in its own shape, and
+    # stays row-identical to a wholesale derivation of that shape.
+    def test_a_table_without_the_language_key_takes_deltas_in_its_own_shape
+      seed
+      rebuild!
+      old_shape = lambda do
+        @fulltext.drop_table(Forms::TABLE)
+        @fulltext.create_table(Forms::TABLE, without_rowid: true) do
+          String :lemma_folded, null: false
+          String :form_folded, null: false
+          Integer :passage_count, null: false
+          primary_key %i[lemma_folded form_folded]
+        end
+        Forms.derive!(@fulltext)
+      end
+      old_shape.call
+      refute Forms.language_keyed?(@fulltext)
+
+      revise("urn:d:1", [%w[σύ σὺ], %w[λέγω ἔλεγε]])
+      refresh!
+      incremental = form_rows
+      old_shape.call
+      assert_equal form_rows, incremental
+      assert_equal([["λεγω", "λεγει", 2]], form_rows.select { |row| row[1] == "λεγει" })
+    end
+
     def test_paged_derivation_with_small_flushes_equals_one_pass
       seed
       rebuild!

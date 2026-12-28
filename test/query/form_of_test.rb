@@ -24,17 +24,42 @@ module Query
     # Under a language the lemmas rank by their attestation in it: a lemma
     # some source verified (gold) before one only a lemmatizer proposed
     # (silver) — tulo, silver only, comes last though its spelling count
-    # is high — and the spelling's passages taken in the lemma's share of
-    # the language: tuli carries tulit in five passages, four of them
-    # Finnish, so in Latin it weighs one; fio, the most attested Latin
-    # lemma here, carries the spelling once and stays below fero. A lemma
-    # that is no word ("[!]", a lemmatizer's mark for an unknown token) is
-    # never listed.
+    # is high — and the spelling's passages in the language: tuli carries
+    # tulit in five passages, four of them Finnish, so in Latin it counts
+    # one; fio, the most attested Latin lemma here, carries the spelling
+    # once and stays below fero. A lemma that is no word ("[!]", a
+    # lemmatizer's mark for an unknown token) is never listed.
     def test_under_a_language_lemmas_rank_by_attestation_gold_before_silver
       with_corpus do |catalog, fulltext|
         result = form_of(catalog, fulltext).run("tulit", language: "lat")
-        assert_equal([["fero", 2], ["fio", 1], ["tollo", 1], ["tuli", 5], ["tulo", 3]],
+        assert_equal([["fero", 2], ["fio", 1], ["tollo", 1], ["tuli", 1], ["tulo", 3]],
                      result.candidates.map { |c| [c.lemma, c.passages] })
+      end
+    end
+
+    # The surface-form table is keyed by language, so under a language the
+    # passages spelled are that language's: tuli carries tulit in five
+    # passages, one of them Latin. A table built before the key counts
+    # every language and the result says so (counted_in nil).
+    def test_under_a_language_the_spelled_passages_are_that_languages
+      with_corpus do |catalog, fulltext|
+        result = form_of(catalog, fulltext).run("tulit", language: "lat")
+        assert_equal "lat", result.counted_in
+        assert_equal 1, result.candidates.find { |c| c.lemma == "tuli" }.passages
+        assert_nil form_of(catalog, fulltext).run("tulit").counted_in, "no language named: every language"
+
+        fulltext.drop_table(:lemma_forms)
+        fulltext.create_table(:lemma_forms, without_rowid: true) do
+          String :lemma_folded, null: false
+          String :form_folded, null: false
+          Integer :passage_count, null: false
+          primary_key %i[lemma_folded form_folded]
+        end
+        Nabu::Store::LemmaForms.derive!(fulltext)
+        Nabu::Query::LemmaFormIndex.ensure!(fulltext)
+        old = form_of(catalog, fulltext).run("tulit", language: "lat")
+        assert_nil old.counted_in, "a table without the key counts every language"
+        assert_equal 5, old.candidates.find { |c| c.lemma == "tuli" }.passages
       end
     end
 
