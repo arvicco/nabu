@@ -2665,6 +2665,7 @@ namespace :trickle do
                                       ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path), index_state: index,
                                       documents: documents)
     print Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width)
+    print Nabu::Ops::RunRoster.off_rail_block(roster.off_rail)
   end
 end
 

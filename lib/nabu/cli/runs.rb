@@ -357,6 +357,10 @@ module Nabu
                     unloaded backlog and no crawl running,
                     `bin/nabu runs start load SLUG`
 
+      The roster closes with the paced long runs the runner cannot run:
+      the sources that pace their own fetch outside the paced-crawl
+      declaration (each with why), read by `bin/nabu sync SLUG`.
+
       With SLUG: that source in full, lane by lane. Reads only (the
       trickle state files, the crawl ledgers, the run cards, the
       approvals and the run ledger's last load); `rake trickle:status`
@@ -381,6 +385,10 @@ module Nabu
                                         ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path),
                                         index_state: index, documents: documents)
       return roster_all(roster) if slug.nil?
+
+      if (note = roster.off_rail_note(slug))
+        raise Thor::Error, "runs roster: #{note}"
+      end
 
       row = roster.row(slug) or
         raise Thor::Error, "runs roster: #{slug} is no paced-crawl source (the roster: #{roster.slugs.join(', ')})"
@@ -599,9 +607,11 @@ module Nabu
 
       def roster_all(roster)
         return say(JSON.pretty_generate(roster.rows.map(&:to_json_h))) if options[:json]
-        return say(Nabu::Ops::RunRoster.render(roster.rows)) if options[:detail]
 
-        say(Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width))
+        block = Nabu::Ops::RunRoster.off_rail_block(roster.off_rail)
+        return say(Nabu::Ops::RunRoster.render(roster.rows) + block) if options[:detail]
+
+        say(Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width) + block)
       end
 
       def find_card(ref, verb)

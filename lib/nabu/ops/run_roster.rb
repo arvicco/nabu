@@ -76,6 +76,18 @@ module Nabu
       LOGGED_RE = /held (\d+), remaining (\d+)/
       HEAL = "bin/nabu index refresh %<slug>s"
 
+      # const: the paced long runs the runner cannot run — sources that pace
+      # their own fetch outside the paced-crawl declaration, each with why
+      # (architecture §19, "Off the rail, by shape"); a fetching sync reads
+      # them. Named on the roster in a block of their own, never as rows.
+      OFF_RAIL = {
+        "nb-no" => "a three-stage tree per item (record, page list, pages), ledgered per item",
+        "vakk" => "a three-stage tree per text (info page, first page, its pages), ledgered per text",
+        "ctilc" => "one listing-driven pass over every missing work, no slice and no refusal ledger",
+        "lotsawa-house" => "the tail of a full catalogue walk, no slice and no ledger"
+      }.freeze
+      OFF_RAIL_HEAD = "paced, not runnable here — each paces its own fetch, read by `bin/nabu sync SLUG`:"
+
       # One paced lane's last ledgered slice (all nil but the name when the
       # ledger holds none); +added+: what that slice landed.
       # +census+: the slice's universe size (nil when the ledger predates it).
@@ -195,6 +207,23 @@ module Nabu
       def row(slug) = rows.find { |each| each.slug == slug }
 
       def slugs = rows.map(&:slug)
+
+      # The registered sources of OFF_RAIL, as [slug, reason] in its order.
+      def off_rail = OFF_RAIL.select { |slug, _| @registry[slug]&.source? }.to_a
+
+      # The block that closes the roster's table and detail; "" when none.
+      def self.off_rail_block(pairs)
+        return "" if pairs.empty?
+
+        width = [pairs.map { |slug, _| slug.size }.max, 20].max
+        "#{OFF_RAIL_HEAD}\n#{pairs.map { |slug, reason| format("  %-#{width}s %s", slug, reason) }.join("\n")}\n"
+      end
+
+      # The answer to `runs roster SLUG` for one of them, or nil.
+      def off_rail_note(slug)
+        reason = off_rail.to_h[slug] or return nil
+        "#{slug} paces its own fetch, off the paced-crawl runner: #{reason} — read it with `bin/nabu sync #{slug}`"
+      end
 
       # The roster's one-line summary: how many crawls, how many per state.
       def self.summary_line(rows)

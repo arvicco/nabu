@@ -608,6 +608,31 @@ class RunsCommandTest < Minitest::Test
     end
   end
 
+  # A registered source that paces its own fetch outside the paced-crawl
+  # declaration is no row the runner can run, but it is a known paced
+  # long run: it closes the roster in a block of its own, with its reason
+  # and the command that reads it.
+  def test_runs_roster_names_the_paced_sources_not_runnable_here
+    with_cards_env do |config, _cards|
+      with_roster_sources(config)
+      File.write(config.sources_path, "nb-no:\n  adapter: TestAdapter\n", mode: "a")
+
+      out, err, status = with_control_seams([]) { with_config(config) { run_cli(%w[runs roster]) } }
+      assert_nil status, err
+      assert_match(%r{^paced, not runnable here — each paces its own fetch, read by `bin/nabu sync SLUG`:$}, out)
+      assert_match(/^  nb-no +#{Regexp.escape(Nabu::Ops::RunRoster::OFF_RAIL.fetch('nb-no'))}$/, out)
+      refute_match(/^  lotsawa-house /, out, "only registered sources are named")
+
+      detail, = with_control_seams([]) { with_config(config) { run_cli(%w[runs roster --detail]) } }
+      assert_match(/^  nb-no +/, detail)
+
+      _out, err, status = with_config(config) { run_cli(%w[runs roster nb-no]) }
+      assert_equal 1, status
+      assert_match(%r{nb-no paces its own fetch, off the paced-crawl runner: .* — read it with `bin/nabu sync nb-no`},
+                   err)
+    end
+  end
+
   def test_runs_roster_json_and_one_slug_in_full
     with_cards_env do |config, _cards|
       with_roster_sources(config)

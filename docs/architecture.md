@@ -4613,6 +4613,11 @@ Off the rail, by shape rather than by queue:
   no ledger (a 404 is censused and re-asked every sync, feeding the
   systemic-miss cap).
 
+`runs roster` (and `rake trickle:status`) closes with these four in a
+block of their own — "paced, not runnable here", each with its reason
+(`RunRoster::OFF_RAIL`) — so the roster names every known paced long
+run, and `runs roster SLUG` for one of them says how it is read.
+
 **The v2 engine capabilities** (additive; a lane that declares none of
 them behaves exactly as before — the damos, korpus16 and mdz-protestant
 migrations above are their first riders):
