@@ -603,6 +603,14 @@ module Nabu
     # Tibetan and Devanagari transcodes write the shad and the danda as /
     # and |. Elsewhere a stroke between letters is joined, an editor's
     # alternative included (LatinNow's deo/ea indexes as one token).
+    #
+    # A ROUND group joins only when letters follow its closing parenthesis
+    # (pratha(ma)meva, ka(tha)m, (r)c.n): held Sanskrit also glues an
+    # alternative reading to a word's end in parentheses (caiva(vyasam),
+    # nti(tti)), and joining it would lose both words the index found
+    # before. An opening parenthesis whose group closes at a word's end (or
+    # never closes) is kept, so the word and its group stay two tokens.
+    # Square, angle and curly brackets and the stroke join as above.
     SPLIT_WORD_MARKS = %r{(?<=[\p{L}\p{M}])[/|()\[\]⟨⟩{}]+(?=\p{L})}
     SPLIT_WORD_BRACKETS = /(?<=[\p{L}\p{M}])[()\[\]⟨⟩{}]+(?=\p{L})/
     # census: 2026-12-28 — the languages whose stored or transcoded text
@@ -620,8 +628,23 @@ module Nabu
       return folded if SPLIT_WORD_LETTER_SOURCES.include?(urn_source(urn))
 
       marks = STROKE_READING_LANGUAGES.include?(primary_subtag(language)) ? SPLIT_WORD_BRACKETS : SPLIT_WORD_MARKS
-      folded.match?(marks) ? folded.gsub(marks, "") : folded
+      return folded unless folded.match?(marks)
+
+      folded.gsub(marks) do |run|
+        start = Regexp.last_match.begin(0)
+        run.each_char.with_index.map do |char, offset|
+          char == "(" && !round_group_inside_word?(folded, start + offset) ? char : ""
+        end.join
+      end
     end
+
+    # Letters after the closing parenthesis of the round group opened at
+    # +open+ in +folded+ (other split marks between them skipped).
+    def self.round_group_inside_word?(folded, open)
+      close = folded.index(")", open + 1)
+      !close.nil? && folded.match?(%r{\G[/|()\[\]⟨⟩{}]*\p{L}}, close + 1)
+    end
+    private_class_method :round_group_inside_word?
 
     # The passage's index form: the search form with split words joined —
     # what Passage.new stores as text_normalized for the passage +urn+.

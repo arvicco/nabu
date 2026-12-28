@@ -37,6 +37,30 @@ class NormalizeSplitWordsTest < Minitest::Test
     assert_equal "λυ[…]ε", index_form("λυ[…]ε", "grc")
   end
 
+  # Held Sanskrit (GRETIL, SARIT) glues a round group to a word two ways:
+  # letters supplied INSIDE the word, with letters after the closing
+  # parenthesis (pratha(ma)meva, ka(tha)m) — joined; and an alternative
+  # reading or a supplied ending at the word's END (caiva(vyasam),
+  # nti(tti), tas(min)) — left as separate tokens, so every word the index
+  # found before the join it still finds.
+  def test_a_round_group_inside_a_word_joins_it
+    assert_includes index_form("prathamameva", "san"), "prathamameva"
+    assert_includes index_form("pratha(ma)meva", "san"), "prathamameva"
+    assert_includes index_form("ka(tha)m", "san"), "katham"
+  end
+
+  def test_a_round_group_at_a_words_end_stays_apart
+    assert_equal "devim sarasvatim caiva(vyasam) tato", index_form("devīṃ sarasvatīṃ caiva(vyāsaṃ) tato", "san")
+    assert_equal "nti(tti)", index_form("nti(tti)", "san")
+    assert_equal "tas(min)", index_form("tas(min)", "san")
+    assert_equal "caiva(vyasam)", N.join_split_words("caiva(vyasam)", language: nil)
+  end
+
+  # Square brackets keep the join wherever they close.
+  def test_square_brackets_join_at_a_words_end_too
+    assert_equal "δαταϲ", index_form("δατ[αϲ]", "osc").delete("]")
+  end
+
   def test_numbers_and_spaced_marks_keep_separating
     assert_equal "194/5 und dis / manibus", index_form("194/5 und Dis / Manibus", "deu")
   end
@@ -70,5 +94,9 @@ class NormalizeSplitWordsTest < Minitest::Test
     variants = search.send(:joined_variants, N.query_forms("ὑπογραμ/ματεύς"), lang: nil)
     assert_includes variants, "υπογραμ/ματευς"
     assert_includes variants, "υπογραμματευς"
+    joined = search.send(:joined_variants, N.query_forms("pratha(ma)meva"), lang: "san")
+    assert_includes joined, "prathamameva"
+    ending = search.send(:joined_variants, N.query_forms("caiva(vyasam)"), lang: "san")
+    refute_includes ending, "caivavyasam)", "a round group at a word's end is never read joined"
   end
 end
