@@ -671,6 +671,56 @@ class RunsCommandTest < Minitest::Test
     end
   end
 
+  # -- `nabu runs others`: the look for other library processes ------------
+
+  OTHERS_PS = <<~PS
+    17929 ttys003  Sun Dec 27 20:22:28 2026     ruby bin/nabu sync --all
+    44734 ??       Mon Dec 28 03:53:08 2026     ruby bin/nabu search Gallia
+    50005 ttys004  Mon Dec 28 04:03:00 2026     ruby /Users/x/.gem/bin/rake builders:century_terms
+  PS
+
+  # The listing stubbed, and every pid in it alive to the run cards.
+  def with_ps(text)
+    original = Nabu::RunsCLI.instance_variable_get(:@ps_seam)
+    seams = Nabu::RunsCLI.control_seams
+    Nabu::RunsCLI.ps_seam = -> { text }
+    Nabu::RunsCLI.control_seams = seams.merge(alive: ->(_) { true })
+    yield
+  ensure
+    Nabu::RunsCLI.ps_seam = original
+    Nabu::RunsCLI.control_seams = seams
+  end
+
+  def test_runs_others_lists_every_other_library_process_and_exits_three
+    Dir.mktmpdir("nabu-runs-others") do |root|
+      config = runs_config(root)
+      cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir), alive: ->(_) { true })
+      card = cards.start!(kind: "sync", scope: "corpus", pid: 17_929, started_by: "owner")
+      out, _err, status = with_ps(OTHERS_PS) { with_config(config) { run_cli(%w[runs others]) } }
+      assert_equal 3, status, "a script stops on it"
+      assert_match(/\Aother library processes on this box: 2$/, out)
+      assert_match(%r{^  pid 17929  since \d{4}-\d\d-\d\d \d\d:\d\d UTC  ttys003  nabu sync — ruby bin/nabu sync },
+                   out)
+      assert_match(/ --all  \(run card #{card}\)$/, out, "the register's card for that pid is named")
+      assert_match(%r{^  pid 50005  .*  ttys004  rake builders — ruby /Users/x/\.gem/bin/rake builders:century_terms$},
+                   out)
+      refute_match(/search/, out, "a reader holds no write")
+      json, = with_ps(OTHERS_PS) { with_config(config) { run_cli(%w[runs others --json]) } }
+      assert_equal([[17_929, "ttys003", "nabu sync"], [50_005, "ttys004", "rake builders"]],
+                   JSON.parse(json).map { |row| row.values_at("pid", "tty", "what") })
+    end
+  end
+
+  def test_runs_others_with_none_running_says_so_and_exits_zero
+    Dir.mktmpdir("nabu-runs-others") do |root|
+      out, _err, status = with_ps("44734 ??  Mon Dec 28 03:53:08 2026  ruby bin/nabu search x\n") do
+        with_config(runs_config(root)) { run_cli(%w[runs others]) }
+      end
+      assert_nil status
+      assert_equal "no other library process runs on this box\n", out
+    end
+  end
+
   private
 
   # A pid no process holds (a reaped child's).
