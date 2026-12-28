@@ -984,6 +984,31 @@ module Query
       assert_equal "First.", back.groups.first.translation.text
     end
 
+    # 84000 numbers some texts' folios otherwise than the held Degé block
+    # (toh509: the English marks 41b–42b, the held lines run 24b–25b; toh1066
+    # one folio apart). When no mark meets a held page and both sides run
+    # over as many pages, the marked pages are the held pages in order —
+    # paired at folio grain, each label naming the translation's own mark.
+    def test_folio_marks_numbered_otherwise_are_mapped_in_order
+      load_edition("urn:nabu:derge-kangyur:toh509", "xct",
+                   [["24b.6", "ka"], ["24b.7", "kha"], ["25a.1", "ga"], ["25b.1", "nga"]], title: "Toh 509")
+      load_edition("urn:nabu:e84000:toh509", "en",
+                   [["s.1", "Summary."], ["1.1", "One.", { "folios_by_toh" => { "toh509" => ["41b"] } }],
+                    ["1.2", "Two.", { "folios_by_toh" => { "toh509" => %w[41b 42a] } }],
+                    ["1.3", "Three.", { "folios_by_toh" => { "toh509" => ["42b"] } }]],
+                   title: "A Dhāraṇī")
+      seed_translation_edge(from: "urn:nabu:e84000:toh509", to: "urn:nabu:derge-kangyur:toh509")
+
+      result = run_cross("urn:nabu:e84000:toh509:1.3", lang: nil)
+      assert_equal :folio, result.alignment, "paired by folio, not as whole works"
+      assert_equal "nga", result.groups.first.translation.text
+      assert_equal "folio 25b (42b in the translation)", result.groups.first.label
+
+      back = run_cross("urn:nabu:derge-kangyur:toh509:25a.1", lang: nil)
+      assert_equal :folio, back.alignment
+      assert_equal "Two.", back.groups.first.translation.text
+    end
+
     # -- a pair aligned only as whole works --------------------------------
     #
     # When the translation carries no marks of the original's pages the
