@@ -128,6 +128,11 @@ module Nabu
       # layers in file order, the layer the passage text is, what each
       # layer is, the edition, the recording envelope and the place the
       # database names for the whole collection (nil: per text, or none).
+      # The recording envelopes are NOT read from the source: checked on the
+      # held tree 2026-12-28, the directory listings carry only the files'
+      # 2017 upload dates and the text files no header at all. Each envelope
+      # is the collector's fieldwork years as the Uralic literature gives
+      # them, closed by the edition's year, and its raw says so.
       Collection = Data.define(:key, :path, :language, :database, :layers, :text_layer, :layer_notes,
                                :edition, :short, :date, :place)
 
