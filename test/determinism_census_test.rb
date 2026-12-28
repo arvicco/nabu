@@ -44,7 +44,14 @@ class DeterminismCensusTest < Minitest::Test
     "nabu/adapters/helsinki.rb" => "segment.sample is a Data ATTRIBUTE (the corpus's own <S SAMPLE n> " \
                                    "number, carried as a passage annotation) — not Array#sample",
     "nabu/ops/run_requests.rb" => "card.sample is a Data ATTRIBUTE (the one-line result of the wider body " \
-                                  "sample taken before a long read is asked) — not Array#sample"
+                                  "sample taken before a long read is asked) — not Array#sample",
+    "nabu/query/word_scope.rb" => "the word statistics' scope sample — ids probed and drawn with " \
+                                  "Random.new(seed), the seed the reader gave or the default printed in " \
+                                  "the answer; query-time, shapes no stored row",
+    "nabu/query/word_collocates.rb" => "a node's passages over the cap drawn and ordered with " \
+                                       "Random.new(seed) (the reader's seed); query-time, shapes no stored row",
+    "nabu/query/word_keywords.rb" => "scope.sample is WordScope#sample (the seeded scope sample above) — " \
+                                     "not Array#sample"
   }.freeze
 
   UNSORTED_LISTING_ALLOWLIST = {}.freeze
