@@ -76,14 +76,20 @@ module Nabu
       # The newest retrieval among +pins+ (nil when none is dated).
       def retrieved(pins) = pins.filter_map(&:retrieved).max
 
-      # One short human phrase: "pin <sha12>, retrieved <date>".
-      def phrase(pins)
+      # One short human phrase: "pin <sha12>, retrieved <date>". With
+      # +limit+, a longer list names its first +limit+ pins and counts the
+      # rest ("… and 135 more": an Oracc source holds one pin per project
+      # archive).
+      def phrase(pins, limit: nil)
         return "upstream pin not recorded" if pins.empty?
 
         shas = if pins.size == 1
                  "upstream pin #{pins.first.sha.to_s[0, 12]}"
                else
-                 "upstream pins #{pins.map { |pin| "#{pin.repo_url}@#{pin.sha.to_s[0, 12]}" }.join(', ')}"
+                 shown = limit ? pins.first(limit) : pins
+                 rest = pins.size - shown.size
+                 "upstream pins #{shown.map { |pin| "#{pin.repo_url}@#{pin.sha.to_s[0, 12]}" }.join(', ')}" \
+                   "#{" … and #{rest} more" if rest.positive?}"
                end
         "#{shas}, #{date_phrase(pins)}"
       end

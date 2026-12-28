@@ -4,6 +4,11 @@
 # A partial of lib/nabu/cli/query.rb, which loads it.
 module Nabu
   class CLI < Thor
+    # The upstream pins the show header lists before "… and N more" (an
+    # Oracc source holds one per project archive); --long lists them all.
+    # const: a render cap, not a corpus census (the assistant's show tool cuts at the same count)
+    SHOW_UPSTREAM_PINS_SHOWN = 10
+
     desc "show URN", "Show a passage or document by urn (withdrawn items shown, flagged)"
     long_desc <<~HELP, wrap: false
       Inspect one passage or one whole document by urn. Unlike search and
@@ -181,6 +186,9 @@ module Nabu
                      desc: "With a passage urn: also list the N lines before and after it, the passage marked »"
     option :max_passages, type: :numeric, banner: "N",
                           desc: "Stop a document, range or --parallel listing after N lines (the rest counted)"
+    option :long, type: :boolean, default: false,
+                  desc: "List every upstream pin (a source of many archives, such as Oracc's, shows the first " \
+                        "#{Nabu::CLI::SHOW_UPSTREAM_PINS_SHOWN} and counts the rest)"
     display_option
     def show(urn = nil)
       urn = urn.to_s.strip
@@ -463,7 +471,9 @@ module Nabu
         @show_pins = pins
         return nil if pins.empty?
 
-        Nabu::Query::UpstreamPins.phrase(pins).delete_prefix("upstream ")
+        limit = options[:long] ? nil : SHOW_UPSTREAM_PINS_SHOWN
+        line = Nabu::Query::UpstreamPins.phrase(pins, limit: limit).delete_prefix("upstream ")
+        limit && pins.size > limit ? "#{line} (--long lists every pin)" : line
       ensure
         ledger&.disconnect
       end
