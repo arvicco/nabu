@@ -2,6 +2,7 @@
 
 require_relative "parallels"
 require_relative "parallels_explain"
+require_relative "parallels_contemporaries"
 
 module Nabu
   module Query
@@ -43,6 +44,11 @@ module Nabu
     # the miner keeps the unbounded engine, so this file stays outside that
     # closure and overrides the engine's private seams.
     module ParallelsBounds
+      # The passage's contemporaries below the page's cut
+      # (ParallelsContemporaries): the one place the bounded engine's page
+      # holds more than the unbounded engine's.
+      include ParallelsContemporaries
+
       # const: the interactive engine's bounds, set from the timings above
       # (full library, December 2026) — not a corpus census.
       Limits = Data.define(:full_compare_runs, :max_runs, :strong_runs, :run_budget, :deadline,
@@ -99,11 +105,16 @@ module Nabu
 
       # The engine's Result with its Coverage, and +also+: hit urn => the
       # other matching passages of its document (Locus, best first; absent
-      # for a document matching once).
-      Result = Data.define(*Parallels::Result.members, :coverage, :also) do
-        def initialize(also: {}, **fields)
+      # for a document matching once); +admitted+, the hits of the
+      # passage's own date admitted below the page's cut
+      # (ParallelsContemporaries), last in +hits+.
+      Result = Data.define(*Parallels::Result.members, :coverage, :also, :admitted) do
+        def initialize(also: {}, admitted: [], **fields)
           super
         end
+
+        # The admission rule in a reader's words, or nil when none entered.
+        def contemporaries_note = admitted.empty? ? nil : ParallelsContemporaries::NOTE
       end
 
       # The other matching passages a page group names: those of its hit's
@@ -133,7 +144,8 @@ module Nabu
         @coverage = { runs_total: 0, runs_compared: 0, runs_stopped: nil, ranked: false,
                       lemmas_total: 0, lemmas_compared: 0, lemmas_stopped: nil }
         result = super
-        result && Result.new(**result.to_h, coverage: Coverage.new(**@coverage), also: @also)
+        result && Result.new(**result.to_h, coverage: Coverage.new(**@coverage), also: @also,
+                                            admitted: admitted_urns)
       end
 
       private
@@ -360,6 +372,17 @@ module Nabu
       include ParallelsBounds
 
       LIMITS = ParallelsBounds::LIMITS
+
+      private
+
+      # The contemporaries admitted below the cut, decomposed like the page.
+      def contemporary_hits(rows, scores, matched, tokens, gram_size)
+        explainer = explain_grams
+        super.map do |hit|
+          ExplainedHit.new(**hit.to_h,
+                           contributions: contributions(explainer, matched[@pids.fetch(hit.urn)], hit.score))
+        end
+      end
     end
   end
 end

@@ -222,13 +222,23 @@ module Nabu
           "each hit is one passage held (copies in other sources listed under also_held_in, the " \
           "anchor's own copies under anchor.also_held_in; loci = matching passages of its document); " \
           "hits composed before the anchor — its possible sources — come first, flagged composed_earlier; " \
-          "PRESERVE the license fields when quoting"
+          "PRESERVE the license fields when quoting",
+          admitted_note(result, hits.first(limit))
         ].compact
         unless echoes.empty?
           parts << "lemma_echoes: rare-lemma co-occurrence for re-inflected/reordered allusion " \
                    "(present only when the anchor is gold-lemmatized)"
         end
         parts.join("; ")
+      end
+
+      # The rule that let a text of the anchor's own date below the cut
+      # onto the page (Query::ParallelsContemporaries), when one shows.
+      def admitted_note(result, groups)
+        return nil unless result.respond_to?(:admitted)
+
+        shown = groups.any? { |group| result.admitted.include?(group.hit.urn) }
+        shown ? result.contemporaries_note : nil
       end
     end
   end

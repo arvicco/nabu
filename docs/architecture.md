@@ -2480,9 +2480,20 @@ the texts composed before the passage, then those the catalogue dates to
 its own date — its contemporaries, sibling witnesses of a shared
 tradition, never its later reception (without the tier Luke 22:30 stood
 58th for Matthew 19:28, behind 57 patristic quotations) — then the rest,
-each tier by score; an undated passage reorders nothing. The tiers apply
-to the documents the page fetched, so a contemporary below the fetch
-does not enter. A hit also names its document's other matching passages
+each tier by score; an undated passage reorders nothing. The page is
+cut by score before the fold, so the bounded engine then looks below the
+cut once for the passage's contemporaries (`ParallelsContemporaries`): a
+scored passage whose document the catalogue dates inside the anchor's
+own date (its point to the end of its era) enters when it shares a run of
+at least six words with the anchor (three consecutive four-word runs) or
+scores at least half the page's weakest hit, at most a page's worth of
+documents; the note states the rule when one shows. Nothing dated before
+the anchor enters (it would lead as a possible source), nor anything
+later than its era: returning every document of the pool let one shared
+common run lead John 1:1's page with Plato and Septuagint verses. The
+strength test runs in memory; only the strong passages (at most 2,000)
+are read from the catalogue and dated — measured 2026-12-28, 4–8 ms of a
+0.1–0.5 s answer for Matthew 4:4, 19:28 and John 1:1. A hit also names its document's other matching passages
 (`ParallelsBounds::Locus`: urn, runs, the longest shared words; the
 `also` list), merged over the group's copies, one per passage held.
 

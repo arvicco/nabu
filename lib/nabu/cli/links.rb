@@ -583,6 +583,8 @@ module Nabu
         print_parallels_fold_note(folded, groups)
         partial = result.respond_to?(:coverage) ? result.coverage.sentence : nil
         say "note: partial — #{partial}" if partial
+        admitted = result.respond_to?(:admitted) ? result.admitted : []
+        say "note: #{result.contemporaries_note}" if groups.any? { |group| admitted.include?(group.hit.urn) }
         echoes = folded.lemma_echoes.first(limit)
         print_lemma_echoes(echoes, long: long) unless echoes.empty?
       end

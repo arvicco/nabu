@@ -64,4 +64,17 @@ class ParallelsPartialLineCliTest < Minitest::Test
                          "urn:nabu:sblgnt:luke:22.32 (4 runs: κρινοντεσ τασ δωδεκα φυλασ), " \
                          "urn:nabu:sblgnt:luke:22.33 (3 runs: κρινοντεσ τασ δωδεκα φυλασ) … and 2 more (--long)\n"
   end
+
+  # A text of the passage's own date admitted from below the page's cut
+  # (Query::ParallelsContemporaries) brings the rule's line.
+  def test_an_admitted_contemporary_brings_the_rule
+    luke = "urn:nabu:sblgnt:luke:18.29"
+    group = Nabu::Query::Works::Group.new(hit: hit(luke), key: nil, title: nil, citation: nil, others: [])
+    admitted = result(hits: [hit(luke)]).with(admitted: [luke])
+
+    assert_includes printed(admitted, folded(groups: [group], contemporaries: [luke])),
+                    "note: #{Nabu::Query::ParallelsContemporaries::NOTE}\n"
+    refute_includes printed(result(hits: [hit(luke)]), folded(groups: [group], contemporaries: [luke])),
+                    Nabu::Query::ParallelsContemporaries::NOTE
+  end
 end
