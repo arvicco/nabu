@@ -109,6 +109,9 @@ surfaces:
       - [search, --lemma, λέγω, --lang, grc, --count, --tier, all]
       - [search, --fuzzy, λογο, --tier, print, --limit, 2]
       - [search, --annotations, word, --tier, print, --limit, 2]
+      # the term-less browse by place: walked from the place's documents
+      - [search, --place, "oxyrhynch%", --limit, 2]
+      - [search, --place, "pleiades:736983", --limit, 2]
     per_row:
       - match: 'SELECT `id`, `urn`, `title`, `language` FROM `documents` WHERE ((`urn` >= ?) AND (`urn` < ?))'
         reason: 'the translation lane looks up the held editions of each hit''s work one by one; the enlarged library holds every work four times, a real work a handful of editions'

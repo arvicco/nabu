@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "place_filter"
+require_relative "place_prefix"
 require_relative "date_basis"
 require_relative "../store/silver_dates"
 require_relative "language_aliases"
@@ -473,6 +474,27 @@ module Nabu
       def upstream_axes(axes)
         Store::SilverDates.upstream(@catalog[:document_axes], axes: axes)
                           .where(axes[:document_id] => Sequel[:documents][:id])
+      end
+
+      # The documents whose upstream date-and-place rows match +place+ (a
+      # PlaceFilter::Resolution or a raw pattern): an UNCORRELATED set, so a
+      # term-less browse is walked from the place's documents rather than
+      # from every passage with a per-passage check (a browse by
+      # `oxyrhynch%` read the whole core, over 300 s). A pure name pattern
+      # with a literal head walks the place-name index (PlacePrefix); the
+      # place condition itself still decides. A necessary condition of
+      # #timeline_exists' place conjunct, which stays.
+      def place_documents(place)
+        axes = Sequel[:document_axes]
+        resolution = PlaceFilter.coerce(place)
+        rows = Store::SilverDates.upstream(@catalog[:document_axes], axes: axes)
+        if resolution.pattern && !resolution.identity? &&
+           (head = PlacePrefix.ranges(axes[:place_name], resolution.pattern))
+          rows = rows.where(head)
+        end
+        # A pure identity reads the claims off the partial place-ref index.
+        rows = rows.exclude(axes[:place_ref] => nil) if resolution.pattern.nil?
+        rows.where(place_match(axes, resolution)).select(axes[:document_id])
       end
 
       # name-ILIKE OR identity-claims for a PlaceFilter::Resolution.

@@ -752,8 +752,9 @@ module Nabu
         @language_stage = nil
         lang, lect = stage_language(lang, lect)
         posted = loans && loans_posted?(source)
+        place = place_resolution(place)
         dataset = visible_passages(lang: lang, license: license, from: from, to: to,
-                                   place: place_resolution(place),
+                                   place: place,
                                    facets: facets, source: source, sources: sources, loans: (loans unless posted),
                                    meter: meter, meter_pattern: meter_pattern,
                                    script: script_code(script), within: within_spec(within),
@@ -761,6 +762,7 @@ module Nabu
                                    **lect_filter(lect), **(@tier_scope&.filters || {}))
                   .order(Sequel[:passages][:id])
                   .select(*catalog_columns)
+        dataset = dataset.where(Sequel[:documents][:id] => place_document_set(place)) if place
         rows = if posted
                  loan_posting_page(dataset, loans, limit)
                else
@@ -768,6 +770,20 @@ module Nabu
                end
         note_meter(meter, meter_pattern, empty: rows.empty?)
         rows.map { |row| build_result(row, "", exact: false, word: false) }
+      end
+
+      # const: a place's documents up to this many are read once and listed
+      # in the browse's statement (one read for every stretch of the tier);
+      # a commoner place keeps the subquery — a statement-size bound, not
+      # a corpus census.
+      PLACE_DOCUMENTS_LISTED = 20_000
+
+      # CatalogJoin#place_documents for the browse: the ids themselves when
+      # few, else the subquery.
+      def place_document_set(place)
+        documents = place_documents(place)
+        ids = documents.limit(PLACE_DOCUMENTS_LISTED + 1).select_map(Sequel[:document_axes][:document_id]).uniq.sort
+        ids.size > PLACE_DOCUMENTS_LISTED ? documents : ids
       end
 
       # The browse page in corpus order: under a bounded tier, read stretch
