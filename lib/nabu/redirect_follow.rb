@@ -5,6 +5,7 @@ require "time"
 require "faraday"
 
 require_relative "dropped_wire"
+require_relative "robots_gate"
 
 module Nabu
   # The ONE bounded redirect-follow loop behind every plain-HTTP fetch arm
@@ -127,13 +128,19 @@ module Nabu
     # +sleeper+ takes the Retry-After pause in seconds (tests inject one).
     # +tries+: the bounded transient retry (see TRANSIENT_STATUSES); 1, the
     # default, asks once as before.
-    def self.get(url, http:, error:, headers: {}, accept: [200], stream: nil, sleeper: nil, tries: 1)
+    #
+    # +robots+: every hop is first checked against its host's robots file
+    # by the open RobotsGate (a no-op when no fetch has opened one); false
+    # only for the gate's own read of a robots file.
+    def self.get(url, http:, error:, headers: {}, accept: [200], stream: nil, sleeper: nil, tries: 1,
+                 robots: true)
       sleeper ||= self.sleeper
       current = url
       hops = 0
       backed_off = false
       failed = 0 # transient failures so far (each one a try spent)
       loop do
+        RobotsGate.check!(current, http: http, headers: headers) if robots
         response = begin
           attempt(current, http: http, error: error, headers: headers, on_data: stream&.call,
                            transient: tries > 1)
