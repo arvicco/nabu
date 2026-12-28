@@ -70,10 +70,17 @@ module Nabu
         document = EpidocParser.new.parse(
           document_ref.path, urn: document_ref.id, language: language,
                              title: document_ref.metadata["title"],
-                             division_types: TRANSLATION_DIVISION_TYPES
+                             division_types: TRANSLATION_DIVISION_TYPES, page_split: page_split
         )
         with_metadata(document, edition_metadata(document_ref).merge("kind" => "translation"))
       end
+
+      # A First1K leaf over more than TeiPageSplit::SPLIT_PAGES printed
+      # pages is cited page by page, at the edition's own page breaks: many
+      # First1K editions declare one citation level that holds a whole
+      # volume (the Chronicon Paschale's chapter 2 over 734 of Dindorf's
+      # pages), and the page is the finest division the edition marks.
+      def page_split = TeiPageSplit::SPLIT_PAGES
 
       # The translation-tag editions whose body is NOT a
       # translation or an edition (an editor's preface or index, typed

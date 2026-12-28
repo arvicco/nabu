@@ -116,3 +116,13 @@ does not load.
   `1st1K-grc2` (Ross, 1964) cites the two works as books `1` and `2`;
   `1st1K-grc1` (Bekker, 1837) as `priora` and `posteriora`. Kept: grc2
   book 1, grc1 book priora, each to its first part and first chapter.
+
+## The page-split sample (`pages/`)
+
+`pages/tlg2371.tlg001.1st1K-grc1.xml` — the *Chronicon Paschale*
+(Dindorf, Bonn 1832), retrieved 2026-12-28 from the canonical snapshot
+at commit 7d1ceb0a. Its refsDecl declares one level, the chapter, and
+chapter 2 runs over 734 of Dindorf's pages (1.4 million characters) in
+the full file; the edition's pages are its `<pb n="…"/>` marks. Kept:
+the header whole, chapter 1 to its first paragraphs on page 3, chapter 2
+over pages 32-35. Outside `greekLit/`, so discovery never meets it.

@@ -189,6 +189,7 @@ module Nabu
       def parse(document_ref)
         language = document_ref.metadata["language"]
         options = language == TRANSLATION_LANGUAGE ? { division_types: TRANSLATION_DIVISION_TYPES } : {}
+        options[:page_split] = page_split if page_split
         document = EpidocParser.new.parse(
           document_ref.path,
           urn: document_ref.id,
@@ -206,6 +207,11 @@ module Nabu
           reason: "superseded attic copy"
         )
       end
+
+      # The pages a leaf may run over before it is cited page by page
+      # (EpidocParser page_split:, TeiPageSplit); nil — the Perseus trees
+      # cite every leaf whole.
+      def page_split = nil
 
       # The edition's catalog + header metadata (aggressive mining):
       #

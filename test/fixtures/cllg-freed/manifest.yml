@@ -76,3 +76,13 @@ files:
     url: https://gitlab.inria.fr/almanach/cllg/freed-corpus/-/raw/281049a3dc8c96ddd7c8ef9a9f37da0021d16764/data/tlg2035/metadata.xml
     whole: false
     trim: only the tlg043 work collection kept
+  - path: pages/tlg3023.tlg002.cllg-grc1.xml
+    url: https://gitlab.inria.fr/almanach/cllg/freed-corpus/-/raw/281049a3dc8c96ddd7c8ef9a9f37da0021d16764/data/tlg3023/tlg002/tlg3023.tlg002.cllg-grc1.xml
+    retrieved: 2026-12-28
+    whole: false
+    trim: >-
+      page-split sample, cut from the local canonical snapshot at the same
+      commit: teiHeader verbatim (its default section tree and physical page
+      tree); sections pr-13 whole; section 14 cut inside its second
+      subsection before page 8 (pages 3-7), the open p/div/body closed to
+      the upstream shape. Kept outside data/ so discovery never meets it.

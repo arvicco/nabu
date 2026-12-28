@@ -269,7 +269,8 @@ module Nabu
         header = CllgTeiParser.header(document_ref.path)
         CllgTeiParser.new.parse(document_ref.path, urn: document_ref.id, language: "grc",
                                                    title: document_ref.metadata["title"], header: header,
-                                                   metadata: metadata(document_ref, header))
+                                                   metadata: metadata(document_ref, header),
+                                                   page_split: TeiPageSplit::SPLIT_PAGES)
       end
 
       private

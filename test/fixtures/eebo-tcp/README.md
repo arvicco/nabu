@@ -42,3 +42,12 @@ Dedication.
   join's order-normalization.
 - `eebo2prf.xml.dtd` — the P4 schema, WHOLE real file (45 KB; its
   2011-05 changelog line documents the `<FW>` element the family drops).
+
+## The page-split sample (`pages/`)
+
+`pages/A03618.P4.xml` — *A reply to Gardiner, Stephen* (STC, Phase 1),
+retrieved 2026-12-28 from the canonical snapshot (a trimmed member of
+Phase-1 A0.zip). The body's first `<P>` runs over 140 page breaks in the
+full file (231,366 characters), every one an unnumbered `<PB REF>` page
+image, two pages to an image. Kept: header and front matter whole, that
+`<P>` over images 5-7. Outside `texts/`, so discovery never meets it.

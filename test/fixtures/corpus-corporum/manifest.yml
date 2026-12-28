@@ -73,3 +73,12 @@ files:
     url: https://mlat.uzh.ch/php_modules/download.php?idno=8298&type=file-xml
     whole: true
     trim: none
+  - path: pages/6931.xml
+    url: https://mlat.uzh.ch/php_modules/download.php?idno=6931&type=file-xml
+    retrieved: 2026-12-28
+    whole: false
+    trim: >-
+      column-split sample, cut from the local canonical snapshot: teiHeader
+      whole; the one prose block kept over Migne columns 0935C-0937B (cut at
+      a line end before column 0937C); p/div1/body/text/TEI closed to the
+      upstream shape. Kept outside texts/ so discovery never meets it.

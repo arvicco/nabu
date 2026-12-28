@@ -250,3 +250,16 @@ files:
     trim: >-
       edition-coverage sample: teiHeader whole; book priora kept to its first
       part and first chapter; the rest removed.
+  - path: pages/tlg2371.tlg001.1st1K-grc1.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg2371/tlg001/tlg2371.tlg001.1st1K-grc1.xml
+    retrieved: 2026-12-28
+    whole: false
+    reason: >-
+      trimmed edition — a fresh whole-file GET would not byte-match, so it is
+      not refetchable
+    trim: >-
+      page-split sample, cut from the local canonical snapshot at the same
+      commit: teiHeader whole; chapter 1 kept to its first paragraphs on page
+      3; chapter 2 kept over pages 32-35 (cut before page 36); div/body/text/
+      TEI closed to the upstream shape. Kept outside greekLit/ so discovery
+      never meets it.

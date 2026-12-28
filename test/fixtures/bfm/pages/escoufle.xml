@@ -1,0 +1,911 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader xml:lang="fr">
+  <fileDesc>
+    <titleStmt>
+      <title type="main">Escoufle</title>
+      <title type="formal">escoufle</title>
+      <title type="reference">escoufle</title>
+      <title type="DEAF">EscoufleS</title>
+      <title type="gmd">transcription électronique</title>
+      <author xml:id="JRenart" key="Jean Renart (11..-12..)" ref="http://www.idref.fr/027094499">Jean Renart</author>
+      <editor>Équipe de la Base de français médiéval - ENS de Lyon / UMR 5317 IHRIM</editor>
+      <funder>Laboratoire IHRIM</funder>
+    </titleStmt>
+    <editionStmt>
+      <edition>transcripion électronique</edition>
+      <respStmt xml:id="encoder3">
+        <resp>balisage, numérotation et vérifications finales</resp>
+        <name xml:id="AL">Alexei Lavrentiev</name>
+      </respStmt>
+      <respStmt xml:id="encoder2">
+        <resp>balisage, numérotation et vérifications finales</resp>
+        <name xml:id="CG">Céline Guillot-Barbance</name>
+      </respStmt>
+      <respStmt xml:id="encoder4">
+        <resp>Balisage du discours direct</resp>
+        <name xml:id="MBohy">Marion Bohy-Bunel</name>
+      </respStmt>
+      <respStmt xml:id="encoder1">
+        <resp>balisage, numérotation et vérifications finales</resp>
+        <name xml:id="SLH">Serge Heiden</name>
+      </respStmt>
+    </editionStmt>
+    <extent>- Numéros de pages saisies : de 1 à 297 ;
+            - Nombre de mots d'après la base des descripteurs : <num xml:id="nb_mots_given">57965</num> ;
+            - Nombre de tokens (mots et ponctuations) d'après la base des descripteurs : <num xml:id="nb_tokens_given">66387</num>.
+    </extent>
+    <publicationStmt>
+      <publisher><name>Projet BFM, ENS de Lyon / UMR 5317 IHRIM</name></publisher>
+      <address>
+        <addrLine>15, parvis René Descartes</addrLine>
+        <addrLine>69342 Lyon BP7000 Cedex 07</addrLine>
+        <addrLine>Tél : 04 37 37 63 10</addrLine>
+        <addrLine>Mèl : bfm@ens-lyon.fr</addrLine>
+        <addrLine>http://bfm.ens-lyon.fr</addrLine>
+      </address>
+      <idno type="bfm">http://catalog.bfm-corpus.org/escoufle</idno>
+      <idno type="doi">10.34847/nkl.f638e070</idno>
+      <availability status="free">
+        <licence target="https://www.etalab.gouv.fr/licence-ouverte-open-licence">
+          <ab type="availability_bfm" subtype="libre_1a">Les Conditions générales d'utilisation de la Base de Français Médiéval (http://txm.bfm-corpus.org/bfm/files/CGU.pdf), 
+            et notamment son Article 5 « PROPRIETE INTELLECTUELLE », s'appliquent à tous les textes de la BFM.</ab>
+          <ab type="how_to_cite">
+            <label>Comment citer ce texte :</label>
+            <bibl>Jean Renart, Escoufle, édité par Franklin P. Sweetser, Genève, 1974. 
+              Publié en ligne par la Base de français médiéval, http://catalog.bfm-corpus.org/escoufle.
+              Dernière révision le 2011-05-23.</bibl>
+            D'autres formules de citation de la BFM sont proposées sur la page web suivante :
+            http://bfm.ens-lyon.fr/article.php3?id_article=281.</ab>
+          <ab type="availability_file">
+            <label>Conditions d'utilisation de ce fichier :</label>
+              Ce fichier numérique est composé du corps de texte médiéval et des suppléments numériques : balisage XML-TEI, métadonnées (teiHeader), balisage du discours direct. Le texte et les suppléments numériques sont libres de droit et peuvent à ce titre être téléchargés et réutilisés librement.
+            </ab>
+            <ab type="availability_txmweb" subtype="illimité">
+              <label>Conditions d'utilisation par le portail BFM :</label>
+              Pas de limitation dans l'usage des fonctionnalités. Téléchargement autorisé.</ab>
+        </licence>
+      </availability>
+    </publicationStmt>
+    <sourceDesc>
+      <biblFull>
+        <titleStmt>
+          <title>L'Escoufle</title>
+          <author>Jean Renart</author>
+          <respStmt>
+            <resp xml:id="editor">Éditeur scientifique</resp>
+            <name type="person">Franklin P. Sweetser</name>
+          </respStmt>
+        </titleStmt>
+          <extent>297 page(s), soit 1 à 297
+        </extent>
+        <publicationStmt>
+          <publisher>Droz</publisher>
+          <pubPlace>Genève</pubPlace>
+          <date>1974</date>
+          <idno type="sigle_DEAF">EscoufleS</idno>
+          <idno type="cote_biblio">ENS-LSH : 84/2 RENj 2 esc</idno>
+          <availability>
+            <p>Lien éditeur : <ref target="http://www.droz.org/fr/livre/?GCOI=26001100150260">Catalogue en ligne</ref></p></availability>
+        </publicationStmt><seriesStmt><title>TLF</title><idno type="collection">211</idno></seriesStmt>
+      </biblFull>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <projectDesc>
+      <p>Projet :<name type="project">BFM - Base de français médiéval</name>
+        Resp. : <name type="person">Céline Guillot-Barbance</name>
+        Équipe : Base de français médiéval
+        Laboratoire : UMR 5317 IHRIM
+        Institution : ENS de Lyon
+        <address>
+          <addrLine>15, parvis René Descartes</addrLine>
+          <addrLine>69342 Lyon BP7000 Cedex 07</addrLine>
+          <addrLine>Tél : 04 37 37 63 10</addrLine>
+          <addrLine>Mèl : bfm@ens-lyon.fr</addrLine>
+          <addrLine>http://bfm.ens-lyon.fr</addrLine>
+        </address>
+      </p>
+    </projectDesc>
+    <editorialDecl>
+      <p>Voir le <ref target="http://bfm.ens-lyon.fr/IMG/pdf/Manuel_Encodage_TEI.pdf">Manuel d'encodage XML-TEI de la BFM</ref>
+        et les <ref target="http://bfm.ens-lyon.fr/IMG/pdf/Consignes_BFM.pdf">Consignes aux relecteurs de la BFM</ref>.</p>
+    </editorialDecl>
+    <tagsDecl>
+      <namespace name="http://www.tei-c.org/ns/1.0">
+        <tagUsage gi="back" occurs="1"/>
+        <tagUsage gi="body" occurs="1"/>
+        <tagUsage gi="corr" occurs="219"/>
+        <tagUsage gi="div" occurs="2"/>
+        <tagUsage gi="hi" occurs="3"/>
+        <tagUsage gi="lb" occurs="9102"/>
+        <tagUsage gi="p" occurs="5"/>
+        <tagUsage gi="pb" occurs="297"/>
+        <tagUsage gi="q" occurs="511"/>
+        <tagUsage gi="s" occurs="3356"/>
+        <tagUsage gi="supplied" occurs="218"/>
+        <tagUsage gi="text" occurs="1"/>
+        <tagUsage gi="w" occurs="66387"/>
+      </namespace>
+    </tagsDecl>
+  </encodingDesc>
+  <profileDesc>
+    <creation>
+      <name type="author">Jean Renart</name>
+      <title>Escoufle</title>
+      <date type="compo" when="1201-01-01" notBefore="1200-01-01" notAfter="1202-01-01" n="13">entre 1200 et 1202</date>
+      <date type="compo_periode">ancien</date>
+      <date type="compo_sous_siecle" n="13_1">début</date>
+      <date type="ms" when="1283-01-01" notBefore="1266-01-01" notAfter="1299-12-31">fin 13e s.</date>
+      <idno type="msIdentifier">Paris, Arsenal 6565</idno>
+      <region type="dialecte_auteur">picard</region>
+    </creation>
+    <langUsage>
+      <language ident="fro" usage="100">Le texte est entièrement écrit en vers en ancien français.</language>
+    </langUsage>
+    <textDesc>
+      <channel mode="w">print</channel>
+      <constitution type="single"/>
+      <derivation type="original"/>
+      <domain type="littéraire"/>
+    <factuality type="fiction"/>
+      <interaction type="none"/>
+      <preparedness type="prepared"/>
+      <purpose type="narrative"/></textDesc>
+    <textClass>
+      <keywords scheme="http://authorities.bfm-corpus.org">
+        <term type="domaine">littéraire</term>
+        <term type="genre">roman</term>
+        <term type="forme">vers</term>
+        <term type="relation">original</term>
+      </keywords>
+    </textClass>
+  </profileDesc>
+  <revisionDesc>
+    <change who="#CG" when="2002-05-31">balisage, numérotation et vérifications finales</change>
+    <change who="#SLH" when="2002-05-31">balisage, numérotation et vérifications finales</change>
+    <change who="#AL" when="2003-02-28">balisage, numérotation et vérifications finales</change>
+    <change who="#MBohy" when="2011-05-23">Balisage du discours direct</change>
+    <change when="2011-05-23">Dernière modification du texte</change>
+    <change when="2022-11-04">Création de cet entête</change>
+  </revisionDesc>
+</teiHeader>
+<text>
+<pb n="1"/>
+<body>
+<div>
+<p><lb n="1"/>
+<s>
+<w>Que</w>
+<w>sages</w>
+<w>fait</w>
+<w type="pon">,</w>
+<w>comment</w>
+<w>k'</w>
+<w>il</w>
+<w>aille</w>
+<w type="pon">,</w>
+<lb n="2"/>
+<w>Ki</w>
+<w>son</w>
+<w>sens</w>
+<w>aüse</w>
+<w>et</w>
+<corr resp="editor">
+<w>trava <supplied rend="word_part">i</supplied>lle</w>
+</corr>
+<lb n="3"/>
+<w>En</w>
+<w>dire</w>
+<w>aucune</w>
+<w>boune</w>
+<w>chose</w>
+<w type="pon">.</w>
+</s>
+<lb n="4"/>
+<s>
+<w>Moult</w>
+<w>hounore</w>
+<w>home</w>
+<w>et</w>
+<w>alose</w>
+<lb n="5"/>
+<w>Bons</w>
+<w>dis</w>
+<w>et</w>
+<w>bien</w>
+<w>fais</w>
+<w type="pon">,</w>
+<w>ce</w>
+<w>me</w>
+<w>sanlle</w>
+<w type="pon">;</w>
+<lb n="6"/>
+<w>Et</w>
+<w>ki</w>
+<w>boune</w>
+<w>parole</w>
+<w>assenlle</w>
+<lb n="7"/>
+<w>Por</w>
+<w>traire</w>
+<w>as</w>
+<w>gens</w>
+<w>en</w>
+<w>essamplaire</w>
+<w type="pon">,</w>
+<lb n="8"/>
+<w>C'</w>
+<w>est</w>
+<w>une</w>
+<w>chose</w>
+<w>ki</w>
+<w>doit</w>
+<w>plaire</w>
+<lb n="9"/>
+<w>A</w>
+<w>tos</w>
+<w>ciaus</w>
+<w>ki</w>
+<w>raison</w>
+<w>entendent</w>
+<w type="pon">,</w>
+<lb n="10"/>
+<w>Car</w>
+<w>moult</w>
+<w>voi</w>
+<w>conteors</w>
+<w>ki</w>
+<w>tendent</w>
+<lb n="11"/>
+<w>A</w>
+<w>bien</w>
+<w>dire</w>
+<w>et</w>
+<w>a</w>
+<w>recorder</w>
+<lb n="12"/>
+<w>Contes</w>
+<w>ou</w>
+<w>ne</w>
+<w>puis</w>
+<w>acorder</w>
+<lb n="13"/>
+<w>Mon</w>
+<w>cuer</w>
+<w type="pon">,</w>
+<w>car</w>
+<w>raisons</w>
+<w>ne</w>
+<w>me</w>
+<w>laisse</w>
+<w type="pon">;</w>
+<lb n="14"/>
+<w>Car</w>
+<w>ki</w>
+<w>verté</w>
+<w>trespasse</w>
+<w>et</w>
+<w>laisse</w>
+<lb n="15"/>
+<w>Et</w>
+<w>fait</w>
+<w>venir</w>
+<w>son</w>
+<w>conte</w>
+<w>a</w>
+<w>fable</w>
+<w type="pon">,</w>
+<lb n="16"/>
+<w>Ce</w>
+<w>ne</w>
+<w>doit</w>
+<w>estre</w>
+<w>chose</w>
+<w>estable</w>
+<lb n="17"/>
+<w>Ne</w>
+<w>recetee</w>
+<w>en</w>
+<w>nule</w>
+<w>court</w>
+<w type="pon">;</w>
+<lb n="18"/>
+<w>Car</w>
+<w>puis</w>
+<w>que</w>
+<w>mençoigne</w>
+<w>trescort</w>
+<lb n="19"/>
+<w>Et</w>
+<w>vertés</w>
+<w>arriere</w>
+<w>remaint</w>
+<w type="pon">,</w>
+<lb n="20"/>
+<w>Ceste</w>
+<w>chose</w>
+<w>sevent</w>
+<w>bien</w>
+<w>maint</w>
+<lb n="21"/>
+<w>K'</w>
+<w>a</w>
+<w>cort</w>
+<w>a</w>
+<w>roi</w>
+<w>n'</w>
+<w>a</w>
+<w>cort</w>
+<w>a</w>
+<w>conte</w>
+<lb n="22"/>
+<w>Ne</w>
+<w>doit</w>
+<w>conteres</w>
+<w>conter</w>
+<w>conte</w>
+<w type="pon">,</w>
+<lb n="23"/>
+<w>Puis</w>
+<w>que</w>
+<w>mençoigne</w>
+<w>passe</w>
+<w>voir</w>
+<w type="pon">;</w>
+<lb n="24"/>
+<w>Et</w>
+<w>ce</w>
+<w>doit</w>
+<w>bien</w>
+<w>cascuns</w>
+<w>savoir</w>
+<lb n="25"/>
+<w>De</w>
+<w>ciaus</w>
+<w>qui</w>
+<w>entendent</w>
+<w>raison</w>
+<w type="pon">.</w>
+</s>
+<lb n="26"/>
+<s>
+<w>Mais</w>
+<w>qui</w>
+<w>en</w>
+<w>tans</w>
+<w>et</w>
+<w>en</w>
+<w>saison</w>
+<lb n="27"/>
+<w>Puet</w>
+<w>metre</w>
+<w type="num">.j.</w>
+<w>bel</w>
+<w>conte</w>
+<w>en</w>
+<corr resp="editor">
+<w>memo<supplied rend="word_part">i</supplied>re</w>
+</corr>
+<lb n="28"/>
+<w>Et</w>
+<w>faire</w>
+<w type="num">.j.</w>
+<w>dit</w>
+<w>de</w>
+<w>boune</w>
+<w>estoire</w>
+<pb n="2"/>
+<lb n="29"/>
+<w>Et</w>
+<w>moult</w>
+<w>bien</w>
+<w>fait</w>
+<w>cil</w>
+<w>qui</w>
+<w>s'</w>
+<w>en</w>
+<w>paine</w>
+<w type="pon">,</w>
+<lb n="30"/>
+<w>Ki</w>
+<w>vertés</w>
+<w>soit</w>
+<w type="pon">,</w>
+<w>c'</w>
+<w>est</w>
+<w>bele</w>
+<w>paine</w>
+<w type="pon">.</w>
+</s>
+<lb n="31"/>
+<s>
+<w>Ce</w>
+<w>dist</w>
+<w>cil</w>
+<w>qui</w>
+<w>set</w>
+<w>ke</w>
+<w>ce</w>
+<w>monte</w>
+<lb n="32"/>
+<w>K'</w>
+<w>en</w>
+<w>poi</w>
+<w>de</w>
+<w>tens</w>
+<w>essauce</w>
+<w>et</w>
+<w>monte</w>
+<lb n="33"/>
+<w>Vertés</w>
+<w>et</w>
+<w>met</w>
+<w>un</w>
+<w>home</w>
+<w>en</w>
+<w>pris</w>
+<w type="pon">;</w>
+<lb n="34"/>
+<w>Dont</w>
+<w>ne</w>
+<w>me</w>
+<w>tieng</w>
+<w>a</w>
+<w>entrepris</w>
+<w type="pon">.</w>
+</s>
+<lb n="35"/>
+<s>
+<w>Nus</w>
+<w>ne</w>
+<w>me</w>
+<w>doit</w>
+<w>en</w>
+<w>mal</w>
+<w>retraire</w>
+<lb n="36"/>
+<w>Se</w>
+<w>je</w>
+<w>voel</w>
+<w>en</w>
+<w>mon</w>
+<w>tans</w>
+<w>retraire</w>
+<lb n="37"/>
+<w>Et</w>
+<w>metre</w>
+<w>en</w>
+<w>memoire</w>
+<w type="num">.j.</w>
+<w>viel</w>
+<w>conte</w>
+<lb n="38"/>
+<w>Dont</w>
+<w>l'</w>
+<w>estoire</w>
+<w>nos</w>
+<w>dist</w>
+<w>et</w>
+<w>conte</w>
+<lb n="39"/>
+<w>Ke</w>
+<w>c'</w>
+<w>est</w>
+<w>li</w>
+<w>contes</w>
+<w>de</w>
+<w>l'</w>
+<w>Escoufle</w>
+<w type="pon">;</w>
+<lb n="40"/>
+<w>Ne</w>
+<w>desque</w>
+<w>la</w>
+<w>ou</w>
+<w>bise</w>
+<w>souffle</w>
+<lb n="41"/>
+<w>Ne</w>
+<w>cuit</w>
+<w>qu'</w>
+<w>il</w>
+<w>ait</w>
+<w>mie</w>
+<w type="num">.x.</w>
+<w>homes</w>
+<lb n="42"/>
+<w>Ki</w>
+<w>sacent</w>
+<w>de</w>
+<w>cui</w>
+<w>nos</w>
+<w>disommes</w>
+<w type="pon">,</w>
+<lb n="43"/>
+<w>Tant</w>
+<w>a</w>
+<w>esté</w>
+<w>lonc</w>
+<w>tans</w>
+<w>celés</w>
+<lb n="44"/>
+<w>Li</w>
+<w>contes</w>
+<w>qui</w>
+<w>est</w>
+<w>revelés</w>
+<lb n="45"/>
+<w>Par</w>
+<w>moi</w>
+<w>et</w>
+<w>mis</w>
+<w>en</w>
+<w>escriture</w>
+<w type="pon">.</w>
+</s>
+<lb n="46"/>
+<s>
+<w>Ici</w>
+<w>comence</w>
+<w>l'</w>
+<w>aventure</w>
+<w type="pon">.</w>
+</s>
+<lb n="47"/>
+<s>
+<w>Si</w>
+<w>dist</w>
+<w>k'</w>
+<w>il</w>
+<w>ot</w>
+<w>en</w>
+<w>Normendie</w>
+<lb n="48"/>
+<w>Un</w>
+<w>riche</w>
+<w>home</w>
+<w>de</w>
+<w>manandie</w>
+<lb n="49"/>
+<w>Ki</w>
+<w>fu</w>
+<w>cuens</w>
+<w>de</w>
+<w>Moustierviler</w>
+<w type="pon">:</w>
+<lb n="50"/>
+<w>Conte</w>
+<w>Richart</w>
+<w>l'</w>
+<w>oï</w>
+<w>noumer</w>
+<w type="pon">.</w>
+</s>
+<lb n="51"/>
+<s>
+<w>Il</w>
+<w>tint</w>
+<w>Rueem</w>
+<w>en</w>
+<w>son</w>
+<w>demaine</w>
+<w type="pon">,</w>
+<lb n="52"/>
+<w>Dont</w>
+<w>cascun</w>
+<w>jor</w>
+<w>en</w>
+<w>la</w>
+<w>semaine</w>
+<lb n="53"/>
+<w>Le</w>
+<w>servoient</w>
+<w type="num">.c.</w>
+<w>home</w>
+<w>a</w>
+<w>court</w>
+<w type="pon">;</w>
+<lb n="54"/>
+<w>Et</w>
+<w>Saine</w>
+<w>qui</w>
+<w>par</w>
+<w>desous</w>
+<w>court</w>
+<lb n="55"/>
+<w>Le</w>
+<w>servoit</w>
+<w>adés</w>
+<w>de</w>
+<w>poissons</w>
+<w type="pon">.</w>
+</s>
+<lb n="56"/>
+<s>
+<w>De</w>
+<w>forés</w>
+<w>et</w>
+<w>de</w>
+<w>venisons</w>
+<lb n="57"/>
+<w>Ert</w>
+<w>sa</w>
+<w>terre</w>
+<w>bien</w>
+<w>aaisie</w>
+<w type="pon">,</w>
+<lb n="58"/>
+<w>Et</w>
+<w>il</w>
+<w>l'</w>
+<w>avoit</w>
+<w>si</w>
+<w>abaissie</w>
+<lb n="59"/>
+<w>Ke</w>
+<w>nus</w>
+<w>ne</w>
+<w>li</w>
+<w>faisoit</w>
+<w>enchaus</w>
+<w type="pon">;</w>
+<lb n="60"/>
+<w>Car</w>
+<w>en</w>
+<w>la</w>
+<w>contree</w>
+<w>de</w>
+<w>Chaus</w>
+<lb n="61"/>
+<w>Avoit</w>
+<w>bien</w>
+<w type="num">.iii..c.</w>
+<w>chevaliers</w>
+<lb n="62"/>
+<w>Hardis</w>
+<w>et</w>
+<w>coragous</w>
+<w>et</w>
+<w>fiers</w>
+<pb n="3"/>
+<lb n="63"/>
+<w>Ki</w>
+<w>tuit</w>
+<w>tenoient</w>
+<w>de</w>
+<w>lui</w>
+<w>terre</w>
+<w type="pon">;</w>
+<lb n="64"/>
+<w>Et</w>
+<w>quant</w>
+<w>nus</w>
+<w>hom</w>
+<w>li</w>
+<w>faisoit</w>
+<w>guerre</w>
+<w type="pon">,</w>
+<lb n="65"/>
+<w>Tot</w>
+<w>erranment</w>
+<w>l'</w>
+<w>avoit</w>
+<w>conquis</w>
+<w type="pon">,</w>
+<lb n="66"/>
+<w>Car</w>
+<w>il</w>
+<w>avoit</w>
+<w>tot</w>
+<w>si</w>
+<w>conquis</w>
+<lb n="67"/>
+<w>L'</w>
+<w>ounor</w>
+<w>des</w>
+<w>homes</w>
+<w>par</w>
+<w>francise</w>
+<w type="pon">,</w>
+<lb n="68"/>
+<w>Par</w>
+<w>biaus</w>
+<w>dons</w>
+<w>et</w>
+<w>par</w>
+<w>gentelise</w>
+<w type="pon">,</w>
+<lb n="69"/>
+<w>Ke</w>
+<w>cascuns</w>
+<w>mix</w>
+<w>morir</w>
+<w>voloit</w>
+<w type="pon">,</w>
+<lb n="70"/>
+<w>De</w>
+<w>trestout</w>
+<w>quanqu'</w>
+<w>il</w>
+<w>enprenoit</w>
+<lb n="71"/>
+<w>K'</w>
+<w>il</w>
+<w>nel</w>
+<w>veïst</w>
+<w>venir</w>
+<w>desus</w>
+<w type="pon">,</w>
+<lb n="72"/>
+<w>Et</w>
+<w>ceus</w>
+<w>qui</w>
+<w>li</w>
+<w>couroient</w>
+<w>sus</w>
+<lb n="73"/>
+<w>Destruire</w>
+<w>et</w>
+<w>chacier</w>
+<w>a</w>
+<w>escil</w>
+<w type="pon">.</w>
+</s>
+<lb n="74"/>
+<s>
+<w>Murs</w>
+<w>ne</w>
+<w>palais</w>
+<w>covers</w>
+<w>d'</w>
+<w>aissil</w>
+<lb n="75"/>
+<w>Ne</w>
+<w>remanoit</w>
+<w>estans</w>
+<w>en</w>
+<w>marche</w>
+<w type="pon">:</w>
+<lb n="76"/>
+<w>Tot</w>
+<w>avoit</w>
+<w>dusc'</w>
+<w>au</w>
+<corr resp="editor">
+<w>Po<supplied rend="word_part">n</supplied>t-de-l'Arche</w>
+</corr>
+<lb n="77"/>
+<w>Conquis</w>
+<w>la</w>
+<w>terre</w>
+<w>et</w>
+<w>desraisnie</w>
+<w type="pon">.</w>
+</s>
+<lb n="78"/>
+<s>
+<w>Moult</w>
+<w>sagement</w>
+<w>a</w>
+<w>sa</w>
+<w>maisnie</w>
+<lb n="79"/>
+<w>Departoit</w>
+<w>son</w>
+<w>conquerement</w>
+<w type="pon">:</w>
+<lb n="80"/>
+<w>Maint</w>
+<w>chevalier</w>
+<w>fist</w>
+<w>de</w>
+<w>noient</w>
+<lb n="81"/>
+<w>Riche</w>
+<w>et</w>
+<w>manant</w>
+<w>en</w>
+<w>son</w>
+<w>eage</w>
+<lb n="82"/>
+<w>Par</w>
+<w>biax</w>
+<w>dons</w>
+<w>et</w>
+<w>par</w>
+<w>mariage</w>
+<w type="pon">.</w>
+</s>
+<lb n="83"/>
+<s>
+<w>Moult</w>
+<w>par</w>
+<w>savoit</w>
+<w>li</w>
+<w>cuens</w>
+<w>de</w>
+<w>guerre</w>
+<w type="pon">,</w>
+<lb n="84"/>
+<w>Et</w>
+<w>ceus</w>
+<w>par</w>
+<w>k'</w>
+<w>il</w>
+<w>pooit</w>
+<w>conquerre</w>
+<lb n="85"/>
+<w>Donoit</w>
+<w>quanqu'</w>
+<w>il</w>
+<w>tenoit</w>
+<w>as</w>
+<w>poins</w>
+<w type="pon">;</w>
+<lb n="86"/>
+<w>Et</w>
+<w>quant</w>
+<w>c'</w>
+<w>estoit</w>
+<w>c'</w>
+<w>aucuns</w>
+<w>besoins</w>
+<lb n="87"/>
+<w>Li</w>
+<w>revenoit</w>
+<w>par</w>
+<w>aventure</w>
+<w type="pon">,</w>
+<lb n="88"/>
+<w>Le</w>
+<w>leur</w>
+<w>et</w>
+<w>le</w>
+<w>sien</w>
+<w>par</w>
+<w>droiture</w>
+<lb n="89"/>
+<w>Remetoient</w>
+<w>en</w>
+<w>son</w>
+<w>service</w>
+<w type="pon">.</w>
+</s>
+<lb n="90"/>
+<s>
+<w>Ensi</w>
+<w>avoit</w>
+<w>tot</w>
+<w>a</w>
+<w>devise</w>
+<lb n="91"/>
+<w>L'</w>
+<w>amor</w>
+<w>de</w>
+<w>ses</w>
+<w>boins</w>
+<w>vavassors</w>
+<w type="pon">.</w>
+</s>
+<lb n="92"/>
+<s>
+<w>A</w>
+<w>lor</w>
+<w>femes</w>
+<w type="pon">,</w>
+<w>a</w>
+<w>lor</w>
+<w>oissors</w>
+<lb n="93"/>
+<w>Envoioit</w>
+<w>plichons</w>
+<w>et</w>
+<w>mantiax</w>
+<w type="pon">.</w>
+</s>
+</p>
+</div>
+</body>
+</text>
+</TEI>

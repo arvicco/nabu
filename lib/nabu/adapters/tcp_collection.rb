@@ -136,6 +136,7 @@ module Nabu
           },
           license_mapper: ->(availability) { availability&.include?(EeboTcp::CC0_MARKER) ? "open" : "restricted" },
           notes: true, # the prints' own marginalia ride "notes" (the eebo-tcp call)
+          page_split: TcpXmlParser::SPLIT_PAGES, # a unit over a whole book, cited page by page
           metadata_mapper: lambda { |header|
             dated = { "tcp_class" => klass, "date" => self.class.imprint_envelope(header["source_date"]) }
             dated.compact.merge(EeboTcp.imprint_place(header["source_pub_place"])).merge(idnos)

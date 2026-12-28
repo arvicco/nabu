@@ -127,7 +127,8 @@ module Nabu
       def parse(document_ref)
         BfmTeiParser.new.parse(
           document_ref.path,
-          urn: document_ref.id, language: LANGUAGE
+          urn: document_ref.id, language: LANGUAGE,
+          page_split: BfmTeiParser::SPLIT_PAGES # a prose block over a whole book, cited page by page
         )
       rescue Nabu::ValidationError => e
         raise ParseError, "#{document_ref.path}: #{e.message}"

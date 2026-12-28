@@ -103,3 +103,11 @@ The rule's census (2026-11-13): 12 such stubs, every note parenthesized,
 so the rule keys on the pointer SHAPE (every unit empty but for its notes,
 every note parenthesized and at most 500 characters, no other body text),
 never on note-wrapping alone and never on the word "Vide".
+
+## The column-split sample (`pages/`)
+
+`pages/6931.xml` — Lucifer of Cagliari, *De non parcendo in Deum
+delinquentibus* (PL 13), retrieved 2026-12-28 from the canonical snapshot.
+The work is one `<p>` in the full file (120,086 characters over 216 Migne
+columns, `<pb n="0935C"/>`). Kept: the header whole and the block over
+columns 0935C-0937B. Outside `texts/`, so discovery never meets it.

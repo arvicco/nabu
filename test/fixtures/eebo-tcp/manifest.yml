@@ -95,3 +95,11 @@ files:
     url: https://app.box.com/index.php?rm=box_v2_download_shared_file&shared_name=jjzmnrx98dkvanipopz3nxkvymnjccht&file_id=f_841168068645
     whole: false
     trim: first 6 rows + the two Phase-2 fixture rows (id TAB year) + A87970, the list's one descending range (1704-1689)
+  - path: pages/A03618.P4.xml
+    refetchable: false
+    provenance: zip-member
+    reason: trimmed real member of Phase-1 A0.zip, cut from the local canonical
+      snapshot 2026-12-28 — HEADER and FRONT whole, the BODY's first P kept over
+      page images 5-7 (cut after the text following its second REF 7 page
+      break), P/DIV1/BODY/TEXT/EEBO/ETS closed to the upstream shape; kept
+      outside texts/ so discovery never meets it

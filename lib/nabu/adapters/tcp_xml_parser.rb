@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "nokogiri"
+require_relative "tei_page_split"
 
 module Nabu
   module Adapters
@@ -84,6 +85,14 @@ module Nabu
     # carries no named entities beyond the XML built-ins (censused), so the
     # external DTD reference is never fetched (NONET default).
     class TcpXmlParser < StreamingTeiParser
+      # const: the printed pages a TCP reading unit may run over before it
+      # is cited page by page (TeiPageSplit; the EEBO/ECCO/Evans adapters
+      # pass it, CME does not) — every EEBO, ECCO and Evans reading unit of
+      # 100,000 characters or more runs over 13 printed pages or more (census
+      # of 2026-12-28: 118 units, the fewest 13 dense folio pages); in Evans
+      # 122 of 1,724,124 units exceed the limit, 121 of them shorter.
+      SPLIT_PAGES = 12
+
       # One emitted unit: citation suffix, raw accumulated text, annotations.
       Unit = Data.define(:citation, :text, :annotations)
       private_constant :Unit
@@ -93,10 +102,18 @@ module Nabu
       # EEBO-TCP's notes are the prints' own marginalia; CME's are the
       # modern editor's apparatus (default off). The reading text never
       # changes either way.
+      #
+      # +page_split+: the printed pages a reading unit may run over before
+      # it is cited page by page (TeiPageSplit; nil, the default, never
+      # splits). A unit split so is cited <unit>.pg<N> at each <PB N>, or
+      # <unit>.im<REF> at a <PB> that prints no page number (REF, the TCP
+      # page-image number) — the "page" annotation stays the printed page
+      # in force.
       def parse(source, urn:, language:, title: nil, canonical_path: nil,
-                license_mapper: nil, metadata_mapper: nil, language_mapper: nil, notes: false)
+                license_mapper: nil, metadata_mapper: nil, language_mapper: nil, notes: false,
+                page_split: nil)
         path = resolve_canonical_path(source, canonical_path)
-        extraction = extract(source, path: path, notes: notes)
+        extraction = extract(source, path: path, notes: notes, page_split: page_split)
         units = disambiguate_collisions(extraction.units)
         metadata = (metadata_mapper&.call(extraction.metadata) || {}).merge(extraction.metadata)
         # The P83-1 seam (the license/metadata mold): the adapter judges the
@@ -143,9 +160,11 @@ module Nabu
 
         Result = Data.define(:units, :title, :metadata)
 
-        def initialize(reader:, path:, notes: false)
+        def initialize(reader:, path:, notes: false, page_split: nil)
           super(reader: reader, path: path)
           @keep_notes = notes
+          @page_split = page_split
+          @page_label = nil # the citation label of the last labelled <PB> (TeiPageSplit)
           @note = nil # the open body <NOTE> capture (P118-R4 S6)
           @pending_notes = [] # notes met between units ride the next unit
           @in_eebo = false
@@ -303,7 +322,7 @@ module Nabu
 
           @unit = { tag: name, depth: node.depth, n: presence(node.attribute("N")),
                     text: +"", page: @page, speaker: presence(@speakers.last),
-                    division: @divisions.last, notes: @pending_notes }
+                    division: @divisions.last, notes: @pending_notes, pages: [[@page_label, 0, 0, @page]] }
           @pending_notes = []
         end
 
@@ -344,8 +363,34 @@ module Nabu
           token = unit_token(unit[:tag], frame)
           path = div_path
           citation = path.empty? ? token : "#{path}.#{token}"
+          return if emitted_by_page?(unit, frame, citation)
+
           @units << Unit.new(citation: citation, text: unit[:text],
                              annotations: annotations_for(unit, frame))
+        end
+
+        # A unit over more than @page_split printed pages that hold text,
+        # one unit per page (TeiPageSplit): each page's text, the notes met
+        # on it, the printed page in force on it. False when it stays whole.
+        def emitted_by_page?(unit, frame, citation)
+          return false unless @page_split && unit[:pages].size > @page_split
+
+          pages = unit[:pages]
+          kept = pages.each_with_index.filter_map do |(label, start, notes, page), index|
+            following = pages[index + 1]
+            text = unit[:text][start...(following ? following[1] : unit[:text].length)]
+            [label, text, notes, page] unless blank?(text)
+          end
+          return false if kept.size <= @page_split
+
+          citations = TeiPageSplit.citations(citation, kept.map(&:first), mark: "")
+          kept.each_with_index do |(_label, text, notes, page), at|
+            first = at.zero? ? 0 : notes
+            last = kept[at + 1] ? kept[at + 1][2] : unit[:notes].size
+            part = unit.merge(page: at.zero? ? unit[:page] : page, notes: unit[:notes][first...last])
+            @units << Unit.new(citation: citations[at], text: text, annotations: annotations_for(part, frame))
+          end
+          true
         end
 
         def unit_token(tag, frame)
@@ -378,7 +423,23 @@ module Nabu
             @unit[:page] = page if @unit && blank?(@unit[:text])
             @page = page
           end
+          page_break(node) if name == "PB" && @page_split
           @unit[:text] << " " if @unit
+        end
+
+        # A <PB> as a page boundary of the open unit (TeiPageSplit): labelled
+        # by its printed number, else by its page-image number; a PB with
+        # neither is no boundary.
+        def page_break(node)
+          label = if (page = presence(node.attribute("N")))
+                    "pg#{page}"
+                  elsif (image = presence(node.attribute("REF")))
+                    "im#{image}"
+                  end
+          return unless label
+
+          @page_label = label
+          @unit[:pages] << [label, @unit[:text].length, @unit[:notes].size, @page] if @unit
         end
 
         # -- the HEADER phase (first-wins captures, context-flagged) ----------

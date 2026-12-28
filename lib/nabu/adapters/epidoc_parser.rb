@@ -2,6 +2,7 @@
 
 require "nokogiri"
 require_relative "celtic_leiden"
+require_relative "tei_page_split"
 
 module Nabu
   module Adapters
@@ -321,6 +322,23 @@ module Nabu
           text(" ", above: above)
         end
 
+        # The number of spans opened so far — a segment boundary's mark for
+        # #take_segments.
+        attr_reader :order
+
+        # The completed spans as one annotation hash per segment, each span
+        # in the segment it opened in: +bounds+ holds #order at each
+        # segment's start, ascending. Resets the completed set.
+        def take_segments(bounds)
+          segments = Array.new(bounds.size) { {} }
+          @done.sort_by(&:first).each do |order, layer, record|
+            index = bounds.rindex { |bound| bound < order } || 0
+            (segments[index][layer] ||= []) << record
+          end
+          @done = []
+          segments
+        end
+
         # The completed spans as annotation layers; resets the completed set
         # (open spans keep accumulating — a P4 segment boundary may fall
         # inside one).
@@ -566,10 +584,16 @@ module Nabu
       # Parse one edition file into a Nabu::Document with ordered Passages at
       # the lowest citation level. Raises Nabu::ParseError on malformed XML,
       # missing/empty CTS refsDecl, urn mismatch, or zero citable passages.
+      #
+      # +page_split+: the pages a leaf unit may run over before it is cited
+      # page by page (TeiPageSplit — <unit>.p<page>, at the edition's own
+      # page breaks, pb with @n and no @ed); nil, the default, never splits,
+      # so every caller that does not ask reads exactly as before.
       def parse(source, urn:, language:, title: nil, canonical_path: nil, division_types: DIVISION_TYPES,
-                apparatus: NO_APPARATUS)
+                apparatus: NO_APPARATUS, page_split: nil)
         path = resolve_canonical_path(source, canonical_path)
         @apparatus = apparatus
+        @page_split = page_split
         attempt(source, path: path, urn: urn, language: language, title: title,
                         division_types: division_types, structural: false)
       rescue ParseError => e
@@ -674,7 +698,7 @@ module Nabu
 
       def extract_units(source, path:, urn:, division_types:, structural:)
         extract(source, path: path, urn: urn, division_types: division_types, structural: structural,
-                        apparatus: @apparatus || NO_APPARATUS)
+                        apparatus: @apparatus || NO_APPARATUS, page_split: @page_split)
       end
 
       def extraction_class = Extraction
@@ -713,7 +737,7 @@ module Nabu
         CRefPattern = Data.define(:unit, :depth, :replacement)
         Scheme = Data.define(:depth, :leaf_element, :unit_names, :deepest_unit)
         Capture = Struct.new(:name, :citation, :depth, :buffer, :drop_depths, :inline, :mute_depths, :choices,
-                             keyword_init: true)
+                             :pages, keyword_init: true)
         # One xpath step of the structural scheme: the element names it
         # selects (one, or a "*[self::tei:a or self::tei:b]" union), axis
         # (:child for /, :desc for //), the citation component it binds
@@ -737,10 +761,12 @@ module Nabu
         end
 
         def initialize(reader:, path:, urn:, division_types: DIVISION_TYPES, structural: false,
-                       apparatus: NO_APPARATUS)
+                       apparatus: NO_APPARATUS, page_split: nil)
           super(reader: reader, path: path)
           @urn = urn
           @apparatus = apparatus
+          @page_split = page_split
+          @page = nil # the edition's current printed page (the last primary pb @n)
           @division_types = division_types
           @structural = structural
           @patterns = []
@@ -765,6 +791,7 @@ module Nabu
           name = local_name(node)
           return captured_start(node, name) if @capture
 
+          @page = node.attribute("n") if @page_split && @in_edition && primary_page_break?(node, name)
           if name == "cRefPattern"
             record_pattern(node)
           elsif name == "refsDecl"
@@ -928,7 +955,25 @@ module Nabu
 
           @capture = Capture.new(name: local_name(node), citation: citation, depth: node.depth, buffer: +"",
                                  drop_depths: [], mute_depths: [], inline: InlineLayer.new,
-                                 choices: ChoiceStack.new)
+                                 choices: ChoiceStack.new, pages: @page_split ? [[@page, 0, 0, 0]] : nil)
+        end
+
+        # The edition's own page break: a pb with @n and no @ed (a pb with
+        # @ed marks another edition's pagination beside it).
+        def primary_page_break?(node, name)
+          name == "pb" && !blank?(node.attribute("n")) && blank?(node.attribute("ed"))
+        end
+
+        # A page boundary inside the capture (TeiPageSplit): where the
+        # page's text starts in the buffer, and the inline spans and choice
+        # records made before it. A break inside a dropped note or an open
+        # choice is no boundary.
+        def page_break(node, name)
+          return unless @capture.pages && primary_page_break?(node, name)
+          return unless @capture.drop_depths.empty? && !@capture.choices.active?
+
+          @page = node.attribute("n")
+          @capture.pages << [@page, @capture.buffer.length, @capture.inline.order, @capture.choices.records.size]
         end
 
         def citation_components(node, leaf_n)
@@ -1131,6 +1176,7 @@ module Nabu
             @capture.drop_depths << node.depth unless node.empty_element?
           elsif BREAK_ELEMENTS.include?(name)
             emit(" ")
+            page_break(node, name)
           end
           # Any other nested markup (<p>, <q>, <foreign>, ...) keeps its text:
           # the text nodes stream past and accumulate via #text_node.
@@ -1175,6 +1221,12 @@ module Nabu
         end
 
         def finish_capture
+          return finish_pages if @capture.pages && @capture.pages.size > @page_split
+
+          finish_whole
+        end
+
+        def finish_whole
           text = @capture.buffer.gsub(/[[:space:]]+/, " ").strip
           citation = @capture.citation
           annotations = @capture.inline.take
@@ -1184,6 +1236,40 @@ module Nabu
           return if text.empty?
 
           @units << Unit.new(citation: citation, text: Normalize.nfc(text), annotations: annotations)
+        end
+
+        # A leaf over more than @page_split pages that hold text, one unit
+        # per such page (TeiPageSplit); its spans and choices go to the page
+        # they open on. A page left empty (a break at the unit's very start)
+        # mints nothing and is not counted — what it opened rides the page
+        # before it, or the first.
+        def finish_pages
+          pages = @capture.pages
+          texts = page_texts(pages)
+          kept = texts.each_index.reject { |index| texts[index].empty? }
+          return finish_whole if kept.size <= @page_split
+
+          capture = @capture
+          @capture = nil
+          spans = capture.inline.take_segments(kept.map.with_index { |index, at| at.zero? ? 0 : pages[index][2] })
+          records = capture.choices.records
+          citations = TeiPageSplit.citations(capture.citation, kept.map { |index| pages[index][0] })
+          kept.each_with_index do |index, at|
+            first = at.zero? ? 0 : pages[index][3]
+            last = kept[at + 1] ? pages[kept[at + 1]][3] : records.size
+            annotations = spans[at]
+            annotations["choices"] = records[first...last] if last > first
+            @units << Unit.new(citation: citations[at], text: Normalize.nfc(texts[index]), annotations: annotations)
+          end
+        end
+
+        # Each page's text, cleaned as a leaf's is.
+        def page_texts(pages)
+          buffer = @capture.buffer
+          pages.each_with_index.map do |page, index|
+            following = pages[index + 1]
+            buffer[page[1]...(following ? following[1] : buffer.length)].gsub(/[[:space:]]+/, " ").strip
+          end
         end
       end
       private_constant :Extraction

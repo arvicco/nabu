@@ -6,6 +6,7 @@
 # adapter resolved by name, a command that fetches or parses).
 
 require_relative "streaming_tei_parser"
+require_relative "tei_page_split"
 require_relative "epidoc_parser"
 require_relative "paramara"
 require_relative "perseus"
