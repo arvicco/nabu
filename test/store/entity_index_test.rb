@@ -15,6 +15,7 @@ module Store
   # withdrawn passages and documents excluded.
   class EntityIndexTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     INDEX = Nabu::Store::EntityIndex
 
@@ -270,5 +271,17 @@ module Store
         assert_includes sources, slug, "a token-name shape without its roster line would never project"
       end
     end
+
+    def builder_law_catalog
+      make_passage(make_document(@perseus, "urn:cts:greekLit:law"),
+                   "entities" => [{ "type" => "place", "text" => "Ἑλλάς", "key" => "tgn,1000074" }])
+      @db
+    end
+
+    def builder_law_build!(db) = INDEX.rebuild!(catalog: db, sources: SOURCES)
+
+    def builder_law_starve!(db) = db[:passages].update(withdrawn: true)
+
+    def builder_law_rows(db) = db[INDEX::TABLE]
   end
 end

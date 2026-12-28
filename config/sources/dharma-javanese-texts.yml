@@ -15,3 +15,5 @@ dharma-javanese-texts:   # P92-4
   # facsimiles: the sparse cone materializes editions/ ONLY. In-file
   # <licence> CC BY 4.0 (the philology repo's own grant — the epigraphy
   # repos say BY-SA; recorded per document); class attribution.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -14,8 +14,8 @@ module Nabu
     # chronicle's passage-grain annals, a place-only or artifact-script
     # lane). The exported envelope is the PRIMARY dated row — document
     # grain only (passage_seq_from NULL), at least one bound present,
-    # ranked by class (Nabu::Query::DateBasis::RANK: composition, artifact,
-    # edition, then the silver lane — P122-1: an estimate is the envelope
+    # ranked by class (Nabu::Query::DateBasis::RANK: composition, lifetime,
+    # artifact, attributed, edition, then the silver lane — P122-1: an estimate is the envelope
     # only where no upstream date exists, and then ships with date_class
     # "silver"), the earliest by coalesce(not_before,
     # not_after), then row id — the rule `nabu show` renders and `search

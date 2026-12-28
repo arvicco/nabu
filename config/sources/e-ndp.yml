@@ -21,3 +21,5 @@ e-ndp:
   # at its end in ONE coalesced request (7.3 MB), never the images.
   # Document = register, passage = line. LICENCE: the record's licence field
   # cc-by-4.0 → attribution.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

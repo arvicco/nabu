@@ -19,3 +19,5 @@ nivkh-corpus:   # 02-sources row 618
   # contributors"), the data carrying no separate statement — taken as
   # stated → attribution. One GET of the release zip; its Karaim and
   # Khwarshi corpora are rejected grains. Language niv.
+  tier: core
+  tier_reason: "record: fieldwork texts of Nivkh"

@@ -20,3 +20,5 @@ josephus-latin:   # 02-sources row 422
   # capitula paratext, registries. License per file from the deposit's
   # FILE_LICENCE_MANIFEST.csv: PDM 1.0 + CC BY 4.0 / CC BY 4.0 / CC BY-SA
   # 4.0 → attribution; De excidio CC BY-NC-SA 3.0 Italy → per-document nc.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

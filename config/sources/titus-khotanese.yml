@@ -32,3 +32,5 @@ titus-khotanese:   # 02-sources row 228
       to credit TITUS and the editors (data entry R.E. Emmerick, corrections
       H. Kumamoto; the Bailey and Emmerick editions)
       wherever any text is displayed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

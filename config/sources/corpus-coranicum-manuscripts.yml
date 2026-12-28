@@ -29,3 +29,5 @@ corpus-coranicum-manuscripts:   # 02-sources row 446
   # https://creativecommons.org/licenses/by-sa/4.0/" (read 2026-11-27) →
   # attribution, share-alike; the records' availability statements are
   # image credits ("Image credits: …", status restricted) — images not taken.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

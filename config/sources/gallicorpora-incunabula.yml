@@ -17,3 +17,5 @@ gallicorpora-incunabula:   # 02-sources row 753
   # cone as gallicorpora-manuscripts. Document = print, passage = line. LICENCE:
   # LICENSE CC0 1.0, but htr-united.yml and every TEI header CC BY 4.0 → the
   # stricter, attribution.
+  tier: core
+  tier_reason: "date line: 33.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -15,3 +15,5 @@ ibsen-skrifter:   # 02-sources row 488
   # verse line, paragraph, stage direction, heading or letter block by its
   # ordinal. LICENCE: the edition's home page, "Ibsens tekster: CC BY-NC
   # 4.0" (every file header: "© cc by-nc 4.0") → nc.
+  tier: core
+  tier_reason: "modern: Ibsen's writings"

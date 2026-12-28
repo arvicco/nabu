@@ -17,3 +17,5 @@ br-wikisource:   # P140, 02-sources row 301
   # aggregates (62) and the measured French apparatus (the Quellien /
   # Bourgault-Ducoudray roots) → ≈ 3,150 docs / ≈ 87k passages (60-page sample). Language bre (Modern
   # Breton). Texts PD; transcription layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "modern: nineteenth-century Breton print"

@@ -21,3 +21,5 @@ vakk:
   # BY - NC, Academic - Non Commercial Use" → nc. No bulk download: the
   # reading view is crawled page by page (gzip-stored verbatim, ~70 MB).
   lemma_tier: silver
+  tier: core
+  tier_reason: "first record: Old Written Estonian (the registry's earlier node is pre-literary)"

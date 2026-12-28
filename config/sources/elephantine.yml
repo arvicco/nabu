@@ -58,3 +58,5 @@ elephantine:   # P47-1, 02-sources row 131
   # translation siblings; Trismegistos ids ride document metadata (a
   # future links-layer bonus, no edge producer in this packet).
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

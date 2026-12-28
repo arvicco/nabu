@@ -33,3 +33,5 @@ iip:
   # settlement findspots → TimelineBuilder::IipDates (~5,530 axis rows,
   # ~270 place-only). Upstream commits sporadically (master tip 2024-07
   # at the census) → re-syncs are owner-fired.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

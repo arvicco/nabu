@@ -32,3 +32,5 @@ titus-sogdian:   # 02-sources row 227
       to credit TITUS and the editors (N. Sims-Williams for the Sogdian corpus, E. Morano
       for the Stellung-Jesu hymns)
       wherever any text is displayed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

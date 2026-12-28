@@ -15,7 +15,7 @@ sources:
         (censused 2026-09-01, range 695–1995). The klc munjip records (652,405, none
         with a year) join the itkc-catalog module's 서지 records by the ITKC work id in
         the urn (ItkcAuthorDates, axis_source okhc-authors): the author's birth–death
-        years band the work — date_class composition, precision era, an attributed
+        years band the work — date_class lifetime, precision era, an attributed
         author-era claim, never a text's own date; an unknown death falls back to the
         original print year as the terminus. Census 2026-10-19: 650,232 banded (837
         with an open lower side — birth unknown), 2,173 left undated (6 munjip whose

@@ -9,7 +9,7 @@ description: >-
 
 Documentary corpora at the artifact grain: papyri, the Latin/Greek and Levantine and Sicilian inscription databases, the Continental Celtic, Italic and Tyrsenian editions, ogham stones, Hittite tablets — the shelves where fragment search and findspots earn their keep.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 27 December 2026)</span>: Papyri.info (`papyri-ddbdp`) · EDR (`edr`) · EDCS (`edcs`) · TLHdig (`tlhdig`) · EDH (`edh`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 28 December 2026)</span>: Papyri.info (`papyri-ddbdp`) · EDR (`edr`) · EDCS (`edcs`) · TLHdig (`tlhdig`) · EDH (`edh`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -76,9 +76,9 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 69 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 70 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 27 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
 |---|---|---|---|---|
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | inscriptions | attribution | 4,002 docs / 67,429 passages |
 | `armepic` | ArmEpiC — Armenian Epigraphic Corpus, ArtsakhEpiC (EPFL DHLAB) | inscriptions | nc | 50 docs / 374 passages |
@@ -92,7 +92,7 @@ A source wears every desk it serves — these 69 answer this desk. Holdings are 
 | `dharma-khmer` | DHARMA Corpus des inscriptions khmères | texts | attribution | 1,334 docs / 55,863 passages |
 | `dharma-nusantara` | DHARMA Nusantara epigraphy | texts | attribution | 308 docs / 6,252 passages |
 | `dharma-pyu` | DHARMA Corpus of Pyu Inscriptions | texts | attribution | 145 docs / 629 passages |
-| `dharma-tamil` | DHARMA Tamil-country epigraphy | texts | attribution | 1,329 docs / 19,046 passages |
+| `dharma-tamil` | DHARMA Tamil-country epigraphy | texts | attribution | 1,335 docs / 19,065 passages |
 | `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | inscriptions | attribution | 978 docs / 2,699 passages |
 | `ecg` | Epigraphic Corpus of Georgia | texts | nc | 914 docs / 2,663 passages |
 | `edb` | EDB — Epigraphic Database Bari (Christian inscriptions of Rome, EpiDoc data release) | texts | nc | 40,760 docs / 97,861 passages |
@@ -134,7 +134,7 @@ A source wears every desk it serves — these 69 answer this desk. Holdings are 
 | `runesdb` | RuneS-DB — runic inscriptions of the Göttingen Academy project RuneS (TEI) | texts | attribution | 983 docs / 1,981 passages |
 | `siddham` | Siddham Epigraphic Archive | texts | attribution | 427 docs / 6,334 passages |
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | inscriptions | nc | 787 docs / 3,097 passages |
-| `sii-clean` | South Indian Inscriptions | texts | attribution | 18,891 docs / 318,847 passages |
+| `sii-clean` | South Indian Inscriptions | texts | attribution | 18,857 docs / 318,813 passages |
 | `tir` | Thesaurus Inscriptionum Raeticarum | inscriptions | nc | 389 docs / 434 passages |
 | `tir-words` | Thesaurus Inscriptionum Raeticarum | dictionary | nc | 165 entries |
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | tablets | attribution | 25,287 docs / 433,762 passages |
@@ -142,6 +142,7 @@ A source wears every desk it serves — these 69 answer this desk. Holdings are 
 | `trismegistos-geo` | Trismegistos Geo — places database (gazetteer instrument) | feature module | attribution | Trismegistos ancient-world gazetteer — the tm: place lane |
 | `ucd` | UCD — Unicode Character Database core (universal character-identity instrument) | feature module | open | Unicode character identity — names, categories, numeric values |
 | `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | texts | nc | 3,993 docs / 11,205 passages |
+| `wiktionary-mul` | Wiktionary Translingual characters | dictionary | attribution | 46,936 entries |
 | `wiktionary-obm` | Wiktionary Moabite | dictionary | attribution | 34 entries |
 | `wiktionary-phn` | Wiktionary Phoenician | dictionary | attribution | 193 entries |
 | `wiktionary-sem-amm` | Wiktionary Ammonite | dictionary | attribution | 10 entries |
@@ -150,7 +151,7 @@ A source wears every desk it serves — these 69 answer this desk. Holdings are 
 | `wiktionary-xpg` | Wiktionary Phrygian | dictionary | attribution | 117 entries |
 | `wiktionary-xpu` | Wiktionary Punic | dictionary | attribution | 119 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 27 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,754 · `xcl` 7,159 · `ett` 6,717 · `lzh` 6,284 … and 119 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `lat` 770,566 · `grc` 140,214 · `mul` 46,936 · `xna` 36,758 · `eng` 34,002 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,753 · `xcl` 7,159 · `ett` 6,717 … and 120 more (`nabu axis epigraphy` lists all).
 
 ## Terminal setup
 

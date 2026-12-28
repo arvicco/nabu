@@ -13,3 +13,5 @@ korba:   # P116-1
   # document = text, passage = <ab> block, the manual morphosyntax as
   # gold token annotations (translit form, modernized orth, lemma, tag);
   # header date/place/region/genre mined.
+  tier: print
+  tier_reason: "early-modern print: Polish texts of the 17th and 18th centuries, from their prints"

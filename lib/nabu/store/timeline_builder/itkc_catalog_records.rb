@@ -26,7 +26,8 @@ module Nabu
       # 간행년 a year on 1,046, "미상" on 213. No era-name or dynasty-only
       # entries exist, so nothing needs the era tables.
       #
-      # == The band (composition class, the kanripo :DATES: precedent)
+      # == The band (lifetime class when the death closes it, else composition;
+      #    the kanripo :DATES: precedent)
       #
       # An author's attested life brackets when the works of their 문집 were
       # written — an attribution about the WORK, never a typed date of any one
@@ -55,7 +56,10 @@ module Nabu
 
         Record = Data.define(:id, :section, :title, :author_hangul, :author_hanja, :birth, :death, :print_year)
         Page = Data.define(:section, :start, :total, :records)
-        Band = Data.define(:not_before, :not_after, :raw)
+        # +lifetime+: the death closes the band, so it is the author's life
+        # (class lifetime); a band the print year closes is the munjip's
+        # terminus (class composition).
+        Band = Data.define(:not_before, :not_after, :raw, :lifetime)
 
         module_function
 
@@ -116,7 +120,8 @@ module Nabu
           upper ||= record.print_year if print_bound
           return nil if upper.nil?
 
-          Band.new(not_before: record.birth, not_after: upper, raw: raw(record, print_bound))
+          Band.new(not_before: record.birth, not_after: upper, raw: raw(record, print_bound),
+                   lifetime: !print_bound)
         end
 
         def raw(record, print_bound)

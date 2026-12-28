@@ -90,6 +90,11 @@ module Nabu
       # prose mint nothing — never guessed.
       AUTHOR_LIFE = /\A(?:c\.\s*)?(\d{1,4})\s*[-–]\s*(?:c\.\s*)?(\d{1,4})\z/
       AUTHOR_DEATH = /\A[-–]\s*(?:c\.\s*)?(\d{1,4})\z/
+      # The class of an author's life band or death year: the author's
+      # lifetime, never the work's composition (Query::DateBasis::LIFETIME);
+      # the work's own year and a floruit stay class-less here and take the
+      # source's composition class in the timeline lane.
+      LIFETIME = "lifetime"
       AUTHOR_FLORUIT = /\Afl\.?\s*(\d{1,4})\z/
 
       def self.author_date_bounds(value)
@@ -97,9 +102,9 @@ module Nabu
         if (match = AUTHOR_LIFE.match(text))
           from = Integer(match[1], 10)
           to = Integer(match[2], 10)
-          { "not_before" => from, "not_after" => to, "raw" => text } if from <= to
+          { "not_before" => from, "not_after" => to, "raw" => text, "class" => LIFETIME } if from <= to
         elsif (match = AUTHOR_DEATH.match(text))
-          { "not_before" => nil, "not_after" => Integer(match[1], 10), "raw" => text }
+          { "not_before" => nil, "not_after" => Integer(match[1], 10), "raw" => text, "class" => LIFETIME }
         elsif (match = AUTHOR_FLORUIT.match(text))
           year = Integer(match[1], 10)
           { "not_before" => year, "not_after" => year, "raw" => text }
@@ -187,7 +192,7 @@ module Nabu
             "raw" => "work composition #{from == to ? from : "#{from}–#{to}"}" }
         elsif dating && (dating["born"] || dating["died"])
           { "not_before" => dating["born"], "not_after" => dating["died"],
-            "raw" => "author #{dating['born']}–#{dating['died']}" }
+            "raw" => "author #{dating['born']}–#{dating['died']}", "class" => LIFETIME }
         else
           self.class.author_date_bounds(metadata["author_date"])
         end

@@ -76,6 +76,61 @@ module Query
       assert_equal 1, result.lemma_sources
     end
 
+    # With the index slices recorded current, a passage the form lane
+    # matched is taken as live without its row; the card is the one the
+    # rows give — a withdrawn document, a source behind its index (a
+    # passage withdrawn since), an edition the visibility rules read by urn
+    # and the source filter included.
+    def test_indexed_passages_of_current_sources_give_the_rows_the_rows_give
+      Nabu::Store::SourceAggregates.set_counts!(@catalog, @catalog[:sources].select_map(:id).to_h { |id| [id, [1, 1]] })
+      Nabu::Store::SourceAggregates.index_rebuilt!(@catalog)
+      later = source("later")
+      gone = document(later, "urn:x:later:gone")
+      passage(gone, "Κροῖσος ἀπέθανε")
+      behind = document(later, "urn:x:later:behind")
+      stale = passage(behind, "Κροῖσος ἔτι")
+      retired = document(@glaux, "urn:cts:greekLit:tlg0016.tlg001.old")
+      passage(retired, "Κροῖσος ὁ παλαιός")
+      @fulltext.disconnect
+      @fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      Nabu::Store::SourceAggregates.index_rebuilt!(@catalog)
+      @catalog[:documents].where(id: gone.id).update(withdrawn: true)
+      @catalog[:documents].where(id: retired.id).update(retired_upstream: true)
+      stale.update(withdrawn: true)
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, later.id)
+
+      quick = Nabu::Query::NameForms.new(catalog: @catalog, fulltext: @fulltext)
+      read = Nabu::Query::NameForms.new(catalog: @catalog, fulltext: @fulltext, indexed_live: false)
+      [nil, "perseus-greek", "later"].each do |slug|
+        assert_equal read.run("Κροῖσος", source: slug, limit: 50), quick.run("Κροῖσος", source: slug, limit: 50)
+      end
+      ids = @catalog[:passages].select_map(:id)
+      taken, left = quick.send(:indexed_rows, ids, Set.new(ids), nil)
+      assert_operator taken.size, :>=, 5, "the current sources' passages are taken without their rows"
+      assert_includes left, stale.id
+      urns = quick.run("Κροῖσος", limit: 50).hits.map(&:urn)
+      refute_includes urns, stale.urn
+      assert_equal 9, urns.size, "8 as before and the retired edition, which has no successor"
+    end
+
+    # With workers and the index on disk, the form lane is read in a
+    # forked process while the marked lane is read here: the same card.
+    def test_the_form_lane_read_beside_the_marked_lane_gives_the_same_card
+      dir = Dir.mktmpdir("nabu-name-forms-lanes")
+      fulltext = Nabu::Store.connect_fulltext(File.join(dir, "fulltext.sqlite3"))
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: fulltext)
+      marked = ->(_terms) { [@genitive.id, @other.id] }
+      one = Nabu::Query::NameForms.new(catalog: @catalog, fulltext: fulltext).run("Κροῖσος", marked: marked)
+      forked = Nabu::Query::NameForms.new(catalog: @catalog, fulltext: fulltext, snippet_workers: 3)
+                                     .run("Κροῖσος", marked: marked)
+      assert_equal one, forked
+      assert_equal 9, forked.total
+    ensure
+      fulltext&.disconnect
+      FileUtils.rm_rf(dir) if dir
+    end
+
     def test_forms_list_the_asked_form_then_the_attested_ones
       forms = @query.run("Κροῖσος").forms
 

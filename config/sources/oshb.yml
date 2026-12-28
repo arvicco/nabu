@@ -21,3 +21,5 @@ oshb:
   # own anti-NFC warning is measured-true (architecture §3). Upstream is a
   # completed digitization with occasional corrections: re-syncs are an
   # owner decision.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

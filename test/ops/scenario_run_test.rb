@@ -162,6 +162,40 @@ class ScenarioRunTest < Minitest::Test
     end
   end
 
+  # --save writes the reader's save area, so it runs only with the save
+  # gateway pointed at the scenario's own scratch (the environment the
+  # gateway honours), and `rerun`, a reader command, reads the set back
+  # there; the owner's real save area is never named.
+  def test_a_save_runs_only_into_the_scenarios_scratch_and_rerun_reads_it_there
+    env = Nabu::SavedSetShelf::DIR_ENV
+    seen = []
+    run = lambda do |argv, timeout:|
+      _ = timeout
+      seen << [argv, ENV.fetch(env, nil)]
+      text = argv.first == "rerun" ? "library state abc · total: 1 → 1\nunchanged\n" : "urn:a:1 [lat]\nsaved\n"
+      Outcome.new(output: text, status: 0, seconds: 0.5, timed_out: false)
+    end
+    scenario = { "id" => 218, "commands" => ["search Gallia --limit 5 --save x1-gallia", "rerun x1-gallia"],
+                 "expect" => [{ "matches" => "(?i)saved" }, { "command" => 2, "matches" => "unchanged" }] }
+    previous = ENV.delete(env)
+    with_file([scenario]) do |path|
+      report = Nabu::Ops::ScenarioRun.new(path: path, runner: run, today: Date.new(2026, 12, 27)).run
+      assert_equal "pass", verdict(report, 218)
+    end
+    assert_equal [%w[search Gallia --limit 5 --save x1-gallia], %w[rerun x1-gallia]], seen.map(&:first)
+    dirs = seen.map(&:last).uniq
+    assert_equal 1, dirs.size, "the save and the rerun share one save area"
+    assert_match(%r{nabu-scenario-[^/]+/saved-sets\z}, dirs.first)
+    refute File.exist?(dirs.first), "the scratch save area is gone once the scenario is judged"
+    assert_nil ENV.fetch(env, nil), "the environment is restored after the run"
+  ensure
+    ENV[env] = previous if previous
+  end
+
+  def test_rerun_is_a_reader_command_under_the_reader_budget
+    assert_includes Nabu::Ops::ScenarioRun::READER_VERBS, "rerun"
+  end
+
   # The runner's reader verbs and the lean boot's reader commands are one
   # list: a new reader command runs here the day it is classified there.
   def test_the_reader_verbs_are_the_reader_commands
@@ -536,6 +570,29 @@ class ScenarioRunTest < Minitest::Test
     end
     run_set(scenarios, table, ids: ["26"]) do |report, _|
       assert_match(/do not pass: 26/, Nabu::Ops::ScenarioRun.gate_failure(report))
+    end
+  end
+
+  # The id list a gate run names takes commas as well as spaces (and the
+  # older ; and +); nothing named means every scenario.
+  def test_the_id_list_takes_commas_and_spaces
+    assert_equal %w[182 183 184], Nabu::Ops::ScenarioRun.parse_ids("182,183,184")
+    assert_equal %w[182 183 184], Nabu::Ops::ScenarioRun.parse_ids("182, 183 184")
+    assert_equal %w[1 2 3], Nabu::Ops::ScenarioRun.parse_ids("1;2+3")
+    assert_nil Nabu::Ops::ScenarioRun.parse_ids(nil)
+    assert_nil Nabu::Ops::ScenarioRun.parse_ids(" , ")
+  end
+
+  # A run whose ids select nothing is not a clean run: it stops the gate
+  # with a plain message, and the report never says "every one of the 0".
+  def test_a_run_that_selects_no_scenario_stops_with_a_plain_message
+    run_set([first_hit_scenario], { "search μῆνιν ἄειδε --limit 5" => [HIT, 1.0] }, ids: ["182,183"]) do |report, _|
+      stop = Nabu::Ops::ScenarioRun.gate_failure(report)
+      refute_nil stop
+      assert_match(/no scenario of .* has the id\(s\) 182,183/, stop)
+      text = Nabu::Ops::ScenarioRun.render(report).join("\n")
+      refute_match(/every one of the 0/, text)
+      assert_match(/no scenario selected/, text)
     end
   end
 

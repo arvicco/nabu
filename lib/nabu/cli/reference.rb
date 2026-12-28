@@ -402,7 +402,8 @@ module Nabu
         peak = result.points.map(&:passages).max
         result.points.each do |point|
           bar = "█" * [(CURVE_BAR_WIDTH * point.passages.to_f / peak).round, 1].max
-          bases = point.bases.any? ? "  (#{point.bases.join(', ')})" : ""
+          words = point.bases.map { |basis| Nabu::Query::DateBasis.label(basis) }
+          bases = words.any? ? "  (#{words.join(', ')})" : ""
           say "  #{point.label.ljust(width)}  #{commafy(point.documents).rjust(9)} docs · " \
               "#{commafy(point.passages).rjust(11)} passages  #{bar}#{bases}"
         end

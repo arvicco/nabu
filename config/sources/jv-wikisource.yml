@@ -14,3 +14,5 @@ jv-wikisource:   # P140, 02-sources row 299
   # > 1930 (72 / 128), unstated (84 / 230). Measured: Dutch apparatus
   # (foreign_language); script jav-Java / jav; Wretansacaya (Kern 1875) →
   # kaw. Census fetch: 36 docs / 2,855 passages. Texts PD; transcription layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "modern: nineteenth-century Javanese manuscripts and prints"

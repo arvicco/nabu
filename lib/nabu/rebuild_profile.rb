@@ -71,6 +71,7 @@ module Nabu
       entry_facets: "entry facets",       # the dictionary-entry facet projection
       hiero_postings: "hiero postings",   # P103: the AED per-text glyph census
       sign_concordances: "sign concordances", # the OSL 00etc concordances on the sign ids
+      han_keys: "han keys", # the Unihan dictionary positions and structure keys
       lect_journal: "lect journal",       # P70: the re-minted lect journal
       lect_facets: "lect facets",         # P58-4: the flattened lect axis
       dictionary_stats: "dictionary stats", # P106-1: the dictionary-group census
@@ -97,6 +98,7 @@ module Nabu
       century_words: "century words",     # the dated words per century (vocab --by-century)
       passage_strata: "passage strata",   # the prepared sample strata (export passages --stratum)
       century_terms: "century terms",     # the frequent terms' diachrony counted ahead (vocab --by-century)
+      sign_search: "sign search",         # every sign filed by component, sense and reading (char --as)
       links: "links re-mine",             # P70-3b: the re-derived links instrument
       analyze: "analyze", # P42-4: the bounded post-rebuild ANALYZE (catalog + index)
       lects_checkpoint: "lects wal checkpoint" # the re-minted lect journal's WAL folded back

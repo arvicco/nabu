@@ -23,3 +23,5 @@ extrabiblical:   # 02-sources row 306
   # table (config/work_eras.yml), the kind fold (config/kind_map.yml).
   # 1QS/1QM/1QHa are also held in dss (Abegg's transcription) — a second
   # witness at a different grain, never merged.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

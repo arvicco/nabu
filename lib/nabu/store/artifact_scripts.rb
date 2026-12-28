@@ -24,27 +24,33 @@ module Nabu
       # lane). +registry+ (Nabu::Lects), when present, validates every
       # script tag against the global scripts table — an unregistered tag
       # is refused loudly, never written.
+      #
+      # The lane's rows are resolved first, then replace the old ones in one
+      # transaction in the write window (BuilderWrite): a config that
+      # resolves no document where the lane held rows is rolled back and
+      # fails. No config rows (no file) declares the lane absent, so an
+      # empty lane is legitimate there.
       def self.derive!(catalog, config_path:, registry: nil)
         rows = load_rows(config_path)
         validate!(rows, registry) if registry
-        catalog[:document_axes].where(axis_source: AXIS_SOURCE).delete
-        minted = 0
-        rows.each do |row|
-          doc_ids = catalog[:documents]
-                    .join(:sources, id: :source_id)
-                    .where(Sequel[:sources][:slug] => row.source,
-                           Sequel[:documents][:language] => row.code,
-                           Sequel[:documents][:withdrawn] => false)
-                    .select_map(Sequel[:documents][:id])
-          doc_ids.each_slice(1_000) do |slice|
-            catalog[:document_axes].multi_insert(slice.map do |doc_id|
+        axes = rows.flat_map do |row|
+          catalog[:documents]
+            .join(:sources, id: :source_id)
+            .where(Sequel[:sources][:slug] => row.source,
+                   Sequel[:documents][:language] => row.code,
+                   Sequel[:documents][:withdrawn] => false)
+            .select_map(Sequel[:documents][:id])
+            .map do |doc_id|
               { document_id: doc_id, axis_source: AXIS_SOURCE,
                 artifact_script: row.script, artifact_script_note: row.note }
-            end)
-          end
-          minted += doc_ids.size
+            end
         end
-        Report.new(minted: minted, sources: rows.map(&:source).uniq)
+        lane = -> { catalog[:document_axes].where(axis_source: AXIS_SOURCE) }
+        BuilderWrite.replace!(catalog, builder: "artifact scripts", rows: lane, allow_empty: rows.empty?) do
+          lane.call.delete
+          axes.each_slice(1_000) { |slice| catalog[:document_axes].multi_insert(slice) }
+        end
+        Report.new(minted: axes.size, sources: rows.map(&:source).uniq)
       end
 
       # The artifact row for one document, or nil (the common case — the

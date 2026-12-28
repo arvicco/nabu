@@ -23,3 +23,5 @@ hrcak-marulana:   # 02-sources row 249
   # 37 docs nc-overridden; PDF languages hrv 599 · eng 96 · ita 15 ·
   # lat 12 · fre 7 · ger 2 · spa 1; all 644 dated (issue year, edition
   # class), 602 with creators.
+  tier: core
+  tier_reason: "modern: a modern scholarly journal"

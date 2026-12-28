@@ -15,3 +15,5 @@ honkoku:   # P108-5
   # v1 tree (2017 platform, ~5M chars, different layout) are DECLARED
   # deferrals on the queue's japonic remainder. Per-material holding-
   # institution attribution carried in document metadata.
+  tier: core
+  tier_reason: "record: premodern Japanese documents and manuscripts, transcribed"

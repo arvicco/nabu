@@ -12,6 +12,7 @@ require "fileutils"
 # with a reason — never silently dropped.
 class SignConcordancesTest < Minitest::Test
   include StoreTestDB
+  include BuilderWriteLaw
 
   OSL = Nabu::TestSupport.fixtures("osl")
   ETC = File.join(OSL, "00etc")
@@ -152,4 +153,24 @@ class SignConcordancesTest < Minitest::Test
     end
     assert_equal 0, Builder.rebuild!(catalog: @catalog, canonical_dir: nil).rows
   end
+
+  def teardown
+    FileUtils.rm_rf(@law_dir) if @law_dir
+  end
+
+  def builder_law_catalog
+    @law_dir ||= Dir.mktmpdir.tap do |dir|
+      osl = File.join(dir, "osl")
+      FileUtils.mkdir_p(File.join(osl, "00lib"))
+      FileUtils.cp(File.join(OSL, "osl.asl"), File.join(osl, "00lib", "osl.asl"))
+      FileUtils.cp_r(ETC, osl)
+    end
+    @catalog
+  end
+
+  def builder_law_build!(db) = Builder.rebuild!(catalog: db, canonical_dir: @law_dir)
+
+  def builder_law_starve!(_db) = FileUtils.rm_rf(File.join(@law_dir, "osl"))
+
+  def builder_law_rows(db) = db[:sign_concordances]
 end

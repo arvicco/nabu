@@ -68,8 +68,9 @@ module Nabu
         Column.new(name: "date_class",
                    description: "artifact (the source's own date of the object/witness), attributed " \
                                 "(a reference work's date of the object, never the source's own), composition " \
-                                "(the work's composition era), edition (a print year) or silver (a model/tool " \
-                                "estimate, only where no upstream date exists)"),
+                                "(the work's own date or composition era), lifetime (the author's life span, which " \
+                                "bounds the work but is not its date), edition (a print year) or silver (a " \
+                                "model/tool estimate, only where no upstream date exists)"),
         Column.new(name: "date_basis", description: "the extractor lane that minted the envelope (axis_source)"),
         Column.new(name: "date_raw", description: "the upstream dating string the envelope was normalized from"),
         Column.new(name: "place_name", description: "provenance place as the source names it"),

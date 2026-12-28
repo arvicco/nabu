@@ -1,0 +1,26 @@
+sources:
+  newar-wikisource:
+    # kind: machine-postured — kind_map.yml folds the adapter's genre label
+    # (from the Index title and the Commons description).
+    lect: {posture: dates, note: "each manuscript placed on the Newar ladder by its date's midpoint —
+        nwc before 1500, nwx to the Gorkha conquest of 1769, new after (the registry's band seams):
+        the Nepal Saṃvat colophons put the Aṣṭamīvrata story (NS 940), the Caryāgīti (NS 978), the
+        Rāgamālā (NS 894/966), the Svayambhū Purāṇa (NS 1063) and the 1915 Mahāyāna sūtra print on
+        new; Commons' 16th–18th-century datings put the bhajan books, the Svasthānī, the avadānas
+        and the Vetāla on nwx. Eight Indexes the census read as Sanskrit (the Pañcarakṣā, the
+        Nāmasaṅgīti, the Tārā hymn …) claim san. Declared coarse: a bhajan book's Maithili and
+        Sanskrit songs carry the book's Newar code; Vṛddhilakṣmī's two poems (header year 1740)
+        stage nwx"}
+    dating: {posture: dated, note: "every Index document: Nepal Saṃvat years from its proofread
+        colophons or the Commons description, converted through config/eras.yml (nepal_samvat,
+        CE = NS + 879/880), else the Commons file page's date field (a century, or a year), else
+        the Index's Year=; the copying date, no class — the Commons dating rides catalogue_date
+        where a colophon overrides it. The poems: the header year (class composition)"}
+    places: {posture: named, note: "orig_place Nepal for every manuscript (a Nepalese holding in
+        Newar, Commons' 'Manuscripts from Nepal'), Lalitpur where the catalogue description names
+        the copying town (the Svayambhū Purāṇa); the holding collection rides repository, never a
+        place. Colophon places (Mūla Bāhāḥ, Hiraṇyavarṇa Mahāvihāra) are not mined — a later
+        rider"}
+    script: {posture: qualified, note: "the transcription is Devanagari (Deva, per passage) typed
+        from Pracalit-script manuscripts — a transliteration surface; the poems are romanized
+        (Latn)"}

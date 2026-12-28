@@ -13,3 +13,5 @@ pl-wikisource:   # P116-3, 02-sources row 238
   # etymologiczny (1927) rides the declared dictionary lane: 5,715 entry
   # stubs over 828 proofread scan pages → shelf "bruckner". Texts PD;
   # transcription layer CC BY-SA 4.0.
+  tier: print
+  tier_reason: "early-modern print: early modern Polish works held as their prints"

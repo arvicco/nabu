@@ -67,7 +67,9 @@ blobless sparse clone:
 | `SII_A_raw/3out/41/~DHARMA_INSSIIv41p0i0058.xml` | Gingee: a **Persian** record tagged `per-Latn` (ISO 639-2/B) — aliased to `fas-Latn`; a mixed-case heading |
 | `SII_A_raw/3out/25/~DHARMA_INSSIIv25p0i0241.xml` | rejected grain: a raw **skeleton** (heading only, an empty `und` edition div; 830 such) — skipped by rule |
 | `SII_A_raw/3out/13/~DHARMA_INSSIIv13p0i0009.xml` | rejected grain: a raw conversion that is **pointer only** ("Published in *South Indian Inscriptions*, Vol. III, No. 119.", tagged `und`) — skipped by rule |
-| `SII_A_raw/3out/42/~DHARMA_INSSIIv42p0i0226.xml` | a raw conversion tagged **`und`** over real text — the family's loud quarantine, a true defect (400 raw files) |
+| `SII_A_raw/3out/42/~DHARMA_INSSIIv42p0i0226.xml` | rejected grain: a raw conversion that is an **editorial note** only ("Damaged.", tagged `und`) — skipped by rule (once taken for `und` over real text) |
+| `SII_B_clean/SII01/DHARMA_INSSIIv01p0i0097.xml` | rejected grain: a clean edition that is an **editorial note** only ("[text not available]") — skipped by rule; its raw counterpart is a skeleton (retrieved 2026-12-27 at HEAD c3b9a7b2) |
+| `SII_A_raw/3out/15/~DHARMA_INSSIIv15p0i0465.xml` | a raw conversion tagged **`und`** over real text ("śrīsurendrapāda", Nāgarī) — admitted as undetermined (retrieved 2026-12-27 at HEAD c3b9a7b2) |
 
 License: the repository-wide statement in `SII_B_clean/README.txt` (added
 by the DHARMA maintainer 2026-10-21: "All files in this repository are

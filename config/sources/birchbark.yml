@@ -22,3 +22,5 @@ birchbark:   # 02-sources row 500
   # credited. The same edition's text for 1,249 letters is held in the ud
   # source's Birchbark treebank — this row is the per-letter catalogue
   # (town, genre, date qualifier) over it, never deduplicated.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

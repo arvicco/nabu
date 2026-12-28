@@ -23,3 +23,5 @@ skvr:
   # prose, editorial remark). Recording year → date, the place key →
   # parish/county/area and the language, the type index → song types and
   # kind. LICENCE: CC BY 4.0, the Society named as author → attribution.
+  tier: core
+  tier_reason: "record: collected Finnish folk poetry"

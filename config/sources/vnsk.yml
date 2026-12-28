@@ -26,3 +26,5 @@ vnsk:
   # rate). EUPL v1.2 (Kielipankki PUB) → class attribution with the
   # share-alike rider (the VKS ruling, 2026-10-21). A closed historical
   # corpus → sync_policy manual.
+  tier: core
+  tier_reason: "modern: Early Modern Finnish 1810–1880"

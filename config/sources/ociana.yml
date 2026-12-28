@@ -21,3 +21,5 @@ ociana:
   # preamble + sibling roots) — records are cut on the raw bytes. Expect
   # 36,794 documents / 36,794 passages (1,161 empty-transliteration
   # records skipped by rule), translations on ~36.8k, coordinates on ~21.8k.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

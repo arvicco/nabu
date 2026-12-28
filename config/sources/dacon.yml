@@ -20,3 +20,5 @@ dacon:   # P88-A4, 02-sources row 181
   # release is a NEW DOI the owner re-pins. Lect posture pending on the
   # nwc anchor mint (P88-B3, nabu-lects).
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 12.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

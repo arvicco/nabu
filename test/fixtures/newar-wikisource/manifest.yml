@@ -1,0 +1,37 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every envelope is the adapter's own on-disk shape around whole api.php
+# revisions (wikitext verbatim) — so whole: false, adapter_test null.
+source: newar-wikisource
+adapter_test: null
+retrieved: "2026-12-27"
+files:
+  - path: members.json
+    url: https://wikisource.org/wiki/Category:Nepal_bhasa
+    whole: false
+    trim: the category listing cut to 8 of 112 members — README
+  - path: indexes/384550.json
+    url: https://wikisource.org/w/index.php?curid=384550&oldid=1125077
+    whole: false
+    trim: the Index revision with its Commons page and 3 of its Page-namespace pages — README
+  - path: indexes/442300.json
+    url: https://wikisource.org/w/index.php?curid=442300&oldid=1320198
+    whole: false
+    trim: the Index revision with its Commons page and 1 of its Page-namespace pages — README
+  - path: indexes/442302.json
+    url: https://wikisource.org/w/index.php?curid=442302&oldid=1320200
+    whole: false
+    trim: the Index revision with its Commons page and 2 of its Page-namespace pages — README
+  - path: indexes/455774.json
+    url: https://wikisource.org/w/index.php?curid=455774&oldid=1358494
+    whole: false
+    trim: the Index revision with its Commons page and 0 of its Page-namespace pages — README
+  - path: indexes/457898.json
+    url: https://wikisource.org/w/index.php?curid=457898&oldid=1362398
+    whole: false
+    trim: the Index revision with its Commons page and 0 of its Page-namespace pages — README
+  - path: poems/441790.json
+    url: https://wikisource.org/w/index.php?curid=441790&oldid=1368947
+    whole: false
+    trim: whole wikitext of revid 1368947, re-enveloped — README

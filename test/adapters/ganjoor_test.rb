@@ -145,9 +145,9 @@ class GanjoorTest < Minitest::Test
     assert_equal "گلستان", document(GOLESTAN).metadata["work"]
   end
 
-  def test_the_poet_life_dates_the_document_as_composition
+  def test_the_poet_life_dates_the_document_as_the_poets_lifetime
     date = document(GHAZAL1).metadata.fetch("date")
-    assert_equal "composition", date["class"]
+    assert_equal "lifetime", date["class"], "the poet's life, never labelled composition"
     assert_equal Nabu::Store::TimelineBuilder::OpenitiDates.ce_year(792), date["not_after"]
     assert_equal Nabu::Store::TimelineBuilder::OpenitiDates.ce_year(726), date["not_before"]
     assert_match(/\Apoet b\. 726 AH – d\. 792 AH/, date["raw"])

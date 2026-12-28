@@ -56,7 +56,8 @@ module Nabu
     #   "1126/510"), read by magnitude (for these centuries CE > AH), the
     #   CE half kept as upstream states it; Muslim's carries a bare CE
     #   year with @when. The life span is the dating lane's envelope
-    #   ("date", class composition — the work was written within it).
+    #   ("date", class lifetime — the work was written within it, but the
+    #   life is not the work's date).
     # * The header msDesc listBibl per book: the source EDITION's imprint
     #   (author/title/editor/publisher/pubPlace/date + refs) → "edition",
     #   verbatim, "no data" fillers absent — edition lineage, never
@@ -194,7 +195,7 @@ module Nabu
         }.compact
       end
 
-      # The author-life envelope, class composition; nil without a date.
+      # The author-life envelope, class lifetime; nil without a date.
       def life_envelope(life)
         return nil if life.nil?
 
@@ -202,7 +203,7 @@ module Nabu
         death = life["death"]
         raw = [birth && "b. #{birth['raw']}", death && "d. #{death['raw']}"].compact.join(" – ")
         { "not_before" => birth&.dig("ce"), "not_after" => death&.dig("ce"), "raw" => raw,
-          "class" => "composition" }
+          "class" => "lifetime" }
       end
 
       # One DOM parse per file, memoized per path+mtime (the whole corpus

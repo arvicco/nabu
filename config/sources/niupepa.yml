@@ -33,3 +33,5 @@ niupepa:   # P183, 02-sources row 427
       Contact the New Zealand Digital Library (University of Waikato,
       greenstone@waikato.ac.nz) for a license grant; promise local-only
       single-user use, a slow paced harvest, and the collection + NZDL credit.
+  tier: core
+  tier_reason: "modern: Māori newspapers 1842–1932"

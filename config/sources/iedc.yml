@@ -16,3 +16,5 @@ iedc:   # P107-2
   # dates (parenthesized ISO -> date_iso), toponym lists, editorial
   # grades (Gold/Silver/Bronze facet) and shelfmarks. Folio TRANSLATIONS
   # are a declared v1 residue. DH Awards 2025 winner.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

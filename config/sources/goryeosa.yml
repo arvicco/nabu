@@ -16,3 +16,5 @@ goryeosa:
   # attribution, credit the institute.
   license_watch: https://www.data.go.kr/data/15053637/fileData.do
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -157,7 +157,8 @@ module Nabu
       # lane.
       def visible_passages(lang:, license:, from: nil, to: nil, place: nil, facets: nil, source: nil,
                            sources: nil, loans: nil, meter: nil, meter_pattern: nil, lect_pairs: nil,
-                           lect_target: nil, script: nil, within: nil, date_basis: nil)
+                           lect_target: nil, script: nil, within: nil, date_basis: nil,
+                           exclude_sources: nil, only_sources: nil)
         dataset = @catalog[:passages]
                   .join(:documents, id: Sequel[:passages][:document_id])
                   .join(:sources, id: Sequel[:documents][:source_id])
@@ -167,6 +168,11 @@ module Nabu
                   .exclude(superseded_live_passage)
         dataset = dataset.where(Sequel[:sources][:slug] => source) if source
         dataset = dataset.where(Sequel[:sources][:slug] => sources) if sources && !sources.empty?
+        # The index tier (Query::TierScope): catalog-side only — a keyed
+        # lookup of each hit's source, never a MATCH conjunct (a negative
+        # `source :` conjunct reads the print tier's whole posting lists).
+        dataset = dataset.exclude(Sequel[:sources][:slug] => exclude_sources) if exclude_sources&.any?
+        dataset = dataset.where(Sequel[:sources][:slug] => only_sources) if only_sources
         dataset = dataset.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(license_expr => license) if license
         dataset = timeline_conjuncts(dataset, from: from, to: to, place: place, date_basis: date_basis)

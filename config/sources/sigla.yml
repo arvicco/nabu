@@ -15,3 +15,5 @@ sigla:   # P142, 02-sources row 303
   # standalone signs. Language lab (no nabu-lects anchor yet — lect
   # pending); the Minoan ceramic-phase period bands through
   # config/period_bands.yml.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

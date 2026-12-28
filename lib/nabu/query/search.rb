@@ -8,6 +8,7 @@ require_relative "../store/loan_index"
 require_relative "../tibetan_words"
 require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
+require_relative "tier_scope"
 require_relative "colonial_spelling"
 require_relative "tibetan_romanization"
 require_relative "lect_filter"
@@ -291,6 +292,28 @@ module Nabu
       # +places+ (P75 C-1) is the nabu-places registry read seam
       # (Nabu::Places or nil) feeding --place name resolution; the place
       # index and crosswalk lanes read the catalog and need no seam.
+      # The index tier this searcher reads (Query::TierScope::Scope, or nil
+      # = both tiers, the behaviour before tiers): its catalog-side filter
+      # joins every search's filter set.
+      attr_accessor :tier_scope
+
+      # The one bounded probe a short page makes into the OTHER tier
+      # (Query::TierScope): postings read in corpus order, at most this many.
+      # const: a bounded honesty probe, not a census — 2,000 postings keyed against the catalog stay sub-second
+      TIER_PROBE_CEILING = 2_000
+
+      # Does +other+ (a TierScope::Scope) hold a match for the last plain
+      # #run's query under the same filters? One corpus-order walk, limit 1,
+      # bounded by TIER_PROBE_CEILING; false when no plain run preceded it.
+      def other_tier_match?(other)
+        run = @folded_run or return false
+        filters = run.fetch(:filters).except(:exclude_sources, :only_sources).merge(other.filters)
+        rows, = lanes_walk(walk_lanes(run.fetch(:variants), nil), catalog_side_filters(filters),
+                           limit: 1, page_size: SCAN_MODE_PAGE, ceiling: TIER_PROBE_CEILING,
+                           index_match: index_match_filter(filters))
+        rows.any?
+      end
+
       def initialize(catalog:, fulltext:, term_frequency: nil, rng: ::Random.new, tibetan_words: :auto,
                      lects: :auto, places: nil)
         @catalog = catalog
@@ -842,7 +865,7 @@ module Nabu
           facets: facets, source: source, sources: sources, loans: loans,
           meter: meter, meter_pattern: meter_pattern,
           script: script_code(script), within: within_spec(within),
-          date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect))
+          date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect), @tier_scope&.filters || {})
       end
 
       # The Buckwalter shelves: their search form is the Arabic the stored
@@ -971,7 +994,10 @@ module Nabu
         # then sorted for presentation — id order reads as corpus order.
         page = page.sort_by { |row| row.fetch(:passage_id) } unless ranked
         window_exhausted = hits.size >= inner_limit
-        if urn.nil? && page.size < limit && filters_active?(filters) && (window_exhausted || !ranked)
+        # An index-side filter (+index_match+) thins a sample as much as a
+        # catalog-side one: a short sampled page under it is completed too.
+        if urn.nil? && page.size < limit && (filters_active?(filters) || (index_match && !ranked)) &&
+           (window_exhausted || !ranked)
           return completed_page(page, walk_lanes(variants, cjk), filters, limit: limit, ranked: ranked,
                                                                           walk_ceiling: walk_ceiling,
                                                                           index_match: index_match)
@@ -994,7 +1020,9 @@ module Nabu
                                                    ceiling: walk_ceiling, index_match: index_match, seen: seen)
         page += extra
         page = page.sort_by { |row| row.fetch(:passage_id) } unless ranked
-        @rank_note = ranked ? WALK_NOTE : SAMPLED_WALK_NOTE
+        # Under in-MATCH filters only, a walk that found nothing the sample
+        # lacked leaves the page as drawn, and the note stays the sample's.
+        @rank_note = ranked ? WALK_NOTE : SAMPLED_WALK_NOTE unless extra.empty? && !filters_active?(filters)
         @incomplete_hint = walk_truncated_hint(walked) if walked
         page
       end
@@ -1166,7 +1194,7 @@ module Nabu
 
       def filters_active?(filters)
         %i[lang license from to place source loans meter meter_pattern lect_pairs lect_target
-           script within date_basis].any? { |key| filters[key] } ||
+           script within date_basis exclude_sources only_sources].any? { |key| filters[key] } ||
           (filters[:facets] || {}).any? || Array(filters[:sources]).any?
       end
 
@@ -1512,16 +1540,26 @@ module Nabu
       # corpus-order READING of an unbiased corpus-wide draw.
       def sampled_hits(match, inner_limit:, index_match:)
         match = "(#{match}) AND #{index_match}" if index_match
-        max_rowid = @fulltext[Store::Indexer::TABLE].max(Sequel.lit("rowid"))
-        return [] unless max_rowid
+        draws = inner_limit * SAMPLE_ATTEMPTS
+        # Under an index-side filter the matches may be few: when no more
+        # than the draws would cost, they are read in one pass and the
+        # sample is drawn from them whole — each draw is a seek through the
+        # filter's long posting lists (1,200 seeks were 8.5 s for "wrath"
+        # in perseus-greek's English, 809 matches, 2026-12-27).
+        if index_match
+          pool = filtered_pool(match, draws)
+          return pool.sample(inner_limit, random: @rng) if pool.size <= draws
+        end
+        low, high = sample_bounds(match, index_match)
+        return [] unless high
 
         seen = {}
-        (inner_limit * SAMPLE_ATTEMPTS).times do
+        draws.times do
           break if seen.size >= inner_limit
 
           row = @fulltext[Store::Indexer::TABLE]
                 .where(Sequel.lit("passages_fts MATCH ?", match))
-                .where(Sequel.lit("rowid >= ?", @rng.rand(1..max_rowid)))
+                .where(Sequel.lit("rowid >= ?", @rng.rand(low..high)))
                 .select(Store::Indexer.fts_passage_id_expression(@fulltext))
                 .order(Sequel.lit("rowid")).limit(1).first
           seen[row[:passage_id]] ||= row if row
@@ -1532,6 +1570,32 @@ module Nabu
         # fraction of the sample, the head-bias this sampler exists to kill.
         # The caller sorts the FINAL page for presentation.
         seen.values
+      end
+
+      # Up to +cap+ + 1 of the filtered match's postings in rowid order (one
+      # read): the whole match set when it holds no more than +cap+.
+      def filtered_pool(match, cap)
+        @fulltext[Store::Indexer::TABLE]
+          .where(Sequel.lit("passages_fts MATCH ?", match))
+          .select(Store::Indexer.fts_passage_id_expression(@fulltext))
+          .order(Sequel.lit("rowid")).limit(cap + 1).all
+      end
+
+      # The rowid range the sample's anchors are drawn over. Unfiltered,
+      # the whole index. Under an index-side filter (--source, --lang) the
+      # matching postings can sit in one narrow stretch of the index —
+      # one shelf's rows — and anchors spread over the whole of it nearly
+      # all missed, leaving a page of a handful of hits; so the anchors
+      # are drawn between the filtered match's first and last postings
+      # (two posting seeks). [nil, nil] when nothing matches.
+      def sample_bounds(match, index_match)
+        table = @fulltext[Store::Indexer::TABLE]
+        return [1, table.max(Sequel.lit("rowid"))] unless index_match
+
+        matching = table.where(Sequel.lit("passages_fts MATCH ?", match))
+        ["rowid", "rowid DESC"].map do |order|
+          matching.order(Sequel.lit(order)).limit(1).select_map(Sequel.lit("rowid")).first
+        end
       end
 
       # The passage ids +variants+' MATCH selects (+index_match+ composed),
@@ -1715,10 +1779,34 @@ module Nabu
       end
 
       def stored_snippet(row, query, exact:, word:)
+        terms, ranked = snippet_locators(query, exact: exact)
         Nabu::Query::StoredSnippet.build(text: row.fetch(:text), language: row.fetch(:language),
-                                         terms: word_terms(query, exact: exact), exact: exact, word: word,
-                                         preferred: exact ? [] : phrase_terms(query))
+                                         terms: terms, exact: exact, word: word,
+                                         preferred: exact ? [] : phrase_terms(query), rarest_first: ranked)
       end
+
+      # The snippet's locators for +query+ — [terms, ranked]: its words (a
+      # trailing prefix-* kept, so the mark runs to the word's end), rarest
+      # first by the index's own document frequencies when it has two or
+      # more, so the window opens at the rarest word and not at the
+      # earliest ("of" before "wrath"). Once per query: a handful of
+      # vocabulary seeks. Unranked (query order) when the vocabulary cannot
+      # be read.
+      def snippet_locators(query, exact:)
+        (@snippet_locators ||= {})[[query, exact]] ||= begin
+          terms = exact ? query.to_s.split : query.to_s.tr('"', " ").split.reject { |token| token.delete("*").empty? }
+          frequencies = terms.size > 1 && @term_frequency.respond_to?(:document_frequencies) &&
+                        @term_frequency.document_frequencies(terms.map { |term| locator_form(term) }.uniq)
+          if frequencies
+            [terms.each_with_index.sort_by { |term, i| [frequencies.fetch(locator_form(term), 0), i] }.map(&:first),
+             true]
+          else
+            [terms, false]
+          end
+        end
+      end
+
+      def locator_form(term) = Nabu::Normalize.search_form(term.sub(/\*+\z/, ""), language: nil)
 
       # -- the Tibetan word-grain post-filter (P54-4) -------------------------
       # WHERE it hooks: the assembled page, after the folded/verified paths

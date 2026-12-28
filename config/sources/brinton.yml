@@ -21,3 +21,5 @@ brinton:
   # Brinton's English as "-en" siblings, never mixed in. Public domain, the
   # Gutenberg packaging stripped → open.
   sync_policy: manual
+  tier: core
+  tier_reason: "record: colonial manuscript texts of Nahuatl, Kaqchikel and Yucatec Maya in Brinton's 1880s editions"

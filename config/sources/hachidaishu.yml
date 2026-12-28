@@ -20,3 +20,5 @@ hachidaishu:
   # tokens are a gold lemma layer (hand annotation, no lemma_tier line).
   # The tag is immutable → frozen; a later release is a re-pin decision.
   sync_policy: frozen
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

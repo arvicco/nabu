@@ -16,3 +16,5 @@ cy-wikisource:   # P140, 02-sources row 298
   # the Rhagymadrodd/Cynhwysiad apparatus skip → census fetch 321 docs / 40,126 passages. Language
   # cym; metadata orthography original / modernized (Cyfres y Fil) /
   # unstated. Texts PD; transcription layer CC BY-SA 4.0.
+  tier: print
+  tier_reason: "early-modern print: Welsh texts held as their 16th–18th-century prints"

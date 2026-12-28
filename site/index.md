@@ -17,7 +17,8 @@ license it is held under.
 <div class="doors">
 <section class="door">
 <p class="door-title">What does it hold for my field?</p>
-<p>The library is arranged as {{ site.data.desks | size }} research desks,
+<p>The library is arranged as {{ site.data.desks | size }} research
+<a href="{{ '/glossary/' | relative_url }}#desk">desks</a>,
 one for each field. The table below names the main holdings; each
 <a href="{{ '/axis/' | relative_url }}">desk page</a> lists its shelves,
 their licences and the commands that read them.</p>
@@ -56,8 +57,8 @@ opens the library in your web browser:
 Every desk, the comparative Indo-European, Ethiopic and Baltic desks among them, is listed
 [below](#find-your-desk). Everything is stored as plain files plus SQLite
 on the reader's own disk: it is searchable by word or by dictionary
-lemma, citable to the exact verse or tablet line, explicit about every
-text's licence, and rebuildable from its canonical sources at any time.
+[lemma]({{ '/glossary/' | relative_url }}#lemma), citable to the exact verse or tablet line, explicit about every
+text's [licence]({{ '/glossary/' | relative_url }}#licence-class), and rebuildable from its canonical sources at any time.
 Because the library also exposes a read-only
 [Model Context Protocol server]({{ '/mcp/' | relative_url }}), the AI
 assistants a researcher already uses can search, quote, and cite the
@@ -105,12 +106,12 @@ tablets of the late fourth millennium BCE to Meiji-era Japanese.
 ({{ top1.millions }} million passages)**, ahead of {{ name2 }}
 ({{ top2.millions }} million) and {{ name3 }} ({{ top3.millions }}
 million). Beneath every shelf runs the
-**lect layer**: historical-stage ladders, stage-aware search, and honest
+**[lect]({{ '/glossary/' | relative_url }}#lect) layer**: historical-stage ladders, stage-aware search, and honest
 reconstruction display through the
 [nabu-lects](https://arvicco.github.io/nabu-lects) registry.
 Together with **{{ census.dictionary_entries_display }} dictionary
 entries** across {{ census.dictionary_shelves }} reference shelves and
-**{{ census.gold_lemmas_m }} million gold-standard lemma annotations in
+**{{ census.gold_lemmas_m }} million [gold-standard]({{ '/glossary/' | relative_url }}#gold-and-silver) lemma annotations in
 {{ census.gold_languages }} languages** (a further
 {{ census.silver_lemmas_m }} million machine-suggested annotations are
 carried at an honestly labelled silver tier). All
@@ -140,7 +141,7 @@ where every wave is told and dated:
 
 One illustration, pasted from a live run (24 December 2026; trimmed lines
 are marked). A single Gospel citation rendered across the aligned
-witnesses — Greek editions and manuscripts, Latin, Gothic, Old Church
+[witnesses]({{ '/glossary/' | relative_url }}#witness) — Greek editions and manuscripts, Latin, Gothic, Old Church
 Slavonic, Old English, Coptic, Syriac, medieval Castilian and more — each
 carrying its license label. The first line counts the registered
 witnesses that attest this verse; a manuscript that breaks off before
@@ -230,5 +231,11 @@ surface carries its license class.
   as they read, and a walk-through for each field, from the classicist
   and the papyrologist to the Turkologist and the Uralicist, on its desk
   page.
+- [How Nabu compares]({{ '/compare/' | relative_url }}) — Nabu beside
+  Perseus and Scaife, Oracc, the TLG, Sketch Engine, CLTK and Logeion:
+  what each does that the other does not.
+- [Glossary]({{ '/glossary/' | relative_url }}) — the few house terms
+  these pages use: lemma, gold and silver, lect, URN, witness, desk,
+  licence class.
 - [About]({{ '/about/' | relative_url }}) — what this project is, who it is
   for, and how it is built.

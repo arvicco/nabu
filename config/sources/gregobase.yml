@@ -20,3 +20,5 @@ gregobase:   # 02-sources row 382
   # passage = score element / verses block; text = the sung text, the raw
   # GABC rides each passage. Language lat by default, the vernacular rows by
   # upstream's version field (eng 722, vie 183, grc 21, pol 17 …).
+  tier: core
+  tier_reason: "older work: Gregorian chant dated by its modern editions"

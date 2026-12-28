@@ -12,3 +12,5 @@ inel-nganasan:   # 02-sources row 680
   # BY-NC-SA 4.0 (the record and the catalogue) → class nc. Fetched by
   # Range from the lite zip: the catalogue and the 236 transcriptions; the
   # catalogue's 240 archival texts without a transcript are skipped by rule.
+  tier: core
+  tier_reason: "record: fieldwork recordings of Nganasan"

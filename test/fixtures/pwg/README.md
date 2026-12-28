@@ -38,11 +38,15 @@ skipped-by-rule), the web-display zip `pwgweb1.zip`, the page-scan
 PDFs, and csl-orig's raw `v02/pwg/pwg.txt` (a pre-XML edit
 markup; not fetched).
 
-## Kept records (upstream lines 5, 29, 1039 of `pwg.xml`)
+## Kept records (upstream lines 5, 29, 1039, 6079, 6080, 65795 of `pwg.xml`)
 
 - L1 `a` (homonym 1) — the interjection: `<hom>`, `<is>` (IAST Sanskrit), `<ls>P. 1,1,14</ls>` (Pāṇini, an unmapped siglum)
 - L25 `aṃśumatī` — content-bearing `<div n="1">` senses, a ṚV range `ṚV. 8,96,13—<ls n="ṚV. 8,96,">15</ls>`, `<bot>`
 - L1035 `ajma` — the AWKWARD one: accented SLP1 inside `<s>` (`ajme^zu vA\jina^m` — `^` is not transcoded, as in MW), `<gk>` Greek comparandum, six `<ls n="ṚV.">` @n-restored citations
+
+- L6075 `arh` — added 2026-12-27: a verb whose pre-division paragraph is grammar, forms and citations (its one italic, `<i>ehren</i>`, stands after them); the gloss is the italic of sense 1〉
+- L6076 `arha` — added 2026-12-27: sense 1〉 is grammar only (`<lex>adj.</lex> <lex>f.</lex> <s>A</s>; am Ende eines <ab>comp.</ab>`); the meaning is the italic of 1〉a〉
+- L65237 `arhant` — added 2026-12-27: a supplement record that only cites (`1〉c〉 <s>arhattama</s> <ls>…</ls>`) — no gloss
 
 ## Recipe
 

@@ -20,3 +20,5 @@ celt:
   # "academic research and teaching only" → research_private.
   sync_policy: manual
   index_policy: inline   # inline because: the whole corpus (505 texts, about 63 MB of XML) is one slice, far under the in-place row budget
+  tier: core
+  tier_reason: "date line: 20.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

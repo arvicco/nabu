@@ -14,3 +14,5 @@ omoro-soshi:   # 02-sources row 788
   # 2026-12-26): 22 docs / 1,626 passages (ryu 1,609 · jpn 17): 1,554 songs
   # (1,553 numbered 1–1554 — 818 absent upstream — and book 17's unnumbered
   # 番外), 22 book titles, 33 headings, 17 colophon lines; 1 skipped by rule.
+  tier: core
+  tier_reason: "first record: the Omoro Sōshi, the oldest written record of Okinawan (Old Okinawan)"

@@ -21,3 +21,5 @@ bu-ajami:   # P124-1, 02-sources row 270
   # ha 20 · mnk 20 · fuf 20 · wo 20; place on 80 (Provenance), dates on
   # 33 (15 stated witness/typed dates + 18 authorship eras, composition
   # class), 0 parse errors.
+  tier: core
+  tier_reason: "record: Ajami manuscripts"

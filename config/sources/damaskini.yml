@@ -23,3 +23,5 @@ damaskini:
   # license_watch candidate (P16-5, owner decision — the CC BY-SA grant
   # lives on the CLARIN.SI record page, hdl 11356/1441):
   # license_watch: https://www.clarin.si/repository/xmlui/handle/11356/1441
+  tier: core
+  tier_reason: "record: manuscript damaskini of the pre-standard Balkan Slavic tradition"

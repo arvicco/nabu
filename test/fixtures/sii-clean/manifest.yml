@@ -96,3 +96,9 @@ files:
   - path: SII_B_clean/SII38/DHARMA_INSSIIv38p0i0029.xml
     url: https://raw.githubusercontent.com/erc-dharma/south-indian-inscriptions/7660810200c43d60b8d711e710e3b3a05a0e6ddf/SII_B_clean/SII38/DHARMA_INSSIIv38p0i0029.xml
     whole: true
+  - path: SII_B_clean/SII01/DHARMA_INSSIIv01p0i0097.xml
+    url: https://raw.githubusercontent.com/erc-dharma/south-indian-inscriptions/c3b9a7b2f5ba7214bbeea74c694ee063e5478b83/SII_B_clean/SII01/DHARMA_INSSIIv01p0i0097.xml
+    whole: true
+  - path: SII_A_raw/3out/15/~DHARMA_INSSIIv15p0i0465.xml
+    url: https://raw.githubusercontent.com/erc-dharma/south-indian-inscriptions/c3b9a7b2f5ba7214bbeea74c694ee063e5478b83/SII_A_raw/3out/15/%7EDHARMA_INSSIIv15p0i0465.xml
+    whole: true

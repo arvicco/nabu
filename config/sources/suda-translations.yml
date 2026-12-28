@@ -15,3 +15,5 @@ suda-translations:   # P154, 02-sources row 339
   # join key (26,041 of 31,341). LICENSE: the SOL home + rights pages
   # (read 2026-11-02): CC BY-NC-SA 1.0 over "all our entries, including
   # translations and annotations" → nc.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

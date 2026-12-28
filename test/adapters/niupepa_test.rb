@@ -210,6 +210,31 @@ class NiupepaTest < Minitest::Test
     end
   end
 
+  # Te Pipiwharauroa No 100 (specimens/39__100.xml, pages 1 and 12 of the
+  # real issue): page 12 serves its text after the first line as a UTF-16LE
+  # byte stream read one byte out of step — CJK, Glagolitic, Malayalam
+  # letters as served. The page is re-read, never filed as Māori garbage.
+  def test_a_page_served_as_shifted_utf16_is_read_back_into_its_maori
+    staged do |dir|
+      FileUtils.cp(File.join(ROOT, "specimens", "39__100.xml"), File.join(dir, "issues", "39__100.xml"))
+      doc = adapter.parse(adapter.discover(dir).find { |r| r.id == "#{URN}39__100" })
+      page = doc.find { |passage| passage.urn == "#{URN}39__100:p12" }
+      refute_nil page, "the shifted page still mints its passage"
+      refute_match(/[ഀ-ൿႠ-ჿⰀ-ⱟ　-鿿]/, page.text)
+      assert page.text.start_with?("TE PIPIWHARAUROA.\n\nHE TURE TUTURU.\n\n1. Kotahi putanga o TE PIPIWHARAUROA")
+      assert_includes page.text, "me te pane kiŋi, 3d." # the wide letter's high byte back in step
+      assert_includes page.text, "Printed and Published by H. W. WILLIAMS"
+      refute_includes page.text, "\r"
+      assert_equal 1, doc.metadata["pages_reencoded"]
+    end
+  end
+
+  def test_a_shifted_run_that_does_not_read_back_clean_is_left_unread
+    text = "TE PIPIWHARAUROA.\n#{([0x4800, 0x0100, 0x0100, 0x4500] * 10).pack('U*')}"
+    assert_equal [nil, :undecodable], Nabu::Adapters::NiupepaText.mend(text)
+    assert_equal ["Kei te pai.", :clean], Nabu::Adapters::NiupepaText.mend("Kei te pai.")
+  end
+
   # --- fetch (WebMock, no network) -----------------------------------------------
 
   # A crawl of a never-synced tree fetches its own list (the series page

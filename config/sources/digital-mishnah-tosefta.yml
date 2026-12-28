@@ -20,3 +20,5 @@ digital-mishnah-tosefta:   # 02-sources row 603
   # LICENSE) — the source class is research_private (private research only,
   # never served or redistributed). Hebrew stored byte-verbatim (hbo,
   # NFC-exempt).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

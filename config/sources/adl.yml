@@ -21,3 +21,5 @@ adl:   # 02-sources row 482
   # FRI volumes load; DSL and SATS m.v. volumes and any file the list does not
   # name are skipped by rule. #fetch materializes the list verbatim as
   # adl-copyright.html (declared in materialized_paths).
+  tier: core
+  tier_reason: "modern: Danish literature from Holberg on, its mass from 1800"

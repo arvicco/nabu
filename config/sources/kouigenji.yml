@@ -15,3 +15,5 @@ kouigenji:   # P108-3
   # (id + ／-joined lines); pb facs = NDL IIIF page images annotated
   # on each page's first line. Language jpn; lect posture claims the
   # Heian stage (jpn:emj) pending the registry mint.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

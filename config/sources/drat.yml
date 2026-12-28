@@ -19,3 +19,5 @@ drat:   # 02-sources row 480
   # (titles, purpose categories, authorities), century-weight dates,
   # alleged provenance, archive, support, language, hand. LICENCE: the
   # Zenodo record's cc-by-4.0 → attribution.
+  tier: core
+  tier_reason: "date line: Egyptian ritual and alchemical texts of 2000 BCE–1100 CE"

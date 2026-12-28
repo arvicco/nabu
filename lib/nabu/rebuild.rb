@@ -303,6 +303,12 @@ module Nabu
       profile.measure(scope: RebuildProfile::CORPUS, stage: :sign_concordances) do
         Store::SignConcordances.rebuild!(catalog: db, canonical_dir: @config.canonical_dir)
       end
+      # The Han dictionary keys: f(canonical/unihan) — an absent cone
+      # yields the honest empty table.
+      progress&.stage("han keys")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :han_keys) do
+        Store::HanKeys.rebuild!(catalog: db, canonical_dir: @config.canonical_dir)
+      end
       # P89-1 (owner ruling option c): the corpus builders just ran against the current
       # code — mint their sentinel so an incremental run can skip them
       # honestly until a builder file actually changes.
@@ -430,6 +436,12 @@ module Nabu
       progress&.stage("century terms")
       profile.measure(scope: RebuildProfile::CORPUS, stage: :century_terms) do
         Store::CenturyTermWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
+      end
+      # The sign search index (Store::SignSearch): the replayed shelves and
+      # the held sign lists, each glyph weighed by the postings just built.
+      progress&.stage("sign search")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :sign_search) do
+        Store::SignSearch.rebuild!(catalog: db, canonical_dir: @config.canonical_dir, fulltext_path: fulltext_path)
       end
       # P70-3b (the derivability contract): the links instrument is DERIVED —
       # every slug-scoped reference producer (the sync-time lane replayed

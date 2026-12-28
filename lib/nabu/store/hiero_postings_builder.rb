@@ -53,11 +53,15 @@ module Nabu
 
       module_function
 
+      # Tallies first, then the old rows replaced in one transaction
+      # (BuilderWrite): a walk that finds no file where the last build held
+      # rows leaves them and fails; on a fresh catalogue an absent cone is
+      # the honest empty table.
       def rebuild!(catalog:, canonical_dir:, progress: nil)
-        catalog[TABLE].delete if catalog.table_exists?(TABLE)
-        files = hiero_files(canonical_dir)
         remainder = { notes: 0, graphien: 0, screened: Hash.new(0) }
-        return summary(0, [], [], remainder) if files.empty?
+        return summary(0, [], [], remainder) unless catalog.table_exists?(TABLE)
+
+        files = hiero_files(canonical_dir)
 
         tallies = new_tallies
         code_tallies = new_tallies
@@ -71,7 +75,10 @@ module Nabu
         end
         rows = tallies.keys.sort.map { |glyph| { glyph: glyph, code: nil, **tallies[glyph] } }
         code_rows = code_tallies.keys.sort.map { |code| { glyph: nil, code: code, **code_tallies[code] } }
-        (rows + code_rows).each_slice(2_000) { |slice| catalog[TABLE].multi_insert(slice) }
+        BuilderWrite.replace!(catalog, builder: "hiero postings", rows: -> { catalog[TABLE] }) do
+          catalog[TABLE].delete
+          (rows + code_rows).each_slice(2_000) { |slice| catalog[TABLE].multi_insert(slice) }
+        end
         summary(scanned, rows, code_rows, remainder)
       end
 

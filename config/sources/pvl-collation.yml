@@ -16,3 +16,5 @@ pvl-collation:   # 02-sources row 605
   # files the thirteen under the work "pvl" so align lines them up.
   # LICENSE: the repository has no licence file; the project site marks its
   # pages "Creative Commons BY-NC-SA 3.0 Unported License" → nc.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

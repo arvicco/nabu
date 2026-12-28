@@ -20,3 +20,5 @@ itkc:
   # 제공신청 — the P78-7 scout report).
   license_watch: https://www.data.go.kr/data/15022432/fileData.do
   sync_policy: manual
+  tier: core
+  tier_reason: "older work: Korean classical collected works, a tradition older than their printing"

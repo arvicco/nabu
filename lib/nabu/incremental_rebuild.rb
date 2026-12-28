@@ -416,6 +416,11 @@ module Nabu
         ledgered_stage(ledger, "century_terms") do
           Store::CenturyTermWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
         end
+        # The sign search index reads the replayed shelves and the postings.
+        progress&.stage("sign search")
+        ledgered_stage(ledger, "sign_search") do
+          Store::SignSearch.rebuild!(catalog: db, canonical_dir: @config.canonical_dir, fulltext_path: fulltext_path)
+        end
       end
       # The links stage rides AFTER the index has settled (heal + stage
       # reconciliation), exactly as in the full rebuild: parallels mines
@@ -787,6 +792,10 @@ module Nabu
       progress&.stage("sign concordances")
       ledgered_stage(ledger, "sign_concordances") do
         Store::SignConcordances.rebuild!(catalog: db, canonical_dir: @config.canonical_dir)
+      end
+      progress&.stage("han keys")
+      ledgered_stage(ledger, "han_keys") do
+        Store::HanKeys.rebuild!(catalog: db, canonical_dir: @config.canonical_dir)
       end
       [axes, facets]
     end

@@ -202,7 +202,11 @@ module Nabu
       entries per stage (--long: all). --dictionary leaves the section out.
 
       --lang grc|lat|ang|san|chu|sla-pro|ine-pro|gem-pro restricts to one
-      shelf; --limit caps the entries.
+      language; its kin in the language registry answer after it — the
+      nearest ancestor's and the descendants' dictionaries, each entry
+      labelled with the language whose dictionary it is (--lang xtg,
+      Transalpine Gaulish, also reads the Gaulish dictionaries); --limit
+      caps the entries.
 
       Order (config/define_ranking.yml, each line reasoned): every match
       is ranked before any is cut — the standard dictionary of a language
@@ -215,10 +219,12 @@ module Nabu
       lookup rule also reached, named with its rule — the Sanskrit form
       table (arhat read as a form of arha, arhant, arh), the Sanskrit
       stem/nominative rule, the Tibetan verb table, the Latin spelling
-      variants; there is no prefix or truncation matching. Inside a word,
-      its languages: the language the rule reads first, the same letters
-      in other languages after it ("same letters in another language"),
-      one family's languages and a language's stages together. Inside a
+      variants; there is no prefix or truncation matching. A rule's table
+      answers for its own language only (the Sanskrit tables reach
+      Sanskrit shelves, the Tibetan table Tibetan ones); the same letters
+      in another language answer when typed as they are. Inside a word,
+      its languages: one family's languages and a language's stages
+      together. Inside a
       language, its senses: glosses equal or contained in one another
       (case, marks, punctuation and parenthesised remarks aside) are one
       row with every dictionary giving it ("every month — 3 oracc
@@ -321,7 +327,10 @@ module Nabu
                      desc: "Look up by MEANING instead of a headword: the --lang headwords whose short gloss or " \
                            "leading senses carry WORD (whole word) — defined as WORD first, then among the " \
                            "senses, then mentions; every language without --lang once the meaning index is built"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def define(*lemma_parts)
+      return print_tool_json("define", lemma_parts.join(" ")) if options[:json]
+
       lemma = lemma_parts.join(" ").strip
       return define_by_meaning(options[:meaning], lemma: lemma) if options[:meaning]
 
@@ -397,7 +406,9 @@ module Nabu
       print_define_overview(lookup, catalog: catalog)
       print_define_results(lemma, lookup.entries, catalog: catalog)
       print_define_hidden(lookup, cap: per_dictionary)
-      print_define_stages(catalog, lookup.entries) unless dictionary
+      # The stages are joined from the language asked for: a kin shelf's
+      # entry above stays in the stage section with its stated relation.
+      print_define_stages(catalog, lookup.entries.reject(&:kin)) unless dictionary
       # A precompiled form table absent or stale: the answer stands, and
       # the card names the whole-file read it paid for (Query::FormTables).
       lookup.hints.each { |hint| say "note: #{hint}" }
@@ -459,7 +470,17 @@ module Nabu
     option :long, type: :boolean, default: false,
                   desc: "Expand every truncated cognate list in full, grouped by language " \
                         "(compact is the default; MCP nabu_etym stays bounded)"
+    option :descent, type: :boolean, default: false,
+                     desc: "Also print the line of descent as a tree (the Descent screen's drawing)"
+    option :entry, type: :string, banner: "URN",
+                   desc: "Draw the line of descent from this entry (implies --descent)"
+    option :expand, type: :string, banner: "NODE",
+                    desc: "Open one node's further descendants in the line of descent (a node id; " \
+                          "implies --descent)"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def etym(*lemma_parts)
+      return print_tool_json("etym", lemma_parts.join(" ")) if options[:json]
+
       lemma = lemma_parts.join(" ").strip
       raise Thor::Error, "etym: give a lemma (e.g. богъ, guþ) or *reconstruction" if lemma.empty?
 
@@ -489,6 +510,7 @@ module Nabu
         print_etym_fallback(lemma, entries, shelves: query.crosswalk_shelves)
       else
         print_etym_results(results)
+        print_etym_descent(catalog, fulltext, results) if options[:descent] || options[:entry] || options[:expand]
       end
     ensure
       catalog&.disconnect
@@ -502,8 +524,9 @@ module Nabu
       the passages themselves, so the card is instant at any corpus size.
 
       - FIRST / LAST attested century, each with its date basis: "artifact"
-        (the object/witness date the source asserts) or "composition"
-        (author-era dating). A document's century is the MIDPOINT of its
+        (the object/witness date the source asserts), "composition"
+        (the work's date or attributed era) or "lifetime" (the author's
+        life span). A document's century is the MIDPOINT of its
         date envelope (300–30 BCE buckets as 2nd c. BCE).
       - The per-century curve, gold (verified annotation) and silver
         (automatic lemmatization) kept apart: attestations / documents per
@@ -527,7 +550,8 @@ module Nabu
       --earliest N prints, after the span line, the N earliest attesting
       PASSAGES themselves — oldest first, each document in the century the
       card gives it, then by its dated row — each with its date and the
-      date's basis (composition, artifact, edition, silver estimate…) and a
+      date's basis (composition, author's lifetime, artifact, edition's
+      print year, silver estimate…) and a
       caution where the reading rests on automatic (silver) lemmatization.
       Attestations in undated documents sort last and are counted. The
       same order as `search --lemma FORM --sort date`.
@@ -553,7 +577,12 @@ module Nabu
                   desc: "Scope to one language (lat, grc…; --language is an alias)"
     option :earliest, type: :numeric, banner: "N",
                       desc: "Print the N earliest attesting passages (date and basis on each) instead of the curve"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
+    option :save, type: :string, banner: "NAME",
+                  desc: "Save the result set as NAME (query, filters, library state, total, addresses): nabu rerun NAME"
     def lemma(form)
+      return print_tool_json("lemma", form) if options[:json]
+
       earliest = options[:earliest]&.to_i
       raise Thor::Error, "lemma: --earliest takes a positive count" if earliest && !earliest.positive?
 
@@ -753,7 +782,7 @@ module Nabu
       def earliest_date(date)
         return "undated" if date.nil? || !date.dated?
 
-        "#{date.span || Nabu::Timeline.century_label(date.century)} (#{date.date_class || 'artifact'})"
+        "#{date.span || Nabu::Timeline.century_label(date.century)} (#{Nabu::Query::DateBasis.label(date.date_class)})"
       end
 
       def print_earliest_footer(hits, undated)
@@ -776,7 +805,8 @@ module Nabu
       def lemma_span(result)
         return "no dated attestation (every attestation is undated)" unless result.first
 
-        edge = ->(point) { "#{point.label}#{" (#{point.bases.join(', ')})" if point.bases.any?}" }
+        words = ->(point) { point.bases.map { |basis| Nabu::Query::DateBasis.label(basis) }.join(", ") }
+        edge = ->(point) { "#{point.label}#{" (#{words.call(point)})" if point.bases.any?}" }
         return "attested in #{edge.call(result.first)} only" if result.first.century == result.last.century
 
         "first attested #{edge.call(result.first)} · last #{edge.call(result.last)}"
@@ -934,6 +964,7 @@ module Nabu
         links.each do |link|
           gloss = link.gloss ? " — #{truncate_line(link.gloss, 70)}" : ""
           say "    #{link.slug}: #{link.headword}#{gloss}  #{link.urn}"
+          say "      (#{link.note})" if link.note
         end
       end
 
@@ -1275,6 +1306,7 @@ module Nabu
       def print_define_language(language)
         name = language.lect_name || language.language_name || language.language
         alike = language.look_alike ? " — same letters in another language" : ""
+        alike += " — #{language.kin}" if language.kin
         count = language.entries == 1 ? "1 entry" : "#{language.entries} entries"
         count += ", #{language.dictionaries.size} dictionaries" if language.dictionaries.size > 1
         say "  #{name} [#{language.language}]#{alike} — #{count}"
@@ -1453,6 +1485,7 @@ module Nabu
         say "  gloss: #{result.gloss}" if result.gloss
         # Reached through another script or spelling: the key that matched.
         say "  #{result.matched}" if result.matched
+        say "  #{result.kin}" if result.kin
         print_entry_facets(result.facets)
         print_etymon_line(result.etymons)
         say ""
@@ -1666,6 +1699,17 @@ module Nabu
       # shelf-visited walk: богъ → *bogъ ← *bogù ← *bʰag-). A loan edge
       # labels its arrow: "←(loan)". --long expands the cognate lists; the
       # chain itself is already bounded (each shelf enters once per walk).
+      # --descent / --entry / --expand: the line of descent the Descent
+      # screen draws (Query::EtymDescent), as an indented tree.
+      def print_etym_descent(catalog, fulltext, results)
+        tree = Nabu::Query::EtymDescent.new(catalog: catalog, fulltext: fulltext, lects: @lects)
+                                       .build(results, expand: options[:expand], entry: options[:entry])
+        return if tree.nil?
+
+        say ""
+        Nabu::Query::EtymDescent.text_lines(tree).each { |line| say line }
+      end
+
       def print_etym_results(results)
         results.each_with_index do |result, index|
           say "" if index.positive?

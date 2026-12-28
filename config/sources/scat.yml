@@ -20,3 +20,5 @@ scat:
   # release is frozen → sync_policy manual. The DIACU dataset (Cassese et
   # al. 2025) re-packages 25 of these texts; they are held here, from the
   # primary.
+  tier: core
+  tier_reason: "record: Russian hagiographic manuscripts"

@@ -3,6 +3,7 @@
 require "json"
 
 require_relative "adapters/ndl_kotenseki"
+require_relative "store/builder_write"
 
 module Nabu
   # The honkoku ← ndl-kotenseki catalog join. A honkoku v3 material whose
@@ -48,7 +49,11 @@ module Nabu
       census = Adapters::NdlKotenseki.census_table(@census_path)
       joined = 0
       unmatched = 0
-      @catalog.transaction do
+      # In the catalogue's write window, retried on a busy catalogue
+      # (Store::BuilderWrite). An absent census strips the joined records
+      # on purpose (db/ stays f(canonical): no census, no record), so this
+      # join has no empty check.
+      Store::BuilderWrite.write!(@catalog, builder: "honkoku ndl catalog") do
         @catalog[:documents].where(source_id: source_id).select_map(%i[id metadata_json]).each do |id, json|
           metadata = JSON.parse(json.to_s.empty? ? "{}" : json)
           pid = metadata["manifest"].to_s.strip[NDL_MANIFEST, 1]

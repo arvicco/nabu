@@ -53,6 +53,29 @@ class WorkDatesTest < Minitest::Test
     Nabu::WorkDates.reset!
   end
 
+  # The table reaches past the first 96 works into the dated canon: the
+  # Latin and Greek works a standard handbook dates, each row cited.
+  def test_the_shipped_table_dates_the_major_canon
+    Nabu::WorkDates.reset!
+    dates = Nabu::WorkDates.default
+    assert_operator dates.rows.size, :>=, 250
+    expect = {
+      "urn:cts:greekLit:tlg0014.tlg018" => [-330, -330], # Demosthenes, On the Crown
+      "urn:cts:greekLit:tlg0026.tlg003" => [-330, -330], # Aeschines, Against Ctesiphon
+      "urn:cts:latinLit:phi0914.phi0011" => [-27, -25], # Livy, book 1
+      "urn:cts:latinLit:phi0474.phi034" => [-45, -45], # Cicero, Pro rege Deiotaro
+      "urn:cts:latinLit:stoa0058.stoa001" => [523, 524], # Boethius, Consolation
+      "urn:cts:greekLit:tlg0526.tlg001" => [93, 94] # Josephus, Jewish Antiquities
+    }
+    expect.each do |urn, years|
+      row = dates.lookup(urn)
+      refute_nil row, urn
+      assert_equal years, [row.not_before, row.not_after], urn
+    end
+  ensure
+    Nabu::WorkDates.reset!
+  end
+
   def test_siblings_name_a_tabled_work_and_end_any_pattern_with_a_star
     work = { "urn:cts:latinLit:phi0690.phi003" => row }
     assert_raises(Nabu::WorkDates::ConfigError) do

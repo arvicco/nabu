@@ -28,3 +28,5 @@ etcbc-syriac:   # P153, 02-sources row 329
   # the Zenodo record's license field says cc-by-4.0, which conflicts with
   # the repository and is NOT followed — the ETCBC directorate stated by
   # email 2026-10-15 that all ETCBC data is CC BY-NC.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

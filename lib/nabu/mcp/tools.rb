@@ -35,6 +35,7 @@ require_relative "../query/align"
 require_relative "../query/collation"
 require_relative "../query/define"
 require_relative "../query/define_groups"
+require_relative "../query/cited_by"
 require_relative "../query/word_stages"
 require_relative "../query/etym"
 require_relative "../query/etym_descent"
@@ -45,6 +46,8 @@ require_relative "../query/sign_card"
 require_relative "../query/entities"
 require_relative "../query/name_forms"
 require_relative "../query/source_scope"
+require_relative "../query/list"
+require_relative "../query/browse"
 require_relative "../lects"
 require_relative "../pleiades"
 require_relative "../sign_list"
@@ -261,6 +264,7 @@ module Nabu
       require_relative "tools/show"
       require_relative "tools/concord"
       require_relative "tools/align"
+      require_relative "tools/align_witnesses"
       require_relative "tools/define"
       require_relative "tools/etym"
       require_relative "tools/cognates"
@@ -276,7 +280,10 @@ module Nabu
       require_relative "tools/keywords"
       require_relative "tools/status"
       require_relative "tools/labels"
+      require_relative "tools/passage_connections"
+      require_relative "tools/list"
       require_relative "equivalent_command"
+      require_relative "tool_briefs"
 
       # The tool table. P8-3 adds nabu_concord (a KWIC formatter over the same
       # Query classes) as a fourth entry with its own handler; P15-1 adds
@@ -327,6 +334,8 @@ module Nabu
                                input_schema: COLLOCATES_SCHEMA, handler: :collocates },
         "nabu_keywords" => { title: "Keywords of one subcorpus against another", description: KEYWORDS_DESCRIPTION,
                              input_schema: KEYWORDS_SCHEMA, handler: :keywords },
+        "nabu_list" => { title: "Browse documents, authors and works", description: LIST_DESCRIPTION,
+                         input_schema: LIST_SCHEMA, handler: :list_browse },
         "nabu_status" => { title: "Corpus coverage status", description: STATUS_DESCRIPTION,
                            input_schema: STATUS_SCHEMA, handler: :status }
       }.freeze
@@ -444,11 +453,16 @@ module Nabu
       # readOnlyHint true — the surface opens the stores read-only and has no
       # write tools — and the title rides there too for clients that read the
       # display name only from the annotations.
+      #
+      # What is served is the brief (ToolBriefs): the short description and
+      # parameter lines, plus the `help` parameter whose answer is the full
+      # text held here (#help_answer).
       def definitions
         TOOLS.map do |name, tool|
           title = tool.fetch(:title)
-          { name: name, title: title, description: tool.fetch(:description),
-            inputSchema: input_schema(name, tool), annotations: { title: title, readOnlyHint: true } }
+          ToolBriefs.brief({ name: name, title: title, description: tool.fetch(:description),
+                             inputSchema: input_schema(name, tool),
+                             annotations: { title: title, readOnlyHint: true } })
         end
       end
 
@@ -457,13 +471,32 @@ module Nabu
       def call(name, arguments)
         tool = TOOLS[name] or raise UnknownTool, "Unknown tool: #{name}"
         raise InvalidArguments, "arguments must be an object" unless arguments.is_a?(Hash)
+        return help_answer(name, tool) if arguments["help"] == true
 
+        arguments = arguments.except("help")
         reject_unknown_arguments!(name, tool, arguments)
+        reject_non_integers!(name, tool, arguments)
         refuse_staged_language!(name, arguments)
         with_library_state(with_command(name, arguments, with_grace { send(tool.fetch(:handler), arguments) }))
       rescue Query::LanguageStage::Refused => e
         raise InvalidArguments, e.message
+      rescue InvalidArguments, UnknownTool
+        raise
+      rescue StandardError => e
+        unexpected_failure(name, e)
       end
+
+      # An error no tool expected (a fault in the code, a store gone odd):
+      # answered as a plain tool error naming what failed, never a crash
+      # of the server or a stack trace on the wire. Every surface that
+      # calls a tool (the stdio server, the HTTP transport, the pages)
+      # goes through #call, so this is the one place it is caught.
+      def unexpected_failure(name, error)
+        message = error.message.to_s.lines.first.to_s.strip
+        message = error.class.name.to_s.split("::").last if message.empty?
+        tool_error("#{name} failed: #{message}")
+      end
+      private :unexpected_failure
 
       # The tools whose `lang` takes a stage (lat:med) and apply it as the
       # lect filter's rule (Query::LanguageStage); every other tool with a
@@ -472,6 +505,12 @@ module Nabu
       STAGE_TOOLS = %w[nabu_search nabu_concord].freeze
 
       private
+
+      # `help: true` on any tool: its full guide (ToolBriefs.guide), in
+      # words, the other arguments ignored.
+      def help_answer(name, tool)
+        ok(ToolBriefs.guide(name, tool))
+      end
 
       # The command line that gives the same answer (EquivalentCommand),
       # added to a reading tool's record as `command`, with `command_note`
@@ -531,6 +570,17 @@ module Nabu
 
         takes = valid.empty? ? "it takes no arguments" : "valid arguments: #{valid.join(', ')}"
         raise InvalidArguments, "#{name} does not take #{unknown.sort.join(', ')} — #{takes}"
+      end
+
+      # A whole-number argument given as anything else ("many", 2.5) is a
+      # refusal naming it, never a silent fall back to the default.
+      def reject_non_integers!(name, tool, arguments)
+        tool.fetch(:input_schema).fetch(:properties).each do |key, schema|
+          value = arguments[key.to_s]
+          next if value.nil? || value.is_a?(Integer) || schema[:type] != "integer"
+
+          raise InvalidArguments, "#{name}: #{key} must be a whole number (got #{JSON.generate(value)})"
+        end
       end
 
       # The nabu_search `lect` seam (P57-4), same :auto/loaded/nil contract.

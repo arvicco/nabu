@@ -19,3 +19,5 @@ barhebraeus:   # 02-sources row 790
   # Bedjan's edition (Paris 1890) is in the public domain." → attribution.
   # Route: git, tag v2026.11.23, sparse cone data/text (~2.2 MB of text).
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

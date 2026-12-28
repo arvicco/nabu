@@ -12,6 +12,7 @@ module Store
   # derivable by construction: drop-and-reproject, like FacetBuilder.
   class KindBuilderTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     CLASSES = <<~YAML
       classes:
@@ -297,5 +298,16 @@ module Store
       assert_equal 1, @db[:kind_stats].where(source_id: eebo.id, head: "uncovered:Plague.").count
       assert_equal 1, @db[:kind_stats].where(source_id: eebo.id, head: "uncovered:").count
     end
+
+    def builder_law_catalog = @db
+
+    def builder_law_build!(db) = Nabu::Store::KindBuilder.rebuild!(catalog: db, kinds: @kinds)
+
+    def builder_law_starve!(db)
+      db[:document_facets].exclude(facet: "kind").delete
+      db[:documents].update(withdrawn: true)
+    end
+
+    def builder_law_rows(db) = db[:document_facets].where(facet: "kind")
   end
 end

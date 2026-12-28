@@ -16,3 +16,5 @@ senie:
   # Estonian, Greek, Aramaic …), so passage languages follow their runs.
   # CC BY-SA 4.0 (the CLARIN-LV item) → class attribution, share-alike.
   # A deposit version is frozen → sync_policy manual.
+  tier: core
+  tier_reason: "first record: the earliest written Latvian (Old Latvian, 1500–1800)"

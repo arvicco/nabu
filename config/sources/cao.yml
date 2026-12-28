@@ -1,0 +1,19 @@
+cao:
+  adapter: Nabu::Adapters::Cao
+  adopted: "2026-12-27"
+  # romance: the Romance desk's Old Occitan — the troubadour lyric in its manuscripts.
+  axes: [romance]
+  wired: true  # EXPECT 25 documents (the 25 diplomatic editions the index links: 21 chansonnier
+                # pages, 4 prose translations) / 9,082 passages (written columns), 297,295 lines,
+                # 6,397 poem references; 0 skipped, 0 errored — dry parse 2026-12-27 of all 25
+                # pages. Fetch: 25 paced GETs, 49 MB, about 4 minutes. Eyeball nabu show
+                # urn:nabu:cao:c:47rB, probe nabu search "sas alas" --lang pro (→ A 90rA, N 140rA,
+                # P 16vB, S liii, U 89v), then flip.
+  # CAO — Corpus dell'antico occitano (Università di Napoli Federico II and partner units, FedOA
+  # Press, DOI 10.6093/978-88-6887-117-8): diplomatic editions of the troubadour chansonniers,
+  # column by column, every poem tagged with its BdT number, and four Occitan prose translations.
+  # FedOA: "Questo volume è pubblicato con la licenza Creative Commons Attribuzione 4.0
+  # Internazionale." → attribution. Pages at www.rialto.unina.it (the bare host does not resolve).
+  sync_policy: manual
+  tier: core
+  tier_reason: "record: diplomatic editions of the troubadour chansonniers, manuscript by manuscript"

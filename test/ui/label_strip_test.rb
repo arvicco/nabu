@@ -21,6 +21,7 @@ module UI
     LETTER = "urn:nabu:oracc:letter"
     AENEID = "urn:cts:latinLit:phi0690.phi003.perseus-lat2"
     AENEID_ENG = "urn:cts:latinLit:phi0690.phi003.perseus-eng1"
+    AUSONIUS = "urn:cts:latinLit:stoa0045.stoa021.perseus-lat2"
 
     def setup
       @catalog = store_test_db
@@ -48,6 +49,9 @@ module UI
       document(perseus, AENEID_ENG, "eng", "Arms and the man I sing")
       @catalog[:document_axes].insert(document_id: aeneid.id, not_before: -29, not_after: -19,
                                       date_class: "composition", axis_source: "test")
+      ausonius = document(perseus, AUSONIUS, "lat", "tantae molis erat")
+      @catalog[:document_axes].insert(document_id: ausonius.id, not_before: 310, not_after: 394,
+                                      date_class: "lifetime", axis_source: "phi-concordance")
       shelf(oracc, "sem-pro-lex", "sem-pro", "sem:pro", "*kalb-", "dog")
     end
 
@@ -86,7 +90,8 @@ module UI
       define = call("nabu_define", { "lemma" => "kalb-" })
       passage = call("nabu_show", { "urn" => "#{AENEID}:1.1", "context" => 2 })
       { hits: call("nabu_search", { "query" => "belija" })["matches"] +
-        call("nabu_search", { "query" => "virumque" })["matches"],
+        call("nabu_search", { "query" => "virumque" })["matches"] +
+        call("nabu_search", { "query" => "molis" })["matches"],
         passage: passage, document: call("nabu_show", { "urn" => LETTER }),
         parallel: call("nabu_show", { "urn" => "#{AENEID}:1.1", "parallel" => true }),
         works: passage.fetch("works"), entries: define.fetch("entries"), overview: define.fetch("overview"),
@@ -131,6 +136,16 @@ module UI
       assert_includes language.fetch("classes"), "uncertain", "an approximate lect gets the dashed outline"
       assert_match(/akk:ob/, language.fetch("title"), "the code is in the tooltip")
       assert_equal "var(--fam-39)", language.fetch("fill"), "no branch given: Afro-Asiatic's fixed hue"
+    end
+
+    # An author's life span is labelled as the author's lifetime on the
+    # card, never as the work's composition.
+    def test_a_lifetime_date_is_labelled_as_the_authors_lifetime
+      hit = rendered.find { |card| card.fetch("card") == "search hit 2" }
+      texts = hit.fetch("labels").map { |label| label.fetch("text") }
+      date = texts.find { |text| text.include?("394") }
+      assert_match(/author's lifetime\z/, date)
+      refute(texts.any? { |text| text.include?("composition") })
     end
 
     def test_a_reconstruction_entry_is_labelled_with_its_proto_language

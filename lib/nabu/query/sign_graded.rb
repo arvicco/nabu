@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "catalog_join"
+require_relative "../store/array_rows"
 
 module Nabu
   module Query
@@ -33,6 +34,13 @@ module Nabu
 
       CANDIDATE_CAP = Graded::CANDIDATE_CAP
       MAX_FOREIGN_CEILING = Graded::MAX_FOREIGN_CEILING
+      # const: the first catalogue read's size per page line (the read grows
+      # fourfold while the filters thin it) — a read bound, not a census
+      HYDRATE_FACTOR = 4
+      # The candidate order's packed key: nsigns above the passage id.
+      # const: a bit layout (passage ids stay below 2**40), not a census
+      ROWID_BITS = 40
+      ROWID_MASK = (1 << ROWID_BITS) - 1
 
       def initialize(catalog:, fulltext:, sign_list:)
         @catalog = catalog
@@ -49,8 +57,9 @@ module Nabu
         set = expand_signset(signset)
         return Outcome.new(results: [], signset_size: set.size, indexed: false, capped: false) unless indexed?
 
-        rows, capped = candidate_rows(set, max_foreign, lang: lang, source: source)
-        Outcome.new(results: hydrate(rows, lang: lang, license: license, source: source, limit: limit),
+        seen, capped = candidate_rows(set, max_foreign, lang: lang, source: source)
+        Outcome.new(results: page(seen, set, max_foreign, lang: lang, license: license, source: source,
+                                                          limit: limit),
                     signset_size: set.size, indexed: true, capped: capped)
       end
 
@@ -81,6 +90,11 @@ module Nabu
         set
       end
 
+      # The candidates, {rowid => [rowid, nsigns, signs, strays]}: the rows
+      # whose rarest-sign slots r1..r(N+1) lie in the set, slot by slot, at
+      # most CANDIDATE_CAP of them (+capped+ says the window filled). Read
+      # as plain arrays (Store::ArrayRows) — a row hash each was most of
+      # the read's cost.
       def candidate_rows(set, max_foreign, lang:, source:)
         scope = table
         scope = scope.where(language: lang) if lang
@@ -89,8 +103,9 @@ module Nabu
         seen = {}
         capped = false
         (0..max_foreign).each do |slot|
-          scope.where("r#{slot + 1}": members).select(:rowid, :nsigns, :signs, :strays).each do |row|
-            seen[row[:rowid]] ||= row
+          dataset = scope.where("r#{slot + 1}": members).select(:rowid, :nsigns, :signs, :strays)
+          Nabu::Store::ArrayRows.each(dataset) do |row|
+            seen[row[0]] ||= row
             if seen.size >= CANDIDATE_CAP
               capped = true
               break
@@ -98,32 +113,49 @@ module Nabu
           end
           break if capped
         end
-        [verify(seen.values, set, max_foreign), capped]
+        [seen, capped]
       end
 
-      def verify(rows, set, max_foreign)
-        rows.filter_map do |row|
-          next if row.fetch(:strays).positive?
+      # The signs of +row+ outside the set, or nil when the row does not
+      # grade (a stray token, or more strangers than +max_foreign+).
+      def foreign_signs(row, set, max_foreign)
+        return nil if row[3].positive?
 
-          foreign = row.fetch(:signs).split(Nabu::Store::Indexer::SIGN_SEP)
-                       .reject { |name| set.include?(name) }
-          next if foreign.size > max_foreign
-
-          row.merge(foreign: foreign)
-        end
+        foreign = row[2].split(Nabu::Store::Indexer::SIGN_SEP).reject { |name| set.include?(name) }
+        foreign.size > max_foreign ? nil : foreign
       end
 
-      def hydrate(rows, lang:, license:, source:, limit:)
-        by_id = rows.to_h { |row| [row.fetch(:rowid), row] }
-        catalog_rows(by_id.keys, lang: lang, license: license, source: source)
-          .sort_by { |row| [by_id.fetch(row[:passage_id]).fetch(:nsigns), row[:passage_id]] }
-          .first(limit)
-          .map do |row|
-            meta = by_id.fetch(row[:passage_id])
-            Result.new(urn: row[:urn], language: row[:language], text: row[:text],
-                       document_title: row[:document_title], license_class: row[:license_class],
-                       nsigns: meta.fetch(:nsigns), foreign: meta.fetch(:foreign))
+      # The page: the candidates in their order (fewest signs, then passage
+      # id — the index rowid IS the passage id), each verified (subset ±
+      # strangers, no strays) only when its turn comes, the verified read
+      # from the catalogue a chunk at a time until +limit+ survive its
+      # filters (visibility, --lang/--license/--source). The order is the
+      # one verifying and reading every candidate gives; only the head is
+      # verified and read (all of them was 3.3 s on the live library for a
+      # five-line page, 2026-12-28).
+      def page(seen, set, max_foreign, lang:, license:, source:, limit:)
+        keys = seen.each_value.map { |row| (row[1] << ROWID_BITS) | row[0] }.sort!
+        chunk = [limit * HYDRATE_FACTOR, 1].max
+        page = []
+        cursor = 0
+        while page.size < limit && cursor < keys.size
+          verified = {}
+          while verified.size < chunk && cursor < keys.size
+            row = seen.fetch(keys[cursor] & ROWID_MASK)
+            cursor += 1
+            foreign = foreign_signs(row, set, max_foreign)
+            verified[row[0]] = [row[1], foreign] if foreign
           end
+          found = catalog_rows(verified.keys, lang: lang, license: license, source: source)
+                  .to_h { |hit| [hit[:passage_id], hit] }
+          page.concat(verified.keys.filter_map { |id| found[id] && [found[id], *verified.fetch(id)] })
+          chunk *= 4
+        end
+        page.first(limit).map do |hit, nsigns, foreign|
+          Result.new(urn: hit[:urn], language: hit[:language], text: hit[:text],
+                     document_title: hit[:document_title], license_class: hit[:license_class],
+                     nsigns: nsigns, foreign: foreign)
+        end
       end
 
       def source_ids(slug)

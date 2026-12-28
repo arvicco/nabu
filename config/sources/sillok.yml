@@ -22,3 +22,5 @@ sillok:
   # (the house NC-ND class), keyed on their reign codes wza/wzb/wzc.
   license_watch: https://www.data.go.kr/data/15053647/fileData.do
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 76.1% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

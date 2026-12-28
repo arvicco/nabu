@@ -47,6 +47,9 @@ module Nabu
       # skipped before the first gloss word.
       GLOSS_LEAD_ELEMENTS = %w[s b hom lex ab key1 key2].freeze
       LEAD_PUNCTUATION = /\A[\s,.;:—–-]+/
+      # A sense number, alone or in a chain, with the dash before it: "1〉",
+      # "— a〉", "1〉c〉" — the dictionary's numbering, never gloss text.
+      SENSE_NUMBERS = /\A[\s,.;:—–-]*(?:(?:\d+|[a-z])〉\s*)+/
 
       # Grassmann's ṚV links: "{164,7}" — hymn numbered CONSECUTIVELY
       # through the Saṃhitā, then the verse (gra-meta2.txt: "{nnn,n}
@@ -77,13 +80,21 @@ module Nabu
       # +glosses+: false for the Sanskrit–Sanskrit dictionaries (SKD, VCP),
       # whose opening clause is as often etymology, gender or a lexicon
       # quotation as a meaning — no gloss is guessed, the body carries all.
-      def initialize(language:, citation_works: {}, locus_spans: false, rv_links: false, glosses: true)
+      # +italic_glosses+: the two Petersburg dictionaries (PWG, PW) print
+      # every German meaning in italics, and a sense division of theirs
+      # often holds only its number and grammar labels ("— 1〉 Adj. (f.
+      # ā)", the sub-senses a〉 b〉 below it carrying the meanings): the
+      # gloss is read from the first italic of the first segment that has
+      # one (#italic_gloss).
+      def initialize(language:, citation_works: {}, locus_spans: false, rv_links: false, glosses: true,
+                     italic_glosses: false)
         super()
         @language = language
         @citation_works = citation_works
         @locus_spans = locus_spans
         @rv_links = rv_links
         @glosses = glosses
+        @italic_glosses = italic_glosses
       end
 
       # Parse +lines+ (any Enumerable of record lines) → DictionaryEntry
@@ -185,9 +196,58 @@ module Nabu
       # the first such division is read the same way; his <div n="TS">
       # lists inflected forms with their occurrences, never a sense.
       def gloss(body)
+        (@italic_glosses && italic_gloss(body)) || first_sense(body.children)
+      end
+
+      # The Petersburg rule (+italic_glosses+), for a body divided into
+      # senses: the body's segments in order — the text before the first
+      # division, then each division (its own divisions after it). The
+      # first segment that opens on a meaning gives the gloss: an italic
+      # standing before the segment's first citation and outside any
+      # bracket (an etymology's "(+ nas Nase)" is no meaning, nor the
+      # translation of a quotation after the citations), read from that
+      # italic on; or, where the segment has none, its plain reading when
+      # that is an equation with another word ("= bahu"). nil for an
+      # undivided body, or when no segment opens on either (the plain
+      # rule then reads the body).
+      def italic_gloss(body)
+        return nil unless body.element_children.any? { |child| child.name == "div" }
+
+        sense_segments(body).each do |nodes|
+          if (first = leading_italic(nodes))
+            found = first_sense(nodes[first..]) and return found
+          elsif (plain = first_sense(nodes))&.start_with?("=")
+            return plain
+          end
+        end
+        nil
+      end
+
+      # The index of the segment's first italic outside brackets and
+      # before its first citation; nil when there is none.
+      def leading_italic(nodes)
+        depth = 0
+        nodes.each_with_index do |node, index|
+          return nil if node.element? && node.name == "ls"
+          return index if node.element? && node.name == "i" && depth.zero?
+
+          text = node.text
+          depth = [depth + text.count("([") - text.count(")]"), 0].max
+        end
+        nil
+      end
+
+      def sense_segments(node)
+        children = node.children.to_a
+        divisions = children.select { |child| child.element? && child.name == "div" && child["n"] != "TS" }
+        lead = children.take_while { |child| !(child.element? && child.name == "div") }
+        [lead] + divisions.flat_map { |division| sense_segments(division) }
+      end
+
+      def first_sense(nodes)
         buffer = +""
         started = false
-        body.children.each do |child|
+        nodes.each do |child|
           break if buffer.length > GLOSS_CAP * 4 # far past the cap: the rest cannot reach the gloss
 
           if child.element? && child.name == "ls"
@@ -198,7 +258,7 @@ module Nabu
 
           if child.element? && child.name == "div"
             break if clean_gloss(buffer)
-            return gloss(child) if child.children.any? && child["n"] != "TS"
+            return first_sense(child.children) if child.children.any? && child["n"] != "TS"
 
             buffer = +""
             started = false
@@ -237,9 +297,9 @@ module Nabu
         return nil if text.nil?
 
         # Page markers out; a Grassmann sense ends at its first ṚV link,
-        # and its "1〉" sequence number is not gloss text.
+        # and a sense number ("1〉", "— a〉", "1〉c〉") is not gloss text.
         flat = text.gsub(/\[Page[^\]]*\]/, " ").split(/\{\d+,/).first.to_s
-                   .gsub(/\s+/, " ").strip.sub(/\A\d+〉\s*/, "")
+                   .gsub(/\s+/, " ").strip.sub(SENSE_NUMBERS, "")
         flat = flat.sub(LEAD_PUNCTUATION, "").sub(/\A\(\d+\)\s*/, "")
         cleaned = strip_leading_bracket(strip_leading_parenthetical(flat)).sub(LEAD_PUNCTUATION, "")
         cleaned = drop_unclosed_tail(cleaned).sub(/[\s,;:.(\[]+\z/, "")

@@ -7,6 +7,16 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-27 (twenty-seventh cut)** — the 2026-12-27 entry:
+  myz Classical Mandaic completed (glottocode, band, note); the new
+  anchor mid Neo-Mandaic under it; pro Old Occitan and oc Occitan gain
+  their glottocodes and notes (oc a band from 1500). 538 → 539 anchors,
+  277 stages, 75 varieties, 390 codemap rows (codemap unchanged).
+  Copied verbatim from canonical/nabu-lects (commit `bfbdf8f66524`,
+  `main`). `lects.yml` 676,043 B, sha256
+  `d485dd350e9c0627f7298a48684834608766f28c9a45843d068ba1b4e742a09d`;
+  `codemap.yml` 28,099 B, sha256
+  `83dc4b9e188f7c4da5c9d4e443fc76485d75514f503b77c4e2f0197115329bcc`.
 - **Retrieved 2026-12-26 (twenty-sixth cut)** — the second 2026-12-26
   entry: mxi Mozarabic under roa; xld Lydian under ine-ana; cel-gau
   Gaulish under cel, with xtg and xcg re-parented onto it; sem-can

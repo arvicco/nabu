@@ -16,3 +16,5 @@ rp-byzantine:   # 02-sources row 613
   # Robinson parsing) ride annotations. Public domain / CC0 → open.
   # Expected first sync: 29 documents / 7,968 passages; 113 files skipped
   # by rule, 0 unrecognized.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

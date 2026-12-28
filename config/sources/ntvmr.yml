@@ -23,3 +23,5 @@ ntvmr:   # 02-sources row 437
   # the extant reading, Leiden counts and hub-ready per-word tokens ride
   # annotations. Untranscribed manuscripts ledger no-transcript. Images are
   # restricted and out of scope. Dated by the Liste's century field.
+  tier: core
+  tier_reason: "older work: New Testament manuscript transcriptions"

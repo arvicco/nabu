@@ -17,6 +17,7 @@ module Store
   # identity fields are real catalogue rows (2026-12-13).
   class SameSentenceLinksTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     LINKS = Nabu::Store::SameSentenceLinks
     PRECEDENCE = %w[proiel torot ud glaux].freeze
@@ -487,14 +488,33 @@ module Store
       assert_equal first, links
     end
 
-    def test_no_fulltext_file_leaves_the_table_empty
+    # No index file: nothing is built on a fresh catalogue; built links
+    # are kept and the build fails (the builder law below).
+    def test_no_fulltext_file_builds_nothing_and_keeps_built_links
       passage(document(@proiel, GREEK_NT), 1, VERSE)
-      @catalog[LINKS::TABLE].insert(passage_id: 999, source_id: @proiel.id, language: "grc", group_key: "k",
-                                    words: 9, gold_lemmas: 9, linked: true, counted: false)
-      summary = LINKS.rebuild!(catalog: @catalog, fulltext_path: File.join(@dir, "absent.sqlite3"),
-                               precedence: PRECEDENCE)
+      absent = File.join(@dir, "absent.sqlite3")
+      summary = LINKS.rebuild!(catalog: @catalog, fulltext_path: absent, precedence: PRECEDENCE)
       assert_empty links
       assert_equal 0, summary.linked_sentences
+      @catalog[LINKS::TABLE].insert(passage_id: 999, source_id: @proiel.id, language: "grc", group_key: "k",
+                                    words: 9, gold_lemmas: 9, linked: true, counted: false)
+      assert_raises(Nabu::Store::BuilderWrite::EmptyBuild) do
+        LINKS.rebuild!(catalog: @catalog, fulltext_path: absent, precedence: PRECEDENCE)
+      end
+      assert_equal 1, links.size
+    end
+
+    # An index read that finds no cross-source copy is an honest empty
+    # table, even where links were built before.
+    def test_an_index_with_no_copy_left_empties_the_links
+      john
+      index!
+      build!
+      refute_empty links
+      @catalog[:passages].exclude(id: links.first[:passage_id]).update(withdrawn: true)
+      index!
+      build!
+      assert_empty links
     end
 
     def test_the_default_precedence_reads_the_project_config
@@ -547,5 +567,19 @@ module Store
       assert_empty LINKS.report(@catalog)
       assert_equal 0, LINKS.discounted_gold_lemmas(@catalog)
     end
+
+    def builder_law_catalog
+      john
+      index!
+      @catalog
+    end
+
+    def builder_law_build!(db)
+      LINKS.rebuild!(catalog: db, fulltext_path: @fulltext_path, precedence: PRECEDENCE)
+    end
+
+    def builder_law_starve!(_db) = FileUtils.rm_f(@fulltext_path)
+
+    def builder_law_rows(db) = db[LINKS::TABLE]
   end
 end

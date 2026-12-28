@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "indexer"
+require_relative "builder_write"
 
 module Nabu
   module Store
@@ -77,13 +78,19 @@ module Nabu
       # -- wholesale (Indexer.rebuild!) ---------------------------------------
 
       # Drop and re-derive the whole table from the current passage_lemmas.
-      # Returns the row count. A fulltext without passage_lemmas (never, from
-      # rebuild!, but defensive) leaves an empty table — readers see zeros, not
-      # a missing table.
+      # Returns the row count. The drop and the derivation are one
+      # transaction in the write window (BuilderWrite). A fulltext without
+      # passage_lemmas leaves an empty table on a fresh index (readers see
+      # zeros, not a missing table); where the table held rows it is kept
+      # and the build fails. An empty passage_lemmas is an honest empty.
       def rebuild!(fulltext)
-        fulltext.drop_table?(TABLE)
-        create_table!(fulltext)
-        derive!(fulltext)
+        rows = -> { BuilderWrite.rows_of(fulltext, TABLE) }
+        BuilderWrite.replace!(fulltext, builder: "lemma frequencies", rows: rows,
+                                        allow_empty: fulltext.table_exists?(Indexer::LEMMA_TABLE)) do
+          fulltext.drop_table?(TABLE)
+          create_table!(fulltext)
+          derive!(fulltext)
+        end
       end
 
       def create_table!(fulltext)

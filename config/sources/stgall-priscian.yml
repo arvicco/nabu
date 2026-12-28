@@ -21,3 +21,5 @@ stgall-priscian:
   # LICENSE verbatim: "MIT License / Copyright (c) 2023 Pádraic Moran" —
   # the repo LICENSE covers the repository including the dump → class
   # attribution (verified 2026-10-14).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

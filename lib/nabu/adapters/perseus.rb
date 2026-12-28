@@ -72,6 +72,10 @@ module Nabu
       # upstream eng files); the lone edition-typed outlier is accepted by the
       # fallback. Ordered: the shape actually shipped first.
       TRANSLATION_DIVISION_TYPES = %w[translation edition].freeze
+      # const: the share of an edition's four-word runs that must be new
+      # for a text under already-held labels to count as another text
+      # (#parallel_score), not a corpus claim.
+      PARALLEL_SHARE = 0.8
 
       # Static manifests per namespace (architecture §5). CC BY-SA 4.0 →
       # license_class "attribution".
@@ -637,7 +641,8 @@ module Nabu
       # by the rule, else nil.
       def addition_score(coverage, held)
         fresh = coverage.units.keys - held.units
-        return nil if fresh.empty? || (held.depth && coverage.depth != held.depth)
+        return nil if held.depth && coverage.depth != held.depth
+        return parallel_score(coverage, held) if fresh.empty?
 
         texts = coverage.units.values_at(*fresh).flatten
         return nil if texts.size * 2 < coverage.passages
@@ -646,6 +651,25 @@ module Nabu
         return nil if runs.count { |run| !held.runs.include?(run) } * 2 < runs.size
 
         [fresh.size, texts.size]
+      end
+
+      # An edition every label of which the loaded editions already carry,
+      # but whose text they do not: another text filed under the same work
+      # (upstream files Ezra and Nehemiah — the Septuagint's one book 2
+      # Esdras — as two editions of tlg0527.tlg018, both cited chapter.verse).
+      # It loads when at least PARALLEL_SHARE of its runs of four words are
+      # not held: a revision or a re-encoding of held text never comes near.
+      # Census over the held perseus-greek, perseus-latin and first1k-greek
+      # trees, 2026-12-27: of 61 editions weighed this way two pass — Ezra
+      # (89% new; Ezra 2 and Nehemiah 7 share the list of returnees) and
+      # Galen's De venereis in Kühn beside the excerpt Oribasius preserves
+      # (92%) — and the next stands at 69%.
+      def parallel_score(coverage, held)
+        runs = WordRuns.of(coverage.units.values.flatten)
+        return nil if runs.empty?
+        return nil if runs.count { |run| !held.runs.include?(run) } < runs.size * PARALLEL_SHARE
+
+        [0, coverage.passages]
       end
 
       # Filename shape: <tg>.<work>.<edition-slug>.xml — slugs never contain

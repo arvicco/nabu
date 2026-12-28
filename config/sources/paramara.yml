@@ -24,3 +24,5 @@ paramara:   # P153, 02-sources row 327
   # parses restricted. The siddham sibling (the Gupta-age EpiDoc
   # deposit) holds none of these.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

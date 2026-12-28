@@ -12,6 +12,7 @@ module Store
   # the stamps that tell the command whether the build is current.
   class PassageStrataTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     LATIN = "arma virumque cano"
     GREEK = "μῆνιν ἄειδε θεά"
@@ -292,5 +293,29 @@ module Store
       assert_equal [["ban", false, false, 2], ["ban", false, true, 1], ["pol", true, false, 2]], flags
       assert_equal 1, @catalog[Strata::DOCUMENTS].sum(:unproofread)
     end
+
+    # A source whose every passage is gone holds no strata (dropped at the
+    # end of the build), while the other sources' rows are replaced.
+    def test_a_source_left_with_no_passage_is_dropped_and_the_rest_rebuilt
+      seed
+      Strata.rebuild!(catalog: @catalog)
+      @catalog[:documents].where(source_id: @scan.id).update(withdrawn: true)
+      summary = Strata.rebuild!(catalog: @catalog)
+      assert_equal 6, summary.passages
+      assert_empty @catalog[Strata::CELLS].where(source_id: @scan.id).all
+      assert_empty @catalog[Strata::DOCUMENTS].where(source_id: @scan.id).all
+      refute_empty @catalog[Strata::CELLS].where(source_id: @alpha.id).all
+    end
+
+    def builder_law_catalog
+      seed
+      @catalog
+    end
+
+    def builder_law_build!(db) = Strata.rebuild!(catalog: db, workers: 1)
+
+    def builder_law_starve!(db) = db[:documents].update(withdrawn: true)
+
+    def builder_law_rows(db) = db[Strata::POOL]
   end
 end

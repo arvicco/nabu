@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../normalize"
+require_relative "match_mark"
 
 module Nabu
   module Query
@@ -68,25 +69,155 @@ module Nabu
       # mark (marks are word-internal — a diacritic never opens or closes a
       # word). Everything else — whitespace, punctuation, symbols — is a boundary.
       WORD_CHAR = /[\p{L}\p{M}]/
+      # Scripts written without spaces between words: there a query word
+      # stands inside a run of letters by nature, and is marked there.
+      NO_WORD_BREAK = /[\p{Han}\p{Hiragana}\p{Katakana}\p{Thai}\p{Lao}\p{Khmer}\p{Myanmar}]/
+      # In a script written with word breaks, the index matched the query
+      # word as a whole word: where it also stands inside another word
+      # ("thighe-ar-na" for ar, "T-a-thāgata" for a) that is no match. A
+      # word shorter than this is never marked inside another word; a
+      # longer one only when it stands nowhere alone (a fold that moved a
+      # boundary).
+      # const: a display rule on short words (one and two letters), not a census
+      INSIDE_WORD_MIN = 3
 
       module_function
 
-      # A windowed snippet of the STORED +text+ with the earliest matched term
-      # in [brackets]. +terms+ are the pristine query tokens to locate; +exact+
-      # switches to literal (NFC) location for the glyph-exact mode; +word+
-      # narrows to the earliest whole-word occurrence. +preferred+ (folded
-      # mode): terms located FIRST — a quoted phrase, bracketed whole when it
-      # locates, before the earliest of its loose words is taken.
-      def build(text:, language:, terms:, exact: false, word: false, preferred: [])
+      # A windowed snippet of the STORED +text+ with every query word in the
+      # window marked ⟪so⟫ (MatchMark). +terms+ are the pristine query
+      # tokens to locate (a trailing * a prefix, marked to its word's end);
+      # +exact+ switches to literal (NFC) location for the glyph-exact mode;
+      # +word+ keeps whole-word occurrences only. +preferred+ (folded
+      # mode): quoted phrases, marked whole and opening the window when one
+      # locates; their words are not marked again inside them. The window
+      # opens at the earliest located term — or, with +rarest_first+ (the
+      # caller ranked +terms+ rarest first), at the first term that
+      # locates, so a common word ("of") never takes the window from a
+      # rare one.
+      def build(text:, language:, terms:, exact: false, word: false, preferred: [], rarest_first: false)
         exempt = Nabu::Normalize.nfc_exempt?(language)
         display = normalized_display(text, exempt: exempt)
-        span = if exact
-                 locate_literal(display, terms, exempt: exempt, word: word)
-               else
-                 (preferred.empty? ? nil : locate_folded(display, preferred, language, word: word)) ||
-                   locate_folded(display, terms, language, word: word)
-               end
-        span ? window(display, span) : leading(display)
+        finder = occurrence_finder(display, language, exact: exact, exempt: exempt)
+        found = exact ? [] : preferred.zip(located(display, finder, preferred, word: word, exact: exact, keep: true))
+        found = found.reject { |_, spans| spans.empty? }
+        phrases = found.map(&:last)
+        terms = outside_phrases(terms, found.map(&:first), language) unless found.empty?
+        words = located(display, finder, terms, word: word, exact: exact)
+        anchor = phrases.first&.first ||
+                 (rarest_first ? words.first&.first : words.filter_map(&:first).min_by(&:first))
+        return leading(display) unless anchor
+
+        render_marked(display, anchor, phrases + words)
+      end
+
+      # The query's "quoted phrases", each whole — the +preferred+ locators.
+      def phrases(query)
+        query.to_s.scan(/"([^"]+)"/).flatten.map { |phrase| phrase.strip.sub(/\*\z/, "") }.reject(&:empty?)
+      end
+
+      # +terms+ less the words of the quoted phrases: a phrase matched as a
+      # whole, so its words are no match standing alone elsewhere ("to" in
+      # "brothers according to the flesh").
+      def outside_phrases(terms, phrases, language)
+        fold = ->(word) { Nabu::Normalize.search_form(word.to_s.sub(/\*+\z/, ""), language: language) }
+        inside = phrases.flat_map(&:split).map(&fold)
+        terms.reject { |term| inside.include?(fold.call(term)) }
+      end
+
+      # Each locatable term's occurrence spans (sorted), the terms that
+      # locate nowhere dropped (+keep+: kept as [], one entry per term), in
+      # the order given.
+      def located(display, finder, terms, word:, exact:, keep: false)
+        terms.filter_map do |term|
+          spans = term_spans(display, finder, term.to_s, word: word, exact: exact)
+          spans if keep || !spans.empty?
+        end
+      end
+
+      # A term's [start, finish) spans in +display+: whole-word occurrences
+      # where it has any (a prefix term: word-initial ones, each run to its
+      # word's end); otherwise, unless +word+ asks for whole words only, the
+      # occurrences inside other words that the script or the word's length
+      # allows (NO_WORD_BREAK, INSIDE_WORD_MIN).
+      def term_spans(display, finder, term, word:, exact:)
+        prefix = !exact && term.end_with?("*")
+        stem = prefix ? term.sub(/\*+\z/, "") : term
+        return [] if stem.empty?
+
+        spans = finder.call(stem)
+        spans = spans.map { |start, finish| [start, word_end(display, finish)] } if prefix
+        bounded = spans.select do |start, finish|
+          prefix ? left_bounded?(display, start) : word_bounded?(display, start, finish)
+        end
+        return bounded if word || bounded.any?
+
+        spans.select { |start, finish| finish - start >= INSIDE_WORD_MIN || display[start].match?(NO_WORD_BREAK) }
+      end
+
+      # A callable: stem → every [start, finish) span of it in +display+,
+      # located through the index's fold (mapped back onto the stored
+      # glyphs) or, +exact+, literally in the NFC text.
+      def occurrence_finder(display, language, exact:, exempt:)
+        if exact
+          haystack = exempt ? Nabu::Normalize.nfc(display) : display
+          lambda do |stem|
+            needle = Nabu::Normalize.nfc(stem)
+            occurrences(haystack, needle).map { |index| [index, index + needle.length] }
+          end
+        else
+          folded, map = Nabu::Normalize.fold_with_map(display, language: language)
+          lambda do |stem|
+            needle = Nabu::Normalize.search_form(stem, language: language)
+            occurrences(folded, needle).map do |index|
+              [map[index], extend_over_marks(display, map[index + needle.length - 1] + 1)]
+            end
+          end
+        end
+      end
+
+      def occurrences(haystack, needle)
+        return [] if needle.empty?
+
+        found = []
+        from = 0
+        while (index = haystack.index(needle, from))
+          found << index
+          from = index + 1
+        end
+        found
+      end
+
+      def left_bounded?(display, start) = start.zero? || !word_char?(display[start - 1])
+
+      def word_end(display, finish)
+        finish += 1 while finish < display.length && word_char?(display[finish])
+        finish
+      end
+
+      # The window round +anchor+ with every span inside it marked: claimed
+      # in the order given (phrases, then the words), none overlapping one
+      # already claimed.
+      def render_marked(display, anchor, groups)
+        chars = display.chars
+        left = [anchor.first - CONTEXT, 0].max
+        right = [anchor.last + CONTEXT, chars.length].min
+        claimed = []
+        groups.each do |spans|
+          spans.each do |start, finish|
+            next if start < left || finish > right
+            next if claimed.any? { |from, to| start < to && finish > from }
+
+            claimed << [start, finish]
+          end
+        end
+        marked = +""
+        cursor = left
+        claimed.sort.each do |start, finish|
+          marked << chars[cursor...start].join << MatchMark.wrap(chars[start...finish].join)
+          cursor = finish
+        end
+        marked << chars[cursor...right].join
+        "#{ELLIPSIS if left.positive?}#{marked}#{ELLIPSIS if right < chars.length}"
       end
 
       # Proximity (P40-w, item 2): a window of the STORED text with BOTH matched
@@ -221,7 +352,7 @@ module Nabu
         left = [start - CONTEXT, 0].max
         right = [finish + CONTEXT, chars.length].min
         "#{ELLIPSIS if left.positive?}#{chars[left...start].join}" \
-          "[#{chars[start...finish].join}]" \
+          "#{MatchMark.wrap(chars[start...finish].join)}" \
           "#{chars[finish...right].join}#{ELLIPSIS if right < chars.length}"
       end
 
@@ -249,7 +380,7 @@ module Nabu
                    "#{chars[f1, CONTEXT].join}#{ELLIPSIS}#{chars[(s2 - CONTEXT)...s2].join}"
                  end
         "#{ELLIPSIS if left.positive?}#{chars[left...s1].join}" \
-          "[#{chars[s1...f1].join}]#{middle}[#{chars[s2...f2].join}]" \
+          "#{MatchMark.wrap(chars[s1...f1].join)}#{middle}#{MatchMark.wrap(chars[s2...f2].join)}" \
           "#{chars[f2...right].join}#{ELLIPSIS if right < chars.length}"
       end
 

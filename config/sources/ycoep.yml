@@ -22,3 +22,5 @@ ycoep:   # 02-sources row 470
   # research purposes, "not in the public domain" → research_private.
   # Frozen 2001 deposit.
   sync_policy: frozen
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

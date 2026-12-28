@@ -19,3 +19,5 @@ emmo:   # P155, 02-sources row 368
   # attribution (images excluded, never fetched). Document = file,
   # passage = page; text = the original spelling with expansions, upstream's
   # regularized spelling as the "regularized" annotation (the ticha seam).
+  tier: core
+  tier_reason: "record: early modern English manuscripts"

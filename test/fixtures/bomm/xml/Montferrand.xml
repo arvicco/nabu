@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="../../diple/transform/tei_html.xsl" type="text/xsl"?>
+<!-- 
+Problèmes restants.
+<damage> : en note ?
+
+    GC: commentaires de Gilles
+
+-->
+<!-- 
+        ## JBC 20 juin 2017 ##
+        Nous avons segmenté et lemmatisé la totalité du texte, et ajouté aux entrées du glossaire
+        le lien vers celles du DOM.
+        Nous avons créé/modifié les entrées etc.
+        
+    Dans les dates ajoutées par l'éditeur, l'abréviation n. (pour n. st., nouveau style) avait systématiquement été 
+    identifiée par erreur comme un mot occitan, avec renvoi au glossaire. Nous avons corrigé ce point.
+    De la même manière, les mois de la date éditoriale normalisée l'avaient parfois été également. Nous corrigeons 
+    également ce point.
+    Nous corrigeons quelques coquilles et des renvois fautifs (gloass au lieu de gloss, entrées décalées),
+    mais il demeure quelques problèmes dans les entrées du glossaire (entrées manquantes? sauts dans la numérotation?
+    renvois à des entrées qui n'existent pas/plus? Il faudrait reprendre cela, en collationnant avec l'édition papier.
+    
+    TODO: 
+        - normaliser l'usage des add et note, pour les rendre plus conformes aux Guidelines, et mieux
+        distinguer apparat éditorial et source. En l'état, add est parfois utilisé pour des ajouts de l'éditeur
+        et note parfois pour des séquences cancellées présentes dans la source...
+        
+        <note ana="biffé" > à transformer en <del rend="biffé", sachant qu'il en existe déjà aussi...
+        des <add> à transformer en <supplied>
+        
+        Le choix de lemmatiser aussi les passages biffés, que l'éditeur n'a pas cherché à segmenter selon
+        l'usage moderne, peut être contesté.
+        
+        Il faudrait aussi systématiquement revoir l'emploi de foreign
+-->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0" xml:id="montferrand">
+    <teiHeader xml:lang="fr">
+        <fileDesc>
+            <titleStmt>
+                <title>Les comptes des consuls de Montferrand (1273–1319)</title>
+                <author>R. Anthony Lodge</author>
+                <respStmt>
+                    <resp>Direction éditoriale (2008–…)</resp>
+                    <name xml:id="OC">Olivier Canteaut (École des chartes)
+                            <email>olivier.canteaut@enc.sorbonne.fr</email>
+               </name>
+                </respStmt>
+                <respStmt>
+                    <resp>Informatique éditoriale (2011–…)</resp>
+                    <name xml:id="FG">Frédéric Glorieux (École des chartes)
+                            <email>frederic.glorieux@enc.sorbonne.fr</email>
+               </name>
+                </respStmt>
+                <respStmt>
+                    <resp>Analyse critique (2011)</resp>
+                    <name xml:id="NM">Nicolas Mazziotta</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Informatique éditoriale (2010)</resp>
+                    <name xml:id="AG">Anna Gadré (École des chartes)</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Édition électronique (2006)</resp>
+                    <name xml:id="JC">Jocelyn Chalicarne (École des chartes)</name>
+                </respStmt>
+                <respStmt>
+                    <resp>segmentation et lemmatisation selon les lemmes du DOM</resp>
+                    <name xml:id="JBC">Jean-Baptiste Camps (École des chartes)</name>
+                    <name xml:id="GC">Gilles Couffignal (Université Paris-Sorbonne)</name>
+                </respStmt>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>École nationale des chartes</publisher>
+                <address>
+                    <addrLine>19, rue de la Sorbonne</addrLine>
+                    <addrLine>75005 Paris</addrLine>
+                    <addrLine>tél.: +33 (0)1 55 42 75 00</addrLine>
+                    <addrLine>http://enc.sorbonne.fr/</addrLine>
+                    <addrLine>recherche@enc.sorbonne.fr</addrLine>
+                </address>
+                <availability status="restricted">
+                    <p>L'École nationale des chartes met à disposition cette ressource électronique
+                        structurée, protégée par le code de la propriété intellectuelle sur les
+                        bases de données (<ref target="http://www.legifrance.gouv.fr/affichCodeArticle.do?idArticle=LEGIARTI000006279245&amp;cidTexte=LEGITEXT000006069414">L341-1</ref>), selon les termes de la licence Creative Commons : « <ref target="http://creativecommons.org/licenses/by-nc-nd/2.0/fr/">Paternité
+                            - Pas d'Utilisation Commerciale - Pas de Modification ; 2.0
+                        France</ref> ».</p>
+                    <p>
+                  <ident>Pas d'Utilisation Commerciale</ident> — Nous souhaitons encourager
+                        l'utilisation et l'amélioration de nos ressources électroniques, pour les
+                        intérêts de l'enseignement et de la recherche. Toute autorisation au-delà du
+                        champ de cette licence doit être obtenue auprès de nous.</p>
+                    <p>
+                  <ident>Pas de Modification</ident> — Afin de mieux servir la communauté
+                        scientifique, nous nous engageons à conserver et à toujours offrir
+                        publiquement la version la plus à jour de nos ressources électroniques par
+                        une URI pérenne. Nous nous engageons à les corriger et à les améliorer, à
+                        intégrer les contributions qui lui sont soumises (après validation par un
+                        comité scientifique), et à référencer l'origine de ces contributions. Toute
+                        modification de la ressource qui ne serait pas reversée à la version de
+                        référence sous notre autorité éditoriale doit faire l'objet d'un accord,
+                        afin de ne pas disperser les contributions et de permettre les meilleures
+                        conditions possibles de collaboration scientifique.</p>
+                    <p>
+                  <ident>Paternité</ident> — L'École nationale des chartes demande à ce que
+                        toute publication dérivée de ses ressources électroniques comporte : <list>
+                            <item>un lien vers l'adresse pérenne de la dernière version de la
+                                ressource sur notre site ;</item>
+                            <item>la date du fichier source utilisé ;</item>
+                            <item>nos noms.</item>
+                        </list>
+                    </p>
+                    <p>Tout litige soulevé par le non respect des termes de cette licence sera
+                        soumis à la juridiction des tribunaux de Paris.</p>
+                </availability>
+                <idno>http://elec.enc.sorbonne.fr/montferrand/</idno>
+                <date>2006</date>
+            </publicationStmt>
+            <seriesStmt>
+                <title>Éditions en ligne de l'École des Chartes</title>
+                <idno type="URI">http://elec.enc.sorbonne.fr</idno>
+                <idno type="vol">16</idno>
+            </seriesStmt>
+            <sourceDesc>
+                <p>Archives départementales du Puy-de-Dôme, CC 155, CC 174, CC 156, CC 157, CC 158,
+                    CC 159, CC 160, CC 539.</p>
+            </sourceDesc>
+        </fileDesc>
+        <revisionDesc>
+            <change when="2017-01" who="#JBC">Segmentation (tokenisation) par XSLT</change>
+            <change when="2011-07" who="#FG">Corrections informatiques sur le conseil critique de
+                Nicolas Mazziotta</change>
+            <change when="2010-11" who="#FG">Normalisations techniques</change>
+            <change when="2010-04" who="#AG">Mise en diple</change>
+            <change when="2006" who="#JC">Première édition électronique</change>
+        </revisionDesc>
+    </teiHeader>
+    <text>
+        
+        <group>
+            <!-- head>Montferrand</head -->
+            <text xml:id="CC155">
+                <front>
+                    <docTitle>
+                        <titlePart>1. REGISTRE CC 155</titlePart>
+                    </docTitle>
+                </front>
+                <body>
+                    <div type="compte" xml:id="C1274-1275" subtype="article">
+                        <head resp="editor">Comptes de l'année 1274–1275</head>
+                        <p><!-- JBC: structuration TEI de ce passage suppléé à revoir, on ne comprend
+                        guère ce que ça signifie.
+                        -->
+                            <add resp="editor">Consuls : W. de Bualets, B. Mazoers, <supplied>que <!--<w lemmaRef="#gloss_a1">-->a<!--</w>--> la Gozoma</supplied>, D. Doel,
+                                Jo. Malneir, P. de Bornet, R. Mazoeir, Jo. de Tras, P. del
+                                Chambo.</add>
+                        </p>
+                        <list n="1">
+                            
+                        </list>
+                        <div>
+                            <head resp="editor">DÉPENSES</head>
+                            <list n="2">
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                            </list>
+                            <list n="3">
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                            </list>
+                            <list n="4">
+                                
+                                
+                            </list>
+                            <list n="5">
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                            </list>
+                            <list n="6">
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                            </list>
+                        </div>
+                    </div>
+                </body>
+            </text>
+            
+            
+            
+            
+            
+            
+            
+        </group>
+        
+    </text>
+</TEI>

@@ -51,8 +51,13 @@ module Nabu
 
       module_function
 
+      # One transaction in the write window (BuilderWrite): a projection
+      # that comes out empty where the last build held rows is rolled back
+      # and fails. No facet map (the lane-off posture) declares no rows, so
+      # an empty result is legitimate there.
       def rebuild!(catalog:, facet_map: nil)
-        catalog.transaction do
+        BuilderWrite.replace!(catalog, builder: "passage facets", rows: -> { catalog[:passage_facets] },
+                                       allow_empty: facet_map.nil?) do
           catalog[:passage_facets].delete
           catalog[:passage_facet_values].delete
           totals = [0, 0, 0]

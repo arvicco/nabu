@@ -32,3 +32,5 @@ titus-old-lithuanian:   # 02-sources row 405
       to credit TITUS and the editors (data entry
       D. Ardoino, J. Gelumbeckaitė, P.U. Dini, F. Thies, S. Young, R.P. Ritter,
       G. Keydana) wherever any text is displayed.
+  tier: core
+  tier_reason: "first record: the oldest Lithuanian texts (Old Lithuanian)"

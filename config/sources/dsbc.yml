@@ -28,3 +28,5 @@ dsbc:   # 02-sources row 493
   # is prohibited." The texts are pre-modern and in the public domain; the
   # claim is the digitizer's, admitted and credited, never redistributed
   # (fixtures in local/fixtures/dsbc/).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

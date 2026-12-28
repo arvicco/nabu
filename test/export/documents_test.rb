@@ -107,6 +107,22 @@ module Export
       assert_equal "documentary/epistolary|documentary/legal", row["kind"], "multi-valued facets join sorted"
     end
 
+    # An author's lifetime ships as its own class, and the work's own
+    # composition date outranks it as the envelope; alone, the lifetime is
+    # the envelope and says so.
+    def test_a_lifetime_ships_as_its_own_class_behind_the_works_date
+      aeneid = document(@alpha, "urn:a:1")
+      axis(aeneid, not_before: -70, not_after: -19, date_class: "lifetime")
+      axis(aeneid, not_before: -29, not_after: -19, date_class: "composition")
+      lone = document(@alpha, "urn:a:2")
+      axis(lone, not_before: -70, not_after: -19, date_class: "lifetime")
+      by_urn = rows(with_axes: true).to_h { |row| [row["urn"], row] }
+      assert_equal [-29, -19, "composition"], by_urn["urn:a:1"].values_at("not_before", "not_after", "date_class")
+      assert_equal [-70, -19, "lifetime"], by_urn["urn:a:2"].values_at("not_before", "not_after", "date_class")
+      description = Nabu::Export::Documents::AXIS_COLUMNS.find { |column| column.name == "date_class" }.description
+      assert_match(/lifetime \(the author's life/, description)
+    end
+
     # A role-labeled place row (a letter's received place, a sender place)
     # is a place in ANOTHER role than the main row's — the export's one
     # unlabeled place never ships it.

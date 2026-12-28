@@ -17,3 +17,5 @@ ru-wikisource:   # P116-3, 02-sources row 240
   # 1862, Бычков 1897, the 1893 Мономах text, Кожанчиков 1861/1862, and
   # web-sourced pages whose statement names no edition — verbatim).
   # Texts PD; transcription layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "date line: 41.5% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

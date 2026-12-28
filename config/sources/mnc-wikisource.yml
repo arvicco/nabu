@@ -19,3 +19,5 @@ mnc-wikisource:   # P164, 02-sources row 397
   # pages, 2026-11-08): 21 docs / 1,359 passages (mnc 977 · lzh 355 · zho
   # 27); 16 skipped by rule (13 census rejects + 3 non-main-namespace
   # members).
+  tier: core
+  tier_reason: "first record: Manchu texts of the 17th and 18th centuries, from the first century of written Manchu"

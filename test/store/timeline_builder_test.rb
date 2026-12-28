@@ -12,6 +12,7 @@ module Store
   # join to, so the ddb-hybrid↔urn join is exercised end to end.
   class TimelineBuilderTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     FIXTURE_DIR = File.expand_path("../fixtures/timeline", __dir__)
 
@@ -861,6 +862,21 @@ module Store
       assert_equal [1842, 1842, "edition"], w3.values_at(:not_before, :not_after, :date_class)
     end
 
+    # An author's life is its own class: a structured date the adapter
+    # classes "lifetime" stays lifetime even in a composition source, while
+    # the work's own year beside it keeps the composition class.
+    def test_metadata_dates_a_structured_lifetime_keeps_its_class
+      seed_metadata_doc("corpus-corporum", "urn:nabu:corpus-corporum:life",
+                        { "date" => { "not_before" => 354, "not_after" => 430, "raw" => "author 354–430",
+                                      "class" => "lifetime" } })
+      seed_metadata_doc("corpus-corporum", "urn:nabu:corpus-corporum:work",
+                        { "date" => { "not_before" => 397, "not_after" => 400, "raw" => "work composition 397–400" } })
+      build!
+      assert_equal [354, 430, "lifetime"],
+                   timeline_for("urn:nabu:corpus-corporum:life").values_at(:not_before, :not_after, :date_class)
+      assert_equal "composition", timeline_for("urn:nabu:corpus-corporum:work")[:date_class]
+    end
+
     # P109-4: the eebo imprint place — the document IS the early-modern
     # print, so its imprint place is a real place claim, cleaned of the
     # ESTC transcription furniture; sine-loco marks mint nothing.
@@ -1611,5 +1627,17 @@ module Store
       refute_includes roles, "socinian-letters", "a source's main lane is never a role lane"
       assert roles.frozen?
     end
+
+    def builder_law_catalog
+      seed_metadata_doc("edr", "urn:nabu:edr:law",
+                        { "date" => { "not_before" => -50, "not_after" => 1, "raw" => "-50 BC - 1 AD" } })
+      @db
+    end
+
+    def builder_law_build!(db) = Nabu::Store::TimelineBuilder.rebuild!(catalog: db, canonical_dir: FIXTURE_DIR)
+
+    def builder_law_starve!(db) = db[:documents].update(metadata_json: "{}")
+
+    def builder_law_rows(db) = db[:document_axes]
   end
 end

@@ -19,3 +19,5 @@ etcsl:
   # automatic annotation.
   sync_policy: frozen   # corpus completed October 2006; the LLDS artifact is immutable
   translations: true    # the English prose translations are half the packet's value
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

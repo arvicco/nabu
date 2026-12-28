@@ -55,8 +55,26 @@ module Nabu
       on'yomi (TAI · KOKU), lowercase a kun'yomi (hito · kuni; lowercase
       also answers as pinyin, each hit labeled). Every lane lists every
       character that carries the reading. The other readings the Han card
-      shows (Cantonese, Korean, Vietnamese, Middle and Old Chinese) are not
-      yet searchable by reading.
+      shows are searched by their own lens: --as cantonese (seoi, seoi2),
+      korean (swu, 수), vietnamese (thuy, thuỷ), middle-chinese (syijX)
+      and old-chinese (*s.turʔ); a tone the input spells keeps only the
+      readings spelled so.
+
+      SIGNS ARE ALSO SEARCHED, from the library's sign index: --as
+      component lists every Han character, cuneiform compound or
+      hieroglyph containing ALL the components given (氵青 or 氵 青, AN,
+      ŠEŠ KI, 𒀭, N35 — Han through the BabelStone decompositions and
+      KRADFILE, cuneiform through the Oracc Sign List's compound names,
+      hieroglyphs through the signs Unikemet's descriptions name); --as
+      sense lists every cuneiform sign, hieroglyph and Han character one
+      of whose glosses carries the words (water: the CDLI and Wiktionary
+      glosses, Unikemet's functions and what a sign depicts, Unihan,
+      KANJIDIC2, Baxter–Sagart and the TLS concepts). Each answer is one
+      list counted and grouped by script, the exact glosses and direct
+      components first, then the characters the library's texts carry
+      most; the first 100 of each script are printed. Under the default
+      lens these searches answer only when no other lens did, so AN stays
+      the cuneiform sign and water is searched by sense.
 
       EVERY LENS THAT ANSWERS IS SHOWN. An input may mean several things:
       qi is a value of the cuneiform sign KIN and the Mandarin reading of
@@ -80,6 +98,13 @@ module Nabu
         unicode-name     a Unicode code point or name, whole or by its
                          words (U+10900, PHOENICIAN LETTER ALF, fehu)
         sign             any sign lens (cuneiform or hieroglyph)
+        component        every sign containing the components (氵青, AN)
+        sense            every sign whose gloss carries the words (water)
+        cantonese        a Han reading in Cantonese (seoi, seoi2)
+        korean           a Han reading in Korean (swu, 수)
+        vietnamese       a Han reading in Vietnamese (thuy, thuỷ)
+        middle-chinese   a Han reading in Middle Chinese (syijX)
+        old-chinese      a Han reading in Old Chinese (*s.turʔ)
 
       EVERY OTHER ENCODED CHARACTER (Phoenician 𐤀, Georgian ა/Ⴀ, runic ᚠ,
       Old Persian 𐎠, Ogham ᚁ, Linear B 𐀀, Glagolitic Ⰰ, Greek, Latin…)
@@ -159,12 +184,22 @@ module Nabu
         nabu char qi       # the cuneiform value AND the Han readings, grouped
         nabu char qi --as han-reading    # only the Han characters read qi
         nabu char qi4 --as han-reading   # only those read in the fourth tone
+        nabu char 氵青 --as component     # every character holding 氵 and 青
+        nabu char AN --as component      # every cuneiform compound with AN
+        nabu char water --as sense       # signs meaning water, by script
+        nabu char seoi2 --as cantonese   # every character read seoi2
+        nabu char "Morohashi 14913"      # the Han card a dictionary number names (棄)
+        nabu char "GSR 535"              # every character of a Karlgren series
     HELP
     option :json, type: :boolean, default: false,
                   desc: "Sign cards only: emit the frozen machine-readable contract"
     option :long, type: :boolean, default: false,
                   desc: "Han cards: print every TLS entry, sense and note in full (the default card " \
                         "names TLS's concepts on one line and counts what it leaves out)"
+    option :limit, type: :numeric, banner: "N",
+                   desc: "Han reading lists: characters per page (default: all)"
+    option :offset, type: :numeric, default: 0, banner: "N",
+                    desc: "Han reading lists: characters to skip first (the next page)"
     option :as, type: :string, banner: "LENS",
                 desc: "Read the input in ONE lens: " \
                       "#{Nabu::Query::SignLookup::QUALIFIERS.keys.join(' · ')} " \
@@ -480,6 +515,16 @@ module Nabu
         raise Thor::Error, "char --as: #{e.message}"
       end
 
+      # --limit/--offset: a Han reading list's page (all of it by default).
+      def char_reading_page
+        limit = options[:limit]&.to_i
+        offset = options[:offset].to_i
+        raise Thor::Error, "char: --limit takes a count from 1" if limit && !limit.positive?
+        raise Thor::Error, "char: --offset takes 0 or more" if offset.negative?
+
+        { limit: limit, offset: offset }
+      end
+
       def char_as_lens(config, input, qualifier)
         case qualifier
         when "identity" then identity_char_card(config, input)
@@ -504,15 +549,18 @@ module Nabu
         catalog = open_catalog(config)
         fulltext = open_fulltext(config)
         sources = Nabu::Query::SignLookup::Sources.new(
-          sign_list: Nabu::SignList.load_default(config: config),
-          readings: Nabu::CdliSignReadings.load_default(config: config),
+          sign_list: -> { Nabu::SignList.load_default(config: config) },
+          readings: -> { Nabu::CdliSignReadings.load_default(config: config) },
           fulltext: fulltext, catalog: catalog,
-          overlay: Nabu::EdubbaOverlay.load_default(config: config),
+          overlay: lambda { # read once, and only by a lens that shows it
+            @char_overlay = Nabu::EdubbaOverlay.load_default(config: config) unless defined?(@char_overlay)
+            @char_overlay
+          },
           hieroglyphs: -> { Nabu::Hieroglyphs.load_default(config: config) },
           jsesh: -> { Nabu::JseshSigns.load_default(config: config) },
           ucd: -> { Nabu::Ucd.load_default(config: config) }
         )
-        answer = Nabu::Query::SignLookup.new(sources).run(input, as: qualifier)
+        answer = Nabu::Query::SignLookup.new(sources).run(input, as: qualifier, **char_reading_page)
         return false if answer.groups.empty?
 
         emit_sign_answer(answer)
@@ -574,7 +622,7 @@ module Nabu
             say "  … #{matches.size - shown.size} more — nabu char #{input} --as han-reading lists them all"
           end
         else
-          print_reading_matches(input, matches)
+          print_reading_matches(input, matches, total: group.payload["total"], offset: group.payload["offset"].to_i)
         end
         say "(the characters the library's texts carry most come first)" if group.payload["order"] == "attestation"
         print_reading_tones(input, group.payload["tones"] || {})
@@ -753,8 +801,16 @@ module Nabu
         print_universal_charts(card)
         print_universal_extras(card)
         print_ambiguity_panels(input, panels)
+        print_sign_notes(lens) if lens
         say ""
         say "search: nabu search #{card.glyph}"
+      end
+
+      # The library's own notes on the sign (Query::SignNotes): the
+      # Translingual Wiktionary entry and the held texts about the script.
+      def print_sign_notes(lens)
+        Nabu::Query::SignNotes.text_lines(translingual: lens.translingual, texts: lens.texts)
+                              .each { |line| say line }
       end
 
       # The Unicode card's own lines (Query::UnicodeCard) on the glyph's
@@ -763,6 +819,7 @@ module Nabu
       def print_unicode_lens(lens)
         say "also used in: #{lens.script_extensions.join(' · ')}" if lens.script_extensions.any?
         say "direction: #{lens.bidi[:label]}" if lens.bidi
+        Nabu::Query::UnicodeLens.name_field_lines(lens.name_fields).each { |line| say line }
         return if lens.related.empty?
 
         pieces = lens.related.map { |row| "#{row.glyph} #{row.codepoint} (#{row.relation})" }
@@ -775,7 +832,8 @@ module Nabu
         catalog = open_catalog(config)
         fulltext = open_fulltext(config)
         yield Nabu::Query::UnicodeCard.new(ucd: ucd, fulltext: fulltext,
-                                           languages: catalog && Nabu::Languages.new(catalog: catalog))
+                                           languages: catalog && Nabu::Languages.new(catalog: catalog),
+                                           catalog: catalog)
       ensure
         fulltext&.disconnect
         catalog&.disconnect
@@ -933,15 +991,17 @@ module Nabu
         if options[:json]
           say JSON.pretty_generate(Nabu::Query::Char.reading_json_payload(input, matches))
         else
-          print_reading_matches(input, matches)
+          print_reading_matches(input, matches, total: group.payload["total"], offset: group.payload["offset"].to_i)
         end
         true
       ensure
         catalog&.disconnect
       end
 
-      def print_reading_matches(input, matches)
-        say "#{input}: #{matches.size} Han character(s) carry this reading — " \
+      def print_reading_matches(input, matches, total: nil, offset: 0)
+        total ||= matches.size
+        page = " (#{offset + 1}–#{offset + matches.size} shown)" if total > matches.size
+        say "#{input}: #{total} Han character(s) carry this reading#{page} — " \
             "nabu char <glyph> for a card:"
         labels = matches.map do |match|
           kind = match.kind == "pinyin" ? "" : " (#{match.kind})"
@@ -1272,6 +1332,7 @@ module Nabu
         print_char_sinoxenic(card)
         print_char_pedagogy(card)
         print_char_desk_reference(card)
+        Nabu::Query::HanKeys.text_lines(card.unihan_keys).each { |line| say line }
         print_char_diachronic(card)
         print_char_corpus(card)
         print_char_search_affordances(card)

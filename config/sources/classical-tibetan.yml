@@ -37,3 +37,5 @@ classical-tibetan:
   # 2021-06-30 → manual.
   sync_policy: manual
   lemma_tier: silver
+  tier: core
+  tier_reason: "date line: 33.4% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

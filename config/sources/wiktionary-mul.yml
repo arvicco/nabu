@@ -1,0 +1,18 @@
+wiktionary-mul:   # 02-sources row 950
+  adapter: Nabu::Adapters::WiktionaryMul
+  adopted: "2026-12-27"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [epigraphy]   # the sign entries of every writing system: the ucd row's desk
+  wired: true   # EXPECT 1 dictionary doc → 46,936 entries (the character records
+                 # of the mul split; 41,881 Han, 5,055 other signs; 1,148 with an
+                 # etymology) and 47,100 records skipped by rule (names 27,526 ·
+                 # symbols 16,224 · words, numerals, punctuation, affixes 3,350);
+                 # census 2026-12-27 of the mul records of the 2026-10-30
+                 # extraction: 94,036 = 46,936 + 47,100. kaikki's per-language page
+                 # is kaikki.org/dictionary/Translingual/.
+  # English Wiktionary's Translingual character entries (lang_code mul, stored
+  # mul — ISO 639's code for multiple languages; no lect claimed): a letter's
+  # names in its traditions, its value and its descent, read by the generic
+  # sign card. The WiktionaryKaikki mold on the wiktextract route (the split of
+  # the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

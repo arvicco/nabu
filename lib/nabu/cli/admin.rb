@@ -169,7 +169,7 @@ module Nabu
     desc "mcp", "Serve the corpus to an AI client over MCP (stdio, read-only) — see docs/mcp.md"
     long_desc <<~HELP, wrap: false
       Run the Model Context Protocol server on stdin/stdout: a READ-ONLY
-      conversational surface over the local nabu corpus, exposing eighteen
+      conversational surface over the local nabu corpus, exposing nineteen
       tools — nabu_search (full-text, lemma, morph, similar), nabu_show,
       nabu_concord (KWIC), nabu_align, nabu_parallels, nabu_links,
       nabu_define (the dictionary shelves), nabu_etym, nabu_cognates,
@@ -177,7 +177,8 @@ module Nabu
       normalizer), nabu_entity (passages naming a person), nabu_lemma (the
       lemma card, rates per million words), nabu_collocates (a lemma's
       collocates by logDice), nabu_keywords (keywords of one subcorpus
-      against another), and nabu_status (coverage) — to
+      against another), nabu_list (a source's documents, authors, works),
+      and nabu_status (coverage) — to
       any MCP client (Claude Code, Claude Desktop). The catalog and index are opened
       SQLITE_OPEN_READONLY: this process is POSITIVELY unable to write to db/.
 
@@ -354,8 +355,9 @@ module Nabu
       search, read a passage with its source, licence and date, look a word
       up in the dictionaries, open a sign card (hieroglyph or
       cuneiform), see a word in context (the concordance, its lines
-      counted, ordered, paged and saved as a file), and draw a word's line
-      of descent from the etymological dictionaries. The pages call the
+      counted, ordered, paged and saved as a file), draw a word's line
+      of descent from the etymological dictionaries, and see a lemma's
+      attestation century by century with its earliest passages. The pages call the
       same read-only tools the assistants use (`nabu mcp`), in this process: every database is opened read-only,
       restricted-licence texts are never shown, and the pages fetch nothing
       from the network.

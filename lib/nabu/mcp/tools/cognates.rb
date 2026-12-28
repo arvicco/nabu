@@ -86,21 +86,22 @@ module Nabu
                                 .run(target, work: string_arg(args, "work"), langs: args["langs"],
                                              all: args["all"] == true, long: true, exclude_license: exclude,
                                              lect: lect)
-        render_cognates(result, limit: limit)
+        render_cognates(result, limit: limit, catalog: catalog)
       rescue Query::Cognates::Error => e
-        tool_error(e.message)
+        tool_error(align_refusal(e.message))
       end
 
       # nabu_cognates (P15-3): bounded groups, the meet SHELF on every root,
       # license labels on the root and on every attesting witness document.
-      def render_cognates(result, limit:)
+      def render_cognates(result, limit:, catalog: nil)
         shown = result.groups.first(limit)
-        json(
+        payload = {
           work: result.work, query: result.query, total: result.total,
           suppressed_common_word_hits: result.suppressed,
           groups: shown.map { |group| cognates_group_payload(group, result.documents) },
           note: cognates_note(result, shown: shown)
-        )
+        }
+        json(catalog ? with_cognate_labels(catalog, payload) : payload)
       end
 
       def cognates_group_payload(group, documents)

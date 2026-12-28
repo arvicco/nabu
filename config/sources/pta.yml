@@ -14,3 +14,5 @@ pta:   # P154, 02-sources row 341
   # stops discovery. Rahlfs LXX (row 44) and SBLGNT (held) skip by rule.
   # Witness overlap, not duplication: some works also sit in first1k-greek
   # or cgpg's Migne volumes in other prints.
+  tier: core
+  tier_reason: "date line: 4.2% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

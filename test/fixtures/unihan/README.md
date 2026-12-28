@@ -71,6 +71,21 @@ The set:
 | U+3403 | **negative case:** carries ONLY kCantonese (censused out) — must mint NO entry |
 | U+2000B 𠀋 | plane-2: sorts early in the raw file, last numerically |
 
+## The dictionary-key members (cut 2026-12-27)
+
+`Unihan_DictionaryIndices.txt` and `Unihan_DictionaryLikeData.txt`: every
+line of the same 17 codepoints, cut from the held 17.0.0 members
+(`canonical/unihan`, the same zip) under their full comment headers by the
+recipe below. The adapter does not read them; `Store::HanKeys` does (the
+Han card's dictionary keys: kKangXi, kHanYu, kMorohashi, kSBGY, kGSR,
+kPhonetic, kCangjie, kFourCornerCode — plus kCantonese from the Readings
+member above). They carry the shapes the folds must meet: a
+variation-selector tag (`14913:E0101`), two Morohashi entries for one
+character (U+4F53 `00509 00540:E0102`), an asterisked phonetic series
+(`2*`), a four-digit corner code beside five-digit ones (`1010`,
+`1010.6`), and keys several characters share (Cangjie `GN`, Kangxi
+`0084.071`).
+
 ## Extraction recipe (one-shot, run 2026-07-19)
 
 ```ruby

@@ -17,7 +17,7 @@ class SearchTranslationsCommandTest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(["search", "--translations", "brothers according"]) }
       assert_nil status
       assert_match(/^#{Regexp.escape(COPTIC_HIT)} \[cop\]/, out, "the hit names the ORIGINAL passage")
-      assert_match(/  translation: Two \[brothers\] according to the flesh/, out)
+      assert_match(/  translation: Two ⟪brothers⟫ ⟪according⟫ to the flesh/, out)
       assert_match(/  original: \S/, out, "the original text rides under the rendering")
       assert_match(/\d+ hits? in annotation-held translations/, out)
       assert_match(/nabu show <urn>/, out, "the footer says how to jump to the original")
@@ -30,7 +30,7 @@ class SearchTranslationsCommandTest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search --translations wettergott --limit 3]) }
       assert_nil status
       assert_match(/urn:nabu:hittite-glossed:\S+ \[hit\]/, out)
-      assert_match(/  trans_de: .*\[Wettergott\]/, out)
+      assert_match(/  trans_de: .*⟪Wettergott⟫/, out)
     end
   end
 

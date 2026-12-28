@@ -3333,6 +3333,32 @@ sources:
       "classic": scripture                       # 3 — Yijing, Lunyu: the kanripo KR1 經部 → scripture fold
       "primer": school                           # 2 — 清語老乞大, 三字經: the schoolroom's own texts
       "scripture": scripture                     # 1 — the Acts, Manchu New Testament
+  newar-wikisource:   # the adapter's genre label (NewarWikisource::GENRES over the Index title and the
+    #                   Commons description), one per document; counts = the census 2026-12-27 (37)
+    facet: genre
+    map:
+      "devotional songs": hymn-prayer/hymn       # 17 — the bhajan books and the Rāgamālā: songs to the
+      #                                            gods of the valley, sung by the dāphā groups
+      "vrata narrative": literary/narrative/myth # 4 — Svasthānī, the Aṣṭamīvrata and Uposadha stories,
+      #                                            the tilavrata tale: the observance's own purāṇic story
+      #                                            (the ambuda Purāṇa → myth fold)
+      "story": literary/narrative/tale           # 3 — the Vetāla, the Bali-rāja tale, Kārttikeya's dialogue
+      "avadāna": literary/narrative/tale         # 3 — the Kapiśa, Devya and Vicitrakarṇika avadānas:
+      #                                            edifying Buddhist tales, post-canonical
+      "recitation": ritual/liturgy               # 4 — the Pañcarakṣā, the Nāmasaṅgīti, the Tārā hymn, the
+      #                                            Karuṇāmaya pāṭha: texts recited in worship
+      "caryā songs": ritual/chant                # 1 — the Caryāgīti with its ritual directions: songs sung
+      #                                            inside the Vajrayāna rite
+      "sūtra": scripture                         # 2 — the Amoghapāśahṛdaya, the Mahāyāna sūtra print
+      "purāṇa": literary/narrative/myth          # 1 — the Svayambhū Purāṇa (the ambuda Purāṇa fold)
+      "medicine": scholarly/medicine             # 0 today — the Mādhavanidāna Index, not yet proofread
+      "nīti": literary/wisdom/proverbs           # 0 today — the Cāṇakyasāra (the ambuda nīti fold)
+      "law": legal/law                           # 0 today — the Cambridge legal miscellany
+      "poem": literary/poetry                    # 2 — Vṛddhilakṣmī's poems
+  pracalit-htr-gt:    # the adapter's one label for its one document
+    facet: genre
+    map:
+      "tale collection": literary/narrative/tale # 1 — the Vetālapañcaviṃśati, the twenty-five tales
   tr-wikisource:      # the census's own per-inscription genre label (TrWikisource::WORKS), one per
     #                   document; counts = admitted pages 2026-11-27 (3)
     facet: genre
@@ -3359,6 +3385,25 @@ sources:
       "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
       "certificate": letter/official             # 1 — a parson's certificate of banns to another,
       #                                            in verse: the official letter is its function
+  ca-wikisource:      # the census's own per-work genre label (CaWikisource::WORKS), one per document;
+    #                   counts = admitted pages, census 2026-12-27 (814)
+    facet: genre
+    map:
+      "chronicle": historiography/chronicle      # 475 — Muntaner, Desclot, Pere el Cerimoniós: the
+      #                                            reigns of the House of Barcelona told year by year
+      "religious dialogue": theology             # 39 — Llull's Gentil: a Jew, a Christian and a
+      #                                            Saracen argue their faiths before a gentile
+      "treatise": theology                       # 7 — Llull's Primera e segona intenció, on the
+      #                                            right ordering of love of God and of the world
+      "proverbs": literary/wisdom/proverbs       # 53 — the Mil proverbis, numbered sayings by chapter
+      "fable": literary/narrative/fable          # 7 — the Llibre de les bèsties, beast fables at the
+      #                                            lion's court
+      "lyric poetry": literary/poetry/lyric      # 125 — Ausiàs March's poems, the 1884 edition and the
+      #                                            Escorial manuscript
+      "dialogue": literary/wisdom/dialogue       # 4 — Metge's Lo somni, the dream dialogue with the
+      #                                            dead king on the soul and on women
+      "novella": literary/narrative/tale         # 1 — Metge's Valter e Griselda, after Petrarch
+      "chivalric romance": literary/narrative/novel # 103 — Tirant lo Blanch, volume I
   barhebraeus:        # one label for every page (Barhebraeus), counts = page documents 2026-12-26 (599)
     facet: genre
     map:
@@ -8010,3 +8055,21 @@ sources:
       "Mūlasūtra": scripture
       "Cūlikāsūtra": scripture
       "Paiṇṇaya": scripture
+  bomm:               # one work, dry parse 2026-12-27: the eight registers of the consuls' accounts of
+    #                   Montferrand. Every register is the town's account book — receipts and
+    #                   expenditure entry by entry ("Item XII d a P. Antoni …") — so the whole source
+    #                   is the account head: a whole-source declaration, the parse-time mapping call.
+    source_kind: administrative/account
+  cao:                # metadata genre — the adapter's label per edition page (Cao::EDITIONS), 25 pages,
+    #                   dry parse 2026-12-27. A chansonnier is a book of troubadour lyric: the songs
+    #                   with their rubrics, and in some books the vidas and razos (prose lives of the
+    #                   poets) — the lyric head, declared coarse for those prose pieces.
+    metadata: genre
+    map:
+      "chansonnier": literary/poetry/lyric
+      "passion treatise": theology/treatise   # a meditation on the hours of the Passion
+      #                                         attributed to St Bernard, devotional prose
+      "medical treatise": scholarly/medicine  # Benvenutus Grapheus' Practica oculorum, on the eye
+      "indulgence treatise": theology/treatise  # the treatise on the Portiuncula indulgence
+      "papal rule": legal/law                 # the bulls Supra montem (1289) and Felicis
+      #                                         recordationis (1309): the rule of the Third Order

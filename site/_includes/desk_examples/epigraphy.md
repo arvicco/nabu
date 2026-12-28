@@ -14,9 +14,9 @@ December 2026):
 ```
 $ bin/nabu search --fuzzy ']ανδρα μοι εν['
 urn:nabu:ddbdp:bgu:6:1470:ctr:6 [grc]
-  μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο
+  μαρτυροι. ⟪ανδρα μοι εν⟫νεπε μουσα πολυτρο
 urn:nabu:elephantine:016317:concave.6 [grc]
-  μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο-
+  μαρτυροι. ⟪ανδρα μοι εν⟫νεπε μουσα πολυτρο-
 2 hits (fuzzy substring; highlights are diacritic-folded)
 fuzzy index covers: edb, edcs, edh, edr, elephantine, latinnow, open-etruscan, oracc, papyri-ddbdp
 ```

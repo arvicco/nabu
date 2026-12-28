@@ -24,3 +24,5 @@ tr-wikisource:   # 02-sources row 453
   # passages (Kül Tigin 70 · Bilge Kağan 82 · Tonyukuk 62; 212 runiform,
   # 2 lacuna-only rows, Bilge Kağan B8–B9); 1 skipped by rule (the landing
   # page), 0 unrecognized; 4 api.php page envelopes.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

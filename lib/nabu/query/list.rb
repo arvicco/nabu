@@ -9,6 +9,7 @@ require_relative "catalog_join"
 require_relative "dictionary_language"
 require_relative "gloss_mend"
 require_relative "language_aliases"
+require_relative "language_kin"
 require_relative "shelf_names"
 
 module Nabu
@@ -89,7 +90,12 @@ module Nabu
       DocRow = Data.define(:urn, :title, :language, :license_class, :withdrawn, :retired)
       # The dossier shelf's enumeration grain (language records, not documents).
       DossierRow = Data.define(:code, :name, :family)
-      EntryRow = Data.define(:headword, :gloss, :dictionary_slug, :language)
+      # +kin+ is nil for an entry of the language asked for (or when none
+      # was named), else the label of the kin shelf it stands on
+      # (LanguageKin::Kin#note).
+      EntryRow = Data.define(:headword, :gloss, :dictionary_slug, :language, :kin) do
+        def initialize(kin: nil, **) = super
+      end
 
       # One century of the chronological census (`list --by-date`, P81-1):
       # signed index (the sort key), human label, document count, and the
@@ -205,14 +211,16 @@ module Nabu
 
       # Enumerate the source's documents in urn order — withdrawn/retired rows
       # INCLUDED and flagged (this is the inspection lens; +withdrawn_only+
-      # narrows to exactly them). +limit+ 0 = unlimited; Page#total is always
-      # the filtered whole.
+      # narrows to exactly them). +limit+ 0 = unlimited; +offset+ skips that
+      # many rows first; Page#total is always the filtered whole. +exclude+
+      # keeps out documents whose effective licence class it names (the
+      # assistant surface's held-out classes).
       def documents(slug, lang: nil, license: nil, withdrawn_only: false,
-                    from: nil, to: nil, limit: DEFAULT_LIMIT, prefix: nil)
+                    from: nil, to: nil, limit: DEFAULT_LIMIT, prefix: nil, offset: 0, exclude: nil)
         source = source_row!(slug)
         if language_grain?(source)
           return dossiers(lang: lang, license: license, withdrawn_only: withdrawn_only,
-                          from: from, to: to, limit: limit, prefix: prefix)
+                          from: from, to: to, limit: limit, prefix: prefix, offset: offset)
         end
         if source_grain?(source)
           raise Error, "the source-dossier shelf's records render on each source's card — " \
@@ -227,6 +235,7 @@ module Nabu
                   .where(Sequel[:sources][:slug] => slug)
         dataset = dataset.where(Sequel[:documents][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(license_expr => license) if license
+        dataset = dataset.exclude(license_expr => exclude) if exclude&.any?
         if withdrawn_only
           dataset = dataset.where(
             Sequel.expr(Sequel[:documents][:withdrawn] => true) |
@@ -234,7 +243,7 @@ module Nabu
           )
         end
         dataset = dataset.where(timeline_exists(from: from, to: to, place: nil)) if from || to
-        page(dataset.order(Sequel[:documents][:urn]), limit) { |row| build_doc_row(row) }
+        page(dataset.order(Sequel[:documents][:urn]), limit, offset) { |row| build_doc_row(row) }
       end
 
       # The natural listing mode for +slug+ by content kind (P44-r1): a
@@ -268,13 +277,31 @@ module Nabu
                   .where(Sequel[:dictionaries][:source_id] => source.fetch(:id),
                          Sequel[:dictionary_entries][:withdrawn] => false)
         dataset = dataset.where(Sequel[:dictionaries][:slug] => dictionary) if dictionary
-        dataset = dataset.where(DictionaryLanguage.filter(@catalog, lang)) if lang
+        kin = lang ? kin_notes(lang) : {}
+        dataset = dataset.where(entry_language_expr(lang, kin)) if lang
         dataset = dataset.where(prefix_expr(prefix)) if prefix
-        order = [Sequel[:dictionaries][:slug]]
+        order = kin.empty? ? [] : [Sequel.case({ { Sequel[:dictionaries][:language] => kin.keys } => 1 }, 0)]
+        order << Sequel[:dictionaries][:slug]
         order << Sequel[:dictionary_entries][:headword_folded] if prefix
         dataset = dataset.order(*order, Sequel[:dictionary_entries][:entry_id])
-        page(dataset, limit) { |row| build_entry_row(row) }
+        page(dataset, limit) { |row| build_entry_row(row).with(kin: kin[row.fetch(:language)]) }
       end
+
+      # {stored code => label} of +lang+'s kin shelves (LanguageKin), the
+      # nearest ancestor's label winning a code both name.
+      def kin_notes(lang)
+        LanguageKin.kin(lang).each_with_object({}) do |kin, out|
+          kin.codes.each { |code| out[code] ||= kin.note }
+        end
+      end
+      private :kin_notes
+
+      # The entries of +lang+ (DictionaryLanguage) or on a shelf of its kin.
+      def entry_language_expr(lang, kin)
+        own = DictionaryLanguage.filter(@catalog, lang)
+        kin.empty? ? own : Sequel.|(own, { Sequel[:dictionaries][:language] => kin.keys })
+      end
+      private :entry_language_expr
 
       # {collection => live document count} for urn:nabu:<slug>:<collection>:…
       # urns; nil when no urn carries a collection segment (CTS shelves, flat
@@ -361,7 +388,7 @@ module Nabu
       # The dossier shelf's --documents: one row per language code (name and
       # family lanes joined in), code order. Document-shaped filters are
       # honestly inapplicable here — a named error, never a silent empty.
-      def dossiers(lang:, license:, withdrawn_only:, from:, to:, limit:, prefix:)
+      def dossiers(lang:, license:, withdrawn_only:, from:, to:, limit:, prefix:, offset: 0)
         if lang || license || withdrawn_only || from || to
           raise Error, "the dossier shelf holds language records — only --prefix and --limit apply"
         end
@@ -370,7 +397,8 @@ module Nabu
         codes = codes.select { |code| code.start_with?(prefix) } if prefix
         names = record_lane("name")
         families = record_lane("family")
-        rows = (limit.positive? ? codes.first(limit) : codes).map do |code|
+        shown = codes.drop(offset.to_i)
+        rows = (limit.positive? ? shown.first(limit) : shown).map do |code|
           DossierRow.new(code: code, name: names[code], family: families[code])
         end
         Page.new(rows: rows, total: codes.size)
@@ -861,9 +889,10 @@ module Nabu
 
       # -- enumeration plumbing ----------------------------------------------
 
-      def page(dataset, limit, &)
+      def page(dataset, limit, offset = 0, &)
         total = dataset.count
-        rows = (limit.to_i.positive? ? dataset.limit(limit.to_i) : dataset).all
+        rows = limit.to_i.positive? ? dataset.limit(limit.to_i, offset.to_i) : dataset.offset(offset.to_i)
+        rows = rows.all
         Page.new(rows: rows.map(&), total: total)
       end
 

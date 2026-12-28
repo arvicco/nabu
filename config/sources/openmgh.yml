@@ -44,3 +44,5 @@ openmgh:
   # (CC BY 4.0). The licence includes the annotations (tags)… The edited
   # medieval texts themselves are free from copyright." Cite
   # www.mgh.de/mgh-digital/openmgh + MGH + BSB → attribution.
+  tier: core
+  tier_reason: "older work: medieval sources in the Monumenta Germaniae Historica editions"

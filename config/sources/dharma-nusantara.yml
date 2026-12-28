@@ -11,3 +11,5 @@ dharma-nusantara:   # P92-2
   # census 2026-09-01: 345 san-Latn · 196 kaw-Latn · 21 omy-Latn ·
   # 15 osn-Latn divs; the one "languageb-Latn" template-placeholder div
   # (INSIDENK00050) quarantines loudly by design.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

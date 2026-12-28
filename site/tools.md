@@ -14,6 +14,9 @@ command line does for a reader a connected AI assistant does in
 conversation through the built-in read-only MCP server
 ([Ask your model](#ask-your-model)). One row per task; each example was
 run on the live library on 25 December 2026 and answered as described.
+The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url }}#lemma), a passage's
+[URN]({{ '/glossary/' | relative_url }}#urn), a [witness]({{ '/glossary/' | relative_url }}#witness) of a text and a research
+[desk]({{ '/glossary/' | relative_url }}#desk), are explained in the [Glossary]({{ '/glossary/' | relative_url }}).
 
 | Task | Command | Assistant tool | Example |
 |---|---|---|---|
@@ -29,6 +32,7 @@ run on the live library on 25 December 2026 and answered as described.
 | The mined cross-references | `nabu links URN` | `nabu_links` | `nabu links urn:nabu:sblgnt:matt:4.4` — the verse's other editions and the patristic echoes |
 | Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | command line only | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
 | Cite a passage | `nabu cite URN` · `nabu changelog SOURCE` | `nabu_show` (its `citation`) | `nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — licence, revision, text hash, library state |
+| Save a result and run it again | `nabu search QUERY --save NAME` · `nabu rerun NAME` | command line only | `nabu rerun gallia` — the same search on today's library: the two library states, the totals, what was added or is gone |
 | Look a word up | `nabu define LEMMA` | `nabu_define` | `nabu define μῆνις` — LSJ first, its citations resolved to held passages |
 | Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
 | Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
@@ -39,7 +43,7 @@ run on the live library on 25 December 2026 and answered as described.
 | Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
 | An ancient place | `nabu place NAME` | `nabu_place` | `nabu place Segesta` — Pleiades 462487 and the holdings found there |
 | Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | command line only | `nabu language gkm` — Medieval Greek, its family and holdings |
-| What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
+| What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_list` · `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
 | Take data out | `nabu export` | command line only | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
 | Read in the browser | `nabu server` | the browser pages themselves | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card, the concordance; for local installs only |
 | Ask an assistant | `nabu mcp` | every tool above | `nabu mcp` — the read-only server an assistant connects to ([Assistant]({{ '/mcp/' | relative_url }})) |
@@ -56,7 +60,7 @@ below take the commands task by task, with real output from live runs
 per-language orthographic folding: unaccented μηνιν finds μῆνιν; *iuvenis*,
 *juvenis*, and *iuuenis* all resolve; Old English æ/þ/ð and cuneiform
 determinatives are handled analogously. Results can be filtered by
-language, license class, and — where documents are dated and placed — by
+language, [license class]({{ '/glossary/' | relative_url }}#licence-class), and — where documents are dated and placed — by
 historical year and provenance. The command line shows hits of every
 license class, private-research and restricted shelves included, since it
 reads the library on your own machine; the assistant tools withhold those
@@ -76,7 +80,7 @@ them; the
 century-by-century census is on [Layers]({{ '/layers/' | relative_url }}).
 A `--date-basis` flag (October 2026) filters by the date's *provenance
 class* — artifact, attributed (a reference list's date of the
-manuscript), composition, edition, or the visibly-flagged
+manuscript), composition, the author's lifetime, edition, or the visibly-flagged
 machine-estimated silver tier — the holdout discipline for dating
 research as a search flag.
 On the epigraphic shelves, genre facets compose with the same filters:
@@ -104,7 +108,7 @@ composing with every filter below; no segmentation is guessed, ever.
 
 **Stage-aware search** (`search --lect LECT-ID`, August 2026, with the
 optional [nabu-lects](https://arvicco.github.io/nabu-lects) registry
-synced) filters hits by *historical stage* rather than bare code:
+synced) filters hits by *historical stage*, the [lect]({{ '/glossary/' | relative_url }}#lect), rather than bare code:
 `--lect lat:med` keeps only collections resolving to Medieval Latin,
 `--lect lat` matches every Latin stage — prefix semantics over the
 registry's `anchor[:stage][/variety][~script][@ortho]` grammar, with stored
@@ -146,14 +150,14 @@ urn:nabu:riig:ahp-01-01:HRD-a:1 [xtg-Grek]
 
 **Sign search** (`search --sign GLYPH|NAME`, August 2026) is the inverse
 of the [sign desk](#the-reference-desk): one cuneiform sign
-expands into an OR over its OSL reading values, each hit bracketing the
+expands into an OR over its OSL reading values, each hit marking the
 value that matched:
 
 ```
 $ bin/nabu search --sign 𒊬 --lang sux --limit 3
 sign: 𒊬  SAR — 26 reading values: e₁₄ kiri₆ ma₄ mu₂ mud₆ … and 14 more
 urn:nabu:etcsl:0.2.06:31 [sux]
-  cubur-e cu [mu2]
+  cubur-e cu ⟪mu2⟫
 ```
 
 **Geo-radius search** (`search --within LAT,LON,KM`, August 2026) keeps
@@ -170,12 +174,12 @@ search:
 ```
 $ bin/nabu search λόγος --near θεός --window 5 --lang grc --limit 3
 urn:nabu:glaux:2042-005:1090084 [grc]
-  οὐ γὰρ ἐν τῇ ἐπινοίᾳ τῇ [λόγος] ἐστὶν ἡ [θεός], οὐ -δὲ ἐν τῇ θεὸς ἡ λόγος.
+  οὐ γὰρ ἐν τῇ ἐπινοίᾳ τῇ ⟪λόγος⟫ ἐστὶν ἡ ⟪θεός⟫, οὐ -δὲ ἐν τῇ θεὸς ἡ λόγος.
 urn:nabu:glaux:2042-005:1090947 [grc]
-  …τηρήκαμεν ἐξετάζοντες τί διαφέρει τὸ" ὁ [θεός]" τοῦ" θεός" καὶ" ὁ [λόγος]" τοῦ" λόγος".
+  …τηρήκαμεν ἐξετάζοντες τί διαφέρει τὸ" ὁ ⟪θεός⟫" τοῦ" θεός" καὶ" ὁ ⟪λόγος⟫" τοῦ" λόγος".
 urn:cts:greekLit:tlg2934.tlg007.cllg-grc1:73 [grc]
-  Εἰ ὁ [θεὸς] [λόγος] καὶ ὁ πατὴρ κατά τί εἰσι δύο, ἡ δὲ σὰρξ…
-3 hits (both terms bracketed; snippet shows the text as stored)
+  Εἰ ὁ ⟪θεὸς⟫ ⟪λόγος⟫ καὶ ὁ πατὴρ κατά τί εἰσι δύο, ἡ δὲ σὰρξ…
+3 hits (both terms marked; snippet shows the text as stored)
 ```
 
 (live run of 24 December 2026) — Origen's commentary on John weighing
@@ -210,7 +214,7 @@ Babylonian, German in Egyptian and Hittite):
 ```
 $ bin/nabu search Tonyukuk --source tr-wikisource --translations --limit 1
 urn:nabu:tr-wikisource:tonyukuk:2-D8 [otk]  — Tonyukuk yazıtı (the Tonyukuk inscription)
-  translation: …Bilge Kağan ilinde yazdırdım. Ben Bilge [Tonyukuk].
+  translation: …Bilge Kağan ilinde yazdırdım. Ben Bilge ⟪Tonyukuk⟫.
   original: [...]: 𐱅𐰇𐰼𐰝: 𐰋𐰃𐰠𐰏𐰀: 𐰴𐰍𐰣: 𐰃𐰠𐰭𐰀: 𐰋𐰃𐱅𐰃𐱅𐰓𐰢: 𐰋𐰤: 𐰋𐰃𐰠𐰏𐰀: 𐱃𐰆𐰣𐰪𐰸𐰸:
 1 hit in annotation-held translations (the urn is the original passage — nabu show <urn>)
 ```
@@ -225,7 +229,7 @@ inside a set you give — the characters a student has learned so far:
 ```
 $ bin/nabu search arma --meter H --lang lat --limit 1
 urn:cts:latinLit:phi0550.phi001.perseus-lat1:5.1076 [lat]
-  et fremitum patulis sub naribus edit ad [arma],
+  et fremitum patulis sub naribus edit ad ⟪arma⟫,
 $ bin/nabu search --charset 天地玄黃宇宙洪荒日月盈昃辰宿列張 --lang lzh --min-chars 3 --limit 1
 urn:nabu:cbeta:X70n1397:0599b07  [lzh]  3 chars
   地玄黃。
@@ -238,9 +242,9 @@ the edition with its editorial brackets:
 ```
 $ bin/nabu search --fuzzy ']ανδρα μοι εν['
 urn:nabu:ddbdp:bgu:6:1470:ctr:6 [grc]
-  μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο
+  μαρτυροι. ⟪ανδρα μοι εν⟫νεπε μουσα πολυτρο
 urn:nabu:elephantine:016317:concave.6 [grc]
-  μαρτυροι. [ανδρα μοι εν]νεπε μουσα πολυτρο-
+  μαρτυροι. ⟪ανδρα μοι εν⟫νεπε μουσα πολυτρο-
 2 hits (fuzzy substring; highlights are diacritic-folded)
 fuzzy index covers: edb, edcs, edh, edr, elephantine, latinnow, open-etruscan, oracc, papyri-ddbdp
 ```
@@ -326,7 +330,7 @@ and *aimé*), Classical Tibetan, the eight imperial waka anthologies
 Classical Syriac.
 
 The coverage comes in two honestly separated tiers:
-**{{ census.gold_lemmas_m }} million gold annotations** in
+**{{ census.gold_lemmas_m }} million [gold]({{ '/glossary/' | relative_url }}#gold-and-silver) annotations** in
 {{ census.gold_languages }} languages — human-verified, from the
 treebanks — and **{{ census.silver_lemmas_m }} million silver
 annotations** in {{ census.silver_languages }} languages, proposed by
@@ -511,6 +515,28 @@ The whole citation, and what each licence class lets a reader do, are on
 `nabu changelog SOURCE` lists what each sync of a source added, revised
 and withdrew, newest first, so a change between two citations can be
 dated.
+
+**Saved result sets.** Add `--save NAME` to `search`, `concord` or
+`lemma` and the result is kept under the name: the query, every filter,
+the library state, the total and the hit addresses, in the reader's own
+`local/` folder, where a rebuild never touches it. `nabu rerun NAME` runs
+the same command on today's library and says what changed: the two
+library states, the total before and after, the addresses added and gone,
+or "unchanged". `nabu rerun --list` lists the saved sets, and `nabu rerun
+NAME --cite` prints the set's citation line:
+
+```
+$ bin/nabu search "Gallia est omnis divisa" --source perseus-latin --limit 5 --save gallia
+…
+saved "gallia": 2 hits · library state f965a222ce1c01f3 (not yet recorded)
+$ bin/nabu rerun gallia
+rerun "gallia": nabu search "Gallia est omnis divisa" --source perseus-latin --limit 5
+  saved 2026-12-27 on Nabu 1.9.0; today on Nabu 1.9.0
+  library state f965a222ce1c01f3 (not yet recorded), the same today
+  total: 2 → 2
+unchanged: the same addresses in the same order, and the same total
+cite: Nabu result set "gallia": nabu search "Gallia est omnis divisa" --source perseus-latin --limit 5 — 2 hits, library state f965a222ce1c01f3, Nabu 1.9.0, saved 2026-12-27.
+```
 
 **Export** (`nabu export --format plain|jsonl`) streams the corpus out
 with language and license filters — the exit format, so the collection is
@@ -839,6 +865,20 @@ Each desk has its own examples — and its own conventions (Hittite is
 typed syllabified, Old Japanese romanized) — on its
 [axis page]({{ '/axis/' | relative_url }}) under **Ask your model**.
 
+**The same record for a script.** `--json` on `nabu search`, `nabu concord`,
+`nabu lemma`, `nabu define` and `nabu etym` prints the record the assistant
+tool gives for the same request — one shape for a script and an assistant —
+as JSON on stdout, with nothing else there and every script written as
+itself (μῆνιν stays μῆνιν, never an escape code). Every licence class is served, as
+everywhere on the command line; the page size is the command's own, within
+the tool's ceiling; an option the record has no place for is refused with a
+message, never dropped.
+
+```
+$ bin/nabu search 'μῆνιν ἄειδε' --limit 5 --json
+$ bin/nabu define λόγος --lang grc --json
+```
+
 ## What is held
 
 **The content census** (`nabu list [SOURCE]`) is the what-is-held view
@@ -868,6 +908,29 @@ shelves, instruments, CLI recipes and terminal setup.
 ```
 $ bin/nabu axis celtic
 $ bin/nabu search μηνιν --axis celtic
+```
+
+**Two tiers.** Every text source is filed in one of two tiers. The print
+tier holds the printed books of 1500–1800 — the early English, American
+and eighteenth-century books keyed by hand, the large machine-read
+collections of early European print, and the Japanese rare-books
+collection; the core is everything else, from the oldest tablets to
+nineteenth- and twentieth-century literature. A source is print when
+nine-tenths of its dated text is from 1500 on and it is held as the
+printed book itself; letters and records, editions of older works, and
+the oldest written record of a language stay in the core. `nabu list`
+marks each print source and states the tier's size, `nabu status SOURCE`
+names the source's tier, and both take `--tier core` or `--tier print`.
+Plain text search reads the core unless asked otherwise: `--tier print`
+reads the printed books alone, `--tier all` the whole library, and
+`--source` reads that source's own tier. Every page says which tier it
+searched, and when the page comes back short it checks the other tier
+once and says if that tier has matches too.
+
+```
+$ bin/nabu list --tier print
+$ bin/nabu search "arma virumque cano"
+$ bin/nabu search "Of Mans First Disobedience" --tier print
 ```
 
 Your own material — scanned grammars, offprints, notes against any

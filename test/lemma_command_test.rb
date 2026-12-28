@@ -243,6 +243,17 @@ class LemmaCommandTest < Minitest::Test
     end
   end
 
+  # An author's life span dates its century as the author's lifetime on the
+  # lemma card and the language curve, never as composition.
+  def test_a_lifetime_basis_reads_as_the_authors_lifetime
+    with_rollup_corpus(ce_class: "lifetime") do |config|
+      out, = with_config(config) { run_cli(%w[lemma hostis --lang lat]) }
+      assert_match(/last 2nd c\. CE \(author's lifetime\)/, out)
+      out, = with_config(config) { run_cli(%w[lang lat --curve]) }
+      assert_match(/2nd c\. CE\s+1 docs ·\s+1 passages  █+  \(author's lifetime\)/, out)
+    end
+  end
+
   # -- nabu language --curve / --mixing --------------------------------------------
 
   def test_lang_curve_draws_documents_and_passages_per_century
@@ -282,7 +293,7 @@ class LemmaCommandTest < Minitest::Test
 
   # The store test's dated corpus, plus a plain undated Latin passage with
   # no lemmas (the silver projection's target) and a Lewis-Short entry.
-  def with_rollup_corpus(build: true)
+  def with_rollup_corpus(build: true, ce_class: "composition")
     Dir.mktmpdir("nabu-lemma-desk") do |root|
       config = Nabu::Config.new(
         canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
@@ -292,7 +303,7 @@ class LemmaCommandTest < Minitest::Test
       db = Nabu::Store.connect(config.catalog_path)
       Nabu::Store.migrate!(db)
       Nabu::Store.setup!(db)
-      seed(db)
+      seed(db, ce_class: ce_class)
       fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
       Nabu::Store::Indexer.rebuild!(catalog: db, fulltext: fulltext, lemma_tiers: { "silvery" => "silver" })
       fulltext.disconnect
@@ -302,7 +313,7 @@ class LemmaCommandTest < Minitest::Test
     end
   end
 
-  def seed(db)
+  def seed(db, ce_class: "composition")
     gold = Nabu::Store::Source.create(slug: "proiel", name: "PROIEL", adapter_class: "X", license_class: "open")
     silver = Nabu::Store::Source.create(slug: "silvery", name: "S", adapter_class: "X", license_class: "open")
     bce = document(gold, "urn:t:bce")
@@ -311,7 +322,7 @@ class LemmaCommandTest < Minitest::Test
     passage(bce, 1, %w[hostis et])
     passage(bce, 2, %w[hostis])
     ce = document(gold, "urn:t:ce")
-    axis(db, ce, 101, 200, date_class: "composition")
+    axis(db, ce, 101, 200, date_class: ce_class)
     passage(ce, 1, %w[hostis])
     passage(document(gold, "urn:t:undated"), 1, %w[hostis])
     stone = document(silver, "urn:s:stone")

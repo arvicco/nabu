@@ -13,6 +13,7 @@ module Store
   # withdrawn passages and documents excluded.
   class PassageFacetBuilderTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     def setup
       @db = store_test_db
@@ -302,5 +303,16 @@ module Store
                           .where(passage_id: passage_id)
                           .select_map(%i[facet value ref]).sort_by { |row| row.map(&:to_s) }
     end
+
+    def builder_law_catalog
+      make_passage(make_document(@sillok, "urn:nabu:sillok:law"), "subject_classes" => ["인물(人物)"])
+      @db
+    end
+
+    def builder_law_build!(db) = Nabu::Store::PassageFacetBuilder.rebuild!(catalog: db, facet_map: MAP)
+
+    def builder_law_starve!(db) = db[:passages].update(withdrawn: true)
+
+    def builder_law_rows(db) = db[:passage_facets]
   end
 end

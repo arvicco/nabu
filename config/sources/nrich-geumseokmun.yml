@@ -35,3 +35,5 @@ nrich-geumseokmun:   # 02-sources row 495
   translations: true
   siblings: ["-ko"]   # literal tail — ksm_idx values are bare integers, never ending in -ko
   license_watch: https://portal.nrich.go.kr/kor/apiView.do?menuIdx=665&idx=51&data_table=RP_KSM
+  tier: core
+  tier_reason: "date line: 70.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

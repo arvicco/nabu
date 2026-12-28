@@ -34,3 +34,44 @@ urn:nabu:oracc:rinap-rinap1:Q003443:1 [akk]
 
 — a royal inscription of Tiglath-pileser III, "as far as Mount Saue, which
 abuts Lebanon."
+
+### One word through the periods
+
+How does *ṭēmu*, "report, order", spread across the periods of Akkadian,
+and how is it written? The hand-made lemmas of Oracc answer in one
+command per period, counting every attestation:
+
+```console
+$ bin/nabu search --lemma ṭēmu --source oracc --lang akk:na --count
+879 passages attest ṭēmu (every attestation counted under the filters)
+```
+
+The same command with `akk:nb` gives 139, `akk:ob` 4 and `akk:mb` 2. The
+Old Babylonian figure reflects what Oracc has lemmatized, not the
+language. The Neo-Assyrian letters show the word at work, with the
+spelling of each attestation beside its lemma:
+
+```console
+$ bin/nabu search --lemma ṭēmu --source oracc --lang akk:na --scan --limit 400
+urn:nabu:oracc:saao-saa01:P224431:o.3 [akk]  ṭēmu → ṭe₃-mu  (report)
+  LUGAL be-li₂ ⟪ṭe₃-mu⟫ is-sa-kan
+urn:nabu:oracc:saao-saa01:P313417:o.19 [akk]  ṭēmu → ṭe₃-e-mu  (report)
+  ma-a A.ŠA₃.GA ša ⟪ṭe₃-e-mu⟫ aš₂-ku-nu-ka-ni
+…
+```
+
+"The king my lord has given an order": a letter in the first volume of
+the State Archives of Assyria. In the astronomical diaries of Babylon
+the word is written with a logogram:
+
+```console
+$ bin/nabu search --lemma ṭēmu --source oracc --lang akk:nb --limit 5
+urn:nabu:oracc:adsd-adart3:X301291:o.A₁9' [akk]  ṭēmu → UMUŠ  (report)
+  x x-šu₂-nu ina E{KI} ina ⟪UMUŠ⟫ LUGAL E₃-u₂ al-te-me ša₂ U₄ 22
+…
+```
+
+`bin/nabu define ṭēmu --lang akk` then lists what the Oracc glossaries
+mean by it ("(fore)thought" in 28 of them, "report" in 13), and
+`bin/nabu concord --lemma ṭēmu` lays the same attestations out as a
+keyword-in-context table.

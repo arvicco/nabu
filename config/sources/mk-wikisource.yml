@@ -13,3 +13,5 @@ mk-wikisource:   # P116-2, 02-sources row 236
   # silent. Partisan/modern-reworked songs, Prličev (Greek originals)
   # and modern-orthography duplicates are out by rule. Texts PD;
   # layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "modern: nineteenth-century Macedonian texts"

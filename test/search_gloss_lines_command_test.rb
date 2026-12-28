@@ -17,7 +17,7 @@ class SearchGlossLinesCommandTest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(["search", "--gloss-lines", "king eternity"]) }
       assert_nil status
       assert_match(/^#{Regexp.escape(DAN_2_4)} \[arc\] bhsa/, out, "the hit names the passage itself")
-      assert_match(/  glosses: .*\[king\]/, out)
+      assert_match(/  glosses: .*⟪king⟫/, out)
       assert_match(/  words: \S+ ‘king’/, out, "the matching token with its upstream gloss")
       assert_match(/‘eternity’/, out)
       assert_match(/  text: /, out)

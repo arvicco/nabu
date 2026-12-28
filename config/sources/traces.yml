@@ -16,3 +16,5 @@ traces:   # P46-2, 02-sources row 127
   # docs / 75,440 passages; the stray Alpheios export skips by rule.
   # Project ended, export effectively frozen -> manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -17,3 +17,5 @@ cllg-sc:   # 02-sources row 403
   # alignment) rides the reference seam: Adapters::CllgTlgAlignment mints
   # SC edition → tlg:<id> (reference) + → freed edition (parallel-witness).
   sync_policy: manual
+  tier: core
+  tier_reason: "older work: patristic Greek and Latin works in modern critical editions"

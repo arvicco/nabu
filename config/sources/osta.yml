@@ -17,3 +17,5 @@ osta:
                          # carry tokens, so only they mint lemma rows.
   wired: true    # P77 first sync owner-verified (740 docs / 5,177 passages), flipped 2026-08-18 (owner: "wire on all recent sources")
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

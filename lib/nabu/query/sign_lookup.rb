@@ -6,6 +6,9 @@ require_relative "sign_card"
 require_relative "hiero_card"
 require_relative "char"
 require_relative "unicode_card"
+require_relative "sign_search_lens"
+require_relative "han_index_lens"
+require_relative "sign_number_lens"
 
 module Nabu
   module Query
@@ -37,6 +40,9 @@ module Nabu
           super
         end
 
+        def sign_list = lazy(:sign_list)
+        def readings = lazy(:readings)
+        def overlay = lazy(:overlay)
         def hieroglyphs = lazy(:hieroglyphs)
         def jsesh = lazy(:jsesh)
         def ucd = lazy(:ucd)
@@ -71,18 +77,19 @@ module Nabu
         "unicode-name" => "a Unicode code point or name, whole or by its words (U+10900, " \
                           "PHOENICIAN LETTER ALF, fehu)",
         "sign" => "any sign lens: a cuneiform glyph, name, value or list number, or a hieroglyph"
-      }.freeze
+      }.merge(SignSearchLens::QUALIFIERS).merge(HanKeys::QUALIFIERS).freeze
 
       # Older and spoken forms of the same words.
       ALIASES = { "reading" => "han-reading", "pinyin" => "han-reading", "value" => "cuneiform-value",
                   "name" => "sign-name", "gardiner" => "hieroglyph", "character" => "han",
-                  "unicode" => "unicode-name", "codepoint" => "unicode-name" }.freeze
+                  "unicode" => "unicode-name", "codepoint" => "unicode-name" }.merge(SignSearchLens::ALIASES)
+                .merge(HanKeys::QUALIFIER_ALIASES).freeze
 
-      # The readings the Han reading lens searches, and the ones the Han
-      # card shows but this lens cannot yet be asked by.
+      # The readings the Han reading lens searches, and the ones held that
+      # are searched when the reading is asked in their own language.
       READINGS_SEARCHED = "Mandarin pinyin (Unihan) · Japanese on and kun (KANJIDIC2)"
-      READINGS_SHOWN_ONLY = "Cantonese, Korean, Vietnamese (Unihan) · Middle and Old Chinese (the " \
-                            "historical shelves) — on each character's card, not searchable by reading"
+      READINGS_SHOWN_ONLY = "Cantonese, Korean, Vietnamese (Unihan) · Middle and Old Chinese (Baxter–Sagart) — " \
+                            "each searched when the reading is asked as that language"
 
       # The tone marks of pinyin (after NFD), by tone number.
       TONE_MARKS = { "̄" => 1, "́" => 2, "̌" => 3, "̀" => 4 }.freeze
@@ -112,6 +119,14 @@ module Nabu
         input = Nabu::Normalize.nfc(input.to_s.strip)
         groups = self.class.lenses.select { |lens| lens.serves?(qualifier) }.filter_map do |lens|
           lens.answer(input, @sources, qualifier: qualifier, limit: limit, offset: offset.to_i, tone: tone)
+        end
+        # Nothing answered "any": the searches (component, sense, the other
+        # Han readings) are asked last.
+        if groups.empty? && qualifier == "any"
+          searches = self.class.lenses.select { |lens| lens.respond_to?(:fallback?) && lens.fallback? }
+          groups = searches.filter_map do |lens|
+            lens.answer(input, @sources, qualifier: qualifier, limit: limit, offset: offset.to_i)
+          end
         end
         Answer.new(input: input, qualifier: qualifier, groups: groups)
       end
@@ -315,7 +330,10 @@ module Nabu
         HanCharacterLens,
         HanReadingLens,
         IdentityLens,
-        UnicodeLens
+        UnicodeLens,
+        HanIndexLens,
+        SignNumberLens,
+        *SignSearchLens::LENSES
       ].freeze
 
       def self.lenses = LENSES

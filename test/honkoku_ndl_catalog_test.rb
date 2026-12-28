@@ -12,6 +12,8 @@ require "tmpdir"
 # loaded honkoku rows), re-run before the builders at rebuild, builder
 # refresh and after honkoku/ndl-kotenseki syncs (the AesAedTitles mold).
 class HonkokuNdlCatalogTest < Minitest::Test
+  include BuilderWindowLaw
+
   FIXTURES_ROOT = Nabu::TestSupport::FIXTURES_ROOT
 
   JOINED = "urn:nabu:honkoku:p:joined"
@@ -103,4 +105,10 @@ class HonkokuNdlCatalogTest < Minitest::Test
     assert_nil metadata(JOINED)["ndl_catalog"], "db/ stays f(canonical): no census, no record"
     assert_equal 0, result.joined
   end
+
+  def builder_law_catalog = @catalog
+
+  def builder_law_build!(db) = Nabu::HonkokuNdlCatalog.new(catalog: db, canonical_dir: @canonical).run
+
+  def builder_law_rows(db) = db[:documents].where(Sequel.like(:metadata_json, "%ndl_catalog%"))
 end

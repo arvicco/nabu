@@ -40,3 +40,5 @@ bokselskap:   # 02-sources row 489
       address on the site's contact page) for a license grant, and promise
       private research use only, credit beside every passage, and no
       republication of the texts.
+  tier: core
+  tier_reason: "modern: Norwegian literature, its mass from 1800"

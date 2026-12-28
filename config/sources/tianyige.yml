@@ -15,3 +15,5 @@ tianyige:   # P154, 02-sources row 338
   # punctuation, the machine English translation and the second OCR
   # reading are DECLINED (the Honkoku precedent) and never surface. Dates
   # from the reign era + year via config/eras.yml's nianhao rows.
+  tier: core
+  tier_reason: "date line: 79.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

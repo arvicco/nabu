@@ -513,12 +513,63 @@ anchors:
     band: [null, 1500]
     band_note: "ISO 639-2/MARC reference name (Provençal, Old — to 1500)"
     parent: roa
+    glottocode: oldp1253
     note: "the ISO code is literally 'pro' — no relation to the ':pro'
-           proto-stage convention; an anchor id, never a stage suffix"
+           proto-stage convention; an anchor id, never a stage suffix.
+           ISO 639-2/3 pro (historical), reference name Provençal, Old
+           (to 1500); Glottolog oldp1253 Old Provençal, beside Occitan
+           (occi1239) under Occitanic; Wiktionary pro. The medieval
+           Romance of southern France, the Val d'Aran and the western
+           Alpine valleys, and the first Romance vernacular with a
+           literary koine of its own. Attestation: Occitan words in
+           Latin charters of the 10th c. and the short Tomida femina
+           charm; the Boecis (c. 1000) and the Chanson de Sainte Foy
+           (c. 1060–1070); charters written wholly in Occitan from the
+           last third of the 11th c. (Brunel, Les plus anciennes chartes
+           en langue provençale, 1926–52). The troubadour lyric runs
+           from Guilhem IX (fl. c. 1100) to Guiraut Riquier (d. c.
+           1292), some 2,500 poems by about 450 poets (Pillet and
+           Carstens, Bibliographie der Troubadours, 1933), transmitted
+           in chansonniers copied in the 13th–14th c., most of them in
+           Italy and Catalonia; narrative verse (Flamenca, Jaufre,
+           Girart de Roussillon, the Canso de la Crozada), Matfre
+           Ermengaud's Breviari d'amor, the Toulouse Leys d'amors
+           (1356), and a large documentary record of consular accounts,
+           customs and notarial acts to the 15th c. The 1500 close is
+           the ISO and BnF convention: the 15th c. is the transition,
+           as French replaces Occitan in administration from mid-century
+           and Villers-Cotterêts (1539) completes it. References:
+           Jensen, Syntaxe de l'ancien occitan (1994); Paden, An
+           Introduction to Old Occitan (1998); Levy's Provenzalisches
+           Supplement-Wörterbuch (1894–1924) and the Dictionnaire de
+           l'occitan médiéval (DOM). Consumers: 53,944 passages in 23
+           documents — the COMETA prose and verse (Flamenca and the
+           Canso de la Crozada among them) and a treebank — and 695
+           Wiktionary entries; the troubadour chansonniers in diplomatic
+           transcription are queued (counted 2026-12-27)"
 
   oc:
     name: Occitan
     parent: pro
+    glottocode: occi1239
+    band: [1500, null]
+    band_note: "modern Occitan from the close of Old Occitan at the ISO
+                and BnF convention (c. 1500); the language is living"
+    note: "ISO 639-1 oc (639-2/3 oci aliases here); Glottolog occi1239,
+           beside Old Provençal (oldp1253) under Occitanic — the
+           registry draws the descent edge from pro, the ladder's
+           earlier rung. The modern language of southern France, the
+           Val d'Aran and the Occitan valleys of Piedmont. Periodization:
+           the field names no middle stage with a code or a fixed
+           span — Courouau treats the 16th–18th c. as one modern period
+           (the Gascon and Toulouse poets Pey de Garros and Godolin, the
+           Provençal baroque), followed by the 19th-c. revival of the
+           Félibrige (Mistral, 1854) and the classical norm of Alibert's
+           grammar (1935); so the ladder runs pro → oc with no middle
+           rung, and early-modern text is claimed on the bare anchor.
+           References: Bec, La langue occitane (1963); Courouau,
+           Contact avec le français et registres de l'occitan moderne
+           (XVIe–XVIIIe siècle)"
     # The dialect varieties (№R-41, 2026-08-21): tags are the IANA variant
     # subtag names VERBATIM (the 2018 Occitan registration; the ortho
     # axis's reuse-IANA doctrine, now shared) — Bec's six-dialect
@@ -2432,6 +2483,81 @@ anchors:
   myz:
     name: Classical Mandaic
     parent: arc
+    glottocode: clas1253
+    band: [300, null]
+    band_note: "the written record, approximate at the start: the
+                earliest Mandaic lead rolls, which Lidzbarski and
+                Macuch date on their script to the 3rd–5th c. (the
+                earlier datings are contested), and the incantation
+                bowls of the 5th–7th c.; open at the end, because
+                Classical Mandaic remains the written and liturgical
+                language of the Mandaean priesthood, its books copied
+                by hand into the 20th c. The spoken language's modern
+                rung is mid"
+    note: "ISO 639-3 myz (historical), Glottolog clas1253 under
+           Macro-Mandaic (mand1468) in Eastern Aramaic; Wiktionary
+           myz. The literary Aramaic of the Mandaeans of southern
+           Mesopotamia and Khuzestan, the Eastern Aramaic sister of
+           Jewish Babylonian Aramaic (tmr) and Syriac (syc), written in
+           its own alphabet, which descends from the Aramaic script of
+           Characene (Mesene). Attested in three bodies of text: the
+           magic of late antiquity — lead rolls and incantation bowls
+           from the Mesopotamian lowlands (Lidzbarski; Yamauchi,
+           Mandaic Incantation Texts, 1967; Müller-Kessler); the
+           canonical books — the Ginza Rabba (the Right and the Left
+           Ginza), the Drāšā ḏ-Iahia (the Book of John), the Qolasta
+           (the canonical prayer book) and the other liturgies, whose
+           composition reaches back into the first Islamic centuries
+           and beyond, as the scribal colophons claim; and the
+           manuscripts that transmit them, none older than the 16th c.
+           (the Ginza's lead witness, BnF Code Sabéen 1, was copied in
+           1560). Grammar and lexicon: Nöldeke, Mandäische Grammatik
+           (1875); Macuch, Handbook of Classical and Modern Mandaic
+           (1965); Drower and Macuch, A Mandaic Dictionary (1963).
+           Editions: Petermann's Thesaurus (1867), Lidzbarski's
+           Johannesbuch (1905–15), Mandäische Liturgien (1920) and
+           Ginzā (1925), Häberl and McGrath's Book of John (2020),
+           Burtea's critical edition of the Left Ginza at the
+           Berlin-Brandenburg Academy (2025). No stages: the literary
+           language is one rung from the bowls to the modern copies.
+           Consumers: the Left Ginza (books 1–3) in the Academy's
+           digital edition, held in its scholarly Latin transliteration
+           with a German translation beside it; 174 Mandaic Wiktionary
+           entries; four incantation-bowl records (counted 2026-12-27)"
+
+  mid:
+    name: Neo-Mandaic
+    parent: myz
+    glottocode: nucl1706
+    band: [1650, null]
+    band_note: "the record of the spoken language, approximate: from
+                the polyglot glossary of a Carmelite missionary of the
+                mid-17th c., whose Mandaic column gives the extinct
+                dialect of Basra, through the first full texts that de
+                Morgan published at the start of the 20th c., to the
+                fieldwork grammars of Ahvaz (Macuch) and Khorramshahr
+                (Häberl); the language is living, though endangered"
+    note: "ISO 639-3 mid (living), reference name Mandaic; Glottolog
+           nucl1706 Neo-Mandaic, with the dialects of Ahvaz
+           (ahwa1239), Shushtar (shus1252) and the extinct Iraqi
+           dialect (iraq1245). The anchor id is the ISO code; it has no
+           relation to the ':mid' stage suffix (the pro precedent). The
+           vernacular of the Mandaean communities of Khuzestan — Ahvaz
+           and Khorramshahr, and before the 20th c. Shushtar, Basra and
+           Baghdad — the only Aramaic of the Mandaean tradition still
+           spoken, by a small community in Iran and the diaspora.
+           Edge: Glottolog sets Classical and Neo-Mandaic side by side
+           under Macro-Mandaic; the registry draws Neo-Mandaic from myz
+           as the ladder's next rung, the one historic Mandaic node.
+           Häberl (2009) reads Neo-Mandaic as descended not from the
+           literary language itself but from a closely related spoken
+           Mandaic — stated, not resolved; there is no other attested
+           node to parent it on. Documentation: Macuch, Handbook of
+           Classical and Modern Mandaic (1965) and Neumandäische
+           Chrestomathie (1989), Neumandäische Texte im Dialekt von Ahwāz
+           (1993); Häberl, The Neo-Mandaic Dialect of Khorramshahr
+           (2009). Minted ahead of any consumer, the modern rung of the
+           Mandaic ladder"
 
   sem-can:
     name: Canaanite

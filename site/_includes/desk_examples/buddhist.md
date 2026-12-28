@@ -26,12 +26,12 @@ beside *bodhisattva*, in whatever case either is inflected:
 ```
 $ bin/nabu search --lemma dharma --source dcs --near bodhisattva --limit 3
 urn:nabu:dcs:261:3047:388152 [san]
-  bhagavānāha caturbhirmahāmate [dharma]iḥ samanvāgatā [bodhisattvā] mahāyogayogino bhavanti
+  bhagavānāha caturbhirmahāmate ⟪dharma⟫iḥ samanvāgatā ⟪bodhisattvā⟫ mahāyogayogino bhavanti
 urn:nabu:dcs:467:10745:653941 [san]
-  bodhisattvo [bodhisattva] iti yadidaṃ bhagavannucyate katamasyaitadbhagavan [dharmas]yādhivacanaṃ yaduta bodhisattva iti nāha…
+  bodhisattvo ⟪bodhisattva⟫ iti yadidaṃ bhagavannucyate katamasyaitadbhagavan ⟪dharmas⟫yādhivacanaṃ yaduta bodhisattva iti nāha…
 urn:nabu:dcs:467:10745:654222 [san]
   …bhagavan sarveṇa sarvaṃ sarvathā sarvaṃ [bodhisattva][dharmam] anupalabhamāno nāhaṃ bhagavan taṃ dharm…
-3 hits (both terms bracketed; snippet shows the text as stored)
+3 hits (both terms marked; snippet shows the text as stored)
 ```
 
 The second hit is Subhūti's question at the opening of the
@@ -86,11 +86,11 @@ taught the Dhamma" finds SuttaCentral's ṁ spelling:
 ```
 $ bin/nabu search "dhammaṃ desesi" --lang pli --limit 3
 urn:nabu:suttacentral:sn6.14:4.5 [pli]
-  …ddhassa paṭissutvā dissamānenapi kāyena [dhammaṁ] desesi, adissamānenapi kāyena dhammaṁ d…
+  …paṭissutvā dissamānenapi kāyena ⟪dhammaṁ⟫ ⟪desesi⟫, adissamānenapi kāyena ⟪dhammaṁ⟫ ⟪desesi⟫, …
 urn:nabu:suttacentral:bv21:5.4 [pli]
-  [dhammaṁ] desesi cakkhumā.
+  ⟪dhammaṁ⟫ ⟪desesi⟫ cakkhumā.
 urn:nabu:suttacentral:bv8:7.2 [pli]
-  [dhammaṁ] desesi cakkhumā;
+  ⟪dhammaṁ⟫ ⟪desesi⟫ cakkhumā;
 3 hits (snippet shows the text as stored; matching is fold-aware)
 $ bin/nabu define dhamma --dictionary wiktionary-pi --limit 1
 …
@@ -116,12 +116,12 @@ Vinaya:
 ```
 $ bin/nabu search --lemma ཆོས --near "ཐོས་པའི" --window 3 --source derge-kangyur --limit 3
 urn:nabu:derge-kangyur:toh1-6:2.50a.1 [xct]
-  …ག་འཚལ་བ་བཞིན་དུ་ཕྱོགས་ཀྱང་བསླད། བདག་གིས་[ཐོས་པའི]་[ཆོས་]རྣམས་ཀྱང་བསྐྱུད་པར་གྱུར་ལགས་ཏེ། དེ་ལ་བདག…
+  …ག་འཚལ་བ་བཞིན་དུ་ཕྱོགས་ཀྱང་བསླད། བདག་གིས་⟪ཐོས་པའི⟫་⟪ཆོས་⟫རྣམས་ཀྱང་བསྐྱུད་པར་གྱུར་ལགས་ཏེ། དེ་ལ་བདག…
 urn:nabu:derge-kangyur:toh1-6:2.309b.4 [xct]
-  གྱུར་ཅིང་། །དམ་[ཆོས་]ཀྱང་ནི་སྟོན་མི་འགྱུར། །བདག་ཅག་ཇི་སྐད་[ཐོས་པའི]་ཆོས། །ཕན་ཚུན་ཡང་དག་གསལ་བྱས་ནས། །སངས་རྒྱ…
+  གྱུར་ཅིང་། །དམ་⟪ཆོས་⟫ཀྱང་ནི་སྟོན་མི་འགྱུར། །བདག་ཅག་ཇི་སྐད་⟪ཐོས་པའི⟫་ཆོས། །ཕན་ཚུན་ཡང་དག་གསལ་བྱས་ནས། །སངས་རྒྱ…
 urn:nabu:derge-kangyur:toh1-17:3.265b.4 [xct]
-  …ས་རྐོ་དང་། གྱ་ནོམ་སྣང་དང་། མཉམ་སྣང་དང་། [ཐོས་པའི]་སྡེ་དང་། [ཆོས་]ཀྱི་
-3 hits (both terms bracketed; snippet shows the text as stored)
+  …ས་རྐོ་དང་། གྱ་ནོམ་སྣང་དང་། མཉམ་སྣང་དང་། ⟪ཐོས་པའི⟫་སྡེ་དང་། ⟪ཆོས་⟫ཀྱི་
+3 hits (both terms marked; snippet shows the text as stored)
 $ bin/nabu define ཆོས --dictionary wiktionary-bo --limit 1
 …
 ཆོས [bod] — Wiktionary — Tibetan (kaikki.org extract) [attribution]  urn:nabu:dict:wiktionary-bo:ཆོས:noun

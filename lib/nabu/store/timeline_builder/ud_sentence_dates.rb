@@ -31,7 +31,7 @@ module Nabu
       # Every such claim dates the text itself (the letter, the charter, the
       # pyramid inscription, the newspaper article, the edict) — the
       # artifact class (date_class NULL). The one exception: UD_Latin-CIRCSE's
-      # classical texts date by their authors' lives, class composition.
+      # classical texts date by their authors' lives, class lifetime.
       #
       # Rows (axis_source "ud-sentences"):
       #   * a passage-grain run per stretch of consecutive sentences sharing
@@ -87,7 +87,7 @@ module Nabu
         #   sent_id_authors — UD_Latin-CIRCSE: the sent_id names the text
         #                  (Latin_SenecaYounger_HercF_poetry-1, TacGerma-Q-01-1),
         #                  and each text dates by its author's life, class
-        #                  composition (the work's era, not a witness's):
+        #                  lifetime (the author's, not a witness's):
         #                  Seneca the Younger c. 4 BCE – 65 CE, Tacitus
         #                  c. 56 – c. 120 (the handbook dates — OCD⁴)
         #   sent_id_sources — the Uralic treebanks (UD 2.19, read at the
@@ -161,7 +161,7 @@ module Nabu
         }.freeze
         SENECA = [[-4, 65, "range"], "Seneca the Younger (c. 4 BCE – 65 CE)"].freeze
         TACITUS = [[56, 120, "range"], "Tacitus (c. 56 – c. 120)"].freeze
-        COMPOSITION = "composition"
+        LIFETIME = "lifetime" # Query::DateBasis::LIFETIME (pinned by test)
         DERIVED = {
           "ukrainian-zhelekhivka" => { newdoc_year: /_(\d{4})\z/ },
           "swedish-modern" => { newdoc_year: /\ANT(\d{4}):/ },
@@ -322,14 +322,14 @@ module Nabu
         end
 
         # The sent_id_authors claim: the author's life of the text the
-        # sentence's sent_id names (class composition), or nil when no
+        # sentence's sent_id names (class lifetime), or nil when no
         # pattern names it.
         def author_claim(newdoc, urn, authors)
           sent_id = urn.to_s.split(":").last.to_s
           _, (bounds, raw) = authors.find { |pattern, _| pattern.match?(sent_id) }
           return nil unless bounds
 
-          { key: [newdoc, raw, nil], raw: raw, bounds: bounds, place: nil, date_class: COMPOSITION }
+          { key: [newdoc, raw, nil], raw: raw, bounds: bounds, place: nil, date_class: LIFETIME }
         end
 
         # The sent_id_sources claim: the year the first matching rule reads
@@ -400,8 +400,8 @@ module Nabu
               date_class: run[:date_class])
         end
 
-        # date_class: NULL (the artifact's own date) except the composition
-        # claims (sent_id_authors).
+        # date_class: NULL (the artifact's own date) except the authors'
+        # lifetime claims (sent_id_authors).
         def row(document_id, bounds, raw, place, from_seq, to_seq, date_class: nil)
           { document_id: document_id,
             not_before: bounds&.at(0), not_after: bounds&.at(1), precision: bounds&.at(2),

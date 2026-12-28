@@ -16,3 +16,5 @@ sdhk:   # 02-sources row 486
   # cited by its ordinal. Date and place of issue per charter. sdhk-ovrigt is
   # fetched but skips by rule (no per-charter language). LICENCE: CC-BY-4.0 on
   # each part's metadata record (github.com/spraakbanken/metadata).
+  tier: core
+  tier_reason: "date line: 0.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

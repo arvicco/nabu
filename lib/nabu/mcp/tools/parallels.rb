@@ -22,7 +22,9 @@ module Nabu
         "#{PARALLELS_MAX_LIMIT}) with an honest note; every hit carries urn, language, license_class, " \
         "and source — PRESERVE the license fields when quoting. `lang`/`license` scope candidates. " \
         "`explain: true` adds each hit's per-gram score decomposition (gram → df → weight → " \
-        "contribution; rows sum to the score exactly, non-contributing grams as zero rows).".freeze
+        "contribution; rows sum to the score exactly, non-contributing grams as zero rows). Hits and " \
+        "lemma echoes carry the label fields where held (language_name, lect, family, date, kind, " \
+        "place).".freeze
 
       PARALLELS_SCHEMA = {
         type: "object",
@@ -125,8 +127,9 @@ module Nabu
           type: "parallels",
           anchor: anchor,
           gram_count: result.gram_count,
-          hits: shown.map { |group| parallels_group_payload(group, sources, folded.earlier) },
-          lemma_echoes: shown_echoes.map { |echo| lemma_echo_payload(echo, sources) },
+          # Each with its label fields (tools/passage_connections.rb, additive).
+          hits: with_urn_labels(catalog, shown.map { |group| parallels_group_payload(group, sources, folded.earlier) }),
+          lemma_echoes: with_urn_labels(catalog, shown_echoes.map { |echo| lemma_echo_payload(echo, sources) }),
           note: parallels_note(result, hits: groups, echoes: echoes, limit: limit)
         )
       end

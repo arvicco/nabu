@@ -13,3 +13,5 @@ aspr:
   # Licence, verbatim in the file and on the record page: "Distributed by
   # the University of Oxford under a Creative Commons Attribution-ShareAlike
   # 3.0 Unported License" (CC BY-SA 3.0) -> attribution.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -21,3 +21,5 @@ nb-no:   # P165
   # 325 pages) and Ari's Íslendingabók (Oxford 1733 ed., 301) — ≤ 626 page
   # passages; the 1768 Kongs-skugg-sio partial (~868/893 pages, skipped
   # by rule until the second slice).
+  tier: print
+  tier_reason: "early-modern print: National Library of Norway public-domain books, page OCR"

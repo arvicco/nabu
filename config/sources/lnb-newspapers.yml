@@ -41,3 +41,5 @@ lnb-newspapers:   # 02-sources row 609
       (dh@lnb.lv) for a license grant — the plain-text archives of the
       five titles, sent on request; promise to acknowledge the library,
       cite the dataset records and tell the library of publications.
+  tier: core
+  tier_reason: "modern: Baltic German newspapers 1802–1939"

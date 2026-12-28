@@ -19,3 +19,5 @@ corpus-oudnederlands:
   # corpus-oudnederlands/; the ZIP is the canonical asset (discover/parse read
   # members in-process, rebuild stays pure). See docs/manual/
   # corpus-oudnederlands.md.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

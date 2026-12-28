@@ -1034,6 +1034,15 @@ six-norm Occitan variation matrix, living Latin-script Ladino press,
 modern Sardinian — with the Aranese pair held honestly as synthetic
 parallel data.
 
+**Old Occitan in its manuscripts.** `cao` — the Corpus dell'antico
+occitano: twenty-two troubadour chansonniers in diplomatic transcription,
+column by column, with the poets' rubrics, the vidas and razos, every
+poem tagged with its number in the Bibliographie der Troubadours, and
+four Occitan prose translations (25 / 9,082; CC BY 4.0) · `bomm` — the
+accounts of the consuls of Montferrand in Auvergne, 1273–1319, every
+word lemmatised by hand against the Dictionnaire de l'occitan médiéval
+(8 / 2,298; CC BY-SA 4.0).
+
 ## 8aj. The P82 wave — the granted doors (`menota`, `cme`; P82 — first syncs owner-fired 2026-08-24, both wired 2026-08-26)
 
 | | |
@@ -1413,6 +1422,14 @@ Māhārāṣṭrī, as Muni Dīparatnasāgara keyed them, read from Pramāṇa:
 the Viyāhapannatti, the Upāṅgas, the Kalpasūtra and thirty-five more
 works not held from another source (38 / 9,428; research use by
 permission, held for private research).
+
+**Newar.** `newar-wikisource` — manuscripts of the Kathmandu valley
+typed by the volunteers of "Wikisource Loves Manuscript in Nepal": the
+Svasthānī and Aṣṭamīvrata stories, a Rāgamālā songbook, the Caryāgīti,
+avadānas and about twenty bhajan books, each placed on Classical, Middle
+or modern Newar by its colophon's date (37 / 1,632; CC BY-SA 4.0) ·
+`pracalit-htr-gt` — the Newar Vetāla tales in the Berlin manuscript of
+1675, keyed line by line in Newa script (1 / 213; CC BY 4.0).
 
 **The scan-indexed cones.** `ban-wikisource` — the Balinese lontars,
 manuscript-direct (1,252 / 21,491) · `gu-wikisource` — the Gujarati
@@ -1879,11 +1896,11 @@ and P84 added a fifth:
 - **Concordance** (`concord`): KWIC lines with fold-aware matching that maps
   hits back to pristine (accented) text.
 - **Parallel display** (`show --parallel`): §7.
-- **MCP server** (**eighteen read-only tools**: `nabu_search`, `nabu_show`,
+- **MCP server** (**nineteen read-only tools**: `nabu_search`, `nabu_show`,
   `nabu_concord`, `nabu_align`, `nabu_define`, `nabu_etym`,
   `nabu_parallels`, `nabu_cognates`, `nabu_links`, `nabu_status`,
   `nabu_place`, `nabu_char`, `nabu_signs`, `nabu_clarify`, `nabu_entity`,
-  `nabu_lemma`, `nabu_collocates`, `nabu_keywords` — see
+  `nabu_lemma`, `nabu_collocates`, `nabu_keywords`, `nabu_list` — see
   `docs/mcp.md`): exposes the library to Claude and other MCP
   clients. Every passage carries `license_class` + `source` so quoting
   decisions are informed. All licensed shelves including `nc` are served;
@@ -3799,6 +3816,14 @@ Khotanese (`wiktionary-xbc`, `wiktionary-xpr`, `wiktionary-sog`,
 extinct Slavic languages of the southern Baltic, Polabian and
 Slovincian (`wiktionary-pox`, `wiktionary-zlw-slv`). From some thirty
 to about a thousand entries each. CC BY-SA and GFDL.
+
+**The Translingual sign entries (`wiktionary-mul`).** English
+Wiktionary's entries for characters as such, belonging to no one
+language: every Han character, and the letters of the Latin, Cyrillic,
+Greek, Runic, Ogham, Old Italic, Brahmic and other scripts, with a
+letter's names in its traditions, its value and its descent ("from the
+Etruscan 𐌅, from the Phoenician waw"). The sign card shows them beside
+the character database. CC BY-SA and GFDL.
 
 ## 8bs. Isolates and small families
 

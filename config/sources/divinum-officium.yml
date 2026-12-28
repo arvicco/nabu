@@ -25,3 +25,5 @@ divinum-officium:   # 02-sources row 384
   # The vernacular translation trees are excluded (the same page credits
   # them to permission-based and undocumented modern sources; of the Bute
   # English scans: "apparently copyrighted").
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

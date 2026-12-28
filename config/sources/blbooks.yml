@@ -18,3 +18,5 @@ blbooks:   # 02-sources row 398
   # pacing needed), then a ~76 s serial parse (measured over the whole
   # cone 2026-11-08). The 19th-century decades (10.4 GB) and the 79
   # undated books stay out of this era — one CONE line each.
+  tier: print
+  tier_reason: "early-modern print: British Library digitised books, the pre-1800 cone, OCR"

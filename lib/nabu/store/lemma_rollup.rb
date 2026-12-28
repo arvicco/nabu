@@ -488,31 +488,33 @@ module Nabu
         catalog[STAGES_TABLE].import(%i[document_id anchor stage], staged)
       end
 
+      # One table's rows (one source's when +source_id+ is given) replaced
+      # in one transaction in the catalogue's write window (BuilderWrite).
+      # Wholesale, a projection that comes out empty where the table held
+      # rows is rolled back and fails; one source's slice may legitimately
+      # come out empty (its passages withdrawn, its lemmas gone). +dataset+
+      # nil writes nothing (no index to read): the same guard applies.
       def replace!(catalog, table, dataset, source_id: nil, columns: COLUMNS.fetch(table))
-        catalog.transaction do
-          scope = source_id ? catalog[table].where(source_id: source_id) : catalog[table]
-          scope.delete
+        scope = -> { source_id ? catalog[table].where(source_id: source_id) : catalog[table] }
+        BuilderWrite.replace!(catalog, builder: "lemma rollups (#{table})", rows: scope,
+                                       allow_empty: !source_id.nil?) do
+          scope.call.delete
           before = catalog[table].count
-          catalog[table].import(columns, dataset)
+          catalog[table].import(columns, dataset) if dataset
           catalog[table].count - before
         end
       end
 
       # lemma_rollup needs the fulltext file attached; ATTACH cannot run
-      # inside a transaction, so it brackets replace!.
+      # inside a transaction, so it brackets replace!. No index file, or one
+      # without the lemma table, writes nothing through the same guarded
+      # replace (a built rollup is kept, and the build fails).
       def replace_lemmas!(catalog, fulltext_path, source_id)
-        unless attachable?(fulltext_path)
-          scope = source_id ? catalog[LEMMA_TABLE].where(source_id: source_id) : catalog[LEMMA_TABLE]
-          scope.delete
-          return 0
-        end
+        return replace!(catalog, LEMMA_TABLE, nil, source_id: source_id) unless attachable?(fulltext_path)
 
         catalog.run(Sequel.lit("ATTACH DATABASE ? AS #{FULLTEXT_ALIAS}", fulltext_path.to_s))
         begin
-          unless lemma_source?(catalog)
-            (source_id ? catalog[LEMMA_TABLE].where(source_id: source_id) : catalog[LEMMA_TABLE]).delete
-            return 0
-          end
+          return replace!(catalog, LEMMA_TABLE, nil, source_id: source_id) unless lemma_source?(catalog)
 
           replace!(catalog, LEMMA_TABLE, lemma_dataset(catalog, source_id), source_id: source_id,
                                                                             columns: lemma_columns(catalog))

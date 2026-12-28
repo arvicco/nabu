@@ -28,3 +28,5 @@ titus-old-frisian:   # 02-sources row 407
       to credit TITUS and the editors (data entry
       T. F. Shannon; the Forschungsstelle des Deutschen Rechtswörterbuchs, after
       W. J. Buma and W. Ebel's edition) wherever any text is displayed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

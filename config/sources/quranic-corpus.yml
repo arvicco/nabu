@@ -12,3 +12,5 @@ quranic-corpus:   # 02-sources row 445
   # any change and the forms render the Tanzil text under CC BY-ND 3.0 →
   # class research_private. One document per sura, one passage per verse.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -4,6 +4,7 @@ require "digest"
 
 require_relative "types"
 require_relative "axes"
+require_relative "passage_strata_check"
 require_relative "../languages"
 require_relative "../script_check"
 require_relative "../timeline"
@@ -270,7 +271,7 @@ module Nabu
       # per-cell cap, or more than the live ceiling to read from the sources
       # changed since the build — with the reason in draw_note.
       def prepared_draw(license_classes)
-        state = Store::PassageStrata.state(@catalog)
+        state = Store::PassageStrata.quick_state(@catalog)
         return scan_because("#{state.reason} (`rake builders:passage_strata` builds them)") unless state.ready
 
         slugs = @catalog[:sources].to_hash(:id, :slug)
@@ -332,7 +333,9 @@ module Nabu
       end
 
       # The sources changed since the build, read live within the command's
-      # scope by the scan's own dataset and keys: [counts per cell, the cap
+      # scope by the scan's own dataset and keys — a passage's text and its
+      # document's envelope read only when script or century is a stratum
+      # (otherwise the drawn rows get them as the scan's do): [counts per cell, the cap
       # lowest pool ranks per cell, the slugs read] — nil past the ceiling.
       # A changed source the language filter cannot reach costs one indexed
       # lookup in the per-source language counts.
@@ -345,11 +348,9 @@ module Nabu
         total = 0
         page = []
         take = lambda do
-          envelopes = Axes.by_document(@catalog, page.map { |row| row[:document_id] }.uniq)
+          envelopes = century_needed? ? Axes.by_document(@catalog, page.map { |row| row[:document_id] }.uniq) : {}
           page.each do |row|
-            values = { "language" => row[:language], "source" => row[:source],
-                       "century" => century(envelopes[row[:document_id]]),
-                       "script" => ScriptCheck.dominant_tag(row[:live_text].to_s) }
+            values = stratum_values(row, envelopes)
             cell = @strata.map { |name| values[name] }
             counts[cell] += 1
             Store::PassageStrata.offer(pools[cell],
@@ -358,7 +359,6 @@ module Nabu
           page = []
         end
         dataset = scoped(license_classes).where(Sequel[:documents][:source_id] => ids)
-                                         .select_append(Sequel[:passages][:text].as(:live_text))
         dataset.each do |row|
           return nil if (total += 1) > @live_ceiling
 

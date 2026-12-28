@@ -30,7 +30,11 @@ module Nabu
         "(language, script) cell (base reading + each witness's real differences — sub/del/ins/move, " \
         "counted — with words compared after the search fold but quoted as written), with cross-script " \
         "witnesses rendered undiffed and labelled honestly — the fold cannot bridge e.g. the " \
-        "Cyrillic Marianus and the Helsinki-ASCII CCMH codices.".freeze
+        "Cyrillic Marianus and the Helsinki-ASCII CCMH codices. `renderings: LEMMA` (no ref) answers how " \
+        "every witness of the work renders one lemma of the base witness (`base`, default the first) — " \
+        "for Greek λόγος in the New Testament, Gothic waurd, Old Church Slavonic слово, Latin verbum and " \
+        "sermo — the lemmas standing in the same verses ranked by Dice score over verses, each with the " \
+        "verses it shares (`nabu align --renderings`).".freeze
 
       ALIGN_SCHEMA = {
         type: "object",
@@ -53,7 +57,8 @@ module Nabu
                                   "the Helsinki-ASCII CCMH codices)." },
           base: { type: "string",
                   description: "With collate: the base witness (label or document urn) each cell " \
-                               "diffs against (default: the first witness in registry order)." },
+                               "diffs against (default: the first witness in registry order); with " \
+                               "renderings: the witness whose lemma is read." },
           orthography: { type: "boolean", default: false,
                          description: "With collate: also return each witness's spelling-only " \
                                       "differences (equal after the fold, written differently) " \
@@ -66,17 +71,34 @@ module Nabu
                                "keep their own absent-from-every-ref summary either way. On both, " \
                                "absent_witnesses names only the first #{Query::Align::ABSENT_NAMED} " \
                                "unless long: true (absent_counts always counts them all)." },
+          renderings: { type: "string",
+                        description: "Instead of a ref: a lemma of the base witness (\"λόγος\"); the " \
+                                     "answer is how every other witness of the work renders it — the " \
+                                     "lemmas standing in the same verses, each with the verses it " \
+                                     "shares and its Dice score over verses (2 × shared / (verses with " \
+                                     "the lemma + verses with the other), 1.0 = exactly the same " \
+                                     "verses), read off the stored gold lemmas. The alignment is by " \
+                                     "verse, so the first rows are the renderings and the rest are " \
+                                     "company. `work` names the work (optional with one), `base` the " \
+                                     "witness the lemma is read in, `witnesses` narrows the others, " \
+                                     "`long` shows #{Query::AlignRenderings::LONG_SHOWN} rows per " \
+                                     "witness instead of #{Query::AlignRenderings::SHOWN}." },
+          witnesses: { type: "array", items: { type: "string" },
+                       description: "With renderings: read only these witnesses (labels or document " \
+                                    "urns) beside the base, in this order." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
-        required: ["ref"],
         additionalProperties: false
       }.freeze
 
       private
 
       def align(args)
+        return align_renderings(args) if string_arg(args, "renderings")
+
         ref = string_arg(args, "ref") or
-          raise InvalidArguments, "nabu_align needs a ref (a citation like MARK 2.3, or a passage urn)"
+          raise InvalidArguments, "nabu_align needs a ref (a citation like MARK 2.3, or a passage urn) " \
+                                  "or renderings (a lemma of the base witness)"
         registry = resolve(@alignments)
         return note(NO_ALIGNMENTS_NOTE) if registry.nil? || registry.empty?
 
@@ -89,15 +111,16 @@ module Nabu
 
         result = Query::Align.new(catalog: catalog, fulltext: fulltext, registry: registry)
                              .run(ref, work: string_arg(args, "work"))
-        json(if result.is_a?(Query::Align::RangeResult)
-               align_range_payload(result, include_restricted: include_restricted, long: args["long"] == true)
-             else
-               align_payload(result, include_restricted: include_restricted, long: args["long"] == true)
-             end)
+        payload = if result.is_a?(Query::Align::RangeResult)
+                    align_range_payload(result, include_restricted: include_restricted, long: args["long"] == true)
+                  else
+                    align_payload(result, include_restricted: include_restricted, long: args["long"] == true)
+                  end
+        json(with_witness_labels(catalog, payload))
       rescue Query::Align::Error => e
         # Caller-fixable (unknown work, unaligned urn): isError so the model
         # self-corrects (SEP-1303), same stance as bad arguments.
-        tool_error(e.message)
+        tool_error(align_refusal(e.message))
       end
 
       # `collate: true` on nabu_align (P15-4): the witness DIFF apparatus. Same

@@ -12,16 +12,41 @@ description: >-
 {% assign win = site.data.windows_install -%}
 Nabu is operated from the command line and lives entirely under its own
 directory — plain files plus SQLite, no services. Initializing your own
-library takes five steps. The few house terms the output uses (shelf,
-core group, license class…) are defined in a short glossary at step 3,
-beside the first output that prints them.
+library takes five steps, after a step 0 that needs no install at all.
+The few house terms the output uses (shelf, core group,
+[license class]({{ '/glossary/' | relative_url }}#licence-class)…) are
+defined in six lines at step 3, beside the first output that prints them;
+the rest are in the [Glossary]({{ '/glossary/' | relative_url }}). On
+Windows, the whole path is written out at the end of this page:
+[On Windows](#on-windows).
+
+## 0. No install: the demo
+
+To see what the library answers before installing anything, run the demo
+server. It is a ready-built image with the Greek New Testament, the Hebrew
+Bible, the Latin Vulgate, the World English Bible, LSJ and Lewis &amp;
+Short, served read-only to an AI assistant; it needs Docker and nothing
+else:
+
+```
+docker run -i --rm {{ site.data.mcp.image }}
+```
+
+The command is meant to be started by an assistant such as Claude Code or
+Claude Desktop, or by an editor such as VS Code or Cursor; how to register
+it in each, and a one-click hosted copy, are on the
+[Assistant page]({{ '/mcp/' | relative_url }}#run-the-demo). Without
+Docker, the [Examples]({{ '/examples/' | relative_url }}) page shows a
+search, a passage, a dictionary entry and a concordance as they come back
+from the full library.
 
 ## Before you start
 
 - **Tested platform: macOS on Apple Silicon only.** It is the one platform
   Nabu is developed and exercised on. Nothing in the core is known to be
   Mac-specific, so Linux may well work, but it is untested. Windows has its
-  own section below, [On Windows](#on-windows), checked by machine.
+  own section at the end of this page, [On Windows](#on-windows), checked
+  by machine.
 - **You need Ruby 3.3 or newer and git.** Check with `ruby -v`; if Ruby is
   missing or older, follow the official
   [Ruby installation guide](https://www.ruby-lang.org/en/documentation/installation/)
@@ -37,141 +62,6 @@ beside the first output that prints them.
   machine (measured {{ sizes.as_of }}; OpenITI, ORACC and the NDL classical stacks dominate the
   canonical side) — growth is entirely at your discretion, shelf by
   shelf.
-
-## On Windows
-
-Nothing in Nabu needs a Mac; on Windows the work is putting Ruby and git
-in place. A machine check, the
-[Windows install workflow](https://github.com/arvicco/nabu/actions/workflows/windows-install.yml),
-runs exactly the steps below on a fresh Windows machine for every proposed
-change to the code: Ruby with its devkit, the code as a zip, `bundle
-install`, then the first sync and search shown in step 5. It first ran
-green on 21 December 2026, with Ruby 3.3 and 4.0. The same workflow runs
-the [route without rubygems.org](#without-rubygemsorg) on a Windows
-machine cut off from rubygems.org.
-
-The smallest download path for a slow connection, in order — {{ win.total }}
-in all (sizes read {{ win.as_of }}), of which the first sync's place gazetteer is a third:
-
-| Step | What to download | Size |
-|---|---|---|
-| 1. Ruby | **Ruby+Devkit 4.0 (x64)** from [rubyinstaller.org/downloads](https://rubyinstaller.org/downloads/) — the build that page recommends | {{ win.ruby_devkit }} |
-| 2. git | **Git for Windows**, 64-bit installer, from [git-scm.com](https://git-scm.com/downloads/win) | {{ win.git }} |
-| 3. The code | the zip of the repository, [main.zip](https://github.com/arvicco/nabu/archive/refs/heads/main.zip) — no clone needed | {{ win.code_zip }} |
-| 4. Libraries | fetched by `bundle install` | {{ win.gems }} |
-| 5. First sync | one small source plus the core set, fetched by Nabu | {{ win.first_sync }} |
-
-1. **Ruby.** Take the **Ruby+Devkit** installer, not the plain one: four
-   of Nabu's libraries compile a small C extension while they install, and
-   only the Devkit build carries the compiler. Keep the installer's
-   defaults (its MSYS2 component ticked). Its last screen offers to run
-   `ridk install`; the compiler already came inside the installer, and
-   that step only updates it, so on a slow connection it can wait. Open a
-   new PowerShell window and check with `ruby -v`: the line must end in
-   `[x64-mingw-ucrt]`, RubyInstaller's build, the only Windows Ruby
-   Nabu's libraries come ready-built for. Any other ending (`x64-mswin64_140`
-   is a Ruby built with Microsoft's compiler) is not supported, and
-   `bundle install` stops with a message that names it; install
-   Ruby+Devkit, open a new window and check `ruby -v` again.
-2. **git.** Install with the defaults. Nabu needs git even when the code
-   comes as a zip: the first sync clones two small registries (languages
-   and places). Nabu keeps every fetched text byte-for-byte as published,
-   whatever line-ending setting git was installed with.
-3. **The code.** Unpack `main.zip` wherever you want the library to live
-   (it grows there, folder by folder); it unpacks as `nabu-main`. In
-   PowerShell, `cd` into that folder. (A `git clone --depth 1
-   https://github.com/arvicco/nabu` works too, at about the same size.)
-4. **Libraries.**
-
-   ```
-   bundle install
-   ```
-
-   A minute or two: two libraries (nokogiri, sqlite3) arrive ready-built
-   for Windows, and four small ones compile with the devkit. If it stops at
-   `Permission denied - connect(2) for index.rubygems.org port 443`, or at
-   any other connection error that names rubygems.org, this computer
-   cannot reach rubygems.org, where the libraries come from: a firewall
-   or antivirus refusing `ruby.exe` the connection, or a network on which
-   rubygems.org is blocked. Allow `ruby.exe` through the firewall, or take
-   the [route without rubygems.org](#without-rubygemsorg).
-5. **First use.** Wherever this page writes `bin/nabu`, type
-   `ruby bin/nabu` on Windows:
-
-   ```
-   ruby bin/nabu --help
-   ruby bin/nabu enable cv-sardinian
-   ruby bin/nabu sync cv-sardinian
-   ruby bin/nabu search Sardigna
-   ruby bin/nabu status
-   ```
-
-   `cv-sardinian` is one of the smallest open shelves in the library — the Common
-   Voice Sardinian sentences, public domain (CC0), {{ src["cv-sardinian"].canonical_display }} — and the search finds
-   *Sardigna* in it. The first sync on any new install also fetches the
-   **core set** once: the language and place registries (a few MB), the
-   cuneiform site list ({{ win.cigs }}) and the Pleiades gazetteer dump
-   ({{ win.pleiades }}, the largest single download of a first install; on a slow
-   connection most of the waiting is there). It also prints a card for a
-   Trismegistos place file that has to be downloaded by hand — nothing
-   fails without it. Later syncs never fetch the core set again.
-
-### Without rubygems.org
-
-Where rubygems.org cannot be reached, the libraries come as one zip
-instead, {{ win.gems }}, attached to each release of Nabu:
-
-1. From the [latest release](https://github.com/arvicco/nabu/releases/latest)
-   take two files: **Source code (zip)**, in place of `main.zip` in step 3
-   (it unpacks as `nabu-` and the version number), and
-   **nabu-windows-gems.zip**. Take both from the same release: the gems
-   zip holds exactly the libraries that release's code asks for.
-2. Unpack the code and `cd` into its folder as in step 3. Then, in place
-   of step 4 (if the zip was saved elsewhere than Downloads, give that
-   path):
-
-   ```
-   Expand-Archive $HOME\Downloads\nabu-windows-gems.zip -DestinationPath .
-   gem install --local bundler
-   bundle install --local
-   ```
-
-   `--local` keeps both commands off the network; the zip puts the
-   libraries in `vendor\cache` and the one Bundler release the code is
-   locked to beside it. Step 5 then works as written.
-
-### Hosts a first install reaches
-
-Every download of a first install and of the first sync in step 5 comes
-from one of these hosts. When a network blocks one, the step that names
-it is the one that fails; the route without rubygems.org needs neither
-rubygems.org host.
-
-```text
-rubyinstaller.org                      step 1, the Ruby+Devkit download page
-git-scm.com                            step 2, the Git for Windows download page
-github.com                             steps 1 to 3 (installers, the code, the release files); step 5, the language and place registries (git)
-release-assets.githubusercontent.com   steps 1 and 2 and the release files (GitHub's download host)
-codeload.github.com                    step 3, the code zip
-rubygems.org                           step 4, the libraries
-index.rubygems.org                     step 4, the libraries' index
-raw.githubusercontent.com              step 5, cv-sardinian
-zenodo.org                             step 5, the cuneiform site list
-atlantides.org                         step 5, the Pleiades gazetteer
-```
-
-**Known limits on Windows.** A few upstreams publish file or folder names
-Windows cannot create (a name ending in a space or a dot, a colon, or a
-reserved device name such as `PRN` or `LPT2`). Their sync fails at the
-fetch on Windows:
-`stationers-register`, `corph` and `shabados` (git itself refuses their
-trees there), and `menotec`, `lexlep-words` and `vakk` (a handful of
-files each). Every other source is unaffected.
-
-From there the steps below apply unchanged (with `ruby bin/nabu`):
-`ruby bin/nabu quickstart` adds the starter shelf
-({{ sizes.disk.starter_display }}), or enable and sync one source at a
-time as in [Grow the library](#grow-the-library).
 
 ## 1. Clone
 
@@ -204,13 +94,13 @@ bin/nabu quickstart
   fetched files plus the databases derived from them. The *starter shelf*
   is the four sources this step syncs.
 - **passage** — the smallest citable unit of a text (a verse, a line, a
-  treebank sentence), each with a stable `urn:nabu:…` address that
+  treebank sentence), each with a stable `urn:nabu:…` address (its [URN]({{ '/glossary/' | relative_url }}#urn)) that
   `bin/nabu show` opens.
 - **core group** — the small reference registries (languages and places)
   every library depends on; always synced first, automatically.
-- **desk** (the CLI says **axis**) — a scholarly grouping of sources by
+- **[desk]({{ '/glossary/' | relative_url }}#desk)** (the CLI says **axis**) — a scholarly grouping of sources by
   field, from the Classicist's to the Assyriologist's.
-- **license class** — the upstream license reduced to one label, carried
+- **[license class]({{ '/glossary/' | relative_url }}#licence-class)** — the upstream license reduced to one label, carried
   by every passage and printed beside every result. The labels:
 
 | Class | Meaning |
@@ -238,7 +128,7 @@ the live canonical tree on {{ sizes.as_of }}:
 | Source | What it is | On disk |
 |---|---|---|
 | `sblgnt` | SBL Greek New Testament (CC BY) | {{ src.sblgnt.canonical_display }} |
-| `proiel` | PROIEL treebank — the NT in Greek, Latin, Gothic, Armenian, and Old Church Slavonic, with gold lemma and morphology annotations (non-commercial research license) | {{ src.proiel.canonical_display }} |
+| `proiel` | PROIEL treebank — the NT in Greek, Latin, Gothic, Armenian, and Old Church Slavonic, with gold [lemma]({{ '/glossary/' | relative_url }}#lemma) and morphology annotations (non-commercial research license) | {{ src.proiel.canonical_display }} |
 | `iswoc` | ISWOC treebank — the West-Saxon gospels, Old English (non-commercial research license) | {{ src.iswoc.canonical_display }} |
 | `lexica` | LSJ and Lewis &amp; Short, the dictionary shelf (CC BY-SA) | {{ src.lexica.canonical_display }} |
 
@@ -253,7 +143,7 @@ failure never stops the rest: failures are reported at the end.
 
 The starter shelf lights the library's three signature surfaces.
 
-**One verse across seven witnesses.** `bin/nabu align "MARK 2.3"` renders
+**One verse across seven [witnesses]({{ '/glossary/' | relative_url }}#witness).** `bin/nabu align "MARK 2.3"` renders
 the same verse in Greek (twice — PROIEL and SBLGNT), Latin, Gothic,
 Classical Armenian, Old Church Slavonic, and Old English, each with its
 license class.
@@ -390,3 +280,141 @@ bin/nabu axis celtic        # one desk's card: members, holdings, gold coverage
 bin/nabu enable celtic      # put the desk's public members on your profile
 bin/nabu sync celtic        # then sync them
 ```
+
+## On Windows
+
+This is the whole path on Windows, written out in place of steps 1 to 3
+above. Nothing in Nabu needs a Mac; on Windows the work is putting Ruby
+and git in place. A machine check, the
+[Windows install workflow](https://github.com/arvicco/nabu/actions/workflows/windows-install.yml),
+runs exactly the steps below on a fresh Windows machine for every proposed
+change to the code and for every release: Ruby with its devkit, the code
+as a zip, `bundle install`, then the first sync and search of the Windows
+step 5 below, and Nabu Server answering the same search. It first ran
+green on 21 December 2026, with Ruby 3.3 and 4.0. The same workflow runs
+the [route without rubygems.org](#without-rubygemsorg) on a Windows
+machine cut off from rubygems.org.
+
+The smallest download path for a slow connection, in order — {{ win.total }}
+in all (sizes read {{ win.as_of }}), of which the first sync's place gazetteer is a third:
+
+| Step | What to download | Size |
+|---|---|---|
+| 1. Ruby | **Ruby+Devkit 4.0 (x64)** from [rubyinstaller.org/downloads](https://rubyinstaller.org/downloads/) — the build that page recommends | {{ win.ruby_devkit }} |
+| 2. git | **Git for Windows**, 64-bit installer, from [git-scm.com](https://git-scm.com/downloads/win) | {{ win.git }} |
+| 3. The code | the zip of the repository, [main.zip](https://github.com/arvicco/nabu/archive/refs/heads/main.zip) — no clone needed | {{ win.code_zip }} |
+| 4. Libraries | fetched by `bundle install` | {{ win.gems }} |
+| 5. First sync | one small source plus the core set, fetched by Nabu | {{ win.first_sync }} |
+
+1. **Ruby.** Take the **Ruby+Devkit** installer, not the plain one: four
+   of Nabu's libraries compile a small C extension while they install, and
+   only the Devkit build carries the compiler. Keep the installer's
+   defaults (its MSYS2 component ticked). Its last screen offers to run
+   `ridk install`; the compiler already came inside the installer, and
+   that step only updates it, so on a slow connection it can wait. Open a
+   new PowerShell window and check with `ruby -v`: the line must end in
+   `[x64-mingw-ucrt]`, RubyInstaller's build, the only Windows Ruby
+   Nabu's libraries come ready-built for. Any other ending (`x64-mswin64_140`
+   is a Ruby built with Microsoft's compiler) is not supported, and
+   `bundle install` stops with a message that names it; install
+   Ruby+Devkit, open a new window and check `ruby -v` again.
+2. **git.** Install with the defaults. Nabu needs git even when the code
+   comes as a zip: the first sync clones two small registries (languages
+   and places). Nabu keeps every fetched text byte-for-byte as published,
+   whatever line-ending setting git was installed with.
+3. **The code.** Unpack `main.zip` wherever you want the library to live
+   (it grows there, folder by folder); it unpacks as `nabu-main`. In
+   PowerShell, `cd` into that folder. (A `git clone --depth 1
+   https://github.com/arvicco/nabu` works too, at about the same size.)
+4. **Libraries.**
+
+   ```
+   bundle install
+   ```
+
+   A minute or two: two libraries (nokogiri, sqlite3) arrive ready-built
+   for Windows, and four small ones compile with the devkit. If it stops at
+   `Permission denied - connect(2) for index.rubygems.org port 443`, or at
+   any other connection error that names rubygems.org, this computer
+   cannot reach rubygems.org, where the libraries come from: a firewall
+   or antivirus refusing `ruby.exe` the connection, or a network on which
+   rubygems.org is blocked. Allow `ruby.exe` through the firewall, or take
+   the [route without rubygems.org](#without-rubygemsorg).
+5. **First use.** Wherever this page writes `bin/nabu`, type
+   `ruby bin/nabu` on Windows:
+
+   ```
+   ruby bin/nabu --help
+   ruby bin/nabu enable cv-sardinian
+   ruby bin/nabu sync cv-sardinian
+   ruby bin/nabu search Sardigna
+   ruby bin/nabu status
+   ```
+
+   `cv-sardinian` is one of the smallest open shelves in the library — the Common
+   Voice Sardinian sentences, public domain (CC0), {{ src["cv-sardinian"].canonical_display }} — and the search finds
+   *Sardigna* in it. The first sync on any new install also fetches the
+   **core set** once: the language and place registries (a few MB), the
+   cuneiform site list ({{ win.cigs }}) and the Pleiades gazetteer dump
+   ({{ win.pleiades }}, the largest single download of a first install; on a slow
+   connection most of the waiting is there). It also prints a card for a
+   Trismegistos place file that has to be downloaded by hand — nothing
+   fails without it. Later syncs never fetch the core set again.
+
+### Without rubygems.org
+
+Where rubygems.org cannot be reached, the libraries come as one zip
+instead, {{ win.gems }}, attached to each release of Nabu:
+
+1. From the [latest release](https://github.com/arvicco/nabu/releases/latest)
+   take two files: **Source code (zip)**, in place of `main.zip` in step 3
+   (it unpacks as `nabu-` and the version number), and
+   **nabu-windows-gems.zip**. Take both from the same release: the gems
+   zip holds exactly the libraries that release's code asks for.
+2. Unpack the code and `cd` into its folder as in step 3. Then, in place
+   of step 4 (if the zip was saved elsewhere than Downloads, give that
+   path):
+
+   ```
+   Expand-Archive $HOME\Downloads\nabu-windows-gems.zip -DestinationPath .
+   gem install --local bundler
+   bundle install --local
+   ```
+
+   `--local` keeps both commands off the network; the zip puts the
+   libraries in `vendor\cache` and the one Bundler release the code is
+   locked to beside it. Step 5 then works as written.
+
+### Hosts a first install reaches
+
+Every download of a first install and of the first sync in step 5 comes
+from one of these hosts. When a network blocks one, the step that names
+it is the one that fails; the route without rubygems.org needs neither
+rubygems.org host.
+
+```text
+rubyinstaller.org                      step 1, the Ruby+Devkit download page
+git-scm.com                            step 2, the Git for Windows download page
+github.com                             steps 1 to 3 (installers, the code, the release files); step 5, the language and place registries (git)
+release-assets.githubusercontent.com   steps 1 and 2 and the release files (GitHub's download host)
+codeload.github.com                    step 3, the code zip
+rubygems.org                           step 4, the libraries
+index.rubygems.org                     step 4, the libraries' index
+raw.githubusercontent.com              step 5, cv-sardinian
+zenodo.org                             step 5, the cuneiform site list
+atlantides.org                         step 5, the Pleiades gazetteer
+```
+
+**Known limits on Windows.** A few upstreams publish file or folder names
+Windows cannot create (a name ending in a space or a dot, a colon, or a
+reserved device name such as `PRN` or `LPT2`). Their sync fails at the
+fetch on Windows:
+`stationers-register`, `corph` and `shabados` (git itself refuses their
+trees there), and `menotec`, `lexlep-words` and `vakk` (a handful of
+files each). Every other source is unaffected.
+
+From there the steps above apply unchanged, from
+[step 3](#3-sync-the-starter-shelf) on (with `ruby bin/nabu`):
+`ruby bin/nabu quickstart` adds the starter shelf
+({{ sizes.disk.starter_display }}), or enable and sync one source at a
+time as in [Grow the library](#grow-the-library).

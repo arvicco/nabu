@@ -89,6 +89,28 @@ module Query
       assert_equal 10, ce.denominator
     end
 
+    # A word the index stores folded (final ς as σ) is counted as the index
+    # stores it: the folded token, in grouped SQL (the counted path), the
+    # same words the passages hold.
+    def test_a_word_is_counted_as_the_index_stores_it
+      corpus
+      index!
+      counted = []
+      spy = Module.new do
+        define_method(:document_words) do |terms, **options, &block|
+          super(terms, **options, &block).tap { |words| counted << [terms, words] }
+        end
+      end
+      Nabu::Query::CenturyCounts.prepend(spy)
+      result = run_century(query: "λόγος", lang: "grc")
+      assert_equal ["λογοσ"], result.terms
+      assert_equal([["6th c. CE", 1, 1]], result.buckets.map { |b| [b.label, b.documents, b.words] })
+      assert_equal [["λογοσ"]], counted.map(&:first)
+      refute_nil counted.first.last, "the counted path answers"
+    ensure
+      spy&.send(:remove_method, :document_words)
+    end
+
     def test_a_phrase_carries_no_rate
       corpus
       index!

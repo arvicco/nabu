@@ -2,12 +2,12 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes eighteen tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes nineteen tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
 sign desk, the reference normalizer, passages naming a person, the lemma
-card, and coverage —
+card, browsing documents, authors and works, and coverage —
 so a model can look things up in your texts, quote them, and cite them,
 without any ability to change the collection.
 
@@ -85,7 +85,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The eighteen tools
+## 2. The nineteen tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -97,6 +97,15 @@ Every tool refuses an argument its input schema does not declare (contract
 bump 2026-11-10): the call returns an `isError` result naming the unknown
 argument(s) and the tool's valid ones, so a misspelled or unsupported
 filter is never silently ignored.
+
+`tools/list` serves each tool SHORT: the opening line of its description
+(what it answers), its parameters in a line each, and one or two
+examples. The full text — every lane's grammar, the edge cases, each field
+of the answer — is one call away: `help: true` on any tool answers that
+tool's whole guide (every parameter with its type, bounds, default and
+choices) instead of running it. The short text is held to a budget in
+characters (`Nabu::MCP::ToolBriefs`, checked by
+`test/mcp/tool_briefs_test.rb`); the sections below are the full guides.
 
 ### `nabu_search`
 
@@ -171,7 +180,7 @@ search forms — order-independent (`A … B` and `B … A` both count), the win
 counting folded tokens (so a cuneiform sign-joined word, folded to several
 tokens, reads tighter). With a `lemma` anchor the lemma first expands to its
 attested surface forms, so `lemma: "λέγω", near: "κύριος"` finds `τάδε λέγει
-κύριος`. Both matched terms are bracketed in the returned snippet.
+κύριος`. Both matched terms are marked ⟪so⟫ in the returned snippet.
 Cross-passage adjacency is out (the passage is the unit); `near` does not
 compose with `morph`. The document filters below compose with `near` too;
 when they thin a `lemma` anchor's first window, its matches are walked on in
@@ -243,7 +252,7 @@ composition sets; any other arg is refused naming the clash):
   fragment (editorial `[ ]` stripped, diacritics folded, at least 3
   characters after folding — a shorter one is a usage error) matched over
   the documentary trigram index. Each hit adds a folded `snippet` with the
-  match bracketed; the payload's `coverage` lists the sources the index
+  match marked ⟪so⟫; the payload's `coverage` lists the sources the index
   covers (those flagged `fuzzy_index`). Composes with lang/license/from/to/
   century/date_basis/place/kind/facets/limit. An index-less fulltext is a
   note, never an error. A `*` anchors the fragment (`*λογια` = at a word
@@ -256,14 +265,14 @@ composition sets; any other arg is refused naming the clash):
   `query` (words AND, "phrase", prefix*) over the translations held in
   passage annotations (coptic, cdli/ebl `#tr`, the glossed `trans_de`,
   corph, …). Hits are the ORIGINAL passages, each naming the matched `layer`
-  (its annotation key path) with a bracketed `snippet` of it; `coverage`
+  (its annotation key path) with a `snippet` of it, matches marked ⟪so⟫; `coverage`
   lists `{source, passages}` per indexed source. Composes with lang (the
   original's language)/license/limit. An unbuilt lane answers the build hint
   (`rake index:translations`). The same call searches the translations held
   as SIBLING EDITIONS (`Query::SiblingTranslationSearch`, added 2026-12-24,
   additive keys): `edition_matches` are the ORIGINAL passages each matching
   translation line aligns to — the pairing nabu_show `parallel` draws — each
-  with `translation_urn`, `translation_language`, a bracketed `snippet` of
+  with `translation_urn`, `translation_language`, a marked `snippet` of
   the line and `covers_first`/`covers_last` (the span of the original the
   line covers; `covers_last` null when the bounded look-ahead was cut) and,
   present-only, `translator` (who made that translation, as its document
@@ -282,7 +291,7 @@ composition sets; any other arg is refused naming the clash):
   spellings; margin notes, footnotes and editors' notes — each layer
   folded by its passage's language or its own declared one). Hits are the
   layer-bearing passages, each naming the matched `layer` (its annotation
-  key) with a bracketed `snippet` of the matching layer; `coverage` lists
+  key) with a marked `snippet` of the matching layer; `coverage` lists
   `{source, passages}` per indexed source. Composes with lang (the
   passage's language)/license/limit. An unbuilt lane answers the build hint
   (`rake index:annotations`).
@@ -555,6 +564,26 @@ license gate applies as everywhere: an excluded witness is `withheld` from the
 diff bodily (listed in `missing`, never leaking through an `edits` line) unless
 `include_restricted`. Ranges collate per ref (`refs` array, same 200-ref cap).
 
+Each witness column (single ref and range alike) also carries the label
+fields every text record carries, each present only when held:
+`language_name`, `lect`/`lect_name`, `family`/`branch`, `kind`, `place`
+and `date` (`{span, basis, century, not_before, not_after}`, the search
+hit's shape) — what the aligned-witnesses screen of Nabu Server prints.
+
+`renderings: "LEMMA"` (no `ref`) answers `nabu align --renderings LEMMA`
+(`type: "renderings"`): how every witness of the work renders one lemma of
+the base witness (`base`, default the first in registry order; `witnesses`
+narrows the others, in the order given). Read off the stored gold lemmas:
+in the verses where the base has the lemma, the lemmas each other witness
+writes, each `{lemma, verses, dice}` — `verses` shared with the base lemma,
+`dice` = 2 × shared / (verses with the lemma + verses with the other) —
+ranked by Dice, 5 rows per witness (`long: true`: 20). A witness with
+nothing to give (no lemmas stored, not in the catalogue, none of these
+verses held) is counted in `absent_counts` and named in `absent_witnesses`
+(the first 12 unless `long`); a witness under an excluded licence is
+`withheld` (no rows) unless `include_restricted`, and an excluded base is
+refused.
+
 ### `nabu_define`
 
 The dictionary shelf (P11-4, architecture §11): look a lemma up in the
@@ -711,7 +740,10 @@ language's gold passages)) are suppressed with an honest count; `all: true`
 lifts. Recall is bounded by Wiktionary descendants coverage and by gold
 lemmatization (~10% of the corpus): **no hit is absence of evidence**. Bounded
 (default 10 groups, max 50); the restricted-exclusion stance applies to
-witness documents (a private witness's words never join).
+witness documents (a private witness's words never join). Each witness word
+also carries its language by name (`language_name`, with `family`/`branch`
+where the lect registry places it) and the root its shelf by name
+(`shelf_name`, "Proto-Indo-European"), each present only when held.
 
 ### `nabu_links`
 
@@ -813,10 +845,24 @@ glyph/reading/kind) plus `total`, `offset`, `limit` (default 60, at most
 500), `tone`, `tones` (pinyin readings per tone, 5 = neutral), `order`
 (`attestation`: the characters the char postings count most first, else
 `codepoint`), `kinds`, `searched` and `shown_only` (the readings the lens
-searches and those the Han card shows but cannot be asked by). `tone`
-(1–5) keeps one tone; a trailing tone digit on the query (`qi4`) says the
-same. An unknown `as`, a `tone` outside 1–5 or a `limit` outside 1–500 is
-a caller-fixable refusal.
+searches and the other held readings, each searched under its own `as`).
+`tone` (1–5) keeps one tone; a trailing tone digit on the query (`qi4`)
+says the same. An unknown `as`, a `tone` outside 1–5 or a `limit` outside
+1–500 is a caller-fixable refusal.
+
+Signs are also SEARCHED (`kind: "sign-search"`, read from the catalogue's
+`sign_search` index): `as` `component` (every Han character, cuneiform
+compound or hieroglyph containing all the components given — `氵青`,
+`AN`, `ŠEŠ KI`, `N35`), `sense` (every sign one of whose glosses carries
+the words — `water`) and `cantonese` · `korean` · `vietnamese` ·
+`middle-chinese` · `old-chinese` (every Han character read so). The record:
+`search`, `input`, `language` (readings), `terms`, `total`, `offset`,
+`limit` (per script), `order` (`attestation` when the Han characters
+carried most come first), `scripts` — `[{script, label, as, count, hits:
+[{sign, glyph, field, text, depth}]}]`, `as` being the qualifier that
+opens a hit's card — `sources`, `note` (a miss, or the index not built),
+and the licence envelope of every dataset that answered (`attribution`).
+Under `as` `any` these searches answer only when no other lens did.
 
 ### `nabu_signs`
 
@@ -949,6 +995,24 @@ unbuilt denominators leave the counts alone with `denominators:
 "unbuilt"`. Aggregate counts only — `nabu_search` with `lemma` reads the
 attestations themselves.
 
+Beside the card (additive; the lemma page of `nabu server` draws from
+them): each curve row's `index`, the signed century (−1 = 1st c. BCE,
+no year 0; `null` undated); `language_names` (code → name); `forms` —
+the lemma's spellings as the lemma index folds them, with `passages`,
+every language and source (`forms_total`, `forms_note`); `dictionaries`
+— every dictionary holding the form, one row each with `title`,
+`license_class`, `language`, the first entry's `headword`, `gloss` and
+`urn`, and `entries` (held-out licence classes left out); and, for a
+typed form that is no lemma (`status: "unattested"`), `form_of` — the
+lemma(s) it is a form of, most attested first, with `passages`, `gold`,
+`silver`, `languages`, `sources`. `earliest` N (1–20) adds `earliest`,
+the N oldest attesting passages in the order of `nabu lemma --earliest`
+(each with `urn`, `date` {span, basis, century}, `snippet`, `tier`,
+`source` and the label fields), never one of a held-out class, and
+`earliest_undated`, the attesting passages in undated documents; it
+reads passages, so it is slower than the card (half a second on a
+common Latin lemma).
+
 ### `nabu_collocates`
 
 The strongest collocates of a lemma — the `nabu collocates` ranking for
@@ -988,6 +1052,23 @@ LiLa), closed-class lemmas by it, `left_out` counted, `kept: true` under
 `all_words`; `ranked_by`. `unit` names what is counted. Read from the
 precompiled lemma rollup; an unbuilt rollup answers a note. The record
 carries the equivalent `command`.
+
+### `nabu_list`
+
+Browse what the library holds, paged — the `nabu list` enumerations for
+the assistant. `browse` is `documents` (one `source`'s documents in urn
+order, each with title, language and licence class; filters `lang`,
+`license`, `from`/`to`/`century`, `withdrawn`), `authors` (the authors the
+documents name, with their document counts) or `works` (works the library
+holds more than once, with their holdings; with `author`, that author's
+works, each one held only once included under its document urn). Authors
+and works take an optional `source`, `lang` and `prefix` (the name's first
+letters, any case), most documents first. Every page carries `total`, the
+exact number of rows under the filters, and `offset`; `limit` runs to 100.
+A held-out licence class is never listed or counted unless
+`include_restricted`; a private source answers a note. The record carries
+the equivalent `command` (`nabu list SOURCE --documents|--authors|--works
+… --offset N`).
 
 ### `nabu_status`
 
@@ -1194,7 +1275,7 @@ A realistic search → show → quote-with-citation flow (paraphrased):
 > *(model calls `nabu_search` with `query: "μηνιν"`, `lang: "grc"`)*
 > → one hit: `urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1`, language `grc`,
 >   license_class `attribution`, source `perseus`, snippet
->   `[μηνιν] αειδε θεα…`
+>   `⟪μηνιν⟫ αειδε θεα…`
 >
 > *(model calls `nabu_show` with that urn)*
 > → passage: `μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος`, document *Iliad*, license_class
@@ -1305,15 +1386,38 @@ to, the CLI's `nabu lemma FORM` / `search --lemma FORM` answer; pinned in
 `context` key (additive — the CLI's `show --context N`: on a passage urn a
 present-only `window` of the lines around it), and, with no schema key,
 nabu_show's present-only `citation` and `document_url` keys and a
-present-only `date` on every nabu_search hit whose document is dated.
+present-only `date` on every nabu_search hit whose document is dated; the
+2026-12-27 bump shortened every served description and parameter line and
+added the `help` key to every tool (additive — `help: true` answers the
+tool's full guide in words; the full texts are unchanged, now served there).
+A further 2026-12-27 bump added nabu_search's `offset` and `total` keys
+(additive — `offset` reads on past the first page in the page's own order,
+the matches' place stated on the note and a present-only `offset` key;
+`total` puts the exact count `count` gives beside the page as a
+present-only `total`; both for query or lemma, `total` not with
+near/words/scan/count), the `nabu_list` tool, and one dispatch-wide rule:
+an argument the schema types as a whole number given as anything else is
+refused by name, and an error no tool expected is answered as an `isError`
+result (`<tool> failed: <message>`), never a crash. The same day the
+command line gained the options the pages' arguments had lacked:
+`concord --offset`, `show --max-passages`, `char --limit/--offset` for a
+Han reading list, `etym --descent/--entry/--expand` (the line of descent),
+and `list --authors/--works/--author/--offset`.
 Live MCP servers serve the old schema until restarted.
+
+The option-by-option table is generated from the two option lists —
+each tool's input schema against the Thor options of its command — by
+`rake mcp:parity` (Markdown on stdout, `OUT=FILE` to write it), with the
+reason for every gap held in `config/mcp_parity.yml`;
+`test/mcp/parity_test.rb` fails on a gap with no reason. The table below
+is the capability-level history.
 
 | Capability | CLI surface | MCP tool | Status |
 | --- | --- | --- | --- |
 | Term-less browse: whole document by urn | `nabu show <document-urn>` | `nabu_show` (document shape, bounded) | parity (pinned P8-1) |
 | Term-less browse: range slice | `nabu show <doc>:1.1-1.10` | `nabu_show` (range shape) | parity (pinned P8-1) |
 | Term-less browse: citation-prefix listing | `nabu show <doc>:Y.19.1` (shortened urn, P44) | `nabu_show` — the same `Query::Show` prefix walk, range shape, boundary-exact | parity (pinned P44-3) |
-| Term-less browse: enumerate a source's documents/entries | `nabu list SOURCE --documents/--entries` | — | documented gap: an unbounded per-source roll (sources run to 10⁵ documents) does not fit the bounded conversational surface; discovery flows through `nabu_search` → `nabu_show`, coverage through `nabu_status` |
+| Term-less browse: a source's documents, the authors, the works | `nabu list SOURCE --documents`, `nabu list [SOURCE] --authors/--works [--author NAME]` | `nabu_list` — the same `Query::List#documents` and `Query::Browse`, paged by `limit`/`offset` with the exact `total` | **added 2026-12-27** (pinned both sides); a dictionary's entries in order (`--entries`) stay a documented gap |
 | Random sampling | `nabu show --random [--source] [--lang]` | — | documented gap: the sampler is the owner's sync-time eyeball ritual, not a citation-anchored lookup; exposing it would also mean relaxing `nabu_show`'s frozen required-`urn` input contract |
 | Owner notes on a urn / dictionary entry | `nabu note --list`, `show`/`define` note lines | `nabu_show` / `nabu_define` — `notes` lane served by default, withheld with a withheld target | parity (pinned P24-1) |
 | Guarded (research_private) library pages | CLI shows everything (owner surface) | default-excluded everywhere, per-call `include_restricted` opt-in; open-override pages served | parity-by-design (pinned P13-11/P41) — the never-leak stance is the surface's contract, not a missing feature |
@@ -1340,13 +1444,14 @@ Live MCP servers serve the old schema until restarted.
 | Token roots on a shown Quranic passage | `nabu show URN --roots` | — (a `nabu_show` flag would be a further schema bump; the stored tokens already carry `root`, and `nabu_define` `root` answers each) | **documented gap** — MCP exposure pending |
 | Meter line | `nabu show` meter (P44-6/7 enrichments) | `nabu_show` — additive `meter` key on scanned passages | **added P44-3** (pinned) |
 | Sign-coverage graded search (`search --signset "ŠEŠ, AK" --max-foreign N`, P77-r16) | CLI only | no `nabu_search` parameter yet | **documented gap** — MCP exposure pending |
-| The Han character card (`nabu char 棄 --json`, contract frozen P72-2; reading lane P77-r15) and the qualifiers (`--as`) | `nabu char` | `nabu_char` — the Han card under `kind: "han"`, the reading list under `kind: "han-reading"`, `as` the same words as `--as`, every answering lens under `groups` (one dispatch, `Query::SignLookup`) | parity |
+| The Han character card (`nabu char 棄 --json`, contract frozen P72-2; reading lane P77-r15) and the qualifiers (`--as`) | `nabu char` | `nabu_char` — the Han card under `kind: "han"`, the reading list under `kind: "han-reading"`, `as` the same words as `--as`, every answering lens under `groups` (one dispatch, `Query::SignLookup`); the sign searches (`--as component`, `sense`, the five Han readings by language) under `kind: "sign-search"` | parity |
 | Reading→character reverse lane (`nabu char wen`, P65) | CLI only | not exposed | **documented gap** |
 | Meter search facet | `search --meter CODE [--meter-pattern PATTERN]` (P45-5) | `nabu_search` `meter`/`meter_pattern` — text mode only, refusal parity with lemma/near; the honesty note (source layer named, empty layer explained) rides the free-text `note` | **added P45-5** (pinned; no frozen payload key changed) |
 | Tibetan word-grain search | `search --words` (P54-4) | `nabu_search` `words` — text mode only, refusal parity with lemma/near; present-only `word_grain` key when the filter ran, present-only `word_grain_note` when it degraded (non-Tibetan query / nabu-data not synced) | **added P54-4** (pinned; additive keys only, flag-off byte-identical) |
 | `--lang` on search/concordance | `search`/`concord` `--lang` | `nabu_search` / `nabu_concord` `lang` | parity (pinned P8) |
 | The concordance's total, sort, sample, filters and taking away | `concord --sort --sample --seed --out --format` and the document filters (`--from/--to/--century/--date-basis/--place/--kind/--type/--facet/--lect/--script/--loans`) | `nabu_concord` `total`/`total_bounded`, `sort`, `sample`/`seed`, `format` → `export`, `manifest`, and the filter arguments nabu_search declares (no `loans`/`type`: nabu_search has neither) | **added 2026-12-23** (pinned both sides) |
 | Source / axis scoping | `search --source SLUG`, `search --axis NAME[,NAME…]` (every search path; `nabu sense --source`) | `nabu_search` `source` / `axis` — the same `Query::SourceScope` resolution and refusals (unknown slug/axis → `isError` naming the valid set), threaded into text, lemma, `near`, and the fuzzy/translations/annotations/gloss lanes; the sense lane takes `source` only (the CLI's `nabu sense` has no `--axis`); refused with `similar_to` (the CLI's `--similar` composes with `--lang`/`--limit` only and refuses every other filter by name). `concord --source`/`--axis` and `nabu_concord` `source`/`axis` (2026-12-23) ride the same resolution | **added 2026-11-10** (pinned; concord 2026-12-23) |
+| Index tier | `search --tier core\|print\|all` (plain text search; core by default; `--source` reads its own tier; refused on the other lanes) | `nabu_search` `tier` (same values, default core) — the same `Query::TierScope` resolution; the record gains a present-only `tier` key and the note names the tier searched, "no matches in …", and the one-line pointer when the other tier also matches; refused on the other lanes | **added 2026-12-27** (pinned) |
 | Unknown arguments | Thor rejects an undeclared option | every tool refuses an argument its schema does not declare — one server-side check in `Tools#call` keyed off the schema's `properties`, an `isError` naming the unknown argument(s) and the valid ones (MCP transports do not enforce `additionalProperties`) | **added 2026-11-10** (pinned per tool) |
 | `--lang`/`langs` on intertext/cognates | `parallels --lang`, `cognates --langs` | `nabu_parallels` `lang`, `nabu_cognates` `langs` | parity (pinned P15) |
 | Shelf-language scoping | `define --lang`, `etym --lang` | `nabu_define` / `nabu_etym` `lang` (define's enum live-derived) | parity (pinned P35-6) |
@@ -1357,7 +1462,7 @@ Live MCP servers serve the old schema until restarted.
 | The sign desk | `nabu signs URN\|TEXT [--lang] [--dialect etcsl] [--json]` (P53-2) | `nabu_signs` — the same `Query::Signs`, the payload IS the CLI's frozen `--json` contract (one serializer); bounded lines with an honest note; lane-off (no canonical/osl) answers the sync-hint note like the CLI's refusal | **added P53-2** — new tool, read-only; urn mode passes the restricted-exclusion gate |
 | Passages naming a person | `nabu entity NAME [--also NAME …] [--source] [--limit]` (the marked, lemma and form lanes; 2026-12-23) | `nabu_entity` — the same `Query::NameForms`; restricted classes withheld and counted; keys, substrings and `--type` stay CLI-only (the marked-name desk) | **added 2026-12-23** (pinned both sides) |
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
-| The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` stays with `nabu_search` `lemma` + `sort: "date"` | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides) |
+| The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` is the tool's `earliest` (also `nabu_search` `lemma` + `sort: "date"`); spellings, dictionaries and a form's lemma beside the card | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides); **2026-12-27** — `earliest`, `forms`, `dictionaries`, `form_of` for the lemma page |
 | A lemma's collocates | `nabu collocates LEMMA --lang CODE [--with LEMMA] [--tier] [--min] [--limit]` (2026-12-26) | `nabu_collocates` — the same `Query::Collocates`; `with` lists the passages holding both, restricted classes left out unless `include_restricted` | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` ranks the same rows) |
 | Keywords of one subcorpus against another | `nabu keywords --lang CODE [--century N] [--source SLUG] --against N [--against-lang CODE] [--against-source SLUG] [--min-ratio] [--all-words]` (2026-12-26) | `nabu_keywords` — the same `Query::Keywords`; `reading` states every rule | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` lists the same rows) |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |

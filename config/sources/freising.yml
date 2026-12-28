@@ -12,3 +12,5 @@ freising:
   # watchable page is the e-ZRC edition landing page — verify it carries
   # the terms before enabling):
   # license_watch: https://nl.ijs.si/e-zrc/bs/
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

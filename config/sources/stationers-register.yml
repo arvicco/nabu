@@ -14,3 +14,5 @@ stationers-register:   # P160, 02-sources row 386
   # Licence: in-file CC BY 4.0 vs the site's "CC-BY-SA" — BY-SA taken →
   # attribution. Document = entry (SRO id), passage = register-text block.
   # Family sro-tei (streamed). Arber/ and OLD Register/ skip by rule.
+  tier: core
+  tier_reason: "record: the Stationers' Company registers"

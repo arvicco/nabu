@@ -30,3 +30,5 @@ runesdb:   # P153, 02-sources row 325
   # the DR/KJ numbers), never a dedupe. Frozen versioned deposit → manual.
   sync_policy: manual
   translations: true   # P160: the LIDO English translation as a -en sibling per find
+  tier: core
+  tier_reason: "date line: 0.2% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

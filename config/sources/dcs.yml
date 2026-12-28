@@ -29,3 +29,5 @@ dcs:
   # registry row of their own; they inherit this source's license/credit.
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,
                        # git-incremental fetch — rides the sync --all sweep
+  tier: core
+  tier_reason: "date line: 6.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

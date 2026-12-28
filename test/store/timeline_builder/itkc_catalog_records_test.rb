@@ -76,18 +76,21 @@ module Store
       band = CATALOG.band(record("ITKC_MO_0004A"))
       assert_equal [1168, 1241], [band.not_before, band.not_after]
       assert_equal "저자 이규보 李奎報 1168–1241 (ITKC_MO_0004A 서지)", band.raw
+      assert band.lifetime, "a band the death closes is the author's lifetime"
     end
 
     def test_a_known_death_alone_bounds_above_and_leaves_the_lower_side_open
       band = CATALOG.band(record("ITKC_MO_0009A"))
       assert_equal [nil, 1304], [band.not_before, band.not_after]
       assert_equal "저자 홍간 洪侃 ?–1304 (ITKC_MO_0009A 서지)", band.raw
+      assert band.lifetime, "the death bounds it: still the life, its start unknown"
     end
 
     def test_an_unknown_death_falls_back_to_the_original_print_year_as_terminus
       band = CATALOG.band(record("ITKC_MO_0001A"))
       assert_equal [857, 1834], [band.not_before, band.not_after]
       assert_equal "저자 최치원 崔致遠 857–? · 원문간행년 1834 (ITKC_MO_0001A 서지)", band.raw
+      refute band.lifetime, "a print year closing the band is no lifetime"
       neither = CATALOG.band(record("ITKC_MO_0003A"))
       assert_equal [nil, 1713], [neither.not_before, neither.not_after],
                    "no life years at all: the print year alone is still an honest terminus ante quem"

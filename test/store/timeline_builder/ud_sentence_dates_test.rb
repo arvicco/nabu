@@ -245,7 +245,8 @@ module Store
     # UD_Latin-CIRCSE: the sent_id names the text, and each text dates by
     # its author's life — Seneca the Younger (c. 4 BCE – 65 CE) for the
     # four tragedies, Tacitus (c. 56 – c. 120) for the Germania — a
-    # composition-class claim, one run per text.
+    # lifetime-class claim (the author's life, not the work's date), one
+    # run per text.
     CIRCSE = "urn:nabu:ud:latin-circse:la_circse-ud-test-slices"
 
     def test_circse_texts_date_by_their_authors_lives
@@ -258,13 +259,13 @@ module Store
       end
       lane.build(catalog: @db)
       envelope, *runs = rows_for(CIRCSE)
-      assert_equal [-4, 120, "range", "composition"],
+      assert_equal [-4, 120, "range", "lifetime"],
                    envelope.values_at(:not_before, :not_after, :precision, :date_class)
       seneca = "Seneca the Younger (c. 4 BCE – 65 CE)"
       tacitus = "Tacitus (c. 56 – c. 120)"
       columns = %i[not_before not_after date_raw passage_seq_from passage_seq_to date_class]
-      assert_equal([[-4, 65, seneca, 0, 5, "composition"], [56, 120, tacitus, 6, 8, "composition"],
-                    [-4, 65, seneca, 9, 14, "composition"]],
+      assert_equal([[-4, 65, seneca, 0, 5, "lifetime"], [56, 120, tacitus, 6, 8, "lifetime"],
+                    [-4, 65, seneca, 9, 14, "lifetime"]],
                    runs.map { |row| row.values_at(*columns) })
     end
 

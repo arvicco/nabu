@@ -12,3 +12,5 @@ ko-wikisource-mk:
   # 월인천강지곡/석보상절 stay OUT until a completeness census passes
   # (scan transclusions / fragmentary — the P78-4 audit).
   license_watch: https://ko.wikisource.org/wiki/%EC%9A%A9%EB%B9%84%EC%96%B4%EC%B2%9C%EA%B0%80
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

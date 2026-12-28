@@ -72,7 +72,10 @@ module Nabu
         "version and library state). `context: N` on a passage urn adds `window` — {anchor, " \
         "passages: the N lines before and after it in document order with the passage among them, " \
         "more_before, more_after} — the document around this line, not its first lines; page on by " \
-        "asking again with the first or last listed urn.".freeze
+        "asking again with the first or last listed urn. A holding under `works` names its " \
+        "`translator` where its document states one; in the parallel record, another translator's " \
+        "edition under other_counterparts carries `passage` — its line at the same citation, where " \
+        "held.".freeze
 
       SHOW_SCHEMA = {
         type: "object",
@@ -284,7 +287,8 @@ module Nabu
         return {} if memberships.empty?
 
         labels = record_labels(catalog)
-        block = { works: memberships.first(SHOW_WORKS_CAP).map { |membership| work_entry(membership, labels) } }
+        entries = memberships.first(SHOW_WORKS_CAP).map { |membership| work_entry(membership, labels) }
+        block = { works: with_holding_translators(catalog, entries) }
         if memberships.size > SHOW_WORKS_CAP
           block[:works_note] = "showing #{SHOW_WORKS_CAP} of #{memberships.size} works this document holds"
         end
@@ -376,7 +380,8 @@ module Nabu
         block = { not_before: line.not_before, not_after: line.not_after,
                   precision: line.precision, place: line.place_name,
                   place_ref: line.place_ref, date_raw: line.date_raw,
-                  axis_source: line.axis_source, date_class: line.date_class }.compact
+                  axis_source: line.axis_source, date_class: line.date_class,
+                  date_class_label: line.date_class && Nabu::Query::DateBasis.label(line.date_class) }.compact
         block.merge!(Nabu::Certainty.payload(:hgv_precision, line.precision)) if line.precision
         if line.place_name.to_s.strip.end_with?("?")
           block[:place_certainty] = Nabu::Certainty.payload(:cataloguer_query, "?").fetch(:certainty)
@@ -586,7 +591,7 @@ module Nabu
         right_license = document_license(catalog, result.right.urn)
         return withheld(result.right.urn, right_license) if withhold?(right_license, include_restricted)
 
-        json(parallel_payload(result, bound, left_license, right_license, labels))
+        json(with_translation_passages(catalog, parallel_payload(result, bound, left_license, right_license, labels)))
       rescue Query::Range::Error, Query::Parallel::TranslationMismatch => e
         tool_error(e.message)
       end

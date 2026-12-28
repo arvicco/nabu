@@ -35,3 +35,5 @@ bhsa:
   # canonical/bridging, and this adapter's tokens carry osm/osm_sf when the
   # module is present (re-parse after the module sync lights the lane up).
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

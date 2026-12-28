@@ -41,7 +41,7 @@ module Query
       assert_equal "achemenet", lease.source
       assert(lease.words.any? { |_form, gloss| gloss == "king" }, "the matching token is named")
       assert(lease.words.all? { |_form, gloss| gloss.match?(/\bking\b/i) })
-      assert_match(/\[king\]/, lease.snippet)
+      assert_match(/⟪king⟫/, lease.snippet)
       refute_includes lease.text, "king", "the passage text is the Akkadian, not the gloss"
     end
 
@@ -51,7 +51,7 @@ module Query
       hit = search.run('"to the king"', limit: 50).find { |result| result.urn == DAN_2_4 }
       refute_nil hit
       assert_equal %w[arc], [hit.language]
-      assert_match(/\[to the king\]/, hit.snippet)
+      assert_match(/⟪to the king⟫/, hit.snippet)
       assert_equal %w[to the king], hit.words.map(&:last), "the phrase names the token run that realizes it"
     end
 

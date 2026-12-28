@@ -17,3 +17,5 @@ old-serbian-diac:   # 02-sources row 604
   # each heading; the headings name the recipient, never the place of issue.
   # LICENSE: Zenodo record metadata cc-by-4.0, "Creative Commons Attribution
   # 4.0 International" → attribution.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

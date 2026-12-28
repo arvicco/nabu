@@ -1133,6 +1133,16 @@ class SyncRunnerTest < Minitest::Test
     assert_equal ["331"], @db[:sign_concordances].where(oid: "o0002834", scheme: "Labat").select_map(:value)
   end
 
+  # The Han dictionary keys follow the unihan cone: a parse-only sync
+  # re-derives them from the held members.
+  def test_a_unihan_parse_only_sync_re_derives_the_han_keys
+    FileUtils.cp_r(Nabu::TestSupport.fixtures("unihan"), File.join(@canonical, "unihan"))
+    runner = make_runner(registry(entry("unihan", Nabu::Adapters::Unihan, wired: true)))
+
+    runner.sync("unihan", parse_only: true)
+    assert_equal ["14913"], @db[:han_keys].where(codepoint: "棄".ord, field: "kMorohashi").select_map(:value)
+  end
+
   # The LiLa dump feeds define's Latin form table: a sync of the module
   # rebuilds that lane when the dump moved (never a load gate — the
   # module mints no documents); any other source leaves the file alone.

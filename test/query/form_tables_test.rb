@@ -108,6 +108,19 @@ class FormTablesTest < Minitest::Test
     refute TABLES.with_db(@path) { |db| db.table_exists?(:lat_lila_forms) }, "the orphaned table is dropped"
   end
 
+  # A source that yields no key where the lane was built keeps the lane
+  # and fails (the builders' law).
+  def test_a_source_that_yields_nothing_keeps_the_built_lane_and_fails
+    build!
+    before = TABLES.with_db(@path) { |db| db[:san_form_lemma].count }
+    assert_operator before, :>, 0
+    source = File.join(@canonical, "nabu-data", "san", "form-lemma", "form-lemma.csv")
+    File.write(source, File.read(source).lines.first)
+    error = assert_raises(Nabu::Store::BuilderWrite::EmptyBuild) { build!(lanes: ["san"]) }
+    assert_match(/form tables \(san\).*the old rows are kept — form-lemma.csv yields no key/, error.message)
+    assert_equal before, TABLES.with_db(@path) { |db| db[:san_form_lemma].count }
+  end
+
   def test_a_moved_source_makes_the_lane_stale_until_rebuilt
     build!
     source = File.join(@canonical, "nabu-data", "san", "form-lemma", "form-lemma.csv")

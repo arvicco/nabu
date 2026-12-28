@@ -32,3 +32,5 @@ aio:   # P154, 02-sources row 335
   # genre ride the primary doc (the Greek, else the translation — whose
   # axes never row on the timeline, the house translation rule: declared in
   # the postures).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

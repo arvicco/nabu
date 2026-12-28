@@ -18,3 +18,5 @@ helipad:
   # sha256-pinned in the adapter — the deposit is versioned-immutable, a
   # new version is an owner re-pin decision → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

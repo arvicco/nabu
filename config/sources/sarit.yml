@@ -20,3 +20,5 @@ sarit:
   # the native script, the search layer folds a Deva→IAST transcode
   # (Nabu::Deva), so IAST queries land on both scripts. Upstream is a
   # dormant scholarly project (last merge 2021) → re-syncs owner-fired.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

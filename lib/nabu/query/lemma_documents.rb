@@ -140,7 +140,7 @@ module Nabu
       def in_date_order(document_ids)
         centuries = {}
         document_ids.each_slice(DOCUMENT_SLICE) do |slice|
-          Store::LemmaRollup.document_dates(@catalog).where(document_id: slice).each do |row|
+          Store::LemmaRollup.document_dates(@catalog, documents: slice).each do |row|
             centuries[row[:document_id]] = row[:century]
           end
         end

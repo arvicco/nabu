@@ -12,11 +12,11 @@ query:
 ```
 $ bin/nabu search 六龍 --limit 3
 urn:nabu:classical-modern:汉书:志:礼乐志:298 [lzh]
-  吾知所乐，独乐[六龙]，六龙之调，使我心若。
+  吾知所乐，独乐⟪六龙⟫，⟪六龙⟫之调，使我心若。
 urn:nabu:cbeta:X37n0675:0802a05 [lzh]
-  槃如晝夕窹，遠離夢想也。倒正如[六龍]舞，以六龍
+  槃如晝夕窹，遠離夢想也。倒正如⟪六龍⟫舞，以⟪六龍⟫
 urn:nabu:cbeta:X86n1600:0170a04 [lzh]
-  乘[六龍]以御天。知時之乘六龍，則知一句之具三
+  乘⟪六龍⟫以御天。知時之乘⟪六龍⟫，則知一句之具三
 3 hits (snippet shows the text as stored; matching is fold-aware)
 ```
 

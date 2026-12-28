@@ -19,3 +19,5 @@ korpus16:   # P160-6, 02-sources row 387
   # ≤ 12,945 page passages (blank pages mint nothing), 3 portal pages
   # skipped by rule. Overlaps (provenance, never deduped): mdz-protestant
   # OCR of four prints, sl-wikisource 1584 pages, goo300k/imp DB 1584.
+  tier: print
+  tier_reason: "early-modern print: the 16th-century Slovene Protestant prints"

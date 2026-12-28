@@ -13,3 +13,5 @@ kokubunken:   # P108-4
   # non-Sengaku-line witness; a DIFFERENT ms line from held ONCOJ, the
   # two-editions doctrine) and the 元暦校本 opening. Man'yōgana base
   # text with the kun/傍訓 reading layer as annotations.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

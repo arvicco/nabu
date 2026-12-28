@@ -14,6 +14,7 @@ module Store
   # builder ATTACHes it), a gold source and a lemma_tier: silver source.
   class LemmaRollupTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     TABLES = %i[lemma_rollup language_curve language_mix lemma_denominators].freeze
 
@@ -496,5 +497,17 @@ module Store
       grc = @catalog[:language_curve].where(language: "grc").all
       assert_equal([[nil, 1, 2]], grc.map { |row| row.values_at(:century, :documents, :passages) })
     end
+
+    def builder_law_catalog
+      seed
+      index!
+      @catalog
+    end
+
+    def builder_law_build!(db) = Nabu::Store::LemmaRollup.rebuild!(catalog: db, fulltext_path: @fulltext_path)
+
+    def builder_law_starve!(_db) = FileUtils.rm_f(@fulltext_path)
+
+    def builder_law_rows(db) = db[:lemma_rollup]
   end
 end

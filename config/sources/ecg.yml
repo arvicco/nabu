@@ -30,3 +30,5 @@ ecg:   # 02-sources row 615
   # thousand line passages; 0 errored. Probe
   # `nabu search "ქრონიკონი" --source ecg` and
   # `nabu show urn:nabu:ecg:ecg902` (Khtsisi, 1002, oge).
+  tier: core
+  tier_reason: "date line: 4.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

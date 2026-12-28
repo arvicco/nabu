@@ -65,3 +65,5 @@ kanripo:
   # its catalog component lives at ask.bunkankun.org (journaled — a
   # future catalog/fetch seam candidate, next Sino phase survey).
   classes: [KR1, KR2, KR3, KR4, KR5]
+  tier: core
+  tier_reason: "date line: 50.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -39,3 +39,5 @@ titus-tocharian-a:   # P114-1a, 02-sources row 224
       to credit TITUS and the editors (Sieg & Siegling; data entry P. Olivier / T. Tamai;
       collation T. Tamai; corrections K. Kupfer)
       wherever any text is displayed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -9,6 +9,8 @@ require "json"
 # grade silver), never over gold, never over a moved text, wholesale
 # supersede, and only once the owner armed the shelf (the replay rail).
 class SilverMeterTest < Minitest::Test
+  include BuilderWriteLaw
+
   SilverMeter = Nabu::Store::SilverMeter
 
   def with_world
@@ -105,4 +107,27 @@ class SilverMeterTest < Minitest::Test
       assert_equal 0, SilverMeter.drop_stale!(catalog: catalog, slug: "other")
     end
   end
+
+  def teardown
+    FileUtils.rm_rf(@law_root) if @law_root
+  end
+
+  def builder_law_catalog
+    catalog = Nabu::Store.connect("sqlite::memory:")
+    Nabu::Store.migrate!(catalog)
+    src = catalog[:sources].insert(slug: "perseus", name: "P", adapter_class: "X", license_class: "open")
+    doc = catalog[:documents].insert(source_id: src, urn: "urn:t:doc", language: "lat", content_sha256: "x")
+    catalog[:passages].insert(document_id: doc, urn: "urn:t:a", sequence: 0, language: "lat", text: "a",
+                              text_normalized: "a", content_sha_raw: "sha-a")
+    @law_root = Dir.mktmpdir("nabu-silver-meter")
+    @law_shelf = Nabu::MeterShelf.new(dir: File.join(@law_root, "local-meter"))
+    @law_shelf.append_batch!(records: [record("a")])
+    catalog
+  end
+
+  def builder_law_build!(db) = SilverMeter.project!(catalog: db, shelf: @law_shelf)
+
+  def builder_law_starve!(db) = db[:passages].update(withdrawn: true)
+
+  def builder_law_rows(db) = db[:enrichments].where(model: SilverMeter::MODEL)
 end

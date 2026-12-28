@@ -34,8 +34,8 @@ Clone the repository, run `bundle install`, then `bin/nabu quickstart` —
 one command that syncs a curated four-source starter shelf
 ({{ site.data.sources.disk.starter_display }} on disk, measured
 {{ site.data.sources.as_of }}) and prints the first commands to try:
-a Gospel verse aligned across seven witnesses, search by dictionary
-lemma, and a full LSJ entry with resolved citations. The complete
+a Gospel verse aligned across seven [witnesses]({{ '/glossary/' | relative_url }}#witness), search by dictionary
+[lemma]({{ '/glossary/' | relative_url }}#lemma), and a full LSJ entry with resolved citations. The complete
 walkthrough is [Quickstart]({{ '/quickstart/' | relative_url }}).
 
 ### What does it need?
@@ -94,7 +94,9 @@ Nabu ingests Perseus's openly licensed editions (beside
 {{ census.live_sources }} live sources in all) into a library on your own disk, under one query surface,
 one citation scheme, and one license model. If Perseus restructures or
 goes offline, a Nabu library keeps working. The shelf survey is on
-[The Library]({{ '/library/' | relative_url }}).
+[The Library]({{ '/library/' | relative_url }}); what Perseus and Scaife do
+that Nabu does not, and the reverse, beside five other tools, is on
+[How Nabu compares]({{ '/compare/' | relative_url }}).
 
 ## The library
 
@@ -102,7 +104,7 @@ goes offline, a Nabu library keeps working. The shelf survey is on
 
 As of {{ census.as_of }}: {{ census.documents_display }} documents and {{ census.passages_display }} passages across {{ census.live_sources }}
 registered, synced sources, plus {{ census.dictionary_entries_display }} dictionary entries and
-{{ census.gold_lemmas_m }} million gold
+{{ census.gold_lemmas_m }} million [gold]({{ '/glossary/' | relative_url }}#gold-and-silver)
 lemma annotations in {{ census.gold_languages }} languages — the Islamicate library
 (OpenITI, the corpus's largest holding — Classical Arabic and Persian),
 the first printed books in English (EEBO-TCP) and Middle English, the
@@ -198,7 +200,7 @@ database from canonical data.
 
 ### What do the license classes mean?
 
-Every document carries one of six classes, recorded at ingestion and
+Every document carries one of six [classes]({{ '/glossary/' | relative_url }}#licence-class), recorded at ingestion and
 shown on every surface. `open` is public domain or CC0 — no
 restrictions; `attribution` is the CC BY / CC BY-SA family —
 redistributable with credit (together with `open`, roughly

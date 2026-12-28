@@ -21,3 +21,5 @@ pathyris-topography:
   # (urn:nabu:pathyris-topography:tm302), passage = record (…:tm302:1).
   # LICENCE, read on the record 2026-12-13: license "cc-by-4.0" (Creative
   # Commons Attribution 4.0 International) → attribution.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

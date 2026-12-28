@@ -13,3 +13,5 @@ inel-kamas:   # 02-sources row 677
   # with their glosses ride as tokens. License: CC BY-NC-SA 4.0 (the
   # record and the corpus catalogue) → class nc. Fetched by Range from the
   # noaudio zip: the catalogue and the 154 transcriptions only.
+  tier: core
+  tier_reason: "record: fieldwork recordings of Kamas"

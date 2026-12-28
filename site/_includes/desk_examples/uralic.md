@@ -12,9 +12,9 @@ many recorded lines carry it:
 ```
 $ bin/nabu search "vaka vanha väinämöinen" --source skvr --limit 2
 urn:nabu:skvr:01102611:69 [krl]
-  [Vaka] Vanha Väinämöinen
+  ⟪Vaka⟫ ⟪Vanha⟫ ⟪Väinämöinen⟫
 urn:nabu:skvr:01100160:19 [krl]
-  [Vaka] vanha Väinämöinen
+  ⟪Vaka⟫ ⟪vanha⟫ ⟪Väinämöinen⟫
 2 hits (snippet shows the text as stored; matching is fold-aware)
 $ bin/nabu search "vaka vanha väinämöinen" --source skvr --count
 144 passages match (every match counted under the filters)

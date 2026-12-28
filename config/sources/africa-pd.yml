@@ -19,3 +19,5 @@ africa-pd:   # P124-1, 02-sources row 271
   # Velten's Swahili reader claims sw. Public domain (authors †1882–1935,
   # prints 1854–1913). EXPECTED FIRST SYNC (census 2026-10-13, every pair
   # fetched and parsed): 10 docs / 3,536 passages, ~2.3 MB.
+  tier: core
+  tier_reason: "modern: nineteenth- and twentieth-century reference works on African languages"

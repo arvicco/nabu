@@ -4,6 +4,7 @@ require_relative "../timeline"
 require_relative "../normalize"
 require_relative "../store/century_words"
 require_relative "../store/century_term_words"
+require_relative "../store/fts5_tokens"
 require_relative "date_basis"
 require_relative "catalog_join"
 require_relative "century_counts"
@@ -88,6 +89,9 @@ module Nabu
       # const: SQLite bound-parameter comfort, not a corpus claim
       SLICE = 500
 
+      # const: the share of a word's words under which moved languages are read narrowed — a speed choice
+      MOVED_SHARE = 0.1
+
       # One folded word, optionally a prefix: what the index stores as a token.
       WORD = /\A[\p{L}\p{M}\p{N}]+\*?\z/
 
@@ -99,11 +103,13 @@ module Nabu
       VOCAB_TABLE = :century_vocab
 
       # +counting+: options for Query::CenturyCounts (workers:,
-      # fork_floor:); empty takes its defaults.
-      def initialize(catalog:, fulltext: nil, counting: {})
+      # fork_floor:); empty takes its defaults. +moved_share+: #moved_words'
+      # choice (the same answer either way).
+      def initialize(catalog:, fulltext: nil, counting: {}, moved_share: MOVED_SHARE)
         @catalog = catalog
         @fulltext = fulltext
         @counting = counting
+        @moved_share = moved_share
       end
 
       def run(query: nil, lang: nil, license: nil, from: nil, to: nil, place: nil)
@@ -145,9 +151,16 @@ module Nabu
       def counted_ahead(query, terms, lang:, license:)
         return nil unless terms.one? && !terms.first.end_with?("*")
         return nil unless Store::CenturyTermWords.listed(@catalog, terms.first)
-        return nil unless counts.same_tokens?(terms) && Store::CenturyTermWords.answers?(@catalog, lang: lang)
+        return nil unless counts.same_tokens?(terms)
+        unless Store::CenturyTermWords.answers?(@catalog, lang: lang)
+          return lang ? nil : partly_ahead(query, terms, license: license)
+        end
 
-        buckets, (total, spanning) = Store::CenturyTermWords.read(@catalog, terms.first, lang: lang, license: license)
+        buckets, totals = Store::CenturyTermWords.read(@catalog, terms.first, lang: lang, license: license)
+        ahead_result(query, terms, buckets, totals, lang: lang, license: license)
+      end
+
+      def ahead_result(query, terms, buckets, (total, spanning), lang:, license:)
         whole = denominators(lang: lang, license: license)
         ordered = buckets.sort.map do |index, (documents, words)|
           Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: documents.to_i,
@@ -155,6 +168,58 @@ module Nabu
         end
         Result.new(buckets: ordered, total_documents: total, multi_century: spanning, query: query,
                    rate: :given, terms: terms)
+      end
+
+      # A question without a language while sources moved since the
+      # build: the rows of every document language no moved source touches
+      # are read from the table, and the documents of the moved languages
+      # (Store::CenturyTermWords.moved_languages) are counted now. A
+      # document has one language, so the two parts are disjoint and their
+      # sums are the question-time answer. Nil (the whole word counted now)
+      # when the parts cannot be told apart.
+      def partly_ahead(query, terms, license:)
+        moved = Store::CenturyTermWords.moved_languages(@catalog) or return nil
+        words = moved_words(terms, moved) or return nil
+
+        buckets, (total, spanning) = Store::CenturyTermWords.read(@catalog, terms.first, lang: nil, license: license,
+                                                                                         except: moved)
+        rows = moved_rows(words.keys, moved, license: license)
+        live = build_result(rows, query, words: words_by_century(rows, words))
+        merged = buckets.transform_values { |documents, n| [documents.to_i, n.to_i] }
+        live.buckets.each do |bucket|
+          documents, n = merged.fetch(bucket.index, [0, 0])
+          merged[bucket.index] = [documents + bucket.documents, n + bucket.words]
+        end
+        ahead_result(query, terms, merged, [total + live.total_documents, spanning + live.multi_century],
+                     lang: nil, license: license)
+      end
+
+      # { document_id => words } for (at least) every document of the
+      # +moved+ languages: when they held a small share of the word at the
+      # build, through the index's MATCH narrowed to the sources holding
+      # them (CenturyCounts#document_words_within); otherwise the whole
+      # word's grouped count, its other documents left out by the dated
+      # rows read for the moved languages (#moved_rows).
+      def moved_words(terms, moved)
+        if Store::CenturyTermWords.share(@catalog, terms.first, moved) <= @moved_share
+          holders = Store::CenturyTermWords.holders(@catalog, moved) or return nil
+          counts.document_words_within(terms, sources: holders, languages: moved)
+        else
+          counts.document_words(terms, lang: nil)
+        end
+      end
+
+      # The dated rows of +document_ids+ whose language is one of +moved+
+      # (of +license+ when given).
+      def moved_rows(document_ids, moved, license:)
+        axes = Sequel[:document_axes]
+        document_ids.each_slice(SLICE).flat_map do |ids|
+          ds = Store::CenturyWords.dated_dataset(@catalog)
+                                  .where(axes[:document_id] => ids, Sequel[:documents][:language] => moved)
+          ds = ds.where(Store::CenturyWords.license_expr => license) if license
+          ds.select(axes[:document_id].as(:document_id), axes[:not_before].as(:not_before),
+                    axes[:not_after].as(:not_after)).all
+        end
       end
 
       # The counted path (Query::CenturyCounts): per-document words in
@@ -220,14 +285,30 @@ module Nabu
 
       # -- the rate per million ---------------------------------------------
 
-      # The folded tokens a one-word (or one-prefix) query names, one per
-      # fold variant; nil for anything else (a phrase, several words, an
-      # operator).
+      # The tokens a one-word (or one-prefix) query names, one per fold
+      # variant, each as the index stores it — folded by the index's own
+      # tokenizer (Store::Fts5Tokens: a final ς is stored as σ), so the
+      # per-token record is read for the tokens the MATCH finds; nil for
+      # anything else (a phrase, several words, an operator, a word the
+      # tokenizer splits).
       def word_terms(term)
         variants = Nabu::Normalize.query_forms(term).map(&:strip).uniq
         return nil unless variants.all? { |variant| WORD.match?(variant) }
 
-        variants
+        stems = variants.map { |variant| variant.chomp("*") }
+        folded = index_tokens(stems)
+        return nil if folded.any?(&:nil?)
+
+        variants.zip(folded).map { |variant, token| variant.end_with?("*") ? "#{token}*" : token }.uniq
+      end
+
+      def index_tokens(words)
+        tokens = Store::Fts5Tokens.new
+        begin
+          tokens.fold(words)
+        ensure
+          tokens.close
+        end
       end
 
       def rate_status(terms, place:)

@@ -10,3 +10,5 @@ dharma-pyu:   # P92-2
   # romanized (pyx-Latn), flat repo layout. No repo-level LICENSE: the
   # per-file <licence> CC BY-SA 4.0 is the whole grant, recorded
   # verbatim; class attribution.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

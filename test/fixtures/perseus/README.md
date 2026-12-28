@@ -140,6 +140,16 @@ parser test passes the urn):
   Aeneid: 2.195–198 (`<orig>Larissaeus</orig><reg>Larisaeus</reg>`) and
   12.210–212 (`<sic>gesture</sic> <corr>gestare</corr>`) kept; the other
   lines and books removed.
+- `choice/data/phi0119/phi006/phi0119.phi006.perseus-lat2.xml` — Plautus,
+  Casina (Leo), cut 2026-12-27: act 2 scene 3 lines 243c–246 and scene 6
+  lines 415c–416b kept (245 and 416 wrap the printed abbreviation inside
+  its expansion, `<choice><expan><abbr>lustratu's</abbr><ex>lustratus
+  es</ex></expan></choice>`); every other division removed.
+- `choice/data/phi0119/phi016/phi0119.phi016.perseus-lat2.xml` — Plautus,
+  Pseudolus (Leo), cut 2026-12-27: act 1 scene 2 lines 206_207b–209 kept
+  (208: the same wrapping with no `<choice>`,
+  `mórigeru<expan><abbr>’</abbr><ex>s e</ex></expan>s`); every other
+  division removed.
 
 ## Edition-coverage samples (`versions/`)
 
@@ -163,6 +173,11 @@ cut: removed divs only, nothing rewritten).
   (Simon Ford) sections 1–2; `perseus-eng3` (Frank Cole Babbitt, Loeb) the
   same labels plus its one "intro" section. Two translators: the labels
   nearly match, the English does not.
+- `versions/greekLit/data/tlg0527/tlg018/` — the Septuagint's 2 Esdras, cut
+  2026-12-27: upstream files Ezra (eng3) and Nehemiah (eng4), both the World
+  English Bible, as two editions of one work, both cited chapter.verse;
+  chapter 1 of each kept (every Ezra label is a Nehemiah label, none of its
+  text is).
 - `versions/greekLit/data/tlg0557/tlg003a/` — Epictetus, Enchiridion:
   `perseus-eng4` (Thomas Wentworth Higginson) cites section.sentence
   (section A, sentences 1–3); `perseus-eng3` (George Long) cites sentence

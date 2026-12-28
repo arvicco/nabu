@@ -17,7 +17,7 @@ module Nabu
                             :dictionary_stats, :derge_titles,
                             :aes_titles,
                             :lemma_rollups, :works, :form_tables, :century_words, :century_terms,
-                            :passage_strata)
+                            :passage_strata, :sign_search)
 
       # The builders in run order — each one's wall time is a stage_timings
       # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
@@ -43,6 +43,7 @@ module Nabu
         "century words",
         "century terms",
         "passage strata",
+        "sign search",
         "form tables"
       ].freeze
       KIND = "builders"
@@ -91,6 +92,21 @@ module Nabu
       MONOTONIC = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
 
       module_function
+
+      # The stages of +summary+ that ended without writing what they were
+      # asked to (a builder that could not build, a source left stale):
+      # one report line each, empty when every stage wrote. The rake task
+      # exits non-zero on any — a pass is never reported done over a table
+      # it left unbuilt. (A builder whose build came out empty where rows
+      # were held raises instead: Store::BuilderWrite::EmptyBuild.)
+      def failures(summary)
+        lines = []
+        terms = summary.century_terms
+        lines << Store::CenturyTermWords.report_line(terms) if terms&.problem
+        strata = summary.passage_strata
+        lines << Store::PassageStrata.report_line(strata) if strata && !strata.unwritten.empty?
+        lines
+      end
 
       # +ledger+: the history ledger the builders' wall times land in
       # (Store::StageTimings), nil = not recorded; +clock+ the seconds
@@ -179,6 +195,11 @@ module Nabu
         # the builder's code moved).
         timer.stage("passage strata")
         passage_strata = Store::PassageStrata.refresh!(catalog: catalog)
+        # The sign search index (Store::SignSearch): the shelves and sign
+        # lists, each glyph weighed by the live character postings.
+        timer.stage("sign search")
+        sign_search = Store::SignSearch.rebuild!(catalog: catalog, canonical_dir: canonical_dir,
+                                                 fulltext_path: config.fulltext_path)
         # The precompiled form tables behind define's Sanskrit and Latin
         # fallbacks (Query::FormTables): f(canonical) only, self-stamped —
         # rebuilt when a canonical file or the shaping code moved, kept
@@ -192,7 +213,8 @@ module Nabu
                     dictionary_stats: dictionary_stats, derge_titles: derge_titles,
                     aes_titles: aes_titles,
                     lemma_rollups: lemma_rollups, works: works, form_tables: form_tables,
-                    century_words: century_words, century_terms: century_terms, passage_strata: passage_strata)
+                    century_words: century_words, century_terms: century_terms, passage_strata: passage_strata,
+                    sign_search: sign_search)
       end
     end
   end

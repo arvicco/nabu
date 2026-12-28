@@ -41,7 +41,8 @@ module Query
       hit = results.first
       assert_equal "cop", hit.language
       assert_equal "translation", hit.layer
-      assert_match(/\[brothers\] according to the flesh/, hit.snippet)
+      assert_match(/⟪brothers according to the flesh⟫ went to/, hit.snippet,
+                   "the quoted phrase is marked whole, its words not again outside it")
       refute_empty hit.text, "the original passage text rides along for the reader"
       assert_equal "attribution", hit.license_class
     end

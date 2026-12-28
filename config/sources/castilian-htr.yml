@@ -25,3 +25,5 @@ castilian-htr:
   # Range: the ALTO pages only, never the images, models or graphematic
   # copies. Document = witness or text, passage = line. LICENCE: the
   # record's licence field cc-by-nc-sa-4.0 and text → nc.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

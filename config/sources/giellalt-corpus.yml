@@ -25,3 +25,5 @@ giellalt-corpus:   # 02-sources row 673
   # skipped by rule: two Wikipedia dumps, two spell-checker test texts),
   # none quarantined. Verified: nabu search "Basse Paulus girje Filemoni"
   # finds Paul's letter to Philemon.
+  tier: core
+  tier_reason: "modern: modern Sámi, Meänkieli and Kven text"

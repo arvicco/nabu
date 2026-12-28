@@ -156,6 +156,8 @@ module Nabu
           #                                       British Library is never the origin
           "blbooks" => :structured, # the BL catalogue's print year (raw_date ranges widen it),
           #                           class edition; place = the catalogued imprint place
+          "bomm" => :structured, # each Montferrand register's span from the editor's dates on its
+          #                        entries (class artifact); place Montferrand, every register
           "bokselskap" => :structured, # the publisher's TEI files: a letter edition's dated
           #                              datelines (span, class composition), else the catalogue's
           #                              "Utgitt" year (first publication; the composition year of the
@@ -169,6 +171,9 @@ module Nabu
           "bu-ajami" => :structured, # P124-1: a typed source-reference year or a date the item
           #                            page states (authorship eras class "composition");
           #                            place = the manuscript's Provenance
+          "ca-wikisource" => :structured, # each censused work's composition date (class
+          #                                 composition, the basis in raw); place = the
+          #                                 attributed place of composition, named
           "cag-tei" => :structured, # each commentary's attributed composition era (the
           #                           commentator's working years, class composition; the two
           #                           Latin versions their printing, class edition); the
@@ -579,6 +584,9 @@ module Nabu
           #                         imprint date where it differs), class edition; place =
           #                         the imprint place in the print's own form (Christianiae)
           "ndl-kotenseki" => :structured,
+          "newar-wikisource" => :structured, # each manuscript's copying date: Nepal Saṃvat colophon
+          #                                    years (config/eras.yml), else the Commons file page's
+          #                                    century; orig_place Nepal, or the town a catalogue names
           "neopunic-jongeling" => :script_band, # the pages date no text: the Neo-Punic script
           #                                       tradition's ruled span (precision era); place =
           #                                       Jongeling's site heading (country only under "OU")
@@ -670,6 +678,8 @@ module Nabu
           #                          the decade), the corpus's own letter record
           "pcmep" => :structured, # the file-name period band (M1a 1150–1200 … M3 1350–1420)
           "pl-wikisource" => :era_band_key,
+          "pracalit-htr-gt" => :structured, # the record's dating of the Berlin Vetāla (1675, the
+          #                                   copying, no class); orig_place Nepal (the record's own)
           "pleias-french-books" => :structured, # the Gallica catalogue's imprint year (ranges and
           #                                       "1607-16" closes widen it), class edition
           "pnm" => :structured, # the inscription's dating sort codes at dynasty grain (TLA
@@ -1678,8 +1688,11 @@ module Nabu
         # source dating some items by witness and others by authorship era)
         # classes its own row — the when_key precedent; "edition" likewise
         # (aozora: the 底本 print year where no first publication is
-        # stated); any other value, or none, stays class-less.
-        STRUCTURED_CLASSES = %w[composition edition].freeze
+        # stated); "lifetime" too (an author's life span — ganjoor's poets,
+        # adl, diccas, corpus-thomisticum, corpus-corporum's author bands —
+        # never labelled composition, Query::DateBasis::LIFETIME); any other
+        # value, or none, stays class-less.
+        STRUCTURED_CLASSES = %w[composition edition lifetime].freeze
 
         def structured(meta)
           date = meta["date"]

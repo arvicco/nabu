@@ -278,6 +278,10 @@ module Nabu
             "Joins the concordance tables riding in the Oracc Sign List repo (Labat, AKS, ATU and the other " \
             "printed lists, MZL↔KWU, PGSL, eBL sign names, the Attinger and short-form value maps) onto the " \
             "OSL sign ids — the concordance block of the cuneiform sign card."
+      stage :han_keys, "han keys",
+            "Reads the Unihan fields the dictionary shelf leaves out (Kangxi, Hanyu Da Zidian, Morohashi, " \
+            "Guangyun and Karlgren positions, the phonetic series, Cangjie and four-corner codes, Cantonese " \
+            "readings) into one indexed row per value — the dictionary-keys block of the Han card."
       stage :lect_journal, "lect journal",
             "Re-mints the lect journal from the owner rulings, the compiled facet→lect rules and the date-band " \
             "inferences — the per-document stage assignments the lect facet reads next."
@@ -324,6 +328,11 @@ module Nabu
             "the search index, so `vocab --by-century` answers a very frequent word without counting it " \
             "passage by passage; a word not counted ahead, or a library changed since, is counted at question " \
             "time with the same answer."
+      stage :sign_search, "sign search",
+            "Files every held sign under what it is made of, what it means and how it is read — Han characters " \
+            "by their components, glosses and Cantonese, Korean, Vietnamese, Middle and Old Chinese readings, " \
+            "cuneiform compounds by their signs and glosses, hieroglyphs by their functions and descriptions — " \
+            "so `char --as component|sense|<language>` answers in one indexed read."
       stage :form_tables, "form tables",
             "Parses the Sanskrit form-to-lemma file and the LiLa Latin lemma bank into indexed lookup tables, " \
             "so `define` answers an inflected Sanskrit form or a Latin spelling variant without reading either " \

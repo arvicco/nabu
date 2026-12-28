@@ -57,6 +57,19 @@ tasks:
           - {path: matches.*.urn, includes: "urn:nabu:vulgate:jhn:1.1"}
           - {path: matches, size: 1}
 
+  - id: search-total-beside-the-page
+    difficulty: lookup
+    question: >-
+      How many passages of the demo library hold the phrase "in principio erat verbum", counted
+      exactly, and where is the first?
+    answer: Exactly one, urn:nabu:vulgate:jhn:1.1 (Vulgate, John 1:1).
+    steps:
+      - tool: nabu_search
+        args: {query: '"in principio erat verbum"', total: true}
+        expect:
+          - {path: total, equals: 1}
+          - {path: matches.*.urn, includes: "urn:nabu:vulgate:jhn:1.1"}
+
   - id: search-english-jesus-wept
     difficulty: lookup
     question: Which English verse reads "Jesus wept"?
@@ -613,6 +626,21 @@ tasks:
         args: {lang: hbo, century: 2, against_lang: hbo}
         expect:
           - {path: status, equals: empty}
+
+  # -- list --------------------------------------------------------------------
+  - id: list-sblgnt-books
+    difficulty: lookup
+    question: >-
+      How many documents does the SBL Greek New Testament shelf (sblgnt) hold, and is the
+      Gospel of Matthew among them?
+    answer: 27 documents, the books of the New Testament; Matthew is urn:nabu:sblgnt:matt.
+    steps:
+      - tool: nabu_list
+        args: {source: sblgnt, limit: 50}
+        expect:
+          - {path: total, equals: 27}
+          - {path: rows, size: 27}
+          - {path: rows.*.urn, includes: "urn:nabu:sblgnt:matt"}
 
   # -- clarify -----------------------------------------------------------------
   - id: clarify-resolve-joannes

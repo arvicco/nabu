@@ -26,6 +26,11 @@ module Nabu
       --remote probes every upstream first (the same code path as
       `health --remote`, persisting each verdict) and renders the fresh
       drift column — the one-command informed-update flow.
+
+      Every text source sits in one of two index tiers: print (the printed
+      books of 1500–1800) or core (everything else). While any shown row
+      is print the table carries a tier column; `status SOURCE` names the
+      tier in words; --tier core|print shows one tier's rows only.
     HELP
     option :remote, type: :boolean, default: false,
                     desc: "Probe every upstream first (same as health --remote), persist, then show fresh drift"
@@ -39,6 +44,8 @@ module Nabu
     option :disabled, type: :boolean, default: false,
                       desc: "The complement view: ONLY the rows nabu enable would add " \
                             "(shelves are always enabled and never appear)"
+    option :tier, type: :string, enum: Nabu::SourceRegistry::TIERS,
+                  desc: "Only the sources of one index tier: core, or print (the printed books of 1500–1800)"
     def status(*slugs)
       refuse_all_with_disabled!("status")
       slugs = slugs.map { |name| name.to_s.strip }.reject(&:empty?)
@@ -79,7 +86,8 @@ module Nabu
         # An EMPTY --disabled complement renders no table (the "No sources
         # registered." banner belongs to a truly empty registry, not to an
         # exhausted menu — the stderr footer carries the all-enabled state).
-        say status_report(view.registry, db, ledger, slug) unless view.disabled && view.registry.slugs.empty?
+        shown = tier_scope(view.registry)
+        say status_report(shown, db, ledger, slug) unless view.disabled && shown.slugs.empty?
         # `status --axis` is SCOPED (P44-r1 addendum): the grouped table, then an
         # enable hint for the axes' not-yet-enabled members — never the
         # whole-library `enabled:` footer. Bare status keeps that footer.
@@ -218,6 +226,13 @@ module Nabu
         nabu list coptic-scriptorium --loans grc --limit 10
                                                  # the most Greek-saturated books
 
+      The index tiers: every text source sits in the print tier (the
+      printed books of 1500–1800) or the core (everything else). The
+      census marks a print source's row `tier=print` and closes with the
+      print tier's size; --tier core|print narrows the census (and --axis)
+      to one tier.
+        nabu list --tier print                   # the printed books of 1500–1800
+
       Use cases: enumerate a shelf without sqlite3 one-liners; a license
       audit before an export; eyeballing what an ingest actually filed.
     HELP
@@ -227,6 +242,10 @@ module Nabu
                      desc: "Enumerate a dictionary source's entries (headword + gloss)"
     option :collections, type: :boolean, default: false,
                          desc: "Collection → document count for manifest-collection shelves"
+    option :authors, type: :boolean, default: false,
+                     desc: "Browse the authors the documents name, most documents first (SOURCE optional)"
+    option :works, type: :boolean, default: false,
+                   desc: "Browse the works held more than once, most holdings first (SOURCE optional)"
     option :loans, type: :string, banner: "[CODE]", lazy_default: "",
                    desc: "With a SOURCE: the loan-origin census (no CODE), or the documents carrying " \
                          "CODE loan tokens, most-saturated first (P17-1 annotations — Coptic Scriptorium)"
@@ -234,8 +253,14 @@ module Nabu
                      desc: "The one-page grouped map: every source's description under family headers"
     option :limit, type: :numeric, default: Nabu::Query::List::DEFAULT_LIMIT,
                    desc: "Maximum rows per enumeration (default #{Nabu::Query::List::DEFAULT_LIMIT}; 0 = all)"
+    option :author, type: :string, banner: "NAME",
+                    desc: "With --works: one author's works (the name or part of it, any case), works held once " \
+                          "included"
+    option :offset, type: :numeric, default: 0,
+                    desc: "Skip this many rows of an enumeration first (the next page: --offset 50)"
     option :prefix, type: :string, banner: "STR",
-                    desc: "With --entries: folded headword prefix (bh finds *bʰer-)"
+                    desc: "With --entries: folded headword prefix (bh finds *bʰer-); with --authors/--works: " \
+                          "the name's first letters, any case"
     option :lang, type: :string,
                   desc: "Restrict to one language; bare `list SOURCE --lang CODE` implies the natural " \
                         "mode (dictionary → entries, text → documents)"
@@ -271,6 +296,8 @@ module Nabu
     option :"by-adopted", type: :boolean, default: false,
                           desc: "Census only: order by adoption date, newest first (the recentness " \
                                 "view the pre-sort file order used to give; each row shows its date)"
+    option :tier, type: :string, enum: Nabu::SourceRegistry::TIERS,
+                  desc: "Only the sources of one index tier: core, or print (the printed books of 1500–1800)"
     def list(slug = nil)
       refuse_all_with_disabled!("list")
       slug = slug.to_s.strip
@@ -307,7 +334,7 @@ module Nabu
         view = focus_view(config, registry, catalog: catalog)
         warn_focus_drift(view)
         census = query.census
-        rows = scoped_census(census, view)
+        rows = tier_rows(scoped_census(census, view), registry)
         axes = selected_axes(registry.axes, registry)
         print_census_by_axis(rows, axes, registry)
         # A SCOPED request (P44-r1 addendum): no whole-library `enabled:`
@@ -317,12 +344,14 @@ module Nabu
         print_axis_enable_hint(view, registry, axes, catalog_slugs: census.map(&:slug))
       elsif options[:sources]
         print_source_map(query.source_groups, Nabu::SourceRegistry.load(config.sources_path))
+      elsif options[:authors] || options[:works]
+        print_list_browse(catalog, slug)
       elsif slug.empty?
         registry = Nabu::SourceRegistry.load(config.sources_path)
         view = focus_view(config, registry, catalog: catalog)
         warn_focus_drift(view)
         census = query.census # once: the footer below reads the same rows
-        rows = scoped_census(census, view)
+        rows = tier_rows(scoped_census(census, view), registry)
         if options[:"by-adopted"]
           # Adoption recency (the field the alphabetic reorder made
           # explicit) — newest first, the date leading each row.
@@ -330,7 +359,7 @@ module Nabu
         elsif view.disabled
           print_disabled_census(view, rows)
         else
-          print_census(rows, options[:long] ? query.descriptions : nil)
+          print_census(rows, options[:long] ? query.descriptions : nil, print_slugs: registry.tier_slugs("print"))
         end
         # The hidden side here is CENSUS rows the view dropped (catalog-backed,
         # so orphan slugs the registry no longer carries still count).
@@ -339,7 +368,8 @@ module Nabu
         say implied_mode_header(:documents, slug, options[:lang]) if implied
         print_list_documents(query.documents(slug, lang: options[:lang], license: options[:license],
                                                    withdrawn_only: options[:withdrawn], from: from, to: to,
-                                                   limit: options[:limit].to_i, prefix: options[:prefix]))
+                                                   limit: options[:limit].to_i, prefix: options[:prefix],
+                                                   offset: list_offset))
         say_window_left_out(source: slug, license: options[:license]) unless options[:withdrawn]
       elsif options[:entries] || implied == :entries
         say implied_mode_header(:entries, slug, options[:lang]) if implied
@@ -360,6 +390,8 @@ module Nabu
         # when that source is not yet enabled (silence otherwise).
         print_source_enable_hint(view, registry, slug)
       end
+    rescue Nabu::Query::Browse::Error => e
+      raise Thor::Error, e.message
     rescue Nabu::Query::List::Error => e
       # Unknown source slug: a clean stderr line naming the valid slugs —
       # unless the registry KNOWS the slug (P77-r5): registered-but-unsynced
@@ -381,7 +413,7 @@ module Nabu
       # only where it means something — a wrong combination is a named
       # error, never a silently ignored flag.
       def validate_list_flags!(slug)
-        modes = %i[documents entries collections].select { |flag| options[flag] }
+        modes = %i[documents entries collections authors works].select { |flag| options[flag] }
         modes << :loans if options[:loans]
         if options[:sources] && (!slug.empty? || modes.any? || options.values_at(
           "long", "export-source-dossiers", "dry-run", "prefix", "lang", "license",
@@ -408,7 +440,8 @@ module Nabu
                              "it composes with nothing (per-source dating sits on `list SOURCE`)"
         end
         if modes.size > 1
-          raise Thor::Error, "list: give one of --documents, --entries, --collections, --loans per invocation"
+          raise Thor::Error, "list: give one of --documents, --entries, --collections, --authors, --works, " \
+                             "--loans per invocation"
         end
         if slug.empty? && modes == [:loans]
           # A library-wide loans census would read every passage's
@@ -416,7 +449,10 @@ module Nabu
           raise Thor::Error, "list: give a SOURCE with --loans — the census reads one source's loan " \
                              "annotations (nabu list coptic-scriptorium --loans)"
         end
-        raise Thor::Error, "list: give a SOURCE with --#{modes.first}" if slug.empty? && modes.any?
+        browse = modes.intersect?(%i[authors works])
+        raise Thor::Error, "list: --author lists an author's works — give it with --works" if
+          options[:author] && !options[:works]
+        raise Thor::Error, "list: give a SOURCE with --#{modes.first}" if slug.empty? && modes.any? && !browse
         if options[:"export-source-dossiers"] && (!slug.empty? || modes.any?)
           raise Thor::Error, "list: --export-source-dossiers scaffolds ALL registered sources — " \
                              "no SOURCE, no enumeration"
@@ -427,7 +463,7 @@ module Nabu
         if options[:long] && (!slug.empty? || modes.any?)
           raise Thor::Error, "list: --long expands the bare census — drop the SOURCE/enumeration flags"
         end
-        if options[:prefix] && !options[:entries] && !options[:documents]
+        if options[:prefix] && !options[:entries] && !options[:documents] && !browse
           raise Thor::Error, "list: --prefix filters headwords/dossier codes — use it with --entries " \
                              "or --documents"
         end
@@ -436,7 +472,7 @@ module Nabu
         unless doc_only.empty? || options[:documents]
           raise Thor::Error, "list: --#{doc_only.first} composes with --documents"
         end
-        return if options[:lang].nil? || options[:documents] || options[:entries]
+        return if options[:lang].nil? || options[:documents] || options[:entries] || browse
 
         # Bare `list SOURCE --lang X` no longer refuses — it IMPLIES the
         # natural enumeration (dictionary → entries, text → documents;
@@ -529,16 +565,44 @@ module Nabu
         end
       end
 
-      def print_census(rows, descriptions = nil)
+      def print_census(rows, descriptions = nil, print_slugs: [])
         return say("nothing held yet — run nabu sync") if rows.empty?
 
         width = rows.map { |row| row.slug.length }.max
         rows.each do |row|
-          say "#{row.slug.ljust(width)}  #{census_fragments(row).join('  ')}"
+          fragments = census_fragments(row)
+          # The index tier (architecture §5): a print source says so; the
+          # core is the unmarked default (zero fields suppressed).
+          fragments << "tier=print" if print_slugs.include?(row.slug)
+          say "#{row.slug.ljust(width)}  #{fragments.join('  ')}"
           description = descriptions && descriptions[row.slug]
           say "#{' ' * (width + 2)}#{truncate_line(description)}" if description
         end
         say census_summary(rows)
+        print_tier_line(rows.select { |row| print_slugs.include?(row.slug) })
+      end
+
+      # The print tier's share of the shown census, in words — silent when
+      # no shown row is print.
+      def print_tier_line(rows)
+        return if rows.empty?
+
+        say "print tier (#{Nabu::SourceRegistry::TIER_LABELS.fetch('print')}): " \
+            "#{pluralize(rows.size, 'source')}, #{rows.sum(&:passages)} passages"
+      end
+
+      # `--tier` (status, list): the registry narrowed to one index tier,
+      # or the registry itself when no tier is asked.
+      def tier_scope(registry)
+        options[:tier] ? registry.in_tier(options[:tier]) : registry
+      end
+
+      # `list --tier`: the census rows of that tier only (a row the
+      # registry no longer carries reads as core, the default).
+      def tier_rows(rows, registry)
+        return rows unless options[:tier]
+
+        rows.select { |row| (registry[row.slug]&.tier || Nabu::SourceRegistry::DEFAULT_TIER) == options[:tier] }
       end
 
       # Resolve the --axis value to the ordered Axis list to render (P35-1).
@@ -1016,6 +1080,7 @@ module Nabu
         page.rows.each do |row|
           gloss = row.gloss.to_s.gsub(/\s+/, " ").strip
           say "#{row.headword} [#{row.dictionary_slug}]#{" — #{truncate_line(gloss)}" unless gloss.empty?}"
+          say "  (#{row.kin})" if row.kin
         end
         print_list_tail(page)
       end
@@ -1061,8 +1126,40 @@ module Nabu
 
       # The honest truncation tail every list enumeration shares.
       def print_list_tail(page)
-        more = page.total - page.rows.size
+        more = page.total - list_offset - page.rows.size
         say "… #{more} more — raise --limit (0 = all)" if more.positive?
+      end
+
+      # --offset: rows skipped before the page (0 or more).
+      def list_offset
+        offset = options[:offset].to_i
+        raise Thor::Error, "list: --offset takes 0 or more" if offset.negative?
+
+        offset
+      end
+
+      # --authors / --works (Query::Browse): the library's authors or its
+      # works held more than once, in SOURCE when one is named, most
+      # documents first; the same rows the assistant's list tool serves.
+      def print_list_browse(catalog, slug)
+        browse = Nabu::Query::Browse.new(catalog: catalog)
+        args = { source: (slug unless slug.empty?), lang: options[:lang], prefix: options[:prefix],
+                 limit: options[:limit].to_i, offset: list_offset }
+        if options[:works] && !browse.works_available? && !options[:author]
+          return say("the work registry is not built in this catalogue yet — the next rebuild builds it")
+        end
+
+        page = options[:works] ? browse.works(**args, author: options[:author]) : browse.authors(**args)
+        return say(options[:works] ? "no works match" : "no authors match") if page.rows.empty?
+
+        page.rows.each { |row| say list_browse_line(row) }
+        print_list_tail(page)
+      end
+
+      def list_browse_line(row)
+        return "#{row.author} — #{row.documents}" if row.is_a?(Nabu::Query::Browse::AuthorRow)
+
+        "#{row.title} (#{row.key})#{" [#{row.language}]" if row.language} — #{row.documents}"
       end
 
       # House-width prose wrap for the card's description lane (P24-0) —

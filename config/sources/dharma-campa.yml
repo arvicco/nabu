@@ -11,3 +11,5 @@ dharma-campa:   # P92-2
   # ISAW–EFEO CIC corpus. In-file <licence> CC BY-SA 4.0 governs,
   # recorded verbatim; class attribution. The xml/ dir also carries
   # upstream's BROUILLON-LISTE.xml worklist — censused, never parsed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

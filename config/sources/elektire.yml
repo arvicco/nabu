@@ -15,3 +15,5 @@ elektire:   # P117-2, 02-sources row 247
   # anonymous → open. The printed base edition is not stated in the asset
   # and is recorded as such. Expected first sync 205 docs / 375,300
   # passages, 26 skipped by rule (census 2026-10-11; ~12 min crawl, 250 MB).
+  tier: core
+  tier_reason: "modern: the Croatian school canon, its mass from 1800"

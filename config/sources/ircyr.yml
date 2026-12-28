@@ -24,3 +24,5 @@ ircyr:   # 02-sources row 463
   # attribution; 249 records with an empty <availability> take the site's
   # CC BY-NC-SA 4.0 as a per-document override.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

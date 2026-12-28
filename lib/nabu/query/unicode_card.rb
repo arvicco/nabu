@@ -3,8 +3,11 @@
 require_relative "../normalize"
 require_relative "../ucd"
 require_relative "../char_dispatch"
+require_relative "../sign_name_grammar"
+require_relative "../sign_values"
 require_relative "../store/indexer"
 require_relative "char"
+require_relative "sign_notes"
 
 module Nabu
   module Query
@@ -35,6 +38,10 @@ module Nabu
     #   passage is NOT given: the postings carry no date, and finding it
     #   would mean scanning passages; a per-(source, character) earliest
     #   date column written by the indexer would make it instant.
+    # - +translingual+, +texts+ — the library's own notes on the sign
+    #   (Query::SignNotes): the Translingual Wiktionary entry (name, value,
+    #   descent) and the held texts about its script; [] without a
+    #   catalogue.
     #
     # Entry points (#run): the glyph; a code point written U+10900 or
     # 0x10900 (a bare number stays a sign-list number); a Unicode name or
@@ -46,7 +53,8 @@ module Nabu
       Match = Data.define(:codepoint, :glyph, :name, :script)
       LanguageCount = Data.define(:code, :name, :passages)
       Attestation = Data.define(:passages, :languages)
-      Card = Data.define(:identity, :script_extensions, :bidi, :related, :attestation)
+      Card = Data.define(:identity, :script_extensions, :bidi, :related, :attestation, :translingual, :texts,
+                         :name_fields)
       Result = Data.define(:input, :card, :matches, :total, :nearest)
 
       SOURCE = "ucd"
@@ -73,10 +81,12 @@ module Nabu
       # +ucd+: the Nabu::Ucd seam. +fulltext+: the search index handle (for
       # attestation; nil = no attestation line). +languages+: anything
       # answering #name(code) (Nabu::Languages), to name the languages.
-      def initialize(ucd:, fulltext: nil, languages: nil)
+      # +catalog+: the catalogue handle, for the sign's notes (nil = none).
+      def initialize(ucd:, fulltext: nil, languages: nil, catalog: nil)
         @ucd = ucd
         @fulltext = fulltext
         @languages = languages
+        @notes = SignNotes.new(catalog: catalog)
       end
 
       def run(input)
@@ -106,7 +116,11 @@ module Nabu
           script_extensions: @ucd.script_extensions(codepoint).map { |code| @ucd.script_name(code) },
           bidi: BIDI_LABELS[char.bidi]&.then { |label| { class: char.bidi, label: label } },
           related: related(char),
-          attestation: attestation(char.glyph)
+          attestation: attestation(char.glyph),
+          translingual: @notes.translingual(char.glyph),
+          texts: @notes.texts(glyph: char.glyph, script_code: identity.script_code),
+          name_fields: Nabu::SignNameGrammar.fields(identity.name, aliases: identity.chart_aliases) +
+                       Nabu::SignValues.fields(codepoint)
         )
       end
 
@@ -237,7 +251,8 @@ module Nabu
         return nil unless asked?(input, ucd, qualifier)
 
         languages = sources.catalog && Nabu::Languages.new(catalog: sources.catalog)
-        result = UnicodeCard.new(ucd: ucd, fulltext: sources.fulltext, languages: languages).run(input)
+        result = UnicodeCard.new(ucd: ucd, fulltext: sources.fulltext, languages: languages,
+                                 catalog: sources.catalog).run(input)
         return nil unless result.card || (result.matches.any? && qualifier != "identity")
 
         payload = UnicodeCard.json_payload(result)
@@ -300,12 +315,20 @@ module Nabu
         end
         related = card.related.map { |row| "#{row.glyph} #{row.codepoint} (#{row.relation})" }
         lines << "related: #{related.join(' · ')}" if related.any?
+        lines.concat(name_field_lines(card.name_fields))
         identity.chart_aliases.each { |name| lines << "charts: = #{name}" }
         identity.chart_notes.first(Char::CHART_NOTE_CAP).each { |note| lines << "charts: * #{note}" }
         identity.see_also.first(Char::CHART_SEE_ALSO_CAP).each do |ref|
           lines << "see also: #{"#{ref.glyph} " if ref.glyph}#{ref.codepoint} #{ref.text}".rstrip
         end
         lines.concat(attestation_lines(card.attestation, identity.glyph))
+        lines.concat(SignNotes.text_lines(translingual: card.translingual, texts: card.texts))
+      end
+
+      # The fields the sign's name gives (Nabu::SignNameGrammar), each with
+      # its source.
+      def self.name_field_lines(fields)
+        fields.map { |field| "#{field.label}: #{field.value} (#{field.source})" }
       end
 
       def self.list_lines(result)

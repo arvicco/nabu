@@ -12,6 +12,7 @@ module Store
   # and documents excluded.
   class LoanIndexTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     INDEX = Nabu::Store::LoanIndex
 
@@ -149,5 +150,16 @@ module Store
       refute INDEX.covers_source?(@db, @coptic.id)
       refute INDEX.available?(nil)
     end
+
+    def builder_law_catalog
+      make_passage(make_document(@coptic, "urn:nabu:coptic-scriptorium:law"), { "grc" => 2 })
+      @db
+    end
+
+    def builder_law_build!(db) = INDEX.rebuild!(catalog: db)
+
+    def builder_law_starve!(db) = db[:passages].update(withdrawn: true)
+
+    def builder_law_rows(db) = db[INDEX::TABLE]
   end
 end

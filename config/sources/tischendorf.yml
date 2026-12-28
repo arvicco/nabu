@@ -18,3 +18,5 @@ tischendorf:   # 02-sources row 614
   # annotations. Public domain → open. Expected first sync: 28 documents /
   # 7,951 passages / 137,711 tokens; 31 files skipped by rule, 0
   # unrecognized.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

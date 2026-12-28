@@ -2,6 +2,7 @@
 
 require_relative "certainty"
 require_relative "places"
+require_relative "store/builder_write"
 
 module Nabu
   # `nabu place apply` (P63-7): project the nabu-places registry's MATCHED
@@ -35,7 +36,10 @@ module Nabu
         updated = 0
         names = 0
         uncertain = {}
-        catalog.transaction do
+        # In the catalogue's write window, retried on a busy catalogue
+        # (Store::BuilderWrite). Refs fill NULL cells only, never cleared:
+        # nothing to apply is the honest no-op, so there is no empty check.
+        Store::BuilderWrite.write!(catalog, builder: "place apply") do
           matched.each do |name, decision|
             n = catalog[:document_axes]
                 .where(place_ref: nil, place_name: name)

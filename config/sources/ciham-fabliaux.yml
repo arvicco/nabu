@@ -15,3 +15,5 @@ ciham-fabliaux:   # 02-sources row 748
   # Bern 354), aligned to the page images in eScriptorium. A sparse git clone of README.md
   # and data/*/*.xml (ALTO v4) without the images. Document = manuscript, passage = line.
   # LICENCE: README, htr-united.yml and CITATION.cff "CC-BY 4.0" → attribution.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -12,3 +12,5 @@ hittite-glossed:   # P109-3
   # 170,496 glossed word rows; document = text (txtid), passage =
   # manuscript line, aligned translit/gloss/German token layers as
   # annotations; the cth facet joins the TLHdig surface.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -10,6 +10,7 @@ require "yaml"
 require_relative "../display"
 require_relative "../errors"
 require_relative "../reader_commands"
+require_relative "../saved_set_shelf"
 require_relative "../shell"
 
 module Nabu
@@ -137,7 +138,12 @@ module Nabu
       EXPORT_TABLES = %w[documents links lemmas align collation passages].freeze
       READ_VERBS = (CARD_VERBS + READER_VERBS).to_h { |verb| [verb, nil] }
                                               .merge(OPERATOR_READS, "export" => EXPORT_TABLES).freeze
-      WRITING_FLAG = /\A--(?:export|save|out|write)/
+      WRITING_FLAG = /\A--(?:export|out|write)|\A--save(?!=|\z)/
+      # A saved result set (search|concord|lemma --save NAME) writes the
+      # reader's save area: it runs only while the save gateway points at
+      # the scenario's own scratch (#with_save_area), where `rerun` reads it
+      # back; the reader's real save area is never written.
+      SAVE_FLAG = /\A--save(?:=|\z)/
       EXPECT_KEYS = %w[command must_include must_not_include matches first_line_matches first_hits first_entries
                        first_lines address column_matches exit max_seconds fails_as same_files_as].freeze
       HIT_LINE = /\Aurn:/
@@ -186,7 +192,8 @@ module Nabu
         def initialize(over_budget: false, **rest) = super
       end
 
-      Report = Data.define(:skipped, :path, :date, :verdicts, :breaches) do
+      Report = Data.define(:skipped, :path, :date, :verdicts, :breaches, :ids) do
+        def initialize(ids: nil, **rest) = super
         def tally = VERDICTS.to_h { |name| [name, verdicts.count { |each| each.verdict == name }] }
         def failing = verdicts.reject { |each| each.verdict == "pass" }
         def unexpected = verdicts.reject(&:checked)
@@ -290,15 +297,33 @@ module Nabu
             verdict
           end
         end
-        Report.new(skipped: false, path: @path, date: @today, verdicts: verdicts, breaches: breaches)
+        Report.new(skipped: false, path: @path, date: @today, verdicts: verdicts, breaches: breaches, ids: @ids)
+      end
+
+      # The id list a run names (SCENARIOS_IDS, or the task's arguments):
+      # ids separated by commas, spaces, ; or +. Nil when nothing is named
+      # (every scenario runs).
+      def self.parse_ids(text)
+        ids = text.to_s.split(/[\s,;+]+/).reject(&:empty?)
+        ids.empty? ? nil : ids
+      end
+
+      # A run that selected no scenario (ids that name none, or a file
+      # with none) is not a clean run: the plain line the gate stops with.
+      def self.nothing_selected(report)
+        named = report.ids ? "has the id(s) #{report.ids.join(',')}" : "is listed"
+        "scenarios:run — no scenario of #{report.path} #{named}; nothing was run"
       end
 
       # The gate: a run stops, like the test suite, when any scenario of the
       # run does not pass — wrong, cannot be asked, slow or unverified —
       # whatever verdict the file recorded before. Returns the line the
-      # task aborts with, or nil (every scenario run passes, or no file).
+      # task aborts with, or nil (every scenario run passes, or no file);
+      # a run that selected nothing stops too.
       def self.gate_failure(report)
-        return nil if report.skipped || report.failing.empty?
+        return nil if report.skipped
+        return nothing_selected(report) if report.verdicts.empty?
+        return nil if report.failing.empty?
 
         ids = report.failing.map(&:id)
         "scenarios:run — #{ids.size} scenario(s) do not pass: #{ids.join(', ')}"
@@ -310,6 +335,7 @@ module Nabu
       # the recorded ones.
       def self.render(report)
         return ["scenarios:run — no scenario file at #{report.path}; skipped"] if report.skipped
+        return ["scenarios:run — no scenario selected; the gate stops"] if report.verdicts.empty?
 
         total = report.verdicts.size
         lines = ["scenarios:run — #{total} scenario(s) from #{report.path} on #{report.date.iso8601}"]
@@ -401,7 +427,7 @@ module Nabu
         # The scenario's scratch (class note): every file an export writes
         # lands under it, and it is gone once the verdict is reached.
         Dir.mktmpdir("nabu-scenario-") do |scratch|
-          commands, outcomes = run_commands(texts, scratch)
+          commands, outcomes = with_save_area(scratch) { run_commands(texts, scratch) }
           mine = commands.filter_map { |command| breach(id, command) }
           breaches.concat(mine)
           verdict, reasons, checked = decide(Array(scenario["expect"]), commands, outcomes)
@@ -441,6 +467,18 @@ module Nabu
           end
         end
         [commands, outcomes]
+      end
+
+      # The save gateway pointed at +scratch+/saved-sets for the block
+      # (the environment the commands inherit), restored after.
+      def with_save_area(scratch)
+        env = SavedSetShelf::DIR_ENV
+        previous = ENV.fetch(env, nil)
+        @save_area = ENV[env] = File.join(scratch, "saved-sets")
+        yield
+      ensure
+        @save_area = nil
+        previous ? ENV[env] = previous : ENV.delete(env)
       end
 
       # { path under +dir+ => sha256 } for every file a command wrote.
@@ -553,6 +591,9 @@ module Nabu
 
         flag = argv.find { |arg| arg.match?(WRITING_FLAG) || arg.match?(ReaderCommands::WRITING_FLAGS) }
         return "not run: #{flag} writes" if flag
+
+        save = argv.find { |arg| arg.match?(SAVE_FLAG) }
+        return "not run: #{save} writes outside a scratch save area" if save && !@save_area
         if verb == "export" && sub == "passages" && argv.none? { |arg| arg.start_with?("--stratum") }
           return "not run: the passage stream prints the corpus and writes no file to direct"
         end

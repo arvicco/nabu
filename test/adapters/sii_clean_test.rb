@@ -51,7 +51,7 @@ class SiiCleanTest < Minitest::Test
   RAW_SAKA = "#{PREFIX}INSSIIv39p0i0273".freeze
   RAW_PERSIAN = "#{PREFIX}INSSIIv41p0i0058".freeze
   RAW_TEXTLESS = "#{PREFIX}INSSIIv25p0i0241".freeze
-  RAW_UND = "#{PREFIX}INSSIIv42p0i0226".freeze
+  RAW_UND = "#{PREFIX}INSSIIv15p0i0465".freeze
   # A clean skeleton (no edition div) over a raw conversion that still has
   # two lines of text: the raw text stands in.
   RAW_BEHIND_STUB = "#{PREFIX}INSSIIv05p1i0872".freeze
@@ -67,6 +67,13 @@ class SiiCleanTest < Minitest::Test
   POINTER_NOTE = "pointer only — the edition holds an editorial cross-reference to an earlier " \
                  "publication, no text of the inscription"
   SKELETON_NOTE = "skeleton — no citable text yet (upstream placeholder)"
+  # Conversions whose whole edition is the editor's statement of the
+  # record's state ("Damaged.", "[text not available]").
+  NOTE_RAW = "#{PREFIX}INSSIIv42p0i0226".freeze
+  NOTE_CLEAN = "#{PREFIX}INSSIIv01p0i0097".freeze
+  NOTE_NOTE = "editorial note only — the edition holds the editor's statement of the record's state " \
+              "(\"Damaged.\", \"Estampage and Transcript missing.\", \"[text not available]\"), no text " \
+              "of the inscription"
 
   BY_SA = "https://creativecommons.org/licenses/by-sa/4.0/"
 
@@ -115,7 +122,7 @@ class SiiCleanTest < Minitest::Test
     refs = adapter.discover(workdir).to_a
     assert_equal (CLEAN + RAW + QUARANTINED).sort, refs.map(&:id).sort,
                  "urn:nabu:sii-clean:<stem sans DHARMA_/~DHARMA_>, one per inscription, skeletons left out"
-    refute(refs.any? { |ref| (SKELETONS + [RAW_POINTER]).include?(ref.id) })
+    refute(refs.any? { |ref| (SKELETONS + [RAW_POINTER, NOTE_RAW, NOTE_CLEAN]).include?(ref.id) })
     assert(refs.all? { |ref| ref.source_id == "sii-clean" })
     assert_equal "SII22", refs.find { |ref| ref.id == SAKA }.metadata["volume"]
     assert_equal "SII04", refs.find { |ref| ref.id == RAW_TELUGU }.metadata["volume"],
@@ -129,8 +136,8 @@ class SiiCleanTest < Minitest::Test
     refute_includes ids, "#{PREFIX}INSSIIv04p0i0290", "inside the clean edition's Nos. 290-293 range"
     assert_includes ids, RAW_TELUGU, "No. 294 lies outside every clean range: the raw text stands in"
     skips = adapter.discovery_skips(workdir)
-    assert_equal 8, skips.skipped_by_rule,
-                 "raw 22.252 (exact stem) + raw 4.290 (range) + one ~DHARMA_ + four skeletons + one pointer"
+    assert_equal 10, skips.skipped_by_rule,
+                 "raw 22.252 (exact stem) + raw 4.290 (range) + one ~DHARMA_ + four skeletons + one pointer + two notes"
     assert_equal 0, skips.unrecognized
     notes = skips.notes.join("\n")
     assert_match(/SII04: 1 raw conversion\(s\) superseded by a SII_B_clean edition/, notes)
@@ -244,6 +251,44 @@ class SiiCleanTest < Minitest::Test
      "See note 1, p. 194. At the commencement is a spiral.svasti .",
      "See Appendix.", "Damaged.", "[Na] Kulāna. In characters of the 1st century B.C. (Cf. No. 100)."]
       .each { |text| refute pointer.call(text), text }
+  end
+
+  # Upstream's editorial-note conversions: the edition holds only the
+  # editor's statement of the record's state — raw 42.226 "Damaged.", clean
+  # 1.97 "[text not available]" — never a one-line document of its own.
+  def test_an_editorial_note_edition_is_skipped_by_rule_in_both_layers
+    ids = adapter.discover(workdir).map(&:id)
+    refute_includes ids, NOTE_RAW
+    refute_includes ids, NOTE_CLEAN
+    notes = adapter.discovery_skips(workdir).notes
+    assert_includes notes, "SII42: 1 raw conversion(s): #{NOTE_NOTE}"
+    assert_includes notes, "SII01: 1 clean edition(s): #{NOTE_NOTE}"
+  end
+
+  # Every file present but declined by rule names its urn, so a held
+  # document the rule now declines is withdrawn "skipped-by-rule", never
+  # "upstream-gone" (the pointer files of 2026-12-26 were).
+  def test_the_rule_skipped_urns_name_every_declined_file
+    urns = adapter.rule_skipped_urns(workdir)
+    assert_equal (SKELETONS + [RAW_POINTER, NOTE_RAW, NOTE_CLEAN, "#{PREFIX}INSSIIv04p0i0290",
+                               SAKA, RAW_BEHIND_STUB]).sort, urns.to_a.sort,
+                 "22.252 and 5.872 share a stem with a discovered file: the sweep never reaches them"
+    discovered = adapter.discover(workdir).to_set(&:id)
+    assert_equal [RAW_BEHIND_STUB, SAKA].sort, (urns & discovered).to_a.sort
+  end
+
+  # The note sentences the held tree carries (census at c3b9a7b2: 34 files,
+  # 10 clean, 24 raw) and the near misses that hold real text.
+  def test_note_text_reads_only_a_whole_editorial_sentence
+    note = ->(text) { Nabu::Adapters::SiiClean.note_text?(text) }
+    ["Damaged.", "Indistinct.", "indistinct", "Completely worn out.", "Very faint and illegible.",
+     "Badly damaged, faint and illegible.", "Highly damaged and illegible.", "Inscriptions completely defaced.",
+     "Estampage and Transcript missing.", "Estampage and Transcripts are missing.", "Estampage Missing.",
+     "The impression of this is not available.", "[text not available]", "[to be added]", "[text to be added]",
+     "[symbols].", "Svastika symbol."].each { |text| assert note.call(text), text }
+    ["damaged kuṁdagoḷaragera mana maṭadoḷage kama rada", "Worn out. hadanaṁ cittrinida śrīmada maṁga ḷa",
+     "Lapamasa. In characters of the 1st-2nd century A.D.", "śrīsurendrapāda",
+     "Published in South Indian Inscriptions, Vol. III, No. 119."].each { |text| refute note.call(text), text }
   end
 
   def test_a_malformed_file_is_never_a_skeleton

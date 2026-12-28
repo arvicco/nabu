@@ -28,3 +28,5 @@ perseus-latin-treebank:
   # "Copyright 2014 The Perseus Digital Library, Tufts University" →
   # attribution. Upstream dormant since 2024 → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 62.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -196,6 +196,11 @@ class DerivabilityWritersTest < Minitest::Test
   # The tr_wikisource adapter writes canonical/tr-wikisource/ the same
   # way (one api.php page envelope per admitted page under
   # pages/<pageid>.json and its fetch-state pin) inside Adapter#fetch.
+  # The newar_wikisource adapter writes canonical/newar-wikisource/ the
+  # same way (one envelope per Index under indexes/<pageid>.json with its
+  # Commons page and Page: pages, the poem pages under poems/, the
+  # category listing members.json, tmp+rename, and its fetch-state pin)
+  # inside Adapter#fetch — the canonical-gateway law kind.
   # The makhzan fetch writes canonical/makhzan/ (the metadata TSV, the
   # ALTO/METS members under Doc<id>/, its .makhzan-fetch.json state and
   # the .attic/ of upstream deletions) through the fetch gateway.
@@ -547,6 +552,10 @@ class DerivabilityWritersTest < Minitest::Test
   # refresh/batches/skip-<NNNNNN>.json (one retrieve-all answer each,
   # byte-verbatim, tmp+rename, never deleted) inside its paced crawl and
   # its crawl-list hook — the corpus_thomisticum law kind.
+  # saved_set_shelf writes the reader's saved result sets to
+  # local/saved-sets/<name>.yml (tmp+rename; replaced only by a save under
+  # the same name) — the one write gateway of reader-authored data, the
+  # note_shelf law kind; never db/.
   WRITER_ALLOWLIST = %w[
     nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb nabu/adapters/ebl.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
@@ -612,14 +621,14 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/damos.rb nabu/adapters/itkc_catalog.rb
     nabu/adapters/aclt.rb nabu/adapters/ia_scan_shelf.rb
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
-    nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb
+    nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb nabu/adapters/newar_wikisource.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
     nabu/adapters/arak29_bible.rb nabu/adapters/comma.rb
     nabu/adapters/nrich_geumseokmun.rb nabu/adapters/hawramani_lexicon.rb
     nabu/adapters/e_rara.rb nabu/adapters/rea.rb nabu/adapters/igntp.rb nabu/adapters/igntp_deposits.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
     nabu/library_shelf.rb nabu/note_shelf.rb
-    nabu/source_shelf.rb nabu/ingest.rb
+    nabu/source_shelf.rb nabu/ingest.rb nabu/saved_set_shelf.rb
     nabu/lect_rulings.rb nabu/link_scopes.rb nabu/grant_gate.rb nabu/credentials.rb
     nabu/health/quarantine_baseline.rb nabu/profile.rb
     nabu/health/shed_acceptance.rb

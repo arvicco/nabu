@@ -28,3 +28,5 @@ csel:
   # Patrologia Latina prints in corpus-corporum, Boysen's Contra Apionem
   # in josephus-latin. Upstream last committed 2026-02-19 → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "older work: Latin church fathers in the CSEL edition"

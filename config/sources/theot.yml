@@ -28,3 +28,5 @@ theot:   # 02-sources row 499
   # privately, credited, never republished → research_private on the
   # ociana/corpus-gysseling non-grant precedent (no grant gate). Fixtures
   # under the gitignored local/fixtures/theot/.
+  tier: core
+  tier_reason: "date line: 84.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

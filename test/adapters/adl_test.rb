@@ -202,10 +202,12 @@ class AdlTest < Minitest::Test
     assert_equal ["Henrik Andersson"], document("wessel-lykken").metadata["editors"]
   end
 
+  # Capped by an edition printed in the author's life, the envelope bounds
+  # the work's composition; uncapped it is the author's lifetime.
   def test_the_author_life_dates_composition_capped_by_a_lifetime_edition
     assert_equal({ "not_before" => 1830, "not_after" => 1851, "class" => "composition",
                    "raw" => "author 1830–1872; edition 1851" }, document("fibiger02val").metadata["date"])
-    assert_equal({ "not_before" => 1742, "not_after" => 1785, "class" => "composition",
+    assert_equal({ "not_before" => 1742, "not_after" => 1785, "class" => "lifetime",
                    "raw" => "author 1742–1785; edition [s.a.]" }, document("wessel-lykken").metadata["date"])
     assert_equal [1912, 1938], document("munp3").metadata["date"].values_at("not_before", "not_after")
   end

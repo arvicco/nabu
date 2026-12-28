@@ -277,3 +277,5 @@ ud:
   # +1 repo clone / +1 doc (test) / +822 passages / 14,494 words, every
   # one lemma-bearing — exactly stats.xml. The fetch-breaker minimum
   # tripping count stays 15 (0.2 × 71 = 14.2).
+  tier: core
+  tier_reason: "date line: 78.5% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

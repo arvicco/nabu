@@ -15,3 +15,5 @@ dharma-mdt:   # P118-4, 02-sources row 259
   # key onto the DHARMA edition urns (urn:nabu:dharma-*:<INS id>). Rows
   # declare CC0 for the metadata (verbatim per document); repo LICENCE CC BY
   # 4.0 → class attribution. Sparse GitFetch on csv/.
+  tier: core
+  tier_reason: "undated: metadata rows for ancient inscriptions; no passage dated yet"

@@ -74,9 +74,10 @@ module Nabu
       and become ordinary search terms.
 
       Each hit prints the passage urn, its language, and a folded snippet
-      with the match in [brackets] (on an interactive terminal, RTL scripts
-      highlight the match in reverse video instead — bracket glyphs do not
-      survive bidi reordering; piped output keeps the brackets). The snippet is the SEARCH form, not the
+      with every query word marked ⟪so⟫ — a mark no edition uses, so the
+      text's own [brackets] stay the editor's (on a colour terminal the marks
+      become a reverse-video highlight; piped output keeps them). The snippet
+      opens at the query's rarest word. The snippet is the SEARCH form, not the
       edition text — `nabu show <urn>` gives the pristine passage. DDbDP
       papyri render lost text as the […] gap marker.
 
@@ -116,8 +117,8 @@ module Nabu
       DATE ORDER (--sort date, with --lemma): the page oldest first instead
       of in passage order — each document placed in the century `nabu lemma`
       gives it (the midpoint of its dated envelope), then by its own dated
-      row; each hit shows that date and its basis (composition, artifact,
-      edition, silver estimate…). Attestations in undated documents sort
+      row; each hit shows that date and its basis (composition, author's
+      lifetime, artifact, edition's print year, silver estimate…). Attestations in undated documents sort
       last and are counted on the closing line; hits resting on automatic
       (silver) lemmatization carry a caution. `nabu lemma FORM --earliest N`
       prints the same order from the lemma card.
@@ -189,7 +190,7 @@ module Nabu
       --lang/--license/--limit and every document filter (dates, place,
       kind, facets, lect, script). Cross-passage adjacency is OUT — the passage
       is the unit. --morph does not compose with --near (out of scope). Both
-      matched terms are bracketed in the snippet, shown in the stored text
+      matched terms are marked ⟪so⟫ in the snippet, shown in the stored text
       (the pristine spelling, not the folded search form).
 
       FUZZY (--fuzzy): substring/fragment search for damaged texts — matches
@@ -235,8 +236,9 @@ module Nabu
       PRIMARY date — the one `nabu show` renders — is of the named class:
       artifact (the source's own typed date of the object or witness),
       attributed (a reference work's date of the object — a manuscript list's
-      century, never the source's own claim), composition (attributed
-      author-era dating), edition (a print year) or
+      century, never the source's own claim), composition (the work's own
+      date or attributed era), lifetime (the author's life span — it
+      bounds the work, it is not its date), edition (a print year) or
       silver (a model/tool ESTIMATE from the local-dates shelf, projected by
       `nabu silver-dates --project`; any upstream date outranks it). With
       --from/--to/--century the window then reads that same primary date,
@@ -391,6 +393,16 @@ module Nabu
         nabu search --lemma ⲕⲁϩ --loans grc         # a Coptic lemma's attestations
                                                    #   inside the Greek-contact zone
 
+      TIERS: plain text search reads the core library by default — everything
+      outside the printed books of 1500–1800 (EEBO, ECCO, Evans and the
+      early-print collections; `nabu list --tier print` names them). --tier
+      print reads those books alone, --tier all the whole library; --source
+      reads its own source's tier. The footer names the tier searched, "no
+      matches" says where it looked, and a short page checks the other tier
+      once and says when it has matches too. The other lanes (--lemma,
+      --near, --count, --scan, --fuzzy, --similar, …) still read the whole
+      library and refuse --tier.
+
       FILTERED PAGES: the page is drawn from the best-ranked matches (or, for
       a very common term, a corpus-wide sample). When the filters
       (--place, --from/--to, --type, --license, …) leave that draw short, the
@@ -433,6 +445,10 @@ module Nabu
     option :axis, type: :string, banner: "NAME[,NAME...]",
                   desc: "Restrict to the members of one or more research axes (config/axes.yml) — the " \
                         "multi-source generalization of --source; composes with every path and filter"
+    option :tier, type: :string, enum: Nabu::Query::TierScope::TIERS,
+                  desc: "Which part of the library plain text search reads: core (the default — everything " \
+                        "outside the printed books of 1500–1800), print (those books alone) or all; " \
+                        "--source reads its own source's tier"
     option :limit, type: :numeric, default: 20, desc: "Maximum number of hits"
     option :lemma, type: :string, banner: "FORM",
                    desc: "Exact-lemma search over the gold treebanks (replaces the text query)"
@@ -456,7 +472,8 @@ module Nabu
                      desc: "Shorthand for one century's --from/--to (6 = 6th c. CE, -2 = 2nd c. BCE)"
     option :date_basis, type: :string, banner: "CLASS[,CLASS...]",
                         desc: "Date-basis filter: keep documents whose primary date is of this class " \
-                              "(artifact, attributed, composition, edition, silver); with --from/--to the window " \
+                              "(artifact, attributed, composition, edition, lifetime, silver); with --from/--to " \
+                              "the window " \
                               "reads that same date"
     option :place, type: :string, banner: "NAME|ns:id",
                    desc: "Provenance filter: a namespaced ref (tm:2810, cigs:GIR), a name resolved " \
@@ -589,8 +606,13 @@ module Nabu
                            "excerpts give at the same citation, the same aligned verse in another witness and " \
                            "the same gold sentence in another treebank fold under the first (plain text " \
                            "search only)"
+    option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
+    option :save, type: :string, banner: "NAME",
+                  desc: "Save the result set as NAME (query, filters, library state, total, addresses): nabu rerun NAME"
     display_option
     def search(query = nil)
+      return print_tool_json("search", query) if options[:json]
+
       @date_window_read = false
       search_page(query)
       say_window_left_out(**window_note_filters) if @date_window_read
@@ -602,6 +624,7 @@ module Nabu
       # (#say_window_left_out) after any mode that read the date window.
       def search_page(query)
         query = query.to_s.strip
+        tier_lane_refused!(query) if options[:tier]
         staged_lane_refused! if Nabu::Query::LanguageStage.staged?(options[:lang])
         by_work_conflicts!(query) if options[:by_work]
         if options[:similar]
@@ -677,7 +700,7 @@ module Nabu
           return graded_search(query)
         end
         if options[:signset]
-          if query || options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
+          if !query.to_s.empty? || options[:fuzzy] || options[:near] || options[:lemma] || options[:morph] ||
              options[:exact] || options[:word] || options[:words] || char_filter_options?
             raise Thor::Error, "search: --signset is the sign-coverage filter over whole ATF passages " \
                                "— it composes with --max-foreign and --lang/--license/--source only"
@@ -736,6 +759,8 @@ module Nabu
 
         searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
                                            places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
+        registry = Nabu::SourceRegistry.load(config.sources_path)
+        searcher.tier_scope = search_tier_scope(registry)
         limit = options[:limit].to_i
         precedence = Nabu::Query::Precedence.phrase(query, options[:lang]) && !options[:exact] && !options[:word]
         fetch = limit * [options[:by_work] ? BY_WORK_FETCH : 1,
@@ -763,7 +788,9 @@ module Nabu
                                       word: options[:word], rank_note: searcher.rank_note,
                                       meter_note: searcher.meter_note, words_note: searcher.words_note,
                                       place_note: searcher.place_note, groups: groups,
-                                      precedence: results.first&.urn != ranked.first&.urn, catalog: catalog)
+                                      precedence: results.first&.urn != ranked.first&.urn, catalog: catalog,
+                                      tier_label: (searcher.tier_scope.label if registry.tier_slugs("print").any?))
+        print_tier_pointer(searcher, registry, short: results.size < limit)
         print_display_footer
       rescue Nabu::Error => e
         # A malformed filter arg (--script shape) or a query-layer refusal —
@@ -772,6 +799,42 @@ module Nabu
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+    end
+
+    # --tier reads the plain text page only (for now); every other lane
+    # still reads the whole library, so the flag there is refused in a
+    # sentence rather than silently ignored.
+    TIER_LANES = %i[similar gloss translations annotations gloss_lines charset signset withdrawn morph count
+                    sign scan fuzzy near lemma radical strokes char_component].freeze
+
+    no_commands do
+      # The index tier plain text search reads (Query::TierScope): --tier,
+      # or the named source's own tier, or the core by default.
+      def search_tier_scope(registry)
+        source = options[:source]
+        Nabu::Query::TierScope.resolve(tier: options[:tier], print_slugs: registry.tier_slugs("print"),
+                                       source: source, source_tier: source && registry[source]&.tier)
+      end
+
+      def tier_lane_refused!(query)
+        lanes = TIER_LANES.select { |key| options[key] }
+        return if lanes.empty? && !query.empty?
+
+        raise Thor::Error, "search: --tier chooses the part of the library plain text search reads; the " \
+                           "#{lanes.empty? ? 'term-less browse' : "--#{lanes.first.to_s.tr('_', '-')} lane"} " \
+                           "still reads the whole library"
+      end
+
+      # A short page in one tier probes the other once (limit 1, bounded)
+      # and says so in one line — never a silent absence.
+      def print_tier_pointer(searcher, registry, short:)
+        return unless short && !options[:source] && registry.tier_slugs("print").any?
+
+        other = searcher.tier_scope.other(registry.tier_slugs("print"))
+        return unless other && searcher.other_tier_match?(other)
+
+        say "the #{other.tier} tier also has matches (#{other.label}) — add --tier #{other.tier} or --tier all"
       end
     end
 
@@ -1419,9 +1482,9 @@ module Nabu
                                exact: false, word: false, proximity: false, rank_note: nil,
                                browse: false, from: nil, to: nil, place: nil, within: nil,
                                meter_note: nil, words_note: nil, place_note: nil, groups: nil, precedence: false,
-                               catalog: nil)
+                               catalog: nil, tier_label: nil)
         if results.empty?
-          say "no matches"
+          say tier_label ? "no matches in #{tier_label}" : "no matches"
           # Empty-under-filter honesty (P35): --exact/--word suppressed the folded
           # candidates, so a "no matches" here must name the filter it applied.
           if exact
@@ -1467,6 +1530,7 @@ module Nabu
         say "note: #{place_note}" if place_note
         say "note: #{incomplete}" if incomplete
         say "note: #{Nabu::Query::Precedence::SEARCH_NOTE}" if precedence
+        say "searched #{tier_label}" if tier_label
         print_by_work_note(groups) if groups
         print_search_credits(results)
       end
@@ -1601,7 +1665,7 @@ module Nabu
       # clause: "…; term too common to rank — corpus-wide sample".
       def search_snippet_label(exact:, word: false, proximity: false, rank_note: nil, browse: false)
         return "filtered browse — corpus order, no ranking" if browse
-        return "both terms bracketed; snippet shows the text as stored" if proximity
+        return "both terms marked; snippet shows the text as stored" if proximity
 
         stored = "snippet shows the text as stored"
         # A filtered path (--exact and/or --word) leads with what the match means;
@@ -2394,7 +2458,7 @@ module Nabu
         say "no matches" if results.empty?
         silver = results.count { |result| result.tier == "silver" }
         footer = "#{results.size} #{results.size == 1 ? 'hit' : 'hits'} (morphology match, every lemma, " \
-                 "in passage order; the matching words bracketed; text is pristine)"
+                 "in passage order; the matching words marked; text is pristine)"
         footer += " — #{silver} silver (automatic annotation)" if silver.positive?
         say footer unless results.empty?
         say "note: #{incomplete}" if incomplete
@@ -2544,7 +2608,7 @@ module Nabu
         return "" if date.nil?
         return "  · undated" unless date.dated?
 
-        "  · #{date.span || Nabu::Timeline.century_label(date.century)} (#{date.date_class || 'artifact'})"
+        "  · #{date.span || Nabu::Timeline.century_label(date.century)} (#{Nabu::Query::DateBasis.label(date.date_class)})"
       end
 
       def print_undated_line(undated)

@@ -25,3 +25,5 @@ erab:
   # parish/county → place and the language (et; the South Estonian parishes
   # and Setomaa vro → et/vro), ZANR → kind. LICENCE: none stated anywhere →
   # research_private, credited.
+  tier: core
+  tier_reason: "record: the Estonian runosong archive, folklore records"

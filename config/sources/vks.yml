@@ -16,3 +16,5 @@ vks:
   # sentence_code (line / verse / paragraph key). EUPL v1.2 (Kielipankki
   # PUB) → class attribution with the share-alike rider (ruled
   # 2026-10-21). A closed historical corpus → sync_policy manual.
+  tier: core
+  tier_reason: "first record: Old Literary Finnish (the registry's earlier node is pre-literary)"

@@ -30,3 +30,5 @@ oncoj:
   # verbatim in the manifest. The release tag is immutable and the
   # project site continues → frozen; re-pin is an owner decision.
   sync_policy: frozen
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -21,3 +21,5 @@ ndl-kotenseki:   # P109-2
   # empty PIDs ledgered, the mass continues across phases.
   # OCR-nature label + per-item permalink on every document (both
   # promised in the ask). Language jpn — deliberately coarse, declared.
+  tier: print
+  tier_reason: "early-modern print: the National Diet Library's rare-books OCR crawl: Edo-period woodblock books"

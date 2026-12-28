@@ -1,0 +1,25 @@
+pracalit-htr-gt:
+  adapter: Nabu::Adapters::PracalitHtrGt
+  adopted: "2026-12-27"
+  # indic: the Himalayan shelf beside DACON, whose Vetāla text (IAST) is
+  # very likely the same manuscript.
+  axes: [indic]
+  wired: true   # flip after the first real sync is verified
+  sync_policy: manual   # an immutable Zenodo deposit — a new version is a new pin
+  # "OCR model for Pracalit for Sanskrit and Newar MSS 16th to 19th C.,
+  # Ground Truth" (Alexander O'Neill, SOAS; Zenodo 6967421, 2022-08-05):
+  # the Transkribus ground truth, keyed by hand in Unicode Newa script,
+  # scriptio continua. Taken: the Berlin Vetālapañcaviṃśati (Hs. Or.
+  # 6414, Newar, 1675), 213 page XMLs. One md5-pinned download: the
+  # record's export_job_3435367.zip (503,947,549 B, page images
+  # included), stored verbatim and read in-process. Document = the
+  # manuscript; passage = page image (p<NNNN>). Language nwx (1675).
+  # EXPECT: 1 document / up to 213 passages (one per Vetāla page with
+  # lines; the two fixture pages carry six lines each); 1,567 members
+  # skipped by rule (228 page XMLs of the other three manuscripts, 441
+  # page images, metadata.xml + mets.xml, 896 archive furniture), 4
+  # directory entries ignored, 0 unrecognized (the zip's 1,784 members,
+  # censused from its central directory 2026-12-27). Probe nabu search "𑐖𑐷𑐰,𑐥𑑂𑐬𑐫𑑀𑐖𑐣𑐩𑐡𑐫𑐎𑑄" (→ :p0010), then flip.
+  # Licence: the record's license field "cc-by-4.0" → attribution.
+  tier: core
+  tier_reason: "record: a Newar manuscript of 1675 (the Berlin Vetālapañcaviṃśati), transcribed page by page"

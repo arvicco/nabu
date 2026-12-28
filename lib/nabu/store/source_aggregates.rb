@@ -178,11 +178,14 @@ module Nabu
         return 0 unless available?(catalog)
 
         counts = SourceStats.aggregate(catalog).transform_values { |s| [s[:live], s[:passages]] }
-        catalog.transaction { set_counts!(catalog, counts) }
+        # Upserts (no rows cleared, so no empty to guard), each step in the
+        # catalogue's write window and retried on a busy catalogue
+        # (BuilderWrite).
+        BuilderWrite.write!(catalog, builder: "aggregates backfill") { set_counts!(catalog, counts) }
         stamps = fulltext ? Indexer.slice_stamps(fulltext) : {}
         slugs = catalog[:sources].select_hash(:id, :slug)
         written = 0
-        catalog.transaction do
+        BuilderWrite.write!(catalog, builder: "aggregates backfill") do
           all(catalog).each_value do |row|
             upsert(catalog, row.source_id, backfill_index_columns(catalog, fulltext, slugs[row.source_id],
                                                                   row, stamps))

@@ -23,3 +23,5 @@ pleias-french-books:   # P173-A, 02-sources row 409
   # EXPECTED at cone completion: 6,477 documents + 283,100 rows skipped by
   # rule (282,992 after 1699, 92 straddling 1700, 16 reversed ranges) =
   # the 289,577 rows upstream ships.
+  tier: print
+  tier_reason: "early-modern print: French printed books to 1699, OCR of the books themselves"

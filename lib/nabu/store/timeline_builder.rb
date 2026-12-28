@@ -141,8 +141,17 @@ module Nabu
       # Drop every timeline row and rebuild from canonical. Full-rebuild semantics
       # (the table is small — ≤ ~100k rows), matching the drop-and-rebuild
       # lifecycle of the derived indexes; the date_census rollup follows.
-      # Returns a Summary.
+      # Returns a Summary. The drop and every lane's rows are ONE
+      # transaction in the catalogue's write window (BuilderWrite): a reader
+      # never sees the axis empty or half-built, and a build that comes out
+      # empty where the last build held rows is rolled back and fails.
       def rebuild!(catalog:, canonical_dir:)
+        BuilderWrite.replace!(catalog, builder: "timeline", rows: -> { catalog[:document_axes] }) do
+          build_all(catalog, canonical_dir)
+        end
+      end
+
+      def build_all(catalog, canonical_dir)
         catalog[:document_axes].delete
         hgv = build_hgv(catalog, canonical_dir)
         goo = build_year_from_urn(catalog, "urn:nabu:goo300k:", "goo300k")

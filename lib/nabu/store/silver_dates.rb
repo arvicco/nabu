@@ -44,20 +44,24 @@ module Nabu
 
       module_function
 
-      # Re-project the shelf wholesale (class note). Returns a Report.
+      # Re-project the shelf wholesale (class note). Returns a Report. The
+      # rows are resolved first, then replace the lane's in one transaction
+      # in the write window (BuilderWrite): a projection that resolves
+      # nothing where the lane held rows is rolled back and fails.
       def project!(catalog:, shelf:)
-        catalog[:document_axes].where(axis_source: AXIS_SOURCE).delete
         records = 0
         shelf.each_record { records += 1 }
         latest = shelf.latest_by_urn
-        projected = 0
-        latest.values.each_slice(BATCH) do |slice|
+        rows = latest.values.each_slice(BATCH).flat_map do |slice|
           ids = live_document_ids(catalog, slice.map(&:urn))
-          rows = slice.filter_map { |record| (id = ids[record.urn]) && row(id, record) }
-          catalog[:document_axes].multi_insert(rows) unless rows.empty?
-          projected += rows.size
+          slice.filter_map { |record| (id = ids[record.urn]) && row(id, record) }
         end
-        Report.new(projected: projected, unresolved: latest.size - projected,
+        lane = -> { catalog[:document_axes].where(axis_source: AXIS_SOURCE) }
+        BuilderWrite.replace!(catalog, builder: "silver dates", rows: lane) do
+          lane.call.delete
+          rows.each_slice(BATCH) { |slice| catalog[:document_axes].multi_insert(slice) }
+        end
+        Report.new(projected: rows.size, unresolved: latest.size - rows.size,
                    superseded: records - latest.size)
       end
 

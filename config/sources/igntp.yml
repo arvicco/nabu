@@ -27,3 +27,5 @@ igntp:   # 02-sources row 599
   # still read CC BY-NC-SA (6 Ephesians, 36 Galatians, 9 Romans, GA 655)
   # carry class nc per document; the ECM base texts are skipped by rule.
   # Every witness joins the nt alignment hub.
+  tier: core
+  tier_reason: "date line: 5.8% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

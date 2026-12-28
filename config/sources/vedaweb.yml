@@ -20,3 +20,5 @@ vedaweb:
   # License." → attribution; the BY-NC-SA text versions (Lubotsky, van
   # Nooten–Holland, Aufrecht, Padapāṭha, Eichler) and translations are NOT
   # read (a per-layer scope; an nc sibling lane is the recorded option).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

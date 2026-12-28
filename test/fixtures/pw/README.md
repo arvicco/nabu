@@ -38,10 +38,12 @@ skipped-by-rule), the web-display zip `pwweb1.zip`, the page-scan
 PDFs, and csl-orig's raw `v02/pw/pw.txt` (a pre-XML edit
 markup; not fetched).
 
-## Kept records (upstream lines 5, 8, 94843 of `pw.xml`)
+## Kept records (upstream lines 5, 8, 10490, 10498, 94843 of `pw.xml`)
 
 - L1 `a` (homonym 1) — the pronominal stem: a long `<s>` paradigm list, `<i>` glosses
 - L3 `a` (homonym 3, key2 `*a`) — the starred key2 (PW's mark for a word known only from lexicographers), a one-label entry
+- L9864 `arha` — added 2026-12-27: the gloss case — the first sense division holds only its number and grammar labels (`— 1〉 <lex>Adj.</lex> (<lex>f.</lex> <s>A</s>)`); the German meaning is the italic of sense 1〉a〉
+- L9872 `arhant` — added 2026-12-27: the same shape (`— 1〉 <lex>Adj.</lex>`, then `a〉 <i>verdienend …</i>`)
 - L88557 `me` — the AWKWARD one: a `<chg>` correction INSIDE an `<ls>` (`<old>PISHEL .</old><new>PISCHEL</new>` — the citation label must carry the new text only), `√` root sign, `ṚV. 5,12,3`
 
 ## Recipe

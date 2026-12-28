@@ -15,3 +15,5 @@ noscemus:   # P160, 02-sources row 391
   # document (one copy), passage = HTR text region; letterless regions (page
   # numbers, signatures) ride the next passage as marks. A witness beside
   # eebo-tcp's keyed London prints (Bacon's Instauratio magna 1620).
+  tier: print
+  tier_reason: "early-modern print: early modern scientific Latin prints, read from the books"

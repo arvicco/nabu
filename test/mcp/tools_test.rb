@@ -170,11 +170,11 @@ module MCP
 
     # -- definitions -----------------------------------------------------------
 
-    def test_definitions_lists_the_eighteen_tools_with_json_schemas
+    def test_definitions_lists_the_nineteen_tools_with_json_schemas
       defs = tools.definitions
       assert_equal(%w[nabu_search nabu_show nabu_concord nabu_align nabu_define nabu_etym
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
-                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_status],
+                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_list nabu_status],
                    defs.map { |d| d[:name] })
       defs.each do |definition|
         refute_empty definition[:description]
@@ -493,7 +493,7 @@ module MCP
       assert_equal "λέγω", hits.first.fetch("lemma")
       assert_equal "εἶπας", hits.first.fetch("surface_forms")
       assert_equal "open", hits.first.fetch("license_class")
-      assert_equal "σὺ δὲ [εἶπας].", hits.first.fetch("snippet"), "the token carrying the lemma, bracketed"
+      assert_equal "σὺ δὲ ⟪εἶπας⟫.", hits.first.fetch("snippet"), "the token carrying the lemma, bracketed"
     end
 
     # A lemma layer's row (Store::LemmaLayers) carries the licence of the
@@ -603,9 +603,9 @@ module MCP
       assert_equal(%w[urn:d:glaux:1], hits.map { |hit| hit.fetch("urn") })
       assert_equal "number=sing|gender=masc|case=nom|tense=aor|mood=part|voice=act",
                    hits.first.fetch("morph")
-      search_tool = tools.definitions.find { |tool| tool[:name] == "nabu_search" }
-      description = search_tool.dig(:inputSchema, :properties, :morph, :description)
-      assert_match(/AGDT/, description, "the tool description names the decoded tagset")
+      guide = text_of(call("nabu_search", { "help" => true }))
+      morph = guide[/^- morph \(.*$/]
+      assert_match(/AGDT/, morph, "the tool's guide names the decoded tagset")
     end
 
     # BHSA-shaped tokens (real fixture shapes: Dan 2:4 יְדַבְּרוּ "speak",
@@ -827,8 +827,8 @@ module MCP
       snippet = hits.first.fetch("snippet")
       # P40-w: the proximity snippet brackets both terms in the STORED (accented)
       # text now, not the folded θεοσ/λογοσ search skeleton the FTS snippet gave.
-      assert_includes snippet, "[θεὸς]"
-      assert_includes snippet, "[λόγος]", "both proximity terms are bracketed in the stored-text snippet"
+      assert_includes snippet, "⟪θεὸς⟫"
+      assert_includes snippet, "⟪λόγος⟫", "both proximity terms are bracketed in the stored-text snippet"
     end
 
     def test_search_near_expands_a_lemma_anchor_to_surface_forms
@@ -952,7 +952,8 @@ module MCP
       body = payload(call("nabu_search", { "lemma" => "λέγω", "sort" => "date" }))
       matches = body.fetch("matches")
       assert_equal(%w[urn:d:old:1 urn:d:young:1], matches.map { |hit| hit.fetch("urn") })
-      assert_equal({ "span" => "450–400 BCE", "basis" => "composition", "century" => "5th c. BCE",
+      assert_equal({ "span" => "450–400 BCE", "basis" => "composition", "basis_label" => "composition",
+                     "century" => "5th c. BCE",
                      "not_before" => -450, "not_after" => -400 },
                    matches.first.fetch("date"))
       assert_equal "artifact", matches.last.fetch("date").fetch("basis")
@@ -1006,7 +1007,7 @@ module MCP
         call("nabu_search", { "query" => "x", "date_basis" => "bogus" })
       end
       assert_match(/unknown date basis "bogus"/, error.message)
-      assert_match(/artifact, attributed, composition, edition, silver/, error.message)
+      assert_match(/artifact, attributed, composition, edition, lifetime, silver/, error.message)
     end
 
     def test_search_date_basis_composes_with_lemma_and_near
@@ -4231,7 +4232,7 @@ module MCP
     def test_align_schema_declares_long_as_an_optional_boolean
       schema = Nabu::MCP::Tools::ALIGN_SCHEMA
       assert_equal({ type: "boolean", default: false }, schema.dig(:properties, :long).slice(:type, :default))
-      refute_includes schema[:required], "long"
+      refute_includes Array(schema[:required]), "long"
     end
 
     def test_align_missing_ref_is_invalid_arguments

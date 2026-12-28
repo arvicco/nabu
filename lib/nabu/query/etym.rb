@@ -7,6 +7,7 @@ require_relative "../store/reflex_roots_indexer"
 require_relative "reflex_views"
 require_relative "etymon_ascent"
 require_relative "gloss_mend"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -161,7 +162,9 @@ module Nabu
                     Sequel.|({ Sequel[:dictionary_reflexes][:word_folded] => variants },
                              { Sequel[:dictionary_reflexes][:roman_folded] => variants })
                   )
-        dataset = dataset.where(Sequel[:dictionary_reflexes][:language] => lang) if lang
+        # A language under any of its codes (Latin as la or lat): the alias
+        # table every language filter expands through.
+        dataset = dataset.where(Sequel[:dictionary_reflexes][:language] => LanguageAliases.variants(lang)) if lang
         rows = dataset.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id],
                              Sequel[:dictionary_reflexes][:seq])
                       .select(*entry_columns,
@@ -174,7 +177,15 @@ module Nabu
         # パーテル under Latin pater) is not the word's ancestry: entries
         # reached over one follow the inherited ones, stored order kept
         # within each group.
-        rows = rows.each_with_index.sort_by { |row, index| [row[:reflex_borrowed] ? 1 : 0, index] }.map(&:first)
+        # And a reconstruction shelf's entry — the word's own line of
+        # descent — leads a word list or another language's dictionary
+        # that merely lists the word (a Swadesh class, a Latin entry naming
+        # an English cognate): the language filter takes every code of a
+        # language, so it reaches those shelves too, and the slug order
+        # alone would put them first.
+        rows = rows.each_with_index.sort_by do |row, index|
+          [row[:reflex_borrowed] ? 1 : 0, reconstruction_row?(row) ? 0 : 1, index]
+        end.map(&:first)
         rows.uniq { |row| row.fetch(:entry_row_id) }.first(limit).map do |row|
           # No source is known for a reflex row's OWN language (reflexes
           # carry no source column — the per-source override seam cannot
@@ -352,6 +363,16 @@ module Nabu
         return language.to_s.end_with?("-pro") unless seam
 
         seam.reconstructed?(seam.resolve(language, source: source))
+      end
+
+      # Whether a matched row's entry stands on a reconstruction shelf, one
+      # predicate call per shelf language and source.
+      def reconstruction_row?(row)
+        @reconstruction_rows ||= {}
+        key = [row.fetch(:language), row.fetch(:source_slug)]
+        return @reconstruction_rows[key] if @reconstruction_rows.key?(key)
+
+        @reconstruction_rows[key] = reconstructed_language?(key.first, source: key.last)
       end
 
       # {lect_id:, lect_name:} for +code+ — both nil when Lects is absent OR

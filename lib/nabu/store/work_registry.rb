@@ -590,7 +590,10 @@ module Nabu
           info = document_info(ids)
           own = own_tokens(components.flat_map { |component| component.documents.to_a })
           works = components.map { |component| shape(component, info, own) }.sort_by { |work| work.fetch(:key) }
-          @catalog.transaction do
+          # Shaped first, written in one transaction in the catalogue's write
+          # window (BuilderWrite): a registry that comes out empty where the
+          # last build filed works is rolled back and fails.
+          BuilderWrite.replace!(@catalog, builder: "works", rows: -> { @catalog[WORKS] }) do
             @catalog[HOLDINGS].delete
             @catalog[WORKS].delete
             works.each_with_index do |work, index|

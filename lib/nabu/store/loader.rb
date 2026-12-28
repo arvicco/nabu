@@ -333,6 +333,7 @@ module Nabu
       # is called after each processed document with (processed_count,
       # errored_count) — a live-progress hook, nil-safe (no behaviour change).
       def load(documents, full: true, on_document: nil)
+        @rule_skipped = nil
         run(full: full, on_document: on_document) do |process, _quarantine|
           documents.each { |document| process.call(document) }
         end
@@ -347,6 +348,8 @@ module Nabu
       # processed OR quarantined document (see #load).
       def load_from(adapter, workdir:, full: true, on_document: nil)
         return load_from_pool(adapter, workdir: workdir, full: full, on_document: on_document) if @parse_workers > 1
+
+        @rule_skipped = full ? -> { adapter.rule_skipped_urns(workdir) } : nil
 
         run(full: full, on_document: on_document) do |process, quarantine, skip|
           adapter.discover_with_attic(workdir, on_superseded: method(:journal_superseded)).each do |ref|
@@ -382,6 +385,7 @@ module Nabu
       # leaves. The writer-side cost (waiting on workers + un-Marshal-ing
       # their documents) is this source's :parse bucket.
       def load_from_pool(adapter, workdir:, full:, on_document:)
+        @rule_skipped = full ? -> { adapter.rule_skipped_urns(workdir) } : nil
         slots = []
         adapter.discover_with_attic(workdir, on_superseded: ->(ref) { slots << [:superseded, ref] })
                .each { |ref| slots << [:parse, ref] }
@@ -1020,16 +1024,37 @@ module Nabu
       # urns the batch never produced are withdrawn (never hard-deleted), in
       # one final transaction of their own.
       def sweep_withdrawn(seen_urns, counts)
+        rule_skipped = @rule_skipped&.call.to_a.to_set
         @db.transaction do
           live_documents.select_map(WITHDRAWAL_COLUMNS).each do |document|
             next if seen_urns.include?(document[1])
 
             # P93-2: the sweep is the "upstream-gone" reason — the
-            # urn vanished from a FULL load's output.
-            withdraw_document(*document, reason: UPSTREAM_GONE, counts: counts)
+            # urn vanished from a FULL load's output — unless the adapter
+            # names the urn as declined at discovery by rule (its file is
+            # still there: Adapter#rule_skipped_urns).
+            reason = rule_skipped.include?(document[1]) ? SKIPPED_BY_RULE : UPSTREAM_GONE
+            withdraw_document(*document, reason: reason, counts: counts)
           end
+          reword_rule_skipped(rule_skipped)
         end
         @aggregates&.commit!
+      end
+
+      # An "upstream-gone" withdrawal of a document the adapter now names as
+      # declined by rule was never upstream-gone: its reason is re-worded
+      # (the row and its journal; the durable ledger keeps the withdrawal
+      # event as minted — its event vocabulary is closed), the withdrawal
+      # itself untouched.
+      def reword_rule_skipped(rule_skipped)
+        return if rule_skipped.empty?
+
+        Document.where(source_id: @source.id, withdrawn: true, withdrawn_reason: UPSTREAM_GONE,
+                       urn: rule_skipped.to_a).select_map(:id).each do |id|
+          Document.where(id: id).update(withdrawn_reason: SKIPPED_BY_RULE)
+          journal(event: "withdrawal-reworded", document_id: id,
+                  params: { "from" => UPSTREAM_GONE, "to" => SKIPPED_BY_RULE })
+        end
       end
 
       # A full load's end: the held (live) documents whose file yielded no

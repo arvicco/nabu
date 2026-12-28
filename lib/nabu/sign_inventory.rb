@@ -48,6 +48,17 @@ module Nabu
     # reading value (ses, ak — every candidate sign joins). Returns the
     # top-level sign names, or nil for an unknown entry.
     def signs_for(entry)
+      found = signs_as_spelled(entry)
+      return found if found
+
+      # A C-ATF ASCII spelling (SZESZ, E2), folded as the sign card folds it.
+      folded = @tokenizer.fold_name(entry.to_s)
+      folded == entry.to_s ? nil : signs_as_spelled(folded)
+    end
+
+    private
+
+    def signs_as_spelled(entry)
       record = @list.sign(entry)
       return [top_name(record)] if record
 
@@ -57,8 +68,6 @@ module Nabu
       downcased = folded.downcase
       @value_map.key?(downcased) ? @value_map[downcased].to_a : nil
     end
-
-    private
 
     # true when the token lands in +signs+ or is benignly readable;
     # false = a stray. The per-kind resolvers return the sign names

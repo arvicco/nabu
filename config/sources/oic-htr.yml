@@ -23,3 +23,5 @@ oic-htr:   # 02-sources row 503
   # of the corpus is CC BY-SA 4.0" (read 2026-12-11) → attribution; the
   # medieval texts themselves are public domain.
   license_watch: https://github.com/NKCZ/oicen-corpus-parchment-1150-1450
+  tier: core
+  tier_reason: "date line: 0.7% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

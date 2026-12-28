@@ -36,3 +36,5 @@ ren:
   # (the rem/iecor mold). A future 1.2 is a new record version: owner
   # re-pins → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 24.1% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

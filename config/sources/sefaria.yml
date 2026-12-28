@@ -107,3 +107,5 @@ sefaria:
   # (Judeo-Arabic) excluded by rule. The ot
   # alignment hub's Aramaic leg (config/alignments.yml). Index regenerates
   # monthly; a re-sync is an owner decision → manual.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

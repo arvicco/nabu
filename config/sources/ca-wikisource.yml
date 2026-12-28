@@ -1,0 +1,22 @@
+ca-wikisource:
+  adapter: Nabu::Adapters::CaWikisource
+  adopted: "2026-12-27"
+  axes: [romance]
+  wired: false   # first sync pending
+  sync_policy: manual
+  # The medieval works on the Catalan Wikisource, census 2026-12-27 read
+  # first-hand on the API: twelve works on nine scan Indexes — the
+  # chronicles of Muntaner (Lanz 1844), Desclot (1885) and Pere el
+  # Cerimoniós (Coroleu 1885); Llull's Gentil, Primera e segona intenció
+  # and Mil proverbis (Rosselló 1886) and the Llibre de les bèsties
+  # (1905); Ausiàs March (Fayos 1884, and the Escorial manuscript
+  # L.III.26, 1546–1547); Metge's Lo somni and Valter e Griselda (1891);
+  # Tirant lo Blanch volume I (the 1873–1905 reprint of the 1490 text).
+  # Cone: the works' title prefixes + the nine Indexes' embeddedin lists
+  # = 843 pages: 814 ADMITTED, 29 SKIPPED BY RULE (17 title pages,
+  # contents and editors' prefaces; 11 apparatus pages; one chapter keyed
+  # by hand outside the scan). Language cat; composition dates 1274–1490,
+  # staged ca:old by the date band. Texts PD; layer CC BY-SA 4.0 →
+  # attribution.
+  tier: core
+  tier_reason: "older work: medieval Catalan works of 1274–1490 in their nineteenth- and early twentieth-century editions"

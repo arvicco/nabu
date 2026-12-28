@@ -4,8 +4,8 @@ permalink: /server/
 description: >-
   Read your Nabu library in your web browser: one command opens pages for
   search, reading a passage, the dictionaries, the sign cards, the
-  concordance and a word's descent, served from your own computer and
-  read-only.
+  concordance, a word's descent, a lemma's attestation over time and a
+  verse across its witnesses, served from your own computer and read-only.
 ---
 
 Nabu Server is the way into your library for readers who would rather
@@ -49,7 +49,7 @@ Three things hold on every page:
 
 ## The screens
 
-The bar at the top names six screens. The address in the browser
+The bar at the top names eight screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search
@@ -59,7 +59,7 @@ every text held. Accents are optional (μηνιν finds μῆνιν). Narrow by
 language, source and years; each hit names its work, date, source and
 licence, and opens in Read.
 
-![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, then the four matches — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source]({{ '/assets/img/server/search.png' | relative_url }})
+![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, then the four matches, the words found highlighted — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source, and the count above them naming the part of the library searched]({{ '/assets/img/server/search.png' | relative_url }})
 
 ### Read
 
@@ -83,17 +83,48 @@ who states it; the other text is shown at the place that source gives
 sentence is paired with a sentence. *The whole document* opens all of
 the text.
 
+A translation names its translator, and where the library holds the
+same work translated by someone else in the same language, the page
+names them too and links their version of the same line — beside
+Butler's English of the opening of the Iliad, Murray's. The list of
+other copies of the work names each translator as well.
+
+A second panel beside the passage, **Parallels and links**, gathers
+what points to and from it, each kind under its own heading with its
+count, each item with its label strip and a link that opens it in Read:
+
+- **Sharing its wording** — the passages held elsewhere that share four
+  words in a row with this one, closest first, those written earlier
+  marked: beside Matthew 4.4, the Septuagint's Deuteronomy 8.3 and Philo.
+  A short passage is compared at once; a longer one waits for the
+  **Look for passages sharing its wording** button, because comparing a
+  long passage across the whole library can take a minute or more.
+- **Links** — what the library's link-mining runs recorded:
+  cross-references, text reuse, shared formulas, cognate lines and the
+  other kinds.
+- **Cited in dictionaries** — the dictionary entries whose citations
+  point at this line, with the citation as the dictionary prints it.
+
+An empty group says why: no other passage shares the wording, the
+passage is too short to compare, or no link-mining run has read this
+source yet — in which case an empty list proves nothing.
+
 ![The Read screen: the opening lines of the Aeneid, the first line marked, the command that gives the same passage in a terminal above it, the buttons "Later lines", "English beside it" and "The whole document" below it, and the date, language, upstream, licence and citation in a panel on the right]({{ '/assets/img/server/read.png' | relative_url }})
+
+![The Read screen on Matthew 4.4 in the Perseus Greek New Testament, the verse marked among the lines around it, and on the right, under the list of other copies of the work, the Parallels and links panel after the comparison: ten passages sharing its wording, Deuteronomy 8.3 in the Septuagint first, then Philo's De congressu eruditionis gratia and the patristic commentaries on Luke, each with its language, date, kind of text and licence, "written earlier" where it was, and the shared words beneath it]({{ '/assets/img/server/parallels.png' | relative_url }})
 
 ### Dictionary
 
 A word in every dictionary the library holds, grouped. Your word comes
 first; then each similar word the lookup also reached (a Sanskrit form
 read as the dictionary word it belongs to: *arhat* reaches *arha*,
-*arhant* and *arh*), each named with the reason it was reached. Inside a
-word the languages follow, labelled in the label strip's colours, the
-language the reason applies to first and the same letters in other
-languages after it, marked as such. Inside a language, rows that say the
+*arhant* and *arh*), each named with the reason it was reached; a
+Sanskrit form reaches Sanskrit dictionaries only. Inside a word the
+languages follow, labelled in the label strip's colours. A lookup
+narrowed to one language also reads the dictionaries of the language
+it descends from and of the languages descended from it, each marked
+with whose dictionaries they are and set after the language asked for.
+Inside a language, rows that say the
 same thing are one row with the dictionaries that give it ("every month
 — 3 oracc dictionaries"); every row names the headword it matched in its
 own script, and an entry with no short gloss shows its opening words.
@@ -122,6 +153,12 @@ answers is shown as its own section, counted: "qi" opens both the
 cuneiform sign KIN (qi is one of its values) and the Han characters read
 qi (七, 氣, 其 …), and each section offers to show only itself. The choice
 is kept in the address, so an answer can be bookmarked or linked.
+Signs are also searched: by component (every Han character, cuneiform
+compound or hieroglyph containing 氵 and 青, or AN, or N35), by sense
+(every sign whose gloss says "water", in cuneiform, hieroglyphs and Han
+alike) and by the Han readings in Cantonese, Korean, Vietnamese, Middle
+and Old Chinese; each search answers one list, counted and grouped by
+script, every sign a link to its own card.
 Every other character Unicode encodes, Phoenician 𐤀, Georgian ა, runic
 ᚠ, Ogham ᚁ, Linear B 𐀀 and the rest, gets its Unicode card: name,
 category, script, block, the Unicode version that encoded it, the code
@@ -130,12 +167,29 @@ related letters (case pairs and the same letter's other forms, each a
 link) and how many passages in the library carry it, by language. It can
 also be typed as a code point (U+10900) or a Unicode name or a word of
 one (PHOENICIAN LETTER ALF, fehu); a word that names several signs lists
-them to choose from. Something that is not a sign gets a plain "no sign
+them to choose from. Where English Wiktionary has a Translingual entry
+for the sign, the card adds it, with the letter's names, value and
+descent where the entry states them (ᚠ: the reconstructed name fehu
+"cattle", /f/, probably from the Etruscan 𐌅 and the Phoenician waw);
+an Ogham card links In Lebor Ogaim, the medieval Irish treatise on the
+ogham letters, and a runic card the Old English Rune Poem, opened at the
+rune's own stanza. Where the Unicode name states a sign's number, sound
+value or traditional name (Linear B 𐀀 B008, a; Ugaritic alpa; runic fehu;
+an Old Turkic letter's vowel class; an Anatolian hieroglyph's Laroche
+number and logogram name), the card shows it as a field with its source.
+A Han card also gives the character's dictionary keys from Unihan: its
+place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi, the Guangyun
+and Karlgren's Grammata Serica, its phonetic series, Cangjie and
+four-corner codes and Cantonese readings; typed with the dictionary's name
+("Morohashi 14913", "GSR 535"), a key opens the character's card or lists
+every character that shares it. Something that is not a sign gets a plain "no sign
 is held" answer; a mistyped name gets the nearest names. Where your computer lacks a font for a sign, a box shows
 beside the codes; the screen names the fonts that help (Noto Sans
 Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
 
 ![The Signs screen: "qi" typed with the choice left at any, the command that gives the same answer in a terminal under the form, and the answer in two ways — the cuneiform sign KIN opened, with its code point, sign lists, values, meanings, senses and the licences of its sources, and the 454 Han characters read qi folded beneath it]({{ '/assets/img/server/signs.png' | relative_url }})
+
+![The Signs screen searching by sense: "star" typed with the choice set to Sense, the command that gives the same answer in a terminal under the form, the count of 85 signs by script, then the list grouped by script — two cuneiform signs (3×AN "star, constellation" and GU₂×NUN "evening star"), eight Egyptian hieroglyphs, the newest of them shown as boxes where the computer has no font for them, and the Han characters, 星 first, each with its code point and the gloss that matched]({{ '/assets/img/server/sign-search.png' | relative_url }})
 
 ### Concordance
 
@@ -176,6 +230,33 @@ list. A word looked up on the Dictionary screen has a *Descent* link.
 
 ![The Descent screen: English father drawn as a tree, the command that gives the same answer in a terminal under the form, a legend of the line styles, then the line Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic \*fader, Old English fæder, Middle English fader, English father down the left, each step's related words beside it with their passage counts, and each language's registry dates in the strip on the left]({{ '/assets/img/server/descent.png' | relative_url }})
 
+### Witnesses
+
+One reference of a work the library holds in several witnesses, as a
+synopsis table: a verse of the New Testament (`MARK 4.14`) in Greek,
+Latin, Gothic, Old Church Slavonic, Old English and the rest, a psalm in
+its two numberings (`PSA 22.1`), a stanza of the Avesta, a poem of the
+Kokinshū (`KOKIN 2`), or a whole chapter (`JON 1`). Each witness that
+has the reference is one row: its name, its label strip (the language by
+name, the date of the text where it is known, the licence) and its text,
+each sentence linked to its place in Read. At Mark 4.14 the rows read ὁ
+σπείρων τὸν λόγον σπείρει, qui seminat verbum seminat, sa saijands waurd
+saijiþ, сѣѩи слово сѣатъ, Se þe sæwð, word he sæwð. The witnesses with
+nothing at the reference — most of the New Testament's papyri and
+manuscripts at any one verse — are counted in a sentence, never listed.
+
+Under the table, **the verse's cognates**: words of different witnesses
+that descend from one reconstructed root, as the etymological
+dictionaries the library holds give it — Gothic waurd, Old English word
+and Latin verbum under Proto-Indo-European \*werdʰom — each word with
+its language, the forms the text writes and a mark where the dictionary
+calls it a borrowing. Last, **how each witness renders a word**: give a
+word of the first witness (Greek λόγος) and every other witness's words
+in the same verses across the whole work are ranked by how closely their
+verses match — Gothic waurd, Old Church Slavonic слово, Latin verbum and
+sermo — each with the verses it shares and a link to its passages in
+the Concordance.
+
 Every card on these screens, and every concordance line, carries a
 strip of labels: the text's language or language stage named in words
 ("Classical Latin", "Old Babylonian Akkadian"), coloured by its branch
@@ -184,6 +265,34 @@ their own colour and the stages of one language share it; then its
 date, kind of text, place and licence, each where the library knows
 it. A dashed outline marks a language stage assigned with less than
 full certainty.
+
+![The Witnesses screen: MARK 4.14 typed, the command that gives the same answer in a terminal under the form, the count of 27 of 1,086 witnesses that have the verse, and the first fourteen rows of the synopsis table — the Greek New Testament, Jerome's Vulgate, the Gothic Bible, Codex Marianus, the West-Saxon Gospels, the SBL Greek New Testament, the Clementine Vulgate, the World English Bible, two Church Slavonic codices, the Sahidic and Bohairic Coptic and the Elizabeth Bible — each with its language, date and licence and its text of the verse beside a link to Read]({{ '/assets/img/server/witnesses.png' | relative_url }})
+
+### Lemma
+
+A word's page. Type a lemma (its dictionary form) or any form of it and,
+if you know it, its language: a form such as Latin *tulit* opens the
+lemma it belongs to, *fero*, with a line saying so and naming any other
+lemma the same spelling belongs to. The chart shows how often the lemma
+is attested in each century, from the first to the last, an empty century
+left empty: by default as occurrences per million words of the same
+language and century, so that a century the library holds more of never
+makes the word look commoner, or, at a click, as the number of passages.
+A table under the chart gives the same numbers century by century, with
+the undated attestations last, for screen readers and for print; a line
+under it says what a century is (the midpoint of the document's date)
+and how much of the language's text is dated at all. Then come the
+lemma's spellings with the passages that carry each (each opening in the
+Concordance), the dictionaries that hold it, each with its headword,
+gloss and licence and opening in the Dictionary, and its earliest
+attestations: the ten oldest passages by the date of their document,
+each with that date and its kind (composition, the object's own date, edition…),
+its labels and the word marked in its line, each opening in Read. A
+passage whose lemma was assigned by automatic lemmatization is marked
+*automatic*: check the reading before citing it as the earliest. A word
+looked up on the Dictionary screen has a *Lemma* link.
+
+![The Lemma screen: Latin pietas, the command that gives the same answer in a terminal under the form, 1,881 attesting passages from the 3rd century BCE to the 20th century CE, the chart of occurrences per million words by century with its peak in the 4th and 5th centuries, the table of the same numbers with the verified and automatic passages apart and the undated last, the ten spellings with their passage counts, the eight dictionaries that hold the word with their headwords, glosses and licences, and the first two of the earliest attestations, lines of Plautus' Asinaria marked automatic]({{ '/assets/img/server/lemma.png' | relative_url }})
 
 ## From the page to the command line
 
@@ -214,9 +323,10 @@ says so in a sentence under the command instead of showing one that
 gives something else: a Concordance page after the first (the command
 prints from the first line), a document cut short on the page (the
 command prints every line), a page of a long Han reading list (the
-command lists every character at once), and a Descent drawing opened
+command lists every character at once), a Descent drawing opened
 further at one word or started from one chosen entry (the command prints
-the line of descent as text).
+the line of descent as text), and the first cognate sets of a long list
+on the Witnesses screen (the command prints them all).
 
 ## Where the answers come from
 

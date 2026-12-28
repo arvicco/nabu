@@ -17,3 +17,5 @@ dio-epidoc:   # 02-sources row 443
   # images are links only and the EpiDoc carries none → attribution.
   # Fetch: three page-linked EpiDoc zips (ZipFetch, sha256 pins); the
   # RDF serializations and the CGIF catalogue dump are not fetched.
+  tier: core
+  tier_reason: "date line: 57.9% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

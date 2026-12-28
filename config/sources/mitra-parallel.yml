@@ -30,3 +30,5 @@ mitra-parallel:   # 02-sources row 616
   # reverse-direction files (the same beads swapped) are never fetched.
   # Frozen at the pinned commit: a new release is an owner re-pin.
   sync_policy: frozen
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

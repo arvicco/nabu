@@ -16,3 +16,5 @@ guaman-poma:   # P117-5, 02-sources row 255
   # 2026-10-13): "You are welcome to use the transcribed text for your
   # projects." A second digitisation (jpeg) exists in their Digital
   # Collections (object852735) — images only, recorded as reference.
+  tier: core
+  tier_reason: "record: Guaman Poma's manuscript chronicle of 1615"

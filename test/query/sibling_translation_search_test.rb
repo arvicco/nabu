@@ -71,7 +71,8 @@ module Query
       assert_match(/\Aμῆνιν ἄειδε/, hit.text, "the original's own text rides along")
       assert_equal "#{ILIAD_ENG}:1.1", hit.translation_urn
       assert_equal "eng", hit.translation_language
-      assert_match(/the \[anger\] \[mênis\] of Achilles/, hit.snippet)
+      assert_match(/the ⟪anger⟫ \[mênis\] of Achilles/, hit.snippet,
+                   "the match is marked, the translator's own [mênis] stays a bracket")
       assert_equal "attribution", hit.license_class
     end
 
@@ -180,6 +181,35 @@ module Query
 
       assert_equal %w[urn:nabu:epi:a:1 urn:nabu:epi:b:1 urn:nabu:epi:a:2 urn:nabu:epi:a:3],
                    search(translation_sources: %w[epi]).run("wrath", lang: "lat").map(&:urn)
+    end
+
+    # The work order counts every match, not the ranked window's: a work
+    # of short lines (each ranks high) filled the first window, and a work
+    # using the term on more lines, each a long one, came second.
+    def test_works_are_counted_over_every_match_not_the_first_window
+      filler = "and the host of the Achaeans stood on the shore beside the ships and the sea " * 3
+      load_works("long" => Array.new(60) { |i| "#{filler} wrath #{i}" },
+                 "short" => Array.new(40) { "wrath" })
+      index!
+
+      first = search(translation_sources: %w[epi]).run("wrath", lang: "lat", limit: 1).first
+      assert_equal "urn:nabu:epi:long:1", first.urn, "the work using the term most comes first"
+    end
+
+    # Without --lang the original of a CTS work is not guessed from the
+    # language its source holds most: perseus-greek holds more English
+    # documents than Greek, and the English lines then had no original.
+    def test_without_lang_a_source_holding_more_translations_than_originals_still_pairs
+      index!
+      @catalog[:source_stats_languages].where(source_id: @perseus.id).delete
+      @catalog[:source_stats_languages].insert(source_id: @perseus.id, language: "eng", documents: 9)
+      @catalog[:source_stats_languages].insert(source_id: @perseus.id, language: "grc", documents: 3)
+
+      assert_equal ["#{ILIAD_GRC}:1.1"], search.run("anger").map(&:urn)
+    end
+
+    def test_the_cts_originals_table_is_the_adapters
+      assert_equal Nabu::Adapters::Perseus::LANGUAGES, Nabu::Query::SiblingTranslationSearch::CTS_ORIGINALS
     end
 
     # Variant-family works (urn:nabu:epi:<id> + <id>-en), one Latin and one

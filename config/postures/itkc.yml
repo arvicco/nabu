@@ -12,7 +12,7 @@ sources:
     dating: {posture: dated, note: "per-work 원문간행년 original print year via MetadataDates :structured;
         fascicles of a work without one join the itkc-catalog 서지 record by work id
         (ItkcAuthorDates, axis_source itkc-authors — the author's life band,
-        date_class composition): census 2026-10-19 at the volume grain, 608 of 758
+        date_class lifetime): census 2026-10-19 at the volume grain, 608 of 758
         print-year dated + 78 author-banded (총쇄, 농산집, 임하필기); 72 stay undated
         (국조인물고 — compiler, years and print all unknown)"}
     places: {posture: unplaced}

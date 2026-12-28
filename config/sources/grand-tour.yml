@@ -20,3 +20,5 @@ grand-tour:   # P155, 02-sources row 369
   # through the deposit's registers to GND/GeoNames/Wikidata. CC BY-SA 4.0
   # (LICENSE + record) → attribution. Document = journal, passage = page;
   # the 20 editorial introductions and the registers are not documents.
+  tier: core
+  tier_reason: "record: manuscript travel journals"

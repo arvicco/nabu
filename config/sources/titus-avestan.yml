@@ -44,3 +44,5 @@ titus-avestan:
       to credit TITUS and the editors (Avesta ed. Geldner/Westergaard; electronic text Sonja Fritz;
       corrections Gippert et al.)
       wherever any text is displayed.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

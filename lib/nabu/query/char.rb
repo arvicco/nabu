@@ -7,6 +7,7 @@ require_relative "../jpn"
 require_relative "../kangxi_radicals"
 require_relative "../adapters/ids_txt_parser"
 require_relative "define"
+require_relative "han_keys"
 
 module Nabu
   module Query
@@ -40,13 +41,15 @@ module Nabu
       # The whole card. Any section may be nil/empty — the renderer omits it
       # (never a placeholder). `radical`/`total_strokes`/readings/variants ride
       # Unihan; `ids` BabelStone; `components` KRADFILE; the diachronic buckets
-      # their named shelves; `corpus` the passages table.
+      # their named shelves; `corpus` the passages table; `unihan_keys` the
+      # dictionary positions and structure keys (Query::HanKeys).
       Card = Data.define(
         :glyph, :codepoint, :radical, :total_strokes,
         :ids, :components, :variants,
         :readings_ja, :readings_sinoxenic, :pedagogy, :desk_reference,
         :old_chinese, :shuowen, :middle_chinese, :early_japan, :tls, :corpus,
-        :corpus_by_source, :held_shelves, :phonetic_series
+        :corpus_by_source, :held_shelves, :phonetic_series,
+        :unihan_keys
       )
 
       # One 諧聲 phonetic series the glyph belongs to (P146): the Karlgren
@@ -379,7 +382,8 @@ module Nabu
           corpus: corpus_attestation(glyph),
           corpus_by_source: corpus_attestation_by_source(glyph),
           held_shelves: by_slug.keys.sort,
-          phonetic_series: phonetic_series(glyph, by_slug[SERIES_SLUG] || [])
+          phonetic_series: phonetic_series(glyph, by_slug[SERIES_SLUG] || []),
+          unihan_keys: HanKeys.card_keys(@catalog, glyph)
         )
       end
 

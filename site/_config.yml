@@ -62,12 +62,18 @@ nav:
     url: /running/
   - title: Sources
     url: /sources/
-  # Tail order is fixed as: Sources, FAQ, News, About — alphabetical
-  # among the informational tabs, About always last. (Owner 2026-08-11:
+  # Tail order is fixed as: Sources, FAQ, Compare, Glossary, News, About —
+  # the informational tabs, About always last. (Owner 2026-08-11:
   # the tab reads "Sources", not "Sources & Licensing" — the long title
   # unbalanced the top bar; licensing stays in the page prose.)
   - title: FAQ
     url: /faq/
+  # Two reference pages for a newcomer: Nabu beside the tools a reader
+  # already knows, and the house terms the other pages link at first use.
+  - title: Compare
+    url: /compare/
+  - title: Glossary
+    url: /glossary/
   - title: News
     url: /news/
   - title: About

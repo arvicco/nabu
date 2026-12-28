@@ -1,0 +1,32 @@
+# The sound values and alphabet order of the historic alphabets whose
+# Unicode names carry a letter NAME but no value (Ugaritic ALPA, Gothic
+# AHSA, Phoenician ALF) — read by the Unicode sign card beside the fields
+# the name itself gives (Nabu::SignValues, Nabu::SignNameGrammar).
+#
+# Project definition: small objective fact tables, each from the standard
+# handbook its `source` names (the char_numerals.yml precedent). Per
+# script: `first` = the block's first letter's code point; `values` = one
+# transliteration per code point from `first` on, in code point order
+# (null = a letter with no sound value, such as a numeral letter);
+# `position` names what the code point order is (the script's own letter
+# order, which Unicode follows for each script listed here), so the card
+# can say "position in the abecedary: 1 of 30".
+ugaritic:
+  name: Ugaritic alphabet
+  source: "Bordreuil & Pardee, A Manual of Ugaritic (2009), the abecedary of KTU 5.6"
+  first: "10380"
+  position: abecedary
+  values: [ʾa, b, g, ḫ, d, h, w, z, ḥ, ṭ, y, k, š, l, m, ḏ, n, ẓ, s, ʿ, p, ṣ, q, r, ṯ, ġ, t, ʾi, ʾu, s₂]
+gothic:
+  name: Gothic alphabet
+  source: "Wright, Grammar of the Gothic Language (1910), §§1–3"
+  first: "10330"
+  position: alphabet
+  # NINETY (𐍁, 90) and NINE HUNDRED (𐍊, 900) are numeral letters: no sound value.
+  values: [a, b, g, d, e, q, z, h, þ, i, k, l, m, n, j, u, p, null, r, s, t, w, f, x, ƕ, o, null]
+phoenician:
+  name: Phoenician alphabet
+  source: "Friedrich & Röllig, Phönizisch-punische Grammatik (3rd ed. 1999), the alphabet"
+  first: "10900"
+  position: alphabet
+  values: [ʾ, b, g, d, h, w, z, ḥ, ṭ, y, k, l, m, n, s, ʿ, p, ṣ, q, r, š, t]

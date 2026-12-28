@@ -12,7 +12,7 @@ files:
   - path: pwg.xml
     url: https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/downloads/pwgxml.zip
     whole: false
-    trim: 3 record lines of 123366 (upstream lines 5, 29, 1039) + the frame lines; recipe in README.md
+    trim: 6 record lines of 123366 (upstream lines 5, 29, 1039, 6079, 6080, 65795) + the frame lines; recipe in README.md
   - path: pwgheader.xml
     url: https://www.sanskrit-lexicon.uni-koeln.de/scans/PWGScan/2020/downloads/pwgxml.zip
     whole: false

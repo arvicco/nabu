@@ -1,0 +1,1255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="../../diple/transform/tei_html.xsl" type="text/xsl"?>
+<!-- 
+Problèmes restants.
+<damage> : en note ?
+    GC: commentaires de Gilles
+-->
+<!-- 
+        ## JBC 20 juin 2017 ##
+        Nous avons segmenté et lemmatisé la totalité du texte, et ajouté aux entrées du glossaire
+        le lien vers celles du DOM.
+        Nous avons créé/modifié les entrées etc.
+    Dans les dates ajoutées par l'éditeur, l'abréviation n. (pour n. st., nouveau style) avait systématiquement été 
+    identifiée par erreur comme un mot occitan, avec renvoi au glossaire. Nous avons corrigé ce point.
+    De la même manière, les mois de la date éditoriale normalisée l'avaient parfois été également. Nous corrigeons 
+    également ce point.
+    Nous corrigeons quelques coquilles et des renvois fautifs (gloass au lieu de gloss, entrées décalées),
+    mais il demeure quelques problèmes dans les entrées du glossaire (entrées manquantes? sauts dans la numérotation?
+    renvois à des entrées qui n'existent pas/plus? Il faudrait reprendre cela, en collationnant avec l'édition papier.
+    TODO: 
+        - normaliser l'usage des add et note, pour les rendre plus conformes aux Guidelines, et mieux
+        distinguer apparat éditorial et source. En l'état, add est parfois utilisé pour des ajouts de l'éditeur
+        et note parfois pour des séquences cancellées présentes dans la source...
+        <note ana="biffé" > à transformer en <del rend="biffé", sachant qu'il en existe déjà aussi...
+        des <add> à transformer en <supplied>
+        Le choix de lemmatiser aussi les passages biffés, que l'éditeur n'a pas cherché à segmenter selon
+        l'usage moderne, peut être contesté.
+        Il faudrait aussi systématiquement revoir l'emploi de foreign
+-->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:tei="http://www.tei-c.org/ns/1.0" xml:id="montferrand">
+    <teiHeader xml:lang="fr">
+        <fileDesc>
+            <titleStmt>
+                <title>Les comptes des consuls de Montferrand (1273–1319)</title>
+                <author>R. Anthony Lodge</author>
+                <respStmt>
+                    <resp>Direction éditoriale (2008–…)</resp>
+                    <name xml:id="OC">Olivier Canteaut (École des chartes)
+                            <email>olivier.canteaut@enc.sorbonne.fr</email>
+               </name>
+                </respStmt>
+                <respStmt>
+                    <resp>Informatique éditoriale (2011–…)</resp>
+                    <name xml:id="FG">Frédéric Glorieux (École des chartes)
+                            <email>frederic.glorieux@enc.sorbonne.fr</email>
+               </name>
+                </respStmt>
+                <respStmt>
+                    <resp>Analyse critique (2011)</resp>
+                    <name xml:id="NM">Nicolas Mazziotta</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Informatique éditoriale (2010)</resp>
+                    <name xml:id="AG">Anna Gadré (École des chartes)</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Édition électronique (2006)</resp>
+                    <name xml:id="JC">Jocelyn Chalicarne (École des chartes)</name>
+                </respStmt>
+                <respStmt>
+                    <resp>segmentation et lemmatisation selon les lemmes du DOM</resp>
+                    <name xml:id="JBC">Jean-Baptiste Camps (École des chartes)</name>
+                    <name xml:id="GC">Gilles Couffignal (Université Paris-Sorbonne)</name>
+                </respStmt>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>École nationale des chartes</publisher>
+                <address>
+                    <addrLine>19, rue de la Sorbonne</addrLine>
+                    <addrLine>75005 Paris</addrLine>
+                    <addrLine>tél.: +33 (0)1 55 42 75 00</addrLine>
+                    <addrLine>http://enc.sorbonne.fr/</addrLine>
+                    <addrLine>recherche@enc.sorbonne.fr</addrLine>
+                </address>
+                <availability status="restricted">
+                    <p>L'École nationale des chartes met à disposition cette ressource électronique
+                        structurée, protégée par le code de la propriété intellectuelle sur les
+                        bases de données (<ref target="http://www.legifrance.gouv.fr/affichCodeArticle.do?idArticle=LEGIARTI000006279245&amp;cidTexte=LEGITEXT000006069414">L341-1</ref>), selon les termes de la licence Creative Commons : « <ref target="http://creativecommons.org/licenses/by-nc-nd/2.0/fr/">Paternité
+                            - Pas d'Utilisation Commerciale - Pas de Modification ; 2.0
+                        France</ref> ».</p>
+                    <p>
+                  <ident>Pas d'Utilisation Commerciale</ident> — Nous souhaitons encourager
+                        l'utilisation et l'amélioration de nos ressources électroniques, pour les
+                        intérêts de l'enseignement et de la recherche. Toute autorisation au-delà du
+                        champ de cette licence doit être obtenue auprès de nous.</p>
+                    <p>
+                  <ident>Pas de Modification</ident> — Afin de mieux servir la communauté
+                        scientifique, nous nous engageons à conserver et à toujours offrir
+                        publiquement la version la plus à jour de nos ressources électroniques par
+                        une URI pérenne. Nous nous engageons à les corriger et à les améliorer, à
+                        intégrer les contributions qui lui sont soumises (après validation par un
+                        comité scientifique), et à référencer l'origine de ces contributions. Toute
+                        modification de la ressource qui ne serait pas reversée à la version de
+                        référence sous notre autorité éditoriale doit faire l'objet d'un accord,
+                        afin de ne pas disperser les contributions et de permettre les meilleures
+                        conditions possibles de collaboration scientifique.</p>
+                    <p>
+                  <ident>Paternité</ident> — L'École nationale des chartes demande à ce que
+                        toute publication dérivée de ses ressources électroniques comporte : <list>
+                            <item>un lien vers l'adresse pérenne de la dernière version de la
+                                ressource sur notre site ;</item>
+                            <item>la date du fichier source utilisé ;</item>
+                            <item>nos noms.</item>
+                        </list>
+                    </p>
+                    <p>Tout litige soulevé par le non respect des termes de cette licence sera
+                        soumis à la juridiction des tribunaux de Paris.</p>
+                </availability>
+                <idno>http://elec.enc.sorbonne.fr/montferrand/</idno>
+                <date>2006</date>
+            </publicationStmt>
+            <seriesStmt>
+                <title>Éditions en ligne de l'École des Chartes</title>
+                <idno type="URI">http://elec.enc.sorbonne.fr</idno>
+                <idno type="vol">16</idno>
+            </seriesStmt>
+            <sourceDesc>
+                <p>Archives départementales du Puy-de-Dôme, CC 155, CC 174, CC 156, CC 157, CC 158,
+                    CC 159, CC 160, CC 539.</p>
+            </sourceDesc>
+        </fileDesc>
+        <revisionDesc>
+            <change when="2017-01" who="#JBC">Segmentation (tokenisation) par XSLT</change>
+            <change when="2011-07" who="#FG">Corrections informatiques sur le conseil critique de
+                Nicolas Mazziotta</change>
+            <change when="2010-11" who="#FG">Normalisations techniques</change>
+            <change when="2010-04" who="#AG">Mise en diple</change>
+            <change when="2006" who="#JC">Première édition électronique</change>
+        </revisionDesc>
+    </teiHeader>
+    <text>
+        <front>
+            <head>
+            <title>Les comptes des consuls de Montferrand (1273–1319)</title>, éd. R. Anthony
+                Lodge</head>
+            <!-- p n="ndla">Une étude historique et linguistique détaillée des comptes est présentée en tête de la version papier de l’édition, publiée parallèlement dans la collection <hi rend="i">Études et rencontres de l’École des chartes</hi>. </p -->
+        </front>
+        <group>
+            <!-- head>Montferrand</head -->
+            <text xml:id="CC155">
+                <front>
+                    <docTitle>
+                        <titlePart>1. REGISTRE CC 155</titlePart>
+                    </docTitle>
+                </front>
+                <body>
+                    <div type="compte" xml:id="C1274-1275" subtype="article">
+                        <head resp="editor">Comptes de l'année 1274–1275</head>
+                        <p><!-- JBC: structuration TEI de ce passage suppléé à revoir, on ne comprend
+                        guère ce que ça signifie.
+                        -->
+                            <add resp="editor">Consuls : W. de Bualets, B. Mazoers, <supplied>que <!--<w lemmaRef="#gloss_a1">-->a<!--</w>--> la Gozoma</supplied>, D. Doel,
+                                Jo. Malneir, P. de Bornet, R. Mazoeir, Jo. de Tras, P. del
+                                Chambo.</add>
+                        </p>
+                        <list n="1">
+                            <item xml:id="CC1.1">
+                        <pb n="83" ed="recto"/>
+                                <w lemma="remembransa" xml:id="w_000001">Remenbransa</w>
+                                <w lemma="ęser" xml:id="w_000002" lemmaRef="#gloss_e39_3">sia</w>
+                                <w lemma="que2" xml:id="w_000003" lemmaRef="#gloss_q11">que</w>
+                                <w lemma="lo2" xml:id="w_000004">li</w>
+                                <w lemma="consol" xml:id="w_000005">cosols</w>
+                                <w lemma="ęser" xml:id="w_000006" lemmaRef="#gloss_e39_17">foront</w>
+                                <w lemma="mẹs" xml:id="w_000007" lemmaRef="#gloss_m33">meis</w>
+                                <w lemma="novęl" xml:id="w_000008" lemmaRef="#gloss_n11">noel</w>
+                                <w lemma="al2" xml:id="w_000009">al</w>
+                                <w lemma="mẹs" xml:id="w_000010" lemmaRef="#gloss_m33">meis</w>
+                                <w lemma="de" xml:id="w_000011">de</w>
+                                <w lemma="febrier" xml:id="w_000012" lemmaRef="#gloss_f19">feureir</w>
+                                <w lemma="ẹn" xml:id="w_000013" lemmaRef="#gloss_e9">en</w>
+                                <w lemma="lo2" xml:id="w_000014">l</w>
+                                <w lemma="an" xml:id="w_000015" lemmaRef="#gloss_a37_1">an</w>
+                                <w lemma="de" xml:id="w_000016">de</w>
+                                <w lemma="@num@" xml:id="w_000017">MºCCºLXIII</w>
+                                <w lemma="an" xml:id="w_000018">ans</w>
+                                <date resp="editor" notBefore="1274-02-01" notAfter="1274-02-28">février 1274 <!--<w lemmaRef="#gloss_c71_1">-->n<!--</w>-->
+                                    st.</date>
+                        <pc>.</pc>
+                                <w lemma="e" xml:id="w_000019">E</w>
+                                <w lemma="ęser" xml:id="w_000020" lemmaRef="#gloss_e39_17">foront</w>
+                                <w lemma="consol" xml:id="w_000021">cosols</w>
+                                <w lemma="W" xml:id="w_000022">W</w>
+                        <pc>.</pc>
+                                <w lemma="de" xml:id="w_000023">de</w>
+                                <w lemma="Biuolet" xml:id="w_000024">Bualets</w>
+                        <pc>,</pc>
+                                <w lemma="e" xml:id="w_000025">e</w>
+                                <w lemma="B" xml:id="w_000026">B</w>
+                        <pc>.</pc>
+                                <w lemma="Mazoeir" xml:id="w_000027">Mazoers</w>
+                                <w lemma="que" xml:id="w_000028" lemmaRef="#gloss_q11">que</w>
+                                <w lemma="a2" xml:id="w_000029" lemmaRef="#gloss_a1">a</w>
+                                <w lemma="lo2" xml:id="w_000030">la</w>
+                                <w lemma="Gozoma" xml:id="w_000031">Gozoma</w>
+                        <pc>,</pc>
+                                <w lemma="e" xml:id="w_000032">e</w>
+                                <w lemma="ẹn2" xml:id="w_000033" lemmaRef="#gloss_e9">en</w>
+                                <w lemma="D" xml:id="w_000034">D</w>
+                        <pc>.</pc>
+                                <w lemma="Doel" xml:id="w_000035">Doel</w>
+                        <pc>,</pc>
+                                <w lemma="Jo" xml:id="w_000036">Jo</w>
+                        <pc>.</pc>
+                                <w lemma="Malneir" xml:id="w_000037">Malneir</w>
+                        <pc>,</pc>
+                                <w lemma="e" xml:id="w_000038">e</w>
+                                <rs ref="#fn1">
+                           <w lemma="P" xml:id="w_000039">P</w>
+                           <pc>.</pc>
+                                    <w lemma="de" xml:id="w_000040">de</w>
+                                    <w lemma="Bornet" xml:id="w_000041">Bornet</w>
+                        </rs>
+                        <pc>,</pc>
+                                <rs ref="#fn2">
+                           <w lemma="R" xml:id="w_000042">R</w>
+                           <pc>.</pc>
+                                    <w lemma="Mazoeir" xml:id="w_000043">Mazoeir</w>
+                        </rs>
+                        <pc>,</pc>
+                                <w lemma="Jo" xml:id="w_000044">Jo</w>
+                        <pc>.</pc>
+                                <w lemma="de" xml:id="w_000045">de</w>
+                                <w lemma="Tras" xml:id="w_000046">Tras</w>
+                        <pc>,</pc>
+                                <w lemma="e" xml:id="w_000047">e</w>
+                                <w lemma="P" xml:id="w_000048">P</w>
+                        <pc>.</pc>
+                                <w lemma="del" xml:id="w_000049">del</w>
+                                <w lemma="Chambo" xml:id="w_000050">Chambo</w>
+                        <pc>.</pc>
+                     </item>
+                        </list>
+                        <div>
+                            <head resp="editor">DÉPENSES</head>
+                            <list n="2">
+                                <item xml:id="CC1.2">
+                           <w lemma="nọs" xml:id="w_000051">Nos</w>
+                                    <w lemma="avẹr" xml:id="w_000052" lemmaRef="#gloss_a116_1">avem</w>
+                                    <w lemma="bailar" xml:id="w_000053">bailat</w>
+                                    <w lemma="al2" xml:id="w_000054">au</w>
+                                    <w lemma="consol" xml:id="w_000055">cosols</w>
+                                    <w lemma="@num@" xml:id="w_000056">XXV</w>
+                                    <w lemma="sol" xml:id="w_000057">s</w>
+                                    <w lemma="que" xml:id="w_000058" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="avẹr" xml:id="w_000059" lemmaRef="#gloss_a116_11">ac</w>
+                                    <w lemma="Bertolmeu" xml:id="w_000060">Bertolmeus</w>
+                                    <w lemma="Patriarcha" xml:id="w_000061">Patriarcha</w>
+                                    <rs ref="#fn3">
+                              <w lemma="que" xml:id="w_000062">que</w>
+                                        <w lemma="sai" xml:id="w_000063" lemmaRef="#gloss_s5">sai</w>
+                                        <w lemma="devẹr" xml:id="w_000064">devia</w>
+                           </rs>
+                                    <w lemma="pẹr" xml:id="w_000065" lemmaRef="#gloss_p30">per</w>
+                                    <w lemma="Jo" xml:id="w_000066">Jo</w>
+                           <pc>.</pc>
+                                    <w lemma="Forneir" xml:id="w_000067">Forneir</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC1.3">
+                           <w lemma="item" xml:id="w_000068">Item</w>
+                                    <w lemma="@num@" xml:id="w_000069">XX</w>
+                                    <w lemma="sol" xml:id="w_000070">s</w>
+                           <pc>.</pc>
+                                    <w lemma="e" xml:id="w_000071">e</w>
+                                    <w lemma="@num@" xml:id="w_000072">VI</w>
+                                    <w lemma="denier" xml:id="w_000073">d</w>
+                                    <w lemma="pẹr" xml:id="w_000074" lemmaRef="#gloss_p30">per</w>
+                                    <w lemma="S" xml:id="w_000075">S</w>
+                           <pc>.</pc>
+                                    <w lemma="Tondedor" xml:id="w_000076">Tondedor</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC1.4">
+                           <w lemma="item" xml:id="w_000077">Item</w>
+                                    <w lemma="@num@" xml:id="w_000078">XX</w>
+                                    <w lemma="sol" xml:id="w_000079">s</w>
+                                    <w lemma="que" xml:id="w_000080" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="avẹr" xml:id="w_000081" lemmaRef="#gloss_a116_11">ac</w>
+                                    <rs ref="#fn4">
+                              <w lemma="D" xml:id="w_000082">D</w>
+                              <pc>.</pc>
+                                        <w lemma="lo2" xml:id="w_000083">l</w>
+                              <pc>'</pc>
+                              <w lemma="ucadọr" xml:id="w_000084">uchaires</w>
+                           </rs>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC1.5">
+                           <w lemma="item" xml:id="w_000085">Item</w>
+                                    <w lemma="@num@" xml:id="w_000086">II</w>
+                                    <w lemma="sol" xml:id="w_000087">s</w>
+                                    <w lemma="que" xml:id="w_000088" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="emendar" xml:id="w_000089" lemmaRef="#gloss_e42_3">esmendesmes</w>
+                                    <w lemma="a2" xml:id="w_000090" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="D" xml:id="w_000091">D</w>
+                           <pc>.</pc>
+                                    <w lemma="de" xml:id="w_000092">de</w>
+                                    <w lemma="Renos" xml:id="w_000093">Ranos</w>
+                                    <w lemma="pẹr" xml:id="w_000094" lemmaRef="#gloss_p30">per</w>
+                                    <w lemma="sọṉ2" xml:id="w_000095" lemmaRef="#gloss_s127">son</w>
+                                    <w lemma="sobrecǫt" xml:id="w_000096" lemmaRef="#gloss_s121">sobrecot</w>
+                                    <w lemma="que" xml:id="w_000097" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="afolar" xml:id="w_000098" lemmaRef="#gloss_a19_1">afolet</w>
+                                    <w lemma="al2" xml:id="w_000099">al</w>
+                                    <w lemma="consolat" xml:id="w_000100">cosolat</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC1.6">
+                           <w lemma="item" xml:id="w_000101">Item</w>
+                                    <w lemma="@num@" xml:id="w_000102">XX</w>
+                                    <w lemma="denier" xml:id="w_000103">d</w>
+                                    <w lemma="al2" xml:id="w_000104" lemmaRef="#gloss_a34">als</w>
+                                    <w lemma="garsọṉ" xml:id="w_000105">garsos</w>
+                                    <w lemma="que" xml:id="w_000106" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="portar" xml:id="w_000107" lemmaRef="#gloss_p73_1">portont</w>
+                                    <w lemma="lo2" xml:id="w_000108">los</w>
+                                    <w lemma="gatge" xml:id="w_000109">gatjes</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC1.7">
+                           <w lemma="item" xml:id="w_000110">Item</w>
+                                    <w lemma="caranta" xml:id="w_000111">XL</w>
+                                    <w lemma="sol" xml:id="w_000112">s</w>
+                                    <w lemma="que" xml:id="w_000113" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="avẹr" xml:id="w_000114" lemmaRef="#gloss_a116_16">agront</w>
+                                    <w lemma="lo2" xml:id="w_000115">lhi</w>
+                                    <w lemma="consol" xml:id="w_000116" lemmaRef="#gloss_c108">cosol</w>
+                                    <w lemma="W" xml:id="w_000117">W</w>
+                           <pc>.</pc>
+                                    <w lemma="de" xml:id="w_000118">de</w>
+                                    <w lemma="Biuolet" xml:id="w_000119">Bualet</w>
+                                    <w lemma="sọṉ2" xml:id="w_000120" lemmaRef="#gloss_s127_1">sos</w>
+                                    <w lemma="cọrs" xml:id="w_000121" lemmaRef="#gloss_c101">cors</w>
+                                    <w lemma="can" xml:id="w_000122" lemmaRef="#gloss_q3_6">cant</w>
+                                    <w lemma="donar" xml:id="w_000123" lemmaRef="#gloss_d53_4">donem</w>
+                                    <w lemma="lo2" xml:id="w_000124">la</w>
+                                    <w lemma="lẹtra" xml:id="w_000125" lemmaRef="#gloss_l8">letra</w>
+                                    <w lemma="de" xml:id="w_000126">de</w>
+                                    <w lemma="Riom" xml:id="w_000127">Riom</w>
+                                    <w lemma="a2" xml:id="w_000128" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="S" xml:id="w_000129">S</w>
+                           <pc>.</pc>
+                                    <w lemma="Bonome" xml:id="w_000130">Bonome</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC1.8">
+                           <w lemma="item" xml:id="w_000131">Item</w>
+                                    <w lemma="@num@" xml:id="w_000132">IX</w>
+                                    <w lemma="liura" xml:id="w_000133">£</w>
+                                    <w lemma="pẹr" xml:id="w_000134" lemmaRef="#gloss_p30">per</w>
+                                    <rs ref="#fn5">
+                              <w lemma="lo2" xml:id="w_000135">los</w>
+                                        <w lemma="borgẹs" xml:id="w_000136" lemmaRef="#gloss_b26">borzes</w>
+                                        <w lemma="de" xml:id="w_000137">de</w>
+                                        <w lemma="Paris" xml:id="w_000138">Paris</w>
+                           </rs>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC1.9">
+                           <w lemma="item" xml:id="w_000139">Item</w>
+                                    <w lemma="@num@" xml:id="w_000140">XXV</w>
+                                    <w lemma="liura" xml:id="w_000141">£</w>
+                                    <w lemma="que" xml:id="w_000142" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="avẹr" xml:id="w_000143" lemmaRef="#gloss_a116_11">ac</w>
+                                    <rs ref="#fn6">
+                              <w lemma="P" xml:id="w_000144">P</w>
+                              <pc>.</pc>
+                                        <w lemma="Albanel" xml:id="w_000145">Albanels</w>
+                           </rs>
+                                    <w lemma="de" xml:id="w_000146">de</w>
+                                    <w lemma="part3" xml:id="w_000147" lemmaRef="#gloss_p12_1">part</w>
+                                    <w lemma="P" xml:id="w_000148">P</w>
+                           <pc>.</pc>
+                                    <w lemma="Bonome" xml:id="w_000149">Bonome</w>
+                                    <note ana="biffé" n="a">bozom</note><!-- erreur du copiste? -->
+                           <pc>.</pc>
+                                    <w lemma="lo2" xml:id="w_000150">lo</w>
+                                    <w lemma="jọrn" xml:id="w_000151" lemmaRef="#gloss_j4_1">jorn</w>
+                                    <w lemma="de" xml:id="w_000152">de</w>
+                                    <w lemma="lo2" xml:id="w_000153">la</w>
+                                    <w lemma="Sanh Peire" xml:id="w_000154">Saint Peire</w>
+                                    <w lemma="de" xml:id="w_000155">de</w>
+                                    <w lemma="febrier" xml:id="w_000156" lemmaRef="#gloss_f19">feureir</w>
+                                    <date resp="editor" when="1274-02-22">22 février 1274
+                                        n.s</date>
+                           <pc>.</pc>
+                        </item>
+                            </list>
+                        </div>
+                    </div>
+                </body>
+            </text>
+            <text xml:id="CC160">
+                <front>
+                    <docTitle>
+                        <titlePart>6. REGISTRE CC 160</titlePart>
+                    </docTitle>
+                </front>
+                <body>
+                    <div subtype="article" type="compte" xml:id="C1317-1318">
+                        <head resp="editor">Comptes de l'année 1317–1318</head>
+                        <div>
+                            <head resp="editor">DÉPENSES</head>
+                            <list n="94">
+                                <item xml:id="CC6.1">
+                                    <pb n="1" ed="recto"/>
+                                    <damage>Le haut de la page est indéchiffrable.</damage>
+                                </item>
+                                <item xml:id="CC6.2">
+                           <w lemma="item" xml:id="w_023768">Item</w>
+                                    <w lemma="lo2" xml:id="w_023769">Lo</w>
+                                    <w lemma="jǫus" xml:id="w_023770" lemmaRef="#gloss_g21">geus</w>
+                                    <w lemma="ensęgre" xml:id="w_023771" lemmaRef="#gloss_e20">enseguent</w>
+                                    <w lemma="pagar" xml:id="w_023772" lemmaRef="#gloss_p4_7">pagemes</w>
+                                    <w lemma="@num@" xml:id="w_023773">IIII</w>
+                                    <w lemma="sol" xml:id="w_023774">s</w>
+                                    <w lemma="a2" xml:id="w_023775" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="D" xml:id="w_023776">D</w>
+                           <pc>.</pc>
+                                    <w lemma="Chapus" xml:id="w_023777">Chapus</w>
+                                    <w lemma="que" xml:id="w_023778" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="serrar" xml:id="w_023779">sar<supplied>et</supplied></w>
+                                        <supplied><w lemma="pẹr" xml:id="w_023780" lemmaRef="#gloss_p30">per</w>
+                                        <w lemma="lo2" xml:id="w_023781">la</w>
+                                        <w lemma="vila" xml:id="w_023782">viala</w>
+                           </supplied>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC6.3">
+                           <w lemma="item" xml:id="w_023783">Item</w>
+                                    <w lemma="@num@" xml:id="w_023784">XII</w>
+                                    <w lemma="denier" xml:id="w_023785">d</w>
+                                    <w lemma="a2" xml:id="w_023786" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="P" xml:id="w_023787">P</w>
+                           <pc>.</pc>
+                                    <w lemma="Antoni" xml:id="w_023788">Antoni</w>
+                                    <w lemma="e" xml:id="w_023789">e</w>
+                                    <w lemma="a2" xml:id="w_023790" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="@num@" xml:id="w_023791">II</w>
+                                    <w lemma="dọs" xml:id="w_023792" lemmaRef="#gloss_d57">dos</w>
+                                    <w lemma="gatgier" xml:id="w_023793" lemmaRef="#gloss_g11_2">gaters</w>
+                                    <w lemma="e" xml:id="w_023794">e</w>
+                                    <w lemma="al2" xml:id="w_023795" lemmaRef="#gloss_a34_3">o</w>
+                                    <w lemma="@num@" xml:id="w_023796">II</w>
+                                    <w lemma="ucadọr" xml:id="w_023797">uchadors</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC6.4">
+                           <w lemma="item" xml:id="w_023798">Item</w>
+                                    <w lemma="lo2" xml:id="w_023799">Lo</w>
+                                    <w lemma="lus" xml:id="w_023800" lemmaRef="#gloss_l19">lhus</w>
+                                    <w lemma="apręs" xml:id="w_023801" lemmaRef="#gloss_a70">apres</w>
+                                    <w lemma="Meja carẹsma" xml:id="w_023802">Mea Caresma</w>
+                           <date resp="editor" when="1317-03-13">13 <!--<w lemmaRef="#gloss_m19_1">-->mars<!--</w>--> 1317 <!--<w lemmaRef="#gloss_c71_1">-->n<!--</w>--> st.</date>
+                                    <w lemma="pagar" xml:id="w_023803" lemmaRef="#gloss_p4_7">pagemes</w>
+                                    <w lemma="@num@" xml:id="w_023804">III</w>
+                                    <w lemma="sol" xml:id="w_023805">s</w>
+                                    <w lemma="a2" xml:id="w_023806" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="D" xml:id="w_023807">D</w>
+                           <pc>.</pc>
+                                    <w lemma="Chapus" xml:id="w_023808">Chapus</w>
+                                    <supplied>
+                              <w lemma="que" xml:id="w_023809">que</w></supplied>
+                                        <w lemma="serrar" xml:id="w_023810"><supplied>sare</supplied>t</w>
+                                    <w lemma="pẹr" xml:id="w_023811" lemmaRef="#gloss_p30">per</w>
+                                    <w lemma="lo2" xml:id="w_023812">la</w>
+                                    <w lemma="vila" xml:id="w_023813">viala</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC6.5">
+                           <w lemma="item" xml:id="w_023814">Item</w>
+                                    <w lemma="@num@" xml:id="w_023815">XII</w>
+                                    <w lemma="denier" xml:id="w_023816">d</w>
+                           <pc>.</pc>
+                                    <w lemma="Antoni" xml:id="w_023817">Antoni</w>
+                                    <w lemma="e" xml:id="w_023818">e</w>
+                                    <w lemma="lo2" xml:id="w_023819">lhi</w>
+                                    <w lemma="ucadọr" xml:id="w_023820" lemmaRef="#gloss_u2_2">uchador</w>
+                                    <w lemma="e" xml:id="w_023821">e</w>
+                                    <w lemma="lo2" xml:id="w_023822">lhi</w>
+                                    <w lemma="gatgier" xml:id="w_023823">gateir</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC6.6">
+                           <w lemma="item" xml:id="w_023824">Item</w>
+                                    <w lemma="@num@" xml:id="w_023825">VIII</w>
+                                    <w lemma="denier" xml:id="w_023826">d</w>
+                                    <w lemma="pẹr" xml:id="w_023827" lemmaRef="#gloss_p30">per</w>
+                                    <w lemma="@num@" xml:id="w_023828">II</w>
+                                    <w lemma="ọme" xml:id="w_023829" lemmaRef="#gloss_o14">ome</w>
+                                    <w lemma="que" xml:id="w_023830" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="portar" xml:id="w_023831" lemmaRef="#gloss_p73_6">porteront</w>
+                                    <w lemma="lo2" xml:id="w_023832">la</w>
+                                    <w lemma="pǫrta" xml:id="w_023833">portas</w>
+                                    <w lemma="de" xml:id="w_023834">de</w>
+                                    <w lemma="lo2" xml:id="w_023835">la</w>
+                                    <w lemma="vila" xml:id="w_023836" lemmaRef="#gloss_v25_1">viala</w>
+                                    <w lemma="a2" xml:id="w_023837" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="Saint Esperit" xml:id="w_023838">Saint Esperit</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC6.7">
+                           <w lemma="item" xml:id="w_023839">Item</w>
+                                    <w lemma="lo2" xml:id="w_023840">Lo</w>
+                                    <w lemma="martz2" xml:id="w_023841" lemmaRef="#gloss_m23_2">martz</w>
+                                    <w lemma="apręs" xml:id="w_023842" lemmaRef="#gloss_a70">apres</w>
+                                    <w lemma="carẹsma" xml:id="w_023843" lemmaRef="#gloss_c4">Mea Caresma</w>
+                                    <w lemma="pagar" xml:id="w_023844">pagesmes</w>
+                           <date resp="editor" when="1317-03-15">15 <!--<w lemmaRef="#gloss_m19_1">-->mars<!--</w>--> 1317 <!--<w lemmaRef="#gloss_c71_1">-->n<!--</w>--> st.</date>
+                                    <w lemma="@num@" xml:id="w_023845">III</w>
+                                    <w lemma="sol" xml:id="w_023846">s</w>
+                                    <w lemma="a2" xml:id="w_023847" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="D" xml:id="w_023848">D</w>
+                           <pc>.</pc>
+                                    <w lemma="Chapus" xml:id="w_023849">Chapus</w>
+                                    <w lemma="que" xml:id="w_023850" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="serrar" xml:id="w_023851" lemmaRef="#gloss_s64_2">saret</w>
+                                    <w lemma="pẹr" xml:id="w_023852" lemmaRef="#gloss_p30">per</w>
+                                    <w lemma="lo2" xml:id="w_023853">la</w>
+                                    <w lemma="vila" xml:id="w_023854">viala</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC6.8">
+                           <w lemma="item" xml:id="w_023855">Item</w>
+                                    <w lemma="@num@" xml:id="w_023856">XII</w>
+                                    <w lemma="denier" xml:id="w_023857">d</w>
+                                    <w lemma="que" xml:id="w_023858" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="avẹr" xml:id="w_023859" lemmaRef="#gloss_a116_16">agront</w>
+                                    <w lemma="Antoni" xml:id="w_023860">Antonis</w>
+                                    <w lemma="e" xml:id="w_023861">e</w>
+                                    <w lemma="lo2" xml:id="w_023862">lhi</w>
+                                    <w lemma="gatgier" xml:id="w_023863" lemmaRef="#gloss_g11_1">gateir</w>
+                                    <w lemma="e" xml:id="w_023864">e</w>
+                                    <w lemma="lo2" xml:id="w_023865">lhi</w>
+                                    <w lemma="ucadọr" xml:id="w_023866" lemmaRef="#gloss_u2_2">uchador</w>
+                                    <w lemma="que" xml:id="w_023867" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="anar" xml:id="w_023868" lemmaRef="#gloss_a47_8">aneront</w>
+                                    <w lemma="ab" xml:id="w_023869" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="D" xml:id="w_023870">D</w>
+                           <pc>.</pc>
+                           <w lemma="Chapus" xml:id="w_023871">Chapus</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC6.9">
+                           <w lemma="item" xml:id="w_023872">Item</w>
+                                    <w lemma="@num@" xml:id="w_023873">XV</w>
+                                    <w lemma="sol" xml:id="w_023874">s</w>
+                           <pc>.</pc>
+                                    <w lemma="que" xml:id="w_023875">qu</w>
+                                    <w lemma="avẹr" xml:id="w_023876" lemmaRef="#gloss_a116_11">ac</w>
+                                    <w lemma="lo2" xml:id="w_023877">lo</w>
+                                    <w lemma="sagrestaṉ" xml:id="w_023878">segretas</w>
+                                    <w lemma="lo2" xml:id="w_023879">lo</w>
+                                    <w lemma="jọrn" xml:id="w_023880" lemmaRef="#gloss_j4_1">jorn</w>
+                                    <w lemma="desus" xml:id="w_023881" lemmaRef="#gloss_d40">desus</w>
+                                    <w lemma="dire" xml:id="w_023882" lemmaRef="#gloss_d49_9">dit</w>
+                                    <w lemma="pẹr" xml:id="w_023883" lemmaRef="#gloss_p30">per</w>
+                                    <w lemma="lo2" xml:id="w_023884">lo</w>
+                                    <w lemma="loguier" xml:id="w_023885" lemmaRef="#gloss_l22_5">lugeir</w>
+                                    <w lemma="de" xml:id="w_023886">de</w>
+                                    <w lemma="sọṉ2" xml:id="w_023887" lemmaRef="#gloss_s127">son</w>
+                                    <w lemma="salari" xml:id="w_023888">selari</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC6.10">
+                           <w lemma="item" xml:id="w_023889">Item</w>
+                                    <supplied>
+                              <w lemma="@num@" xml:id="w_023890">IV</w>
+                           </supplied>
+                                    <w lemma="denier" xml:id="w_023891">d</w>
+                                    <w lemma="pẹr" xml:id="w_023892" lemmaRef="#gloss_p30">per</w>
+                                    <w lemma="@num@" xml:id="w_023893">I</w>
+                                    <w lemma="ọme" xml:id="w_023894" lemmaRef="#gloss_o14">ome</w>
+                                    <w lemma="que" xml:id="w_023895" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="portar" xml:id="w_023896" lemmaRef="#gloss_p73_5">portet</w>
+                                    <w lemma="lo2" xml:id="w_023897">la</w>
+                                    <w lemma="pǫrta" xml:id="w_023898">portas</w>
+                                    <w lemma="a2" xml:id="w_023899" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="Saint Esperit" xml:id="w_023900">Saint Esperit</w>
+                           <pc>.</pc>
+                                </item>
+                                <item xml:id="CC6.11">
+                           <w lemma="item" xml:id="w_023901">Item</w>
+                           <gap extent="3"/>
+                                    <w lemma="que2" xml:id="w_023902" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="nọs" xml:id="w_023903" lemmaRef="#gloss_n9_1">nos</w>
+                                    <w lemma="li3" xml:id="w_023904">li</w>
+                                    <w lemma="devẹr" xml:id="w_023905" lemmaRef="#gloss_d42_5">deviam</w>
+                                    <w lemma="de" xml:id="w_023906">de</w>
+                                    <w lemma="@num@" xml:id="w_023907">II</w>
+                                    <w lemma="an" xml:id="w_023908">ans</w>
+                                    <w lemma="nọs" xml:id="w_023909" lemmaRef="#gloss_n9_1">nos</w>
+                                    <w lemma="autre" xml:id="w_023910" lemmaRef="#gloss_a108_2">altre</w>
+                                    <w lemma="consol" xml:id="w_023911">cosols</w>
+                           <pc>.</pc>
+                        </item>
+                                <item xml:id="CC6.12">
+                           <w lemma="item" xml:id="w_023912">Item</w>
+                           <gap extent="3"/>
+                                    <w lemma="Meja carẹsma" xml:id="w_023913" lemmaRef="#gloss_c4"><supplied>Mea</supplied> Caresma</w>
+                                    <w lemma="pagar" xml:id="w_023914" lemmaRef="#gloss_p4_7">pagemes</w>
+                                    <w lemma="@num@" xml:id="w_023915">III</w>
+                                    <w lemma="sol" xml:id="w_023916">s</w>
+                                    <w lemma="a2" xml:id="w_023917" lemmaRef="#gloss_a1">a</w>
+                                    <w lemma="D" xml:id="w_023918">D</w>
+                           <pc>.</pc>
+                                    <w lemma="Chapus" xml:id="w_023919">Chapus</w>
+                                    <w lemma="que" xml:id="w_023920" lemmaRef="#gloss_q11">que</w>
+                                    <w lemma="serrar" xml:id="w_023921" lemmaRef="#gloss_s64_2">saret</w>
+                                    <w lemma="pẹr" xml:id="w_023922" lemmaRef="#gloss_p30">per</w>
+                                    <w lemma="lo2" xml:id="w_023923">la</w>
+                                    <w lemma="vila" xml:id="w_023924">viala</w>
+                           <pc>.</pc>
+                        </item>
+                            </list>
+                            <list n="115">
+                                <item>
+                                </item>
+                            </list>
+                        </div>
+                    </div>
+                    <div subtype="article" type="compte" xml:id="Erbers">
+                        <head>
+                            <rs ref="#fn241">
+                        <w lemma="lo3" xml:id="w_030951">Lo</w>
+                                <w lemma="faire" xml:id="w_030952" lemmaRef="#gloss_f1_21">fait</w>
+                                <w lemma="de" xml:id="w_030953">d</w>
+                        <pc>'</pc>
+                        <w lemma="Erbers" xml:id="w_030954">Erbers</w>
+                     </rs>
+                        </head>
+                    </div>
+                </body>
+            </text>
+        </group>
+        <back>
+            <div xml:id="glossaire" subtype="article">
+                <head>Glossaire</head>
+                <p> Ce glossaire relève toutes les formes du texte, à l’exception de certains mots
+                    grammaticaux à haute fréquence. Pour les mots qui reviennent souvent nous
+                    relevons seulement les trois premières occurrences. Les verbes sont cités sous
+                    la forme de l’infinitif (des crochets carrés indiquant que l’infinitif lui-même
+                    ne se trouve pas dans le texte), et les substantifs, adjectifs et participes
+                    sous celle du cas régime masculin singulier (là où elle est attestée). </p>
+                <caption>A</caption>
+                <entry n="1" xml:id="gloss_a1">
+                    <form>a</form>
+                    <form source="#DOM" type="lm" cert="high">a2</form>
+               <note source="#DOM" type="lm">
+                  <p type="lemma">
+                     <mentioned>a</mentioned>2</p>
+                  <p>
+                     <ref target="http://www.dom-en-ligne.de/compileCitations.php?recid=2&amp;homnr=2 target=">
+                        <hi>Citations</hi>
+                     </ref> </p>
+                  <p type="belegverw">variante(s):<hi>aç</hi>,<hi>ad</hi>,<hi>adz</hi>,<hi>an</hi>,<hi>as</hi>,<hi>at</hi>,<hi>atz</hi>,<hi>az</hi>,<hi>ha</hi>
+                  </p>
+                  <p type="bedeut">prép.</p>
+                  <p type="bedeut">
+                     <mentioned>A.</mentioned>indique un rapport de direction, en marquant</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>a.</mentioned>le lieu de destination, le point d'arrivée [au propre]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg5f8deab3ce760206ac32c3db91ed40a6">BerPalB</ref>4,9 (<hi>… que·m man a se venir</hi>C) = Rn 2:1a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sgb8413bb5c97e058746eac4b44b8665ef">FolqMarsSq</ref>20,35 (<hi>c'az</hi>[A, C;<hi>aç</hi>Q;<hi>ad</hi>R;<hi>a</hi>a]<hi>una part no m'an</hi>) = Rn 2:1b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>16,43 (<hi>A Peiraguors… /Venrai</hi>K);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>37,43 (<hi>«A lor!»</hi>B)</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg7d21005070a823fd6af501f2929b3fc0">JaufreB</ref>9821 (<hi>Ad</hi>[A;<hi>az</hi>B]<hi>armas, seinors, via, sus!</hi>) = Rn 2:8a</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg5c673a8932a0a743a4522b26066f7632">JustDienneORV</ref>12r (<hi>avia amenastz las giens… an aquo de la Sebelo</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>b.</mentioned>le point d'arrivée [au fig.], l'aboutissement</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sgc327152f6ba47346f847a2b9f005a002">JRudP</ref>1‑2,39 (<hi>Non sai… com si veinha ha gerimen</hi>M);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>31,8 (<hi>si·m tira vas amor… /que vas</hi>[<hi>qu'a nulh'</hi>C]<hi>autra part no·m aten</hi>) = Rn 2:7b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>10,25 (<hi>eu non cre qu'ela fezes /re c'a me tornes a plazer</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sgb8413bb5c97e058746eac4b44b8665ef">FolqMarsSq</ref>11,1 (<hi>En chantan m'aven a membrar /so qu'eu cug chantan oblidar</hi>I) = Rn 2:8b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg23aa830bda5257596d634c12b651d6f2">AlbMal/RaimbVaq</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigH.html#Sg577fb4a4b9bef8c5af691250924e4d17">HarveyPPart</ref>72,44 (<hi>puois montetz de ronssin en</hi>[A;<hi>a</hi>R]<hi>destrier</hi>) = Rn 2:2a</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>c.</mentioned>la limite d'une distance spatiale ou temporelle</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>22,26 (<hi>de los Alps a Roncisvai</hi>a1);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sg07c570bf849322344ce8cae82b79bb7f">RaimVidC</ref>190 (<hi>a ·</hi>
+                     <hi>II</hi>
+                     <hi>· legas lonhet d'aqui</hi>R) = Rn 2:3a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg7d21005070a823fd6af501f2929b3fc0">JaufreB</ref>8334 (<hi>d'aqui a ·ij· jortz mouran</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>d.</mentioned>le but [introduisant un complément circonstanciel]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg6cd6d9a74a8ae126ec94f3d9bb6da78f">GaucFaidM</ref>55,50 (<hi>es Antecristz /al dan del mon issitz</hi>A) = Rn 2:2a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sge2486ad504f6796d29c85f4b5cbea949">PCardV</ref>65,2 (<hi>que cantarai al despiech de trachors</hi>T) = Rn 2:5a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sg404a356e786c6feb78a30339b4bc6d0e">SHonSRH</ref>7367 (<hi>a l'honor</hi>[G;<hi>ad honor</hi>R]<hi>del cors sant faria una capella</hi>) = Rn 2:2a</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigQ.html#Sgc9f069c22cf0908b7d2c154379816488">1170 Quercy</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgc9890d5ada718477525e97ca0df78f84">ChartPrB</ref>119,13 (<hi>a senes engan</hi>'de manière à ne pas tromper');<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">v. 1170 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgfa3481b9a7d2462a58951d1697676168">ChartPrB2</ref>400,59 (<hi>a per bona fe</hi>'de manière à agir de bonne foi')</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>e.</mentioned>le but [introduisant une phrase infinitive]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg8a96407e8e80bfbca47fec66d0818229">GuilhPeitP</ref>5,43 (<hi>A manjar mi deron capos</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sg64eb1215d77e3b0f706fd3708406b6ab">Torc</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg9d7a55c4cec213366fdf1d4f2cd05cc6">LatellaSirv</ref>1,13 (<hi>non er qui·lh don a manjar</hi>R) = Rn 2:8b («Garin d'Apchier»);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg4483389199061fba1c538734f19385c0">PistHB</ref>3,22 (<hi>trobes hom a comprar et a vendre</hi>I) = Rn 2:8b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sge2486ad504f6796d29c85f4b5cbea949">PCardV</ref>49,39 (<hi>a que far doncs van emblan</hi>I) = Rn 2:7a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg229376e1a2599a49957cc8750140b522">VidaBernVent</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg229376e1a2599a49957cc8750140b522">VidasBS</ref>20,2 (<hi>esquaudava lo forn a coszer lo pan</hi>I) = Rn 2:2a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sg76dc4a281c38bd0218976e8e47e1bca3">FlamG</ref>1205 (<hi>metria ma poina /a leis gardar</hi>)</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg373a6b338a5861fe72063b08ef70f1ab">1265 Mont‑de‑Marsan</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sgd0205ea53f3608d8c9b1812684da592d">TLandM</ref>4,28 (<hi>E, a totes aquestes sober dites cauzes far… n'a dad fremes e segurtadz</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>f.</mentioned>le but [introduisant un complément déterminatif]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg6cd6d9a74a8ae126ec94f3d9bb6da78f">GaucFaidM</ref>17,26 (<hi>anc mais non fo leus ad enamorar</hi>A) = Rn 2:8b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>36,39 (<hi>E no·us cujetz qu'eu fassa motz a vendre</hi>A);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg342fa50c7039256ba10a91d03a7bad03">AimPegSC</ref>30,19 (<hi>dol ai que m'es greus a durar</hi>C) = Rn 2:8b</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg229376e1a2599a49957cc8750140b522">VidaAimPeg</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg229376e1a2599a49957cc8750140b522">VidasBS</ref>425,1 (<hi>mercadiers, que tenia draps</hi>
+                     <hi>a v</hi>
+                     <hi>endre</hi>I) = Rn 2:2b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sgc22feba5cdf462ef2e75d9e4974a8a80">BlandCornH</ref>1001 (<hi>el</hi>[=<hi>lo caval</hi>]<hi>es mout bel /A cavalchar a tot donzel</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>g.</mentioned>l'obligation</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg8a96407e8e80bfbca47fec66d0818229">GuilhPeitP</ref>9,48 (<hi>ab lieis ai a guerir</hi>) = Rn 2:9a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>4,17 (<hi>Ab Amor m'er a contendre</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg198774d9bb675f02879dac37e437943e">PonsCapdN</ref>25,6 (<hi>non es a</hi>
+                     <hi>dire /</hi>
+                     <hi>Negus bos aib</hi>
+                     <hi>s</hi>) = Rn 2:9b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgbca4ae2d38bdae7dbd649c34fcd8c390">GuilhMontR</ref>7,1 (<hi>Leu chansoneta m'er a far</hi>C) = Rn 2:9b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg403b2a3e0fca764875c2e1395af5fd31">ArnPAg</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sg7a1b804ae7a9f329455a0356f243d51a">RickettsContr</ref>6,8 (<hi>m'es obs ·i· novel chant a faire</hi>R) = Rn 2:8b</p>
+                  <p type="bedeutabst">
+                     <mentioned>B.</mentioned>indique un rapport de position, en marquant</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>a.</mentioned>le lieu [intériorité, contact, proximité]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg8a96407e8e80bfbca47fec66d0818229">GuilhPeitP</ref>1,7 (<hi>Dos cavals ai a ma sselha, ben e gen</hi>C);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sgc327152f6ba47346f847a2b9f005a002">JRudP</ref>3,16 (<hi>non ai so qu'al cor n'aten</hi>C);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg750892df475642ec5743f73cc98ba824">MarcGHP</ref>1,1 et pass. (<hi>A la fontana del vergier… /a l'ombra d'un fust…</hi>C) = Rn 2:2b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>13,14 (<hi>que·l met' al latz sanh Joan</hi>C) = Rn 2:3a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>9,13 (<hi>A Tolosa… /Fermara‑l coms son gomfano</hi>A);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgbea5f40952b36c95246cf4d40a8ac723">RaimbVaqL</ref>31,52 (<hi>encontrem el</hi>[C;<hi>al</hi>R]<hi>pas de Belhestar /dotze lairos</hi>) = Rn 2:3a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sgc7f96ed1c8dac5caf1a60c978792dc54">MongeMontR</ref>12,14 (<hi>·m sojorn a font o a riu</hi>C) = Rn 2:4a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sge156caac37db44ab257f99373661b719">GuilhFigL</ref>2,153 (<hi>a Bezers fezetz faire / Mout estranh mazel</hi>B) = Rn 2:5a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sge89634b59fde406afaa4d35771bd061a">FolqLunT2</ref>2,42 (<hi>qui·l papa pogues citar /a major de se</hi>C) = Rn 2:5a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgd4b5b2682732ec9a971b0aeb4e68bab6">ReglSBen</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgb102860774a4a4dd7a3737076df55605">Rn</ref>2:7b (<hi>A sas sanhtas espatlas la levet… portet en la cros a sas espatlas los nostres peccatz</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigH.html#Sgbcb77a0342c0b7bd7efb4f7fa8667cfb">HistSainteLR</ref>1:40,18 (<hi>quant los mesadgees fon a Saul</hi>)</p>
+                  <p type="beleg">
+                     <hi>D:</hi>1168 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgb102860774a4a4dd7a3737076df55605">Rn</ref>2:2b (<hi>tot quant avion a Berniz</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>b.</mentioned>la concomitance, la situation</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg8a96407e8e80bfbca47fec66d0818229">GuilhPeitP</ref>10,16 (<hi>la nuoit, a</hi>[a1;<hi>ab</hi>N]<hi>la ploi' ez al gel</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sgf66a11bd3750a0a6ef4d7eb9e2faf1a4">PRogN</ref>1,1 (<hi>Al pareyssen de las flors</hi>C) = Rn 2:9b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>6,7 (<hi>Al premier get perda eu mon esparvier</hi>A) = Rn 2:2b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg36658b31f6ec40e225136092126b0ae7">GuilhAdA</ref>12,50 (<hi>prec midons al vers fenir</hi>C, R);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg342fa50c7039256ba10a91d03a7bad03">AimPegSC</ref>12,2 (<hi>al comensar jogua mayestrilmen</hi>C) = Rn 2:9b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sge2486ad504f6796d29c85f4b5cbea949">PCardV</ref>49,10–11 (<hi>al beure s'escondon dins maiszo, /et al maniar non queron conpaingno</hi>I) = Rn 2:7a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg374db6c4bc2e36be7a8d383e25c95c8b">LanfCigB</ref>20,40 (<hi>hom conois los amics feingnedors /…</hi>
+                     <hi>a</hi>
+                     <hi>las cochas maiors</hi>I) = Rn 2:5b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg10480b4c683dddfd23fd8ffc2f3b4324">BertrCarbR</ref>16,4 (<hi>·l filha… /fan lur nepta al maridar</hi>R) = Rn 2:9b</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg229376e1a2599a49957cc8750140b522">RazoPVid</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg229376e1a2599a49957cc8750140b522">VidasBS</ref>362,12 (<hi>vengron sas donzelas al crit</hi>R) = Rn 2:2b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sg76dc4a281c38bd0218976e8e47e1bca3">FlamG</ref>2134 (<hi>A cest mot laisa·lz bras cazer</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>c.</mentioned>la position dans le temps, la durée</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg8a96407e8e80bfbca47fec66d0818229">GuilhPeitP</ref>7,13 (<hi>A totz jorns m'es pres enaisi</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg8a96407e8e80bfbca47fec66d0818229">GuilhPeitP</ref>11,37 (<hi>Toz mos amics prec a la mort, /que·i vengan tut</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>28,22 (<hi>cum par neus a nadal</hi>A) = Rn 2:2b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>28,36 (<hi>a chascun jorn de l'an</hi>A) = Rn 2:2b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>3,12 (<hi>Sui al digous de la Cena</hi>B);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sgc7f96ed1c8dac5caf1a60c978792dc54">MongeMontR</ref>18,44 (<hi>a sa vida ben non cantet</hi>C) = Rn 2:4b («P. d'Auvergne»);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgf9b3d27bb33ccbfb4c9d344dada6317d">GuiUis</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg2145ceff1658a9e3b4600dd9b90796c9">PadenPast</ref>18,51 (<hi>que·us am a tota ma vida</hi>C) = Rn 2:6b («G. Figueiras»);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg24c1c8af05d847750b0a636b6c9e91a5">CadZ</ref>1,14 (<hi>Seran complit set ans al prim erbage</hi>C) = Rn 2:5b</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgaf419e5732bf2524f430eb5e6470d5a3">GirRoussH</ref>952 (<hi>a son dorment</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg2ba50269ffa03a78a37564fa171fbf6f">AuzCassS</ref>51–52 (<hi>al premier an no val gaire, /mas al ters</hi>) = Rn 2:2b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sg6b6e04bf272a14dffe9b59c10db575e8">TezJB</ref>420 (<hi>No·ls poiria contar a totz mos jorns vivens</hi>) = Rn 2:6b</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>d.</mentioned>l'appartenance</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sga6e31a30db1a92486ff6461a87466551">GuilhSDidS</ref>2,51 (<hi>la fill' al pro comte Raimon</hi>A) = Rn 2:2a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sga613832f9d1ee11f23edca01f7870c15">ArnDanE</ref>12,54 (<hi>Raimon lo filh al comte</hi>C);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sgc7f96ed1c8dac5caf1a60c978792dc54">MongeMontR</ref>12,5 (<hi>E platz m'a ric ome franqueza</hi>E) = Rn 2:5a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg342fa50c7039256ba10a91d03a7bad03">AimPegSC</ref>32,31 (<hi>A tals</hi>[C, R]<hi>vassals tal seignor</hi>) = Rn 2:2a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg1f35eb8346ab6697e8041a01ed75380d">BoeciS</ref>161 (<hi>Filla 's al rei</hi>) = Rn 2:4b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg7d21005070a823fd6af501f2929b3fc0">JaufreB</ref>2069 (<hi>Baros, a Deu siatz</hi>A) = Rn 2:9a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sg5fc14aa6437910c9450330ab1b737ba9">SFrancA</ref>7.4,2 (<hi>ia no sia a nos que… fassam contra la Regla</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigE.html#Sgb6d5f71aed6f06f4db2f89f193a964cc">ElucS</ref>291,22 (<hi>cauzas pertenens adz humanal conservacio</hi>)</p>
+                  <p type="bedeutabst">
+                     <mentioned>C.</mentioned>indique la modalité, en marquant</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>a.</mentioned>la conformité</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg6104acddd97ec3da18f651b97f248398">GuirRosF</ref>1,24 (<hi>estai ben a luecx et a sazos</hi>C) = Rn 2:7a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg6104acddd97ec3da18f651b97f248398">GuirRosF</ref>2,1 (<hi>A la mia fe… /gran peccatz avetz de me</hi>C) = Rn 2:8a («Gavaudan le Vieux»);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg66ae8ffcd0e271ec509a6e130551eab7">GausbPuicS</ref>15,50 (<hi>Faita d'un nou talh prezan /A compas et a guaran</hi>C) = Rn 2:3a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg33fe6b3a7f93fd9e8b710b7486129fab">Bern3/Gauc</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigH.html#Sg577fb4a4b9bef8c5af691250924e4d17">HarveyPPart</ref>118,4 (<hi>qu'ieu defenda /las donas a mon poder</hi>E) = Rn 2:7a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sgcc855aa78a93a2a10eee690b0bfc7051">SFoiHA</ref>20 (<hi>a lei francesca</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigE.html#Sg672081590f53b13b48d460cb4f1eeb6b">ÉvNic</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sg1d43558219f835b89b67ce44eb0fb3fa">SuchDenkm</ref>5,158 (<hi>Pilatz s'asec e ssa cadieyra, /e li autre ad una tyeyra</hi>) = Rn 2:3a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg5b17a0161999dd821d7f8bda310e075d">BarlH</ref>10,22 (<hi>formet lo cors a ssa semblansa</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg1b6a0ad474e4f1157d93e51d93c2c55b">MystRamRD</ref>1877 (<hi>saren eyssy incontinent /A mon entento</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>b.</mentioned>le moyen, l'instrument</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sgb8413bb5c97e058746eac4b44b8665ef">FolqMarsSq</ref>3,41 (<hi>A so conosc qu'ieu sui nems paoros</hi>A);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>33,14 (<hi>a las obras pareis</hi>F) = Rn 2:2a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>1,18–19 (<hi>A</hi>[K;<hi>ab</hi>F]<hi>la fina fresca color, /Al</hi>[K;<hi>ab</hi>A, F]<hi>bon pretz et a</hi>[K;<hi>ab</hi>A]<hi>la lausor, /Podon be triar la meillor</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg350fe4e214255494d3300d16699e8180">Arn2/BernBarta</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigH.html#Sg577fb4a4b9bef8c5af691250924e4d17">HarveyPPart</ref>112,68 (<hi>a zo q'om ve son tuit bon fait juzat</hi>Da);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sg07c570bf849322344ce8cae82b79bb7f">RaimVidC</ref>252 (<hi>Pren l'als cabelhs</hi>R) = Rn 2:6a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg900b85ea5195812c1eced81b3d71a403">PonsPrinh</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sgae40998e65ed75a3207caee52cbdc8e5">BartschKChr</ref>401,28 (<hi>segon que·m par atz uelh</hi>)</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg2ba50269ffa03a78a37564fa171fbf6f">AuzCassS</ref>1767 (<hi>lo forbis /a</hi>[b;<hi>ab</hi>v]<hi>peira o a fust ronhos</hi>) = Rn 2:7b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigE.html#Sg672081590f53b13b48d460cb4f1eeb6b">ÉvNic</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sg1d43558219f835b89b67ce44eb0fb3fa">SuchDenkm</ref>42,1437 (<hi>a</hi>[A;<hi>ab</hi>B]<hi>mos ueylls veg veramen /te</hi>) = Rn 2:5a</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>c.</mentioned>la manière</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>3,12 (<hi>Mout viu a gran aliscara /et a</hi>[C, M, S;<hi>ab</hi>D, H, R, a]<hi>dolor angoissoza</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgadbdbc09dda5b42940d69f46b98254a7">RaimbAurP</ref>3,12 (<hi>puech a plena vela</hi>R) = Rn 2:2b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgbea5f40952b36c95246cf4d40a8ac723">RaimbVaqL</ref>18,73 (<hi>cavalcon ab</hi>[M;<hi>y venon a</hi>R]<hi>gran joia</hi>) = Rn 2:3b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg85c10cb0aa0622ca50662910dec49b8b">MontSart</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg87a2257227538a2857619f6d407c6577">ChabPérig</ref>158,9 (<hi>a honor no podetz mais jorn viure</hi>M) = Rn 2:1b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg60571d2672b488b098379c41491ed6f4">BlacK</ref>6,21 (<hi>mi veira a so dan</hi>M) = Rn 2:2b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgd84667349c946cd4f17134ebe66946b2">LantAig</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>40a,32 (<hi>Qe tu as auta sonailha /No·l digas</hi>M)</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigN.html#Sg5554f04557f22f99d3d13c70ef0e01fa">NobLeyçD</ref>345 (<hi>li cresent bapteiavan al nom de Jeshu Xrist</hi>C) = Rn 2:2a</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>d.</mentioned>la qualification</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0f884e1577c1205c9c61721fd12ef184">BernMartiB</ref>4,45 (<hi>nuils hom a dezonor /non fes plag en drudaria</hi>E);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sgf0b9ca6e734f4882b576359a1c886407">BremRasc</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0f884e1577c1205c9c61721fd12ef184">BernMartiB</ref>9,12 (<hi>bella es et a gran douzor</hi>a1)</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgaf419e5732bf2524f430eb5e6470d5a3">GirRoussH</ref>1276 (<hi>un cheval movent at come saue</hi>'… à la crinière fauve')</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>e.</mentioned>la distribution quantitative</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>32,5 (<hi>metra a mueis e a sestiers /Aur e argen</hi>M) = Rn 2:3a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>23,57 (<hi>pres a qintals et a fais /L'aver</hi>B);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg36658b31f6ec40e225136092126b0ae7">GuilhAdA</ref>2,8 (<hi>fara·m canudir a flocs</hi>A) = Rn 2:3a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sge2486ad504f6796d29c85f4b5cbea949">PCardV</ref>65,4 (<hi>blasmes e dezonors e tracions a miliers ez a cens</hi>C) = Rn 2:3a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgcdc4dfd4b61c3bcac6893e01d4d3d386">GuilhBarraG</ref>3990 (<hi>les effans van a dos a dos</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>f.</mentioned>l'énumération distributive</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg7d21005070a823fd6af501f2929b3fc0">JaufreB</ref>1294 (<hi>un a un</hi>[A;<hi>un et un</hi>B]<hi>los avia pres</hi>) = Rn 2:3a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg436c29136324c9db18ce719ca4d736d0">JaufreBre</ref>2034 (<hi>si no·i anatz /E mot a mot</hi>[B;<hi>m. cada m.</hi>A]<hi>no li contatz</hi>) = Rn 2:3a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgcdc4dfd4b61c3bcac6893e01d4d3d386">GuilhBarraG</ref>3990 (<hi>les effans van a dos a dos</hi>)</p>
+                  <p type="bedeutabst">
+                     <mentioned>D.</mentioned>introduit, comme outil grammatical,</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>a.</mentioned>le complément d'objet indirect [de verbes transitifs directs]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>33,45 (<hi>chantatz ma chanso… a la reïna</hi>) = Rn 2:5a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg4c489560eae443e921b9250263c0bcc0">ArnMar</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg19b21a1f2da59af3d1a4050cf0054a02">GambCSal</ref>7,123–24 (<hi>a vos aurai amor coral /e a mi meteys volrai mal</hi>R) = Rn 2:7a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sgeeea39adb7d3582739a23fce7675ebf8">ArnMarB</ref>1,5 (<hi>mand' e tramet salutz a vos</hi>R) = Rn 2:2a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg7670621043150ee5791cead43f6d52b4">PRaimC</ref>4,3 (<hi>per far clartat ad autrui</hi>A) = Rn 2:1b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sge2486ad504f6796d29c85f4b5cbea949">PCardV</ref>57,26 (<hi>fas a la gent un covinent novel</hi>C) = Rn 2:3b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgbca4ae2d38bdae7dbd649c34fcd8c390">GuilhMontR</ref>14,34 (<hi>qu'a son senhor fass' en re falhimen</hi>C) = Rn 2:5b</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigE.html#Sgc43ab5a6ae624ef4718e877df807eb85">ÉvEnf2</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigE.html#Sgf36ea7fa5f1aaf3507073895a2bd7cf1">ÉvEnfGG</ref>1259 (<hi>an</hi>[éd.: corr. en<hi>a</hi>]<hi>Malet autra ves sonet</hi>P2);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg2c6429b5b6a6e9063252077c9ffe9562">LegAurT</ref>36,7 (<hi>dona la tua benedictio… an aquetz ·ij· joves</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg2c6429b5b6a6e9063252077c9ffe9562">LegAurT</ref>45,17 (<hi>baylet la an aquel</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sg6bd28a026ee002a2a935d664f678902a">SFlorB</ref>33,9 (<hi>el vodet a Dieu et an aquesta sancta dona… que…</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sgc6201beb070bc0f73e9416fde900a967">MystRouergJT</ref>395 (<hi>… l'ayga que ieu donariey /An aquels</hi>)</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">v. 1191 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgc9890d5ada718477525e97ca0df78f84">ChartPrB</ref>262,25 (<hi>eu vendei aquestas maisos… a Guillema</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sg6f179da7137366e804ac290787f0d8f8">FueroEstH</ref>8,2 (<hi>Si algun pecia lo braz o cama ad algun omne</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>b.</mentioned>le complément d'objet indirect [de verbes transitifs indirects]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg8a96407e8e80bfbca47fec66d0818229">GuilhPeitP</ref>6,24 (<hi>anc a negun no·n failli</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sgc327152f6ba47346f847a2b9f005a002">JRudP</ref>5‑1,21 (<hi>tot sia cum a Dieu platz</hi>A, B);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg7c057db158263d447c7fb92e4b5c178d">PBremRNovD</ref>19,63 (<hi>ren non val ad amor</hi>A) = Rn 2:7a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgb33e6ed2f572a373d360d340b756278d">CathAp</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgb102860774a4a4dd7a3737076df55605">Rn</ref>2:5a (<hi>Coma la pols futz al ven</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>c.</mentioned>le complément d'objet indirect [de verbes pronominaux]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg8a96407e8e80bfbca47fec66d0818229">GuilhPeitP</ref>2,3 (<hi>una domna s'es clamada de sos gardadors a mei</hi>N);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgda4d6bfd47b99e7ed444a1509ad90877">RigBarbV</ref>5,5 (<hi>no·m sai vas</hi>[I;<hi>a</hi>C, M, R, T, f]<hi>sas armas deffendre</hi>) = Rn 2:4b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgcac49c88c842b2a4c4f6be4347f6d3a4">RaimVidF</ref>1,304 (<hi>A son senhor ·I· jorn s'ofric</hi>R)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>d.</mentioned>le complément d'objet indirect [de constructions impers.]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>14,20 (<hi>Qar non es res q'a pretz aia mestier…</hi>a);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>29,1 (<hi>als baros enoia e lor pesa /D'aqesta patz</hi>B);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgbea5f40952b36c95246cf4d40a8ac723">RaimbVaqL</ref>31,82–83 (<hi>poiria nos az amdos enujar, /a me del dire, a vos del escotar</hi>C) = Rn 2:2a</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>e.</mentioned>le complément de l'attribut</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg8a96407e8e80bfbca47fec66d0818229">GuilhPeitP</ref>3,9 (<hi>anc no fo mestiers… c'a sidons estes sordeis</hi>E);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>6,18 (<hi>esquerns er a tota gen</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>1,23 (<hi>als rics es orgoillosa</hi>K);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgf6c156608fadfd04526b043680232277">GavG</ref>8,10–11 (<hi>es clars als bos entendedors, /… es escurs a selh que no sap gaire</hi>C) = Rn 2:7a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg198774d9bb675f02879dac37e437943e">PonsCapdN</ref>25,35 (<hi>a totas sui francs e fins e privatz</hi>) = Rn 2:5b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sge2486ad504f6796d29c85f4b5cbea949">PCardV</ref>49,41–42 (<hi>es enuetz als enuios /et als plazens plazers</hi>I) = Rn 2:5b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sgb211bb75fde13987697f0cf829b63f5a">PaulMarsR</ref>5,45 (<hi>es ses merce /als proensals</hi>E) = Rn 2:5b</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>f.</mentioned>l'attribut du complément d'objet direct ou du sujet</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sgf62067e08531c3b701a6f156be87e398">PVidAv</ref>5,24 (<hi>A meins me tenh que Juzieus</hi>) = Rn 2:9a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg36658b31f6ec40e225136092126b0ae7">GuilhAdA</ref>2,16 (<hi>no·m tenri'a dan /A lieis servir</hi>A);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg7f8bed493f4c237231b3117baa08d8a1">MarVent/GuiUis</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigH.html#Sg577fb4a4b9bef8c5af691250924e4d17">HarveyPPart</ref>936,39 (<hi>ieu lo jutge per dreg a traïdor</hi>E) = Rn 2:4a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sgde83ed4c2dc9a3bf311a35df2187067a">FalqRomAG</ref>14,119 (<hi>fin'amors pren a amic… lo paubre com lo ric</hi>c);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sge2486ad504f6796d29c85f4b5cbea949">PCardV</ref>40,4 (<hi>volon frances ni picartz a seignors</hi>Db) = Rn 2:4a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg5409f09b6270beb02d05b6d9c3093015">BertZorzi</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sgd303f629c0e9e181052807ebcfc84a9c">BertTrIt</ref>68,2 (<hi>Non l'auria ges a descovinenza</hi>I) = Rn 2:9a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg1f35eb8346ab6697e8041a01ed75380d">BoeciS</ref>47 (<hi>no·l uolg Boecis a senor</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgae78a8d9c9744315152fe4bea3bcfbf0">LibScintW</ref>26D,23 (<hi>Maint home sunt que no si mostrunt pas a pechadors</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>g.</mentioned>le complément d'objet «direct»</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sga5004f6d638217dbe0d043c3c0a6ecd4">1251 Bagnères</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sg3e7a49a13e73065f1747c4bd73781541">TGascL</ref>23,4 (<hi>si nulh cavalgant robaue a borzes ni a borzese</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>h.</mentioned>l'agent d'une phrase infinitive figurant comme complément d'objet de certains verbes transitifs [<hi>faire, laissar, veser, ausir</hi>, etc.]</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>17,16 (<hi>ans no·t laisses levar al ven</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg6cd6d9a74a8ae126ec94f3d9bb6da78f">GaucFaidM</ref>71,23 (<hi>c'adoncx n'aug tant a cascun de ben dir</hi>D) = Rn 2:6a («B. de Ventadour»);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg36658b31f6ec40e225136092126b0ae7">GuilhAdA</ref>16,7 (<hi>a manh nesc'… /Ai vist trop ben far son afar</hi>C) = Rn 2:6a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg342fa50c7039256ba10a91d03a7bad03">AimPegSC</ref>52,17 (<hi>a manhs homes aug Amor acuzar</hi>C) = Rn 2:1b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgcb3e39e1d0548ba6e05e9be7c12ae681">CastP</ref>1,7 (<hi>Qu'eu no·us fasa lausar a tota gen</hi>N) = Rn 2:6b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sge2486ad504f6796d29c85f4b5cbea949">PCardV</ref>31,18 (<hi>eras vei possezir /ha clercs la seingnoria</hi>I) = Rn 2:6a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg53def28d31316acf78332ba1571eb99e">BernAur</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigO.html#Sg71c4f5372c0f7d335a76b11bc0c4ed81">OrozLírRel</ref>5,37 (<hi>s'en laysset als sieus trahir e vendre</hi>C) = Rn 2:6b</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgae78a8d9c9744315152fe4bea3bcfbf0">LibScintW</ref>68C,16 (<hi>… cant li providentia de deu los sofre tormentar als felos</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sgc22feba5cdf462ef2e75d9e4974a8a80">BlandCornH</ref>695 (<hi>E te faray mangar a cans /A mos mastins &amp; a mos alans</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>i.</mentioned>l'infinitif complément d'objet de certains verbes transitifs directs</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg6cd6d9a74a8ae126ec94f3d9bb6da78f">GaucFaidM</ref>58,4 (<hi>al jorn c'om nais comenssa a morir</hi>A) = Rn 2:8b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgbea5f40952b36c95246cf4d40a8ac723">RaimbVaqL</ref>18,103 (<hi>De totas partz comenson a combatre</hi>M);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg36658b31f6ec40e225136092126b0ae7">GuilhAdA</ref>2,17 (<hi>no·m tenri'a dan /A lieis servir</hi>A)</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg2c6429b5b6a6e9063252077c9ffe9562">LegAurT</ref>276,21 (<hi>desirava fort a ssaber en qual hora nasquet Jesu Christ</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>j.</mentioned>l'infinitif régime d'une autre préposition et séparé de celle‑ci par le complément d'objet direct de l'infinitif</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg0c866cfc4eef89b309c1b13834c627eb">Marcoat</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg640cd5934296aad0bc901ac4acfd1de1">VielTrGasc</ref>3,13 et pass. (<hi>De favas a desgranar… lo vencerai</hi>I, K) = Rn 2:2b</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg7d21005070a823fd6af501f2929b3fc0">JaufreB</ref>585 (<hi>per te az aunir /O ai fait</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sgd7c5862f1764828df7ab40ec7b66e6a5">SÉnimB</ref>230 (<hi>feyron venir /rics metges per lyes a guerir</hi>)</p>
+                  <p type="bedeutabst">
+                     <mentioned>E.</mentioned>sert à former des loc. conj.</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>a.</mentioned>
+                     <hi>a so que</hi>[+ subj.] loc. conj. 'pour que, afin que'</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg229376e1a2599a49957cc8750140b522">VidaGuilhCab</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg229376e1a2599a49957cc8750140b522">VidasBS</ref>532,10 (<hi>a so q'ella·l crezes</hi>A, B);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sge54ce463b0faee817c24f198c473765b">Arithm</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sgb910de8f47f72b73876dcf13ad891603">Sesiano</ref>;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sgc042d5d23cbe36e6018d1f5dcc172e48">MystSPonsG</ref>1504 (<hi>a so que comprendre /Puissos</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>b.</mentioned>
+                     <hi>a so que</hi>[+ subj.] loc. conj. 'pourvu que'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg91e82305917d27a4c0324d95d69275be">AnonPast4</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg2145ceff1658a9e3b4600dd9b90796c9">PadenPast</ref>29,14 (<hi>a ço qu'eu non i aia dan</hi>Q)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>c.</mentioned>
+                     <hi>a so que</hi>[+ ind.] loc. conj. 'alors que'</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg97a8e29a91d5401d986337694786ab4e">MystSAntG</ref>1018 (<hi>A so que ya soy encar enfant /… non es dotor si grant /Que non my faso reverencio</hi>)</p>
+                  <p type="comment">De lat. ᴀᴅ 'à' dont le continuateur a. occ. a conservé l'essentiel des fonctions, d'où quelques décalages par rapport à la langue moderne. Vu les interférences survenues entre ᴀᴅ et ᴀʙ en lat. tard., il est difficile d'indiquer exactement la part qu'a eue ᴀʙ dans la genèse de certains tours a. occ. Nombreux sont d'autre part les contacts entre a. occ.<hi>a</hi>
+                     <hi>2</hi>et →<ref target="http://www.dom-en-ligne.de/">
+                        <hi>ab</hi>
+                     </ref>qui, maintenant en partie la concurrence entre ᴀᴅ et ᴀʙ, se manifestent surtout dans les emplois instrumentaux et modaux (cf. sous<mentioned>C. b.</mentioned>et<mentioned>c.</mentioned>), si bien qu'on peut trouver<hi>a</hi>
+                     <hi>2</hi>dans la fonction de →<ref target="http://www.dom-en-ligne.de/">
+                        <hi>ab</hi>
+                     </ref>, ainsi que →<ref target="http://www.dom-en-ligne.de/">
+                        <hi>ab</hi>
+                     </ref>(<hi>am</hi>,<hi>an</hi>) dans les emplois réservés originairement au seul<hi>a</hi>
+                     <hi>2</hi>. Ces contacts sont renforcés par les homophonies<hi>a</hi>et<hi>an</hi>, même si<hi>an</hi>en tant que variante anti‑hiatique de<hi>a</hi>
+                     <hi>2</hi>paraît soumis à des restrictions de position (devant pron. /adj. dém. en<hi>aq‑,</hi>cf. les exemples sous<mentioned>A. a.</mentioned>et<mentioned>D. a.</mentioned>). L'existence en a. occ. d'un «objet direct prépositionnel» (<mentioned>D. g.</mentioned>) n'est en général pas admise (cf. Jensen393: «no occurrences»); elle est pourtant attestée en a. béarn., cf. encore HistSainteLR,Chabaneau 298. Pour<hi>a so que</hi>, cf. lat. tard. ᴀᴅ ʜᴏᴄ ᴜᴛ (Stempel).</p>
+                  <p type="woebusmall">
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sge27f3fd722d1e9996fb5397524c05b94">REW</ref>136;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sg3bda3239c80178c9089024b13a0a189a">FEW</ref>24:129b [ᴀᴅ];<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg0074fe954a526e4a6751dbb0837bc10b">DECat</ref>1:1a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg41740289ac277c0d77c9f7b789d60037">DECH</ref>1:1a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg377c92f580b6bdead551ea50221de7eb">DEM</ref>1:1b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg241596d66efdf7e34b8246e0d4189e3c">DELP</ref>1:21a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg01866e494eca76ee318d68802ea0f7c1">LEI</ref>1:593;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sgc4534c00ebdb14023f4f538811df5209">TL</ref>1:1;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg75d772b30c38e5a0b7425a602a728ab0">Gdf</ref>1:1a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sge97e953e3cbdd92319f07a715615c009">AND2</ref>1a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg1f19eecf2dbc6aa16511868279f7b9d9">AlcM</ref>1:1a. –<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg76dab1b6fdccea3c4af2d6e534216121">Graur</ref>255–57;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sgf6810146a36ad149ca0e3e4668e51ea3">Sternbeck</ref>35–36;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sgd2709c197188889c61725cecd7e02d08">Beckmann</ref>;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sga97f9adb949911f626a7fe2791c9a587">Lewent14</ref>171–80;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sgbdeb855f9d10c7947497ffc75226cbcd">Stempel</ref>392;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg38c1fb2b1cd53756ffa55ea48efed9a6">Linder2</ref>;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg7a499d7e863fa4732327a60cea9dd768">Jensen3</ref>328, 953–58;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigN.html#Sge5f07144a271d5729b54763039d7a39b">NotRégV,Chambon</ref>341.</p>
+               </note>
+                    <gramGrp>
+                        <pos>préposition</pos>
+                    </gramGrp>
+                    <def>à</def>
+                </entry>
+                <entry n="2" xml:id="gloss_a2">
+                    <form>a</form>
+                    <form source="#DOM" type="lm" cert="high">ab</form>
+               <xr type="syn">voir <ref target="#gloss_a37">am</ref>
+               </xr>
+                </entry>
+                <entry n="3" xml:id="gloss_a3">
+                    <form rend="[]">abatre</form>
+               <form source="#DOM" type="lm" cert="high">abatre</form>
+               <note source="#DOM" type="lm">
+                  <p type="lemma">
+                     <mentioned>abatre</mentioned>
+                  </p>
+                  <p>
+                     <ref target="http://www.dom-en-ligne.de/compileCitations.php?recid=43&amp;homnr=1 target=">
+                        <hi>Citations</hi>
+                     </ref> </p>
+                  <p type="belegverw">variante(s):<hi>abater</hi>,<hi>abbatre</hi>,<hi>habatre</hi>
+                  </p>
+                  <p type="bedeutabst">
+                     <mentioned>1.</mentioned>v. tr. dir.</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>a.</mentioned>'faire tomber [d'une façon violente], renverser, assommer'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgbea5f40952b36c95246cf4d40a8ac723">RaimbVaqL</ref>18,128 (M, abs.);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg342fa50c7039256ba10a91d03a7bad03">AimPegSC</ref>44,43 (D, U) = Rn 2:198b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg198774d9bb675f02879dac37e437943e">PonsCapdN</ref>9,30 (R, abs.)</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgaf419e5732bf2524f430eb5e6470d5a3">GirRoussH</ref>7092;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgaf419e5732bf2524f430eb5e6470d5a3">GirRoussH</ref>7479 et pass.;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg68ab98cfc9cb07cced0ec0c752560a2a">CroisAlbMa</ref>161,86;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg68ab98cfc9cb07cced0ec0c752560a2a">CroisAlbMa</ref>203,110;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg7d21005070a823fd6af501f2929b3fc0">JaufreB</ref>3266 (A, B);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigN.html#Sg33bb223c428e378694647a054cd9e780">NovHer</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sg7a1b804ae7a9f329455a0356f243d51a">RickettsContr</ref>90,483;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg7222c58cce78da9ff5c107d545e9ea79">LSid</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgb102860774a4a4dd7a3737076df55605">Rn</ref>2:198b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgcdc4dfd4b61c3bcac6893e01d4d3d386">GuilhBarraG</ref>3128 (<hi>h‑</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>b.</mentioned>
+                     <hi>a. mort</hi>'assommer, tuer'</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgaf419e5732bf2524f430eb5e6470d5a3">GirRoussH</ref>7078;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sgc05398025dfed50100abea7eb3975df5">FierB</ref>4665</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>c.</mentioned>'couper [un arbre]'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg750892df475642ec5743f73cc98ba824">MarcGHP</ref>39,23 (I)</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sgead4bc7383c751e7033ff7a2642e13bf">ForsBéarnOG</ref>FG261;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg8c9246f95a57916d7dccd53606cbb7e6">ArchBPyr</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg411b64e76bb1a5ae5bbd960777df9163">LespyR</ref>1:4a (<hi>abater</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>d.</mentioned>'démolir, détruire'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg06910477538da578c4a56d96c8ec33ee">GirBornK</ref>12,42 (a1)</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgae78a8d9c9744315152fe4bea3bcfbf0">LibScintW</ref>32D,28;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgae78a8d9c9744315152fe4bea3bcfbf0">LibScintW</ref>44C,16</p>
+                  <p type="beleg">
+                     <hi>D:</hi>1359 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg59a789883d6f96174330605c4b20f3c1">Pans3</ref>
+                  </p>
+                  <p type="bedeutungsblk">
+                     <mentioned>e.</mentioned>'gauler [un arbre]'</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sgc4c0cf51180c1ed1f688c7874862f335">1417 Monein</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg893785018d20a58cf029e2e9fa6aacf8">Luc</ref>187 n. 4 (<hi>abatera</hi>fut.)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>f.</mentioned>'descendre, enlever [d'un endroit élevé]'</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sg404a356e786c6feb78a30339b4bc6d0e">SHonSRH</ref>5727 = Lv 1:3a (s. v.<hi>a.</hi>2°)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>g.</mentioned>'faire tomber [dans un état, dans une situation]'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sge156caac37db44ab257f99373661b719">GuilhFigL</ref>2,31 (B)</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigQ.html#Sg809898cbbfa503b699f67908360e67bb">QuinqSeptB</ref>12a,11</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>h.</mentioned>'rabaisser, déconsidérer'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg0870b7185679c2b71a528cdbcec43b1b">GirBornS</ref>40,24 (a1);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgbea5f40952b36c95246cf4d40a8ac723">RaimbVaqL</ref>18,104 (M) = Rn 2:198b</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>i.</mentioned>'vaincre, écraser, anéantir'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgadbdbc09dda5b42940d69f46b98254a7">RaimbAurP</ref>37,54 (C);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sga6e31a30db1a92486ff6461a87466551">GuilhSDidS</ref>13,25 (C, M, R) = Rn 2:198b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sga6e31a30db1a92486ff6461a87466551">GuilhSDidS</ref>13,29 (A);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg0870b7185679c2b71a528cdbcec43b1b">GirBornS</ref>71,69 (Sg);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sga51a9f5a59a542030a6f3b7d684fbbde">TomPalF</ref>3,60 (Dc);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sge2486ad504f6796d29c85f4b5cbea949">PCardV</ref>55,21 (I) = Rn 2:198b</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg68ab98cfc9cb07cced0ec0c752560a2a">CroisAlbMa</ref>203,49;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sgcd2c125db08b0efe112af43c41caf5e9">MystRouergJT2</ref>285;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigV.html#Sg5dc99c42574cecdcad94bfe0ff7e7851">VergCunsD</ref>91b</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>j.</mentioned>'réduire, raccourcir'</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg331c4ac2f23ad5b43c39cd5845724042">LeysAm2A</ref>1278;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg331c4ac2f23ad5b43c39cd5845724042">LeysAm2A</ref>1567 et pass.</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>k.</mentioned>'dévaloriser [une monnaie]'</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg8c9246f95a57916d7dccd53606cbb7e6">ArchBPyr</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg411b64e76bb1a5ae5bbd960777df9163">LespyR</ref>1:4a</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>l.</mentioned>'décompter'</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sgb02feb57884cdf3949e6e1eeedd5f766">BrevAmR2</ref>6303 = Rn 2:198b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg66639715c45423dad2d1ac777002f927">DoctrTr</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sga8fcee0e937ec3153398d52b75833219">CuraDoctrTr</ref>170,550 = Lv 1:3a (s. v.<hi>a.</hi>1°);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sgb67aee3d8cb8ff05ee9f2600d6e917b5">AbacoL</ref>200,27 et pass.</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg81eb14a12756f9ed2d84f85442b18df0">1285 Pamplona</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgda5a23dc8c96c76725a9872a4f3bca60">Cierbide</ref>205 (<hi>abb‑</hi>); 14es. ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sgce227799e35fa8732533ec0ca8a887ec">ManConsLimS</ref>88,15; 1351 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:59,12;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg70d5b28706a11d8c8dabad3559678f29">LCBonisF</ref>1:33,23;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg70d5b28706a11d8c8dabad3559678f29">LCBonisF</ref>2:58,25;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg70d5b28706a11d8c8dabad3559678f29">LCBonisF</ref>2:330,24 et pass.; 1359 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:63,16 (abs.); 1381/82 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgf5bb5bb625b20ceda1b19b23daa848b2">CConsAlbiV2</ref>2:8,152 et pass.; 1400/01 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sgb1c3e060eb840fb5f020084c786f113e">ThesSSpG</ref>24,19; 1422/23 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sgb1c3e060eb840fb5f020084c786f113e">ThesSSpG</ref>65v,24</p>
+                  <p type="bedeutabst">
+                     <mentioned>2.</mentioned>v. intr.</p>
+                  <p type="bedeutungsblk">'se dévaloriser [en parlant d'une monnaie]'</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">1183 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgc9890d5ada718477525e97ca0df78f84">ChartPrB</ref>205,10;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">v. 1145 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgc9890d5ada718477525e97ca0df78f84">ChartPrB</ref>42,5;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">1174 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgfa3481b9a7d2462a58951d1697676168">ChartPrB2</ref>409,6;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">1186 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgfa3481b9a7d2462a58951d1697676168">ChartPrB2</ref>485,6 (<hi>c'abbatia</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sga480e20d9a4aeb77ed6e048d0fe8f8d9">1189 Millau</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgfa3481b9a7d2462a58951d1697676168">ChartPrB2</ref>498,8 (<hi>c'abbatiu</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">1190 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgc9890d5ada718477525e97ca0df78f84">ChartPrB</ref>242,7;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">1191 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgc9890d5ada718477525e97ca0df78f84">ChartPrB</ref>259,5;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sga480e20d9a4aeb77ed6e048d0fe8f8d9">1192 Millau</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgfa3481b9a7d2462a58951d1697676168">ChartPrB2</ref>511,7;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">1193 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgc9890d5ada718477525e97ca0df78f84">ChartPrB</ref>272,4 (<hi>abb‑</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">1194 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgc9890d5ada718477525e97ca0df78f84">ChartPrB</ref>279,13;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">1196 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgfa3481b9a7d2462a58951d1697676168">ChartPrB2</ref>523,5;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgfa6be101b5b2c1a847ad929d623610df">1199 Rouergue</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgfa3481b9a7d2462a58951d1697676168">ChartPrB2</ref>533,13</p>
+                  <p type="bedeutabst">
+                     <mentioned>3.</mentioned>v. pr.</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>a.</mentioned>'s'écrouler'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigU.html#Sgf2622454d348854e88015e60adeaf798">UcCat</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sg1d01fd5b22d474f998ec8aec2b51888a">RiegerTr</ref>24,17 (D)</p>
+                  <p type="beleg">
+                     <hi>D:</hi>1287 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg215c2aab37fa347b1b2f04f443c5ac64">ChartCahorsD</ref>12,36</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>b.</mentioned>'se jeter, s'élancer'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sga6e31a30db1a92486ff6461a87466551">GuilhSDidS</ref>13,27 (C);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>41,21 (M) = Lv 1:3b (s. v.<hi>a.</hi>4°);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>41,26 (M) = Lv 1:3b (s. v.<hi>a.</hi>4°);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg8940564e369fc0353bb1ecd4c7eb86ee">BernPrad</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sge86755c54a34675269758af2f3bb23a9">BernVentA</ref>307,29 (C) = Rn 2:198b («B. de Ventadour»)</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg68ab98cfc9cb07cced0ec0c752560a2a">CroisAlbMa</ref>19,12</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>c.</mentioned>'survenir [en parlant de la chaleur]'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>41,5 (M) = Lv 1:3b (s. v.<hi>a.</hi>3°)</p>
+                  <p type="comment">De lat. tard. *ᴀᴅ-ʙᴀᴛᴛ(ᴜ)ᴇ̆ʀᴇ 'abattre, mettre à bas'. L'inf. ᴀʙʙᴀᴛᴛᴇ̆ʀᴇ, qui fournit la base des formes romanes, est attesté depuis le 6es. (Lex Salica).</p>
+                  <p type="woebusmall">
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sge27f3fd722d1e9996fb5397524c05b94">REW</ref>11;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sg3bda3239c80178c9089024b13a0a189a">FEW</ref>24:16b [ᴀʙʙᴀᴛᴛᴜᴇ̆ʀᴇ];<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg0074fe954a526e4a6751dbb0837bc10b">DECat</ref>1:731a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg41740289ac277c0d77c9f7b789d60037">DECH</ref>1:545a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg377c92f580b6bdead551ea50221de7eb">DEM</ref>1:69b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg241596d66efdf7e34b8246e0d4189e3c">DELP</ref>1:31a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg01866e494eca76ee318d68802ea0f7c1">LEI</ref>1:62;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg23e7356311264b6db05bbfc0ff41882f">DAO</ref>81;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sgc4534c00ebdb14023f4f538811df5209">TL</ref>1:40;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg75d772b30c38e5a0b7425a602a728ab0">Gdf</ref>8/2:11c;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sge97e953e3cbdd92319f07a715615c009">AND2</ref>7b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg1f19eecf2dbc6aa16511868279f7b9d9">AlcM</ref>1:20a. –<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgbb229576b657f81dd09275d3e2fb86f2">Cnyrim</ref>309;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sgf8c7b109a6cf0947d777298097d8f6c7">Fexer</ref>57.</p>
+                  <p type="deriv">♦<ref target="http://www.dom-en-ligne.de/">
+                        <hi>abatemen</hi>
+                     </ref>,<ref target="http://www.dom-en-ligne.de/">
+                        <hi>abatut</hi>
+                     </ref>,<ref target="http://www.dom-en-ligne.de/lem/zzzzz.htm">
+                        <hi>dabatre</hi>
+                     </ref>
+                  </p>
+               </note>
+                    <gramGrp>
+                        <pos>verbe</pos>
+                        <subc>transitif</subc>
+                    </gramGrp>
+                    <form xml:id="gloss_a3_1" ana="ind. impft. 3e pers. pl.">abationt</form>
+                    <form xml:id="gloss_a3_2" ana="ind. ps. 3e pers. pl.">abatieront</form>
+                    <def>démolir, descendre</def>
+                </entry>
+                <entry n="4" xml:id="gloss_a4">
+                    <form>abitan</form>
+               <form source="#DOM" type="lm" cert="high">abitan</form>
+               <note source="#DOM" type="lm">
+                  <p type="lemma">
+                     <mentioned>abitan</mentioned>
+                  </p>
+                  <p>
+                     <ref target="http://www.dom-en-ligne.de/compileCitations.php?recid=104&amp;homnr=1 target=">
+                        <hi>Citations</hi>
+                     </ref> </p>
+                  <p type="belegverw">variante(s):<hi>abitant</hi>,<hi>habitan</hi>,<hi>habitant</hi>,<hi>havitant</hi>
+                  </p>
+                  <p type="bedeutabst">
+                     <mentioned>1.</mentioned>adj.</p>
+                  <p type="bedeutungsblk">'[opp. à<hi>forestier</hi>] qui habite le lieu'</p>
+                  <p type="beleg">
+                     <hi>D:</hi>1432 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:142,10 (<hi>h‑</hi>); 1435 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:158,10–11 (<hi>h‑</hi>); 1472 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:217,30 et pass. (<hi>h‑</hi>)</p>
+                  <p type="bedeutabst">
+                     <mentioned>2.</mentioned>n. m.</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>a.</mentioned>'habitant, celui qui a son domicile [quelque part], celui qui vit [quelque part]'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg6c21e7e40fdd22193f576ec2240f0759">GuilhGalh</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg9a627dcccc4f8cba1623849c6f7fa711">JeanrJoies</ref>39,52</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgc00f4e1c95fcf42d3f9c0af6c2b78210">GestaKarS</ref>1108 (<hi>h‑</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigE.html#Sga0e55e3b92a79a776a056dd33f4f6fe0">ElucV</ref>7,1 (<hi>h‑</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigE.html#Sga0e55e3b92a79a776a056dd33f4f6fe0">ElucV</ref>124,3 et pass. (<hi>h‑</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0036d57e1b08b46834099b2e44756eb0">BibCarpN</ref>143vb et pass. (<hi>‑nt</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigN.html#Sg0bb8fe847744c64d634b629a362f2f56">NTestZurS</ref>396v et pass. (<hi>habitant</hi>)</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sgf7a016ccc68129800e26cd2fd7c89281">1265 Doat</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgb102860774a4a4dd7a3737076df55605">Rn</ref>3:524a (<hi>h‑</hi>, s. v.<hi>‑ar</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigI.html#Sg475c45312f8e9215721e14273282a525">InvConsM</ref>18 (<hi>habitant</hi>); 1329 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg16d19ac35344da54db4f0ee1d27acaec">LVertLacG</ref>127,14 (<hi>h‑</hi>); v. 1378 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:96,8–9 (<hi>h‑</hi>); 1432 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg59a789883d6f96174330605c4b20f3c1">Pans3</ref>(<hi>‑nt</hi>); 1439 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:174,26; 1439 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:171,18 et pass. (<hi>habitant</hi>); 1439 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:171,32 et pass. (<hi>‑nt</hi>); 1449 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:187,26 (<hi>h‑</hi>); 1449 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>5:30,17 (<hi>habitant</hi>); 1453 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:193,23 et pass. (<hi>h‑</hi>); 1454 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:194,7 et pass. (<hi>habitant</hi>); 1461 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>1:97,17 (<hi>habitant</hi>); 1466 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:205,35 (<hi>habitant</hi>); 1472 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:217,12 et pass. (<hi>habitant</hi>); 1472 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:217,28 et pass. (<hi>h‑</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg1a0f4f81ac7296325198847ff952a246">1472 Morlaas</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg6bf66e8ec92d48f3f8d0d3b63415ad7d">CartOssT</ref>354,43 (<hi>havitant</hi>B); 1483 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg44d53ff0177ac1a46e017a1801aafa82">LCPauT</ref>56,24 (<hi>havitant</hi>); 1493 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:244,5 et pass. (<hi>habitant</hi>); 1498 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:248,20 (<hi>‑nt</hi>); 1498 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:248,21 (<hi>habitant</hi>); 1513 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg44d53ff0177ac1a46e017a1801aafa82">LCPauT</ref>67,21 (<hi>havitant</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg44cf4a387317e988b46fbfd1f498d6b1">ProcGaffiéC</ref>97,86v et pass. (<hi>habitant</hi>)</p>
+                  <p type="bedeutungsblk">
+                     <mentioned>b.</mentioned>
+                     <hi>a. de alc.</hi>'hôte de qn, celui qui demeure chez qn'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sg6e398d5c56f457df419b02fc0cd9d321">RaimGaucR</ref>3,16 (C) = Rn 3:524a (s. v.<hi>habitar</hi>)</p>
+                  <p type="comment">P. pr. de →<ref target="http://www.dom-en-ligne.de/">
+                        <hi>abitar</hi>
+                     </ref>.</p>
+                  <p type="woebusmall">∅<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sg3bda3239c80178c9089024b13a0a189a">FEW</ref>4:368b [ʜᴀʙɪᴛᴀʀᴇ];<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg41740289ac277c0d77c9f7b789d60037">DECH</ref>3:295a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg241596d66efdf7e34b8246e0d4189e3c">DELP</ref>3:197b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg08e8a41ce5ff86a822afa9f5584fea93">DELI</ref>5b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sgfb254b847e8118750d5408d031fbccbb">DEI</ref>11a.<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sgc4534c00ebdb14023f4f538811df5209">TL</ref>1:52;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg75d772b30c38e5a0b7425a602a728ab0">Gdf</ref>9:740b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg1f19eecf2dbc6aa16511868279f7b9d9">AlcM</ref>6:483b. –<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sg08e10f65c6af92e344be2bdb3e41bd67">Rigaudière</ref>1:112–115.</p>
+               </note>
+                    <gramGrp>
+                        <pos>nom</pos>
+                        <gen>masculin</gen>
+                    </gramGrp>
+                    <def>habitant</def>
+                </entry>
+                <entry n="5" xml:id="gloss_a5">
+                    <form>abrudor</form>
+                    <form source="#DOM" type="lmlv" cert="high">obradọr2</form>
+                    <xr type="syn">voir <ref target="#gloss_o7">obrador</ref>
+               </xr>
+                </entry>
+                <entry n="6" xml:id="gloss_a6">
+                    <form>abril</form>
+               <form source="#DOM" type="lm" cert="high">abril</form>
+               <note source="#DOM" type="lm">
+                  <p type="lemma">
+                     <mentioned>abril</mentioned>
+                  </p>
+                  <p>
+                     <ref target="http://www.dom-en-ligne.de/compileCitations.php?recid=213&amp;homnr=1 target=">
+                        <hi>Citations</hi>
+                     </ref> </p>
+                  <p type="belegverw">variante(s):<hi>abrel</hi>,<hi>abri</hi>,<hi>abrial</hi>,<hi>abriel</hi>,<hi>abrieu</hi>,<hi>abriol</hi>,<hi>abriu</hi>,<hi>abrul</hi>,<hi>abryl</hi>,<hi>aprial</hi>,<hi>aprieu</hi>,<hi>april</hi>,<hi>aril</hi>,<hi>auriu</hi>
+                  </p>
+                  <p type="bedeut">n. m.</p>
+                  <p type="bedeutungsblk">'avril'</p>
+                  <p type="beleg">
+                     <hi>T:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sgdcfb7fab5631721ea577de5e2b42173a">MarcE</ref>1 (E;<hi>‑iu</hi>A, C, K, N, z;<hi>‑ieu</hi>R);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigM.html#Sg750892df475642ec5743f73cc98ba824">MarcGHP</ref>29,1 (<hi>‑iu</hi>A) = Rn 6:2a = Lv 1:8a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgda4d6bfd47b99e7ed444a1509ad90877">RigBarbV</ref>1,11 (I, M, R, U, a1);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg0870b7185679c2b71a528cdbcec43b1b">GirBornS</ref>38,4 (K, R);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg0870b7185679c2b71a528cdbcec43b1b">GirBornS</ref>61,28 (B;<hi>‑ul</hi>D);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sga613832f9d1ee11f23edca01f7870c15">ArnDanE</ref>4,8 (A, Da);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sga5d6e2b54e4763a8323a6df553b4743b">ArnDanZ</ref>9 (ψ);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sgeeea39adb7d3582739a23fce7675ebf8">ArnMarB</ref>1,186 (<hi>‑ieu</hi>R;<hi>‑iu</hi>L, N, c;<hi>auriu</hi>G) = Lv 1:8a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sgbb198567abf175cb446ee5579bd26732">ArnMarJ</ref>17,2 (C, R) = Rn 2:18a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>8,1 (B);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0973df36b1186c2445fefee4b98701d9">BertrBornG</ref>18,27 (A);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg83e5023aaa07041decc460ad0ce8bf02">GuirCal</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg1fb1619ca47f7545655af2d5cc7ae11a">JeanrTrGasc</ref>66,45 (C);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgcac49c88c842b2a4c4f6be4347f6d3a4">RaimVidF</ref>1,1 (R);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sgad7c33cb03a3c79c66ae885362af2771">RaimVidT3</ref>18 (C,ψ);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg374db6c4bc2e36be7a8d383e25c95c8b">LanfCigB</ref>12,11 (I);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sge7e25293486de105d27ed00a945cb9ec">GuilhAutpP</ref>2,1 (C);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sgf0b9ca6e734f4882b576359a1c886407">BremRasc</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg0f884e1577c1205c9c61721fd12ef184">BernMartiB</ref>9,46 (a1);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sgbcc94c1c551e7409189c6efed829bbae">JoanEstV</ref>4,2 (C);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sgeba6bd11ab855c9109dbb8b0e025b19c">AnonPastL</ref>1 (<hi>april</hi>f, corr. à la rime en<hi>aprieu</hi>) = Lv 1:8a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg2fd01ee5fa1870a07ef6f88438498837">PBruelh</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigJ.html#Sg9a627dcccc4f8cba1623849c6f7fa711">JeanrJoies</ref>52,31 (<hi>‑iel</hi>) = Lv 1:8a</p>
+                  <p type="beleg">
+                     <hi>L:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgaf419e5732bf2524f430eb5e6470d5a3">GirRoussH</ref>5028 (<hi>abri</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sgaf419e5732bf2524f430eb5e6470d5a3">GirRoussH</ref>6772 (<hi>aril</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg817ba3c37d133e57017c1e21a2b26e9c">GirRoussHo</ref>5972;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sgce05a173e46acff00a1764e2ee75af3c">DonPrM</ref>2470;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigS.html#Sg404a356e786c6feb78a30339b4bc6d0e">SHonSRH</ref>1013</p>
+                  <p type="beleg">
+                     <hi>D:</hi>
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg1eb38aec13a1924b06965b63b66600fd">1236 Luz</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sg3e7a49a13e73065f1747c4bd73781541">TGascL</ref>19,19; 1257‥ ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgf746a19c8fb567433047bfd4831ef6a4">ChapPMarsC</ref>208,64.33 (<hi>‑ial</hi>); 1258/59 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgb0d23ff3c5554afff32f99cc3599a0bd">CConsMontfL</ref>A41;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg57762fd6633c01218c1a166fb94974fc">LPrivManIC</ref>31,16;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgce1076414c0d9aed7d8ab61623093a3e">LCBlasiH</ref>15r,5 et pass.; 1336 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:31,24 (<hi>‑yl</hi>); 1349 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:33,28 et pass. (<hi>‑iel</hi>); 1352 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:64,10; 1361 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg506f1936e0be9df382799d71255eb8ea">DocGévB</ref>261,8 (<hi>‑iel</hi>); 1368/69 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sgf5bb5bb625b20ceda1b19b23daa848b2">CConsAlbiV2</ref>1:39,40 et pass. (<hi>‑ial</hi>); 1375 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:84,43 (<hi>‑iel</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgd7e8cea896e6d8cdb79936e0b5985eff">LMemMascB</ref>1r (<hi>‑iel</hi>) = Lv 1:8a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg2ebe770c33582849461e6bff04636549">CatChapM</ref>236 (<hi>‑iel</hi>) = Lv 1:8a; 1388 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgfcae794b349d9b5ec58cb41b573eee9e">LCOlivB</ref>152,11 et pass. (<hi>‑iel</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg6ccc8458b2235a3ba597a4ea009dbadd">CConsHermDT</ref>71 (<hi>‑ial</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg6ccc8458b2235a3ba597a4ea009dbadd">CConsHermDT</ref>72 (<hi>‑ial</hi>); 1400/01 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sgb1c3e060eb840fb5f020084c786f113e">ThesSSpG</ref>3,3 et pass.;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigN.html#Sg57d4f08c73fba4ed60fd28c519bfadd3">1402‥30 Narbonne</ref>⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigB.html#Sg275a254f0b492ae282650a6ff6fa1ffd">Blanc4</ref>93 (<hi>‑ial</hi>); 1422/23 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sgb1c3e060eb840fb5f020084c786f113e">ThesSSpG</ref>63,14 et pass.; 1429 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg6d01e5e0fa4d89ad853fa92bae9e84e3">ArtBéarnR</ref>300,4 (<hi>april</hi>); 1432 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:138,28 et pass.; 1434/35 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigC.html#Sg3a850c359490235547760138ad6adbf4">CConsMontV</ref>66 et pass. (<hi>‑iel</hi>); 1446 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:185,41 (<hi>‑iel</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg94c3d0fda9e047d82f7609979e070b56">LRecAutOR</ref>43 et pass. (<hi>‑ial</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg94c3d0fda9e047d82f7609979e070b56">LRecAutOR</ref>52 (<hi>aprial</hi>); 1480‥83 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg44d53ff0177ac1a46e017a1801aafa82">LCPauT</ref>55,15 (<hi>‑iu</hi>); 1483 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg44d53ff0177ac1a46e017a1801aafa82">LCPauT</ref>55,31 (<hi>april</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgb811292352b41e89f7cef6ee587f07cd">LJFazyM</ref>130 et pass. (<hi>‑iol</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgb811292352b41e89f7cef6ee587f07cd">LJFazyM</ref>626 (<hi>‑el</hi>);<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sgb811292352b41e89f7cef6ee587f07cd">LJFazyM</ref>636 (<hi>‑el</hi>); 1507 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg44d53ff0177ac1a46e017a1801aafa82">LCPauT</ref>65,23 (<hi>april</hi>); 1518 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg44d53ff0177ac1a46e017a1801aafa82">LCPauT</ref>75,18 (<hi>‑iu</hi>); 1518 ⊂<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigP.html#Sg89cfe234536cbadb7c25e213b9ac8366">Pans</ref>2:256,36 (<hi>‑yl</hi>)et pass.</p>
+                  <p type="comment">De lat. ᴀᴘʀɪ̄ʟɪѕ 'avril'. Chez les troubadours,<hi>a.</hi>, souvent joint à →<ref target="http://www.dom-en-ligne.de/">
+                        <hi>mag</hi>
+                     </ref>,<hi>mai</hi>, désigne le printemps et s'oppose à →<ref target="http://www.dom-en-ligne.de/">
+                        <hi>ivern</hi>
+                     </ref>.</p>
+                  <p type="verweis">→<ref target="http://www.dom-en-ligne.de/">
+                        <hi>abrilh</hi>
+                     </ref>
+                  </p>
+                  <p type="woebusmall">
+                     <ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigR.html#Sge27f3fd722d1e9996fb5397524c05b94">REW</ref>562;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sg3bda3239c80178c9089024b13a0a189a">FEW</ref>25:59a [ᴀᴘʀɪ̄ʟɪѕ];<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg0074fe954a526e4a6751dbb0837bc10b">DECat</ref>1:18b;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg41740289ac277c0d77c9f7b789d60037">DECH</ref>1:22a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg377c92f580b6bdead551ea50221de7eb">DEM</ref>1:210a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigD.html#Sg241596d66efdf7e34b8246e0d4189e3c">DELP</ref>1:47a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigL.html#Sg01866e494eca76ee318d68802ea0f7c1">LEI</ref>3:361;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigT.html#Sgc4534c00ebdb14023f4f538811df5209">TL</ref>1:782;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigG.html#Sg75d772b30c38e5a0b7425a602a728ab0">Gdf</ref>8/2:262a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sge97e953e3cbdd92319f07a715615c009">AND2</ref>271a;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigA.html#Sg1f19eecf2dbc6aa16511868279f7b9d9">AlcM</ref>1:55b. –<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigF.html#Sgf8c7b109a6cf0947d777298097d8f6c7">Fexer</ref>58–59;<ref type="Sg" target="http://www.dom-en-ligne.de/sig/SigZ.html#Sg2ad065dfcae895c97348e6c42e129993">Ziltener</ref>8408.</p>
+               </note>
+                    <gramGrp>
+                        <pos>nom</pos>
+                        <gen>masculin</gen>
+                    </gramGrp>
+                    <def>avril</def>
+                </entry>
+                <!-- entrée supprimée dans les épreuves <entry n="666" xml:id="gloss_p39"> <form>pere</form> <xr>voir <ref>permes</ref></xr> </entry> -->
+                <!-- JBC: traitements des saints à voir -->
+                <!-- JBC: fin des saints -->
+                <!-- JBC: c'est moi, ou il y a 5 entrées qui ont sauté ici ??? -->
+                <!-- JBC: ici aussi ?? -->
+                <!-- c'est un doublon <entry n="976" xml:id="gloss_t25"> <form>teuleta</form> <gramGrp> <pos>nom</pos> <gen>féminin</gen> </gramGrp> <def>sorte de pâtisserie</def> </entry> -->
+                <!-- Sous à ajouter aussi -->
+                <!-- JBC: je ne prends pas en compte ici les simples abréviations de prénom, très nombreuses.
+                La forme de référence n'utilise pas, pour le moment, de dictionnaire ou liste normalisée
+                À rajouter:
+                Chatart => Chatart
+                Jo. > Joan
+                Jonet > Jonet
+                Michel > Michel
+                -->
+                <!-- Chanonac ? -->
+                <!-- aj: Felip -->
+                <!-- Peronet à ajouter -->
+                <!-- Raol à ajouter -->
+                <!-- +Ugonet -->
+                <!-- JBC: idem, pas de dictionnaire de référence pour le moment. 
+                De la même manière que pour les prénoms, j'ai pu en rater certains
+                qui se retrouvent alors dans la liste des noms de famille ou noms mal identifiés
+                -->
+                <!-- 
+                Artés (Artois): Artẹs
+                -->
+            <!-- Et tous les noms qui ne vont pas ailleurs, où qui devraient y être et que j'aurais ratés -->
+                <!--<entry>
+                    <form>Espitaleirs</form>
+                    <form source="none" type="lm" cert="low">Espitaleirs</form>
+                    <gramGrp>
+                        <pos>nom</pos>
+                        <subc>propre</subc>
+                        </gramGrp>
+                        <re>
+                            <form>Espitaleiros</form>
+                            <gramGrp>
+                                <pos>nom</pos>
+                                <subc>propre</subc>
+                            </gramGrp></re>
+                </entry>-->
+            </div>
+            <div xml:id="noms" subtype="article">
+                <head>Index de noms propres</head>
+                <p> Cet index donne tous les noms propres du texte avec toutes leurs occurrences. La
+                    forme citée est normalement celle du cas régime. Les noms de personne comportent
+                    les éléments suivants : surnom, nom de baptême (ou initiale), titre (entre
+                    parenthèses), occupation. Dans certains cas nous indiquons si la personne
+                    concernée a occupé le poste de consul, ou si elle a été présente à une reddition
+                    annuelle des comptes. Là où un nom se retrouve dans les rôles de taille
+                    contemporains, nous ajoutons le quartier de domicile (<gloss>Saulnerie,
+                        Vacherie, Moulins, Molles</gloss>) du contribuable en question. Un
+                    astérisque renvoie le lecteur aux notes.</p>
+                <list>
+                    <item xml:id="A_0">
+                  <name>Adam (maistre)</name>
+                        <ref target="#CC5.65">5.65</ref>
+                        <gloss>avocat</gloss>.</item>
+                    <item xml:id="A_1">
+                  <name>Arbers</name>
+                        <ref target="#CC1.160">1.160</ref> ; <hi>voir <ref target="#C_204">Chasluz</ref>
+                  </hi>.</item>
+                </list>
+            </div>
+            <div xml:id="notes" subtype="article">
+                <head>Notes</head>
+                <note xml:id="fn1" n="1">On trouvera des renseignements sur la famille de Bornet
+                    dans <bibl>Tardieu, <title>Histoire de la ville de Montferrand</title>, p.
+                        76.</bibl>
+            </note>
+                <note xml:id="fn2" n="2">Les Mazoeir étaient une vieille famille montferrandaise qui
+                    connut une notoriété assez grande au XIV<hi rend="sup">e</hi> siècle, tant à
+                    Riom qu'ailleurs. Voir <bibl>J. Teyssot, <title level="a">« Topographie ...
+                            »</title>, p. 164-166</bibl>, et <bibl>A. Tardieu, <title>Histoire de la
+                            ville de Montferrand</title>, p. 86</bibl>.</note>
+                <note xml:id="fn3" n="3">Le sens semble être que les consuls rendent à B. Patriarcha
+                    une somme de 25 sous que celui-ci avait empruntée auparavant pour une affaire
+                    concernant Jo. Forneir.</note>
+                <!-- 12-07-2006 : Refaire le renvoi à l'introduction lorsqu'elle sera encodée. -->
+            </div>
+        </back>
+    </text>
+</TEI>

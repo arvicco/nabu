@@ -11,6 +11,8 @@ require "tmpdir"
 # rebuild, builder refresh, and after aes/aed syncs (the 84000→Derge
 # title-crosswalk mold).
 class AesAedTitlesTest < Minitest::Test
+  include BuilderWindowLaw
+
   FIXTURES_ROOT = Nabu::TestSupport::FIXTURES_ROOT
 
   ARCH = "urn:nabu:aes:bbawarchive:26BP5JT5RZEDHDDU2R5TMUBD24"
@@ -77,4 +79,10 @@ class AesAedTitlesTest < Minitest::Test
     assert_equal 0, result.titled
     assert_nil titles[ARCH]
   end
+
+  def builder_law_catalog = @catalog
+
+  def builder_law_build!(db) = Nabu::AesAedTitles.new(catalog: db, canonical_dir: @canonical).run
+
+  def builder_law_rows(db) = db[:documents].exclude(title: nil)
 end

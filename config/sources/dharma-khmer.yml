@@ -16,3 +16,5 @@ dharma-khmer:   # P92-1, the SEA desk anchor
   # attic earns its keep). Line-grain prose / pada-grain verse; the
   # unknown-language net quarantines new codes loudly. First sync
   # owner-fired; ~150 MB repo, texts/xml cone far smaller.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

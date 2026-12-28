@@ -16,3 +16,5 @@ sjw:
   # the manifest string now quotes the new wording). Class unchanged:
   # attribution, credit the institute.
   license_watch: https://www.data.go.kr/data/15064218/fileData.do
+  tier: core
+  tier_reason: "record: the daily records of the Royal Secretariat, state records"

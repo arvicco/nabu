@@ -17,7 +17,7 @@ module Nabu
         "attestations with that morphology, each hit showing the decoded evidence). Add `near` " \
         "for PROXIMITY — keep only hits where that term sits within `window` words (default " \
         "#{SEARCH_DEFAULT_WINDOW}, 0=adjacent) of query (or lemma, expanded to its surface " \
-        "forms) in the SAME passage, order-independent; both matched terms are bracketed in the " \
+        "forms) in the SAME passage, order-independent; both matched terms are marked ⟪so⟫ in the " \
         "snippet (near does not compose with morph). The date, place, kind, facet, lect and script " \
         "filters compose with query, lemma and near alike; `sort: \"date\"` serves lemma hits " \
         "oldest first, each with its document's `date`. Hits are " \
@@ -128,6 +128,11 @@ module Nabu
                                  "hit carries; nabu_status lists the held slugs) — the CLI's --source. " \
                                  "Composes with every lane except similar_to; an unknown slug is refused " \
                                  "naming the held ones (never an empty page)." },
+          tier: { type: "string", enum: Query::TierScope::TIERS,
+                  description: "Which part of the library plain text search reads: core (the default — " \
+                               "everything outside the printed books of 1500–1800, such as EEBO and the " \
+                               "early-print collections), print (those printed books alone) or all. A named " \
+                               "source reads its own tier. Plain text search only." },
           axis: { type: "string",
                   description: "Scope hits to the member sources of a research axis (config/axes.yml — " \
                                "the library's desks, e.g. classical, slavic, epigraphy) or a functional " \
@@ -152,7 +157,8 @@ module Nabu
                                      "classes, comma-joined — artifact (the source's own artifact/" \
                                      "typed date), attributed (a reference work's date of the " \
                                      "object, e.g. a manuscript list's century), composition " \
-                                     "(attributed author-era dating), " \
+                                     "(the work's own date or attributed era), lifetime (the " \
+                                     "author's life span — it bounds the work, never its date), " \
                                      "edition (a print/edition year), silver (a model ESTIMATE, " \
                                      "never an upstream claim). Composes with from/to/century: " \
                                      "`date_basis: \"artifact\"` holds out author-era datings. An " \
@@ -225,7 +231,7 @@ module Nabu
                                 "present-only `pattern` key says how a starred fragment was read. " \
                                 "Plain (non-fuzzy) text search refuses a leading/inner * or a ? " \
                                 "wildcard as a usage error. Hits carry a folded `snippet` " \
-                                "with the match bracketed; `coverage` lists the sources the index " \
+                                "with the match marked ⟪so⟫; `coverage` lists the sources the index " \
                                 "covers. Composes with lang/license/from/to/century/date_basis/" \
                                 "place/kind/facets/limit only." },
           translations: { type: "boolean", default: false,
@@ -234,13 +240,13 @@ module Nabu
                                        "against the translations held in passage ANNOTATIONS " \
                                        "(coptic, cdli/ebl #tr, hittite-glossed trans_de, corph, …); " \
                                        "hits are the ORIGINAL passages, each naming the matched " \
-                                       "`layer` with a bracketed `snippet` of it — AND against the " \
+                                       "`layer` with a `snippet` of it, the match marked ⟪so⟫ — AND against the " \
                                        "translations held as SIBLING EDITIONS (the Perseus English " \
                                        "beside the Greek/Latin, the -en editions of the inscription " \
                                        "and papyrus corpora): `edition_matches` are the ORIGINAL " \
                                        "passages each matching translation line aligns to (the " \
                                        "pairing nabu_show `parallel` draws), with `translation_urn`, " \
-                                       "`translation_language`, a bracketed `snippet` of the line and " \
+                                       "`translation_language`, a `snippet` of the line (matches marked ⟪so⟫) and " \
                                        "`covers_first`/`covers_last` (the span of the original it " \
                                        "covers); `edition_coverage` lists the sources searched. Give " \
                                        "lang (the original's language). Composes with lang/license/" \
@@ -253,7 +259,7 @@ module Nabu
                                       "spellings, regularized/normalized/diplomatic spellings, " \
                                       "margin notes, footnotes, editors' notes — each folded by " \
                                       "its own language); hits are the passages, each naming the " \
-                                      "matched `layer` with a bracketed `snippet` of it. Composes " \
+                                      "matched `layer` with a `snippet` of it, matches marked ⟪so⟫. Composes " \
                                       "with lang (the passage's language)/license/limit only." },
           sense: { type: "string",
                    description: "Sense desk (the CLI's `nabu sense TERM`): a sense id (59344, or " \
@@ -303,6 +309,13 @@ module Nabu
                                "automatic (silver) lemmatization." },
           limit: { type: "integer", minimum: 1, maximum: SEARCH_MAX_LIMIT,
                    default: SEARCH_DEFAULT_LIMIT, description: "Maximum hits returned." },
+          offset: { type: "integer", minimum: 0, default: 0,
+                    description: "Hits to skip first, in the page's order (the next page: offset + limit). " \
+                                 "Query or lemma; not with count." },
+          total: { type: "boolean", default: false,
+                   description: "Also return `total`, the exact number of matching passages under the " \
+                                "filters (as count gives it), beside the page. Query or lemma; not with " \
+                                "near/words/scan/count." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
         additionalProperties: false
@@ -312,6 +325,15 @@ module Nabu
       # by_work before folding them one per passage held (the CLI's
       # BY_WORK_FETCH): a fetch multiplier, not a corpus census.
       SEARCH_BY_WORK_FETCH = 5
+
+      # How long the exact total beside a page may count before it is
+      # stopped and said instead (the `count` lane has no limit).
+      # const: a response-time budget for a page, not a corpus claim
+      TOTAL_BUDGET_S = 5
+
+      # The count beside a page ran past TOTAL_BUDGET_S (raised into the
+      # counting thread by the watchdog, rescued at once).
+      class TotalOverBudget < Nabu::Error; end
 
       # The by_work note clause: what folded and how.
       BY_WORK_NOTE = "by_work: one hit per passage held — the copies other sources hold (the same work at the " \
@@ -442,6 +464,7 @@ module Nabu
         script = search_script(args)
         sort = search_sort(args, mode, near)
         walk = search_walk(args, near: near, words: words)
+        offset, with_total = search_paging(args, walk: walk, near: near, words: words)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
         fulltext = search_index(mode) or return note(mode == :lemma ? LEMMA_REBUILDING_NOTE : REBUILDING_NOTE)
@@ -462,8 +485,10 @@ module Nabu
         window = clamp(args["window"], default: SEARCH_DEFAULT_WINDOW, max: SEARCH_MAX_WINDOW, min: 0)
         plain = mode == :text && near.nil? && walk.nil? && !words
         by_work = search_by_work?(args, plain)
+        tier_scope = search_tier_scope(args, plain, source)
         precedence = plain && Query::Precedence.phrase(term, args["lang"])
-        fetch = (limit + 1) * [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
+        fetch = (offset + limit + 1) *
+                [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
         results, incomplete, rank_note, meter_note, words_note, word_grain, place_note, date_note, searcher =
           run_search(mode, term, catalog: catalog, fulltext: fulltext, near: near,
                                  window: window, lang: args["lang"], license: license,
@@ -471,19 +496,33 @@ module Nabu
                                  kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern, words: words,
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
                                  source: source, sources: sources, scan: walk == :scan, sort: sort,
-                                 exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
+                                 exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES,
+                                 tier_scope: tier_scope)
         admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
         results = results.select(&admit) if admit
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
-                                                         fulltext: fulltext, limit: limit,
+                                                         fulltext: fulltext, limit: offset + limit,
                                                          precedence: precedence && rank_note.nil?, by_work: by_work,
                                                          searcher: searcher, admit: admit)
+        results = results.drop(offset)
+        groups = groups&.drop(offset)
+        if with_total
+          total = budgeted_total(catalog, fulltext) do
+            exact_total(mode, term, catalog: catalog, fulltext: fulltext, include_restricted: include_restricted,
+                                    filters: filters)
+          end
+        end
+        return past_last_page(offset, total, left_out) if offset.positive? && results.empty?
+
         miss = mode == :lemma && near.nil? && results.empty?
         form_of = (lemma_form_of(term, args["lang"], catalog, fulltext) if miss)
-        render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
-                               meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
-                               place_note: place_note, groups: groups, precedence: moved, date_note: date_note,
-                               form_of: form_of, left_out: left_out)
+        page = render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
+                                      meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
+                                      place_note: place_note, groups: groups, precedence: moved,
+                                      date_note: date_note, form_of: form_of, left_out: left_out,
+                                      tier: tier_record(tier_scope, searcher, short: results.size < limit,
+                                                                              source: source))
+        with_page_keys(page, offset: offset, total: total)
       rescue Query::MorphFacets::Error, Query::TokenGlosses::Error => e
         raise InvalidArguments, e.message
       end
@@ -787,18 +826,8 @@ module Nabu
       # include_restricted — subtracted class by class, so the number never
       # reveals what the page would withhold.
       def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:, left_out: nil)
-        exclude = include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
-        total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters, exclude: exclude)
-        @counted_stage = @counter.language_stage
-        @counted_copies = @counter.respond_to?(:copies_note) ? @counter.copies_note : nil
-        @counted_floor = @counter.respond_to?(:count_note) ? @counter.count_note : nil
-        # The lemma count holds the classes out itself (layer rows by their
-        # own class, LemmaSearch#count); the text count subtracts them here.
-        if mode != :lemma && !include_restricted && filters[:license].nil?
-          total -= EXCLUDED_LICENSE_CLASSES.sum do |klass|
-            search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters.merge(license: klass))
-          end
-        end
+        total = exact_total(mode, term, catalog: catalog, fulltext: fulltext, include_restricted: include_restricted,
+                                        filters: filters)
         held_out = include_restricted ? "" : " (restricted license classes held out)"
         stage = @counted_stage
         within = " in #{stage.name}" if stage
@@ -816,6 +845,124 @@ module Nabu
         json(with_left_out(payload, left_out))
       rescue Nabu::Error => e
         raise InvalidArguments, e.message
+      end
+
+      # The exact total under the filters (count: true, and total: true
+      # beside a page). Restricted license classes are held out unless
+      # include_restricted; @counted_floor is set when only a floor could
+      # be counted.
+      def exact_total(mode, term, catalog:, fulltext:, include_restricted:, filters:)
+        exclude = include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
+        total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters, exclude: exclude)
+        @counted_stage = @counter.language_stage
+        @counted_copies = @counter.respond_to?(:copies_note) ? @counter.copies_note : nil
+        @counted_floor = @counter.respond_to?(:count_note) ? @counter.count_note : nil
+        # The lemma count holds the classes out itself (layer rows by their
+        # own class, LemmaSearch#count); the text count subtracts them here.
+        if mode != :lemma && !include_restricted && filters[:license].nil?
+          total -= EXCLUDED_LICENSE_CLASSES.sum do |klass|
+            search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters.merge(license: klass))
+          end
+        end
+        total
+      end
+
+      # offset/total (the paging pair): [offset, total wanted?]. Offset
+      # pages any query or lemma page but a count (a count has no rows);
+      # total is the count beside a page, so it goes where count goes.
+      def search_paging(args, walk:, near:, words:)
+        offset = int_arg(args, "offset") || 0
+        raise InvalidArguments, "offset is a whole number of 0 or more" if offset.negative?
+        raise InvalidArguments, "count answers a number, not a page — drop offset" if offset.positive? && walk == :count
+
+        with_total = args["total"] == true
+        if with_total && (walk || near || words)
+          raise InvalidArguments, "total counts plain query or lemma search beside its page — not near/words/" \
+                                  "scan, and count already answers the total"
+        end
+        [offset, with_total]
+      end
+
+      # A page past the last match: no matches here, the total when asked.
+      def past_last_page(offset, total, left_out)
+        payload = { matches: [], offset: offset, note: "no matches past the first #{offset}" }
+        payload[:total] = total if total
+        payload[:total_note] = @total_note if @total_note
+        json(with_left_out(payload, left_out))
+      end
+
+      # The exact total beside a page, counted within TOTAL_BUDGET_S: a
+      # count that would take longer (a common word over a large
+      # language) is stopped and said in `total_note`, so a page never
+      # waits minutes for its number; `count` counts it with no limit.
+      def budgeted_total(*databases, &)
+        @total_note = nil
+        connections = databases.compact.uniq
+        with_deadline(connections, TOTAL_BUDGET_S, &)
+      rescue Sequel::DatabaseError, TotalOverBudget => e
+        raise unless e.is_a?(TotalOverBudget) || e.message.match?(/interrupt/i)
+
+        @total_note = "the exact total takes longer than #{TOTAL_BUDGET_S} seconds to count here — " \
+                      "count: true counts it on its own"
+        nil
+      end
+
+      # Runs the block on this thread's connections of +databases+; past
+      # +seconds+ a watchdog interrupts whatever statement runs on them,
+      # again every 50 ms (a count walks in many statements, and an
+      # interrupt stops only the one running), until the block ends.
+      def with_deadline(databases, seconds, held = [], &)
+        if databases.empty?
+          finished = false
+          counting = Thread.current
+          watchdog = Thread.new do
+            sleep seconds
+            stop_at = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 1
+            until finished
+              held.each { |connection| connection.interrupt if connection.respond_to?(:interrupt) }
+              # Work between statements (ids gathered and summed in Ruby)
+              # is stopped too, a second after the statements are.
+              if Process.clock_gettime(Process::CLOCK_MONOTONIC) > stop_at
+                counting.raise(TotalOverBudget, "total over budget")
+                break
+              end
+              sleep 0.05
+            end
+          end
+          begin
+            return yield
+          ensure
+            finished = true
+            watchdog.kill
+            watchdog.join
+          end
+        end
+
+        head, *rest = databases
+        head.synchronize { |connection| with_deadline(rest, seconds, held + [connection], &) }
+      end
+
+      # The paging keys on a page (present-only: offset when positive,
+      # total when asked), and the matches' place in the whole on the note.
+      def with_page_keys(result, offset:, total:)
+        return result unless offset.positive? || total || @total_note
+
+        payload = JSON.parse(result[:content].fetch(0).fetch(:text))
+        return result unless payload.is_a?(Hash) && payload["matches"].is_a?(Array)
+
+        shown = payload["matches"].size
+        if offset.positive? && shown.positive?
+          payload["note"] = "matches #{offset + 1}–#{offset + shown} — #{payload['note']}"
+          payload["offset"] = offset
+        end
+        if total
+          payload["total"] = total
+          payload["total_bounded"] = true if @counted_floor
+        end
+        payload["total_note"] = @total_note if @total_note
+        json(payload)
+      rescue JSON::ParserError
+        result
       end
 
       def search_total(mode, term, catalog:, fulltext:, filters:, exclude: [])
@@ -1017,7 +1164,7 @@ module Nabu
       def run_search(mode, term, catalog:, fulltext:, lang:, license:, limit:, near: nil, window: nil, morph: nil,
                      from: nil, to: nil, place: nil, kind: nil, facets: nil, meter: nil, meter_pattern: nil,
                      words: false, lect: nil, lects: nil, script: nil, date_basis: nil, gloss: nil,
-                     source: nil, sources: nil, scan: false, sort: nil, exclude: [])
+                     source: nil, sources: nil, scan: false, sort: nil, exclude: [], tier_scope: nil)
         # kind is one more named facet (the CLI's facet_filters shape); an
         # explicit kind arg wins over a facets "kind" key.
         facets = (facets || {}).merge(kind ? { "kind" => kind } : {})
@@ -1049,6 +1196,7 @@ module Nabu
             searcher = Query::Search.new(catalog: catalog, fulltext: fulltext,
                                          tibetan_words: words ? tibetan_words_seam : nil,
                                          lects: lects || :auto)
+            searcher.tier_scope = tier_scope
             [searcher.run(term, lang: lang, license: license, limit: limit,
                                 from: from, to: to, place: place, script: script, date_basis: date_basis,
                                 facets: facets.empty? ? nil : facets,
@@ -1163,9 +1311,42 @@ module Nabu
         [shown, groups, shown.first&.urn != results.first&.urn]
       end
 
+      # The index tier a plain text search reads (Query::TierScope), or nil
+      # when the library has no print tier or the lane is not plain text
+      # search; `tier` on another lane is refused in a sentence.
+      def search_tier_scope(args, plain, source)
+        if args["tier"] && !plain
+          raise InvalidArguments, "tier chooses the part of the library plain text search reads; this lane " \
+                                  "still reads the whole library — drop tier"
+        end
+        return nil unless plain
+
+        registry = resolve(@registry)
+        print_slugs = registry ? registry.tier_slugs("print") : []
+        return nil if print_slugs.empty?
+
+        Query::TierScope.resolve(tier: args["tier"], print_slugs: print_slugs, source: source,
+                                 source_tier: source && registry[source]&.tier)
+      end
+
+      # The tier facts of the page: the tier read, the searched clause, and
+      # — on a short page — one bounded probe of the other tier.
+      def tier_record(scope, searcher, short:, source:)
+        return nil unless scope
+
+        pointer = nil
+        if short && source.nil?
+          other = scope.other(resolve(@registry).tier_slugs("print"))
+          if other && searcher.respond_to?(:other_tier_match?) && searcher.other_tier_match?(other)
+            pointer = "the #{other.tier} tier also has matches (#{other.label}) — set tier to #{other.tier} or all"
+          end
+        end
+        { tier: scope.tier, label: scope.label, searched: "searched #{scope.label}", pointer: pointer }
+      end
+
       def render_search(results, limit:, catalog:, incomplete: nil, rank_note: nil, meter_note: nil,
                         word_grain: nil, word_grain_note: nil, place_note: nil, groups: nil, precedence: false,
-                        date_note: nil, form_of: nil, left_out: nil)
+                        date_note: nil, form_of: nil, left_out: nil, tier: nil)
         # P54-4, present-only keys (additive to the frozen shape): word_grain
         # marks a page the Tibetan word-grain filter actually thinned
         # (filtered-out hits are simply absent); word_grain_note mirrors the
@@ -1173,12 +1354,19 @@ module Nabu
         extra = {}
         extra[:word_grain] = true if word_grain
         extra[:word_grain_note] = word_grain_note if word_grain_note
+        # The index tier read (present only when the library has a print
+        # tier): its name, and in the note what it is and the other
+        # tier's pointer.
+        extra[:tier] = tier[:tier] if tier
+        tier_clauses = tier ? [tier[:searched], tier[:pointer]].compact : []
         if results.empty?
           # form_of: present only when the missed lemma is an inflected form
           # the precompiled form index knows (lemma_form_of).
           extra[:form_of] = form_of[:rows] if form_of && !form_of[:rows].empty?
           return json(with_left_out({ matches: [],
-                                      note: ["no matches", form_of&.dig(:clause), rank_note, meter_note, place_note,
+                                      note: [tier ? "no matches in #{tier[:label]}" : "no matches",
+                                             tier&.dig(:pointer), form_of&.dig(:clause), rank_note, meter_note,
+                                             place_note,
                                              date_note, incomplete,
                                              "looking for a work by name? #{CLARIFY_HINT}"].compact.join(" — "),
                                       coverage: coverage_hint(catalog) }.merge(extra), left_out))
@@ -1207,6 +1395,7 @@ module Nabu
         note = "#{note} — #{incomplete}" if incomplete
         note = "#{note} — #{Query::Precedence::SEARCH_NOTE}" if precedence
         note = "#{note} — #{BY_WORK_NOTE}" if groups
+        tier_clauses.each { |clause| note = "#{note} — #{clause}" }
         folded = groups.to_a.to_h { |group| [group.hit.urn, group.others.map(&:urn)] }
         matches = shown.map do |result|
           payload = match_payload(result, sources)
@@ -1324,6 +1513,7 @@ module Nabu
         return { span: nil, basis: nil, century: nil } unless date.dated?
 
         payload = { span: date.span, basis: date.date_class || "artifact",
+                    basis_label: Nabu::Query::DateBasis.label(date.date_class),
                     century: Nabu::Timeline.century_label(date.century) }
         # the signed bounds beside the span, as on every text hit's date
         payload[:not_before] = date.not_before if date.not_before

@@ -17,3 +17,5 @@ llyfr-ancr:
   # its form/TAG tokens (no lemma in the deposit). Language wlm; dated 1346
   # and placed at Llanddewi Brefi by the colophon (the copy).
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -242,9 +242,9 @@ the filtered documents in corpus order — deterministic, never sampled):
 ```
 $ bin/nabu search lugal --place Girsu --scan --limit 5
 urn:nabu:oracc:dcclt:P217451:f.1 [sux]
-  {d}nisaba [lugal]-ušumgal dub-sar ensi₂ lagaš{ki}
+  {d}nisaba ⟪lugal⟫-ušumgal dub-sar ensi₂ lagaš{ki}
 urn:nabu:oracc:epsd2-admin-ur3:P100144:o.1 [sux]
-  3(aš) 4(barig) še gur [lugal]
+  3(aš) 4(barig) še gur ⟪lugal⟫
 …
 5 hits (… corpus-order scan of the filtered set (--scan))
 note: place: "Girsu" → cigs:GIR = pleiades:912855 = cdli-provenience:88 = geonames:93976 (identity refs + name match)
@@ -264,13 +264,13 @@ Girsu, cigs:GIR — 31.56, 46.18
 ```
 
 A cuneiform sign searches as itself — its reading values expand into one
-query, and each hit brackets the value it matched:
+query, and each hit marks the value it matched:
 
 ```
 $ bin/nabu search --sign 𒊬 --lang sux --limit 3
 sign: 𒊬  SAR — 26 reading values: e₁₄ kiri₆ ma₄ mu₂ mud₆ … and 14 more
 urn:nabu:etcsl:0.2.06:31 [sux]
-  cubur-e cu [mu2]
+  cubur-e cu ⟪mu2⟫
 ```
 
 Writing systems are a search cut (`--script ogam` for the Ogham stones,

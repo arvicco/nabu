@@ -17,3 +17,5 @@ gretil-legacy:   # 02-sources row 292
   # config/work_eras.yml. GRETIL's notice ("FOR REFERENCE PURPOSES ONLY!
   # COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.") → nc.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 26.3% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

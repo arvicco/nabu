@@ -18,3 +18,5 @@ dicta-library:   # 02-sources row 421
   # page. Upstream's own warning: automatic processes, so the text and
   # vocalization may carry errors (text_nature machine-ocr). README ends
   # with the CC BY-SA 4.0 link → attribution, credit Dicta.
+  tier: core
+  tier_reason: "modern: rabbinic printed books 1726–1982, nearly all from 1800"

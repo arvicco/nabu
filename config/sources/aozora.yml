@@ -5,3 +5,5 @@ aozora:
   axes: [japonic]
   wired: true    # P38: first sync verified 2026-07-21 (16,004 works / 2.98M passages), owner-flipped
   sync_policy: manual
+  tier: core
+  tier_reason: "modern: modern Japanese literature, all from 1800 on"

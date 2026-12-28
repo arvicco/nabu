@@ -17,3 +17,5 @@ tir:
   # by the maintainer's reply by email (C. Salomon, 2026-07-20). Trismegistos sigla → tm:
   # reference edges.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

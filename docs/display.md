@@ -138,7 +138,7 @@ color per language, named in the footer
   `--display mono` keeps the default stripping but never colors;
   `--display full` shows plain stored bytes.
 - Coloring composes with the existing lemma-hit/snippet highlighting — the
-  ANSI escapes are ASCII, untouched by mark stripping and bracket markers.
+  ANSI escapes are ASCII, untouched by mark stripping and the ⟪match⟫ marks.
 
 ### 1c. Cross-script search folding (the search layer, not display)
 

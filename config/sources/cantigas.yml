@@ -42,3 +42,5 @@ cantigas:   # P55-1, 02-sources row 144
   # the manifest license verbatim + the credit line. EXPECTED FIRST SYNC:
   # ~1,680 documents, ~45-50k line passages (fixture mean ~29 lines).
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -36,18 +36,24 @@ module Nabu
 
       module_function
 
+      # The kind rows and the census replaced in one transaction
+      # (BuilderWrite): a projection that comes out empty where the last
+      # build held kind rows leaves them and fails. +kinds+ nil is the
+      # lane-off posture (no config files): no kind rows is then the
+      # declared answer, so an empty result is legitimate there.
       def rebuild!(catalog:, kinds:, progress: nil, canonical_dir: nil)
-        catalog[:document_facets].where(facet: FACET).delete
-        catalog[:kind_stats].delete if catalog.table_exists?(:kind_stats)
-        return Summary.new(documents: 0, rows: 0) if kinds.nil?
-
         documents = 0
         rows = 0
-        kinds.sources.each do |slug|
-          slug_docs, slug_rows = project_source(catalog, kinds, slug, canonical_dir)
-          documents += slug_docs
-          rows += slug_rows
-          progress&.load_tick(documents, 0)
+        BuilderWrite.replace!(catalog, builder: "kind axis", rows: -> { catalog[:document_facets].where(facet: FACET) },
+                                       allow_empty: kinds.nil?) do
+          catalog[:document_facets].where(facet: FACET).delete
+          catalog[:kind_stats].delete if catalog.table_exists?(:kind_stats)
+          kinds&.sources&.each do |slug|
+            slug_docs, slug_rows = project_source(catalog, kinds, slug, canonical_dir)
+            documents += slug_docs
+            rows += slug_rows
+            progress&.load_tick(documents, 0)
+          end
         end
         Summary.new(documents: documents, rows: rows)
       end

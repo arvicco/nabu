@@ -24,3 +24,5 @@ openampd:
   # totalItems), 0 ledgered; dates on those whose header converts the
   # Pahlavi date to a Julian one. Probe `nabu search "Haspīn-raz"` (Tab. 21)
   # and `nabu search --translations "barsom"` (Berlin 15).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -34,3 +34,5 @@ eebo-tcp:
   # restricted, never silently open. The 2026-08-20 grant additionally covers TCP
   # files. Median text 35 KB, max 17.6 MB — Reader streaming throughout.
   sync_policy: manual
+  tier: print
+  tier_reason: "early-modern print: English books printed 1473–1700, keyed by hand from the books themselves"

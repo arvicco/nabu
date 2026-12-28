@@ -13,3 +13,5 @@ archiv-slav-phil:   # 02-sources row 251
   # deu (the journal's; Slavic-language articles mixed in — coarse,
   # declared). US public domain (pre-1931); the EU per-article term is
   # not audited — declared in the manifest.
+  tier: core
+  tier_reason: "modern: a scholarly journal of 1876–1929"

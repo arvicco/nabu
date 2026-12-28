@@ -16,3 +16,5 @@ bibyeonsa:
   # attribution, credit the institute.
   license_watch: https://www.data.go.kr/data/15053636/fileData.do
   sync_policy: manual
+  tier: core
+  tier_reason: "record: the Border Defense Command's registers, state records"

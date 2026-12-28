@@ -2,6 +2,8 @@
 
 # Nabu::MCP::Tools — the nabu_lemma tool. A partial of
 # lib/nabu/mcp/tools.rb, the registry that loads it.
+require_relative "lemma_page"
+
 module Nabu
   module MCP
     class Tools
@@ -22,13 +24,19 @@ module Nabu
         "nabu_search's lemma; `language` scopes to one language (recommended). Read from " \
         "precompiled rollups — instant; aggregate counts only (no texts — nabu_search with " \
         "`lemma` reads the attestations). When the denominators are not built the counts stand " \
-        "alone and `denominators` says so."
+        "alone and `denominators` says so. Beside the card: `forms` (the lemma's spellings as the index " \
+        "folds them, with passages, every language), the `dictionaries` that hold the form, " \
+        "`language_names`, and — for a typed form that is no lemma — `form_of`, the lemma(s) it is a " \
+        "form of. `earliest` N adds the N earliest attesting passages, oldest first, each with its date " \
+        "and basis (slower: about a second on a common lemma)."
 
       LEMMA_SCHEMA = {
         type: "object",
         properties: {
           lemma: { type: "string", description: "The dictionary form (λόγος, hostis)." },
-          language: { type: "string", description: "Scope to one language code (grc, lat…)." }
+          language: { type: "string", description: "Scope to one language code (grc, lat…)." },
+          earliest: { type: "integer", minimum: 1, maximum: 20,
+                      description: "Also return the N earliest attesting passages, oldest first (1–20)." }
         },
         required: ["lemma"],
         additionalProperties: false
@@ -59,12 +67,13 @@ module Nabu
       def lemma_profile(args)
         form = string_arg(args, "lemma") or
           raise InvalidArguments, "nabu_lemma needs a lemma (a dictionary form)"
+        lemma_page_earliest_arg(args)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         result = Query::LemmaProfile.new(catalog: catalog).run(form, language: string_arg(args, "language"))
         state = LEMMA_STATE_NOTES[result.status]
         return json(type: "lemma", lemma: form, status: result.status.to_s, note: state) if state
 
-        json(lemma_payload(result))
+        json(lemma_payload(result).merge(lemma_page_fields(catalog, result, args)))
       end
 
       def lemma_payload(result)
@@ -73,7 +82,9 @@ module Nabu
           status: result.status.to_s,
           first: result.first && { century: result.first.label, bases: result.first.bases },
           last: result.last && { century: result.last.label, bases: result.last.bases },
-          curve: result.curve.map { |point| lemma_rate_row(point, century: point.label, bases: point.bases) },
+          curve: result.curve.map do |point|
+            lemma_rate_row(point, century: point.label, bases: point.bases, index: point.century)
+          end,
           stages: result.stages.map { |point| lemma_rate_row(point, stage: point.stage) },
           sources: result.sources.map { |share| { source: share.slug, gold: share.gold, silver: share.silver } },
           denominators: result.denominators.to_s,

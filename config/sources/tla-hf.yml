@@ -40,3 +40,5 @@ tla-hf:
   # censused): -de sibling documents ride the same parse,
   # `show --parallel --lang deu` renders them like the damaskini -en pairs.
   # Same CC BY-SA grant (same cards) — no license override.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

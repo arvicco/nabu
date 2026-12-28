@@ -17,7 +17,7 @@ class SearchAnnotationsCommandTest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search --annotations praesul]) }
       assert_nil status
       assert_match(/^#{Regexp.escape(PRESUL)} \[lat\]/, out, "the hit names the passage itself")
-      assert_match(/  standardized: .*\[praesul\]/, out)
+      assert_match(/  standardized: .*⟪praesul⟫/, out)
       assert_match(/  text: .*presul/, out, "the manuscript's own spelling rides under the layer")
       assert_match(/1 hit in declared annotation layers/, out)
       assert_match(/nabu show <urn>/, out)
@@ -30,7 +30,7 @@ class SearchAnnotationsCommandTest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search --annotations prasnik]) }
       assert_nil status
       assert_match(/^urn:nabu:korpus16:58:200 \[sl\]/, out)
-      assert_match(/  notes: Sobbota ali \[prasnik\]/, out)
+      assert_match(/  notes: Sobbota ali ⟪prasnik⟫/, out)
     end
   end
 

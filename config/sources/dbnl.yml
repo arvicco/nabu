@@ -14,3 +14,5 @@ dbnl:   # P165, 02-sources row 399
   # Document = title, passage = printed page (folio for manuscripts; div
   # for the 21 pb-less titles). Dated from the register (edition years
   # classed "edition"); lect nld/dum/lat/fra… from the header langUsage.
+  tier: core
+  tier_reason: "modern: Dutch literature, its mass from 1800"

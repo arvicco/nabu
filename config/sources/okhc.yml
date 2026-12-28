@@ -26,3 +26,5 @@ okhc:   # P91-1, 02-sources row 189
   # this scale; the sync announces stages per the no-silent-passes rule).
   # Re-syncs owner-fired (the deposit versions via HF; conditional GETs
   # make an unchanged re-sync cheap).
+  tier: core
+  tier_reason: "record: Korean state records and collected works"

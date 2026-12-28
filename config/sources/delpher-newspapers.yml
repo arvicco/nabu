@@ -13,3 +13,5 @@ delpher-newspapers:   # P173, 02-sources row 408
   # each. Document = issue, passage = article; dated by the issue's own
   # day, placed by its place of publication; lect from dc:language (nld,
   # with the French gazettes fra).
+  tier: print
+  tier_reason: "early-modern print: Dutch newspapers 1618–1879, the printed papers themselves"

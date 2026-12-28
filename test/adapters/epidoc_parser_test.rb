@@ -893,6 +893,40 @@ class EpidocParserTest < Minitest::Test
     end
   end
 
+  # Plautus' Casina (Leo) wraps the printed abbreviation INSIDE its
+  # expansion — <choice><expan><abbr>lustratu's</abbr><ex>lustratus
+  # es</ex></expan></choice> — four times in the play. The <abbr> inside an
+  # <expan> is the other reading, never part of the expansion: one reading
+  # in the text (the expansion, by the house preference), the printed form
+  # kept beside it.
+  CASINA_CHOICE_PATH = File.join(CHOICE_FIXTURES, "phi0119/phi006/phi0119.phi006.perseus-lat2.xml")
+  CASINA_CHOICE_URN = "urn:cts:latinLit:phi0119.phi006.perseus-lat2"
+
+  def test_an_abbreviation_wrapped_inside_its_expansion_reads_once
+    doc = parser.parse(CASINA_CHOICE_PATH, urn: CASINA_CHOICE_URN, language: "lat")
+    line = passage_at(doc, CASINA_CHOICE_URN, "245")
+
+    assert_equal "únde is, nihili? ubí fuisti? ubí lustratus es? úbi bibisti?", line.text
+    assert_equal [{ "shown" => "expan", "expan" => "lustratus es", "abbr" => "lustratu's" }],
+                 line.annotations["choices"]
+    assert_equal "Iamne mortuus es?", passage_at(doc, CASINA_CHOICE_URN, "416").text
+  end
+
+  # The same wrapping with no <choice> around it (Pseudolus, Leo; Cicero's
+  # speeches carry it ~280 times: <expan><abbr>A.</abbr><ex>Auli</ex>
+  # </expan>): the bare <expan> reads as an implicit choice.
+  PSEUDOLUS_CHOICE_PATH = File.join(CHOICE_FIXTURES, "phi0119/phi016/phi0119.phi016.perseus-lat2.xml")
+  PSEUDOLUS_CHOICE_URN = "urn:cts:latinLit:phi0119.phi016.perseus-lat2"
+
+  def test_a_bare_expansion_wrapping_its_abbreviation_reads_once
+    doc = parser.parse(PSEUDOLUS_CHOICE_PATH, urn: PSEUDOLUS_CHOICE_URN, language: "lat")
+    line = passage_at(doc, PSEUDOLUS_CHOICE_URN, "208")
+
+    assert_equal "Male mórigerus es mihi, quóm sermoni huius óbsonas.", line.text
+    assert_equal [{ "shown" => "expan", "expan" => "s e", "abbr" => "’" }], line.annotations["choices"]
+    assert_equal "Táceo.", passage_at(doc, PSEUDOLUS_CHOICE_URN, "209").text
+  end
+
   def test_an_apparatus_branch_never_competes_for_the_text
     # Formulae's per-source policy mutes <expan>: the printed <abbr> stays.
     path = File.expand_path("../fixtures/formulae-open/data/freising/bitterauf1019/" \

@@ -10,3 +10,5 @@ prague-bible-1488:   # P116-1
   # both attribution-class). One zip: 31 PAGE-XML GT pages, Old Czech,
   # semi-diplomatic; document = page, passage = TextLine (page-xml family),
   # abbreviation expansions as annotations.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

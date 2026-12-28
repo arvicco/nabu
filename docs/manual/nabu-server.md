@@ -33,7 +33,7 @@ port is the same.
 
 ## The screens
 
-The bar at the top of the page names six screens. Each screen's address
+The bar at the top of the page names eight screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -79,6 +79,45 @@ pairing cannot serve is answered in words naming the language that can;
 to vertical writing for scripts written that way; *The whole document*
 opens all of it. Any passage address (a URN) can be pasted into the box.
 
+A passage of a translation names its translator under the title. Beside
+a translation, the page names whose it is and the other translators of
+the same work in the same language, each a link to their version of the
+same line where they hold it, else to their whole translation ("This
+translation is Samuel Butler's. Also translated by Augustus Taber
+Murray."). Under *Other copies of this work* each copy names its
+translator where its document states one.
+
+**Parallels and links.** A second panel under the first gathers what
+points to and from the passage. Each group is headed with its count;
+each item carries the label strip and opens in Read.
+
+- *Sharing its wording*: the passages that share four words in a row
+  with this one (`nabu parallels`), the ten closest, those composed
+  earlier marked "written earlier", copies held in several sources
+  folded into one line, the shared words under each. A passage of up to
+  fifteen words is compared when the page opens; a longer one waits for
+  the *Look for passages sharing its wording* button, since every four
+  words are looked up across the whole library (an Iliad line takes about
+  two seconds, a 21-word sentence of Caesar about thirty, a page-long
+  translation block several minutes), and the other screens wait
+  meanwhile. Where the passage carries gold lemmas, *Sharing its rare
+  words* adds passages that share two or more of its rare words.
+- *Links*: what the link-mining runs recorded (`nabu links`), one group
+  per kind — cross-references, parallels found by a mining run, text
+  reuse, shared formulas, cognate lines, translations and the rest —
+  eight per kind, with "8 of 23 shown" where there are more. A
+  counterpart the library no longer holds is named, not linked.
+- *Cited in dictionaries*: the dictionary entries whose citations point
+  at this line — the same resolution the Dictionary screen uses for an
+  entry's citations, read backwards; a citation of a work counts for the
+  line in every edition of its language, never for a translation.
+
+Where a group is empty the panel says why: no other passage shares the
+wording; the passage is too short to compare (fewer than four words); no
+links are recorded; or no link-mining run has read this source's texts,
+so an empty list proves nothing. Links found from the other end on a
+source no run has read are shown, and the panel says how they were found.
+
 ### Dictionary
 
 A word looked up in every dictionary the library holds, grouped. The
@@ -90,11 +129,16 @@ your word's languages, and the similar words. Then:
   with the rule: the Sanskrit form table (the annotated texts read
   *arhat* as a form of *arha*, *arhant* and *arh*), the Sanskrit
   stem/nominative rule, the Tibetan verb table, the Latin spelling
-  variants. There is no prefix or truncation matching.
+  variants. There is no prefix or truncation matching. Each table
+  answers for its own language only: the Sanskrit tables reach Sanskrit
+  dictionaries, never the same letters in another language.
 - Inside each word, its **languages**, labelled and coloured like the
-  label strip: the language the rule reads first, then the same letters
-  in other languages, marked "same letters in another language"; one
-  family's languages and a language's stages stand together.
+  label strip; one family's languages and a language's stages stand
+  together. A lookup narrowed to one language ("Only this language")
+  also reads its kin's dictionaries — the language it descends from and
+  those descended from it — each marked with a chip naming whose
+  dictionaries they are ("from the Gaulish dictionaries — the language
+  Transalpine Gaulish descends from"), after the language asked for.
 - Inside a language, its **senses**: glosses equal or contained in one
   another (case, marks, punctuation and remarks in parentheses aside)
   are one row listing the dictionaries that give it; a sense bank's
@@ -137,6 +181,56 @@ word several signs share lists them to choose from (the choice "Unicode
 code point or name"; with "Any" a word of a name is tried only when
 nothing else answers, so `AN` stays the cuneiform sign).
 
+Under the card, two notes from the library itself. Where English
+Wiktionary has a Translingual entry for the sign (the `wiktionary-mul`
+shelf), the entry's definition is shown with the letter's names, value
+and descent where the definition states them, and the shelf is named
+(ᚠ: name \*fehu "cattle", value /ɸ/ or /f/, descent "Probably from the
+Etruscan 𐌅 (v), from the Phoenician character waw"). And where the
+library holds a text about the sign's writing system, it is linked into
+the reader: In Lebor Ogaim (the Ogam Tract, in the Auraicept na n-Éces)
+from every Ogham card, the Old English Rune Poem from every runic card,
+opened at the rune's own stanza where the poem has one. The same notes
+are printed by `nabu char` and given by the assistants' sign tool.
+
+Many historic scripts write a sign's number, sound value or traditional
+name into its Unicode name, and the card reads them back out under "What
+the name tells", each with its source: Linear B's Bennett number, sign
+class and value or sense (𐀀 B008, syllabogram, a; 𐂀 B100, ideogram,
+man), Linear A's GORILA number and the Linear B sign it shares, the
+Cypro-Minoan number, the sound values of the Cypriot syllabary, Old
+Persian, Brahmi, Kharoshthi and Meroitic, the letter names of
+Phoenician, Ugaritic, Gothic, Ogham, Georgian, Armenian, Coptic,
+Glagolitic, Hebrew, Syriac, Aramaic and the other alphabets named that
+way (alf, alpa, ahsa, beith), the rune names by tradition with the rune's
+value (ᚠ fehu · feoh · fe, f), the Old Turkic variety, consonant and
+vowel class (Orkhon b of the front series), the Old Hungarian letter name
+and value, and the Anatolian hieroglyph's Laroche number with its
+logogram name or syllabic value from the code charts (L. 1, EGO). For
+the Ugaritic, Gothic and Phoenician alphabets, whose names give the
+letter's name but not its value, the card adds the sound value and the
+letter's place in its alphabet from a standard handbook, named beside
+the field (𐎀 alpa: ʾa, position 1 of 30 in the abecedary). Where a
+name's shape is unclear the card says nothing rather than guess. A
+Linear B Bennett number (`B008`, `B100`), a Linear A number of a sign
+shared with Linear B (`AB001`) or a Cypro-Minoan number (`CM001`) opens
+that sign's card.
+
+The Han card adds the character's dictionary keys, from the Unihan
+database: its place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi's
+Dai Kan-Wa jiten, the Song edition of the Guangyun and Karlgren's
+Grammata Serica Recensa, its phonetic series (Casey), its Cangjie and
+four-corner codes, and its Cantonese readings. Each of those keys is also
+a way in: the dictionary's name and the number (`Morohashi 14913`,
+`GSR 535a`, `Kangxi 531.150`, `Guangyun 353.14`, `HDZ 21237.070`,
+`phonetic 456`, `Cangjie YITD`, `four-corner 0090.4`) opens the card of
+the one character it names, or lists every character that shares it (a
+Karlgren series `GSR 535`, a Cangjie code, a Kangxi page), each a link to
+its card. A bare number is read this way only when the choice names
+the dictionary (`576a` with the choice "Karlgren (Grammata Serica)
+number"; on the command line `nabu char 576a --as karlgren`); otherwise
+it stays a sign-list number.
+
 Something that is not a sign gets a plain answer saying so; a mistyped
 sign name or Unicode name gets the nearest names, each a link.
 
@@ -155,6 +249,12 @@ as:
 | Han reading | Mandarin pinyin with or without the tone (`qi`, `qì`, `qi4`), or a Japanese on or kun reading (`タイ`, `ひと`, `TAI`, `hito`) |
 | Identity | the glyph itself: its code point and Unicode name |
 | Unicode code point or name | a code point (`U+10900`) or a Unicode name, whole or by its words (`PHOENICIAN LETTER ALF`, `fehu`) |
+| Component (signs containing it) | every Han character, cuneiform compound or hieroglyph that contains all the components typed (`氵青` or `氵 青`, `AN`, `ŠEŠ KI`, `𒀭`, `N35`) |
+| Sense (signs meaning it) | every cuneiform sign, hieroglyph and Han character one of whose glosses carries the words (`water`, `high water`) |
+| Cantonese, Korean, Vietnamese reading | every Han character read so in that language (`seoi` or `seoi2`; `swu` or `수`; `thuy` or `thuỷ`) |
+| Middle Chinese, Old Chinese reading | every Han character with that Baxter–Sagart reading (`syijX`; `*s.turʔ`) |
+| Han dictionary number or code | a Han dictionary's name and number or code (`Morohashi 14913`, `GSR 535a`, `Cangjie YITD`) |
+| Karlgren, Morohashi, Kangxi, Guangyun, Hanyu Da Zidian, phonetic series, Cangjie, four-corner | the bare number or code in that one dictionary (`576a`, `6053`, `727.020`, `353.14`, `21237.070`, `456`, `YITD`, `0090.4`) |
 
 With "Any", each reading that answers is a section of its own, headed
 by what it found and how many ("cuneiform value: KIN", "Han reading:
@@ -162,11 +262,26 @@ by what it found and how many ("cuneiform value: KIN", "Han reading:
 click, and each offers to show only itself. A Han reading lists its
 characters a page at a time, the characters the library's texts carry
 most first; when the reading is pinyin, each tone held is a link that
-keeps that tone only (5 is the neutral tone). The Han card shows more
-readings — Cantonese, Korean, Vietnamese, Middle and Old Chinese — but
-the box cannot yet be asked by those. The choice, the tone and the page
-are kept in the address, so any answer can be bookmarked or linked. The
-command line takes the same words (`nabu char qi --as han-reading`).
+keeps that tone only (5 is the neutral tone). The Han card's other
+readings — Cantonese, Korean, Vietnamese, Middle and Old Chinese — are
+asked by their own choice; a Cantonese tone number, Vietnamese tone
+marks or Baxter's X and H keep only the readings spelled so.
+
+A search by component, by sense or by one of those readings answers one
+list, counted and grouped by script — cuneiform signs, Egyptian
+hieroglyphs, Han characters — each sign a link to its own card, with
+what answered beside it (the decomposition, the gloss and the
+dictionary that gives it, the reading as spelled), a page at a time.
+"water" as a sense lists the cuneiform signs whose glosses say water,
+the hieroglyphs whose function or picture is water, and the Han
+characters defined as water, the exact glosses first and, among equals,
+the characters the library's texts carry most. With "Any", these
+searches answer only when nothing else does, so `AN` stays the
+cuneiform sign and `water` is searched by sense.
+
+The choice, the tone and the page are kept in the address, so any
+answer can be bookmarked or linked. The command line takes the same
+words (`nabu char qi --as han-reading`, `nabu char 氵青 --as component`).
 
 ### Concordance
 
@@ -215,8 +330,8 @@ never the only sign, since every label has its words.
 ### Descent
 
 A word's line of descent, drawn as a tree. Type a word and, if you know
-it, its language (`lat` for Latin, `ang` for Old English, `en` for
-English); a word looked up on the Dictionary screen has a *Descent* link
+it, its language (`la` or `lat` for Latin, either form answering;
+`ang` for Old English; `en` for English); a word looked up on the Dictionary screen has a *Descent* link
 to the same drawing. The reconstructed root stands at the top, and the
 line runs down the left to the word you asked, one step per row:
 Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic
@@ -255,6 +370,114 @@ Below the drawing, *The same line, as a list* gives every drawn word in
 order with its language, dates, the relation and the dictionary that
 states it, for screen readers and for print. A narrow window scrolls the
 drawing sideways rather than squeezing it.
+
+### Lemma
+
+A word's attestation over time, its spellings, its earliest attestations
+and the dictionaries that hold it. Type a lemma (`hostis`, `λόγος`) or
+any form of it and, if you know it, its language (`lat`, `grc`); a word
+looked up on the Dictionary screen has a *Lemma* link to the same page.
+
+- **A form opens its lemma.** A word that is no lemma (`tulit`) is read
+  as a form: the page opens the lemma it is most often a form of
+  (`fero`), says so in a line at the top, and links the other lemmas the
+  same spelling belongs to.
+- **The chart by century** runs from the first attested century to the
+  last, a century with nothing held left as an empty slot. It is drawn
+  as occurrences per million lemmatized words of the same language and
+  century, every source, where the library holds those totals, so a
+  century the library holds more text of never makes the word look
+  commoner; *passages* above the chart redraws it as plain counts. Hover
+  a bar for its numbers. A century is the midpoint of the attesting
+  document's date; the line under the table says how much of the
+  language's text is dated at all.
+- **The table** under the chart gives the same numbers century by
+  century — passages with verified annotation, passages with automatic
+  lemmatization, the rate per million and the words held — with the
+  undated attestations last. Screen readers read the table; the drawing
+  is hidden from them.
+- **Spellings** lists the forms the lemma index holds under the lemma,
+  as the index folds them (accents and case set aside), with the
+  passages that carry each; each opens in the Concordance.
+- **In the dictionaries** names every dictionary that holds the word,
+  once each, with its headword, first gloss, the number of its entries
+  under the word, the language and the licence; each opens the word in
+  the Dictionary. Dictionaries held under a restricted licence are not
+  listed.
+- **Earliest attestations** lists the ten oldest passages by the date of
+  their document, each with that date and its kind (composition, the
+  object's own date, edition…), its labels and the word marked in the line;
+  each opens in Read. They arrive a moment after the rest of the page.
+  The count of attesting passages in undated documents follows; a
+  passage marked *automatic* rests on automatic lemmatization — check
+  the reading before citing it as the earliest. Restricted texts are
+  never among them.
+
+The command under the form, `nabu lemma WORD --lang CODE`, prints the
+same curve in a terminal; `nabu lemma WORD --lang CODE --earliest 10`
+prints the earliest passages instead.
+### Witnesses
+
+One reference of a work the library holds in several witnesses — the
+New Testament in Greek, Latin, Gothic, Classical Armenian, Old Church
+Slavonic and Old English, the Hebrew Bible and its versions, the Psalms
+in their two numberings, the Avesta, the Kokinshū — shown as a synopsis
+table. Type a reference in the work's own form: a verse (`MARK 4.14`), a
+psalm (`PSA 22.1`), a poem (`KOKIN 2`), a whole chapter (`JON 1`) or a
+range of verses in one book (`JON 1.1-1.16`). When more than one work
+holds the reference, name the work in the second box (`nt` for the New
+Testament, `ot`, `psalms`, `avesta`, `kokinshu`); the page's error
+message names the works that hold it.
+
+- **One row per witness that has the reference.** The row header is the
+  witness's name (with its document's title beneath); the next cell is
+  its label strip — the language or language stage by name, the date of
+  the text where the library holds one, the kind of text, the place and
+  the licence; the last cell is the text, each sentence with a *Read*
+  link to it in context. At Mark 4.14 the rows read ὁ σπείρων τὸν λόγον
+  σπείρει, qui seminat verbum seminat, sa saijands waurd saijiþ, сѣѩи
+  слово сѣатъ, Se þe sæwð, word he sæwð, and the rest.
+- **The witnesses with nothing there are counted, never listed.** The
+  New Testament names over a thousand witnesses, most of them papyri and
+  manuscripts that hold a few verses each; the sentence under the table
+  says how many do not have the verse and how many are named but not yet
+  in the library.
+- **A sentence is not a verse.** A treebank's sentence that runs on into
+  the next verse says so beside its text; a psalm numbered differently in
+  a witness gives its own number beside the text.
+- **A chapter or range** gives one table per verse, in order, at most
+  200 verses.
+- **Withheld witnesses** (held under a licence for private research) keep
+  their row, with the reason in words instead of the text.
+- A narrow window turns each row into a block, the cells one under
+  another; a screen reader reads a real table, the witness's name as the
+  header of its row.
+
+**Cognates in this verse.** Under the synopsis, the words of different
+witnesses that descend from one reconstructed root, as an etymological
+dictionary the library holds gives it: at Mark 4.14 Gothic waurd, Old
+English word and Latin verbum under Proto-Indo-European \*werdʰom, and
+Gothic saian beside Old English sāwan under \*seh₁-. Each root carries
+its language by name and its gloss; each word its language label, the
+forms the text writes, and a *borrowed* mark where the dictionary calls
+it a loan. A root of a Germanic proto-language met by a Slavic word is
+likely a borrowing, not shared descent. Matches on very common words are
+left out and counted. Few words are traced to a root so far: an empty
+list is no sign that the words are unrelated.
+
+**How each witness renders a word.** The last form takes a dictionary
+form (lemma) of the base witness — the first witness of the work unless
+you name another in the second box, which offers the witnesses of the
+synopsis — and reads the whole work: for Greek λόγος in the New
+Testament, Gothic waurd, Old Church Slavonic слово, Latin verbum and
+sermo. For each witness that stores lemmas, its lemmas standing in the
+same verses, each with the number of verses it shares and the Dice score
+(1.00 = exactly the same verses). The witnesses are aligned verse by
+verse, not word by word, so the first rows are the renderings and the
+rest are the company they keep. Each lemma opens its passages in the
+Concordance; the witnesses that give nothing (no lemmas stored, not in
+the library, none of the verses held) are counted. A whole-work read
+takes a few seconds.
 
 ## From the page to the command line
 
@@ -302,6 +525,7 @@ command, and the command shown is the nearest that gives the same texts:
 | A document or translation cut short | prints every line |
 | A page of a long Han reading list | lists every character at once |
 | A Descent node opened (*+N more*) or *Draw from this entry* | prints the line of descent as text, from every entry that names the word |
+| The first cognate sets of a long list (Witnesses) | prints every verse and root found, up to 200 at once |
 
 ## Stop it
 
@@ -369,7 +593,8 @@ The pages ask the same read-only tools an AI assistant uses when it is
 connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
 prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
-`concord` and `etym` are the commands behind the six screens.
+`concord`, `etym`, `lemma`, `align` and `cognates` are the commands behind
+the eight screens.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a

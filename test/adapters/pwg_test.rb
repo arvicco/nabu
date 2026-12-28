@@ -3,8 +3,8 @@
 require "test_helper"
 
 # Böhtlingk–Roth (PWG) on the CdslDictionary base. Trimmed-real fixture:
-# 3 records of xml/pwg.xml (a 1 · aṃśumatī · ajma, the accented-SLP1 and
-# @n-restored ṚV. record) + the licence header specimen.
+# 6 records of xml/pwg.xml (a 1 · aṃśumatī · ajma, the accented-SLP1 and
+# @n-restored ṚV. record · arh · arha · the arhant supplement) + the licence header specimen.
 class PwgTest < Minitest::Test
   include StoreTestDB
   include CdslDictionaryChecks
@@ -14,13 +14,26 @@ class PwgTest < Minitest::Test
   def cdsl_adapter_class = Nabu::Adapters::Pwg
   def cdsl_slug = "pwg"
   def cdsl_code = "pwg"
-  def cdsl_entry_ids = %w[1 25 1035]
+  def cdsl_entry_ids = %w[1 25 1035 6075 6076 65237]
   def cdsl_meta_language = "German"
 
   def test_the_german_gloss_is_the_first_sense_inside_its_division
     assert_equal "der Wasserstrom in den Lüften (nach dem Schol. die Yamunā)", cdsl_entry("25").gloss,
                  "the etymology and the gender label before the first <div> are not the gloss"
     assert_nil cdsl_entry("1").gloss, "a parenthetical alone before the first citation is no gloss"
+  end
+
+  # The German meaning is italic: a segment of grammar, forms and
+  # citations (arh's opening paragraph, whose one italic is the
+  # Dhātupāṭha's word after its citations; arha's sense 1〉 "adj. f. ā;
+  # am Ende eines comp.") is passed over, and a record that only cites
+  # under a sense number (the arhant supplement, "1〉c〉 arhattama BHĀG.
+  # P. 5,3,5") has no gloss at all.
+  def test_the_gloss_is_the_first_italic_never_a_sense_number_or_a_grammar_note
+    assert_equal "verdienen, werth sein", cdsl_entry("6075").gloss
+    assert_equal "verdienend, würdig, Ansprüche oder ein Recht auf Etwas habend: arhāvabhojayan",
+                 cdsl_entry("6076").gloss
+    assert_nil cdsl_entry("65237").gloss
   end
 
   def test_content_divisions_render_as_lines

@@ -25,9 +25,11 @@ module Nabu
     #
     # Inside a word, one group per language (its stage apart: Vedic,
     # Buddhist Hybrid Sanskrit), named by Query::RecordLabels. A rule
-    # that reads one language (the Sanskrit tables read Sanskrit) puts
-    # that language first; the same letters in any other language are a
-    # LOOK-ALIKE, flagged and set after it. Otherwise the order is the
+    # that reads one language (the Sanskrit tables read Sanskrit) reaches
+    # that language's shelves only (Define keeps no other row); a row of
+    # another language under such a rule would be a LOOK-ALIKE, flagged
+    # and set after it, and a word with no row of the rule's own language
+    # is never named by that rule's text. Otherwise the order is the
     # closeness of the spelling (DefineRanking.match_grade), one family's
     # languages kept together (the family by its closest language), and a
     # language's stages next to each other.
@@ -79,8 +81,13 @@ module Nabu
         def initialize(hidden: 0, **) = super
       end
       Word = Data.define(:key, :headword, :match, :rule, :languages, :entries, :dictionaries)
+      # +kin+ is nil for the language asked for (or when none was named),
+      # else the label of the kin shelf the rows came from (Define::Result
+      # #kin); such a language stands after the direct ones.
       Language = Data.define(:language, :lect, :language_name, :lect_name, :family, :branch, :look_alike,
-                             :senses, :entries, :dictionaries, :urns)
+                             :senses, :entries, :dictionaries, :urns, :kin) do
+        def initialize(kin: nil, **) = super
+      end
       Sense = Data.define(:gloss, :from_body, :sense_record, :headwords, :dictionaries, :cited_by, :urns)
       # +matched+ is the lookup's note when the row was reached through a
       # romanization, a transliteration or a final-letter spelling
@@ -151,8 +158,10 @@ module Nabu
         languages = language_groups(rows, reference: reference, rule: rule, lects: lects)
         lead = languages.reject(&:look_alike).first || languages.first
         headword = match == "exact" ? typed_headword(rows, reference) : lead_headword(rows, lead, reference)
+        # A rule's text names its language only over a row of it.
+        own_rule = rule if languages.any? { |language| !language.look_alike }
         Word.new(key: key, headword: headword, match: match,
-                 rule: match == "exact" ? nil : rule_text(rule, term),
+                 rule: match == "exact" ? nil : rule_text(own_rule, term),
                  languages: languages, entries: rows.size,
                  dictionaries: rows.map { |r| r.fetch(:dictionary_slug) }.uniq.size)
       end
@@ -210,7 +219,7 @@ module Nabu
                      family: names[:family], branch: names[:branch], look_alike: look_alike,
                      senses: senses(members), entries: members.size,
                      dictionaries: members.map { |r| r.fetch(:dictionary_slug) }.uniq,
-                     urns: members.map { |r| r.fetch(:urn) })
+                     urns: members.map { |r| r.fetch(:urn) }, kin: lead[:kin])
       end
 
       # The rule's own language first, look-alikes after; inside each,
@@ -227,7 +236,7 @@ module Nabu
         family_best = groups.group_by(&family).transform_values { |gs| gs.map(&best).min }
         base_best = groups.group_by(&base).transform_values { |gs| gs.map(&best).min }
         groups.sort_by do |g|
-          [g.look_alike ? 1 : 0, family_best.fetch(family.call(g)), family.call(g).last,
+          [g.look_alike ? 1 : 0, g.kin ? 1 : 0, family_best.fetch(family.call(g)), family.call(g).last,
            base_best.fetch(base.call(g)), base.call(g).last, g.lect_name ? 1 : 0, g.lect_name.to_s]
         end
       end

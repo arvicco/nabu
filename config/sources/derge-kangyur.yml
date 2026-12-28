@@ -27,3 +27,5 @@ derge-kangyur:
   # crosswalk key); multi-volume documents volume-prefix passage refs —
   # the adapter/family headers carry the full doctrine.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

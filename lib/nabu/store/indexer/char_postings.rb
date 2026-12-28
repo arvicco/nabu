@@ -232,7 +232,9 @@ module Nabu
       # Returns the rows written.
       def recompute_char_postings!(catalog:, fulltext:, slug:)
         source_id = catalog[:sources].where(slug: slug).get(:id)
-        fulltext.transaction do
+        # In the write window, retried on a busy index (BuilderWrite). One
+        # source's postings may legitimately come out empty: no empty check.
+        BuilderWrite.write!(fulltext, builder: "char postings") do
           if source_id && fulltext.table_exists?(CHAR_POSTINGS_TABLE)
             fulltext[CHAR_POSTINGS_TABLE].where(source_id: source_id).delete
             chars = source_char_postings(catalog, source_id)

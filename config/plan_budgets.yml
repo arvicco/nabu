@@ -1,0 +1,307 @@
+# The time budgets as structure, not seconds (Nabu::Ops::PlanBudget).
+#
+# Every reader surface is run with every SQL statement it prepares
+# captured and each statement's query plan read. The suite
+# (test/plan_budgets_test.rb) runs each probe on the shared fixture
+# library and on the same library enlarged four-fold, and fails on:
+#   - a full scan of a large table not declared under `scans`;
+#   - a statement that runs more often on the larger library (a query per
+#     row) not declared under `per_row`;
+#   - a plan whose tables are reached another way on the larger library,
+#     not declared under `plan_flips`.
+# `rake plans:live` reads the same plans on the live library, read-only,
+# for the gate's tooling review. Nothing is timed.
+#
+# Every reader command (lib/nabu/reader_commands.rb) has an entry here or
+# the suite fails. An exception carries its reason; `mend: true` marks a
+# fault waiting for its fix rather than the nature of the command.
+#
+# `per_row` and `plan_flips` name a fragment of the statement's SQL (as
+# compared: literals folded to `?`, lists to `(?…)`). `live_only: true`
+# marks a scan seen only on the live library (the fixture never reaches
+# its path); the suite does not require the fixture to show it.
+
+# Tables of 100,000 rows or more in the live library (its sqlite_stat1,
+# 2026-12-27). The live reading takes the list from the library's own
+# statistics instead; this list is the fixture's stand-in.
+large_tables:
+  # catalog
+  - passages
+  - documents
+  - document_facets
+  - document_axes
+  - provenance
+  - passage_facets
+  - passage_facet_values
+  - passage_strata
+  - passage_entities
+  - passage_entity_names
+  - dictionary_entries
+  - dictionary_citations
+  - dictionary_reflexes
+  - dictionary_crossrefs
+  - dictionary_senses
+  - entry_facets
+  - language_mix
+  - lemma_rollup
+  - person_index
+  - person_index_names
+  - place_index
+  - place_index_names
+  - same_sentence_links
+  - work_documents
+  - works
+  - century_term_words
+  - enrichments
+  # full text
+  - passages_fts
+  - fts_row_shas
+  - passage_lemmas
+  - passage_chars
+  - passage_signs
+  - lemma_forms
+  - lemma_frequencies
+  - alignment_refs
+  - reflex_roots
+  - char_postings
+  - clarify_entries
+  - clarify_names
+  - clarify_fts
+  - clarify_trigram
+  - dictionary_meanings
+  - passages_annotations
+  - passages_translations
+  - passages_gloss_lines
+  - token_glosses
+  - passages_cjk
+  - passages_trigram
+  # links, lects, form tables
+  - links
+  - lect_assignments
+  - san_form_lemma
+  - lat_lila_forms
+
+surfaces:
+  search:
+    probes:
+      - [search, λόγος, --limit, 2]
+      - [search, '"ὁ λόγος"', --limit, 2]
+      - [search, λόγος, --lang, grc, --limit, 2]
+      - [search, λόγος, --source, sblgnt, --limit, 2]
+      - [search, "λογ*", --lang, grc, --limit, 2]
+      - [search, λόγος, --count]
+      - [search, λόγος, --century, 1, --limit, 2]
+      - [search, λόγος, --near, θεός, --window, 5, --lang, grc, --limit, 2]
+      - [search, --lemma, λέγω, --lang, grc, --limit, 2]
+      - [search, --lemma, λόγος, --morph, case=nom, --limit, 2]
+      - [search, --fuzzy, λογο, --limit, 2]
+      - [search, --translations, word, --limit, 2]
+      - [search, --gloss, word, --limit, 2]
+      - [search, --gloss-lines, word, --limit, 2]
+      - [search, --annotations, word, --limit, 2]
+      - [search, 世尊, --limit, 2]
+    per_row:
+      - match: 'SELECT `id`, `urn`, `title`, `language` FROM `documents` WHERE ((`urn` >= ?) AND (`urn` < ?))'
+        reason: 'the translation lane looks up the held editions of each hit''s work one by one; the enlarged library holds every work four times, a real work a handful of editions'
+      - match: 'FROM `passages` WHERE ((`document_id` = ?) AND (`sequence` > ?)) ORDER BY `sequence` LIMIT ?'
+        reason: 'the translation lane reads each edition''s passage range by a lookup of its own (bounded by the editions of the hit''s work)'
+      - match: 'SELECT `sequence` FROM `passages` WHERE (`urn` = ?) LIMIT ?'
+        reason: 'the translation lane places each edition''s passage by a lookup of its own (bounded by the editions of the hit''s work)'
+      - match: 'SELECT `urn` FROM `passages` WHERE (`document_id` = ?) ORDER BY `sequence` DESC LIMIT ?'
+        reason: 'the translation lane reads each edition''s last passage by a lookup of its own (bounded by the editions of the hit''s work)'
+  show:
+    probes:
+      - [show, "urn:nabu:sblgnt:john:1.1"]
+      - [show, "urn:nabu:proiel:cic-off"]
+      - [show, "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1", --parallel]
+    per_row:
+      - match: 'SELECT ? AS ? FROM `passages` WHERE (`urn` = ?) LIMIT ?'
+        reason: 'the parallel view probes each sibling edition of the work for the passage; bounded by the editions of one work'
+      - match: 'SELECT `metadata_json` FROM `documents` WHERE (`urn` = ?) LIMIT ?'
+        reason: 'the parallel view reads each sibling edition''s record; bounded by the editions of one work'
+  define:
+    probes:
+      - [define, λόγος]
+      - [define, virtus, --lang, lat]
+      - [define, --meaning, word]
+    per_row:
+      - match: 'SELECT NULL AS ? FROM `dictionary_stats` LIMIT ?'
+        reason: 'a table probe repeated per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'SELECT NULL AS ? FROM `dictionary_reflexes` LIMIT ?'
+        reason: 'a table probe repeated per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'FROM `dictionary_senses` WHERE (`dictionary_entry_id` = ?)'
+        reason: 'senses read per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'FROM `dictionary_citations` WHERE (`dictionary_entry_id` = ?)'
+        reason: 'citations read per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'SELECT `urn`, `language` FROM `documents` WHERE ((`urn` LIKE ? ESCAPE ?) AND (`withdrawn` = ?))'
+        reason: 'one document lookup per citation; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'SELECT `urn` FROM `passages` WHERE ((`urn` IN (?…)) AND (`withdrawn` = ?))'
+        reason: 'cited passages checked per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'FROM `dictionary_crossrefs` LEFT JOIN `dictionary_entries`'
+        reason: 'cross-references read per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'FROM `dictionary_reflexes` INNER JOIN `dictionary_entries`'
+        reason: 'reflexes read per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'SELECT NULL AS ? FROM `entry_facets` LIMIT ?'
+        reason: 'a table probe repeated per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'FROM `entry_facets` INNER JOIN `entry_facet_values`'
+        reason: 'facets read per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'SELECT NULL AS ? FROM `urn_notes` LIMIT ?'
+        reason: 'a table probe repeated per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+      - match: 'SELECT * FROM `urn_notes` WHERE (`urn` = ?)'
+        reason: 'notes read per entry; define renders every entry of the word with reads of its own (senses, citations, cross-references, reflexes, facets, notes) and resolves every citation by a lookup of its own: the statements grow with the entries and citations (λόγος: 1,067 statements on the live library, 2026-12-27)'
+        mend: true
+  lemma:
+    probes:
+      - [lemma, λόγος, --lang, grc]
+      - [lemma, officium, --lang, lat]
+  concord:
+    probes:
+      - [concord, λόγος, --lang, grc, --limit, 2]
+      - [concord, --lemma, λέγω, --lang, grc, --limit, 2]
+  vocab:
+    probes:
+      - [vocab, "urn:nabu:proiel:cic-off", --limit, 5]
+      - [vocab, --by-century, λογ, --lang, grc]
+    scans:
+      - table: 'lemma_frequencies'
+        reason: 'the log-odds denominator sums the gold tier over the whole frequency table (1.8 million rows on the live library) at every call; it belongs in a precompiled total'
+        mend: true
+  entity:
+    probes:
+      - [entity]
+      - [entity, Κροῖσος]
+    scans:
+      - table: 'passage_entities'
+        reason: 'the marked-name census (no name given) groups every marked name with its passages; read through an index on the live library, whose statistics the fixture lacks (plans:live 2026-12-27 clean)'
+      - table: 'passage_entity_names'
+        reason: 'a name is matched as a substring of the marked names (the command''s documented lookup; about 500,000 short keys on the live library)'
+  char:
+    probes:
+      - [char, 道]
+      - [char, qi]
+  etym:
+    probes:
+      - [etym, pater, --lang, lat]
+    scans:
+      - table: 'dictionary_entries'
+        reason: 'the languages that carry reflexes are listed by joining every dictionary entry with its reflexes at each call; on the live library the plan walks the entries dictionary by dictionary through an index, which reads them all the same; it belongs in a precompiled list'
+        mend: true
+  align:
+    probes:
+      - [align, "MARK 1.1"]
+      - [align, --renderings, λόγος, --work, nt]
+    scans:
+      - table: 'alignment_refs'
+        reason: 'a reference is looked up without its work; on the live library the planner skip-scans the (work, ref) index, which needs the library''s statistics — the fixture has none (plans:live 2026-12-27 clean)'
+  cognates:
+    probes:
+      - [cognates, "MARK 1.1"]
+  parallels:
+    probes:
+      - [parallels, "urn:nabu:sblgnt:john:1.1"]
+  links:
+    probes:
+      - [links, "urn:nabu:suttacentral:sn35.24", --long]
+  list:
+    probes:
+      - [list]
+      - [list, --by-date]
+      - [list, lexica, --entries, --prefix, λ]
+      - [list, sblgnt, --documents]
+    scans:
+      - table: 'documents'
+        reason: 'the dated census counts every live document at each call (810,000 on the live library); the total is held per source already'
+        mend: true
+      - table: 'lemma_frequencies'
+        reason: 'the census sums the silver tier over the whole frequency table (1.8 million rows) for its silver-shelf cell; the code takes the table for a small one; it belongs in a precompiled total'
+        mend: true
+        live_only: true
+  status:
+    probes:
+      - [status]
+  language:
+    probes:
+      - [language, grc, --long]
+      - [language, lat, --curve]
+    scans:
+      - table: 'lemma_frequencies'
+        reason: 'the language card sums the language''s gold tier over the whole frequency table (1.8 million rows on the live library): its index leads with the lemma, not the tier or the language; it belongs in a precompiled total'
+        mend: true
+  place:
+    probes:
+      - [place, Segesta]
+    scans:
+      - table: 'documents'
+        reason: 'the place card counts the documents that carry an unmatched place by reading every live document''s metadata (810,000 on the live library) at each call; it belongs in a precompiled count'
+        mend: true
+        live_only: true
+  rerun:
+    probes:
+      - [rerun, --list]
+      - [rerun, logos]
+  person:
+    probes:
+      - [person, Cicero]
+  keywords:
+    probes:
+      - [keywords, --lang, grc, --against, 1]
+    per_row:
+      - match: 'SELECT `lemma_raw` FROM `passage_lemmas` WHERE ((`lemma_folded` = ?) AND (`language` IN (?…))) LIMIT ?'
+        reason: 'one lookup of the printed spelling per lemma printed; the printed list is capped'
+  collocates:
+    probes:
+      - [collocates, λόγος, --lang, grc]
+    per_row:
+      - match: 'SELECT `lemma_raw` FROM `passage_lemmas` WHERE ((`lemma_folded` = ?) AND (`language` IN (?…))) LIMIT ?'
+        reason: 'one lookup of the printed spelling per collocate printed; the printed list is capped'
+  export:
+    probes:
+      - [export, passages, --lang, grc, --stratum, century, --per-cell, 5, --seed, 7, --format, csv]
+    scans:
+      - table: 'document_axes'
+        reason: 'the sample checks that its prepared strata are current in one pass over the document-grain date rows (a row count and one checksum, no join), compared with the stamps written with the strata; it replaces a read grouped by source through the documents table, and only a source whose stamp no longer adds up is read on its own'
+  axis:
+    probes:
+      - [axis]
+  cite:
+    probes:
+      - [cite, "urn:nabu:sblgnt:john:1.1"]
+  clarify:
+    probes:
+      - [clarify, λόγος]
+  info:
+    probes:
+      - [info, grc]
+    scans:
+      - table: 'lemma_frequencies'
+        reason: 'info on a language prints the language card, which sums the gold tier over the whole frequency table (as language)'
+        mend: true
+  kind:
+    probes:
+      - [kind]
+  sense:
+    probes:
+      - [sense, word]
+  signs:
+    probes:
+      - [signs, "urn:nabu:sblgnt:john"]
+  tree:
+    probes:
+      - [tree]
+  help:
+    probes:
+      - [help]
+  version:
+    probes:
+      - [version]

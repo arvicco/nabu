@@ -40,11 +40,11 @@ verse paraphrase:
 ```
 $ bin/nabu search "fater unser" --source rea --limit 3
 urn:nabu:rea:FP1_FreisingerPaternoster1:2 [goh]
-  [fater] unser, du pist in himilum.
+  ⟪fater⟫ ⟪unser⟫, du pist in himilum.
 urn:nabu:rea:FP2_FreisingerPaternoster2:2 [goh]
-  [fater] unser, der ist in himilom.
+  ⟪fater⟫ ⟪unser⟫, der ist in himilom.
 urn:nabu:rea:Otfrid:O_Otfr.Ev.2.21.27 [goh]
-  [Fáter] unser gúato, bist drúhtin thu gimýato
+  ⟪Fáter⟫ ⟪unser⟫ gúato, bist drúhtin thu gimýato
 ```
 
 The same words in the three sister languages come from three other
@@ -59,7 +59,7 @@ urn:nabu:rea:Heliand:Hel_19.1600 [osx]
 $ bin/nabu search "fæder ure þu þe eart" --source ycoe
 …
 urn:nabu:ycoe:cowsgosp.o3:Lk_[WSCp]:11.2.4540 [ang]
-  [Ure] fæder þu ðe on heofone eart, si þin nam…
+  ⟪Ure⟫ ⟪fæder⟫ ⟪þu⟫ ⟪ðe⟫ on heofone ⟪eart⟫, si þin nama geha…
 $ bin/nabu show urn:nabu:icepahc:1150.homiliubok.rel-ser:678
 urn:nabu:icepahc:1150.homiliubok.rel-ser:678 [isl]
   , faðir vor, er ert á himnum.
@@ -101,7 +101,7 @@ from Njáls saga, come first from the Saga Corpus:
 ```
 $ bin/nabu search "fögur er hlíðin" --source saga-corpus
 urn:nabu:saga-corpus:f04:1.75.8.2 [isl]
-  Þá mælti hann: «[Fögur] er hlíðin svo að mér hefir hún aldrei j…
+  Þá mælti hann: «⟪Fögur⟫ ⟪er⟫ ⟪hlíðin⟫ svo að mér hefir hún aldrei jafnfögur s…
 ```
 
 The same sentence as the scribe of Möðruvallabók wrote it, from the
@@ -110,7 +110,7 @@ Menota archive, found by typing the manuscript's own spelling:
 ```
 $ bin/nabu search "fogr er hliðin"
 urn:nabu:menota:am-132-fol-njals-saga:27ra.27 [isl]
-  at hliðarenda . ok mællti : [fogr] er hliðin , sua at
+  at hliðarenda . ok mællti : ⟪fogr⟫ ⟪er⟫ ⟪hliðin⟫ , sua at
 ```
 
 Where the manuscripts are lemmatised, one headword gathers every
@@ -132,9 +132,9 @@ rhymed chronicle of Duke Erik:
 ```
 $ bin/nabu search "konung erik" --source fornsvenska --limit 2
 urn:nabu:fornsvenska:erikskronikan-ur-spegelbergs-bok-codex-holm-d2:3442.1 [sv]
-  [konung] erik ok konung birge
+  ⟪konung⟫ ⟪erik⟫ ok ⟪konung⟫ birge
 urn:nabu:fornsvenska:erikskronikan-ur-spegelbergs-bok-codex-holm-d2:4788.1 [sv]
-  [Konung] hakon ok konung Erik
+  ⟪Konung⟫ hakon ok ⟪konung⟫ ⟪Erik⟫
 ```
 
 And the shelf reaches forward into Danish literature: the opening line
@@ -144,5 +144,5 @@ Arkiv for Dansk Litteratur:
 ```
 $ bin/nabu search "Der er et yndigt Land" --source adl --limit 1
 urn:nabu:adl:bang05val:225.1 [da]
-  [Der] er et yndigt Land,
+  ⟪Der⟫ ⟪er⟫ ⟪et⟫ ⟪yndigt⟫ ⟪Land⟫,
 ```

@@ -1,0 +1,18 @@
+sources:
+  ca-wikisource:
+    # kind: machine-postured — kind_map.yml genre facet fold.
+    lect: {posture: dates, note: "ca:old (Old Catalan, band 1080–1500) by the date band: every
+        censused work carries its composition date (1274–1490), all inside the band, so the rule
+        stages every document there. The Escorial copy of Ausiàs March (1546–1547) is staged by its
+        poems' composition, its 16th-century spelling declared, never a separate claim; the
+        editions' 19th-century apparatus never enters (excluded by rule)"}
+    dating: {posture: dated, note: "every censused work carries its composition date (class
+        composition, the basis in raw): Muntaner 1325–1328 (his own statement), Desclot 1283–1288,
+        Pere el Cerimoniós 1349–1386, Llull 1274–1302 by work, March 1425–1459, Metge 1388 and
+        1399, Tirant 1460–1490 — :structured lane"}
+    places: {posture: named, note: "the attributed place of composition per work, named, no
+        gazetteer ref: Xirivella (Muntaner's own statement), Mallorca and Paris (Llull), Valencia
+        (March, Tirant), Barcelona (Metge); Desclot, Pere's chronicle and Llull's Intenció carry
+        none (no place is attributed)"}
+    script: {posture: implied, note: "Latn throughout, the editions' spelling verbatim (the long s
+        of the Tirant reprint kept)"}

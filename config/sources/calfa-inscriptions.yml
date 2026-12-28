@@ -25,3 +25,5 @@ calfa-inscriptions:   # 02-sources row 491
   # 2026-12-11): 2 GETs, 13,279,972 + 67,732 bytes, seconds; 7,348
   # documents / 21,304 passages, 244 notices skipped by rule (no
   # transcription) = upstream's 7,592.
+  tier: core
+  tier_reason: "date line: 45.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -56,7 +56,7 @@ module Store
       row = rows_for(AENEID).fetch(0)
       assert_equal [-70, -19], [row[:not_before], row[:not_after]]
       assert(row[:not_before] >= -100 && row[:not_after] <= -1, "inside the first century BCE")
-      assert_equal "composition", row[:date_class]
+      assert_equal "lifetime", row[:date_class], "Vergil's life is not the poem's composition"
       assert_nil row[:precision]
       assert_equal "dated by the mqdq concordance (phi0690 → VERG): life 70 - 19 a.", row[:date_raw]
       assert_equal({ "perseus-latin" => 1 }, counts)
@@ -89,6 +89,7 @@ module Store
       LANE.build(catalog: @db)
       row = rows_for("urn:cts:latinLit:stoa0058.stoa001.perseus-lat1").fetch(0)
       assert_equal [501, 700, "era"], [row[:not_before], row[:not_after], row[:precision]]
+      assert_equal "composition", row[:date_class], "an era code dates the work's age, not a life"
       assert_equal "dated by the mqdq concordance (stoa0058 → BOETH): era 11 saec. VI", row[:date_raw]
     end
 

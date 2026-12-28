@@ -67,6 +67,20 @@ aside.panel p { margin: 0; }
 .cite { font-size: .88em; background: var(--chip); border-radius: 6px; padding: 8px; margin-top: 4px;
   overflow-wrap: anywhere; }
 ul.copies { padding-left: 18px; margin: 4px 0; }
+/* Read — the second panel beside the passage: parallels and links
+   (connectionsPanel in app.js), under the record panel in one column;
+   each kind a small heading with its count, each item a link and its
+   label strip, the shared words beneath in the text's own face. */
+.read-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; align-self: start; }
+.read-side > aside.panel { align-self: stretch; }
+aside.panel.conn h3 { font-size: .85em; margin: 12px 0 4px; color: var(--fg); }
+aside.panel.conn h3:first-child { margin-top: 0; }
+ul.conn-list { list-style: none; padding: 0; margin: 2px 0 6px; }
+ul.conn-list li { margin: 0 0 7px; overflow-wrap: anywhere; }
+ul.conn-list .labels { margin-left: 2px; }
+.conn-ev { font-size: .82em; color: var(--mute); }
+aside.panel.conn .note { margin: 4px 0 8px; }
+.translators { margin: 4px 0 10px; }
 /* Define */
 table.overview { border-collapse: collapse; width: 100%; font-size: .92em; margin: 8px 0 18px; }
 table.overview td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
@@ -112,6 +126,13 @@ ul.reading-list li { white-space: nowrap; }
 ul.reading-list a { text-decoration: none; }
 .glyph-small { font-size: 1.6em; vertical-align: middle; }
 .reading-tones { font-size: .9em; color: var(--mute); }
+/* Signs searched (component, sense, reading): one list per script, each
+   sign a link to its card with what answered beside it. */
+h3.sign-search-script { font-size: 1em; margin: 14px 0 4px; color: var(--fg); }
+ul.sign-search-list { list-style: none; padding: 0; margin: 4px 0 10px; }
+ul.sign-search-list li { margin: 3px 0; overflow-wrap: anywhere; }
+ul.sign-search-list a { text-decoration: none; }
+.sign-search-code { font-size: .85em; color: var(--mute); }
 .foot { max-width: 900px; margin: 0 auto; padding: 16px; font-size: .8em; color: var(--mute); }
 .licence-text { overflow-wrap: anywhere; white-space: normal; }
 /* Concordance: one grid, so the keyword column lines up down the page;
@@ -241,3 +262,50 @@ code.cmd { flex: 1 1 240px; min-width: 0; font: 14px/1.5 ui-monospace, Menlo, Co
 .cmdline button:focus-visible, .cmdline a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cmd-status { font-size: .85em; color: var(--mute); }
 .cmd-note { margin: 6px 0 0; font-size: .85em; color: var(--mute); }
+/* The lemma page: the bar chart by century in the accent colour on the card
+   surface (both themes through the tokens), recessive axis and grid; the
+   table beneath carries the same numbers. A wide chart scrolls sideways. */
+.lem-fig { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 6px;
+  margin: 8px 0 10px; }
+svg.lem-chart { display: block; max-width: none; }
+svg.lem-chart .bar { fill: var(--accent); }
+svg.lem-chart .bar:hover { opacity: .8; }
+svg.lem-chart .axis { stroke: var(--mute); stroke-width: 1; fill: none; }
+svg.lem-chart .grid { stroke: var(--line); stroke-width: 1; fill: none; }
+svg.lem-chart .tick { fill: var(--mute); font-size: 11px; }
+svg.lem-chart .tick.head { font-weight: 600; }
+.lem-view, .lem-basis { font-size: .9em; color: var(--mute); }
+.lem-view b { color: var(--fg); }
+table.lem-table caption { text-align: left; font-size: .9em; color: var(--mute); padding: 4px 0; }
+table.lem-table td, table.lem-table th { text-align: right; }
+table.lem-table th[scope="row"], table.lem-table thead th:first-child { text-align: left; font-weight: 400; }
+.lem-curve h2, .lem-forms h2, .lem-dicts h2, .lem-early h2 { font-size: 1.05em; margin: 18px 0 4px; }
+ul.lem-form-list { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; margin: 4px 0; }
+ul.lem-form-list li { color: var(--mute); }
+ol.lem-early-list { list-style: none; padding: 0; }
+@media print { .lem-fig { overflow: visible; } }
+/* Witnesses — the synopsis of one reference across the witnesses of an
+   aligned work, its cognates and the renderings of a lemma: plain tables
+   with a caption, the witness named in the row header; theme tokens only. */
+table.syn { border-collapse: collapse; width: 100%; font-size: .95em; margin: 8px 0 16px; }
+table.syn caption { text-align: left; color: var(--mute); font-size: .9em; padding: 4px 0; caption-side: top; }
+table.syn th, table.syn td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+table.syn thead th { color: var(--mute); font-weight: 600; font-size: .85em; border-bottom: 2px solid var(--line); }
+table.syn tbody th { font-weight: 600; white-space: nowrap; }
+table.syn td.labels-cell { white-space: normal; width: 26%; }
+table.syn td.syn-text { width: 56%; }
+.syn-title { display: block; color: var(--mute); font-weight: 400; font-size: .85em; white-space: normal; }
+.syn-text .syn-line { margin: 0 0 4px; }
+.syn-text .syn-line:last-child { margin-bottom: 0; }
+ul.syn-words, ol.syn-words { margin: 0; padding-left: 18px; }
+ul.syn-words li, ol.syn-words li { margin: 2px 0; }
+table.syn .it { font-style: italic; }
+.aln-section { margin-top: 20px; }
+.aln-section h2 { font-size: 1.05em; margin: 0 0 6px; }
+@media (max-width: 760px) {
+  table.syn tbody th { white-space: normal; }
+  table.syn, table.syn tbody, table.syn tr, table.syn th, table.syn td { display: block; width: 100%; }
+  table.syn thead { position: absolute; left: -9999px; }
+  table.syn tr { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  table.syn th, table.syn td { border-bottom: 0; padding: 2px 4px; }
+}

@@ -9,6 +9,7 @@ module Store
   # raw, drop-and-rebuild idempotent, withdrawn documents excluded.
   class FacetBuilderTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     def setup
       @db = store_test_db
@@ -284,6 +285,17 @@ module Store
       assert_equal 3, Nabu::Store::FacetBuilder.rebuild!(catalog: @db, page: 2).documents
       assert_equal expected_rows(docs), ordered_rows
     end
+
+    def builder_law_catalog
+      make_document("urn:nabu:edh:law", metadata: FACETS)
+      @db
+    end
+
+    def builder_law_build!(db) = Nabu::Store::FacetBuilder.rebuild!(catalog: db)
+
+    def builder_law_starve!(db) = db[:documents].update(withdrawn: true)
+
+    def builder_law_rows(db) = db[:document_facets]
   end
 
   def test_a_bare_string_facet_entry_projects_as_a_single_value_row

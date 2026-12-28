@@ -20,8 +20,9 @@ module Nabu
       # ItkcCatalog band rules: birth..death, the original print year as
       # the terminus when the death is unknown) as a derived, labeled row
       # — the kanripo :DATES: precedent: precision "era", date_class
-      # "composition" (the attributed-era grade — it dates the munjip's
-      # making by its author's life, never a text's own claim), axis_source
+      # "lifetime" (it dates the munjip's making by its author's life, never
+      # a text's own claim; "composition" when the print year, not the
+      # death, closes the band), axis_source
       # "<slug>-authors", date_raw naming the author, the years and the 서지
       # record. A document some other upstream lane already dates keeps
       # that claim ALONE (the fill never overrides an explicit date — the
@@ -43,7 +44,11 @@ module Nabu
         CATALOG_SLUG = ItkcCatalogRecords::SLUG
         AXIS_SUFFIX = "-authors"
         PRECISION = "era"
-        DATE_CLASS = "composition"
+        # Query::DateBasis::LIFETIME / ::COMPOSITION (pinned by test): a band
+        # the death closes is the author's life; one the print year closes is
+        # the munjip's terminus ante quem, an attributed composition era.
+        DATE_CLASS = "lifetime"
+        PRINT_BOUND_CLASS = "composition"
         SILVER_CLASS = "silver"
         BATCH = 2_000
 
@@ -124,7 +129,7 @@ module Nabu
           end
           counts[:documents] += 1
           { document_id: id, not_before: band.not_before, not_after: band.not_after,
-            precision: PRECISION, date_class: DATE_CLASS, date_raw: band.raw,
+            precision: PRECISION, date_class: band.lifetime ? DATE_CLASS : PRINT_BOUND_CLASS, date_raw: band.raw,
             axis_source: slug + AXIS_SUFFIX }
         end
 

@@ -253,6 +253,20 @@ files:
       Vergil, Aeneid, trimmed from the local canonical snapshot 2026-12-26:
       full teiHeader kept; book 2 reduced to lines 195-198 (an orig/reg
       choice), book 12 to lines 210-212 (a sic/corr choice).
+  - path: choice/data/phi0119/phi006/phi0119.phi006.perseus-lat2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0119/phi006/phi0119.phi006.perseus-lat2.xml
+    whole: false
+    trim: >-
+      Plautus, Casina, trimmed from the local canonical snapshot 2026-12-27:
+      full teiHeader kept; act 2 reduced to scene 3 lines 243c-246 and scene
+      6 lines 415c-416b (an abbreviation wrapped inside its expansion).
+  - path: choice/data/phi0119/phi016/phi0119.phi016.perseus-lat2.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0119/phi016/phi0119.phi016.perseus-lat2.xml
+    whole: false
+    trim: >-
+      Plautus, Pseudolus, trimmed from the local canonical snapshot
+      2026-12-27: full teiHeader kept; act 1 reduced to scene 2 lines
+      206_207b-209 (a bare expansion wrapping its abbreviation).
   - path: versions/latinLit/data/phi0914/__cts__.xml
     url: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi0914/__cts__.xml
     whole: true
@@ -304,6 +318,26 @@ files:
       Plutarch edition-coverage sample, cut from the local canonical snapshot
       2026-12-26: teiHeader whole; sections intro, 1 and 2 kept; the rest
       removed.
+  - path: versions/greekLit/data/tlg0527/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0527/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-27)
+  - path: versions/greekLit/data/tlg0527/tlg018/__cts__.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0527/tlg018/__cts__.xml
+    whole: true
+    trim: none (metadata file kept whole; copied from the local canonical snapshot 2026-12-27)
+  - path: versions/greekLit/data/tlg0527/tlg018/tlg0527.tlg018.perseus-eng3.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0527/tlg018/tlg0527.tlg018.perseus-eng3.xml
+    whole: false
+    trim: >-
+      World English Bible, Ezra, trimmed from the local canonical snapshot
+      2026-12-27: full teiHeader kept; the translation div reduced to chapter 1.
+  - path: versions/greekLit/data/tlg0527/tlg018/tlg0527.tlg018.perseus-eng4.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0527/tlg018/tlg0527.tlg018.perseus-eng4.xml
+    whole: false
+    trim: >-
+      World English Bible, Nehemiah, trimmed from the local canonical snapshot
+      2026-12-27: full teiHeader kept; the translation div reduced to chapter 1.
   - path: versions/greekLit/data/tlg0557/__cts__.xml
     url: https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/__cts__.xml
     whole: true

@@ -13,12 +13,12 @@ example — where does λόγος stand within five words of θεός? (live run
 ```
 $ bin/nabu search λόγος --near θεός --window 5 --lang grc --limit 3
 urn:nabu:glaux:2042-005:1090084 [grc]
-  οὐ γὰρ ἐν τῇ ἐπινοίᾳ τῇ [λόγος] ἐστὶν ἡ [θεός], οὐ -δὲ ἐν τῇ θεὸς ἡ λόγος.
+  οὐ γὰρ ἐν τῇ ἐπινοίᾳ τῇ ⟪λόγος⟫ ἐστὶν ἡ ⟪θεός⟫, οὐ -δὲ ἐν τῇ θεὸς ἡ λόγος.
 urn:nabu:glaux:2042-005:1090947 [grc]
-  …τηρήκαμεν ἐξετάζοντες τί διαφέρει τὸ" ὁ [θεός]" τοῦ" θεός" καὶ" ὁ [λόγος]" τοῦ" λόγος".
+  …τηρήκαμεν ἐξετάζοντες τί διαφέρει τὸ" ὁ ⟪θεός⟫" τοῦ" θεός" καὶ" ὁ ⟪λόγος⟫" τοῦ" λόγος".
 urn:cts:greekLit:tlg2934.tlg007.cllg-grc1:73 [grc]
-  Εἰ ὁ [θεὸς] [λόγος] καὶ ὁ πατὴρ κατά τί εἰσι δύο, ἡ δὲ σὰρξ…
-3 hits (both terms bracketed; snippet shows the text as stored)
+  Εἰ ὁ ⟪θεὸς⟫ ⟪λόγος⟫ καὶ ὁ πατὴρ κατά τί εἰσι δύο, ἡ δὲ σὰρξ…
+3 hits (both terms marked; snippet shows the text as stored)
 ```
 
 The first two hits are Origen's commentary on John, weighing ὁ θεός
@@ -65,9 +65,9 @@ its period:
 ```
 $ bin/nabu search misericordia --lect lat:med --limit 2
 urn:nabu:corpus-corporum:8706:d15.p1 [lat]
-  …mino quoniam bonus: quoniam in aeternum [misericordia] ejus. Confitemini Deo deorum: quoniam i…
+  …mino quoniam bonus: quoniam in aeternum ⟪misericordia⟫ ejus. Confitemini Deo deorum: quoniam i…
 urn:nabu:corpus-corporum:9349:d142.p1 [lat]
-  …mino quoniam bonus, quoniam in aeternum [misericordia] ejus. Confitemini Deo deorum, quoniam i…
+  …mino quoniam bonus, quoniam in aeternum ⟪misericordia⟫ ejus. Confitemini Deo deorum, quoniam i…
 ```
 
 ### For the Byzantinist
@@ -86,7 +86,7 @@ copy:
 $ bin/nabu search "ξένοι χαίρουσιν πατρίδα" --source dbbe
 …
 urn:nabu:dbbe:occurrence-17562:1 [grc]
-  Ὥσπερ [ξενοὶ] χαίρουσιν ἰδεῖν | πατρίδα·
+  Ὥσπερ ⟪ξενοὶ⟫ ⟪χαίρουσιν⟫ ἰδεῖν | ⟪πατρίδα⟫·
 …
 47 hits
 

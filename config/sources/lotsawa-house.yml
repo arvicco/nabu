@@ -23,3 +23,5 @@ lotsawa-house:   # 02-sources row 295
   # catalog/, skipped by rule). Restricted-practice texts carry
   # restricted: true. EXPECTED FIRST SYNC (sample-estimated, the gate
   # reconciles): ~1,380 bo + ~1,380 en + ~3,000 other-language documents.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

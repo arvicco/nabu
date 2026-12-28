@@ -25,3 +25,5 @@ irt:   # 02-sources row 464
   # 2.0 UK / CC BY 4.0 governs → attribution (the figshare deposit
   # 10.18742/19312202 and the site footer state CC BY-NC-SA 4.0).
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

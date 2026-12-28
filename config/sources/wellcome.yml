@@ -27,3 +27,5 @@ wellcome:   # P165, 02-sources row 401
   # cone). Document = volume (zip member), passage = ~2,000-character
   # segment — the text has no page breaks (declared). Uncorrected OCR:
   # text_nature machine-ocr on every document.
+  tier: print
+  tier_reason: "early-modern print: printed books to 1799, OCR of the books themselves"

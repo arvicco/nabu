@@ -186,7 +186,7 @@ module Query
       rebuild!
 
       snippet = search('"conjured up a miraculous city"').first.snippet
-      assert_includes snippet, "[conjured up a miraculous city]"
+      assert_includes snippet, "⟪conjured up a miraculous city⟫"
       refute_includes snippet, "T[a]"
     end
 
@@ -447,7 +447,7 @@ module Query
       rebuild!
 
       snippet = search("μηνιν").first.snippet
-      assert_includes snippet, "[μῆνιν]", "the stored (accented) spelling is marked, not the fold"
+      assert_includes snippet, "⟪μῆνιν⟫", "the stored (accented) spelling is marked, not the fold"
       refute_includes snippet, "μηνιν", "the accent-stripped fold form is never shown"
     end
 
@@ -464,11 +464,11 @@ module Query
       rebuild!
 
       folded = search("学問", lang: "jpn").first.snippet
-      assert_includes folded, "[学問]", "the stored shinjitai glyphs are shown"
+      assert_includes folded, "⟪学問⟫", "the stored shinjitai glyphs are shown"
       refute_includes folded, "學", "the traditional fold skeleton is never shown"
 
       exact = search("学問", lang: "jpn", exact: true).first.snippet
-      assert_includes exact, "[学問]", "--exact marks the stored glyphs literally"
+      assert_includes exact, "⟪学問⟫", "--exact marks the stored glyphs literally"
       refute_includes exact, "學"
     end
 
@@ -480,7 +480,7 @@ module Query
       rebuild!
 
       snippet = search("だめ", lang: "jpn").first.snippet
-      assert_includes snippet, "[だめ]", "the voiced kana is shown as stored"
+      assert_includes snippet, "⟪だめ⟫", "the voiced kana is shown as stored"
       refute_includes snippet, "た", "the devoiced fold form is never shown"
     end
 
@@ -492,7 +492,7 @@ module Query
       rebuild!
 
       snippet = search("一", lang: "jpn").first.snippet
-      assert_includes snippet, "[一]", "the stored glyph is shown"
+      assert_includes snippet, "⟪一⟫", "the stored glyph is shown"
       refute_includes snippet, "弌", "the archaic fold canonical is never shown"
     end
 
@@ -541,7 +541,7 @@ module Query
 
       result = search("ματηρ", word: true).first
       refute_nil result, "the accent-stripped query finds the combining-mark-bearing word"
-      assert_includes result.snippet, "[μᾱ́τηρ]", "the whole word is bracketed in its stored spelling"
+      assert_includes result.snippet, "⟪μᾱ́τηρ⟫", "the whole word is bracketed in its stored spelling"
     end
 
     # Spaceless scripts have no word boundaries: --word on a Han or kana query is
@@ -578,7 +578,7 @@ module Query
       refute_nil result, "NFC-both matching reconciles the divergent mark order at match time"
       assert_equal "urn:d:hbo:1", result.urn
       assert_equal wlc, result.text, "storage is untouched — the pristine Masoretic bytes"
-      assert_includes result.snippet, "[#{wlc}]", "the snippet shows the STORED (non-NFC) byte order"
+      assert_includes result.snippet, "⟪#{wlc}⟫", "the snippet shows the STORED (non-NFC) byte order"
       refute result.snippet.unicode_normalized?(:nfc), "display is untouched — never NFC-reordered"
     end
 
@@ -1353,7 +1353,7 @@ module Query
       rebuild!
       error = assert_raises(Nabu::Error) { search("στρατηγος", date_basis: %w[bogus]) }
       assert_match(/unknown date basis "bogus"/, error.message)
-      assert_match(/artifact, attributed, composition, edition, silver/, error.message)
+      assert_match(/artifact, attributed, composition, edition, lifetime, silver/, error.message)
     end
 
     # -- the --script filter (P75 C-2) ---------------------------------------
@@ -1510,7 +1510,7 @@ module Query
       rebuild!
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
       snippet = searcher.run_sign(%w[ag aka]).first.snippet
-      assert_includes snippet, "[ag]", "the value that actually matched is bracketed"
+      assert_includes snippet, "⟪ag⟫", "the value that actually matched is bracketed"
     end
 
     # -- the facet filter (P17-2, document_facets) -----------------------------
@@ -1836,7 +1836,7 @@ module Query
                    "above the df threshold the page is a corpus-order-presented sample — the dense row no longer leads"
       assert_equal Nabu::Query::Search::RANK_SKIP_NOTE, searcher.rank_note,
                    "skipping the rank must be announced, never silent"
-      assert_includes results.first.snippet, "[aurora]",
+      assert_includes results.first.snippet, "⟪aurora⟫",
                       "the guarded path still builds the stored-text snippet"
     end
 
@@ -1864,6 +1864,40 @@ module Query
       end
       assert_equal insertion_order, results.map(&:urn),
                    "the sampled page presents in corpus (insertion) order"
+    end
+
+    # The snippet opens at the query's rarest word, every query word in it
+    # marked: the earliest word in the line was the one marked, so a
+    # common word took the snippet ("[of]") from the word sought.
+    def test_the_snippet_opens_at_the_rarest_query_word_and_marks_every_one
+      doc = make_document(source: @open, urn: "urn:e:1", language: "eng")
+      4.times { |i| make_passage(doc, urn: "urn:e:1:#{i}", text: "the son of man #{i}", sequence: i, language: "eng") }
+      make_passage(doc, urn: "urn:e:1:wrath", sequence: 9, language: "eng",
+                        text: "of #{'and so the story goes ' * 6}the wrath of Achilles came")
+      rebuild!
+
+      snippet = search("of wrath").find { |result| result.urn == "urn:e:1:wrath" }.snippet
+      assert_includes snippet, "⟪wrath⟫ ⟪of⟫ Achilles", "the rare word opens the window, both words marked"
+      refute snippet.start_with?("⟪of⟫"), "the common word no longer takes the window"
+    end
+
+    # A guarded term under an index-side filter (--source, --lang): the
+    # filtered postings sit in one narrow stretch of the index while the
+    # draws used to spread over the whole of it, so nearly every draw
+    # missed and the page came back with a handful of hits while --count
+    # reported hundreds. The page must fill.
+    def test_a_guarded_page_under_a_narrow_source_filter_fills
+      narrow = make_document(source: @nc, urn: "urn:n:1", language: "lat")
+      12.times { |i| make_passage(narrow, urn: "urn:n:1:#{i}", text: "aurora #{i}", sequence: i, language: "lat") }
+      wide = make_document(source: @open, urn: "urn:w:1", language: "lat")
+      600.times { |i| make_passage(wide, urn: "urn:w:1:#{i}", text: "aurora #{i}", sequence: i, language: "lat") }
+      rebuild!
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext, rng: ::Random.new(7))
+
+      results = searcher.run("aurora", source: "nc", limit: 10, ubiquity_threshold: 2)
+      assert_equal 10, results.size, "the page fills from the filtered postings"
+      assert(results.all? { |result| result.urn.start_with?("urn:n:1:") })
+      assert_equal 12, searcher.count("aurora", source: "nc")
     end
 
     def test_a_seeded_rng_makes_the_sampled_page_deterministic
@@ -2212,7 +2246,7 @@ module Query
       cjk_seed!
 
       hit = search("六龍").first
-      assert_includes hit.snippet, "[六龍]",
+      assert_includes hit.snippet, "⟪六龍⟫",
                       "StoredSnippet locates the substring in the pristine text as usual"
     end
 
@@ -2290,7 +2324,7 @@ module Query
       swept_hit = hits.find { |hit| hit.urn == "urn:d:swept:1" }
       assert_equal "upstream-gone", swept_hit.reason
       refute_nil swept_hit.withdrawn_at
-      assert_includes swept_hit.snippet, "[μῆνιν]", "the stored-text snippet brackets as usual"
+      assert_includes swept_hit.snippet, "⟪μῆνιν⟫", "the stored-text snippet brackets as usual"
       pruned_hit = hits.find { |hit| hit.urn == "urn:d:pruned:1" }
       assert_equal "revision-pruned", pruned_hit.reason,
                    "a passage-grain withdrawal is definitionally revision pruning"

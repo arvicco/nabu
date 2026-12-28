@@ -16,3 +16,5 @@ old-nubian-ud:
   # verbatim: "The treebank is licensed under the Attribution-
   # NonCommercial-ShareAlike 4.0 International." → CC BY-NC-SA 4.0 → nc
   # (grant verified 2026-10-14).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

@@ -186,11 +186,44 @@ module UI
       server.call(post("/api/char", { "query" => "𓋹" }))
 
       assert_equal [
-        ["nabu_search", { "query" => "μῆνιν", "lang" => "grc", "limit" => 20 }],
+        ["nabu_search", { "total" => true, "query" => "μῆνιν", "lang" => "grc", "limit" => 20 }],
         ["nabu_show", { "urn" => "urn:x:1", "parallel" => true }],
         ["nabu_define", { "lemma" => "λόγος", "lang" => "grc" }],
         ["nabu_char", { "query" => "𓋹" }]
       ], tools.calls
+    end
+
+    # The browse routes: a source's documents, and an author's works
+    # through the same list tool; a search page pages on and carries its
+    # total unless asked not to.
+    def test_the_browse_routes_and_the_search_page
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      server.call(post("/api/list", { "source" => "sblgnt", "limit" => 50 }))
+      server.call(post("/api/works", { "author" => "Vergil" }))
+      server.call(post("/api/search", { "query" => "arma", "offset" => 5, "total" => false }))
+
+      assert_equal [
+        ["nabu_list", { "source" => "sblgnt", "limit" => 50 }],
+        ["nabu_list", { "browse" => "works", "author" => "Vergil" }],
+        ["nabu_search", { "total" => false, "query" => "arma", "offset" => 5 }]
+      ], tools.calls
+      assert_equal 400, server.call(post("/api/works", { "browse" => "authors" })).status
+    end
+
+    # Bad input is answered with an error key and a 200 or 4xx, never a
+    # 5xx: a refused argument, and a fault inside a tool.
+    def test_bad_input_carries_an_error_and_no_server_failure
+      tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext)
+      response = app(tools: tools).call(post("/api/search", { "query" => "μῆνιν", "limit" => "many" }))
+
+      assert_equal 200, response.status
+      assert_match(/limit must be a whole number/, json_body(response).fetch("error"))
+      broken = Nabu::MCP::Tools.new(catalog: -> { raise NoMethodError, "boom" }, fulltext: nil)
+      response = app(tools: broken).call(post("/api/list", { "source" => "sblgnt" }))
+
+      assert_equal 200, response.status
+      assert_equal "nabu_list failed: boom", json_body(response).fetch("error")
     end
 
     # The sign screen passes its qualifier and the reading list's page and
@@ -238,6 +271,22 @@ module UI
       end
       assert_equal 405, server.call(get("/api/etym")).status, "read with POST only"
       assert_equal [["nabu_etym", args]], tools.calls
+    end
+
+    # The lemma screen passes a word, its language and how many earliest
+    # passages to read — nothing else.
+    def test_lemma_takes_the_readers_arguments_and_refuses_the_rest
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      args = { "lemma" => "hostis", "language" => "lat", "earliest" => 10 }
+      assert_equal 200, server.call(post("/api/lemma", args)).status
+      %w[include_restricted lang format].each do |switch|
+        response = server.call(post("/api/lemma", { "lemma" => "hostis", switch => "x" }))
+        assert_equal 400, response.status, switch
+        assert_match(/#{switch}/, json_body(response).fetch("error"))
+      end
+      assert_equal 405, server.call(get("/api/lemma")).status, "read with POST only"
+      assert_equal [["nabu_lemma", args]], tools.calls
     end
 
     def test_concord_endpoint_answers_the_lines_without_restricted_ones

@@ -29,3 +29,5 @@ cab-corpus:
   # file; upstream's page says 17,177 blocks); 13,456 passages carry a
   # Geldner stanza. Probe `nabu search "ustānazastō"` (Y 28.1) and
   # `nabu align "Y 28.1"`.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

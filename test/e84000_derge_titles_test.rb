@@ -12,6 +12,8 @@ require "test_helper"
 # f(canonical/e84000 + the loaded derge rows) — idempotent re-fill at
 # rebuild, builder refresh, and after e84000/derge syncs.
 class E84000DergeTitlesTest < Minitest::Test
+  include BuilderWindowLaw
+
   FIXTURES_ROOT = File.expand_path("fixtures", __dir__)
 
   def setup
@@ -147,4 +149,10 @@ class E84000DergeTitlesTest < Minitest::Test
     assert_equal 0, result.titled
     assert_nil titles["urn:nabu:derge-kangyur:toh767"]
   end
+
+  def builder_law_catalog = @catalog
+
+  def builder_law_build!(db) = Nabu::E84000DergeTitles.new(catalog: db, canonical_dir: FIXTURES_ROOT).run
+
+  def builder_law_rows(db) = db[:documents].exclude(title: nil)
 end

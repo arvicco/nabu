@@ -68,7 +68,7 @@ module Nabu
     # edition statement, the index section. Date: the site gives no
     # chronology, so works the site gives to Thomas (authentic, probable,
     # dubious, under his name) carry his lifetime, 1225–1274, class
-    # composition, raw "author 1225–1274" (the attributed-era class);
+    # lifetime, raw "author 1225–1274" (never labelled composition);
     # other hands and false ascriptions carry none. Language lat; the two
     # Italian poems among the falsely ascribed (xtv, xpc) it.
     #
@@ -94,7 +94,7 @@ module Nabu
       LANGUAGE_BY_STEM = { "xtv" => "it", "xpc" => "it" }.freeze
       THOMAS_HEADER = "Sancti Thomae de Aquino"
       THOMAS = "Thomas Aquinas"
-      THOMAS_DATE = { "not_before" => 1225, "not_after" => 1274, "class" => "composition",
+      THOMAS_DATE = { "not_before" => 1225, "not_after" => 1274, "class" => "lifetime",
                       "raw" => "author 1225–1274" }.freeze
       DATED_AUTHENTICITY = %w[authentic probable dubious].freeze
       # The works the site pages by part: one document per pars or book,

@@ -21,3 +21,5 @@ kw-wikisource:
   # The Campanile word list (pageid 8133) is also read by the dictionary
   # lane as the shelf vocabularium-cornicum (oco): 1,034 entries, one per
   # passage of that page — entries only, no passage or document added.
+  tier: core
+  tier_reason: "date line: 20.5% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

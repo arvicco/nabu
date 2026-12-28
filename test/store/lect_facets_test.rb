@@ -10,6 +10,8 @@ module Store
   # the query path). f(catalog, registry, journal) — recomputed wholesale,
   # rebuild-safe by construction.
   class LectFacetsTest < Minitest::Test
+    include BuilderWriteLaw
+
     FIXTURES = Nabu::TestSupport.fixtures("nabu-lects")
     LECT_OVERRIDES_PATH = File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_overrides.yml")
 
@@ -193,5 +195,13 @@ module Store
       stored = @catalog[:lect_stats].where(kind: "lect").select_hash(:key, :documents)
       assert_equal live, stored
     end
+
+    def builder_law_catalog = @catalog
+
+    def builder_law_build!(db) = Nabu::Store::LectFacets.rebuild!(catalog: db, registry: registry)
+
+    def builder_law_starve!(db) = db[:documents].update(withdrawn: true)
+
+    def builder_law_rows(db) = db[:document_facets].where(facet: "lect")
   end
 end

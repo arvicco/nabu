@@ -17,3 +17,5 @@ ciham-liber:   # 02-sources row 747
   # .chocomufin.xml copies. Document = manuscript volume, passage = line (<page>.l<n>).
   # LICENCE: README, htr-united.yml and CITATION.cff "CC-BY 4.0" → attribution (the
   # repository's LICENSE file is MIT, for its code).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

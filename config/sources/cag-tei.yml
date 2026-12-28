@@ -13,3 +13,5 @@ cag-tei:
   # first1k-greek from the same edition without apparatus: taken as siblings, each naming
   # its twin. LICENSE: CC BY 4.0 (transcription and encoding); the edition is public domain.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 2.4% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

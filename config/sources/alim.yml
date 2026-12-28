@@ -23,3 +23,5 @@ alim:   # 02-sources row 712
   # the Solr host's own answer time (it reads every stored field, the charters'
   # repeated volume HTML included, measured 20–55 s per 1,000 records).
   # CC BY-NC (the digital library's footer badge) → nc.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

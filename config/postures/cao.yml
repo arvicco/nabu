@@ -1,0 +1,19 @@
+sources:
+  cao:
+    # kind machine-postured — kind_map.yml folds metadata genre.
+    lect: {posture: identity, note: "pro — the Old Occitan of the troubadour lyric as each
+        chansonnier's scribes wrote it (many of the books were copied in Italy and northern
+        France, with the copyists' own spellings), and of the four prose translations; the
+        registry stages no Old Occitan variety the pages could name, so the bare code is the
+        claim"}
+    dating: {posture: pending, note: "the pages carry no date for any manuscript or text — only
+        the holding library's shelfmark; candidate: a curated table of the chansonniers'
+        datings from the holding libraries' catalogues (the cometa CATALOGUE precedent), an
+        outside read, not this asset. The prose page Terz'Ordine names the dates of the Latin
+        bulls it translates (1289, 1309), not of the translation"}
+    places: {posture: pending, note: "no origin is stated on the pages; the shelfmark names the
+        holding library only (metadata shelfmark). Candidate: the same curated table, with each
+        chansonnier's place of copying as its catalogue states it"}
+    script: {posture: implied, note: "Latin script in diplomatic transcription: abbreviations
+        expanded in parentheses (q(ue), (et)), the punctus as ·, u/v and i/j as written, lacunae
+        <...>; a word divided at a line end is rejoined in the reading, the lines kept verbatim"}

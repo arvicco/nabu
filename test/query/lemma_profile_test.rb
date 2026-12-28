@@ -195,6 +195,27 @@ module Query
       assert_equal ["computation, reckoning"], profile.dictionary.map(&:gloss)
     end
 
+    # The shelf list names every dictionary that holds the form, one row
+    # each with its entry count, past the card's five-entry line: three
+    # entries in one shelf never crowd out a fourth shelf.
+    def test_the_shelf_list_names_every_dictionary_once_with_its_entry_count
+      key = Nabu::Normalize.search_form("λόγος", language: "grc")
+      %w[aa-lex bb-lex cc-lex dd-lex].each_with_index do |slug, i|
+        dict = @catalog[:dictionaries].insert(source_id: @source.id, slug: slug, title: slug.upcase, language: "grc")
+        (i.zero? ? 3 : 1).times do |n|
+          @catalog[:dictionary_entries].insert(
+            dictionary_id: dict, urn: "urn:nabu:dict:#{slug}:#{n}", entry_id: "e#{n}", key_raw: "λόγος",
+            headword: "λόγος", headword_folded: key, gloss: "word #{n}", body: "λόγος, word",
+            content_sha256: "x", revision: 1, withdrawn: false
+          )
+        end
+      end
+      shelves = Nabu::Query::LemmaProfile.new(catalog: @catalog).shelves("λόγος", language: "grc")
+      assert_equal %w[aa-lex bb-lex cc-lex dd-lex], shelves.map(&:slug)
+      assert_equal [3, 1, 1, 1], shelves.map(&:entries)
+      assert_equal ["AA-LEX", "word 0", "open"], [shelves.first.title, shelves.first.gloss, shelves.first.license_class]
+    end
+
     # The dated Tibetan rows come from a layer whose stored lemma keeps its
     # closing tsheg (ཆོས་ — key "chos " in the live rollup, the transcode of
     # the tsheg a trailing space), the undated Kangyur's without it: the

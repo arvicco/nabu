@@ -17,3 +17,5 @@ salom:
   # frontmatter verbatim `license: cc-by-4.0`, citation requested →
   # attribution. A revised corpus is a new filename — an owner re-pin.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

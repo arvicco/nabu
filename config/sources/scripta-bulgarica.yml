@@ -16,3 +16,5 @@ scripta-bulgarica:   # P107-8
   # whole-source coarse (the span reaches Old Bulgarian; per-text lect
   # refinement is a recorded future look). CC BY-NC-SA 2.0 verbatim in
   # Bulgarian on the site's terms page -> class nc.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

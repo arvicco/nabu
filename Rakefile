@@ -1281,15 +1281,19 @@ end
 # http://127.0.0.1:PORT/) run against one `bin/nabu server --port 0
 # --no-browser` the task starts for the run and stops at its end.
 # A gate, like the test suite: exit 1 when any scenario of the run (or of
-# the ids named) does not pass — wrong, cannot be asked, slow, unverified.
+# the ids named) does not pass — wrong, cannot be asked, slow, unverified —
+# and when the ids named select no scenario at all.
 namespace :scenarios do
   desc "Gate instrument: run the task scenarios against the live library and print the tally " \
-       "([ids] = space-separated scenario ids; SCENARIOS_FILE / SCENARIOS_OUT / SCENARIOS_GATE)"
+       "([ids] = scenario ids, commas or spaces; SCENARIOS_IDS / SCENARIOS_FILE / SCENARIOS_OUT / SCENARIOS_GATE)"
   task :run, [:ids] do |_task, args|
     require_relative "lib/nabu/ops/scenario_run"
     $stdout.sync = true
     path = ENV.fetch("SCENARIOS_FILE", File.expand_path(Nabu::Ops::ScenarioRun::DEFAULT_FILE, __dir__))
-    ids = (args[:ids] || ENV.fetch("SCENARIOS_IDS", nil))&.split(/[\s;+]+/)&.reject(&:empty?)
+    # Ids by commas or spaces, in the brackets (rake splits those on
+    # commas: every argument is taken) or in SCENARIOS_IDS.
+    named = args.to_a.empty? ? ENV.fetch("SCENARIOS_IDS", nil) : args.to_a.join(" ")
+    ids = Nabu::Ops::ScenarioRun.parse_ids(named)
     timeout = Float(ENV.fetch("SCENARIOS_TIMEOUT", Nabu::Ops::ScenarioRun::TIMEOUT_S))
     report = Nabu::Ops::ScenarioRun.new(
       path: path, ids: ids, timeout: timeout, progress: ->(line) { puts line },
@@ -1300,6 +1304,8 @@ namespace :scenarios do
     Nabu::Ops::ScenarioRun.render(report).each { |line| puts line }
     next if report.skipped
 
+    abort Nabu::Ops::ScenarioRun.gate_failure(report) if report.verdicts.empty?
+
     gate = ENV.fetch("SCENARIOS_GATE", nil)
     puts "board row: #{Nabu::Ops::ScenarioRun.board_row(report, gate: gate)}"
     if (out = ENV.fetch("SCENARIOS_OUT", nil))
@@ -1307,6 +1313,29 @@ namespace :scenarios do
     end
     stop = Nabu::Ops::ScenarioRun.gate_failure(report)
     abort stop if stop
+  end
+end
+
+# The plan census on the live library (Nabu::Ops::PlanLive), for the gate's
+# tooling review: every probe of config/plan_budgets.yml run once,
+# READ-ONLY (any write is refused before SQLite sees it), every full scan of
+# a table the library's own statistics call large reported. Exits non-zero
+# on an undeclared one. The suite runs the same probes on the fixture
+# library and its four-fold enlargement (test/plan_budgets_test.rb).
+namespace :plans do
+  desc "Gate instrument: read the reader surfaces' query plans on the live library, read-only " \
+       "(PLANS_THRESHOLD = rows at which a table is large)"
+  task :live do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/plan_live"
+    $stdout.sync = true
+    threshold = Integer(ENV.fetch("PLANS_THRESHOLD", Nabu::Ops::PlanLive::THRESHOLD.to_s), 10)
+    report = Nabu::Ops::PlanLive.new(config: Nabu::Config.load, budget: Nabu::Ops::PlanBudget.load,
+                                     cli: Nabu::CLI, threshold: threshold, progress: ->(line) { puts line }).run
+    next if report.clean?
+
+    abort "plans:live: failing — the findings flagged above are not declared in config/plan_budgets.yml"
   end
 end
 
@@ -1809,6 +1838,9 @@ namespace :builders do
     puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
     puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
     puts "  #{Nabu::Store::PassageStrata.report_line(summary.passage_strata)}"
+    puts "  #{Nabu::Store::SignSearch.report_line(summary.sign_search)}"
+    failures = Nabu::Ops::BuilderRefresh.failures(summary)
+    abort "builders:refresh: #{failures.size} stage(s) did not write — #{failures.join('; ')}" if failures.any?
   ensure
     catalog&.disconnect
     ledger&.disconnect
@@ -1902,6 +1934,37 @@ namespace :builders do
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "passage strata",
                                               seconds: summary.seconds, rows: summary.passages)
     puts builder.report_line(summary)
+    abort "builders:passage_strata: sources left stale — #{summary.unwritten.join(', ')}" if summary.unwritten.any?
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The sign search index alone (Store::SignSearch): what `nabu char --as
+  # component|sense|cantonese|…`, the sign tool and the sign screen read.
+  # Counts first and replaces the index in one step, waiting on a locked
+  # catalogue; a build that finds nothing to file fails and leaves the
+  # index as it was. Applies pending migrations first (076 creates the
+  # tables). Timed into the ledger like a builder stage.
+  desc "Re-derive the sign search index (signs by component, sense and reading: nabu char --as)"
+  task :sign_search do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    $stdout.sync = true
+    config = Nabu::Config.load
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # the house busy timeout
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "sign search")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    summary = Nabu::Store::SignSearch.rebuild!(catalog: catalog, canonical_dir: config.canonical_dir,
+                                               fulltext_path: config.fulltext_path)
+    abort Nabu::Store::SignSearch.report_line(summary) if summary.problem
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "sign search",
+                                              seconds: summary.seconds, rows: summary.rows)
+    puts Nabu::Store::SignSearch.report_line(summary)
   ensure
     catalog&.disconnect
     ledger&.disconnect
@@ -2430,5 +2493,33 @@ namespace :reconstruction do
     path = File.join(__dir__, Nabu::Ops::Reconstruction::Book::OUTPUT_FILE)
     File.write(path, book.render)
     puts "wrote #{path}"
+  end
+end
+
+# The parity of the command line and the assistant's tools, generated from
+# the two option lists (Nabu::MCP::Parity, config/mcp_parity.yml): the
+# table as Markdown on stdout, for the tooling board. OUT=FILE writes it
+# there instead. Exits non-zero while a gap has no declared reason.
+namespace :mcp do
+  desc "Print the command line / assistant tool parity table (Markdown; OUT=FILE to write it)"
+  task :parity do
+    require_relative "lib/nabu"
+    require_relative "lib/nabu/cli"
+    require_relative "lib/nabu/mcp/tools"
+    require_relative "lib/nabu/mcp/parity"
+    parity = Nabu::MCP::Parity.load
+    table = parity.markdown(reader_commands: Nabu::ReaderCommands::NAMES)
+    if (out = ENV.fetch("OUT", nil))
+      File.write(out, table)
+      puts "mcp:parity — wrote #{out}"
+    else
+      puts table
+    end
+    closed = parity.stale.map { |gap| "#{gap.tool} #{gap.side} #{gap.name}" }
+    unless closed.empty?
+      warn "mcp:parity — declared gaps now closed (drop them from config/mcp_parity.yml): #{closed.join('; ')}"
+    end
+    missing = parity.undeclared.map { |cell| "#{cell.tool} #{cell.side} #{cell.name}" }
+    abort "mcp:parity — undeclared gaps: #{missing.join('; ')}" unless missing.empty?
   end
 end

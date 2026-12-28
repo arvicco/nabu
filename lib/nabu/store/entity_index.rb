@@ -144,7 +144,11 @@ module Nabu
       def rebuild!(catalog:, sources:)
         return nil unless available?(catalog)
 
-        catalog.transaction do
+        # One transaction in the write window (BuilderWrite): an index that
+        # comes out empty where the last build held rows is rolled back and
+        # fails. An empty roster declares no rows: legitimate there.
+        BuilderWrite.replace!(catalog, builder: "entity index", rows: -> { catalog[NAMES_TABLE] },
+                                       allow_empty: sources.empty?) do
           catalog[TABLE].delete
           catalog[NAMES_TABLE].delete
           totals = [0, 0, 0]

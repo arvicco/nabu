@@ -31,3 +31,5 @@ cometa:
   # old-occitan-cronoc treebank. That treebank was built from this corpus's
   # transcription, checked against the manuscript and segmented. Both are
   # kept as different layers of one witness.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

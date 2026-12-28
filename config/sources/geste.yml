@@ -18,3 +18,5 @@ geste:
   # selon une licence Creative Commons Attribution - Partage dans les Mêmes
   # Conditions 4.0 International (CC BY-SA 4.0)." → attribution. The
   # repository has been dormant since 2021-09-14: re-syncable, manual.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

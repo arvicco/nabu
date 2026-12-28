@@ -9,6 +9,7 @@ module Store
   # the one stamped at the build; the answer is the question-time one.
   class CenturyTermWordsTest < Minitest::Test
     include StoreTestDB
+    include BuilderWriteLaw
 
     def setup
       @dir = Dir.mktmpdir("nabu-century-terms")
@@ -167,6 +168,80 @@ module Store
       assert_equal 99, answers.first.buckets.first.words, "the table answers the Greek question"
     end
 
+    # Without a language, a moved source's languages are counted when
+    # asked and every other language is read from the table (a tampered
+    # Greek row shows); untampered, the answer is the question-time one.
+    def test_without_a_language_only_the_moved_languages_are_counted
+      corpus
+      akkadian = Nabu::Store::Source.create(slug: "r", name: "R", adapter_class: "T", license_class: "open")
+      seed("urn:akk", ["šarru καὶ καὶ", %w[καὶ grc]], -700, -650, language: "akk", source: akkadian)
+      seed("urn:akk2", ["šarru καὶ"], 45, 60, language: "akk", source: akkadian)
+      index!
+      build!
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, akkadian.id)
+      assert_equal ["akk"], Nabu::Store::CenturyTermWords.moved_languages(@catalog)
+      assert_equal %w[r], Nabu::Store::CenturyTermWords.holders(@catalog, ["akk"])
+      kai = lambda do |share: 1.0, **options|
+        Nabu::Query::Century.new(catalog: @catalog, fulltext: @fulltext, moved_share: share)
+                            .run(query: "καὶ", **options)
+      end
+      ahead = kai.call
+      ahead_licensed = kai.call(license: "restricted")
+      assert_equal ahead, kai.call(share: 0.0), "the whole word's count gives the same answer"
+      assert_equal ahead_licensed, kai.call(share: 0.0, license: "restricted")
+      assert_equal([["7th c. BCE", 1, 3], ["2nd c. BCE", 1, 3], ["1st c. CE", 3, 5], ["6th c. CE", 2, 3]],
+                   ahead.buckets.map { |bucket| [bucket.label, bucket.documents, bucket.words] })
+
+      @catalog[:passages].where(urn: "urn:akk:1").update(withdrawn: true)
+      @catalog[Nabu::Store::CenturyTermWords::TABLE].where(term: "και", same_language: 0, century: -2)
+                                                    .update(words: 99)
+      [1.0, 0.0].each do |share|
+        tampered = kai.call(share: share)
+        assert_equal 99, tampered.buckets.find { |bucket| bucket.index == -2 }.words, "the Greek rows are the table's"
+        assert_equal 1, tampered.buckets.find { |bucket| bucket.index == -7 }.words, "the Akkadian rows are counted now"
+      end
+
+      @catalog[:passages].where(urn: "urn:akk:1").update(withdrawn: false)
+      assert_equal asked.fetch(1), ahead
+      assert_equal asked(license: "restricted").fetch(1), ahead_licensed
+    end
+
+    # A moved source holding a document of no language cannot be told
+    # apart in the rows: the word is counted when asked.
+    def test_a_moved_source_with_a_document_of_no_language_is_counted_when_asked
+      corpus
+      index!
+      build!
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      @catalog[:documents].where(urn: "urn:e").update(language: nil)
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, @other.id)
+      assert_nil Nabu::Store::CenturyTermWords.moved_languages(@catalog)
+      assert_equal asked.fetch(1), answers.fetch(1)
+    end
+
+    # The moved sources' languages are read from the per-source holdings
+    # counts: a moved source whose live documents hold the language asked
+    # sends the word to the question-time count; one whose only document
+    # of it is withdrawn does not.
+    def test_the_holdings_counts_say_which_languages_a_moved_source_holds
+      corpus
+      index!
+      build!
+      akkadian = Nabu::Store::Source.create(slug: "r", name: "R", adapter_class: "T", license_class: "open")
+      seed("urn:akk", ["šarru καὶ"], -700, -650, language: "akk", source: akkadian)
+      seed("urn:lat2", ["et et"], 300, 310, language: "lat", source: akkadian)
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, akkadian.id)
+      refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "lat")
+      assert Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "grc")
+      @catalog[:documents].where(urn: "urn:lat2").update(withdrawn: true)
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      assert Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "lat")
+      assert_equal asked, answers
+    end
+
     # A stale source that holds documents of the language asked can change
     # the answer: the word is counted when asked, with the same answer.
     def test_a_stale_source_with_the_language_is_counted_when_asked
@@ -230,26 +305,32 @@ module Store
     end
 
     # A build that cannot run, or finds no term, leaves the table as it
-    # was and says what is missing.
+    # was and says what is missing: as a problem on a catalogue with no
+    # rows yet, as a failure (the builder law) where rows were built.
     def test_a_build_that_cannot_count_leaves_the_table_as_it_was
       corpus
       index!
+      fresh = build!(floor: 1_000_000)
+      assert_match(/no term/, fresh.problem)
+      assert_match(/NOT BUILT/, Nabu::Store::CenturyTermWords.report_line(fresh))
+
       build!
       before = @catalog[Nabu::Store::CenturyTermWords::TABLE].count
       assert_operator before, :>, 0
 
-      none = build!(floor: 1_000_000)
-      assert_match(/no term/, none.problem)
-      assert_match(/NOT BUILT/, Nabu::Store::CenturyTermWords.report_line(none))
+      none = assert_raises(Nabu::Store::BuilderWrite::EmptyBuild) { build!(floor: 1_000_000) }
+      assert_match(/the old rows are kept — no term/, none.message)
       assert_equal before, @catalog[Nabu::Store::CenturyTermWords::TABLE].count
 
       @catalog[:century_words].delete
-      missing = build!
-      assert_match(/century words/, missing.problem)
+      missing = assert_raises(Nabu::Store::BuilderWrite::EmptyBuild) { build! }
+      assert_match(/century words/, missing.message)
       assert_equal before, @catalog[Nabu::Store::CenturyTermWords::TABLE].count
 
-      gone = Nabu::Store::CenturyTermWords.rebuild!(catalog: @catalog, fulltext_path: File.join(@dir, "none"))
-      assert_match(/full-text index/, gone.problem)
+      gone = assert_raises(Nabu::Store::BuilderWrite::EmptyBuild) do
+        Nabu::Store::CenturyTermWords.rebuild!(catalog: @catalog, fulltext_path: File.join(@dir, "none"))
+      end
+      assert_match(/full-text index/, gone.message)
       assert_equal before, @catalog[Nabu::Store::CenturyTermWords::TABLE].count
     end
 
@@ -268,5 +349,17 @@ module Store
       assert_equal rows, forked
       assert_equal answers, answers(@file_catalog)
     end
+
+    def builder_law_catalog
+      corpus
+      index!
+      @catalog
+    end
+
+    def builder_law_build!(db) = build!(db)
+
+    def builder_law_starve!(_db) = FileUtils.rm_f(@fulltext_path)
+
+    def builder_law_rows(db) = db[Nabu::Store::CenturyTermWords::TABLE]
   end
 end

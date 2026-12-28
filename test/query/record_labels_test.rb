@@ -100,6 +100,59 @@ module Query
                    "a language nobody names adds no part; the line prints its code already"
     end
 
+    # An author's life span is its own class and is shown as the author's
+    # lifetime, never as the work's composition; an edition's year says it
+    # is the print's.
+    def test_a_lifetime_reads_as_the_authors_lifetime_and_a_print_as_the_editions
+      source = Nabu::Store::Source.create(slug: "perseus-latin", name: "Perseus", adapter_class: "T",
+                                          license_class: "attribution", enabled: true)
+      ausonius = document(source, "urn:cts:latinLit:stoa0045.stoa021.perseus-lat2", "lat")
+      quintilian = document(source, "urn:cts:latinLit:phi1002.phi001.perseus-lat2", "lat")
+      @catalog[:document_axes].insert(document_id: ausonius.id, not_before: 310, not_after: 394,
+                                      date_class: "lifetime", axis_source: "phi-concordance")
+      @catalog[:document_axes].insert(document_id: quintilian.id, not_before: 1920, not_after: 1922,
+                                      date_class: "edition", axis_source: "perseus-latin")
+      facts = @labels.passages(["#{ausonius.urn}:1", "#{quintilian.urn}:1"])
+      life = facts.fetch("#{ausonius.urn}:1").fetch(:date)
+      assert_equal ["310–394 CE", "lifetime", "author's lifetime"], life.values_at(:span, :basis, :basis_label)
+      line = Nabu::Query::RecordLabels.line(names: {}, facts: facts.fetch("#{ausonius.urn}:1"))
+      assert_equal "310–394 CE (author's lifetime)", line
+      refute_match(/composition/, line)
+      print = Nabu::Query::RecordLabels.line(names: {}, facts: facts.fetch("#{quintilian.urn}:1"))
+      assert_equal "1920–1922 CE (edition's print year)", print
+    end
+
+    # A treebank's or a second edition's document dated only by its print
+    # (or not at all) takes its work's own date from another edition of the
+    # same work (the work registry) — the print year stays beside it as the
+    # edition's; a translation keeps its own.
+    def test_an_edition_dated_only_by_its_print_shows_its_works_date
+      source = Nabu::Store::Source.create(slug: "perseus-latin", name: "Perseus", adapter_class: "T",
+                                          license_class: "attribution", enabled: true)
+      dated = document(source, "urn:cts:latinLit:phi0474.phi013.perseus-lat2", "lat")
+      treebank = document(source, "urn:cts:latinLit:phi0474.phi013.perseus-lat1.tb", "lat")
+      bare = document(source, "urn:cts:latinLit:phi0474.phi013.perseus-lat3", "lat")
+      english = document(source, "urn:cts:latinLit:phi0474.phi013.perseus-eng2", "eng")
+      @catalog[:document_axes].insert(document_id: dated.id, not_before: -63, not_after: -63,
+                                      date_class: "composition", axis_source: "work-dates")
+      @catalog[:document_axes].insert(document_id: dated.id, not_before: -106, not_after: -43,
+                                      date_class: "lifetime", axis_source: "phi-concordance")
+      [treebank, english].each do |doc|
+        @catalog[:document_axes].insert(document_id: doc.id, not_before: 1908, not_after: 1908,
+                                        date_class: "edition", axis_source: "perseus-latin")
+      end
+      Nabu::Store::WorkRegistry.rebuild!(catalog: @catalog,
+                                         declared: Nabu::Store::WorkRegistry::Declared.new(holders: []))
+      facts = @labels.passages([treebank, bare, english].map { |doc| "#{doc.urn}:1" })
+
+      tb = facts.fetch("#{treebank.urn}:1").fetch(:date)
+      assert_equal ["63 BCE", "composition", -63, -63, "1908 CE", true],
+                   tb.values_at(:span, :basis, :not_before, :not_after, :edition, :by_work)
+      assert_equal "63 BCE", facts.fetch("#{bare.urn}:1").dig(:date, :span), "an undated edition too"
+      assert_equal ["1908 CE", "edition"], facts.fetch("#{english.urn}:1").fetch(:date).values_at(:span, :basis),
+                   "a translation is never dated by the work"
+    end
+
     def test_a_shelf_lect_is_its_census_lect_when_it_says_more_than_the_code
       source = Nabu::Store::Source.create(slug: "lexica", name: "Lexica", adapter_class: "TestAdapter",
                                           license_class: "open", enabled: true)

@@ -17,3 +17,5 @@ glt:   # 02-sources row 381
   # role-marked from the site's red ink. The weekly-compiled daily services,
   # the misc/ scripture books and anthology, and every non-HTML rendering
   # are rejected grains (Adapters::Glt class comment).
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

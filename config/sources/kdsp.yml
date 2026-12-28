@@ -12,3 +12,5 @@ kdsp:   # 02-sources row 242
   # sl-wikisource and imp (KDSP aggregates Wikivir/ELTeC/dLib texts):
   # ingested WITH provenance (digital source + URL per document), dedupe
   # is catalog-side (adapter header).
+  tier: core
+  tier_reason: "modern: Slovenian prose 1836–1918"

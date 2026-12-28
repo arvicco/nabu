@@ -10,6 +10,7 @@ require "tmpdir"
 # pinned trimmed-real registry fixture copied under a canonical dir.
 class PlaceApplyTest < Minitest::Test
   include StoreTestDB
+  include BuilderWindowLaw
 
   FIXTURES = Nabu::TestSupport.fixtures("nabu-places")
 
@@ -111,4 +112,20 @@ class PlaceApplyTest < Minitest::Test
       refute census.fetch("cdli").key?(:uncertain)
     end
   end
+
+  def teardown
+    FileUtils.rm_rf(@law_dir) if @law_dir
+  end
+
+  def builder_law_catalog
+    seed_axis("urn:nabu:cdli:law", place_name: "Girsu (mod. Tello)")
+    @law_dir = Dir.mktmpdir
+    FileUtils.mkdir_p(File.join(@law_dir, "nabu-places"))
+    FileUtils.cp(File.join(FIXTURES, "names.yml"), File.join(@law_dir, "nabu-places"))
+    @db
+  end
+
+  def builder_law_build!(db) = Nabu::PlaceApply.run(catalog: db, canonical_dir: @law_dir)
+
+  def builder_law_rows(db) = db[:document_axes].exclude(place_ref: nil)
 end

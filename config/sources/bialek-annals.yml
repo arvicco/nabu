@@ -19,3 +19,5 @@ bialek-annals:
   # romanization to Tibetan script, the romanization kept beside it. The
   # lemma is hand-made → gold (the default tier).
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

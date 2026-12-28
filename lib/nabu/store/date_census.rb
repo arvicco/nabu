@@ -34,7 +34,10 @@ module Nabu
         return 0 unless catalog.table_exists?(TABLE)
 
         rows = rows_for(tally(catalog))
-        catalog.transaction do
+        # Counted first, replaced in one transaction in the write window
+        # (BuilderWrite). An empty census is legitimate: it follows the
+        # axis rows just written (the timeline's own write guards them).
+        BuilderWrite.replace!(catalog, builder: "date census", rows: -> { catalog[TABLE] }, allow_empty: true) do
           catalog[TABLE].delete
           catalog[TABLE].multi_insert(rows)
         end

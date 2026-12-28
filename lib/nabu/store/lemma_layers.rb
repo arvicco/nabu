@@ -4,6 +4,7 @@ require_relative "../normalize"
 require_relative "../adapters/pali_lemma_layer"
 require_relative "dpd_form_layer"
 require_relative "gretil_lemma_projection"
+require_relative "bomm_flamenca_projection"
 
 module Nabu
   module Store
@@ -39,7 +40,8 @@ module Nabu
       REGISTRY = {
         "pali-canon-lemmas" => { target: "suttacentral", language: "pli" },
         "dpd" => { target: "tipitaka-lk", language: "pli", projection: "DpdFormLayer" },
-        "gretil-lemmas" => { target: "gretil", language: "san-Latn", projection: GretilLemmaProjection }
+        "gretil-lemmas" => { target: "gretil", language: "san-Latn", projection: GretilLemmaProjection },
+        "bomm" => { target: "cometa", language: "pro", projection: BommFlamencaProjection }
       }.freeze
 
       Layer = Data.define(:slug, :target, :language, :dir)

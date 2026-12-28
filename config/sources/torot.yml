@@ -19,3 +19,5 @@ torot:
   sync_policy: manual
   # license_watch candidate (P16-5, owner decision — README-licensed repo):
   # license_watch: https://raw.githubusercontent.com/syntacticus/syntacticus-treebank-data/main/torot/README.md
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

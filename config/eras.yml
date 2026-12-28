@@ -64,6 +64,18 @@ eras:
     width: 1
     aliases: [Gupta, Gupta era, GE, Gupta-Valabhī, Valabhī, GS, Gupta-saṃvat]
     source: Sewell & Dikshit 1896, The Indian Calendar, Part I (the Gupta–Valabhī era; +319/320)
+  # The Nepal era (Nepāla saṃvat, the Newar era): the civil era of the
+  # Kathmandu valley's Malla kingdoms, epoch 879 CE, the year opening in
+  # Kārttika (October–November) and counted in expired years, so NS Y runs
+  # from Kārttika Y+879 to Āśvina Y+880 → the envelope [Y+879, Y+880],
+  # width 1 (the Kollam shape): the usual reckoning, CE = NS + 879 from
+  # Kārttika to December and + 880 from January to Āśvina.
+  nepal_samvat:
+    label: Nepal Saṃvat
+    offset: 879
+    width: 1
+    aliases: [Nepal Saṃvat, Nepal Samvat, Nepal Sambat, Nepāla saṃvat, Newar era, Nevār era]
+    source: Sewell & Dikshit 1896, The Indian Calendar, Part I (the Nevār era, epoch 879 CE, Kārttika year; +879/880)
   burmese:
     label: Burmese era (Sakkaraj)
     family: burmese

@@ -5597,8 +5597,19 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search μηνιν]) }
       assert_nil status, "a successful search exits 0"
       assert_match(/urn:nabu:test_adapter:one:1 \[grc\]/, out)
-      assert_match(/\[μῆνιν\]/, out, "the match is highlighted in the STORED (accented) spelling (P39-r3)")
+      assert_match(/⟪μῆνιν⟫/, out, "the match is highlighted in the STORED (accented) spelling (P39-r3)")
       assert_match(/1 hit\b/, out)
+    end
+  end
+
+  # The terminal renders the record's ⟪marks⟫: painting in colour, every
+  # script's match is the reverse-video highlight and no mark glyph remains.
+  def test_a_left_to_right_snippet_highlights_in_reverse_video_when_color_is_on
+    with_indexed_corpus do |config|
+      out, _err, status = with_env("NABU_COLOR" => "1") { with_config(config) { run_cli(%w[search μηνιν]) } }
+      assert_nil status
+      assert_match(/\e\[7mμῆνιν\e\[27m/, out, "the match rides between on/off attributes")
+      refute_match(/[⟪⟫]/, out, "no mark glyphs remain in a coloured snippet")
     end
   end
 
@@ -5661,7 +5672,7 @@ class CLITest < Minitest::Test
     with_config_jpn_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search 学問 --lang jpn]) }
       assert_nil status
-      assert_match(/\[学問\]/, out, "the snippet shows the stored shinjitai glyphs")
+      assert_match(/⟪学問⟫/, out, "the snippet shows the stored shinjitai glyphs")
       refute_match(/學/, out, "the traditional fold skeleton is never shown to the user")
       assert_match(/snippet shows the text as stored; matching is fold-aware/, out,
                    "the footer states what is true, not the old diacritic-folded claim")
@@ -5700,7 +5711,7 @@ class CLITest < Minitest::Test
     with_indexed_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search μηνιν --word]) }
       assert_nil status, "a successful --word search exits 0"
-      assert_match(/\[μῆνιν\]/, out, "the whole word is bracketed in its stored spelling")
+      assert_match(/⟪μῆνιν⟫/, out, "the whole word is bracketed in its stored spelling")
       assert_match(/whole-word, fold-aware; snippet shows the text as stored/, out,
                    "the footer names the whole-word, fold-aware, stored-text path")
     end
@@ -6469,6 +6480,17 @@ class CLITest < Minitest::Test
     assert_match(/only accompanies --charset/, err2)
   end
 
+  # --signset alone is the whole query: it was refused as a composition
+  # even with no other option (the absent term reads as an empty string).
+  def test_signset_alone_reaches_its_lane_and_a_term_beside_it_is_refused
+    _out, err, = run_cli(["search", "--signset", "AN,LUGAL"])
+    refute_match(/composes with/, err, "a lone --signset is not a composition")
+
+    _out2, err2, status2 = run_cli(["search", "lugal", "--signset", "AN,LUGAL"])
+    assert_equal 1, status2
+    assert_match(/composes with/, err2, "a text term beside it still is")
+  end
+
   # -- search --fuzzy (P16-4) ------------------------------------------------
 
   # The papyrologist's fragment, brackets and all: an infix hit on the
@@ -6479,7 +6501,7 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(["search", "--fuzzy", "]μηνιν αει["]) }
       assert_nil status, "a successful fuzzy search exits 0"
       assert_match(/urn:nabu:pap:a:1 \[grc\]/, out)
-      assert_match(/\[μηνιν αει\]/, out, "the fragment is bracketed in the folded snippet")
+      assert_match(/⟪μηνιν αει⟫/, out, "the fragment is bracketed in the folded snippet")
       assert_match(/1 hit .*fuzzy substring/, out)
       assert_match(/fuzzy index covers: pap/, out, "every fuzzy render names the indexed scope")
       refute_match(/urn:nabu:lit/, out, "the literary shelf is not trigram-indexed")
@@ -6499,7 +6521,7 @@ class CLITest < Minitest::Test
     with_fuzzy_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search --fuzzy ηληιαδ --long]) }
       assert_nil status
-      assert_match(/μηνιν αειδε θεα π\[ηληιαδ\]εω αχιληοσ/, out, "--long shows the whole folded line")
+      assert_match(/μηνιν αειδε θεα π⟪ηληιαδ⟫εω αχιληοσ/, out, "--long shows the whole folded line")
     end
   end
 
@@ -7616,9 +7638,9 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search κῆρυξ --near εἶπας --window 1]) }
       assert_nil status, "a successful proximity search exits 0"
       assert_match(/:64498 \[grc\]/, out)
-      assert_match(/\[κῆρυξ\]/, out, "the anchor term is highlighted as stored")
-      assert_match(/\[εἶπας\]/, out, "the near term is highlighted too, as stored")
-      assert_match(/both terms bracketed; snippet shows the text as stored/, out,
+      assert_match(/⟪κῆρυξ⟫/, out, "the anchor term is highlighted as stored")
+      assert_match(/⟪εἶπας⟫/, out, "the near term is highlighted too, as stored")
+      assert_match(/both terms marked; snippet shows the text as stored/, out,
                    "the footer names the stored two-term snippet")
     end
   end
@@ -9502,7 +9524,7 @@ class CLITest < Minitest::Test
   # stranded at passage-edge matches; invisible RLM glue ignored). The
   # ruling fix is an SGR cell attribute — reverse video rides the glyph
   # through any reordering. Colorless/piped output keeps the logical
-  # [brackets]: no renderer, no bidi, the grep/MCP contract unchanged.
+  # ⟪marks⟫: no renderer, no bidi, the grep/MCP contract unchanged.
   def test_rtl_snippet_highlights_with_reverse_video_when_color_is_on
     with_hebrew_corpus do |config|
       out, _err, status = with_env("NABU_COLOR" => "1") do
@@ -9512,20 +9534,20 @@ class CLITest < Minitest::Test
       hit = out.lines.find { |line| line.include?("\e[7m") }
       refute_nil hit, "the RTL snippet highlights via SGR reverse video under color"
       assert_match(/\e\[7m[^\e]+\e\[27m/, hit, "the match rides between on/off attributes")
-      refute_match(/\[[^\]]*\]/, hit.gsub(/\e\[[0-9;]*m/, ""),
-                   "no bracket glyphs remain in the colored RTL snippet")
+      refute_match(/[⟪⟫]/, hit.gsub(/\e\[[0-9;]*m/, ""),
+                   "no mark glyphs remain in the colored RTL snippet")
       assert_includes hit, RLI, "the passage keeps its whole-line isolate"
     end
   end
 
-  def test_rtl_snippet_keeps_logical_brackets_when_piped_or_colorless
+  def test_rtl_snippet_keeps_logical_marks_when_piped_or_colorless
     with_hebrew_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search אלהים]) }
       assert_nil status
       refute_includes out, "\e[", "captured (non-tty) output carries no ANSI"
-      hit = out.lines.find { |line| line.include?("[") && line.include?(RLI) }
-      refute_nil hit, "the piped RTL snippet keeps its logical [brackets] — the grep contract"
-      assert_match(/\[[^\]]+\]/, hit)
+      hit = out.lines.find { |line| line.include?("⟪") && line.include?(RLI) }
+      refute_nil hit, "the piped RTL snippet keeps its logical ⟪marks⟫ — the grep contract"
+      assert_match(/⟪[^⟫]+⟫/, hit)
     end
   end
 

@@ -19,3 +19,5 @@ theatre-classique:   # 02-sources row 312
   # 1,601,085 passages, 0 rule-skips (life+70 cutoff 1955; latest
   # textual death 1951), 1 quarantined (CORNEILLET_LAODICE.xml — declared
   # ISO-8859-1, Latin-1 bytes; the UTF-8 belt refuses it). Clone ≈ 61 MB.
+  tier: print
+  tier_reason: "early-modern print: French plays held as their printed editions, overwhelmingly 1550–1800"

@@ -11,3 +11,5 @@ sr-wikisource:   # P116-2, 02-sources row 233
   # source collections and the НОБ songs are out by rule; Latin-script
   # (Croatian-collected) pages claim hrv. Verse at line grain. Texts
   # PD; layer CC BY-SA 4.0.
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

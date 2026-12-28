@@ -15,3 +15,5 @@ memis:   # 02-sources row 305
   # lines less a Greek placeholder and two empty lines); <front> skipped
   # by rule. origDate → MetadataDates :structured (49
   # dated, 1 CE – 1740); origPlace named.
+  tier: core
+  tier_reason: "date line: 82.1% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -21,3 +21,5 @@ lzh-collection:   # 02-sources row 316
   # open. Provenance: no print edition is named for any text. Dormant since
   # 2023-02 → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

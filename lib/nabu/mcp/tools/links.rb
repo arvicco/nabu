@@ -21,7 +21,12 @@ module Nabu
         "the catalog — edges are urn-keyed and outlive rebuilds). `runs` cites the producer " \
         "run(s): producer, scope, params, code_version, date — every edge's provenance. Bounded " \
         "per kind (default #{LINKS_DEFAULT_LIMIT}, max #{LINKS_MAX_LIMIT}) with an honest note; " \
-        "PRESERVE the license fields when quoting.".freeze
+        "PRESERVE the license fields when quoting. Also: each edge carries the label fields where held " \
+        "(language_name, lect, family, date, kind, place); `counts` gives every kind's total before " \
+        "the bound; `coverage` {source, covered, scopes} says whether a mining run named this text's " \
+        "source or document (covered false: an empty list proves nothing); `cited_by_dictionaries` " \
+        "{entries, total} lists the dictionary entries whose citations resolve to this passage, read " \
+        "from the catalogue at query time.".freeze
 
       LINKS_SCHEMA = {
         type: "object",
@@ -57,8 +62,20 @@ module Nabu
                       "passages, nabu_parallels discovers parallels on the fly")
         end
 
-        render_links(result, limit: limit, include_restricted: args["include_restricted"] == true,
-                             catalog: catalog)
+        include_restricted = args["include_restricted"] == true
+        payload = render_links(result, limit: limit, include_restricted: include_restricted, catalog: catalog)
+        json(payload.merge(passage_connections(catalog, journal, urn, limit: limit,
+                                                                      include_restricted: include_restricted)))
+      end
+
+      # The read page's side panel (tools/passage_connections.rb), additive:
+      # whether a link-mining run has covered the urn's source, and the
+      # dictionary entries citing it.
+      def passage_connections(catalog, journal, urn, limit:, include_restricted:)
+        coverage = links_coverage(catalog, journal, urn)
+        extra = { cited_by_dictionaries: cited_by_dictionaries(catalog, urn, limit: limit,
+                                                                             include_restricted: include_restricted) }
+        coverage ? extra.merge(coverage: coverage) : extra
       end
 
       def render_links(result, limit:, include_restricted:, catalog:)
@@ -67,17 +84,21 @@ module Nabu
         end
         shown = kinds.transform_values { |edges| edges.first(limit) }
         sources = counterpart_sources(catalog, shown.values.flatten.map(&:urn).uniq)
-        json(
+        {
           type: "links",
           urn: result.urn, document: result.title,
-          kinds: shown.sort.to_h { |kind, edges| [kind, edges.map { |e| link_edge_payload(e, sources) }] },
+          kinds: shown.sort.to_h do |kind, edges|
+            [kind, with_urn_labels(catalog, edges.map { |e| link_edge_payload(e, sources) })]
+          end,
+          # Every kind's count before the per-kind bound (additive).
+          counts: kinds.sort.to_h { |kind, edges| [kind, edges.size] },
           runs: result.runs.map do |run|
             row = { id: run.id, producer: run.producer, scope: run.scope, params: run.params,
                     code_version: run.code_version, created_at: run.created_at.to_s }
             run.mined? ? row.merge(mined_at: run.mined_at.to_s) : row
           end,
           note: links_note(result, kinds: kinds, limit: limit)
-        )
+        }
       end
 
       # detail (P16-2): per-edge evidence — the formula gram, the cognate

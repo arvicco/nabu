@@ -8,6 +8,8 @@ require "tmpdir"
 # wholesale supersede, live documents only, and only once the owner has
 # armed the shelf (the replay rail).
 class SilverDatesTest < Minitest::Test
+  include BuilderWriteLaw
+
   def with_world
     catalog = Nabu::Store.connect("sqlite::memory:")
     Nabu::Store.migrate!(catalog)
@@ -96,4 +98,25 @@ class SilverDatesTest < Minitest::Test
       assert_equal %w[hgv], Nabu::Store::SilverDates.upstream(catalog[:document_axes]).select_map(:axis_source)
     end
   end
+
+  def teardown
+    FileUtils.rm_rf(@law_root) if @law_root
+  end
+
+  def builder_law_catalog
+    catalog = Nabu::Store.connect("sqlite::memory:")
+    Nabu::Store.migrate!(catalog)
+    src = catalog[:sources].insert(slug: "s", name: "S", adapter_class: "X", license_class: "open")
+    catalog[:documents].insert(source_id: src, urn: "urn:t:law", language: "grc", content_sha256: "x")
+    @law_root = Dir.mktmpdir("nabu-silver-dates")
+    @law_shelf = Nabu::DateShelf.new(dir: File.join(@law_root, "local-dates"))
+    @law_shelf.append_batch!(records: [estimate("urn:t:law", -300, -200)])
+    catalog
+  end
+
+  def builder_law_build!(db) = Nabu::Store::SilverDates.project!(catalog: db, shelf: @law_shelf)
+
+  def builder_law_starve!(db) = db[:documents].update(withdrawn: true)
+
+  def builder_law_rows(db) = db[:document_axes].where(axis_source: Nabu::Store::SilverDates::AXIS_SOURCE)
 end

@@ -33,3 +33,5 @@ edr:   # P46-4
   # provenance-distinct witnesses, never deduped (standing doctrine).
   # Re-releases are NEW Zenodo versions: the owner re-pins url+sha and
   # re-syncs.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

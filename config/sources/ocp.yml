@@ -30,3 +30,5 @@ ocp:
   # syc 5, arc 3, hbo 2, gez 1); 135 skipped by rule (5 twin files, 2
   # TEI-rooted files, 1 empty version, 127 under tei/ drafts/ backups/);
   # 6,367 variant readings on 1,669 passages; 83 documents dated.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

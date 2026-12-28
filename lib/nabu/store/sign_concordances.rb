@@ -136,11 +136,17 @@ module Nabu
 
       module_function
 
+      # The rows joined first, then the old ones replaced in one
+      # transaction (BuilderWrite): a sign list gone where the last build
+      # held rows leaves them and fails; on a fresh catalogue an absent
+      # cone is the honest empty table.
       def rebuild!(catalog:, canonical_dir:, sign_list: nil)
-        catalog[TABLE].delete if catalog.table_exists?(TABLE)
         root = canonical_dir && File.join(canonical_dir, SOURCE_SLUG)
         asl = root && File.join(root, Nabu::SignList::ASL_FILE)
-        return Summary.new(rows: 0, assets: []) unless asl && File.file?(asl)
+        unless asl && File.file?(asl)
+          write!(catalog, [])
+          return Summary.new(rows: 0, assets: [])
+        end
 
         list = sign_list || Nabu::SignList.load(asl)
         joiner = Joiner.new(list, q_to_oid: q_to_oid(root))
@@ -148,8 +154,17 @@ module Nabu
           path = File.join(root, ETC, asset)
           joiner.run(asset, path) if File.file?(path)
         end
-        joiner.rows.each_slice(2_000) { |slice| catalog[TABLE].multi_insert(slice.map(&:to_h)) }
+        write!(catalog, joiner.rows)
         Summary.new(rows: joiner.rows.size, assets: assets)
+      end
+
+      def write!(catalog, rows)
+        return unless catalog.table_exists?(TABLE)
+
+        BuilderWrite.replace!(catalog, builder: "sign concordances", rows: -> { catalog[TABLE] }) do
+          catalog[TABLE].delete
+          rows.each_slice(2_000) { |slice| catalog[TABLE].multi_insert(slice.map(&:to_h)) }
+        end
       end
 
       def q_to_oid(root)

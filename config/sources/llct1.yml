@@ -21,3 +21,5 @@ llct1:   # P164, 02-sources row 394
   # formulaic/free/subscription segment and abbreviation/damage status per
   # word. NOT the held ud latin-llct (= LLCT2, a disjoint charter set).
   # CC BY 4.0 (Zenodo record license field) → attribution.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

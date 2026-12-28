@@ -110,6 +110,13 @@ module Nabu
       DiscoverySkips.new
     end
 
+    # The document urns whose files are present in +workdir+ but declined at
+    # DISCOVERY by an explicit rule (a Set), or nil when the adapter names
+    # none. A full load's sweep withdraws a held document in this set as
+    # "skipped-by-rule" rather than "upstream-gone" (Store::Loader), and
+    # re-words an earlier "upstream-gone" withdrawal of one. Default: nil.
+    def rule_skipped_urns(_workdir) = nil
+
     # Instances answer for their manifest too, so callers holding an adapter
     # never need to reach for .class.
     def manifest

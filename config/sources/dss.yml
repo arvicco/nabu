@@ -36,3 +36,5 @@ dss:
   # No timeline: tf/2.0 carries no period/dating feature (censused).
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,
                        # git-incremental fetch — rides the sync --all sweep
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"

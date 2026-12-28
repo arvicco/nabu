@@ -38,3 +38,5 @@ biblia-medieval:
   # Sibling editions held: osta carries HSMS transcriptions of a few of
   # the same codices without verse alignment — two editions, never a
   # dedupe.
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

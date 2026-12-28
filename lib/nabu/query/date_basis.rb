@@ -10,8 +10,10 @@ module Nabu
     # row an extractor mints without a class stores — is the source's own
     # artifact/typed date (a findspot dating, a manuscript origDate; a
     # catalog that predates 058 still holds NULL for it, and every reader
-    # coalesces); "composition" is attributed author-era dating
-    # (the aggressive-mining law's own labeled class); "attributed" is a
+    # coalesces); "composition" is the work's own date or attributed era
+    # (the aggressive-mining law's own labeled class); "lifetime" is the
+    # author's life span — it bounds the work and is never shown as its
+    # composition; "attributed" is a
     # date of the object that a third-party reference work assigns — never
     # the holding source's claim nor the library's (the Gregory–Aland
     # reference table's manuscript dates: config/gregory_aland_dates.yml,
@@ -27,7 +29,7 @@ module Nabu
     # `search --date-basis` filters on the class of a document's PRIMARY
     # dated row — the one `nabu show` renders and `export documents
     # --with-axes` ships: document grain, at least one bound, ranked by
-    # class (RANK: composition, then artifact, then attributed, then
+    # class (RANK: composition, then lifetime, then artifact, then attributed, then
     # edition, then the silver estimate — a work's composition date is its date wherever one
     # exists, and a print year or an estimate never outranks an upstream
     # date of the text; the cited work-date lane, WORK_AXIS_SOURCE, leads
@@ -53,15 +55,32 @@ module Nabu
       # const: an ordering key, not a corpus claim.
       WORK_RANK = -1
 
-      KNOWN = [ARTIFACT, ATTRIBUTED, COMPOSITION, EDITION, SILVER].freeze
+      # An author's LIFETIME (birth to death, as a reference or the source
+      # states it): it bounds every work the author wrote, but it is not the
+      # work's date, so it is never labelled composition. Ranked after the
+      # composition class (a work's own year or era) and before an
+      # artifact's date; read by the date window like every upstream class.
+      LIFETIME = "lifetime"
+
+      KNOWN = [ARTIFACT, ATTRIBUTED, COMPOSITION, EDITION, LIFETIME, SILVER].freeze
 
       # The primary-row rank per class (lower wins). Silver is ranked by
       # its LANE (Store::SilverDates::AXIS_SOURCE), as before the class
       # rank existed, so an estimate can never outrank an upstream row
       # whatever class it carries.
-      RANK = { COMPOSITION => 0, ARTIFACT => 1, ATTRIBUTED => 2, EDITION => 3, SILVER => 4 }.freeze
+      RANK = { COMPOSITION => 0, LIFETIME => 1, ARTIFACT => 2, ATTRIBUTED => 3, EDITION => 4, SILVER => 5 }.freeze
+
+      # const: what a reader is shown for a class where the stored word
+      # alone misleads; the other classes read as stored.
+      LABELS = { LIFETIME => "author's lifetime", EDITION => "edition's print year" }.freeze
 
       module_function
+
+      # The words a reader is shown for +klass+ (a NULL class is artifact).
+      def label(klass)
+        klass ||= ARTIFACT
+        LABELS.fetch(klass, klass)
+      end
 
       # The rank of one axis row Hash (:axis_source, :date_class); a NULL
       # class (a pre-058 catalog) ranks as artifact.
@@ -78,6 +97,7 @@ module Nabu
         Sequel.case([[{ axes[:axis_source] => SILVER_AXIS_SOURCE }, RANK.fetch(SILVER)],
                      [{ axes[:axis_source] => WORK_AXIS_SOURCE }, WORK_RANK],
                      [{ klass => COMPOSITION }, RANK.fetch(COMPOSITION)],
+                     [{ klass => LIFETIME }, RANK.fetch(LIFETIME)],
                      [{ klass => ATTRIBUTED }, RANK.fetch(ATTRIBUTED)],
                      [{ klass => EDITION }, RANK.fetch(EDITION)]], RANK.fetch(ARTIFACT))
       end

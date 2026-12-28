@@ -24,3 +24,5 @@ bl-syriac-manuscripts:   # 02-sources row 610
   # Probe `nabu show urn:nabu:bl-syriac-manuscripts:1` (Add. 12133, the
   # Estrangela Exodus of the early 8th century) and `nabu search
   # "ܢܘܗܪ̈ܐ ܕܟܬܒܐ ܕܦܪܕܝܣܐ" --source bl-syriac-manuscripts` (Add. 17175).
+  tier: core
+  tier_reason: "date line: 1.6% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

@@ -13,3 +13,5 @@ my-wikisource:
   # (held in obi-burmese — the same Ancient Burmese Inscriptions
   # edition). Lect obr for Pagan, Pinya and Ava, my after; dated by the
   # period's span or the header's exact year. Texts PD; layer CC BY-SA.
+  tier: core
+  tier_reason: "older work: Burmese literature from Pagan to Konbaung, dated by later editions"

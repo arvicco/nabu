@@ -193,6 +193,32 @@ module UI
                    "both Language boxes take a stage"
     end
 
+    # The lemma screen: a nav entry, its route, the chart by century drawn
+    # in the page's own SVG with a table that carries the same numbers for
+    # a screen reader, the earliest passages linked into Read, the
+    # dictionaries into the Dictionary screen, and a typed form resolved
+    # to its lemma. The Dictionary screen links a word to it.
+    def test_the_lemma_screen_is_wired_and_draws_its_chart_with_a_table_beside_it
+      assert_includes read("index.html"), '<a href="#lemma" data-screen="lemma">Lemma</a>'
+      js = read("app.js")
+      assert_includes js, "case \"lemma\": return lemmaScreen(params);"
+      assert_includes js, "api(\"lemma\""
+      screen = js[%r{\n  // -- Lemma -+\n.*?\n  // -- }m] or flunk("app.js has a Lemma block")
+      assert_includes screen, "svgEl(\"svg\""
+      assert_includes screen, "\"aria-hidden\": \"true\"", "the drawing is hidden from a screen reader"
+      assert_includes screen, "el(\"caption\"", "the table equivalent of the chart is captioned"
+      assert_includes screen, "per_million"
+      assert_includes screen, "earliest: LEMMA_EARLIEST", "the earliest passages are asked of the tool"
+      assert_includes screen, "readLink(", "each earliest passage opens in Read"
+      assert_includes screen, "route(\"define\"", "each dictionary opens in the Dictionary screen"
+      assert_includes screen, "data.form_of", "a typed form is resolved to its lemma"
+      define = js[/async function defineScreen\(params\) \{.*?\n  \}\n/m]
+      assert_includes define, "route(\"lemma\"", "a word looked up in the Dictionary links its lemma page"
+      css = read("app.css")
+      assert_match(/svg\.lem-chart \.bar[^}]*fill:/, css)
+      assert_match(/\.lem-fig \{[^}]*overflow-x: auto/, css, "a narrow window scrolls the chart sideways")
+    end
+
     def test_no_font_is_bundled
       refute(files.any? { |name| name.match?(/\.(woff2?|ttf|otf)\z/i) })
       refute_match(/@font-face/, read("app.css"))

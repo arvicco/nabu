@@ -21,3 +21,5 @@ wulfila:   # 02-sources row 471
   # class notes). ONE zip, sha256-pinned; upstream says the data files are
   # subject to change → a re-pin is an owner decision → manual.
   sync_policy: manual
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

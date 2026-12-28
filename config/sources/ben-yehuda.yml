@@ -24,3 +24,5 @@ ben-yehuda:   # 02-sources row 426
   # verse in the Andalusian/piyyut layout). LICENSE: "The data files in this
   # repository are in the public domain" → open; credit "Project Ben-Yehuda
   # volunteers" (requested, not required — carried anyway).
+  tier: core
+  tier_reason: "date line: 0.0% of its dated passages are from 1500 on (measured 2026-12-27), under the 90% line"

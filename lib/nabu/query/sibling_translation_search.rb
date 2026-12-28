@@ -97,11 +97,22 @@ module Nabu
       # const: a read bound on a display label, not a corpus census
       LOOKAHEAD = 12
 
+      # The work order's catalogue read, in chunks of primary-key probes.
+      # const: a statement-size bound, not a corpus census
+      WORK_READ_CHUNK = 10_000
+
       RANK_SKIP_NOTE = "the term is too common in the translations to rank — corpus order"
 
       WORK_ORDER_NOTE = "works come by how often their translation uses the term, each from its first use"
 
       WORD = /[\p{L}\p{N}\p{M}]+/
+
+      # The language each CTS namespace is the literature of — the
+      # language of its works' originals, the Perseus adapter's own table
+      # (Adapters::Perseus::LANGUAGES, pinned equal by the test).
+      # const: a transcription of upstream's namespace naming, not a census
+      CTS_ORIGINALS = { "greekLit" => "grc", "latinLit" => "lat", "angLit" => "ang",
+                        "farsiLit" => "fas" }.freeze
 
       # +translation_sources+: the registry slugs whose sibling editions
       # are translations (`translations: true`). +families+: the declared
@@ -158,7 +169,7 @@ module Nabu
         ids = hits(match, inner_limit)
         ids = by_work(ids) unless @rank_note
         page = []
-        ids.each_slice(limit * PAIR_CHUNK_FACTOR) do |chunk|
+        ids.first(inner_limit).each_slice(limit * PAIR_CHUNK_FACTOR) do |chunk|
           page.concat(pair(chunk, lang: lang, license: license))
           break if page.size >= limit
         end
@@ -166,6 +177,7 @@ module Nabu
         note_page_completeness(window_exhausted: ids.size >= inner_limit, filters_active: true,
                                page_size: page.size, limit: limit)
         terms = query.to_s.scan(WORD)
+        @phrases = StoredSnippet.phrases(query)
         page.map { |pairing| build_result(pairing, terms) }
       end
 
@@ -206,12 +218,16 @@ module Nabu
       # The translation lines' passage ids: bm25-ranked when the filtered
       # match set is rankable (RANK_CEILING), corpus order otherwise. The
       # raw MATCH/bm25 fragments are the standing FTS exception.
+      # A rankable match set is read WHOLE (at most RANK_CEILING lines; the
+      # scoring of every match dominates the read, so the whole costs about
+      # what its head did): the work order counts every match, and the
+      # pairing then reads the first +inner_limit+ lines of that order.
       def hits(match, inner_limit)
         dataset = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match))
         ranked = dataset.select(Sequel.lit("rowid")).limit(RANK_CEILING + 1).count <= RANK_CEILING
         @rank_note = RANK_SKIP_NOTE unless ranked
         dataset.order(ranked ? Sequel.lit("bm25(passages_fts)") : :rowid)
-               .limit(inner_limit)
+               .limit(ranked ? RANK_CEILING : inner_limit)
                .select_map(Store::Indexer.fts_passage_id_expression(@fulltext))
       end
 
@@ -233,7 +249,9 @@ module Nabu
       # primary-key read of the window's lines.
       def by_work(ids)
         place = ids.each_with_index.to_h
-        lines = @catalog[:passages].where(id: ids).select_map(%i[id document_id sequence])
+        lines = ids.each_slice(WORK_READ_CHUNK).flat_map do |chunk|
+          @catalog[:passages].where(id: chunk).select_map(%i[id document_id sequence])
+        end
         works = lines.group_by { |line| line[1] }.values.map do |work|
           work.sort_by(&:last).map(&:first)
         end
@@ -281,9 +299,13 @@ module Nabu
       # in +lang+ when named. With no +lang+, the urn:nabu families'
       # original is the bare work document (any language but the line's);
       # a CTS work has no bare document, so its original is the edition in
-      # the source's most-held language (the precompiled statistics:
-      # perseus-greek's Greek, perseus-latin's Latin). A document that IS
-      # its work's own document is an original, never a translation.
+      # the language its CTS namespace is the literature of (greekLit's
+      # Greek, latinLit's Latin — CTS_ORIGINALS). The source's most-held
+      # language is only the fallback for a namespace not listed there: it
+      # is no proof of the originals' language — perseus-greek holds more
+      # English documents than Greek, and every English line then had no
+      # original. A document that IS its work's own document is an
+      # original, never a translation.
       def original_edition(line, lang)
         document = { id: line.fetch(:document_id), urn: line.fetch(:document_urn),
                      language: line.fetch(:document_language) }
@@ -292,7 +314,7 @@ module Nabu
         return resolver.find(document, languages: LanguageAliases.variants(lang)) if lang
 
         if resolver.cts?(document)
-          original = dominant_language(line.fetch(:slug))
+          original = CTS_ORIGINALS[line.fetch(:document_urn).split(":")[2]] || dominant_language(line.fetch(:slug))
           return nil if line.fetch(:language) == original
 
           resolver.find(document, languages: [original])
@@ -339,7 +361,8 @@ module Nabu
         first = anchor(line)
         Result.new(urn: original.fetch(:urn), language: original.fetch(:language), text: original.fetch(:text),
                    translation_urn: line.fetch(:urn), translation_language: line.fetch(:language),
-                   snippet: StoredSnippet.build(text: line.fetch(:text), language: nil, terms: terms),
+                   snippet: StoredSnippet.build(text: line.fetch(:text), language: nil, terms: terms,
+                                                preferred: @phrases),
                    covers_first: first, covers_last: covers_last(line, pairing.fetch(:edition), original),
                    document_title: original.fetch(:document_title), license_class: original.fetch(:license_class),
                    credit: original.fetch(:credit),

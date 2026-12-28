@@ -20,3 +20,5 @@ lo-congres:
   # Zenodo-version-pinned URLs (the cigs posture: a new release is a new
   # record URL the owner re-pins).
   sync_policy: manual
+  tier: core
+  tier_reason: "undated: no passage carries a document date (measured 2026-12-27)"
