@@ -1,0 +1,13 @@
+sources:
+  rune-poems:
+    kind: {posture: unclassified, note: two poems of one genre — rune poems; a kind facet would be a single-value
+        stamp}
+    # lect: machine-postured by the rune-poems rows of config/lect_overrides.yml
+    # (nor → no:old, isl → isl:mid).
+    dating: {posture: undatable, note: "the page carries only the edition's year (1915); the poems' composition
+        eras (the Norwegian late 12th–13th century, the Icelandic known from 15th-century manuscripts) are
+        philology from outside the asset, declared not faked"}
+    places: {posture: unplaced, note: the poems name no place; Norway and Iceland are the languages' homes, not
+        a provenance the page states}
+    script: {posture: mixed, note: "each stanza opens with its rune (Runic, the younger futhark) and runs on in
+        the Latin-script edition text"}

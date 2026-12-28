@@ -1,0 +1,11 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: rune-poems
+adapter_test:
+retrieved: "2026-12-28"
+files:
+  - path: Rune_poems.wiki
+    url: https://en.wikisource.org/wiki/Rune_poems?action=raw
+    refetchable: false
+    reason: a living wiki page; a re-GET returns its current revision, not this snapshot
+    whole: true

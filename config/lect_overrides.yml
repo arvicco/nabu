@@ -1182,6 +1182,16 @@ sources:
     # The readings are the court's prescribed norm, not common usage — a
     # fact about the readings, not about the stage. Tier certain.
     okm: { lect: "okm:lmk", tier: certain }
+  rune-poems:
+    # The Norwegian Rune Poem is Old Norwegian by every edition (composed in
+    # the late twelfth or the thirteenth century; Dickins' text keeps the
+    # Old Norwegian forms — vældr, æinendr, ræinn), inside no:old's
+    # [1050, 1350] band: certain. The Icelandic Rune Poem is known from
+    # fifteenth-century manuscripts (AM 687d 4to, c. 1500), the window of
+    # isl:mid [1350, 1550]; its composition may be earlier and Dickins
+    # normalizes the spelling, so the row is an approximation.
+    nor: { lect: "no:old", tier: certain }
+    isl: { lect: "isl:mid", tier: approximation }
 
 # ── The dictionary-SHELF grain (2026-12-25): per-shelf rows keyed by the
 # dictionary slug, for a source whose shelves of ONE code are different
