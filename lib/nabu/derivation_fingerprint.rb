@@ -236,7 +236,12 @@ module Nabu
     # fork pool, the postings producer and its bulk first-found writer) is
     # out on the same footing: heavy producer code run only by `nabu reuse
     # build` / `parallels --batch --engine postings`, writing local/ and
-    # the mined-links layer, never a db/ row.
+    # the mined-links layer, never a db/ row. The fetch transport
+    # (fetch/, url_download.rb, redirect_follow.rb, the paced engine and
+    # dropped_wire.rb — the one rule for a dropped wire, which decides only
+    # whether a fetch asks again) brings canonical bytes, which the
+    # canonical identity covers; it shapes no parsed row
+    # (derivation_fingerprint_test pins that no core file names the rule).
     EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
       store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
@@ -253,7 +258,7 @@ module Nabu
       ccl_etymologies.rb
       fetch/git_fetch.rb fetch/zip_fetch.rb fetch/file_fetch.rb fetch/lfs_fetch.rb fetch/wiki_fetch.rb
       fetch/kanripo_fetch.rb fetch/sefaria_fetch.rb fetch/local_fetch.rb url_download.rb
-      redirect_follow.rb paced_crawl.rb paced_crawl_chain.rb
+      redirect_follow.rb dropped_wire.rb paced_crawl.rb paced_crawl_chain.rb
       sync_runner.rb source_registry.rb axis_registry.rb config.rb
       ingest.rb language_shelf.rb library_shelf.rb source_shelf.rb
       note_shelf.rb

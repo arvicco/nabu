@@ -4636,7 +4636,9 @@ migrations above are their first riders):
   lane outside the full suite runs it over its real engine through
   `PacedCrawlUnservedWiring`).
 - **A dropped wire is asked again.** One shared rule, `Nabu::DroppedWire`
-  (`lib/nabu/dropped_wire.rb`, requiring nothing), says what a dropped or
+  (`lib/nabu/dropped_wire.rb`, requiring nothing; outside the derivation
+  fingerprint's shared core with the rest of the fetch transport, so an
+  edit to it dirties no stamp), says what a dropped or
   stalled wire is: a timeout, a reset connection, a broken pipe, a stream
   that ended early in every wording Ruby, OpenSSL and Faraday give it
   ("end of file reached", `EOFError`, "SSL_read: unexpected eof while

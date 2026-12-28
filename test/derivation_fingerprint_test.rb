@@ -361,6 +361,24 @@ class DerivationFingerprintTest < Minitest::Test
     assert_equal excluded_folds.sort, consulted
   end
 
+  # -- the fetch transport -------------------------------------------------
+
+  # The rule for a dropped wire decides only whether a fetch asks again:
+  # it shapes no parsed row, so an edit to it must not dirty every stamp.
+  # It stays out only while every file that loads it is out of the core
+  # too (fetch code), and while no file of the core names it.
+  def test_the_dropped_wire_rule_is_out_of_the_shared_core
+    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "dropped_wire.rb"
+    lib = Nabu::DerivationFingerprint::LIB_DIR
+    fingerprint = Nabu::DerivationFingerprint.new(config: nil)
+    core = Dir[File.join(lib, "**", "*.rb")].reject { |file| fingerprint.send(:excluded?, file) }
+    refute(core.any? { |file| file.end_with?("/dropped_wire.rb") })
+    naming = (core - [File.join(lib, "derivation_fingerprint.rb")]).select do |file|
+      File.read(file).lines.grep_v(/\A\s*#/).join.match?(/DroppedWire|dropped_wire/)
+    end
+    assert_empty naming.map { |file| file.delete_prefix("#{lib}/") }, "core code naming the dropped-wire rule"
+  end
+
   # -- the data_build exclusion (owner ruling D50-b) -----------------------
 
   def test_data_build_left_the_shared_core
