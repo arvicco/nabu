@@ -170,7 +170,16 @@ your word's languages, and the similar words. Then:
   dictionary's order and indented by depth, with its numeral, its
   opening words and its own passages as links into Read (λόγος
   "computation, reckoning" with Herodotus 3.142; "talk" with Iliad
-  15.393). Five passages show under a sense, the rest counted. **Only this language** narrows the lookup to that language, as
+  15.393). Five passages show under a sense, the rest counted. An entry
+  opened in full shows every numbered sense instead, each with the count
+  of its citations and of those the library holds, the earliest with its
+  date, and its first five passages oldest first, each with its date and
+  a snippet with the word marked; a closing line gives the entry's
+  coverage, the citations not found counted by reason (work not held,
+  reference not read, passage not in the held edition). A dictionary
+  that attaches no citation to a sense lists them once under the entry,
+  and says so. The terminal's `nabu define WORD --senses` prints the same
+  report. **Only this language** narrows the lookup to that language, as
   the language box (optional) does.
 
 ### Signs

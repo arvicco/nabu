@@ -23,7 +23,7 @@ pairs:
   nabu_show: {command: show, positional: [urn]}
   nabu_concord: {command: concord, positional: [query], aliases: {facets: facet}}
   nabu_align: {command: align, positional: [ref], aliases: {witnesses: witness}}
-  nabu_define: {command: define, positional: [lemma], aliases: {facets: facet}}
+  nabu_define: {command: define, positional: [lemma], aliases: {facets: facet, attest: senses}}
   nabu_etym: {command: etym, positional: [lemma]}
   nabu_parallels: {command: parallels, positional: [urn]}
   nabu_cognates: {command: cognates, positional: [target]}

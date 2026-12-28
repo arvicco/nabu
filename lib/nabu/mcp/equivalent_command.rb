@@ -98,7 +98,7 @@ module Nabu
           command: "define", positional: "lemma",
           options: [
             option("lang"), option("lect"), option("dictionary"), option("facets", "--facet", kind: :facets),
-            option("root"), option("scheme"), option("meaning"),
+            option("root"), option("scheme"), option("meaning"), option("attest", "--senses", kind: :flag),
             option("limit", tool_default: Tools::DEFINE_DEFAULT_LIMIT, cli_default: DEFINE_CLI_LIMIT,
                             max: Tools::DEFINE_MAX_LIMIT)
           ]

@@ -1782,7 +1782,18 @@ every sense-less shelf keeps its stored sha) and re-mint on rebuild.
 `define`, the assistant's define tool and the Dictionary page read the
 held citations sense by sense through one selection
 (`Query::Define.held_senses`): the attestations of one sense of a word,
-resolved by the same query-time resolution. A `cts_work` may also be an in-catalog DOCUMENT urn
+resolved by the same query-time resolution. `define --senses`, the define
+tool's `attest` and an entry opened by its urn (`nabu_show`, what the
+Dictionary page draws) carry the fuller report, `Query::SenseAttestations`:
+per sense the citations it makes, how many resolve, the earliest resolved
+passage by the midpoint of its document's primary date (an edition's print
+year never orders), the first passages oldest first with a snippet, and the
+entry's coverage with each miss classed at resolution time
+(`CitationView#miss`: work not held, reference not parsed, passage not in
+the held edition). It reads only the resolved passages' documents, their
+dates and the shown passages' text, for all the entries of one answer at
+once — nothing is stored: resolution stays at query time, so no table was
+added. A `cts_work` may also be an in-catalog DOCUMENT urn
 (`urn:nabu:…` — P17-4, MW→GRETIL: a bare "Mn." or an "ib." inheriting a
 held work cites at document grain; Manu and Pāṇini themselves resolve at
 verse/sūtra grain since their GRETIL re-split, the sigla and crosswalk

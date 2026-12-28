@@ -180,6 +180,7 @@ module Nabu
             root: "Instead of lemma: an Arabic root (رحم, rHm, rḥm) in Lane's Lexicon.",
             scheme: "With root: its notation.",
             meaning: "Instead of lemma: headwords whose gloss carries this word (king, anger).",
+            attest: "Each sense with the held passages its citations reach, dated, and the coverage.",
             include_restricted: RESTRICTED
           }
         },

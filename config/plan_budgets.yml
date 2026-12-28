@@ -137,6 +137,8 @@ surfaces:
       - [define, λόγος]
       - [define, virtus, --lang, lat]
       - [define, --meaning, word]
+      - [define, λόγος, --senses]
+      - [define, λόγος, --senses, --long]
     per_row:
       - match: 'SELECT NULL AS ? FROM `dictionary_stats` LIMIT ?'
         reason: 'a table probe taken once more when the word has two entries or more (the overview''s shelf names); bounded, not per entry: the page''s parts are read one statement per kind'

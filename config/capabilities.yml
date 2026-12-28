@@ -66,7 +66,7 @@ capabilities:
     surfaces: {cli: [align], mcp: [nabu_align]}
     layers: [catalog, alignment_refs, project_config]
   dictionary:
-    desc: dictionary lookup across the lexicon shelf; --json prints the assistant tool's record
+    desc: dictionary lookup across the lexicon shelf, and each sense's attestations in held passages, dated (define --senses); --json prints the assistant tool's record
     surfaces: {cli: [define], mcp: [nabu_define]}
     layers: [dictionaries, passage_lemmas]
   lexical_profiles:

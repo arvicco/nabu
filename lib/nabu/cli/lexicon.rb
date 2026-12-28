@@ -260,6 +260,21 @@ module Nabu
       and the header says that looser key answered. `nabu show URN --roots`
       lists a Quranic passage's tokens with the root each steps to.
 
+      --senses (or --attest) prints, in place of each entry's body, its
+      ATTESTATIONS BY SENSE: every sense the dictionary numbers (LSJ and
+      Lewis & Short) with the count of the citations it makes under that
+      sense, how many reach a passage the library holds, the earliest of
+      those with its date, and those passages oldest first, each with its
+      date — the first three with a snippet of their text, 25 listed, the
+      rest counted (--long: every passage, every snippet). A dated passage
+      is placed by the midpoint of its date; one dated only by its
+      edition's print year shows that year but sorts with the undated. A dictionary that attaches its citations to no sense gives
+      one list under the entry, and says so. Each entry closes with its
+      coverage: citations made, resolved, and the rest by reason — work
+      not held, reference not parsed (no work or place read from it),
+      passage not in the held edition. Entries citing nothing are named
+      in one line.
+
       --meaning WORD --lang L looks up BY MEANING: the headwords of L
       whose definition carries WORD — "which Akkadian words mean king"
       (šarru, malku), "which Greek headwords are defined as anger" (χόλος,
@@ -286,6 +301,7 @@ module Nabu
       Examples:
         nabu define μῆνις              # LSJ: wrath — with Il. 1.1 resolved
         nabu define λόγος              # the long one, whole
+        nabu define μῆνις --lang grc --senses  # each sense with its held, dated passages
         nabu define virtus --lang lat  # Lewis & Short only
         nabu define אב --dictionary jastrow  # Jastrow's entries only
         nabu define aethele --lang ang # Bosworth-Toller: æðele, noble
@@ -327,6 +343,11 @@ module Nabu
                      desc: "Look up by MEANING instead of a headword: the --lang headwords whose short gloss or " \
                            "leading senses carry WORD (whole word) — defined as WORD first, then among the " \
                            "senses, then mentions; every language without --lang once the meaning index is built"
+    option :senses, type: :boolean, default: false, aliases: "--attest",
+                    desc: "Each entry's senses with the held passages its own citations reach: per sense the " \
+                          "count of citations and of those resolved, the earliest dated passage, the passages " \
+                          "oldest first, the first three with snippets (--long: all); then the coverage, the " \
+                          "unresolved by reason"
     option :json, type: :boolean, default: false, desc: Nabu::CLI::ToolJson::OPTION_HELP
     def define(*lemma_parts)
       return print_tool_json("define", lemma_parts.join(" ")) if options[:json]
@@ -403,6 +424,12 @@ module Nabu
                                   .lookup(lemma, lang: options[:lang], lect: options[:lect], facets: facets,
                                                  dictionary: dictionary, per_dictionary: per_dictionary,
                                                  limit: options[:long] ? nil : options[:limit].to_i)
+      if options[:senses] && !lookup.entries.empty?
+        print_define_attestations(catalog, lookup.entries)
+        print_define_hidden(lookup, cap: per_dictionary)
+        return
+      end
+
       print_define_overview(lookup, catalog: catalog)
       print_define_results(lemma, lookup.entries, catalog: catalog)
       print_define_hidden(lookup, cap: per_dictionary)

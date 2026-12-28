@@ -620,6 +620,23 @@ level, gloss, citations, citations_more?}`, capped (`senses_more` counts
 the senses beyond the cap) — the CLI card's "attestations by sense" block,
 one selection (`Query::Define.held_senses`).
 
+`attest: true` (the CLI's `define --senses`) adds to every entry an
+`attestations` record (`Query::SenseAttestations`), and `nabu_show` of an
+entry urn carries the same record whenever the entry cites anything:
+`{sensed, senses, senses_more?, note?, coverage}`. Each `senses` row is
+one numbered sense — or, where the dictionary attaches no citation to a
+sense, the entry's one flat list (`sensed: false`, said in `note`), and in
+a sensed entry the citations before its first sense (no `path`) —
+`{label?, path?, level?, gloss?, cited, resolved, earliest?, passages?,
+passages_more?}`: `earliest` is the resolved passage with the earliest
+date (`{label, urn, date, date_basis?}`, placed by the midpoint of its
+document's primary date; an edition's print year never orders), `passages`
+the first five oldest first, each with `date`, `date_basis` (present when
+the basis is not the composition date) and `snippet` (the word marked
+`⟪…⟫`). `coverage` is `{citations, resolved, unresolved}`, the unresolved
+counted by reason: "work not held", "reference not parsed", "passage not
+in the held edition".
+
 `root` (contract bump 2026-11-27, the CLI's `define --root`) replaces
 `lemma` with a consonantal Arabic root — Arabic script, Buckwalter as the
 Quranic Arabic Corpus writes it (`rHm`), or DMG as Corpus Coranicum writes
@@ -1440,6 +1457,7 @@ is the capability-level history.
 | Token senses on a shown passage | `nabu show URN --senses` | `nabu_show` `senses: true` — present-only `senses` per passage record + `sense_entries` | **added 2026-10-22** (pinned, incl. the flag-off byte-identical case) |
 | Arabic root lookup | `nabu define --root ROOT [--scheme]` | `nabu_define` `root` (+ `scheme`) — `Query::Define#by_root` over `Query::RootLink` | **added 2026-11-27** (pinned) |
 | Attestations of one sense of a dictionary entry | `nabu define` "attestations by sense" block (`--long` lifts the per-sense cap) | `nabu_define` / `nabu_show` — present-only `senses` per entry, the same `Query::Define.held_senses` | **added 2026-12-26** (pinned) |
+| Attestations per sense, dated, with coverage | `nabu define --senses` (alias `--attest`; `--long`: every passage) | `nabu_define` `attest: true`; `nabu_show` of an entry urn — `attestations`, the same `Query::SenseAttestations` | **added 2026-12-28** (pinned) |
 | Lookup by meaning | `nabu define --meaning WORD [--lang L]` | `nabu_define` `meaning` (+ `lang`) — the same `Query::MeaningLookup`, headwords only, restricted shelves held out unless `include_restricted` | **added 2026-12-21** (pinned) |
 | Token roots on a shown Quranic passage | `nabu show URN --roots` | — (a `nabu_show` flag would be a further schema bump; the stored tokens already carry `root`, and `nabu_define` `root` answers each) | **documented gap** — MCP exposure pending |
 | Meter line | `nabu show` meter (P44-6/7 enrichments) | `nabu_show` — additive `meter` key on scanned passages | **added P44-3** (pinned) |

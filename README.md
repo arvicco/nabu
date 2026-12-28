@@ -131,7 +131,12 @@ Eight screens:
   each citation in an entry a link to the passage. An entry whose
   dictionary numbers its senses (LSJ, Lewis & Short) also lists the
   passages the library holds sense by sense — λόγος "computation,
-  reckoning" with Herodotus 3.142, λόγος "talk" with Iliad 15.393.
+  reckoning" with Herodotus 3.142, λόγος "talk" with Iliad 15.393 —
+  each sense with how many citations it makes and how many the library
+  holds, the earliest of those with its date, and its first passages
+  oldest first with a snippet; the entry closes with its coverage (the
+  citations that missed, by reason). In a terminal the same report is
+  `nabu define μῆνις --lang grc --senses`.
 - **Signs** — the card of a cuneiform sign, a hieroglyph or a Han
   character, or every Han character a reading names (pinyin, with or
   without the tone; Japanese on and kun); a choice beside the box says

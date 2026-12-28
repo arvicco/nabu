@@ -140,7 +140,7 @@ module Nabu
                   when Query::Show::RangeResult then range_payload(result, bound)
                   # A dictionary-entry urn (the ones nabu_define prints) resolves to the
                   # define payload shape (P22-2), license-withheld by the same rule.
-                  when Query::Define::Result then define_payload(result)
+                  when Query::Define::Result then define_payload(result, attest: entry_attestations(catalog, result))
                   end
         payload = payload.merge(record_payload(catalog, result))
         payload = label_payload(catalog, result, payload)
@@ -158,6 +158,14 @@ module Nabu
       end
 
       # -- show internals ------------------------------------------------------------
+
+      # A dictionary entry opened by its address carries its attestations
+      # sense by sense (the define tool's `attest`) when it cites anything.
+      def entry_attestations(catalog, result)
+        return nil if result.citations.empty?
+
+        Query::SenseAttestations.new(catalog: catalog).report(result, shown: DEFINE_SENSE_CITATIONS)
+      end
 
       def passage_payload(result)
         {

@@ -117,6 +117,14 @@ module Nabu
                                   "is built — the note says so); `limit` caps the headwords (default " \
                                   "#{DEFINE_MAX_LIMIT}). Open a headword with lemma + lang. The CLI twin is " \
                                   "`nabu define --meaning`." },
+          attest: { type: "boolean",
+                    description: "With lemma: each entry also carries `attestations` — every sense the dictionary " \
+                                 "numbers with the count of its own citations, how many reach a held passage, the " \
+                                 "earliest of those with its date, and the first passages oldest first with a " \
+                                 "snippet; then the entry's coverage (citations, resolved, and the unresolved by " \
+                                 "reason: work not held, reference not parsed, passage not in the held edition). " \
+                                 "A dictionary that attaches no citation to a sense gives one list under the " \
+                                 "entry, said so in `note`. The CLI twin is `nabu define --senses`." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
         additionalProperties: false
@@ -169,7 +177,8 @@ module Nabu
                                              exclude_license: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
         stages = dictionary ? [] : define_stages(catalog, lookup.entries, include_restricted: include_restricted)
         render_define_lookup(lookup, lemma: lemma, limit: limit, catalog: catalog, stages: stages,
-                                     group_limit: args.key?("limit") ? limit : nil)
+                                     group_limit: args.key?("limit") ? limit : nil,
+                                     attest: args["attest"] == true)
       end
 
       # The same word in its other stages (Query::WordStages), the card's
@@ -301,8 +310,11 @@ module Nabu
       # owner notes (P24-1) — the note lane on the dictionary surface.
       # +group_limit+ is the limit the caller gave (nil when none): it bounds
       # the groups as it bounds the entries, the rest counted in groups_more.
-      def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [], group_limit: nil)
+      def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [], group_limit: nil, attest: false)
         return json(entries: [], note: define_miss_note(lemma)) if lookup.entries.empty?
+
+        # The attestations of every entry, read for the whole answer at once.
+        reports = attest ? define_attestations(catalog, lookup.entries) : {}
 
         # Each overview row and entry carries its labels (tools/labels.rb):
         # the shelf's own lect where it has one, else the entry's language.
@@ -316,7 +328,7 @@ module Nabu
             line.gloss_from ? row.merge(gloss_from: line.gloss_from) : row
           end),
           entries: with_entry_labels(catalog, lookup.entries.map do |result|
-            attach_notes(catalog, result, define_payload(result))
+            attach_notes(catalog, result, define_payload(result, attest: reports[result.urn]))
           end),
           total: lookup.total,
           note: define_lookup_note(lookup, limit)
@@ -393,7 +405,8 @@ module Nabu
       end
 
       # Split note: also read by nabu_show and nabu_etym's fallback; kept with its primary user.
-      def define_payload(result)
+      # +attest+: the entry's Query::SenseAttestations::Report, when asked.
+      def define_payload(result, attest: nil)
         body = result.body
         truncated = body.length > DEFINE_BODY_CAP
         base = {
@@ -418,6 +431,7 @@ module Nabu
           unless result.supplements.empty?
         base = base.merge(reflex_fields(result.reflexes, cap: DEFINE_MAX_REFLEXES)) unless result.reflexes.empty?
         base = base.merge(define_senses(result))
+        base = base.merge(attestations: attestation_payload(attest)) if attest
         return base unless truncated
 
         base.merge(note: "entry body truncated at #{DEFINE_BODY_CAP} chars — " \
@@ -480,6 +494,51 @@ module Nabu
         end
         more = held.size - rows.size
         more.positive? ? { senses: rows, senses_more: more } : { senses: rows }
+      end
+
+      # { entry urn => Query::SenseAttestations::Report } for +results+,
+      # snippets for the passages each sense carries.
+      def define_attestations(catalog, results)
+        Query::SenseAttestations.new(catalog: catalog).reports(results, shown: DEFINE_SENSE_CITATIONS)
+      end
+
+      # One entry's attestations (Query::SenseAttestations): its senses —
+      # or its one flat list, said so in `note` — each with the count of
+      # its citations and of those resolved, the earliest dated passage and
+      # the first passages oldest first with snippets (the rest counted in
+      # passages_more; senses beyond the cap in senses_more), then the
+      # entry's coverage with the unresolved counted by reason.
+      def attestation_payload(report)
+        rows = report.groups.first(DEFINE_MAX_SENSE_ROWS).map { |group| attestation_group_payload(group) }
+        payload = { sensed: report.sensed, senses: rows }
+        payload[:senses_more] = report.groups.size - rows.size if report.groups.size > rows.size
+        unless report.sensed
+          payload[:note] = "this dictionary does not attach its citations to senses: they are listed under the entry"
+        end
+        payload.merge(coverage: { citations: report.total, resolved: report.resolved,
+                                  unresolved: report.unresolved.to_h do |klass, count|
+                                    [Query::SenseAttestations.miss_label(klass), count]
+                                  end })
+      end
+
+      def attestation_group_payload(group)
+        row = { label: group.label, path: group.path, level: group.level, gloss: group.gloss }.compact
+        row = row.merge(cited: group.cited, resolved: group.resolved)
+        row[:earliest] = attestation_passage(group.earliest, snippet: false) if group.earliest
+        shown = group.attestations.first(DEFINE_SENSE_CITATIONS)
+        row[:passages] = shown.map { |attestation| attestation_passage(attestation) } unless shown.empty?
+        row[:passages_more] = group.attestations.size - shown.size if group.attestations.size > shown.size
+        row
+      end
+
+      def attestation_passage(attestation, snippet: true)
+        row = { label: attestation.label, urn: attestation.urn }
+        if (date = attestation.date)
+          row[:date] = date[:span]
+          row[:date_basis] = date[:basis_label] unless date[:basis] == Query::DateBasis::COMPOSITION
+        end
+        row[:snippet] = attestation.snippet if snippet && attestation.snippet
+        row
       end
 
       def scan_payload(anchor)

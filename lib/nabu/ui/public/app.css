@@ -109,6 +109,11 @@ ol.senses .heads b { color: var(--fg); font-weight: 600; }
 .sense-row p { margin: 4px 0 0; color: var(--fg); }
 .sense-row ul.copies { margin: 2px 0 4px; }
 .sense-row .urn { overflow-wrap: anywhere; }
+/* Define — the attestations of each sense (entryAttestations in app.js):
+   the counts and dates muted, each snippet under its passage. */
+.attest .attest-count, .attest .attest-date { color: var(--mute); font-size: .92em; }
+.attest ul.copies p { margin: 1px 0 3px; font-size: .95em; }
+.attest-coverage { margin-top: 6px; }
 /* Signs */
 .sign { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
 .glyph { font-size: 4.5em; line-height: 1.1; min-width: 1.3em; text-align: center; border: 1px solid var(--line);

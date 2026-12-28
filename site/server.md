@@ -140,8 +140,16 @@ and "Only this language" narrows the lookup to that language. Every
 citation in an entry that the library holds is a link that opens the
 passage in Read. An entry whose dictionary numbers its senses (LSJ,
 Lewis & Short) also lists those passages sense by sense, in the
-dictionary's order: each numbered sense with its opening words and,
-under it, its own passages — the attestations of one sense of a word.
+dictionary's order: each numbered sense with its opening words, how many
+citations the dictionary makes under it and how many of them the library
+holds, the earliest of those with its date, and under it its first
+passages, oldest first, each with its date and a few words of its text
+round the word — the attestations of one sense of a word. A line under
+the senses gives the entry's coverage: the citations it makes, how many
+were found in the library, and why the rest were not (the work is not
+held, the reference could not be read, or the held edition lacks the
+place). A dictionary that attaches its citations to no sense lists them
+once, under the entry, and says so.
 
 ![The Dictionary screen: the Latin word flamma looked up, the command that gives the same answer in a terminal under the form, then the word in five languages — Latin (a flame, a blazing fire, a Roman surname, from Lewis & Short, Georges and two dictionaries of the LEME collection), Old High German, Old Dutch, Swedish and English — each sense naming the dictionaries that give it]({{ '/assets/img/server/dictionary.png' | relative_url }})
 
