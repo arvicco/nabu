@@ -89,14 +89,16 @@ module Nabu
       end
 
       # The page of a sampled query with its phrase holders first: +lead+
-      # (ranked holders, or nil) before the sample +draw+ yields (called
-      # only when the holders do not fill the page).
+      # (ranked holders, or nil) before the sample the block draws — for
+      # the rest of the page only, the holders left out of it — and only
+      # when the holders do not fill the page.
       def phrase_led_page(lead, limit:)
         @phrase_lead = lead&.size
         @rank_note = nil # the holders' own ranked read leaves no note: the sample's, or the skip note, stands
         @incomplete_hint = nil
         drawn = lead.nil? || lead.size < limit
-        sample = drawn ? yield : []
+        held = lead.to_a.to_h { |row| [row.fetch(:passage_id), true] }
+        sample = drawn ? yield(limit - held.size, held) : []
         @rank_note = if drawn
                        [@rank_note || Search::RANK_SKIP_NOTE, @phrase_clause].join("; ")
                      else
@@ -106,7 +108,6 @@ module Nabu
                      end
         return sample if lead.nil? || lead.empty?
 
-        held = lead.to_h { |row| [row.fetch(:passage_id), true] }
         lead + sample.reject { |row| held[row.fetch(:passage_id)] }
       end
 

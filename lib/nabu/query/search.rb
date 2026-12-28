@@ -443,9 +443,9 @@ module Nabu
                  # the filtered walk (WALK_CEILING note) — a short page is
                  # the truth, or says it was bounded. A page too common to
                  # rank is led by the query's phrase holders (PhraseLead).
-                 sample = lambda do
-                   folded_page(variants, filters, limit: limit, urn: urn, ubiquity_threshold: ubiquity_threshold,
-                                                  walk_ceiling: walk_ceiling, reach: reach)
+                 sample = lambda do |size = limit, skip = {}|
+                   folded_page(variants, filters, limit: size, urn: urn, ubiquity_threshold: ubiquity_threshold,
+                                                  walk_ceiling: walk_ceiling, reach: reach, skip: skip)
                  end
                  if urn.nil? && !rank?(variants, ubiquity_threshold)
                    lead = phrase_lead_rows(variants, filters, limit: limit, reach: reach, walk_ceiling: walk_ceiling)
@@ -1175,7 +1175,7 @@ module Nabu
       # corpus order; it is just drawn from the whole corpus, announced by
       # the note. A fixture-scale corpus samples exhaustively (the attempt
       # budget dwarfs the posting list), where sample == the full match set.
-      def folded_page(variants, filters, limit:, urn:, ubiquity_threshold:, walk_ceiling:, reach: 1)
+      def folded_page(variants, filters, limit:, urn:, ubiquity_threshold:, walk_ceiling:, reach: 1, skip: {})
         index_match = index_match_filter(filters)
         filters = catalog_side_filters(filters)
         ranked = urn ? true : rank?(variants, ubiquity_threshold)
@@ -1197,7 +1197,7 @@ module Nabu
         # an empty sample only means the draws missed.
         return [] if hits.empty? && (ranked || !filters_active?(filters))
 
-        ordered_ids = hits.map { |row| row.fetch(:passage_id) }
+        ordered_ids = hits.map { |row| row.fetch(:passage_id) }.reject { |id| skip[id] }
         rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
         page = ordered_ids.filter_map { |id| rows[id] }.first(limit)
         # A sampled page (guard fired) is cut in DRAW order for unbiasedness,
@@ -1210,7 +1210,7 @@ module Nabu
            (window_exhausted || !ranked)
           return completed_page(page, walk_lanes(variants, cjk), filters, limit: limit, ranked: ranked,
                                                                           walk_ceiling: walk_ceiling,
-                                                                          index_match: index_match)
+                                                                          index_match: index_match, skip: skip)
         end
 
         note_page_completeness(window_exhausted: window_exhausted, filters_active: filters_active?(filters),
@@ -1224,8 +1224,8 @@ module Nabu
       # lead; a sampled page re-sorts into corpus order. The walk reaching
       # the end of the match list leaves no hint — the page is the truth;
       # a ceiling cut says so and names --scan.
-      def completed_page(page, lanes, filters, limit:, ranked:, walk_ceiling:, index_match:)
-        seen = page.to_h { |row| [row.fetch(:passage_id), true] }
+      def completed_page(page, lanes, filters, limit:, ranked:, walk_ceiling:, index_match:, skip: {})
+        seen = skip.merge(page.to_h { |row| [row.fetch(:passage_id), true] })
         extra, walked = lanes_walk(lanes, filters, limit: limit - page.size, page_size: SCAN_MODE_PAGE,
                                                    ceiling: walk_ceiling, index_match: index_match, seen: seen)
         page += extra
