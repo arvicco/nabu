@@ -71,7 +71,7 @@ const source = fs.readFileSync(appPath, "utf8");
 const tail = /\}\)\(\);\s*$/;
 if (!tail.test(source)) throw new Error("app.js no longer ends with its closing })();");
 const exposed = "globalThis.nabuCards = { labelStrip, searchHit, passageView, documentView, parallelView, " +
-  "entryCard, overviewRow, otherCopies, defineGroups };\n})();\n";
+  "entryCard, overviewRow, otherCopies, defineGroups, sidePanel };\n})();\n";
 (0, eval)(source.replace(tail, exposed));
 
 const cards = globalThis.nabuCards;
@@ -115,4 +115,6 @@ const branchRecords = {
   "sumerian isolate": { language: "sux", language_name: "Sumerian", family: "sux" }
 };
 for (const [name, record] of Object.entries(branchRecords)) out.push(report(name, cards.labelStrip(record)));
+// The read screen's side panel: its language line, by name.
+if (answers.panel) out.push(Object.assign(report("side panel", cards.sidePanel(answers.panel)), { panel: true }));
 process.stdout.write(JSON.stringify(out));
