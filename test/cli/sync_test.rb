@@ -127,3 +127,25 @@ class SyncExitStatusTest < Minitest::Test
     end
   end
 end
+
+# The heal a stall kill of a hand-started sync starts once, detached: the
+# index refresh of its one source, logged under local/runs/ — never for a
+# run's own sync (its run heals) nor for a sweep (no one slice).
+class SyncHealTest < Minitest::Test
+  def cli(options = {}) = Nabu::CLI.new([], options, {})
+
+  def config = Nabu::Config.new(canonical_dir: "/x/canonical", db_dir: "/x/db", local_dir: "/x/local",
+                                sources_path: "/x/sources.yml", config_path: "/x/config/nabu.yml")
+
+  def test_a_hand_started_one_source_sync_heals_its_slice_once
+    heal = cli.sync_heal(config, "pap", env: {}, now: Time.utc(2026, 12, 28, 9))
+    assert_equal [Nabu::Ops::LongRuns::BIN, "index", "refresh", "pap", "--accept-long"], heal.argv
+    assert_equal "/x/local/runs/heal-pap-20261228T090000Z.log", heal.log_path
+  end
+
+  def test_no_heal_for_a_runs_own_sync_a_sweep_or_no_one_source
+    assert_nil cli.sync_heal(config, "pap", env: { Nabu::Ops::LongRuns::PARENT_ENV => "card-1" })
+    assert_nil cli({ all: true }).sync_heal(config, "pap", env: {})
+    assert_nil cli.sync_heal(config, nil, env: {})
+  end
+end

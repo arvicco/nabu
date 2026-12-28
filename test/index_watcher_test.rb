@@ -340,12 +340,12 @@ class IndexWatcherTest < Minitest::Test
     end
   end
 
-  def watcher(writer_pid:, deadline:, slug: nil, stall_kill: nil, estimate: nil)
+  def watcher(writer_pid:, deadline:, slug: nil, stall_kill: nil, estimate: nil, heal: nil)
     File.write(@heartbeat, "stage index slice: pap\n")
     Watcher.new(writer_pid: writer_pid, heartbeat_path: @heartbeat, fulltext_path: @fulltext_path,
                 label: "index refresh pap", deadline: deadline, slug: slug, log_path: @log,
                 sample_seconds: 0.05, stall_seconds: 0.2, heartbeat_every: 0.2, kill_grace: 0.3,
-                stall_kill: stall_kill, estimate: estimate, overrun_floor: 0, overrun_every: 60)
+                stall_kill: stall_kill, estimate: estimate, overrun_floor: 0, overrun_every: 60, heal: heal)
   end
 
   def watcher_running?(pid) = Process.wait(pid, Process::WNOHANG).nil?
@@ -434,6 +434,45 @@ class IndexWatcherTest < Minitest::Test
     db = Nabu::Store.connect_fulltext(@fulltext_path, readonly: true)
     assert Indexer.slice_pending?(db, "pap")
     db.disconnect
+  end
+
+  # A hand-started sync is the writer the watcher kills, so it cannot run
+  # the heal itself: the watcher starts it once, detached, after the
+  # hygiene — as a detached load heals its own dead index step — and says
+  # where it logs. A deadline kill (the operator's own limit) never heals.
+  def test_a_stall_killed_writer_with_a_heal_starts_it_once_detached
+    @writer = spawn_stuck_writer
+    seed_killed_bulk_state(@writer)
+    marker = File.join(@dir, "healed")
+    heal_log = File.join(@dir, "heal.log")
+    heal = Watcher::Heal.new(argv: [RbConfig.ruby, "-e", "File.write(#{marker.inspect}, ARGV.join(' '))", "pap"],
+                             log_path: heal_log)
+    @watcher_pid = watcher(writer_pid: @writer, deadline: nil, slug: "pap", stall_kill: 0.5, heal: heal).start!
+    Process.wait(@watcher_pid)
+    Process.wait2(@writer)
+    @writer = nil
+    @watcher_pid = nil
+
+    log = File.read(@log)
+    assert_match(/slice pap left pending/, log)
+    assert_match(/HEAL pap: the writer was killed on a stall — running the index refresh once more, detached /, log)
+    assert_match(%r{\(pid \d+, log #{Regexp.escape(heal_log)}\); if it fails too, heal with: bin/nabu index refresh},
+                 log)
+    deadline = Time.now + 5
+    sleep 0.05 until File.exist?(marker) || Time.now > deadline
+    assert_equal "pap", File.read(marker), "the heal ran"
+  end
+
+  def test_a_deadline_kill_never_starts_the_heal
+    @writer = spawn_stuck_writer
+    seed_killed_bulk_state(@writer)
+    heal = Watcher::Heal.new(argv: [RbConfig.ruby, "-e", "exit"], log_path: File.join(@dir, "heal.log"))
+    @watcher_pid = watcher(writer_pid: @writer, deadline: 0.6, slug: "pap", heal: heal).start!
+    Process.wait(@watcher_pid)
+    Process.wait2(@writer)
+    @writer = nil
+    @watcher_pid = nil
+    refute_match(/HEAL/, File.read(@log), "the operator's own limit is never healed")
   end
 
   # An fts5 merge or a shadow build ticks nothing for minutes but WRITES

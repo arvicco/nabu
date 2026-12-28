@@ -470,8 +470,26 @@ module Nabu
         estimate = watcher_estimate(config, kind: "sync", scopes: scopes && (scopes + ["corpus"]))
         # The estimate is the OVERRUN line's basis only; the kill is the
         # stall kill (IndexWatcher), which needs no history to be honest.
+        slug = (slugs.first if slugs.size == 1)
         supervised_index_write(config, label: "sync #{slugs.join(' ')}".strip, estimate: estimate,
-                                       slug: (slugs.first if slugs.size == 1), &)
+                                       slug: slug, heal: sync_heal(config, slug), &)
+      end
+
+      # The heal a stall kill of this sync starts once, detached: the index
+      # refresh over the slice the hygiene left pending, its output in a
+      # log under local/runs/. Only for a sync started by hand on one
+      # source — a run's own sync (a detached load) heals in its run
+      # (Ops::LongRuns::LoadRun), and a sweep names no one slice.
+      def sync_heal(config, slug, env: ENV, now: Time.now)
+        return nil if slug.nil? || options[:all] || options[:axis]
+
+        require_relative "../ops/long_runs"
+        return nil if Nabu::Ops::LongRuns.parent_id(env: env)
+
+        stamp = now.utc.strftime("%Y%m%dT%H%M%SZ")
+        log = File.join(Nabu::Ops::RunCards.dir(config.local_dir), "heal-#{slug}-#{stamp}.log")
+        Nabu::IndexWatcher::Heal.new(argv: [Nabu::Ops::LongRuns::BIN, "index", "refresh", slug, "--accept-long"],
+                                     log_path: log)
       end
 
       # The registry entry for one slug, nil when the catalog source is not

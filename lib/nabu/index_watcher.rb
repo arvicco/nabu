@@ -71,7 +71,9 @@ module Nabu
   #     (`bin/nabu index refresh SLUG`, no flags: a heal over a pending
   #     marker is never refused for length — IndexPreflight's heal note).
   #     A detached run (Ops::LongRuns::LoadRun) runs that heal itself,
-  #     once, before it reports a failure.
+  #     once, before it reports a failure; a sync started by hand, which
+  #     the kill ends, has the watcher start it once, detached, after a
+  #     stall kill (Heal).
   #
   # A clean finish (the supervised block returns or raises — its own
   # ensure-blocks ran) writes "stop" down a pipe; the watcher exits
@@ -85,6 +87,14 @@ module Nabu
   # Dependency-free by construction: fork, a pipe, File.mtime and ps.
   class IndexWatcher
     include DurationFormat
+
+    # The heal a stall kill starts once (+heal+ on #initialize): the argv
+    # of the index refresh over the pending slice and the file its output
+    # goes to. A hand-started sync is itself the writer the kill ends, so
+    # it cannot retry; the watcher starts the heal detached, in a process
+    # group of its own, and names its pid and log — the shape a detached
+    # load heals its own dead index step in (Ops::LongRuns::LoadRun).
+    Heal = Data.define(:argv, :log_path)
 
     # Tick silence before the first stall line, and its repeat cadence.
     # The writer ticks per 2,000-row batch and per stage; a quiet minute is
@@ -242,14 +252,14 @@ module Nabu
     # (seconds, nil = none) is the run's ledger estimate the OVERRUN line
     # measures against.
     def self.supervise(label:, fulltext_path:, deadline:, heartbeat_path: nil, slug: nil, log_path: nil,
-                       echo: false, stall_kill: nil, estimate: nil, quiet_every: nil)
+                       echo: false, stall_kill: nil, estimate: nil, quiet_every: nil, heal: nil)
       heartbeat_path ||= File.join(File.dirname(fulltext_path), ".index-writer-#{Process.pid}.heartbeat")
       FileUtils.mkdir_p(File.dirname(heartbeat_path))
       heartbeat = Heartbeat.new(heartbeat_path)
       heartbeat.beat!("start #{label}")
       watcher = new(writer_pid: Process.pid, heartbeat_path: heartbeat_path, fulltext_path: fulltext_path,
                     label: label, deadline: deadline, slug: slug, log_path: log_path, echo: echo,
-                    stall_kill: stall_kill, estimate: estimate, quiet_every: quiet_every)
+                    stall_kill: stall_kill, estimate: estimate, quiet_every: quiet_every, heal: heal)
       watcher.start!
       begin
         yield ->(progress) { tee(progress, heartbeat) }
@@ -329,8 +339,9 @@ module Nabu
                    echo: false, sample_seconds: SAMPLE_SECONDS, stall_seconds: STALL_SECONDS,
                    heartbeat_every: HEARTBEAT_EVERY, kill_grace: KILL_GRACE_SECONDS, stall_kill: nil,
                    estimate: nil, overrun_floor: OVERRUN_FLOOR_SECONDS, overrun_every: OVERRUN_EVERY,
-                   quiet_every: nil)
+                   quiet_every: nil, heal: nil)
       @quiet_every = quiet_every&.positive? ? quiet_every : nil
+      @heal = heal
       @writer_pid = writer_pid
       @heartbeat_path = heartbeat_path
       @fulltext_path = fulltext_path
@@ -498,6 +509,19 @@ module Nabu
           "write window: the writer is blocked, not slow — killing it (pid #{@writer_pid})")
       kill_writer!
       hygiene!
+      start_heal! if @heal
+    end
+
+    # Starts the Heal (class note on Heal).
+    def start_heal!
+      FileUtils.mkdir_p(File.dirname(@heal.log_path))
+      pid = Process.spawn(*@heal.argv, in: File::NULL, out: [@heal.log_path, "a"], err: %i[child out], pgroup: true)
+      Process.detach(pid)
+      say("index watcher: HEAL #{Array(@slug).join(', ')}: the writer was killed on a stall — running the index " \
+          "refresh once more, detached (pid #{pid}, log #{@heal.log_path}); if it fails too, heal with: " \
+          "#{self.class.heal_command(@slug)}")
+    rescue SystemCallError => e
+      say("index watcher: the heal could not start (#{e.message}) — heal with: #{self.class.heal_command(@slug)}")
     end
 
     # The run-level OVERRUN line (class note): the run still open past
