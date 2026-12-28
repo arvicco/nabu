@@ -15,12 +15,23 @@ module Nabu
   # A source with no `tier:` key is core (SourceRegistry's rule).
   # test/tier_list_test.rb pins the light read against the full parse on
   # the real tree.
+  #
+  # .load reads a registry once per process (kept by path): a lane that
+  # answers in a few milliseconds must not pay the read on every
+  # question. A tier changes only on a ruling, written into the registry
+  # files; a long-lived process (the assistant's server, `nabu server`)
+  # reads it at its next start, as it reads the rest of the registry.
+  # .read always reads.
   class TierList
     Entry = Data.define(:tier)
 
     TIER_LINE = /^  tier:[ \t]*([a-z]+)/
 
     def self.load(path)
+      (@loaded ||= {})[path.to_s] ||= read(path)
+    end
+
+    def self.read(path)
       path = path.to_s
       return new(from_registry(path)) unless File.directory?(path)
 

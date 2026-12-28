@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "digest"
+require "securerandom"
 
 require_relative "builder_write"
 
@@ -116,10 +117,35 @@ module Nabu
       # The runs as a reader takes them (class note, "Staleness"). +held+
       # is the database holding the table — the catalogue itself, but for
       # a measurement that reads a table built elsewhere against it.
+      #
+      # Read once per database handle: a usable snapshot is kept on the
+      # handle with the stamps it was read under (each build writes a
+      # fresh `build` token), and a later question reads only the stamps
+      # — one small read — and reuses it while they are unchanged. The
+      # runs, and the check that each run's first passage is still its
+      # source's, cost about 5 ms on the live library; the stamps read
+      # costs well under one.
       def snapshot(catalog, held: catalog)
         return Snapshot.new(runs: [], high_water: 0, reason: NOT_BUILT) unless available?(held)
 
         stamps = held[STAMPS].to_hash(:key, :value)
+        kept = memo[held]
+        return kept.last if kept && kept.first == stamps
+
+        fresh = read_snapshot(catalog, held, stamps)
+        memo[held] = [stamps, fresh] if fresh.usable?
+        fresh
+      end
+
+      # Forget the snapshot kept on +held+ (a caller that changed the
+      # table's rows without a build: tests).
+      def forget!(held) = memo.delete(held)
+
+      def memo
+        @memo ||= ObjectSpace::WeakMap.new
+      end
+
+      def read_snapshot(catalog, held, stamps)
         high = stamps["high_water"].to_i
         rows = held[TABLE].order(:lo).select_map(%i[lo hi source_id slug])
         return Snapshot.new(runs: [], high_water: 0, reason: NOT_BUILT) if rows.empty? || high.zero?
@@ -234,7 +260,8 @@ module Nabu
       end
 
       def write!(catalog, runs, high)
-        stamps = { "high_water" => high.to_s, "code" => code_digest, "built_at" => Time.now.utc.strftime("%Y-%m-%d") }
+        stamps = { "high_water" => high.to_s, "code" => code_digest, "built_at" => Time.now.utc.strftime("%Y-%m-%d"),
+                   "build" => SecureRandom.hex(8) }
         BuilderWrite.replace!(catalog, builder: "tier runs", rows: -> { catalog[TABLE] }) do
           catalog[TABLE].delete
           runs.each_slice(INSERT_BATCH) do |slice|
@@ -252,13 +279,16 @@ module Nabu
       end
 
       def code_digest
-        root = File.expand_path("..", __dir__)
-        Digest::SHA256.hexdigest(CODE_FILES.map { |file| File.read(File.join(root, file)) }.join("\0"))[0, 16]
+        @code_digest ||= begin
+          root = File.expand_path("..", __dir__)
+          Digest::SHA256.hexdigest(CODE_FILES.map { |file| File.read(File.join(root, file)) }.join("\0"))[0, 16]
+        end
       end
 
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-      private_class_method :document_spans, :overlapping, :cut, :join_runs, :write!, :summary, :clock
+      private_class_method :read_snapshot, :memo, :document_spans, :overlapping, :cut, :join_runs, :write!, :summary,
+                           :clock
     end
   end
 end

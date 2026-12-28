@@ -1492,7 +1492,7 @@ module Nabu
         spec = options[:axis].to_s.strip
         return nil if spec.empty?
 
-        registry = Nabu::TierList.load(config.sources_path)
+        registry = Nabu::SourceRegistry.load(config.sources_path)
         Nabu::Query::SourceScope.axis_membership(registry, spec, command: command)
       rescue Nabu::Query::SourceScope::Error => e
         raise Thor::Error, e.message

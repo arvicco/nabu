@@ -99,7 +99,19 @@ class TierRunsTest < Minitest::Test
     assert_match(/other code/, Runs.snapshot(@catalog).reason)
     assert_equal :whole, Runs.refresh!(catalog: @catalog).mode, "an unusable build is rebuilt whole"
     @catalog[:tier_runs].where(lo: 6).update(source_id: source("poems"))
+    Runs.forget!(@catalog)
     assert_match(/no longer matches the catalogue/, Runs.snapshot(@catalog).reason)
+  end
+
+  def test_the_snapshot_is_read_once_per_handle_until_a_build
+    seed
+    Runs.rebuild!(catalog: @catalog)
+    first = Runs.snapshot(@catalog)
+    assert_same first, Runs.snapshot(@catalog), "kept on the handle while the stamps stand"
+    add("books", "g", 1)
+    Runs.refresh!(catalog: @catalog)
+    refute_same first, Runs.snapshot(@catalog), "a build writes new stamps, so the runs are read again"
+    assert_equal 15, Runs.snapshot(@catalog).high_water
   end
 
   def test_rebuild_is_idempotent
