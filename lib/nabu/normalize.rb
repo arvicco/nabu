@@ -503,15 +503,85 @@ module Nabu
     # (strip \p{Mn} → NFC) → the language's extra rules from LANGUAGE_FOLDS.
     # The pristine text is never touched; this is a derived, per-passage
     # search column.
+    # The generic fold (downcase, then the mark strip) is read through the
+    # per-character table below (.generic_fold) for every language without a
+    # script neutralization; a neutralized language folds the whole string
+    # as before (its digraphs and inherent vowels read across characters).
     def self.search_form(text, language:)
       subtag = primary_subtag(language)
-      src = nfc(text).downcase
       neutralizer = SCRIPT_NEUTRALIZATIONS[subtag]
-      src = neutralizer.call(src).first if neutralizer
-      folded = fold_diacritics(src)
+      folded = if neutralizer
+                 fold_diacritics(neutralizer.call(nfc(text).downcase).first)
+               else
+                 generic_fold(nfc(text))
+               end
       extra = LANGUAGE_FOLDS[subtag]
       extra ? extra.call(folded) : folded
     end
+
+    # == The per-character fold table (the generic fold, memoized)
+    #
+    # fold_diacritics(src.downcase) normalizes the whole text three times
+    # (NFC, NFD, NFC again) whatever it holds: an ASCII line pays for
+    # Unicode tables it never needs, and a chronicle filed as one passage
+    # of a million characters spends most of a second on it. The fold is
+    # a function of each character, so it is looked up once per distinct
+    # character (.generic_piece, kept for the process) and written over
+    # the text — by substitution for a short text, by one delete and one
+    # transliteration over the distinct characters for a long one (the
+    # query side's Query::FoldMap does the same for its snippets).
+    #
+    # Byte-identical to the whole-string fold, by construction: downcase
+    # is per character; the mark strip commutes with the canonical
+    # reordering of the marks it keeps; so the concatenation of the
+    # per-character folds is canonically equivalent to the whole-string
+    # fold, and equal to it whenever it is already NFC. That is checked: a
+    # text whose pieces would compose across a character boundary (a mark
+    # stripped from between two letters that then join) takes the
+    # whole-string fold. test/normalize_fold_table_test.rb pins the identity.
+    #
+    # const: the byte size from which the long-text path is taken (a code
+    # tuning, not a corpus census)
+    TRANSLATE_FROM = 8_192
+    # The characters the generic fold may change: ASCII capitals and every
+    # non-ASCII character.
+    FOLDABLE = /[A-Z]|[^\x00-\x7F]/
+    @generic_pieces = {}
+
+    # fold_diacritics(src.downcase) for an NFC string +src+, read through
+    # the per-character table.
+    def self.generic_fold(src)
+      return src.downcase if src.ascii_only?
+
+      folded = src.bytesize < TRANSLATE_FROM ? substituted_fold(src) : translated_fold(src)
+      folded.unicode_normalized?(:nfc) ? folded : fold_diacritics(src.downcase)
+    end
+
+    # One character's generic fold, computed once per process.
+    def self.generic_piece(char)
+      @generic_pieces[char] ||= fold_diacritics(char.downcase)
+    end
+
+    def self.substituted_fold(src) = src.gsub(FOLDABLE) { |char| generic_piece(char) }
+
+    # The long text: each distinct character folded once; when every one
+    # folds to one character or none, one delete and one tr write the fold.
+    def self.translated_fold(src)
+      pieces = src.unpack("U*").uniq.to_h do |code|
+        char = code.chr(Encoding::UTF_8)
+        [char, generic_piece(char)]
+      end
+      return substituted_fold(src) unless pieces.each_value.all? { |piece| piece.length <= 1 }
+
+      dropped = pieces.select { |_, piece| piece.empty? }.keys
+      changed = pieces.reject { |char, piece| piece.empty? || piece == char }
+      folded = dropped.empty? ? src.dup : src.delete(tr_set(dropped))
+      changed.empty? ? folded : folded.tr(tr_set(changed.keys), tr_set(changed.values))
+    end
+
+    # +chars+ as a tr/delete set: each character literal (^ - \ escaped).
+    def self.tr_set(chars) = chars.map { |char| "^-\\".include?(char) ? "\\#{char}" : char }.join
+    private_class_method :substituted_fold, :translated_fold, :tr_set
 
     # Query-side folding (P4-2's Search): queries carry NO language, so one
     # per-language fold cannot be picked. Instead return the UNION — the
