@@ -671,7 +671,10 @@ words elsewhere. The card says what that covers and what it cannot — a
 form no lemmatized text attests, the name in another script, a namesake.
 Add other forms or other-language names under *Also as*, separated by
 commas (`croesus`); narrow to one source under *Source*. The card lists
-the documents naming the person most and the first thirty passages, each
+the people of exactly that name in the held person records (the ones
+`bin/nabu person NAME` shows) whose records give a year, with their life
+dates — Plato, 427–347 BCE — then the documents naming the person most
+and the first thirty passages, each
 with its labels and a link into Read, each source opening its card.
 Passages under a private licence are counted and not shown.
 

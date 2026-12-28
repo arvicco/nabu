@@ -86,6 +86,25 @@ module MCP
       assert_includes body["passages"].map { |row| row["urn"] }, "urn:cts:greekLit:tlg0016.tlg001.perseus-eng2:1"
     end
 
+    # The people the held person data names so, with their life dates
+    # (the person index, as `nabu person` reads it): only those whose data
+    # carries a year; a namesake without one adds nothing.
+    def test_the_people_so_named_come_with_their_life_dates
+      person = lambda do |id, name, birth, death|
+        Nabu::Store::PersonIndex::Person.new(
+          authority: "aozora", person_id: id, name: name, name_han: nil, birth_year: birth, death_year: death,
+          index_year: nil, dynasty: nil, dynasty_han: nil, female: false, name_keys: [Nabu::Pleiades.name_key(name)]
+        )
+      end
+      Nabu::Store::PersonIndex.derive!(@catalog, authority: "aozora",
+                                                 persons: [person.call("000001", "Croesus", -595, -546),
+                                                           person.call("000002", "Croesus", nil, nil)])
+      body = payload("name" => "Κροῖσος", "also" => ["Croesus"])
+      assert_equal [{ "name" => "Croesus", "authority" => "aozora", "person_id" => "000001",
+                      "birth_year" => -595, "death_year" => -546 }], body["people"]
+      refute payload("name" => "Κροῖσος").key?("people"), "no held person of that name: the key is absent"
+    end
+
     def test_include_restricted_serves_the_withheld_passage
       body = payload("name" => "Κροῖσος", "include_restricted" => true)
 

@@ -218,7 +218,9 @@ Twelve screens:
   place or destination, counted with their role), with a link into Search
   kept to the place.
 - **People** — every passage naming someone, counted exactly across the
-  name's forms (Κροῖσος finds Κροίσου), with the documents naming them most.
+  name's forms (Κροῖσος finds Κροίσου), with the documents naming them most
+  and the people of that name in the held person records, with their life
+  dates.
 - **Languages** — the held languages, filtered as you type, and each
   language's card: family, line of descent, note, holdings, dictionaries
   and its stages with their dates and documents; every language label

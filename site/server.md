@@ -411,8 +411,10 @@ the names an edition marks, every form a lemmatized text gives the name
 (Κροῖσος finds Κροίσου and Κροίσῳ), and the listed forms elsewhere.
 Another script or language is another name: add it under *Also as*
 (Κροῖσος, also *croesus*). The card says what it covers and what it
-cannot, lists the documents naming the person most and the first
-passages, each opening in Read, each source opening its card.
+cannot, lists the people of that name the held person records know,
+with their life dates where the records give them, the documents naming
+the person most and the first passages, each opening in Read, each source
+opening its card.
 
 ![The People screen on Κροῖσος: the command that gives the same answer in a terminal, the passages and documents counted, those marked by an edition, found by lemma and by the listed forms, the forms, what the card covers and cannot, the documents naming him most — Herodotus' Histories in several editions, then Xenophon's Cyropaedia — and the first passages, each with its language, licence, source and how it was found]({{ '/assets/img/server/people.png' | relative_url }})
 
