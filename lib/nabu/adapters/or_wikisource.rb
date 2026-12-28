@@ -352,28 +352,9 @@ module Nabu
 
       private
 
-      # The family's batched revisions read, following the API's own
-      # continuation: a batch whose content passes the API's result-size
-      # cap comes back with some pages revision-less and an rvcontinue
-      # (the Bhāgabata's thirteen books are 6.8 MB of wikitext, a Harivaṃśa
-      # part near 1.2 MB) — every page is read, never silently dropped
-      # from the cone.
-      def revisions_payload(batch)
-        pages = {}
-        continue = {}
-        loop do
-          payload = get_json("action" => "query", "format" => "json", "prop" => "revisions",
-                             "rvprop" => "content|ids|timestamp", "rvslots" => "main",
-                             "redirects" => "1", "titles" => batch.join("|"), **continue)
-          (payload.dig("query", "pages") || {}).each do |key, page|
-            pages[key] = page if !pages.key?(key) || page.key?("revisions")
-          end
-          token = payload.dig("continue", "rvcontinue") or break
-
-          continue = { "rvcontinue" => token, "continue" => payload.dig("continue", "continue").to_s }
-        end
-        pages.values.reject { |page| page.key?("missing") || page.key?("invalid") }
-      end
+      # (The batched revisions read follows the API's continuation in the
+      # family base, SlavicWikisourceHtml#revisions_payload: the Bhāgabata's
+      # thirteen books are 6.8 MB of wikitext, a Harivaṃśa part near 1.2 MB.)
 
       def contents?(wikitext)
         return true if wikitext.match?(CONTENTS_TEMPLATE)

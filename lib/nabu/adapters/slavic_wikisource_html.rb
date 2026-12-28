@@ -562,11 +562,27 @@ module Nabu
         }
       end
 
+      # The family's batched revisions read, following the API's own
+      # continuation: a batch whose content passes the API's result-size
+      # cap comes back with some pages revision-less and an rvcontinue
+      # token (first met on the Odia Bhāgabata's 6.8 MB of wikitext) — the
+      # read asks again with the token until none comes back, so every
+      # page of the batch is read and none drops silently from the cone.
       def revisions_payload(batch)
-        payload = get_json("action" => "query", "format" => "json", "prop" => "revisions",
-                           "rvprop" => "content|ids|timestamp", "rvslots" => "main",
-                           "redirects" => "1", "titles" => batch.join("|"))
-        (payload.dig("query", "pages") || {}).values.reject { |page| page.key?("missing") || page.key?("invalid") }
+        pages = {}
+        continue = {}
+        loop do
+          payload = get_json("action" => "query", "format" => "json", "prop" => "revisions",
+                             "rvprop" => "content|ids|timestamp", "rvslots" => "main",
+                             "redirects" => "1", "titles" => batch.join("|"), **continue)
+          (payload.dig("query", "pages") || {}).each do |key, page|
+            pages[key] = page if !pages.key?(key) || page.key?("revisions")
+          end
+          token = payload.dig("continue", "rvcontinue") or break
+
+          continue = { "rvcontinue" => token, "continue" => payload.dig("continue", "continue").to_s }
+        end
+        pages.values.reject { |page| page.key?("missing") || page.key?("invalid") }
       end
 
       def title_batches(titles)

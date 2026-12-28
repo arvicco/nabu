@@ -827,6 +827,42 @@ namespace :census do
       abort "census:check found #{findings.size} unstamped era-bound literal(s)"
     end
   end
+
+  desc "Read-only: each held Wikisource source's pages against its own census in canonical/ (short = exit 1)"
+  task :wikisource do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    config = Nabu::Config.load
+    slugs = Nabu::SourceRegistry.load(config.sources_path).each_source.select do |entry|
+      klass = Object.const_get(entry.adapter_class_name)
+      klass.name.include?("Wikisource") ||
+        (klass.const_defined?(:API_URL) && klass::API_URL.to_s.include?("wikisource.org"))
+    rescue NameError
+      false
+    end.map(&:slug)
+    # CANONICAL=/path reads another checkout's canonical/ (a worktree
+    # checking the main checkout's held tree).
+    canonical = ENV.fetch("CANONICAL", config.canonical_dir)
+    registry = Nabu::SourceRegistry.load(config.sources_path)
+    bodies = slugs.filter_map do |slug|
+      klass = Object.const_get(registry[slug].adapter_class_name)
+      [slug, klass::BODY] if klass.const_defined?(:BODY) && klass::BODY.is_a?(Range)
+    end.to_h
+    rows = Nabu::Ops::WikisourceCensusCheck.new(canonical_dir: canonical, slugs: slugs, bodies: bodies).rows
+    rows.each do |row|
+      detail = if row.census
+                 "#{row.held} page file(s); #{row.census}: #{row.census_count} entr(ies), #{row.missing.size} missing"
+               else
+                 "#{row.held} page file(s); no census file; largest #{Nabu::Ops::WikisourceCensusCheck::BATCH}-page " \
+                   "run #{row.largest_batch_bytes} bytes of wikitext"
+               end
+      puts "#{row.verdict.to_s.upcase.ljust(9)} #{row.slug}: #{detail}"
+      row.missing.first(10).each { |title| puts "    missing: #{title}" }
+    end
+    short = rows.select { |row| row.verdict == :short }
+    abort "census:wikisource: #{short.size} source(s) short: #{short.map(&:slug).join(', ')}" unless short.empty?
+  end
 end
 
 # The lect: filter timing harness (Nabu::Ops::LectFilterBench): per
