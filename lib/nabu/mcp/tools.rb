@@ -692,6 +692,21 @@ module Nabu
         stripped.empty? ? nil : stripped
       end
 
+      # The lemma tier asked for (one of +grades+: gold or silver), or nil.
+      # `lemma_tier` names it; the old spelling, `tier` given gold or silver,
+      # is still read for one release — `tier` otherwise names the index
+      # tier (core, print, all).
+      def lemma_tier_arg(args, grades)
+        named = string_arg(args, "lemma_tier")
+        if named
+          return named if grades.include?(named)
+
+          raise InvalidArguments, "lemma_tier is one of #{grades.join(', ')}"
+        end
+        old = string_arg(args, "tier")
+        grades.include?(old) ? old : nil
+      end
+
       # A signed-integer arg (the timeline years, P15-2), or nil. A
       # JSON number that isn't an integer is a usage error, not a silent coerce.
       def int_arg(args, key)

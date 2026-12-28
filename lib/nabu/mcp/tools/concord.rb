@@ -311,7 +311,8 @@ module Nabu
         payload = { urn: row.urn, language: row.language, license_class: row.license_class,
                     source: sources[row.urn], left: row.left, keyword: row.keyword, right: row.right,
                     date: fact[:date] || { span: nil, basis: nil, century: nil } }
-        payload[:tier] = row.tier if row.tier && row.tier != "gold"
+        # lemma_tier (and `tier`, its old spelling, for one release).
+        payload.merge!(lemma_tier: row.tier, tier: row.tier) if row.tier && row.tier != "gold"
         payload[:located] = false unless row.located
         labels ? payload.merge(hit_label_fields(labels, row.language, fact)) : payload
       end

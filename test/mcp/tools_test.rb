@@ -3770,7 +3770,8 @@ module MCP
       refute_nil gold_hit
       refute_nil silver_hit
       refute gold_hit.key?("tier"), "gold hits stay unlabeled (the CLI mirror)"
-      assert_equal "silver", silver_hit.fetch("tier"), "silver hits say so"
+      assert_equal "silver", silver_hit.fetch("lemma_tier"), "silver hits say so"
+      assert_equal "silver", silver_hit.fetch("tier"), "the old spelling stays for one release"
     end
 
     # -- P34-3: the equivalence tier in the payloads -------------------------
@@ -3835,7 +3836,8 @@ module MCP
       refute_nil gold_row
       refute_nil silver_row
       refute gold_row.key?("tier"), "gold rows stay unlabeled (the lemma-hit mirror)"
-      assert_equal "silver", silver_row.fetch("tier"), "silver rows say so"
+      assert_equal "silver", silver_row.fetch("lemma_tier"), "silver rows say so"
+      assert_equal "silver", silver_row.fetch("tier"), "the old spelling stays for one release"
     end
 
     # P17-3: the payload nests the full shelf-visited chain and labels loan

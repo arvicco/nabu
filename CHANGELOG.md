@@ -169,6 +169,12 @@ and every screen prints the equivalent `nabu` command.
   `offset`; `nabu_align` `renderings`.
 - Hits and rows name the language, lect, family, branch, kind and place;
   results carry the library state and the equivalent command.
+- `tier` named two things: the index tier (core, print, all) and the
+  lemma grade (gold, silver). The grade is now `lemma_tier`, as an
+  argument of `nabu_collocates`, `nabu_keywords` and `nabu_freq` and as
+  the key on silver lemma hits and concordance rows; `tier` given gold or
+  silver, and a hit's `tier` key, stay as the old spelling for this
+  release only.
 - Tool descriptions were cut from 64,243 to 19,253 characters; the full
   text answers `help: true`. Parallels are bounded and say when they
   stop early. The status tool answers in 0.04 s (was 56 s).

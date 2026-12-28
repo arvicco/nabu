@@ -11,7 +11,7 @@ module Nabu
         "parallel English translations). Give EXACTLY ONE of: `query` — full-text FTS5 " \
         "(words AND by default, \"quoted phrase\", prefix*; diacritics optional, μηνιν finds " \
         "μῆνιν) — or `lemma` — exact dictionary form over the lemma index, every tier it holds: " \
-        "gold treebank annotation unlabeled, silver/equivalence hits labeled by a `tier` field " \
+        "gold treebank annotation unlabeled, silver/equivalence hits labeled by a `lemma_tier` field " \
         "(λέγω finds εἶπας, " \
         "εἰπεῖν, every inflection; add `morph` — e.g. \"case=dat,number=pl\" — to keep only " \
         "attestations with that morphology, each hit showing the decoded evidence). Add `near` " \
@@ -77,7 +77,7 @@ module Nabu
                                      "is refused." },
           lemma: { type: "string",
                    description: "Dictionary form for exact-lemma search over the lemma index " \
-                                "(every tier; non-gold hits carry `tier`). Mutually exclusive " \
+                                "(every lemma tier; non-gold hits carry `lemma_tier`). Mutually exclusive " \
                                 "with query. An inflected form (tulit) misses and returns `form_of`: " \
                                 "the lemmas it belongs to, with counts." },
           morph: { type: "string",
@@ -1599,7 +1599,9 @@ module Nabu
           lemma_hit = base.merge(lemma: result.lemma, surface_forms: result.surface_forms,
                                  snippet: Query::LemmaSnippet.render(result.text, result.surface_forms),
                                  gloss: result.gloss)
-          lemma_hit = lemma_hit.merge(tier: result.tier) unless result.tier == "gold"
+          # lemma_tier: silver (automatic) or another non-gold lemma tier;
+          # `tier` is its old spelling, kept beside it for one release.
+          lemma_hit = lemma_hit.merge(lemma_tier: result.tier, tier: result.tier) unless result.tier == "gold"
           # token_gloss: upstream's own token-level gloss, present only for a
           # source carrying a registered gloss layer (Query::TokenGlosses).
           lemma_hit = lemma_hit.merge(token_gloss: result.token_gloss) if result.token_gloss

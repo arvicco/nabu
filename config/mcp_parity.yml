@@ -34,9 +34,9 @@ pairs:
   nabu_clarify: {command: clarify, positional: [query]}
   nabu_entity: {command: entity, positional: [name]}
   nabu_lemma: {command: lemma, positional: [lemma], aliases: {language: lang}}
-  nabu_collocates: {command: collocates, positional: [lemma]}
-  nabu_keywords: {command: keywords}
-  nabu_freq: {command: freq, positional: [urn]}
+  nabu_collocates: {command: collocates, positional: [lemma], aliases: {lemma_tier: tier}}
+  nabu_keywords: {command: keywords, aliases: {lemma_tier: tier}}
+  nabu_freq: {command: freq, positional: [urn], aliases: {lemma_tier: tier}}
   nabu_list: {command: list, positional: [source], aliases: {browse: [documents, authors, works, sources]}}
   nabu_status: {command: status, positional: [source]}
   nabu_language: {command: language, positional: [code]}

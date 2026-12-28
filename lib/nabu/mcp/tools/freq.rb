@@ -32,9 +32,11 @@ module Nabu
           from: { type: "integer", description: "Word forms: earliest date, signed year." },
           to: { type: "integer", description: "Word forms: latest date, signed year." },
           century: { type: "integer", description: "One century, signed (-4 = 4th c. BCE)." },
+          lemma_tier: { type: "string", enum: Query::WordFreq::GRADES,
+                        description: "gold or silver: lemmas of one tier only." },
           tier: { type: "string", enum: Query::WordFreq::GRADES + Query::TierScope::TIERS,
-                  description: "gold or silver (lemmas: one grade only); core, print or all (the index " \
-                               "tier, default core)." },
+                  description: "core, print or all (the index tier, default core); gold or silver here is " \
+                               "the old spelling of lemma_tier, read for one release." },
           seed: { type: "integer", description: "Word forms: the sample's seed (default 1)." },
           limit: { type: "integer", minimum: 1, maximum: FREQ_MAX_LIMIT,
                    description: "Rows returned (default #{FREQ_DEFAULT_LIMIT})." }
@@ -55,7 +57,7 @@ module Nabu
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         fulltext = resolve(@fulltext) or return note(LEMMA_REBUILDING_NOTE)
         limit = clamp(args["limit"], default: FREQ_DEFAULT_LIMIT, max: FREQ_MAX_LIMIT)
-        grade = Query::WordFreq::GRADES.include?(args["tier"]) ? args["tier"] : nil
+        grade = lemma_tier_arg(args, Query::WordFreq::GRADES)
         result = if args["lemma"] == true
                    freq_lemmas(args, catalog, fulltext, urn: urn, language: language, source: source,
                                                         grade: grade, limit: limit)

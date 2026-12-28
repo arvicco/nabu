@@ -48,6 +48,7 @@ module Nabu
       FACETS = "{facet: pattern}, all must hold (e.g. {\"genre\": \"hymn%\"})."
       LECT = "Lect id; matches it and every lect under it (lat matches lat:med)."
       RESTRICTED = "Also serve private/restricted texts; only when the requester will honour the restriction."
+      LEMMA_TIER = "gold or silver; `tier` gold/silver is its old name, read for one release."
 
       BRIEFS = {
         "nabu_search" => {
@@ -347,7 +348,8 @@ module Nabu
             lang: "The language code (grc, lat…); required.",
             window: "Words either side a collocate is counted within.",
             words: "Read word forms, not lemmas.",
-            measure: "logdice, ll or mi (word forms)."
+            measure: "logdice, ll or mi (word forms).",
+            lemma_tier: LEMMA_TIER
           }
         },
         "nabu_keywords" => {
@@ -359,7 +361,8 @@ module Nabu
             "#{HELP_HINT}",
           params: {
             of: "A's documents (urns).",
-            against_of: "B's documents (urns)."
+            against_of: "B's documents (urns).",
+            lemma_tier: LEMMA_TIER
           }
         },
         "nabu_freq" => {
@@ -371,7 +374,8 @@ module Nabu
             "#{HELP_HINT}",
           params: {
             urn: "One document's own list.",
-            lemma: "Count lemmas instead of word forms."
+            lemma: "Count lemmas instead of word forms.",
+            lemma_tier: LEMMA_TIER
           }
         },
         "nabu_list" => {
