@@ -597,6 +597,27 @@ class LongRunsTest < Minitest::Test
     assert_empty spawned
   end
 
+  # A source whose adapter declares no paced lanes is no crawl: its read is
+  # its sync. Every crawl call — the loop's start with a limit, the owner's
+  # start, the price, the wider sample — answers in one sentence naming the
+  # kind to use, before anything is built, asked, filed or spawned (it
+  # raised NoMethodError from the sample once).
+  def test_a_crawl_of_a_source_that_is_no_paced_crawl_names_the_sync_kind
+    sentence = "alpha is not a paced crawl (its adapter declares no paced lanes): its read is its sync — " \
+               "start it with bin/nabu runs start sync alpha"
+    hours = L::Request.new(what: "w", follows: "f", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 2))
+    none = Nabu::Ops::RunPricing::Price.new(seconds: nil, note: "crawl: no lane's remaining is on record")
+    loop = loop_control(pricer: StubPricer.new(default: none))
+    [-> { loop.start!(kind: "crawl", scope: "alpha", request: hours) },
+     -> { control.start!(kind: "crawl", scope: "alpha") },
+     -> { loop.quote(kind: "crawl", scope: "alpha") },
+     -> { loop.sample!("alpha") }].each do |call|
+      assert_equal sentence, assert_raises(L::Refused) { call.call }.message
+    end
+    assert_empty approvals.all
+    assert_empty @spawned
+  end
+
   # `runs price` stays read-only: a crawl whose list is not held fetches
   # nothing and says what the start does first; a held list prices it.
   def test_the_crawl_quote_reads_the_held_list_and_never_fetches
@@ -1185,6 +1206,7 @@ class LongRunsTest < Minitest::Test
     error = assert_raises(L::Refused) { loop_control.start!(kind: "load", scope: "beta") }
     assert_equal "#{NO_APPROVAL} — none is answered for load beta (bin/nabu requests lists them) — #{OVER_WHY}: " \
                  "#{ASK_WITH}", error.message
+    @registry["alpha"] = Entry.new("alpha", true, ListLanes.new(%w[a b])) # a crawl's source is a paced one
     error = assert_raises(L::Refused) { loop_control.start!(kind: "crawl", scope: "alpha") }
     assert_match(/none is answered for crawl alpha/, error.message, "another kind needs its own request")
     assert_empty @spawned
@@ -1281,6 +1303,7 @@ class LongRunsTest < Minitest::Test
   # over the line asks whatever the allowance has left.
   def test_a_crawl_over_the_line_asks_even_inside_the_phase_allowance
     forty = Nabu::Ops::RunPricing::Price.new(seconds: 40 * 60, note: "crawl: the pace", changes: {})
+    @registry["alpha"] = Entry.new("alpha", true, ListLanes.new(%w[a b])) # a crawl's source is a paced one
     loop = loop_control(pricer: StubPricer.new(default: forty), budget: Nabu::Ops::RunPricing::PHASE_BUDGET)
     error = assert_raises(L::Refused) { loop.start!(kind: "crawl", scope: "alpha") }
     assert_match(/priced 40m, over the 30m line; a crawl does not draw on the phase allowance/, error.message)

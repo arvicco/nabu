@@ -1390,7 +1390,8 @@ module Nabu
         def resolve_scope(kind, scope)
           scope = scope.to_s.strip
           case kind
-          when "crawl", "load" then @registry[scope] ? scope : raise(Refused, "unknown source: #{scope}")
+          when "crawl" then paced!(@registry[scope] ? scope : raise(Refused, "unknown source: #{scope}"))
+          when "load" then @registry[scope] ? scope : raise(Refused, "unknown source: #{scope}")
           when "embed", "maintain"
             return scope if scope == "corpus"
 
@@ -1402,6 +1403,17 @@ module Nabu
           raise if e.is_a?(Refused)
 
           raise Refused, e.message
+        end
+
+        # A crawl's source must declare paced lanes: one that does not is
+        # read by its sync, and every crawl call says so in one sentence —
+        # before a price, a sample or a request is attempted on lanes it
+        # does not have.
+        def paced!(slug)
+          return slug if @registry[slug].build_adapter.respond_to?(:paced_crawls)
+
+          raise Refused, "#{slug} is not a paced crawl (its adapter declares no paced lanes): its read is its sync " \
+                         "— start it with bin/nabu runs start sync #{slug}"
         end
 
         # nil for the owner. For the loop: the answered (or running)
