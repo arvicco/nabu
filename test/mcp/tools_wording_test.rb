@@ -119,6 +119,41 @@ module MCP
       end
     end
 
+    # The tools no page calls answer an assistant, whose reader reads the
+    # note or error too: the same rule holds for every tool file.
+    def test_no_note_or_error_any_tool_returns_carries_a_flag
+      Dir[File.expand_path("../../lib/nabu/mcp/tools/*.rb", __dir__)].each do |file|
+        reader_texts(Ripper.sexp(File.read(file))).each do |line, text|
+          refute_match FLAG, text, "tools/#{File.basename(file)}:#{line} hands its reader a flag: #{text[0, 100]}"
+        end
+      end
+    end
+
+    # A page prints a tool's note as it stands, so a note names another
+    # tool by what it does ("a search", "the reference normalizer"), never
+    # by its internal name.
+    def test_no_note_or_error_any_tool_returns_names_a_tool
+      files = Dir[File.expand_path("../../lib/nabu/mcp/tools/*.rb", __dir__)] + [lib("tools.rb")]
+      files.each do |file|
+        reader_texts(Ripper.sexp(File.read(file))).each do |line, text|
+          refute_match(/nabu_[a-z]/, text, "#{File.basename(file)}:#{line} names a tool: #{text[0, 100]}")
+        end
+      end
+      constants_ending("_HINT").each { |name, text| refute_match(/nabu_[a-z]/, text, "#{name} names a tool") }
+    end
+
+    # The query files whose refusals those tools pass on verbatim.
+    TOOL_QUERY_FILES = %w[query/align.rb query/cognates.rb query/collation.rb query/list.rb query/graded.rb
+                          query/sign_graded.rb query/morph_facets.rb query/meaning_lookup.rb].freeze
+
+    def test_no_refusal_a_tool_passes_on_carries_a_flag
+      TOOL_QUERY_FILES.each do |path|
+        reader_texts(Ripper.sexp(File.read(lib(path))), raises: true).each do |line, text|
+          refute_match FLAG, text, "#{path}:#{line} refuses with a flag: #{text[0, 100]}"
+        end
+      end
+    end
+
     # The scan above must see the shapes it guards, or it guards nothing.
     def test_the_scan_finds_the_notes_it_guards
       texts = reader_texts(Ripper.sexp(File.read(lib("tools/show.rb")))).map(&:last)

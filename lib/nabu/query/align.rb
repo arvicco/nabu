@@ -294,11 +294,11 @@ module Nabu
         when 1 then found_work(attesters.first)
         when 0
           raise Error, "#{spec.query} is not attested in any registered work " \
-                       "(#{@registry.works.map(&:id).join(', ')}) — check the ref, or pick " \
-                       "a work with --work"
+                       "(#{@registry.works.map(&:id).join(', ')}) — check the reference, or " \
+                       "name the work"
         else
           raise Error, "several works attest #{spec.query} " \
-                       "(#{attesters.join(', ')}) — pick one with --work"
+                       "(#{attesters.join(', ')}) — name one of them as the work"
         end
       end
 
@@ -394,11 +394,11 @@ module Nabu
         when 0
           held_outside!(ref)
           raise Error, "#{describe_ref(ref)} is not attested in any registered work " \
-                       "(#{@registry.works.map(&:id).join(', ')}) — check the ref, or pick " \
-                       "a work with --work"
+                       "(#{@registry.works.map(&:id).join(', ')}) — check the reference, or " \
+                       "name the work"
         else
           raise Error, "several works attest #{describe_ref(ref)} " \
-                       "(#{attesters.join(', ')}) — pick one with --work"
+                       "(#{attesters.join(', ')}) — name one of them as the work"
         end
       end
 

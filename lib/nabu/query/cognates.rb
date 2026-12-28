@@ -171,7 +171,7 @@ module Nabu
         return nil if langs.nil? || langs.empty?
 
         cleaned = langs.map(&:to_s).map(&:strip).reject(&:empty?).uniq
-        raise Error, "cognates: give at least two languages to compare (--langs got,chu)" if cleaned.size < 2
+        raise Error, "cognates: give at least two languages to compare (e.g. got,chu)" if cleaned.size < 2
 
         cleaned
       end
@@ -213,11 +213,11 @@ module Nabu
         when 1 then attesters.first
         when 0
           raise Error, "#{norm} is not attested in any registered work " \
-                       "(#{@registry.works.map(&:id).join(', ')}) — check the ref, or pick " \
-                       "a work with --work"
+                       "(#{@registry.works.map(&:id).join(', ')}) — check the reference, or " \
+                       "name the work"
         else
           raise Error, "several works attest #{norm} (#{attesters.map(&:id).join(', ')}) — " \
-                       "pick one with --work"
+                       "name one of them as the work"
         end
       end
 

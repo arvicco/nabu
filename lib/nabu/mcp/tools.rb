@@ -204,9 +204,10 @@ module Nabu
       CLARIFY_MAX_LIMIT = 50
 
       # The self-correction pointer every not-found / no-match answer carries
-      # (one round trip to a candidate urn).
-      CLARIFY_HINT = "nabu_clarify normalizes a partial or misspelled title/reference into " \
-                     "candidate urns plus the citation shape"
+      # (one round trip to a candidate urn). A page prints it as it stands, so
+      # it names the normalizer by its title, never by its tool name.
+      CLARIFY_HINT = "the reference normalizer turns a partial or misspelled title or reference " \
+                     "into candidate passages and the citation shape"
 
       # The answering spine's role line in a char card's attribution list.
       # const: display labels, not a corpus claim
@@ -635,8 +636,8 @@ module Nabu
       # The not-found answer every urn-taking tool shares — it names the
       # normalizer so a caller holding a half-right urn corrects in one hop.
       def urn_not_found(urn)
-        note("urn not found: #{urn} — #{CLARIFY_HINT}; nabu_search finds passages, nabu_status " \
-             "shows what this corpus holds")
+        note("urn not found: #{urn} — #{CLARIFY_HINT}; a search finds passages, the library's " \
+             "status shows what it holds")
       end
 
       def withheld(urn, license_class)

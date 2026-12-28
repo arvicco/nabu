@@ -301,7 +301,7 @@ module Nabu
         "no dictionary entry for #{lemma.inspect} — the shelf holds " \
           "#{catalog[:dictionaries].count} dictionaries (#{langs.join(', ')}); " \
           "diacritics are optional; the lemma must be a dictionary form " \
-          "(nabu_search with lemma: finds attestations)"
+          "(a search by lemma finds attestations)"
       end
 
       # A ranked lookup (Query::Define#lookup): the overview of every

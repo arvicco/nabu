@@ -158,7 +158,7 @@ module Nabu
       # headwords is the answer and the full lookup is one command away.
       def run(word, lang:, exclude_license: [], budget: nil)
         word = Normalize.nfc(word.to_s).strip.gsub(/\s+/, " ")
-        raise Error, "give a meaning to look up, e.g. --meaning king" if word.empty?
+        raise Error, "give a meaning to look up, e.g. king" if word.empty?
 
         lang = lang.to_s.strip
         lang = nil if lang.empty?

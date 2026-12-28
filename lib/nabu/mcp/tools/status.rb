@@ -42,9 +42,9 @@ module Nabu
           note: "counts are live passages/documents (withdrawn excluded); " \
                 "research_private/restricted material is excluded from these counts and " \
                 "from every tool by default (see excluded_by_default). each source's " \
-                "upstream.* fields are the CACHED verdict of the last `nabu health --remote` " \
-                "/ `nabu status --remote` run (drift = has upstream moved past our pin; " \
-                "checked_at = when) — MCP never probes upstreams live"
+                "upstream.* fields are the CACHED verdict of the library's last remote health " \
+                "check (drift = has upstream moved past our pin; checked_at = when) — this " \
+                "tool never probes upstreams live"
         )
       end
 

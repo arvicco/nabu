@@ -2094,16 +2094,24 @@ module MCP
       result = call("nabu_show", { "urn" => "urn:d:nope" })
       refute result[:isError]
       assert_match(/not found/i, text_of(result))
-      assert_match(/nabu_search|nabu_status/, text_of(result), "points at the discovery tools")
+      assert_match(/a search finds passages.*status shows what it holds/, text_of(result),
+                   "points at the discovery tools")
+      refute_match(/nabu_\w+/, text_of(result), "a page prints this note: no tool names")
     end
 
     # Error messages name the normalizer so an agent self-corrects in one
-    # round trip.
-    def test_show_and_search_misses_name_nabu_clarify
+    # round trip — by its title (the tool's own "Reference normalizer"),
+    # since a page prints the same note to a reader.
+    def test_show_and_search_misses_name_the_reference_normalizer
       seed_corpus
-      assert_match(/nabu_clarify/, text_of(call("nabu_show", { "urn" => "urn:d:nope" })))
-      assert_match(/nabu_clarify/, payload(call("nabu_search", { "query" => "nonexistentword" })).fetch("note"))
-      assert_match(/nabu_clarify/, text_of(call("nabu_parallels", { "urn" => "urn:d:nope:1" })))
+      texts = [text_of(call("nabu_show", { "urn" => "urn:d:nope" })),
+               payload(call("nabu_search", { "query" => "nonexistentword" })).fetch("note"),
+               text_of(call("nabu_parallels", { "urn" => "urn:d:nope:1" }))]
+      texts.each do |text|
+        assert_match(/the reference normalizer turns a partial or misspelled title/, text)
+        refute_match(/nabu_clarify/, text)
+      end
+      assert_equal "Reference normalizer", tools.definitions.find { |d| d[:name] == "nabu_clarify" }[:title]
     end
 
     # -- nabu_clarify: the reference normalizer ---------------------------------
@@ -3664,7 +3672,8 @@ module MCP
       seed_parallels
       result = call("nabu_links", { "urn" => "urn:d:od:1.1" })
       refute result[:isError]
-      assert_match(/no links journal.*parallels --batch/im, text_of(result))
+      assert_match(/no links journal.*batch producers/im, text_of(result))
+      refute_match(/--batch/, text_of(result), "a reader of the tool cannot type a flag")
     end
 
     def test_links_unknown_urn_is_a_graceful_note_and_missing_urn_invalid

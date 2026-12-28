@@ -121,7 +121,7 @@ module Nabu
           dictionary_entries: shown.map { |result| define_payload(result) },
           note: "no reconstruction path in the crosswalk for #{lemma.inspect} — the dictionary " \
                 "shelf holds #{shown.size == 1 ? 'this entry' : "these #{shown.size} entries"} " \
-                "(the nabu_define payload shape)" \
+                "(as the dictionary lookup gives them)" \
                 "#{" — more exist; raise limit (max #{ETYM_MAX_LIMIT})" if entries.size > limit}"
         )
       end

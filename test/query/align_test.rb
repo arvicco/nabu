@@ -473,7 +473,8 @@ module Query
       reindex!(registry)
 
       error = assert_raises(Nabu::Query::Align::Error) { align("MARK 2.3", registry: registry) }
-      assert_match(/--work/, error.message)
+      assert_match(/name (one of them as )?the work/, error.message)
+      refute_match(/--work/, error.message, "a reader of the assistant cannot type a flag")
       assert_match(/nt/, error.message)
       assert_match(/harmony/, error.message)
       refute_match(/psalter/, error.message, "a work that does not attest the ref is not offered")
@@ -491,7 +492,8 @@ module Query
 
       error = assert_raises(Nabu::Query::Align::Error) { align("TOBIT 1.1", registry: registry) }
       assert_match(/not attested/i, error.message)
-      assert_match(/--work/, error.message)
+      assert_match(/name (one of them as )?the work/, error.message)
+      refute_match(/--work/, error.message, "a reader of the assistant cannot type a flag")
     end
 
     def test_empty_registry_raises_with_guidance

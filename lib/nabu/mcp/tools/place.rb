@@ -90,7 +90,7 @@ module Nabu
                 "spellings, doc-deduped; an axis row's roles count the documents held here in another " \
                 "role — a letter's sender place, its destination, where it was received); " \
                 "unlinked counts id-less documents whose captured findspot text mentions the name — " \
-                "never merged into holdings; counts are aggregate only, nabu_search/nabu_show read the texts"
+                "never merged into holdings; counts are aggregate only; a search or a passage reading reads the texts"
         }
       end
 

@@ -9462,7 +9462,7 @@ class CLITest < Minitest::Test
     with_collation_corpus do |config|
       _out, err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--collate", "--base", "nope"]) }
       assert_equal 1, status
-      assert_match(/no witness matches --base/, err)
+      assert_match(/no witness matches the base/, err)
     end
   end
 

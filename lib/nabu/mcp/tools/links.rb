@@ -52,14 +52,14 @@ module Nabu
         urn = string_arg(args, "urn") or raise InvalidArguments, "nabu_links needs a urn"
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         journal = resolve(@links) or
-          return note("no links journal — edges appear after the owner runs a batch producer " \
-                      "(nabu parallels --batch); nabu_parallels discovers parallels on the fly")
+          return note("no links journal — edges appear after the owner runs the batch producers " \
+                      "(parallels, formulas, cognates); a parallels lookup discovers parallels on the fly")
 
         limit = clamp(args["limit"], default: LINKS_DEFAULT_LIMIT, max: LINKS_MAX_LIMIT)
         result = Query::Links.new(catalog: catalog, journal: journal).run(urn)
         if result.nil?
-          return note("urn not found: #{urn} — no catalog entry and no edges; nabu_search finds " \
-                      "passages, nabu_parallels discovers parallels on the fly")
+          return note("urn not found: #{urn} — no catalog entry and no edges; a search finds " \
+                      "passages, a parallels lookup discovers parallels on the fly")
         end
 
         include_restricted = args["include_restricted"] == true

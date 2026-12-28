@@ -239,7 +239,7 @@ module Nabu
         end
         # The P22-1 verdict stands for document grain: urns are never folded,
         # so a prefix here is a named inapplicability, not a silent no-match.
-        raise Error, "--prefix filters headwords and dossier codes — this shelf enumerates documents" if prefix
+        raise Error, "a prefix filters headwords and dossier codes — this shelf enumerates documents" if prefix
 
         dataset = @catalog[:documents]
                   .join(:sources, id: Sequel[:documents][:source_id])
@@ -409,7 +409,7 @@ module Nabu
       # honestly inapplicable here — a named error, never a silent empty.
       def dossiers(lang:, license:, withdrawn_only:, from:, to:, limit:, prefix:, offset: 0)
         if lang || license || withdrawn_only || from || to
-          raise Error, "the dossier shelf holds language records — only --prefix and --limit apply"
+          raise Error, "the dossier shelf holds language records — only a prefix and a limit apply"
         end
 
         codes = @catalog[:language_records].distinct.order(:lang_code).select_map(:lang_code)
