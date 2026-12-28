@@ -20,12 +20,12 @@ module Adapters
       Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     end
 
-    def test_registry_carries_the_module_rows_unwired_and_manual_in_the_signs_group
+    def test_registry_carries_the_module_rows_wired_and_manual_in_the_signs_group
       CLASSES.each do |slug, (klass, _)|
         entry = registry[slug]
         refute_nil entry, "#{slug} must be registered"
         assert entry.feature_module?, "a sign list is a kind: module row"
-        refute entry.wired, "wired only after the first real sync"
+        assert entry.wired, "wired after the verified first sync of 2026-12-28"
         assert_equal "manual", entry.sync_policy
         assert_equal klass, entry.adapter_class
         assert_includes registry.group_members("signs"), slug

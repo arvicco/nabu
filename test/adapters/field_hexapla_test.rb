@@ -39,11 +39,11 @@ module Adapters
       assert_includes manifest.credit, "doi:10.5281/zenodo.24519472"
     end
 
-    def test_the_registry_row_waits_unwired_in_the_core_tier
+    def test_the_registry_row_is_wired_in_the_core_tier
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["field-hexapla"]
       assert_equal Nabu::Adapters::FieldHexapla, entry.adapter_class
-      refute entry.wired, "wired only after the verified first sync"
+      assert entry.wired, "wired after the verified first sync of 2026-12-28"
     end
 
     # -- discovery: one document per book, the rejected grains counted -----------

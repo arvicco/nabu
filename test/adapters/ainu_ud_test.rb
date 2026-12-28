@@ -230,12 +230,12 @@ class AinuUdTest < Minitest::Test
     assert_equal "conllu", manifest.parser_family
   end
 
-  def test_registry_row_is_unwired_core_on_the_japonic_desk
+  def test_registry_row_is_wired_core_on_the_japonic_desk
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["ainu-ud"]
     refute_nil entry
     assert_equal "Nabu::Adapters::AinuUd", entry.adapter_class_name
-    refute entry.wired, "wired only after the first real sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-28"
     assert_equal ["japonic"], entry.axes
     assert_equal "core", entry.tier
     assert entry.cjk_index, "the Kaga Ainu is unspaced katakana: the bigram lane makes its words findable"

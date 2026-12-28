@@ -41,10 +41,10 @@ class CorpusMasoreticumTest < Minitest::Test
     assert_match(/zenodo\.25022112/, manifest.credit)
   end
 
-  def test_registry_row_is_unwired_core_on_the_hebrew_and_biblical_desks
+  def test_registry_row_is_wired_core_on_the_hebrew_and_biblical_desks
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["corpus-masoreticum"]
     refute_nil entry
-    refute entry.wired, "wired only after the first real sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-12-28"
     assert_equal "core", entry.tier
     assert_includes entry.axes, "hebrew"
     assert_includes entry.axes, "biblical"
