@@ -21,11 +21,35 @@ class PlanLiveTest < Minitest::Test
     refute sizes.key?("sources"), "a small table is not large"
   end
 
+  # A small table keyed by a large id (the tier table keys by passage
+  # id) is sized by its rows, not by its largest key: the statistics
+  # table where the file has one, else a count bounded at the threshold.
+  def test_a_small_table_with_large_keys_is_not_large
+    Dir.mktmpdir do |dir|
+      db = SQLite3::Database.new(File.join(dir, "catalog.sqlite3"))
+      db.execute("CREATE TABLE runs (first_id INTEGER PRIMARY KEY, last_id INTEGER)")
+      db.execute("CREATE TABLE stated (id INTEGER PRIMARY KEY, note TEXT)")
+      db.execute("CREATE INDEX stated_note ON stated (note)")
+      db.execute("INSERT INTO runs VALUES (5000000, 5000100), (9000000, 9000400)")
+      db.execute("INSERT INTO stated VALUES (7000000, 'a'), (7000001, 'b')")
+      db.execute("CREATE TABLE big (id INTEGER PRIMARY KEY)")
+      db.execute("WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 60) " \
+                 "INSERT INTO big SELECT i FROM n")
+      db.execute("ANALYZE stated")
+      db.close
+      sizes = Nabu::Ops::PlanLive.new(config: Struct.new(:db_dir).new(dir), budget: budget(probes: []),
+                                      cli: Nabu::CLI, threshold: 50).large_tables
+      refute sizes.key?("runs"), "two rows keyed by a passage id are not a large table"
+      refute sizes.key?("stated"), "the statistics table counts the rows"
+      assert sizes.key?("big"), "a table at the threshold is large"
+    end
+  end
+
   def test_an_undeclared_scan_is_flagged_and_a_declared_one_listed
     flagged = plan_live(budget(probes: [%w[list --by-date]]), threshold: 1).run
     refute flagged.clean?
     assert(flagged.lines.any? do |line|
-      line.match?(/FLAG.*full scan of date_census \(up to \d+ rows\)/)
+      line.match?(/FLAG.*full scan of date_census \((?:about )?\d+ rows(?: or more)?\)/)
     end, flagged.lines.join("\n"))
 
     declared = budget(probes: [%w[list --by-date]],

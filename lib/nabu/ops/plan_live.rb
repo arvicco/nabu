@@ -33,6 +33,7 @@ module Nabu
         @threshold = threshold
         @progress = progress
         @around = around || ->(&block) { block.call }
+        @counted = Set.new
       end
 
       # table => rows, for every table of every database in the library's
@@ -66,9 +67,11 @@ module Nabu
 
       private
 
-      # table => rows for one database file. A rowid table is sized by its
-      # last rowid; a virtual table by its per-document shadow table; a
-      # table without rowids by its statistics, when the file has them.
+      # table => rows for one database file: the statistics table's row
+      # count where the file has one for the table, else a count bounded
+      # at the threshold (never a table's largest key: a small table keyed
+      # by passage id is small); a virtual table by its per-document
+      # shadow table.
       def table_sizes(path)
         db = SQLite3::Database.new(path, readonly: true)
         names = db.execute("SELECT name, sql FROM sqlite_master WHERE type = 'table'")
@@ -83,7 +86,7 @@ module Nabu
           # not rows: only its per-document table counts by rowid
           next if shadow && !table.end_with?("_docsize")
 
-          rows = rows_of(db, table) || stats[table].to_i
+          rows = stats[table] || rows_of(db, table)
           name = shadow ? base : table
           sizes[name] = [sizes[name].to_i, rows].max
         end
@@ -101,20 +104,22 @@ module Nabu
         end
       end
 
-      # A rowid table's size read off its b-tree's last key (no scan; a
-      # deleted tail makes it an upper bound). nil for a table without
-      # rowids.
+      # A table's rows counted up to the threshold and no further (a
+      # table that reaches it is large; how much larger is not read).
       def rows_of(db, table)
-        db.get_first_value("SELECT max(rowid) FROM \"#{table.gsub('"', '""')}\"")&.to_i
+        @counted << table
+        quoted = table.gsub('"', '""')
+        db.get_first_value("SELECT count(*) FROM (SELECT 1 FROM \"#{quoted}\" LIMIT #{@threshold})").to_i
       rescue SQLite3::Exception
-        nil
+        0
       end
 
       def sized(finding)
         table = finding.rule[/\Afull scan of (\S+)/, 1]
-        return finding.to_s unless table && large_tables[table]
+        return finding.to_s unless table && (rows = large_tables[table])
 
-        finding.to_s.sub("full scan of #{table}", "full scan of #{table} (up to #{large_tables[table]} rows)")
+        size = @counted.include?(table) ? "#{rows} rows or more" : "about #{rows} rows"
+        finding.to_s.sub("full scan of #{table}", "full scan of #{table} (#{size})")
       end
 
       def declared(probe, run)

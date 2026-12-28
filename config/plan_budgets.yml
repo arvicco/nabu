@@ -109,10 +109,6 @@ surfaces:
       - [search, --lemma, λέγω, --lang, grc, --count, --tier, all]
       - [search, --fuzzy, λογο, --tier, print, --limit, 2]
       - [search, --annotations, word, --tier, print, --limit, 2]
-    scans:
-      - table: 'tier_runs'
-        reason: 'the tier table is a few hundred rows (one per run of a source in the index), read whole once per process; the live reading sizes it by its largest key, a passage id'
-        live_only: true
     per_row:
       - match: 'SELECT `id`, `urn`, `title`, `language` FROM `documents` WHERE ((`urn` >= ?) AND (`urn` < ?))'
         reason: 'the translation lane looks up the held editions of each hit''s work one by one; the enlarged library holds every work four times, a real work a handful of editions'
