@@ -68,7 +68,7 @@ The set:
 | U+9B75 鬵 | ties to the TSJ wakun fixture row (sj_w00001 カナヘ) |
 | U+340A / U+340B | the kSpoofingVariant pair — U+340A mints from the Variants file alone |
 | U+349A | kSpecializedSemanticVariant with source tag (`U+6587<kFenn`) verbatim |
-| U+3403 | **negative case:** carries ONLY kCantonese (censused out) — must mint NO entry |
+| U+3403 | carries ONLY kCantonese — mints on it (until 2026-12-28 kCantonese was censused out and this was the negative case) |
 | U+2000B 𠀋 | plane-2: sorts early in the raw file, last numerically |
 
 ## The dictionary-key members (cut 2026-12-27)

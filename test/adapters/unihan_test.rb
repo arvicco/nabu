@@ -53,7 +53,7 @@ class UnihanTest < Minitest::Test
     assert_kind_of Nabu::DictionaryDocument, document
     assert_equal "unihan", document.slug
     assert_equal "zho", document.language
-    assert_equal 16, document.size
+    assert_equal 17, document.size
     entry = document.find { |e| e.entry_id == "U+4E9E" }
     assert_includes entry.body, "kSimplifiedVariant: U+4E9A",
                     "the Variants sibling file is merged into the codepoint entries"
@@ -86,8 +86,7 @@ class UnihanTest < Minitest::Test
     assert_includes document.find { |e| e.entry_id == "U+4E9E" }.body, "kIRG_VSource: V2-8A2C"
     wen = document.find { |e| e.entry_id == "U+349A" }
     assert_includes wen.body, "kHangul: 온:N 은:N"
-    refute_includes wen.body, "kCantonese",
-                    "the revisit carries TWO fields in; the rest of the censused-out set stays out"
+    assert_includes wen.body, "kCantonese: wan2", "the Cantonese reading rides too"
   end
 
   def test_entry_ids_are_unique_and_stable_across_independent_passes
@@ -101,9 +100,9 @@ class UnihanTest < Minitest::Test
     Dir.mktmpdir do |dir|
       FileUtils.cp(File.join(FIXTURES, "Unihan_Readings.txt"), dir)
       document = adapter.parse(adapter.discover(dir).first)
-      assert_equal 14, document.size,
-                   "the variants-only codepoints (U+340A/U+340B, the spoofing pair) cannot mint without the file"
-      refute(document.any? { |e| e.entry_id == "U+340A" })
+      assert_equal 17, document.size, "every slice codepoint carries a Readings field (the Cantonese one at least)"
+      assert_equal "kCantonese: si6", document.find { |e| e.entry_id == "U+340A" }.body,
+                   "the spoofing variant cannot ride without the Variants file"
     end
   end
 
@@ -128,7 +127,7 @@ class UnihanTest < Minitest::Test
       report = adapter.fetch(workdir)
       assert_instance_of Nabu::FetchReport, report
       assert_match(/\A\h{64}\z/, report.sha)
-      assert_equal 16, adapter.parse(adapter.discover(workdir).first).size
+      assert_equal 17, adapter.parse(adapter.discover(workdir).first).size
 
       stub_request(:get, ZIP_URL)
         .with(headers: { "If-Modified-Since" => "Mon, 18 Aug 2025 15:51:14 GMT" })
@@ -168,12 +167,12 @@ class UnihanTest < Minitest::Test
   def test_loading_the_fixture_twice_is_idempotent_with_codepoint_urns
     db, loader = loader_setup
     first = loader.load_from(adapter, workdir: FIXTURES)
-    assert_equal 16, first.added
+    assert_equal 17, first.added
     assert_equal 0, first.errored
 
     second = loader.load_from(adapter, workdir: FIXTURES)
     assert_equal 0, second.added
-    assert_equal 16, second.skipped
+    assert_equal 17, second.skipped
     assert_equal [1], db[:dictionary_entries].select_map(:revision).uniq
 
     one = db[:dictionary_entries].where(entry_id: "U+4E00").first

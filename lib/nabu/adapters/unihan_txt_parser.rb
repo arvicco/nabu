@@ -16,8 +16,13 @@ module Nabu
     # revisit, survey P47-s4 C-1): kHangul (8,526) carried back IN — the
     # P32-4 verdict predated any desk that reads hangul-script readings;
     # the Koreanist does — and kIRG_VSource censused in from the
-    # IRGSources member (below). Still censused out (density/scope,
-    # counts at 17.0): kCantonese 29,936, kXHC1983 11,072,
+    # IRGSources member (below). kCantonese (29,936) carried in beside
+    # them: the Cantonese reading is a Sinoxenic reading like the Korean
+    # and Vietnamese ones, and the sign index and the Han card already
+    # answer by it — every codepoint carrying it mints on another field
+    # too, so the shelf's entry count is unchanged (102,998 at 17.0).
+    # Still censused out (density/scope,
+    # counts at 17.0): kXHC1983 11,072,
     # kSMSZD2003Readings 8,110, kTGHZ2013 8,105, kHanyuPinlu 3,799,
     # kZhuang 2,472 — modern-lect/auxiliary layers the ancient-text shelf
     # does not promise. A codepoint with NO carried field mints nothing.
@@ -29,7 +34,7 @@ module Nabu
       # kVietnamese 8,306). kHangul rides beside the romanized kKorean:
       # same stratum, native script (P78-6).
       READING_FIELDS = %w[
-        kDefinition kMandarin kHanyuPinyin kFanqie kTang
+        kDefinition kMandarin kCantonese kHanyuPinyin kFanqie kTang
         kJapanese kJapaneseOn kJapaneseKun kKorean kHangul kVietnamese
       ].freeze
 
