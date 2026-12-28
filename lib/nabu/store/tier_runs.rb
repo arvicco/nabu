@@ -118,8 +118,8 @@ module Nabu
       # is the database holding the table — the catalogue itself, but for
       # a measurement that reads a table built elsewhere against it.
       #
-      # Read once per database handle: a usable snapshot is kept on the
-      # handle with the stamps it was read under (each build writes a
+      # Read once per database (its file, or the handle of one in memory):
+      # a usable snapshot is kept with the stamps it was read under (each build writes a
       # fresh `build` token), and a later question reads only the stamps
       # — one small read — and reuses it while they are unchanged. The
       # runs, and the check that each run's first passage is still its
@@ -129,21 +129,30 @@ module Nabu
         return Snapshot.new(runs: [], high_water: 0, reason: NOT_BUILT) unless available?(held)
 
         stamps = held[STAMPS].to_hash(:key, :value)
-        kept = memo[held]
+        kept = memo_of(held)[memo_key(held)]
         return kept.last if kept && kept.first == stamps
 
         fresh = read_snapshot(catalog, held, stamps)
-        memo[held] = [stamps, fresh] if fresh.usable?
+        memo_of(held)[memo_key(held)] = [stamps, fresh] if fresh.usable?
         fresh
       end
 
-      # Forget the snapshot kept on +held+ (a caller that changed the
+      # Forget the snapshot kept for +held+ (a caller that changed the
       # table's rows without a build: tests).
-      def forget!(held) = memo.delete(held)
+      def forget!(held) = memo_of(held).delete(memo_key(held))
 
-      def memo
-        @memo ||= ObjectSpace::WeakMap.new
+      # A database in a file is known by its path (every handle on it
+      # shares the snapshot); one in memory by its handle.
+      def memo_key(held)
+        file = held.opts[:database].to_s
+        file.empty? || file.include?(":memory:") ? held : File.expand_path(file)
       end
+
+      def memo_of(held) = memo_key(held).is_a?(String) ? file_memo : handle_memo
+
+      def file_memo = (@file_memo ||= {})
+
+      def handle_memo = (@handle_memo ||= ObjectSpace::WeakMap.new)
 
       def read_snapshot(catalog, held, stamps)
         high = stamps["high_water"].to_i
@@ -287,8 +296,8 @@ module Nabu
 
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-      private_class_method :read_snapshot, :memo, :document_spans, :overlapping, :cut, :join_runs, :write!, :summary,
-                           :clock
+      private_class_method :read_snapshot, :memo_key, :memo_of, :file_memo, :handle_memo, :document_spans,
+                           :overlapping, :cut, :join_runs, :write!, :summary, :clock
     end
   end
 end
