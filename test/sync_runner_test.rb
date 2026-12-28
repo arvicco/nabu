@@ -1672,6 +1672,39 @@ class SyncRunnerTest < Minitest::Test
     assert_equal %w[breaker], Nabu::Store::PassageStrata.state(db).stale.map(&:last)
   end
 
+  # Both prepared tables (the sample strata and the century terms) keep a
+  # stamp per source: a sync that changes one source stales that source
+  # alone, never another source the sync did not load.
+  def test_a_changing_sync_of_one_source_leaves_the_other_sources_stamps
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    OkLive.reset!
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true), entry("ok-live", OkLive, wired: true)))
+    runner.sync("breaker")
+    runner.sync("ok-live")
+    db = Nabu::Store::Source.db
+    db[:documents].select_map(:id).each do |id|
+      db[:document_axes].insert(document_id: id, not_before: 100, not_after: 150, precision: "x", axis_source: "hgv")
+    end
+    # The index refreshes of the build lie a day back, so a later refresh
+    # of any source reads as a move even inside the test's one second.
+    db[:source_aggregates].update(last_index_refresh_at: Time.now - 86_400)
+    Nabu::Store::PassageStrata.rebuild!(catalog: db)
+    Nabu::Store::CenturyWords.rebuild!(catalog: db, fulltext_path: config.fulltext_path)
+    built = Nabu::Store::CenturyTermWords.rebuild!(catalog: db, fulltext_path: config.fulltext_path, floor: 1,
+                                                   sample_step: 1)
+    assert_nil built.problem
+    assert_empty Nabu::Store::PassageStrata.state(db).stale
+    assert_empty Nabu::Store::CenturyTermWords.stale_sources(db)
+
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
+    runner.sync("breaker")
+    runner.sync("ok-live") # a re-sync that changes nothing
+
+    assert_equal %w[breaker], Nabu::Store::PassageStrata.state(db).stale.map(&:last)
+    breaker = db[:sources].where(slug: "breaker").get(:id)
+    assert_equal [breaker], Nabu::Store::CenturyTermWords.stale_sources(db).keys
+  end
+
   # alignment_refs = f(catalog, config/alignments.yml): wiring a held
   # document as a new witness changes no passage byte, so the next sync's
   # P110-1 skip used to leave the registry edit unmaterialized forever. The
