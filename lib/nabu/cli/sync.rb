@@ -663,8 +663,11 @@ module Nabu
         # P42-r1: an axis expansion is a batch, not an explicit per-source
         # request, so a grant-blocked member is SKIPPED with the honest line —
         # never prompted mid-group (the prompt is reserved for `sync <slug>`).
+        # A parse-only expansion fetches nothing, so no member is grant-skipped.
         gate = Nabu::GrantGate.new(ledger: ledger, grants_path: Nabu::Config.load.grants_path)
-        grant_blocked, runnable = wired.partition { |member| gate.blocked?(registry[member]) }
+        grant_blocked, runnable = wired.partition do |member|
+          !options[:parse_only] && gate.blocked?(registry[member])
+        end
         say axis_header(registry.axes[name])
         (runnable - synced).each do |member|
           sync_one(runner, registry, member, db, ledger)
@@ -719,8 +722,10 @@ module Nabu
         # the explicit path; the batch paths pre-skip blocked sources).
         # The credentials seam: a gated upstream with nothing stored refuses
         # FIRST — before the grant prompt, the redownload wipe, or any network.
+        # The grant is the right to FETCH, so it gates fetching syncs only: a
+        # parse-only sync (a load of text already on this box) fetches nothing.
         enforce_credentials!(entry, config_for_runner(runner)) unless options[:parse_only]
-        enforce_grant!(entry, ledger)
+        enforce_grant!(entry, ledger) unless options[:parse_only]
         redownload_wipe!(config_for_runner(runner), slug) if options[:redownload]
         # P78-r2: the runs history already answers "how long does this
         # usually take" — say it up front, before the wait begins. Coarse on

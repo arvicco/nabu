@@ -2664,6 +2664,17 @@ class SyncRunnerTest < Minitest::Test
     assert_kind_of Nabu::SyncRunner::Outcome, results["ok-live"], "the batch runs the others"
   end
 
+  # A parse-only sweep fetches nothing, so the fetch-grant gate does not skip
+  # the unacknowledged source: its held text is loaded.
+  def test_sync_all_parse_only_loads_an_unacknowledged_grant_source
+    LiveEnabled.reset!
+    reg = registry(entry("granted-src", LiveEnabled, wired: true, sync_policy: "auto", grant_required: true))
+
+    results = make_runner(reg).sync_all(parse_only: true)
+    assert_kind_of Nabu::SyncRunner::Outcome, results["granted-src"]
+    assert_equal 0, LiveEnabled.fetches, "a parse-only sweep fetches nothing"
+  end
+
   def test_sync_all_runs_a_grant_source_once_acknowledged
     LiveEnabled.reset!
     Nabu::GrantGate.new(ledger: @ledger).record!(slug: "granted-src", terms: "t", how: "flag")

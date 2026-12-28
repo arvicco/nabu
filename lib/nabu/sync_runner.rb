@@ -247,9 +247,10 @@ module Nabu
       sweep = sweep.select { |entry| enabled.include?(entry.slug) } unless enabled.nil?
       sweep.to_h do |entry|
         result =
-          if @grant_gate.blocked?(entry)
+          if !parse_only && @grant_gate.blocked?(entry)
             # A permission-bound source with no acknowledgment is SKIPPED, never
             # prompted mid-batch (P42-r1) — the CLI renders the honest skip line.
+            # The grant is the right to fetch: a parse-only sweep loads it.
             GrantRequired.new(slug: entry.slug)
           else
             begin

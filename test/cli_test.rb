@@ -4351,7 +4351,7 @@ class CLITest < Minitest::Test
   def test_grant_typed_acknowledgment_records_syncs_and_second_sync_is_silent
     with_grant_sync_env do |config|
       out, _err, status = with_config(config) do
-        with_stdin("granted\n", tty: true) { run_cli(%w[sync starling --parse-only]) }
+        with_stdin("granted\n", tty: true) { run_cli(%w[sync starling]) }
       end
       assert_nil status
       assert_match(/any use, per-base attribution required/, out, "terms shown before the prompt")
@@ -4362,7 +4362,7 @@ class CLITest < Minitest::Test
       # Second sync: NO terms, NO prompt — the ledger record makes it silent
       # even with no TTY to prompt on.
       out2, _err2, status2 = with_config(config) do
-        with_stdin("", tty: false) { run_cli(%w[sync starling --parse-only]) }
+        with_stdin("", tty: false) { run_cli(%w[sync starling]) }
       end
       assert_nil status2
       refute_match(/type `granted`/, out2, "an acknowledged source never re-prompts")
@@ -4375,7 +4375,7 @@ class CLITest < Minitest::Test
   def test_grant_refusal_aborts_with_the_scaffold_and_records_nothing
     with_grant_sync_env do |config|
       _out, err, status = with_config(config) do
-        with_stdin("no thanks\n", tty: true) { run_cli(%w[sync starling --parse-only]) }
+        with_stdin("no thanks\n", tty: true) { run_cli(%w[sync starling]) }
       end
       assert_equal 1, status
       assert_match(/contact the source \(example\.org\)/, err, "the request scaffold pointer")
@@ -4388,7 +4388,7 @@ class CLITest < Minitest::Test
   def test_grant_without_a_tty_aborts_with_the_scaffold
     with_grant_sync_env do |config|
       _out, err, status = with_config(config) do
-        with_stdin("", tty: false) { run_cli(%w[sync starling --parse-only]) }
+        with_stdin("", tty: false) { run_cli(%w[sync starling]) }
       end
       assert_equal 1, status
       assert_match(/Nothing was fetched/, err)
@@ -4402,7 +4402,7 @@ class CLITest < Minitest::Test
   def test_grant_flag_records_and_syncs_without_a_prompt
     with_grant_sync_env do |config|
       out, _err, status = with_config(config) do
-        with_stdin("", tty: false) { run_cli(%w[sync starling --parse-only --grant-acknowledged]) }
+        with_stdin("", tty: false) { run_cli(%w[sync starling --grant-acknowledged]) }
       end
       assert_nil status
       refute_match(/type `granted`/, out, "the flag skips the prompt")
@@ -4432,12 +4432,39 @@ class CLITest < Minitest::Test
   def test_grant_axis_expansion_skips_the_gated_member
     with_grant_axis_env do |config|
       out, _err, status = with_config(config) do
-        with_stdin("", tty: false) { run_cli(%w[sync etym --parse-only]) }
+        with_stdin("", tty: false) { run_cli(%w[sync etym]) }
       end
       assert_nil status
       assert_match(/skipped \(grant required\): starling/, out)
       refute_match(/type `granted`/, out, "an axis batch never prompts")
-      assert_match(/plain\s+parse-only/, out, "the non-gated member syncs")
+      assert_match(/^plain\s/, out, "the non-gated member syncs")
+    end
+  end
+
+  # The grant is the right to FETCH: a parse-only sync (a load of text
+  # already on this box — `runs start load`, a received copy) fetches
+  # nothing, so the gate stays out of its way and records nothing.
+  def test_a_parse_only_sync_of_an_unacknowledged_grant_source_loads_without_the_gate
+    with_grant_sync_env do |config|
+      out, err, status = with_config(config) do
+        with_stdin("", tty: false) { run_cli(%w[sync starling --parse-only]) }
+      end
+      assert_nil status, err
+      refute_match(/fetch requires a GRANT/, out + err)
+      assert_match(/\+2 added/, out, "the held text loads")
+      assert_equal 0, grant_ack_count(config, "starling"), "a load acknowledges nothing"
+    end
+  end
+
+  def test_a_parse_only_axis_expansion_loads_the_unacknowledged_grant_member
+    with_grant_axis_env do |config|
+      out, _err, status = with_config(config) do
+        with_stdin("", tty: false) { run_cli(%w[sync etym --parse-only]) }
+      end
+      assert_nil status
+      refute_match(/skipped \(grant required\)/, out, "a load fetches nothing: no grant skip")
+      assert_match(/starling\s+parse-only/, out)
+      assert_match(/plain\s+parse-only/, out)
     end
   end
 
@@ -12484,7 +12511,8 @@ class CLITest < Minitest::Test
       File.write(File.join(root, "axes.yml"), "etym:\n  persona: \"The Etymologist.\"\n  desc: \"The etym lane.\"\n")
       sources = File.join(root, "sources.yml")
       File.write(sources, "#{grant_source_yaml('starling', policy: 'manual', axes: 'etym')}" \
-                          "plain:\n  adapter: TestAdapter\n  wired: true\n  sync_policy: manual\n  axes: [etym]\n")
+                          "plain:\n  adapter: QuickstartFetchAdapter\n  wired: true\n  " \
+                          "sync_policy: manual\n  axes: [etym]\n")
       yield Nabu::Config.new(
         canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
         sources_path: sources,
@@ -12497,7 +12525,7 @@ class CLITest < Minitest::Test
     axes_line = axes ? "  axes: [#{axes}]\n" : ""
     <<~YAML
       #{slug}:
-        adapter: TestAdapter
+        adapter: QuickstartFetchAdapter
         wired: true
         sync_policy: #{policy}
       #{axes_line}  grant_required: true
