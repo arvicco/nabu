@@ -76,6 +76,44 @@ module Query
       assert_equal 1, result.reference_works
     end
 
+    # With the frequent terms counted ahead per source, the answer reads
+    # every source holding no reference work from the table (a tampered
+    # row shows) and counts the reference works' source alone, leaving
+    # the modern grammar out as before: untampered, the question-time
+    # answer. (imma folds to one token; jah also reads iah.)
+    def test_the_terms_counted_ahead_answer_beside_a_reference_work
+      seed("urn:streitberg", ["imma: him"], 1920, 1920, kind: "lexical/grammar", languages: %w[got eng])
+      other = Nabu::Store::Source.create(slug: "q", name: "Q", adapter_class: "T", license_class: "open")
+      doc = Nabu::Store::Document.create(source_id: other.id, urn: "urn:q:cal", title: "q", language: "got",
+                                         content_sha256: "q", revision: 1, withdrawn: false)
+      Nabu::Store::Passage.create(document_id: doc.id, urn: "urn:q:cal:1", sequence: 1, language: "got",
+                                  text: "imma imma",
+                                  text_normalized: Nabu::Normalize.search_form("imma imma", language: "got"),
+                                  content_sha_raw: "q1", revision: 1, withdrawn: false)
+      @catalog[:document_axes].insert(document_id: doc.id, not_before: 520, not_after: 530, precision: "x",
+                                      axis_source: "t")
+      @fulltext.disconnect
+      index!
+      asked = run_century(query: "imma", lang: "got")
+      assert_equal 1, asked.reference_works
+      counts = [@source, other].to_h do |source|
+        docs = @catalog[:documents].where(source_id: source.id)
+        [source.id, [docs.count, @catalog[:passages].where(document_id: docs.select(:id)).count]]
+      end
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      Nabu::Store::SourceAggregates.set_counts!(@catalog, counts)
+      Nabu::Store::SourceAggregates.index_rebuilt!(@catalog)
+      Nabu::Store::CenturyTermWords.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path, floor: 1,
+                                             sample_step: 1)
+      term = asked.terms.first
+      assert Nabu::Store::CenturyTermWords.listed(@catalog, term)
+      assert_equal asked, run_century(query: "imma", lang: "got")
+      @catalog[:century_term_words].where(term: term, source_id: other.id, century: 6).update(words: 9)
+      tampered = run_century(query: "imma", lang: "got")
+      assert_equal 9, tampered.buckets.find { |bucket| bucket.index == 6 }.words, "q's row is the table's"
+      assert_equal 1, tampered.reference_works
+    end
+
     def test_without_a_language_nothing_is_left_out
       result = run_century(query: "jah")
       assert_equal 0, result.reference_works

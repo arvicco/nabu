@@ -207,6 +207,46 @@ module Store
       assert_equal asked(license: "restricted").fetch(1), ahead_licensed
     end
 
+    # The rows are kept per source: while one Greek source moved, a Greek
+    # question reads every other source's rows from the table (a tampered
+    # row shows) and counts the moved source's documents alone;
+    # untampered, the answer is the question-time one.
+    def test_a_moved_source_is_counted_alone_and_the_rest_read_from_the_table
+      corpus
+      index!
+      build!
+      assert Nabu::Store::CenturyTermWords.per_source?(@catalog, "και")
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, @other.id)
+      refute Nabu::Store::CenturyTermWords.answers?(@catalog, lang: "grc")
+      ahead = answers
+      assert_equal asked, ahead
+
+      @fulltext.disconnect
+      index!
+      build!
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, @other.id)
+      @catalog[Nabu::Store::CenturyTermWords::TABLE].where(term: "και", same_language: 1, century: -2)
+                                                    .update(words: 99)
+      @catalog[Nabu::Store::CenturyTermWords::TABLE].where(term: "και", source_id: @other.id).update(words: 77)
+      kai = answers.first
+      assert_equal 99, kai.buckets.first.words, "the unmoved source's rows are the table's"
+      assert_equal 4, kai.buckets.find { |bucket| bucket.index == 1 }.words, "the moved source is counted now"
+    end
+
+    # A table built before the rows named their source is read by
+    # language, as before.
+    def test_rows_without_a_source_are_read_by_language
+      corpus
+      index!
+      build!
+      @catalog[Nabu::Store::CenturyTermWords::TABLE].update(source_id: nil)
+      refute Nabu::Store::CenturyTermWords.per_source?(@catalog, "και")
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      Nabu::Store::SourceAggregates.mark_behind!(@catalog, @other.id)
+      assert_equal asked, answers
+    end
+
     # A moved source holding a document of no language cannot be told
     # apart in the rows: the word is counted when asked.
     def test_a_moved_source_with_a_document_of_no_language_is_counted_when_asked

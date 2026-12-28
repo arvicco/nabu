@@ -41,6 +41,14 @@ module Nabu
     # its passages in the document's own language (with --lang, which
     # reads documents of that language).
     #
+    # == Per source
+    #
+    # Every row names its source (migration 083), so while a source has
+    # moved since the build the other sources' rows still answer and the
+    # moved source's documents alone are counted at question time
+    # (Query::Century). A table built before the column holds no source
+    # and is read by language, as below.
+    #
     # == When it is read
     #
     # Only when it gives the question-time answer: the index slice of
@@ -102,6 +110,14 @@ module Nabu
 
       def available?(catalog)
         catalog.table_exists?(TABLE) && catalog.table_exists?(TERMS_TABLE) && catalog.table_exists?(SOURCES_TABLE)
+      end
+
+      # The rows name their source (built since migration 083; one build
+      # writes every row, so the first row of +term+ tells — an indexed read).
+      def per_source?(catalog, term)
+        return false unless available?(catalog) && catalog.schema(TABLE).any? { |name, _| name == :source_id }
+
+        !catalog[TABLE].where(term: term, same_language: 0).limit(1).get(:source_id).nil?
       end
 
       # The passages a counted term was found in, or nil when the term is
@@ -269,9 +285,11 @@ module Nabu
       # The counted rows for +term+ — { century => [documents, words] }
       # and [documents, spanning] — over documents of +lang+ (scope 1)
       # or all (scope 0), of +license+ when given, and of no language in
-      # +except+ (moved_languages: those are counted when asked).
-      def read(catalog, term, lang:, license:, except: [])
+      # +except+ (moved_languages: those are counted when asked), and of
+      # no source in +except_sources+ (per-source rows only).
+      def read(catalog, term, lang:, license:, except: [], except_sources: [])
         ds = catalog[TABLE].where(term: term, same_language: lang ? 1 : 0)
+        ds = ds.exclude(source_id: except_sources) unless except_sources.empty?
         ds = ds.where(document_language: lang) if lang
         ds = ds.where(Sequel.|({ document_language: nil }, Sequel.~(document_language: except))) unless except.empty?
         ds = ds.where(license_class: license) if license
@@ -431,6 +449,7 @@ module Nabu
           String :language
           String :license_class
           Integer :spanning, null: false
+          Integer :source_id, null: false
         end
         catalog.create_table(CENTURIES_TABLE, temp: true) do
           Integer :document_id, null: false
@@ -447,10 +466,11 @@ module Nabu
                                        Sequel.~(CenturyWords.century_expr(axes[:not_before]) =>
                                                 CenturyWords.century_expr(axes[:not_after]))), 1]], 0)
         catalog[DOCS_TABLE].import(
-          %i[document_id language license_class spanning],
+          %i[document_id language license_class spanning source_id],
           dated.group(axes[:document_id])
                .select(axes[:document_id], Sequel.function(:max, Sequel[:documents][:language]),
-                       Sequel.function(:max, CenturyWords.license_expr), Sequel.function(:max, spans))
+                       Sequel.function(:max, CenturyWords.license_expr), Sequel.function(:max, spans),
+                       Sequel.function(:max, Sequel[:documents][:source_id]))
         )
         yield
       ensure
@@ -496,7 +516,7 @@ module Nabu
       end
 
       # [same_language, document_language, license_class, century,
-      # documents, words, spanning] rows of one scope.
+      # documents, words, spanning, source_id] rows of one scope.
       def scope_rows(catalog, _term, scope)
         h = Sequel[:h]
         k = Sequel[:k]
@@ -506,17 +526,18 @@ module Nabu
                       .join(Sequel.as(Sequel[:temp][DOCS_TABLE], :k), k[:document_id] => h[:document_id])
         hits = hits.where(Sequel.expr(h[:same_words]) >= 1) unless scope.zero?
         centuries = hits.join(Sequel.as(Sequel[:temp][CENTURIES_TABLE], :c), c[:document_id] => h[:document_id])
-                        .group(k[:language], k[:license_class], c[:century])
-                        .select_map([k[:language], k[:license_class], c[:century],
+                        .group(k[:language], k[:license_class], k[:source_id], c[:century])
+                        .select_map([k[:language], k[:license_class], k[:source_id], c[:century],
                                      Sequel.function(:count).*.as(:documents), Sequel.function(:sum, words).as(:words)])
-        totals = hits.group(k[:language], k[:license_class])
-                     .select_map([k[:language], k[:license_class], Sequel.function(:count).*.as(:documents),
+        totals = hits.group(k[:language], k[:license_class], k[:source_id])
+                     .select_map([k[:language], k[:license_class], k[:source_id],
+                                  Sequel.function(:count).*.as(:documents),
                                   Sequel.function(:sum, k[:spanning]).as(:spanning)])
-        centuries.map do |language, license, century, documents, n|
-          [scope, language, license, century, documents, n, 0]
+        centuries.map do |language, license, source, century, documents, n|
+          [scope, language, license, century, documents, n, 0, source]
         end +
-          totals.map do |language, license, documents, spanning|
-            [scope, language, license, nil, documents, 0, spanning]
+          totals.map do |language, license, source, documents, spanning|
+            [scope, language, license, nil, documents, 0, spanning, source]
           end
       end
 
@@ -524,7 +545,7 @@ module Nabu
       # catalogue (BuilderWrite): a count that reaches its write while a
       # sync's load holds the catalogue waits for it instead of dying.
       def write!(catalog, counted, states)
-        columns = %i[term same_language document_language license_class century documents words spanning]
+        columns = %i[term same_language document_language license_class century documents words spanning source_id]
         BuilderWrite.replace!(catalog, builder: "century terms", rows: -> { catalog[TABLE] }) do
           [TABLE, TERMS_TABLE, SOURCES_TABLE].each { |table| catalog[table].delete }
           counted.each do |term, (passages, rows)|
