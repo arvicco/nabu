@@ -147,6 +147,29 @@ module Query
       assert_equal "compared the 2 rarest of 9 four-word runs: enough close parallels were found", coverage.sentence
     end
 
+    # -- the other matching passages of a hit's document ----------------------------------
+
+    # A document matching in two places keeps its best passage as the hit
+    # and names the other under `also`: its urn, its run count and the
+    # shared words — Luke 22:30 under Luke 18:29 for Matthew 19:28.
+    def test_a_hit_names_its_documents_other_matching_passages
+      passage("urn:a:anchor:1", anchor_text)
+      document = make_document(urn: "urn:q:luke", title: "Luke")
+      make_passage(document, urn: "urn:q:luke:18.29", text: "dixit #{WORDS.first(7).join(' ')} nihil")
+      make_passage(document, urn: "urn:q:luke:22.30", text: "et #{WORDS.last(5).join(' ')} et")
+      make_passage(document, urn: "urn:q:luke:1.1", text: "nihil commune")
+      passage("urn:q:single:1", "dixit #{WORDS.first(5).join(' ')}")
+      rebuild!
+
+      result = bounded.run("urn:a:anchor:1")
+      assert_equal %w[urn:q:luke:18.29 urn:q:single:1], result.hits.map(&:urn)
+      also = result.also.fetch("urn:q:luke:18.29")
+      assert_equal ["urn:q:luke:22.30"], also.map(&:urn)
+      assert_equal 2, also.first.runs
+      assert_equal WORDS.last(5).join(" "), also.first.words
+      refute result.also.key?("urn:q:single:1"), "a document matching once names nothing more"
+    end
+
     # -- the lemma echoes -------------------------------------------------------------------
 
     def echo_rig

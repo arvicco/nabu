@@ -23,7 +23,9 @@ module Nabu
         "and source — PRESERVE the license fields when quoting. `lang`/`license` scope candidates. " \
         "A long passage has its RAREST runs looked up first, within a time allowed; `compared` says how " \
         "many runs and rare words were compared of how many, and a cut-short answer carries " \
-        "`partial: true` and says so in its note. " \
+        "`partial: true` and says so in its note. A hit's `also` lists its document's other matching " \
+        "passages (urn, runs, the longest shared words; `also_total` counts them); texts of the " \
+        "anchor's own date follow the earlier ones, flagged `contemporary`, before the later reception. " \
         "`explain: true` adds each hit's per-gram score decomposition (gram → df → weight → " \
         "contribution; rows sum to the score exactly, non-contributing grams as zero rows). Hits and " \
         "lemma echoes carry the label fields where held (language_name, lect, family, date, kind, " \
@@ -60,6 +62,10 @@ module Nabu
         required: ["urn"],
         additionalProperties: false
       }.freeze
+
+      # const: the other matching passages a hit lists (`also`, best
+      # first; `also_total` counts them all) — a render bound.
+      PARALLELS_ALSO_SHOWN = 5
 
       private
 
@@ -120,7 +126,8 @@ module Nabu
       # composed before the anchor first (Query::Precedence), flagged
       # composed_earlier.
       def render_parallels(result, limit:, catalog:, fulltext:)
-        folded = Query::PassageCopies.new(catalog: catalog, fulltext: fulltext).fold_parallels(result)
+        copies = Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
+        folded = copies.fold_parallels(result)
         groups = folded.groups
         echoes = folded.lemma_echoes
         shown = groups.first(limit)
@@ -133,7 +140,10 @@ module Nabu
           anchor: anchor,
           gram_count: result.gram_count,
           # Each with its label fields (tools/passage_connections.rb, additive).
-          hits: with_urn_labels(catalog, shown.map { |group| parallels_group_payload(group, sources, folded.earlier) }),
+          hits: with_urn_labels(catalog, shown.map do |group|
+            with_parallels_also(parallels_group_payload(group, sources, folded.earlier), result, group, copies,
+                                contemporary: folded.contemporaries.include?(group.hit.urn))
+          end),
           lemma_echoes: with_urn_labels(catalog, shown_echoes.map { |echo| lemma_echo_payload(echo, sources) }),
           note: parallels_note(result, hits: groups, echoes: echoes, limit: limit),
           **parallels_compared(result)
@@ -152,6 +162,22 @@ module Nabu
                                rare_words: coverage.lemmas_compared, rare_words_total: coverage.lemmas_total } }
         fields[:partial] = true if coverage.partial?
         fields
+      end
+
+      # The bounded engine's additions to a hit (additive): `also`, the
+      # other matching passages of its document and its copies' documents
+      # (urn, runs, the longest shared words), with `also_total`; and
+      # `contemporary: true` for a text of the anchor's own date, ranked
+      # after the earlier texts and before the later ones.
+      def with_parallels_also(payload, result, group, copies, contemporary:)
+        payload[:contemporary] = true if contemporary
+        return payload unless result.respond_to?(:also)
+
+        loci, total = Query::ParallelsBounds.group_also(result, group, copies: copies)
+        return payload if total.zero?
+
+        shown = loci.first(PARALLELS_ALSO_SHOWN).map { |locus| locus.to_h.slice(:urn, :runs, :words) }
+        payload.merge(also: shown, also_total: total)
       end
 
       def parallels_group_payload(group, sources, earlier)

@@ -56,7 +56,9 @@ module Nabu
 
       ORDER: a text cannot quote what was written after it, so hits composed
       BEFORE the anchor — its possible sources — come first (marked "composed
-      earlier"), then its reception; each tier in score order. Dates are
+      earlier"), then the texts of its own date ("same date" — Luke and Mark
+      beside Matthew: sibling witnesses, never its later reception), then
+      its reception; each tier in score order. Dates are
       composition dates (never an edition's print year); an undated anchor
       reorders nothing.
 
@@ -64,6 +66,11 @@ module Nabu
       TOROT), a second section lists passages sharing ≥2 of its RARE lemmas —
       re-inflected or reordered allusion that verbatim grams miss. Absent (and
       free) for non-lemmatized anchors.
+
+      ALSO: when a hit's text shares the wording in other places too, an
+      indented "also:" line names them (urn, runs, the shared words), three
+      and a count (--long lists all) — Luke 22:30 under Luke 18:29 for
+      Matthew 19:28.
 
       LONG PASSAGES: a passage of up to 64 distinct grams is compared in full. A
       longer one has its RAREST grams probed first — they are the selective ones
@@ -217,8 +224,9 @@ module Nabu
                      .run(urn, limit: limit * Nabu::Query::PassageCopies::FOLD_FETCH,
                                lang: options[:lang], license: options[:license],
                                lect: options[:lect])
-      folded = result && Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext).fold_parallels(result)
-      print_parallels(result, urn: urn, long: options[:long], folded: folded, limit: limit)
+      copies = Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
+      folded = result && copies.fold_parallels(result)
+      print_parallels(result, urn: urn, long: options[:long], folded: folded, limit: limit, copies: copies)
       print_display_footer
     ensure
       catalog&.disconnect
@@ -548,8 +556,10 @@ module Nabu
       # gold-lemmatized. `--long` expands every truncated list.
       # +folded+ (Query::PassageCopies#fold_parallels): the anchor's copies
       # on one "also held in" line, each hit's copies under it, the hits
-      # composed before the anchor first (Query::Precedence), +limit+ hits.
-      def print_parallels(result, urn:, long:, folded:, limit:)
+      # composed before the anchor first (Query::Precedence), then those of
+      # its own date, +limit+ hits. +copies+ (the PassageCopies that folded
+      # them) folds each hit's "also:" line of other matching passages.
+      def print_parallels(result, urn:, long:, folded:, limit:, copies: nil)
         raise Thor::Error, "parallels: no live passage at #{urn} (check `nabu show #{urn}`)" if result.nil?
 
         title = result.anchor_title ? " — #{result.anchor_title}" : ""
@@ -563,8 +573,10 @@ module Nabu
         groups = folded.groups.first(limit)
         say "  no surface-gram parallels" if groups.empty?
         groups.each do |group|
-          print_parallel_hit(group.hit, long: long, earlier: folded.earlier.include?(group.hit.urn))
+          print_parallel_hit(group.hit, long: long, earlier: folded.earlier.include?(group.hit.urn),
+                                        contemporary: folded.contemporaries.include?(group.hit.urn))
           print_held_also("  = also", group.others, long: long)
+          print_parallel_also(result, group, copies, long: long)
         end
         say "#{groups.size} #{groups.size == 1 ? 'parallel' : 'parallels'} " \
             "from #{result.gram_count} grams (evidence is diacritic-folded)"
@@ -586,17 +598,35 @@ module Nabu
       def print_parallels_fold_note(folded, groups)
         copies = folded.anchor_copies.size + groups.sum { |group| group.others.size }
         earlier = groups.count { |group| folded.earlier.include?(group.hit.urn) }
-        return if copies.zero? && earlier.zero?
+        same = groups.count { |group| folded.contemporaries.include?(group.hit.urn) }
+        return if copies.zero? && earlier.zero? && same.zero?
 
         say "note: copies of one passage held in several sources stand on one line; " \
-            "texts composed before the anchor — its possible sources — come first"
+            "texts composed before the anchor — its possible sources — come first" \
+            "#{', then texts of its own date' if same.positive?}"
       end
 
-      def print_parallel_hit(hit, long:, earlier: false)
+      # "  also: urn (3 runs: words), … and N more" — the other matching
+      # passages of a hit's document and its copies' (bounded engine only).
+      def print_parallel_also(result, group, copies, long:)
+        return if copies.nil? || !result.respond_to?(:also)
+
+        loci, = Nabu::Query::ParallelsBounds.group_also(result, group, copies: copies)
+        return if loci.empty?
+
+        items = compact_list(loci, long: long) do |locus|
+          "#{locus.urn} (#{plural(locus.runs, 'run')}: #{locus.words})"
+        end
+        tail = items.last.start_with?("… and") ? " #{items.pop}" : ""
+        say "  also: #{items.join(', ')}#{tail}"
+      end
+
+      def print_parallel_hit(hit, long:, earlier: false, contemporary: false)
         loci = hit.loci > 1 ? " · #{hit.loci} loci" : ""
         grams = "#{hit.shared_gram_count} #{hit.shared_gram_count == 1 ? 'gram' : 'grams'}"
         say "#{hit.urn}#{" [#{hit.language}]" if hit.language}  " \
-            "score #{format('%.2f', hit.score)} · #{grams}#{loci}#{' · composed earlier' if earlier}"
+            "score #{format('%.2f', hit.score)} · #{grams}#{loci}#{' · composed earlier' if earlier}" \
+            "#{' · same date' if contemporary}"
         lines = compact_list(hit.evidence, long: long) do |span|
           display_text(long ? span : truncate_line(span, PARALLELS_SPAN_CHARS), hit.language)
         end

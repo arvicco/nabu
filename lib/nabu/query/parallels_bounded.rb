@@ -88,8 +88,37 @@ module Nabu
         end
       end
 
-      # The engine's Result with its Coverage.
-      Result = Data.define(*Parallels::Result.members, :coverage)
+      # Another matching passage of a hit's document: its +urn+, its +runs+
+      # (distinct shared four-word runs), the longest +words+ it shares and
+      # its +score+.
+      Locus = Data.define(:urn, :runs, :words, :score)
+
+      # const: the other matching passages kept per document, best first —
+      # a render bound, not a corpus census.
+      ALSO_KEPT = 20
+
+      # The engine's Result with its Coverage, and +also+: hit urn => the
+      # other matching passages of its document (Locus, best first; absent
+      # for a document matching once).
+      Result = Data.define(*Parallels::Result.members, :coverage, :also) do
+        def initialize(also: {}, **fields)
+          super
+        end
+      end
+
+      # The other matching passages a page group names: those of its hit's
+      # document and of its copies' documents, best first, copies of one
+      # passage standing once (+copies+, a PassageCopies). [loci, total].
+      def self.group_also(result, group, copies:)
+        loci = [group.hit, *group.others].flat_map { |hit| result.also.fetch(hit.urn, []) }
+                                         .sort_by { |locus| [-locus.score, locus.urn] }
+        return [[], 0] if loci.empty?
+
+        roots = copies.components(loci.map(&:urn))
+        held = [group.hit, *group.others].to_set(&:urn)
+        distinct = loci.uniq { |locus| roots.fetch(locus.urn) }.reject { |locus| held.include?(locus.urn) }
+        [distinct, distinct.size]
+      end
 
       def initialize(catalog:, fulltext:, lects: :auto, limits: LIMITS, clock: nil)
         super(catalog: catalog, fulltext: fulltext, lects: lects)
@@ -100,15 +129,33 @@ module Nabu
       def run(urn, limit: 15, **)
         @started = @clock.call
         @page = limit
+        @also = {}
         @coverage = { runs_total: 0, runs_compared: 0, runs_stopped: nil, ranked: false,
                       lemmas_total: 0, lemmas_compared: 0, lemmas_stopped: nil }
         result = super
-        result && Result.new(**result.to_h, coverage: Coverage.new(**@coverage))
+        result && Result.new(**result.to_h, coverage: Coverage.new(**@coverage), also: @also)
       end
 
       private
 
       def elapsed = @clock.call - @started
+
+      # Parallels#document_hit, and the document's other matching passages
+      # kept under the hit's urn (Result#also).
+      def document_hit(doc_rows, scores, matched, tokens, gram_size)
+        hit = super
+        others = doc_rows.reject { |row| row.fetch(:urn) == hit.urn }
+                         .sort_by { |row| [-scores[row.fetch(:passage_id)], row.fetch(:urn)] }
+        return hit if others.empty?
+
+        @also[hit.urn] = others.first(ALSO_KEPT).map do |row|
+          indices = matched[row.fetch(:passage_id)].uniq.sort
+          spans = evidence_spans(indices, tokens, gram_size)
+          Locus.new(urn: row.fetch(:urn), runs: indices.size, words: spans.max_by(&:size),
+                    score: scores[row.fetch(:passage_id)].round(4))
+        end
+        hit
+      end
 
       # Parallels#probe_grams with the bounds (module note): the same
       # scoring, line for line, over the runs in the order chosen.

@@ -95,8 +95,12 @@ what points to and from it, each kind under its own heading with its
 count, each item with its label strip and a link that opens it in Read:
 
 - **Sharing its wording** — the passages held elsewhere that share four
-  words in a row with this one, closest first, those written earlier
-  marked: beside Matthew 4.4, the Septuagint's Deuteronomy 8.3 and Philo.
+  words in a row with this one: those written earlier first, marked
+  (beside Matthew 4.4, the Septuagint's Deuteronomy 8.3 and Philo), then
+  those of the passage's own date, marked "of the same date" (Luke and
+  Mark beside Matthew), then the later texts, each tier closest first.
+  Under a text, **Also in this text** links its other places that share
+  the wording — beside Matthew 19.28, Luke 22.30 under Luke 18.29.
   A passage of up to forty words is compared at once; a longer one waits
   for the **Look for passages sharing its wording** button. A long
   passage is compared on its rarest runs of four words first and answers

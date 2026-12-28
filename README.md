@@ -119,7 +119,10 @@ Eight screens:
   A passage of up to forty words is compared at once, a longer one on a
   button, and a long passage is compared on its rarest wording first,
   within ten seconds, saying when it compared only part; the other
-  screens keep answering meanwhile.
+  screens keep answering meanwhile. The texts written before the passage
+  come first, then those of its own date (Luke and Mark beside Matthew),
+  then its later reception; under each, the other places in that text
+  sharing the wording, each a link.
 - **Dictionary** — a word in every dictionary held, grouped: your word
   first, then the similar words a lookup also reached, each named; inside
   each, the languages, and inside a language the senses, glosses that say

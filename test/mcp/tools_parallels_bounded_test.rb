@@ -55,6 +55,27 @@ module MCP
       assert_equal(["urn:q:quote:1"], answer["hits"].map { |hit| hit["urn"] })
     end
 
+    # A hit names its document's other matching passages under `also`
+    # (urn, runs, the shared words), with the count in `also_total`.
+    def test_a_hit_names_its_documents_other_matching_passages
+      text = words(12).join(" ")
+      passage("urn:a:anchor:1", text)
+      document = Nabu::Store::Document.create(source_id: @source.id, urn: "urn:q:luke", title: "Luke",
+                                              language: "lat", content_sha256: "x", revision: 1)
+      { "18.29" => "dixit #{words(12).first(8).join(' ')}", "22.30" => "et #{words(12).last(5).join(' ')}" }
+        .each_with_index do |(suffix, line), index|
+        Nabu::Store::Passage.create(document_id: document.id, urn: "urn:q:luke:#{suffix}", sequence: index,
+                                    language: "lat", text: line, annotations_json: "{}", content_sha_raw: "x",
+                                    text_normalized: Nabu::Normalize.search_form(line, language: "lat"), revision: 1)
+      end
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+
+      hit = call({ "urn" => "urn:a:anchor:1" })["hits"].find { |row| row["urn"] == "urn:q:luke:18.29" }
+      assert_equal [{ "urn" => "urn:q:luke:22.30", "runs" => 2, "words" => words(12).last(5).join(" ") }],
+                   hit["also"]
+      assert_equal 1, hit["also_total"]
+    end
+
     def test_a_long_passage_says_it_compared_only_its_rarest_runs
       max = Nabu::Query::ParallelsBounded::LIMITS.max_runs
       text = words(max + 10).join(" ")

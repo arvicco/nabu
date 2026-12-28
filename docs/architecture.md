@@ -2423,6 +2423,18 @@ is said: the result's `coverage` (`compared` and `partial: true` on the
 tool, a "note: partial —" line on the command line, a note under the
 panel's list).
 
+**The page's order and a hit's other places.** The interactive page
+orders the folded hit groups in three date tiers (`PassageCopies#fold_parallels`):
+the texts composed before the passage, then those the catalogue dates to
+its own date — its contemporaries, sibling witnesses of a shared
+tradition, never its later reception (without the tier Luke 22:30 stood
+58th for Matthew 19:28, behind 57 patristic quotations) — then the rest,
+each tier by score; an undated passage reorders nothing. The tiers apply
+to the documents the page fetched, so a contemporary below the fetch
+does not enter. A hit also names its document's other matching passages
+(`ParallelsBounds::Locus`: urn, runs, the longest shared words; the
+`also` list), merged over the group's copies, one per passage held.
+
 **Second signal — rare-lemma co-occurrence (design §1 option c).** For the
 gold-lemmatized slice, `lemma_echoes` lists passages sharing ≥2 of the
 anchor's RARE lemmas (global df ≤ `RARE_LEMMA_DF`), rarity-weighted — the

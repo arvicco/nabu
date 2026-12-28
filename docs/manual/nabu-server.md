@@ -94,9 +94,14 @@ points to and from the passage. Each group is headed with its count;
 each item carries the label strip and opens in Read.
 
 - *Sharing its wording*: the passages that share four words in a row
-  with this one (`nabu parallels`), the ten closest, those composed
-  earlier marked "written earlier", copies held in several sources
-  folded into one line, the shared words under each. A passage of up to
+  with this one (`nabu parallels`), the ten closest: those composed
+  earlier first, marked "written earlier", then those of the passage's
+  own date, marked "of the same date" (Luke and Mark beside Matthew:
+  sibling witnesses, never its later reception), then the rest; copies
+  held in several sources folded into one line, the shared words under
+  each, and "Also in this text:" linking the text's other places that
+  share the wording (three shown, the rest counted; Luke 22.30 under
+  Luke 18.29 beside Matthew 19.28). A passage of up to
   forty words is compared when the page opens; a longer one waits for
   the *Look for passages sharing its wording* button. Up to 64 runs of
   four words are all looked up; a longer passage has its rarest runs
