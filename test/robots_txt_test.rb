@@ -88,4 +88,33 @@ class RobotsTxtTest < Minitest::Test
     robots = Nabu::RobotsTxt.parse("User-agent: SemrushBot\nCrawl-delay: 5\n\nUser-agent: *\nDisallow: /w/\n")
     assert_equal [%w[semrushbot], %w[*]], robots.groups.map(&:agents)
   end
+
+  def fixture(name)
+    Nabu::RobotsTxt.parse(File.read(File.expand_path("fixtures/robots/#{name}", __dir__), encoding: "UTF-8"))
+  end
+
+  # Crawl-delay is read from the groups that bind the library's fetcher.
+  def test_the_star_groups_crawl_delay_is_read
+    assert_in_delta 10.0, fixture("zenodo-robots.txt").crawl_delay
+    assert_in_delta 5.0, fixture("clarin-si-robots.txt").crawl_delay, 0.001, "the bingbot group's 15 is another agent's"
+  end
+
+  def test_a_file_without_a_crawl_delay_states_none
+    assert_nil fixture("runesdb-robots.txt").crawl_delay
+    assert_nil wikimedia.crawl_delay
+    assert_nil Nabu::RobotsTxt.unrestricted.crawl_delay
+  end
+
+  def test_a_crawl_delay_of_another_agent_or_an_unreadable_value_is_no_delay
+    assert_nil Nabu::RobotsTxt.parse("User-agent: baidu\nCrawl-delay: 1\n\nUser-agent: *\nDisallow: /x\n").crawl_delay
+    assert_nil Nabu::RobotsTxt.parse("User-agent: *\nCrawl-delay: soon\n").crawl_delay
+    assert_in_delta 0.5, Nabu::RobotsTxt.parse("User-agent: *\nCrawl-delay: 0.5\n").crawl_delay
+  end
+
+  def test_the_real_files_rules_after_a_crawl_delay_line_still_bind
+    refute fixture("clarin-si-robots.txt").allowed?("/repository/xmlui/bitstream/handle/11356/1441/x.zip")
+    refute fixture("runesdb-robots.txt").allowed?("/lido/find/1")
+    assert fixture("zenodo-robots.txt").allowed?("/api/records/1/files/a.zip/content")
+    refute fixture("zenodo-robots.txt").allowed?("/api/records/1")
+  end
 end

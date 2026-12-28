@@ -20,6 +20,12 @@ module Nabu
   # end; the LONGEST matching rule decides, and on a tie Allow wins. An
   # empty `Disallow:` is no rule. Percent-escapes are compared with their
   # hex digits upper-cased, so `%3a` and `%3A` are one path.
+  #
+  # `Crawl-delay:` (no part of the RFC, but stated by many hosts) is read
+  # from the same binding groups: the seconds the host asks between two
+  # requests (#crawl_delay; the largest when the binding groups state
+  # several, nil when none states a readable number). Honouring it is the
+  # fetch layer's (Nabu::RobotsGate).
   class RobotsTxt
     # The product token of the library's fetcher (its User-Agent opens
     # "nabu/<version>").
@@ -43,8 +49,9 @@ module Nabu
       def length = path.length
     end
 
-    # A group: the agents it names and its rules.
-    Group = Data.define(:agents, :rules) do
+    # A group: the agents it names, its rules and its Crawl-delay in
+    # seconds (nil when it states none).
+    Group = Data.define(:agents, :rules, :crawl_delay) do
       def wildcard? = agents.include?("*")
       def ai_only? = !agents.empty? && agents.all? { |agent| AI_CRAWLERS.include?(agent) }
     end
@@ -68,11 +75,12 @@ module Nabu
 
     # The rules that bind the library's fetcher.
     def binding_rules
-      @binding_rules ||= begin
-        named = @groups.select { |group| group.agents.include?(AGENT_TOKEN) }
-        chosen = named.empty? ? @groups.select(&:wildcard?) : named
-        chosen.reject(&:ai_only?).flat_map(&:rules)
-      end
+      @binding_rules ||= binding_groups.flat_map(&:rules)
+    end
+
+    # The Crawl-delay the binding groups state, in seconds (nil: none).
+    def crawl_delay
+      binding_groups.filter_map(&:crawl_delay).max
     end
 
     # The verdict for +path+ (the path and query of a request, "/" when
@@ -90,10 +98,19 @@ module Nabu
 
     private
 
+    def binding_groups
+      @binding_groups ||= begin
+        named = @groups.select { |group| group.agents.include?(AGENT_TOKEN) }
+        chosen = named.empty? ? @groups.select(&:wildcard?) : named
+        chosen.reject(&:ai_only?)
+      end
+    end
+
     def read_groups(text)
       groups = []
       agents = []
       rules = []
+      delay = nil
       in_rules = false
       text.delete_prefix("\uFEFF").each_line.with_index(1) do |raw, number|
         line = raw.sub(/#.*/, "").strip
@@ -103,9 +120,10 @@ module Nabu
         case key.downcase
         when "user-agent"
           if in_rules
-            groups << Group.new(agents: agents, rules: rules)
+            groups << Group.new(agents: agents, rules: rules, crawl_delay: delay)
             agents = []
             rules = []
+            delay = nil
             in_rules = false
           end
           agents << value.downcase
@@ -116,11 +134,22 @@ module Nabu
           rules << Rule.new(allow: key.casecmp?("allow"), path: normalize(value), line_number: number,
                             text: raw.strip)
         when "sitemap" then nil # a file-wide line, no group's
-        else in_rules = true # Crawl-delay and the like close the agent lines
+        when "crawl-delay"
+          in_rules = true # closes the agent lines, like a rule
+          seconds = seconds(value)
+          delay = [delay, seconds].compact.max if seconds && !agents.empty?
+        else in_rules = true # any other group line closes the agent lines too
         end
       end
-      groups << Group.new(agents: agents, rules: rules) unless agents.empty?
+      groups << Group.new(agents: agents, rules: rules, crawl_delay: delay) unless agents.empty?
       groups
+    end
+
+    # A Crawl-delay value as seconds: a non-negative number, else nil.
+    def seconds(value)
+      return nil unless value.match?(/\A\d+(?:\.\d+)?\z/)
+
+      Float(value)
     end
 
     def normalize(path) = path.gsub(/%[0-9a-fA-F]{2}/, &:upcase)

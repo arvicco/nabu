@@ -10,3 +10,21 @@ files:
     reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
     whole: true
     trim: none
+  - path: zenodo-robots.txt
+    refetchable: false
+    provenance: raw-get
+    reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
+    whole: true
+    trim: none
+  - path: clarin-si-robots.txt
+    refetchable: false
+    provenance: raw-get
+    reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
+    whole: true
+    trim: none
+  - path: runesdb-robots.txt
+    refetchable: false
+    provenance: raw-get
+    reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
+    whole: true
+    trim: none
