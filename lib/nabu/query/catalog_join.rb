@@ -267,17 +267,28 @@ module Nabu
       # citation no successor holds stays in search. Read from the catalog
       # at query time: no index rebuild. Urns outside urn:cts: carry no
       # work.edition shape and are never hidden by this rule.
+      #
+      # The successor's work id opens the retired urn, so the two share its
+      # textgroup ("urn:cts:latinLit:phi0914", the urn up to its first dot)
+      # and the successors are read by a range on the urn index — never
+      # every document of the source for every passage (a retired Tacitus
+      # edition of 721 passages cost four seconds that way).
       def succeeded_retired_passage
         retired = Sequel[:documents]
         later = Sequel[:successor]
         held = Sequel[:successor_passage]
         suffix = Sequel.function(:substr, Sequel[:passages][:urn], Sequel.function(:length, retired[:urn]) + 1)
+        textgroup = Sequel.function(:substr, retired[:urn], 1, Sequel.function(:instr, retired[:urn], ".") - 1)
         successors = @catalog.from(Sequel[:documents].as(:successor))
                              .join(Sequel[:passages].as(:successor_passage),
                                    # unindexable on purpose, as the language below: the
                                    # successor's passage is found by its urn
                                    Sequel.function(:coalesce, held[:document_id], 0) => later[:id])
-                             .where(later[:source_id] => retired[:source_id], later[:withdrawn] => false,
+                             .where(later[:urn] > Sequel.join([textgroup, "."]))
+                             .where(later[:urn] < Sequel.join([textgroup, "/"]))
+                             # unindexable on purpose: the successors are found by the urn range
+                             .where(Sequel.function(:coalesce, later[:source_id], 0) => retired[:source_id],
+                                    later[:withdrawn] => false,
                                     later[:retired_upstream] => false, held[:withdrawn] => false,
                                     # unindexable on purpose: the successor's passage is
                                     # found by its urn, never by the language index
@@ -308,23 +319,44 @@ module Nabu
         lower = Sequel[:documents]
         higher = Sequel[:higher]
         held = Sequel[:higher_passage]
-        work = edition_work(lower[:urn])
         suffix = Sequel.function(:substr, Sequel[:passages][:urn], Sequel.function(:length, lower[:urn]) + 1)
-        editions = @catalog.from(Sequel[:documents].as(:higher))
-                           .join(Sequel[:passages].as(:higher_passage),
-                                 Sequel.function(:coalesce, held[:document_id], 0) => higher[:id])
-                           .where(higher[:urn] > Sequel.join([work, "."]))
-                           .where(higher[:urn] < Sequel.join([work, "/"]))
-                           .where(Sequel.function(:coalesce, higher[:source_id], 0) => lower[:source_id],
-                                  higher[:withdrawn] => false, higher[:retired_upstream] => false,
-                                  held[:withdrawn] => false,
-                                  Sequel.function(:coalesce, held[:language], "") => Sequel[:passages][:language])
-                           .where(held[:urn] => Sequel.join([higher[:urn], suffix]))
-                           .where(edition_work(higher[:urn]) => work)
-                           .where(version_above(higher[:urn], lower[:urn]))
-                           .where(same_translator(lower, higher))
+        editions = higher_editions(lower)
+                   .join(Sequel[:passages].as(:higher_passage),
+                         Sequel.function(:coalesce, held[:document_id], 0) => higher[:id])
+                   .where(held[:withdrawn] => false,
+                          Sequel.function(:coalesce, held[:language], "") => Sequel[:passages][:language])
+                   .where(held[:urn] => Sequel.join([higher[:urn], suffix]))
         Sequel.&({ Sequel[:sources][:adapter_class] => EDITION_COVERAGE_ADAPTERS },
                  Sequel.like(lower[:urn], "urn:cts:%"), editions.select(1).exists)
+      end
+
+      # The live, unretired editions (aliased +higher+) of +lower+'s work in
+      # its source with a higher version and the same translator — the
+      # documents the rule above looks in for a passage at the citation.
+      def higher_editions(lower)
+        higher = Sequel[:higher]
+        work = edition_work(lower[:urn])
+        @catalog.from(Sequel[:documents].as(:higher))
+                .where(higher[:urn] > Sequel.join([work, "."]))
+                .where(higher[:urn] < Sequel.join([work, "/"]))
+                .where(Sequel.function(:coalesce, higher[:source_id], 0) => lower[:source_id],
+                       higher[:withdrawn] => false, higher[:retired_upstream] => false)
+                .where(edition_work(higher[:urn]) => work)
+                .where(version_above(higher[:urn], lower[:urn]))
+                .where(same_translator(lower, higher))
+      end
+
+      # Whether either rule above can leave a passage of the document
+      # (+documents+, joined to its sources row) out of the visible set: a
+      # retired CTS edition, or a CTS edition of a reader that applies the
+      # coverage rule with a higher edition of its work to yield to. A
+      # document of which this is false keeps every live passage visible,
+      # so a caller may count its passages without reading them by urn.
+      def edition_rule_may_apply(documents = Sequel[:documents])
+        Sequel.&(Sequel.like(documents[:urn], "urn:cts:%"),
+                 Sequel.|({ documents[:retired_upstream] => true },
+                          Sequel.&({ Sequel[:sources][:adapter_class] => EDITION_COVERAGE_ADAPTERS },
+                                   higher_editions(documents).select(1).exists)))
       end
 
       # A translation by another translator is another text, not a copy:

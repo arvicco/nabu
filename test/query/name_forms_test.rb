@@ -236,7 +236,50 @@ module Query
       refute_predicate @query.run("Κροῖσος", source: "glaux"), :folded?
     end
 
+    # A Perseus-family edition with no higher edition of its work held is
+    # counted off the index like any other document; a lower edition with
+    # a higher one beside it is read by urn, and the passage the higher
+    # edition holds at the same citation leaves the count. The card is the
+    # one the rows give.
+    def test_only_an_edition_with_a_higher_one_held_is_read_by_urn
+      latin = Nabu::Store::Source.create(slug: "perseus-latin", name: "perseus-latin",
+                                         adapter_class: "Nabu::Adapters::PerseusLatin", license_class: "attribution")
+      lower = document(latin, "urn:cts:latinLit:phi0448.phi001.perseus-lat1")
+      higher = document(latin, "urn:cts:latinLit:phi0448.phi001.perseus-lat2")
+      alone = document(latin, "urn:cts:latinLit:phi0448.phi002.perseus-lat2")
+      cited = ->(doc, citation, text) { edition_passage(doc, citation, text) }
+      copied = cited.call(lower, "1.1", "Κροῖσος in libro primo")
+      kept = cited.call(lower, "9.1", "Κροῖσος in libro nono")
+      cited.call(higher, "1.1", "Κροῖσος in libro primo")
+      solo = cited.call(alone, "1.1", "Κροῖσος solus")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      Nabu::Store::SourceAggregates.set_counts!(@catalog, @catalog[:sources].select_map(:id).to_h { |id| [id, [1, 1]] })
+      Nabu::Store::SourceAggregates.index_rebuilt!(@catalog)
+
+      quick = Nabu::Query::NameForms.new(catalog: @catalog, fulltext: @fulltext)
+      read = Nabu::Query::NameForms.new(catalog: @catalog, fulltext: @fulltext, indexed_live: false)
+      [nil, "perseus-latin"].each do |slug|
+        assert_equal read.run("Κροῖσος", source: slug, limit: 50), quick.run("Κροῖσος", source: slug, limit: 50)
+      end
+      urns = quick.run("Κροῖσος", source: "perseus-latin", limit: 50).hits.map(&:urn)
+      refute_includes urns, copied.urn, "the higher edition holds the same citation"
+      assert_includes urns, kept.urn
+      ids = [copied.id, kept.id, solo.id]
+      taken, left = quick.send(:indexed_rows, ids, Set.new(ids), nil)
+      assert_equal [solo.id], taken.map { |row| row[:id] }, "the edition with no higher one is not read"
+      assert_equal [copied.id, kept.id], left
+    end
+
     private
+
+    def edition_passage(document, citation, text)
+      @sequence += 1
+      Nabu::Store::Passage.create(
+        document_id: document.id, urn: "#{document.urn}:#{citation}", sequence: @sequence, language: "grc",
+        text: text, text_normalized: Nabu::Normalize.search_form(text, language: "grc"),
+        annotations_json: "{}", content_sha_raw: "x", revision: 1
+      )
+    end
 
     # The tables Store::SourceWords writes, filled by hand: every passage
     # of +copy+'s source a copy of +of+, each source stamped current.

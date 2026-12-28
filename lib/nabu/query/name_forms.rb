@@ -58,7 +58,8 @@ module Nabu
       SNIPPET_FORK_FLOOR = 2_000_000
       # const: union size from which the visible rows are read in forked shares — a speed choice
       VISIBLE_FORK_FLOOR = 2_000
-      VISIBLE = %i[id document_id source license_class].freeze
+      # const: ids dealt to a share at a time — a speed choice, never a corpus claim
+      SHARE_RUN = 1_000
       # const: the processes the command line places a large card's snippets in — measured on the live library
       SNIPPET_WORKERS = 6
 
@@ -243,7 +244,7 @@ module Nabu
         path = @catalog.opts[:database].to_s
         pending = ForkMap.start(shares.drop(1)) do |share|
           @catalog = Store.connect(path, readonly: true)
-          visible_share(share, source, indexed).map { |row| row.values_at(*VISIBLE) }
+          packed_rows(visible_share(share, source, indexed))
         end
         first = begin
           visible_share(shares.first, source, indexed)
@@ -251,7 +252,26 @@ module Nabu
           pending.abandon
           raise
         end
-        first + pending.finish.flat_map { |rows| rows.map { |values| VISIBLE.zip(values).to_h } }
+        rows = first + pending.finish.flat_map { |packed| unpacked_rows(packed) }
+        rows.sort_by! { |row| row[:id] }
+      end
+
+      # A share's rows as they cross back from its process (as JSON,
+      # Query::ForkMap): the ids and their documents as two lists of
+      # numbers, each document's source and licence once — a row per
+      # passage carrying its two strings cost as much to send as to read.
+      def packed_rows(rows)
+        documents = rows.uniq { |row| row[:document_id] }
+                        .map { |row| row.values_at(:document_id, :source, :license_class) }
+        [rows.map { |row| row[:id] }, rows.map { |row| row[:document_id] }, documents]
+      end
+
+      def unpacked_rows((ids, document_ids, documents))
+        about = documents.to_h { |document_id, source, license_class| [document_id, [source, license_class]] }
+        ids.zip(document_ids).map do |id, document_id|
+          source, license_class = about.fetch(document_id)
+          { id: id, document_id: document_id, source: source, license_class: license_class }
+        end
       end
 
       # One share's visible rows in id order: the form-lane passages of
@@ -269,8 +289,9 @@ module Nabu
       # is live: its document comes off the passage → document index and
       # the rest off its document. Read whole as before: every other id,
       # a source not recorded current, and a document either edition rule
-      # of the visibility test may apply to (a retired or a Perseus-family
-      # edition with a CTS urn — the rules read the passage's urn).
+      # of the visibility test may apply to (a retired CTS edition, or a
+      # Perseus-family one with a higher edition of its work held — the
+      # rules read the passage's urn; CatalogJoin#edition_rule_may_apply).
       def indexed_rows(ids, indexed, source)
         return [[], ids] unless @indexed_live && !indexed.empty? && indexed_reads?
 
@@ -305,9 +326,7 @@ module Nabu
       def document_meta(ids)
         documents = Sequel[:documents]
         sources = Sequel[:sources]
-        cts = Sequel.like(documents[:urn], "urn:cts:%")
-        edition = Sequel.&(cts, Sequel.|({ documents[:retired_upstream] => true },
-                                         { sources[:adapter_class] => EDITION_COVERAGE_ADAPTERS }))
+        edition = edition_rule_may_apply(documents)
         ids.each_slice(ID_CHUNK).with_object({}) do |chunk, out|
           @catalog[:documents].join(:sources, id: documents[:source_id]).where(documents[:id] => chunk)
                               .select(documents[:id], documents[:source_id], documents[:withdrawn],
@@ -322,11 +341,21 @@ module Nabu
 
       def flag?(value) = [true, 1].include?(value)
 
+      # The shares dealt round in runs of SHARE_RUN ids at most (each share
+      # in id order): the passages read by urn — an edition's, a source behind
+      # its index — stand together in id order, and dealt in slices they
+      # all fell to one process; a run keeps a document's passages
+      # together, so a document is looked up by one share or few.
       def visible_shares(ids)
         path = @catalog.opts[:database].to_s
         forkable = @snippet_workers > 1 && ids.size >= @visible_fork_floor && ForkMap.available? &&
                    !path.empty? && File.file?(path)
-        forkable ? ids.each_slice((ids.size.to_f / @snippet_workers).ceil).to_a : [ids]
+        return [ids] unless forkable
+
+        run = [SHARE_RUN, (ids.size.to_f / @snippet_workers).ceil].min
+        shares = Array.new(@snippet_workers) { [] }
+        ids.each_slice(run).with_index { |slice, index| shares[index % @snippet_workers].concat(slice) }
+        shares.reject(&:empty?)
       end
 
       def visible_chunk(ids, source)
@@ -340,7 +369,7 @@ module Nabu
       end
 
       def documents(rows, limit)
-        counts = rows.group_by { |row| row[:document_id] }.transform_values(&:size)
+        counts = rows.map { |row| row[:document_id] }.tally
         top = counts.sort_by { |id, count| [-count, id] }.first(limit)
         return [] if top.empty?
 
