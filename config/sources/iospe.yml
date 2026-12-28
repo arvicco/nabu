@@ -1,4 +1,4 @@
-iospe:   # 02-sources row 9xx
+iospe:   # 02-sources row 970
   adapter: Nabu::Adapters::Iospe
   adopted: "2026-12-28"
   axes: [epigraphy, classical]
