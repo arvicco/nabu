@@ -1005,6 +1005,28 @@ module Nabu
           ].freeze
         }.freeze
 
+        # Third, places attributed by a CLASS the document carries (a ruled
+        # mapping of the class onto its place, never a findspot): the
+        # attributed place of composition, riding the document's own
+        # composition row with the class named in date_raw.
+        # The Quran's suras (quranic-corpus, tanzil): the traditional
+        # Meccan / Medinan class of each sura (metadata revelation_type,
+        # the Tanzil sura metadata — revealed before or after the Hijra of
+        # 622) places it at Mecca or at Medina. Pleiades 29652 (Macoraba,
+        # Mecca); Pleiades 814688 (Iathrippa, Yathrib — Medina's
+        # pre-Islamic name; the record carrying its point and its TM and
+        # Syriaca equivalences, beside the point-less 464208930 al-Madīna).
+        # The class is the tradition's, contested sura by sura (Nöldeke's
+        # chronology); it is stated, not adjudicated.
+        REVELATION_PLACES = {
+          "Meccan" => ["Mecca", "pleiades:29652"].freeze,
+          "Medinan" => ["Medina", "pleiades:814688"].freeze
+        }.freeze
+        CLASS_PLACES = {
+          "quranic-corpus" => { key: "revelation_type", places: REVELATION_PLACES, label: "sura" }.freeze,
+          "tanzil" => { key: "revelation_type", places: REVELATION_PLACES, label: "sura" }.freeze
+        }.freeze
+
         # Keys whose value is a parse-time CONJECTURE reading (the bare
         # town of a ?-marked imprint): it mints as the house's declared-
         # uncertain place claim — the town with the cataloguer's trailing
@@ -1272,6 +1294,9 @@ module Nabu
           not_before, not_after = Timeline.normalize_interval(not_before, not_after, raw: raw) if reorder
           place, place_ref, lat, lon = if shape == :archive_axes
                                          archive_place(meta, slug)
+                                       elsif (attributed = class_place(meta, slug))
+                                         raw = [raw, attributed.last].compact.join(" · ")
+                                         attributed.first(4)
                                        else
                                          place_claim(meta, key: place_key)
                                        end
@@ -1513,6 +1538,18 @@ module Nabu
         def archive_place(meta, slug)
           name, ref = Nabu::ArchiveAxes.default&.place(slug, meta["archive"])
           [name, ref, nil, nil]
+        end
+
+        # The CLASS_PLACES claim of one document: [name, ref, lat, lon,
+        # basis] for a class the rule maps ("Meccan sura → Mecca"), nil for
+        # a source without the rule or a document without a mapped class.
+        def class_place(meta, slug)
+          rule = CLASS_PLACES[slug] or return nil
+          klass = meta[rule[:key]].to_s.strip
+          name, ref = rule[:places][klass]
+          return nil if name.nil?
+
+          [name, ref, nil, nil, "#{klass} #{rule[:label]} → #{name} (the traditional class, attributed)"]
         end
 
         # A bare integer year → a one-year envelope (okhc). Anything else

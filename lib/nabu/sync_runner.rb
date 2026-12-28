@@ -736,7 +736,20 @@ module Nabu
                  Store::SilverDates.upstream(@db[:document_axes]).where(document_id: ids)) ||
         lane_dark?(live, '"facets"', @db[:document_facets].where(document_id: ids)) ||
         mapped_facets_dark?(slug, live, ids) ||
-        ruled_kinds_dark?(slug, source_id, live, ids)
+        ruled_kinds_dark?(slug, source_id, live, ids) ||
+        class_places_dark?(slug, live, ids)
+    end
+
+    # The class-place twin: a ruled class place (MetadataDates
+    # CLASS_PLACES) added for a source whose documents are unchanged meets
+    # a no-op load, and its rows keep no place. Dark when the rule covers
+    # +slug+, none of the source's own axis rows names a place, and a live
+    # document carries the class field (the LIKE ore probe).
+    def class_places_dark?(slug, live, ids)
+      rule = Store::TimelineBuilder::MetadataDates::CLASS_PLACES[slug] or return false
+      return false unless @db[:document_axes].where(document_id: ids, axis_source: slug).exclude(place_name: nil).empty?
+
+      !live.where(Sequel.like(:metadata_json, %(%"#{rule[:key]}"%))).empty?
     end
 
     # The kind-map twin of #mapped_facets_dark?: a kind_map.yml rule added

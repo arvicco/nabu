@@ -949,6 +949,27 @@ class SyncRunnerTest < Minitest::Test
                  "once projected, the ruled kind reads lit — no standing cost"
   end
 
+  # The class-place twin: a ruled class place (MetadataDates CLASS_PLACES —
+  # the Quran's Meccan / Medinan suras) added for a source whose documents
+  # are unchanged met a no-op load, and its dated rows kept no place. A
+  # source the rule covers whose axis rows carry no place, while a live
+  # document carries the class field, now reads dark and the no-op sync
+  # projects the place.
+  def test_idempotent_resync_projects_a_newly_ruled_class_place
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1], doc_metadata: { "work" => "Quran", "revelation_type" => "Meccan" })
+    runner = make_runner(registry(entry("tanzil", BreakerAdapter, wired: true)))
+    runner.sync("tanzil", parse_only: true)
+    assert_equal ["Mecca"], @db[:document_axes].select_map(:place_name)
+    @db[:document_axes].update(place_name: nil, place_ref: nil) # the rows as built before the rule
+
+    outcome = runner.sync("tanzil", parse_only: true)
+
+    assert_equal 1, outcome.load_report.skipped, "the load itself is still a no-op"
+    assert_equal ["Mecca"], @db[:document_axes].select_map(:place_name)
+    assert_equal 0, counting_metadata_date_refreshes { runner.sync("tanzil", parse_only: true) },
+                 "once projected, the class place reads lit — no standing cost"
+  end
+
   def write_kind_map(sources)
     FileUtils.mkdir_p(File.join(@root, "config"))
     FileUtils.cp(File.expand_path("../config/kind_classes.yml", __dir__), File.join(@root, "config"))
