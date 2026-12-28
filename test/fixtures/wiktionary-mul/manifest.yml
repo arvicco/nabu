@@ -14,3 +14,13 @@ files:
       the 6 complete JSONL lines with word in {A, 国, X, ᚁ, ᚠ, 𐌅},
       byte-verbatim in dump order (lines 7, 23, 160, 22497, 22644 and 49178
       of the mul split)
+  - path: descent-lines.jsonl
+    refetchable: false
+    reason: >-
+      a trim of the same held extraction as above, for the letter-descent
+      reading; a whole-file GET would download the whole extraction
+    trim: >-
+      the 16 complete JSONL character records with word in {A, अ, א, a, J,
+      Y, ⰰ, Ⱀ, 𐌀, ᚨ, 𐌁, 𑀅, ਐ, ᚲ, ሊ, 𑼄}, byte-verbatim in dump order
+      (lines 3, 138, 22334, 23667, 23875, 24064, 28953, 28985, 32273,
+      33346, 49175, 52523, 55904, 59307, 61138 and 74624 of the mul split)

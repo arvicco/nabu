@@ -266,7 +266,8 @@ module Nabu
             as: "The lens to read the query in (default any: every lens that answers).",
             limit: "Han reading lists: characters per page.",
             offset: "Han reading lists: characters skipped.",
-            tone: "Han reading lists: one pinyin tone (5 = neutral)."
+            tone: "Han reading lists: one pinyin tone (5 = neutral).",
+            descent: "true: the letter's descent across scripts (parents up, children down, each step's source)."
           }
         },
         "nabu_place" => {

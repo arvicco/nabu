@@ -42,3 +42,23 @@ and `𐌅` (Old Italic VE: letter name and transliteration).
 Re-split the held dump (`Wiktextract::Split` with code `mul`, or any
 top-level `lang_code` filter) and take the lines named above; the line
 numbers hold for the 2026-10-30 extraction only.
+
+## The letter-descent cut
+
+`descent-lines.jsonl` is a second cut from the same held split, kept
+apart so the shelf's own counts above stay as they are: 16 complete
+character records, byte-verbatim in dump order — lines 3 (`A`: the
+"From the Etruscan letter 𐌀 …, derived from the Phoenician letter 𐤀 …"
+chain), 138 (`अ`: "Ultimately from Brahmi 𑀅"), 22,334 (`א`: a
+"closely related to" clause between two descent clauses), 23,667 (`a`:
+"Modification of capital A"), 23,875 (`J`), 24,064 (`Y`: "A late
+borrowing from …"), 28,953 (`ⰰ`: "From Phoenician 𐤀 (alef) or the sign
+of the cross"), 28,985 (`Ⱀ`: "Source unknown."), 32,273 (`𐌀`: prose
+AND a structured Descendants list), 33,346 (`ᚨ`: "Inherited from the A
+(𐌀) letter …"), 49,175 (`𐌁`), 52,523 (`𑀅`: a Descendants tree with
+wordless grouping nodes), 55,904 (`ਐ`: a letter and a vowel sign, each
+with its own chain), 59,307 (`ᚲ`: "Perhaps from … or …"), 61,138 (`ሊ`:
+"Modified form of") and 74,624 (`𑼄`: "From the Pallava letter (a)",
+a letter Unicode does not encode).
+The letter-descent tests place it under the shelf's file name in a
+temporary canonical folder.

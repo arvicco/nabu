@@ -172,6 +172,7 @@ surfaces:
     probes:
       - [char, 道]
       - [char, qi]
+      - [char, 𐤀, --descent]
   etym:
     probes:
       - [etym, pater, --lang, lat]

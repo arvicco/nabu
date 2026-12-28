@@ -684,6 +684,29 @@ meanings (CDLI): sar → v. to write; n. vegetable · kiri₆ → n. garden
 in the corpus: sar 100333 · nisi 27997 · kiri₆ 8737 · …
 ```
 
+**A letter's descent across scripts** (`nabu char LETTER --descent`, the
+sign tool's `descent`) climbs from one letter to the earliest letter the
+held character entries of English Wiktionary name — the Translingual
+entries and the letter entries of every held language section — and lists the
+letters derived from it, as a tree with each letter's script. Every step
+names the entry it was read from — the entry's Descendants list, or the
+wording of its etymology ("From the Etruscan letter 𐌀 (a), from the
+Ancient Greek letter Α …, derived from the Phoenician letter 𐤀"), read
+by a small grammar that takes only the house phrasings and marks a
+hedged step ("Possibly from …"). A step is what the cited entry says,
+not a ruling; where several entries state it, all are cited. `--json`
+gives the record the Descent screen of `nabu server` draws.
+
+```
+$ bin/nabu char 𐤀 --descent
+up — to the earliest letter the entries name:
+  𐤀 ← from 𓃾 [Egyptian Hieroglyphs] — A entry, etymology
+down — 48 letters (Greek 1 · Old Italic 1 · Latin 2 · Runic 5 · …):
+  Α (A) [Greek] ← derived from 𐤀 — A entry, etymology
+    𐌀 (a) [Old Italic] ← from Α — A entry, etymology
+      A [Latin] ← descendant 𐌀 — 𐌀 entry, descendants list
+```
+
 **Place cards** (`nabu place NAME|ID`) are the library's third dimension,
 after language and time: one ancient place resolved through the local
 Pleiades gazetteer dump — title, id, place types, attested period span,

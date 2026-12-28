@@ -37,3 +37,12 @@ entries.
 
 Ranged GETs of the plain JSONL at the offsets above (each line ends at the
 next newline); the offsets hold for the 2026-10-30 extraction only.
+
+## The letter-descent cut
+
+`descent-lines.jsonl` is a second cut, from the held split of the same
+2026-10-30 extraction (cut 2026-12-28): the character records of `Ο`
+(line 95: "From Phoenician 𐤏 (ʿ, “ʿēn”)"), `Ω` (line 98: "The most common
+uppercase form is a variant of omicron (Ο) …") and `ω` (line 153: "From Ω
+curved upward."), byte-verbatim. The letter-descent tests place it under
+the shelf's file name in a temporary canonical folder.

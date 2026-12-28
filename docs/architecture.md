@@ -724,7 +724,16 @@ sign_search_stamps(key, value)
    -- function and the head of its description) and how a Han character
    -- is read (kind reading, field = cantonese | korean | vietnamese |
    -- middle-chinese | old-chinese — Cantonese from canonical/unihan's
-   -- Readings file, which the unihan shelf does not carry). weight = the
+   -- Readings file, which the unihan shelf does not carry). Script
+   -- "letter" holds a letter's descent across scripts (kind descent-up,
+   -- key = the child, sign = the parent; kind descent-down, the reverse;
+   -- field = descendants | prose; text = the edge as JSON with the shelf,
+   -- entry and urn it was read from) — every step an English Wiktionary
+   -- character entry states (Translingual and every held language
+   -- section), read by Store::SignSearchDescent from each wiktionary-*
+   -- shelf's held file (the shelves keep descendants flattened) with the
+   -- grammar of Nabu::LetterDescent; no table and no migration of its
+   -- own. weight = the
    -- glyph's character postings when built (the order of a long list).
    -- Written by Store::SignSearch wholesale (both rebuild flavours after
    -- the index, builders:refresh, `rake builders:sign_search`; a builder
@@ -748,6 +757,9 @@ sign_list_entries(list, script, number, number_key, codepoint, name, value, fiel
    -- pick a new list up; a builder file). Read by Query::SignListFacts —
    -- the Unicode card's additive `sign_lists` key and the sign lookup's
    -- sign-list lens (a list number no Unicode character encodes).
+   -- the sign screen) — one indexed read per search; the letter rows by
+   -- Query::LetterDescent (`nabu char --descent`, the tool's `descent`,
+   -- the Descent screen) — one indexed read per step of the walk.
 han_keys(codepoint, field, value, key)   -- index (field, key), (codepoint)
    -- Migration 075: the Unihan fields the dictionary shelf leaves out —
    -- kKangXi, kHanYu, kMorohashi, kSBGY, kGSR (dictionary positions),

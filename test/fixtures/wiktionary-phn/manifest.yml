@@ -13,3 +13,12 @@ files:
     trim: >-
       the 2 complete JSONL lines with word in {𐤀, 𐤀𐤁},
       byte-verbatim in dump order (lines 1 and 2 of the phn split)
+  - path: descent-lines.jsonl
+    refetchable: false
+    reason: >-
+      a second trim of the held phn split for the letter-descent reading,
+      kept apart so the shelf's own fixture stays as it is
+    trim: >-
+      the 2 complete JSONL character records with word in {𐤀, 𐤏},
+      byte-verbatim in dump order (lines 1 and 49 of the held phn split,
+      2026-10-30 extraction)

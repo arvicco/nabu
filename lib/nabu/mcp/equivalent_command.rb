@@ -107,7 +107,7 @@ module Nabu
                             max: Tools::DEFINE_MAX_LIMIT)
           ]
         },
-        "nabu_char" => { command: "char", positional: "query", options: [] },
+        "nabu_char" => { command: "char", positional: "query", options: [option("descent", kind: :flag)] },
         "nabu_concord" => {
           command: "concord", positional: "query",
           options: [

@@ -7,6 +7,7 @@ require_relative "../hieroglyphs"
 require_relative "../catalog_write_lock"
 require_relative "indexer"
 require_relative "sign_lists"
+require_relative "sign_search_descent"
 
 module Nabu
   module Store
@@ -36,6 +37,9 @@ module Nabu
     #               description, what the sign depicts (depth 1);
     #               components — the signs a description names by code
     #               ("A ripple of water (N35), written within an oval").
+    #   letter      descent-up / descent-down — a letter's parent and child
+    #               letters across scripts as the Translingual Wiktionary
+    #               entries state them (Store::SignSearchDescent).
     #
     # The build counts first and replaces in one step: every row is staged
     # in a temporary table, and only a non-empty stage replaces the index —
@@ -296,6 +300,7 @@ module Nabu
         cuneiform(catalog, list, CdliSignReadings.load_default(config: Config.new(canonical_dir)), shelves, &) if list
         signs = Hieroglyphs.load_default(config: Config.new(canonical_dir))
         hieroglyphs(signs, &) if signs
+        SignSearchDescent.each_row(catalog, canonical_dir, &)
       end
 
       # The config shape the sign lists' load_default reads.

@@ -120,6 +120,19 @@ module Nabu
       several signs share (georgian an, listed) and the nearest names on a
       miss are the unicode-name lens, tried when no other lens answers.
 
+      A LETTER'S DESCENT ACROSS SCRIPTS: --descent gives, for one letter
+      (or its code point), the chain up to the earliest letter the held
+      character entries of English Wiktionary name (the Translingual
+      entries and the letter entries of every held language section:
+      Phoenician, Ancient Greek, Gothic, Classical Syriac …), and the tree
+      down, by script — each step with the entry it was read from (its
+      shelf named), from that entry's Descendants list or from the wording
+      of its etymology
+      ("From the Etruscan letter 𐌀 (a), … derived from the Phoenician
+      letter 𐤀"). A step is what the cited entry says, not a ruling; a
+      hedged step ("Possibly from …") is marked. --json prints the record
+      the sign tool serves and the Descent screen of nabu server draws.
+
       A single glyph outside the sign blocks (a, と, 水) keeps its
       identity-first card, whose panels name its readings. With --json a
       grouped answer is the first lens's record (its keys unchanged) plus
@@ -175,6 +188,7 @@ module Nabu
         nabu char 𓅃       # the falcon — Unikemet card
         nabu char G5       # the same sign by Gardiner-style code
         nabu char 𐤀       # Phoenician ALF — the Unicode card
+        nabu char 𐤀 --descent    # the letters the entries derive from ALF, by script
         nabu char U+10D0   # Georgian AN by code point
         nabu char fehu     # the rune by a word of its Unicode name
         nabu char wen      # every Han character read wén/wěn/wèn…
@@ -204,6 +218,10 @@ module Nabu
                 desc: "Read the input in ONE lens: " \
                       "#{Nabu::Query::SignLookup::QUALIFIERS.keys.join(' · ')} " \
                       "(reading = han-reading; default any: every lens that answers, grouped)"
+    option :descent, type: :boolean, default: false,
+                     desc: "A letter's descent across scripts: the chain up to the earliest letter the held " \
+                           "Wiktionary character entries name and the tree down, by script, each step with " \
+                           "the entry it was read from"
     def char(glyph = nil)
       input = Nabu::Normalize.nfc(glyph.to_s.strip)
       if input.empty?
@@ -212,6 +230,8 @@ module Nabu
       end
 
       config = Nabu::Config.load
+      return letter_descent(config, input) if options[:descent]
+
       qualifier = char_qualifier(options[:as])
       return char_as_lens(config, input, qualifier) unless qualifier == "any"
 
@@ -1595,6 +1615,24 @@ module Nabu
         else
           say "  registry: nabu-lects not synced — the scripts-table row is unavailable"
         end
+      end
+
+      # `char --descent`: a letter's descent across scripts, the record the
+      # sign tool serves under `descent` (Query::LetterDescent) — printed,
+      # or as JSON with --json.
+      def letter_descent(config, input)
+        catalog = open_catalog(config)
+        raise Thor::Error, "char --descent: no catalogue yet — run nabu sync or nabu rebuild" unless catalog
+
+        record = Nabu::Query::LetterDescent.new(catalog: catalog, ucd: Nabu::Ucd.load_default(config: config))
+                                           .run(input)
+        if options[:json]
+          say JSON.generate(record)
+        else
+          Nabu::Query::LetterDescent.text_lines(record).each { |line| say line }
+        end
+      ensure
+        catalog&.disconnect
       end
     end
   end
