@@ -369,6 +369,7 @@ module Store
       sanhedrin = holdings("tosefta:tosefta-sanhedrin")
       assert_equal 2, sanhedrin.size
       assert_equal "witness", sanhedrin.fetch("urn:nabu:digital-mishnah-tosefta:S00040:sanhedrin")
+      assert_equal "Tosefta Sanhedrin", work("tosefta:tosefta-sanhedrin").fetch(:title)
     end
 
     # Live titles (catalogue 2026-12-23): the work takes the tractate's name
