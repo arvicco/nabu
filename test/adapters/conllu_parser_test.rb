@@ -168,6 +168,26 @@ class ConlluParserTest < Minitest::Test
                  passage.annotations["translations"])
   end
 
+  # Tundra Nenets (UD 2.19) keeps the pause-marked transcription beside
+  # `# text` under two spellings, `p_text` (the map tasks, 93) and `text_p`
+  # (the Pear Story, 77): a reading, each on its own key. The text_p block
+  # is copied verbatim from the r2.19 test split.
+  NENETS = File.join(FIXTURES, "nenets-tundra", "yrk_tundra-ud-test-head20.conllu")
+
+  def test_the_nenets_pause_transcriptions_are_readings
+    first = parse_whitelisted(NENETS, language: "yrk").first
+    assert_equal "<p> марядʼ нёʼ сивня мятюдмʼ сятаняюʼ мэв <p> сюртев <p>", first.annotations["p_text"]
+    io = StringIO.new("# doc_title = PearStory\n# sent_id = yrk_PearStory_2\n" \
+                      "# text = грушаˮ хуриˮ ?таремʼ? падярахакаков <p>\n" \
+                      "# translit = grušaʡ xuŕiʡ ?taŕemʔ? paďaraxakakow <p>\n" \
+                      "# text_p = грушаˮ хуриˮ ?таремʼ? падярахакаков <p>\n" \
+                      "# text_ru = Груши были очень зелёные.\n" \
+                      "1\ta\ta\tX\t_\t_\t0\troot\t_\t_\n\n")
+    pear = parse_whitelisted(io, language: "yrk").first
+    assert_equal "грушаˮ хуриˮ ?таремʼ? падярахакаков <p>", pear.annotations["text_p"]
+    assert_equal({ "text_ru" => "Груши были очень зелёные." }, pear.annotations["translations"])
+  end
+
   # Comment lines copied verbatim from the r2.19 Moksha JR and Komi-Permyak
   # UH train splits (no gloss comment falls inside the head-20 fixtures).
   def test_interlinear_glosses_ride_their_own_keys
