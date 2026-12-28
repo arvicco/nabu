@@ -1197,6 +1197,23 @@ class CLITest < Minitest::Test
     assert_match(/^ {2}grc\s+Ancient Greek — 5 docs$/, out, "a row of one stored code names none")
   end
 
+  # The automatic lemma rows show beside the gold ones, labelled: a language
+  # lemmatized only by machine (Classical Syriac) no longer reads as having
+  # no lemma layer at all.
+  def test_language_list_shows_automatic_lemma_rows_beside_gold
+    held = [Nabu::Query::LanguageInfo::Held.new(code: "grc", documents: 5, lemma_rows: 12, silver_lemma_rows: 40,
+                                                shelves: []),
+            Nabu::Query::LanguageInfo::Held.new(code: "syc", documents: 3, lemma_rows: 0, silver_lemma_rows: 97_046,
+                                                shelves: [])]
+    info = Struct.new(:held).new(held)
+    languages = Struct.new(:names) { def name(code) = names[code] }
+                      .new({ "grc" => "Ancient Greek", "syc" => "Classical Syriac" })
+    out, = capture_io { Nabu::CLI.new.send(:print_language_list, languages, info) }
+
+    assert_match(/^ {2}grc\s+Ancient Greek — 5 docs · 12 lemma rows · 40 automatic lemma rows$/, out)
+    assert_match(/^ {2}syc\s+Classical Syriac — 3 docs · 97,046 automatic lemma rows$/, out)
+  end
+
   # -- P90-5: the registry extension on --list + the info front door --
 
   def test_language_list_carries_the_registry_extension

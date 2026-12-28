@@ -76,6 +76,7 @@ module MCP
 
       assert_equal "Latin", latin["name"]
       assert_equal 2, latin["documents"]
+      assert_equal 0, latin["automatic_lemma_rows"], "the automatic rows ride beside the gold count"
       assert(list["rows"].any? { |row| row["code"] == "grc" })
       assert_equal "nabu language --list", list["command"]
     end

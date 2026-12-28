@@ -1408,6 +1408,9 @@ module Nabu
         corpus << "#{commas(rel.passages)} passages" if rel.passages.positive?
         say "  corpus: #{corpus.join(' · ')}" unless corpus.empty?
         say "  gold lemmas: #{commas(rel.lemma_rows)} rows (nabu search --lemma)" if rel.lemma_rows.positive?
+        if rel.silver_lemma_rows.positive?
+          say "  automatic lemmas: #{commas(rel.silver_lemma_rows)} rows (machine-lemmatized, not checked by hand)"
+        end
         if rel.shelves.empty?
           # No shelf of its own: a dictionary filed under another code may
           # answer for it (config/dictionary_pointers.yml).
@@ -1512,6 +1515,7 @@ module Nabu
         bits = []
         bits << "#{commas(entry.documents)} docs" if entry.documents.positive?
         bits << "#{commas(entry.lemma_rows)} lemma rows" if entry.lemma_rows.positive?
+        bits << "#{commas(entry.silver_lemma_rows)} automatic lemma rows" if entry.silver_lemma_rows.positive?
         (bits + entry.shelves).join(" · ")
       end
     end

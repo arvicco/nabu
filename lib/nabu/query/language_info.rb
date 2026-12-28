@@ -31,22 +31,27 @@ module Nabu
       include LectFilter
 
       Shelf = Data.define(:slug, :title, :entries)
+      SILVER_TIER = "silver"
       # P106-3 (the multi-shelf dictionary ruling, generalization 2): the dictionary GROUP — every shelf
       # whose resolved lect node is +node+ or under it, from the
       # dictionary_stats census. +node+ nil = the code resolves to no
       # registry node (or no registry): the group is the code's own shelves.
       Group = Data.define(:node, :rows, :total)
+      # +silver_lemma_rows+: the automatic (silver-tier) lemma rows, counted
+      # beside the gold +lemma_rows+ and never into them.
       Relevance = Data.define(:documents, :passages, :lemma_rows, :shelves,
-                              :reflex_edges, :edge_codes, :sources) do
+                              :reflex_edges, :edge_codes, :sources, :silver_lemma_rows) do
+        def initialize(silver_lemma_rows: 0, **rest) = super
+
         def empty?
-          documents.zero? && lemma_rows.zero? && shelves.empty? && reflex_edges.zero?
+          documents.zero? && lemma_rows.zero? && silver_lemma_rows.zero? && shelves.empty? && reflex_edges.zero?
         end
       end
       # +stored+: the stored codes the row sums (#held folds them), largest
       # first.
-      Held = Data.define(:code, :documents, :lemma_rows, :shelves, :stored) do
-        def initialize(stored: nil, **rest)
-          super(**rest, stored: stored || [rest.fetch(:code)])
+      Held = Data.define(:code, :documents, :lemma_rows, :shelves, :stored, :silver_lemma_rows) do
+        def initialize(stored: nil, silver_lemma_rows: 0, **rest)
+          super(**rest, stored: stored || [rest.fetch(:code)], silver_lemma_rows: silver_lemma_rows)
         end
       end
 
@@ -72,7 +77,7 @@ module Nabu
         Relevance.new(
           documents: documents_count(code) + (held&.documents || 0),
           passages: passages_count(code) + (held&.passages || 0),
-          lemma_rows: lemma_rows(code), shelves: shelves(code),
+          lemma_rows: lemma_rows(code), silver_lemma_rows: silver_lemma_rows(code), shelves: shelves(code),
           reflex_edges: reflex_edges(code), edge_codes: edge_codes(code),
           sources: sources
         )
@@ -98,13 +103,14 @@ module Nabu
         stored_held.group_by { |entry| LanguageAliases.canonical(entry.code) }.sort.map do |code, group|
           group = group.sort_by { |entry| [-entry.documents, -entry.lemma_rows, entry.code] }
           Held.new(code: code, documents: group.sum(&:documents), lemma_rows: group.sum(&:lemma_rows),
+                   silver_lemma_rows: group.sum(&:silver_lemma_rows),
                    shelves: group.flat_map(&:shelves), stored: group.map(&:code))
         end
       end
 
       # #held per STORED code, unfolded.
       def stored_held
-        codes = Hash.new { |hash, key| hash[key] = { documents: 0, lemma_rows: 0, shelves: [] } }
+        codes = Hash.new { |hash, key| hash[key] = { documents: 0, lemma_rows: 0, silver_lemma_rows: 0, shelves: [] } }
         held_document_counts.each do |language, count|
           codes[language][:documents] = count
         end
@@ -121,11 +127,12 @@ module Nabu
               codes[row.fetch(:language)][:lemma_rows] = row.fetch(:count)
             end
           end
+          silver_language_totals.each { |language, count| codes[language][:silver_lemma_rows] = count }
         end
         shelf_rows.each { |shelf| codes[shelf[:language]][:shelves] << shelf[:title] }
         codes.sort.map do |code, held|
-          Held.new(code: code, documents: held[:documents],
-                   lemma_rows: held[:lemma_rows], shelves: held[:shelves])
+          Held.new(code: code, documents: held[:documents], lemma_rows: held[:lemma_rows],
+                   silver_lemma_rows: held[:silver_lemma_rows], shelves: held[:shelves])
         end
       end
 
@@ -336,6 +343,26 @@ module Nabu
         end
 
         gold_lemma_rows.where(language: code).count
+      end
+
+      # The automatic rows of one code (the silver tier), off the write-time
+      # freq shelf; a pre-tier index has none.
+      def silver_lemma_rows(code)
+        return 0 unless lemma_index?
+        return Store::LemmaFrequencies.tier_language_total(@fulltext, code, tier: SILVER_TIER) if
+          Store::LemmaFrequencies.available?(@fulltext)
+        return 0 unless @fulltext[Store::Indexer::LEMMA_TABLE].columns.include?(:tier)
+
+        @fulltext[Store::Indexer::LEMMA_TABLE].where(tier: SILVER_TIER, language: code).count
+      end
+
+      def silver_language_totals
+        return Store::LemmaFrequencies.tier_language_totals(@fulltext, tier: SILVER_TIER) if
+          Store::LemmaFrequencies.available?(@fulltext)
+        return {} unless @fulltext[Store::Indexer::LEMMA_TABLE].columns.include?(:tier)
+
+        @fulltext[Store::Indexer::LEMMA_TABLE].where(tier: SILVER_TIER).group_and_count(:language)
+                                              .to_h { |row| [row.fetch(:language), row.fetch(:count)] }
       end
 
       # The card's lemma line SAYS gold (P26-0): silver (automatic) rows are

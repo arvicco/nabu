@@ -83,6 +83,7 @@ module Nabu
         return nil if held.nil?
 
         { documents: held.documents, passages: held.passages, lemma_rows: held.lemma_rows,
+          automatic_lemma_rows: held.silver_lemma_rows,
           dictionaries: held.shelves.map(&:to_h), etymology_edges: held.reflex_edges,
           sources: held.sources.map { |slug, documents| { source: slug, documents: documents } } }
       end
@@ -94,7 +95,7 @@ module Nabu
           name = lects&.lect(entry.code)&.name ||
                  ([entry.code] + entry.stored).lazy.filter_map { |code| languages.name(code) }.first
           row = { code: entry.code, name: name, documents: entry.documents, lemma_rows: entry.lemma_rows,
-                  dictionaries: entry.shelves.size }
+                  dictionaries: entry.shelves.size, automatic_lemma_rows: entry.silver_lemma_rows }
           row[:stored_as] = entry.stored unless entry.stored == [entry.code]
           row.merge(labels.names(entry.code).slice(:family, :branch)).compact
         end

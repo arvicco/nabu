@@ -97,6 +97,26 @@ module Query
       assert_equal 2, held.lemma_rows
     end
 
+    # The automatic rows are counted BESIDE the gold ones, never into them:
+    # a language whose only lemma layer is automatic (Classical Syriac's
+    # tagged corpus) must not read as having none.
+    def test_silver_lemma_rows_are_counted_beside_gold
+      make_document(source: @texts, language: "chu", urn: "urn:nabu:test:chu:1",
+                    passages: 2, lemma: "богъ")
+      make_document(source: @more, language: "syc", urn: "urn:nabu:test:syc:1",
+                    passages: 3, lemma: "ܐܠܗܐ")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext,
+                                    lemma_tiers: { "more-texts" => "silver" })
+
+      syc = info.held.find { |h| h.code == "syc" }
+      assert_equal 0, syc.lemma_rows, "no gold rows for the silver-only language"
+      assert_equal 3, syc.silver_lemma_rows, "the automatic rows are shown beside"
+      assert_equal 0, info.held.find { |h| h.code == "chu" }.silver_lemma_rows
+      assert_equal 3, info.relevance("syc").silver_lemma_rows
+      assert_equal 0, info.relevance("syc").lemma_rows
+      refute info.relevance("syc").empty?
+    end
+
     # P45-r3 (owner report: `axis romance` took ~30 s): per-language gold
     # lemma counts are a read-time PROBE against the write-time
     # lemma_frequencies shelf (P42-1) — never a live COUNT over the
