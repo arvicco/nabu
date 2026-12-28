@@ -52,22 +52,7 @@ module Nabu
       # read this text for links, so an empty list proves nothing; nil when
       # the catalogue does not hold the urn.
       def links_coverage(catalog, journal, urn)
-        held = catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
-                                 .join(:sources, id: Sequel[:documents][:source_id])
-                                 .where(Sequel[:passages][:urn] => urn)
-                                 .select(Sequel[:sources][:slug].as(:slug), Sequel[:documents][:urn].as(:document))
-                                 .first
-        held ||= catalog[:documents].join(:sources, id: Sequel[:documents][:source_id])
-                                    .where(Sequel[:documents][:urn] => urn)
-                                    .select(Sequel[:sources][:slug].as(:slug), Sequel[:documents][:urn].as(:document))
-                                    .first
-        return nil if held.nil?
-
-        names = [held[:slug], held[:document], urn]
-        scopes = journal[:link_runs].distinct.select_map(:scope).select do |scope|
-          names.include?(scope) || urn.start_with?("#{scope}:")
-        end
-        { source: held[:slug], covered: !scopes.empty?, scopes: scopes.sort }
+        Query::PassageConnections.new(catalog: catalog, journal: journal).coverage(urn)&.to_h
       end
 
       # {entries:, total:} — the dictionary entries whose citations point at
@@ -75,17 +60,15 @@ module Nabu
       # held-out licence class left out (and out of the count) unless
       # +include_restricted+.
       def cited_by_dictionaries(catalog, urn, limit:, include_restricted:)
-        result = Query::CitedBy.new(catalog: catalog).run(urn, limit: Query::CitedBy::CANDIDATE_CAP)
-        entries = result.entries
-        unless include_restricted
-          entries = entries.reject { |entry| EXCLUDED_LICENSE_CLASSES.include?(entry.license_class) }
-        end
-        rows = entries.first(limit).map do |entry|
+        withheld = include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
+        cited = Query::PassageConnections.new(catalog: catalog, journal: nil)
+                                         .cited_by(urn, limit: limit, withheld: withheld)
+        rows = cited.entries.map do |entry|
           { urn: entry.urn, headword: entry.headword, dictionary: entry.dictionary,
             dictionary_title: entry.dictionary_title, language: entry.language,
             license_class: entry.license_class, label: entry.label, gloss: entry.gloss }.compact
         end
-        { entries: with_entry_labels(catalog, rows), total: entries.size }
+        { entries: with_entry_labels(catalog, rows), total: cited.total }
       end
 
       # The works block's other holdings (nabu_show `works`), each with the

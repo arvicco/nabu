@@ -7,6 +7,7 @@
 # require it.
 require_relative "../query/parallels_explain"
 require_relative "../query/parallels_bounded"
+require_relative "../query/passage_connections"
 
 module Nabu
   class CLI < Thor
@@ -411,6 +412,7 @@ module Nabu
       raise Thor::Error, "links: unknown urn #{urn} (no catalog entry, no edges)" if result.nil?
 
       print_links(result, long: options[:long])
+      print_links_connections(catalog, journal, urn, long: options[:long], links_found: result.total.positive?)
       print_links_notes_lane(catalog, urn)
     ensure
       catalog&.disconnect
@@ -985,6 +987,42 @@ module Nabu
 
       # The `links` owner-notes lane: the urn's own notes beside its mined
       # edges (curation next to discovery), silent when unnoted.
+      # What the read page's panel shows beside the links, from the links
+      # tool's own reader (Query::PassageConnections): the dictionary
+      # entries citing the passage, and whether a link-mining run has read
+      # its source (an empty list proves nothing when none has).
+      def print_links_connections(catalog, journal, urn, long:, links_found: false)
+        connections = Nabu::Query::PassageConnections.new(catalog: catalog, journal: journal)
+        cited = connections.cited_by(urn, limit: long ? Nabu::Query::CitedBy::CANDIDATE_CAP : LINKS_COMPACT_ITEMS)
+        if cited.total.zero?
+          say "cited in dictionaries: none held cite this passage"
+        else
+          say "cited in dictionaries (#{cited.total}):"
+          cited.entries.each do |entry|
+            say "  #{entry.headword} — #{entry.dictionary_title}#{" · cited as #{entry.label}" if entry.label}"
+          end
+          hidden = cited.total - cited.entries.size
+          say "  … and #{hidden} more (--long lists all)" if hidden.positive?
+        end
+        print_links_coverage(connections.coverage(urn), links_found: links_found)
+      end
+
+      # The page's coverage line: a source no run has read is said, in the
+      # page's two forms (no links shown / links found from the other end).
+      def print_links_coverage(coverage, links_found:)
+        return if coverage.nil?
+
+        if coverage.covered
+          say "read for links by the runs over: #{coverage.scopes.join(', ')}"
+        elsif links_found
+          say "note: no link-mining run has read the texts of #{coverage.source} itself; the links above " \
+              "were found from the passages they come from"
+        else
+          say "note: no link-mining run has read the texts of #{coverage.source}, so an empty list here " \
+              "does not mean this passage has no links"
+        end
+      end
+
       def print_links_notes_lane(catalog, urn)
         rows = Nabu::Query::Notes.new(catalog: catalog).for_urn(urn)
         return if rows.empty?
