@@ -570,6 +570,7 @@ module Nabu
         @index_delta.commit!
         @aggregates&.commit!
         @landed.add(document.urn)
+        note_renumbered(document)
         # Both update flavors count as :updated; only the content-bearing one
         # also feeds the revised counter (see LoadReport#revised).
         if %i[updated_content updated_metadata].include?(outcome)
@@ -611,6 +612,17 @@ module Nabu
           @findings.add("oversized", passage.urn,
                         "#{characters} characters in one passage (reported from #{PassageLengths::THRESHOLD}); " \
                         "stored whole")
+        end
+      end
+
+      # The numbering rule's renumberings (Nabu::Document) named in the
+      # run's findings: upstream's repeated id, and the id the repeat kept.
+      def note_renumbered(document)
+        return unless @findings
+
+        document.renumbered_passages.each do |pair|
+          @findings.add("renumbered", document.urn,
+                        "upstream repeats passage id #{pair['id']}; the repeat is kept as #{pair['kept_as']}")
         end
       end
 

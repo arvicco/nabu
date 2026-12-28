@@ -1,6 +1,6 @@
 # tamilex fixtures
 
-Five whole real files from four TAMILEX edition repos
+Six whole real files from four TAMILEX edition repos
 (github.com/UHH-Tamilex/<repo>, branch main), retrieved 2026-10-12 from
 `https://raw.githubusercontent.com/UHH-Tamilex/<repo>/main/<file>`,
 unmodified. Each sits under its repo's directory name, mirroring the
@@ -12,6 +12,7 @@ canonical layout `canonical/tamilex/<repo>/`.
 | `Kuruntokai/KT1.xml` | `1b0fdf46c9e6a345258ad343661f7d4000e489fb` | Kuṟuntokai 1 (Tipputtōḷār): the `-kilavi` situation colophon, a 43-witness `listWit` (manuscripts and printed editions with their years), footnoted English with a `choice` of renderings, two wordsplits (glide/geminated/elided `c`, sandhi and simple forms, enclitic particles) and a four-`app` variant apparatus |
 | `Kuruntokai/_KTSAMPLE.xml` | `1b0fdf46c9e6a345258ad343661f7d4000e489fb` | upstream's own EMPTY poem template — skipped by discovery rule, and a ParseError ("no edition text") if parsed |
 | `Tirukkural/TK1.xml` | `1522875ea875f58651fe1322eb2ec0531b834111` | Tirukkuṟaḷ 1 (kaṭavuḷ vāḻttu): the couplet plus two commentary `<text>`s (Parimēlaḻakar, Maṇakkuṭavar) with xml:id'd paragraphs and English, a `sic`/`corr` choice, `editor role="translator"` |
+| `Tirukkural/TK1093.xml` | the box's clone, synced 2026-12-26 (copied 2026-12-28) | Tirukkuṟaḷ 1093: a copied commentary block — the paragraph id `TK1092-M1` four times and `TK1092-M2` twice; the numbering rule keeps the edition, each repeat as `.2`, `.3` … |
 | `Tolkappiyam/TolC273.xml` | `8dd962839dcc4326029c4169125926cfdbc1bc81` | Tolkāppiyam Collatikāram 273: the sūtra plus four commentaries whose prose blocks carry NO xml:id (positional citations), unpaired English edition statements, quoted verses with their own wordsplits (multi-word ambiguous readings), a bare `sic` and an `app` holding only a note |
 
 ## Upstream's delivery grains

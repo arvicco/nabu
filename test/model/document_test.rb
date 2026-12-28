@@ -98,6 +98,32 @@ class DocumentTest < Minitest::Test
     assert_match(/urn/i, error.message)
   end
 
+  # The numbering rule a reader opts into: a repeated passage id keeps the
+  # document, the repeat takes ".2" (".3" …, the next number free), and the
+  # document states every renumbering in its metadata.
+  def test_a_numbering_document_keeps_a_repeated_passage_id_as_dot_two
+    doc = build_document(number_duplicate_passages: true)
+    doc << build_passage(sequence: 0, urn: "urn:x:1") << build_passage(sequence: 1, urn: "urn:x:1")
+    doc << build_passage(sequence: 2, urn: "urn:x:1")
+    assert_equal %w[urn:x:1 urn:x:1.2 urn:x:1.3], doc.passages.map(&:urn)
+    assert_equal [{ "id" => "urn:x:1", "kept_as" => "urn:x:1.2" }, { "id" => "urn:x:1", "kept_as" => "urn:x:1.3" }],
+                 doc.metadata[Nabu::Document::RENUMBERED_KEY]
+    assert_equal(%w[urn:x:1.2 urn:x:1.3], doc.renumbered_passages.map { |pair| pair["kept_as"] })
+  end
+
+  def test_the_numbering_skips_a_number_the_document_already_holds
+    doc = build_document(number_duplicate_passages: true)
+    doc << build_passage(sequence: 0, urn: "urn:x:1") << build_passage(sequence: 1, urn: "urn:x:1.2")
+    doc << build_passage(sequence: 2, urn: "urn:x:1")
+    assert_equal %w[urn:x:1 urn:x:1.2 urn:x:1.3], doc.passages.map(&:urn)
+  end
+
+  def test_a_plain_document_states_no_renumbering
+    doc = build_document << build_passage(sequence: 0)
+    assert_empty doc.renumbered_passages
+    refute doc.metadata.key?(Nabu::Document::RENUMBERED_KEY)
+  end
+
   def test_duplicate_passage_sequence_rejected
     doc = build_document << build_passage(sequence: 0)
     error = assert_raises(Nabu::ValidationError) { doc << build_passage(sequence: 0, urn: "urn:x:other") }

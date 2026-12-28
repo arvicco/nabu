@@ -121,8 +121,13 @@ module Nabu
       end
 
       def build(units, urn:, path:, metadata:, tokens:, apparatus:)
+        # The numbering rule (Nabu::Document): upstream's editions repeat a
+        # block id now and then (Tirukkural TK1092 and TK1093, the box's
+        # clone of 2026-12-26: TK1093 carries "TK1092-M1" four times, a
+        # copied block); one repeat no longer costs the whole edition.
         document = Document.new(urn: urn, language: LANGUAGE, title: metadata["title"],
-                                canonical_path: path, metadata: metadata.except("title").compact)
+                                canonical_path: path, metadata: metadata.except("title").compact,
+                                number_duplicate_passages: true)
         units.each_with_index do |unit, sequence|
           annotations = unit.annotations.dup
           annotations["tokens"] = tokens[unit.id] if tokens.key?(unit.id)
