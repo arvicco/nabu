@@ -801,7 +801,8 @@ works(id, key, title, language, identifiers, names, documents)  -- unique key
 work_documents(work_id, document_id, role, basis)  -- pk (work_id, document_id), index (document_id)
    -- Migration 058: the work registry (§10, "The work registry") — one
    -- row per work two or more live documents hold, one row per holding
-   -- with its role (edition / witness / translation / excerpt) and the
+   -- with its role (edition / witness / translation / excerpt /
+   -- commentary) and the
    -- identifier that put it there ("declared" for config/works.yml).
    -- Written by Store::WorkRegistry, wholesale (both rebuild flavors,
    -- builders:refresh, `rake builders:works`; a builder file, its config
@@ -1602,6 +1603,11 @@ of the Primary Chronicle's interlinear collation under "pvl", each an
 edition because each cites the collation's own column.line, so `nabu
 align pvl 0.1` lines them up); a declared urn the catalog lacks is
 reported, never an error.
+
+A declared COMMENTARY (role commentary in config/works.yml — Michael of
+Ephesus on the Nicomachean Ethics) joins the commented work without union,
+like a witness: it keeps its own work, where it is an edition, and holds
+the commented work as its commentary.
 
 Roles: declared > witness (a composite's tablet) > excerpt (GLAUx's split
 documents, LASLA's one-book documents) > translation (a holding whose
