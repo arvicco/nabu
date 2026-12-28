@@ -534,8 +534,9 @@ module Nabu
       # stretch (measured 2026-12-28 on the live index: 18 bounded reads of
       # a rare phrase cost about 10 ms, one filtered read of its few
       # hundred matches under 1 ms; "love", 1 M matches, 9 ms bounded
-      # against 190 ms filtered)
-      FEW_MATCHES = 20_000
+      # against 190 ms filtered; the test whether a term is rare reads at
+      # most this many postings, so it stays small)
+      FEW_MATCHES = 2_000
 
       # The keys a tier adds to a filter set (TierScope.build).
       TIER_FILTER_KEYS = %i[exclude_sources only_sources].freeze
@@ -1652,7 +1653,8 @@ module Nabu
         # A rare term: its whole match list is shorter than a stretch read
         # costs, so one read kept to the stretches by an OR of rowid ranges
         # counts it (each bounded read re-parses the MATCH and seeks again).
-        return dataset.where(rowid_ranges(@rowid_segments)).count if few_matches?(dataset)
+        rare = rare_count(dataset)
+        return rare if rare
 
         @rowid_segments.sum do |low, high|
           part = rowid_window(dataset, low - 1, high)
@@ -1660,11 +1662,25 @@ module Nabu
         end
       end
 
-      # rowid inside one of +segments+ ([[low, high]], high nil = open).
-      def rowid_ranges(segments)
+      # rowid (or +column+) inside one of +segments+ ([[low, high]], high
+      # nil = open).
+      def rowid_ranges(segments, column = "rowid")
         Sequel.|(*segments.map do |low, high|
-          high ? Sequel.lit("rowid BETWEEN ? AND ?", low, high) : Sequel.lit("rowid >= ?", low)
+          high ? Sequel.lit("#{column} BETWEEN ? AND ?", low, high) : Sequel.lit("#{column} >= ?", low)
         end)
+      end
+
+      # The tier count of a rare match in ONE statement: the first
+      # FEW_MATCHES + 1 matches read, counted whole and inside the
+      # segments; the inside count when the whole was read, else nil (a
+      # common term, counted stretch by stretch).
+      def rare_count(dataset)
+        few = self.class::FEW_MATCHES
+        head = dataset.select(Sequel.lit("rowid").as(:hit)).limit(few + 1)
+        inside = Sequel.case([[rowid_ranges(@rowid_segments, "hit"), 1]], 0)
+        row = @fulltext.from(Sequel.as(head, :head))
+                       .select(Sequel.function(:count).*.as(:read), Sequel.function(:sum, inside).as(:inside)).first
+        row[:read] <= few ? row[:inside].to_i : nil
       end
 
       def lane_posting_page(lane, after_rowid:, page_size:, index_match:)
