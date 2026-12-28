@@ -97,6 +97,88 @@ class GitFetchTest < Minitest::Test
     assert_equal first_vanish, manifest.fetch("alpha.txt")
   end
 
+  # --- a document that vanishes inside an edited file ---------------------
+
+  # The adapter's identity check for the tests: each "id:<x>" line of a
+  # .txt file is one document id.
+  def keeper
+    Nabu::GitFetch::EditKeeper.new(
+      watch: ->(rel) { rel.end_with?(".txt") },
+      ids: ->(_rel, path) { File.read(path).scan(/^id:(\S+)/).flatten }
+    )
+  end
+
+  def test_an_edit_that_drops_a_document_keeps_the_old_version_in_the_attic
+    make_repo("alpha.txt" => "id:a\ntext\n", "beta.txt" => "id:b\n")
+    sync!
+    commit_upstream("alpha.txt" => "the wrapper is gone\ntext\n")
+    vanished_at = head(@upstream)
+
+    result = sync!(edit_keeper: keeper)
+
+    assert_equal ["alpha.txt"], result.kept_edits
+    assert_equal "id:a\ntext\n", File.read(File.join(@attic, "alpha.txt")), "the old version, as held"
+    assert_equal "the wrapper is gone\ntext\n", File.read(File.join(@dir, "alpha.txt")), "the live tree follows upstream"
+    assert_equal vanished_at, JSON.parse(File.read(File.join(@attic, ".attic.json"))).fetch("alpha.txt")
+  end
+
+  def test_an_edit_that_drops_one_of_several_documents_keeps_the_old_version
+    make_repo("pair.txt" => "id:a\nid:b\n")
+    sync!
+    commit_upstream("pair.txt" => "id:a\n")
+
+    assert_equal ["pair.txt"], sync!(edit_keeper: keeper).kept_edits
+  end
+
+  def test_an_edit_that_keeps_its_documents_or_renames_one_keeps_nothing
+    make_repo("alpha.txt" => "id:a\nold\n", "beta.txt" => "id:b\n", "notes.md" => "id:n\n")
+    sync!
+    commit_upstream("alpha.txt" => "id:a\nnew\n", "beta.txt" => "id:b2\n", "notes.md" => "gone\n")
+
+    result = sync!(edit_keeper: keeper)
+
+    assert_empty result.kept_edits, "text kept, a re-identified document, an unwatched file: no vanishing"
+    refute File.exist?(File.join(@attic, "alpha.txt"))
+  end
+
+  def test_an_edit_never_overwrites_an_attic_copy
+    make_repo("alpha.txt" => "id:a\n", "beta.txt" => "id:b\n")
+    sync!
+    commit_upstream("alpha.txt" => "nothing\n")
+    sync!(edit_keeper: keeper)
+    commit_upstream("alpha.txt" => "id:a\nagain\n")
+    sync!(edit_keeper: keeper)
+    commit_upstream("alpha.txt" => "nothing again\n")
+
+    assert_empty sync!(edit_keeper: keeper).kept_edits
+    assert_equal "id:a\n", File.read(File.join(@attic, "alpha.txt")), "first copy wins"
+  end
+
+  # The one-time backfill over a range already merged: the same rule,
+  # the old side read from the commit the range starts at.
+  def test_the_backfill_keeps_a_document_dropped_inside_an_already_merged_range
+    make_repo("alpha.txt" => "id:a\n", "beta.txt" => "id:b\n")
+    sync!
+    from = head(@dir)
+    commit_upstream("alpha.txt" => "nothing\n")
+    commit_upstream("beta.txt" => "id:b\nmore\n")
+    sync!
+
+    kept = Nabu::GitFetch.keep_vanished_edits!(dir: @dir, attic_dir: @attic, from: from, keeper: keeper)
+
+    assert_equal ["alpha.txt"], kept
+    assert_equal "id:a\n", File.read(File.join(@attic, "alpha.txt"))
+    assert_equal head(@dir), JSON.parse(File.read(File.join(@attic, ".attic.json"))).fetch("alpha.txt")
+    assert_empty Nabu::GitFetch.keep_vanished_edits!(dir: @dir, attic_dir: @attic, from: from, keeper: keeper),
+                 "a second run is a no-op"
+  end
+
+  def test_the_backfill_finds_its_start_by_date
+    make_repo("alpha.txt" => "id:a\n", "beta.txt" => "id:b\n")
+    sync!
+    assert_equal head(@dir), Nabu::GitFetch.commit_before(dir: @dir, date: "2090-01-01")
+  end
+
   def test_a_rename_is_not_a_scrapping_and_attics_nothing
     make_repo("alpha.txt" => "alpha v1\n", "beta.txt" => "beta\n")
     sync!
@@ -592,10 +674,10 @@ class GitFetchTest < Minitest::Test
 
   private
 
-  def sync!(guard: nil, progress: nil, ref: nil, sparse: nil, reset_on_divergence: false)
+  def sync!(guard: nil, progress: nil, ref: nil, sparse: nil, reset_on_divergence: false, edit_keeper: nil)
     Nabu::GitFetch.sync!(repo_url: @upstream, dir: @dir, attic_dir: @attic,
                          progress: progress, guard: guard, ref: ref, sparse: sparse,
-                         reset_on_divergence: reset_on_divergence)
+                         reset_on_divergence: reset_on_divergence, edit_keeper: edit_keeper)
   end
 
   # Upstream force-pushes a NEW ROOT commit carrying exactly +files+ (every

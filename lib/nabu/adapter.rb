@@ -377,9 +377,11 @@ module Nabu
       end
       result = GitFetch.sync!(
         repo_url: repo_url, dir: workdir, attic_dir: File.join(workdir, ATTIC_DIRNAME),
-        progress: progress, ref: ref, sparse: sparse, subtree: subtree, relocation: relocation, guard: guard
+        progress: progress, ref: ref, sparse: sparse, subtree: subtree, relocation: relocation, guard: guard,
+        edit_keeper: edit_keeper
       )
-      notes = [relocation_notes(result.relocation), attic_notes(result.atticked)].compact
+      notes = [relocation_notes(result.relocation), attic_notes(result.atticked),
+               kept_edit_notes(result.kept_edits)].compact
       FetchReport.new(sha: result.sha, fetched_at: Time.now, notes: notes.empty? ? nil : notes.join("; "))
     rescue Shell::Error => e
       raise FetchError, "#{manifest.id} fetch failed for #{repo_url} into #{workdir}: #{e.message}"
@@ -433,6 +435,36 @@ module Nabu
       return nil if atticked.empty?
 
       "atticked #{atticked.size} upstream-deleted file(s)"
+    end
+
+    # FetchReport.notes fragment for the edited files whose old version the
+    # fetch kept (GitFetch::EditKeeper); nil when none.
+    def kept_edit_notes(kept)
+      return nil if kept.nil? || kept.empty?
+
+      "kept #{kept.size} edited file(s) whose document vanished"
+    end
+
+    public
+
+    # The identity check that lets a git fetch keep the old version of an
+    # edited file whose edit drops a document (GitFetch::EditKeeper,
+    # architecture §8): nil — no check — by default; an adapter whose
+    # documents can vanish inside a file that stays returns one.
+    def edit_keeper = nil
+
+    # The one-time backfill of that rule over a range the clone at
+    # +workdir+ already merged: every edit since the clone's last commit
+    # before +since+ (a date). Returns the relative paths newly kept in the
+    # attic; nothing for an adapter without a keeper.
+    def keep_vanished_edits!(workdir, since:)
+      keeper = edit_keeper or return []
+
+      from = GitFetch.commit_before(dir: workdir, date: since)
+      GitFetch.keep_vanished_edits!(dir: workdir, attic_dir: File.join(workdir, ATTIC_DIRNAME), from: from,
+                                    keeper: keeper)
+    rescue Shell::Error => e
+      raise FetchError, "#{manifest.id} backfill failed in #{workdir}: #{e.message}"
     end
   end
 end

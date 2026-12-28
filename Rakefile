@@ -511,6 +511,34 @@ namespace :passages do
   end
 end
 
+# The one-time backfill of the edited-file attic rule (architecture §8,
+# GitFetch::EditKeeper): every edit the source's clone merged since its last
+# commit before SINCE is checked, and the old version of a file whose edit
+# dropped a document goes to the attic. Writes canonical/<slug>/.attic only,
+# under the source's fetch lock; the document returns at the source's next
+# load (`bin/nabu sync <slug> --parse-only`). Idempotent.
+namespace :attic do
+  desc "Keep in the attic the old version of every file an edit emptied of its document since SINCE (a date)"
+  task :keep_edits, %i[slug since] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    slug = args[:slug] or abort 'usage: rake "attic:keep_edits[slug,YYYY-MM-DD]"'
+    since = args[:since] or abort 'usage: rake "attic:keep_edits[slug,YYYY-MM-DD]"'
+    config = Nabu::Config.load
+    entry = Nabu::SourceRegistry.load(config.sources_path)[slug] or abort "attic: unknown source #{slug}"
+    adapter = entry.build_adapter
+    abort "attic: #{slug} declares no edit check (Adapter#edit_keeper)" unless adapter.edit_keeper
+    kept = Nabu::FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) do
+      adapter.keep_vanished_edits!(config.source_workdir(slug), since: since)
+    end
+    puts "attic: #{slug}: kept #{kept.size} edited file(s) whose document vanished since #{since}"
+    kept.each { |rel| puts "  #{rel}" }
+  rescue Nabu::Error => e
+    abort e.message
+  end
+end
+
 # The clarify lane (nabu_clarify's title index) re-derived standalone over
 # the live catalog — a STAGE re-derive (the reconcile_stages! path the
 # incremental rebuild takes), never a full reindex: it reads only names

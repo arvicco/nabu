@@ -482,6 +482,35 @@ class PapyriTest < Minitest::Test
     end
   end
 
+  # An edit that drops the document a file held (upstream's re-edition of
+  # SB 6 9085 lost its edition wrapper): the fetch keeps the old version in
+  # the attic, and discovery replays its document as retained. Two real
+  # files stand for the two versions: a wrapped edition, then the unwrapped
+  # 17847.xml committed over it at the same path.
+  def test_fetch_keeps_the_old_version_of_an_edit_that_drops_its_document
+    Dir.mktmpdir do |root|
+      upstream = File.join(root, "upstream")
+      make_git_repo(upstream)
+      wrapped = File.join(EXEMPLARS, "DDbDP/25/25457.xml")
+      commit_file(upstream, "DDbDP/17/17847.xml", File.binread(wrapped))
+      workdir = File.join(root, "work")
+      adapter = papyri_pointing_at(upstream)
+      adapter.fetch(workdir)
+      held = adapter.discover(workdir).map(&:id)
+      assert_equal ["urn:nabu:ddbdp:aegyptus:89:240"], held
+
+      commit_file(upstream, "DDbDP/17/17847.xml", File.binread(File.join(EXEMPLARS, "DDbDP/17/17847.xml")))
+      report = adapter.fetch(workdir)
+
+      assert_empty adapter.discover(workdir).to_a, "the live file no longer yields a document"
+      assert_equal File.binread(wrapped), File.binread(File.join(workdir, ".attic/DDbDP/17/17847.xml"))
+      retained = adapter.discover_with_attic(workdir).to_a
+      assert_equal held, retained.map(&:id)
+      assert retained.first.metadata[Nabu::Adapter::RETAINED_KEY]
+      assert_includes report.notes, "kept 1 edited file(s) whose document vanished"
+    end
+  end
+
   def test_fetch_wraps_shell_failure_in_fetch_error
     Dir.mktmpdir do |root|
       workdir = File.join(root, "work")
@@ -523,6 +552,14 @@ class PapyriTest < Minitest::Test
     File.write(File.join(dir, "readme.txt"), "idp.data\n")
     git(dir, "add", ".")
     git(dir, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "seed")
+  end
+
+  def commit_file(dir, relative, bytes)
+    path = File.join(dir, relative)
+    FileUtils.mkdir_p(File.dirname(path))
+    File.binwrite(path, bytes)
+    git(dir, "add", ".")
+    git(dir, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "edit #{relative}")
   end
 
   def git(dir, *)
