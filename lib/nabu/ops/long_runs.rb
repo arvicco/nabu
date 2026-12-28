@@ -43,6 +43,9 @@ module Nabu
     #   lemma     `nabu lemma-enrich LANGUAGE` (scope the language)
     #   reuse     `nabu reuse build SCOPE`
     #   maintain  `nabu index maintain` (scope corpus)
+    #   index     `nabu index refresh SLUG --accept-long`: one source's
+    #             index slice, priced from its last refresh stages in the
+    #             ledger (LongRuns.index_price)
     #   sync      `nabu sync SLUG --accept-long`: the first, fetching read
     #             of a source that is no paced crawl (an indexed wikisource
     #             read page by page), priced from the adapter's own
@@ -102,9 +105,9 @@ module Nabu
       TRANSIENT = "limit:"
 
       # The kinds `nabu runs start` starts.
-      STARTABLE = %w[crawl load embed lemma reuse maintain sync].freeze
+      STARTABLE = %w[crawl load embed lemma reuse maintain sync index].freeze
       # The kinds whose run is one `bin/nabu` command in a StepRun.
-      COMMAND_KINDS = %w[embed lemma reuse maintain sync].freeze
+      COMMAND_KINDS = %w[embed lemma reuse maintain sync index].freeze
       # The refusal line's head for a starter the rule does not admit.
       OWNER_ONLY = "long runs are started by the owner"
       BIN = File.join(DetachedSpawn::ROOT, "bin", "nabu")
@@ -310,6 +313,7 @@ module Nabu
       def self.command_price(ledger, kind:, scope:, owed: nil)
         case kind
         when "embed" then embed_price(ledger, owed)
+        when "index" then index_price(ledger, scope)
         when "maintain"
           seconds = Nabu::IndexWatcher.ledger_estimate(ledger, kind: Nabu::Store::IndexMaintenance::KIND) if ledger
           return Price.new(seconds: seconds, note: "ledger: the last index maintain run") if seconds
@@ -348,6 +352,22 @@ module Nabu
                         "adapter's own declaration) — the fetch alone; the answers' own time and the load after it " \
                         "are not in it")
       end
+
+      # An index run's price: the source's last index refresh stages
+      # (IndexWatcher::REFRESH_STAGES under the sync kind — a sync's index
+      # step and `index refresh` record the same stages), latest per stage.
+      def self.index_price(ledger, scope)
+        rows = ledger ? Nabu::Store::StageTimings.latest_per_stage(ledger, kind: "sync") : []
+        rows = rows.select { |row| row[:scope] == scope && Nabu::IndexWatcher::REFRESH_STAGES.include?(row[:stage]) }
+        seconds = rows.sum { |row| row[:seconds].to_f }
+        unless seconds.positive?
+          return Price.new(seconds: nil, note: "unpriced — the ledger holds no index refresh timing for #{scope}")
+        end
+
+        stages = Nabu::IndexWatcher::REFRESH_STAGES & rows.map { |row| row[:stage] }
+        Price.new(seconds: seconds, note: "ledger: #{scope}'s last index refresh stages (#{stages.join(', ')})")
+      end
+      private_class_method :index_price
 
       def self.embed_price(ledger, owed)
         encode = Nabu::Eta.for(ledger, kind: Ops::EmbedTimings::KIND, scope: Ops::EmbedTimings::SCOPE,
@@ -391,6 +411,7 @@ module Nabu
         when "reuse" then [["reuse build", [BIN, "reuse", "build", scope]]]
         when "maintain" then [["index maintain", [BIN, "index", "maintain"]]]
         when "sync" then [["sync", [BIN, "sync", scope, "--accept-long"]]]
+        when "index" then [["index refresh", [BIN, "index", "refresh", scope, "--accept-long"]]]
         else raise Refused, "#{kind} is not a command kind (#{COMMAND_KINDS.join(', ')})"
         end
       end
@@ -1441,7 +1462,7 @@ module Nabu
           scope = scope.to_s.strip
           case kind
           when "crawl" then paced!(@registry[scope] ? scope : raise(Refused, "unknown source: #{scope}"))
-          when "load", "sync" then @registry[scope] ? scope : raise(Refused, "unknown source: #{scope}")
+          when "load", "sync", "index" then @registry[scope] ? scope : raise(Refused, "unknown source: #{scope}")
           when "embed", "maintain"
             return scope if scope == "corpus"
 

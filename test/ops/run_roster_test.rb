@@ -651,4 +651,39 @@ class RunRosterTest < Minitest::Test
     assert_match(/^no start: +the crawl ledger marks every lane's cone exhausted/, text)
     assert_nil roster(full_registry).row("plain")
   end
+
+  # -- the index refreshes owed ------------------------------------------------
+
+  # A pending slice marker of a registered source, and a deferred-index
+  # source whose slice is behind its loaded text, are refreshes owed; an
+  # unregistered marker and a current deferred source are not.
+  def test_the_refresh_reader_names_pending_slices_and_deferred_sources_behind
+    fulltext_path = File.join(@root, "fulltext.sqlite3")
+    catalog_path = File.join(@root, "catalog.sqlite3")
+    catalog = Nabu::Store.connect(catalog_path)
+    Nabu::Store.migrate!(catalog)
+    catalog.disconnect
+    fulltext = Nabu::Store.connect_fulltext(fulltext_path)
+    fulltext.run(Nabu::Store::Indexer::CREATE_TABLE)
+    %w[pap gone].each { |slug| Nabu::Store::Indexer.mark_slice_pending!(fulltext, slug) }
+    fulltext.disconnect
+    behind = Nabu::SourceRegistry::Entry.new(slug: "slow", adapter_class_name: "TestAdapter", wired: true,
+                                             sync_policy: "manual", index_policy: "deferred")
+    current = Nabu::SourceRegistry::Entry.new(slug: "fresh", adapter_class_name: "TestAdapter", wired: true,
+                                              sync_policy: "manual", index_policy: "deferred")
+    reg = Nabu::SourceRegistry.new([entry("pap", NeverAdapter), behind, current])
+    probe = Nabu::Store::Indexer.method(:slice_behind?)
+    Nabu::Store::Indexer.define_singleton_method(:slice_behind?) { |_fulltext, _catalog, slug| slug == "slow" }
+
+    reader = R.refresh_reader(fulltext_path: fulltext_path, catalog_path: catalog_path, registry: reg)
+    assert_equal [%w[pap pending], %w[slow behind]], reader.call
+    block = R.refresh_block(reader.call)
+    assert_match(%r{^  pap +pending +bin/nabu runs start index pap$}, block)
+    assert_match(%r{^  slow +behind +bin/nabu runs start index slow$}, block)
+    assert_equal "", R.refresh_block([])
+    assert_empty R.refresh_reader(fulltext_path: File.join(@root, "none"), catalog_path: catalog_path,
+                                  registry: reg).call
+  ensure
+    Nabu::Store::Indexer.define_singleton_method(:slice_behind?, probe) if probe
+  end
 end

@@ -5028,9 +5028,12 @@ process group) and tracked by its card. `nabu runs start KIND SCOPE` starts:
   `Shell.stream` yields the pipe's raw BINARY chunks, and joining one
   carrying a non-ASCII byte to the result line's text once crashed the
   run after its last `DONE`, leaving the card recorded running.
-- `embed corpus`, `lemma LANGUAGE`, `reuse SCOPE`, `maintain corpus` — the
-  existing commands (`bin/nabu embed`, `lemma-enrich LANGUAGE`, `reuse
-  build SCOPE`, `index maintain`), each the one step of a detached child
+- `embed corpus`, `lemma LANGUAGE`, `reuse SCOPE`, `maintain corpus`,
+  `index SLUG` — the existing commands (`bin/nabu embed`, `lemma-enrich
+  LANGUAGE`, `reuse build SCOPE`, `index maintain`, `index refresh SLUG
+  --accept-long`; the index run priced from the source's last refresh
+  stages in the ledger, and refused beside another index writer like
+  maintain), each the one step of a detached child
   (`LongRuns::StepRun`, of which `LoadRun` is the load's case). Each asks
   the overlap table with its own admission kind (embed / lemma / reuse:
   one run per side store, refused beside a rebuild; maintain: an index

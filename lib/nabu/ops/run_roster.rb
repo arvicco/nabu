@@ -150,8 +150,11 @@ module Nabu
       # the catalog's live document count for the source, nil unknown
       # (RunRoster.documents_reader) — it bounds a backlog that has no held
       # count from before the last load (LoadBacklog.measure); nil = unread.
+      # +refreshes+: a callable returning the index refreshes owed, as
+      # [[slug, "pending" | "behind"]] (RunRoster.refresh_reader); nil = unread.
       def initialize(registry:, canonical_dir:, local_dir:, alive: ProcessProbe.method(:alive?), ledger: nil,
-                     index_state: nil, documents: nil)
+                     index_state: nil, documents: nil, refreshes: nil)
+        @refreshes = refreshes
         @registry = registry
         @canonical_dir = canonical_dir
         @local_dir = local_dir
@@ -177,6 +180,48 @@ module Nabu
         ensure
           catalog&.disconnect
         end
+      end
+
+      # The index refreshes this box owes, as [[slug, state]] sorted by
+      # slug: every registered source whose slice marker reads pending (one
+      # read of the marker table), and every deferred-index source whose
+      # slice is behind the catalog (one probe each — the few that defer).
+      # Empty when the box has no fulltext index or no catalog.
+      def self.refresh_reader(fulltext_path:, catalog_path:, registry:)
+        lambda do
+          next [] unless File.file?(fulltext_path) && File.file?(catalog_path)
+
+          fulltext = Store.connect_fulltext(fulltext_path, readonly: true)
+          catalog = Store.connect(catalog_path, readonly: true)
+          pending = if fulltext.table_exists?(Store::Indexer::SLICE_REFRESHES_TABLE)
+                      fulltext[Store::Indexer::SLICE_REFRESHES_TABLE].where(finished_at: nil).distinct
+                                                                     .select_map(:slug)
+                    else
+                      []
+                    end
+          pending = pending.select { |slug| registry[slug]&.source? }
+          behind = registry.each_source.select(&:index_deferred?).map(&:slug) - pending
+          behind = behind.select { |slug| Store::Indexer.slice_behind?(fulltext, catalog, slug) }
+          (pending.map { |slug| [slug, "pending"] } + behind.map { |slug| [slug, "behind"] }).sort
+        ensure
+          catalog&.disconnect
+          fulltext&.disconnect
+        end
+      end
+
+      # The index refreshes owed (+refreshes+), [] when unread.
+      def refreshes = @refreshes ? @refreshes.call : []
+
+      # The block naming them, each with its run; "" when none.
+      def self.refresh_block(pairs)
+        return "" if pairs.empty?
+
+        width = [pairs.map { |slug, _| slug.size }.max, 20].max
+        lines = pairs.map do |slug, state|
+          format("  %-#{width}s %-8s bin/nabu runs start index %s", slug, state, slug)
+        end
+        "index refreshes owed — each source's index slice, run on its own (the price: bin/nabu runs price index " \
+          "SLUG):\n#{lines.join("\n")}\n"
       end
 
       # The slice probe over this box's stores (the index column note),
