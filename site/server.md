@@ -93,6 +93,8 @@ once. In a terminal, the first line of
 `nabu clarify μῆνις` gives the same decision and the command for each
 reading.
 
+![The one box: μῆνις typed in the box at the top, and the Dictionary it opened, with the line "Took μῆνις as a word the dictionaries hold. Also: as a search · as a lemma" above the form, the command that gives the same answer in a terminal, the count of 11 entries in 7 dictionaries in Ancient Greek and Koine Greek, and the first sense, wrath, anger, from LSJ, the Middle Liddell and Wiktionary]({{ '/assets/img/server/box.png' | relative_url }})
+
 ## The screens
 
 The bar at the top names twelve screens. The address in the browser
@@ -199,6 +201,8 @@ once, under the entry, and says so.
 
 ![The Dictionary screen: the Latin word flamma looked up, the command that gives the same answer in a terminal under the form, then the word in five languages — Latin (a flame, a blazing fire, a Roman surname, from Lewis & Short, Georges and two dictionaries of the LEME collection), Old High German, Old Dutch, Swedish and English — each sense naming the dictionaries that give it]({{ '/assets/img/server/dictionary.png' | relative_url }})
 
+![An entry opened under "Read the entries" on the Dictionary screen: μῆνις in Liddell–Scott–Jones, its citations that the library holds made links, then its passages sense by sense — sense A, wrath, with 22 citations of which 17 are in the library, the earliest Iliad 5.34, and its first five passages oldest first (Iliad 5.34 and 1.1, Hesiod's Shield 21, Pindar's Pythian 4.159, Aeschylus' Agamemnon 701), each with its date and the word marked in its line — the entry's coverage line and its licence]({{ '/assets/img/server/dictionary-senses.png' | relative_url }})
+
 ### Signs
 
 The card of a cuneiform sign, an Egyptian hieroglyph or a Han character,
@@ -260,6 +264,8 @@ Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
 
 ![The Signs screen searching by sense: "star" typed with the choice set to Sense, the command that gives the same answer in a terminal under the form, the count of 85 signs by script, then the list grouped by script — two cuneiform signs (3×AN "star, constellation" and GU₂×NUN "evening star"), eight Egyptian hieroglyphs, the newest of them shown as boxes where the computer has no font for them, and the Han characters, 星 first, each with its code point and the gloss that matched]({{ '/assets/img/server/sign-search.png' | relative_url }})
 
+![The Signs screen on the Linear A sign 𐘀: its Unicode card (code point U+10600, name LINEAR A SIGN AB001, script, block, the Unicode version and a note on the script), what the name tells — GORILA number AB001, shared with Linear B as B001 — and the sign list's card: number AB01, value da, its Linear B counterpart 𐀅 DA, the drawing it is taken from and how often the list's corpus attests it, with the sources line naming SigLA]({{ '/assets/img/server/sign-linear-a.png' | relative_url }})
+
 ### Concordance
 
 Every line holding a word, the word in its own column with its
@@ -312,6 +318,8 @@ A sign card whose Translingual entry tells the letter's descent has a
 input as a word.
 
 ![The Descent screen: English father drawn as a tree, the command that gives the same answer in a terminal under the form, a legend of the line styles, then the line Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic \*fader, Old English fæder, Middle English fader, English father down the left, each step's related words beside it with their passage counts, and each language's registry dates in the strip on the left]({{ '/assets/img/server/descent.png' | relative_url }})
+
+![The Descent screen on a letter: Phoenician 𐤀 drawn across scripts, the command that gives the same answer in a terminal, the count of 80 letters in the descent, the legend, then the drawing — the Egyptian hieroglyph above, the Phoenician aleph marked as the letter asked, and beneath it Greek alpha, Glagolitic, Imperial Aramaic and Nabataean aleph — and the first rows of the table naming the entry that states each step]({{ '/assets/img/server/letter-descent.png' | relative_url }})
 
 ### Witnesses
 
@@ -392,6 +400,8 @@ in. A link opens Search kept to the place: type the words and only the
 texts from there are searched. On Read, a passage's findspot opens this
 card.
 
+![The Places screen on Lilybaeum: the command that gives the same answer in a terminal, the card with its Pleiades reference and link, its Trismegistos reference, kind, periods, point and credit, the documents recorded there by source, the table of documents century by century from the 4th century BCE to the 6th century CE with the undated counted apart, the link to search the texts found or written there, and the documents that name it in their findspot without a gazetteer number]({{ '/assets/img/server/place.png' | relative_url }})
+
 ### People
 
 Every passage that names a person (or a place) by name, counted exactly:
@@ -401,6 +411,8 @@ Another script or language is another name: add it under *Also as*
 (Κροῖσος, also *croesus*). The card says what it covers and what it
 cannot, lists the documents naming the person most and the first
 passages, each opening in Read, each source opening its card.
+
+![The People screen on Κροῖσος: the command that gives the same answer in a terminal, the passages and documents counted, those marked by an edition, found by lemma and by the listed forms, the forms, what the card covers and cannot, the documents naming him most — Herodotus' Histories in several editions, then Xenophon's Cyropaedia — and the first passages, each with its language, licence, source and how it was found]({{ '/assets/img/server/people.png' | relative_url }})
 
 ### Languages
 
@@ -416,6 +428,10 @@ into Search and Dictionary kept to the language, and from each stage into
 Search kept to that stage. Every language label on every screen opens the
 language's card.
 
+![The Languages screen on Latin: the command that gives the same answer in a terminal, the card with its family, its line of descent — Latin ← Proto-Italic ← Indo-European, each step a link — its research desks and note, the sources that file the code under a stage, what the library holds in Latin and the links into Search and the Dictionary]({{ '/assets/img/server/language.png' | relative_url }})
+
+![The foot of the same card: the table of Latin's stages oldest first, from Old Latin to New Latin, each with its dates and its documents, then the two registers and the documents filed under no stage]({{ '/assets/img/server/language-stages.png' | relative_url }})
+
 ### Holdings
 
 Every source the library holds, under the headings of the map of sources
@@ -427,6 +443,8 @@ its card), its dates, licence and dictionaries, and its documents fifty
 at a time, each opening in Read. A source held for private research is
 counted and named, never opened. On Read, the passage's source opens its
 card.
+
+![The Holdings screen on the SBL Greek New Testament: the command that gives the same answer in a terminal, the card with its description, its 27 documents and their passages, its passages by language, its dates and its licence, CC BY 4.0, then its 27 documents, the books from 1 Corinthians to Titus, each with its language and licence and opening in Read]({{ '/assets/img/server/holdings.png' | relative_url }})
 
 ## From the page to the command line
 
