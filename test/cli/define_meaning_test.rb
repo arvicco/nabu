@@ -104,14 +104,26 @@ class DefineMeaningTest < Minitest::Test
     end
   end
 
+  # A lexical-list rarity reads as one: Sumerian i ‘king’, written i₉ and
+  # counted three times by its glossary (Query::MeaningLookup::Listing).
+  def test_a_meaning_line_shows_the_written_form_and_the_attestations
+    listing = Nabu::Query::MeaningLookup::Listing
+    cli = Nabu::CLI.new
+    assert_equal " (written i₉ · 3 attestations)",
+                 cli.send(:meaning_listing, listing.new(written: ["i₉"], attestations: 3))
+    assert_equal " (1,210 attestations)", cli.send(:meaning_listing, listing.new(written: [], attestations: 1210))
+    assert_equal " (1 attestation)", cli.send(:meaning_listing, listing.new(written: [], attestations: 1))
+    assert_equal "", cli.send(:meaning_listing, listing.new(written: [], attestations: nil))
+  end
+
   def test_define_meaning_akkadian_king_reaches_sarru_and_malku_not_kingship
     with_shelf do
       out, _err, status = run_cli(%w[define --meaning king --lang akk])
       assert_nil status
-      assert_match(/^defined as ‘king’:\n  šarru ‘king’ — oracc-rinap-rinap5-akk, oracc-rinap-rinap5-akk-x-neoass$/,
-                   out,
-                   "the stage-tagged glossary joins its language; one line per word")
-      assert_match(/^  malku ‘prince’ — oracc-rinap-rinap5-akk$/, out)
+      sarru = "  šarru ‘king’ (written LUGAL) — oracc-rinap-rinap5-akk, oracc-rinap-rinap5-akk-x-neoass"
+      assert_includes out, "defined as ‘king’:\n#{sarru}\n",
+                      "the stage-tagged glossary joins its language; one line per word"
+      assert_match(/^  malku ‘prince’ \(written mal-ku\) — oracc-rinap-rinap5-akk$/, out)
       refute_match(/šarrūtu/, out, "kingship is not king")
     end
   end
@@ -130,7 +142,7 @@ class DefineMeaningTest < Minitest::Test
     with_shelf do
       out, _err, status = run_cli(%w[define --meaning king])
       assert_nil status
-      assert_match(/^defined as ‘king’:\n  šarru \[akk\] ‘king’ — oracc-rinap-rinap5-akk/, out)
+      assert_match(/^defined as ‘king’:\n  šarru \[akk\] ‘king’ \(written LUGAL\) — oracc-rinap-rinap5-akk/, out)
       assert_match(/^searched 6 dictionaries of every language, 3 matched: /, out)
       assert_match(/nabu define <headword> --lang <language>/, out)
     end

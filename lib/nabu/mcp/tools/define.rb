@@ -234,9 +234,11 @@ module Nabu
         lookup = Query::MeaningLookup.new(catalog: catalog, fulltext: resolve(@fulltext))
         return note(MEANING_UNINDEXED_NOTE) if lang.nil? && !lookup.indexed?
 
-        result = lookup.run(word, lang: lang, exclude_license: excluded)
+        result = lookup.run(word, lang: lang, exclude_license: excluded, listed: limit)
         json(meaning: result.word, lang: result.language,
-             headwords: result.headwords.first(limit).map { |headword| meaning_payload(headword) },
+             headwords: result.headwords.first(limit).map do |headword|
+               meaning_payload(headword, result.listing(headword))
+             end,
              total: result.headwords.size,
              searched: result.searched.size,
              matched: result.searched.select { |_, _, matched| matched.positive? }.map do |slug, language, matched|
@@ -248,9 +250,14 @@ module Nabu
         note(e.message)
       end
 
-      def meaning_payload(headword)
-        { headword: headword.headword, language: headword.language, tier: headword.tier.to_s,
-          gloss: headword.gloss, urn: headword.urn, dictionaries: headword.dictionaries }
+      # +listing+ adds the written forms and the attestation count where
+      # the glossaries give them (a lexical-list rarity reads as one).
+      def meaning_payload(headword, listing = nil)
+        row = { headword: headword.headword, language: headword.language, tier: headword.tier.to_s,
+                gloss: headword.gloss, urn: headword.urn, dictionaries: headword.dictionaries }
+        row[:written] = listing.written if listing && !listing.written.empty?
+        row[:attestations] = listing.attestations if listing&.attestations
+        row
       end
 
       def meaning_note(result, limit)

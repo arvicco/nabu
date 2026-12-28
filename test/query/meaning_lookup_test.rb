@@ -82,6 +82,45 @@ module Query
       assert_equal "prince", find(result, "malku").gloss, "the entry's own guide word stays visible"
     end
 
+    # A lexical-list rarity reads as one: its written form where it differs
+    # from the headword, and the attestations its glossaries count.
+    # DCCLT's lexical-list glossaries: Sumerian i ‘king’, written i₉ and
+    # attested three times in the project (upstream icount 3; the line the
+    # glossary lane writes from it), and lugal, the ordinary word.
+    LISTED = {
+      %w[oracc-dcclt-sux sux] => [
+        ["o0030475", "i", "king", "i — king (N)\n1. king\nforms: i₉\nattestations: 3"],
+        ["o0033341", "lugal", "king", "lugal — king (N)\n1. king\n2. master\n3. owner\nforms: lugal, lugal{mušen}\n" \
+                                      "attestations: 1210"]
+      ],
+      %w[oracc-dcclt-signlists-sux sux] => [["o0030475", "i", "king", "i — king (N)\n1. king\nforms: i₉"]]
+    }.freeze
+
+    def seed_listed
+      source = Nabu::Store::Source.first!(slug: "shelf")
+      LISTED.each do |(slug, language), entries|
+        dict = @catalog[:dictionaries].insert(source_id: source.id, slug: slug, title: slug, language: language)
+        entries.each do |entry_id, headword, gloss, body|
+          @catalog[:dictionary_entries].insert(
+            dictionary_id: dict, entry_id: entry_id, urn: "urn:nabu:dict:#{slug}:#{entry_id}", key_raw: headword,
+            headword: headword, headword_folded: Nabu::Normalize.search_form(headword, language: language),
+            gloss: gloss, body: body, content_sha256: "x", withdrawn: false
+          )
+        end
+      end
+    end
+
+    def test_a_listed_headword_shows_its_written_form_and_attestation_count
+      seed_listed
+      lookup = Nabu::Query::MeaningLookup.new(catalog: @catalog)
+      result = lookup.run("king", lang: "sux")
+      rare, common = lookup.listings([find(result, "i"), find(result, "lugal")])
+      assert_equal [["i₉"], 3], [rare.written, rare.attestations]
+      assert_equal [[], 1210], [common.written, common.attestations], "lugal is written as its headword"
+      none = lookup.listings([find(lookup.run("anger", lang: "grc"), "μῆνις")]).first
+      assert_equal [[], nil], [none.written, none.attestations], "a dictionary that counts nothing says nothing"
+    end
+
     def test_whole_word_only_kingship_is_not_king
       refute_includes headwords(lookup("king", lang: "akk")), "šarrūtu"
       refute_includes headwords(lookup("anger", lang: "grc")), "κίνδυνος", "anger never matches danger"
