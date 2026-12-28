@@ -382,6 +382,8 @@ list, counted and grouped by script — cuneiform signs, Egyptian
 hieroglyphs, Han characters — each sign a link to its own card, with
 what answered beside it (the decomposition, the gloss and the
 dictionary that gives it, the reading as spelled), a page at a time.
+A hieroglyph is also named by its Gardiner code (𓈖 N35), since most
+computers have no font for the signs added in Unicode 16.
 "water" as a sense lists the cuneiform signs whose glosses say water,
 the hieroglyphs whose function or picture is water, and the Han
 characters defined as water, the exact glosses first and, among equals,
