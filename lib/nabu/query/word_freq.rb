@@ -43,15 +43,21 @@ module Nabu
       # const: the grades a lemma list counts — the rollup holds no other
       GRADES = %w[gold silver].freeze
 
-      Row = Data.define(:word, :count, :per_million)
+      # +word+ as written (the commonest spelling of the token in the
+      # passages read; a lemma its commonest spelling), +token+ the index
+      # token counted (nil for lemmas).
+      Row = Data.define(:word, :count, :per_million, :token) do
+        def initialize(token: nil, **) = super
+      end
 
       # +read_passages+/+read_words+: what was counted; +whole+: the whole
       # scope; +passages+/+size+: the whole scope (WordScope::Count; nil for
       # lemmas); +unit+ :tokens | :attestations; +distinct+ the different
-      # words (or lemmas) counted.
+      # words (or lemmas) counted; +copies+ what the scope leaves out as
+      # copies (WordScope#copies_note).
       Result = Data.define(:status, :mode, :label, :rows, :distinct, :read_passages, :read_words, :whole,
-                           :passages, :size, :unit, :seed, :seconds, :partial) do
-        def initialize(partial: false, **) = super
+                           :passages, :size, :unit, :seed, :seconds, :partial, :copies) do
+        def initialize(partial: false, copies: nil, **) = super
       end
 
       def initialize(sample: SAMPLE)
@@ -69,7 +75,10 @@ module Nabu
         whole = sample.complete? && sample.size == passages.value
         ids = sample.ids
         rows = top(frequency, total, limit)
+        spelled = scope.spellings(rows.map(&:word), sample.streams)
+        rows = rows.map { |row| row.with(word: spelled.fetch(row.word, row.word), token: row.word) }
         Result.new(status: total.zero? ? :empty : :ok, mode: :words, label: scope.label, rows: rows,
+                   copies: scope.copies_note,
                    distinct: frequency.size, read_passages: ids.size, read_words: total, whole: whole,
                    passages: passages, size: whole ? WordScope::Count.new(value: total, exact: true) : scope.size,
                    unit: :tokens, seed: whole ? nil : seed, seconds: clock - started, partial: !sample.complete?)

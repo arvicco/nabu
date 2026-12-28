@@ -84,7 +84,7 @@ module Nabu
         record.merge(word_collocates_counts(result)).merge(
           rows: result.rows.map do |row|
             { word: row.word, together: row.together, passages: row.passages, total: row.total,
-              total_exact: row.total_exact, score: row.score.round(2) }
+              total_exact: row.total_exact, score: row.score.round(2), token: row.token }
           end
         )
       end
@@ -92,12 +92,13 @@ module Nabu
       def word_collocates_counts(result)
         {
           folded: result.term, occurrences: result.node_count.value, occurrences_exact: result.node_count.exact,
-          node_passages: result.node_passages, read_passages: result.read_passages, sampled: result.sampled?,
+          node_passages: result.node_passages, node_passages_exact: result.node_passages_exact,
+          read_passages: result.read_passages, sampled: result.sampled?,
           seed: result.seed, cap: result.cap, scope_passages: result.scope_passages.value,
           scope_words: result.size.value, scope_words_exact: result.size.exact,
           totals_sample_passages: result.sample_passages, estimated_totals: result.estimated, min: result.min,
           partial: result.partial.map(&:to_s),
-          copies: "a text held in several sources is counted in each of them; name a source to read one"
+          copies: result.copies
         }
       end
     end

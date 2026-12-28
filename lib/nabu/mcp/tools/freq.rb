@@ -109,7 +109,7 @@ module Nabu
       def freq_payload(result)
         lemmas = result.mode == :lemmas
         record = { type: "freq", status: result.status.to_s, scope: result.label,
-                   unit: lemmas ? "lemmas" : "word forms, as the search index folds them",
+                   unit: lemmas ? "lemmas" : "word forms, as written (counted as the search index folds them)",
                    counted: freq_counted(result), total: result.read_words, distinct: result.distinct,
                    whole: result.whole }
         unless lemmas
@@ -118,9 +118,11 @@ module Nabu
           record[:sample] = { passages: result.read_passages, seed: result.seed } unless result.whole
           record[:partial] = result.partial
         end
-        record[:copies] = "a text held in several sources is counted in each of them; name a source to read one"
+        record[:copies] = result.copies ||
+                          "a text held in several sources is counted in each of them; name a source to read one"
         record.merge(rows: result.rows.map do |row|
-          { (lemmas ? :lemma : :word) => row.word, count: row.count, per_million: row.per_million.round(1) }
+          shown = { (lemmas ? :lemma : :word) => row.word, count: row.count, per_million: row.per_million.round(1) }
+          row.token ? shown.merge(token: row.token) : shown
         end)
       end
 

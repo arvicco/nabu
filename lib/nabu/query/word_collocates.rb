@@ -66,7 +66,10 @@ module Nabu
       # const: a node's occurrences in the scope sample from which its lines are the sample's own — a speed choice
       NODE_COMMON = 100
 
-      Row = Data.define(:word, :together, :passages, :total, :total_exact, :score)
+      # +word+ as written (WordScope#spellings), +token+ the index token.
+      Row = Data.define(:word, :together, :passages, :total, :total_exact, :score, :token) do
+        def initialize(token: nil, **) = super
+      end
 
       # +partial+ names what the time budget cut short (empty: nothing):
       # :scope_sample (fewer scope passages drawn than asked), :node_lines
@@ -75,7 +78,9 @@ module Nabu
       Result = Data.define(:status, :word, :term, :scope, :left, :right, :measure, :min, :node_passages,
                            :read_passages, :seed, :node_count, :size, :scope_passages, :rows, :candidates,
                            :estimated, :node_from_sample, :exact_cut, :sample_passages, :seconds, :partial,
-                           :budget, :cap) do
+                           :budget, :cap, :node_passages_exact, :copies) do
+        def initialize(node_passages_exact: true, copies: nil, **) = super
+
         def sampled? = read_passages < node_passages
 
         def partial? = !partial.empty?
@@ -140,14 +145,21 @@ module Nabu
         whole = sample.complete? && sample.size == @scope.passage_count.value
         share = sample.empty? ? 0 : @scope.passage_count.value.fdiv(sample.size)
         common = !whole && frequency[term] >= NODE_COMMON && !@scope.dated?
+        node_exact = true
         if common
-          node_passages = @scope.term_passage_count(term)
-          lines = sample.ids.filter_map { |id| sample.streams[id] if sample.streams[id].include?(term) }
+          held = sample.ids.select { |id| sample.streams[id].include?(term) }
+          lines_by_id = held.to_h { |id| [id, sample.streams[id]] }
+          lines = lines_by_id.values
+          # With copies left out the index cannot count the node's passages
+          # in one statement: they are read off the sample (an estimate).
+          node_exact = !@scope.copies?
+          node_passages = node_exact ? @scope.term_passage_count(term) : (held.size * share).round
           node_count = WordScope::Count.new(value: (frequency[term] * share).round, exact: false)
         else
           ids = @scope.term_ids(term)
           node_passages = ids.size
-          lines = node_read(ids, seed, deadline)
+          lines_by_id = node_read(ids, seed, deadline)
+          lines = lines_by_id.values
           cut << :node_lines if @scope.cut?
           node_count = nil
         end
@@ -169,11 +181,13 @@ module Nabu
                   total_exact: total.exact, score: score.call(candidates[collocate], total.value))
         end
         rows = rows.sort_by { |row| [-row.score, -row.together, row.word] }.first(limit)
+        spelled = @scope.spellings(rows.map(&:word), lines_by_id)
+        rows = rows.map { |row| row.with(word: spelled.fetch(row.word, row.word), token: row.word) }
         result = Result.new(exact_cut: false, sample_passages: sample.size, status: :ok, term: term,
                             node_passages: node_passages, read_passages: lines.size, node_count: node_count,
                             size: size, scope_passages: @scope.passage_count, rows: rows, candidates: candidates.size,
                             estimated: rows.count { |row| !row.total_exact }, node_from_sample: common, seconds: 0,
-                            partial: cut, **head)
+                            partial: cut, node_passages_exact: node_exact, copies: @scope.copies_note, **head)
         [result, score]
       end
 
@@ -196,7 +210,7 @@ module Nabu
                    **head.except(:term))
       end
 
-      # The node passages read, as token streams: all of them when they
+      # The node passages read, as { passage id => token stream }: all of them when they
       # number at most the cap and hold at most the character budget; else,
       # in an order shuffled with the seed, the first ones up to the cap
       # and the budget — a uniform sample. Past the deadline the passages
@@ -216,7 +230,7 @@ module Nabu
           end
           texts = kept.sort.to_h
         end
-        @scope.streams(texts.values)
+        texts.keys.zip(@scope.streams(texts.values)).to_h
       end
 
       # { collocate => tokens in the windows } and { collocate => node
@@ -266,7 +280,7 @@ module Nabu
 
             # A count runs in several statements and each carries the time
             # given to the guard, so a row is given a third of what is left.
-            Deadline.new(deadline.remaining / 3).guard(*@scope.databases) { @scope.term_count(row.word) }
+            Deadline.new(deadline.remaining / 3).guard(*@scope.databases) { @scope.term_count(row.token || row.word) }
           rescue Deadline::Expired
             done = false
             next row

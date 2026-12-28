@@ -60,8 +60,9 @@ module MCP
       body = payload({ "urn" => "urn:t:doc" })
       assert_equal %w[freq ok], body.values_at("type", "status")
       assert_equal [10, true], body.values_at("total", "whole")
-      assert_equal([["και", 5], ["λογοσ", 3], ["θεοσ", 2]],
-                   body.fetch("rows").map { |row| row.values_at("word", "count") })
+      # Shown as written, the index token beside it.
+      assert_equal([["καί", "και", 5], ["λόγος", "λογοσ", 3], ["θεός", "θεοσ", 2]],
+                   body.fetch("rows").map { |row| row.values_at("word", "token", "count") })
       assert_in_delta 500_000.0, body.fetch("rows").first.fetch("per_million"), 0.1
       assert_equal "nabu freq urn:t:doc", body.fetch("command")
     end
@@ -83,7 +84,7 @@ module MCP
     def test_the_command_prints_the_record_and_json_is_it
       out, = with_config { capture_io { Nabu::CLI.start(%w[freq urn:t:doc]) } }
       assert_match(/frequency list of urn:t:doc — word forms/, out)
-      assert_match(/^\s+1\s+και\s+5\s+500000\.0$/, out)
+      assert_match(/^\s+1\s+καί\s+5\s+500000\.0$/, out)
       json, = with_config { capture_io { Nabu::CLI.start(%w[freq urn:t:doc --lemma --json]) } }
       assert_equal payload({ "urn" => "urn:t:doc", "lemma" => true, "limit" => 30 }).fetch("rows"),
                    JSON.parse(json).fetch("rows")
