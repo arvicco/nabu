@@ -10,10 +10,10 @@ module Query
   class SearchElsewhereTest < Minitest::Test
     include StoreTestDB
 
-    CELSUS = "Ut alimenta sanis corporibus agricultura, sic sanitatem aegris medicina promittit. " \
+    CELSUS = ("Ut alimenta sanis corporibus agricultura, sic sanitatem aegris medicina promittit. " \
              "#{'Haec nusquam quidem non est. ' * 4}Itaque medicina diuisa est, aliis rationalem artem. " \
              "#{'Quod si morbos haec causae faciunt. ' * 4}aliud in Aegypto, aliud in Gallia. " \
-             "Quibus tanto magis omnis obseruatio necessaria est."
+             "Quibus tanto magis omnis obseruatio necessaria est.").freeze
 
     def setup
       @catalog = store_test_db
