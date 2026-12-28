@@ -1,10 +1,16 @@
 sources:
   ko-wikisource-mk:
     kind: {posture: unclassified}
-    lect: {posture: identity, note: "okm IS Middle Korean, now staged okm:lmk by its
-        1447 date through the registry's ladder (journaled rule:date-band); the hanmun
-        ruby passages ride lzh, sillok's codemap precedent, no separate claim"}
-    dating: {posture: dated, note: "P78-4: 머리말 연도 = 1447 (the print year, upstream's
-        machine date) via MetadataDates :structured — one envelope per work page"}
+    lect: {posture: identity, note: "okm IS Middle Korean: the Middle Korean works (1446–1475)
+        stage okm:lmk by their composition dates through the registry's ladder (journaled
+        rule:date-band); the 1632 Tusi ŏnhae volumes are ko, staged ko:emod (1600–1893) by
+        their Index's year the same way; the Chinese original passages ride lzh, sillok's
+        codemap precedent, no separate claim"}
+    dating: {posture: dated, note: "the Yongbi ŏch'ŏn'ga: 머리말 연도 = 1447 (upstream's machine
+        date); the other Middle Korean works: each work's composition date from the handbooks
+        (class composition; Lee & Ramsey 2011 ch. 5): Sŏkpo sangjŏl 1447, Wŏrin sŏkpo 1459,
+        Hunmin chŏngŭm ŏnhae 1446–1459, Naehun 1475, Kugŭppang ŏnhae 1466; the Tusi ŏnhae
+        recut: its Index's year 1632 — all via MetadataDates :structured, one envelope per
+        document"}
     places: {posture: unplaced}
     script: {posture: implied}
