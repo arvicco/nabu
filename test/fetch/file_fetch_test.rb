@@ -90,6 +90,15 @@ class FileFetchTest < Minitest::Test
     assert_nil replay.body
   end
 
+  # A host that refuses a nameless client answered 403 to the library's
+  # default; the download says who is asking.
+  def test_the_download_names_itself
+    stub_request(:get, URL).to_return(status: 200, body: "x")
+    fetch = Nabu::FileFetch.new(url: URL, dir: @dir, filename: FILENAME, attic_dir: @attic)
+    fetch.prepare!
+    assert_requested(:get, URL) { |req| req.headers["User-Agent"].to_s.start_with?("nabu/") }
+  end
+
   def test_fresh_fetch_writes_the_file_and_pins_the_body_sha256
     stub_file("<TEI>alpha</TEI>")
     result = sync!

@@ -7,6 +7,7 @@ require "tmpdir"
 require "faraday"
 
 require_relative "../redirect_follow"
+require_relative "../version"
 
 module Nabu
   # Non-destructive single-file HTTP download — ZipFetch's sibling for
@@ -64,6 +65,10 @@ module Nabu
     class Error < Nabu::Error; end
 
     STATE_FILE = ".file-fetch.json"
+
+    # The download names itself, as every other fetcher of the library does.
+    USER_AGENT = "nabu/#{Nabu::VERSION} (personal research corpus; +https://github.com/arvicco/nabu; " \
+                 "contact: arvicco@nabu.ac)".freeze
 
     # What one completed sync did: the body's sha256 (the pin), the relative
     # paths newly copied into the attic, and whether upstream said 304 (sha
@@ -214,7 +219,8 @@ module Nabu
     def get_file(headers = conditional_headers, stream: nil)
       @progress&.call("Downloading #{@url}…\n")
       response, = RedirectFollow.get(@url, http: @http, error: Error,
-                                           headers: headers, accept: [200, 304], stream: stream,
+                                           headers: { "User-Agent" => USER_AGENT }.merge(headers),
+                                           accept: [200, 304], stream: stream,
                                            tries: RedirectFollow::TRANSIENT_TRIES)
       response
     end
