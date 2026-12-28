@@ -3115,6 +3115,17 @@ Filter-first search is its OWN MODE (owner-ruled at the P75 gate): plain
 search answers "where does this term rank corpus-wide?", and under the
 P42-2 ubiquity guard its page is a corpus-wide sample that a selective
 filter can thin to nothing — different every run, honestly noted.
+A sampled query of two or more plain words is first read as a PHRASE
+(`Query::PhraseLead`, inside a 1.5 s budget): when 5,000 or fewer
+passages hold the words in order, the holders the page's filters keep
+are ranked by bm25 (the holders alone are scored) and ordered by the
+precedence rule, they lead the page, and the sample is drawn for the
+slots left with the holders kept out of it; the note gives the count,
+or says none holds the phrase, the phrase is too common to rank, or
+the pass ran out of time (the page then is the sample as before).
+On the live library 1,332 core passages hold "in principio erat
+verbum" (2,244 in all), and the Vulgate's John 1:1 stands second, after
+PROIEL's Latin New Testament copy of the same verse.
 `search TERM --place … --scan` answers the other question — "which of
 THESE documents carry the term?" — by streaming the term's postings in
 corpus order (keyset rowid seeks, the P42-r3 sampler's own trick) and
