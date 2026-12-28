@@ -98,8 +98,23 @@ module Store
                    "only the clarify lane serves every source; the registry lanes returned nil"
     end
 
+    # Each tail lane announces its own line, so the timer of the stage line
+    # before it (the reflex closure, the postings swaps) stops where the
+    # lane starts instead of running through every lane after it.
+    def test_each_tail_lane_announces_its_own_line
+      stages = []
+      progress = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label })
+      refresh!("coptic-scriptorium", ledger: ledger, progress: progress)
+
+      %w[clarify\ lane translations\ lane token-gloss\ lane annotations\ lane gloss-lines\ lane meaning\ lane]
+        .each do |lane|
+          assert(stages.any? { |label| label.start_with?("index slice: coptic-scriptorium — the #{lane}") },
+                 "no line of its own for the #{lane}: #{stages.inspect}")
+        end
+    end
+
     # Recording only: the lanes' rows and the announced stage lines are
-    # identical with and without a ledger (the lane stages announce nothing).
+    # identical with and without a ledger.
     def test_the_recorder_leaves_the_lanes_and_the_announcements_unchanged
       runs = [nil, ledger].map do |mode|
         @fulltext.disconnect
