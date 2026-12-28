@@ -8,6 +8,7 @@ require "zlib"
 
 require_relative "../byte_progress"
 require_relative "../redirect_follow"
+require_relative "../robots_gate"
 require_relative "../fetch/wiki_fetch"
 
 module Nabu
@@ -385,7 +386,9 @@ module Nabu
         def part_meta_path = "#{part_path}.json"
 
         def head!
-          response = @http.head(@url, nil, { "User-Agent" => Nabu::WikiFetch::USER_AGENT })
+          headers = { "User-Agent" => Nabu::WikiFetch::USER_AGENT }
+          Nabu::RobotsGate.check!(@url, http: @http, headers: headers)
+          response = @http.head(@url, nil, headers)
           unless response.status == 200
             raise Nabu::FetchError, "wiktextract: HEAD #{@url} answered HTTP #{response.status}"
           end

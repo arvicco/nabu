@@ -52,6 +52,20 @@ class RunesdbLidoFetchTest < Minitest::Test
     assert_path_exists File.join(@dir, "lido", "1.xml"), "resume keeps what landed"
   end
 
+  # The harvest sends its GETs itself, so it calls the robots check before
+  # each: under the sync's open gate, the host's real robots file
+  # (`Disallow: /` for all agents) refuses the first one.
+  def test_the_harvest_passes_the_robots_check_before_each_request
+    robots = File.read(File.expand_path("../fixtures/robots/runesdb-robots.txt", __dir__), encoding: "UTF-8")
+    stub_request(:get, "https://www.runesdb.de/robots.txt").to_return(status: 200, body: robots)
+    lido = stub_request(:get, format(URL, 629)).to_return(status: 200, body: record(629))
+    error = assert_raises(Nabu::RobotsGate::Refused) do
+      Nabu::RobotsGate.during(slug: "runesdb") { sync(%w[629]) }
+    end
+    assert_match(%r{runesdb's fetch stops before requesting https://www\.runesdb\.de/lido/629}, error.message)
+    assert_not_requested lido
+  end
+
   def test_a_hard_4xx_is_an_error_not_a_hole
     stub_request(:get, format(URL, 629)).to_return(status: 403)
     assert_raises(Fetch::Error) { sync(%w[629]) }

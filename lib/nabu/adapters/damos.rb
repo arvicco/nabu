@@ -6,6 +6,7 @@ require "json"
 
 require_relative "../fetch/zip_fetch"
 require_relative "../redirect_follow"
+require_relative "../robots_gate"
 require_relative "../normalize"
 require_relative "../paced_crawl"
 
@@ -280,7 +281,9 @@ module Nabu
 
       def post_listing!(progress)
         progress&.call("DĀMOS listing (POST ajaxgetfilter)…\n")
-        response = @http.post(LISTING_URL, "", { "User-Agent" => Nabu::WikiFetch::USER_AGENT })
+        headers = { "User-Agent" => Nabu::WikiFetch::USER_AGENT }
+        Nabu::RobotsGate.check!(LISTING_URL, http: @http, headers: headers)
+        response = @http.post(LISTING_URL, "", headers)
         raise FetchError, "damos listing POST returned HTTP #{response.status}" unless response.status == 200
 
         response.body.to_s.dup.force_encoding(Encoding::UTF_8)

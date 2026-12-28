@@ -7,6 +7,7 @@ require "time"
 require "faraday"
 
 require_relative "../redirect_follow"
+require_relative "../robots_gate"
 require_relative "zip_fetch"
 require_relative "../version"
 
@@ -200,7 +201,9 @@ module Nabu
     def post_listing
       @progress&.call("Elephantine objects listing (POST showresults=15000)…\n")
       pause
-      response = @http.post("#{@base_url}/objects/index.php", "showresults=15000",
+      url = "#{@base_url}/objects/index.php"
+      Nabu::RobotsGate.check!(url, http: @http, headers: { "User-Agent" => USER_AGENT })
+      response = @http.post(url, "showresults=15000",
                             { "User-Agent" => USER_AGENT,
                               "Content-Type" => "application/x-www-form-urlencoded" })
       raise Error, "objects listing POST returned HTTP #{response.status}" unless response.status == 200
