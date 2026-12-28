@@ -55,6 +55,10 @@ module Nabu
       DICTIONARY_SLUG = "bdb-full"
       TITLE = "A Hebrew and English Lexicon of the Old Testament (Brown–Driver–Briggs, 1906) — Biblical Hebrew–English"
       LANGUAGE = "hbo"
+      # A root entry's gloss is often its leading etymological note, cut
+      # open at its first citation ("(perhaps at least formally justified
+      # as stem of …"; 277 entries): mended from the body, or nil.
+      PARSER_OPTIONS = { mend_cut_notes: true }.freeze
     end
   end
 end

@@ -9,14 +9,14 @@ require "digest"
 # AdapterConformance (the Bailly/DPD stance): manifest and licence class,
 # discover (nothing before a fetch), the rows skipped by rule, discover→parse
 # round-trip, id uniqueness/stability, NFC, the DictionaryLoader idempotency
-# contract, and the pinned zip fetch (WebMock only). Fixture: 14 real rows of
+# contract, and the pinned zip fetch (WebMock only). Fixture: 16 real rows of
 # the roman tab file (see test/fixtures/pts-ped/README.md).
 class PtsPedTest < Minitest::Test
   include StoreTestDB
 
   FIXTURES = Nabu::TestSupport.fixtures("pts-ped")
   ADAPTER = Nabu::Adapters::PtsPed
-  ENTRY_IDS = %w[a aṃsa aṃsi akka ati-ambila āraddha kasāya nibbāna bhikkhu vāseti1 vāseti].freeze
+  ENTRY_IDS = %w[a aṃsa aṃsi akka ati-ambila ābandhati āraddha āluḷa kasāya nibbāna bhikkhu vāseti1 vāseti].freeze
 
   def document
     @document ||= begin
@@ -87,6 +87,19 @@ class PtsPedTest < Minitest::Test
     assert_nil entry("nibbāna").gloss, "the article opens on its etymology section"
   end
 
+  # A note that opens with "(" and never closes with ")": upstream closes
+  # the etymology with "]" (ābandhati), or nests a bracket inside the note
+  # and leaves the parenthesis open (āluḷa). The gloss is the meaning after
+  # the note, never the note cut open.
+  def test_a_note_upstream_never_closes_is_not_the_gloss
+    assert_equal "to bind to, tie, fasten on to, hold fast",
+                 entry("ābandhati").gloss
+    assert_equal "being in motion, confusion or agitation, disturbed, agitated", entry("āluḷa").gloss
+    document.entries.each do |e|
+      refute Nabu::Query::GlossMend.cut_note?(e.gloss), "#{e.entry_id}: #{e.gloss.inspect} opens a note it never closes"
+    end
+  end
+
   def test_a_homograph_digit_leaves_the_headword_and_stays_in_the_id
     first = entry("vāseti1")
     assert_equal "vāseti", first.headword
@@ -133,7 +146,7 @@ class PtsPedTest < Minitest::Test
     urns = db[:dictionary_entries].order(:urn).select_map(%i[urn revision])
     load.call
     assert_equal urns, db[:dictionary_entries].order(:urn).select_map(%i[urn revision])
-    assert_equal 11, urns.size
+    assert_equal 13, urns.size
   end
 
   # --- fetch (WebMock only, no network) --------------------------------------
@@ -162,7 +175,7 @@ class PtsPedTest < Minitest::Test
       report = fetcher.fetch(workdir)
       assert_equal Digest::SHA256.hexdigest(body), report.sha
       assert_equal ["pts-ped:PTSPED-2021"], fetcher.discover(workdir).map(&:id)
-      assert_equal 11, fetcher.parse(fetcher.discover(workdir).first).size
+      assert_equal 13, fetcher.parse(fetcher.discover(workdir).first).size
     end
   end
 
