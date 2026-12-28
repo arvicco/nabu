@@ -109,7 +109,7 @@ module Nabu
       # 639-3 pass through.
       LANGUAGE_MAP = {
         "la" => "lat", "en" => "eng", "it" => "ita", "de" => "deu", "fr" => "fra", "ar" => "ara",
-        "he" => "heb", "el" => "ell"
+        "he" => "heb", "el" => "ell", "ru" => "rus", "uk" => "ukr"
       }.freeze
 
       PRIMARY_TAG = /\A[a-z]{2,3}\z/
@@ -118,7 +118,7 @@ module Nabu
       # The modern translation languages served as -<suffix> siblings
       # (ISO 639-3 → urn suffix). Other-language divs mint nothing.
       TRANSLATION_SUFFIXES = { "eng" => "en", "ita" => "it", "deu" => "de", "fra" => "fr", "ara" => "ar",
-                               "kat" => "ka" }.freeze
+                               "kat" => "ka", "rus" => "ru", "ukr" => "uk" }.freeze
 
       # The sibling census for discovery: the served translation languages.
       Siblings = Data.define(:translations)
