@@ -279,6 +279,11 @@ module Nabu
       HEBREW = /\p{Hebrew}/
       FINAL_ALTERNATION = { "ה" => ["א", "final aleph for the final he"],
                             "א" => ["ה", "final he for the final aleph"] }.freeze
+      # A citation's work-name token Lewis & Short writes ahead of the
+      # numbers ("Orat..3.36.145", "Rosc.28.77"; #candidate_forms).
+      WORK_TOKEN = /\A\p{L}+\.+(?=\d)/
+      # A Bekker page and column followed by the line ("1104a.3").
+      BEKKER_COLUMN = /\A(\d+[ab])\.\d+\z/
       # One lemma-bank record as a reader line: "αὐτοκράτωρ, noun,
       # masculine — <its address>" (the CLI and the assistant's tool).
       def self.lemma_bank_line(record)
@@ -1273,7 +1278,7 @@ module Nabu
         paged = paged?(entry_row_id)
         editions = paged ? @page[:editions] : {}
         existing = paged ? @page[:existing] : nil
-        rows.map do |row|
+        with_previous(rows).map do |row|
           resolved = resolve(row, editions, existing: existing)
           scan = @scan_resolver.anchor(row.fetch(:label)) if resolved.nil? && @scan_resolver
           seq = row[:sense_seq]
@@ -1336,7 +1341,7 @@ module Nabu
         # work reference there names an abstract work, not a show-able doc.
         return document_urn?(work) ? edition_urns.first : nil if citation.nil?
 
-        candidates = candidate_forms(work, citation).flat_map do |form|
+        candidates = candidate_forms(work, citation, previous: row[:previous]).flat_map do |form|
           edition_urns.map { |urn| "#{urn}:#{form}" }
         end
         existing ||= @catalog[:passages]
@@ -1367,10 +1372,57 @@ module Nabu
       # variant of the citation_forms fallback, tried in order so an exact
       # verse always wins). CTS works keep the classical chapter/section
       # fallback.
-      def candidate_forms(work, citation)
-        return citation_forms(citation) unless document_urn?(work)
+      #
+      # A CTS work's candidates, in order (each tried in every edition
+      # before the next; the exact form first, so an edition that holds the
+      # cited passage always wins), read from a study of the citations
+      # that named a held work and still missed:
+      # - the citation, then its chapter/section fallback (#citation_forms);
+      # - its first section: a chapter cited where the edition numbers
+      #   sections (Th. 4.87 → 4.87.1; Livy, Cicero's letters, Plutarch);
+      # - a continuation: a citation with fewer parts than the previous one
+      #   of the same work in the entry continues it ("Hdt. 7.134, cf. 137"
+      #   → 7.137; "Il. 5.34, 402" → 5.402), and its first section;
+      # - the reference without a work-name token Lewis & Short writes into
+      #   it ("Orat..3.36.145" → 3.36.145);
+      # - a Bekker reference's page and column without the line (Arist.
+      #   1104a3 → 1104a), for an edition divided by column.
+      def candidate_forms(work, citation, previous: nil)
+        return [citation, *%w[a b c d].map { |pada| "#{citation}#{pada}" }] if document_urn?(work)
 
-        [citation, *%w[a b c d].map { |pada| "#{citation}#{pada}" }]
+        continued = continuation(citation, previous)
+        stripped = citation.sub(WORK_TOKEN, "")
+        stripped = nil if stripped == citation || stripped.empty?
+        forms = citation_forms(citation) + ["#{citation}.1"]
+        forms += [continued, "#{continued}.1"] if continued
+        forms += citation_forms(stripped) + ["#{stripped}.1"] if stripped
+        forms += [citation, continued, stripped].compact.filter_map { |form| form[BEKKER_COLUMN, 1] }
+        forms.uniq
+      end
+
+      # +citation+ continued from +previous+ (the prior citation of the same
+      # work in the entry) when it has fewer parts: the previous one's
+      # leading parts stand before it. nil otherwise.
+      def continuation(citation, previous)
+        return nil if previous.nil?
+
+        parts = citation.split(".")
+        before = previous.split(".")
+        return nil unless parts.length < before.length && citation.match?(/\A[\d.]+[a-z]?\z/)
+
+        (before.first(before.length - parts.length) + parts).join(".")
+      end
+
+      # +rows+ (one entry's citations in order) each with :previous, the
+      # citation of the last earlier row citing the same work.
+      def with_previous(rows)
+        last = {}
+        rows.map do |row|
+          work = row[:cts_work]
+          merged = row.merge(previous: work && last[work])
+          last[work] = row[:citation] if work && row[:citation]
+          merged
+        end
       end
 
       # The citation as cited, then — for 3+-part citations — the classical
