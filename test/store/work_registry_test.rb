@@ -355,6 +355,22 @@ module Store
       assert_nil work("tosefta:tosefta-berakhot"), "one holder registers nothing"
     end
 
+    # Past Bava Batra the Vienna witness and Sefaria's Tosefta share no
+    # confirmed numbering: the witness joins the tractate as its WITNESS,
+    # never as the same edition.
+    def test_a_vienna_tractate_past_lieberman_joins_sefarias_tractate_as_its_witness
+      document("sefaria", "urn:nabu:sefaria:tosefta-sanhedrin:en:sefaria-community-translation",
+               language: "eng", title: "Tosefta Sanhedrin")
+      document("digital-mishnah-tosefta", "urn:nabu:digital-mishnah-tosefta:S00040:sanhedrin",
+               language: "hbo", title: "Tosefta Sanhedrin — Vienna",
+               metadata: { "tosefta_witness_of" => "tosefta-sanhedrin" })
+      build
+
+      sanhedrin = holdings("tosefta:tosefta-sanhedrin")
+      assert_equal 2, sanhedrin.size
+      assert_equal "witness", sanhedrin.fetch("urn:nabu:digital-mishnah-tosefta:S00040:sanhedrin")
+    end
+
     # Live titles (catalogue 2026-12-23): the work takes the tractate's name
     # from its Hebrew editions, never the Vienna witness's subtitle.
     def test_a_tosefta_tractate_is_titled_by_the_tractate_not_one_witness_subtitle

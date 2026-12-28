@@ -158,6 +158,25 @@ class DigitalMishnahToseftaTest < Minitest::Test
     sanhedrin = document("sanhedrin").metadata
     assert_nil sanhedrin["tosefta_work"]
     assert_equal "4.4", sanhedrin["dm_ref"]
+    assert_equal "tosefta-sanhedrin", sanhedrin["tosefta_witness_of"],
+                 "past Lieberman the witness names Sefaria's Tosefta tractate as the work it witnesses"
+    assert_nil meta["tosefta_witness_of"], "a tractate sharing Lieberman's numbering names the work itself"
+  end
+
+  # The 28 tractates past Bava Batra each name the tractate of Sefaria's
+  # Tosefta (its Vilna-based edition, the segment the held urns carry) as
+  # the work they witness — a witness joins the work without claiming its
+  # numbering.
+  def test_every_tractate_past_lieberman_names_the_tractate_it_witnesses
+    past = ADAPTER::TRACTATES.values.reject(&:work)
+    assert_equal 28, past.size
+    assert(past.all? { |tractate| tractate.witness_of.to_s.match?(/\Atosefta-[a-z-]+\z/) })
+    assert_equal 28, past.map(&:witness_of).uniq.size
+    { "hullin" => "tosefta-chullin", "kelim-bava-qamma" => "tosefta-kelim-kamma", "ohalot" => "tosefta-oholot",
+      "toharot" => "tosefta-tahorot", "uqtsin" => "tosefta-oktzin" }.each do |slug, segment|
+      assert_equal segment, past.find { |tractate| tractate.slug == slug }.witness_of, slug
+    end
+    assert(ADAPTER::TRACTATES.values.select(&:work).none?(&:witness_of))
   end
 
   def test_every_document_is_held_research_private_with_the_note

@@ -383,6 +383,17 @@ module Nabu
           tosefta_urns = Sequel.lit("documents.urn GLOB ?", SEFARIA_TOSEFTA_GLOB)
           rows = live(%w[sefaria]).where(tosefta_urns).select_map(%i[id urn])
           insert(rows.filter_map { |id, urn| tosefta(urn.split(":")[3])&.then { [id, _1, "same"] } })
+          tosefta_witnesses
+        end
+
+        # A Vienna tractate past Bava Batra names the Sefaria tractate it
+        # witnesses ("tosefta_witness_of"): it joins that work as a witness,
+        # never as the same numbering.
+        def tosefta_witnesses
+          rows = live(%w[digital-mishnah-tosefta]).select_map(%i[id metadata_json])
+          insert(rows.filter_map do |id, json|
+            tosefta(parse(json)["tosefta_witness_of"])&.then { [id, _1, "witness"] }
+          end)
         end
 
         def tosefta(work)
