@@ -21,12 +21,13 @@ class RenderConformanceTest < Minitest::Test
     # (--license, not --lang: P42-3 moved plain-search --lang into the MATCH,
     # where it cannot starve; license stays catalog-side and still must announce.)
     # Plain search no longer stops at an exhausted inner window: a page the
-    # filters thinned is completed by a corpus-order walk of the term's
-    # matches, so an empty page is the truth and the render says how it was
-    # reached (a walk cut by its ceiling names --scan: test/query/search_test).
-    "search: a filter-emptied page explains the walk that completed it" =>
+    # filters thinned is read from a window that held every match, or past
+    # it completed by a corpus-order walk of the term's matches, so an
+    # empty page is the truth and the render says how it was reached (a
+    # walk cut by its ceiling names --scan: test/query/search_test).
+    "search: a filter-emptied page explains how every match was read" =>
       [%w[search arma --license nc --limit 1],
-       /filters thinned the ranked window — completed by a corpus-order walk/],
+       /filters thinned the ranked window — it held every match of the term/],
     "search --near: the same announcement" =>
       [%w[search arma --near cano --lang grc --limit 1], /page may be incomplete under these filters/],
     # The lemma path walks the lemma's attestations the same way: the nc row

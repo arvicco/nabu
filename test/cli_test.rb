@@ -9818,7 +9818,7 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search arma --license nc --limit 1]) }
       assert_nil status
       assert_match(/no matches/i, out, "no nc passage carries arma — the walk proved it")
-      assert_match(/note: filters thinned the ranked window — completed by a corpus-order walk/, out)
+      assert_match(/note: filters thinned the ranked window — it held every match of the term/, out)
       refute_match(/page may be incomplete/, out, "a whole walk leaves nothing to doubt")
 
       full, _err2, = with_config(config) { run_cli(%w[search arma --lang lat --limit 1]) }

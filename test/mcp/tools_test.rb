@@ -239,8 +239,8 @@ module MCP
       refute result[:isError]
       body = payload(result)
       assert_empty body.fetch("matches")
-      assert_match(/completed by a corpus-order walk/, body.fetch("note"),
-                   "the empty page says it walked every match through the filters")
+      assert_match(/it held every match of the term, each read under the filters/, body.fetch("note"),
+                   "the empty page says it read every match through the filters")
       refute_match(/page may be incomplete/, body.fetch("note"), "a whole walk leaves nothing to doubt")
 
       honest = payload(call("nabu_search", { "query" => "arma", "lang" => "lat", "limit" => 1 }))

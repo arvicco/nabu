@@ -1766,6 +1766,7 @@ module Query
       seed_window_exhausting_corpus
 
       query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      query.whole_window_cap = 0 # the window of ten, as on a library past the whole-window bound
       results = query.run("arma", license: "nc", limit: 1)
       assert_equal %w[urn:d:grc:1], results.map(&:urn),
                    "the inner window holds only filter-rejected rows (the P34 gate repro); the " \
@@ -1774,10 +1775,29 @@ module Query
       assert_match(/filters thinned the ranked window/, query.rank_note, "the page says how it was filled")
     end
 
+    # Under the whole-window bound the ranked window holds every match: the
+    # filtered page is read from it, no walk — the page is the
+    # truth (on the live library "in the beginning was the word" quoted:
+    # 825 holders, 816 in the printed books, the walk 0.6 s of 3 s).
+    def test_a_window_holding_every_match_needs_no_walk
+      seed_window_exhausting_corpus
+
+      query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      results = query.run("arma", license: "nc", limit: 1, walk_ceiling: 3)
+      assert_equal %w[urn:d:grc:1], results.map(&:urn), "the eleven matches are all in the window"
+      assert_nil query.rank_note, "a full page needs no word on how it was filled"
+      assert_nil query.incomplete_hint
+
+      assert_empty query.run("arma", license: "attribution", limit: 1, walk_ceiling: 3)
+      assert_equal Nabu::Query::Search::WHOLE_WINDOW_NOTE, query.rank_note, "the emptied page says how it was read"
+      assert_nil query.incomplete_hint, "every match was read: the empty page is the truth"
+    end
+
     def test_exhausted_inner_window_with_a_cut_walk_reports_the_bound
       seed_window_exhausting_corpus
 
       query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      query.whole_window_cap = 0
       assert_empty query.run("arma", license: "nc", limit: 1, walk_ceiling: 3)
       assert_match(/--scan walks every match/, query.incomplete_hint,
                    "an empty page over a cut walk must announce itself")
@@ -1838,6 +1858,23 @@ module Query
                    "skipping the rank must be announced, never silent"
       assert_includes results.first.snippet, "⟪aurora⟫",
                       "the guarded path still builds the stored-text snippet"
+    end
+
+    # A quoted phrase is its own candidate set: "of the" (millions of
+    # holders on the live index) ranked every one of them, 26 s, because
+    # the guard read the quoted words as vocabulary misses. The phrase is
+    # counted up to the threshold; past it the page is a sample, under it
+    # the phrase ranks as before.
+    def test_a_quoted_phrase_past_the_threshold_is_sampled
+      seed_ubiquity_corpus
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+
+      results = searcher.run('"aurora nox"', ubiquity_threshold: 2)
+      assert_equal %w[urn:d:1:0 urn:d:1:1 urn:d:1:2 urn:d:1:3], results.map(&:urn), "the four holders, in corpus order"
+      assert_equal Nabu::Query::Search::RANK_SKIP_NOTE, searcher.rank_note
+
+      searcher.run('"aurora nox"', ubiquity_threshold: 4)
+      assert_nil searcher.rank_note, "four holders under a threshold of four still rank"
     end
 
     # The P42-r3 regression pin (owner gate review): the pre-sample guard
@@ -2010,7 +2047,7 @@ module Query
     def test_unavailable_probe_fails_open_to_the_ranked_path
       seed_ubiquity_corpus
       no_probe = Object.new
-      def no_probe.candidate_ceiling(_variants) = nil
+      def no_probe.candidate_ceiling(_variants, **) = nil
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext, term_frequency: no_probe)
 
       results = searcher.run("aurora", ubiquity_threshold: 2)
@@ -2813,6 +2850,7 @@ module Query
     def test_ranked_window_thinned_by_filters_is_completed_by_the_filtered_walk
       seed_common_term_with_a_rare_filtered_hit
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      searcher.whole_window_cap = 0
 
       results = searcher.run("venus", place: "Pompeii", from: 1, to: 79, limit: 1)
       assert_equal %w[urn:v:cil:1], results.map(&:urn),
@@ -2845,6 +2883,7 @@ module Query
     def test_a_bounded_walk_says_it_was_bounded_and_names_the_flag_that_walks_everything
       seed_common_term_with_a_rare_filtered_hit
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      searcher.whole_window_cap = 0
 
       results = searcher.run("venus", place: "Pompeii", limit: 1, walk_ceiling: 5)
       assert_empty results, "the ceiling fell before the Pompeian row"
