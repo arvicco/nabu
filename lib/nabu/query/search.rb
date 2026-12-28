@@ -1500,12 +1500,22 @@ module Nabu
         ordered_ids = document_first(hits.map { |row| row.fetch(:passage_id) }, filters)
         return if ordered_ids.empty?
 
-        rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
-        ordered_ids.each do |id|
-          row = rows[id] or next
-          seen[id] = true
-          into << row
-          break if into.size >= limit
+        # The page's head first (INNER_LIMIT_FACTOR rows a row wanted), the
+        # rest only when the head leaves the page short: a walk page holds
+        # SCAN_MODE_PAGE postings, and reading every one's catalogue row
+        # (text included) for a page of twenty cost 0.19 s on the live
+        # library where the head cost a few ms.
+        head = [(limit - into.size) * INNER_LIMIT_FACTOR, 1].max
+        [ordered_ids.first(head), ordered_ids.drop(head)].each do |ids|
+          break if into.size >= limit || ids.empty?
+
+          rows = catalog_rows(ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
+          ids.each do |id|
+            row = rows[id] or next
+            seen[id] = true
+            into << row
+            break if into.size >= limit
+          end
         end
       end
 
