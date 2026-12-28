@@ -65,7 +65,7 @@ module Nabu
       # grc originals parse exactly as before.
       def parse(document_ref)
         language = document_ref.metadata["language"]
-        return super if language == LANGUAGES.fetch(NAMESPACE)
+        return parse_original(document_ref) if language == LANGUAGES.fetch(NAMESPACE)
 
         document = EpidocParser.new.parse(
           document_ref.path, urn: document_ref.id, language: language,
@@ -79,18 +79,54 @@ module Nabu
       # translation or an edition (an editor's preface or index, typed
       # commentary upstream): skipped by rule at discover, named here.
       def discovery_skips(workdir)
-        return super unless @translations
+        apparatus = apparatus_candidates(workdir)
+        return super if apparatus.empty? && !@translations
 
-        skipped = apparatus_candidates(workdir).map { |candidate| File.basename(candidate.path, ".xml") }.sort
+        originals, others = apparatus.partition { |candidate| candidate.language == LANGUAGES.fetch(NAMESPACE) }
         notes = []
-        unless skipped.empty?
-          notes << "#{skipped.size} commentary-bodied translation-tag editions (apparatus, not " \
-                   "translations): #{skipped.join(', ')}"
+        unless others.empty?
+          notes << "#{others.size} commentary-bodied translation-tag editions (apparatus, not " \
+                   "translations): #{basenames(others).join(', ')}"
         end
-        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: skipped.size, notes: notes)
+        unless originals.empty?
+          notes << "#{originals.size} Greek apparatus files upstream's __cts__.xml types ti:commentary " \
+                   "(sigla, indices): #{basenames(originals).join(', ')}"
+        end
+        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: apparatus.size, notes: notes)
       end
 
       private
+
+      def basenames(candidates) = candidates.map { |candidate| File.basename(candidate.path, ".xml") }.sort
+
+      # A Greek original whose body division upstream types "commentary"
+      # (three files, census 2026-12-28): where its own __cts__.xml lists it
+      # as ti:edition, the commentary IS the work (Michael of Ephesus on the
+      # Nicomachean Ethics V, tlg4034.tlg006; Theophylact's notes on Cyril,
+      # tlg3129.ogl001) and its body is the citation root. Where the catalog
+      # types it ti:commentary (Galen's sigla, tlg0643.tlg001 grc2) it is
+      # apparatus, skipped at discover (#apparatus?).
+      def parse_original(document_ref)
+        perseus_parse = Perseus.instance_method(:parse)
+        return perseus_parse.bind_call(self, document_ref) unless body_division_type(document_ref.path) == "commentary"
+
+        document = EpidocParser.new.parse(document_ref.path, urn: document_ref.id,
+                                                             language: document_ref.metadata["language"],
+                                                             title: document_ref.metadata["title"],
+                                                             division_types: %w[commentary])
+        with_metadata(document, edition_metadata(document_ref))
+      end
+
+      # Whether upstream's work-level __cts__.xml beside +path+ lists the
+      # file's edition urn as ti:commentary.
+      def catalogued_commentary?(path)
+        cts = File.join(File.dirname(path), "__cts__.xml")
+        return false unless File.file?(cts)
+
+        urn = "urn:cts:#{NAMESPACE}:#{File.basename(path, '.xml')}"
+        catalogue = Nokogiri::XML(SourceRead.utf8_file(cts, label: "first1k work catalogue"))
+        catalogue.xpath("//*[local-name()='commentary']").any? { |node| node["urn"] == urn }
+      end
 
       # == The non-English translation editions (translations: true)
       #
@@ -168,9 +204,11 @@ module Nabu
       # candidate, and its parse quarantines it visibly instead of a silent
       # skip.
       def apparatus?(candidate)
-        return false if candidate.language == LANGUAGES.fetch(NAMESPACE)
-
         body_type = body_division_type(candidate.path)
+        if candidate.language == LANGUAGES.fetch(NAMESPACE)
+          return body_type == "commentary" && catalogued_commentary?(candidate.path)
+        end
+
         !body_type.nil? && !SERVED_BODY_TYPES.include?(body_type)
       end
 

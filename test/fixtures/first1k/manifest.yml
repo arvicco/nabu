@@ -159,6 +159,31 @@ files:
     retrieved: 2026-10-19
     whole: true
     trim: none (Diels' Latin epimetrum, commentary-typed body — skipped as apparatus)
+  - path: greekLit/data/tlg3129/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg3129/__cts__.xml
+    retrieved: 2026-12-28
+    whole: true
+    trim: none (textgroup metadata; copied from the local canonical snapshot)
+  - path: greekLit/data/tlg3129/ogl001/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg3129/ogl001/__cts__.xml
+    retrieved: 2026-12-28
+    whole: true
+    trim: none (work metadata, types grc1 ti:edition)
+  - path: greekLit/data/tlg3129/ogl001/tlg3129.ogl001.1st1K-grc1.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg3129/ogl001/tlg3129.ogl001.1st1K-grc1.xml
+    retrieved: 2026-12-28
+    whole: true
+    trim: none (Theophylact's notes on Cyril, a commentary-typed body upstream's catalogue types ti:edition — parsed as the work)
+  - path: greekLit/data/tlg0643/tlg001/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0643/tlg001/__cts__.xml
+    retrieved: 2026-12-28
+    whole: true
+    trim: none (work metadata, types grc1 ti:edition, grc2 ti:commentary)
+  - path: greekLit/data/tlg0643/tlg001/tlg0643.tlg001.1st1K-grc2.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173/data/tlg0643/tlg001/tlg0643.tlg001.1st1K-grc2.xml
+    retrieved: 2026-12-28
+    whole: true
+    trim: none (the Iatrica sigla, a Greek commentary-typed body typed ti:commentary — the REJECTED grain, skipped as apparatus)
   - path: greekLit/data/tlg2959/tlg002/__cts__.xml
     url: https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/03776b39f4047c5cff06f5296fae4b2bae4b08fb/data/tlg2959/tlg002/__cts__.xml
     retrieved: 2026-10-19
