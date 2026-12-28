@@ -1,0 +1,12 @@
+sources:
+  krauss-lehnwoerter:
+    # lect: machine-postured — the heb → heb:rab row in
+    # config/lect_overrides.yml.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Krauss's is a dictionary of the Greek and Latin loanwords of
+        Talmud, Midrash and Targum"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        print's year (Berlin, 1899) is edition-class; the references are kept as citation rows"}
+    places: {posture: unplaced, note: "the asset carries no place field; names ride entry bodies"}
+    script: {posture: implied, note: "Hebrew square script headwords, Krauss's Latin-script
+        transliterations, Greek etyma and German prose — the scripts the languages imply"}

@@ -3574,6 +3574,17 @@ edition and checked against a second print, each with a close English
 translation made by a language model and reviewed by the editor, in
 the Open Seforim project. CC BY-SA 4.0.
 
+**Levy and Krauss.** **`levy`** — Jacob Levy's two German dictionaries
+of post-biblical Hebrew and Aramaic: the *Wörterbuch über die Talmudim
+und Midraschim* (1924, 19,503 entries, its Aramaic entries marked as
+Levy marks them) and the *Chaldäisches Wörterbuch über die Targumim*
+(7,232 entries), their references opening the Bible verses held.
+**`krauss-lehnwoerter`** — Samuel Krauss's dictionary of the Greek and
+Latin loanwords of Talmud, Midrash and Targum (1899, 6,329 entries),
+each with its Greek or Latin source word. Both in Igor Mendel Itkin's
+digital edition, read from the page images by a language model and not
+fully proofread. CC BY 4.0.
+
 **The Classical Armenian Bible.** **`arak29-bible`** — the Bible in
 Classical Armenian in the Constantinople edition of 1895, as the Arak29
 Foundation serves it: 75 books, 35,347 verses, every word with its

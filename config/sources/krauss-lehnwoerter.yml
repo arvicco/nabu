@@ -1,0 +1,23 @@
+krauss-lehnwoerter:   # 02-sources row 982
+  adapter: Nabu::Adapters::KraussLehnwoerter
+  adopted: "2026-12-28"
+  axes: [hebrew]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 6,329 heb entries, 11,697
+                 # citation rows (1,824 Tanakh verses onto oshb), 4,058
+                 # crossrefs, 1,977 Greek etyma; 0 errored; the Talmudische
+                 # Archäologie (text, index, bibliography, 75 figures), the
+                 # DSL, the abbreviation list and the docs: 89 files skipped by rule.
+                 # Dry parse of the v1.3.0 zip 2026-12-28 (about 5 s); the
+                 # record says 6,329 entries — no residue. Eyeball `nabu
+                 # define אכסדרא` (ἐξέδρα, "Halle").
+  # Samuel Krauss, Griechische und lateinische Lehnwörter im Talmud,
+  # Midrasch und Targum II (Berlin 1899, with Immanuel Löw's notes), in
+  # Igor Mendel Itkin's digital edition (Zenodo 24724901, v1.3.0; one zip
+  # of 17.2 MB, sha256-pinned). Transcribed from page images with a
+  # language model, not proofread completely. LICENSE.md: the works public
+  # domain, the transcription and data CC BY 4.0 → attribution. The same
+  # family as levy (safran-json). Zenodo versions are immutable → manual.
+  sync_policy: manual
+  tier: core
+  tier_reason: "undated: a dictionary shelf of a German lexicon printed 1899; entries carry no dates"

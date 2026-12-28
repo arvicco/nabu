@@ -974,6 +974,26 @@ sources:
     # approximation: an entry may be any one of them.
     heb: { lect: "heb:rab", tier: certain }
     arc: { lect: "arc:mid", tier: approximation }
+  levy:
+    # Levy's Neuhebräisches und chaldäisches Wörterbuch über die Talmudim
+    # und Midraschim is by its title the lexicon of the rabbinic corpus: its
+    # Hebrew ("neuhebräisch") is the Hebrew of the Mishnah and Midrash —
+    # heb:rab, tier certain. Its Aramaic entries carry Levy's "ch."
+    # (chaldäisch) label, which never says Babylonian or Palestinian, so
+    # tmr and jpa cannot be chosen per entry; arc:mid (Middle, Jewish
+    # literary Aramaic) is the period stage the Talmuds' and Targums'
+    # Aramaic falls in — tier approximation, the Jastrow row's reasoning.
+    # The Targum dictionary's shelf has its own row under shelves:.
+    heb: { lect: "heb:rab", tier: certain }
+    arc: { lect: "arc:mid", tier: approximation }
+  krauss-lehnwoerter:
+    # Krauss's Griechische und lateinische Lehnwörter im Talmud, Midrasch
+    # und Targum lists the Greek and Latin loanwords of the rabbinic corpus
+    # in Hebrew letters; the shelf stores heb because Krauss does not label
+    # each word Hebrew or Aramaic. heb:rab is the register most entries
+    # stand in (the Mishnah's and Midrash's Hebrew); tier approximation —
+    # a loanword may be attested only in Talmudic or Targum Aramaic.
+    heb: { lect: "heb:rab", tier: approximation }
   cuc:
     # The Ugaritic corpus's tablets are the Late Bronze Age archives of
     # Ugarit and Ras Ibn Hani (14th–12th c. BCE); upstream marks the
@@ -1179,3 +1199,13 @@ shelves:
     # 2009): the Angkorian inscriptions, the registry's okz:ang stage
     # [802, 1431], which names this book as its consumer. Tier certain.
     okz: { lect: "okz:ang", tier: certain }
+  levy-targumim:
+    # Levy's Chaldäisches Wörterbuch über die Targumim is by its title the
+    # lexicon of the Targums' Aramaic — the registry's Jewish (Targumic)
+    # sociolect of Middle Aramaic, arc:mid/jud, the node the sefaria and
+    # etcbc targum shelves resolve to. Its loci are the Targums (Onkelos,
+    # Jonathan, the Palestinian targums of the Pentateuch, the Writings),
+    # with some Talmud and Midrash beside them. Tier certain: the book's
+    # own scope is the node. The Palestinian (jpa) vs literary split is not
+    # drawn per entry — Levy does not draw it (the etcbc-targum stance).
+    arc: { lect: "arc:mid/jud", tier: certain }
