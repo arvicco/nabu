@@ -29,7 +29,7 @@ module Nabu
     # Character page with no {{character}} block (TIR's "$", the recurring
     # sign of unknown meaning, which carries only a semantic property and a
     # query) gives no sign-list entry. Reconciliation (the live categories,
-    # 2026-12-28): TIR 37 pages = 36 with a {{character}} block + "$";
+    # 2026-12-28): TIR 37 pages = 35 with a {{character}} block + "$" and "§";
     # LexLep 34 pages = 34 with a block.
     class ViennaCharacters < Nabu::Adapter
       CATEGORIES = ["Character"].freeze

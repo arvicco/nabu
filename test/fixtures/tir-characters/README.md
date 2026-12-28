@@ -22,7 +22,7 @@ taken). A Character page is one sign of the Raetic alphabets: a
 editors' prose. Rejected inside the category: a page with no
 `{{character}}` block — `$`, "Recurring sign of (yet) unknown meaning",
 carrying only a semantic property and a query; it gives no entry.
-Reconciliation: 37 pages = 36 entries + `$`.
+Reconciliation: 37 pages = 35 entries + `$` + `§` (the section-sign page, also without a block).
 
 ## Pages
 

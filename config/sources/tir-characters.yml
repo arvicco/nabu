@@ -8,7 +8,7 @@ tir-characters:
   wired: false   # awaiting the first real sync (2 api.php requests: the member list and one batch of 37 pages)
   # The Character pages of the Thesaurus Inscriptionum Raeticarum
   # (tir.univie.ac.at): 37 pages of Category:Character (api.php
-  # categoryinfo 2026-12-28), 36 with a {{character}} block — each letter,
+  # categoryinfo 2026-12-28), 35 with a {{character}} block — each letter,
   # numeral and mark of the Raetic alphabets with its name, the sound it
   # writes and its place in the editors' alphabet order. The sibling of
   # tir and tir-words: one wiki, one nc licensing posture (CC BY-SA 3.0 +
