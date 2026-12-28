@@ -1541,15 +1541,17 @@ module Nabu
         end
 
         # The CLASS_PLACES claim of one document: [name, ref, lat, lon,
-        # basis] for a class the rule maps ("Meccan sura → Mecca"), nil for
-        # a source without the rule or a document without a mapped class.
+        # basis] for a class the rule maps (Mecca, basis "Meccan sura" —
+        # the raw names the class, the card prints the place beside it),
+        # nil for a source without the rule or a document without a mapped
+        # class.
         def class_place(meta, slug)
           rule = CLASS_PLACES[slug] or return nil
           klass = meta[rule[:key]].to_s.strip
           name, ref = rule[:places][klass]
           return nil if name.nil?
 
-          [name, ref, nil, nil, "#{klass} #{rule[:label]} → #{name} (the traditional class, attributed)"]
+          [name, ref, nil, nil, "#{klass} #{rule[:label]}"]
         end
 
         # A bare integer year → a one-year envelope (okhc). Anything else
