@@ -50,6 +50,10 @@ require_relative "../query/name_forms"
 require_relative "../query/source_scope"
 require_relative "../query/list"
 require_relative "../query/browse"
+require_relative "../query/language_info"
+require_relative "../query/language_card"
+require_relative "../languages"
+require_relative "../language_dossiers"
 require_relative "../lects"
 require_relative "../pleiades"
 require_relative "../sign_list"
@@ -285,6 +289,8 @@ module Nabu
       require_relative "tools/labels"
       require_relative "tools/passage_connections"
       require_relative "tools/list"
+      require_relative "tools/language"
+      require_relative "tools/holdings"
       require_relative "equivalent_command"
       require_relative "tool_briefs"
 
@@ -339,6 +345,8 @@ module Nabu
                              input_schema: KEYWORDS_SCHEMA, handler: :keywords },
         "nabu_list" => { title: "Browse documents, authors and works", description: LIST_DESCRIPTION,
                          input_schema: LIST_SCHEMA, handler: :list_browse },
+        "nabu_language" => { title: "Language desk", description: LANGUAGE_DESCRIPTION,
+                             input_schema: LANGUAGE_SCHEMA, handler: :language },
         "nabu_status" => { title: "Corpus coverage status", description: STATUS_DESCRIPTION,
                            input_schema: STATUS_SCHEMA, handler: :status }
       }.freeze
@@ -349,7 +357,8 @@ module Nabu
       def initialize(catalog:, fulltext:, alignments: nil, ledger: nil, links: nil, registry: nil,
                      enabled_slugs: nil, pleiades: nil, sign_list: nil, tibetan_words: nil, lects: nil,
                      readings: nil, hieroglyphs: nil, lect_rules: nil, lect_override_tiers: nil,
-                     vectors: nil, facet_map: nil, scan_anchors: nil, jsesh_signs: nil, ucd: nil)
+                     vectors: nil, facet_map: nil, scan_anchors: nil, jsesh_signs: nil, ucd: nil,
+                     language_dossiers: nil)
         @catalog = catalog
         # The reference-scan anchors (config/scan_anchors.yml — static,
         # loaded once by the entrypoint): nabu_define/nabu_show citations a
@@ -412,6 +421,10 @@ module Nabu
         # The Unicode Character Database (canonical/ucd) behind the generic
         # sign card every other encoded character gets — same posture.
         @ucd = ucd
+        # The published language-dossier overlay (nabu-data) behind
+        # nabu_language's curated lanes: nil, a loaded instance (tests), or
+        # :auto — the same lazy posture.
+        @language_dossiers = language_dossiers
         # The Pleiades gazetteer slot (P44-3): nil (gazetteer-less —
         # nabu_place id queries still count holdings, nabu_show serves no
         # findspot key, byte-identical to the pre-P44 payloads), a loaded

@@ -359,13 +359,25 @@ module Nabu
             "carries the exact `total`; `offset` reads on. E.g. {\"source\": \"sblgnt\"}; " \
             "{\"browse\": \"works\", \"author\": \"Vergil\"}. #{HELP_HINT}",
           params: {
-            browse: "documents (needs source), authors or works.",
+            browse: "documents (needs source), authors, works, sources (the census) or card (one source's card).",
             source: SOURCE, lang: LANG, license: LICENSE, from: FROM, to: TO, century: CENTURY,
             prefix: "Authors/works: the name's first letters.",
             author: "Works: one author's works (part of the name will do).",
             withdrawn: "Documents: only the withdrawn ones.",
             limit: "Rows per page.", offset: "Rows to skip first.",
             include_restricted: RESTRICTED
+          }
+        },
+        "nabu_language" => {
+          description:
+            "The language desk — the CLI's `nabu language CODE`: what a language code IS and what the library " \
+            "holds in it. The card: name, family, line of descent, curated note, documents, passages, lemma " \
+            "rows, dictionaries, and the stage ladder with each stage's dates and documents. `list: true` " \
+            "lists every held language. E.g. {\"code\": \"lat\"}; {\"code\": \"zle-ort\"}; " \
+            "{\"list\": true}. #{HELP_HINT}",
+          params: {
+            code: "A language code, a lect id (grc:koi) or an etymology code; not with list.",
+            list: "Every held language with its counts instead of one card."
           }
         },
         "nabu_status" => {

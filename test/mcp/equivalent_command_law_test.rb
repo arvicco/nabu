@@ -206,6 +206,48 @@ module MCP
       ].each { |args| assert_law("nabu_list", args, :list_urns) }
     end
 
+    # The cards of Nabu Server (language, holdings, place, entity): the
+    # command each record carries runs and prints the same card.
+    def test_card_commands_print_the_same_cards
+      language = card_law("nabu_language", { "code" => "lat" })
+
+      assert_match(/^lat — /, language[:out])
+      language[:record].dig("holdings", "dictionaries").each do |shelf|
+        assert_includes language[:out], "#{shelf.fetch('title')} (#{shelf.fetch('entries')} entries)"
+      end
+      assert_match(/etymology: #{language[:record].dig('holdings', 'etymology_edges')} reflex edge/, language[:out])
+      languages = card_law("nabu_language", { "list" => true })
+      languages[:record].fetch("rows").each do |row|
+        assert_match(/^  #{Regexp.escape(row['code'])}\s/, languages[:out])
+      end
+      # This library registers no source, so no source is enabled: the tool
+      # here (given no enabled set) shows every catalogued source, which
+      # the command shows with --all; on a box the two read the same set.
+      census = card_law("nabu_list", { "browse" => "sources" }, extra: ["--all"])
+      census[:record].fetch("rows").each do |row|
+        line = census[:out][/^#{Regexp.escape(row['source'])}\s.*$/] or flunk("nabu list prints #{row['source']}")
+        # The command suppresses a zero count (the house rule).
+        %w[documents docs entries entries].each_slice(2) do |field, word|
+          if row[field].to_i.positive?
+            assert_match(/\b#{word}=#{row[field]}\b/, line)
+          else
+            refute_match(/\b#{word}=/, line)
+          end
+        end
+      end
+      card = card_law("nabu_list", { "browse" => "card", "source" => "texts" })
+
+      assert_includes card[:out], "texts"
+      place = card_law("nabu_place", { "query" => "462281" })
+
+      assert_match(/Pleiades 462281/, place[:out])
+      entity = card_law("nabu_entity", { "name" => "arma", "limit" => 5 })
+
+      assert_equal "nabu entity arma --limit 5", entity[:record]["command"]
+      refute_empty entity[:record].fetch("passages")
+      entity[:record].fetch("passages").each { |hit| assert_includes entity[:out], hit.fetch("urn") }
+    end
+
     def test_a_later_search_page_is_the_first_page_named_in_its_note
       record = tool_record("nabu_search", { "query" => "arma", "limit" => 1, "offset" => 1 })
 
@@ -307,6 +349,16 @@ module MCP
       want = send(ids, expected, tool)
       refute_empty want, "#{tool} #{args} answers records"
       assert_equal want, send(:"cli_#{ids}", out, expected), "#{command}\n#{out}"
+    end
+
+    # A card's record and what its command prints: { record:, out: }.
+    def card_law(tool, args, extra: [])
+      record = tool_record(tool, args)
+      argv = Shellwords.split(record.fetch("command") { flunk("#{tool} #{args} carries no command") }) + extra
+      assert_equal "nabu", argv.shift
+      out, err, status = run_cli(argv)
+      assert_nil status, "#{record['command']} runs (#{err})"
+      { record: record, out: out }
     end
 
     def tool_record(tool, args)

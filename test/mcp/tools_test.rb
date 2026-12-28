@@ -170,11 +170,12 @@ module MCP
 
     # -- definitions -----------------------------------------------------------
 
-    def test_definitions_lists_the_nineteen_tools_with_json_schemas
+    def test_definitions_lists_the_twenty_tools_with_json_schemas
       defs = tools.definitions
       assert_equal(%w[nabu_search nabu_show nabu_concord nabu_align nabu_define nabu_etym
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
-                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_list nabu_status],
+                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_list
+                      nabu_language nabu_status],
                    defs.map { |d| d[:name] })
       defs.each do |definition|
         refute_empty definition[:description]
@@ -1556,6 +1557,21 @@ module MCP
       assert_equal [{ "source" => "isicily", "documents" => 1 }], body.fetch("unlinked"),
                    "the id-less findspot-text mention is a labelled tail, never merged"
       assert_match(/never merged/, body.fetch("note"))
+    end
+
+    # The place card's documents by century — the earliest upstream date
+    # of each document counted there, the undated ones apart — and the
+    # command that prints the same card.
+    def test_place_card_counts_its_documents_by_century
+      seed_epigraphy
+      @catalog[:document_axes].insert(document_id: @stone.id, not_before: 101, not_after: 250,
+                                      precision: "range", axis_source: "isicily")
+      body = payload(tools(pleiades: lilybaeum_resolver).call("nabu_place", { "query" => "462281" }))
+      card = body.fetch("cards").fetch(0)
+
+      assert_equal [{ "century" => 2, "label" => "2nd c. CE", "documents" => 1 }], card.fetch("centuries")
+      assert_equal 0, card.fetch("undated")
+      assert_equal "nabu place 462281", body.fetch("command")
     end
 
     # P75 C-3: crosswalk equivalences ride the card present-only — no

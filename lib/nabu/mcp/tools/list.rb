@@ -14,9 +14,13 @@ module Nabu
         "authors and works take an optional `source`, `lang` and a `prefix` " \
         "(the name's first letters, any case), most documents first. Every page carries `total` (the " \
         "exact number of rows under the filters) and `offset`; pass offset = offset + rows to read on. " \
-        "nabu_status names the sources; nabu_show reads a document's urn."
+        "nabu_status names the sources; nabu_show reads a document's urn. \"sources\" is the census: " \
+        "every source with its documents, passages, dictionary entries, languages and licence classes, " \
+        "each under the heading of the map of sources (Greek & Latin, Slavic, …) with its description; " \
+        "\"card\" is one `source`'s card (the bare `nabu list SOURCE`): its description, licence, " \
+        "counts, passages per language, dictionaries, dated span and facets."
 
-      LIST_BROWSE = %w[documents authors works].freeze
+      LIST_BROWSE = %w[documents authors works sources card].freeze
 
       # census: 200000, 2026-12-27, tokens — model-context norms (H5/H6, tools.rb)
       LIST_DEFAULT_LIMIT = 20
@@ -63,8 +67,11 @@ module Nabu
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         include_restricted = args["include_restricted"] == true
         exclude = include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
+        return json(list_sources_payload(catalog)) if browse == "sources"
+
         withheld = list_withheld(catalog, source, args, include_restricted)
         return withheld if withheld
+        return json(list_card_payload(catalog, source)) if browse == "card"
 
         page = list_page(browse, catalog, args, source: source, limit: limit, offset: offset, exclude: exclude)
         return page if page.is_a?(Hash)
@@ -84,6 +91,7 @@ module Nabu
         end
         raise InvalidArguments, "browse documents needs a source" if browse == "documents" && !string_arg(args,
                                                                                                           "source")
+        raise InvalidArguments, "browse card needs a source" if browse == "card" && !string_arg(args, "source")
         raise InvalidArguments, "author names whose works to list — browse works" if string_arg(args, "author") &&
                                                                                      browse != "works"
 

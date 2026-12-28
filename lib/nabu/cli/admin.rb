@@ -169,7 +169,7 @@ module Nabu
     desc "mcp", "Serve the corpus to an AI client over MCP (stdio, read-only) — see docs/mcp.md"
     long_desc <<~HELP, wrap: false
       Run the Model Context Protocol server on stdin/stdout: a READ-ONLY
-      conversational surface over the local nabu corpus, exposing nineteen
+      conversational surface over the local nabu corpus, exposing twenty
       tools — nabu_search (full-text, lemma, morph, similar), nabu_show,
       nabu_concord (KWIC), nabu_align, nabu_parallels, nabu_links,
       nabu_define (the dictionary shelves), nabu_etym, nabu_cognates,
@@ -177,7 +177,8 @@ module Nabu
       normalizer), nabu_entity (passages naming a person), nabu_lemma (the
       lemma card, rates per million words), nabu_collocates (a lemma's
       collocates by logDice), nabu_keywords (keywords of one subcorpus
-      against another), nabu_list (a source's documents, authors, works),
+      against another), nabu_list (a source's documents, authors, works, the
+      sources), nabu_language (the language desk),
       and nabu_status (coverage) — to
       any MCP client (Claude Code, Claude Desktop). The catalog and index are opened
       SQLITE_OPEN_READONLY: this process is POSITIVELY unable to write to db/.
@@ -303,6 +304,8 @@ module Nabu
           # The Unicode Character Database (canonical/ucd): the generic
           # card for every other encoded character, same lazy posture.
           ucd: :auto,
+          # The published language-dossier overlay (nabu_language), same posture.
+          language_dossiers: :auto,
           # Tibetan word segmentation (P54-2): :auto = feature-detect
           # canonical/nabu-data lazily inside Query::Show (nothing loads
           # unless nabu_show is asked for a segmented render); an unsynced

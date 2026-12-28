@@ -2,12 +2,12 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes nineteen tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes twenty tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
 sign desk, the reference normalizer, passages naming a person, the lemma
-card, browsing documents, authors and works, and coverage —
+card, browsing documents, authors, works and the sources, the language desk, and coverage —
 so a model can look things up in your texts, quote them, and cite them,
 without any ability to change the collection.
 
@@ -85,7 +85,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The nineteen tools
+## 2. The twenty tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -808,7 +808,11 @@ PlaceRefs reader, one count per document, labeled apart because the
 provenance differs. Counts are **aggregate only** — reading the texts is
 `nabu_search`/`nabu_show`'s job. An honest labelled `unlinked` tail counts
 id-less documents whose captured findspot **text** mentions the name
-(exact substring), never merged into the id-matched holdings. Degradation is the CLI's exactly: with the dump absent on
+(exact substring), never merged into the id-matched holdings. Each card
+also counts its documents by century: `centuries`, each `{century,
+label, documents}`, every document of both lanes counted once in the
+century of its earliest upstream date, and `undated` apart (the command
+prints the same line under the card). Degradation is the CLI's exactly: with the dump absent on
 this box, a numeric id still counts holdings (fact-less card, honest note),
 and a name lookup returns a graceful state note with the sync hint — never an
 error. Since P45-6 lookups read the derived catalog place index (instant;
@@ -1086,6 +1090,43 @@ A held-out licence class is never listed or counted unless
 `include_restricted`; a private source answers a note. The record carries
 the equivalent `command` (`nabu list SOURCE --documents|--authors|--works
 … --offset N`).
+
+Two more answers are whole, not paged. `browse: "sources"` is the census:
+every source this box shows (the enabled set and the owner's shelves, as
+`nabu_status` gives them) with its documents, passages, dictionary
+entries, languages and licence classes, each under its heading on the map
+of sources (Greek & Latin, Slavic, Reference & dictionaries, …) with its
+description; the headings come in `groups`, in the map's order. Its
+command is the bare `nabu list` (the counts; `--sources` prints the same
+headings with the descriptions). `browse: "card"` with a `source` is that
+source's card, the bare `nabu list SOURCE`: name, description, the
+licence wording and classes, counts, passages per language (each language
+named), its dictionaries, the dated span (`dated`: documents, from, to)
+and the facets. A private source's card answers a note, like its
+documents.
+
+### `nabu_language`
+
+The language desk — `nabu language CODE` for the assistant. `code` is any
+code the library surfaces: a held language (`lat`), a lect id (`grc:koi`)
+or a code from an etymology list (`zle-ort`). The card carries `name`,
+`family` (or `family_hint`, the family a hyphenated code falls under),
+`descent` — the nabu-lects parent arc, code → root, each step `{code,
+name}` — the curated `note` (or `note_from_family`, the family's note,
+when the code has none of its own), accreted `extras` and per-source
+`witnesses`, `readings` (a collection that reads this code as another
+lect), `holdings` (documents, passages, gold lemma rows, the
+`dictionaries` on its shelf with their entries, etymology edges, documents
+per source), `axes` (the research desks whose dedicated sources hold it),
+and the stage ladder: `stages`, each `{id, tag, name, band, circa,
+reconstructed, documents}` — an empty rung listed with 0 — `registers`
+beside them and `unstaged`, the documents under the bare code. A code the
+library knows nothing of answers a note. `list: true` instead lists every
+held language (corpus documents, gold lemma rows or a dictionary): `code`,
+`name`, `documents`, `lemma_rows`, `dictionaries` (a count), `stored_as`
+when the row sums several stored codes, and the `family`/`branch` the
+pages colour by. Counts only. The record carries the equivalent `command`
+(`nabu language CODE`, `nabu language --list`).
 
 ### `nabu_status`
 

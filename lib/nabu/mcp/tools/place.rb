@@ -20,7 +20,9 @@ module Nabu
         "Degrades honestly when the gazetteer dump is not on this box: a numeric id still " \
         "counts holdings (the catalog side needs no dump, the card is just fact-less); a NAME " \
         "lookup needs the dump and says so. Coordinates are display facts — no maps, no " \
-        "coordinate math. A card serving gazetteer facts carries `attribution` (the gazetteer's " \
+        "coordinate math. Each card counts its documents by century (`centuries`: the earliest upstream " \
+        "date of each document, `undated` apart). A card serving gazetteer facts carries `attribution` " \
+        "(the gazetteer's " \
         "source slug, license_class, verbatim license, and the place's upstream uri) — PRESERVE " \
         "it when quoting the facts (Pleiades is CC BY 3.0)."
 
@@ -54,8 +56,14 @@ module Nabu
         namespaced = query.match?(Nabu::PlaceRefs::MINT_PATTERN)
         return note(NO_GAZETTEER_NOTE) if resolver.nil? && !namespaced && Nabu::Pleiades.ref_id(query).nil?
 
-        result = Query::Place.new(catalog: catalog, pleiades: resolver).run(query)
-        json(place_payload(query, result))
+        desk = Query::Place.new(catalog: catalog, pleiades: resolver)
+        result = desk.run(query)
+        payload = place_payload(query, result)
+        # The documents at each place by century (Query::Place#centuries).
+        payload[:cards] = payload[:cards].zip(result.cards).map do |shown, card|
+          shown.merge(place_centuries(desk.centuries(card)))
+        end
+        json(payload)
       rescue Query::Place::Error => e
         tool_error(e.message)
       end
@@ -126,6 +134,15 @@ module Nabu
         return Envelope.place_attribution("pleiades", card.pleiades_id) if id.nil?
 
         Envelope.place_attribution(namespace, id)
+      end
+
+      # `centuries` [{century, label, documents}] and `undated`, present
+      # only when the card counts documents (the empty-hash idiom).
+      def place_centuries(centuries)
+        return {} if centuries.nil? || (centuries.buckets.empty? && centuries.undated.zero?)
+
+        { centuries: centuries.buckets.map { |index, label, n| { century: index, label: label, documents: n } },
+          undated: centuries.undated }
       end
 
       def source_count_rows(counts)

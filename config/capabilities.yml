@@ -87,7 +87,7 @@ capabilities:
     layers: [dictionaries, char_postings, sign_data, catalog]
   language_desk:
     desc: language/lect/script dossier cards — name, family, stages, holdings
-    surfaces: {cli: [info, language]}
+    surfaces: {cli: [info, language], mcp: [nabu_language]}
     layers: [shelf_indexes, language_dossiers, dictionaries, facets_timeline, passage_lemmas,
              lects_journal, catalog]
   place_desk:
