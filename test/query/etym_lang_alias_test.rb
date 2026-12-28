@@ -57,5 +57,47 @@ module Query
     def test_another_language_still_scopes_the_match_out
       assert_empty etym(latin_reflex.fetch(:word), lang: "grc")
     end
+
+    # -- the widening lets in more rows, never a different line ------------------
+
+    # An English reflex of a reconstruction shelf (stored "en"), the walk's
+    # own answer for it.
+    def english_reflex
+      @catalog[:dictionary_reflexes].where(language: "en", borrowed: [false, nil]).order(:id).all.find do |row|
+        etym(row.fetch(:word), lang: "en").first&.language.to_s.end_with?("-pro")
+      end or flunk("the fixture holds an English reflex of a reconstruction")
+    end
+
+    # A shelf that is no etymological dictionary carrying the same English
+    # word as a reflex: a Swadesh-style word list (stored under "eng", the
+    # other code) and another language's dictionary (stored under "en"),
+    # both sorting before the reconstruction shelves by slug.
+    def shelf_with(slug, language, reflex_language, word)
+      source = Nabu::Store::Source.create(slug: slug, name: slug, adapter_class: "TestAdapter",
+                                          license_class: "attribution")
+      dictionary = @catalog[:dictionaries].insert(source_id: source.id, slug: slug, title: slug, language: language)
+      entry = @catalog[:dictionary_entries].insert(
+        dictionary_id: dictionary, urn: "urn:nabu:dict:#{slug}:1", entry_id: "1", key_raw: word.upcase,
+        headword: word.upcase, headword_folded: word.downcase, body: word, content_sha256: "x"
+      )
+      @catalog[:dictionary_reflexes].insert(dictionary_entry_id: entry, seq: 0, lang_code: reflex_language,
+                                            language: reflex_language, word: word,
+                                            word_folded: Nabu::Normalize.query_forms(word).first)
+      "urn:nabu:dict:#{slug}:1"
+    end
+
+    def test_either_code_answers_the_same_line_the_reconstruction_first
+      word = english_reflex.fetch(:word)
+      before = etym(word, lang: "en").map(&:urn)
+      word_list = shelf_with("aaa-wordlist", "ine", "eng", word)
+      other_language = shelf_with("aab-latin", "lat", "en", word)
+
+      by_two = etym(word, lang: "en", limit: 50).map(&:urn)
+      by_three = etym(word, lang: "eng", limit: 50).map(&:urn)
+      assert_equal by_two, by_three, "either code of English yields the same entries in the same order"
+      assert_equal before, by_two.first(before.size), "the reconstruction shelves' line still leads"
+      assert_equal [other_language, word_list].sort, by_two.drop(before.size).sort,
+                   "a word list and another language's dictionary follow it"
+    end
   end
 end
