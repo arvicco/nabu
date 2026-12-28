@@ -7,7 +7,62 @@ site's News; this file starts with the changes since 1.9.0
 
 ## Unreleased
 
-Changes merged from 2026-11-25 to 2026-12-27.
+Changes merged from 2026-11-25 to 2026-12-28.
+
+### Added on 2026-12-28
+
+- **The print tier on every lane.** `search --count`, `--scan`, `--near`,
+  `--lemma`, `--fuzzy`, `--similar`, the translation, annotation and gloss
+  lanes, the term-less browse, `concord` and `vocab --by-century` read the
+  core by default and take `--tier core|print|all`; totals for `all` name
+  both parts.
+- **Corpus statistics.** `collocates` takes a window (`--window`, `--left`,
+  `--right`), word forms where no lemma layer covers the scope (`--words`)
+  and three measures (`--measure logdice|ll|mi`); `keywords` compares one
+  set of documents with another (`--of`, `--against-of`); the new
+  `nabu freq` lists the most frequent word forms or lemmas of a language,
+  a source or a document.
+- **Attestations per sense.** `define WORD --senses` lists, under each
+  sense of a dictionary entry, the passages its own citations attest in
+  the held texts, oldest first, with a coverage line (LSJ and Lewis &
+  Short attach citations to senses).
+- **Parallels.** The interactive lookup is bounded (a long passage compares
+  its rarest runs and says so), a hit names its document's other matching
+  passages, and texts of the passage's own date are admitted to a short
+  page.
+- **Signs.** Linear A signs carry their number, value and Linear B
+  counterpart and are found by number (`char AB01`); Old Italic letters
+  carry their Raetic and Lepontic names and sounds; a rune's card quotes
+  its stanzas of the Norwegian and Icelandic rune poems; `char LETTER
+  --descent` traces a letter across scripts from the held Wiktionary
+  entries, each step with the entry that states it.
+- **Nabu Server.** Twelve screens: the Places, People, Languages and
+  Holdings cards join the eight; one box at the top of every screen takes
+  a word, a reference, a sign, a place, a language or a source, opens the
+  screen that answers it and links the other readings (`nabu clarify`
+  prints the same decision); the Descent screen draws a letter's descent;
+  the Dictionary shows attestations under each sense.
+- **The assistant tools.** Twenty-one: new are `nabu_language` and
+  `nabu_freq`; `nabu_list` gives the census of sources and a source's
+  card; `nabu_place` counts documents by century; `nabu_status` takes a
+  source; `nabu_clarify` returns the route for an input.
+- **Sources.** Field's Hexapla in all 39 books; the Ancient Inscriptions of
+  the Northern Black Sea (IOSPE, third edition) with translations; the
+  Masorah notes of eighteen manuscripts linked to the Leningrad text;
+  Levy's dictionaries of rabbinic Hebrew and Targum Aramaic and Krauss's
+  loanwords; Universal Dependencies for Ainu; Lupáč's Old Czech New
+  Testament of 1440; the rune poems; the Raetic and Lepontic character
+  pages; the medieval works of Catalan Wikisource.
+- **Fixes.** A multi-word search containing a very frequent word answers
+  in about a second where it could run for minutes; a place browse by
+  pattern walks the place's documents (211 s to under 1 s); `define`,
+  `status`, `list` and `etym` issue a fraction of their former statements;
+  `vocab` folds language aliases; composition dates of Greek and Latin
+  works carry the source they were checked against.
+- **Run register.** `runs start sync SLUG` for a long first sync and
+  `runs others` for every other process that writes the library.
+- **Migrations.** 077 (the tier table) and 080 (sign-list entries); 078
+  and 079 are unused numbers.
 
 ### New commands and options
 
