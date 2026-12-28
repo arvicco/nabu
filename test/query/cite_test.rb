@@ -164,6 +164,37 @@ module Nabu
         end
       end
 
+      # The Patristic Text Archive records its printed edition as the
+      # edition's __cts__ description, verbatim, under "edition" (the live
+      # Severian of Gabala, pta0001.pta001.pta-grc1).
+      def test_a_patristic_text_archive_edition_is_named_from_its_catalogue_line
+        citation = with_edition({ "edition" => "Jean-Paul Migne (ed.), Patrologia graeca. 48. Paris 1862, 1081-1088",
+                                  "edition_year" => "1862" }, adapter: "Nabu::Adapters::Pta")
+        assert_equal "Edition: Jean-Paul Migne (ed.), Patrologia graeca. 48. Paris 1862, 1081-1088 (the printed " \
+                     "edition, as the CTS catalogue describes it).\n", CiteFormat.text(citation).lines[1]
+        assert_equal "Jean-Paul Migne (ed.), Patrologia graeca. 48. Paris 1862, 1081-1088", citation.edition
+      end
+
+      # A Perseus translation's header lists its translator among the
+      # editors (Livy's eng3, Roberts 1912): the citation names him as the
+      # translator, in every format.
+      def test_a_translator_is_named_as_translator_not_editor
+        roberts = { "editors" => ["Rev. Canon Roberts"], "translator" => "Rev. Canon Roberts",
+                    "edition_title" => "History of Rome", "edition_volume" => "1-2", "source_date" => "1912",
+                    "edition_pub_place" => "London; New York",
+                    "edition_publisher" => "J.M. Dent and Sons; E. P. Dutton and Co." }
+        citation = with_edition(roberts)
+        assert_equal "Edition: History of Rome, translated by Rev. Canon Roberts, vol. 1-2. London; New York: " \
+                     "J.M. Dent and Sons; E. P. Dutton and Co., 1912 (the printed edition, as the TEI header " \
+                     "names it).\n", CiteFormat.text(citation).lines[1]
+        bibtex = CiteFormat.bibtex(citation)
+        assert_includes bibtex, "translator = {Rev. Canon Roberts}"
+        refute_includes bibtex, "editor = "
+        item = JSON.parse(CiteFormat.csl_json(citation)).first
+        assert_equal [{ "literal" => "Rev. Canon Roberts" }], item.fetch("translator")
+        refute item.key?("editor")
+      end
+
       def test_a_cts_description_stands_in_verbatim
         citation = with_edition({ "editors" => ["ganjoor.net"],
                                   "edition_description" => "Diwan. Tehran, Maglis. 1941." })
