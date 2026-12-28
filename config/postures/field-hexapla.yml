@@ -1,0 +1,17 @@
+sources:
+  field-hexapla:
+    # kind: machine-postured — kind_map.yml source_kind scripture.
+    # lect: machine-postured — the lect_overrides.yml grc → grc:koi row.
+    dating: {posture: dated, note: "the readings' attributed composition, its own labelled class
+        (composition, the basis in raw): the Septuagint from c. 280 BCE, Aquila c. 130, Symmachus
+        late 2nd c., Theodotion 2nd c., the Quinta and Sexta before Origen, the Hexapla c. 230–245,
+        and the 4th-century notes of 'the Syrian' and 'the Hebrew' — one envelope 280 BCE–400 CE
+        per book (declared coarse: the timeline is document-grain, a book carries every version);
+        each translator's own era rides in metadata translator_eras. Field's 1875 print is the
+        edition, never the date — :structured lane"}
+    places: {posture: unplaced, note: "the release carries no place field; the versions were made in
+        several places (Alexandria, Palestine) and Origen compiled the Hexapla at Caesarea — none of
+        them is the place of a book's readings, so none is claimed"}
+    script: {posture: mixed, note: "Greek readings with Origen's signs (※ ÷ ↙), Field's Latin
+        apparatus words in the running text (Alia exempl., Vacat, Schol.), the odd Syriac or Hebrew
+        quotation; the Hebrew lemma and Field's Latin ride as annotations"}

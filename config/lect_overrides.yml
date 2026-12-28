@@ -192,6 +192,13 @@ sources:
     # its own manuscripts, certain (the cntr claim — the copy's date is the
     # artifact's, the text's lect is the NT's).
     grc: { lect: "grc:koi", tier: certain }
+  field-hexapla:
+    # Field's Hexapla: the Greek versions of the Old Testament — the
+    # Septuagint and the 2nd-century versions of Aquila, Symmachus and
+    # Theodotion, inside the Koine band (300 BCE–330 CE) the registry's
+    # grc:koi note gives — the Greek Bible's Koine, certain (the sblgnt
+    # claim at the Old Testament versions).
+    grc: { lect: "grc:koi", tier: certain }
   igntp:
     # The Greek NT manuscripts transcribed by the IGNTP (Ephesians, Galatians,
     # Romans; GA 655 — papyri, majuscules, minuscules, lectionaries): the

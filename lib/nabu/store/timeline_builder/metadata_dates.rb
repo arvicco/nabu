@@ -871,6 +871,8 @@ module Nabu
           #                        composition), else its manuscript period
           "barhebraeus" => :structured, # the Chronography's composition, attributed (1264–1286,
           #                               class composition); place = Maragha, attributed
+          "field-hexapla" => :structured, # the readings' attributed composition (the LXX from c. 280
+          #                               BCE to the 4th-c. notes, class composition); unplaced
           "omoro-soshi" => :structured, # each book's compilation date as the index page states it
           #                               (1531, 1613, 1623; the anthology's span for the two it
           #                               leaves undated; class composition); place = Shuri

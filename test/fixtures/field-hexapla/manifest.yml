@@ -1,0 +1,48 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md:
+# files from the repository at the pinned tag 1.1.0; three data files are
+# documented trims, so the adapter test is not re-run against fresh copies.
+source: field-hexapla
+adapter_test: null
+retrieved: 2026-12-28
+files:
+  - path: LICENSE.md
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/LICENSE.md
+    whole: true
+    trim: none
+  - path: data/Ruth.json
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/data/Ruth.json
+    whole: true
+    trim: none
+  - path: data/Genesis.json
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/data/Genesis.json
+    whole: false
+    trim: verses 1:1, 1:2, 1:3, 1:11 and the notes they cite (README.md)
+  - path: data/Psalms.json
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/data/Psalms.json
+    whole: false
+    trim: verses 1:1, 22:1, 23:1, 23:2 and the notes they cite (README.md)
+  - path: data/Ecclesiastes.json
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/data/Ecclesiastes.json
+    whole: false
+    trim: verses 1:2, 1:14 and the notes they cite (README.md)
+  - path: data/Isaiah.json
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/data/Isaiah.json
+    whole: false
+    trim: verse 7:14 and the notes it cites (README.md)
+  - path: transcription/ruth/0591.txt
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/transcription/ruth/0591.txt
+    whole: true
+    trim: none
+  - path: footnotes-en/ruth/0591.txt
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/footnotes-en/ruth/0591.txt
+    whole: true
+    trim: none
+  - path: assessments/vorlage-deutung.json
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/assessments/vorlage-deutung.json
+    whole: true
+    trim: none
+  - path: morphology/open-forms.json
+    url: https://raw.githubusercontent.com/mitkin89/field-hexapla/1.1.0/morphology/open-forms.json
+    whole: true
+    trim: none

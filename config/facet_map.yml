@@ -228,6 +228,11 @@ sources:
     passage_fields: #           edition links in each line, {value, ref = its name-index URL}
       places: place           # place mentions (Normandi, Ffrainc, Allt-y-gwinau …)
       persons: person         # person mentions (Mathau Goch, Arthur …)
+  field-hexapla:              # dry parse 2026-12-28 of tag 1.1.0: 15,791 verses
+    passage_fields: #           the translators whose sigla a verse's readings carry (FieldHexaplaReadings'
+      translators: translator # closed table): LXX 14,828 · Symmachus 7,366 · Aquila 6,849 · Theodotion
+      #                         4,590 · other copies 3,791 · another 2,179 · the others 730 · Quinta 560 ·
+      #                         the Three 412 · the Hebrew 380 · the Syrian 80 · Sexta 56 · the Samaritan 48
   celt:                       # the four fixture texts 2026-12-25 (pre-crawl)
     fields:
       keywords: keyword       # the header's textClass terms verbatim (tale/saga, poetry, annals,

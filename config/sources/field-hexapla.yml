@@ -1,0 +1,29 @@
+field-hexapla:   # 02-sources row 934
+  adapter: Nabu::Adapters::FieldHexapla
+  adopted: "2026-12-28"
+  axes: [biblical]
+  wired: false  # flip after the first real sync is verified
+                 # bin/nabu enable field-hexapla, then bin/nabu sync
+                 # field-hexapla (git, tag 1.1.0, sparse cone data/ +
+                 # README.md + LICENSE.md + CITATION.cff, ~20 MB of JSON).
+                 # EXPECT 39 docs (one per book) / 15,791 passages (the
+                 # release's 15,840 verses less 49 lemma-only verses, named
+                 # per document in omitted_verses), 0 skipped (the cone
+                 # fetches no rejected grain), 0 errored — dry parse
+                 # 2026-12-28 of tag 1.1.0. Probe `nabu search` with
+                 # ἀργὸν καὶ ἀδιάκριτον (Symmachus, Gen 1:2).
+  # Frederick Field, Origenis Hexaplorum quae supersunt (Oxford 1875), all
+  # 39 books: the readings of Aquila, Symmachus, Theodotion, the Quinta and
+  # Sexta and the others beside the Septuagint, under the Hebrew lemma,
+  # transcribed by I. M. Itkin (github.com/mitkin89/field-hexapla, tag 1.1.0
+  # = doi:10.5281/zenodo.24519472). TEXT QUALITY: a machine transcription
+  # by a language model, "not proofread completely against the print".
+  # LICENCE, LICENSE.md verbatim: "Frederick Field, Origenis Hexaplorum
+  # quae supersunt (Oxford 1875) is in the public domain." … the
+  # structured data (data/) "are licensed under the Creative Commons
+  # Attribution 4.0 International License (CC BY 4.0)" → attribution.
+  # A sibling of `hexapla` (the Göttingen database, 2 Samuel and Psalms,
+  # CC BY-NC-SA): another maker, another text, neither supersedes.
+  sync_policy: manual
+  tier: core
+  tier_reason: "date line: the readings' attributed composition (280 BCE–400 CE) puts every passage before 1500 (stated 2026-12-28)"

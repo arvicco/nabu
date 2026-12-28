@@ -3650,6 +3650,8 @@ sources:
     #                          (3 Car. I c. 1), not legal/petition
   hexapla:
     source_kind: scripture   # P153: the Hexapla's columns — the Bible in Hebrew and its Greek versions
+  field-hexapla:
+    source_kind: scripture   # Field's Hexapla: the Greek versions' readings of the Hebrew Bible, book by book
   etcbc-syriac:        # P153 census 2026-11-02: 31 books (tf/0.92 book nodes), one document each
     metadata: book     # upstream's book name verbatim — each book IS one known work, so the
     #                    fold is the parse-time call per book (the extrabiblical shape)

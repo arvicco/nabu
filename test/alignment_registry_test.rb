@@ -415,7 +415,8 @@ class AlignmentRegistryTest < Minitest::Test
                   "BHSA (ETCBC, Masoretic)", "MAM (Miqra according to the Masorah)",
                   "TAHOT (STEPBible, Masoretic)", "WEB (English)",
                   "Targum (Onkelos/Jonathan/Writings)", "Peshitta (Syriac, ETCBC)",
-                  "Bohairic OT (Coptic Scriptorium)", "Elizabeth Bible (Church Slavonic)"], labels,
+                  "Bohairic OT (Coptic Scriptorium)", "Field's Hexapla (Greek versions, Masoretic numbering)",
+                  "Elizabeth Bible (Church Slavonic)"], labels,
                  "P26-3 adds the Masoretic witness, P30-4 the second MT leg (BHSA), P30-3 " \
                  "the Aramaic Targum leg, P31-4 the Syriac Peshitta leg, P145 the Bohairic " \
                  "Coptic leg, P152 the Church Slavonic leg — align GEN 1.1 spans MT/MT2/LXX/" \
@@ -538,6 +539,8 @@ class AlignmentRegistryTest < Minitest::Test
                  "Psalms Targum, P31-4 the Peshitta psalter (same remap again); the OE Paris " \
                  "Psalter stays deferred (line grain)"
     castilian = work.witnesses.drop(11)
+    assert_equal "Field's Hexapla (Greek versions, Masoretic numbering)", castilian.pop.label,
+                 "Field's Hexapla psalter closes the list, on the Masoretic remap"
     assert_equal 8, castilian.size, "then the eight medieval Castilian psalters"
     assert(castilian.all? { |w| w.label.start_with?("Biblia Medieval ") && w.numbering.system == "Hebrew (Masoretic)" })
     lxx, vulgate, web, oshb, bhsa, mam, tahot, targum, peshitta = work.witnesses
@@ -626,7 +629,9 @@ class AlignmentRegistryTest < Minitest::Test
     labels = work.witnesses.map(&:label)
     bohairic_at = labels.index("Bohairic OT (Coptic Scriptorium)")
     assert_equal "Peshitta (Syriac, ETCBC)", labels[bohairic_at - 1], "the Bohairic column follows the Peshitta"
-    assert labels[bohairic_at + 1].start_with?("Biblia Medieval "), "the Castilian block follows the Bohairic"
+    assert_equal "Field's Hexapla (Greek versions, Masoretic numbering)", labels[bohairic_at + 1],
+                 "Field's Hexapla follows the Bohairic"
+    assert labels[bohairic_at + 2].start_with?("Biblia Medieval "), "then the Castilian block"
   end
 
   # The Elizabeth Bible (P152, getBible csielizabeth) joins all three works.
