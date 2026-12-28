@@ -1577,11 +1577,17 @@ module Nabu
         folded = groups.to_a.to_h { |group| [group.hit.urn, group] }
         labels = hit_label_lines(catalog, results)
         works = hit_work_lines(catalog, results)
+        anchors = catalog ? Nabu::Query::HitAnchors.for(catalog, results.map(&:urn)) : {}
         results.each do |result|
           tail = labels[result.urn] ? "  · #{labels[result.urn]}" : ""
           say "#{result.urn}#{" [#{result.language}]" if result.language}#{tail}"
           say "  from: #{works[result.urn]}" if works[result.urn]
           say "  #{display_snippet(result.snippet, result.language)}"
+          # The passage a note stands beside (a Masorah note's verse).
+          anchors.fetch(result.urn, []).each do |anchor|
+            verse = anchor.text && " — #{display_snippet(anchor.text, result.language)}"
+            say "  beside: #{anchor.ref}#{verse}"
+          end
           print_elsewhere(result)
           print_parra_reading(result)
           print_by_work_fold(folded[result.urn])

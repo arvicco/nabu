@@ -25,7 +25,8 @@ module Nabu
         "#{SEARCH_DEFAULT_LIMIT}, max #{SEARCH_MAX_LIMIT}) with an honest 'showing k' note; " \
         "each carries urn, language, license_class, and source — PRESERVE the license fields " \
         "when quoting — `elsewhere` when some query words stand in the passage outside the snippet's " \
-        "window — and, when its document is dated, `date` {span, basis, century, the signed " \
+        "window — `beside` [{ref, urn, text}] on a note written beside another passage (a " \
+        "Masorah note's verse) — and, when its document is dated, `date` {span, basis, century, the signed " \
         "not_before/not_after, and `edition` — the print year — when the date is the text's}. " \
         "`meter`/`meter_pattern` (text search only) restrict hits to metrically " \
         "SCANNED passages — the pedecerto (Latin) / hypotactic (Greek) meter enrichment layer; " \
@@ -1488,6 +1489,7 @@ module Nabu
         # each hit's document date, lect, kind and place, never a read per hit.
         labels = record_labels(catalog)
         facts = labels.passages(shown.map(&:urn))
+        anchors = Query::HitAnchors.for(catalog, shown.map(&:urn))
         note = if results.size > limit
                  "more than #{limit} matches, showing #{limit} — raise limit " \
                    "(max #{SEARCH_MAX_LIMIT}) or refine"
@@ -1522,6 +1524,11 @@ module Nabu
           # The labels (present-only): language and lect by name, family,
           # kind, place.
           payload = payload.merge(hit_label_fields(labels, result.language, fact))
+          # beside: present only on a hit that stands beside another passage
+          # (a Masorah note's verse): its reference, urn and opening words.
+          if anchors[result.urn]
+            payload = payload.merge(beside: anchors[result.urn].map { |anchor| anchor.to_h.compact })
+          end
           also = folded[result.urn]
           also.nil? || also.empty? ? payload : payload.merge(also_held_in: also)
         end
