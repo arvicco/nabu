@@ -400,11 +400,24 @@ module Nabu
       def shelves(code)
         return [] unless @catalog.table_exists?(:dictionaries)
 
-        @catalog[:dictionaries].where(language: code).order(:slug).map do |row|
-          Shelf.new(slug: row.fetch(:slug), title: row.fetch(:title),
-                    entries: @catalog[:dictionary_entries]
-                             .where(dictionary_id: row.fetch(:id), withdrawn: false).count)
+        rows = @catalog[:dictionaries].where(language: code).order(:slug).all
+        census = census_entries(rows.map { |row| row.fetch(:id) })
+        rows.map do |row|
+          entries = census.fetch(row.fetch(:id)) do
+            @catalog[:dictionary_entries].where(dictionary_id: row.fetch(:id), withdrawn: false).count
+          end
+          Shelf.new(slug: row.fetch(:slug), title: row.fetch(:title), entries: entries)
         end
+      end
+
+      # { dictionary id => live entries } off the dictionary census
+      # (Store::DictionaryStats) — a shelf it lacks is counted live by the
+      # caller. Counting Lewis & Short's entries live took a quarter of
+      # the Latin card (2026-12-28).
+      def census_entries(ids)
+        return {} if ids.empty? || !@catalog.table_exists?(:dictionary_stats)
+
+        @catalog[:dictionary_stats].where(dictionary_id: ids).select_hash(:dictionary_id, :entries)
       end
 
       # Verbatim upstream code OR catalog-side mapped tag, one count (never

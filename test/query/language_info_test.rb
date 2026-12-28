@@ -146,6 +146,21 @@ module Query
       assert_equal 0, rel.documents
     end
 
+    # A shelf's entries are read off the dictionary census (the card law:
+    # cards touch only precompiled data), not counted live; a shelf the
+    # census does not carry yet is counted live.
+    def test_shelf_entries_come_from_the_dictionary_census
+      live = info.relevance("sla-pro").shelves.find { |s| s.slug == "wiktionary-sla-pro" }.entries
+      Nabu::Store::DictionaryStats.rebuild!(catalog: @catalog, lects: nil)
+      dictionary = @catalog[:dictionaries].where(slug: "wiktionary-sla-pro").get(:id)
+      @catalog[:dictionary_stats].where(dictionary_id: dictionary).update(entries: live + 7)
+      assert_equal live + 7, info.relevance("sla-pro").shelves.find { |s| s.slug == "wiktionary-sla-pro" }.entries,
+                   "the census answers"
+      @catalog[:dictionary_stats].where(dictionary_id: dictionary).delete
+      assert_equal live, info.relevance("sla-pro").shelves.find { |s| s.slug == "wiktionary-sla-pro" }.entries,
+                   "a shelf the census lacks is counted live"
+    end
+
     def test_relevance_for_a_tail_code_counts_verbatim_edges_only
       rel = info.relevance("zle-ort")
       assert_operator rel.reflex_edges, :>, 0
