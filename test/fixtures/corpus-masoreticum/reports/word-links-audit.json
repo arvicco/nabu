@@ -1,0 +1,3192 @@
+{
+ "schema": 1,
+ "counts": {
+  "total": 26969,
+  "sourceUnique": 18737,
+  "sourceAmbiguous": 2738,
+  "mtUnique": 474,
+  "mtAmbiguous": 130,
+  "noMtMatch": 3115,
+  "unparsedLabel": 1775
+ },
+ "sourceChecks": {
+  "confirmed": 17987,
+  "notConfirmed": 750
+ },
+ "unique": 19211,
+ "multiple": 2868,
+ "linked": 22079,
+ "open": 4890,
+ "citationCounts": {
+  "references": 66678,
+  "matched": 35510,
+  "no-word-match": 12529,
+  "unsupported-label": 18607,
+  "missing-mt": 31,
+  "unsupported-reference": 1
+ },
+ "citedNotes": 10042,
+ "openWithCitedWords": 2435,
+ "notice": "Automatic exact word references, not verified publisher anchors. MT fallback uses only explicit page BibleText coverage, not citations. Every exact occurrence supplies a browsing link, including multiple verses. Unknown labels and absent matches remain unresolved.",
+ "rows": [
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "83732292-076c-427a-91a3-d5ca88a8da3b",
+   "label": "מי אנכי Weil #386",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:11"
+   ],
+   "mt": [
+    "Exodus 3:11"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:11",
+     "phrase": "מי אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "I Samuel 18:18",
+     "phrase": "מי אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "II Samuel 7:18",
+     "phrase": "מי אנכי",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "34982575-6ee7-458b-aceb-bc876bc9ae3a",
+   "label": "אל מקום הכנעני",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:8"
+   ],
+   "mt": [
+    "Exodus 3:8"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:8",
+     "phrase": "אל מקום הכנעני",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "42244c6f-5c8d-4d72-b34f-dd8ce81c79c2",
+   "label": "והוצא OH 2 #2U / Weil #802",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:10"
+   ],
+   "mt": [
+    "Exodus 3:10"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:10",
+     "phrase": "והוצא",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "a91dcb8e-f1c6-432c-aa3f-3ec11f6b16aa",
+   "label": "מכאביו",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:7"
+   ],
+   "mt": [
+    "Exodus 3:7"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:7",
+     "phrase": "מכאביו",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "2eeca9dc-321a-49b3-91e9-c09502ed5a76",
+   "label": "כי ידעתי",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:7"
+   ],
+   "mt": [
+    "Exodus 3:7"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:7",
+     "phrase": "כי ידעתי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 31:21",
+     "phrase": "כי ידעתי",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "b769b14a-c213-434d-9d9a-ec157a7334d0",
+   "label": "ויסתר Gins II Samech p. 341 #190",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:6"
+   ],
+   "mt": [
+    "Exodus 3:6"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:6",
+     "phrase": "ויסתר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Job 3:10",
+     "phrase": "ויסתר",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "a4e0e9f8-eb9b-4734-a7a6-3fee37f82703",
+   "label": "עומד Gins. 2 Ayin, p. 413 #658",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:5"
+   ],
+   "mt": [
+    "Exodus 3:5"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:5",
+     "phrase": "עומד",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Song of Songs 2:9",
+     "phrase": "עומד",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Daniel 11:16",
+     "phrase": "עומד",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "II Chronicles 4:4",
+     "phrase": "עומד",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "II Chronicles 23:13",
+     "phrase": "עומד",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "0681f894-9441-49f6-b734-a5a9e303fdcd",
+   "label": "נעליך",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:5"
+   ],
+   "mt": [
+    "Exodus 3:5"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:5",
+     "phrase": "נעליך",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "84de4c29-f86e-48b1-85ca-2f3d18e4eb13",
+   "label": "הלם Gins 1, p.313 #254",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:5"
+   ],
+   "mt": [
+    "Exodus 3:5"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:5",
+     "phrase": "הלם",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "e0aaa745-e36c-4223-b033-a1e25bd9865f",
+   "label": "ויקרא אליו אלהים",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:4"
+   ],
+   "mt": [
+    "Exodus 3:4"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:4",
+     "phrase": "ויקרא אליו אלהים",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "6810b792-9ada-4651-b572-58a456044b42",
+   "label": "אסרה Gins 2, p. 334 #110",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:3"
+   ],
+   "mt": [
+    "Exodus 3:3"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:3",
+     "phrase": "אסרה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "79f902fd-f72b-4387-b7df-ae5e5c4576fb",
+   "label": "אכל",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:2"
+   ],
+   "mt": [
+    "Exodus 3:2"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "007a5696-1404-4049-9d03-d2b637789175",
+   "label": "חרבה",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:1"
+   ],
+   "mt": [
+    "Exodus 3:1"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:1",
+     "phrase": "חרבה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "09b6452a-5d28-4f84-badf-9986b8d84ff0",
+   "label": "הר האלהים Gins 1 p. 319 #337",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:1"
+   ],
+   "mt": [
+    "Exodus 3:1"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:1",
+     "phrase": "הר האלהים",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "6747ca64-141c-4efb-a003-78910593756a",
+   "label": "אל הר OH #159B / Weil #385",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:1"
+   ],
+   "mt": [
+    "Exodus 3:1"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:1",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "f3e81df7-58ab-412b-bcdf-8f0a0b4345e2",
+   "label": "אל הר OH #159B / Weil #385",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:1"
+   ],
+   "mt": [
+    "Exodus 3:1"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:1",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 24:13",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 19:23",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 34:2",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 34:4",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Numbers 27:12",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 34:1",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Joshua 15:10",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Isaiah 16:1",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Ezekiel 40:2",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Isaiah 2:3",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Isaiah 56:7",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Micah 4:2",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Song of Songs 4:6",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Psalms 43:3",
+     "phrase": "אל הר",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "6919d2e0-1745-4c52-90fc-ec20662559aa",
+   "label": "ומשה OH 2 #102 / Weil #3363",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:1"
+   ],
+   "mt": [
+    "Exodus 3:1"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:1",
+     "phrase": "ומשה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "f1acb2c1-b469-4598-aa04-53da35c9edf2",
+   "label": "ומשה OH 2 #102 / Weil #3363",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:1"
+   ],
+   "mt": [
+    "Exodus 3:1"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:1",
+     "phrase": "ומשה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 7:7",
+     "phrase": "ומשה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 11:10",
+     "phrase": "ומשה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 19:3",
+     "phrase": "ומשה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 33:7",
+     "phrase": "ומשה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 34:7",
+     "phrase": "ומשה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "2a80d1df-0b5e-4556-89f4-7c6daf780f36",
+   "label": "אל האלהים Gins 2 Ayin, p. 406 #543",
+   "type": "mp",
+   "reason": "sourceAmbiguous",
+   "source": [
+    "Exodus 2:23",
+    "Exodus 3:6",
+    "Exodus 3:11"
+   ],
+   "mt": [
+    "Exodus 2:23",
+    "Exodus 3:6",
+    "Exodus 3:11"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:23",
+     "phrase": "אל האלהים",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 19:3",
+     "phrase": "אל האלהים",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "I Samuel 10:3",
+     "phrase": "אל האלהים",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "27ea2fd2-ac80-4c67-b0f7-52dce4865005",
+   "label": "גרשם OH 2 #65 / Weil #3914 / Gins 1, p. 214,  #227",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:22"
+   ],
+   "mt": [
+    "Exodus 2:22"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:22",
+     "phrase": "גרשם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 18:3",
+     "phrase": "גרשם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Judges 18:30",
+     "phrase": "גרשם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Ezra 8:2",
+     "phrase": "גרשם",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "525eed79-cd42-4cee-b17d-6b16d2b49d41",
+   "label": "קראן",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:20"
+   ],
+   "mt": [
+    "Exodus 2:20"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:20",
+     "phrase": "קראן",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "48967218-60e2-4306-9fab-a247ab2d7d96",
+   "label": "עזבתן",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:20"
+   ],
+   "mt": [
+    "Exodus 2:20"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:20",
+     "phrase": "עזבתן",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "0f1d2191-ab00-4529-91f5-c4996051bf23",
+   "label": "ואיו Weil #3106",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:20"
+   ],
+   "mt": [
+    "Exodus 2:20"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:20",
+     "phrase": "ואיו",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "8969d40b-5c61-4af9-8d50-8c122d33f85b",
+   "label": "מיד הרעים",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:19"
+   ],
+   "mt": [
+    "Exodus 2:19"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:19",
+     "phrase": "מיד הרעים",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "83bbbe70-d1b1-41a3-a92f-0cf1739576d9",
+   "label": "מהרתן",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:18"
+   ],
+   "mt": [
+    "Exodus 2:18"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:18",
+     "phrase": "מהרתן",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "882dcce8-50ae-43e3-a3de-82e25e66c618",
+   "label": "צאנם",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:17"
+   ],
+   "mt": [
+    "Exodus 2:17"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:17",
+     "phrase": "צאנם",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "041fb10f-6294-4e64-857f-5df36783a48e",
+   "label": "ויושען",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:17"
+   ],
+   "mt": [
+    "Exodus 2:17"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:17",
+     "phrase": "ויושען",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "7c18e788-ea0e-440d-a4c1-3b239a24f993",
+   "label": "ותמלאנה",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:16"
+   ],
+   "mt": [
+    "Exodus 2:16"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:16",
+     "phrase": "ותמלאנה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa",
+   "uuid": "2037a12f-af5c-4e58-a22f-fa9a27e13066",
+   "label": "ותדלנה",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 2:16"
+   ],
+   "mt": [
+    "Exodus 2:16"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 2:16",
+     "phrase": "ותדלנה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "4c7dd1ec-fe14-4e55-ab60-18a6936bde44",
+   "label": "OP #100 / OH #83 / Gins. 2, Khaf #483",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "d1c386c2-b8c2-48d6-a68b-154abaef055f",
+   "label": "מזה \\ מה זה OP #99 / OH #82 / Weil #214",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": [
+    {
+     "label": "Exodus 4:2",
+     "phrase": "מזה",
+     "method": "westminster-cited-listed-form"
+    },
+    {
+     "label": "Exodus 4:2",
+     "phrase": "מה זה",
+     "method": "westminster-cited-listed-form"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "930c81ff-68b0-434a-bc9c-f9acb1396ec5",
+   "label": "מה זה OP #99 / OH #82 / Weil #214",
+   "type": "mp",
+   "reason": "mtUnique",
+   "source": [],
+   "mt": [
+    "Exodus 4:2"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 4:2",
+     "phrase": "מה זה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "8b810d09-cda2-4f49-8df6-7158c80d660e",
+   "label": "והן Weil #3791",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 4:1"
+   ],
+   "mt": [
+    "Exodus 4:1"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 4:1",
+     "phrase": "והן",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Daniel 2:6",
+     "phrase": "והן",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Daniel 3:15",
+     "phrase": "והן",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Daniel 3:18",
+     "phrase": "והן",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "II Chronicles 7:13",
+     "phrase": "והן",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "6c3f8c2f-3532-4d60-b363-abec5fec1a3c",
+   "label": "משׁכנתה or ומגרת",
+   "type": "mp",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": [
+    {
+     "label": "Exodus 3:22",
+     "phrase": "משׁכנתה",
+     "method": "westminster-cited-listed-form"
+    },
+    {
+     "label": "Exodus 3:22",
+     "phrase": "ומגרת",
+     "method": "westminster-cited-listed-form"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "f03be105-b9f3-4630-a93a-d8fc630aa6cb",
+   "label": "ושאלה",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:22"
+   ],
+   "mt": [
+    "Exodus 3:22"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:22",
+     "phrase": "ושאלה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "b9335cc2-2869-4ac4-bdb1-d1bb31438cb2",
+   "label": "תלכון",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:21"
+   ],
+   "mt": [
+    "Exodus 3:21"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:21",
+     "phrase": "תלכון",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Isaiah 52:12",
+     "phrase": "תלכון",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "d8922e52-d6c0-41e5-a5cd-3a3e45453650",
+   "label": "נפלאתי",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:20"
+   ],
+   "mt": [
+    "Exodus 3:20"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:20",
+     "phrase": "נפלאתי",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "0668225e-e574-48f5-9f0b-b8024ae72a9f",
+   "label": "להלך Weil#3547",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:19"
+   ],
+   "mt": [
+    "Exodus 3:19"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:19",
+     "phrase": "להלך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Numbers 22:13",
+     "phrase": "להלך",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "9d76ef19-d1d7-4ed1-8ae1-9e64c2d539e0",
+   "label": " נקרה OP #180 / Gins 1, p. #35a",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:18"
+   ],
+   "mt": [
+    "Exodus 3:18"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:18",
+     "phrase": "נקרה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "805a7e3e-72e6-4c94-8a2c-b8252fb2e7ff",
+   "label": "העבריים",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:18"
+   ],
+   "mt": [
+    "Exodus 3:18"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:18",
+     "phrase": "העבריים",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "feedcf2e-f94d-4888-a663-c4505213c8b6",
+   "label": "ושמעו",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:18"
+   ],
+   "mt": [
+    "Exodus 3:18"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:18",
+     "phrase": "ושמעו",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Numbers 14:13",
+     "phrase": "ושמעו",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "b6fdcf21-2bfe-45f1-a4c3-3f888e42cbba",
+   "label": "אעלה OH 2 #8B / Weil #389",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:17"
+   ],
+   "mt": [
+    "Exodus 3:17"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:17",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Judges 2:1",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "I Samuel 28:11",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "II Samuel 24:24",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Jeremiah 30:17",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Jeremiah 46:8",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Psalms 66:15",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Psalms 137:6",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "e3ce643e-f7ea-4e7f-a83e-0da7fce3eb70",
+   "label": "העשוי",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:16"
+   ],
+   "mt": [
+    "Exodus 3:16"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:16",
+     "phrase": "העשוי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 38:24",
+     "phrase": "העשוי",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "dd6048fb-5d66-4ccc-b9e0-630ed81c1d1b",
+   "label": "אלהי אברהם יצחק ויעקב",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:16"
+   ],
+   "mt": [
+    "Exodus 3:16"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "871b9360-6e7e-442f-beb5-a0d6c052b0d6",
+   "label": "אבותיכם Weil #1586 / Gins 1, p. 20 #45f",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:13"
+   ],
+   "mt": [
+    "Exodus 3:13"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:13",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Joshua 24:14",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Joshua 24:2",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Joshua 24:15",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Joshua 24:6",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Joshua 24:6",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Joshua 18:3",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "I Samuel 12:8",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "I Samuel 12:7",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Isaiah 65:7",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Hosea 9:10",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Zechariah 1:2",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Zechariah 1:5",
+     "phrase": "אבותיכם",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "60b61fdd-7498-483b-a68d-07be9adc9f80",
+   "label": "ואמרתי להם",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:13"
+   ],
+   "mt": [
+    "Exodus 3:13"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:13",
+     "phrase": "ואמרתי להם",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "b4a8471e-51ea-40cd-972e-b2264cf370a9",
+   "label": "על ההר OH 2 #283 / Weil #1342",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:12"
+   ],
+   "mt": [
+    "Exodus 3:12"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:12",
+     "phrase": "על ההר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 19:16",
+     "phrase": "על ההר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Joshua 18:13",
+     "phrase": "על ההר",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Ezekiel 11:23",
+     "phrase": "על ההר",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "a132ecca-93f4-4345-93f3-e47388c23bf4",
+   "label": "תעבדון את האלהים",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:12"
+   ],
+   "mt": [
+    "Exodus 3:12"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:12",
+     "phrase": "תעבדון את האלהים",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "8d76da29-ed79-4bd5-8832-850e8534b1c7",
+   "label": "השליכהו Gins 2, p. 630 #555",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 4:3"
+   ],
+   "mt": [
+    "Exodus 4:3"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 4:3",
+     "phrase": "השליכהו",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "b5f125de-0a8f-407a-af23-85b0149f8c7c",
+   "label": "יהוה אלהי אבתם Weil #1218",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 4:5"
+   ],
+   "mt": [
+    "Exodus 4:5"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 4:5",
+     "phrase": "יהוה אלהי אבתם",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 29:24",
+     "phrase": "יהוה אלהי אבתם",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "e75226d0-78f7-43a5-81da-74f286571f6d",
+   "label": "ויבא OH 2 #1A / Weil #639",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 4:6"
+   ],
+   "mt": [
+    "Exodus 4:6"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 4:6",
+     "phrase": "ויבא",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "4b289012-5304-4238-b0fb-1f68255cb58e",
+   "label": "ויוציאה",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 4:6"
+   ],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "de83a8bc-de67-4de7-8f68-ce0ecdc48074",
+   "label": "לך Gins 2, p. 120 #40",
+   "type": "mp",
+   "reason": "sourceAmbiguous",
+   "source": [
+    "Exodus 3:12",
+    "Exodus 3:16",
+    "Exodus 4:8",
+    "Exodus 4:8"
+   ],
+   "mt": [
+    "Exodus 3:12",
+    "Exodus 3:16",
+    "Exodus 4:8"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 4:8",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "532c1b22-b88f-4e05-9084-37e055ab6b28",
+   "label": "האת Gins 1 p. 33 #220",
+   "type": "mp",
+   "reason": "sourceAmbiguous",
+   "source": [
+    "Exodus 4:8",
+    "Exodus 4:8"
+   ],
+   "mt": [
+    "Exodus 4:8",
+    "Exodus 4:8"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 4:8",
+     "phrase": "האת",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 4:8",
+     "phrase": "האת",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 8:19",
+     "phrase": "האת",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "47c5b19b-a1ef-4cf2-845b-334b5310504c",
+   "label": "הכנעני והחתי והאמרי והפרזי והחוי והיבוסי OH 2 #114 / OP #274",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:17"
+   ],
+   "mt": [
+    "Exodus 3:17"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:17",
+     "phrase": "הכנעני והחתי והאמרי והפרזי והחוי והיבוסי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 3:8",
+     "phrase": "הכנעני והחתי והאמרי והפרזי והחוי והיבוסי",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "page": "4255fc36-6289-440a-9edc-a8d4cc364a4a",
+   "uuid": "97d66d5f-9bd2-489b-bc86-5974a0d3d51b",
+   "label": "אעלה Okhla Halle2 #8 / Ognibeni #8B / Ginsburg II Ayin #586, p. 408",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Exodus 3:17"
+   ],
+   "mt": [
+    "Exodus 3:17"
+   ],
+   "citations": [
+    {
+     "label": "Exodus 3:17",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Judges 2:1",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "I Samuel 28:11",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "II Samuel 24:24",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Jeremiah 30:17",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Jeremiah 46:8",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Psalms 66:15",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Psalms 137:6",
+     "phrase": "אעלה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "17adaee0-4997-4517-8573-e35d533732b8",
+   "label": "ויהי כן Gen 1:7",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 7,
+    "endChapter": 1,
+    "endVerse": 7
+   },
+   "source": [
+    "Genesis 1:7"
+   ],
+   "mt": [
+    "Genesis 1:7"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "ad680a40-8d1f-4bb4-9729-084b77830289",
+   "label": "מעל לרקיע Gen 1:7",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 7,
+    "endChapter": 1,
+    "endVerse": 7
+   },
+   "source": [
+    "Genesis 1:7"
+   ],
+   "mt": [
+    "Genesis 1:7"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "166c2d5c-3566-449b-85ac-9ed7b3ac6565",
+   "label": "ויעש אלהים Gen 1:7",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 7,
+    "endChapter": 1,
+    "endVerse": 7
+   },
+   "source": [
+    "Genesis 1:7"
+   ],
+   "mt": [
+    "Genesis 1:7"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "5a872a3d-3df5-494c-9568-311fd8c5271a",
+   "label": "למים Gen 1:6",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 6,
+    "endChapter": 1,
+    "endVerse": 6
+   },
+   "source": [
+    "Genesis 1:6"
+   ],
+   "mt": [
+    "Genesis 1:6"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "f0df4a2b-2ce2-47ff-b66b-0a024d4f3817",
+   "label": "ויהי Gen 1:6",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 6,
+    "endChapter": 1,
+    "endVerse": 6
+   },
+   "source": [
+    "Genesis 1:6"
+   ],
+   "mt": [
+    "Genesis 1:6"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "bdf6ee03-346d-4e3c-86e6-b4c1753b53a6",
+   "label": "יום אחד Gen 1:5",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 5,
+    "endChapter": 1,
+    "endVerse": 5
+   },
+   "source": [
+    "Genesis 1:5"
+   ],
+   "mt": [
+    "Genesis 1:5"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "9d2360e8-2cc2-474a-923c-f137e650b1f4",
+   "label": "ולחשך Gen 1:5",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 5,
+    "endChapter": 1,
+    "endVerse": 5
+   },
+   "source": [
+    "Genesis 1:5"
+   ],
+   "mt": [
+    "Genesis 1:5"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "ed3513ee-f488-44c5-821d-b35d2090e4a5",
+   "label": "לאור Gen 1:5 OH2 #238",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 5,
+    "endChapter": 1,
+    "endVerse": 5
+   },
+   "source": [
+    "Genesis 1:5"
+   ],
+   "mt": [
+    "Genesis 1:5"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "af813580-3a81-4bcc-a70d-49405cb9ad15",
+   "label": "ויבדל Gen 1:7",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 7,
+    "endChapter": 1,
+    "endVerse": 7
+   },
+   "source": [
+    "Genesis 1:7"
+   ],
+   "mt": [
+    "Genesis 1:7"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "3d78ba82-a0e0-40fd-af90-90c301a371dd",
+   "label": "וירא אלהים Gen 1:4",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 4,
+    "endChapter": 1,
+    "endVerse": 4
+   },
+   "source": [
+    "Genesis 1:4"
+   ],
+   "mt": [
+    "Genesis 1:4"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "b730916f-e933-4522-b06d-63bd0fa440e6",
+   "label": "ויהי אור Gen 1:3",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 3,
+    "endChapter": 1,
+    "endVerse": 3
+   },
+   "source": [
+    "Genesis 1:3"
+   ],
+   "mt": [
+    "Genesis 1:3"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "44276604-808f-4cc2-9374-be879f36f52e",
+   "label": "יהי אור Gen 1:3",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 3,
+    "endChapter": 1,
+    "endVerse": 3
+   },
+   "source": [
+    "Genesis 1:3"
+   ],
+   "mt": [
+    "Genesis 1:3"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "ce0e68fe-541a-443c-9f9d-682cf1a2e8f6",
+   "label": "ויאמר אלהים Gen 1:3",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 3,
+    "endChapter": 1,
+    "endVerse": 3
+   },
+   "source": [
+    "Genesis 1:3"
+   ],
+   "mt": [
+    "Genesis 1:3"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "6e5d8ef2-8c14-4815-b960-036237c30187",
+   "label": "מרחפת Gen 1:2",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 2,
+    "endChapter": 1,
+    "endVerse": 2
+   },
+   "source": [
+    "Genesis 1:2"
+   ],
+   "mt": [
+    "Genesis 1:2"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "25a00614-8793-42c6-b5fd-23680abe6a63",
+   "label": "ורוח אלהים Gen 1:2",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 2,
+    "endChapter": 1,
+    "endVerse": 2
+   },
+   "source": [
+    "Genesis 1:2"
+   ],
+   "mt": [
+    "Genesis 1:2"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "901dc199-3ba0-4b05-bf2f-b558323ae1d4",
+   "label": "ורוח אלהים Gen 1:2; Ginsburg Resh #244",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "4672bb4c-08f6-4ff3-82bf-7dfbfe7b791b",
+   "label": "על פני תהום Gen 1:2",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 2,
+    "endChapter": 1,
+    "endVerse": 2
+   },
+   "source": [
+    "Genesis 1:2"
+   ],
+   "mt": [
+    "Genesis 1:2"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "9e7aec09-c24e-41e8-b27f-0dbbcef5b1a9",
+   "label": "פני תהום Gen 1:2; Ginsburg Pe #143",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "9f63d689-1fa8-48cb-ba88-5547d3dfdb35",
+   "label": "וחושך Gen 1:2",
+   "type": "mp",
+   "reason": "noMtMatch",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 2,
+    "endChapter": 1,
+    "endVerse": 2
+   },
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "b07a1eae-3586-46b1-a7cb-60e2d92866a7",
+   "label": "וחשך Gen 1:2",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 2,
+    "endChapter": 1,
+    "endVerse": 2
+   },
+   "source": [
+    "Genesis 1:2"
+   ],
+   "mt": [
+    "Genesis 1:2"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 1:2",
+     "phrase": "וחשך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Job 38:19",
+     "phrase": "וחשך",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "8df69417-71a4-40f9-9b3f-cc9c5c8c32e0",
+   "label": "תוהו ובוהו Gen 1:2",
+   "type": "mp",
+   "reason": "noMtMatch",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 2,
+    "endChapter": 1,
+    "endVerse": 2
+   },
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "e160c931-247d-4301-bd51-400eeed5e3a9",
+   "label": "﻿תהו ובהו Gen 1:2",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 2,
+    "endChapter": 1,
+    "endVerse": 2
+   },
+   "source": [
+    "Genesis 1:2"
+   ],
+   "mt": [
+    "Genesis 1:2"
+   ],
+   "citations": [
+    {
+     "label": "Jeremiah 4:23",
+     "phrase": "תהו ובהו",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "7c5d1750-4995-4f80-a7dd-630eb4cc647b",
+   "label": "והארץ Gen 1:2",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 2,
+    "endChapter": 1,
+    "endVerse": 2
+   },
+   "source": [
+    "Genesis 1:2"
+   ],
+   "mt": [
+    "Genesis 1:2"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "4d2b5f45-e7ce-4852-a597-a101eab8114f",
+   "label": "הארץ Gen 1:1",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 1,
+    "endChapter": 1,
+    "endVerse": 1
+   },
+   "source": [
+    "Genesis 1:1"
+   ],
+   "mt": [
+    "Genesis 1:1"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "bacb5153-5e28-43b5-9184-16b1d0d6b4fc",
+   "label": "הארץ  Gen 1:1",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 1,
+    "endChapter": 1,
+    "endVerse": 1
+   },
+   "source": [
+    "Genesis 1:1"
+   ],
+   "mt": [
+    "Genesis 1:1"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "e9a74eac-cb47-42bc-9f20-d8fae86f651b",
+   "label": "ברא אלהים Gen 1:1",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 1,
+    "endChapter": 1,
+    "endVerse": 1
+   },
+   "source": [
+    "Genesis 1:1"
+   ],
+   "mt": [
+    "Genesis 1:1"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "f98006b7-f63e-4daf-94a8-70ea478aa9ad",
+   "label": "ברא אלהים Gen 1:1 Ginsburg I, 192 #454; Weil #3",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 1,
+    "endChapter": 1,
+    "endVerse": 1
+   },
+   "source": [
+    "Genesis 1:1"
+   ],
+   "mt": [
+    "Genesis 1:1"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 1:1",
+     "phrase": "ברא אלהים",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Genesis 2:3",
+     "phrase": "ברא אלהים",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 4:32",
+     "phrase": "ברא אלהים",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "6e9503a8-b99a-4a73-99c7-f4bade1ab495",
+   "label": "בראשית Gen 1:1",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 1,
+    "endChapter": 1,
+    "endVerse": 1
+   },
+   "source": [
+    "Genesis 1:1"
+   ],
+   "mt": [
+    "Genesis 1:1"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "6c20473a-2fb4-4c0d-95a3-6ca4ed8faf6e",
+   "label": "בראשית Gen 1:1; Ginsburg Resh #147",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "ef9715ee-0b94-4d2e-ac33-e990a76f0e1c",
+   "label": "unassigned textmaterial",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "91bc3e63-05da-49e3-bf95-6fdb234eeca2",
+   "label": "Okhla H #51 / Okhla P #50",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "8bb0e220-80e4-4255-b81b-b19cd48e6700",
+   "label": "Okhla H #20 / Okhla P #19",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "b5bc63f9-1131-424f-b699-dfe90d61a49c",
+   "label": "Okhla H #19 / Okhla P #18",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "b95302ee-660e-4ee5-93a4-9d1176610303",
+   "label": "Okhla H #18 / Okhla P #17",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "56f60ef2-9e13-455f-ad44-815a9fd890f8",
+   "label": "Okhla H #16 / Okhla P #15",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "c5bd474a-6506-4c63-9a4e-b8b51a1cf2ed",
+   "label": "ויאמר אלהים Gen 1:6",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 6,
+    "endChapter": 1,
+    "endVerse": 6
+   },
+   "source": [
+    "Genesis 1:6"
+   ],
+   "mt": [
+    "Genesis 1:6"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "BnF. Département des manuscrits. Hébreu 5",
+   "page": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "uuid": "b4d3f873-7d18-472e-a860-ddf8339691a6",
+   "label": "ויבדל Gen 1:4",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "labelReference": {
+    "book": "Genesis",
+    "chapter": 1,
+    "verse": 4,
+    "endChapter": 1,
+    "endVerse": 4
+   },
+   "source": [
+    "Genesis 1:4"
+   ],
+   "mt": [
+    "Genesis 1:4"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "a04cfcf9-2c87-4521-a284-d9a8be9dc469",
+   "label": "ישפוך",
+   "type": "mp",
+   "reason": "noMtMatch",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "880ef182-be62-457d-ae17-a9acb60f7194",
+   "label": "איכה",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:9"
+   ],
+   "mt": [
+    "Genesis 3:9"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "d923fc13-d6d5-4d8c-ad82-fa788dc8b8dd",
+   "label": "חגרת",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:7"
+   ],
+   "mt": [
+    "Genesis 3:7"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "84a041a7-79d9-48bc-bd04-a856edd51def",
+   "label": "ותפקחנה",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:7"
+   ],
+   "mt": [
+    "Genesis 3:7"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "2f862e03-d15d-42a8-ad91-86f889a619f8",
+   "label": "גחנך",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:14"
+   ],
+   "mt": [
+    "Genesis 3:14"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "cd39fd95-6e4f-4e2e-bafe-d2eb96404b64",
+   "label": "גחנך",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:14"
+   ],
+   "mt": [
+    "Genesis 3:14"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:14",
+     "phrase": "גחנך",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "b038944d-3e81-45d3-9f19-f0cd07f0ee38",
+   "label": "צויתיך",
+   "type": "mp",
+   "reason": "sourceAmbiguous",
+   "source": [
+    "Genesis 3:11",
+    "Genesis 3:17"
+   ],
+   "mt": [
+    "Genesis 3:11",
+    "Genesis 3:17"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:11",
+     "phrase": "צויתיך",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "b1b51f93-e4eb-408f-852c-e4ad3333f9b0",
+   "label": "צויתיך",
+   "type": "mp",
+   "reason": "sourceAmbiguous",
+   "source": [
+    "Genesis 3:11",
+    "Genesis 3:17"
+   ],
+   "mt": [
+    "Genesis 3:11",
+    "Genesis 3:17"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "d736548c-938b-4b0d-843d-030bb7d6dc12",
+   "label": "צויתיך Ginsburg II Tsadi #91",
+   "type": "mm",
+   "reason": "sourceAmbiguous",
+   "source": [
+    "Genesis 3:11",
+    "Genesis 3:17"
+   ],
+   "mt": [
+    "Genesis 3:11",
+    "Genesis 3:17"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:11",
+     "phrase": "צויתיך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Genesis 3:17",
+     "phrase": "צויתיך",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "f5dde757-87ef-4ccb-878b-b24ecae41443",
+   "label": "Okhla Paris #18 / Okhla Halle1 #19 / Ginsburg I Alef #18h",
+   "type": "mm",
+   "reason": "unparsedLabel",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "a8855437-ef41-48b3-bd87-0b63ffc84933",
+   "label": "ערומים Ginsburg II Ayin #779",
+   "type": "mm",
+   "reason": "noMtMatch",
+   "source": [],
+   "mt": [],
+   "citations": [
+    {
+     "label": "Genesis 2:25",
+     "phrase": "ערומים",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Job 22:6",
+     "phrase": "ערומים",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "9d6c4086-1d2f-4708-be64-aeb78682453c",
+   "label": "עשית Okhla Halle2 Margin List #96 / Ginsburg II Ayin #816",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:14"
+   ],
+   "mt": [
+    "Genesis 3:13",
+    "Genesis 3:14"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:13",
+     "phrase": "עשית",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Jeremiah 2:23",
+     "phrase": "עשית",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Ruth 2:19",
+     "phrase": "עשית",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Ruth 2:11",
+     "phrase": "עשית",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Ezekiel 16:54",
+     "phrase": "עשית",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "2f0fd0ba-a4a9-4cee-9a07-dd8fd273a41c",
+   "label": "לאשה",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:13"
+   ],
+   "mt": [
+    "Genesis 3:13"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "eb6ed80b-b98f-4598-8ffa-fbb35768e803",
+   "label": "לאשה Okhla Halle2 #31J / Ginsburg I Alef #1143",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:13"
+   ],
+   "mt": [
+    "Genesis 3:13"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:13",
+     "phrase": "לאשה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Numbers 5:21",
+     "phrase": "לאשה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Judges 14:7",
+     "phrase": "לאשה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "II Samuel 11:3",
+     "phrase": "לאשה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "II Kings 8:6",
+     "phrase": "לאשה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "004317f4-e996-4a5c-9f6e-76e1845a2fa3",
+   "label": "המן Ginsburg II Mem #536",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:11"
+   ],
+   "mt": [
+    "Genesis 3:11"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:11",
+     "phrase": "המן",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Numbers 20:10",
+     "phrase": "המן",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "II Kings 6:27",
+     "phrase": "המן",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "bb4e340d-bdd3-41a4-9d63-b3562a290c59",
+   "label": "לך",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:11"
+   ],
+   "mt": [
+    "Genesis 3:11"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "129594bc-16c0-4293-b3ad-1be252bc97bf",
+   "label": "לך Okhla Halle2 #19A / Ginsburg II Lamed #33",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:11"
+   ],
+   "mt": [
+    "Genesis 3:11"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:11",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Genesis 22:2",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 34:12",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 34:22",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Numbers 18:8",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Numbers 18:8",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Numbers 22:28",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 4:30",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 4:40",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 4:40",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 6:3",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 6:3",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 12:21",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 17:9",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 17:11",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 17:11",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 23:13",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 23:14",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 7:16",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 7:16",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 17:14",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 26:2",
+     "phrase": "לך",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "c5f0dcae-27c8-49e2-bc2b-9a6c21238f7b",
+   "label": "ולאדם",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:17"
+   ],
+   "mt": [
+    "Genesis 3:17"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "9543ea9f-68aa-4462-ab12-8104e09a2f89",
+   "label": "אנכי",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:10"
+   ],
+   "mt": [
+    "Genesis 3:10"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "bd1e5d2d-fb50-4c0b-800e-45ebb975cecd",
+   "label": "והרונך",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:16"
+   ],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "54ba40d2-ec95-46a5-9be4-d1e9696180ed",
+   "label": "אנכי Okhla Halle2 Margin List #184 / Ginsburg I Alef #966",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:10"
+   ],
+   "mt": [
+    "Genesis 3:10"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:10",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 4:10",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Exodus 4:10",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Judges 17:9",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "I Samuel 9:21",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "I Samuel 30:13",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Amos 7:14",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Amos 7:14",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Amos 7:14",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Ruth 3:13",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Job 33:9",
+     "phrase": "אנכי",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "03c0251b-978d-42b1-b659-da32d643f94d",
+   "label": "תלדי בנים",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:16"
+   ],
+   "mt": [
+    "Genesis 3:16"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "72476bad-410c-4207-ac7f-197faced2b3f",
+   "label": "עירמם",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:7"
+   ],
+   "mt": [
+    "Genesis 3:7"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "ee9be330-f9eb-48f9-9942-b2e85d09815e",
+   "label": "עצבונך",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:16"
+   ],
+   "mt": [
+    "Genesis 3:16"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:16",
+     "phrase": "עצבונך",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "27b09a10-73f8-4138-be7e-8199b24d76a2",
+   "label": "והרונך",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:16"
+   ],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d",
+   "uuid": "484799a8-b4fc-4ca1-ad2e-76903ec3f516",
+   "label": "תלדי",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Genesis 3:16"
+   ],
+   "mt": [
+    "Genesis 3:16"
+   ],
+   "citations": [
+    {
+     "label": "Genesis 3:16",
+     "phrase": "תלדי",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "b0b1c822-1c55-46a2-9203-9a1953a0dd3b",
+   "label": "האלות",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Deuteronomy 30:7"
+   ],
+   "mt": [
+    "Deuteronomy 30:7"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "81b02c2e-a11c-4e35-bc00-f4a81f4b154f",
+   "label": "וירשתה",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Deuteronomy 30:5"
+   ],
+   "mt": [
+    "Deuteronomy 30:5"
+   ],
+   "citations": [
+    {
+     "label": "Deuteronomy 17:14",
+     "phrase": "וירשתה",
+     "method": "westminster-cited-word"
+    },
+    {
+     "label": "Deuteronomy 30:5",
+     "phrase": "וירשתה",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "4b53747d-e3ac-4b42-90b8-c8a7fca61bdc",
+   "label": "הפיצך ייי",
+   "type": "mp",
+   "reason": "mtUnique",
+   "source": [],
+   "mt": [
+    "Deuteronomy 30:3"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "d83c59e6-4d15-433f-8d3c-51cd98701e45",
+   "label": "עד ייי",
+   "type": "mp",
+   "reason": "mtUnique",
+   "source": [],
+   "mt": [
+    "Deuteronomy 30:2"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "a4768eda-f72f-4296-b36f-d0149f719695",
+   "label": "שמה",
+   "type": "mp",
+   "reason": "sourceAmbiguous",
+   "source": [
+    "Deuteronomy 30:1",
+    "Deuteronomy 30:3"
+   ],
+   "mt": [
+    "Deuteronomy 30:1",
+    "Deuteronomy 30:3"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "635c72af-0276-4db9-a66d-53c643070dd1",
+   "label": "והנגלת לנו",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Deuteronomy 29:28"
+   ],
+   "mt": [
+    "Deuteronomy 29:28"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "408878e4-5a7a-4800-85b2-a0df933166da",
+   "label": "וישלכם",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Deuteronomy 29:27"
+   ],
+   "mt": [
+    "Deuteronomy 29:27"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "6562a5c1-63bf-4256-bf72-35a0e65970e8",
+   "label": "ויתשם",
+   "type": "mp",
+   "reason": "sourceUnique",
+   "source": [
+    "Deuteronomy 29:27"
+   ],
+   "mt": [
+    "Deuteronomy 29:27"
+   ],
+   "citations": []
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "03d30c3e-655e-4019-84c7-d9b44af98bfc",
+   "label": "ויתשם",
+   "type": "mm",
+   "reason": "sourceUnique",
+   "source": [
+    "Deuteronomy 29:27"
+   ],
+   "mt": [
+    "Deuteronomy 29:27"
+   ],
+   "citations": [
+    {
+     "label": "Deuteronomy 29:27",
+     "phrase": "ויתשם",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Vat.ebr.14",
+   "page": "178bc129-3349-4672-b10e-6c3aa5327448",
+   "uuid": "5a6e79b6-c85c-4855-9c07-7995ffd1609f",
+   "label": "הפיצך ייי OH4 #152 FF / OP #186",
+   "type": "mm",
+   "reason": "mtUnique",
+   "source": [],
+   "mt": [
+    "Deuteronomy 30:3"
+   ],
+   "citations": [
+    {
+     "label": "Deuteronomy 30:3",
+     "phrase": "הפיצך ייי",
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "manuscript": "Wien.Codex.Hebr.016",
+   "page": "2ab1f547-7d29-44bc-b8bb-57365b6ef489",
+   "uuid": "cf769767-f9a7-403c-b97e-08ac88ec3eea",
+   "label": "ארבעה ספרים האחרונים Ginsburg II, Peh, #199, 200, 201, 202, p. 452",
+   "type": "mf",
+   "reason": "noMtMatch",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Wien.Codex.Hebr.016",
+   "page": "2ab1f547-7d29-44bc-b8bb-57365b6ef489",
+   "uuid": "f875b62b-c75b-4eef-b8c9-dc1d45507a8e",
+   "label": "ארבעה ספרים הראשונים Ginsburg II, Peh, #195, 196, 197, 198, #452",
+   "type": "mf",
+   "reason": "noMtMatch",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Wien.Codex.Hebr.016",
+   "page": "2ab1f547-7d29-44bc-b8bb-57365b6ef489",
+   "uuid": "b8cdbc88-bec1-4408-9c57-4ade0eea0f23",
+   "label": "כל הפסוקים של ארבעת ספרים הראשונים",
+   "type": "mf",
+   "reason": "noMtMatch",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Wien.Codex.Hebr.016",
+   "page": "2ab1f547-7d29-44bc-b8bb-57365b6ef489",
+   "uuid": "52c8f598-1010-42ce-a120-f022c50b7cd1",
+   "label": "כל הפסוקים",
+   "type": "mf",
+   "reason": "noMtMatch",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Wien.Codex.Hebr.016",
+   "page": "2ab1f547-7d29-44bc-b8bb-57365b6ef489",
+   "uuid": "362f8dda-e1d0-4c9a-bc6e-8e68d057b49e",
+   "label": "רביע כל הפסוקים של ארבעה ספרים האחרונים",
+   "type": "mf",
+   "reason": "noMtMatch",
+   "source": [],
+   "mt": [],
+   "citations": []
+  },
+  {
+   "manuscript": "Wien.Codex.Hebr.016",
+   "page": "2ab1f547-7d29-44bc-b8bb-57365b6ef489",
+   "uuid": "0b98d376-a79e-46ce-8d69-6e5ef2ed5548",
+   "label": "חצי ארבעת ספרים",
+   "type": "mf",
+   "reason": "noMtMatch",
+   "source": [],
+   "mt": [],
+   "citations": []
+  }
+ ]
+}

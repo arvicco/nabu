@@ -1,0 +1,1095 @@
+{
+ "schema": 1,
+ "id": "68a60229-d418-47ae-a7dc-4e152a094f36",
+ "label": "Wien.Codex.Hebr.016",
+ "shelfmark": "Wien.Codex.Hebr.016",
+ "attribution": "Wien, Österreichische Nationalbibliothek (ÖNB)",
+ "pages": [
+  {
+   "id": "2ab1f547-7d29-44bc-b8bb-57365b6ef489",
+   "label": "Fol 225 v",
+   "folio": null,
+   "url": "https://bima2.corpusmasoreticum.de/manuscript/Wien.Codex.Hebr.016/Fol%20225%20v",
+   "published": 1,
+   "progress": "ready",
+   "updatedAt": null,
+   "bibleRefs": [],
+   "chapters": [],
+   "contexts": [
+    {
+     "sortKey": "01",
+     "description": "Masora Finalis",
+     "label": "ארבעה ספרים האחרונים Ginsburg II, Peh, #199, 200, 201, 202, p. 452",
+     "type": "mf",
+     "uuid": "cf769767-f9a7-403c-b97e-08ac88ec3eea",
+     "n": 0,
+     "readings": [
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "מספר הפסוקים של ארבעה ספרים האחרונים",
+       "dir": "rtl",
+       "uuid": "0ceacaeb-c378-40ec-bb58-aecf43d829d4",
+       "n": 0,
+       "text_clean": "מספר הפסוקים של ארבעה ספרים האחרונים",
+       "text_normalized": "מספר הפסוקים של ארבעה ספרים האחרונים",
+       "features": [
+        {
+         "uuid": "323041ea-0211-4c3f-a688-9d966731ee74",
+         "n": 0,
+         "text": "מספר הפסוקים של ארבעה ספרים האחרונים",
+         "pathText": "מספר הפסוקים של ארבעה ספרים האחרונים",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "ישעיהו אלף ומאתים ותשעים ואחד וסימן אׄרׄצׄאׄ",
+       "dir": "rtl",
+       "uuid": "7658f321-d845-4d09-b1d6-902b66709170",
+       "n": 1,
+       "text_clean": "ישעיהו אלף ומאתים ותשעים ואחד וסימן ארצא",
+       "text_normalized": "ישעיהו אלף ומאתים ותשעים ואחד וסימן אׄרׄצׄאׄ",
+       "features": [
+        {
+         "uuid": "c6f4dd3f-212f-411a-9519-ad9008ebb742",
+         "n": 0,
+         "text": "ישעיהו אלף ומאתים ותשעים ואחד",
+         "pathText": "ישעיהו אלף ומאתים ותשעים ואחד",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "7e863953-70e3-4f97-a65a-86fb6a0b7e10",
+         "n": 1,
+         "text": "וסימן אׄרׄצׄאׄ",
+         "pathText": "וסימן אׄרׄצׄאׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Isa 33:21",
+         "n": 21
+        }
+       ],
+       "text": "וחציו כי אם שם אדיר",
+       "dir": "rtl",
+       "uuid": "1d52f1b5-31b7-4a63-845a-b0168727a709",
+       "n": 2,
+       "text_clean": "וחציו כי אם שם אדיר",
+       "text_normalized": "וחציו כי אם שם אדיר",
+       "features": [
+        {
+         "uuid": "c883f80a-4d1a-4ae0-8b77-4791803ff9c0",
+         "n": 0,
+         "text": "וחציו כי אם",
+         "pathText": "וחציו כי אם",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "df67fa71-a929-475f-a0f1-2fbe8b9d8193",
+         "n": 1,
+         "text": "שם אדיר",
+         "pathText": "שם אדיר",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "וסדריו כׄוׄ",
+       "dir": "rtl",
+       "uuid": "fc583faa-47f6-4603-a3f7-834ad201c4e4",
+       "n": 3,
+       "text_clean": "וסדריו כו",
+       "text_normalized": "וסדריו כׄוׄ",
+       "features": [
+        {
+         "uuid": "abec42ba-3bde-46e7-a980-2f70c64bb2a0",
+         "n": 0,
+         "text": "וסדריו כׄוׄ",
+         "pathText": "וסדריו כׄוׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "ירמיהו אלף ושלש מאות וששים וחמשה וסימן אׄשׄסׄהׄ",
+       "dir": "rtl",
+       "uuid": "ad7bf3d3-40a0-48bf-b8be-37001aea5d6a",
+       "n": 4,
+       "text_clean": "ירמיהו אלף ושלש מאות וששים וחמשה וסימן אשסה",
+       "text_normalized": "ירמיהו אלף ושלש מאות וששים וחמשה וסימן אׄשׄסׄהׄ",
+       "features": [
+        {
+         "uuid": "71b534ee-2f30-4b36-9c50-3d7beb43da7a",
+         "n": 0,
+         "text": "ירמיהו אלף ושלש מאות וששים וחמשה וסימן אׄשׄסׄהׄ",
+         "pathText": "ירמיהו אלף ושלש מאות וששים וחמשה וסימן אׄשׄסׄהׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 26:1",
+         "n": 1
+        }
+       ],
+       "text": "וחציו ויהי בעשתי עשרה שנה",
+       "dir": "rtl",
+       "uuid": "735cde82-acc9-4610-b91e-455e270bc6a6",
+       "n": 5,
+       "text_clean": "וחציו ויהי בעשתי עשרה שנה",
+       "text_normalized": "וחציו ויהי בעשתי עשרה שנה",
+       "features": [
+        {
+         "uuid": "6986ba5b-eb80-4375-8617-dc30027ed4fe",
+         "n": 0,
+         "text": "וחציו",
+         "pathText": "וחציו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "85b83f13-9b8e-4c9c-a1fc-85767d57b4cd",
+         "n": 1,
+         "text": "ויהי בעשתי עשרה שנה",
+         "pathText": "ויהי בעשתי עשרה שנה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "וסדריו לׄאׄ",
+       "dir": "rtl",
+       "uuid": "36021efb-6535-47d9-9acb-22468b2daa06",
+       "n": 6,
+       "text_clean": "וסדריו לא",
+       "text_normalized": "וסדריו לׄאׄ",
+       "features": [
+        {
+         "uuid": "397480bd-5af4-4d80-9816-446f8c4f1769",
+         "n": 0,
+         "text": "וסדריו לׄאׄ",
+         "pathText": "וסדריו לׄאׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "יחזקאל אלף ומתאים ושלשה   ושבעים וסיׄ אׄרׄעׄגׄ",
+       "dir": "rtl",
+       "uuid": "5b45e3bc-f015-4201-8b40-d5375ebfa481",
+       "n": 7,
+       "text_clean": "יחזקאל אלף ומתאים ושלשה   ושבעים וסי ארעג",
+       "text_normalized": "יחזקאל אלף ומתאים ושלשה   ושבעים וסיׄ אׄרׄעׄגׄ",
+       "features": [
+        {
+         "uuid": "c7c0b524-4493-4e66-90cd-c470d21d4eb6",
+         "n": 0,
+         "text": "יחזקאל אלף ומתאים ושלשה   ושבעים",
+         "pathText": "יחזקאל אלף ומתאים ושלשה   ושבעים",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "69472637-14ab-4d5a-9f67-ff57a247eb9a",
+         "n": 1,
+         "text": "וסיׄ אׄרׄעׄגׄ",
+         "pathText": "וסיׄ אׄרׄעׄגׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 26:1",
+         "n": 1
+        }
+       ],
+       "text": "וחציו ויהי בעשתי עשרה שנה",
+       "dir": "rtl",
+       "uuid": "c1cf1458-78e6-48c0-b5a4-7005fd0c5002",
+       "n": 8,
+       "text_clean": "וחציו ויהי בעשתי עשרה שנה",
+       "text_normalized": "וחציו ויהי בעשתי עשרה שנה",
+       "features": [
+        {
+         "uuid": "e1d461eb-7fa7-4bb3-887e-7197ee433384",
+         "n": 0,
+         "text": "וחציו",
+         "pathText": "וחציו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "e15fa026-9d31-40cc-bd3b-47ba94960112",
+         "n": 1,
+         "text": "ויהי בעשתי עשרה שנה",
+         "pathText": "ויהי בעשתי עשרה שנה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "וסדריו כׄטׄ",
+       "dir": "rtl",
+       "uuid": "24b0c91f-ef77-4cac-ba1b-1fda8af6d806",
+       "n": 9,
+       "text_clean": "וסדריו כט",
+       "text_normalized": "וסדריו כׄטׄ",
+       "features": [
+        {
+         "uuid": "5b6924b6-c04c-49da-8f46-9fc55f8530dc",
+         "n": 0,
+         "text": "וסדריו",
+         "pathText": "וסדריו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "7690c826-d2b4-4008-ac5e-fbb80c36ff6f",
+         "n": 1,
+         "text": "כׄטׄ",
+         "pathText": "כׄטׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "תריסר אלף וחמשים וסימׄ תׄתׄרׄןׄ",
+       "dir": "rtl",
+       "uuid": "fd595035-723d-43c9-b691-346e07ec31d8",
+       "n": 10,
+       "text_clean": "תריסר אלף וחמשים וסימ תתרן",
+       "text_normalized": "תריסר אלף וחמשים וסימׄ תׄתׄרׄןׄ",
+       "features": [
+        {
+         "uuid": "c042266e-d7c2-4741-ac7e-8df0e9dc8618",
+         "n": 0,
+         "text": "תריסר אלף וחמשים וסימׄ תׄתׄרׄןׄ",
+         "pathText": "ׄןׄרׄתׄת ׄמיסו םישמחו ףלא רסירת",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Mic 3:12",
+         "n": 12
+        }
+       ],
+       "text": "וחציו לכן בגללכם ציון",
+       "dir": "rtl",
+       "uuid": "286efe5c-0754-48f9-8c5a-a506ef7b267b",
+       "n": 11,
+       "text_clean": "וחציו לכן בגללכם ציון",
+       "text_normalized": "וחציו לכן בגללכם ציון",
+       "features": [
+        {
+         "uuid": "0d9289b0-2613-4608-8753-4865d93acaf8",
+         "n": 0,
+         "text": "וחציו",
+         "pathText": "וחציו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "f7a6afae-40e7-4c0d-b81f-fea353650c4c",
+         "n": 1,
+         "text": "לכן בגללכם ציון",
+         "pathText": "לכן בגללכם ציון",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "וסדריו כׄאׄ",
+       "dir": "rtl",
+       "uuid": "0244197b-fd12-47b7-83dc-566d2e88da1d",
+       "n": 12,
+       "text_clean": "וסדריו כא",
+       "text_normalized": "וסדריו כׄאׄ",
+       "features": [
+        {
+         "uuid": "0c7a2ebb-b8df-47c3-9fa5-a88859214edf",
+         "n": 0,
+         "text": "וסדריו כׄאׄ",
+         "pathText": "וסדריו כׄאׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "02",
+     "description": "Masora Finalis",
+     "label": "ארבעה ספרים הראשונים Ginsburg II, Peh, #195, 196, 197, 198, #452",
+     "type": "mf",
+     "uuid": "f875b62b-c75b-4eef-b8c9-dc1d45507a8e",
+     "n": 1,
+     "readings": [
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "מספר הפסוקים של דׄ ספרים הראשונים",
+       "dir": "rtl",
+       "uuid": "fb1bba81-7e15-4370-98ee-c9d5e7bec597",
+       "n": 0,
+       "text_clean": "מספר הפסוקים של ד ספרים הראשונים",
+       "text_normalized": "מספר הפסוקים של דׄ ספרים הראשונים",
+       "features": [
+        {
+         "uuid": "7e9d7f0d-f09a-46ee-8a95-d7ceda97494e",
+         "n": 0,
+         "text": "מספר הפסוקים של דׄ ספרים הראשונים",
+         "pathText": "םינושארה םירפס ׄד לש םיקוספה רפסמ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "יהושע ש   ש מאות וחמשים וששה וסימן תׄרׄנׄוׄ",
+       "dir": "rtl",
+       "uuid": "d7191a70-8207-44d9-894a-184533616199",
+       "n": 1,
+       "text_clean": "יהושע ש   ש מאות וחמשים וששה וסימן תרנו",
+       "text_normalized": "יהושע ש   ש מאות וחמשים וששה וסימן תׄרׄנׄוׄ",
+       "features": [
+        {
+         "uuid": "5dfae3db-ae27-4b51-bdb6-5e89d9e7d4ec",
+         "n": 0,
+         "text": "יהושע ש   ש מאות וחמשים וששה וסימן תׄרׄנׄוׄ",
+         "pathText": "יהושע ש   ש מאות וחמשים וששה וסימן תׄרׄנׄוׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Josh 13:26",
+         "n": 26
+        }
+       ],
+       "text": "וחציו ומחשבון עד רמת המצפה",
+       "dir": "rtl",
+       "uuid": "9870f980-f1f5-41a4-ad8b-84cf238df622",
+       "n": 2,
+       "text_clean": "וחציו ומחשבון עד רמת המצפה",
+       "text_normalized": "וחציו ומחשבון עד רמת המצפה",
+       "features": [
+        {
+         "uuid": "bce0a2f6-2e29-4969-942f-0a9ba397cd06",
+         "n": 0,
+         "text": "וחציו",
+         "pathText": "וחציו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "b28fcc92-ca44-4b41-82b1-180da8a19cb9",
+         "n": 1,
+         "text": "ומחשבון עד רמת המצפה",
+         "pathText": "ומחשבון עד רמת המצפה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "וסדריו לׄהׄ",
+       "dir": "rtl",
+       "uuid": "cfe88021-2489-4bf2-b00f-f4e948298b7f",
+       "n": 3,
+       "text_clean": "וסדריו לה",
+       "text_normalized": "וסדריו לׄהׄ",
+       "features": [
+        {
+         "uuid": "2486cfaa-31ed-4a35-83b8-efca03fddd01",
+         "n": 0,
+         "text": "וסדריו לׄהׄ",
+         "pathText": "וסדריו לׄהׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 0,
+       "visible": 0,
+       "references": [],
+       "text": "שפטים שש    מאות ושמונה עשרה וסימן וׄחׄסׄ",
+       "dir": "rtl",
+       "uuid": "8dd74c21-9daf-4988-844e-cfccbdfc5d02",
+       "n": 4,
+       "text_clean": "שפטים שש    מאות ושמונה עשרה וסימן וחס",
+       "text_normalized": "שפטים שש    מאות ושמונה עשרה וסימן וׄחׄסׄ",
+       "features": [
+        {
+         "uuid": "f2011e30-d41d-451c-8658-26364d32e6a8",
+         "n": 0,
+         "text": "שפטים שש    מאות ושמונה עשרה וסימן וׄחׄסׄ",
+         "pathText": "שפטים שש    מאות ושמונה עשרה וסימן וׄחׄסׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Judg 10:8",
+         "n": 8
+        }
+       ],
+       "text": "וחציו וירעצו וירצצו",
+       "dir": "rtl",
+       "uuid": "68861b35-355b-46df-9ce0-2fa77c059c00",
+       "n": 5,
+       "text_clean": "וחציו וירעצו וירצצו",
+       "text_normalized": "וחציו וירעצו וירצצו",
+       "features": [
+        {
+         "uuid": "f96dc1cd-1754-45f9-add2-7d1a8edf594c",
+         "n": 0,
+         "text": "וחציו",
+         "pathText": "וחציו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "49303774-ac98-488d-a6f9-c179274510a9",
+         "n": 1,
+         "text": "וירעצו וירצצו",
+         "pathText": "וירעצו וירצצו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "וסדריו יׄדׄ",
+       "dir": "rtl",
+       "uuid": "6d35b164-4dac-4986-89e3-e00cf154344a",
+       "n": 6,
+       "text_clean": "וסדריו יד",
+       "text_normalized": "וסדריו יׄדׄ",
+       "features": [
+        {
+         "uuid": "a9d22a17-adad-4ce4-a357-f81375deb680",
+         "n": 0,
+         "text": "וסדריו",
+         "pathText": "וסדריו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "36860b16-e102-4417-94b5-517d1ebe7dc5",
+         "n": 1,
+         "text": "יׄדׄ",
+         "pathText": "יׄדׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "שמ   ואל אלף וחמש וארבעה וסימן דׄאׄךׄ",
+       "dir": "rtl",
+       "uuid": "5aea3c81-6cf0-4695-a3e9-f818c7a2669a",
+       "n": 7,
+       "text_clean": "שמ   ואל אלף וחמש וארבעה וסימן דאך",
+       "text_normalized": "שמ   ואל אלף וחמש וארבעה וסימן דׄאׄךׄ",
+       "features": [
+        {
+         "uuid": "28434b4e-bfe6-440f-95ee-e9bb36f4f9c7",
+         "n": 0,
+         "text": "שמ   ואל אלף וחמש וארבעה וסימן דׄאׄךׄ",
+         "pathText": "שמ   ואל אלף וחמש וארבעה וסימן דׄאׄךׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "1 Sam 28:24",
+         "n": 24
+        }
+       ],
+       "text": "וחציו ולאשה עגל",
+       "dir": "rtl",
+       "uuid": "82669611-40b9-479c-b914-062123415278",
+       "n": 8,
+       "text_clean": "וחציו ולאשה עגל",
+       "text_normalized": "וחציו ולאשה עגל",
+       "features": [
+        {
+         "uuid": "232d59be-755d-4b0d-9cd4-21019c35b22b",
+         "n": 0,
+         "text": "וחציו",
+         "pathText": "וחציו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "360c514e-ee49-435f-8891-a4dd9cb97960",
+         "n": 1,
+         "text": "ולאשה עגל",
+         "pathText": "ולאשה עגל",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "וסדריו לׄדׄ",
+       "dir": "rtl",
+       "uuid": "44c6b8d4-8fec-4805-af69-a3398e5577e8",
+       "n": 9,
+       "text_clean": "וסדריו לד",
+       "text_normalized": "וסדריו לׄדׄ",
+       "features": [
+        {
+         "uuid": "ec3e935c-e9f2-4c6e-bbc7-7bc165d96e78",
+         "n": 0,
+         "text": "וסדריו לׄדׄ",
+         "pathText": "וסדריו לׄדׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "מלכים אלף וחמש מאות ושלשים ושלשים ואר   בעה וסימן דׄלׄאׄךׄ",
+       "dir": "rtl",
+       "uuid": "da90fb94-be55-4eec-849b-3e200298a46a",
+       "n": 10,
+       "text_clean": "מלכים אלף וחמש מאות ושלשים ושלשים ואר   בעה וסימן דלאך",
+       "text_normalized": "מלכים אלף וחמש מאות ושלשים ושלשים ואר   בעה וסימן דׄלׄאׄךׄ",
+       "features": [
+        {
+         "uuid": "1edbf215-386f-4b6b-83ae-abc01145030a",
+         "n": 0,
+         "text": "מלכים אלף וחמש מאות ושלשים",
+         "pathText": "מלכים אלף וחמש מאות ושלשים",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "9fdf5873-086a-4897-b13b-75cfeaddb534",
+         "n": 1,
+         "text": "ושלשים ואר   בעה וסימן דׄלׄאׄךׄ",
+         "pathText": "ושלשים ואר   בעה וסימן דׄלׄאׄךׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "1 Kings 22:6",
+         "n": 6
+        }
+       ],
+       "text": "וחציו ויקבץ מלך ישראל",
+       "dir": "rtl",
+       "uuid": "a99b0874-2105-4e02-bbc6-326e015f9113",
+       "n": 11,
+       "text_clean": "וחציו ויקבץ מלך ישראל",
+       "text_normalized": "וחציו ויקבץ מלך ישראל",
+       "features": [
+        {
+         "uuid": "0920aa48-da50-4704-989b-4baecaff758c",
+         "n": 0,
+         "text": "וחציו",
+         "pathText": "וחציו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "ef8f43eb-553e-4ba3-8258-0652329d013a",
+         "n": 1,
+         "text": "ויקבץ מלך ישראל",
+         "pathText": "ויקבץ מלך ישראל",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "וסדרי   ו לׄהׄ",
+       "dir": "rtl",
+       "uuid": "5dc72efb-4600-44ab-858c-5da923618c12",
+       "n": 12,
+       "text_clean": "וסדרי   ו לה",
+       "text_normalized": "וסדרי   ו לׄהׄ",
+       "features": [
+        {
+         "uuid": "59bbc66e-ade2-49f1-b2ff-433c453f79ca",
+         "n": 0,
+         "text": "וסדרי   ו לׄהׄ",
+         "pathText": "וסדרי   ו לׄהׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "03",
+     "description": "Masora Finalis",
+     "label": "כל הפסוקים של ארבעת ספרים הראשונים",
+     "type": "mf",
+     "uuid": "b8cdbc88-bec1-4408-9c57-4ade0eea0f23",
+     "n": 2,
+     "readings": [
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "כל הפסוקים של ארבעת ספרים הראשונים ארבעת אלפים ושלש מאות ושנים עשר",
+       "dir": "rtl",
+       "uuid": "88147a6f-d4de-4de7-ac50-ecb7b3667933",
+       "n": 0,
+       "text_clean": "כל הפסוקים של ארבעת ספרים הראשונים ארבעת אלפים ושלש מאות ושנים עשר",
+       "text_normalized": "כל הפסוקים של ארבעת ספרים הראשונים ארבעת אלפים ושלש מאות ושנים עשר",
+       "features": [
+        {
+         "uuid": "c4312b1c-1817-4f80-98ce-720e1b80d5c4",
+         "n": 0,
+         "text": "כל הפסוקים של ארבעת ספרים הראשונים",
+         "pathText": "כל הפסוקים של ארבעת ספרים הראשונים",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "9f359679-ced7-4c24-901f-a59ffad45d16",
+         "n": 1,
+         "text": "ארבעת אלפים ושלש מאות ושנים עשר",
+         "pathText": "ארבעת אלפים ושלש מאות ושנים עשר",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Judg 15:4",
+         "n": 4
+        }
+       ],
+       "text": "רביע ראש   ון של ארבעה ספרים וילך שמשון וילכד שלש",
+       "dir": "rtl",
+       "uuid": "402325e7-44c8-444b-b741-58403a23bec1",
+       "n": 1,
+       "text_clean": "רביע ראש   ון של ארבעה ספרים וילך שמשון וילכד שלש",
+       "text_normalized": "רביע ראש   ון של ארבעה ספרים וילך שמשון וילכד שלש",
+       "features": [
+        {
+         "uuid": "4e85b263-36c5-402b-b8bc-8d76b43d132c",
+         "n": 0,
+         "text": "רביע ראש   ון של ארבעה ספרים",
+         "pathText": "רביע ראש   ון של ארבעה ספרים",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "1c2f8747-5afb-46e6-b193-b5144834748a",
+         "n": 1,
+         "text": "וילך שמשון וילכד שלש",
+         "pathText": "וילך שמשון וילכד שלש",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "2 Sam 3:12",
+         "n": 12
+        }
+       ],
+       "text": "חצי ארבעה ספרים הראשונים וישלח אבנר מלאכים",
+       "dir": "rtl",
+       "uuid": "6936b6cf-9e17-4b1b-bb48-1ab34c1bc34e",
+       "n": 2,
+       "text_clean": "חצי ארבעה ספרים הראשונים וישלח אבנר מלאכים",
+       "text_normalized": "חצי ארבעה ספרים הראשונים וישלח אבנר מלאכים",
+       "features": [
+        {
+         "uuid": "98dd8cab-59cc-4156-b6a6-b7a341b40483",
+         "n": 0,
+         "text": "חצי ארבעה ספרים הראשונים",
+         "pathText": "חצי ארבעה ספרים הראשונים",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "e84346e3-0a94-4edb-84e7-b2bd0a14d00e",
+         "n": 1,
+         "text": "וישלח אבנר מלאכים",
+         "pathText": "וישלח אבנר מלאכים",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "1 Kings 12:24",
+         "n": 24
+        }
+       ],
+       "text": "רביע אחרון של ארבעה ספרים כה אמר ייי לא תעלו ולא ",
+       "dir": "rtl",
+       "uuid": "1f15c4f3-3cdf-401e-a5d5-841872de99a5",
+       "n": 3,
+       "text_clean": "רביע אחרון של ארבעה ספרים כה אמר ייי לא תעלו ולא ",
+       "text_normalized": "רביע אחרון של ארבעה ספרים כה אמר ייי לא תעלו ולא ",
+       "features": [
+        {
+         "uuid": "a3225771-78dc-4571-a419-bd0464d9d108",
+         "n": 0,
+         "text": "רביע אחרון של ארבעה ספרים",
+         "pathText": "רביע אחרון של ארבעה ספרים",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "69e40095-10ca-4eff-8b68-a76073c9942d",
+         "n": 1,
+         "text": "כה אמר ייי לא תעלו ולא ",
+         "pathText": "כה אמר ייי לא תעלו ולא ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "04",
+     "description": "Masora Finalis",
+     "label": "כל הפסוקים",
+     "type": "mf",
+     "uuid": "52c8f598-1010-42ce-a120-f022c50b7cd1",
+     "n": 3,
+     "readings": [
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "כל הפסוקים   של ארבעה",
+       "dir": "rtl",
+       "uuid": "a6e242fa-aa43-4ba8-ac13-caefc50ca3fd",
+       "n": 0,
+       "text_clean": "כל הפסוקים   של ארבעה",
+       "text_normalized": "כל הפסוקים   של ארבעה",
+       "features": [
+        {
+         "uuid": "7e64e4a4-4b50-44a9-8c79-8f31ad91c6f1",
+         "n": 0,
+         "text": "כל הפסוקים   של ארבעה",
+         "pathText": "כל הפסוקים   של ארבעה",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "05",
+     "description": "Masora Finalis",
+     "label": "רביע כל הפסוקים של ארבעה ספרים האחרונים",
+     "type": "mf",
+     "uuid": "362f8dda-e1d0-4c9a-bc6e-8e68d057b49e",
+     "n": 4,
+     "readings": [
+      {
+       "references": [],
+       "text": "רביע כל הפסוקים של ארבעה ספרים האחרונים ארבעת אלפים ותשע מאות ושבעים ותשעה",
+       "dir": "rtl",
+       "uuid": "0fa7dbf4-ad85-4b63-a86d-024f2fed9a1c",
+       "n": 0,
+       "text_clean": "רביע כל הפסוקים של ארבעה ספרים האחרונים ארבעת אלפים ותשע מאות ושבעים ותשעה",
+       "text_normalized": "רביע כל הפסוקים של ארבעה ספרים האחרונים ארבעת אלפים ותשע מאות ושבעים ותשעה",
+       "features": [
+        {
+         "uuid": "3c142c00-c44a-4f1a-af11-abf04693ed1a",
+         "n": 0,
+         "text": "רביע כל הפסוקים של ארבעה ספרים האחרונים ארבעת אלפים ותשע מאות ושבעים ותשעה",
+         "pathText": "רביע כל הפסוקים של ארבעה ספרים האחרונים ארבעת אלפים ותשע מאות ושבעים ותשעה",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "06",
+     "description": "Masora Finalis",
+     "label": "חצי ארבעת ספרים",
+     "type": "mf",
+     "uuid": "0b98d376-a79e-46ce-8d69-6e5ef2ed5548",
+     "n": 5,
+     "readings": [
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Jer 49:9",
+         "n": 9
+        }
+       ],
+       "text": "חצי   ארבעת ספרים האחרנים אם בצרים",
+       "dir": "rtl",
+       "uuid": "7340b26f-bac1-4b2b-90d3-7fac81c1998a",
+       "n": 0,
+       "text_clean": "חצי   ארבעת ספרים האחרנים אם בצרים",
+       "text_normalized": "חצי   ארבעת ספרים האחרנים אם בצרים",
+       "features": [
+        {
+         "uuid": "45cef333-7ac1-4ec5-8025-b28f5614fc4b",
+         "n": 0,
+         "text": "חצי   ארבעת ספרים",
+         "pathText": "חצי   ארבעת ספרים",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "367737cb-ce5d-4d9b-b631-2cacbb0eab59",
+         "n": 1,
+         "text": "האחרנים אם בצרים",
+         "pathText": "האחרנים אם בצרים",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 41:7",
+         "n": 7
+        }
+       ],
+       "text": "רביע אחר ון של ספרים האחרו נים ורחבה ונסבה",
+       "dir": "rtl",
+       "uuid": "21deeae8-848e-41dd-87b6-119f0aaa34ba",
+       "n": 1,
+       "text_clean": "רביע אחר ון של ספרים האחרו נים ורחבה ונסבה",
+       "text_normalized": "רביע אחר ון של ספרים האחרו נים ורחבה ונסבה",
+       "features": [
+        {
+         "uuid": "8b7f18c9-ae44-40e3-8e89-b27b168b0b84",
+         "n": 0,
+         "text": "רביע אחר",
+         "pathText": "רביע אחר",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "0a6be472-e3d4-4307-92f0-0dd3c4d0403f",
+         "n": 1,
+         "text": "ון",
+         "pathText": "ון",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "ba304355-114c-4d4d-8b14-ed7cca713406",
+         "n": 2,
+         "text": "נים ורחבה",
+         "pathText": "נים ורחבה",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "7eb801a7-63ff-4013-a52a-56c339a3a54c",
+         "n": 3,
+         "text": "של ספרים האחרו",
+         "pathText": "של ספרים האחרו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "fd99bfb6-7579-4a19-97e0-6ea234ef03f3",
+         "n": 4,
+         "text": "ונסבה",
+         "pathText": "ונסבה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Jer 6:7",
+         "n": 7
+        }
+       ],
+       "text": "חצי המקר המקרא כהקיר בור בור מימיה כן כתׄ",
+       "dir": "rtl",
+       "uuid": "aa6bfec1-ac28-4946-a7b8-f99ff5638fca",
+       "n": 2,
+       "text_clean": "חצי המקר המקרא כהקיר בור בור מימיה כן כת",
+       "text_normalized": "חצי המקר המקרא כהקיר בור בור מימיה כן כתׄ",
+       "features": [
+        {
+         "uuid": "e834c87a-23fe-4716-8941-3c6775e5dc11",
+         "n": 0,
+         "text": "חצי המקר",
+         "pathText": "חצי המקר",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "c1a2e5ba-26cc-4ba4-a3a2-fe3188f7f3ea",
+         "n": 1,
+         "text": "המקרא",
+         "pathText": "המקרא",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "c4fdc4dc-d841-4ad7-9f0e-a42b294969e9",
+         "n": 2,
+         "text": "כהקיר בור",
+         "pathText": "כהקיר בור",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "95936b66-d265-480a-875b-4792a6b4f29b",
+         "n": 3,
+         "text": "בור מימיה",
+         "pathText": "בור מימיה",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "a48f7db4-a5dd-4075-b5a7-8c137f733bcf",
+         "n": 4,
+         "text": "כן כתׄ",
+         "pathText": "כן כתׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [
+        {
+         "label": "Isa 65:23",
+         "n": 23
+        }
+       ],
+       "text": "ראשון   של ארבעת ספרים אחרנים לא ייגעו לריק",
+       "dir": "rtl",
+       "uuid": "c3f98526-a6de-49cb-9b7b-e7e77527718e",
+       "n": 3,
+       "text_clean": "ראשון   של ארבעת ספרים אחרנים לא ייגעו לריק",
+       "text_normalized": "ראשון   של ארבעת ספרים אחרנים לא ייגעו לריק",
+       "features": [
+        {
+         "uuid": "99f0c9c2-1291-4ee1-9288-250a21577421",
+         "n": 0,
+         "text": "ראשון   של ארבעת ספרים אחרנים לא ייגעו לריק",
+         "pathText": "ראשון   של ארבעת ספרים אחרנים לא ייגעו לריק",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "hierarchy": [
+    {
+     "uuid": "cf769767-f9a7-403c-b97e-08ac88ec3eea",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "f875b62b-c75b-4eef-b8c9-dc1d45507a8e",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "b8cdbc88-bec1-4408-9c57-4ade0eea0f23",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "52c8f598-1010-42ce-a120-f022c50b7cd1",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "362f8dda-e1d0-4c9a-bc6e-8e68d057b49e",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "0b98d376-a79e-46ce-8d69-6e5ef2ed5548",
+     "parent": null,
+     "group": null,
+     "children": []
+    }
+   ]
+  }
+ ]
+}

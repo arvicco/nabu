@@ -8179,3 +8179,6 @@ sources:
         names the item's form, not what the text is (59)"
       "translations": "translations of texts of every kind — the shelf names the item's form, not
         what the text is (5)"
+  corpus-masoreticum:
+    source_kind: scholarly/commentary   # every note is the Masoretes' apparatus on the Bible text — counts,
+    #                                     spellings, accents, lists of verses — never the text itself

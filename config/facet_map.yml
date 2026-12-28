@@ -1280,3 +1280,8 @@ sources:
       patron: person          # the patron likewise (Tomás Mág Uidhir, Pilib O Raghallaigh …)
       metre: metre            # the catalogue's metre codes by label ((2) Deibhidhe, (6) Séadnadh …)
       motifs: subject         # the motifs as entered (Patron’s generosity to poets, joys of Heaven …)
+  corpus-masoreticum:         # dry parse 2026-12-28: 18 manuscripts, 26,969 notes
+    passage_fields:
+      note_type: note_type    # Masora parva 16,813 · Masora magna 10,147 · Masora finalis 9
+    fields:
+      repository: repository  # the holding library, where the label or attribution names it (16 of 18)

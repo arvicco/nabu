@@ -1,0 +1,78 @@
+{
+ "schema": 1,
+ "counts": {
+  "references": 66678,
+  "matched": 35510,
+  "no-word-match": 12529,
+  "unsupported-label": 18607,
+  "missing-mt": 31,
+  "unsupported-reference": 1
+ },
+ "references": [
+  {
+   "entry": "83732292-076c-427a-91a3-d5ca88a8da3b",
+   "reading": "e829fc99-8834-42da-8e5e-a1a30bd31ba6",
+   "reference": "Ex 3:11",
+   "status": "matched",
+   "targets": [
+    {
+     "phrase": "מי אנכי",
+     "wordIndex": 4,
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "entry": "83732292-076c-427a-91a3-d5ca88a8da3b",
+   "reading": "ad585b1a-575b-4e14-b6f0-c87a04edc14e",
+   "reference": "1 Sam 18:18",
+   "status": "matched",
+   "targets": [
+    {
+     "phrase": "מי אנכי",
+     "wordIndex": 4,
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "entry": "83732292-076c-427a-91a3-d5ca88a8da3b",
+   "reading": "7c50d077-287b-472c-95a0-c642d14758b1",
+   "reference": "2 Sam 7:18",
+   "status": "matched",
+   "targets": [
+    {
+     "phrase": "מי אנכי",
+     "wordIndex": 7,
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "entry": "34982575-6ee7-458b-aceb-bc876bc9ae3a",
+   "reading": "fb76399b-8119-4c4e-a0d5-97cde993c106",
+   "reference": "Ex 3:8",
+   "status": "matched",
+   "targets": [
+    {
+     "phrase": "אל מקום הכנעני",
+     "wordIndex": 17,
+     "method": "westminster-cited-word"
+    }
+   ]
+  },
+  {
+   "entry": "42244c6f-5c8d-4d72-b34f-dd8ce81c79c2",
+   "reading": "382057ef-bac4-4ac7-82b3-632ff6bdd5a2",
+   "reference": "Ex 3:10",
+   "status": "matched",
+   "targets": [
+    {
+     "phrase": "והוצא",
+     "wordIndex": 5,
+     "method": "westminster-cited-word"
+    }
+   ]
+  }
+ ]
+}

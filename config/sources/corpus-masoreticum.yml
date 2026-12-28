@@ -1,0 +1,31 @@
+corpus-masoreticum:   # 02-sources row 970
+  adapter: Nabu::Adapters::CorpusMasoreticum
+  adopted: "2026-12-28"
+  axes: [biblical, hebrew]
+  wired: false  # flip after the first real sync is verified
+                 # EXPECT 18 docs (one per manuscript; the record's "18 Hebrew
+                 # Bible manuscripts") / 26,969 passages (one per transcribed
+                 # Masorah note: mp 16,813 · mm 10,147 · mf 9; the record's
+                 # "26,969 transcribed notes"), 2,876 contexts + 5 files
+                 # skipped by rule (BibleText 1,279 · uncategorized 1,313 · gl
+                 # 241 · sn 25 · cm 2 · 16 Masorah contexts without a reading),
+                 # 0 errored — dry parse 2026-12-28 of the v1.0.0 zip. Links:
+                 # 22,096 notes carry a verse they are on (26,240 masorah
+                 # edges), 65,150 note→cited-verse reference edges; all 16,401
+                 # target verses are held oshb verses. Probe `nabu search "בראשית ממלכות יהויקים"
+                 # --source corpus-masoreticum` (the Mm on בראשית, BnF Hébreu
+                 # 5 fol. 2v) and `nabu links urn:nabu:oshb:gen:1.2`.
+  sync_policy: manual
+  # The Masora parva, magna and finalis of 1,550 published pages of 18
+  # Hebrew Bible manuscripts, as transcribed by Corpus Masoreticum
+  # (Heidelberg Center for Jewish Studies) in BIMA and exported by Igor
+  # Mendel Itkin (Zenodo 25022112, v1.0.0, 2026-12-09), with a German
+  # working translation (made with AI assistance, marked draft) and word
+  # links to the Westminster Leningrad Codex. A source of its own — the
+  # margins of OTHER manuscripts — whose notes link to the held oshb verses
+  # through the links journal (kind masorah: the verse a note is on; kind
+  # reference: the verses it cites). LICENCE: the record's cc-by-sa-4.0;
+  # LICENSE.md: CC BY-SA 4.0 for the transcriptions, translations and word
+  # references → attribution. Route: one sha256-pinned zip (52,144,533 B).
+  tier: core
+  tier_reason: "undated: the deposit carries no manuscript date (dry parse 2026-12-28)"

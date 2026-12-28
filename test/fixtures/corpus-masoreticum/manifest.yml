@@ -1,0 +1,83 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: corpus-masoreticum
+# adapter_test is null: the files are trimmed members of one zip.
+adapter_test: null
+retrieved: "2026-12-28"
+files:
+  - path: CITATION.cff
+    refetchable: false
+    provenance: local-trim
+    reason: a member of the zip, whole
+  - path: LICENSE.md
+    refetchable: false
+    provenance: local-trim
+    reason: a member of the zip, whole
+  - path: README.upstream.md
+    refetchable: false
+    provenance: local-trim
+    reason: the zip's README.md, whole, renamed (a member of the zip, not separately fetchable)
+  - path: data/index.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/manuscripts/Berlin.Ms.or.fol.1213_Bibel_mit_Masora.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/manuscripts/BnF._Departement_des_manuscrits._Hebreu_5.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/manuscripts/Vat.ebr.14.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/manuscripts/Wien.Codex.Hebr.016.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/notes.tsv
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/translations-de/Berlin.Ms.or.fol.1213_Bibel_mit_Masora.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/translations-de/BnF._Departement_des_manuscrits._Hebreu_5.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/translations-de/Vat.ebr.14.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/translations-de/Wien.Codex.Hebr.016.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: data/word-links.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: manifest.json
+    refetchable: false
+    provenance: local-trim
+    reason: a member of the zip, whole
+  - path: reports/citation-audit.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: reports/import-report.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: reports/word-links-audit.json
+    refetchable: false
+    provenance: local-trim
+    reason: a trimmed member of the zip (README.md, The trim)
+  - path: scripts/validate.cjs
+    refetchable: false
+    provenance: local-trim
+    reason: a member of the zip, whole

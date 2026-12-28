@@ -1,0 +1,476 @@
+{
+ "schema": 1,
+ "manuscript": "68a60229-d418-47ae-a7dc-4e152a094f36",
+ "label": "Wien.Codex.Hebr.016",
+ "language": "de",
+ "status": "working-draft",
+ "notes": {
+  "cf769767-f9a7-403c-b97e-08ac88ec3eea": {
+   "ordinal": 23823,
+   "uuid": "cf769767-f9a7-403c-b97e-08ac88ec3eea",
+   "sourceHash": "9910678d01060838a089cc66049633a4d5202454733e85f0f831f2c2122ae2ac",
+   "label": "ארבעה ספרים האחרונים Ginsburg II, Peh, #199, 200, 201, 202, p. 452",
+   "type": "mf",
+   "readings": [
+    {
+     "uuid": "0ceacaeb-c378-40ec-bb58-aecf43d829d4",
+     "de": "Die Anzahl der Verse der letzten vier Bücher.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "מספר הפסוקים של ארבעה ספרים האחרונים",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "7658f321-d845-4d09-b1d6-902b66709170",
+     "de": "Jesaja: eintausendzweihunderteinundneunzig. Merkbuchstaben: Alef, Resch, Zadi, Alef.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "ישעיהו אלף ומאתים ותשעים ואחד וסימן אׄרׄצׄאׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "1d52f1b5-31b7-4a63-845a-b0168727a709",
+     "de": "„Und sein Ruder“ – denn dort ist ein Mächtiger. [Abweichende Schreibung: וחציו.] [Unklar: וחציו כי אם שם אדיר]",
+     "status": "partial",
+     "uncertain": [
+      "וחציו כי אם שם אדיר"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "וחציו כי אם שם אדיר",
+     "sourceReferences": [
+      "Isa 33:21"
+     ]
+    },
+    {
+     "uuid": "fc583faa-47f6-4603-a3f7-834ad201c4e4",
+     "de": "Und seine Abschnitte: 26.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "וסדריו כׄוׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "ad7bf3d3-40a0-48bf-b8be-37001aea5d6a",
+     "de": "Jeremia: eintausenddreihundertfünfundsechzig. Merkbuchstaben: Alef, Schin, Samech, He.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "ירמיהו אלף ושלש מאות וששים וחמשה וסימן אׄשׄסׄהׄ",
+     "sourceReferences": []
+    },
+    {
+     "source": "וחציו ויהי בעשתי עשרה שנה",
+     "de": "Und seine Hälfte: „Und es geschah im elften Jahr“.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-working-translation",
+     "uuid": "735cde82-acc9-4610-b91e-455e270bc6a6",
+     "sourceReferences": [
+      "Ezek 26:1"
+     ]
+    },
+    {
+     "uuid": "36021efb-6535-47d9-9acb-22468b2daa06",
+     "de": "Und seine Abschnitte: 31.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "וסדריו לׄאׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "5b45e3bc-f015-4201-8b40-d5375ebfa481",
+     "de": "Ezechiel: eintausendzweihundertdreiundsiebzig. Merkbuchstaben: Alef, Resch, Ajin, Gimel. [Abweichende Schreibung: מתאים statt מאתים.] [Unklar: יחזקאל אלף ומתאים ושלשה   ושבעים וסיׄ אׄרׄעׄגׄ]",
+     "status": "partial",
+     "uncertain": [
+      "יחזקאל אלף ומתאים ושלשה   ושבעים וסיׄ אׄרׄעׄגׄ"
+     ],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "יחזקאל אלף ומתאים ושלשה   ושבעים וסיׄ אׄרׄעׄגׄ",
+     "sourceReferences": []
+    },
+    {
+     "source": "וחציו ויהי בעשתי עשרה שנה",
+     "de": "Und seine Hälfte: „Und es geschah im elften Jahr“.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-working-translation",
+     "uuid": "c1cf1458-78e6-48c0-b5a4-7005fd0c5002",
+     "sourceReferences": [
+      "Ezek 26:1"
+     ]
+    },
+    {
+     "uuid": "24b0c91f-ef77-4cac-ba1b-1fda8af6d806",
+     "de": "Und seine Abschnitte: 29.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "וסדריו כׄטׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "fd595035-723d-43c9-b691-346e07ec31d8",
+     "de": "Das Zwölfprophetenbuch: eintausendfünfzig. Merkzeichen: „תתרן“.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "תריסר אלף וחמשים וסימׄ תׄתׄרׄןׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "[Unklar: וחציו] / Darum um euretwillen Zijon",
+     "status": "partial",
+     "uncertain": [
+      "וחציו לכן בגללכם ציון"
+     ],
+     "uuid": "286efe5c-0754-48f9-8c5a-a506ef7b267b",
+     "source": "וחציו לכן בגללכם ציון",
+     "sourceReferences": [
+      "Mic 3:12"
+     ]
+    },
+    {
+     "uuid": "0244197b-fd12-47b7-83dc-566d2e88da1d",
+     "de": "Und seine Abschnitte: 21.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review",
+     "reviewRound": 2,
+     "source": "וסדריו כׄאׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "f875b62b-c75b-4eef-b8c9-dc1d45507a8e": {
+   "ordinal": 23824,
+   "uuid": "f875b62b-c75b-4eef-b8c9-dc1d45507a8e",
+   "sourceHash": "980f773fadaaf036428fbb243e4e6506305383d8081b5e33e46f24ae82e1f4bd",
+   "label": "ארבעה ספרים הראשונים Ginsburg II, Peh, #195, 196, 197, 198, #452",
+   "type": "mf",
+   "readings": [
+    {
+     "de": "„מספר הפסוקים של“: 4-mal; [Unklar: ספרים]; [Unklar: הראשונים]",
+     "status": "partial",
+     "uncertain": [
+      "ספרים",
+      "הראשונים"
+     ],
+     "method": "formula",
+     "uuid": "fb1bba81-7e15-4370-98ee-c9d5e7bec597",
+     "source": "מספר הפסוקים של דׄ ספרים הראשונים",
+     "sourceReferences": []
+    },
+    {
+     "de": "„יהושע ש ש מאות וחמשים וששה וסימן“: 656-mal. [Hebräischer Wortlaut noch nicht vollständig übersetzt.]",
+     "status": "partial",
+     "uncertain": [
+      "יהושע ש   ש מאות וחמשים וששה וסימן תׄרׄנׄוׄ"
+     ],
+     "method": "formula",
+     "uuid": "d7191a70-8207-44d9-894a-184533616199",
+     "source": "יהושע ש   ש מאות וחמשים וששה וסימן תׄרׄנׄוׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "9870f980-f1f5-41a4-ad8b-84cf238df622",
+     "de": "Und seine Hälfte — und von Heschbon bis Ramat-Mizpe.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "וחציו ומחשבון עד רמת המצפה",
+     "sourceReferences": [
+      "Josh 13:26"
+     ]
+    },
+    {
+     "uuid": "cfe88021-2489-4bf2-b00f-f4e948298b7f",
+     "de": "[Unklarer Zusatz: וסדריו] 35-mal.",
+     "status": "partial",
+     "uncertain": [
+      "וסדריו"
+     ],
+     "method": "partial-formula",
+     "source": "וסדריו לׄהׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "[Unklar: שפטים שש    מאות ושמונה עשרה וסימן וׄחׄסׄ]",
+     "status": "partial",
+     "uncertain": [
+      "שפטים שש    מאות ושמונה עשרה וסימן וׄחׄסׄ"
+     ],
+     "method": "unresolved",
+     "uuid": "8dd74c21-9daf-4988-844e-cfccbdfc5d02",
+     "source": "שפטים שש    מאות ושמונה עשרה וסימן וׄחׄסׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "[Unklar: וחציו] / Und sie plagten und zertraten",
+     "status": "partial",
+     "uncertain": [
+      "וחציו וירעצו וירצצו"
+     ],
+     "uuid": "68861b35-355b-46df-9ce0-2fa77c059c00",
+     "source": "וחציו וירעצו וירצצו",
+     "sourceReferences": [
+      "Judg 10:8"
+     ]
+    },
+    {
+     "uuid": "6d35b164-4dac-4986-89e3-e00cf154344a",
+     "de": "[Unklarer Zusatz: וסדריו] 14-mal.",
+     "status": "partial",
+     "uncertain": [
+      "וסדריו"
+     ],
+     "method": "partial-formula",
+     "source": "וסדריו יׄדׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "[Unklar: שמ   ואל אלף וחמש וארבעה וסימן דׄאׄךׄ]",
+     "status": "partial",
+     "uncertain": [
+      "שמ   ואל אלף וחמש וארבעה וסימן דׄאׄךׄ"
+     ],
+     "method": "unresolved",
+     "uuid": "5aea3c81-6cf0-4695-a3e9-f818c7a2669a",
+     "source": "שמ   ואל אלף וחמש וארבעה וסימן דׄאׄךׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "[Unklar: וחציו] / Und das Weib hatte / [Unklar: עגל]",
+     "status": "partial",
+     "uncertain": [
+      "וחציו ולאשה עגל"
+     ],
+     "uuid": "82669611-40b9-479c-b914-062123415278",
+     "source": "וחציו ולאשה עגל",
+     "sourceReferences": [
+      "1 Sam 28:24"
+     ]
+    },
+    {
+     "uuid": "44c6b8d4-8fec-4805-af69-a3398e5577e8",
+     "de": "[Unklarer Zusatz: וסדריו] 34-mal.",
+     "status": "partial",
+     "uncertain": [
+      "וסדריו"
+     ],
+     "method": "partial-formula",
+     "source": "וסדריו לׄדׄ",
+     "sourceReferences": []
+    },
+    {
+     "de": "[Unklar: מלכים אלף וחמש מאות ושלשים ושלשים ואר   בעה וסימן דׄלׄאׄךׄ]",
+     "status": "partial",
+     "uncertain": [
+      "מלכים אלף וחמש מאות ושלשים ושלשים ואר   בעה וסימן דׄלׄאׄךׄ"
+     ],
+     "method": "unresolved",
+     "uuid": "da90fb94-be55-4eec-849b-3e200298a46a",
+     "source": "מלכים אלף וחמש מאות ושלשים ושלשים ואר   בעה וסימן דׄלׄאׄךׄ",
+     "sourceReferences": []
+    },
+    {
+     "uuid": "a99b0874-2105-4e02-bbc6-326e015f9113",
+     "de": "Und seine Hälfte — und der König Israels versammelte …",
+     "status": "draft",
+     "uncertain": [],
+     "method": "manual-source-context-review-root",
+     "reviewRound": 2,
+     "source": "וחציו ויקבץ מלך ישראל",
+     "sourceReferences": [
+      "1 Kings 22:6"
+     ]
+    },
+    {
+     "uuid": "5dc72efb-4600-44ab-858c-5da923618c12",
+     "de": "[Unklarer Zusatz: וסדרי ו] 35-mal.",
+     "status": "partial",
+     "uncertain": [
+      "וסדרי ו"
+     ],
+     "method": "partial-formula",
+     "source": "וסדרי   ו לׄהׄ",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "b8cdbc88-bec1-4408-9c57-4ade0eea0f23": {
+   "ordinal": 23825,
+   "uuid": "b8cdbc88-bec1-4408-9c57-4ade0eea0f23",
+   "sourceHash": "cd070fcff2563db7b877e5b654ecdeb24e2640b807a5117fe746e4b31a8a1901",
+   "label": "כל הפסוקים של ארבעת ספרים הראשונים",
+   "type": "mf",
+   "readings": [
+    {
+     "uuid": "88147a6f-d4de-4de7-ac50-ecb7b3667933",
+     "de": "Alle, [Unklar: הפסוקים], [Unklar: של], [Unklar: ארבעת], [Unklar: ספרים], [Unklar: הראשונים], [Unklar: ארבעת], [Unklar: אלפים], [Unklar: ושלש], [Unklar: מאות], [Unklar: ושנים], [Unklar: עשר].",
+     "uncertain": [
+      "הפסוקים",
+      "של",
+      "ארבעת",
+      "ספרים",
+      "הראשונים",
+      "ארבעת",
+      "אלפים",
+      "ושלש",
+      "מאות",
+      "ושנים",
+      "עשר"
+     ],
+     "method": "formula-translation",
+     "status": "partial",
+     "source": "כל הפסוקים של ארבעת ספרים הראשונים ארבעת אלפים ושלש מאות ושנים עשר",
+     "sourceReferences": []
+    },
+    {
+     "de": "Das erste Viertel von vier Büchern: Und Simson ging und fing drei.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "402325e7-44c8-444b-b741-58403a23bec1",
+     "reviewRound": 2,
+     "source": "רביע ראש   ון של ארבעה ספרים וילך שמשון וילכד שלש",
+     "sourceReferences": [
+      "Judg 15:4"
+     ]
+    },
+    {
+     "de": "Die Mitte der ersten vier Bücher: Und Abner sandte Boten.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "6936b6cf-9e17-4b1b-bb48-1ab34c1bc34e",
+     "reviewRound": 2,
+     "source": "חצי ארבעה ספרים הראשונים וישלח אבנר מלאכים",
+     "sourceReferences": [
+      "2 Sam 3:12"
+     ]
+    },
+    {
+     "de": "Das letzte Viertel von vier Büchern: So spricht der HERR: Ihr sollt nicht hinaufziehen und nicht.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "1f15c4f3-3cdf-401e-a5d5-841872de99a5",
+     "reviewRound": 2,
+     "source": "רביע אחרון של ארבעה ספרים כה אמר ייי לא תעלו ולא ",
+     "sourceReferences": [
+      "1 Kings 12:24"
+     ]
+    }
+   ]
+  },
+  "52c8f598-1010-42ce-a120-f022c50b7cd1": {
+   "ordinal": 23826,
+   "uuid": "52c8f598-1010-42ce-a120-f022c50b7cd1",
+   "sourceHash": "e4d4e8529386ef968c6b91849f70743103fb2b6f40f5b0526b6d2bf65ed84699",
+   "label": "כל הפסוקים",
+   "type": "mf",
+   "readings": [
+    {
+     "de": "Alle Verse aus vier Wörtern.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "a6e242fa-aa43-4ba8-ac13-caefc50ca3fd",
+     "reviewRound": 2,
+     "source": "כל הפסוקים   של ארבעה",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "362f8dda-e1d0-4c9a-bc6e-8e68d057b49e": {
+   "ordinal": 23827,
+   "uuid": "362f8dda-e1d0-4c9a-bc6e-8e68d057b49e",
+   "sourceHash": "fffc4497c613c1b5ba0fd3729b20e72e6e8cf5a35565c3592a8d9b09087ab3f8",
+   "label": "רביע כל הפסוקים של ארבעה ספרים האחרונים",
+   "type": "mf",
+   "readings": [
+    {
+     "de": "Revia: Die Gesamtzahl der Verse der letzten vier Bücher ist viertausendneunhundertneunundsiebzig.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "0fa7dbf4-ad85-4b63-a86d-024f2fed9a1c",
+     "reviewRound": 2,
+     "source": "רביע כל הפסוקים של ארבעה ספרים האחרונים ארבעת אלפים ותשע מאות ושבעים ותשעה",
+     "sourceReferences": []
+    }
+   ]
+  },
+  "0b98d376-a79e-46ce-8d69-6e5ef2ed5548": {
+   "ordinal": 23828,
+   "uuid": "0b98d376-a79e-46ce-8d69-6e5ef2ed5548",
+   "sourceHash": "4d4a7e20e797f65653ceaff8ded4b283fc67d3647c1c77a68a46767a4e569043",
+   "label": "חצי ארבעת ספרים",
+   "type": "mf",
+   "readings": [
+    {
+     "de": "Die Mitte der letzten vier Bücher: Wenn Winzer.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "7340b26f-bac1-4b2b-90d3-7fac81c1998a",
+     "reviewRound": 2,
+     "source": "חצי   ארבעת ספרים האחרנים אם בצרים",
+     "sourceReferences": [
+      "Jer 49:9"
+     ]
+    },
+    {
+     "de": "Das letzte Viertel der letzten Bücher: Und sie verbreiterte sich und wand sich.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "21deeae8-848e-41dd-87b6-119f0aaa34ba",
+     "reviewRound": 2,
+     "source": "רביע אחר ון של ספרים האחרו נים ורחבה ונסבה",
+     "sourceReferences": [
+      "Ezek 41:7"
+     ]
+    },
+    {
+     "de": "Die Hälfte der Schrift: Wie ein Brunnen sein Wasser frisch hält; so geschrieben.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "aa6bfec1-ac28-4946-a7b8-f99ff5638fca",
+     "reviewRound": 2,
+     "source": "חצי המקר המקרא כהקיר בור בור מימיה כן כתׄ",
+     "sourceReferences": [
+      "Jer 6:7"
+     ]
+    },
+    {
+     "de": "Der erste der vier letzten Bücher: Sie werden sich nicht vergeblich mühen.",
+     "status": "draft",
+     "uncertain": [],
+     "method": "editorial-review-working-translation",
+     "uuid": "c3f98526-a6de-49cb-9b7b-e7e77527718e",
+     "reviewRound": 2,
+     "source": "ראשון   של ארבעת ספרים אחרנים לא ייגעו לריק",
+     "sourceReferences": [
+      "Isa 65:23"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,5577 @@
+{
+ "schema": 1,
+ "id": "d93f8ee5-479e-4dc7-b948-65b89e3ed037",
+ "label": "BnF. Département des manuscrits. Hébreu 5",
+ "shelfmark": null,
+ "attribution": "Bibliothèque nationale de France",
+ "pages": [
+  {
+   "id": "77e11fa0-cfd3-4cbe-aeff-69844ac229de",
+   "label": "2v",
+   "folio": null,
+   "url": "https://bima2.corpusmasoreticum.de/manuscript/BnF.%20D%C3%A9partement%20des%20manuscrits.%20H%C3%A9breu%205/2v",
+   "published": 1,
+   "progress": false,
+   "updatedAt": null,
+   "bibleRefs": [
+    "Gen 1:1",
+    "Gen 1:2",
+    "Gen 1:3",
+    "Gen 1:4",
+    "Gen 1:5",
+    "Gen 1:6",
+    "Gen 1:7"
+   ],
+   "chapters": [
+    "Genesis 1"
+   ],
+   "contexts": [
+    {
+     "sortKey": "0036",
+     "description": "Gloss",
+     "label": "Pisqa or Petuḥa",
+     "type": "gl",
+     "uuid": "c6a6141d-7cd3-42b7-81b5-cd341df182f1",
+     "n": 0,
+     "readings": [
+      {
+       "references": [],
+       "text": "פ֒",
+       "dir": "rtl",
+       "uuid": "26ba7664-be64-45ea-a3b8-1aa61b431adc",
+       "n": 0,
+       "text_clean": "פ",
+       "text_normalized": "פ֒",
+       "features": [
+        {
+         "uuid": "8da025f7-cdad-4d33-942d-21fc8fc47f52",
+         "n": 0,
+         "text": "פ֒",
+         "pathText": "פ֒",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0037",
+     "description": "Gloss",
+     "label": "gloss on Vavim",
+     "type": "gl",
+     "uuid": "2d2021b1-a4a6-456b-be37-332ead9a182b",
+     "n": 1,
+     "readings": [
+      {
+       "references": [],
+       "text": "בׄיׄהׄ שׄמׄוׄ העמודׄ תקן עזרא",
+       "dir": "rtl",
+       "uuid": "3885c035-40bd-436b-a4b0-09dc7b4bc921",
+       "n": 0,
+       "text_clean": "ביה שמו העמוד תקן עזרא",
+       "text_normalized": "בׄיׄהׄ שׄמׄוׄ העמודׄ תקן עזרא",
+       "features": [
+        {
+         "uuid": "cb48312f-822e-485a-a97f-2557fca70597",
+         "n": 0,
+         "text": "בׄיׄהׄ שׄמׄוׄ",
+         "pathText": "בׄיׄהׄ שׄמׄוׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "e5f4bea4-896a-4047-9611-18390b9730b5",
+         "n": 1,
+         "text": "העמודׄ",
+         "pathText": "העמודׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "0234dc04-1b9d-4850-9fa8-3211c9d5bb0f",
+         "n": 2,
+         "text": "תקן עזרא",
+         "pathText": "תקן עזרא",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0038",
+     "description": "Gloss",
+     "label": "gloss on Bet of בראשית",
+     "type": "gl",
+     "uuid": "4f5b09ee-1cf8-4501-9e5b-d8f532014c9f",
+     "n": 2,
+     "readings": [
+      {
+       "references": [
+        {
+         "label": "Gen 1:1",
+         "n": 1
+        }
+       ],
+       "text": "בׄ רבתי בסׄתׄ",
+       "dir": "rtl",
+       "uuid": "a2a575fc-d62c-4dc8-a7b3-a22f55896c50",
+       "n": 0,
+       "text_clean": "ב רבתי בסת",
+       "text_normalized": "בׄ רבתי בסׄתׄ",
+       "features": [
+        {
+         "uuid": "02cf6018-0a3a-48b5-940b-84dc5f8828ba",
+         "n": 0,
+         "text": "בׄ",
+         "pathText": "בׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "4712fa4c-74e5-4b57-a766-5644ff2d86a7",
+         "n": 1,
+         "text": "רבתי",
+         "pathText": "רבתי",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "c959e3ec-c539-46b1-9400-cc3f1a68e8a2",
+         "n": 2,
+         "text": "בסׄתׄ",
+         "pathText": "בסׄתׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0035",
+     "description": "Masora Parva",
+     "label": "ויהי כן Gen 1:7",
+     "type": "mp",
+     "uuid": "17adaee0-4997-4517-8573-e35d533732b8",
+     "n": 3,
+     "readings": [
+      {
+       "references": [],
+       "text": "חׄ",
+       "dir": "rtl",
+       "uuid": "257920f6-4e06-4167-b3ff-b658ba4292b7",
+       "n": 0,
+       "text_clean": "ח",
+       "text_normalized": "חׄ",
+       "features": [
+        {
+         "uuid": "acf0c692-0a9a-4e10-8a2e-59fb0f4186d2",
+         "n": 0,
+         "text": "חׄ",
+         "pathText": "חׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0034",
+     "description": "Masora Parva",
+     "label": "מעל לרקיע Gen 1:7",
+     "type": "mp",
+     "uuid": "ad680a40-8d1f-4bb4-9729-084b77830289",
+     "n": 4,
+     "readings": [
+      {
+       "visible": 1,
+       "references": [],
+       "text": "בׄ",
+       "dir": "rtl",
+       "uuid": "12ea4211-67ff-4a4b-90dc-5cc36b0843fa",
+       "n": 0,
+       "text_clean": "ב",
+       "text_normalized": "בׄ",
+       "features": [
+        {
+         "uuid": "ae315e00-5ea0-4648-8129-7ee5e2e0e958",
+         "n": 0,
+         "text": "בׄ",
+         "pathText": "בׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0032",
+     "description": "Masora Parva",
+     "label": "ויעש אלהים Gen 1:7",
+     "type": "mp",
+     "uuid": "166c2d5c-3566-449b-85ac-9ed7b3ac6565",
+     "n": 5,
+     "readings": [
+      {
+       "visible": 0,
+       "references": [],
+       "text": "דׄ",
+       "dir": "rtl",
+       "uuid": "201bbf2e-db10-45e0-8d7c-14408c387e64",
+       "n": 0,
+       "text_clean": "ד",
+       "text_normalized": "דׄ",
+       "features": [
+        {
+         "uuid": "993eebeb-04bd-4cde-a59a-bd2300ad3811",
+         "n": 0,
+         "text": "דׄ",
+         "pathText": "דׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0031",
+     "description": "Masora Parva",
+     "label": "למים Gen 1:6",
+     "type": "mp",
+     "uuid": "5a872a3d-3df5-494c-9568-311fd8c5271a",
+     "n": 6,
+     "readings": [
+      {
+       "visible": 0,
+       "references": [],
+       "text": "לׄ",
+       "dir": "rtl",
+       "uuid": "e41a56fe-bffa-4e9c-b5f0-ed52e705710d",
+       "n": 0,
+       "text_clean": "ל",
+       "text_normalized": "לׄ",
+       "features": [
+        {
+         "uuid": "00095e2c-8a40-4d8a-8e1c-1a110cc83523",
+         "n": 0,
+         "text": "לׄ",
+         "pathText": "לׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0030",
+     "description": "Masora Parva",
+     "label": "ויהי Gen 1:6",
+     "type": "mp",
+     "uuid": "f0df4a2b-2ce2-47ff-b66b-0a024d4f3817",
+     "n": 7,
+     "readings": [
+      {
+       "visible": 1,
+       "references": [],
+       "text": "לׄבׄ",
+       "dir": "rtl",
+       "uuid": "bddd8983-c08a-4dcf-89f5-de68bb0c652f",
+       "n": 0,
+       "text_clean": "לב",
+       "text_normalized": "לׄבׄ",
+       "features": [
+        {
+         "uuid": "79ab6dbb-cc45-4ec1-9df9-ce7fb2a3281f",
+         "n": 0,
+         "text": "לׄבׄ",
+         "pathText": "בׄלׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0028",
+     "description": "Masora Parva",
+     "label": "יום אחד Gen 1:5",
+     "type": "mp",
+     "uuid": "bdf6ee03-346d-4e3c-86e6-b4c1753b53a6",
+     "n": 8,
+     "readings": [
+      {
+       "visible": 0,
+       "references": [],
+       "text": "יׄ גׄ מהׄ סׄפׄ",
+       "dir": "rtl",
+       "uuid": "45b7f061-97ce-4261-96ce-0c03322bc669",
+       "n": 0,
+       "text_clean": "י ג מה ספ",
+       "text_normalized": "יׄ גׄ מהׄ סׄפׄ",
+       "features": [
+        {
+         "uuid": "d496641d-d6d4-4f79-ab36-f7711c51fa40",
+         "n": 0,
+         "text": "יׄ",
+         "pathText": "יׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "89375a0a-1675-41c0-a8c9-c25f3de64b89",
+         "n": 1,
+         "text": "גׄ",
+         "pathText": "גׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "72c3c7bc-ac95-46f9-9c94-a68041e13032",
+         "n": 2,
+         "text": "מהׄ",
+         "pathText": "הׄמ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "62898a99-0a61-4e37-8869-2b0833033f93",
+         "n": 3,
+         "text": "סׄפׄ",
+         "pathText": "פׄסׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0027",
+     "description": "Masora Parva",
+     "label": "ולחשך Gen 1:5",
+     "type": "mp",
+     "uuid": "9d2360e8-2cc2-474a-923c-f137e650b1f4",
+     "n": 9,
+     "readings": [
+      {
+       "_visible": 1,
+       "visible": 1,
+       "references": [],
+       "text": "לׄ",
+       "dir": "rtl",
+       "uuid": "03d9fbe7-e52b-4d2b-8847-d15b6bf878f1",
+       "n": 0,
+       "text_clean": "ל",
+       "text_normalized": "לׄ",
+       "features": [
+        {
+         "uuid": "30ea33d3-369f-4baf-b1b2-cf0579b267d1",
+         "n": 0,
+         "text": "לׄ",
+         "pathText": "לׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0026",
+     "description": "Masora Parva",
+     "label": "לאור Gen 1:5 OH2 #238",
+     "type": "mp",
+     "uuid": "ed3513ee-f488-44c5-821d-b35d2090e4a5",
+     "n": 10,
+     "readings": [
+      {
+       "references": [],
+       "text": "זׄ",
+       "dir": "rtl",
+       "uuid": "276c6b41-a38c-4629-ba02-6be53ffd0d08",
+       "n": 0,
+       "text_clean": "ז",
+       "text_normalized": "זׄ",
+       "features": [
+        {
+         "uuid": "d0f7b61b-9611-4005-a37b-2bd962616fa1",
+         "n": 0,
+         "text": "זׄ",
+         "pathText": "זׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0032a",
+     "description": "Masora Parva",
+     "label": "ויבדל Gen 1:7",
+     "type": "mp",
+     "uuid": "af813580-3a81-4bcc-a70d-49405cb9ad15",
+     "n": 11,
+     "readings": [
+      {
+       "references": [],
+       "text": "גׄ",
+       "dir": "rtl",
+       "uuid": "570967ee-0b29-4b28-8675-b61f595ea371",
+       "n": 0,
+       "text_clean": "ג",
+       "text_normalized": "גׄ",
+       "features": [
+        {
+         "uuid": "dfc5ea21-f82e-4052-85b0-9baa00c86e70",
+         "n": 0,
+         "text": "גׄ",
+         "pathText": "גׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0024",
+     "description": "Masora Parva",
+     "label": "וירא אלהים Gen 1:4",
+     "type": "mp",
+     "uuid": "3d78ba82-a0e0-40fd-af90-90c301a371dd",
+     "n": 12,
+     "readings": [
+      {
+       "references": [],
+       "text": "דׄ",
+       "dir": "rtl",
+       "uuid": "45f53943-6c89-4d83-ac20-02c704d11f0b",
+       "n": 0,
+       "text_clean": "ד",
+       "text_normalized": "דׄ",
+       "features": [
+        {
+         "uuid": "0b10979d-8995-4fcd-8b03-a2c2344b1172",
+         "n": 0,
+         "text": "דׄ",
+         "pathText": "דׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0024",
+     "description": "Masora Parva",
+     "label": "ויהי אור Gen 1:3",
+     "type": "mp",
+     "uuid": "b730916f-e933-4522-b06d-63bd0fa440e6",
+     "n": 13,
+     "readings": [
+      {
+       "references": [],
+       "text": "לׄ",
+       "dir": "rtl",
+       "uuid": "9a2d2e51-75e1-4d40-92bb-99501fe94bae",
+       "n": 0,
+       "text_clean": "ל",
+       "text_normalized": "לׄ",
+       "features": [
+        {
+         "uuid": "dcaa77e0-690b-4c48-b316-06fa03592284",
+         "n": 0,
+         "text": "לׄ",
+         "pathText": "לׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0023",
+     "description": "Masora Parva",
+     "label": "יהי אור Gen 1:3",
+     "type": "mp",
+     "uuid": "44276604-808f-4cc2-9374-be879f36f52e",
+     "n": 14,
+     "readings": [
+      {
+       "references": [],
+       "text": "לׄ",
+       "dir": "rtl",
+       "uuid": "8485da66-7984-4483-a50b-6719f42a2ed6",
+       "n": 0,
+       "text_clean": "ל",
+       "text_normalized": "לׄ",
+       "features": [
+        {
+         "uuid": "d85ddac9-d541-498d-a3b7-7a7486a36c2f",
+         "n": 0,
+         "text": "לׄ",
+         "pathText": "לׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0022",
+     "description": "Masora Parva",
+     "label": "ויאמר אלהים Gen 1:3",
+     "type": "mp",
+     "uuid": "ce0e68fe-541a-443c-9f9d-682cf1a2e8f6",
+     "n": 15,
+     "readings": [
+      {
+       "references": [],
+       "text": "כׄהׄ",
+       "dir": "rtl",
+       "uuid": "963aa4c3-1244-4a68-b143-f054e3130195",
+       "n": 0,
+       "text_clean": "כה",
+       "text_normalized": "כׄהׄ",
+       "features": [
+        {
+         "uuid": "7a6504b4-78fe-4739-a3ec-6ba5ba2dcb78",
+         "n": 0,
+         "text": "כׄהׄ",
+         "pathText": "כׄהׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0021",
+     "description": "Masora Parva",
+     "label": "מרחפת Gen 1:2",
+     "type": "mp",
+     "uuid": "6e5d8ef2-8c14-4815-b960-036237c30187",
+     "n": 16,
+     "readings": [
+      {
+       "visible": 1,
+       "references": [],
+       "text": "לׄ",
+       "dir": "rtl",
+       "uuid": "7076625c-61ed-482c-9546-2342b9c0d21d",
+       "n": 0,
+       "text_clean": "ל",
+       "text_normalized": "לׄ",
+       "features": [
+        {
+         "uuid": "7dee6835-3690-43e6-8037-12d20e7d16a6",
+         "n": 0,
+         "text": "לׄ",
+         "pathText": "לׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0014",
+     "description": "Masora Parva",
+     "label": "ורוח אלהים Gen 1:2",
+     "type": "mp",
+     "uuid": "25a00614-8793-42c6-b5fd-23680abe6a63",
+     "n": 17,
+     "readings": [
+      {
+       "references": [],
+       "text": "בׄ",
+       "dir": "rtl",
+       "uuid": "5b1ef998-05a0-4b48-af3a-60303bfd83b2",
+       "n": 0,
+       "text_clean": "ב",
+       "text_normalized": "בׄ",
+       "features": [
+        {
+         "uuid": "04fcfb9e-ecbe-4955-9ced-def7b896ae30",
+         "n": 0,
+         "text": "בׄ",
+         "pathText": "בׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0013",
+     "description": "Masora Magna",
+     "label": "ורוח אלהים Gen 1:2; Ginsburg Resh #244",
+     "type": "mm",
+     "uuid": "901dc199-3ba0-4b05-bf2f-b558323ae1d4",
+     "n": 18,
+     "readings": [
+      {
+       "references": [],
+       "text": "ורוח אלהים בׄ וסימניהון",
+       "dir": "rtl",
+       "uuid": "a0aac434-7d63-4840-bee2-d0c808fc47c6",
+       "n": 0,
+       "text_clean": "ורוח אלהים ב וסימניהון",
+       "text_normalized": "ורוח אלהים בׄ וסימניהון",
+       "features": [
+        {
+         "uuid": "befe1305-2f9b-4397-9fdd-c445ac4c424b",
+         "n": 0,
+         "text": "ורוח אלהים בׄ וסימניהון",
+         "pathText": "ורוח אלהים בׄ וסימניהון",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:2",
+         "n": 2
+        }
+       ],
+       "text": "מרחפת",
+       "dir": "rtl",
+       "uuid": "d402c4bc-d774-4e49-9696-78471b5f3955",
+       "n": 1,
+       "text_clean": "מרחפת",
+       "text_normalized": "מרחפת",
+       "features": [
+        {
+         "uuid": "16b2eafa-e2a4-4342-af6a-c77bf999f059",
+         "n": 0,
+         "text": "מרחפת",
+         "pathText": "מרחפת",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "2 Chr 24:20",
+         "n": 20
+        }
+       ],
+       "text": "לבשה את",
+       "dir": "rtl",
+       "uuid": "b82e7b63-98b8-4ea7-b8c2-171236f7d591",
+       "n": 2,
+       "text_clean": "לבשה את",
+       "text_normalized": "לבשה את",
+       "features": [
+        {
+         "uuid": "6ad2d496-1cec-4d84-b507-6f88f153c394",
+         "n": 0,
+         "text": "לבשה את",
+         "pathText": "לבשה את",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0012",
+     "description": "Masora Parva",
+     "label": "על פני תהום Gen 1:2",
+     "type": "mp",
+     "uuid": "4672bb4c-08f6-4ff3-82bf-7dfbfe7b791b",
+     "n": 19,
+     "readings": [
+      {
+       "references": [],
+       "text": "בׄ",
+       "dir": "rtl",
+       "uuid": "7d8df25b-5e5f-4957-904c-56f2aba0ec21",
+       "n": 0,
+       "text_clean": "ב",
+       "text_normalized": "בׄ",
+       "features": [
+        {
+         "uuid": "891233d9-0e09-44ce-8b5c-af249bf3696c",
+         "n": 0,
+         "text": "בׄ",
+         "pathText": "בׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0011",
+     "description": "Masora Magna",
+     "label": "פני תהום Gen 1:2; Ginsburg Pe #143",
+     "type": "mm",
+     "uuid": "9e7aec09-c24e-41e8-b27f-0dbbcef5b1a9",
+     "n": 20,
+     "readings": [
+      {
+       "references": [],
+       "text": "פני תהום בׄ דסׄ",
+       "dir": "rtl",
+       "uuid": "25cf19fd-08b9-4785-aa2c-167dd73342d2",
+       "n": 0,
+       "text_clean": "פני תהום ב דס",
+       "text_normalized": "פני תהום בׄ דסׄ",
+       "features": [
+        {
+         "uuid": "c0ecf380-b81a-4438-bc8f-96e9ebd5071d",
+         "n": 0,
+         "text": "פני תהום בׄ דסׄ",
+         "pathText": "פני תהום בׄ דסׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:2",
+         "n": 2
+        }
+       ],
+       "text": "וחשך על פני תהום ורוח אלהים מרחפת",
+       "dir": "rtl",
+       "uuid": "0996c6f3-8db5-42cd-9403-2979e1bd7ce6",
+       "n": 1,
+       "text_clean": "וחשך על פני תהום ורוח אלהים מרחפת",
+       "text_normalized": "וחשך על פני תהום ורוח אלהים מרחפת",
+       "features": [
+        {
+         "uuid": "f200bb58-6735-4660-b481-111890649c0e",
+         "n": 0,
+         "text": "וחשך על פני תהום ורוח אלהים מרחפת",
+         "pathText": "תפחרמ םיהלא חורו םוהת ינפ לע ךשחו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Prov 8:27",
+         "n": 27
+        }
+       ],
+       "text": "חק חג על פני תהום",
+       "dir": "rtl",
+       "uuid": "57ecd4e9-dcf0-4110-b9df-78765ffffe6d",
+       "n": 2,
+       "text_clean": "חק חג על פני תהום",
+       "text_normalized": "חק חג על פני תהום",
+       "features": [
+        {
+         "uuid": "e6822615-0a3c-4f67-bac0-63e035c27e3c",
+         "n": 0,
+         "text": "חק חג על פני תהום",
+         "pathText": "םוהת ינפ לע גח קח",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Job 38:30",
+         "n": 30
+        }
+       ],
+       "text": "ואׄ ופני תהום יתלכדון",
+       "dir": "rtl",
+       "uuid": "4f511481-32cf-4411-b2e9-12b05b3d4a62",
+       "n": 3,
+       "text_clean": "וא ופני תהום יתלכדון",
+       "text_normalized": "ואׄ ופני תהום יתלכדון",
+       "features": [
+        {
+         "uuid": "04452bcd-eccf-4b82-a50d-a46ca2263edb",
+         "n": 0,
+         "text": "ואׄ ופני תהום יתלכדון",
+         "pathText": "ואׄ ופני תהום יתלכדון",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0010",
+     "description": "Masora Parva",
+     "label": "וחושך Gen 1:2",
+     "type": "mp",
+     "uuid": "9f63d689-1fa8-48cb-ba88-5547d3dfdb35",
+     "n": 21,
+     "readings": [
+      {
+       "references": [],
+       "text": "בׄ",
+       "dir": "rtl",
+       "uuid": "c6057a64-a690-4f1d-b9ba-375cea42cce1",
+       "n": 0,
+       "text_clean": "ב",
+       "text_normalized": "בׄ",
+       "features": [
+        {
+         "uuid": "08fc4ba2-b02c-4498-a61a-06dea366a846",
+         "n": 0,
+         "text": "בׄ",
+         "pathText": "בׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0009",
+     "description": "Masora Magna",
+     "label": "וחשך Gen 1:2",
+     "type": "mm",
+     "uuid": "b07a1eae-3586-46b1-a7cb-60e2d92866a7",
+     "n": 22,
+     "readings": [
+      {
+       "references": [],
+       "text": "וחשך בׄ וסמניהון",
+       "dir": "rtl",
+       "uuid": "199e18e4-c543-4cff-9748-325c409fbde8",
+       "n": 0,
+       "text_clean": "וחשך ב וסמניהון",
+       "text_normalized": "וחשך בׄ וסמניהון",
+       "features": [
+        {
+         "uuid": "b7abc164-5551-4eac-8aa1-2458cdab2c8b",
+         "n": 0,
+         "text": "וחשך בׄ וסמניהון",
+         "pathText": "וחשך בׄ וסמניהון",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:2",
+         "n": 2
+        }
+       ],
+       "text": "וחשך על פני תהום ורוח אלהים מרחפת",
+       "dir": "rtl",
+       "uuid": "ebf814a0-1938-40e8-ac82-e2a8e3e576f6",
+       "n": 1,
+       "text_clean": "וחשך על פני תהום ורוח אלהים מרחפת",
+       "text_normalized": "וחשך על פני תהום ורוח אלהים מרחפת",
+       "features": [
+        {
+         "uuid": "b0589121-8a65-41bc-8aa0-00b07355322c",
+         "n": 0,
+         "text": "וחשך על פני תהום ורוח אלהים מרחפת",
+         "pathText": "וחשך על פני תהום ורוח אלהים מרחפת",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Job 38:19",
+         "n": 19
+        }
+       ],
+       "text": "וחשך איזה מקומו",
+       "dir": "rtl",
+       "uuid": "360d722e-21a0-43fe-984e-53c609e4f0c1",
+       "n": 2,
+       "text_clean": "וחשך איזה מקומו",
+       "text_normalized": "וחשך איזה מקומו",
+       "features": [
+        {
+         "uuid": "a76bc7bc-a81d-4464-8d64-f0426695b651",
+         "n": 0,
+         "text": "וחשך איזה מקומו",
+         "pathText": "ומוקמ הזיא ךשחו",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0008",
+     "description": "Masora Parva",
+     "label": "תוהו ובוהו Gen 1:2",
+     "type": "mp",
+     "uuid": "8df69417-71a4-40f9-9b3f-cc9c5c8c32e0",
+     "n": 23,
+     "readings": [
+      {
+       "references": [],
+       "text": "בׄ",
+       "dir": "rtl",
+       "uuid": "27f5a28f-9cca-43d8-968e-e3f25c493be1",
+       "n": 0,
+       "text_clean": "ב",
+       "text_normalized": "בׄ",
+       "features": [
+        {
+         "uuid": "acb182ac-78fa-4fba-b125-1909b43425fa",
+         "n": 0,
+         "text": "בׄ",
+         "pathText": "בׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0007",
+     "description": "Masora Magna",
+     "label": "﻿תהו ובהו Gen 1:2",
+     "type": "mm",
+     "uuid": "e160c931-247d-4301-bd51-400eeed5e3a9",
+     "n": 24,
+     "readings": [
+      {
+       "references": [
+        {
+         "label": "Jer 4:23",
+         "n": 23
+        }
+       ],
+       "text": "### תי את הארץ והנה ﻿תהו ובהו",
+       "dir": "rtl",
+       "uuid": "3bc68cb3-34b0-4a2a-b2b5-890dd88b2bb8",
+       "n": 0,
+       "text_clean": "### תי את הארץ והנה ﻿תהו ובהו",
+       "text_normalized": "### תי את הארץ והנה ﻿תהו ובהו",
+       "features": [
+        {
+         "uuid": "b3a0a506-7893-47b6-977a-a0e1a44c32fa",
+         "n": 0,
+         "text": "###",
+         "pathText": "###",
+         "dir": "ltr"
+        },
+        {
+         "uuid": "a6acd65d-0c2e-481b-b3d1-d6770ddc2949",
+         "n": 1,
+         "text": "תי את הארץ והנה ﻿תהו ובהו",
+         "pathText": "תי את הארץ והנה ﻿תהו ובהו",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0020",
+     "description": "Masora Parva",
+     "label": "והארץ Gen 1:2",
+     "type": "mp",
+     "uuid": "7c5d1750-4995-4f80-a7dd-630eb4cc647b",
+     "n": 25,
+     "readings": [
+      {
+       "visible": 1,
+       "references": [],
+       "text": "חׄ רׄפׄ",
+       "dir": "rtl",
+       "uuid": "5f66465b-f386-4e75-b1b7-cc7095456918",
+       "n": 0,
+       "text_clean": "ח רפ",
+       "text_normalized": "חׄ רׄפׄ",
+       "features": [
+        {
+         "uuid": "29f25fba-a80a-4753-9135-c75e32c471c8",
+         "n": 0,
+         "text": "חׄ",
+         "pathText": "חׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "2e1b58ac-ba0a-48be-93b8-dedc30668585",
+         "n": 1,
+         "text": "רׄפׄ",
+         "pathText": "פׄרׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0006",
+     "description": "Masora Parva",
+     "label": "הארץ Gen 1:1",
+     "type": "mp",
+     "uuid": "4d2b5f45-e7ce-4852-a597-a101eab8114f",
+     "n": 26,
+     "readings": [
+      {
+       "references": [],
+       "text": "גׄ סׄפׄ",
+       "dir": "rtl",
+       "uuid": "2230c235-7957-4dc9-aa65-ece1f15e1c87",
+       "n": 0,
+       "text_clean": "ג ספ",
+       "text_normalized": "גׄ סׄפׄ",
+       "features": [
+        {
+         "uuid": "3e8d0b70-8d77-472f-b7a6-3def80aff261",
+         "n": 0,
+         "text": "גׄ",
+         "pathText": "גׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "5ae7d13e-95ca-4d55-9a34-a8311b80909c",
+         "n": 1,
+         "text": "סׄפׄ",
+         "pathText": "פׄסׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0005",
+     "description": "Masora Magna",
+     "label": "הארץ  Gen 1:1",
+     "type": "mm",
+     "uuid": "bacb5153-5e28-43b5-9184-16b1d0d6b4fc",
+     "n": 27,
+     "readings": [
+      {
+       "references": [],
+       "text": "הארץ גׄ סׄפׄ וסימנהון",
+       "dir": "rtl",
+       "uuid": "65e98344-378e-478f-924f-6df2126e5d8d",
+       "n": 0,
+       "text_clean": "הארץ ג ספ וסימנהון",
+       "text_normalized": "הארץ גׄ סׄפׄ וסימנהון",
+       "features": [
+        {
+         "uuid": "b160dae0-8828-4df6-87bf-5d23f1df8aef",
+         "n": 0,
+         "text": "הארץ גׄ סׄפׄ וסימנהון",
+         "pathText": "הארץ גׄ סׄפׄ וסימנהון",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:2",
+         "n": 2
+        }
+       ],
+       "text": "והארץ היתה תהו ובהו וחשך על פני תהום",
+       "dir": "rtl",
+       "uuid": "734c5d86-12bb-45d0-a853-73d0625640b7",
+       "n": 1,
+       "text_clean": "והארץ היתה תהו ובהו וחשך על פני תהום",
+       "text_normalized": "והארץ היתה תהו ובהו וחשך על פני תהום",
+       "features": [
+        {
+         "uuid": "616ad6a4-4620-48ae-8bd4-d1d55b2a4d0b",
+         "n": 0,
+         "text": "והארץ היתה תהו ובהו וחשך על פני תהום",
+         "pathText": "והארץ היתה תהו ובהו וחשך על פני תהום",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0004",
+     "description": "Masora Parva",
+     "label": "ברא אלהים Gen 1:1",
+     "type": "mp",
+     "uuid": "e9a74eac-cb47-42bc-9f20-d8fae86f651b",
+     "n": 28,
+     "readings": [
+      {
+       "references": [],
+       "text": "גׄ",
+       "dir": "rtl",
+       "uuid": "ed6d5968-4488-4278-af46-08267907a078",
+       "n": 0,
+       "text_clean": "ג",
+       "text_normalized": "גׄ",
+       "features": [
+        {
+         "uuid": "9722e924-9224-42a0-8e72-31512aff113d",
+         "n": 0,
+         "text": "גׄ",
+         "pathText": "גׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0003",
+     "description": "Masora Magna",
+     "label": "ברא אלהים Gen 1:1 Ginsburg I, 192 #454; Weil #3",
+     "type": "mm",
+     "uuid": "f98006b7-f63e-4daf-94a8-70ea478aa9ad",
+     "n": 29,
+     "readings": [
+      {
+       "references": [
+        {
+         "label": "Gen 1:1",
+         "n": 1
+        }
+       ],
+       "text": "ברא אלהים",
+       "dir": "rtl",
+       "uuid": "5c70accc-c4e9-44af-95fa-98ca6e75f425",
+       "n": 0,
+       "text_clean": "ברא אלהים",
+       "text_normalized": "ברא אלהים",
+       "features": [
+        {
+         "uuid": "74fc0f15-e7c6-4b7e-9f24-edf48f550f69",
+         "n": 0,
+         "text": "ברא אלהים",
+         "pathText": "ברא אלהים",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 2:3",
+         "n": 3
+        }
+       ],
+       "text": "הוא ### אשר ברא אלהים לעשות",
+       "dir": "rtl",
+       "uuid": "a21b5d4b-4dff-4092-b294-f3fcb47f0e7b",
+       "n": 1,
+       "text_clean": "הוא ### אשר ברא אלהים לעשות",
+       "text_normalized": "הוא ### אשר ברא אלהים לעשות",
+       "features": [
+        {
+         "uuid": "95983d3d-418a-4017-8fd8-beaf12358f6d",
+         "n": 0,
+         "text": "הוא ###",
+         "pathText": "הוא ###",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "8e6d803a-c001-4fea-a81a-90de9e864f57",
+         "n": 1,
+         "text": "אשר ברא אלהים לעשות",
+         "pathText": "אשר ברא אלהים לעשות",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Deut 4:32",
+         "n": 32
+        }
+       ],
+       "text": "למן היום אשר ברא אלהים",
+       "dir": "rtl",
+       "uuid": "8409612b-f17e-43fe-93e0-392b096a171c",
+       "n": 2,
+       "text_clean": "למן היום אשר ברא אלהים",
+       "text_normalized": "למן היום אשר ברא אלהים",
+       "features": [
+        {
+         "uuid": "3a8faf0e-408b-41e9-9afa-ecad3fa198cf",
+         "n": 0,
+         "text": "למן היום אשר ברא אלהים",
+         "pathText": "למן היום אשר ברא אלהים",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0002",
+     "description": "Masora Parva",
+     "label": "בראשית Gen 1:1",
+     "sort": "alphabetical",
+     "type": "mp",
+     "uuid": "6e9503a8-b99a-4a73-99c7-f4bade1ab495",
+     "n": 30,
+     "readings": [
+      {
+       "visible": 1,
+       "references": [],
+       "text": "אׄ בׄ רׄפׄ",
+       "dir": "rtl",
+       "uuid": "302cf1d3-8384-4701-85f5-7fdc3b3cdb23",
+       "n": 0,
+       "text_clean": "א ב רפ",
+       "text_normalized": "אׄ בׄ רׄפׄ",
+       "features": [
+        {
+         "uuid": "760c3c80-a248-4e64-8d27-dd29f122da3f",
+         "n": 0,
+         "text": "אׄ",
+         "pathText": "אׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "faa83916-97e4-4fc8-96da-33dbca7ca09e",
+         "n": 1,
+         "text": "בׄ",
+         "pathText": "בׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "23ec9b87-6334-4e5d-a994-b3d4827be3ff",
+         "n": 2,
+         "text": "רׄפׄ",
+         "pathText": "רׄפׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0001",
+     "description": "Masora Magna",
+     "label": "בראשית Gen 1:1; Ginsburg Resh #147",
+     "type": "mm",
+     "uuid": "6c20473a-2fb4-4c0d-95a3-6ca4ed8faf6e",
+     "n": 31,
+     "readings": [
+      {
+       "references": [],
+       "text": "בראשית הׄ גׄ מנׄ ראשי פסוׄ וסימניהון",
+       "dir": "rtl",
+       "uuid": "723c56d4-57b4-4470-9d34-907d1d7360c4",
+       "n": 0,
+       "text_clean": "בראשית ה ג מנ ראשי פסו וסימניהון",
+       "text_normalized": "בראשית הׄ גׄ מנׄ ראשי פסוׄ וסימניהון",
+       "features": [
+        {
+         "uuid": "5977e0c5-586c-40ae-a030-f41c05ba4c4c",
+         "n": 0,
+         "text": "בראשית הׄ גׄ מנׄ ראשי פסוׄ וסימניהון",
+         "pathText": "בראשית הׄ גׄ מנׄ ראשי פסוׄ וסימניהון",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:1",
+         "n": 1
+        }
+       ],
+       "text": " בראשית ברא אלהים",
+       "dir": "rtl",
+       "uuid": "4f1e464a-4826-4828-84a0-8e69f6a8adb5",
+       "n": 1,
+       "text_clean": " בראשית ברא אלהים",
+       "text_normalized": " בראשית ברא אלהים",
+       "features": [
+        {
+         "uuid": "51a0decf-d083-48c4-a9d3-606240a13558",
+         "n": 0,
+         "text": " בראשית ברא אלהים",
+         "pathText": " בראשית ברא אלהים",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Jer 27:1",
+         "n": 1
+        }
+       ],
+       "text": "בראשית ממלכת יהויקים",
+       "dir": "rtl",
+       "uuid": "f97bc5b5-9e3a-4bce-9cd3-dcf6b21e2430",
+       "n": 2,
+       "text_clean": "בראשית ממלכת יהויקים",
+       "text_normalized": "בראשית ממלכת יהויקים",
+       "features": [
+        {
+         "uuid": "1c7ca2bc-76e0-4aa2-9bef-693e801bd630",
+         "n": 0,
+         "text": "בראשית ממלכת יהויקים",
+         "pathText": "םיקיוהי תכלממ תישארב",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Jer 26:1",
+         "n": 1
+        }
+       ],
+       "text": "בראשית ממלכות יהויקים",
+       "dir": "rtl",
+       "uuid": "8fbbd5bf-3a18-4142-9cd5-56e12ab3c11d",
+       "n": 3,
+       "text_clean": "בראשית ממלכות יהויקים",
+       "text_normalized": "בראשית ממלכות יהויקים",
+       "features": [
+        {
+         "uuid": "4259282e-a641-4cc5-b1a3-86e7d6e0d395",
+         "n": 0,
+         "text": "בראשית ממלכות יהויקים",
+         "pathText": "בראשית ממלכות יהויקים",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [],
+       "text": "### חסׄ יׄ",
+       "dir": "rtl",
+       "uuid": "7e8e7bc1-9634-4967-9ebe-8044d0f4eb06",
+       "n": 4,
+       "text_clean": "### חס י",
+       "text_normalized": "### חסׄ יׄ",
+       "features": [
+        {
+         "uuid": "54d5bb46-7e1d-4ff8-bb7b-06895395866b",
+         "n": 0,
+         "text": "חסׄ יׄ",
+         "pathText": "חסׄ יׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "b7b57b17-cfea-4ca1-8749-db366adeab33",
+         "n": 1,
+         "text": "###",
+         "pathText": "###",
+         "dir": "ltr"
+        }
+       ]
+      },
+      {
+       "references": [],
+       "text": "ובֹ במצע",
+       "dir": "rtl",
+       "uuid": "2947d109-bed4-45ab-8c34-529a91cd7699",
+       "n": 5,
+       "text_clean": "וב במצע",
+       "text_normalized": "ובֹ במצע",
+       "features": [
+        {
+         "uuid": "a002f96c-4ce2-4b03-ba90-e951622cd6d9",
+         "n": 0,
+         "text": "ובֹ במצע",
+         "pathText": "עצמב בֹו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Jer 49:34",
+         "n": 34
+        }
+       ],
+       "text": "אשר היה דבר ייי אל ירמיהו הנביא אל עילם בראשית ממלכות צדקיה",
+       "dir": "rtl",
+       "uuid": "8621c8ee-7fe5-431f-b685-415c288add69",
+       "n": 6,
+       "text_clean": "אשר היה דבר ייי אל ירמיהו הנביא אל עילם בראשית ממלכות צדקיה",
+       "text_normalized": "אשר היה דבר ייי אל ירמיהו הנביא אל עילם בראשית ממלכות צדקיה",
+       "features": [
+        {
+         "uuid": "b4646848-33cc-429c-8ed6-58056c0bcb9a",
+         "n": 0,
+         "text": "אשר היה דבר ייי אל ירמיהו",
+         "pathText": "אשר היה דבר ייי אל ירמיהו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "a2c3365a-ce8b-42be-a2eb-b6f1090eea8c",
+         "n": 1,
+         "text": "הנביא אל עילם",
+         "pathText": "הנביא אל עילם",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "ce58f8b9-5987-40e2-8f38-ecb09304347a",
+         "n": 2,
+         "text": "בראשית ממלכות צדקיה",
+         "pathText": "בראשית ממלכות צדקיה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Jer 28:1",
+         "n": 1
+        }
+       ],
+       "text": "ויהי בשנה ההיא בראשית ממלכת צדקיה מלך יהודה ",
+       "dir": "rtl",
+       "uuid": "1c3cbe7c-389e-46a2-8d39-5bc2bc2ba9e0",
+       "n": 7,
+       "text_clean": "ויהי בשנה ההיא בראשית ממלכת צדקיה מלך יהודה ",
+       "text_normalized": "ויהי בשנה ההיא בראשית ממלכת צדקיה מלך יהודה ",
+       "features": [
+        {
+         "uuid": "89acb445-8a85-4517-b8d3-b399663cad91",
+         "n": 0,
+         "text": "ויהי בשנה ההיא בראשית ממלכת צדקיה מלך יהודה ",
+         "pathText": "ויהי בשנה ההיא בראשית ממלכת צדקיה מלך יהודה ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0098",
+     "description": "Masora Magna",
+     "label": "unassigned textmaterial",
+     "type": "mm",
+     "uuid": "ef9715ee-0b94-4d2e-ac33-e990a76f0e1c",
+     "n": 32,
+     "readings": [
+      {
+       "references": [
+        {
+         "label": "Num 12:8",
+         "n": 8
+        }
+       ],
+       "text": "פא אל פה אד",
+       "dir": "rtl",
+       "uuid": "2b1cfeb5-3097-4631-9694-f1a0efc54783",
+       "n": 0,
+       "text_clean": "פא אל פה אד",
+       "text_normalized": "פא אל פה אד",
+       "features": [
+        {
+         "uuid": "4ecdd063-495a-4c1a-aced-aa0fa5f92c04",
+         "n": 0,
+         "text": "פא אל",
+         "pathText": "פא אל",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "213f1ac4-8bda-4f48-b68c-975b84cbed63",
+         "n": 1,
+         "text": "פה אד",
+         "pathText": "פה אד",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [],
+       "text": "ואמרו ###",
+       "dir": "rtl",
+       "uuid": "72fc4d91-a0f6-49d9-b743-2d8791252003",
+       "n": 1,
+       "text_clean": "ואמרו ###",
+       "text_normalized": "ואמרו ###",
+       "features": [
+        {
+         "uuid": "4e9321f4-6087-4c40-b76f-e72fde7c7496",
+         "n": 0,
+         "text": "ואמרו",
+         "pathText": "ואמרו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "236c55dd-dd9b-48c7-82c3-2d9acacb0905",
+         "n": 1,
+         "text": "###",
+         "pathText": "###",
+         "dir": "ltr",
+         "status": 1
+        }
+       ]
+      },
+      {
+       "visible": 0,
+       "references": [],
+       "text": "והבית כתב והבית כתבו",
+       "dir": "rtl",
+       "uuid": "f485e133-bbea-4ca9-936c-dc262bef7146",
+       "n": 2,
+       "text_clean": "והבית כתב והבית כתבו",
+       "text_normalized": "והבית כתב והבית כתבו",
+       "features": [
+        {
+         "uuid": "a261365d-9022-4cd8-b806-ac137612832f",
+         "n": 0,
+         "text": "והבית כתב",
+         "pathText": "והבית כתב",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "2c7fc4d5-88b3-47c2-9ad9-9ec6251a8908",
+         "n": 1,
+         "text": "והבית כתבו",
+         "pathText": "והבית כתבו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "ויקרא ###",
+       "dir": "rtl",
+       "uuid": "b6fdf38d-9db4-4a1d-9b6f-ee1a55f2fdb3",
+       "n": 3,
+       "text_clean": "ויקרא ###",
+       "text_normalized": "ויקרא ###",
+       "features": [
+        {
+         "uuid": "5b6ec47d-d8cc-424e-b2c9-81604965ca67",
+         "n": 0,
+         "text": "ויקרא",
+         "pathText": "ויקרא",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "fac26bba-e3eb-4aaa-8342-9cb6cee1516a",
+         "n": 1,
+         "text": "###",
+         "pathText": "###",
+         "dir": "ltr"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "### את",
+       "dir": "rtl",
+       "uuid": "c785ff0b-8c10-4715-a996-3844836fd282",
+       "n": 4,
+       "text_clean": "### את",
+       "text_normalized": "### את",
+       "features": [
+        {
+         "uuid": "a1838f94-9b59-4df5-bab4-f77fff58eb1b",
+         "n": 0,
+         "text": "### את",
+         "pathText": "### את",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Num 24:14",
+         "n": 14
+        }
+       ],
+       "text": "ועתה הנני",
+       "dir": "rtl",
+       "uuid": "19232761-b523-4aa7-979e-f8566bea6592",
+       "n": 5,
+       "text_clean": "ועתה הנני",
+       "text_normalized": "ועתה הנני",
+       "features": [
+        {
+         "uuid": "1ac36255-4f23-4b3a-bb0e-4de85ce6b261",
+         "n": 0,
+         "text": "ועתה",
+         "pathText": "ועתה",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "edeeff0b-5b37-4058-8f16-4fbbd44f073a",
+         "n": 1,
+         "text": "הנני",
+         "pathText": "יננה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "ב###שום",
+       "dir": "rtl",
+       "uuid": "3830b067-3110-473b-9a1e-b7c409e23039",
+       "n": 6,
+       "text_clean": "ב###שום",
+       "text_normalized": "ב###שום",
+       "features": [
+        {
+         "uuid": "92280e85-d1bf-4c7e-ba88-50495847e2bd",
+         "n": 0,
+         "text": "ב###שום",
+         "pathText": "ב###שום",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "אכלת את",
+       "dir": "rtl",
+       "uuid": "fc6357c7-b241-4622-bbb6-1a99b76ed179",
+       "n": 7,
+       "text_clean": "אכלת את",
+       "text_normalized": "אכלת את",
+       "features": [
+        {
+         "uuid": "87c4d984-b62b-4d48-8922-715b46c918d3",
+         "n": 0,
+         "text": "אכלת את",
+         "pathText": "תא תלכא",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "אנ###",
+       "dir": "rtl",
+       "uuid": "88244bd1-f45e-4445-ac9f-1781ad9efa4b",
+       "n": 8,
+       "text_clean": "אנ###",
+       "text_normalized": "אנ###",
+       "features": [
+        {
+         "uuid": "73307faa-26ce-40a2-9bd9-fbf8120ce4cb",
+         "n": 0,
+         "text": "אנ###",
+         "pathText": "אנ###",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "זאת",
+       "dir": "rtl",
+       "uuid": "78acbed4-0fb5-4406-8d23-aaf17bfd0ecb",
+       "n": 9,
+       "text_clean": "זאת",
+       "text_normalized": "זאת",
+       "features": [
+        {
+         "uuid": "c96d4dca-fa52-4f28-9cd9-09a9e53c6357",
+         "n": 0,
+         "text": "זאת",
+         "pathText": "תאז",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "א",
+       "dir": "rtl",
+       "uuid": "29daafbe-d59f-454e-934e-a91dc1165c2f",
+       "n": 10,
+       "text_clean": "א",
+       "text_normalized": "א",
+       "features": [
+        {
+         "uuid": "76c3a0c8-bed0-4a47-bae6-15d1e5b7f2e7",
+         "n": 0,
+         "text": "א",
+         "pathText": "א",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0017",
+     "description": "Masora Magna",
+     "label": "Okhla H #51 / Okhla P #50",
+     "type": "mm",
+     "uuid": "91bc3e63-05da-49e3-bf95-6fdb234eeca2",
+     "n": 34,
+     "readings": [
+      {
+       "references": [
+        {
+         "label": "Esth 2:9",
+         "n": 9
+        }
+       ],
+       "text": " ותיטב הנערה בעיניו ותשא חסד לפניו",
+       "dir": "rtl",
+       "uuid": "e8936224-f2b0-4efd-8b31-19d8b1cdc98a",
+       "n": 0,
+       "text_clean": " ותיטב הנערה בעיניו ותשא חסד לפניו",
+       "text_normalized": " ותיטב הנערה בעיניו ותשא חסד לפניו",
+       "features": [
+        {
+         "uuid": "2222ebcd-5110-4fce-8966-79222fc32b55",
+         "n": 0,
+         "text": " ותיטב הנערה בעיניו ותשא חסד לפניו",
+         "pathText": " ותיטב הנערה בעיניו ותשא חסד לפניו",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0015",
+     "description": "Masora Magna",
+     "label": "Okhla H #20 / Okhla P #19",
+     "type": "mm",
+     "uuid": "8bb0e220-80e4-4255-b81b-b19cd48e6700",
+     "n": 35,
+     "readings": [
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Hos 3:1",
+         "n": 1
+        }
+       ],
+       "text": "כאהבת ויאמר ייי אלי עוד לך",
+       "dir": "rtl",
+       "uuid": "5bde755a-b4fe-4b2e-995b-b92caa8b1086",
+       "n": 0,
+       "text_clean": "כאהבת ויאמר ייי אלי עוד לך",
+       "text_normalized": "כאהבת ויאמר ייי אלי עוד לך",
+       "features": [
+        {
+         "uuid": "90195c09-cb8a-4fc2-befd-e70b87e2ec27",
+         "n": 0,
+         "text": "כאהבת",
+         "pathText": "כאהבת",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "0c402545-69a8-471b-9c14-55fbef3b0b29",
+         "n": 1,
+         "text": "ויאמר ייי אלי עוד לך",
+         "pathText": "ויאמר ייי אלי עוד לך",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Hos 9:10",
+         "n": 10
+        }
+       ],
+       "text": "כאהבם כענבים במדבר מצאתי",
+       "dir": "rtl",
+       "uuid": "eaa6eafc-48dc-4844-b567-c7ff8ed11b72",
+       "n": 1,
+       "text_clean": "כאהבם כענבים במדבר מצאתי",
+       "text_normalized": "כאהבם כענבים במדבר מצאתי",
+       "features": [
+        {
+         "uuid": "d2298a1b-30dc-4e21-b4b6-e818fdaf52c7",
+         "n": 0,
+         "text": "כאהבם",
+         "pathText": "םבהאכ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "0d72f98f-617b-408b-b32c-82ab38292ea4",
+         "n": 1,
+         "text": "כענבים במדבר מצאתי",
+         "pathText": "יתאצמ רבדמב םיבנעכ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "### במדבר",
+       "dir": "rtl",
+       "uuid": "5a9c544a-0930-4ba0-90a3-0e91f619f2a7",
+       "n": 2,
+       "text_clean": "### במדבר",
+       "text_normalized": "### במדבר",
+       "features": [
+        {
+         "uuid": "fd68b43b-0f91-4df9-af78-7ad5a9117906",
+         "n": 0,
+         "text": "###",
+         "pathText": "###",
+         "dir": "ltr"
+        },
+        {
+         "uuid": "a023e762-6909-4428-945d-734acfc3e43c",
+         "n": 1,
+         "text": "במדבר",
+         "pathText": "במדבר",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Song 1:5",
+         "n": 5
+        }
+       ],
+       "text": "שחורה אני ונאוה בנות ירושלם כאהלי קדר כיריעות שלמה",
+       "dir": "rtl",
+       "uuid": "200db39e-df9f-4d0b-b33c-7cf897ace150",
+       "n": 3,
+       "text_clean": "שחורה אני ונאוה בנות ירושלם כאהלי קדר כיריעות שלמה",
+       "text_normalized": "שחורה אני ונאוה בנות ירושלם כאהלי קדר כיריעות שלמה",
+       "features": [
+        {
+         "uuid": "4f0209b8-5e0d-4e2c-93c4-635e3dac265a",
+         "n": 0,
+         "text": "שחורה אני ונאוה בנות ירושלם כאהלי קדר כיריעות שלמה",
+         "pathText": "המלש תועיריכ רדק ילהאכ םלשורי תונב הואנו ינא הרוחש",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Num 24:6",
+         "n": 6
+        }
+       ],
+       "text": "כנחלים נטיו כגנת עלי נהר",
+       "dir": "rtl",
+       "uuid": "0db212b0-693a-4e70-9387-f5be423ff8ef",
+       "n": 4,
+       "text_clean": "כנחלים נטיו כגנת עלי נהר",
+       "text_normalized": "כנחלים נטיו כגנת עלי נהר",
+       "features": [
+        {
+         "uuid": "ff4374cf-4bed-4456-9cd9-2cff4b424485",
+         "n": 0,
+         "text": "כנחלים נטיו כגנת עלי נהר",
+         "pathText": "כנחלים נטיו כגנת עלי נהר",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Isa 5:24",
+         "n": 24
+        }
+       ],
+       "text": " לכן כאכל קש לשון אש",
+       "dir": "rtl",
+       "uuid": "776c89c4-5e31-41b8-a08b-80bad2929006",
+       "n": 5,
+       "text_clean": " לכן כאכל קש לשון אש",
+       "text_normalized": " לכן כאכל קש לשון אש",
+       "features": [
+        {
+         "uuid": "e711ec1b-cbe9-4f17-bef0-0ee7e1a0de6b",
+         "n": 0,
+         "text": " לכן כאכל קש",
+         "pathText": "שק לכאכ ןכל ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "e77e9b2d-02ab-4433-b8eb-4c5b3eafab1f",
+         "n": 1,
+         "text": "לשון אש",
+         "pathText": "שא ןושל",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "2 Kings 4:40",
+         "n": 40
+        }
+       ],
+       "text": " ויצקו לאנשים",
+       "dir": "rtl",
+       "uuid": "255ab63d-901a-495e-858c-90fbb97772df",
+       "n": 6,
+       "text_clean": " ויצקו לאנשים",
+       "text_normalized": " ויצקו לאנשים",
+       "features": [
+        {
+         "uuid": "322a2bbe-8cc0-4f36-b926-abf7a668542b",
+         "n": 0,
+         "text": " ויצקו לאנשים",
+         "pathText": "םישנאל וקציו ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Esth 3:4",
+         "n": 4
+        }
+       ],
+       "text": "ויהי באמרם אליו יום ויום ולא שמע אליהם ויגידו להמן לראת",
+       "dir": "rtl",
+       "uuid": "2017df5b-c8cd-4459-88a7-fffcb639cce6",
+       "n": 7,
+       "text_clean": "ויהי באמרם אליו יום ויום ולא שמע אליהם ויגידו להמן לראת",
+       "text_normalized": "ויהי באמרם אליו יום ויום ולא שמע אליהם ויגידו להמן לראת",
+       "features": [
+        {
+         "uuid": "fa73f928-52eb-413a-a022-e5dc758fe9e8",
+         "n": 0,
+         "text": "ויהי באמרם אליו יום ויום ולא שמע אליהם ויגידו להמן לראת",
+         "pathText": "תארל ןמהל ודיגיו םהילא עמש אלו םויו םוי וילא םרמאב יהיו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Judg 9:49",
+         "n": 49
+        }
+       ],
+       "text": "ויכרתו כל ﻿העם איש שכה",
+       "dir": "rtl",
+       "uuid": "81913df3-8079-4c4d-82e6-1980e5bb2837",
+       "n": 8,
+       "text_clean": "ויכרתו כל ﻿העם איש שכה",
+       "text_normalized": "ויכרתו כל ﻿העם איש שכה",
+       "features": [
+        {
+         "uuid": "d4e8c377-6939-47df-a461-61680f72b8bd",
+         "n": 0,
+         "text": "ויכרתו כל ﻿העם איש שכה",
+         "pathText": "הכש שיא םעה﻿ לכ ותרכיו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Prov 31:14",
+         "n": 14
+        }
+       ],
+       "text": " היתה כאניות סחר",
+       "dir": "rtl",
+       "uuid": "2cab3960-9cb3-4206-aee7-fd749af9e798",
+       "n": 9,
+       "text_clean": " היתה כאניות סחר",
+       "text_normalized": " היתה כאניות סחר",
+       "features": [
+        {
+         "uuid": "6692b46a-bdd9-40aa-8533-0df4232857b8",
+         "n": 0,
+         "text": " היתה כאניות סחר",
+         "pathText": "רחס תוינאכ התיה ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Prov 4:19",
+         "n": 19
+        }
+       ],
+       "text": "דרך רשעים כאפלה",
+       "dir": "rtl",
+       "uuid": "c73de58a-a932-4f0d-a3bc-68a067989133",
+       "n": 10,
+       "text_clean": "דרך רשעים כאפלה",
+       "text_normalized": "דרך רשעים כאפלה",
+       "features": [
+        {
+         "uuid": "8d708fcc-0e74-4997-9a56-61c929b163ce",
+         "n": 0,
+         "text": "דרך רשעים כאפלה",
+         "pathText": "הלפאכ םיעשר ךרד",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Judg 9:36",
+         "n": 36
+        }
+       ],
+       "text": " וירא געל את העם",
+       "dir": "rtl",
+       "uuid": "135b3edc-c694-4021-803c-7f313c99c218",
+       "n": 11,
+       "text_clean": " וירא געל את העם",
+       "text_normalized": " וירא געל את העם",
+       "features": [
+        {
+         "uuid": "ee94befa-c87e-4511-bdce-82dd20467d0b",
+         "n": 0,
+         "text": " וירא געל את העם",
+         "pathText": "םעה תא לעג אריו ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Lam 1:1",
+         "n": 1
+        }
+       ],
+       "text": "איכה ? ה בדד העיר רבתי",
+       "dir": "rtl",
+       "uuid": "6e656d34-063e-4de8-845f-1b2c96adffc8",
+       "n": 12,
+       "text_clean": "איכה ? ה בדד העיר רבתי",
+       "text_normalized": "איכה ? ה בדד העיר רבתי",
+       "features": [
+        {
+         "uuid": "b8311b5c-187d-4c0d-a118-728db4dda27e",
+         "n": 0,
+         "text": "איכה ?",
+         "pathText": "איכה ?",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "4d736082-3af9-40c8-b121-9c3a21e10182",
+         "n": 1,
+         "text": "ה בדד העיר רבתי",
+         "pathText": "ה בדד העיר רבתי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 25:14",
+         "n": 14
+        }
+       ],
+       "text": "ונתתי את נקמתי באדום",
+       "dir": "rtl",
+       "uuid": "f8bc1133-8b83-402a-b9e7-a19d3057241c",
+       "n": 13,
+       "text_clean": "ונתתי את נקמתי באדום",
+       "text_normalized": "ונתתי את נקמתי באדום",
+       "features": [
+        {
+         "uuid": "c38aee60-d7f8-4091-b498-a550bbd9f6ad",
+         "n": 0,
+         "text": "ונתתי את נקמתי",
+         "pathText": "יתמקנ תא יתתנו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "28a01772-89ab-4175-bb75-2baabbdadc39",
+         "n": 1,
+         "text": "באדום",
+         "pathText": "םודאב",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 35:11",
+         "n": 11
+        }
+       ],
+       "text": "לכן חי ﻿אני נאם ייי אלהים אם?",
+       "dir": "rtl",
+       "uuid": "07b91693-7e29-4ca4-8c50-58abd19a1210",
+       "n": 14,
+       "text_clean": "לכן חי ﻿אני נאם ייי אלהים אם?",
+       "text_normalized": "לכן חי ﻿אני נאם ייי אלהים אם?",
+       "features": [
+        {
+         "uuid": "67e4970f-9426-428f-b3d1-0ad33c97a0c1",
+         "n": 0,
+         "text": "לכן חי ﻿אני נאם ייי",
+         "pathText": "לכן חי ﻿אני נאם ייי",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "ad88f407-b246-4809-813e-65f0757d0a0b",
+         "n": 1,
+         "text": "אלהים אם?",
+         "pathText": "אלהים אם?",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ps 147:16",
+         "n": 16
+        }
+       ],
+       "text": " הנותן שלג כצמר כפור כאפר יפזר﻿ משליך קרחו",
+       "dir": "rtl",
+       "uuid": "89e81fa2-401a-4af7-9ff3-a6b3da1901f3",
+       "n": 15,
+       "text_clean": " הנותן שלג כצמר כפור כאפר יפזר﻿ משליך קרחו",
+       "text_normalized": " הנותן שלג כצמר כפור כאפר יפזר﻿ משליך קרחו",
+       "features": [
+        {
+         "uuid": "f3630860-bca8-4734-aa2d-04f0865150ff",
+         "n": 0,
+         "text": " הנותן שלג כצמר כפור כאפר יפזר﻿ משליך קרחו",
+         "pathText": "וחרק ךילשמ ﻿רזפי רפאכ רופכ רמצכ גלש ןתונה ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 25:14",
+         "n": 14
+        }
+       ],
+       "text": "ונתתי את נקמתי בא דום",
+       "dir": "rtl",
+       "uuid": "e610923d-2f1a-4e17-b27e-321930a7d2f4",
+       "n": 16,
+       "text_clean": "ונתתי את נקמתי בא דום",
+       "text_normalized": "ונתתי את נקמתי בא דום",
+       "features": [
+        {
+         "uuid": "5ca16e67-9886-4820-a8a7-7f755d61c60d",
+         "n": 0,
+         "text": "ונתתי את נקמתי בא",
+         "pathText": "ונתתי את נקמתי בא",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "7e97c8fa-0f57-4d14-96eb-09fc4c5cb4b2",
+         "n": 1,
+         "text": "דום",
+         "pathText": "דום",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Gen 44:30",
+         "n": 30
+        }
+       ],
+       "text": " ועתה כבאי אל עבדך אבי ונגד לו את דברי אדני",
+       "dir": "rtl",
+       "uuid": "bb903e91-9984-4678-97fa-4ae6007b711e",
+       "n": 17,
+       "text_clean": " ועתה כבאי אל עבדך אבי ונגד לו את דברי אדני",
+       "text_normalized": " ועתה כבאי אל עבדך אבי ונגד לו את דברי אדני",
+       "features": [
+        {
+         "uuid": "aa2cc946-8729-47e6-8471-cbda5b878563",
+         "n": 0,
+         "text": " ועתה כבאי אל עבדך",
+         "pathText": " ועתה כבאי אל עבדך",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "3685f5c1-ef61-4703-b6ff-b1b7bd9950ef",
+         "n": 1,
+         "text": "אבי ונגד לו את דברי אדני",
+         "pathText": "ינדא ירבד תא ול דגנו יבא",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ps 102:10",
+         "n": 10
+        }
+       ],
+       "text": " כי עפר כלחם אכלתי",
+       "dir": "rtl",
+       "uuid": "e2bc594f-1d05-4b53-a8b7-ab800c2ade6f",
+       "n": 18,
+       "text_clean": " כי עפר כלחם אכלתי",
+       "text_normalized": " כי עפר כלחם אכלתי",
+       "features": [
+        {
+         "uuid": "1922b04f-fdb0-49eb-9e13-6856df548caa",
+         "n": 0,
+         "text": " כי עפר כלחם אכלתי",
+         "pathText": " כי עפר כלחם אכלתי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Isa 10:9",
+         "n": 9
+        }
+       ],
+       "text": "הלא ככ רכמיש",
+       "dir": "rtl",
+       "uuid": "84768b12-2524-4f31-aaf2-897be357dea6",
+       "n": 19,
+       "text_clean": "הלא ככ רכמיש",
+       "text_normalized": "הלא ככ רכמיש",
+       "features": [
+        {
+         "uuid": "e1eb3a1e-4905-4c51-b1d5-39993567123b",
+         "n": 0,
+         "text": "הלא ככ",
+         "pathText": "הלא ככ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "ac5dec60-3d99-4cdb-a481-421fa630fb3a",
+         "n": 1,
+         "text": "רכמיש",
+         "pathText": "רכמיש",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Gen 38:11",
+         "n": 11
+        }
+       ],
+       "text": "ויאמר יהודה לתמר כלתו",
+       "dir": "rtl",
+       "uuid": "f3bf8406-9060-4993-9356-21cc2b4c5f2d",
+       "n": 20,
+       "text_clean": "ויאמר יהודה לתמר כלתו",
+       "text_normalized": "ויאמר יהודה לתמר כלתו",
+       "features": [
+        {
+         "uuid": "db6118d3-e8bd-44a3-b074-fadf5ce4ddb1",
+         "n": 0,
+         "text": "ויאמר יהודה לתמר כלתו",
+         "pathText": "ויאמר יהודה לתמר כלתו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ob 1:16",
+         "n": 16
+        }
+       ],
+       "text": "כי כאשר שתיתם על הר",
+       "dir": "rtl",
+       "uuid": "d7e9d931-63a6-4aab-8e31-136207049efa",
+       "n": 21,
+       "text_clean": "כי כאשר שתיתם על הר",
+       "text_normalized": "כי כאשר שתיתם על הר",
+       "features": [
+        {
+         "uuid": "aa83b525-638a-4dfc-b273-2a10ae83427a",
+         "n": 0,
+         "text": "כי כאשר שתיתם על הר",
+         "pathText": "כי כאשר שתיתם על הר",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ex 5:13",
+         "n": 13
+        }
+       ],
+       "text": "והנגשים אצים לאמר",
+       "dir": "rtl",
+       "uuid": "5e790f06-3f19-424f-b80f-df5bfb82ff9d",
+       "n": 22,
+       "text_clean": "והנגשים אצים לאמר",
+       "text_normalized": "והנגשים אצים לאמר",
+       "features": [
+        {
+         "uuid": "c900ec9d-0f6e-4c4a-aef7-80d8f20d19c9",
+         "n": 0,
+         "text": "והנגשים",
+         "pathText": "םישגנהו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "9fc17156-7a15-41be-a781-99bfcb1ea07a",
+         "n": 1,
+         "text": "אצים לאמר",
+         "pathText": "רמאל םיצא",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Jer 2:2",
+         "n": 2
+        }
+       ],
+       "text": "הלוך וקראת באזני ירו שלים לאמר",
+       "dir": "rtl",
+       "uuid": "b95f800b-3dc4-4b86-90bf-d4a9ce029ddb",
+       "n": 23,
+       "text_clean": "הלוך וקראת באזני ירו שלים לאמר",
+       "text_normalized": "הלוך וקראת באזני ירו שלים לאמר",
+       "features": [
+        {
+         "uuid": "ce70868e-c922-4818-9149-6bdefbf11499",
+         "n": 0,
+         "text": "הלוך וקראת",
+         "pathText": "הלוך וקראת",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "c7092b04-131e-4e16-bfef-01f1bf01668b",
+         "n": 1,
+         "text": "באזני ירו",
+         "pathText": "באזני ירו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "485f4f88-f907-4b56-b11f-d8726bddad94",
+         "n": 2,
+         "text": "שלים לאמר",
+         "pathText": "שלים לאמר",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ps 72:20",
+         "n": 20
+        }
+       ],
+       "text": "﻿ כלו תפלות דוד בן שי",
+       "dir": "rtl",
+       "uuid": "0f78dadf-e09b-4e7a-9859-07dad1694463",
+       "n": 24,
+       "text_clean": "﻿ כלו תפלות דוד בן שי",
+       "text_normalized": "﻿ כלו תפלות דוד בן שי",
+       "features": [
+        {
+         "uuid": "75cba6df-c2fc-4c17-a628-30fb8d8d87dd",
+         "n": 0,
+         "text": "﻿ כלו תפלות דוד בן שי",
+         "pathText": "﻿ כלו תפלות דוד בן שי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Jer 2:2",
+         "n": 2
+        }
+       ],
+       "text": "הלוך וקראת באזני ירושל ים ?אמק?",
+       "dir": "rtl",
+       "uuid": "9f0d7e1b-3255-4bbd-9494-4a917391c747",
+       "n": 25,
+       "text_clean": "הלוך וקראת באזני ירושל ים ?אמק?",
+       "text_normalized": "הלוך וקראת באזני ירושל ים ?אמק?",
+       "features": [
+        {
+         "uuid": "7d93a5fb-2716-4e05-a9ab-d71c25f3f0ca",
+         "n": 0,
+         "text": "הלוך וקראת באזני",
+         "pathText": "הלוך וקראת באזני",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "c519a4d9-b3dc-4097-93df-37db04b81c1d",
+         "n": 1,
+         "text": "ירושל",
+         "pathText": "ירושל",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "41e8c4d0-0bf6-4db4-b6dd-9894affefd4b",
+         "n": 2,
+         "text": "ים",
+         "pathText": "ים",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "980e6d8c-fb41-4186-aefd-88f4061bfc2e",
+         "n": 3,
+         "text": "?אמק?",
+         "pathText": "?אמק?",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Jer 23:12",
+         "n": 12
+        }
+       ],
+       "text": "לכן יהי לכן יהי   דרכם להם לכן יהיה",
+       "dir": "rtl",
+       "uuid": "c522186a-6494-41aa-b8d3-7ce951aaa688",
+       "n": 26,
+       "text_clean": "לכן יהי לכן יהי   דרכם להם לכן יהיה",
+       "text_normalized": "לכן יהי לכן יהי   דרכם להם לכן יהיה",
+       "features": [
+        {
+         "uuid": "ac9ecaf9-8ddc-47c8-a2a1-aaa71f2f2b12",
+         "n": 0,
+         "text": "לכן יהי",
+         "pathText": "לכן יהי",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "bba75657-b435-408f-8e23-2443ba35da07",
+         "n": 1,
+         "text": "לכן יהי ",
+         "pathText": "לכן יהי ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "99d83825-cc6b-450e-8c6f-71d9de2a05a6",
+         "n": 2,
+         "text": " דרכם להם",
+         "pathText": " דרכם להם",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "32ec7113-beaa-4adf-9d97-d24140f7ca7b",
+         "n": 3,
+         "text": "לכן יהיה",
+         "pathText": "לכן יהיה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Jer 2:2",
+         "n": 2
+        }
+       ],
+       "text": "כלולותיך אהבת כלולותיך לכתך אחרי ב במדבר בארץ לא זרועה",
+       "dir": "rtl",
+       "uuid": "45fd476a-127b-4b22-b2b8-9f849d6c0200",
+       "n": 27,
+       "text_clean": "כלולותיך אהבת כלולותיך לכתך אחרי ב במדבר בארץ לא זרועה",
+       "text_normalized": "כלולותיך אהבת כלולותיך לכתך אחרי ב במדבר בארץ לא זרועה",
+       "features": [
+        {
+         "uuid": "61f362ef-bda4-4fc0-af07-0ad04b2aa49f",
+         "n": 0,
+         "text": "כלולותיך",
+         "pathText": "כלולותיך",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "7973f733-87f3-4350-ab98-9f0ef69d2c78",
+         "n": 1,
+         "text": "אהבת כלולותיך לכתך אחרי ב במדבר בארץ לא זרועה",
+         "pathText": "אהבת כלולותיך לכתך אחרי ב במדבר בארץ לא זרועה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Am 9:7",
+         "n": 7
+        }
+       ],
+       "text": "הלוא כבני כושיים אתם לי",
+       "dir": "rtl",
+       "uuid": "e8b86cac-5ac1-4f6a-816b-1d2a7552242d",
+       "n": 28,
+       "text_clean": "הלוא כבני כושיים אתם לי",
+       "text_normalized": "הלוא כבני כושיים אתם לי",
+       "features": [
+        {
+         "uuid": "9407b53f-1a78-46d4-b218-1401e938259b",
+         "n": 0,
+         "text": "הלוא כבני כושיים אתם",
+         "pathText": "הלוא כבני כושיים אתם",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "4a8ed913-5ccd-4e75-b6e6-0c268aa95ad7",
+         "n": 1,
+         "text": "לי",
+         "pathText": "לי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Song 6:4",
+         "n": 4
+        }
+       ],
+       "text": "יפה את רעייתי כתרצה",
+       "dir": "rtl",
+       "uuid": "cac6cf91-6661-4072-b738-89acd315977c",
+       "n": 29,
+       "text_clean": "יפה את רעייתי כתרצה",
+       "text_normalized": "יפה את רעייתי כתרצה",
+       "features": [
+        {
+         "uuid": "d76d425b-c813-447c-9f0c-b2379cf1479e",
+         "n": 0,
+         "text": "יפה את רעייתי כתרצה",
+         "pathText": "יפה את רעייתי כתרצה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Jer 19:13",
+         "n": 13
+        }
+       ],
+       "text": " והיו בתי ירושלם ובתי",
+       "dir": "rtl",
+       "uuid": "c7e1ade6-89c6-432f-b9f5-295a9997fd1b",
+       "n": 30,
+       "text_clean": " והיו בתי ירושלם ובתי",
+       "text_normalized": " והיו בתי ירושלם ובתי",
+       "features": [
+        {
+         "uuid": "1a1b2a6f-693f-4e05-9390-c5d07a79ffff",
+         "n": 0,
+         "text": " והיו בתי ירושלם ובתי",
+         "pathText": "יתבו םלשורי יתב ויהו ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "1 Kings 15:29",
+         "n": 29
+        }
+       ],
+       "text": "ויהי כמלכו הכה את כל",
+       "dir": "rtl",
+       "uuid": "d2e75411-adde-4a28-9b1c-4ece608289ec",
+       "n": 31,
+       "text_clean": "ויהי כמלכו הכה את כל",
+       "text_normalized": "ויהי כמלכו הכה את כל",
+       "features": [
+        {
+         "uuid": "8b8d8eb2-7532-4aef-81da-536559386437",
+         "n": 0,
+         "text": "ויהי כמלכו הכה את כל",
+         "pathText": "ויהי כמלכו הכה את כל",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Judg 20:39",
+         "n": 39
+        }
+       ],
+       "text": "ויהפך איש מלחמה",
+       "dir": "rtl",
+       "uuid": "adee3946-bf6e-4175-bf1b-6bbcd88d7251",
+       "n": 32,
+       "text_clean": "ויהפך איש מלחמה",
+       "text_normalized": "ויהפך איש מלחמה",
+       "features": [
+        {
+         "uuid": "582f340c-ab2f-4b57-bb9d-25cfdb9863c6",
+         "n": 0,
+         "text": "ויהפך איש מלחמה",
+         "pathText": "המחלמ שיא ךפהיו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 39:24",
+         "n": 24
+        }
+       ],
+       "text": "כשמפתם??",
+       "dir": "rtl",
+       "uuid": "953afa59-fc93-4899-a453-a25bc104229d",
+       "n": 33,
+       "text_clean": "כשמפתם??",
+       "text_normalized": "כשמפתם??",
+       "features": [
+        {
+         "uuid": "97456a70-ce73-4552-8810-e3de1121d323",
+         "n": 0,
+         "text": "כשמפתם??",
+         "pathText": "כשמפתם??",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Song 6:4",
+         "n": 4
+        }
+       ],
+       "text": "יפה  את רעיתי כתרצה",
+       "dir": "rtl",
+       "uuid": "a23fdb1f-11c6-4c3c-acd4-791ee4edbe4c",
+       "n": 34,
+       "text_clean": "יפה  את רעיתי כתרצה",
+       "text_normalized": "יפה  את רעיתי כתרצה",
+       "features": [
+        {
+         "uuid": "f216b595-7e01-43d7-8a04-d6a88008687d",
+         "n": 0,
+         "text": "יפה",
+         "pathText": "הפי",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "97ee3e00-fce1-4b9b-94ff-0a4704ca7ad8",
+         "n": 1,
+         "text": " את רעיתי",
+         "pathText": "יתיער תא ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "79bd7f84-6749-43a7-ad64-dd9f355ca285",
+         "n": 2,
+         "text": "כתרצה",
+         "pathText": "הצרתכ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Gen 41:12",
+         "n": 12
+        }
+       ],
+       "text": "ושם אתנו נער עברי עבד לשר הטבחים ונספר לו את",
+       "dir": "rtl",
+       "uuid": "f89af953-3449-41e6-9ce0-2510db92b098",
+       "n": 35,
+       "text_clean": "ושם אתנו נער עברי עבד לשר הטבחים ונספר לו את",
+       "text_normalized": "ושם אתנו נער עברי עבד לשר הטבחים ונספר לו את",
+       "features": [
+        {
+         "uuid": "a43e1b14-337c-4630-ae5c-a2350bf97af0",
+         "n": 0,
+         "text": "ושם אתנו נער עברי עבד לשר הטבחים ונספר לו את",
+         "pathText": "ושם אתנו נער עברי עבד לשר הטבחים ונספר לו את",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 26:20",
+         "n": 20
+        }
+       ],
+       "text": "והורדתיך את יור די בור",
+       "dir": "rtl",
+       "uuid": "8bde4c8b-43c4-4e2e-b847-7dec21de31a9",
+       "n": 36,
+       "text_clean": "והורדתיך את יור די בור",
+       "text_normalized": "והורדתיך את יור די בור",
+       "features": [
+        {
+         "uuid": "1dc0b859-19c5-4446-8121-54445dd10c64",
+         "n": 0,
+         "text": "והורדתיך את יור",
+         "pathText": "והורדתיך את יור",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "1aae6ce0-892f-4fba-a15c-ef36d963a573",
+         "n": 1,
+         "text": "די בור",
+         "pathText": "די בור",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "ועתה",
+       "dir": "rtl",
+       "uuid": "ce71a48d-46ab-4fc8-aa3d-67388e9b1344",
+       "n": 37,
+       "text_clean": "ועתה",
+       "text_normalized": "ועתה",
+       "features": [
+        {
+         "uuid": "901fa14c-4aa9-40ea-802d-39bc0e556d1a",
+         "n": 0,
+         "text": "ועתה",
+         "pathText": "ועתה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Deut 34:10",
+         "n": 10
+        }
+       ],
+       "text": "ולא קם נביא עוד ב בישרׄ",
+       "dir": "rtl",
+       "uuid": "c877a688-e41a-4955-8d95-6da464edadab",
+       "n": 38,
+       "text_clean": "ולא קם נביא עוד ב בישר",
+       "text_normalized": "ולא קם נביא עוד ב בישרׄ",
+       "features": [
+        {
+         "uuid": "edfe3299-ef28-4ef9-99cf-0e6968e1e05b",
+         "n": 0,
+         "text": "ולא קם נביא עוד ב בישרׄ",
+         "pathText": "ולא קם נביא עוד ב בישרׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Song 5:12",
+         "n": 12
+        }
+       ],
+       "text": "עיניו כיונים על אפיקי מים",
+       "dir": "rtl",
+       "uuid": "7d2a7300-12b5-4141-9b1f-c4d0b2d03f90",
+       "n": 39,
+       "text_clean": "עיניו כיונים על אפיקי מים",
+       "text_normalized": "עיניו כיונים על אפיקי מים",
+       "features": [
+        {
+         "uuid": "1018328d-ad81-4b6a-ae36-4421d30339e9",
+         "n": 0,
+         "text": "עיניו כיונים על אפיקי",
+         "pathText": "עיניו כיונים על אפיקי",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "1e076eed-a185-479d-aad6-cba0bd8fa9a9",
+         "n": 1,
+         "text": "מים",
+         "pathText": "מים",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Job 24:24",
+         "n": 24
+        }
+       ],
+       "text": "רמו מע ט ואיננו",
+       "dir": "rtl",
+       "uuid": "dfa52f21-3428-422e-addd-645c7277d4c6",
+       "n": 40,
+       "text_clean": "רמו מע ט ואיננו",
+       "text_normalized": "רמו מע ט ואיננו",
+       "features": [
+        {
+         "uuid": "377597d6-851b-44c0-98a5-f7a999ffc702",
+         "n": 0,
+         "text": "רמו מע",
+         "pathText": "עמ ומר",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "b5838e92-ce1c-4362-86a5-8ef932917772",
+         "n": 1,
+         "text": "ט ואיננו",
+         "pathText": "ונניאו ט",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "2 Sam 7:23",
+         "n": 23
+        }
+       ],
+       "text": "ומי כעמך ישראל דשמואל",
+       "dir": "rtl",
+       "uuid": "88215cb7-fcef-4d1f-9557-5a9d44e3b220",
+       "n": 41,
+       "text_clean": "ומי כעמך ישראל דשמואל",
+       "text_normalized": "ומי כעמך ישראל דשמואל",
+       "features": [
+        {
+         "uuid": "3985d16d-c8cb-4cdb-8b6c-69ac2a34f057",
+         "n": 0,
+         "text": "ומי כעמך",
+         "pathText": "ומי כעמך",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "12576c1a-2491-43c9-85c6-2098e364d459",
+         "n": 1,
+         "text": "ישראל דשמואל",
+         "pathText": "ישראל דשמואל",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Gen 27:23",
+         "n": 23
+        }
+       ],
+       "text": "ולא הכירו כי ﻿היו ידיו כידי עשו אחיו שעיר ות ויברכהו",
+       "dir": "rtl",
+       "uuid": "400acf71-1c0b-42e0-98ff-bf80af99f999",
+       "n": 42,
+       "text_clean": "ולא הכירו כי ﻿היו ידיו כידי עשו אחיו שעיר ות ויברכהו",
+       "text_normalized": "ולא הכירו כי ﻿היו ידיו כידי עשו אחיו שעיר ות ויברכהו",
+       "features": [
+        {
+         "uuid": "2707e1d7-18ce-4f08-93de-321586f05b3b",
+         "n": 0,
+         "text": "ולא הכירו כי ﻿היו ידיו כידי עשו אחיו שעיר",
+         "pathText": "ולא הכירו כי ﻿היו ידיו כידי עשו אחיו שעיר",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "50b99449-07ac-46f5-9c59-43182556dc07",
+         "n": 1,
+         "text": "ות ויברכהו",
+         "pathText": "ות ויברכהו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ps 37:20",
+         "n": 20
+        }
+       ],
+       "text": " כי רשעים יאבדו",
+       "dir": "rtl",
+       "uuid": "0e2efd9d-66e6-4e9d-8c95-741e0227880f",
+       "n": 43,
+       "text_clean": " כי רשעים יאבדו",
+       "text_normalized": " כי רשעים יאבדו",
+       "features": [
+        {
+         "uuid": "63f86d74-5650-4065-855f-281ac3f811f6",
+         "n": 0,
+         "text": " כי רשעים יאבדו",
+         "pathText": "ודבאי םיעשר יכ ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Lam 1:1",
+         "n": 1
+        }
+       ],
+       "text": "איכה ישבה בדד העיר רבתי עם היתה כאלמנה רבתי בגוים שרתי במדינות היתה",
+       "dir": "rtl",
+       "uuid": "8210ef82-1910-47fd-ae39-b64ac81a22f2",
+       "n": 44,
+       "text_clean": "איכה ישבה בדד העיר רבתי עם היתה כאלמנה רבתי בגוים שרתי במדינות היתה",
+       "text_normalized": "איכה ישבה בדד העיר רבתי עם היתה כאלמנה רבתי בגוים שרתי במדינות היתה",
+       "features": [
+        {
+         "uuid": "81eda7e6-ccde-4b17-b243-012b060ebb68",
+         "n": 0,
+         "text": "איכה ישבה בדד העיר רבתי עם היתה כאלמנה רבתי בגוים שרתי במדינות היתה",
+         "pathText": "התיה תונידמב יתרש םיוגב יתבר הנמלאכ התיה םע יתבר ריעה דדב הבשי הכיא",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Gen 38:11",
+         "n": 11
+        }
+       ],
+       "text": " ויאמר יהודה לתמר כלתו שבי אלמנה בית אביך עד כי יגדל",
+       "dir": "rtl",
+       "uuid": "5b181d83-9e36-4b0c-aad5-aee778a060ac",
+       "n": 45,
+       "text_clean": " ויאמר יהודה לתמר כלתו שבי אלמנה בית אביך עד כי יגדל",
+       "text_normalized": " ויאמר יהודה לתמר כלתו שבי אלמנה בית אביך עד כי יגדל",
+       "features": [
+        {
+         "uuid": "b3f4b291-d463-415c-867d-bb5ac526410d",
+         "n": 0,
+         "text": " ויאמר יהודה לתמר כלתו שבי אלמנה בית אביך עד כי יגדל",
+         "pathText": " ויאמר יהודה לתמר כלתו שבי אלמנה בית אביך עד כי יגדל",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0016",
+     "description": "Masora Magna",
+     "label": "Okhla H #19 / Okhla P #18",
+     "type": "mm",
+     "uuid": "b5bc63f9-1131-424f-b699-dfe90d61a49c",
+     "n": 36,
+     "readings": [
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ex 17:7",
+         "n": 7
+        }
+       ],
+       "text": "ויקרא שם המקום מסה ומריבה סי",
+       "dir": "rtl",
+       "uuid": "c6c60b76-28e3-48a9-aacc-3c586c1cce47",
+       "n": 0,
+       "text_clean": "ויקרא שם המקום מסה ומריבה סי",
+       "text_normalized": "ויקרא שם המקום מסה ומריבה סי",
+       "features": [
+        {
+         "uuid": "441acf44-e72d-4558-95ff-95622e64ae8d",
+         "n": 0,
+         "text": "ויקרא שם המקום מסה",
+         "pathText": "ויקרא שם המקום מסה",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "fc43e676-a809-44bc-b6a3-5cd4d659797e",
+         "n": 1,
+         "text": "ומריבה",
+         "pathText": "ומריבה",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "60c7b369-a6db-4463-8373-205dae5bbee9",
+         "n": 2,
+         "text": "סי",
+         "pathText": "סי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "שם דבו ###",
+       "dir": "rtl",
+       "uuid": "da3db8c5-cbbb-45b2-bfcd-0daef8d7dc03",
+       "n": 1,
+       "text_clean": "שם דבו ###",
+       "text_normalized": "שם דבו ###",
+       "features": [
+        {
+         "uuid": "4536b941-0ad5-49bb-9638-a552593605f1",
+         "n": 0,
+         "text": "שם דבו ###",
+         "pathText": "שם דבו ###",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Num 12:8",
+         "n": 8
+        }
+       ],
+       "text": "פה אל ﻿פה אדבר בו במׄ ראה ולא בחׄ",
+       "dir": "rtl",
+       "uuid": "14559eb5-8c85-4fca-b871-b73c0694e3f1",
+       "n": 2,
+       "text_clean": "פה אל ﻿פה אדבר בו במ ראה ולא בח",
+       "text_normalized": "פה אל ﻿פה אדבר בו במׄ ראה ולא בחׄ",
+       "features": [
+        {
+         "uuid": "02843ce3-6dac-47a2-b8c7-fd9670e672e2",
+         "n": 0,
+         "text": "פה אל ﻿פה",
+         "pathText": "פה אל ﻿פה",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "85d4b852-310b-4a40-bc97-521fad627dcb",
+         "n": 1,
+         "text": "אדבר בו",
+         "pathText": "אדבר בו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "ffcd1c8b-2cef-4eb9-bc78-a915a2ba40d9",
+         "n": 2,
+         "text": "במׄ",
+         "pathText": "במׄ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "e8f347b2-802b-48a4-8e72-7b66137fd531",
+         "n": 3,
+         "text": "ראה ולא בחׄ",
+         "pathText": "ראה ולא בחׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ps 37:22",
+         "n": 22
+        }
+       ],
+       "text": "כי מברכיו ירשו ארץ",
+       "dir": "rtl",
+       "uuid": "aaabcd58-852f-43b5-9b8a-21c8be61b166",
+       "n": 3,
+       "text_clean": "כי מברכיו ירשו ארץ",
+       "text_normalized": "כי מברכיו ירשו ארץ",
+       "features": [
+        {
+         "uuid": "c9e921b5-b7f2-4ef3-bcbf-ee6cbd69e4ba",
+         "n": 0,
+         "text": "כי מברכיו ירשו",
+         "pathText": "ושרי ויכרבמ יכ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "3055517d-c8a7-42ec-be45-0c693accd39d",
+         "n": 1,
+         "text": "ארץ",
+         "pathText": "ץרא",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 43:3",
+         "n": 3
+        }
+       ],
+       "text": "וכמראה אשר ראיתי",
+       "dir": "rtl",
+       "uuid": "51ba6b50-c33d-4ff6-b3e4-82e0e5c12bd0",
+       "n": 4,
+       "text_clean": "וכמראה אשר ראיתי",
+       "text_normalized": "וכמראה אשר ראיתי",
+       "features": [
+        {
+         "uuid": "e72bac06-0137-499c-939f-a1e9ab22233b",
+         "n": 0,
+         "text": "וכמראה",
+         "pathText": "וכמראה",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "b33f6b5f-fff2-4a60-8f5a-689a61b52366",
+         "n": 1,
+         "text": "אשר ראיתי",
+         "pathText": "אשר ראיתי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Eccl 8:10",
+         "n": 10
+        }
+       ],
+       "text": "ובכך ראיתי  רשעים",
+       "dir": "rtl",
+       "uuid": "93c6f371-c8e0-48f7-972f-c582f40b1d6f",
+       "n": 5,
+       "text_clean": "ובכך ראיתי  רשעים",
+       "text_normalized": "ובכך ראיתי  רשעים",
+       "features": [
+        {
+         "uuid": "acbb958d-6dbe-4c0f-990a-53297b56fbbf",
+         "n": 0,
+         "text": "ובכך ראיתי ",
+         "pathText": "ובכך ראיתי ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "1386a759-7ee0-4418-8043-4d7cc4d87a4a",
+         "n": 1,
+         "text": "רשעים",
+         "pathText": "רשעים",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Num 12:8",
+         "n": 8
+        }
+       ],
+       "text": "ותמונת ייי יביט",
+       "dir": "rtl",
+       "uuid": "11b8cace-f345-4237-96d7-5f5d1f166be5",
+       "n": 6,
+       "text_clean": "ותמונת ייי יביט",
+       "text_normalized": "ותמונת ייי יביט",
+       "features": [
+        {
+         "uuid": "5efff691-66a2-4f4b-a4da-08c49a6968f2",
+         "n": 0,
+         "text": "ותמונת ייי יביט",
+         "pathText": "ותמונת ייי יביט",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ex 9:6",
+         "n": 6
+        }
+       ],
+       "text": "ויעש",
+       "dir": "rtl",
+       "uuid": "9427b413-c764-44e1-bfd0-6a5ae8b32ae6",
+       "n": 7,
+       "text_clean": "ויעש",
+       "text_normalized": "ויעש",
+       "features": [
+        {
+         "uuid": "792b549a-ddb7-46b9-abe5-412530e19e20",
+         "n": 0,
+         "text": "ויעש",
+         "pathText": "שעיו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ex 9:6",
+         "n": 6
+        }
+       ],
+       "text": "ויעש ייי את הדבר הזה",
+       "dir": "rtl",
+       "uuid": "0ea2ce4f-9f5a-45ba-899a-dbc5ba61d92e",
+       "n": 8,
+       "text_clean": "ויעש ייי את הדבר הזה",
+       "text_normalized": "ויעש ייי את הדבר הזה",
+       "features": [
+        {
+         "uuid": "b8b7852a-e584-4d4e-9e20-65d535c26c01",
+         "n": 0,
+         "text": "ויעש ייי את הדבר הזה",
+         "pathText": "ויעש ייי את הדבר הזה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Isa 48:1",
+         "n": 1
+        }
+       ],
+       "text": "שמעו זאת בית יעקב הנקראים",
+       "dir": "rtl",
+       "uuid": "96bd6a28-919b-40f5-bff7-92b2f7c7b927",
+       "n": 9,
+       "text_clean": "שמעו זאת בית יעקב הנקראים",
+       "text_normalized": "שמעו זאת בית יעקב הנקראים",
+       "features": [
+        {
+         "uuid": "9804851b-a71e-4033-8856-e8bbdfae187e",
+         "n": 0,
+         "text": "שמעו זאת בית יעקב הנקראים",
+         "pathText": "שמעו זאת בית יעקב הנקראים",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Jer 25:30",
+         "n": 30
+        }
+       ],
+       "text": "ואתה תנבא עליהם",
+       "dir": "rtl",
+       "uuid": "87be7579-162b-45a6-8efb-de85182e160d",
+       "n": 10,
+       "text_clean": "ואתה תנבא עליהם",
+       "text_normalized": "ואתה תנבא עליהם",
+       "features": [
+        {
+         "uuid": "8e01bc4b-12ef-4b61-9a0a-3a3ecbb6c634",
+         "n": 0,
+         "text": "ואתה תנבא עליהם",
+         "pathText": "ואתה תנבא עליהם",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Isa 59:19",
+         "n": 19
+        }
+       ],
+       "text": "ויראו ממערב את ﻿שם",
+       "dir": "rtl",
+       "uuid": "fcc114c4-05bc-4224-a87d-d2e925cff594",
+       "n": 11,
+       "text_clean": "ויראו ממערב את ﻿שם",
+       "text_normalized": "ויראו ממערב את ﻿שם",
+       "features": [
+        {
+         "uuid": "13cc2d41-d739-401f-9850-dcc347692a55",
+         "n": 0,
+         "text": "ויראו ממערב את ﻿שם",
+         "pathText": "ויראו ממערב את ﻿שם",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Jer 25:30",
+         "n": 30
+        }
+       ],
+       "text": "ואתה תנבא עליה",
+       "dir": "rtl",
+       "uuid": "faf074cb-8e98-4c55-9eca-dd526a883ef1",
+       "n": 12,
+       "text_clean": "ואתה תנבא עליה",
+       "text_normalized": "ואתה תנבא עליה",
+       "features": [
+        {
+         "uuid": "8aa887fa-f4ad-4065-88b1-446606c43d6c",
+         "n": 0,
+         "text": "ואתה תנבא עליה",
+         "pathText": "ואתה תנבא עליה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Gen 14:24",
+         "n": 24
+        }
+       ],
+       "text": "﻿ בלעדי רק אשר אכלו את  הנערים וחלק האנשים אשר א### אתי ענר אש כל",
+       "dir": "rtl",
+       "uuid": "a9bac67c-536a-4649-9962-1aab33f0fe70",
+       "n": 13,
+       "text_clean": "﻿ בלעדי רק אשר אכלו את  הנערים וחלק האנשים אשר א### אתי ענר אש כל",
+       "text_normalized": "﻿ בלעדי רק אשר אכלו את  הנערים וחלק האנשים אשר א### אתי ענר אש כל",
+       "features": [
+        {
+         "uuid": "99a72687-bd50-4d00-b7be-00f50706a140",
+         "n": 0,
+         "text": "﻿ בלעדי רק אשר אכלו את",
+         "pathText": "﻿ בלעדי רק אשר אכלו את",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "1f53eaba-5a42-4162-8b57-a03cee00a7e6",
+         "n": 1,
+         "text": " הנערים וחלק האנשים אשר א### אתי ענר אש",
+         "pathText": " הנערים וחלק האנשים אשר א### אתי ענר אש",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "4ffb8aca-cb9b-48ca-ab42-2140d2d3705f",
+         "n": 2,
+         "text": "כל",
+         "pathText": "כל",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ps 103:19",
+         "n": 19
+        }
+       ],
+       "text": " ייי בשמים הכין כסאו ומלכותו בכל משלה",
+       "dir": "rtl",
+       "uuid": "d435067e-2c32-42d7-8374-5bb9a2059ae6",
+       "n": 14,
+       "text_clean": " ייי בשמים הכין כסאו ומלכותו בכל משלה",
+       "text_normalized": " ייי בשמים הכין כסאו ומלכותו בכל משלה",
+       "features": [
+        {
+         "uuid": "2f9e5d7f-22f0-44ab-97e7-71ebaedb13c0",
+         "n": 0,
+         "text": " ייי בשמים הכין כסאו ומלכותו בכל",
+         "pathText": " ייי בשמים הכין כסאו ומלכותו בכל",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "60705997-abe3-4bfd-b9c2-204348dccf7d",
+         "n": 1,
+         "text": "משלה",
+         "pathText": "משלה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Esth 1:19",
+         "n": 19
+        }
+       ],
+       "text": "אם על המלך טוב יצא דבר מלכות מלפניו ויכתב בד תי פרס ומדי ולא יעבר אל אש",
+       "dir": "rtl",
+       "uuid": "f0dc2e93-8fc0-43e3-943b-8e79e5d9d84a",
+       "n": 15,
+       "text_clean": "אם על המלך טוב יצא דבר מלכות מלפניו ויכתב בד תי פרס ומדי ולא יעבר אל אש",
+       "text_normalized": "אם על המלך טוב יצא דבר מלכות מלפניו ויכתב בד תי פרס ומדי ולא יעבר אל אש",
+       "features": [
+        {
+         "uuid": "a26139aa-70ba-4804-9d39-be57ab56080a",
+         "n": 0,
+         "text": "אם על המלך טוב יצא דבר מלכות מלפניו ויכתב בד",
+         "pathText": "אם על המלך טוב יצא דבר מלכות מלפניו ויכתב בד",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "7f7b52f7-3705-4f93-8151-ab6f62c27434",
+         "n": 1,
+         "text": "תי פרס ומדי ולא יעבר אל אש",
+         "pathText": "תי פרס ומדי ולא יעבר אל אש",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Josh 13:26",
+         "n": 26
+        }
+       ],
+       "text": "ומחשבון עד רמת המ צפה",
+       "dir": "rtl",
+       "uuid": "2b7acadd-ab2a-4ec1-bc73-8f315bee9fc5",
+       "n": 16,
+       "text_clean": "ומחשבון עד רמת המ צפה",
+       "text_normalized": "ומחשבון עד רמת המ צפה",
+       "features": [
+        {
+         "uuid": "7e3e4e5a-cc20-4836-b54e-e044e49dd178",
+         "n": 0,
+         "text": "ומחשבון עד רמת המ",
+         "pathText": "ומחשבון עד רמת המ",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "96b46902-daaa-4a49-beac-62505c9115ec",
+         "n": 1,
+         "text": "צפה",
+         "pathText": "צפה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ex 12:11",
+         "n": 11
+        }
+       ],
+       "text": "וככה תאכלו מתניכם חגרים נעליכם ואכלתם אתו בחפזון פסח לייי",
+       "dir": "rtl",
+       "uuid": "b04823c8-3cdc-41df-8a2b-828ed8b8a95e",
+       "n": 17,
+       "text_clean": "וככה תאכלו מתניכם חגרים נעליכם ואכלתם אתו בחפזון פסח לייי",
+       "text_normalized": "וככה תאכלו מתניכם חגרים נעליכם ואכלתם אתו בחפזון פסח לייי",
+       "features": [
+        {
+         "uuid": "0f324556-97fa-4ff6-9e1d-847ff7e1846f",
+         "n": 0,
+         "text": "וככה תאכלו מתניכם חגרים נעליכם",
+         "pathText": "וככה תאכלו מתניכם חגרים נעליכם",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "a53d9c0b-4b89-4dc1-89c9-a8a0f41157aa",
+         "n": 22650,
+         "text": "ואכלתם אתו בחפזון פסח לייי",
+         "pathText": "יייל חספ ןוזפחב ותא םתלכאו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Job 18:10",
+         "n": 10
+        }
+       ],
+       "text": "טמון בארץ חבלו",
+       "dir": "rtl",
+       "uuid": "38217a98-5fdc-4f69-a93a-71173a513508",
+       "n": 18,
+       "text_clean": "טמון בארץ חבלו",
+       "text_normalized": "טמון בארץ חבלו",
+       "features": [
+        {
+         "uuid": "ec2612f1-cdad-4578-9677-1f1788a44906",
+         "n": 0,
+         "text": "טמון בארץ חבלו",
+         "pathText": "טמון בארץ חבלו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "1 Kings 7:9",
+         "n": 9
+        }
+       ],
+       "text": " כל ﻿אלה אבנים יקרות",
+       "dir": "rtl",
+       "uuid": "62e95fdc-fef6-47c4-8f8d-a7f221d7cbf5",
+       "n": 19,
+       "text_clean": " כל ﻿אלה אבנים יקרות",
+       "text_normalized": " כל ﻿אלה אבנים יקרות",
+       "features": [
+        {
+         "uuid": "6ccba161-817a-40da-a973-19039e533fc0",
+         "n": 0,
+         "text": " כל ﻿אלה אבנים יקרות",
+         "pathText": " כל ﻿אלה אבנים יקרות",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "1 Kings 1:12",
+         "n": 12
+        }
+       ],
+       "text": "ועתה לכי איעצך נא עצה",
+       "dir": "rtl",
+       "uuid": "95c855ac-3fd9-45c8-b947-d32c48c5efc5",
+       "n": 20,
+       "text_clean": "ועתה לכי איעצך נא עצה",
+       "text_normalized": "ועתה לכי איעצך נא עצה",
+       "features": [
+        {
+         "uuid": "1a81cfba-1253-42d5-90aa-a2a7de28d93c",
+         "n": 0,
+         "text": "ועתה לכי איעצך נא עצה",
+         "pathText": "ועתה לכי איעצך נא עצה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Num 12:8",
+         "n": 8
+        }
+       ],
+       "text": "פה א אדבר ﻿בו כמראה ולא בחידות ותמונת יייי יביט",
+       "dir": "rtl",
+       "uuid": "1bcc4dee-9a46-421e-81a1-0d9459594e22",
+       "n": 21,
+       "text_clean": "פה א אדבר ﻿בו כמראה ולא בחידות ותמונת יייי יביט",
+       "text_normalized": "פה א אדבר ﻿בו כמראה ולא בחידות ותמונת יייי יביט",
+       "features": [
+        {
+         "uuid": "77b9eb5e-23dc-4438-a287-7b0a0b80b13f",
+         "n": 0,
+         "text": "פה א",
+         "pathText": "פה א",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "57abca4f-b65a-4b5e-a578-a7928498f131",
+         "n": 1,
+         "text": "אדבר ﻿בו כמראה ולא בחידות ותמונת יייי יביט",
+         "pathText": "אדבר ﻿בו כמראה ולא בחידות ותמונת יייי יביט",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Esth 1:19",
+         "n": 19
+        }
+       ],
+       "text": "המלך טוב יצא דבר מלכות מלפניו ויכתב בדתי פרס",
+       "dir": "rtl",
+       "uuid": "1dda7a67-b0c2-4fe7-9598-2811f6a87b0e",
+       "n": 22,
+       "text_clean": "המלך טוב יצא דבר מלכות מלפניו ויכתב בדתי פרס",
+       "text_normalized": "המלך טוב יצא דבר מלכות מלפניו ויכתב בדתי פרס",
+       "features": [
+        {
+         "uuid": "baf8b5c1-c4ca-4493-bcb4-a0ff032af3d2",
+         "n": 0,
+         "text": "המלך טוב יצא דבר מלכות מלפניו ויכתב בדתי פרס",
+         "pathText": "המלך טוב יצא דבר מלכות מלפניו ויכתב בדתי פרס",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Gen 47:2",
+         "n": 2
+        }
+       ],
+       "text": "ומקצה אחיו לקח חמשה אנ",
+       "dir": "rtl",
+       "uuid": "edaf8c97-d4d2-47f2-9521-9808a192e8ae",
+       "n": 23,
+       "text_clean": "ומקצה אחיו לקח חמשה אנ",
+       "text_normalized": "ומקצה אחיו לקח חמשה אנ",
+       "features": [
+        {
+         "uuid": "88df0d64-3fa5-41b0-b484-489704ffa620",
+         "n": 0,
+         "text": "ומקצה אחיו",
+         "pathText": "ומקצה אחיו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "d57d85a0-3a15-4100-be8d-8867791a6158",
+         "n": 1,
+         "text": "לקח חמשה",
+         "pathText": "לקח חמשה",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "99b34375-c2e7-4b47-8bc2-942122521021",
+         "n": 2,
+         "text": "אנ",
+         "pathText": "אנ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Isa 49:25",
+         "n": 25
+        }
+       ],
+       "text": "גם שבי גבור יקח",
+       "dir": "rtl",
+       "uuid": "c348b7f5-2e82-4a87-9777-6a86c248a84c",
+       "n": 24,
+       "text_clean": "גם שבי גבור יקח",
+       "text_normalized": "גם שבי גבור יקח",
+       "features": [
+        {
+         "uuid": "7faab6bc-1f75-4983-a4e3-5f5dc6c5aee6",
+         "n": 0,
+         "text": "גם שבי גבור יקח",
+         "pathText": "גם שבי גבור יקח",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Isa 48:1",
+         "n": 1
+        }
+       ],
+       "text": "שמעו זאת בית יעקב הנקראים ?בשמיך?",
+       "dir": "rtl",
+       "uuid": "b1aa0c5a-3545-4441-ac23-ce0c22598cdd",
+       "n": 25,
+       "text_clean": "שמעו זאת בית יעקב הנקראים ?בשמיך?",
+       "text_normalized": "שמעו זאת בית יעקב הנקראים ?בשמיך?",
+       "features": [
+        {
+         "uuid": "52ea1c25-d91f-4d30-a607-147c20308ced",
+         "n": 0,
+         "text": "שמעו זאת בית יעקב",
+         "pathText": "שמעו זאת בית יעקב",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "5c96a777-e067-403c-95b3-da4d51c43ab5",
+         "n": 1,
+         "text": "הנקראים ?בשמיך?",
+         "pathText": "הנקראים ?בשמיך?",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ex 9:6",
+         "n": 6
+        }
+       ],
+       "text": "ויעש  [ייי] את הדבר הזה",
+       "dir": "rtl",
+       "uuid": "e5e94197-3cb1-49a0-b83d-ec28c526f9dd",
+       "n": 26,
+       "text_clean": "ויעש  [ייי] את הדבר הזה",
+       "text_normalized": "ויעש  [ייי] את הדבר הזה",
+       "features": [
+        {
+         "uuid": "6c6e450d-1017-4d1e-bd06-f7354d9a1b8a",
+         "n": 0,
+         "text": "ויעש",
+         "pathText": "ויעש",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "22410581-e872-498c-9d42-c0e98ac54a0f",
+         "n": 1,
+         "text": " [ייי] את הדבר הזה",
+         "pathText": " [ייי] את הדבר הזה",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0019",
+     "description": "Masora Magna",
+     "label": "Okhla H #18 / Okhla P #17",
+     "type": "mm",
+     "uuid": "b95302ee-660e-4ee5-93a4-9d1176610303",
+     "n": 37,
+     "readings": [
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Deut 19:17",
+         "n": 17
+        }
+       ],
+       "text": "ועמדו שני האנשים אשר להם",
+       "dir": "rtl",
+       "uuid": "65dcfa01-611d-4a8c-bfd1-921cb54c15b9",
+       "n": 0,
+       "text_clean": "ועמדו שני האנשים אשר להם",
+       "text_normalized": "ועמדו שני האנשים אשר להם",
+       "features": [
+        {
+         "uuid": "e30ce2b7-643e-4642-8939-246742d47a9c",
+         "n": 0,
+         "text": "ועמדו שני האנשים אשר להם",
+         "pathText": "םהל רשא םישנאה ינש ודמעו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ex 22:2",
+         "n": 2
+        }
+       ],
+       "text": "אם זרחה",
+       "dir": "rtl",
+       "uuid": "4c0d52b2-ce6a-4829-bc8b-cb6c5df1abe6",
+       "n": 1,
+       "text_clean": "אם זרחה",
+       "text_normalized": "אם זרחה",
+       "features": [
+        {
+         "uuid": "297824d3-4f48-4e5a-a04b-63d89ba267a8",
+         "n": 0,
+         "text": "אם זרחה",
+         "pathText": "החרז םא",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "2 Kings 3:22",
+         "n": 22
+        }
+       ],
+       "text": " וישכימו בבקר והשמש",
+       "dir": "rtl",
+       "uuid": "7793fd7b-5dd8-4bd6-8952-9e42388ff93c",
+       "n": 2,
+       "text_clean": " וישכימו בבקר והשמש",
+       "text_normalized": " וישכימו בבקר והשמש",
+       "features": [
+        {
+         "uuid": "8632be9c-1def-473b-8897-46117d47a678",
+         "n": 0,
+         "text": " וישכימו בבקר והשמש",
+         "pathText": "שמשהו רקבב ומיכשיו ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ex 38:24",
+         "n": 24
+        }
+       ],
+       "text": "כל הזהב העשוי למל",
+       "dir": "rtl",
+       "uuid": "bf6006ef-a3ff-4f32-9097-447d99380bca",
+       "n": 3,
+       "text_clean": "כל הזהב העשוי למל",
+       "text_normalized": "כל הזהב העשוי למל",
+       "features": [
+        {
+         "uuid": "b76d4095-8d86-4573-8f20-adc70182f712",
+         "n": 0,
+         "text": "כל הזהב העשוי למל",
+         "pathText": "כל הזהב העשוי למל",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 1:5",
+         "n": 5
+        }
+       ],
+       "text": "ומתוכה ד מות ארבע חיות",
+       "dir": "rtl",
+       "uuid": "d9605d10-f8d4-4d40-a208-5c6e4b1026e2",
+       "n": 4,
+       "text_clean": "ומתוכה ד מות ארבע חיות",
+       "text_normalized": "ומתוכה ד מות ארבע חיות",
+       "features": [
+        {
+         "uuid": "ef3e9a9f-f5c4-4f26-a83c-f7832b528391",
+         "n": 0,
+         "text": "ומתוכה ד",
+         "pathText": "ומתוכה ד",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "e43dd649-a470-4c6f-a8d0-bf6e4b3ac678",
+         "n": 1,
+         "text": "מות ארבע חיות",
+         "pathText": "מות ארבע חיות",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0018",
+     "description": "Masora Magna",
+     "label": "Okhla H #16 / Okhla P #15",
+     "type": "mm",
+     "uuid": "56f60ef2-9e13-455f-ad44-815a9fd890f8",
+     "n": 38,
+     "readings": [
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Job 4:5",
+         "n": 5
+        }
+       ],
+       "text": "כי עתה תבא אליך ותלא תגע עדיך ותבהל",
+       "dir": "rtl",
+       "uuid": "fe07a69e-d2b5-4065-8614-016e286d5c5e",
+       "n": 0,
+       "text_clean": "כי עתה תבא אליך ותלא תגע עדיך ותבהל",
+       "text_normalized": "כי עתה תבא אליך ותלא תגע עדיך ותבהל",
+       "features": [
+        {
+         "uuid": "f94ce525-71eb-4216-8eac-401e3fc0221a",
+         "n": 0,
+         "text": "כי עתה תבא אליך ותלא תגע עדיך ותבהל",
+         "pathText": "כי עתה תבא אליך ותלא תגע עדיך ותבהל",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Prov 16:13",
+         "n": 13
+        }
+       ],
+       "text": "רצון מלכים  ﻿צדק",
+       "dir": "rtl",
+       "uuid": "d7ba7c5e-df87-4827-bab2-88d8ff9eb326",
+       "n": 1,
+       "text_clean": "רצון מלכים  ﻿צדק",
+       "text_normalized": "רצון מלכים  ﻿צדק",
+       "features": [
+        {
+         "uuid": "293305d8-9e17-41b9-85a0-93e98bed0147",
+         "n": 0,
+         "text": "רצון מלכים",
+         "pathText": "םיכלמ ןוצר",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "9e076601-f339-4af8-b3a7-55b8cb589b20",
+         "n": 1,
+         "text": " ﻿צדק",
+         "pathText": " ﻿צדק",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Prov 14:35",
+         "n": 35
+        }
+       ],
+       "text": "רצון ﻿מלך לעבד משכיל",
+       "dir": "rtl",
+       "uuid": "aa13a4cc-c30f-40e5-bfa8-ca7044dd2db2",
+       "n": 2,
+       "text_clean": "רצון ﻿מלך לעבד משכיל",
+       "text_normalized": "רצון ﻿מלך לעבד משכיל",
+       "features": [
+        {
+         "uuid": "376feaf4-50a8-4087-9cae-6b9075c66a54",
+         "n": 0,
+         "text": "רצון ﻿מלך לעבד משכיל",
+         "pathText": "ליכשמ דבעל ךלמ﻿ ןוצר",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ps 145:19",
+         "n": 19
+        }
+       ],
+       "text": "יעשה ואת שועתם ישמע ויושיעם",
+       "dir": "rtl",
+       "uuid": "6851b752-ea65-40d0-8c06-3e7830ed233e",
+       "n": 3,
+       "text_clean": "יעשה ואת שועתם ישמע ויושיעם",
+       "text_normalized": "יעשה ואת שועתם ישמע ויושיעם",
+       "features": [
+        {
+         "uuid": "247511bd-3e40-48fe-9784-082847ba8579",
+         "n": 0,
+         "text": "יעשה ואת שועתם ישמע ויושיעם",
+         "pathText": "םעישויו עמשי םתעוש תאו השעי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Prov 16:13",
+         "n": 13
+        }
+       ],
+       "text": "מלכים שפתי שקר",
+       "dir": "rtl",
+       "uuid": "2769163c-2b7e-4be5-95fd-88f3463a3aec",
+       "n": 4,
+       "text_clean": "מלכים שפתי שקר",
+       "text_normalized": "מלכים שפתי שקר",
+       "features": [
+        {
+         "uuid": "2998dab7-99b4-4e0f-8f51-7ec36ed81dbb",
+         "n": 0,
+         "text": "מלכים שפתי שקר",
+         "pathText": "מלכים שפתי שקר",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "2 Sam 15:32",
+         "n": 32
+        }
+       ],
+       "text": "ויהי דוד בא עד הראש",
+       "dir": "rtl",
+       "uuid": "0c0a1aef-2d89-4794-b428-67f26e8c8474",
+       "n": 5,
+       "text_clean": "ויהי דוד בא עד הראש",
+       "text_normalized": "ויהי דוד בא עד הראש",
+       "features": [
+        {
+         "uuid": "09e873f2-8f1e-46c0-87fb-3f11f0a74365",
+         "n": 0,
+         "text": "ויהי דוד בא עד הראש",
+         "pathText": "שארה דע אב דוד יהיו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Esth 3:2",
+         "n": 2
+        }
+       ],
+       "text": "וכל עבדי המלך אשר בשער המלך כרעים  ומשתחוים להמן כי כן צוה לה המלך",
+       "dir": "rtl",
+       "uuid": "581f74bc-f9c9-4092-98cd-e0b4268600d3",
+       "n": 6,
+       "text_clean": "וכל עבדי המלך אשר בשער המלך כרעים  ומשתחוים להמן כי כן צוה לה המלך",
+       "text_normalized": "וכל עבדי המלך אשר בשער המלך כרעים  ומשתחוים להמן כי כן צוה לה המלך",
+       "features": [
+        {
+         "uuid": "6c202bc5-5da9-499b-aabf-9a6d9241f25a",
+         "n": 0,
+         "text": "וכל עבדי המלך אשר בשער המלך כרעים ",
+         "pathText": " םיערכ ךלמה רעשב רשא ךלמה ידבע לכו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "e95d97db-9307-4d8e-b722-62be303ceb79",
+         "n": 1,
+         "text": "ומשתחוים להמן כי כן צוה לה המלך",
+         "pathText": "ךלמה הל הוצ ןכ יכ ןמהל םיוחתשמו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "1 Kings 22:54",
+         "n": 54
+        }
+       ],
+       "text": "ויעבד את ﻿הבעל וישתחוה",
+       "dir": "rtl",
+       "uuid": "ed3e191c-7384-4928-b293-25fd1e8ca1bd",
+       "n": 7,
+       "text_clean": "ויעבד את ﻿הבעל וישתחוה",
+       "text_normalized": "ויעבד את ﻿הבעל וישתחוה",
+       "features": [
+        {
+         "uuid": "a979402f-bf77-4e32-b84c-2eb1f675d322",
+         "n": 0,
+         "text": "ויעבד את ﻿הבעל וישתחוה",
+         "pathText": "הוחתשיו לעבה﻿ תא דבעיו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Josh 2:2",
+         "n": 2
+        }
+       ],
+       "text": "﻿ ויאמר למלך יריחו לאׄ",
+       "dir": "rtl",
+       "uuid": "dbf8d8f7-cd80-4831-aef5-ca394a74aebf",
+       "n": 8,
+       "text_clean": "﻿ ויאמר למלך יריחו לא",
+       "text_normalized": "﻿ ויאמר למלך יריחו לאׄ",
+       "features": [
+        {
+         "uuid": "705f2938-b90c-4bba-ac64-f9561790c392",
+         "n": 0,
+         "text": "﻿ ויאמר למלך יריחו לאׄ",
+         "pathText": "﻿ ויאמר למלך יריחו לאׄ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [],
+       "text": "ירושלים",
+       "dir": "rtl",
+       "uuid": "1e601ccf-838f-4b36-803e-cedd1d369f20",
+       "n": 9,
+       "text_clean": "ירושלים",
+       "text_normalized": "ירושלים",
+       "features": [
+        {
+         "uuid": "89d3eaf3-a809-4221-ae56-b139eb7c96ea",
+         "n": 0,
+         "text": "ירושלים",
+         "pathText": "םילשורי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ezek 26:16",
+         "n": 16
+        }
+       ],
+       "text": "וירדו מעל כסאתם",
+       "dir": "rtl",
+       "uuid": "e773a1bd-7197-472a-890f-fbbd9b5c2b8f",
+       "n": 10,
+       "text_clean": "וירדו מעל כסאתם",
+       "text_normalized": "וירדו מעל כסאתם",
+       "features": [
+        {
+         "uuid": "9f4a2715-2d9f-4e01-a1ba-ae3fe277fec5",
+         "n": 0,
+         "text": "וירדו מעל כסאתם",
+         "pathText": "םתאסכ לעמ ודריו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Deut 32:30",
+         "n": 30
+        }
+       ],
+       "text": "איכה ירדף אחת אלף שנים יניסו אם לא",
+       "dir": "rtl",
+       "uuid": "65b8a17e-7942-416e-ac34-ba0b2f42b078",
+       "n": 11,
+       "text_clean": "איכה ירדף אחת אלף שנים יניסו אם לא",
+       "text_normalized": "איכה ירדף אחת אלף שנים יניסו אם לא",
+       "features": [
+        {
+         "uuid": "7b3f4e87-044f-4164-91ce-2118ce163972",
+         "n": 0,
+         "text": "איכה ירדף אחת אלף שנים יניסו",
+         "pathText": "איכה ירדף אחת אלף שנים יניסו",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "7318417d-5d31-4bcd-a14e-ac7ba9163cfb",
+         "n": 1,
+         "text": "אם לא",
+         "pathText": "אם לא",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Lam 3:53",
+         "n": 53
+        }
+       ],
+       "text": "צמתו בבור חיי וידו אבן בי",
+       "dir": "rtl",
+       "uuid": "2eafbdd5-5705-4643-9aa0-a496ebcc29f5",
+       "n": 12,
+       "text_clean": "צמתו בבור חיי וידו אבן בי",
+       "text_normalized": "צמתו בבור חיי וידו אבן בי",
+       "features": [
+        {
+         "uuid": "7e04d238-ab5c-4aca-a8e4-fe53280ec16b",
+         "n": 0,
+         "text": "צמתו בבור חיי וידו אבן בי",
+         "pathText": "צמתו בבור חיי וידו אבן בי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Gen 10:9",
+         "n": 9
+        }
+       ],
+       "text": " הוא היה גבור ציד לפני ייי",
+       "dir": "rtl",
+       "uuid": "21315440-8572-4c5d-857f-dd9664be45d9",
+       "n": 13,
+       "text_clean": " הוא היה גבור ציד לפני ייי",
+       "text_normalized": " הוא היה גבור ציד לפני ייי",
+       "features": [
+        {
+         "uuid": "2a1471ba-f077-41f6-8e93-9f30a368a88d",
+         "n": 0,
+         "text": " הוא היה גבור ציד לפני ייי",
+         "pathText": " הוא היה גבור ציד לפני ייי",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Num 21:14",
+         "n": 14
+        }
+       ],
+       "text": " על ﻿כן יאמר בספר מלחמות ייי את והב בסופה",
+       "dir": "rtl",
+       "uuid": "5fb4eab8-5606-41f9-89d5-1e64996a088f",
+       "n": 14,
+       "text_clean": " על ﻿כן יאמר בספר מלחמות ייי את והב בסופה",
+       "text_normalized": " על ﻿כן יאמר בספר מלחמות ייי את והב בסופה",
+       "features": [
+        {
+         "uuid": "f41ec194-5a04-4ec1-832e-63503e5536c2",
+         "n": 0,
+         "text": " על ﻿כן יאמר בספר מלחמות ייי את והב בסופה",
+         "pathText": " על ﻿כן יאמר בספר מלחמות ייי את והב בסופה",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ps 49:15",
+         "n": 15
+        }
+       ],
+       "text": "כצאן לשאול שתו",
+       "dir": "rtl",
+       "uuid": "be66e19d-a54d-4c2b-aea0-4c28162ab620",
+       "n": 15,
+       "text_clean": "כצאן לשאול שתו",
+       "text_normalized": "כצאן לשאול שתו",
+       "features": [
+        {
+         "uuid": "01e7e2d7-4a01-41c8-acae-e67a258381db",
+         "n": 0,
+         "text": "כצאן לשאול שתו",
+         "pathText": "ותש לואשל ןאצכ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ob 1:11",
+         "n": 11
+        }
+       ],
+       "text": " ביום עמדך מנגד",
+       "dir": "rtl",
+       "uuid": "dea16b6a-94e6-4545-bdbe-7a0f455b3bd6",
+       "n": 16,
+       "text_clean": " ביום עמדך מנגד",
+       "text_normalized": " ביום עמדך מנגד",
+       "features": [
+        {
+         "uuid": "6c652dbe-2e96-442f-8396-f820184b77e8",
+         "n": 0,
+         "text": " ביום עמדך מנגד",
+         "pathText": "דגנמ ךדמע םויב ",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Josh 2:2",
+         "n": 2
+        }
+       ],
+       "text": " ויאמר למלך יריחו לא",
+       "dir": "rtl",
+       "uuid": "8b748fd9-d535-4ffa-8f2b-dee903a6698e",
+       "n": 17,
+       "text_clean": " ויאמר למלך יריחו לא",
+       "text_normalized": " ויאמר למלך יריחו לא",
+       "features": [
+        {
+         "uuid": "1ad75536-65ca-4fe1-973c-ed9ce4dc9d58",
+         "n": 0,
+         "text": " ויאמר למלך יריחו לא",
+         "pathText": " ויאמר למלך יריחו לא",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Joel 4:3",
+         "n": 3
+        }
+       ],
+       "text": "ואל עמי ידו גורל",
+       "dir": "rtl",
+       "uuid": "675071df-0890-45df-94c4-19ae5d65243a",
+       "n": 18,
+       "text_clean": "ואל עמי ידו גורל",
+       "text_normalized": "ואל עמי ידו גורל",
+       "features": [
+        {
+         "uuid": "3e7bdf71-eb86-4dd8-9686-657d30ee2035",
+         "n": 0,
+         "text": "ואל עמי ידו גורל",
+         "pathText": "לרוג ודי ימע לאו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Num 25:14",
+         "n": 14
+        }
+       ],
+       "text": "ושם איש ישראל המכה",
+       "dir": "rtl",
+       "uuid": "baeedfa9-12ab-4ec9-b447-bc280f013668",
+       "n": 19,
+       "text_clean": "ושם איש ישראל המכה",
+       "text_normalized": "ושם איש ישראל המכה",
+       "features": [
+        {
+         "uuid": "1e584e3f-65d5-4ac6-9cf6-81fc673293ea",
+         "n": 0,
+         "text": "ושם איש ישראל המכה",
+         "pathText": "הכמה לארשי שיא םשו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Eccl 10:6",
+         "n": 6
+        }
+       ],
+       "text": "נתן השכל במרומים ורבים בשפל ישבו",
+       "dir": "rtl",
+       "uuid": "6d9a8df0-4f8e-406f-99c1-5e4f083f9c91",
+       "n": 20,
+       "text_clean": "נתן השכל במרומים ורבים בשפל ישבו",
+       "text_normalized": "נתן השכל במרומים ורבים בשפל ישבו",
+       "features": [
+        {
+         "uuid": "d3054243-2a84-46e7-82e8-3cc78ef9e6ee",
+         "n": 0,
+         "text": "נתן השכל במרומים ורבים בשפל ישבו",
+         "pathText": "נתן השכל במרומים ורבים בשפל ישבו",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "visible": 1,
+       "references": [
+        {
+         "label": "Ruth 4:2",
+         "n": 2
+        }
+       ],
+       "text": "ויקח עשרה אנשים מזקני",
+       "dir": "rtl",
+       "uuid": "e1ebaaf2-0140-4f56-b8f1-23b4fb17c6c5",
+       "n": 21,
+       "text_clean": "ויקח עשרה אנשים מזקני",
+       "text_normalized": "ויקח עשרה אנשים מזקני",
+       "features": [
+        {
+         "uuid": "ebb8baca-0caf-49c4-b63f-cd64f9e5e0bb",
+         "n": 0,
+         "text": "ויקח עשרה אנשים מזקני",
+         "pathText": "ינקזמ םישנא הרשע חקיו",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0100",
+     "description": "Biblical Main Text",
+     "label": "MT",
+     "type": "BibleText",
+     "uuid": "551d54b7-2e4a-4aeb-9d9b-cbd9a2f451cc",
+     "n": 39,
+     "readings": [
+      {
+       "references": [
+        {
+         "label": "Gen 1:1",
+         "n": 1
+        }
+       ],
+       "text": "בְּ֯רֵאשִׁ֖יתֿ בָּרָ֣א ֯ אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָ֯אָֽרֶץ׃",
+       "dir": "rtl",
+       "uuid": "e05c86f3-aec4-4fb6-9caa-38b5cd9a4502",
+       "n": 0,
+       "text_clean": "בראשית ברא  אלהים את השמים ואת הארץ",
+       "text_normalized": "בְּ֯רֵאשִׁ֖יתֿ בָּרָ֣א ֯ אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָ֯אָֽרֶץ׃",
+       "features": [
+        {
+         "uuid": "8cf28486-804a-4c37-882f-17b44360e9ef",
+         "n": 0,
+         "text": "בְּ֯רֵאשִׁ֖יתֿ",
+         "pathText": "בְּ֯רֵאשִׁ֖יתֿ",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "288bc86b-a2a0-4d94-90e4-c283fe4ca728",
+         "n": 1,
+         "text": "בָּרָ֣א ֯",
+         "pathText": "בָּרָ֣א ֯",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "dda19c21-e2dc-40b9-ac2c-a533f855c86c",
+         "n": 2,
+         "text": "אֱלֹהִ֑ים",
+         "pathText": "אֱלֹהִ֑ים",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "48dad26e-0a26-4c56-8d85-67e5fa7c4bf1",
+         "n": 3,
+         "text": "אֵ֥ת",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "89270bd5-c8e7-4e37-970f-46d32b6efeae",
+         "n": 4,
+         "text": "הַשָּׁמַ֖יִם",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "883fe627-878f-4df2-998a-d33db7cc42a8",
+         "n": 5,
+         "text": "וְאֵ֥ת",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "ee4aad00-643f-4fae-b6f5-d9a859bef25c",
+         "n": 6,
+         "text": "הָ֯אָֽרֶץ׃",
+         "pathText": "הָ֯אָֽרֶץ׃",
+         "dir": "rtl",
+         "status": 1
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:2",
+         "n": 2
+        }
+       ],
+       "text": "וְהָ֯אָ֗רֶץ הָיְתָ֥ה תֹֿ֙הוּ֙ ֯וָבֹֿ֔הוּ וְחֹ֖֯שֶׁךְֿ עַל־ פְּנֵ֣י ֯תְֿה֑וֹם וְר֣וּחַֽ ֯ אֱלֹהִ֔ים מְרַ֯חֶ֖פֶֿתֿ עַל־ פְּנֵ֥י הַמָּֽיִם׃",
+       "dir": "rtl",
+       "uuid": "06836ff3-22f2-466f-b8f3-727295898717",
+       "n": 1,
+       "text_clean": "והארץ היתה תהו ובהו וחשך על פני תהום ורוח  אלהים מרחפת על פני המים",
+       "text_normalized": "וְהָ֯אָ֗רֶץ הָיְתָ֥ה תֹֿ֙הוּ֙ ֯וָבֹֿ֔הוּ וְחֹ֖֯שֶׁךְֿ עַל־ פְּנֵ֣י ֯תְֿה֑וֹם וְר֣וּחַֽ ֯ אֱלֹהִ֔ים מְרַ֯חֶ֖פֶֿתֿ עַל־ פְּנֵ֥י הַמָּֽיִם׃",
+       "features": [
+        {
+         "uuid": "f95e6421-c582-4bfa-afc9-b9fa82f60afa",
+         "n": 0,
+         "text": "וְהָ֯אָ֗רֶץ",
+         "pathText": "וְהָ֯אָ֗רֶץ",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "6fd4df74-27ca-4f2c-827e-3ede0984cf36",
+         "n": 1,
+         "text": "הָיְתָ֥ה",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "d3f74980-d5fd-4987-aaf0-023af360cfe2",
+         "n": 2,
+         "text": "תֹֿ֙הוּ֙",
+         "pathText": "תֹֿ֙הוּ֙",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "9742c948-dffb-4a1d-a968-f54d09c75764",
+         "n": 3,
+         "text": "֯וָבֹֿ֔הוּ",
+         "pathText": "֯וָבֹֿ֔הוּ",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "39b0b207-646d-4aa9-badc-5401caaa2691",
+         "n": 4,
+         "text": "וְחֹ֖֯שֶׁךְֿ",
+         "pathText": "וְחֹ֖֯שֶׁךְֿ",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "29904cc9-1afe-42f6-a78f-9e7046e37f3c",
+         "n": 5,
+         "text": "עַל־",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "4169d950-631f-42df-a1cb-eb5bac3e7b99",
+         "n": 6,
+         "text": "פְּנֵ֣י",
+         "pathText": "פְּנֵ֣י",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "43209c3f-f75d-4943-bc3f-e11defe84356",
+         "n": 7,
+         "text": "֯תְֿה֑וֹם",
+         "pathText": "֯תְֿה֑וֹם",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "031707b3-74ac-47ff-b7c0-ddc16400740d",
+         "n": 8,
+         "text": "וְר֣וּחַֽ ֯",
+         "pathText": "וְר֣וּחַֽ ֯",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "82a1fb4b-670f-4d4a-aa44-7f4cabd02354",
+         "n": 9,
+         "text": "אֱלֹהִ֔ים",
+         "pathText": "אֱלֹהִ֔ים",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "aedf5c1f-47f3-4c89-84a3-791fc0f4d011",
+         "n": 10,
+         "text": "מְרַ֯חֶ֖פֶֿתֿ",
+         "pathText": "מְרַ֯חֶ֖פֶֿתֿ",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "03efd14a-d3e8-4afd-b543-7dd7f7423001",
+         "n": 11,
+         "text": "עַל־",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "f1dfd3d7-834c-4c96-bd8e-8c00b094e260",
+         "n": 12,
+         "text": "פְּנֵ֥י",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "ec5c2b9f-5d1d-4bb3-89ea-3e39478b17e0",
+         "n": 13,
+         "text": "הַמָּֽיִם׃",
+         "dir": "rtl",
+         "status": -1
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:3",
+         "n": 3
+        }
+       ],
+       "text": "וַיֹּ֥אמֶר ֯אֱלֹהִ֖ים יְהִי־֯ אֹ֑ור וַֽיְהִי־֯﻿ אֹֽור׃",
+       "dir": "rtl",
+       "uuid": "e49fccb6-78c8-4c48-8994-00502a1721e0",
+       "n": 2,
+       "text_clean": "ויאמר אלהים יהי אור ויהי﻿ אור",
+       "text_normalized": "וַיֹּ֥אמֶר ֯אֱלֹהִ֖ים יְהִי־֯ אֹ֑ור וַֽיְהִי־֯﻿ אֹֽור׃",
+       "features": [
+        {
+         "uuid": "3e1de2c6-a584-4187-a944-c159ff4285e1",
+         "n": 0,
+         "text": "וַיֹּ֥אמֶר",
+         "pathText": "וַיֹּ֥אמֶר",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "97492f9e-ba30-4d08-b6a6-722e03754983",
+         "n": 1,
+         "text": "֯אֱלֹהִ֖ים",
+         "pathText": "֯אֱלֹהִ֖ים",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "52b8168d-a91a-4dfb-96b4-e9d7fc89328c",
+         "n": 2,
+         "text": "יְהִי־֯",
+         "pathText": "יְהִי־֯",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "ddb3310f-95aa-4693-bd25-22cb255c7189",
+         "n": 3,
+         "text": "אֹ֑ור",
+         "pathText": "אֹ֑ור",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "56b4c2ac-a5fd-4a99-9101-6dc9ed0b6474",
+         "n": 4,
+         "text": "וַֽיְהִי־֯﻿",
+         "pathText": "וַֽיְהִי־﻿",
+         "dir": "rtl"
+        },
+        {
+         "uuid": "b393d082-3614-4237-abd2-6bcdccfe3609",
+         "n": 5,
+         "text": "אֹֽור׃",
+         "pathText": "אֹֽור׃",
+         "dir": "rtl"
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:4",
+         "n": 4
+        }
+       ],
+       "text": "וַיַּ֧רְא ֯אֱלֹהִ֛ים אֶת־ הָא֖וֹר כִּי־ ט֑וֹב וַיַּבְדֵּ֣֯ל אֱלֹהִ֔ים בֵּ֥ין הָא֖וֹר וּבֵ֥ין הַחֹֽשֶׁךְ׃",
+       "dir": "rtl",
+       "uuid": "53851380-fb5c-42a8-bab3-cb0430b0fc5d",
+       "n": 3,
+       "text_clean": "וירא אלהים את האור כי טוב ויבדל אלהים בין האור ובין החשך",
+       "text_normalized": "וַיַּ֧רְא ֯אֱלֹהִ֛ים אֶת־ הָא֖וֹר כִּי־ ט֑וֹב וַיַּבְדֵּ֣֯ל אֱלֹהִ֔ים בֵּ֥ין הָא֖וֹר וּבֵ֥ין הַחֹֽשֶׁךְ׃",
+       "features": [
+        {
+         "uuid": "d7917e97-a3fa-49df-9159-92ba5fb57b72",
+         "n": 0,
+         "text": "וַיַּ֧רְא",
+         "pathText": "וַיַּ֧רְא",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "abad6fbd-7b9d-4762-af94-079d1330330f",
+         "n": 1,
+         "text": "֯אֱלֹהִ֛ים",
+         "pathText": "֯אֱלֹהִ֛ים",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "9497c9d9-517b-424d-ad28-dfda9ecd8f0f",
+         "n": 2,
+         "text": "אֶת־",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "973de37b-cc67-4c84-90aa-47fea319d062",
+         "n": 3,
+         "text": "הָא֖וֹר",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "95695fc2-838e-40e5-8328-7b8bed2e94c2",
+         "n": 4,
+         "text": "כִּי־",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "4854a88d-432b-4884-9e2c-86827a75e8d0",
+         "n": 5,
+         "text": "ט֑וֹב",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "c501bbe9-d4d2-43b9-b5bc-31b60ce2d83d",
+         "n": 6,
+         "text": "וַיַּבְדֵּ֣֯ל",
+         "pathText": "וַיַּבְדֵּ֣֯ל",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "9cdbc64e-2b16-4a2b-bc8d-93b0f4d8f883",
+         "n": 7,
+         "text": "אֱלֹהִ֔ים",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "36c97f52-c60d-4e2a-88f8-d6962249b9e8",
+         "n": 8,
+         "text": "בֵּ֥ין",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "7db72325-91a0-4322-a731-b79fed612a3e",
+         "n": 9,
+         "text": "הָא֖וֹר",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "501b324e-14a4-4675-be6c-9bc096844b67",
+         "n": 10,
+         "text": "וּבֵ֥ין",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "aa3fdc2c-828b-4a93-a5a8-a2659fb92c24",
+         "n": 11,
+         "text": "הַחֹֽשֶׁךְ׃",
+         "dir": "rtl",
+         "status": -1
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:5",
+         "n": 5
+        }
+       ],
+       "text": "וַיִּקְרָ֨א אֱלֹהִ֤ים ֯׀ לָא֯וֹר֙ י֔וֹם וְלַחֹ֖֯שֶׁךְֿ קָ֣רָא לָ֑יְלָה וַֽיְהִי־ עֶ֥רֶב וַֽיְהִי־ בֹ֖קֶר י֥וֹם ֯ אֶחָֽדֿ׃",
+       "dir": "rtl",
+       "uuid": "8027bc1c-68cd-47de-855a-c0347b177693",
+       "n": 4,
+       "text_clean": "ויקרא אלהים  לאור יום ולחשך קרא לילה ויהי ערב ויהי בקר יום  אחד",
+       "text_normalized": "וַיִּקְרָ֨א אֱלֹהִ֤ים ֯׀ לָא֯וֹר֙ י֔וֹם וְלַחֹ֖֯שֶׁךְֿ קָ֣רָא לָ֑יְלָה וַֽיְהִי־ עֶ֥רֶב וַֽיְהִי־ בֹ֖קֶר י֥וֹם ֯ אֶחָֽדֿ׃",
+       "features": [
+        {
+         "uuid": "76870ae0-12cb-4f85-a2fa-fd8dd0b8f1df",
+         "n": 0,
+         "text": "וַיִּקְרָ֨א",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "d278ec1e-3ed9-4bd2-90e2-a064846a1307",
+         "n": 1,
+         "text": "אֱלֹהִ֤ים ֯׀",
+         "pathText": "אֱלֹהִ֤ים ֯׀",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "307504ea-9d3d-4d18-b3dc-3ec2cf387511",
+         "n": 2,
+         "text": "לָא֯וֹר֙",
+         "pathText": "לָא֯וֹר֙",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "4f191d79-1b02-4f83-a3c1-52dd5d4aa672",
+         "n": 3,
+         "text": "י֔וֹם",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "55bf02c5-1d59-4a1c-a34f-438c14582127",
+         "n": 4,
+         "text": "וְלַחֹ֖֯שֶׁךְֿ",
+         "pathText": "וְלַחֹ֖֯שֶׁךְֿ",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "806c04d8-a502-46d6-8cd6-b18a85263f02",
+         "n": 5,
+         "text": "קָ֣רָא",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "e3efd138-0492-4e31-a7d7-1ec92ec9fbbc",
+         "n": 6,
+         "text": "לָ֑יְלָה",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "bd13e52b-611e-45a1-a9ba-5cd7ebad5561",
+         "n": 7,
+         "text": "וַֽיְהִי־",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "99baabad-609a-453e-aa92-0716c9865020",
+         "n": 8,
+         "text": "עֶ֥רֶב",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "4c865772-f64f-4331-9916-640d8bcb0931",
+         "n": 9,
+         "text": "וַֽיְהִי־",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "9337a0f2-bd7b-45fa-8f99-70f1bf4b043a",
+         "n": 10,
+         "text": "בֹ֖קֶר",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "71cca9d0-ecf5-4207-a096-fa5f4d4cb826",
+         "n": 11,
+         "text": "י֥וֹם ֯",
+         "pathText": "י֥וֹם ֯",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "fd150ccf-c2b8-4c6b-9f36-85d50af98888",
+         "n": 12,
+         "text": "אֶחָֽדֿ׃",
+         "pathText": "אֶחָֽדֿ׃",
+         "dir": "rtl",
+         "status": 1
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:6",
+         "n": 6
+        }
+       ],
+       "text": "וַיֹּ֣אמֶר ֯אֱלֹהִ֔ים יְהִ֥י רָקִ֖יעַ בְּת֣וֹךְ הַמָּ֑יִם וִי֯הִ֣י מַבְדִּ֔יל בֵּ֥ין מַ֖יִם לָ֯מָֽֿיִם׃",
+       "dir": "rtl",
+       "uuid": "e9d18196-f897-4bbc-9dae-bfcc720df399",
+       "n": 5,
+       "text_clean": "ויאמר אלהים יהי רקיע בתוך המים ויהי מבדיל בין מים למים",
+       "text_normalized": "וַיֹּ֣אמֶר ֯אֱלֹהִ֔ים יְהִ֥י רָקִ֖יעַ בְּת֣וֹךְ הַמָּ֑יִם וִי֯הִ֣י מַבְדִּ֔יל בֵּ֥ין מַ֖יִם לָ֯מָֽֿיִם׃",
+       "features": [
+        {
+         "uuid": "1b9e6859-552c-44d1-9884-6e34bf5b7b3e",
+         "n": 0,
+         "text": "וַיֹּ֣אמֶר",
+         "pathText": "וַיֹּ֣אמֶר",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "b7a79067-24d8-4de9-96c3-dbd16e453c8d",
+         "n": 1,
+         "text": "֯אֱלֹהִ֔ים",
+         "pathText": "֯אֱלֹהִ֔ים",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "9d31ac32-5c9a-43be-bf87-8f5756d973ea",
+         "n": 2,
+         "text": "יְהִ֥י",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "037a2f87-96ab-4943-8ea6-c8da92439c61",
+         "n": 3,
+         "text": "רָקִ֖יעַ",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "afceceee-c174-4204-bc09-4d5f31d60d38",
+         "n": 4,
+         "text": "בְּת֣וֹךְ",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "142c91f0-62e9-4413-8f31-2d91117b39ce",
+         "n": 5,
+         "text": "הַמָּ֑יִם",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "6a55fec0-fcaa-40dd-9b25-8adfe017b71f",
+         "n": 6,
+         "text": "וִי֯הִ֣י",
+         "pathText": "וִי֯הִ֣י",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "e6913154-7ce0-4b62-b10b-630bd4d46eb1",
+         "n": 7,
+         "text": "מַבְדִּ֔יל",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "4545d24b-d80c-4189-b794-bed627cb5d5d",
+         "n": 8,
+         "text": "בֵּ֥ין",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "dc452e60-fc34-4a24-9b44-0a33f3ffb1fd",
+         "n": 9,
+         "text": "מַ֖יִם",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "11fdab86-6e83-447f-bda6-0e7a3fa40067",
+         "n": 10,
+         "text": "לָ֯מָֽֿיִם׃",
+         "pathText": "לָ֯מָֽֿיִם׃",
+         "dir": "rtl",
+         "status": 1
+        }
+       ]
+      },
+      {
+       "references": [
+        {
+         "label": "Gen 1:7",
+         "n": 7
+        }
+       ],
+       "text": "וַיַּ֣עַשׂ ֯אֱלֹהִים֮ אֶת־ הָרָקִיעַ֒ וַיַּבְדֵּ֯֗ל בֵּ֤ין הַמַּ֙יִם֙ אֲשֶׁר֙ מִתַּ֣חַת לָרָקִ֔יעַ וּבֵ֣ין הַמַּ֔יִם אֲשֶׁ֖ר מֵעַ֣ל ֯לָֽרָקִ֑יעַ וַיְהִי־֯ כֵֽֿן׃",
+       "dir": "rtl",
+       "uuid": "ccf637f9-0f5b-490f-896b-65f2ef075c22",
+       "n": 6,
+       "text_clean": "ויעש אלהים את הרקיע ויבדל בין המים אשר מתחת לרקיע ובין המים אשר מעל לרקיע ויהי כן",
+       "text_normalized": "וַיַּ֣עַשׂ ֯אֱלֹהִים֮ אֶת־ הָרָקִיעַ֒ וַיַּבְדֵּ֯֗ל בֵּ֤ין הַמַּ֙יִם֙ אֲשֶׁר֙ מִתַּ֣חַת לָרָקִ֔יעַ וּבֵ֣ין הַמַּ֔יִם אֲשֶׁ֖ר מֵעַ֣ל ֯לָֽרָקִ֑יעַ וַיְהִי־֯ כֵֽֿן׃",
+       "features": [
+        {
+         "uuid": "1ca849d0-b5b8-4035-899d-00668df7cb40",
+         "n": 0,
+         "text": "וַיַּ֣עַשׂ",
+         "pathText": "וַיַּ֣עַשׂ",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "0df66d40-e198-4575-9deb-ef54b51dbfdb",
+         "n": 1,
+         "text": "֯אֱלֹהִים֮",
+         "pathText": "֯אֱלֹהִים֮",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "afee9165-d99c-4cec-b579-f13e6f5b8cdb",
+         "n": 2,
+         "text": "אֶת־",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "08c0b280-412e-428d-89de-1f4173017255",
+         "n": 3,
+         "text": "הָרָקִיעַ֒",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "501acac5-f577-433c-b6ea-b4e229a27f9f",
+         "n": 4,
+         "text": "וַיַּבְדֵּ֯֗ל",
+         "pathText": "וַיַּבְדֵּ֯֗ל",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "b0c50fc3-796e-4669-abd5-6094562863f2",
+         "n": 5,
+         "text": "בֵּ֤ין",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "77716ebd-fb76-48e9-84ad-64ea8f58f485",
+         "n": 6,
+         "text": "הַמַּ֙יִם֙",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "cec97bb1-6bb4-470e-aa3f-28a594a132de",
+         "n": 7,
+         "text": "אֲשֶׁר֙",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "302cc7e9-fc99-479e-a0a9-a2335537b136",
+         "n": 8,
+         "text": "מִתַּ֣חַת",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "278d55ef-290d-4409-92f2-f4b88079efa7",
+         "n": 9,
+         "text": "לָרָקִ֔יעַ",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "2bce5fb0-20cc-4eab-911b-6cc38d9ddad3",
+         "n": 10,
+         "text": "וּבֵ֣ין",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "9045a83c-4764-42d8-bf32-840d86333ab1",
+         "n": 11,
+         "text": "הַמַּ֔יִם",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "ef1d8d29-6912-406f-bbef-39a37cf835e8",
+         "n": 12,
+         "text": "אֲשֶׁ֖ר",
+         "dir": "rtl",
+         "status": -1
+        },
+        {
+         "uuid": "644df8d0-5ec8-4f71-bc6f-7624898b842d",
+         "n": 13,
+         "text": "מֵעַ֣ל",
+         "pathText": "מֵעַ֣ל",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "02f1c916-46ad-4b6c-9a5c-0b09e02cc0c3",
+         "n": 14,
+         "text": "֯לָֽרָקִ֑יעַ",
+         "pathText": "֯לָֽרָקִ֑יעַ",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "5c379938-2e7e-43a9-a901-66c05aaa6004",
+         "n": 15,
+         "text": "וַיְהִי־֯",
+         "pathText": "וַיְהִי־֯",
+         "dir": "rtl",
+         "status": 1
+        },
+        {
+         "uuid": "54267c03-5c29-40e1-a8ad-c6733c4f3638",
+         "n": 16,
+         "text": "כֵֽֿן׃",
+         "pathText": "כֵֽֿן׃",
+         "dir": "rtl",
+         "status": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0029",
+     "description": "Masora Parva",
+     "label": "ויאמר אלהים Gen 1:6",
+     "type": "mp",
+     "uuid": "c5bd474a-6506-4c63-9a4e-b8b51a1cf2ed",
+     "n": 40,
+     "readings": [
+      {
+       "visible": 0,
+       "references": [],
+       "text": "כׄהׄ",
+       "dir": "rtl",
+       "uuid": "3dec5058-d0e0-4a71-86bc-25aa8df9c50a",
+       "n": 1,
+       "text_clean": "כה",
+       "text_normalized": "כׄהׄ",
+       "features": [
+        {
+         "uuid": "97f827e5-3112-4af5-a932-e94afda08b9b",
+         "n": 0,
+         "text": "כׄהׄ",
+         "pathText": "הׄכׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0025",
+     "description": "Masora Parva",
+     "label": "ויבדל Gen 1:4",
+     "type": "mp",
+     "uuid": "b4d3f873-7d18-472e-a860-ddf8339691a6",
+     "n": 41,
+     "readings": [
+      {
+       "references": [],
+       "text": "גׄ",
+       "dir": "rtl",
+       "uuid": "6f82ee1c-7885-4d94-bcbc-f73d37684356",
+       "n": 1,
+       "text_clean": "ג",
+       "text_normalized": "גׄ",
+       "features": [
+        {
+         "uuid": "2875d33c-3610-47c2-8025-5758ded4ecdc",
+         "n": 0,
+         "text": "גׄ",
+         "pathText": "גׄ",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sortKey": "0039",
+     "description": "uncategorized text entities",
+     "label": "אלהים ׀",
+     "type": "uncategorized",
+     "uuid": "bf5ebc44-0eb1-4892-aafa-427621781e1f",
+     "n": 42,
+     "readings": [
+      {
+       "references": [
+        {
+         "label": "Gen 1:5",
+         "n": 5
+        }
+       ],
+       "text": "פס ׀",
+       "dir": "rtl",
+       "uuid": "460acab0-346d-4ea8-b405-ef9833cd3307",
+       "n": 0,
+       "text_clean": "פס ",
+       "text_normalized": "פס ׀",
+       "features": [
+        {
+         "uuid": "4f6f03cb-fc2b-4a11-87a4-0ed8d7e00dc7",
+         "n": 0,
+         "text": "פס ׀",
+         "pathText": "פס ׀",
+         "dir": "rtl"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "hierarchy": [
+    {
+     "uuid": "c6a6141d-7cd3-42b7-81b5-cd341df182f1",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "2d2021b1-a4a6-456b-be37-332ead9a182b",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "4f5b09ee-1cf8-4501-9e5b-d8f532014c9f",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "17adaee0-4997-4517-8573-e35d533732b8",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "ad680a40-8d1f-4bb4-9729-084b77830289",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "166c2d5c-3566-449b-85ac-9ed7b3ac6565",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "5a872a3d-3df5-494c-9568-311fd8c5271a",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "f0df4a2b-2ce2-47ff-b66b-0a024d4f3817",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "bdf6ee03-346d-4e3c-86e6-b4c1753b53a6",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "9d2360e8-2cc2-474a-923c-f137e650b1f4",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "ed3513ee-f488-44c5-821d-b35d2090e4a5",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "af813580-3a81-4bcc-a70d-49405cb9ad15",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "3d78ba82-a0e0-40fd-af90-90c301a371dd",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "b730916f-e933-4522-b06d-63bd0fa440e6",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "44276604-808f-4cc2-9374-be879f36f52e",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "ce0e68fe-541a-443c-9f9d-682cf1a2e8f6",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "6e5d8ef2-8c14-4815-b960-036237c30187",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "25a00614-8793-42c6-b5fd-23680abe6a63",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "901dc199-3ba0-4b05-bf2f-b558323ae1d4",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "4672bb4c-08f6-4ff3-82bf-7dfbfe7b791b",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "9e7aec09-c24e-41e8-b27f-0dbbcef5b1a9",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "9f63d689-1fa8-48cb-ba88-5547d3dfdb35",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "b07a1eae-3586-46b1-a7cb-60e2d92866a7",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "8df69417-71a4-40f9-9b3f-cc9c5c8c32e0",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "e160c931-247d-4301-bd51-400eeed5e3a9",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "7c5d1750-4995-4f80-a7dd-630eb4cc647b",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "4d2b5f45-e7ce-4852-a597-a101eab8114f",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "bacb5153-5e28-43b5-9184-16b1d0d6b4fc",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "e9a74eac-cb47-42bc-9f20-d8fae86f651b",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "f98006b7-f63e-4daf-94a8-70ea478aa9ad",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "6e9503a8-b99a-4a73-99c7-f4bade1ab495",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "6c20473a-2fb4-4c0d-95a3-6ca4ed8faf6e",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "ef9715ee-0b94-4d2e-ac33-e990a76f0e1c",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "91bc3e63-05da-49e3-bf95-6fdb234eeca2",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "8bb0e220-80e4-4255-b81b-b19cd48e6700",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "b5bc63f9-1131-424f-b699-dfe90d61a49c",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "b95302ee-660e-4ee5-93a4-9d1176610303",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "56f60ef2-9e13-455f-ad44-815a9fd890f8",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "551d54b7-2e4a-4aeb-9d9b-cbd9a2f451cc",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "c5bd474a-6506-4c63-9a4e-b8b51a1cf2ed",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "b4d3f873-7d18-472e-a860-ddf8339691a6",
+     "parent": null,
+     "group": null,
+     "children": []
+    },
+    {
+     "uuid": "bf5ebc44-0eb1-4892-aafa-427621781e1f",
+     "parent": null,
+     "group": null,
+     "children": []
+    }
+   ]
+  }
+ ]
+}

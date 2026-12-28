@@ -1,0 +1,350 @@
+{
+ "schema": 1,
+ "source": {
+  "title": "Corpus Masoreticum / BIMA",
+  "url": "https://corpusmasoreticum.de/",
+  "catalogueUrl": "https://api.dev.corpusmasoreticum.de/v1/manuscript/published",
+  "catalogueSha256": "2489b4c07fb5215dd3c657f17a334b77c9c7fc1e2a0aafdc40f339caf2d13082",
+  "project": "7b8ef15f-4ef5-40e6-98cf-bbd5ad401839",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Corpus Masoreticum, Heidelberg Center for Jewish Studies; linked BIMA manuscript editions",
+  "retrieved": "2026-11-24",
+  "modifications": "Offline text projection and chapter/page index by Codex. No new transcription, translation or verse-level attribution. Images and SVG geometry excluded."
+ },
+ "complete": true,
+ "requestedPages": 1550,
+ "counts": {
+  "pages": 1550,
+  "contexts": 29845,
+  "pagesWithMasora": 1522,
+  "readings": 112990,
+  "masoraContexts": 26985,
+  "masoraReadings": 92317,
+  "transcribedMasoraContexts": 26969,
+  "manuscripts": 18,
+  "pagesWithBibleReferences": 1264
+ },
+ "types": {
+  "BibleText": 1279,
+  "mp": 16829,
+  "mm": 10147,
+  "sn": 25,
+  "uncategorized": 1313,
+  "mf": 9,
+  "gl": 241,
+  "cm": 2
+ },
+ "manuscripts": [
+  {
+   "id": "aa229ce5-03c0-46b6-b412-128bcd17819d",
+   "label": "Berlin.Ms.or.fol.1213 (Bibel mit Masora)",
+   "file": "data/manuscripts/Berlin.Ms.or.fol.1213_Bibel_mit_Masora.json",
+   "pages": 3,
+   "contexts": 86,
+   "safranFile": "masora-data/aa229ce5-03c0-46b6-b412-128bcd17819d.js",
+   "safranSha256": "8fe07f0c8065fa771e93d506a249da3c9c0f5eb846f32086d62db02db1df5c99"
+  },
+  {
+   "id": "d93f8ee5-479e-4dc7-b948-65b89e3ed037",
+   "label": "BnF. Département des manuscrits. Hébreu 5",
+   "file": "data/manuscripts/BnF._Departement_des_manuscrits._Hebreu_5.json",
+   "pages": 9,
+   "contexts": 150,
+   "safranFile": "masora-data/d93f8ee5-479e-4dc7-b948-65b89e3ed037.js",
+   "safranSha256": "01d5d57c1a6268120e53cce6ca9d7ddd31d26c165e4a90474fb709c1b28983bb"
+  },
+  {
+   "id": "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+   "label": "Vat.ebr.14",
+   "file": "data/manuscripts/Vat.ebr.14.json",
+   "pages": 440,
+   "contexts": 8261,
+   "safranFile": "masora-data/6b51d3f1-639f-485d-a68b-1b05ee401b15.js",
+   "safranSha256": "005ff93aa388741f13b5b4161678d13e1c49a62bb009bc315bad946224c448dd"
+  },
+  {
+   "id": "68a60229-d418-47ae-a7dc-4e152a094f36",
+   "label": "Wien.Codex.Hebr.016",
+   "file": "data/manuscripts/Wien.Codex.Hebr.016.json",
+   "pages": 61,
+   "contexts": 3795,
+   "safranFile": "masora-data/68a60229-d418-47ae-a7dc-4e152a094f36.js",
+   "safranSha256": "f0e306cadeecdb29f78a025af8740c2303166b19f72e4c469e310fb95e8cb30e"
+  }
+ ],
+ "chapters": {
+  "Psalms 1": [
+   [
+    "0d886987-c9b5-48a8-8f9a-72b5e475924d",
+    "7f51c986-fc48-4540-891e-77349906660a"
+   ],
+   [
+    "ae60235e-5026-43fa-8b9f-483591f7a1d6",
+    "4f0fd7e2-20bc-4d94-a936-17b17c764249"
+   ],
+   [
+    "a3ff1e96-e1de-438f-ae6b-d34835832458",
+    "ddc907e9-e8fd-4111-8eb2-6e9d4e28d2a0"
+   ],
+   [
+    "91444f4f-c4cf-48a7-aa43-37c4c19d844f",
+    "c04f9822-2642-4513-b5bd-67da42551649"
+   ],
+   [
+    "91444f4f-c4cf-48a7-aa43-37c4c19d844f",
+    "87b49d23-5010-417c-8da7-0e226131acfd"
+   ],
+   [
+    "ce0b838e-18c1-4732-9cca-4ae61dbc36bb",
+    "817d12d8-69e9-4aef-8f2e-5e74eb8d1589"
+   ]
+  ],
+  "Psalms 2": [
+   [
+    "0d886987-c9b5-48a8-8f9a-72b5e475924d",
+    "7f51c986-fc48-4540-891e-77349906660a"
+   ],
+   [
+    "ae60235e-5026-43fa-8b9f-483591f7a1d6",
+    "4f0fd7e2-20bc-4d94-a936-17b17c764249"
+   ],
+   [
+    "a3ff1e96-e1de-438f-ae6b-d34835832458",
+    "ddc907e9-e8fd-4111-8eb2-6e9d4e28d2a0"
+   ],
+   [
+    "91444f4f-c4cf-48a7-aa43-37c4c19d844f",
+    "87b49d23-5010-417c-8da7-0e226131acfd"
+   ],
+   [
+    "ce0b838e-18c1-4732-9cca-4ae61dbc36bb",
+    "817d12d8-69e9-4aef-8f2e-5e74eb8d1589"
+   ]
+  ]
+ },
+ "citations": {
+  "Numbers 30": [
+   [
+    "0d886987-c9b5-48a8-8f9a-72b5e475924d",
+    "7f51c986-fc48-4540-891e-77349906660a",
+    "f8a7bb38-b0d4-4507-986c-92037753ffe3"
+   ],
+   [
+    "d93f8ee5-479e-4dc7-b948-65b89e3ed037",
+    "6775981e-160f-4723-957d-0c0ca313d9d7",
+    "e2d67bc1-c764-4af3-9a73-c4e586161aa6"
+   ],
+   [
+    "ae60235e-5026-43fa-8b9f-483591f7a1d6",
+    "13a8c958-2f54-4622-b8f0-f4c3b7400ab6",
+    "dc24ae5e-b2e9-427e-908b-8b3251ec76cf"
+   ],
+   [
+    "bc6debe5-cc57-4368-a571-1072f7a1e8b6",
+    "fd5b6af8-5e03-4aee-a162-35d684ec0a7d",
+    "32b0c56a-a5e4-4811-a893-17157bee270d"
+   ],
+   [
+    "bc6debe5-cc57-4368-a571-1072f7a1e8b6",
+    "c38f2023-eb46-4e24-80ac-540f09d0ec97",
+    "0b9bb812-00ab-415b-bc3f-2c0eb5043f7a"
+   ],
+   [
+    "bc6debe5-cc57-4368-a571-1072f7a1e8b6",
+    "9f8266e8-56d7-4754-910c-66cc69d9fd33",
+    "1bb7774e-cc14-4a45-a723-180ca5a96964"
+   ],
+   [
+    "a3ff1e96-e1de-438f-ae6b-d34835832458",
+    "ddc907e9-e8fd-4111-8eb2-6e9d4e28d2a0",
+    "0d17e069-ed92-4002-a63f-f6696dd11780"
+   ],
+   [
+    "61bd57e3-b19d-48cb-a85d-d7eaf2030eb5",
+    "c5919167-3fa8-4ce9-aca5-100123267a89",
+    "18604521-7847-4c53-b033-08d425b9f42a"
+   ],
+   [
+    "758d4d77-5e12-482a-91e4-e5a23dee25f5",
+    "91d8f01b-7b75-4ea4-abe8-9683706499ad",
+    "fe96a3f4-7659-413a-9fc8-3792ac3e724b"
+   ],
+   [
+    "758d4d77-5e12-482a-91e4-e5a23dee25f5",
+    "4aa03e29-8aa9-4c9f-8f80-0606e3e1fed3",
+    "a1c174d1-dd63-4537-a7f2-c5b8ae3b4327"
+   ],
+   [
+    "758d4d77-5e12-482a-91e4-e5a23dee25f5",
+    "068d9340-4ac0-4a4e-8642-57b4d8f58786",
+    "c656b6ac-73fc-4481-a56c-ed3701c28ad2"
+   ],
+   [
+    "758d4d77-5e12-482a-91e4-e5a23dee25f5",
+    "79c787fe-ec22-4c70-a2f0-0f998efef01f",
+    "8ca283ec-b5ea-45ff-9d71-798e640b2e9e"
+   ],
+   [
+    "758d4d77-5e12-482a-91e4-e5a23dee25f5",
+    "81521302-10d0-4be5-8d1d-32503146777d",
+    "90bf3950-cf37-4150-90f4-d65851f66aca"
+   ],
+   [
+    "758d4d77-5e12-482a-91e4-e5a23dee25f5",
+    "fad8d190-b1a4-4767-984d-157c1756f6a3",
+    "917788ab-750b-4e15-b6b1-844004afe578"
+   ],
+   [
+    "758d4d77-5e12-482a-91e4-e5a23dee25f5",
+    "331b181e-fd8a-4852-b9ab-876928fe4760",
+    "7f71d6a5-6459-41e8-b7f4-746d98fb3f19"
+   ],
+   [
+    "3299b62f-2e4e-4b2e-ae80-cf97cbe2f4b1",
+    "ff9b551b-5fe9-4ae7-8cda-bdc126e3712d",
+    "f96b7cc4-80b0-480c-9826-ee88917818e2"
+   ],
+   [
+    "3299b62f-2e4e-4b2e-ae80-cf97cbe2f4b1",
+    "d8cadb73-020d-43b2-b8b3-518d17030771",
+    "18c59c48-685f-4482-8dde-914a99f6471c"
+   ],
+   [
+    "3299b62f-2e4e-4b2e-ae80-cf97cbe2f4b1",
+    "e840eba0-6851-4acb-a988-5b2a4398772c",
+    "a5844be3-e2cb-40eb-bb75-bdf6a6d4b2be"
+   ],
+   [
+    "3299b62f-2e4e-4b2e-ae80-cf97cbe2f4b1",
+    "e840eba0-6851-4acb-a988-5b2a4398772c",
+    "f9b46f27-5a3f-4091-9e38-78c229c5ce56"
+   ],
+   [
+    "b2ed1fa0-8d6e-4753-be3b-cd510665af16",
+    "150e8f70-2a26-46d5-92ca-f58442ee98da",
+    "3aef8c40-f0ff-4f89-89b6-d4bd8a8b1743"
+   ],
+   [
+    "91444f4f-c4cf-48a7-aa43-37c4c19d844f",
+    "73c98022-a689-4245-a78f-93e970c3235b",
+    "49fc628c-0209-46e8-a19f-a6755c8e1ccd"
+   ],
+   [
+    "91444f4f-c4cf-48a7-aa43-37c4c19d844f",
+    "73c98022-a689-4245-a78f-93e970c3235b",
+    "85d04344-ca85-4b0f-947c-9c42ddd9fb6a"
+   ],
+   [
+    "91444f4f-c4cf-48a7-aa43-37c4c19d844f",
+    "0be35939-c244-47fa-b9eb-441447100d65",
+    "a6c9c203-e435-4992-9188-ada9877c5a87"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "ae64ab16-267f-42d2-a641-cef52411ed45",
+    "12692883-ed15-4580-8295-b44a87e520bc"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "a04719d4-f14f-4e9b-ae34-37ac92982de3",
+    "9339d73a-ea97-4fc8-81a9-9ddca13fd2c8"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "bf7d0757-136e-4480-812d-2a3b94b729da",
+    "a45a6df5-f278-44a3-8fb6-2fe9a0b34005"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "1d6c40bd-9467-4f86-9a8b-76ac7f5a6bc2",
+    "f1746144-94ad-4f38-84cd-6ca5bad3cd49"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "566a8bc5-0516-4cc5-ba44-f249bd6c77f2",
+    "9363e041-a0f8-4de4-8943-a9b675f8174e"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "0da53418-3344-4e72-832a-6edc9470f19b",
+    "1d041589-f5e2-44fc-a2a5-10121fa77d7d"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "0da53418-3344-4e72-832a-6edc9470f19b",
+    "2f70ffb0-76ee-452a-b0ab-cf6210cb0bdf"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "0da53418-3344-4e72-832a-6edc9470f19b",
+    "e8b846e9-9888-4e5e-8e7b-96684100752c"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "0da53418-3344-4e72-832a-6edc9470f19b",
+    "897bcb8a-e8d6-4992-ada2-f5ba6fcb3c54"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "0da53418-3344-4e72-832a-6edc9470f19b",
+    "7b510ede-7ba3-4f6f-ac03-29d0f0f2a481"
+   ],
+   [
+    "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+    "4a4bc41c-88d5-41ea-9422-362448050351",
+    "63624b98-471b-4d56-804c-2c15beeb3008"
+   ],
+   [
+    "ce0b838e-18c1-4732-9cca-4ae61dbc36bb",
+    "817d12d8-69e9-4aef-8f2e-5e74eb8d1589",
+    "2dc4d19d-3556-49b5-915d-676694693977"
+   ]
+  ]
+ },
+ "pages": {
+  "5d24a2b1-9133-4331-bb6f-86bad5bc6bfa": {
+   "manuscript": "aa229ce5-03c0-46b6-b412-128bcd17819d",
+   "label": "34r [77]",
+   "chapters": [
+    "Exodus 2",
+    "Exodus 3"
+   ]
+  },
+  "4255fc36-6289-440a-9edc-a8d4cc364a4a": {
+   "manuscript": "aa229ce5-03c0-46b6-b412-128bcd17819d",
+   "label": "34v [78]",
+   "chapters": [
+    "Exodus 3",
+    "Exodus 4"
+   ]
+  },
+  "77e11fa0-cfd3-4cbe-aeff-69844ac229de": {
+   "manuscript": "d93f8ee5-479e-4dc7-b948-65b89e3ed037",
+   "label": "2v",
+   "chapters": [
+    "Genesis 1"
+   ]
+  },
+  "be4e3e68-27dd-4bcf-9e79-f45d75c64e6d": {
+   "manuscript": "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+   "label": "4r",
+   "chapters": [
+    "Genesis 3"
+   ]
+  },
+  "178bc129-3349-4672-b10e-6c3aa5327448": {
+   "manuscript": "6b51d3f1-639f-485d-a68b-1b05ee401b15",
+   "label": "235v",
+   "chapters": [
+    "Deuteronomy 29",
+    "Deuteronomy 30"
+   ]
+  },
+  "2ab1f547-7d29-44bc-b8bb-57365b6ef489": {
+   "manuscript": "68a60229-d418-47ae-a7dc-4e152a094f36",
+   "label": "Fol 225 v",
+   "chapters": []
+  }
+ }
+}

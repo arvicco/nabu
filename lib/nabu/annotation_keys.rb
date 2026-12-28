@@ -264,7 +264,11 @@ module Nabu
       "hgds" => [Spec.new(key: "normalized")],
       "omagyar" => [Spec.new(key: "normalized")],
       "nytud-uralic" => [Spec.new(key: "ipa", fold: :generic), Spec.new(key: "cyrillic"),
-                         Spec.new(key: "transliteration", fold: :generic)]
+                         Spec.new(key: "transliteration", fold: :generic)],
+      # The word a Masorah note is on (the BIMA label's Hebrew head) — the
+      # note's text is often a bare count ("לׄ"), so the lemma is what a
+      # reader searches by; the passage's own language.
+      "corpus-masoreticum" => [Spec.new(key: "lemma")]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse

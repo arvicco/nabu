@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite them as below, together with Corpus Masoreticum."
+type: dataset
+title: "Masorah notes from Corpus Masoreticum (BIMA) with German working translations"
+authors:
+  - family-names: Itkin
+    given-names: Igor Mendel
+version: "1.0.0"
+date-released: "2026-12-09"
+license: CC-BY-SA-4.0
+repository-code: "https://github.com/mitkin89/masora"
+keywords: [Masorah, Masora parva, Masora magna, Hebrew Bible, manuscripts, Corpus Masoreticum, BIMA, German translation]
+references:
+  - type: database
+    title: "Corpus Masoreticum – BIMA (published manuscript transcriptions)"
+    authors:
+      - name: "Corpus Masoreticum, Heidelberg Center for Jewish Studies"
+    url: "https://bima2.corpusmasoreticum.de/manuscripts"
+    license: CC-BY-SA-4.0
+    date-accessed: "2026-11-24"

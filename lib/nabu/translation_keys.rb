@@ -169,7 +169,8 @@ module Nabu
       "tamilex" => [Spec.new(key: "translation", reject: TAMILEX_TODO)],
       "tr-wikisource" => [Spec.new(key: "translation")],
       "ud" => [CONLLU_TRANSLATIONS],
-      "wurzburg-glosses" => [Spec.new(key: "translation")]
+      "wurzburg-glosses" => [Spec.new(key: "translation")],
+      "corpus-masoreticum" => [Spec.new(key: "translation_de")]
     }.freeze
 
     # A layer must carry at least one letter: "...", "…", ". . .", and the

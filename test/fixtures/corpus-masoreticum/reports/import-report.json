@@ -1,0 +1,87 @@
+{
+ "unavailableStructuredPages": [
+  {
+   "uuid": "fc86f88d-9d0a-41a0-a313-a7c5253dd7be",
+   "manuscript": "Wrocław.M.1106",
+   "page": "095",
+   "reason": "Public structured folio route returns HTTP 404 for sampled folio 095. Public IIIF transcription is token-level without context types or Bible references; not substituted for structured notes."
+  },
+  {
+   "uuid": "1bb79551-6aac-418e-bd6d-9a22f36465e9",
+   "manuscript": "Wrocław.M.1106",
+   "page": "313",
+   "reason": "Public structured folio route returns HTTP 404 for sampled folio 095. Public IIIF transcription is token-level without context types or Bible references; not substituted for structured notes."
+  }
+ ],
+ "schema": 1,
+ "source": {
+  "title": "Corpus Masoreticum / BIMA",
+  "url": "https://corpusmasoreticum.de/",
+  "catalogueUrl": "https://api.dev.corpusmasoreticum.de/v1/manuscript/published",
+  "catalogueSha256": "2489b4c07fb5215dd3c657f17a334b77c9c7fc1e2a0aafdc40f339caf2d13082",
+  "project": "7b8ef15f-4ef5-40e6-98cf-bbd5ad401839",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Corpus Masoreticum, Heidelberg Center for Jewish Studies; linked BIMA manuscript editions",
+  "retrieved": "2026-11-24",
+  "modifications": "Offline text projection and chapter/page index by Codex. No new transcription, translation or verse-level attribution. Images and SVG geometry excluded."
+ },
+ "counts": {
+  "pages": 1550,
+  "contexts": 29845,
+  "pagesWithMasora": 1522,
+  "readings": 112990,
+  "masoraContexts": 26985,
+  "masoraReadings": 92317,
+  "transcribedMasoraContexts": 26969,
+  "manuscripts": 18,
+  "pagesWithBibleReferences": 1264
+ },
+ "types": {
+  "BibleText": 1279,
+  "mp": 16829,
+  "mm": 10147,
+  "sn": 25,
+  "uncategorized": 1313,
+  "mf": 9,
+  "gl": 241,
+  "cm": 2
+ },
+ "complete": true,
+ "missing": [],
+ "unparsedBibleReferences": {},
+ "pages": [
+  {
+   "page": "7f51c986-fc48-4540-891e-77349906660a",
+   "manuscript": "0d886987-c9b5-48a8-8f9a-72b5e475924d",
+   "published": 1,
+   "sourceSha256": "8f5cd88aeec71c3558e60670364a43807cb6293c12cb3f88379bbea8f370a376",
+   "sourceBytes": 595719,
+   "textSha256": "045727a1e3aa30f352245b0ad06c5a55e90fac93c229c2470fd739850d3afcee",
+   "contexts": 53,
+   "readings": 111,
+   "chapters": [
+    "Psalms 1",
+    "Psalms 2",
+    "Psalms 3",
+    "Psalms 4"
+   ]
+  },
+  {
+   "page": "b9a1e92a-604d-4eba-88d9-fd85b2c6ef2f",
+   "manuscript": "0d886987-c9b5-48a8-8f9a-72b5e475924d",
+   "published": 1,
+   "sourceSha256": "ce1e369b9147104f58e8f041310b9b633429a647d061bcfb6a82d95d4c43093e",
+   "sourceBytes": 617630,
+   "textSha256": "5e5a828862eb0ad8d40a659cd79fde35018953a4c50e8f50617a1d6faf8d4d85",
+   "contexts": 55,
+   "readings": 118,
+   "chapters": [
+    "Psalms 4",
+    "Psalms 5",
+    "Psalms 6",
+    "Psalms 7"
+   ]
+  }
+ ]
+}
