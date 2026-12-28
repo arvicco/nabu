@@ -215,8 +215,8 @@ module Nabu
                        Sequel.function(:sum, text_tokens(Sequel[:head])).as(:words))
       end
 
-      # The text column's token count: the first SQLite varint of the size
-      # record (big-endian 7-bit groups, the high bit marking a following
+      # The text column's token count (also Store::SourceWords'): the first
+      # SQLite varint of the size record (big-endian 7-bit groups, the high bit marking a following
       # byte), decoded in SQL from the hex digits of its first bytes; four
       # bytes cover 268 million tokens, more than any passage holds.
       def text_tokens(hex)
@@ -236,7 +236,7 @@ module Nabu
 
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-      private_class_method :build, :with_dates, :replace!, :sized?, :words_dataset, :text_tokens, :clock, :text_date
+      private_class_method :build, :with_dates, :replace!, :sized?, :words_dataset, :clock, :text_date
     end
   end
 end

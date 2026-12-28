@@ -1925,6 +1925,7 @@ namespace :builders do
     puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
     puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
     puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
+    puts "  #{Nabu::Store::SourceWords.report_line(summary.source_words)}" if summary.source_words
     puts "  #{Nabu::Store::PassageStrata.report_line(summary.passage_strata)}"
     puts "  #{Nabu::Store::SignSearch.report_line(summary.sign_search)}"
     puts "  #{Nabu::Store::FindspotTexts.report_line(summary.findspot_texts)}"
@@ -2009,6 +2010,35 @@ namespace :builders do
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century terms",
                                               seconds: summary.seconds, rows: summary.rows)
     puts Nabu::Store::CenturyTermWords.report_line(summary)
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # Each source's words per language and the copies the word commands
+  # count once, alone (Store::SourceWords): what `freq`, `collocates
+  # --words` and `entity` take a language's exact size and their copies
+  # from. Reads the index's size record by the tier runs' id ranges (run
+  # rake builders:tier_runs first when passages were filed since). Applies
+  # pending migrations first (083 creates the tables). Timed into the
+  # ledger like a builder stage.
+  desc "Count each source's words per language and the copies of one text (freq, collocates --words, entity)"
+  task :source_words do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "source words")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    summary = Nabu::Store::SourceWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+    abort Nabu::Store::SourceWords.report_line(summary) if summary.problem
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "source words",
+                                              seconds: summary.seconds, rows: summary.rows)
+    puts Nabu::Store::SourceWords.report_line(summary)
   ensure
     catalog&.disconnect
     ledger&.disconnect

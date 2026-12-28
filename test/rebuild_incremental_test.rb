@@ -653,7 +653,7 @@ class RebuildIncrementalTest < Minitest::Test
                 silver_dates silver_meter place_apply artifact_scripts facets kind_axis passage_facets
                 entity_index loan_index entry_facets hiero_postings sign_concordances han_keys lect_journal lect_facets
                 dictionary_stats derge_titles aes_titles works lemma_rollups century_words passage_strata century_terms
-                sign_search tier_runs findspot_texts
+                sign_search tier_runs findspot_texts source_words
                 links analyze
                 lects_checkpoint]
     assert_equal corpus.sort, rows.select { |row| row[:scope] == "corpus" }.map { |row| row[:stage] }.sort

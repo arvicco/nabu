@@ -346,6 +346,10 @@ module Nabu
             "Files the distinct findspot texts of the documents that carry no gazetteer number, with how many " \
             "documents of each source carry each, so the place card counts the documents whose findspot names " \
             "the place without reading every findspot; a source changed since is read as it stands."
+      stage :source_words, "source words",
+            "Counts each source's words per language off the search index, and files the passages that copy " \
+            "a text held elsewhere (another edition of a work, a treebank's copy of a sentence), so `freq`, " \
+            "`collocates --words` and `entity` give a language's exact size and count each text once."
       stage :form_tables, "form tables",
             "Parses the Sanskrit form-to-lemma file and the LiLa Latin lemma bank into indexed lookup tables, " \
             "so `define` answers an inflected Sanskrit form or a Latin spelling variant without reading either " \

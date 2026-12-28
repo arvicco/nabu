@@ -357,8 +357,9 @@ class BuilderRefreshTest < Minitest::Test
   def test_failures_name_the_stages_that_did_not_write
     summary = Dir.mktmpdir { |dir| Nabu::Ops::BuilderRefresh.run(catalog: @catalog, config: hybrid_config(dir)) }
     lines = Nabu::Ops::BuilderRefresh.failures(summary)
-    assert_equal 1, lines.size, "no index file: the frequent-word table is not built"
+    assert_equal 2, lines.size, "no index file: the frequent-word table and the source words are not built"
     assert_match(/century terms NOT BUILT/, lines.first)
+    assert_match(/source words NOT BUILT — the full-text index/, lines.last)
     strata = summary.passage_strata.with(unwritten: %w[seal])
     assert_match(/left stale, the catalogue stayed locked: seal/,
                  Nabu::Ops::BuilderRefresh.failures(summary.with(passage_strata: strata)).last)

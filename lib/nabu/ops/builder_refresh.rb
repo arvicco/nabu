@@ -18,7 +18,9 @@ module Nabu
                             :aes_titles,
                             :lemma_rollups, :works, :form_tables, :century_words, :century_terms,
                             :passage_strata, :sign_search, :tier_runs, :lemma_totals,
-                            :findspot_texts)
+                            :findspot_texts, :source_words) do
+        def initialize(source_words: nil, **) = super
+      end
 
       # The builders in run order — each one's wall time is a stage_timings
       # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
@@ -48,6 +50,7 @@ module Nabu
         "sign search",
         "tier runs",
         "findspot texts",
+        "source words",
         "form tables"
       ].freeze
       KIND = "builders"
@@ -107,6 +110,8 @@ module Nabu
         lines = []
         terms = summary.century_terms
         lines << Store::CenturyTermWords.report_line(terms) if terms&.problem
+        words = summary.source_words
+        lines << Store::SourceWords.report_line(words) if words&.problem
         strata = summary.passage_strata
         lines << Store::PassageStrata.report_line(strata) if strata && !strata.unwritten.empty?
         lines
@@ -216,6 +221,11 @@ module Nabu
         # (Store::FindspotTexts): what the place card's unlinked tail reads.
         timer.stage("findspot texts")
         findspot_texts = Store::FindspotTexts.refresh!(catalog: catalog)
+        # Each source's words per language and the copy runs the word
+        # commands leave out (Store::SourceWords), off the tier runs just
+        # filed and the live index.
+        timer.stage("source words")
+        source_words = Store::SourceWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
         # The precompiled form tables behind define's Sanskrit and Latin
         # fallbacks (Query::FormTables): f(canonical) only, self-stamped —
         # rebuilt when a canonical file or the shaping code moved, kept
@@ -233,7 +243,7 @@ module Nabu
                     lemma_rollups: lemma_rollups, works: works, form_tables: form_tables,
                     century_words: century_words, century_terms: century_terms, passage_strata: passage_strata,
                     sign_search: sign_search, tier_runs: tier_runs, lemma_totals: lemma_totals,
-                    findspot_texts: findspot_texts)
+                    findspot_texts: findspot_texts, source_words: source_words)
       end
 
       # The totals of the live index's lemma-frequency table re-derived

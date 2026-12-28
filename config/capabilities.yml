@@ -72,7 +72,7 @@ capabilities:
   lexical_profiles:
     desc: a lemma's attestation curve, a document's lemma-frequency profile vs the corpus, a lemma's collocates (the passage or a window of words; word forms with logDice, log-likelihood or MI) the keywords of one subcorpus or set of documents against another, and the frequency list of a language, source or document (words or lemmas, per million); lemma, collocates, keywords and freq --json print the assistant tool's record
     surfaces: {cli: [lemma, vocab, collocates, keywords, freq], mcp: [nabu_lemma, nabu_collocates, nabu_keywords, nabu_freq]}
-    layers: [catalog, passage_lemmas, lemma_rollup, dictionaries]
+    layers: [catalog, passage_lemmas, lemma_rollup, dictionaries, source_words]
   etymology:
     desc: reconstruction walks and cognates across aligned witnesses; etym --json prints the assistant tool's record
     surfaces: {cli: [etym, cognates], mcp: [nabu_etym, nabu_cognates]}
@@ -101,7 +101,7 @@ capabilities:
   marked_names_and_senses:
     desc: passages naming a person across the name's forms (marked names, lemma layers, listed forms), or by the word sense their gold tokens cite
     surfaces: {cli: [entity, sense], mcp: [nabu_entity]}
-    layers: [entity_index, passage_lemmas, passages_fts, facets_timeline, dictionaries, catalog]
+    layers: [entity_index, passage_lemmas, passages_fts, facets_timeline, dictionaries, catalog, source_words]
   holdings_census:
     desc: what the library holds and its sync state — shelves, sources, axes, kinds, index tiers (core · printed books of 1500–1800)
     surfaces: {cli: [status, list, kind, axis, changelog], mcp: [nabu_status, nabu_list]}
@@ -246,6 +246,11 @@ layers:
     producer: rebuild
     cost: derived
     desc: the distinct findspot texts of the documents without a gazetteer id, what the place card's unlinked tail counts (rake builders:findspot_texts alone)
+  source_words:
+    home: db/catalog.sqlite3 (source_words, source_word_stamps, word_copy_runs)
+    producer: rebuild
+    cost: derived
+    desc: each source's words per language and the passages that copy a text held elsewhere, what the word commands take a language's exact size from and count each text once by (rake builders:source_words alone)
   place_index:
     home: db/catalog.sqlite3 (place_index, place_index_names, place_crosswalk)
     producer: rebuild
