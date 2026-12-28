@@ -118,7 +118,8 @@ class GitFetchTest < Minitest::Test
 
     assert_equal ["alpha.txt"], result.kept_edits
     assert_equal "id:a\ntext\n", File.read(File.join(@attic, "alpha.txt")), "the old version, as held"
-    assert_equal "the wrapper is gone\ntext\n", File.read(File.join(@dir, "alpha.txt")), "the live tree follows upstream"
+    assert_equal "the wrapper is gone\ntext\n", File.read(File.join(@dir, "alpha.txt")),
+                 "the live tree follows upstream"
     assert_equal vanished_at, JSON.parse(File.read(File.join(@attic, ".attic.json"))).fetch("alpha.txt")
   end
 

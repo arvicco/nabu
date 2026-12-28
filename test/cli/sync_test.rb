@@ -177,8 +177,10 @@ end
 class SyncHealTest < Minitest::Test
   def cli(options = {}) = Nabu::CLI.new([], options, {})
 
-  def config = Nabu::Config.new(canonical_dir: "/x/canonical", db_dir: "/x/db", local_dir: "/x/local",
-                                sources_path: "/x/sources.yml", config_path: "/x/config/nabu.yml")
+  def config
+    Nabu::Config.new(canonical_dir: "/x/canonical", db_dir: "/x/db", local_dir: "/x/local",
+                     sources_path: "/x/sources.yml", config_path: "/x/config/nabu.yml")
+  end
 
   def test_a_hand_started_one_source_sync_heals_its_slice_once
     heal = cli.sync_heal(config, "pap", env: {}, now: Time.utc(2026, 12, 28, 9))

@@ -567,7 +567,8 @@ class LectRulesTest < Minitest::Test
   # 14th–15th-century Bárðar, Fljótsdæla, Víglundar, Króka-Refs …) and
   # the mixed þættir collection stay bare isl.
   def test_the_saga_corpus_rule_stages_the_classical_sagas_onto_old_icelandic
-    rule = akk_rules.find("saga-corpus-old-icelandic") || flunk("the shipped rules file must carry saga-corpus-old-icelandic")
+    rule = akk_rules.find("saga-corpus-old-icelandic") ||
+           flunk("the shipped rules file must carry saga-corpus-old-icelandic")
     assert_equal [%w[saga-corpus], "isl", "work", "approximation"], [rule.sources, rule.code, rule.facet, rule.tier]
     assert_equal ["isl:old"], rule.map.values.uniq
     ["Brennu-Njáls saga", "Egils saga Skalla-Grímssonar", "Laxdæla saga", "Heimskringla"].each do |work|

@@ -106,11 +106,12 @@ module Store
       progress = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label })
       refresh!("coptic-scriptorium", ledger: ledger, progress: progress)
 
-      %w[clarify\ lane translations\ lane token-gloss\ lane annotations\ lane gloss-lines\ lane meaning\ lane]
-        .each do |lane|
-          assert(stages.any? { |label| label.start_with?("index slice: coptic-scriptorium — the #{lane}") },
-                 "no line of its own for the #{lane}: #{stages.inspect}")
-        end
+      lanes = ["clarify lane", "translations lane", "token-gloss lane", "annotations lane", "gloss-lines lane",
+               "meaning lane"]
+      lanes.each do |lane|
+        assert(stages.any? { |label| label.start_with?("index slice: coptic-scriptorium — the #{lane}") },
+               "no line of its own for the #{lane}: #{stages.inspect}")
+      end
     end
 
     # Recording only: the lanes' rows and the announced stage lines are
