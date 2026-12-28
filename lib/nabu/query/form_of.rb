@@ -7,6 +7,7 @@ require_relative "../store/lemma_rollup"
 require_relative "language_aliases"
 require_relative "lemma_key_scope"
 require_relative "form_tables"
+require_relative "published_form_lemma"
 
 module Nabu
   module Query
@@ -29,7 +30,10 @@ module Nabu
     #   passage count is the spelling's count across every language;
     # - the published Sanskrit form–lemma table (nabu-data, precompiled in
     #   db/form-tables.sqlite3 — Query::FormTables), with its part of
-    #   speech, when the lane is fresh and the scope admits Sanskrit.
+    #   speech, when the lane is fresh and the scope admits Sanskrit; and
+    #   the published Greek, Old Norse and Old Irish tables
+    #   (Query::PublishedFormLemma) on the same terms, each under its own
+    #   language.
     #
     # The query folds like `lemma` and `search --lemma` (Normalize.query_forms
     # plus the language's own fold). An ambiguous form lists every lemma
@@ -118,16 +122,29 @@ module Nabu
       # with less than this share of its attestations there is a stray of
       # another language (#drop_noise)
       STRAY_SHARE = 0.05
+      # The languages of the published tables beside Sanskrit, by name
+      # (the unbuilt-table note).
+      # const: one name per PublishedFormLemma lane, not a census
+      PUBLISHED_NAMES = { "grc" => "Ancient Greek", "non" => "Old Norse", "sga" => "Old Irish" }.freeze
 
       INDEX_HINT = "the lemma index's form lookup is not built on this box — " \
                    "`bundle exec rake index:lemma_form_index` builds it (seconds; the next rebuild builds it too)"
       STALE_NOTE = "the surface-form table is flagged stale, so a count may lag the latest sync — " \
                    "`nabu index maintain` settles it"
 
-      def initialize(catalog:, fulltext:, form_tables: nil)
+      # +published+: the Greek, Old Norse and Old Irish tables
+      # (PublishedFormLemma::Shelf or a stand-in); by default the shelf over
+      # the same file as +form_tables+, when that is the instance's.
+      def initialize(catalog:, fulltext:, form_tables: nil, published: :auto)
         @catalog = catalog
         @fulltext = fulltext
         @form_tables = form_tables
+        @published = if published == :auto
+                       form_tables.is_a?(FormTables::Shelf) &&
+                         PublishedFormLemma::Shelf.new(path: form_tables.path, canonical_dir: form_tables.canonical_dir)
+                     else
+                       published
+                     end
       end
 
       def run(form, language: nil)
@@ -310,6 +327,34 @@ module Nabu
       # and the scope admits Sanskrit; a stale or unbuilt lane under an
       # explicit Sanskrit scope is named, never read whole.
       def published_rows(form, language, notes)
+        sanskrit_rows(form, language, notes) + other_published_rows(form, language, notes)
+      end
+
+      # The Greek, Old Norse and Old Irish tables (PublishedFormLemma), each
+      # read under its own language only; an unbuilt or stale one under an
+      # explicit scope is named, never read whole.
+      def other_published_rows(form, language, notes)
+        return [] unless @published
+
+        PublishedFormLemma.lanes_for(language).flat_map do |lane|
+          resolver = @published.resolver(lane)
+          if resolver.nil?
+            state = @published.status(lane)
+            if language && state != :no_source
+              notes << "the published #{PUBLISHED_NAMES.fetch(lane)} form–lemma table is #{state} — " \
+                       "`#{FormTables::BUILD_COMMAND}` builds it"
+            end
+            next []
+          end
+
+          table = PublishedFormLemma::LANES.fetch(lane).name
+          resolver.lookup(form).map do |row|
+            Published.new(table: table, lemma: row.lemma, pos: row.pos, count: row.count)
+          end
+        end
+      end
+
+      def sanskrit_rows(form, language, notes)
         return [] if @form_tables.nil?
         return [] if language && !LanguageAliases.variants(language).include?("san")
 

@@ -222,6 +222,8 @@ module Nabu
         # otherwise.
         timer.stage("form tables")
         form_tables = Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: canonical_dir)
+                                       .merge(Query::PublishedFormLemma.ensure!(path: config.form_tables_path,
+                                                                                canonical_dir: canonical_dir))
         timer.finish!
         Summary.new(honkoku_ndl: honkoku_ndl, timeline: timeline, facets: facets, kinds: kinds,
                     passage_facets: passage_facets, entities: entities, loans: loans, entry_facets: entry_facets,

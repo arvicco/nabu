@@ -31,6 +31,8 @@ module Nabu
       # the reason this module exists. Returns the #ensure! result.
       def form_tables!(config:)
         Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: config.canonical_dir)
+                         .merge(Query::PublishedFormLemma.ensure!(path: config.form_tables_path,
+                                                                  canonical_dir: config.canonical_dir))
       end
 
       # The close's second read path: the form-keyed index on the lemma

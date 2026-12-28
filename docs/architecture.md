@@ -4256,6 +4256,14 @@ tables"), `rake builders:form_tables[force]` alone, and the post-sync hook
 of `nabu-data` and `lila`; each rebuilds only the lanes whose identity
 moved. Because the identity covers every input, the file sits outside the
 derivation fingerprint: building or reading it changes no source stamp.
+The same file holds the published Greek, Old Norse and Old Irish
+form–lemma tables (`Nabu::Query::PublishedFormLemma`: grc, non and sga
+form-lemma, one row per folded form, lemma and word class), self-stamped
+the same way under their own code digest and built by the same paths.
+They answer `nabu lemma FORM` beside the corpus, and the Greek table's
+AGDT word classes give `keywords` its Greek function-word rule
+(`Query::WordClasses`). The Hebrew table is not read: its lemma column is
+the Strong's number, not a citation form.
 
 The remaining features are single-truth projections:
 their internal consumers read the same upstream truth the builders

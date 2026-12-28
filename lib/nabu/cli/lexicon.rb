@@ -588,9 +588,10 @@ module Nabu
       the passages whose lemma rows carry that spelling, the lemma's own
       attestations in the language (gold / silver) and its top sources —
       and the command to open the lemma's card. Read from the lemma index's
-      precompiled form lookup (and, for Sanskrit, the published nabu-data
-      form–lemma table with its part of speech); an ambiguous form lists
-      every lemma. Under --lang, a lemma some source verified (gold) comes
+      precompiled form lookup (and, for Sanskrit, Ancient Greek, Old Norse
+      and Old Irish, the published nabu-data form–lemma tables with their
+      part of speech); an ambiguous form lists every lemma, and lemmatizer
+      noise is set aside by rule and named in a note. Under --lang, a lemma some source verified (gold) comes
       before one only a lemmatizer proposed (silver), then the most
       passages spelled so, taken in the lemma's share of the language (the
       spelling counts are kept across every language); with no --lang the

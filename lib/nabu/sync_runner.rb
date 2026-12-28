@@ -917,8 +917,14 @@ module Nabu
     # mints no documents); the lane rebuilds only when its file or the
     # shaping code moved, so a no-op sync costs a stat.
     def refresh_form_tables(entry)
-      Query::FormTables.refresh_for_slug!(entry.slug, path: @config.form_tables_path,
-                                                      canonical_dir: @config.canonical_dir)
+      result = Query::FormTables.refresh_for_slug!(entry.slug, path: @config.form_tables_path,
+                                                               canonical_dir: @config.canonical_dir)
+      return result unless entry.slug == Query::PublishedFormLemma::SLUG
+
+      # The published Greek, Old Norse and Old Irish form–lemma tables follow
+      # the same module tree.
+      (result || {}).merge(Query::PublishedFormLemma.ensure!(path: @config.form_tables_path,
+                                                             canonical_dir: @config.canonical_dir))
     end
 
     # P42-4: after a BULK load, refresh the query-planner statistics — the

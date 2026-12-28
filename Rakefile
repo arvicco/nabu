@@ -2118,14 +2118,20 @@ namespace :builders do
   # each lane is parsed from its canonical file (nabu-data's form-lemma
   # CSV, the LiLa Turtle dump) into db/form-tables.sqlite3. A fresh lane
   # is kept; [force] rebuilds both.
-  desc "Build define's precompiled Sanskrit and Latin form tables from canonical ([force] rebuilds fresh lanes)"
+  desc "Build the precompiled form tables (define's Sanskrit, Latin and Tibetan; the published Greek, " \
+       "Old Norse and Old Irish form–lemma tables) from canonical ([force] rebuilds fresh lanes)"
   task :form_tables, [:mode] do |_task, args|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
     puts "builders:form_tables → #{config.form_tables_path}"
+    force = args[:mode] == "force"
     result = Nabu::Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: config.canonical_dir,
-                                             force: args[:mode] == "force")
+                                             force: force)
+    # The published Greek, Old Norse and Old Irish form–lemma tables
+    # (Query::PublishedFormLemma) ride the same file and the same task.
+    result = result.merge(Nabu::Query::PublishedFormLemma.ensure!(path: config.form_tables_path,
+                                                                  canonical_dir: config.canonical_dir, force: force))
     puts "builders:form_tables done — #{Nabu::Query::FormTables.summary_line(result)}"
   end
 

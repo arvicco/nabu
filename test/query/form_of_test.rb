@@ -151,6 +151,29 @@ module Query
       end
     end
 
+    # The published Greek, Old Norse and Old Irish tables answer beside the
+    # corpus (Query::PublishedFormLemma), each under its own language; an
+    # unbuilt one under its language's scope is named.
+    def test_the_published_greek_table_answers_with_its_word_class
+      with_corpus do |catalog, fulltext|
+        published = FakeShelf.new(resolver: FakeResolver.new([Nabu::Query::PublishedFormLemma::Row.new(
+          lemma: "λέγω", pos: "verb", count: 801
+        )]))
+        result = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext, published: published)
+                                    .run("ἔλεγε", language: "grc")
+        assert_equal([["λέγω", "verb", 801]], result.published.map { |p| [p.lemma, p.pos, p.count] })
+        assert_match(/grc/, result.published.first.table)
+        latin = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext, published: published)
+                                   .run("tulit", language: "lat")
+        assert_empty latin.published, "a Latin scope reads none of the three"
+
+        unbuilt = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext,
+                                          published: FakeShelf.new(resolver: nil, state: :unbuilt))
+                                     .run("ἔλεγε", language: "grc")
+        assert_match(/published Ancient Greek form–lemma table is unbuilt/, unbuilt.notes.join)
+      end
+    end
+
     FakeResolver = Struct.new(:rows) do
       def lookup(_form) = rows
     end

@@ -1,0 +1,4 @@
+ID,Language_ID,Edition,Form,Lemma,Homonym,Part_Of_Speech,Analysis,Count,Source
+corph-H-t-is-fa89691e47ae,sga,corph,Hít,is,1,,3pl.pres.ind.,1,corph
+corph-as-is-abf3cabaa817,sga,corph,as,is,1,,3sg.pres.ind.rel.,209,corph
+corph-ba-is-6659f5c9b545,sga,corph,ba,is,1,,3sg.pres.subj.,9,corph
