@@ -7353,10 +7353,10 @@ class CLITest < Minitest::Test
 
       out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:a:1]) }
       assert_nil status
-      assert_match(/lect: grc:koi \(probable — rule pap-stage, approximation\)/, out)
+      assert_match(/lect: grc:koi \(probable — rule pap-stage\)$/, out)
 
       out_doc, _err_d, = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:a]) }
-      assert_match(/facets: genre=epitaph \(titsep\?\) · lect=grc:koi \(probable — rule pap-stage, approximation\)/,
+      assert_match(/facets: genre=epitaph \(titsep\?\) · lect=grc:koi \(probable — rule pap-stage\)/,
                    out_doc, "the document facets line glosses the lect facet the same way")
 
       out_b, _err_b, = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b:1]) }
