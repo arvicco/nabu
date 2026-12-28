@@ -79,8 +79,11 @@ module Nabu
     class SefariaLexiconParser
       # A cap for the gloss line (a render convenience, not a census).
       GLOSS_MAX = 160
-      # A trailing homograph numeral on a headword, dropped for the fold.
-      HOMOGRAPH = /\s+[IVX]+\.?\z/
+      # A trailing homograph numeral on a headword, dropped for the fold:
+      # Roman ("אַבָּא I", Jastrow) or superscript ("אָב²", Brown-Driver-Briggs,
+      # Jastrow, Krupnik — 3,270 keys that carried the numeral and missed
+      # define).
+      HOMOGRAPH = /(?:\s+[IVX]+\.?|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\z/
       # The trailing sense segment of a dictionary ref ("…, אָב II 1").
       REF_SEGMENT = /\s+\d+\z/
       # chapter:verse, optionally a range ("12:20", "5:17-18", "1:1-2:3").

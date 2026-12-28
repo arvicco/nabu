@@ -49,6 +49,14 @@ class BdbFullTest < Minitest::Test
     end
   end
 
+  # A homograph's superscript numeral (אַלּוּף²) is display, not key: the
+  # entry is found by the word (BDB's father, אָב², missed define אב).
+  def test_a_superscript_homograph_numeral_drops_out_of_the_fold
+    chief = lexicon_entry("BDB00567")
+    assert_equal "אַלּוּף²", chief.headword
+    assert_equal "אלוף", chief.headword_folded
+  end
+
   # Tanakh refs → the held Masoretic text (oshb) at verse grain.
   def test_tanakh_refs_become_citations_onto_the_held_oshb_text
     rows = lexicon_entry("BDB00201").citations
