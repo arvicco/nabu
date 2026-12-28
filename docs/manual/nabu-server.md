@@ -212,7 +212,9 @@ and descent where the definition states them, and the shelf is named
 Etruscan 𐌅 (v), from the Phoenician character waw"). And where the
 library holds a text about the sign's writing system, it is linked into
 the reader: In Lebor Ogaim (the Ogam Tract, in the Auraicept na n-Éces)
-from every Ogham card, the Old English Rune Poem from every runic card,
+from every Ogham card, the Old English Rune Poem from every runic card
+(and the Norwegian and Icelandic Rune Poems from the younger futhark's,
+the stanza's text and its translation shown under the link),
 opened at the rune's own stanza where the poem has one. The same notes
 are printed by `nabu char` and given by the assistants' sign tool.
 

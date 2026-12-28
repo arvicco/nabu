@@ -37,7 +37,8 @@ module Nabu
         "direction where right to left, and attestation (held passages carrying it, by " \
         "language); where held, `translingual` (English Wiktionary's Translingual entry for " \
         "the sign: definition, the letter's names, values and descent) and `texts` (held texts " \
-        "about the script — In Lebor Ogaim for ogham, the Old English Rune Poem at the rune's " \
+        "about the script — In Lebor Ogaim for ogham, the Old English, Norwegian and Icelandic Rune Poems " \
+        "(each link's `stanza` and `translation` where held) at the rune's " \
         "stanza). A word of a Unicode name (fehu) or words several signs share (`matches`, " \
         "`total`) answer under `as` unicode-name, and also when no other lens answers. " \
         "SIGNS ARE ALSO SEARCHED (kind: \"sign-search\", one counted list grouped by script under " \

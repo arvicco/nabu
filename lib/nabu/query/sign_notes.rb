@@ -20,7 +20,9 @@ module Nabu
     # - +texts+ — the held texts about the sign's writing system
     #   (config/sign_texts.yml, keyed by the script code): In Lebor Ogaim
     #   for ogham, the Old English Rune Poem for the runes, opened at the
-    #   rune's own stanza where the poem has one. A text the catalogue does
+    #   rune's own stanza where the poem has one — and the Norwegian and
+    #   Icelandic Rune Poems likewise — with the stanza's text and, where the
+    #   held passage carries one, its translation. A text the catalogue does
     #   not hold is not linked.
     #
     # One code path: the command line, the assistant tool and the sign
@@ -28,7 +30,7 @@ module Nabu
     class SignNotes
       Translingual = Data.define(:urn, :headword, :definition, :names, :values, :descent, :source,
                                  :source_label)
-      TextLink = Data.define(:title, :urn, :passage, :note)
+      TextLink = Data.define(:title, :urn, :passage, :note, :stanza, :translation)
 
       SHELF = "wiktionary-mul"
       SHELF_LABEL = "English Wiktionary, Translingual section"
@@ -67,9 +69,9 @@ module Nabu
           next unless held?(urn)
 
           line = text.fetch("stanzas", {})[glyph]
-          passage = line && "#{urn}:#{line}"
-          passage = nil if passage && !passage?(passage)
-          TextLink.new(title: text.fetch("title"), urn: urn, passage: passage, note: text["note"])
+          row = line && passage_row("#{urn}:#{line}")
+          TextLink.new(title: text.fetch("title"), urn: urn, passage: row && row[:urn], note: text["note"],
+                       stanza: row && row[:text], translation: row && parse(row[:annotations_json])["translation"])
         end
       end
 
@@ -88,6 +90,8 @@ module Nabu
           lines << "" << "texts about the script:"
           texts.each do |text|
             lines << "  #{text.title} — #{text.note}"
+            lines << "    “#{text.stanza}”" if text.stanza
+            lines << "    translated: #{text.translation}" if text.translation
             lines << "    read: nabu show #{text.passage || text.urn}#{' (its stanza)' if text.passage}"
           end
         end
@@ -123,6 +127,12 @@ module Nabu
 
       def passage?(urn)
         @catalog.table_exists?(:passages) && !@catalog[:passages].where(urn: urn, withdrawn: false).empty?
+      end
+
+      def passage_row(urn)
+        return nil unless @catalog.table_exists?(:passages)
+
+        @catalog[:passages].where(urn: urn, withdrawn: false).select(:urn, :text, :annotations_json).first
       end
     end
   end

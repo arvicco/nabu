@@ -188,7 +188,9 @@ descent where the entry states them (ᚠ: the reconstructed name fehu
 "cattle", /f/, probably from the Etruscan 𐌅 and the Phoenician waw);
 an Ogham card links In Lebor Ogaim, the medieval Irish treatise on the
 ogham letters, and a runic card the Old English Rune Poem, opened at the
-rune's own stanza. Where a sign list the library holds has the sign, the
+rune's own stanza — and, for a rune of the younger futhark, the Norwegian
+and Icelandic Rune Poems, each with the rune's stanza and Bruce Dickins'
+translation of it. Where a sign list the library holds has the sign, the
 card shows what the list says, and a sources line names the list each
 fact comes from: a Linear A card gives the sign's number in SigLA's list,
 its value and logogram name, its Linear B counterpart and how often
