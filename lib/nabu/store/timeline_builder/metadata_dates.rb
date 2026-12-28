@@ -635,7 +635,8 @@ module Nabu
           "ocp" => :structured, # each work's composition span from its introduction (class
           #                       composition, basis introduction) on the version in the
           #                       work's original language; 4Q548's manuscript hand (artifact)
-          "ogham" => :century_prose,
+          "ogham" => :ogham_date, # upstream's typed origDate bounds (notBefore/notAfter), else
+          #                         the century prose of the same element
           "openampd" => :structured, # the header's Julian date (the editors' conversion of the
           #                            Pahlavi date): its year, raw = the Julian prose; the
           #                            Pahlavi date rides date_pahlavi; "Undated" mints none
@@ -1594,6 +1595,28 @@ module Nabu
           [mentions.map(&:first).min, mentions.map(&:last).max, text.strip]
         end
 
+        # ogham: the stone's origDate carries typed bounds on about one in
+        # five records (notBefore="0400" notAfter="0470"), kept verbatim by
+        # the adapter beside the prose; they are the envelope. A bound that
+        # is no year — "0" (there is no year 0, Nabu::Timeline) or none —
+        # leaves the prose to date the stone.
+        def ogham_date(meta)
+          date = meta["date"]
+          return century_prose(meta) unless date.is_a?(Hash)
+
+          from = typed_year(date["notBefore"])
+          to = typed_year(date["notAfter"])
+          return century_prose(meta) unless from && to && from <= to
+
+          [from, to, date["text"] || "#{date['notBefore']}–#{date['notAfter']}"]
+        end
+
+        def typed_year(raw)
+          Nabu::Timeline.parse_year(raw)
+        rescue Nabu::Timeline::InvalidYear
+          nil
+        end
+
         # "first/second half of the Nth century" folds into the
         # early/late vocabulary BEFORE scanning — otherwise "Second"
         # would read as the 2nd century (the syriac-corpus prose,
@@ -1604,10 +1627,15 @@ module Nabu
               .gsub(/middle\s+of\s+(?:the\s+)?/i, "mid ")
         end
 
+        # An optional half word, then a digit or word ordinal; an ordinal
+        # followed by "half" ("First half, or …", "Second half or late fifth
+        # century") qualifies a century, it names none.
+        CENTURY_MENTION = /(?:(early|mid|late)[- ])?(?:(\d{1,2})(?:st|nd|rd|th)\b|\b([A-Za-z]+)\b)(?!\s+half\b)/i
+
         def century_mentions(text)
           text = fold_half_phrases(text)
           found = []
-          text.scan(/(?:(early|mid|late)[- ])?(?:(\d{1,2})(?:st|nd|rd|th)\b|\b([A-Za-z]+)\b)/i) do |half, digit, word|
+          text.scan(CENTURY_MENTION) do |half, digit, word|
             n = digit ? Integer(digit, 10) : ORDINAL_WORDS.index(word.to_s.downcase)
             next if n.nil? || n.zero?
 

@@ -168,11 +168,24 @@ class OghamTest < Minitest::Test
     assert_nil sibling.metadata["related"]
   end
 
-  def test_ogham_is_registered_for_the_century_prose_metadata_dates_shape
-    assert_equal :century_prose, Nabu::Store::TimelineBuilder::MetadataDates::SHAPES["ogham"],
-                 "P104-1 minted the place lane; P108-8 REVISES the date half — the " \
-                 "century-prose grammar bands the 'Fifth century…' texts (places keep " \
-                 "riding the place lane regardless of shape)"
+  def test_ogham_is_registered_for_the_typed_then_century_prose_dates_shape
+    assert_equal :ogham_date, Nabu::Store::TimelineBuilder::MetadataDates::SHAPES["ogham"],
+                 "upstream's typed origDate bounds first, the century-prose grammar for the " \
+                 "'Fifth century…' texts without them (places keep riding the place lane)"
+  end
+
+  # The real I-WAT-042 record: origDate notBefore="0400" notAfter="0475"
+  # with the prose "First half of early second half of the fifth century
+  # A.D." — the typed bounds date the stone (the prose alone read the
+  # "First half" phrases of three live stones as the first century, year 0).
+  def test_the_typed_orig_date_bounds_date_the_stone
+    adapter = Nabu::Adapters::Ogham.new
+    ref = adapter.discover(FIXTURES).to_a.find { |r| r.id == "urn:nabu:ogham:i-wat-042" }
+    meta = adapter.parse(ref).metadata
+    assert_equal "0400", meta.dig("date", "notBefore")
+    nb, na, raw = Nabu::Store::TimelineBuilder::MetadataDates.send(:ogham_date, meta)
+    assert_equal [400, 475], [nb, na]
+    assert_equal "First half of early second half of the fifth century A.D.", raw
   end
 
   # --- registry ---------------------------------------------------------------
