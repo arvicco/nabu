@@ -96,6 +96,16 @@ module Adapters
       assert_equal "that which is established or firm, steadfast decree, statute, ordinance, law", dharma.gloss
     end
 
+    # 2. dharma (L 100471, gloss-slice.xml): a denominative verb, its
+    # grammar ("Nom. P. ˚mati,") before its meaning. The gloss is the
+    # meaning, never the grammar read as one ("Nom. P. ˚mati, to become").
+    def test_a_denominative_gloss_is_its_meaning_not_its_grammar
+      path = File.join(Nabu::TestSupport.fixtures("mw"), "gloss-slice.xml")
+      verb = Nabu::Adapters::MwXmlParser.new.entries(File.foreach(path)).find { |e| e.entry_id == "100471" }
+      assert_equal "to become, law", verb.gloss
+      assert_match(/\ANom\. P\. ˚mati, to become, law/, verb.body.lines[0].sub(/\A\S+ \S+ /, ""))
+    end
+
     # -- the grammar apparatus ----------------------------------------------------
 
     def test_gender_apparatus_decodes_with_feminine_stem_suffix

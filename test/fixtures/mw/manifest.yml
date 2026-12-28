@@ -33,4 +33,4 @@ files:
   - path: gloss-slice.xml
     url: https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/downloads/mwxml.zip
     whole: false
-    trim: gloss slice — 1 record line of 286,530 (L99903, 1. dharma; upstream line 109388) + header/footer; recipe in README.md
+    trim: gloss slice — 2 record lines of 286,530 (L99903, 1. dharma, upstream line 109388; L100471, 2. dharma, upstream line 110012) + header/footer; recipe in README.md

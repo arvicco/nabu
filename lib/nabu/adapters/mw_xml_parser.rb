@@ -108,6 +108,13 @@ module Nabu
       # MW headword, 3,434 meet homograph records (left verbatim), 2,860
       # name no headword (inflected forms, phrase targets).
       CROSSREF_QV_GAP = /\A\s*[,(\[]?\s*\z/
+      # A denominative verb's grammar ahead of its meaning — "Nom. P.
+      # ˚mati, to become, law" (2. dharma), "Nom. Ā. (fr. 1. -ṣṭha) ˚ṣṭhate,
+      # to assemble", "Nom. P. to cover with ice": the pada, parentheses and
+      # the verb form, up to the comma (or the "to") the meaning follows. A
+      # record with no meaning after its form ("Nom. Ā. ˚yate", "Nom. P.
+      # ˚yati = lavam ācaṣṭe") keeps its grammar.
+      DENOMINATIVE = /\ANom\.(?:\s+(?:P\.|Ā\.|and|or|\([^()]*\)|\S*˚\S*|\S+(?:ti|te)))*(?:,\s+|\s+(?=to\s))(?=\S)/
 
       # Parse +lines+ (any Enumerable of record lines — a File enumerator or
       # an unzipped string's each_line) and return DictionaryEntry values in
@@ -192,7 +199,7 @@ module Nabu
         text = body.xpath("div[@n='to']").any? ? verb_gloss(body) : nominal_gloss(body)
         return nil if text.nil?
 
-        cleaned = text.gsub(/\s+/, " ").strip.sub(/[\s,;:.(]+\z/, "")
+        cleaned = text.gsub(/\s+/, " ").strip.sub(DENOMINATIVE, "").sub(/[\s,;:.(]+\z/, "")
         cleaned.empty? ? nil : Nabu::Normalize.nfc(cleaned)
       end
 
