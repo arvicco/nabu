@@ -284,19 +284,6 @@ module Nabu
         out
       end
 
-      # The same per-language totals for one non-gold tier (the automatic
-      # "silver" rows), shown beside the gold count, never summed into it.
-      def tier_language_totals(fulltext, tier:)
-        fulltext[TABLE].where(tier: tier)
-                       .group(:language)
-                       .select(:language, Sequel.function(:sum, :passage_count).as(:count))
-                       .to_h { |row| [row[:language], row[:count].to_i] }
-      end
-
-      def tier_language_total(fulltext, code, tier:)
-        fulltext[TABLE].where(tier: tier, language: code).sum(:passage_count).to_i
-      end
-
       def gold_language_total(fulltext, code)
         totals_or_table(fulltext).where(tier: Indexer::GOLD_TIER, language: code)
                                  .sum(:passage_count).to_i

@@ -349,7 +349,7 @@ module Nabu
       # freq shelf; a pre-tier index has none.
       def silver_lemma_rows(code)
         return 0 unless lemma_index?
-        return Store::LemmaFrequencies.tier_language_total(@fulltext, code, tier: SILVER_TIER) if
+        return silver_frequencies.where(language: code).sum(:passage_count).to_i if
           Store::LemmaFrequencies.available?(@fulltext)
         return 0 unless @fulltext[Store::Indexer::LEMMA_TABLE].columns.include?(:tier)
 
@@ -357,13 +357,20 @@ module Nabu
       end
 
       def silver_language_totals
-        return Store::LemmaFrequencies.tier_language_totals(@fulltext, tier: SILVER_TIER) if
-          Store::LemmaFrequencies.available?(@fulltext)
+        if Store::LemmaFrequencies.available?(@fulltext)
+          return silver_frequencies.group(:language)
+                                   .select(:language, Sequel.function(:sum, :passage_count).as(:count))
+                                   .to_h { |row| [row[:language], row[:count].to_i] }
+        end
         return {} unless @fulltext[Store::Indexer::LEMMA_TABLE].columns.include?(:tier)
 
         @fulltext[Store::Indexer::LEMMA_TABLE].where(tier: SILVER_TIER).group_and_count(:language)
                                               .to_h { |row| [row.fetch(:language), row.fetch(:count)] }
       end
+
+      # The write-time freq shelf's silver rows (read here, so the
+      # fingerprinted store file stays untouched).
+      def silver_frequencies = @fulltext[Store::LemmaFrequencies::TABLE].where(tier: SILVER_TIER)
 
       # The card's lemma line SAYS gold (P26-0): silver (automatic) rows are
       # excluded so the label stays honest. A pre-tier index has no tier
