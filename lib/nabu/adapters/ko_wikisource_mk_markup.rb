@@ -13,9 +13,10 @@ module Nabu
     #                       the Tongguk chŏngun spelling (法{{*|법〮}}); after a
     #                       stretch of Chinese it is the kugyŏl particle
     #                       (曰{{*|호ᄃᆡ}}); in the Kugŭppang it wraps the whole
-    #                       vernacular rendering, set small in the print. The
-    #                       content is kept INLINE where the print sets it —
-    #                       法법〮 — the way the edition reads.
+    #                       vernacular rendering, set small in the print. One
+    #                       syllable right after a hanja is its reading: it
+    #                       leaves the bare text (法) and stays in the keyed
+    #                       form (法법〮); other small type stays in the text.
     #   {{더크게|…}}          the print's large type: the main text, where the
     #                       keyers mark it (the scan pages of the Sŏkpo sangjŏl
     #                       vol. 23, the Wŏrin sŏkpo vol. 25, the Hunmin chŏngŭm
@@ -44,16 +45,21 @@ module Nabu
       LARGE_CLOSE = "\u0014"
       NOTE_OPEN = "\u0015"
       NOTE_CLOSE = "\u0016"
+      READING_OPEN = "\u0017"
+      READING_CLOSE = "\u0018"
       UNIT_SEP = "\u0001"
-      MARKS = [SMALL_OPEN, SMALL_CLOSE, LARGE_OPEN, LARGE_CLOSE, NOTE_OPEN, NOTE_CLOSE, UNIT_SEP].join
+      MARKS = [SMALL_OPEN, SMALL_CLOSE, LARGE_OPEN, LARGE_CLOSE, NOTE_OPEN, NOTE_CLOSE,
+               READING_OPEN, READING_CLOSE, UNIT_SEP].join
 
       BRACKET_OPEN = "【"
       BRACKET_CLOSE = "】"
       CIRCLE = "○"
       ILLEGIBLE = "□"
 
-      # The rendered layers of one unit, and its by-products.
-      Layers = Data.define(:main, :hanmun, :note)
+      # The rendered layers of one unit (hanja bare, as a reader searches
+      # them), the same layers as keyed (each hanja followed by its small-
+      # type reading), and the by-products.
+      Layers = Data.define(:main, :hanmun, :note, :keyed)
       Rendered = Data.define(:text, :sic, :editorial)
 
       SMALL = %w[* 할주].freeze
@@ -71,7 +77,15 @@ module Nabu
 
       # Hangul in any of its blocks: conjoining jamo (and their extensions
       # A and B, where the old letters live), compatibility jamo, syllables.
-      HANGUL = /[ᄀ-ᇿ㄰-㆏ꥠ-꥿가-힣ힰ-퟿]/
+      HANGUL = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7A3\uD7B0-\uD7FF]/
+      # One hangul syllable with its tone dot — a hanja's reading: a
+      # precomposed syllable (with any trailing old final), or an initial-
+      # vowel-final stack of conjoining jamo.
+      PRECOMPOSED = /[\uAC00-\uD7A3][\u11A8-\u11FF\uD7CB-\uD7FB]*/
+      STACK = /[\u1100-\u115F\uA960-\uA97C]+[\u1160-\u11A7\uD7B0-\uD7C6]+[\u11A8-\u11FF\uD7CB-\uD7FB]*/
+      SYLLABLE = /\A(?:#{PRECOMPOSED}|#{STACK})[\u302E\u302F]?\z/
+      LAYERS = %i[main hanmun note].freeze
+      HAN = /\p{Han}/
 
       # +wikitext+ rendered: templates expanded (with layer marks), tags and
       # link markup gone, line-start list/indent markup stripped. Lines are
@@ -123,17 +137,24 @@ module Nabu
 
       # Innermost-out expansion with a brace matcher (templates nest:
       # {{복원|菩{{*|뽕}}薩}}).
-      def expand(text, sic)
+      # +before+ is the character the text follows (a template's argument
+      # follows what preceded the template).
+      def expand(text, sic, before = nil)
         out = +""
+        last = before
         i = 0
         while (start = text.index("{{", i))
-          out << text[i...start]
+          segment = text[i...start]
+          out << segment
+          last = segment[-1] unless segment.empty?
           stop = matching_close(text, start)
           if stop.nil?
             out << text[start..]
             return out
           end
-          out << template(text[(start + 2)...stop], sic)
+          expanded = template(text[(start + 2)...stop], sic, last)
+          out << expanded
+          last = strip_marks(expanded)[-1] || last
           i = stop + 2
         end
         out << text[i..]
@@ -160,14 +181,14 @@ module Nabu
         nil
       end
 
-      def template(body, sic)
+      def template(body, sic, before)
         name, *args = split_args(body)
         name = name.to_s.strip
         key = name.sub(/\A(\S)/) { Regexp.last_match(1).upcase }
         positional = args.grep_v(/\A\s*[^=|{}\[\]]+=/)
-        first = expand(positional[0].to_s, sic)
+        first = expand(positional[0].to_s, sic, before)
         case key
-        when *SMALL then "#{SMALL_OPEN}#{first}#{SMALL_CLOSE}"
+        when *SMALL then small(first, before)
         when *LARGE then "#{LARGE_OPEN}#{first}#{LARGE_CLOSE}"
         when *NOTE then "#{NOTE_OPEN}#{first}#{NOTE_CLOSE}"
         when *ILLEGIBLE_NAMES then ILLEGIBLE
@@ -176,6 +197,14 @@ module Nabu
         when *DROPPED, /\APD-/, %r{\A옛한글/} then ""
         else first # INLINE, and any template not censused: its text argument
         end
+      end
+
+      # Small type: one syllable right after a hanja is that hanja's reading
+      # (marked apart, so the hanja can be read bare); anything else small
+      # (a kugyŏl ending, a rendering set small) stays small text.
+      def small(content, before)
+        reading = before&.match?(HAN) && strip_marks(content).match?(SYLLABLE)
+        reading ? "#{READING_OPEN}#{content}#{READING_CLOSE}" : "#{SMALL_OPEN}#{content}#{SMALL_CLOSE}"
       end
 
       def sic_form(shown, printed, sic)
@@ -279,9 +308,9 @@ module Nabu
       def small_depths(chars)
         depth = 0
         chars.map do |char|
-          depth += 1 if char == SMALL_OPEN
+          depth += 1 if [SMALL_OPEN, READING_OPEN].include?(char)
           here = depth
-          depth -= 1 if char == SMALL_CLOSE && depth.positive?
+          depth -= 1 if [SMALL_CLOSE, READING_CLOSE].include?(char) && depth.positive?
           here
         end
       end
@@ -346,27 +375,46 @@ module Nabu
         classes[from + circle] = nil if circle
       end
 
+      # Per unit and layer two buffers: the bare text (a hanja's reading
+      # left out — except in the Chinese original, where small type is the
+      # kugyŏl and stays) and the text as keyed (readings in).
       def collect(chars, classes, count)
-        buffers = Array.new(count) { { main: +"", hanmun: +"", note: +"" } }
+        buffers = Array.new(count) { LAYERS.to_h { |layer| [layer, [+"", +""]] } }
         unit = 0
         last = nil
+        reading = false
         chars.each_with_index do |char, i|
-          if char == UNIT_SEP
-            unit += 1
-            last = nil
-          elsif char == "\n"
-            buffers[unit].each_value { |buffer| buffer << "\n" }
-            last = nil
-          elsif (layer = classes[i]) && !MARKS.include?(char)
-            buffer = buffers[unit][layer]
-            # Text of another layer came between: the two stretches of this
-            # one are separate words, never glued.
-            buffer << " " if last && last != layer && !buffer.empty? && !buffer.end_with?(" ", "\n")
-            buffer << char
+          case char
+          when UNIT_SEP then (unit += 1) && (last = nil)
+          when "\n" then buffers[unit].each_value { |pair| pair.each { |buffer| buffer << "\n" } } && (last = nil)
+          when READING_OPEN then reading = true
+          when READING_CLOSE then reading = false
+          else
+            layer = classes[i]
+            next if layer.nil? || MARKS.include?(char)
+
+            append(buffers[unit][layer], char, gap: last && last != layer, bare: !reading || layer == :hanmun)
             last = layer
           end
         end
-        buffers.map { |b| Layers.new(main: clean(b[:main]), hanmun: clean(b[:hanmun]), note: clean(b[:note])) }
+        buffers.map { |b| layers_of(b) }
+      end
+
+      # Text of another layer came between: the two stretches of this one
+      # are separate words, never glued.
+      def append(pair, char, gap:, bare:)
+        pair.each_with_index do |buffer, i|
+          next if i.zero? && !bare
+
+          buffer << " " if gap && !buffer.empty? && !buffer.end_with?(" ", "\n")
+          buffer << char
+        end
+      end
+
+      def layers_of(buffers)
+        bare = buffers.transform_values { |pair| clean(pair[0]) }
+        keyed = buffers.transform_values { |pair| clean(pair[1]) }
+        Layers.new(main: bare[:main], hanmun: bare[:hanmun], note: bare[:note], keyed: keyed)
       end
 
       # Each line trimmed and its runs of blanks made one space; empty lines

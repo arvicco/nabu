@@ -40,8 +40,11 @@ never created).
 - **Hanja with readings:** `法{{*|법〮}}` — `{{*}}` redirects to `{{할주}}`,
   the print's small type: the hanja's Tongguk chŏngun reading after it;
   kugyŏl particles after Chinese (`曰{{*|호ᄃᆡ}}`, the Naehun); the whole
-  vernacular rendering in the Kugŭppang ŏnhae. Kept **inline** as the
-  print sets it: `法법〮`.
+  vernacular rendering in the Kugŭppang ŏnhae. A one-syllable reading
+  right after a hanja leaves the passage text (the hanja read bare:
+  `阿耨多羅三藐三菩提法`) and the keyed form, readings in (`法법〮`), rides
+  the `reading` annotation; kugyŏl in the Chinese original and readings
+  typed without the template stay as keyed.
 - **Tone dots and Old Hangul:** 방점 U+302E/U+302F and conjoining-jamo
   stacks (ㆍ U+119E, ㅸ U+112B, ㅿ U+1140, the U+A960/U+D7B0 extension
   blocks) pass byte for byte; NFC leaves them as keyed (the regression
@@ -66,7 +69,7 @@ never created).
 | File | Why |
 |---|---|
 | `pages/yongbieocheonga.json` | the WHOLE Yongbi ŏch'ŏn'ga, wikitext byte-verbatim — all 125 cantos, the three template-marked layers, the `{{머리말}}` machine date, canto 47's plain-hanmun variant and canto 125's headingless-modern variant |
-| `pages/seokbo-sangjeol-20.json` | 석보상절/권20 (revid 415985), trimmed: the header, keyed lines 1–4 (the lost first leaf, `{{복원}}`, the first `【…】`), the last four (a commentary across a line end, the colophon 釋譜詳節第二十) |
+| `pages/seokbo-sangjeol-20.json` | 석보상절/권20 (revid 415985), trimmed: the header, keyed lines 1–4 (the lost first leaf, `{{복원}}`, the first `【…】`), line 30 (the Lotus Sutra's 阿耨多羅三藐三菩提法 whole on one line), the last four (a commentary across a line end, the colophon 釋譜詳節第二十) |
 | `pages/seokbo-sangjeol-23.json` | 석보상절/권23 (revid 418883) with its tag cut to scan pages 3–7: the head title 釋譜詳節 第卄三 (page 3, proofread), pages 4–6 without text, page 7 (large type and commentary) |
 | `pages/hunmin-jeongeum-eonhae.json` | 훈민정음언해 (revid 460083), tag cut to scan pages 3–4: 世宗御製訓民正音, 나랏〮말〯ᄊᆞ미〮 and their glosses |
 | `pages/naehun-seo.json` | 내훈/서 (revid 414426): page 2 (without text), the leaf keyed on the work page with its `<ref>`, page 9 (a `{{sic}}`), the contents section of page 11 |

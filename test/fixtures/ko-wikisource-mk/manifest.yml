@@ -31,7 +31,7 @@ files:
     upstream: https://ko.wikisource.org/wiki/석보상절/권20
     copied: 2026-12-28
     whole: false
-    trim: the header, keyed lines 1–4 and the last four of the 106 (lines 5–102 cut), the licence
+    trim: the header, keyed lines 1–4 and 30 (阿耨多羅三藐三菩提法) and the last four of the 106, the licence
   - path: pages/seokbo-sangjeol-23.json
     refetchable: false
     provenance: api-envelope

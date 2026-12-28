@@ -67,8 +67,11 @@ module Nabu
     # composition), so the registry's date band stages them okm:lmk
     # (1392–1599). The 1632 Tusi ŏnhae is "ko" dated 1632 from its Index's
     # year field: the date band stages it ko:emod (Early Modern Korean,
-    # 1600–1893). Hanja keep their small-type readings inline as the
-    # prints set them (法법〮); kugyŏl particles likewise.
+    # 1600–1893). A hanja's small-type reading (法{{*|법〮}}) leaves the
+    # passage text, so the hanja read bare and a reader finds 法華經; the
+    # text as keyed, readings in (法법〮), rides "reading" (the source's
+    # declared searchable layer). Kugyŏl endings in the Chinese original
+    # stay; readings the keyers typed without the template stay as keyed.
     #
     # == NFC facts (binding; verified empirically, survey P47-s4 + the
     #    2026-08-18 and 2026-12-28 fixture checks)
@@ -516,14 +519,18 @@ module Nabu
       # notes ride the main text (else the unit's first layer).
       def unit_passages(document_ref, work, unit, layer)
         base = "#{document_ref.id}:#{unit.id}"
-        layers = [[layer.hanmun, "#{base}:hanmun", HANMUN_LANGUAGE],
-                  [layer.main, base, work.language],
-                  [layer.note, "#{base}:note", work.language]].reject { |text, _, _| text.empty? }
+        layers = [[:hanmun, "#{base}:hanmun", HANMUN_LANGUAGE],
+                  [:main, base, work.language],
+                  [:note, "#{base}:note", work.language]].reject { |name, _, _| layer.public_send(name).empty? }
         host = layers.find { |_, urn, _| urn == base } || layers.first
-        place = nfc_values(unit.annotations.slice(*PLACE_KEYS))
-        full = nfc_values(unit.annotations)
-        layers.map do |text, urn, language|
-          annotations = urn == host&.at(1) ? full : place
+        place = unit.annotations.slice(*PLACE_KEYS)
+        layers.map do |name, urn, language|
+          text = layer.public_send(name)
+          annotations = urn == host&.at(1) ? unit.annotations.dup : place.dup
+          # The text as keyed, each hanja with its reading (法법〮) — the
+          # passage text carries the hanja bare so a reader finds 法華經.
+          annotations["reading"] = layer.keyed[name] unless layer.keyed[name] == text
+          annotations = nfc_values(annotations)
           lambda do |sequence|
             Nabu::Passage.new(urn: urn, language: language, text: Nabu::Normalize.nfc(text),
                               sequence: sequence, annotations: annotations)

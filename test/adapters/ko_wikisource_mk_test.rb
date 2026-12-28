@@ -146,30 +146,41 @@ class KoWikisourceMkTest < Minitest::Test
   # --- the Sŏkpo sangjŏl, vol. 20 (keyed lines) -------------------------------
 
   def test_the_seokbo_sangjeol_keyed_lines_mint_known_urns
-    assert_equal %w[1 2 3 4 4:note 5 6 6:note 7:note 8], urns("seokbo-sangjeol-20")
+    assert_equal %w[1 2 3 4 4:note 5 5:note 6 7 7:note 8:note 9], urns("seokbo-sangjeol-20")
     assert_equal "석보상절 권20", documents.fetch("seokbo-sangjeol-20").title
   end
 
-  # A known line, fixed from an edition: vol. 20 opens (its first leaf lost)
-  # on the Lotus Sutra's 囑累品 in Kumārajīva's Chinese (T262, ch. 22: "於
-  # 無量百千萬億阿僧祇劫，修習是難得阿耨多羅三藐三菩提法，今以付囑汝等"),
-  # each hanja followed by its reading as the 1447 print sets it.
-  def test_a_known_line_of_the_seokbo_sangjeol_keeps_hanja_with_their_readings
-    line = passage("seokbo-sangjeol-20", 2)
-    assert line.text.start_with?("당羅랑三삼藐막〮三삼菩뽕提똉法법〮을〮 닷가〮 니겨〮 오ᄂᆞᆯ〮 너희ᄃᆞᆯ〮ᄒᆡ〮그ᅌᅦ 付붕〮囑죡〮ᄒᆞ〮노니〮"),
-           line.text
-    hanja = line.text.scan(/\p{Han}/).join
-    assert hanja.start_with?("羅三藐三菩提法付囑"), "the T262 sequence 阿耨多羅三藐三菩提法 … 付囑"
+  # A known line, fixed from an edition: the Lotus Sutra's 藥王菩薩本事品
+  # in Kumārajīva's Chinese (Taishō 262, ch. 23: "善男子！我以佛法囑累於汝，
+  # 及諸菩薩大弟子，并阿耨多羅三藐三菩提法"), as the 1447 print renders it.
+  # The hanja run is the passage text, bare — a reader finds
+  # 阿耨多羅三藐三菩提 — and the keyed form, each hanja with its small-type
+  # reading, rides "reading".
+  def test_a_known_line_of_the_seokbo_sangjeol_reads_its_hanja_bare
+    line = passage("seokbo-sangjeol-20", 5)
+    assert_includes line.text, "喜見菩薩ᄃᆞ려〮 니ᄅᆞ샤〮ᄃᆡ〮 善男子아〮 내〮 佛法으〮로〮 너와〮 諸菩薩 大弟子ᄋᆡ〮그ᅌᅦ " \
+                               "付屬호〮ᄃᆡ〮 阿耨多羅三藐三菩提法 조쳐〮 ᄒᆞ며〮"
+    assert_includes line.annotations["reading"],
+                    "阿ᅙᅡᆼ耨녹〮多당羅랑三삼藐막〮三삼菩뽕提똉法법〮 조쳐〮", "the keyed form, readings and tone dots in"
     assert_equal "okm", line.language
-    assert_equal 2, line.annotations["line"]
+    assert_equal 5, line.annotations["line"]
+  end
+
+  def test_the_volume_opens_on_the_entrusting_of_the_dharma
+    line = passage("seokbo-sangjeol-20", 2)
+    assert line.text.start_with?("당羅三藐三菩提法을〮 닷가〮 니겨〮 오ᄂᆞᆯ〮 너희ᄃᆞᆯ〮ᄒᆡ〮그ᅌᅦ 付囑ᄒᆞ〮노니〮"), line.text
+    assert line.annotations["reading"].start_with?("당羅랑三삼藐막〮三삼菩뽕提똉法법〮을〮"),
+           "the reading of the hanja ending the line before (多 당) is kept where upstream breaks it"
   end
 
   def test_the_volume_colophon_is_its_own_line
-    assert_equal "釋셕〮譜봉〯詳쌰ᇰ節져ᇙ〮第똉〮二ᅀᅵᆼ〮十씹〮", passage("seokbo-sangjeol-20", 8).text
+    colophon = passage("seokbo-sangjeol-20", 9)
+    assert_equal "釋譜詳節第二十", colophon.text
+    assert_equal "釋셕〮譜봉〯詳쌰ᇰ節져ᇙ〮第똉〮二ᅀᅵᆼ〮十씹〮", colophon.annotations["reading"]
   end
 
   # Regression with the real bytes: an Old Hangul jamo sequence with its
-  # tone dots passes through as keyed — "ᄉᆞᆯ〯ᄫᆞ〮샤ᄃᆡ〮" (line 5): s +
+  # tone dots passes through as keyed — "ᄉᆞᆯ〯ᄫᆞ〮샤ᄃᆡ〮" (line 6): s +
   # arae-a + l, the rising dot U+302F, ㅸ (U+112B) + arae-a, the single
   # dot U+302E, a modern syllable, t + arae-a-i (U+11A1), U+302E.
   def test_old_hangul_jamo_and_tone_dots_survive_byte_for_byte
@@ -178,7 +189,7 @@ class KoWikisourceMkTest < Minitest::Test
     assert_equal "e1 84 89 e1 86 9e e1 86 af e3 80 af e1 84 ab e1 86 9e e3 80 ae ec 83 a4 e1 84 83 e1 86 a1 " \
                  "e3 80 ae", word.unpack1("H*").scan(/../).join(" "), "the specimen's own bytes"
     assert_includes raw, word, "upstream keys the word so"
-    line = passage("seokbo-sangjeol-20", 5)
+    line = passage("seokbo-sangjeol-20", 6)
     assert_includes line.text, word, "stored byte for byte: NFC leaves the jamo and the dots as keyed"
     assert_equal word.unpack1("H*"), line.text[line.text.index(word), word.length].unpack1("H*")
     documents.fetch("seokbo-sangjeol-20").each { |p| assert p.text.unicode_normalized?(:nfc), p.urn }
@@ -187,35 +198,37 @@ class KoWikisourceMkTest < Minitest::Test
   def test_the_interlinear_commentary_is_kept_apart_from_the_main_text
     main = passage("seokbo-sangjeol-20", 4)
     note = passage("seokbo-sangjeol-20", "4:note")
-    assert note.text.start_with?("녀〮나ᄆᆞᆫ〮 深심妙묘ᇢ〮ᄒᆞᆫ 法법〮은〮 權꿘敎교ᇢ〮"), note.text
-    refute_includes main.text, "權꿘敎교ᇢ〮", "the 【…】 commentary never mixes into the main text"
+    assert note.text.start_with?("녀〮나ᄆᆞᆫ〮 深妙ᄒᆞᆫ 法은〮 權敎 漸敎ᄅᆞᆯ〮"), note.text
+    refute_includes main.text, "權敎", "the 【…】 commentary never mixes into the main text"
     refute_includes main.text, "【"
     assert_equal "okm", note.language
   end
 
   def test_a_commentary_running_across_a_line_end_stays_commentary
-    assert_equal "잇〮ᄀᆞ자〮ᅌᆞᆫ〮 妙묘ᇢ〮", passage("seokbo-sangjeol-20", "6:note").text
-    assert_equal "音ᅙᅳᆷ菩뽕薩사ᇙ〮品픔〯이〮라〮", passage("seokbo-sangjeol-20", "7:note").text
+    assert_equal "잇〮ᄀᆞ자〮ᅌᆞᆫ〮 妙", passage("seokbo-sangjeol-20", "7:note").text
+    assert_equal "音菩薩品이〮라〮", passage("seokbo-sangjeol-20", "8:note").text
   end
 
   # --- scan pages (the Sŏkpo sangjŏl vol. 23, the Hunmin chŏngŭm ŏnhae) ------
 
   def test_the_large_type_is_the_main_text_and_the_small_type_the_commentary
     title = passage("seokbo-sangjeol-23", 3)
-    assert_equal "釋셕〮譜봉〯詳쌰ᇰ節져ᇙ〮 第똉〮卄ᅀᅵᆸ〮三삼", title.text, "the volume's head title, as printed"
+    assert_equal "釋譜詳節 第卄三", title.text, "the volume's head title, as printed"
+    assert_equal "釋셕〮譜봉〯詳쌰ᇰ節져ᇙ〮 第똉〮卄ᅀᅵᆸ〮三삼", title.annotations["reading"]
     assert_equal 3, title.annotations["page"]
     assert_equal "석보상절 제23.pdf", title.annotations["scan"]
     assert_equal %w[3 7 7:note], urns("seokbo-sangjeol-23"), "pages 4–6 are without text: nothing minted"
     assert_equal "檀딴ᄋᆞᆫ〮 布봉〮施싱오〮 越ᅌᅯᇙ은〮 걷〯낼〯씨〮니〮 貧빈窮꾸ᇰ海ᄒᆡᆼ〯ᄅᆞᆯ〮 걷〯낼〯씨〮라〮",
-                 passage("seokbo-sangjeol-23", "7:note").text
-    assert_includes passage("seokbo-sangjeol-23", 7).text, "信신〮心심檀딴越ᅌᅯᇙ〮이 金금銀ᅌᅳᆫ七치ᇙ〮寶보ᇢ〯",
+                 passage("seokbo-sangjeol-23", "7:note").text, "readings keyed inline (no template) stay as keyed"
+    assert_includes passage("seokbo-sangjeol-23", 7).text, "信心檀越이 金銀七寶",
                     "the main text runs on around the commentary, never glued"
   end
 
   def test_the_hunmin_jeongeum_eonhae_splits_its_text_from_its_glosses
     main = passage("hunmin-jeongeum-eonhae", 3)
     assert_includes main.text, "나랏〮말〯ᄊᆞ미〮", "the famous opening, in large type"
-    assert main.text.start_with?("世솅〮宗조ᇰ御ᅌᅥᆼ〮製졩〮訓훈〮民민正져ᇰ〮音ᅙᅳᆷ")
+    assert main.text.start_with?("世宗御製訓民正音\n國之語音이〮"), main.text
+    assert main.annotations["reading"].start_with?("世솅〮宗조ᇰ御ᅌᅥᆼ〮製졩〮訓훈〮民민正져ᇰ〮音ᅙᅳᆷ")
     note = passage("hunmin-jeongeum-eonhae", "3:note")
     assert note.text.start_with?("製졩〮ᄂᆞᆫ〮글〮지ᅀᅳᆯ〮씨〮니〮"), note.text
     refute_includes main.text, "글〮지ᅀᅳᆯ〮씨〮니〮"
