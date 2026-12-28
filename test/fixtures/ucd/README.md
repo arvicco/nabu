@@ -35,6 +35,14 @@ Twenty real lines, chosen to exercise every shape the read seam
   were appended to `Scripts.txt`, `Blocks.txt`, `DerivedAge.txt`,
   `ScriptExtensions.txt` (`10FB`) and `NamesList.txt` (the chart entries
   of `10900`, `10A0`, `10D0`, `1C90`, `2D00` with their cross-references).
+- The per-system sign lists' cast, appended from the same 17.0.0 files
+  (copied from the synced `canonical/ucd/` tree, 2026-12-28): Linear A
+  `10600` (AB001), `10655` (A301), `106B4` (A502, a composite sign) and
+  `10740` (A701 A, a fraction sign); Linear B `10005` (B001 DA), `10025`
+  (B021 QI) and `10080` (IDEOGRAM B100 MAN), the Linear B counterparts the
+  SigLA sign list names; Old Italic `10308` (THE) and `10320` (NUMERAL
+  ONE), letters the Raetic and Lepontic character lists name. The Linear A
+  ranges were appended to `Scripts.txt` and its block to `Blocks.txt`.
 
 ## Member files (P86-1, owner ruling 2026-08-28 — the useful-context tier)
 

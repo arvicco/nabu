@@ -6,6 +6,7 @@ require_relative "../cdli_sign_readings"
 require_relative "../hieroglyphs"
 require_relative "../catalog_write_lock"
 require_relative "indexer"
+require_relative "sign_lists"
 
 module Nabu
   module Store
@@ -163,8 +164,21 @@ module Nabu
           end
 
           replace!(catalog, parts, wait)
-          Summary.new(rows: staged, parts: parts, seconds: clock - started)
+          problem = sign_lists!(catalog, canonical_dir, parts)
+          Summary.new(rows: staged, parts: parts, seconds: clock - started, problem: problem)
         end
+      end
+
+      # The per-system sign lists ride the same build (Store::SignLists):
+      # their row count joins the parts; a list build that came out empty
+      # where rows were held is the summary's problem (its rows are kept).
+      def sign_lists!(catalog, canonical_dir, parts)
+        return nil unless SignLists.available?(catalog)
+
+        parts["sign lists"] = SignLists.rebuild!(catalog: catalog, canonical_dir: canonical_dir)
+        nil
+      rescue BuilderWrite::EmptyBuild => e
+        e.message
       end
 
       def report_line(summary)

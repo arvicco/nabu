@@ -216,6 +216,18 @@ from every Ogham card, the Old English Rune Poem from every runic card,
 opened at the rune's own stanza where the poem has one. The same notes
 are printed by `nabu char` and given by the assistants' sign tool.
 
+Below them, what the held sign lists say of the sign, one block per list
+and a "Sources:" line naming each list: for a Linear A sign, SigLA's
+number, phonetic value, Latin logogram name, variants, composition, the
+Linear B sign it shares its number with (shown as that sign) and the
+count of its attestations in SigLA's inscriptions; for an Old Italic
+letter, the Raetic (`tir-characters`) and Lepontic (`lexlep-characters`)
+character pages' name, sound and place in the alphabet, with a link to
+the page. A Linear A number (A301, AB08) opens the sign's card; a SigLA
+number no Unicode character encodes (A1000) answers with the list's own
+entry. The lists are filed by the sign search build (`rake
+builders:sign_search`).
+
 Many historic scripts write a sign's number, sound value or traditional
 name into its Unicode name, and the card reads them back out under "What
 the name tells", each with its source: Linear B's Bennett number, sign

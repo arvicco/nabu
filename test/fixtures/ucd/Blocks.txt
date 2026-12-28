@@ -60,3 +60,4 @@ AC00..D7AF; Hangul Syllables
 10000..1007F; Linear B Syllabary
 103A0..103DF; Old Persian
 10900..1091F; Phoenician
+10600..1077F; Linear A

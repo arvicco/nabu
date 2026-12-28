@@ -188,7 +188,13 @@ descent where the entry states them (ᚠ: the reconstructed name fehu
 "cattle", /f/, probably from the Etruscan 𐌅 and the Phoenician waw);
 an Ogham card links In Lebor Ogaim, the medieval Irish treatise on the
 ogham letters, and a runic card the Old English Rune Poem, opened at the
-rune's own stanza. Where the Unicode name states a sign's number, sound
+rune's own stanza. Where a sign list the library holds has the sign, the
+card shows what the list says, and a sources line names the list each
+fact comes from: a Linear A card gives the sign's number in SigLA's list,
+its value and logogram name, its Linear B counterpart and how often
+SigLA's corpus attests it (a number such as A301 or AB08 opens the card);
+an Old Italic letter gives its name, sound and place in the alphabet as
+the Raetic and Lepontic wikis of Vienna file it. Where the Unicode name states a sign's number, sound
 value or traditional name (Linear B 𐀀 B008, a; Ugaritic alpa; runic fehu;
 an Old Turkic letter's vowel class; an Anatolian hieroglyph's Laroche
 number and logogram name), the card shows it as a field with its source.

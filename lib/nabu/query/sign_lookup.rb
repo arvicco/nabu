@@ -9,6 +9,7 @@ require_relative "unicode_card"
 require_relative "sign_search_lens"
 require_relative "han_index_lens"
 require_relative "sign_number_lens"
+require_relative "sign_list_lens"
 
 module Nabu
   module Query
@@ -333,6 +334,7 @@ module Nabu
         UnicodeLens,
         HanIndexLens,
         SignNumberLens,
+        SignListLens,
         *SignSearchLens::LENSES
       ].freeze
 

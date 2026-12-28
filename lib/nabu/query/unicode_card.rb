@@ -8,6 +8,7 @@ require_relative "../sign_values"
 require_relative "../store/indexer"
 require_relative "char"
 require_relative "sign_notes"
+require_relative "sign_list_facts"
 
 module Nabu
   module Query
@@ -42,6 +43,10 @@ module Nabu
     #   (Query::SignNotes): the Translingual Wiktionary entry (name, value,
     #   descent) and the held texts about its script; [] without a
     #   catalogue.
+    # - +sign_lists+ — what the held per-system sign lists say about the
+    #   sign (Query::SignListFacts): its number, name and value in each list
+    #   that holds it, the list's other facts and its corpus count, each row
+    #   naming its list; [] without the sign-list table.
     #
     # Entry points (#run): the glyph; a code point written U+10900 or
     # 0x10900 (a bare number stays a sign-list number); a Unicode name or
@@ -54,7 +59,7 @@ module Nabu
       LanguageCount = Data.define(:code, :name, :passages)
       Attestation = Data.define(:passages, :languages)
       Card = Data.define(:identity, :script_extensions, :bidi, :related, :attestation, :translingual, :texts,
-                         :name_fields)
+                         :name_fields, :sign_lists)
       Result = Data.define(:input, :card, :matches, :total, :nearest)
 
       SOURCE = "ucd"
@@ -87,6 +92,7 @@ module Nabu
         @fulltext = fulltext
         @languages = languages
         @notes = SignNotes.new(catalog: catalog)
+        @lists = SignListFacts.new(catalog: catalog, ucd: ucd)
       end
 
       def run(input)
@@ -120,7 +126,8 @@ module Nabu
           translingual: @notes.translingual(char.glyph),
           texts: @notes.texts(glyph: char.glyph, script_code: identity.script_code),
           name_fields: Nabu::SignNameGrammar.fields(identity.name, aliases: identity.chart_aliases) +
-                       Nabu::SignValues.fields(codepoint)
+                       Nabu::SignValues.fields(codepoint),
+          sign_lists: @lists.for_codepoint(codepoint)
         )
       end
 
@@ -323,6 +330,7 @@ module Nabu
         end
         lines.concat(attestation_lines(card.attestation, identity.glyph))
         lines.concat(SignNotes.text_lines(translingual: card.translingual, texts: card.texts))
+        lines.concat(SignListFacts.text_lines(card.sign_lists))
       end
 
       # The fields the sign's name gives (Nabu::SignNameGrammar), each with

@@ -807,10 +807,12 @@ module Nabu
       end
 
       # The library's own notes on the sign (Query::SignNotes): the
-      # Translingual Wiktionary entry and the held texts about the script.
+      # Translingual Wiktionary entry and the held texts about the script;
+      # then what the held sign lists say of it, with their sources.
       def print_sign_notes(lens)
         Nabu::Query::SignNotes.text_lines(translingual: lens.translingual, texts: lens.texts)
                               .each { |line| say line }
+        Nabu::Query::SignListFacts.text_lines(lens.sign_lists).each { |line| say line }
       end
 
       # The Unicode card's own lines (Query::UnicodeCard) on the glyph's

@@ -733,6 +733,21 @@ sign_search_stamps(key, value)
    -- write window. Read by Query::SignSearch through the sign lookup's
    -- lenses (`nabu char --as component|sense|<language>`, MCP nabu_char,
    -- the sign screen) — one indexed read per search.
+sign_list_entries(list, script, number, number_key, codepoint, name, value, fields, attestations, position)
+   -- index (codepoint), (number_key)
+   -- Migration 080: every sign of every held per-system sign list
+   -- (Nabu::SignLists — SigLA's Linear A list read from
+   -- canonical/sigla/database.js, the Raetic and Lepontic Character
+   -- pages of the tir-characters and lexlep-characters modules), one row
+   -- per (list, sign): its number as the list writes it and folded for
+   -- lookup, the Unicode code point it is encoded at (by the held UCD's
+   -- names), its name, value, the list's other facts (a JSON array of
+   -- [label, value]) and its count in the list's own corpus. Written by
+   -- Store::SignLists through Store::BuilderWrite as one step of the sign
+   -- search build (so `rake builders:sign_search` and every builder pass
+   -- pick a new list up; a builder file). Read by Query::SignListFacts —
+   -- the Unicode card's additive `sign_lists` key and the sign lookup's
+   -- sign-list lens (a list number no Unicode character encodes).
 han_keys(codepoint, field, value, key)   -- index (field, key), (codepoint)
    -- Migration 075: the Unihan fields the dictionary shelf leaves out —
    -- kKangXi, kHanYu, kMorohashi, kSBGY, kGSR (dictionary positions),
