@@ -1312,8 +1312,13 @@ module Nabu
 
       def format_aed_hiero_postings(corpus)
         damaged = corpus["aed_unclear"].to_i.positive? ? ", #{corpus['aed_unclear']} damaged" : ""
-        "#{corpus['aed_signs']} sign(s) in #{corpus['aed_words']} word(s) across " \
-          "#{corpus['aed_texts']} text(s)#{damaged} (aed hieroglyph transcriptions)"
+        line = "#{corpus['aed_signs']} sign(s) in #{corpus['aed_words']} word(s) across " \
+               "#{corpus['aed_texts']} text(s)#{damaged} (aed hieroglyph transcriptions)"
+        return line unless corpus["aed_coded_texts"]
+
+        coded_damaged = corpus["aed_coded_unclear"].to_i.positive? ? ", #{corpus['aed_coded_unclear']} damaged" : ""
+        "#{line}; #{corpus['aed_coded_signs']} more sign(s) in #{corpus['aed_coded_words']} word(s) across " \
+          "#{corpus['aed_coded_texts']} text(s)#{coded_damaged}, written as the code #{corpus['aed_coded_code']}"
       end
 
       # The Edubba overlay section (P72-6). The certainty grade is
