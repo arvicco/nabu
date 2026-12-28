@@ -2,6 +2,7 @@
 
 require_relative "../normalize"
 require_relative "match_mark"
+require_relative "fold_map"
 
 module Nabu
   module Query
@@ -97,17 +98,18 @@ module Nabu
       def build(text:, language:, terms:, exact: false, word: false, preferred: [], rarest_first: false)
         exempt = Nabu::Normalize.nfc_exempt?(language)
         display = normalized_display(text, exempt: exempt)
-        finder = occurrence_finder(display, language, exact: exact, exempt: exempt)
-        found = exact ? [] : preferred.zip(located(display, finder, preferred, word: word, exact: exact, keep: true))
+        chars = display.chars
+        finder = occurrence_finder(display, chars, language, exact: exact, exempt: exempt)
+        found = exact ? [] : preferred.zip(located(chars, finder, preferred, word: word, exact: exact, keep: true))
         found = found.reject { |_, spans| spans.empty? }
         phrases = found.map(&:last)
         terms = outside_phrases(terms, found.map(&:first), language) unless found.empty?
-        words = located(display, finder, terms, word: word, exact: exact)
+        words = located(chars, finder, terms, word: word, exact: exact)
         anchor = phrases.first&.first ||
                  (rarest_first ? words.first&.first : words.filter_map(&:first).min_by(&:first))
         return leading(display) unless anchor
 
-        render_marked(display, anchor, phrases + words)
+        render_marked(chars, anchor, phrases + words)
       end
 
       # The query's "quoted phrases", each whole — the +preferred+ locators.
@@ -126,10 +128,12 @@ module Nabu
 
       # Each locatable term's occurrence spans (sorted), the terms that
       # locate nowhere dropped (+keep+: kept as [], one entry per term), in
-      # the order given.
-      def located(display, finder, terms, word:, exact:, keep: false)
+      # the order given. +chars+ is the display text's characters, read
+      # once per snippet: every test below indexes them, never the string
+      # (a character index into a UTF-8 string walks it from its start).
+      def located(chars, finder, terms, word:, exact:, keep: false)
         terms.filter_map do |term|
-          spans = term_spans(display, finder, term.to_s, word: word, exact: exact)
+          spans = term_spans(chars, finder, term.to_s, word: word, exact: exact)
           spans if keep || !spans.empty?
         end
       end
@@ -139,25 +143,25 @@ module Nabu
       # word's end); otherwise, unless +word+ asks for whole words only, the
       # occurrences inside other words that the script or the word's length
       # allows (NO_WORD_BREAK, INSIDE_WORD_MIN).
-      def term_spans(display, finder, term, word:, exact:)
+      def term_spans(chars, finder, term, word:, exact:)
         prefix = !exact && term.end_with?("*")
         stem = prefix ? term.sub(/\*+\z/, "") : term
         return [] if stem.empty?
 
         spans = finder.call(stem)
-        spans = spans.map { |start, finish| [start, word_end(display, finish)] } if prefix
+        spans = spans.map { |start, finish| [start, word_end(chars, finish)] } if prefix
         bounded = spans.select do |start, finish|
-          prefix ? left_bounded?(display, start) : word_bounded?(display, start, finish)
+          prefix ? left_bounded?(chars, start) : word_bounded?(chars, start, finish)
         end
         return bounded if word || bounded.any?
 
-        spans.select { |start, finish| finish - start >= INSIDE_WORD_MIN || display[start].match?(NO_WORD_BREAK) }
+        spans.select { |start, finish| finish - start >= INSIDE_WORD_MIN || chars[start].match?(NO_WORD_BREAK) }
       end
 
       # A callable: stem → every [start, finish) span of it in +display+,
       # located through the index's fold (mapped back onto the stored
       # glyphs) or, +exact+, literally in the NFC text.
-      def occurrence_finder(display, language, exact:, exempt:)
+      def occurrence_finder(display, chars, language, exact:, exempt:)
         if exact
           haystack = exempt ? Nabu::Normalize.nfc(display) : display
           lambda do |stem|
@@ -165,15 +169,15 @@ module Nabu
             occurrences(haystack, needle).map { |index| [index, index + needle.length] }
           end
         else
-          folded, map = Nabu::Normalize.fold_with_map(display, language: language)
+          folded, map = FoldMap.fold_with_map(display, language: language, nfc: !exempt)
           joined = nil
           lambda do |stem|
             needles = folded_needles(stem, language)
-            spans = folded_spans(display, folded, map, needles)
+            spans = folded_spans(chars, folded, map, needles)
             next spans unless spans.empty?
 
             joined ||= without_split_marks(folded, map)
-            folded_spans(display, *joined, needles).map { |span| balanced(display, span) }.uniq
+            folded_spans(chars, *joined, needles).map { |span| balanced(chars, span) }.uniq
           end
         end
       end
@@ -187,10 +191,10 @@ module Nabu
          *Nabu::Normalize.query_forms(stem)].uniq.reject(&:empty?)
       end
 
-      def folded_spans(display, folded, map, needles)
+      def folded_spans(chars, folded, map, needles)
         needles.flat_map do |needle|
           occurrences(folded, needle).map do |index|
-            [map[index], extend_over_marks(display, map[index + needle.length - 1] + 1)]
+            [map[index], extend_over_marks(chars, map[index + needle.length - 1] + 1)]
           end
         end.uniq.sort
       end
@@ -210,8 +214,7 @@ module Nabu
 
       # A span read across split marks, widened so a bracket it opens or
       # closes is marked with its pair: (λ)όγος, never (⟪λ)όγος⟫.
-      def balanced(display, (start, finish))
-        chars = display.chars
+      def balanced(chars, (start, finish))
         OPENERS.each do |closer, opener|
           inside = chars[start...finish]
           finish += 1 if inside.count(opener) > inside.count(closer) && chars[finish] == closer
@@ -220,30 +223,43 @@ module Nabu
         [start, finish]
       end
 
+      # Every character index at which +needle+ starts in +haystack+,
+      # overlapping occurrences included, in order. Found by byte seeks and
+      # turned into character indices in one forward pass, so the work is
+      # linear in the text: a character offset handed to String#index on a
+      # UTF-8 string is walked from the start at every call, which made a
+      # common word in a book-length passage cost the length times the
+      # occurrences (Greek καί in a chronicle of a million characters:
+      # minutes). UTF-8 is self-synchronizing, so a byte match of a whole
+      # needle always starts on a character.
       def occurrences(haystack, needle)
         return [] if needle.empty?
 
+        step = needle[0].bytesize
         found = []
-        from = 0
-        while (index = haystack.index(needle, from))
-          found << index
-          from = index + 1
+        byte = 0
+        char = 0
+        counted = 0
+        while (at = haystack.byteindex(needle, byte))
+          char += haystack.byteslice(counted, at - counted).length
+          counted = at
+          found << char
+          byte = at + step
         end
         found
       end
 
-      def left_bounded?(display, start) = start.zero? || !word_char?(display[start - 1])
+      def left_bounded?(chars, start) = start.zero? || !word_char?(chars[start - 1])
 
-      def word_end(display, finish)
-        finish += 1 while finish < display.length && word_char?(display[finish])
+      def word_end(chars, finish)
+        finish += 1 while finish < chars.length && word_char?(chars[finish])
         finish
       end
 
       # The window round +anchor+ with every span inside it marked: claimed
       # in the order given (phrases, then the words), none overlapping one
       # already claimed.
-      def render_marked(display, anchor, groups)
-        chars = display.chars
+      def render_marked(chars, anchor, groups)
         left = [anchor.first - CONTEXT, 0].max
         right = [anchor.last + CONTEXT, chars.length].min
         claimed = []
@@ -286,17 +302,18 @@ module Nabu
       def word_match?(text:, language:, terms:, exact:)
         exempt = Nabu::Normalize.nfc_exempt?(language)
         display = normalized_display(text, exempt: exempt)
+        chars = display.chars
         if exact
           haystack = exempt ? Nabu::Normalize.nfc(display) : display
           terms.all? do |term|
             needle = Nabu::Normalize.nfc(term.to_s)
-            needle.empty? || earliest_literal_span(display, haystack, needle, word: true)
+            needle.empty? || earliest_literal_span(chars, haystack, needle, word: true)
           end
         else
-          folded, map = Nabu::Normalize.fold_with_map(display, language: language)
+          folded, map = FoldMap.fold_with_map(display, language: language, nfc: !exempt)
           terms.all? do |term|
             needle = Nabu::Normalize.search_form(term, language: language)
-            needle.empty? || earliest_folded_span(display, folded, map, needle, word: true)
+            needle.empty? || earliest_folded_span(chars, folded, map, needle, word: true)
           end
         end
       end
@@ -313,13 +330,14 @@ module Nabu
       # mapped back through fold_with_map; nil when no term folds into the text
       # (or, under +word:+, when no occurrence stands as a whole word).
       def locate_folded(display, terms, language, word: false)
-        folded, map = Nabu::Normalize.fold_with_map(display, language: language)
+        folded, map = FoldMap.fold_with_map(display, language: language)
+        chars = display.chars
         best = nil
         terms.each do |term|
           needle = Nabu::Normalize.search_form(term, language: language)
           next if needle.empty?
 
-          span = earliest_folded_span(display, folded, map, needle, word: word)
+          span = earliest_folded_span(chars, folded, map, needle, word: word)
           best = span if span && (best.nil? || span.first < best.first)
         end
         best
@@ -328,14 +346,11 @@ module Nabu
       # The earliest [start, finish) STORED span where +needle+ (a folded form)
       # occurs in +folded+, mapped back onto +display+; under +word:+ the
       # earliest such occurrence that stands as a whole word. nil when none.
-      def earliest_folded_span(display, folded, map, needle, word:)
-        from = 0
-        while (index = folded.index(needle, from))
+      def earliest_folded_span(chars, folded, map, needle, word:)
+        occurrences(folded, needle).each do |index|
           start = map[index]
-          finish = extend_over_marks(display, map[index + needle.length - 1] + 1)
-          return [start, finish] if !word || word_bounded?(display, start, finish)
-
-          from = index + 1
+          finish = extend_over_marks(chars, map[index + needle.length - 1] + 1)
+          return [start, finish] if !word || word_bounded?(chars, start, finish)
         end
         nil
       end
@@ -347,12 +362,13 @@ module Nabu
       # Masoretic mark order by locating in an NFC copy of the display.
       def locate_literal(display, terms, exempt:, word: false)
         haystack = exempt ? Nabu::Normalize.nfc(display) : display
+        chars = display.chars
         best = nil
         terms.each do |term|
           needle = Nabu::Normalize.nfc(term.to_s)
           next if needle.empty?
 
-          span = earliest_literal_span(display, haystack, needle, word: word)
+          span = earliest_literal_span(chars, haystack, needle, word: word)
           best = span if span && (best.nil? || span.first < best.first)
         end
         best
@@ -362,21 +378,17 @@ module Nabu
       # +haystack+ (an index into +display+); under +word:+ the earliest whole-
       # word occurrence. haystack may be an NFC copy of a byte-verbatim display,
       # but Hebrew NFC preserves length, so the index is a valid display index.
-      def earliest_literal_span(display, haystack, needle, word:)
-        from = 0
-        while (index = haystack.index(needle, from))
+      def earliest_literal_span(chars, haystack, needle, word:)
+        occurrences(haystack, needle).each do |index|
           finish = index + needle.length
-          return [index, finish] if !word || word_bounded?(display, index, finish)
-
-          from = index + 1
+          return [index, finish] if !word || word_bounded?(chars, index, finish)
         end
         nil
       end
 
       # A [start, finish) span stands as a whole word when neither side abuts a
       # word constituent — start/end of text or a non-word char on each flank.
-      def word_bounded?(display, start, finish)
-        chars = display.chars
+      def word_bounded?(chars, start, finish)
         left_ok = start.zero? || !word_char?(chars[start - 1])
         right_ok = finish >= chars.length || !word_char?(chars[finish])
         left_ok && right_ok
@@ -386,8 +398,8 @@ module Nabu
         char&.match?(WORD_CHAR) || false
       end
 
-      def extend_over_marks(display, finish)
-        chars = display.chars
+      # +chars+: the display's characters (read once by the caller).
+      def extend_over_marks(chars, finish)
         finish += 1 while finish < chars.length && chars[finish].match?(COMBINING_MARK)
         finish
       end

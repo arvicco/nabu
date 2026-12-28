@@ -492,8 +492,11 @@ module Nabu
         precedence = plain && Query::Precedence.phrase(term, args["lang"])
         fetch = (offset + limit + 1) *
                 [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
+        # The hits past the page are read for the rule only: their snippets
+        # are built for the hits shown (Search#with_snippets).
+        deferred = precedence && !by_work
         results, incomplete, rank_note, meter_note, words_note, word_grain, place_note, date_note, searcher =
-          run_search(mode, term, catalog: catalog, fulltext: fulltext, near: near,
+          run_search(mode, term, catalog: catalog, fulltext: fulltext, near: near, snippets: !deferred,
                                  window: window, lang: args["lang"], license: license,
                                  limit: fetch, morph: morph, from: from, to: to, place: place,
                                  kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern, words: words,
@@ -508,6 +511,7 @@ module Nabu
                                                          precedence: precedence && rank_note.nil?, by_work: by_work,
                                                          searcher: searcher, admit: admit)
         results = results.drop(offset)
+        results = searcher.with_snippets(results) if deferred
         groups = groups&.drop(offset)
         if with_total
           counted_tier = plain ? lane_tier_scope(args, source, catalog) : tier_scope
@@ -1244,7 +1248,7 @@ module Nabu
       def run_search(mode, term, catalog:, fulltext:, lang:, license:, limit:, near: nil, window: nil, morph: nil,
                      from: nil, to: nil, place: nil, kind: nil, facets: nil, meter: nil, meter_pattern: nil,
                      words: false, lect: nil, lects: nil, script: nil, date_basis: nil, gloss: nil,
-                     source: nil, sources: nil, scan: false, sort: nil, exclude: [], tier_scope: nil)
+                     source: nil, sources: nil, scan: false, sort: nil, exclude: [], tier_scope: nil, snippets: true)
         # kind is one more named facet (the CLI's facet_filters shape); an
         # explicit kind arg wins over a facets "kind" key.
         facets = (facets || {}).merge(kind ? { "kind" => kind } : {})
@@ -1284,7 +1288,7 @@ module Nabu
                                 from: from, to: to, place: place, script: script, date_basis: date_basis,
                                 facets: facets.empty? ? nil : facets,
                                 meter: meter, meter_pattern: meter_pattern, words: words, lect: lect,
-                                source: source, sources: sources), searcher]
+                                source: source, sources: sources, snippets: snippets), searcher]
           end
         rank_note = searcher.respond_to?(:rank_note) ? searcher.rank_note : nil
         meter_note = searcher.respond_to?(:meter_note) ? searcher.meter_note : nil

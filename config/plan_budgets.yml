@@ -109,6 +109,11 @@ surfaces:
       - [search, --lemma, λέγω, --lang, grc, --count, --tier, all]
       - [search, --fuzzy, λογο, --tier, print, --limit, 2]
       - [search, --annotations, word, --tier, print, --limit, 2]
+      # three words, two of them very common (καί, ὁ), held as a phrase
+      # by two passages at every scale (the precedence rule engages): the
+      # page builds the shown hits' snippets only
+      - [search, "καὶ ὁ λόγος", --limit, 2]
+      - [search, "καὶ ὁ λόγος", --tier, all, --limit, 2]
       # the term-less browse by place: walked from the place's documents
       - [search, --place, "oxyrhynch%", --limit, 2]
       - [search, --place, "pleiades:736983", --limit, 2]

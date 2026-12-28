@@ -774,7 +774,10 @@ module Nabu
         precedence = Nabu::Query::Precedence.phrase(query, options[:lang]) && !options[:exact] && !options[:word]
         fetch = limit * [options[:by_work] ? BY_WORK_FETCH : 1,
                          precedence ? Nabu::Query::Precedence::SEARCH_FETCH : 1].max
-        results = searcher.run(query, lang: options[:lang], license: options[:license],
+        # The hits past the page are read for the rule only: their
+        # snippets are built for the hits shown (Search#with_snippets).
+        deferred = precedence && !options[:by_work]
+        results = searcher.run(query, lang: options[:lang], license: options[:license], snippets: !deferred,
                                       limit: fetch,
                                       from: from, to: to, place: place,
                                       date_basis: date_basis_filter,
@@ -792,6 +795,7 @@ module Nabu
         end
         groups = by_work_groups(catalog, copies, results, limit) if options[:by_work]
         results = groups ? groups.map(&:hit) : results.first(limit)
+        results = searcher.with_snippets(results) if deferred
         print_search_results(results, facets: facets, query: query, loans: loans, axis: axis_names,
                                       incomplete: searcher.incomplete_hint, exact: options[:exact],
                                       word: options[:word], rank_note: searcher.rank_note,

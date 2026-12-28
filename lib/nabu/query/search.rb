@@ -10,6 +10,7 @@ require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
 require_relative "tier_scope"
 require_relative "snippet_elsewhere"
+require_relative "fold_map"
 require_relative "colonial_spelling"
 require_relative "tibetan_romanization"
 require_relative "lect_filter"
@@ -413,8 +414,9 @@ module Nabu
               facets: nil, source: nil, sources: nil, loans: nil, meter: nil, meter_pattern: nil,
               exact: false, word: false, words: false, lect: nil, script: nil, within: nil,
               date_basis: nil, scan_ceiling: SCAN_CEILING, walk_ceiling: WALK_CEILING,
-              ubiquity_threshold: self.class.ubiquity_threshold)
+              ubiquity_threshold: self.class.ubiquity_threshold, snippets: true)
         reset_notes
+        @snippet_run = { query: query, exact: exact, word: word, deferred: !snippets }
         raise Nabu::Error, WORD_REFUSAL if word && self.class.word_refusal_for(query)
 
         refuse_pattern!(query)
@@ -440,7 +442,27 @@ module Nabu
         page = word_grain_page(page, query) if words
         note_meter(meter, meter_pattern, empty: page.empty?)
         @folded_run = { query: query, variants: variants, filters: filters } unless exact || word || words
-        page.map { |row| build_result(row, query, exact: exact, word: word) }
+        page.map { |row| build_result(row, query, exact: exact, word: word, snippet: snippets) }
+      end
+
+      # +results+ of the last #run with their snippets (and the words the
+      # snippet leaves out) built — for a run made with +snippets: false+.
+      # A caller that reads more hits than it shows (the precedence rule's
+      # fetch of five hits per hit shown) builds the snippets of the hits it
+      # shows only: a snippet locates every query word in the passage's
+      # whole stored text, and a hit may be a book filed as one passage (a
+      # million characters). Results that carry a snippet are returned as
+      # they are.
+      def with_snippets(results)
+        run = @snippet_run or return results
+        results.map do |result|
+          next result unless result.snippet.nil?
+
+          row = { text: result.text, language: result.language }
+          shown = stored_snippet(row, run.fetch(:query), exact: run.fetch(:exact), word: run.fetch(:word))
+          result.with(snippet: shown, elsewhere: SnippetElsewhere.words(snippet: shown, query: run.fetch(:query),
+                                                                        language: result.language))
+        end
       end
 
       # The precedence rule's reach past the ranked page
@@ -460,13 +482,15 @@ module Nabu
       end
 
       # +passage_ids+ as Results of the last folded #run (its query's
-      # snippet, its filters), in the given order; [] when none ran.
+      # snippet, its filters), in the given order; [] when none ran. A run
+      # made with +snippets: false+ defers these snippets too (#with_snippets).
       def results_for(passage_ids)
         run = @folded_run or return []
         rows = catalog_rows(passage_ids, **catalog_side_filters(run.fetch(:filters)))
                .to_h { |row| [row.fetch(:passage_id), row] }
+        snippet = !@snippet_run&.fetch(:deferred)
         passage_ids.filter_map { |id| rows[id] }
-                   .map { |row| build_result(row, run.fetch(:query), exact: false, word: false) }
+                   .map { |row| build_result(row, run.fetch(:query), exact: false, word: false, snippet: snippet) }
       end
 
       # The total of +query+'s matches under the filters (`search --count`):
@@ -2104,16 +2128,14 @@ module Nabu
         needle = Nabu::Normalize.search_form(query.to_s, language: language)
         return false if needle.empty?
 
-        folded, map = Nabu::Normalize.fold_with_map(display, language: language)
+        folded, map = FoldMap.fold_with_map(display, language: language)
+        chars = display.chars
         boundaries = nil
-        from = 0
-        while (index = folded.index(needle, from))
+        StoredSnippet.occurrences(folded, needle).each do |index|
           boundaries ||= word_boundaries(seam, display)
           start = map[index]
-          finish = StoredSnippet.extend_over_marks(display, map[index + needle.length - 1] + 1)
-          return true if word_grain_aligned?(display, boundaries, start, finish)
-
-          from = index + 1
+          finish = StoredSnippet.extend_over_marks(chars, map[index + needle.length - 1] + 1)
+          return true if word_grain_aligned?(chars, boundaries, start, finish)
         end
         false
       end
@@ -2132,10 +2154,10 @@ module Nabu
       # — directly, or after skipping a tsheg run: tokens keep their trailing
       # tsheg, so a query that (normally) omits the word's final tsheg ends
       # one tsheg short of the boundary and must still count as the word.
-      def word_grain_aligned?(display, boundaries, start, finish)
+      def word_grain_aligned?(chars, boundaries, start, finish)
         return false unless boundaries[start]
 
-        finish += 1 while !boundaries[finish] && display[finish]&.match?(Nabu::TibetanSegmenter::TSHEG)
+        finish += 1 while !boundaries[finish] && chars[finish]&.match?(Nabu::TibetanSegmenter::TSHEG)
         boundaries[finish] || false
       end
 
