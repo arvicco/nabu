@@ -635,6 +635,7 @@ module Nabu
         query = query.to_s.strip
         tier_lane_refused!(query) if options[:tier]
         staged_lane_refused! if Nabu::Query::LanguageStage.staged?(options[:lang])
+        held_language_input
         by_work_conflicts!(query) if options[:by_work]
         if options[:similar]
           similar_lane_conflicts!(query)
@@ -933,6 +934,23 @@ module Nabu
         overrides = decoded.except("query")
         self.options = Thor::CoreExt::HashWithIndifferentAccess.new(options.merge(overrides)).freeze
         decoded.fetch("query", query)
+      end
+
+      # A --lang the library holds no text in reads the language it
+      # descends from (Query::HeldLanguage: --lang bo, modern Tibetan,
+      # reads Classical Tibetan), said in one line before the hits; the
+      # replaced code stands in for --lang on every lane below.
+      def held_language_input
+        return if options[:lang].nil?
+
+        catalog = open_catalog(Nabu::Config.load)
+        fallback = Nabu::Query::HeldLanguage.fallback(catalog, options[:lang])
+        return if fallback.nil?
+
+        say fallback.note
+        self.options = Thor::CoreExt::HashWithIndifferentAccess.new(options.merge("lang" => fallback.code)).freeze
+      ensure
+        catalog&.disconnect
       end
 
       # Reject an unknown --license up front (before opening any db) with the

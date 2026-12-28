@@ -391,10 +391,35 @@ module Nabu
       # run the lane on the Greek, and echo the decode in a present-only
       # `betacode` key (flag off: the frozen payload, byte-identical).
       def search(args)
+        fallback = held_language(args)
+        return held_language_note(search(args.merge("lang" => fallback.code)), fallback) if fallback
+
         decoded = betacode_terms(args)
         return search_lanes(args) if decoded.nil?
 
         echo_betacode(search_lanes(args.merge(decoded).except("betacode")), decoded)
+      end
+
+      # A lang the library holds no text in reads the language it descends
+      # from (Query::HeldLanguage, as the command line does); nil otherwise.
+      def held_language(args)
+        lang = args["lang"]
+        return nil unless lang.is_a?(String) && !lang.strip.empty?
+
+        catalog = resolve(@catalog) or return nil
+        Query::HeldLanguage.fallback(catalog, lang)
+      end
+
+      # The fallback said in a present-only `language_note` key (a
+      # plain-text answer is prefixed instead).
+      def held_language_note(result, fallback)
+        text = result[:content].fetch(0).fetch(:text)
+        payload = JSON.parse(text)
+        return result unless payload.is_a?(Hash)
+
+        json(payload.merge("language_note" => fallback.note))
+      rescue JSON::ParserError
+        note("#{fallback.note} — #{text}")
       end
 
       # {term key => Greek} for a betacode: true call, nil when the flag is
