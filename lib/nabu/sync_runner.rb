@@ -1388,7 +1388,8 @@ module Nabu
                                          on_document: progress&.method(:load_tick))
       Store::StageTimings.record!(@ledger, kind: "sync", scope: source.slug, stage: "load",
                                            seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started,
-                                           rows: report.added + report.updated + report.skipped)
+                                           rows: report.added + report.updated + report.skipped,
+                                           written: report.added + report.updated)
       report
     end
 

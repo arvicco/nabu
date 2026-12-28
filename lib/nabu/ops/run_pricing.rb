@@ -7,6 +7,7 @@ require_relative "../errors"
 require_relative "../eta"
 require_relative "../paced_crawl"
 require_relative "../store/stage_timings"
+require_relative "load_cost"
 
 module Nabu
   module Ops
@@ -310,12 +311,14 @@ module Nabu
       # only when the measurement could not be taken. +index+: the index
       # step's IndexForecast when one could be scaled (a crawl's measured
       # backlog), else nil.
-      def load(ledger:, slug:, measure:, rates:, passages: nil, index: nil)
+      # +added+: the documents a crawl fetched since the last load (the
+      # load's backlog), when measured.
+      def load(ledger:, slug:, measure:, rates:, passages: nil, index: nil, added: nil)
         last = last_row(ledger, slug, "load")
         return first_load(slug: slug, measure: measure, rates: rates, passages: passages) if last.nil?
 
         reload(ledger: ledger, slug: slug, last: last, measure: measure, rates: rates, passages: passages,
-               index: index)
+               index: index, added: added)
       end
 
       # A first load: parse + P × load_p50 (the write allowance) + P ×
@@ -353,8 +356,8 @@ module Nabu
       # A re-load: the scope's last sync — its load stage scaled by the
       # documents measured now, its other stages but the index and
       # analyze as recorded — plus the index step and analyze_p75.
-      def reload(ledger:, slug:, last:, measure:, rates:, passages: nil, index: nil)
-        load_seconds, load_words = scaled_load(last, measure)
+      def reload(ledger:, slug:, last:, measure:, rates:, passages: nil, index: nil, added: nil)
+        load_seconds, load_words = scaled_load(last, measure, ledger: ledger, slug: slug, added: added)
         others = last_sync_stages(ledger, slug, last[:id])
         other_seconds = others.sum { |row| row[:seconds].to_f }
         index_seconds, index_words, whole = index_step(ledger, slug, measure, rates, passages, index)
@@ -368,8 +371,30 @@ module Nabu
         Price.new(seconds: seconds, note: note, whole_index: whole, changes: changes(measure, count))
       end
 
-      def scaled_load(last, measure)
+      # The load stage of a re-load. With the documents it will write known
+      # (+added+: the backlog a crawl fetched since the last load) and the
+      # source's recorded loads fitted (LoadCost), the fit prices the
+      # documents read and written apart; else the last load scaled by the
+      # documents read now — measured, or the last count plus +added+ when
+      # no measurement was taken (a queued load started by its id); else
+      # the last run, said so.
+      def scaled_load(last, measure, ledger: nil, slug: nil, added: nil)
         recorded = "load #{span(last[:seconds])}"
+        held = last[:rows].to_i
+        read = if measure.taken? then measure.documents
+               elsif added && held.positive? then held + added
+               end
+        fit = read && added && ledger && LoadCost.fit(ledger, slug: slug)
+        if fit
+          seconds = fit.seconds(read: read, written: added)
+          return [seconds, "load #{span(seconds)} for #{commas(read)} documents read and the #{commas(added)} " \
+                           "fetched since written (#{fit.describe})"]
+        end
+        if !measure.taken? && read
+          seconds = last[:seconds].to_f * read / held
+          return [seconds, "#{recorded} over #{commas(held)} documents scaled to #{commas(read)} (those + the " \
+                           "#{commas(added)} fetched since) = #{span(seconds)}"]
+        end
         unless measure.taken? && last[:rows].to_i.positive?
           why = measure.taken? ? "the last run recorded no document count" : "not measured: #{measure.error}"
           return [last[:seconds].to_f, "#{recorded} (the last run, not scaled — #{why})"]
@@ -664,7 +689,7 @@ module Nabu
           measure = @sample.call(slug)
           with_ledger do |ledger|
             RunPricing.load(ledger: ledger, slug: slug, measure: measure, rates: rates, passages: passages,
-                            index: index)
+                            index: index, added: added)
           end
         end
 

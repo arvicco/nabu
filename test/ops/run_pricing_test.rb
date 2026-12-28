@@ -310,6 +310,26 @@ class RunPricingTest < Minitest::Test
     assert_raises(P::Unpriced) { P.limit(price: price, given: 2 * 3600) }
   end
 
+  # A queued load started by its id, its parse not measured: the load
+  # stage is scaled by the last count plus the backlog fetched since, not
+  # offered as the last run's figure; with loads on record that count the
+  # documents written, the fit prices the documents read and written apart.
+  def test_an_unmeasured_re_load_scales_by_its_backlog_and_follows_the_fit_when_one_exists
+    ledger = ud_ledger
+    price = P.load(ledger: ledger, slug: "ud", rates: rates, measure: NOT_MEASURED, added: 35)
+    assert_match(/\Are-load: load 1m41s over 107 documents scaled to 142 \(those \+ the 35 fetched since\) = 2m14s; /,
+                 price.note)
+
+    [[100_000, 0, 100.0], [100_000, 20_000, 160.0]].each do |read, written, seconds|
+      T.record!(ledger, kind: "sync", scope: "ud", stage: "load", seconds: seconds, rows: read, written: written)
+    end
+    fitted = P.load(ledger: ledger, slug: "ud", rates: rates, measure: NOT_MEASURED, added: 10_000)
+    assert_match(/\Are-load: load 2m20s for 110,000 documents read and the 10,000 fetched since written \(fitted /,
+                 fitted.note)
+  ensure
+    ledger&.disconnect
+  end
+
   # oracc's ledger as it stood at filing: the whole-slice index timing of
   # 2026-09-26 (32m16s, no row count — the older write grain) and the
   # sync of 2026-12-20, which wrote no index.

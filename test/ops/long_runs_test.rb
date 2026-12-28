@@ -1120,6 +1120,23 @@ class LongRunsTest < Minitest::Test
     ledger&.disconnect
   end
 
+  # With loads on record that count the documents written beside those
+  # read, the price follows what this load writes (Ops::LoadCost), not
+  # the held count alone.
+  def test_a_crawl_s_load_price_follows_the_documents_it_writes_when_the_loads_are_fitted
+    ledger = Nabu::Store::Ledger.open!(File.join(@tmp, "history.sqlite3"))
+    [[100_000, 0, 100.0], [100_000, 20_000, 160.0], [120_000, 40_000, 240.0]].each do |read, written, seconds|
+      Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "alpha", stage: "load", seconds: seconds,
+                                                rows: read, written: written)
+    end
+    price = L.load_price(ledger, slug: "alpha", added: 10_000, index: append_index(0))
+    assert_in_delta (0.001 * 130_000) + (0.003 * 10_000), price.seconds, 0.001
+    assert_match(/load ~2m40s \(130,000 documents read, the 10,000 the crawl added written; fitted over the last 3/,
+                 price.note)
+  ensure
+    ledger&.disconnect
+  end
+
   def test_a_load_price_without_a_recorded_row_count_says_it_is_not_scaled
     ledger = ledger_with_load(seconds: 420, rows: nil)
     price = L.load_price(ledger, slug: "alpha", added: 1982, index: append_index(0))

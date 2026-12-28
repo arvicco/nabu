@@ -11,6 +11,7 @@ require_relative "run_cards"
 require_relative "run_admission"
 require_relative "run_approvals"
 require_relative "run_pricing"
+require_relative "load_cost"
 require_relative "detached_spawn"
 require_relative "owner_alarm"
 require_relative "embed_backlog"
@@ -212,6 +213,12 @@ module Nabu
         rows = basis.basis_rows&.positive? && added ? basis.basis_rows + added : nil
         load = rows ? Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load", rows: rows) : basis
         load_text = "load #{load.render.delete_suffix(')')}#{scale_note(load, added)})"
+        load_seconds = load.seconds
+        if rows && (fit = LoadCost.fit(ledger, slug: slug))
+          load_seconds = fit.seconds(read: rows, written: added)
+          load_text = "load ~#{Nabu::Eta.format_seconds(load_seconds)} (#{Nabu::Eta.commas(rows)} documents read, " \
+                      "the #{Nabu::Eta.commas(added)} the crawl added written; #{fit.describe})"
+        end
         unless load.scaled_rows
           return Price.new(seconds: nil, note: "unpriced — the parse+load cannot be scaled to this load; " \
                                                "ledger: #{load_text}")
@@ -224,7 +231,7 @@ module Nabu
 
         stages = Nabu::IndexPreflight.price_load_index(ledger, slug: slug, forecast: index.forecast)
         whole = stages.any? { |stage| stage.stage == Nabu::IndexPreflight::SHADOW_STAGE }
-        Price.new(seconds: load.seconds + stages.sum(&:seconds), whole_index: whole,
+        Price.new(seconds: load_seconds + stages.sum(&:seconds), whole_index: whole,
                   note: "ledger: #{load_text} + index ~#{Nabu::Eta.format_seconds(stages.sum(&:seconds))} " \
                         "(#{index_words(index, stages)})")
       end

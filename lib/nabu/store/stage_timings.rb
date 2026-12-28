@@ -34,12 +34,16 @@ module Nabu
       # caller has no honest denominator. +forecast+ (seconds) is the
       # price the stage printed before it ran, when it printed one: it is
       # ledgered beside the measurement (the forecast check below).
-      # Returns the measurement's row id.
-      def record!(ledger, kind:, scope:, stage:, seconds:, rows: nil, at: Time.now, forecast: nil)
+      # +written+ (a load stage: the documents it wrote — added + updated —
+      # beside +rows+, the documents it read; ledger migration 019) is what
+      # Ops::LoadCost fits a load's price over. Returns the measurement's
+      # row id.
+      def record!(ledger, kind:, scope:, stage:, seconds:, rows: nil, at: Time.now, forecast: nil, written: nil)
         return unless table?(ledger)
 
-        id = ledger[TABLE].insert(kind: kind, scope: scope, stage: stage,
-                                  seconds: seconds, rows: rows, finished_at: at)
+        fields = { kind: kind, scope: scope, stage: stage, seconds: seconds, rows: rows, finished_at: at }
+        fields[:written] = written unless written.nil?
+        id = ledger[TABLE].insert(fields)
         if forecast
           ledger[TABLE].insert(kind: FORECAST_KIND, scope: scope, stage: stage,
                                seconds: forecast, rows: rows, finished_at: at)
