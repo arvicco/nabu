@@ -47,10 +47,12 @@ module Nabu
       CREATE_VOCAB = "CREATE VIRTUAL TABLE IF NOT EXISTS temp.#{VOCAB_TABLE} " \
                      "USING fts5vocab('main', 'passages_fts', 'row')".freeze
 
-      # A word the tokenizer keeps exactly as written: letters and digits
-      # only, lower case, nothing a decomposition would split. Such a word
-      # quoted in a MATCH is the vocabulary's own term.
-      INDEX_WORD = /\A[\p{L}\p{N}]+\z/
+      # A token that carries FTS syntax of its own (a quote, a prefix star,
+      # a group, a column filter, a leading sign): it misses the vocabulary
+      # and stays open (0) under a cap too. Any other token quoted in a
+      # MATCH is read by the tokenizer exactly as the index was ("Aurora",
+      # "'di"), the reading the search's literal retry gives it.
+      SYNTAX_TOKEN = /["*()^:{}]|\A[-+]/
 
       # A variant of plain words and whole quoted phrases, at least one
       # phrase among them — FTS syntax with no prefix star, group or
@@ -131,7 +133,7 @@ module Nabu
         value
       end
 
-      def capped?(term) = term.match?(INDEX_WORD) && term == term.downcase && term.unicode_normalize(:nfd) == term
+      def capped?(term) = !term.match?(SYNTAX_TOKEN)
 
       # The rows +match+ selects, counted up to cap + 1: the head of its
       # posting list only (5 ms for "the" on the live index, against 2.1 s

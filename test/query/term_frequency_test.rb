@@ -177,11 +177,17 @@ module Query
       assert_equal 0, probe.candidate_ceiling(["auror*"], cap: 5), "a prefix stays open"
     end
 
-    # A word the tokenizer would not keep as itself (marks, capitals,
-    # punctuation) is still read from the vocabulary, exactly as uncapped.
-    def test_a_word_the_tokenizer_would_change_keeps_the_vocabulary_read
+    # A word the tokenizer reads otherwise than it is typed (a capital, an
+    # apostrophe: the Wylie a-chung of "'di") missed the vocabulary and so
+    # let its query rank every match: "'di skad bdag gis thos pa dus gcig na",
+    # nine syllables each in more than 50,000 passages, took 2.2 s to
+    # rank. Under a cap it is counted as the index reads it — the same
+    # reading the search's own literal retry gives it.
+    def test_a_capped_read_counts_a_word_as_the_tokenizer_reads_it
       seed_corpus
-      assert_equal 0, probe.candidate_ceiling(["Aurora"], cap: 2), "the vocabulary holds no capital"
+      assert_equal 0, probe.candidate_ceiling(["Aurora"]), "uncapped: the vocabulary holds no capital"
+      assert_equal 3, probe.candidate_ceiling(["Aurora"], cap: 2)
+      assert_equal 3, probe.candidate_ceiling(["'aurora nox"], cap: 5), "the apostrophe is no letter to the index"
     end
 
     # -- feature detection --------------------------------------------------

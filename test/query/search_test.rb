@@ -391,6 +391,37 @@ module Query
                    "the literal hit past the first candidate page is found (was empty pre-P39-r3)"
     end
 
+    # The candidates are ranked once: each OFFSET page ranked every match
+    # again (bm25 scores them all before its LIMIT), so a scan to its
+    # ceiling of 5,000 read 25 ranks — 6–10 s for λόγος under --lang lat on
+    # the live index.
+    def test_exact_candidates_are_ranked_in_one_read
+      doc = make_document(source: @open, urn: "urn:d:jp", title: "Ben", language: "jpn")
+      11.times { |i| make_passage(doc, urn: "urn:d:jp:trad:#{i}", text: "學", sequence: i, language: "jpn") }
+      make_passage(doc, urn: "urn:d:jp:lit", text: "学 天 地 人 山 川 海 空 雨 風 火", sequence: 99, language: "jpn")
+      rebuild!
+      ranked = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| ranked << message if message.include?("bm25") }
+      end
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal ["urn:d:jp:lit"], searcher.run("学", exact: true, limit: 1).map(&:urn)
+      assert_equal 1, ranked.size, "one ranked read for the whole scan"
+    end
+
+    # --exact under a language: the language rides in the MATCH, so the
+    # candidates are the language's own (λόγος under --lang lat answered 0
+    # of 3, its window filled with Greek candidates the catalogue then
+    # dropped).
+    def test_exact_under_a_language_reads_that_languages_candidates
+      seed_window_exhausting_corpus
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      results = searcher.run("arma", lang: "grc", exact: true, limit: 1, scan_ceiling: 10)
+      assert_equal %w[urn:d:grc:1], results.map(&:urn), "the Greek row past ten Latin candidates"
+      assert_nil searcher.incomplete_hint
+      assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", word: true, limit: 1, scan_ceiling: 10).map(&:urn)
+    end
+
     # --limit is a true display cap: more literal matches exist than the limit,
     # so exactly +limit+ come back.
     def test_exact_limit_caps_the_displayed_hits
@@ -2112,6 +2143,34 @@ module Query
                  "lang rides in the MATCH — it cannot starve the window, so it no longer arms the hint"
     end
 
+    # bm25 reads the document count of every phrase of its MATCH, the
+    # language and source tokens among them: under --lang lat the Latin
+    # token's millions of rows cost 0.7 s of a 0.8 s rank of 669 holders of
+    # "et in terra pax hominibus" on the live index. A match set known to
+    # be small is read with the filter as ids, then ranked by the query's
+    # own words over those ids only.
+    def test_a_small_filtered_match_set_is_ranked_by_its_words_alone
+      seed_window_exhausting_corpus
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      ranked = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| ranked << message if message.include?("bm25") }
+      end
+
+      assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", limit: 1).map(&:urn)
+      refute_empty ranked
+      assert(ranked.none? { |sql| sql.include?("language :") }, "the rank reads no language token")
+      assert(ranked.all? { |sql| sql.include?("+rowid IN") }, "over the filtered ids")
+
+      # the precedence rule's reach asks for the same ids: not read again
+      reads = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| reads << message if message.include?("MATCH") }
+      end
+      assert_equal 1, searcher.phrase_match_ids(cap: 10).size
+      assert_empty reads
+    end
+
     def test_pre_rebuild_index_keeps_the_catalog_side_lang_path_byte_identical
       seed_window_exhausting_corpus
       downgrade_index!
@@ -2987,25 +3046,32 @@ module Query
       refute_includes browse, PROBED_LANGUAGE
     end
 
-    # --exact/--word read the index in bm25 pages and keep --lang
-    # catalog-side even on an index with the language column (a ranked
-    # MATCH carrying the language token read 1.0 s for λόγος under grc
-    # against 0.2 s, measured 2026-12-23): their page probes are id
-    # probes, read by primary key.
+    # --exact/--word under --lang: the language rides in the MATCH (kept
+    # catalog-side, it let another language's candidates fill the scan),
+    # and the rank reads the query's words alone over the language's ids
+    # (a ranked MATCH carrying the language token read 1.0 s for λόγος
+    # under grc against 0.2 s, measured 2026-12-23). Their page probes are
+    # id probes, read by primary key, with no language conjunct left.
     def test_exact_and_word_pages_probe_by_primary_key_under_lang
       seed_window_exhausting_corpus
       live_catalog_statistics!
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
-      reads = statements_on(@catalog) do
-        assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", exact: true, limit: 1).map(&:urn)
-        assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", word: true, limit: 1).map(&:urn)
+      reads = nil
+      index_reads = statements_on(@fulltext) do
+        reads = statements_on(@catalog) do
+          assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", exact: true, limit: 1).map(&:urn)
+          assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", word: true, limit: 1).map(&:urn)
+        end
       end
       probes = reads.select { |sql| sql.include?("FROM `passages`") && sql.include?("`passages`.`id` IN") }
       refute_empty probes
       probes.each do |sql|
-        assert_includes sql, PROBED_LANGUAGE
+        refute_includes sql, PROBED_LANGUAGE, "the language left the catalogue side"
         refute(plan_of(sql).any? { |step| step.include?("passages_language_index") }, plan_of(sql).inspect)
       end
+      assert(index_reads.any? { |sql| sql.include?("language :") }, "the language rides in the MATCH")
+      assert(index_reads.select { |sql| sql.include?("bm25") }.none? { |sql| sql.include?("language :") },
+             "the rank reads no language token")
     end
   end
 end

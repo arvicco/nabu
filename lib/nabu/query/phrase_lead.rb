@@ -31,8 +31,11 @@ module Nabu
       # stays a sample (a read bound, the ranked page's HOLDER_CAP scale)
       PHRASE_RANK_CAP = 5_000
       # A plain word query: letters, marks, digits and spaces only (no FTS
-      # syntax — quotes, stars, operators keep the reader's own request).
-      PLAIN = /\A[\p{L}\p{M}\p{N}\s]+\z/
+      # syntax — quotes, stars, operators keep the reader's own request),
+      # the apostrophe inside a word among the letters: Wylie writes the
+      # a-chung with it ("'di skad bdag gis thos pa"), and a phrase keeps it
+      # as the index reads it.
+      PLAIN = /\A[\p{L}\p{M}\p{N}\s'’]+\z/
 
       # The number of leading hits of the last #run that hold the query as
       # one phrase (0 when none does); nil when no phrase pass led the page

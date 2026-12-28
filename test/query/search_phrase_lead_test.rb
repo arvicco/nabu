@@ -124,6 +124,15 @@ module Query
       assert_nil search.phrase_match_ids(cap: 1), "past the cap, as a read would say"
     end
 
+    # Wylie writes the a-chung with an apostrophe ("'di skad bdag gis thos
+    # pa"): a word that carries one is still a plain word, and its phrase
+    # leads as any other.
+    def test_an_apostrophe_inside_the_words_keeps_the_phrase
+      search = searcher
+      search.run("in principio erat verbum'", limit: 5, ubiquity_threshold: 1)
+      assert_equal 2, search.phrase_lead
+    end
+
     def test_one_word_has_no_phrase
       search = searcher
       search.run("erat", limit: 3, ubiquity_threshold: 1)
