@@ -137,20 +137,48 @@ module Nabu
       write_state!
     end
 
+    # The longest escaped name a page file may carry: the platform's
+    # 255-byte file-name limit less ".json.tmp" (the write's temporary).
+    # const: the file-system name limit (APFS/ext4: 255 bytes), not a corpus claim
+    MAX_ENCODED_BYTES = 255 - ".json.tmp".bytesize
+    # Opens a hashed name; "=" is never left bare by the escaping, so a
+    # hashed name and an escaped one can never meet.
+    HASHED_MARK = "="
+
     # The deterministic filename for a page title: percent-escaped UTF-8
     # over a conservative safe set — unique, stable, filesystem-clean
-    # ("Bozen / Bolzano" → "Bozen%20%2F%20Bolzano").
+    # ("Bozen / Bolzano" → "Bozen%20%2F%20Bolzano"). A title whose escaped
+    # form would pass MAX_ENCODED_BYTES (a long non-Latin title escapes to
+    # 6–9 bytes a letter: about 30 Manchu letters reach the limit) is named
+    # "=<sha256 of the title>" instead. Every name that fits is unchanged,
+    # so the files already held keep their names; only a title that could
+    # never be written before is named the new way.
     def self.encode_title(title)
-      title.gsub(/[^0-9A-Za-z._-]/) do |char|
+      encoded = title.gsub(/[^0-9A-Za-z._-]/) do |char|
         char.bytes.map { |byte| format("%%%02X", byte) }.join
       end
+      return encoded if encoded.bytesize <= MAX_ENCODED_BYTES
+
+      "#{HASHED_MARK}#{Digest::SHA256.hexdigest(title)}"
     end
 
-    # The inverse — an encoded page filename back to its title.
+    # The inverse of an ESCAPED name — an encoded page filename back to its
+    # title (a hashed name has no inverse: read it with ::title_of).
     def self.decode_title(encoded)
       encoded.gsub(/(?:%[0-9A-Fa-f]{2})+/) do |run|
         [run.delete("%")].pack("H*").force_encoding(Encoding::UTF_8)
       end
+    end
+
+    # The title of the page file at +path+: decoded from an escaped name,
+    # read from the envelope for a hashed one.
+    def self.title_of(path)
+      name = File.basename(path, ".json")
+      return decode_title(name) unless name.start_with?(HASHED_MARK)
+
+      JSON.parse(File.read(path, encoding: "UTF-8")).fetch("title")
+    rescue JSON::ParserError, KeyError, SystemCallError => e
+      raise Nabu::ParseError, "#{path}: a hashed page file whose envelope names no title (#{e.class})"
     end
 
     private

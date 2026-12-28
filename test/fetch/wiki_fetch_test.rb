@@ -179,25 +179,66 @@ class WikiFetchTest < Minitest::Test
   # --- failure honesty ------------------------------------------------------
 
   # A title the platform cannot name a file after (Windows refuses PRN,
-  # LPT2 …; here a name past the 255-byte limit): no stray .tmp or
+  # LPT2 …; here a directory stands where the file must go): no stray .tmp or
   # half-written page is left, and the failure is this class's Error,
   # naming the title, so the adapter reports a fetch failure. Pages written
   # before it stay — the crawl's resumable cache, each one whole.
   def test_a_page_the_platform_cannot_name_leaves_no_partial_file
     Dir.mktmpdir do |dir|
-      long = "W#{'x' * 300}"
-      stub_members([member(1, "AO·1.1", 11), member(2, long, 22)].to_h)
+      stub_members([member(1, "AO·1.1", 11), member(2, "PRN", 22)].to_h)
       stub_content([content_page(1, "AO·1.1", 11, "{{inscription\n|reading=ap\n}}"),
-                    content_page(2, long, 22, "{{inscription\n|reading=x\n}}")].to_h)
+                    content_page(2, "PRN", 22, "{{inscription\n|reading=x\n}}")].to_h)
+      # A directory where the page file must go: the platform refuses the
+      # write's final rename, as Windows refuses the name itself.
+      FileUtils.mkdir_p(File.join(dir, "pages", "Inscription", "PRN.json", "held"))
 
       error = assert_raises(Nabu::WikiFetch::Error) do
         Nabu::WikiFetch.sync!(api_url: API, categories: ["Inscription"], dir: dir,
                               attic_dir: File.join(dir, ".attic"), http: http, delay: 0)
       end
-      assert_includes error.message, long
+      assert_includes error.message, "PRN"
       assert_empty Dir.glob("**/*.tmp", base: dir)
-      Dir.glob("pages/**/*.json", base: dir).each { |rel| JSON.parse(File.read(File.join(dir, rel))) }
+      held = Dir.glob("pages/**/*.json", base: dir).map { |rel| File.join(dir, rel) }
+      held.select { |path| File.file?(path) }.each { |path| JSON.parse(File.read(path)) }
     end
+  end
+
+  # --- long titles (the 255-byte file-name limit) ----------------------------
+
+  # 30 Manchu letters percent-escape to 9 bytes each: past the limit.
+  MANCHU_LONG = ("ᠮᠠᠨᠵᡠ" * 6).freeze
+
+  # A title whose escaped name would pass the limit gets a hashed name
+  # (new files only: a name that fits keeps the held layout), found again
+  # by the next crawl and read back to its title from the envelope.
+  def test_a_title_too_long_to_escape_gets_a_hashed_name_and_reads_back
+    Dir.mktmpdir do |dir|
+      stub_members([member(1, "AO·1.1", 11), member(2, MANCHU_LONG, 22)].to_h)
+      stub_content([content_page(1, "AO·1.1", 11, "a"), content_page(2, MANCHU_LONG, 22, "b")].to_h)
+      result = Nabu::WikiFetch.sync!(api_url: API, categories: ["Inscription"], dir: dir,
+                                     attic_dir: File.join(dir, ".attic"), http: http, delay: 0)
+      assert_equal 2, result.fetched
+
+      names = Dir.children(File.join(dir, "pages", "Inscription")).sort
+      assert_includes names, "AO%C2%B71.1.json", "a title that fits keeps its escaped name"
+      hashed = names.find { |name| name.start_with?(Nabu::WikiFetch::HASHED_MARK) }
+      assert_equal "#{Nabu::WikiFetch.encode_title(MANCHU_LONG)}.json", hashed
+      assert_operator hashed.bytesize, :<, 100
+      path = File.join(dir, "pages", "Inscription", hashed)
+      assert_equal MANCHU_LONG, Nabu::WikiFetch.title_of(path)
+      assert_equal "AO·1.1", Nabu::WikiFetch.title_of(File.join(dir, "pages", "Inscription", "AO%C2%B71.1.json"))
+
+      again = Nabu::WikiFetch.sync!(api_url: API, categories: ["Inscription"], dir: dir,
+                                    attic_dir: File.join(dir, ".attic"), http: http, delay: 0)
+      assert_equal [0, 2], [again.fetched, again.cached], "the hashed page is found again, never refetched"
+    end
+  end
+
+  def test_titles_that_fit_keep_the_held_layout
+    assert_equal "Bozen%20%2F%20Bolzano", Nabu::WikiFetch.encode_title("Bozen / Bolzano")
+    fits = "x" * Nabu::WikiFetch::MAX_ENCODED_BYTES
+    assert_equal fits, Nabu::WikiFetch.encode_title(fits)
+    assert Nabu::WikiFetch.encode_title("#{fits}x").start_with?(Nabu::WikiFetch::HASHED_MARK)
   end
 
   def test_api_error_payloads_raise
