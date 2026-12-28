@@ -12,15 +12,18 @@ require_relative "../normalize"
 require_relative "../form_lemma"
 require_relative "../verb_lemma"
 require_relative "../lila"
+require_relative "../ligre"
 
 module Nabu
   module Query
-    # The precompiled form tables behind `define`'s three whole-file
+    # The precompiled form tables behind `define`'s whole-file
     # fallbacks: the Sanskrit form→lemma expansion (Nabu::FormLemma, read
     # off canonical/nabu-data's 36 MB form-lemma.csv), the Latin
     # variant-form fallback (Nabu::Lila, read off canonical/lila's 72 MB
     # Turtle dump) and the Tibetan verb stem→lemma expansion
-    # (Nabu::VerbLemma, nabu-data's verb-lemma.csv). Each fallback parsed
+    # (Nabu::VerbLemma, nabu-data's verb-lemma.csv), and the Greek one
+    # (Nabu::Ligre, canonical/ligre's 27 MB lemma-bank dump, about 8 s a
+    # whole read). Each fallback parsed
     # its whole file on every call that reached it — 5 to 10 s a lookup for
     # the first two, about 0.4 s for the verb table, which any word typed in
     # Latin letters reached (its Wylie shape gate admits plain ASCII).
@@ -72,6 +75,7 @@ module Nabu
         File.expand_path("../form_lemma.rb", __dir__),
         File.expand_path("../verb_lemma.rb", __dir__),
         File.expand_path("../lila.rb", __dir__),
+        File.expand_path("../ligre.rb", __dir__),
         File.expand_path("../normalize.rb", __dir__)
       ].freeze
 
@@ -79,6 +83,11 @@ module Nabu
       # reader, and it sits in the shared derivation core, so it is read
       # through a subclass rather than edited).
       class LilaIndex < Nabu::Lila
+        attr_reader :index
+      end
+
+      # The same capture for the Greek lemma bank (Nabu::Ligre).
+      class LigreIndex < Nabu::Ligre
         attr_reader :index
       end
 
@@ -92,7 +101,9 @@ module Nabu
         "lat" => Lane.new(key: "lat", table: :lat_lila_forms, name: "Latin form table (LiLa)",
                           fallback: "read the LiLa dump whole"),
         "xct" => Lane.new(key: "xct", table: :xct_verb_lemma, name: "Tibetan verb table",
-                          fallback: "read the nabu-data verb-lemma file whole")
+                          fallback: "read the nabu-data verb-lemma file whole"),
+        "grc" => Lane.new(key: "grc", table: :grc_ligre_forms, name: "Greek form table (LiGre)",
+                          fallback: "read the LiGre dump whole")
       }.freeze
 
       # The reader's handle on one instance: the table file and the
@@ -108,6 +119,7 @@ module Nabu
           case lane
           when "san" then FormLemma.load(File.join(canonical_dir, FormLemma::SLUG))
           when "xct" then VerbLemma.load(File.join(canonical_dir, VerbLemma::SLUG))
+          when "grc" then Ligre.load(source)
           else Lila.load(source)
           end
         end
@@ -136,13 +148,14 @@ module Nabu
           when "lat"
             dir = File.join(canonical_dir, "lila")
             [File.join(dir, "rdf", "lemmaBank.ttl"), File.join(dir, "lemmaBank.ttl")]
+          when "grc" then [File.join(canonical_dir, "ligre", Ligre::DUMP)]
           else raise ArgumentError, "unknown form-table lane #{lane.inspect}"
           end
         candidates.find { |path| File.file?(path) }
       end
 
       # The source slug whose sync moves a lane's file.
-      SLUG_LANES = { FormLemma::SLUG => %w[san xct], "lila" => %w[lat] }.freeze
+      SLUG_LANES = { FormLemma::SLUG => %w[san xct], "lila" => %w[lat], "ligre" => %w[grc] }.freeze
 
       # -- identity -----------------------------------------------------------
 
@@ -181,6 +194,7 @@ module Nabu
         case lane
         when "san" then SanskritResolver.new(path)
         when "xct" then TibetanVerbResolver.new(path)
+        when "grc" then GreekResolver.new(path)
         else LatinResolver.new(path)
         end
       end
@@ -191,6 +205,15 @@ module Nabu
         spec = LANES.fetch(lane)
         why = state == :stale ? "is stale (its source or code moved since it was built)" : "is not built"
         "the #{spec.name} #{why} — this lookup #{spec.fallback}; `#{BUILD_COMMAND}` builds it"
+      end
+
+      # The line for a lane whose whole-file read is too slow for a card and
+      # is skipped instead (the Greek lane): what was not consulted and how
+      # to build it.
+      def unbuilt_skip_hint(lane, state)
+        spec = LANES.fetch(lane)
+        why = state == :stale ? "is stale (its source or code moved since it was built)" : "is not built"
+        "the #{spec.name} #{why} — this lookup did not consult it; `#{BUILD_COMMAND}` builds it"
       end
 
       def stored_meta(path, lane)
@@ -241,6 +264,26 @@ module Nabu
                              hypolemma: hypolemma == 1)
           end
           records.uniq(&:lila_id).sort_by { |r| [r.form.to_s, r.lila_id] }
+        end
+      end
+
+      # Greek: Ligre::Record values for a queried form (live lemmas only,
+      # as the resolver indexes them).
+      class GreekResolver
+        def initialize(path)
+          @path = path
+        end
+
+        def lookup(form)
+          rows = FormTables.with_db(@path, readonly: true) do |db|
+            db[:grc_ligre_forms].where(key: Ligre.fold(form.to_s))
+                                .select_map(%i[ligre_id form pos gender variants lemma_variants])
+          end
+          records = rows.map do |ligre_id, label, pos, gender, variants, lemma_variants|
+            Ligre::Record.new(ligre_id: ligre_id, form: label, pos: pos, gender: gender,
+                              variants: JSON.parse(variants), lemma_variants: JSON.parse(lemma_variants))
+          end
+          records.uniq(&:ligre_id).sort_by { |r| [r.form, r.ligre_id] }
         end
       end
 
@@ -317,6 +360,7 @@ module Nabu
         rows = case lane
                when "san" then san_rows(source)
                when "xct" then xct_rows(source)
+               when "grc" then grc_rows(source)
                else lat_rows(source)
                end
         table = LANES.fetch(lane).table
@@ -387,6 +431,12 @@ module Nabu
         index.lazy.map { |key, records| [key, records.uniq(&:lila_id)] }
       end
 
+      # folded form => [Ligre::Record, ...] (live lemmas, deduplicated by IRI).
+      def grc_rows(source)
+        index = File.open(source, "r:UTF-8") { |io| LigreIndex.from_lines(io) }.index
+        index.lazy.map { |key, records| [key, records.uniq(&:ligre_id)] }
+      end
+
       def create_meta(db)
         db.create_table?(META) do
           String :lane, primary_key: true
@@ -415,6 +465,16 @@ module Nabu
             String :tense, null: false
             String :analysis_source
           end
+        when "grc"
+          db.create_table(table) do
+            String :key, null: false
+            String :ligre_id, null: false
+            String :form, null: false
+            String :pos
+            String :gender
+            String :variants, null: false # JSON array, file order
+            String :lemma_variants, null: false # JSON array of IRIs
+          end
         else
           db.create_table(table) do
             String :key, null: false
@@ -427,8 +487,8 @@ module Nabu
         end
       end
 
-      # One table row: a Lila::Record (lat), [lemma, lemma_id, pos, count]
-      # (san) or [lemma, tense, analysis_source] (xct).
+      # One table row: a Lila::Record (lat), a Ligre::Record (grc), [lemma,
+      # lemma_id, pos, count] (san) or [lemma, tense, analysis_source] (xct).
       def row_hash(lane, key, entry)
         case lane
         when "lat"
@@ -437,6 +497,9 @@ module Nabu
         when "xct"
           lemma, tense, source = entry
           { key: key, lemma: lemma, tense: tense, analysis_source: source }
+        when "grc"
+          { key: key, ligre_id: entry.ligre_id, form: entry.form, pos: entry.pos, gender: entry.gender,
+            variants: JSON.generate(entry.variants), lemma_variants: JSON.generate(entry.lemma_variants) }
         else
           lemma, lemma_id, pos, count = entry
           { key: key, lemma: lemma, lemma_id: lemma_id, pos: pos, count: count }

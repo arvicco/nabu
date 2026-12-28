@@ -293,6 +293,19 @@ module Nabu
         catalog[:dictionaries].distinct.order(:language).select_map(:language)
       end
 
+      # The miss answer; a Greek word the Greek lemma bank (LiGre) knows
+      # carries the bank's records (form, part of speech, gender, address)
+      # and says so in the note.
+      def define_miss_payload(lookup, lemma)
+        return { entries: [], note: define_miss_note(lemma) } if lookup.lemma_bank.empty?
+
+        lines = lookup.lemma_bank.map { |record| Query::Define.lemma_bank_line(record) }
+        { entries: [], note: "#{define_miss_note(lemma)}; the Greek lemma bank (LiGre) holds it: #{lines.join('; ')}",
+          lemma_bank: lookup.lemma_bank.map do |record|
+            { form: record.form, pos: record.pos, gender: record.gender, ligre_id: record.ligre_id }
+          end }
+      end
+
       def define_miss_note(lemma)
         # The slot resolves per call like every other reader here — the raw
         # @catalog may be a lazy opener Proc, and a miss once crashed on it.
@@ -311,7 +324,7 @@ module Nabu
       # +group_limit+ is the limit the caller gave (nil when none): it bounds
       # the groups as it bounds the entries, the rest counted in groups_more.
       def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [], group_limit: nil, attest: false)
-        return json(entries: [], note: define_miss_note(lemma)) if lookup.entries.empty?
+        return json(define_miss_payload(lookup, lemma)) if lookup.entries.empty?
 
         # The attestations of every entry, read for the whole answer at once.
         reports = attest ? define_attestations(catalog, lookup.entries) : {}

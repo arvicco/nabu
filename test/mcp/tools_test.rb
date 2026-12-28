@@ -3147,6 +3147,32 @@ module MCP
       assert_match(/no dictionary entry/i, payload(result).fetch("note"))
     end
 
+    # A Greek word no dictionary holds and the Greek lemma bank knows: the
+    # miss carries the bank's record, as the command line prints it.
+    def test_define_greek_miss_carries_the_lemma_bank_record
+      seed_shelf
+      Dir.mktmpdir do |dir|
+        canonical = File.join(dir, "canonical")
+        FileUtils.mkdir_p(File.join(canonical, "ligre", "ttl"))
+        FileUtils.cp(File.join(Nabu::TestSupport.fixtures("ligre"), "ttl", "ligre_lemmabank.ttl"),
+                     File.join(canonical, "ligre", "ttl", "ligre_lemmabank.ttl"))
+        shelf = Nabu::Query::FormTables::Shelf.new(path: File.join(dir, "form-tables.sqlite3"),
+                                                   canonical_dir: canonical)
+        Nabu::Query::FormTables.ensure!(path: shelf.path, canonical_dir: canonical, lanes: %w[grc])
+        original = Nabu::Query::FormTables.method(:load_default)
+        Nabu::Query::FormTables.define_singleton_method(:load_default) { |*, **| shelf }
+        begin
+          miss = payload(call("nabu_define", { "lemma" => "αὐτοκράτωρ" }))
+        ensure
+          Nabu::Query::FormTables.define_singleton_method(:load_default, original)
+        end
+        assert_equal [], miss.fetch("entries")
+        assert_equal [{ "form" => "αὐτοκράτωρ", "pos" => "noun", "gender" => "masculine",
+                        "ligre_id" => "https://w3id.org/ligre/data/id/lemma/15308" }], miss.fetch("lemma_bank")
+        assert_match(/the Greek lemma bank \(LiGre\) holds it: αὐτοκράτωρ, noun, masculine/, miss.fetch("note"))
+      end
+    end
+
     # P12-3: the Old English shelf — content_kind inheritance made concrete on
     # the MCP surface: nabu_define reaches Bosworth-Toller through the same
     # tool, lang=ang is a legal shelf filter, and the ASCII folded form

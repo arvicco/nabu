@@ -863,6 +863,65 @@ module Query
                    "and direct lookups are entirely unchanged"
     end
 
+    # -- the LiGre fallback: the Greek lemma bank ------------------------------
+
+    LIGRE_FIXTURE = File.join(Nabu::TestSupport.fixtures("ligre"), "ttl", "ligre_lemmabank.ttl")
+
+    def ligre_resolver = Nabu::Ligre.load(LIGRE_FIXTURE)
+
+    def make_grc_entry(headword, slug: "test-grc", gloss: "the gloss")
+      dict = Nabu::Store::Dictionary.find(slug: slug) ||
+             Nabu::Store::Dictionary.create(source_id: @source.id, slug: slug,
+                                            title: "Test Greek Dictionary", language: "grc")
+      Nabu::Store::DictionaryEntry.create(
+        dictionary_id: dict.id, urn: "urn:nabu:dict:#{slug}:#{headword}", entry_id: headword,
+        key_raw: headword, headword: headword,
+        headword_folded: Nabu::Normalize.search_form(headword, language: "grc"),
+        gloss: gloss, body: "the body", content_sha256: "x", revision: 1, withdrawn: false
+      )
+    end
+
+    def define_ligre(lemma, **)
+      Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: ligre_resolver).lookup(lemma, **)
+    end
+
+    def test_a_greek_miss_is_retried_via_the_ligre_lemma_of_its_spelling
+      entry = make_grc_entry("ἀπενέπω")
+      hit = define_ligre("ἀπεννέπω").entries.first
+      refute_nil hit, "a written variant of a LiGre lemma reaches the lemma's entry"
+      assert_equal entry.urn, hit.urn
+      assert_equal "ἀπεννέπω → ἀπενέπω", hit.via_lila
+      assert_equal "via LiGre: ἀπεννέπω → ἀπενέπω", hit.headword
+    end
+
+    def test_a_greek_word_no_dictionary_holds_answers_with_its_lemma_bank_record
+      make_grc_entry("λόγος")
+      lookup = define_ligre("αὐτοκράτωρ")
+      assert_empty lookup.entries
+      record = lookup.lemma_bank.first
+      refute_nil record, "the lemma bank knows the word the dictionaries lack"
+      assert_equal %w[αὐτοκράτωρ noun masculine], [record.form, record.pos, record.gender]
+      assert_equal "https://w3id.org/ligre/data/id/lemma/15308", record.ligre_id
+      assert_empty define_ligre("ζζζζ").lemma_bank, "a word the bank lacks stays a plain miss"
+    end
+
+    def test_a_direct_greek_hit_carries_no_lemma_bank_detour
+      make_grc_entry("λόγος")
+      lookup = define_ligre("λόγος")
+      assert_nil lookup.entries.first.via_lila
+      assert_empty lookup.lemma_bank
+    end
+
+    def test_the_greek_bank_is_not_consulted_for_another_language_or_script
+      make_grc_entry("λόγος")
+      never = Object.new
+      def never.lookup(_form) = raise "LiGre must not be consulted"
+      define = Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: never)
+      assert_empty define.lookup("αὐτοκράτωρ", lang: "lat").entries
+      assert_empty define.lookup("thisisnotgreek").entries
+      assert_raises(RuntimeError) { define.lookup("αὐτοκράτωρ") }
+    end
+
     # -- the precompiled form tables (Query::FormTables) -------------------------
 
     # A canonical tree carrying the three fixture files, and the table shelf
@@ -875,7 +934,8 @@ module Query
           File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl") =>
             File.join(canonical, "lila", "rdf", "lemmaBank.ttl"),
           File.join(Nabu::TestSupport.fixtures("nabu-data"), "xct", "verb-lemma", "verb-lemma.csv") =>
-            File.join(canonical, "nabu-data", "xct", "verb-lemma", "verb-lemma.csv") }.each do |from, to|
+            File.join(canonical, "nabu-data", "xct", "verb-lemma", "verb-lemma.csv"),
+          LIGRE_FIXTURE => File.join(canonical, "ligre", "ttl", "ligre_lemmabank.ttl") }.each do |from, to|
           FileUtils.mkdir_p(File.dirname(to))
           FileUtils.cp(from, to)
         end
@@ -922,6 +982,27 @@ module Query
         lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("eclypsans")
         assert_equal ["eclypsans → eclipsans"], lookup.entries.map(&:via_lila), "the answer is unchanged"
         assert_includes lookup.hints, Nabu::Query::FormTables.fallback_hint("lat", :unbuilt)
+      end
+    end
+
+    # The Greek lane unbuilt: the 27 MB dump is NOT read whole on a card
+    # (about 8 s); the lookup answers as before and says what is not built.
+    def test_an_unbuilt_greek_table_is_not_read_whole_and_says_so
+      with_form_table_shelf(built: false) do |shelf|
+        guarded = SimpleDelegator.new(shelf)
+        def guarded.fallback(lane) = lane == "grc" ? raise("the Greek dump is never read whole") : super
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: guarded).lookup("αὐτοκράτωρ")
+        assert_empty lookup.entries
+        assert_empty lookup.lemma_bank
+        assert_includes lookup.hints, Nabu::Query::FormTables.unbuilt_skip_hint("grc", :unbuilt)
+      end
+    end
+
+    def test_a_built_greek_table_answers_the_lemma_bank_record
+      with_form_table_shelf(built: true) do |shelf|
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("αὐτοκράτωρ")
+        assert_equal ["αὐτοκράτωρ"], lookup.lemma_bank.map(&:form)
+        assert_empty lookup.hints
       end
     end
 

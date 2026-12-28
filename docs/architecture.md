@@ -4296,6 +4296,13 @@ They answer `nabu lemma FORM` beside the corpus, and the Greek table's
 AGDT word classes give `keywords` its Greek function-word rule
 (`Query::WordClasses`). The Hebrew table is not read: its lemma column is
 the Strong's number, not a citation form.
+A fourth lane holds the Greek lemma bank (`Nabu::Ligre`, the LiGre
+dump, 27 MB, about 8 s a whole parse): define's Greek fallback (a
+spelling that is a written variant of a bank lemma reaches the lemma's
+entries "via LiGre"; a word the bank knows and no dictionary holds is
+answered with the bank's record). Its whole file is too slow for a card,
+so an absent or stale Greek lane is skipped, not read, and the card says
+so in one line; the post-sync hook of `ligre` builds it.
 
 The remaining features are single-truth projections:
 their internal consumers read the same upstream truth the builders

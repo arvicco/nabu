@@ -153,8 +153,11 @@ module Nabu
       # its headword (MATCH_RULES) — the grouped overview's input
       # (Query::DefineGroups); +term+ is the word as typed, asterisk
       # stripped.
-      Lookup = Data.define(:entries, :overview, :total, :capped, :hints, :matches, :term) do
-        def initialize(hints: [], matches: [], term: nil, **) = super
+      # +lemma_bank+ is set on a Greek miss only: the Greek lemma bank's
+      # (LiGre) records of the typed word — the honest answer "the word is
+      # a known Greek lemma, no dictionary here has it" (Nabu::Ligre::Record).
+      Lookup = Data.define(:entries, :overview, :total, :capped, :hints, :matches, :term, :lemma_bank) do
+        def initialize(hints: [], matches: [], term: nil, lemma_bank: [], **) = super
       end
 
       # How a lookup reaches a headword, in the order the expansions run:
@@ -209,6 +212,9 @@ module Nabu
       # LiLa is a Latin-only lemma spine (P44-8): the fallback fires only for a
       # Latin-eligible query, and it folds/looks up in Latin.
       LILA_LANGUAGE = "lat"
+
+      # The LiGre lemma bank is Ancient Greek (Nabu::Ligre::LANGUAGE).
+      LIGRE_LANGUAGE = "grc"
 
       # The nabu-data form→lemma table is Sanskrit-only (P51-W6): expansion
       # fires only for a Sanskrit-eligible query, folded in san.
@@ -273,6 +279,13 @@ module Nabu
       HEBREW = /\p{Hebrew}/
       FINAL_ALTERNATION = { "ה" => ["א", "final aleph for the final he"],
                             "א" => ["ה", "final he for the final aleph"] }.freeze
+      # One lemma-bank record as a reader line: "αὐτοκράτωρ, noun,
+      # masculine — <its address>" (the CLI and the assistant's tool).
+      def self.lemma_bank_line(record)
+        parts = [record.form, record.pos&.tr("_", " "), record.gender].compact
+        "#{parts.join(', ')} — #{record.ligre_id}"
+      end
+
       def self.sanskrit_stem_variants(term)
         word = Nabu::Normalize.nfc(term.to_s.strip).downcase
         return [] unless word.match?(SANSKRIT_IASTISH)
@@ -316,8 +329,13 @@ module Nabu
       # one indexed read; an absent or stale one falls back to the
       # whole-file resolver and leaves a hint on the Lookup. :auto reads the
       # instance's shelf; nil keeps the whole-file path (no hint).
+      # +ligre+ is the Greek lemma bank (Nabu::Ligre), the Greek twin of
+      # +lila+: :auto reads the precompiled Greek lane only (its whole
+      # dump takes about 8 s, so an unbuilt lane is skipped with a hint,
+      # never read whole on a card); nil turns the Greek fallback off.
       def initialize(catalog:, fulltext: nil, lila: :auto, form_lemma: :auto, verb_lemma: :auto,
-                     lects: :auto, scan_anchors: nil, ranking: DefineRanking.default, form_tables: :auto)
+                     lects: :auto, scan_anchors: nil, ranking: DefineRanking.default, form_tables: :auto,
+                     ligre: :auto)
         @catalog = catalog
         @form_tables = form_tables
         @hints = []
@@ -326,6 +344,7 @@ module Nabu
         @reflex_views = ReflexViews.new(catalog: catalog, fulltext: fulltext)
         @etymons = EtymonAscent.new(catalog: catalog)
         @lila = lila
+        @ligre = ligre
         @form_lemma = form_lemma
         @verb_lemma = verb_lemma
         @lects = lects
@@ -354,6 +373,11 @@ module Nabu
       # canonical form is looked up instead, and its hits carry a via_lila
       # note. A miss that LiLa cannot map, or a canonical form still absent
       # from the shelf, stays an honest miss.
+      #
+      # The Greek twin: a Greek-script miss retries through the LiGre lemma
+      # bank's written variants the same way ("via LiGre: ἀπεννέπω →
+      # ἀπενέπω"); a word the bank knows and no dictionary holds returns no
+      # entries and the bank's record on +lemma_bank+.
       #
       # +facets+ ({facet name => pattern}, AND'd) narrows every lookup —
       # direct and fallback alike — to entries the entry facet surface tags
@@ -434,6 +458,10 @@ module Nabu
 
           rows = final_alternation_rows(bare, matched, spelled, **scope)
           rows, via, bare = lila_rows(term, **scope) if rows.empty?
+          if rows.empty?
+            rows, via, bare, known = ligre_rows(term, **scope)
+            return empty.with(lemma_bank: known) if rows.empty?
+          end
         end
         rows += kin_rows(variants, rows, rules, **scope) if lang && !recon_only
         return empty if rows.empty?
@@ -782,7 +810,7 @@ module Nabu
           # The via-LiLa provenance rides the displayed headword (the fenced
           # CLI/MCP renderers print it as-is), so `define eclypsans` reads
           # "via LiLa: eclypsans → eclipsans — A Latin Dictionary …".
-          headword: via_lila ? "via LiLa: #{via_lila}" : base_headword,
+          headword: via_lila ? "via #{via_bank(via_lila)}: #{via_lila}" : base_headword,
           key_raw: row.fetch(:key_raw),
           gloss: row.fetch(:gloss), body: row.fetch(:body),
           license: row.fetch(:license), license_class: row.fetch(:license_class),
@@ -896,6 +924,35 @@ module Nabu
         end
         [rows.uniq { |row| row.fetch(:entry_row_id) }, via, seen.values.first || term]
       end
+
+      # The Greek twin of #lila_rows (LiGre, the Greek lemma bank): a
+      # Greek-script miss whose spelling is a written variant of a bank
+      # lemma is looked up under the lemma's citation form. Returns [rows,
+      # {entry_row_id => via note}, the first citation form, the bank's
+      # records of the typed word (the miss answer when no row is found)].
+      def ligre_rows(term, lang:, lect: nil, facets: nil, dictionary: nil)
+        return [[], {}, term, []] unless grc_eligible?(lang) && greek_script?(term)
+
+        resolver = ligre or return [[], {}, term, []]
+        records = resolver.lookup(term)
+        term_key = Nabu::Ligre.fold(term)
+        canonicals = records.map(&:form).uniq { |form| Nabu::Ligre.fold(form) }
+                                        .reject { |form| Nabu::Ligre.fold(form) == term_key }
+        via = {}
+        rows = canonicals.flat_map do |canonical|
+          found = entry_rows(Nabu::Normalize.query_forms(canonical), lang: LIGRE_LANGUAGE, limit: nil,
+                                                                     recon_only: false, lect: lect, facets: facets,
+                                                                     dictionary: dictionary)
+          found.reject { |row| via.key?(row.fetch(:entry_row_id)) }.each do |row|
+            via[row.fetch(:entry_row_id)] = "#{term} → #{canonical}"
+          end
+        end
+        [rows.uniq { |row| row.fetch(:entry_row_id) }, via, canonicals.first || term, records]
+      end
+
+      # Which lemma bank a via note came through: the Greek bank's notes
+      # are written in Greek letters, LiLa's in Latin ones.
+      def via_bank(note) = note.match?(/\p{Greek}/) ? "LiGre" : "LiLa"
 
       # -- script keys (the class note's three lanes) ------------------------------
 
@@ -1076,6 +1133,33 @@ module Nabu
       # `define <form>` carries no language) or --lang names Latin.
       def lat_eligible?(lang)
         lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).include?(LILA_LANGUAGE)
+      end
+
+      # LiGre is Greek-only: the lat_eligible? shape for grc.
+      def grc_eligible?(lang)
+        lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).include?(LIGRE_LANGUAGE)
+      end
+
+      # Greek letters (with their marks), nothing of another script.
+      def greek_script?(term)
+        term.to_s.match?(/\p{Greek}/) && !term.to_s.match?(/[^\p{Greek}\P{L}]/)
+      end
+
+      # The Greek bank through its precompiled lane only (class note on
+      # +ligre+): a lane not fresh is skipped with one honest line.
+      def ligre
+        return @ligre unless @ligre == :auto
+
+        shelf = form_tables
+        @ligre = if shelf.nil?
+                   Nabu::Ligre.load_default
+                 else
+                   shelf.resolver(LIGRE_LANGUAGE).tap do |table|
+                     state = table ? :fresh : shelf.status(LIGRE_LANGUAGE)
+                     @hints << FormTables.unbuilt_skip_hint(LIGRE_LANGUAGE, state) unless %i[fresh
+                                                                                             no_source].include?(state)
+                   end
+                 end
       end
 
       # Feature-detect + memoize the resolver (class note). :auto loads it from

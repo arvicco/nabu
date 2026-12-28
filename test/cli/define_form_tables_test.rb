@@ -9,6 +9,7 @@ require "fileutils"
 # the card says so in one line when it had to read the dump whole.
 class DefineFormTablesTest < Minitest::Test
   LILA_FIXTURE = File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl")
+  LIGRE_FIXTURE = File.join(Nabu::TestSupport.fixtures("ligre"), "ttl", "ligre_lemmabank.ttl")
 
   def run_cli(argv)
     status = nil
@@ -39,6 +40,8 @@ class DefineFormTablesTest < Minitest::Test
       FileUtils.mkdir_p(config.db_dir)
       FileUtils.mkdir_p(File.join(config.canonical_dir, "lila", "rdf"))
       FileUtils.cp(LILA_FIXTURE, File.join(config.canonical_dir, "lila", "rdf", "lemmaBank.ttl"))
+      FileUtils.mkdir_p(File.join(config.canonical_dir, "ligre", "ttl"))
+      FileUtils.cp(LIGRE_FIXTURE, File.join(config.canonical_dir, "ligre", "ttl", "ligre_lemmabank.ttl"))
       catalog = Nabu::Store.connect(config.catalog_path)
       Nabu::Store.migrate!(catalog)
       Nabu::Store.setup!(catalog)
@@ -81,6 +84,28 @@ class DefineFormTablesTest < Minitest::Test
       assert_nil status
       assert_match(/no dictionary entry for zorblaxquint/, out)
       assert_includes out, "note: #{Nabu::Query::FormTables.fallback_hint('lat', :unbuilt)}"
+    end
+  end
+
+  # A Greek word no dictionary holds, known to the Greek lemma bank: the
+  # miss says so, with the bank's part of speech and its address.
+  def test_a_greek_miss_names_the_lemma_bank_record
+    with_library do |config|
+      Nabu::Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: config.canonical_dir)
+      out, _err, status = run_cli(%w[define αὐτοκράτωρ])
+      assert_nil status
+      assert_match(/no dictionary entry for αὐτοκράτωρ/, out)
+      assert_includes out, "the Greek lemma bank (LiGre) holds it: αὐτοκράτωρ, noun, masculine — " \
+                           "https://w3id.org/ligre/data/id/lemma/15308"
+    end
+  end
+
+  def test_an_unbuilt_greek_table_says_it_was_not_consulted
+    with_library do
+      out, _err, status = run_cli(%w[define αὐτοκράτωρ])
+      assert_nil status
+      assert_includes out, "note: #{Nabu::Query::FormTables.unbuilt_skip_hint('grc', :unbuilt)}"
+      refute_match(/lemma bank/, out)
     end
   end
 end

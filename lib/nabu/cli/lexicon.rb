@@ -432,6 +432,7 @@ module Nabu
 
       print_define_overview(lookup, catalog: catalog)
       print_define_results(lemma, lookup.entries, catalog: catalog)
+      print_define_lemma_bank(lookup)
       print_define_hidden(lookup, cap: per_dictionary)
       # The stages are joined from the language asked for: a kin shelf's
       # entry above stays in the stage section with its stated relation.
@@ -1465,6 +1466,13 @@ module Nabu
       # read inline in the body text.
       # +catalog+ (P24-1): when given, each entry's owner notes render after
       # its body — the note lane on the dictionary surface.
+      # A Greek miss the Greek lemma bank knows: one line per bank record.
+      def print_define_lemma_bank(lookup)
+        lookup.lemma_bank.each do |record|
+          say "the Greek lemma bank (LiGre) holds it: #{Nabu::Query::Define.lemma_bank_line(record)}"
+        end
+      end
+
       def print_define_results(lemma, results, catalog: nil)
         if results.empty?
           return say("no dictionary entry for #{lemma} — #{@shelf_summary}; " \

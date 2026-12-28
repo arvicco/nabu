@@ -14,6 +14,7 @@ class FormTablesTest < Minitest::Test
   SAN_FIXTURE = File.join(Nabu::TestSupport.fixtures("nabu-data"), "san", "form-lemma", "form-lemma.csv")
   LAT_FIXTURE = File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl")
   XCT_FIXTURE = File.join(Nabu::TestSupport.fixtures("nabu-data"), "xct", "verb-lemma", "verb-lemma.csv")
+  GRC_FIXTURE = File.join(Nabu::TestSupport.fixtures("ligre"), "ttl", "ligre_lemmabank.ttl")
 
   def setup
     @dir = Dir.mktmpdir
@@ -22,6 +23,7 @@ class FormTablesTest < Minitest::Test
     place(SAN_FIXTURE, File.join(@canonical, "nabu-data", "san", "form-lemma", "form-lemma.csv"))
     place(LAT_FIXTURE, File.join(@canonical, "lila", "rdf", "lemmaBank.ttl"))
     place(XCT_FIXTURE, File.join(@canonical, "nabu-data", "xct", "verb-lemma", "verb-lemma.csv"))
+    place(GRC_FIXTURE, File.join(@canonical, "ligre", "ttl", "ligre_lemmabank.ttl"))
   end
 
   def teardown
@@ -63,6 +65,19 @@ class FormTablesTest < Minitest::Test
     assert_equal "eclipsans", record.form, "a variant reaches its canonical record"
     assert record.hypolemma
     assert_empty table.lookup("thisisnotalatinlemma")
+  end
+
+  # The Greek lemma bank: every folded form answers the same live records.
+  def test_the_greek_lane_answers_exactly_what_the_resolver_answers
+    build!
+    memory = Nabu::Ligre.load(GRC_FIXTURE)
+    table = resolver("grc")
+    keys = File.open(GRC_FIXTURE) { |io| TABLES::LigreIndex.from_lines(io) }.index.keys
+    refute_empty keys
+    keys.each { |key| assert_equal memory.lookup(key), table.lookup(key), "grc key #{key.inspect}" }
+    assert_equal "ἀπενέπω", table.lookup("ἀπεννέπω").first.form, "a written variant reaches its lemma"
+    assert_equal memory.lookup("ΛΟΓΟΣ"), table.lookup("ΛΟΓΟΣ"), "the query folds the same way"
+    assert_empty table.lookup("ζζζζ")
   end
 
   # The Tibetan verb table: every folded stem variant answers the same
@@ -168,16 +183,18 @@ class FormTablesTest < Minitest::Test
     assert_equal :fresh, status("lat")
     assert_equal :unbuilt, status("san")
     assert_equal %w[san xct], TABLES.refresh_for_slug!("nabu-data", path: @path, canonical_dir: @canonical).keys
+    assert_equal %w[grc], TABLES.refresh_for_slug!("ligre", path: @path, canonical_dir: @canonical).keys
   end
 
   def test_the_summary_line_names_each_lane_and_what_happened
-    ticks = [0.0, 1.5, 2.0, 2.25, 3.0, 3.5].each
+    ticks = [0.0, 1.5, 2.0, 2.25, 3.0, 3.5, 4.0, 5.0].each
     line = TABLES.summary_line(build!(clock: -> { ticks.next }))
     keys = Nabu::FormLemma.build_index(SAN_FIXTURE).size
     assert_match(%r{\Aform tables: san built #{keys} keys / \d+ postings in 1\.5 s · lat built \d+ keys}, line)
-    assert_match(%r{ · xct built \d+ keys / \d+ postings in 0\.5 s\z}, line)
+    assert_match(%r{ · xct built \d+ keys / \d+ postings in 0\.5 s · grc built \d+ keys / \d+ postings in 1\.0 s\z},
+                 line)
     FileUtils.rm_rf(File.join(@canonical, "lila"))
-    assert_match(/san kept #{keys} keys .* · lat no source file · xct kept /, TABLES.summary_line(build!))
+    assert_match(/san kept #{keys} keys .* · lat no source file · xct kept .* · grc kept /, TABLES.summary_line(build!))
   end
 
   # --- the fallback hint ---------------------------------------------------------
