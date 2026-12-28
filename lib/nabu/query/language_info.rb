@@ -119,15 +119,17 @@ module Nabu
           # doctrine — probes at read time), the live aggregate only on a
           # pre-P42-1 fulltext.
           if Store::LemmaFrequencies.available?(@fulltext)
-            Store::LemmaFrequencies.gold_language_totals(@fulltext).each do |language, count|
-              codes[language][:lemma_rows] = count
+            # One grouped pass over the shelf for both tiers shown.
+            tier_totals.each do |(language, tier), count|
+              codes[language][:lemma_rows] = count if tier == Store::Indexer::GOLD_TIER
+              codes[language][:silver_lemma_rows] = count if tier == SILVER_TIER
             end
           else
             gold_lemma_rows.group_and_count(:language).each do |row|
               codes[row.fetch(:language)][:lemma_rows] = row.fetch(:count)
             end
+            silver_language_totals.each { |language, count| codes[language][:silver_lemma_rows] = count }
           end
-          silver_language_totals.each { |language, count| codes[language][:silver_lemma_rows] = count }
         end
         shelf_rows.each { |shelf| codes[shelf[:language]][:shelves] << shelf[:title] }
         codes.sort.map do |code, held|
@@ -338,39 +340,51 @@ module Nabu
         # P45-r3 (the owner's 30 s `axis romance`: 18 member languages ×
         # a live COUNT over the 16M-row lemma index): probe the write-time
         # freq shelf; the live count survives only for a pre-P42-1 fulltext.
-        if Store::LemmaFrequencies.available?(@fulltext)
-          return Store::LemmaFrequencies.gold_language_total(@fulltext, code)
-        end
+        return code_tiers(code).fetch(Store::Indexer::GOLD_TIER, 0) if Store::LemmaFrequencies.available?(@fulltext)
 
         gold_lemma_rows.where(language: code).count
+      end
+
+      # { tier => rows } of one code off the freq shelf, one grouped read
+      # for the card's gold and automatic lines.
+      def code_tiers(code)
+        (@code_tiers ||= {})[code] ||=
+          @fulltext[Store::LemmaFrequencies::TABLE].where(language: code).group(:tier)
+                                                   .select(:tier, Sequel.function(:sum, :passage_count).as(:n))
+                                                   .to_h { |row| [row[:tier], row[:n].to_i] }
+      end
+
+      # { [language, tier] => rows } over the freq shelf, one grouped pass.
+      # (One key to group on, the tiers summed by condition: grouping on
+      # language and tier both sorts twice the rows.)
+      def tier_totals
+        tiers = [Store::Indexer::GOLD_TIER, SILVER_TIER]
+        sums = tiers.map do |tier|
+          Sequel.function(:sum, Sequel.case({ { tier: tier } => :passage_count }, nil)).as(:"n_#{tier}")
+        end
+        rows = @fulltext[Store::LemmaFrequencies::TABLE].group(:language).select(:language, *sums).all
+        rows.each_with_object({}) do |row, out|
+          tiers.each { |tier| out[[row[:language], tier]] = row[:"n_#{tier}"].to_i if row[:"n_#{tier}"] }
+        end
       end
 
       # The automatic rows of one code (the silver tier), off the write-time
       # freq shelf; a pre-tier index has none.
       def silver_lemma_rows(code)
         return 0 unless lemma_index?
-        return silver_frequencies.where(language: code).sum(:passage_count).to_i if
-          Store::LemmaFrequencies.available?(@fulltext)
+        return code_tiers(code).fetch(SILVER_TIER, 0) if Store::LemmaFrequencies.available?(@fulltext)
         return 0 unless @fulltext[Store::Indexer::LEMMA_TABLE].columns.include?(:tier)
 
         @fulltext[Store::Indexer::LEMMA_TABLE].where(tier: SILVER_TIER, language: code).count
       end
 
+      # The live-index fallback of a fulltext predating the freq shelf.
       def silver_language_totals
-        if Store::LemmaFrequencies.available?(@fulltext)
-          return silver_frequencies.group(:language)
-                                   .select(:language, Sequel.function(:sum, :passage_count).as(:count))
-                                   .to_h { |row| [row[:language], row[:count].to_i] }
-        end
         return {} unless @fulltext[Store::Indexer::LEMMA_TABLE].columns.include?(:tier)
 
         @fulltext[Store::Indexer::LEMMA_TABLE].where(tier: SILVER_TIER).group_and_count(:language)
                                               .to_h { |row| [row.fetch(:language), row.fetch(:count)] }
       end
-
-      # The write-time freq shelf's silver rows (read here, so the
-      # fingerprinted store file stays untouched).
-      def silver_frequencies = @fulltext[Store::LemmaFrequencies::TABLE].where(tier: SILVER_TIER)
 
       # The card's lemma line SAYS gold (P26-0): silver (automatic) rows are
       # excluded so the label stays honest. A pre-tier index has no tier
