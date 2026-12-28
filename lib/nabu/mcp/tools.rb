@@ -263,6 +263,7 @@ module Nabu
       # loaded here because their constants read the shared limits above and
       # the TOOLS registry below reads their constants.
       require_relative "tools/search"
+      require_relative "tools/search_tier"
       require_relative "tools/show"
       require_relative "tools/concord"
       require_relative "tools/align"

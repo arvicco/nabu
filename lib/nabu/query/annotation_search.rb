@@ -75,7 +75,12 @@ module Nabu
         @fulltext[Store::AnnotationIndex::SCOPE_TABLE].order(:slug).select_map(%i[slug passages])
       end
 
-      def run(query, lang: nil, license: nil, source: nil, sources: nil, limit: 20)
+      # +exclude_sources+ (slugs) leaves those sources out inside the MATCH
+      # — `NOT source : (…)`: the index tier's core read when the lane's
+      # print sources are few (TierScope.scoped_exclusion), cheaper than
+      # an OR over every other source's token (on the live library 0.01 s
+      # against 0.18 s, 2026-12-28).
+      def run(query, lang: nil, license: nil, source: nil, sources: nil, limit: 20, exclude_sources: nil)
         raise IndexMissing unless available?
 
         @incomplete_hint = nil
@@ -84,6 +89,10 @@ module Nabu
 
         filters = index_filters(lang, source, sources)
         match = "(#{match}) AND #{filters}" if filters
+        excluded = Array(exclude_sources)
+        unless excluded.empty?
+          match = "(#{match}) NOT #{column_filter('source', excluded.map { |slug| Store::Indexer.source_token(slug) })}"
+        end
         inner_limit = limit * INNER_LIMIT_FACTOR
         ids = hits(match, inner_limit)
         rows = catalog_rows(ids, lang: nil, license: license).to_h { |row| [row.fetch(:passage_id), row] }

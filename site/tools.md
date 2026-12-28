@@ -921,16 +921,23 @@ printed book itself; letters and records, editions of older works, and
 the oldest written record of a language stay in the core. `nabu list`
 marks each print source and states the tier's size, `nabu status SOURCE`
 names the source's tier, and both take `--tier core` or `--tier print`.
-Plain text search reads the core unless asked otherwise: `--tier print`
-reads the printed books alone, `--tier all` the whole library, and
-`--source` reads that source's own tier. Every page says which tier it
-searched, and when the page comes back short it checks the other tier
-once and says if that tier has matches too.
+Every search reads the core unless asked otherwise — plain text search,
+counts, scans, proximity, lemma, fragment, translation, annotation and
+gloss search, semantic neighbours, the concordance and the word plotted
+by century alike: `--tier print` reads the printed books alone,
+`--tier all` the whole library, and `--source` reads that source's own
+tier. A count in the core and a count in print add up to the count over
+the whole library. Every page says which tier it searched, and when the
+page comes back short it checks the other tier once and says if that
+tier has matches too. The assistant's search and concordance tools take
+the same choice as `tier`.
 
 ```
 $ bin/nabu list --tier print
 $ bin/nabu search "arma virumque cano"
 $ bin/nabu search "Of Mans First Disobedience" --tier print
+$ bin/nabu search love --count --tier all
+$ bin/nabu concord quidditas --tier print
 ```
 
 Your own material — scanned grammars, offprints, notes against any

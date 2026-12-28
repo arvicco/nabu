@@ -107,8 +107,8 @@ module Nabu
         "nabu_concord" => {
           command: "concord", positional: "query",
           options: [
-            option("lemma"), option("lang"), option("license"), option("source"), option("axis"), option("from"),
-            option("to"), option("century"), option("date_basis"), option("place"), option("script"),
+            option("lemma"), option("lang"), option("license"), option("source"), option("axis"), option("tier"),
+            option("from"), option("to"), option("century"), option("date_basis"), option("place"), option("script"),
             option("kind"), option("facets", "--facet", kind: :facets), option("lect"), option("sort"),
             option("sample"), option("seed"), option("offset"),
             option("width", tool_default: CONCORD_CLI_WIDTH, cli_default: CONCORD_CLI_WIDTH,

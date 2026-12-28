@@ -110,10 +110,20 @@ class SearchTierCliTest < Minitest::Test
     end
   end
 
-  def test_tier_on_another_lane_is_refused
+  def test_tier_beside_a_lane_it_does_not_reach_is_refused
     with_library do
-      _out, err = run_cli(%w[search virumque --tier print --count])
-      assert_match(/--tier chooses the part of the library plain text search reads/, err)
+      _out, err = run_cli(%w[search virumque --tier print --withdrawn])
+      assert_match(/--tier chooses the part of the library a text search reads; the --withdrawn lane is not a /,
+                   err)
+    end
+  end
+
+  def test_count_without_the_tier_table_reads_both_tiers_and_says_so
+    with_library do
+      out, = run_cli(%w[search virumque --count])
+      assert_match(/^2 passages match/, out)
+      assert_match(/searched the core library/, out)
+      assert_match(/the tier table is not built, so this read the whole library, not the core library alone/, out)
     end
   end
 end

@@ -61,6 +61,15 @@ class TierRunsTest < Minitest::Test
     assert_equal 14, summary.passages
   end
 
+  def test_two_documents_whose_passages_alternate_are_cut_into_single_ids
+    add("poems", "x", 1) # 1
+    add("books", "y", 1) # 2
+    add("poems", "x", 1) # 3
+    add("books", "y", 2) # 4-5
+    Runs.rebuild!(catalog: @catalog)
+    assert_equal [[1, 1, "poems", 1], [2, 2, "books", 1], [3, 3, "poems", 1], [4, 5, "books", 2]], runs
+  end
+
   def test_the_snapshot_reads_the_runs_and_a_later_sync_is_the_live_tail
     seed
     Runs.rebuild!(catalog: @catalog)

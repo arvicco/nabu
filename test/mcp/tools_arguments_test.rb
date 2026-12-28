@@ -71,7 +71,7 @@ module MCP
     # is DECLARED there — the neighbor scan honors lang (checked against
     # the anchor's pinned language), limit and include_restricted; every
     # other declared filter is refused, never silently ignored.
-    SIMILAR_HONORED = %w[similar_to lang limit include_restricted].freeze
+    SIMILAR_HONORED = %w[similar_to lang tier limit include_restricted].freeze
     # query/lemma (replaces) and betacode (decodes text) carry their own refusals
     SIMILAR_OWN_REFUSALS = %w[query lemma betacode].freeze
 

@@ -113,13 +113,15 @@ module Nabu
         summary(runs, high, :tail, started)
       end
 
-      # The runs as a reader takes them (class note, "Staleness").
-      def snapshot(catalog)
-        return Snapshot.new(runs: [], high_water: 0, reason: NOT_BUILT) unless available?(catalog)
+      # The runs as a reader takes them (class note, "Staleness"). +held+
+      # is the database holding the table — the catalogue itself, but for
+      # a measurement that reads a table built elsewhere against it.
+      def snapshot(catalog, held: catalog)
+        return Snapshot.new(runs: [], high_water: 0, reason: NOT_BUILT) unless available?(held)
 
-        stamps = catalog[STAMPS].to_hash(:key, :value)
+        stamps = held[STAMPS].to_hash(:key, :value)
         high = stamps["high_water"].to_i
-        rows = catalog[TABLE].order(:lo).select_map(%i[lo hi source_id slug])
+        rows = held[TABLE].order(:lo).select_map(%i[lo hi source_id slug])
         return Snapshot.new(runs: [], high_water: 0, reason: NOT_BUILT) if rows.empty? || high.zero?
         return Snapshot.new(runs: [], high_water: 0, reason: "the tier table was built by other code") unless
           stamps["code"] == code_digest
@@ -186,7 +188,9 @@ module Nabu
         reach = nil
         spans.sort_by(&:first).each do |span|
           if reach && span[0] <= reach[1]
-            [span[5], reach[5]].each { |key| wide << key if key.is_a?(Integer) }
+            # The span reaching furthest is cut; a span inside it may hold
+            # consecutive ids, and if it does not, the next pass finds it.
+            wide << reach[5] if reach[5].is_a?(Integer)
             reach = span if span[1] > reach[1]
           else
             reach = span

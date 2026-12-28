@@ -116,6 +116,24 @@ module Nabu
       # (Search#initialize's contract; DocumentFilters). +walk_page+ /
       # +walk_ceiling+ override WALK_PAGE / WALK_CEILING (tests pin the
       # walk with small values).
+      # The index tier this lane reads (Query::TierScope::Scope, bounded by
+      # TierScope.bounded; nil = the whole library): a ranked anchor is
+      # ranked in ONE read whose rows are kept to the tier's stretches (an
+      # OR of rowid ranges — bm25 is then computed for the kept rows only);
+      # a lemma anchor walks the stretches in corpus order, one bounded
+      # read each; the passages filed since the tier table was built pass
+      # the catalogue's tier filter. Measured 2026-12-28 on the live index,
+      # "love" near "god": one read per stretch cost 0.23 s each (bm25
+      # reads each phrase's whole posting list once per statement, so 18
+      # stretches paid it 18 times: 2.9 s), the one read 0.37 s against
+      # 0.50 s over both tiers. Unbounded (no usable table), the lane
+      # reads the whole library and #tier_note says so.
+      attr_accessor :tier_scope
+
+      # nil, or the line the last #run leaves when its tier could not be
+      # bounded.
+      attr_reader :tier_note
+
       def initialize(catalog:, fulltext:, lects: :auto, places: nil, walk_page: WALK_PAGE,
                      walk_ceiling: WALK_CEILING)
         @catalog = catalog
@@ -148,11 +166,12 @@ module Nabu
 
         @incomplete_hint = nil
         @place_note = nil
+        @tier_note = nil
         @expansion_clipped = false
         lang, lect = stage_language(lang, lect)
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
-                                   within: within, date_basis: date_basis)
+                                   within: within, date_basis: date_basis).merge(tier_filters)
         near_variants = folded_variants(near)
         anchor = lemma ? lemma_surface_forms(lemma) : folded_variants(query)
         return [] if near_variants.empty? || anchor.empty?
@@ -268,13 +287,66 @@ module Nabu
       # form, each scored over its whole doclist) cost 15 s of the 19 s of
       # `--lemma λόγος --near θεός` live (177 forms; 2026-12-21).
       def fts_hits(match, inner_limit:, ranked: true, after: nil)
+        segments = tier_segments
+        return segment_hits(match, inner_limit: inner_limit, ranked: ranked, after: after) unless segments
+
+        return segment_hits(match, inner_limit: inner_limit, ranked: true, within: segments) if ranked
+
+        hits = []
+        segments.each do |low, high|
+          break if hits.size >= inner_limit
+          next if after && high && high <= after
+
+          hits.concat(segment_hits(match, inner_limit: inner_limit - hits.size, ranked: false, after: after,
+                                          low: low, high: high))
+        end
+        hits
+      end
+
+      # One MATCH read bounded to rowids low..high (nil = open), above
+      # +after+ — or, with +within+ ([[low, high]]), kept to those ranges
+      # by one OR of rowid ranges (the ranked read: one statement).
+      def segment_hits(match, inner_limit:, ranked:, after: nil, low: nil, high: nil, within: nil)
         dataset = @fulltext[Store::Indexer::TABLE]
                   .where(Sequel.lit("passages_fts MATCH ?", match))
-        dataset = dataset.where(Sequel.lit("rowid > ?", after)) if after
-        dataset.select(Store::Indexer.fts_passage_id_expression(@fulltext), Sequel.lit("rowid").as(:fts_rowid))
+        floor = [after, low && (low - 1)].compact.max
+        dataset = dataset.where(Sequel.lit("rowid > ?", floor)) if floor
+        dataset = dataset.where(Sequel.lit("rowid <= ?", high)) if high
+        dataset = dataset.where(rowid_ranges(within)) if within
+        columns = [Store::Indexer.fts_passage_id_expression(@fulltext), Sequel.lit("rowid").as(:fts_rowid)]
+        dataset.select(*columns)
                .order(Sequel.lit(ranked ? Search::RANK_SQL : "rowid"))
                .limit(inner_limit)
                .all
+      end
+
+      # rowid inside one of +segments+ ([[low, high]], high nil = open).
+      def rowid_ranges(segments)
+        Sequel.|(*segments.map do |low, high|
+          high ? Sequel.lit("rowid BETWEEN ? AND ?", low, high) : Sequel.lit("rowid >= ?", low)
+        end)
+      end
+
+      # The tier's rowid stretches, [[low, high]] (the live tail's high
+      # nil) — nil when the scope narrows nothing or cannot be bounded.
+      def tier_segments
+        scope = @tier_scope
+        return nil unless scope&.narrowing? && scope.segments && Store::Indexer.fts_contentless?(@fulltext)
+
+        scope.segments.map { |low, high, _live| [low, high] }
+      end
+
+      # The tier's catalogue filter — on every row (a no-op on the
+      # stretches, the filter on the live tail) when the scope is bounded;
+      # none when it cannot be, #tier_note saying so.
+      def tier_filters
+        scope = @tier_scope
+        return {} unless scope&.narrowing?
+        return scope.filters if tier_segments || (scope.segments.nil? && scope.unbounded.nil?)
+
+        @tier_note = scope.unbounded_note ||
+                     scope.with(unbounded: "the search index does not key its rows by passage").unbounded_note
+        {}
       end
 
       # Reassemble in FTS rank order after the catalog join drops filtered rows,
@@ -294,7 +366,8 @@ module Nabu
       # Any catalog-side filter active (lang included: it is checked on the
       # passage row here).
       def catalog_filtered?(filters)
-        filters.any? { |key, value| key != :sources && value } || Array(filters[:sources]).any?
+        filters.any? { |key, value| !%i[sources exclude_sources only_sources].include?(key) && value } ||
+          Array(filters[:sources]).any?
       end
 
       # The filtered walk of a lemma anchor: its NEAR matches in corpus

@@ -72,10 +72,10 @@ class McpSearchTierTest < Minitest::Test
     assert_match(/print tier also has matches/, miss["note"])
   end
 
-  def test_tier_beside_another_lane_is_refused
+  def test_tier_beside_a_lane_it_does_not_reach_is_refused
     error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-      @tools.call("nabu_search", { "lemma" => "arma", "tier" => "print" })
+      @tools.call("nabu_search", { "sense" => "water", "tier" => "print" })
     end
-    assert_match(/tier chooses the part of the library plain text search reads/, error.message)
+    assert_match(/sense composes with .* only \(not tier\)/, error.message)
   end
 end

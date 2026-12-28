@@ -115,16 +115,22 @@ module Nabu
         @moved_share = moved_share
       end
 
-      def run(query: nil, lang: nil, license: nil, from: nil, to: nil, place: nil)
+      # +tier+ (Query::TierScope::Scope, nil = the whole library): the
+      # dated documents counted, and the words the rate divides by, are
+      # the tier's — a document's tier is its source's. The terms counted
+      # ahead (Store::CenturyTermWords) carry no source, so under a tier
+      # that narrows anything the word is counted at question time.
+      def run(query: nil, lang: nil, license: nil, from: nil, to: nil, place: nil, tier: nil)
         @references = ReferenceWorks.ids(@catalog, lang)
         @left_out = Set.new
+        @tier_sources = tier_sources(tier)
         dated = -> { dated_documents(lang: lang, license: license, from: from, to: to, place: place) }
         term = query.to_s.strip
         return left_out(build_result(without_references(dated.call), nil)) if term.empty?
 
         terms = word_terms(term)
         rate = rate_status(terms, place: place)
-        if rate == :given && from.nil? && to.nil? && @references.empty?
+        if rate == :given && from.nil? && to.nil? && @references.empty? && @tier_sources.nil?
           ahead = counted_ahead(term, terms, lang: lang, license: license)
           return ahead if ahead
         end
@@ -307,9 +313,31 @@ module Nabu
         ds = ds.where(Store::CenturyWords.license_expr => license) if license
         ds = ds.where(CatalogJoin.window_match(axes, from: from, to: to)) if from || to
         ds = ds.where(Sequel.ilike(axes[:place_name], place)) if place
+        ds = in_tier(ds, Sequel[:documents][:source_id])
         ds.select(axes[:document_id].as(:document_id),
                   axes[:not_before].as(:not_before),
                   axes[:not_after].as(:not_after)).all
+      end
+
+      # [:exclude | :only, source ids] for a tier that narrows, else nil.
+      def tier_sources(tier)
+        return nil unless tier&.narrowing?
+
+        if (excluded = tier.filters[:exclude_sources])
+          [:exclude, @catalog[:sources].where(slug: excluded).select_map(:id)]
+        else
+          [:only, @catalog[:sources].where(slug: tier.filters.fetch(:only_sources)).select_map(:id)]
+        end
+      end
+
+      # +dataset+ kept to the tier's sources by +column+ (a source id).
+      def in_tier(dataset, column)
+        mode, ids = @tier_sources
+        case mode
+        when :exclude then ids.empty? ? dataset : dataset.exclude(column => ids)
+        when :only then dataset.where(column => ids)
+        else dataset
+        end
       end
 
       # Keep only timeline rows whose document attests the term (any live passage,
@@ -439,6 +467,7 @@ module Nabu
         ds = @catalog[Store::CenturyWords::TABLE]
         ds = ds.where(language: lang, document_language: lang) if lang
         ds = ds.where(license_class: license) if license
+        ds = in_tier(ds, :source_id)
         ds.group(:century).select_hash(:century, Sequel.function(:sum, :words).as(:words))
       end
 

@@ -319,6 +319,20 @@ module Nabu
         @license_mix = LicenseMix.new(catalog: catalog)
       end
 
+      # The index tier the concordance reads (Query::TierScope::Scope,
+      # bounded): handed to the text and lemma searches it reads through,
+      # so its lines and its exact total are the tier's.
+      def tier_scope=(scope)
+        @search.tier_scope = scope
+        @lemma_search.tier_scope = scope
+      end
+
+      def tier_scope = @search.tier_scope
+
+      # nil, or the line the last page leaves when its tier could not be
+      # bounded and it read the whole library.
+      def tier_note = @search.tier_note || @lemma_search.tier_note
+
       # Concord +query+ (or +lemma+) and return the first +limit+ Rows in
       # corpus (urn) order — Page#rows of the default page.
       def run(query = nil, lemma: nil, lang: nil, license: nil, limit: 20, width: DEFAULT_WIDTH)

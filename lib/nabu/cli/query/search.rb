@@ -8,7 +8,7 @@ module Nabu
     # The options `search --similar` honors (mirroring the MCP similar_to
     # ruling): --lang pins the anchor's own language (Query::Similar refuses
     # any other, never widens), --limit bounds the page, --display renders.
-    SIMILAR_OPTIONS = %w[similar limit lang display].freeze
+    SIMILAR_OPTIONS = %w[similar limit lang tier display].freeze
 
     desc "search QUERY", "Full-text search the corpus (FTS5 over folded text)"
     long_desc <<~HELP, wrap: false
@@ -395,15 +395,22 @@ module Nabu
         nabu search --lemma ⲕⲁϩ --loans grc         # a Coptic lemma's attestations
                                                    #   inside the Greek-contact zone
 
-      TIERS: plain text search reads the core library by default — everything
+      TIERS: every lane reads the core library by default — everything
       outside the printed books of 1500–1800 (EEBO, ECCO, Evans and the
       early-print collections; `nabu list --tier print` names them). --tier
       print reads those books alone, --tier all the whole library; --source
-      reads its own source's tier. The footer names the tier searched, "no
-      matches" says where it looked, and a short page checks the other tier
-      once and says when it has matches too. The other lanes (--lemma,
-      --near, --count, --scan, --fuzzy, --similar, …) still read the whole
-      library and refuse --tier.
+      reads its own source's tier. That holds for plain text search, --count
+      (core and print add up to all), --scan, --near, --lemma, --fuzzy,
+      --similar, --translations, --annotations, --gloss-lines, --gloss and
+      the term-less browse (and for `nabu concord` and `vocab --by-century`).
+      The footer names the tier searched, "no matches" says where it looked,
+      and a short page checks the other tier once and says when it has
+      matches too. The counting and walking lanes read the tier by the
+      search index's id ranges (the tier table, `rake builders:tier_runs`);
+      while that table is not built they read the whole library and the
+      footer says so. --charset, --signset, --sign, --withdrawn, the
+      character filters and --morph without --lemma are not text searches
+      over the index and refuse --tier.
 
       FILTERED PAGES: the page is drawn from the best-ranked matches (or, for
       a very common term, a corpus-wide sample). When the filters
@@ -448,8 +455,8 @@ module Nabu
                   desc: "Restrict to the members of one or more research axes (config/axes.yml) — the " \
                         "multi-source generalization of --source; composes with every path and filter"
     option :tier, type: :string, enum: Nabu::Query::TierScope::TIERS,
-                  desc: "Which part of the library plain text search reads: core (the default — everything " \
-                        "outside the printed books of 1500–1800), print (those books alone) or all; " \
+                  desc: "Which part of the library the search reads, on every lane: core (the default — " \
+                        "everything outside the printed books of 1500–1800), print (those books alone) or all; " \
                         "--source reads its own source's tier"
     option :limit, type: :numeric, default: 20, desc: "Maximum number of hits"
     option :lemma, type: :string, banner: "FORM",
@@ -761,7 +768,7 @@ module Nabu
 
         searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
                                            places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
-        registry = Nabu::SourceRegistry.load(config.sources_path)
+        registry = Nabu::TierList.load(config.sources_path)
         searcher.tier_scope = search_tier_scope(registry)
         limit = options[:limit].to_i
         precedence = Nabu::Query::Precedence.phrase(query, options[:lang]) && !options[:exact] && !options[:word]
@@ -804,11 +811,13 @@ module Nabu
       end
     end
 
-    # --tier reads the plain text page only (for now); every other lane
-    # still reads the whole library, so the flag there is refused in a
-    # sentence rather than silently ignored.
-    TIER_LANES = %i[similar gloss translations annotations gloss_lines charset signset withdrawn morph count
-                    sign scan fuzzy near lemma radical strokes char_component].freeze
+    # The lanes --tier does not reach: the coverage filters, the attic, a
+    # sign's reading values, the character-structure filters and the
+    # morphology walk without a lemma are catalogue walks or lookups of
+    # their own, not a text search over the index tiers — the flag beside
+    # them is refused in a sentence rather than silently ignored. Every
+    # other lane reads the tier asked (architecture §5, "Index tiers").
+    TIER_LANES = %i[charset signset withdrawn sign radical strokes char_component].freeze
 
     no_commands do
       # The index tier plain text search reads (Query::TierScope): --tier,
@@ -819,13 +828,14 @@ module Nabu
                                        source: source, source_tier: source && registry[source]&.tier)
       end
 
-      def tier_lane_refused!(query)
+      def tier_lane_refused!(_query)
         lanes = TIER_LANES.select { |key| options[key] }
-        return if lanes.empty? && !query.empty?
+        lanes << :morph if options[:morph] && !options[:lemma]
+        return if lanes.empty?
 
-        raise Thor::Error, "search: --tier chooses the part of the library plain text search reads; the " \
-                           "#{lanes.empty? ? 'term-less browse' : "--#{lanes.first.to_s.tr('_', '-')} lane"} " \
-                           "still reads the whole library"
+        raise Thor::Error, "search: --tier chooses the part of the library a text search reads; the " \
+                           "--#{lanes.first.to_s.tr('_', '-')} lane is not a text search over the index " \
+                           "and reads the whole library — drop --tier"
       end
 
       # A short page in one tier probes the other once (limit 1, bounded)
@@ -1161,18 +1171,28 @@ module Nabu
 
         searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
                                            places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
-        results = searcher.browse(lang: options[:lang], license: options[:license],
-                                  limit: options[:limit].to_i, from: from, to: to, place: place,
-                                  date_basis: date_basis_filter,
-                                  facets: facets, source: options[:source], sources: axis_slugs,
-                                  loans: loans, meter: options[:meter],
-                                  meter_pattern: options[:meter_pattern], lect: options[:lect],
-                                  script: options[:script], within: within_filter)
+        registry = Nabu::TierList.load(config.sources_path)
+        searcher.tier_scope = lane_tier_scope(catalog, registry)
+        browse = { lang: options[:lang], license: options[:license], from: from, to: to, place: place,
+                   date_basis: date_basis_filter, facets: facets, source: options[:source], sources: axis_slugs,
+                   loans: loans, meter: options[:meter], meter_pattern: options[:meter_pattern], lect: options[:lect],
+                   script: options[:script], within: within_filter }
+        results = searcher.browse(limit: options[:limit].to_i, **browse)
         print_search_results(results, facets: facets, query: "", loans: loans, axis: axis_names,
                                       browse: true, from: from, to: to, place: place,
                                       within: options[:within],
                                       meter_note: searcher.meter_note, place_note: searcher.place_note,
-                                      catalog: catalog)
+                                      catalog: catalog,
+                                      tier_label: (searcher.tier_scope.label if registry.tier_slugs("print").any?))
+        if results.size < options[:limit].to_i
+          say_tier_pointer(searcher.tier_scope, registry) do |other|
+            probe = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
+                                            places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
+            probe.tier_scope = Nabu::Query::TierScope.bounded(other, Nabu::Store::TierRuns.snapshot(catalog),
+                                                              registry.tier_slugs("print"))
+            probe.browse(limit: 1, **browse).any?
+          end
+        end
         print_display_footer
       rescue Nabu::Error => e
         raise Thor::Error, e.message
@@ -1279,6 +1299,8 @@ module Nabu
 
         searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
                                            places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
+        registry = Nabu::TierList.load(config.sources_path)
+        searcher.tier_scope = lane_tier_scope(catalog, registry)
         results = searcher.run_scan(query, lang: options[:lang], license: options[:license],
                                            limit: options[:limit].to_i, from: from, to: to,
                                            date_basis: date_basis_filter,
@@ -1293,6 +1315,10 @@ module Nabu
                                       rank_note: searcher.rank_note,
                                       meter_note: searcher.meter_note,
                                       place_note: searcher.place_note, catalog: catalog)
+        say_lane_tier(searcher.tier_scope, registry, note: searcher.tier_note,
+                                                     short: results.size < options[:limit].to_i) do |other|
+          searcher.other_tier_match?(other)
+        end
         print_display_footer
       rescue Nabu::Error => e
         raise Thor::Error, e.message
@@ -1369,19 +1395,32 @@ module Nabu
 
         searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
                                            places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
-        total = searcher.count(query, lang: options[:lang], license: options[:license], from: from, to: to,
-                                      place: options[:place], date_basis: date_basis_filter, facets: facets,
-                                      source: options[:source], sources: axis_slugs, loans: loans_filter,
-                                      meter: options[:meter], meter_pattern: options[:meter_pattern],
-                                      lect: options[:lect], script: options[:script], within: within_filter)
+        registry = Nabu::TierList.load(config.sources_path)
+        scope = lane_tier_scope(catalog, registry)
+        bounded = false
+        count = lambda do |tier|
+          searcher.tier_scope = tier
+          counted = searcher.count(query, lang: options[:lang], license: options[:license], from: from, to: to,
+                                          place: options[:place], date_basis: date_basis_filter, facets: facets,
+                                          source: options[:source], sources: axis_slugs, loans: loans_filter,
+                                          meter: options[:meter], meter_pattern: options[:meter_pattern],
+                                          lect: options[:lect], script: options[:script], within: within_filter)
+          bounded ||= searcher.count_bounded
+          counted
+        end
+        parts = tier_count_parts(scope, catalog, registry, &count)
+        total = parts ? parts.values.sum : count.call(scope)
+        searcher.tier_scope = scope
         stage = searcher.language_stage
-        counted = searcher.count_bounded ? "a floor" : "every match counted under the filters"
-        say "#{'at least ' if searcher.count_bounded}#{total} #{total == 1 ? 'passage matches' : 'passages match'}" \
+        counted = bounded ? "a floor" : "every match counted under the filters"
+        say "#{'at least ' if bounded}#{total} #{total == 1 ? 'passage matches' : 'passages match'}" \
             "#{" in #{stage.name} (#{stage.lect})" if stage} " \
             "(#{counted})#{facet_footer(facets, loans: loans_filter, axis: axis_names)}"
+        say tier_parts_line(parts) if parts
         say "note: #{searcher.count_note}" if searcher.count_note
         say "note: #{searcher.place_note}" if searcher.place_note
         say "note: #{searcher.copies_note}" if searcher.copies_note
+        say_lane_tier(searcher.tier_scope, registry, note: searcher.tier_note)
       rescue Nabu::Error => e
         raise Thor::Error, e.message
       ensure
@@ -1453,7 +1492,7 @@ module Nabu
         spec = options[:axis].to_s.strip
         return nil if spec.empty?
 
-        registry = Nabu::SourceRegistry.load(config.sources_path)
+        registry = Nabu::TierList.load(config.sources_path)
         Nabu::Query::SourceScope.axis_membership(registry, spec, command: command)
       rescue Nabu::Query::SourceScope::Error => e
         raise Thor::Error, e.message
@@ -1935,7 +1974,8 @@ module Nabu
         return if clash.empty?
 
         raise Thor::Error, "search: --similar URN is the semantic-neighbors page — the urn IS the query " \
-                           "(give no term); --similar composes with --lang/--limit only (not #{clash.join(', ')})"
+                           "(give no term); --similar composes with --lang/--tier/--limit only " \
+                           "(not #{clash.join(', ')})"
       end
 
       # The semantic-neighbors page (P93-5): URN-anchored, no model
@@ -1950,7 +1990,9 @@ module Nabu
         FileUtils.mkdir_p(File.dirname(config.vectors_path)) # local/ may not exist on a fresh clone
         vectors = Nabu::Store.connect(config.vectors_path)
         finder = Nabu::Query::Similar.new(catalog: catalog, vectors: vectors)
-        page = finder.run(urn, limit: options[:limit].to_i, language: options[:lang])
+        registry = Nabu::TierList.load(config.sources_path)
+        tier = search_tier_scope(registry)
+        page = finder.run(urn, limit: options[:limit].to_i, language: options[:lang], tier_scope: tier)
         say "similar to #{page.anchor_urn} [#{page.language}] — model #{page.model}, " \
             "same-language only (cross-language is not served: the P79-5 measurement)"
         if page.results.empty?
@@ -1962,6 +2004,9 @@ module Nabu
           end
           say "#{page.results.size} #{page.results.size == 1 ? 'neighbor' : 'neighbors'} " \
               "(banded semantic similarity — never a curated alignment; nabu align serves those)"
+        end
+        say_lane_tier(tier, registry, short: page.results.size < options[:limit].to_i) do |other|
+          finder.run(urn, limit: 1, language: options[:lang], tier_scope: other).results.any?
         end
         print_display_footer
       ensure
@@ -2030,25 +2075,41 @@ module Nabu
         filters = { lang: options[:lang], license: options[:license], source: options[:source],
                     sources: axis_slugs, limit: options[:limit].to_i }
         searcher = Nabu::Query::TranslationSearch.new(catalog: catalog, fulltext: fulltext)
+        registry = Nabu::TierList.load(config.sources_path)
+        tier = search_tier_scope(registry)
+        edition_slugs = translation_source_slugs(config)
         editions = Nabu::Query::SiblingTranslationSearch.new(
-          catalog: catalog, fulltext: fulltext, translation_sources: translation_source_slugs(config)
+          catalog: catalog, fulltext: fulltext, translation_sources: edition_slugs
         )
-        edition_scope = editions.scope(lang: filters[:lang], source: filters[:source], sources: axis_slugs)
+        lane_sources = scoped_lane_sources(tier, registry, Array(searcher.scope).map(&:first), axis_slugs)
+        edition_sources = scoped_lane_sources(tier, registry, edition_slugs, axis_slugs)
+        edition_scope = if edition_sources == []
+                          []
+                        else
+                          editions.scope(lang: filters[:lang], source: filters[:source], sources: edition_sources)
+                        end
         lane_missing = nil
         results = begin
-          searcher.run(query, **filters)
+          lane_sources == [] ? [] : searcher.run(query, **filters, sources: lane_sources)
         rescue Nabu::Query::TranslationSearch::IndexMissing => e
           raise Thor::Error, "search: #{e.message}" if edition_scope.empty?
 
           lane_missing = e.message
           []
         end
-        edition_results = editions.run(query, **filters)
+        edition_results = edition_sources == [] ? [] : editions.run(query, **filters, sources: edition_sources)
         print_translation_results(results, scope: lane_missing ? nil : searcher.scope, axis: axis_names,
                                            incomplete: searcher.incomplete_hint, lane_missing: lane_missing)
         print_edition_lane(edition_results, scope: edition_scope, axis: axis_names,
                                             notes: [editions.incomplete_hint, editions.rank_note].compact)
         print_search_credits(results + edition_results)
+        say_lane_tier(tier, registry, short: (results + edition_results).size < options[:limit].to_i) do |other|
+          across = scoped_lane_sources(other, registry, Array(searcher.scope).map(&:first), axis_slugs)
+          across_editions = scoped_lane_sources(other, registry, edition_slugs, axis_slugs)
+          probe = filters.merge(limit: 1)
+          (across != [] && !lane_missing && searcher.run(query, **probe, sources: across).any?) ||
+            (across_editions != [] && editions.run(query, **probe, sources: across_editions).any?)
+        end
         print_display_footer
       ensure
         catalog&.disconnect
@@ -2150,10 +2211,24 @@ module Nabu
         validate_source!(catalog, options[:source])
         axis_names, axis_slugs = axis_membership(command: "search", config: config)
         searcher = Nabu::Query::AnnotationSearch.new(catalog: catalog, fulltext: fulltext)
-        results = searcher.run(query, lang: options[:lang], license: options[:license], source: options[:source],
-                                      sources: axis_slugs, limit: options[:limit].to_i)
+        registry = Nabu::TierList.load(config.sources_path)
+        tier = search_tier_scope(registry)
+        lane = { lang: options[:lang], license: options[:license], source: options[:source] }
+        lane_slugs = Array(searcher.scope).map(&:first)
+        excluded = Nabu::Query::TierScope.scoped_exclusion(tier, registry.tier_slugs("print"), lane_slugs, axis_slugs)
+        sources = excluded.empty? ? scoped_lane_sources(tier, registry, lane_slugs, axis_slugs) : axis_slugs
+        results = if sources == []
+                    []
+                  else
+                    searcher.run(query, **lane, sources: sources, exclude_sources: excluded,
+                                                limit: options[:limit].to_i)
+                  end
         print_annotation_results(results, scope: searcher.scope, axis: axis_names,
                                           incomplete: searcher.incomplete_hint)
+        say_lane_tier(tier, registry, short: results.size < options[:limit].to_i) do |other|
+          across = scoped_lane_sources(other, registry, lane_slugs, axis_slugs)
+          across != [] && searcher.run(query, **lane, sources: across, limit: 1).any?
+        end
         print_display_footer
       rescue Nabu::Query::AnnotationSearch::IndexMissing => e
         raise Thor::Error, "search: #{e.message}"
@@ -2207,10 +2282,18 @@ module Nabu
         validate_source!(catalog, options[:source])
         axis_names, axis_slugs = axis_membership(command: "search", config: config)
         searcher = Nabu::Query::GlossLineSearch.new(catalog: catalog, fulltext: fulltext)
-        results = searcher.run(query, lang: options[:lang], license: options[:license], source: options[:source],
-                                      sources: axis_slugs, limit: options[:limit].to_i)
+        registry = Nabu::TierList.load(config.sources_path)
+        tier = search_tier_scope(registry)
+        lane = { lang: options[:lang], license: options[:license], source: options[:source] }
+        lane_slugs = Array(searcher.scope).map(&:first)
+        sources = scoped_lane_sources(tier, registry, lane_slugs, axis_slugs)
+        results = sources == [] ? [] : searcher.run(query, **lane, sources: sources, limit: options[:limit].to_i)
         print_gloss_line_results(results, scope: searcher.scope, axis: axis_names,
                                           incomplete: searcher.incomplete_hint)
+        say_lane_tier(tier, registry, short: results.size < options[:limit].to_i) do |other|
+          across = scoped_lane_sources(other, registry, lane_slugs, axis_slugs)
+          across != [] && searcher.run(query, **lane, sources: across, limit: 1).any?
+        end
         print_display_footer
       rescue Nabu::Query::GlossLineSearch::IndexMissing => e
         raise Thor::Error, "search: #{e.message}"
@@ -2274,10 +2357,18 @@ module Nabu
         validate_source!(catalog, options[:source])
         axis_names, axis_slugs = axis_membership(command: "search", config: config)
         searcher = Nabu::Query::GlossSearch.new(catalog: catalog, fulltext: fulltext)
-        results = searcher.run(gloss, lang: options[:lang], license: options[:license], source: options[:source],
-                                      sources: axis_slugs, limit: options[:limit].to_i)
+        registry = Nabu::TierList.load(config.sources_path)
+        tier = search_tier_scope(registry)
+        lane = { lang: options[:lang], license: options[:license], source: options[:source] }
+        lane_slugs = Array(searcher.scope).map(&:first)
+        sources = scoped_lane_sources(tier, registry, lane_slugs, axis_slugs)
+        results = sources == [] ? [] : searcher.run(gloss, **lane, sources: sources, limit: options[:limit].to_i)
         print_gloss_results(results, gloss: gloss.strip, scope: searcher.scope, axis: axis_names,
                                      incomplete: searcher.incomplete_hint)
+        say_lane_tier(tier, registry, short: results.size < options[:limit].to_i) do |other|
+          across = scoped_lane_sources(other, registry, lane_slugs, axis_slugs)
+          across != [] && searcher.run(gloss, **lane, sources: across, limit: 1).any?
+        end
         print_gloss_dictionary_block(gloss.strip)
         print_display_footer
       rescue Nabu::Query::GlossSearch::IndexMissing => e
@@ -2332,14 +2423,19 @@ module Nabu
         validate_source!(catalog, options[:source])
         axis_names, axis_slugs = axis_membership(command: "search", config: config)
         fuzzy = Nabu::Query::Fuzzy.new(catalog: catalog, fulltext: fulltext)
-        results = fuzzy.run(query, lang: options[:lang], license: options[:license],
-                                   limit: options[:limit].to_i, from: from, to: to, place: options[:place],
-                                   date_basis: date_basis_filter,
-                                   facets: facets, source: options[:source], sources: axis_slugs,
-                                   loans: loans_filter)
+        registry = Nabu::TierList.load(config.sources_path)
+        tier = search_tier_scope(registry)
+        lane = { lang: options[:lang], license: options[:license], from: from, to: to, place: options[:place],
+                 date_basis: date_basis_filter, facets: facets, source: options[:source], loans: loans_filter }
+        sources = scoped_lane_sources(tier, registry, Array(fuzzy.scope), axis_slugs)
+        results = sources == [] ? [] : fuzzy.run(query, **lane, sources: sources, limit: options[:limit].to_i)
         print_fuzzy_results(results, scope: fuzzy.scope, long: options[:long], facets: facets,
                                      loans: loans_filter, axis: axis_names, incomplete: fuzzy.incomplete_hint,
                                      pattern_note: fuzzy.pattern_note)
+        say_lane_tier(tier, registry, short: results.size < options[:limit].to_i) do |other|
+          across = scoped_lane_sources(other, registry, Array(fuzzy.scope), axis_slugs)
+          across != [] && fuzzy.run(query, **lane, sources: across, limit: 1).any?
+        end
         print_display_footer
       rescue Nabu::Query::Pattern::Unsupported => e
         raise Thor::Error, "search: #{e.message}"
@@ -2379,15 +2475,25 @@ module Nabu
         searcher = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext,
                                                 lects: require_lects!(config, options[:lect]) || :auto,
                                                 places: lemma_places(config), book_order: book_order)
+        registry = Nabu::TierList.load(config.sources_path)
+        searcher.tier_scope = lane_tier_scope(catalog, registry)
         filters = { lang: options[:lang], license: options[:license], morph: options[:morph],
                     source: options[:source], sources: axis_slugs, gold_only: options[:gold_only],
                     loans: loans_filter, gloss: options[:gloss], **lemma_document_filters(catalog) }
         if count
-          total = searcher.count(lemma, **filters)
+          scope = searcher.tier_scope
+          parts = tier_count_parts(scope, catalog, registry) do |tier|
+            searcher.tier_scope = tier
+            searcher.count(lemma, **filters)
+          end
+          searcher.tier_scope = scope
+          total = parts ? parts.values.sum : searcher.count(lemma, **filters)
           say "#{total} #{total == 1 ? 'passage attests' : 'passages attest'} #{lemma} " \
               "(every attestation counted under the filters)" \
               "#{" · axis: #{Array(axis_names).join(',')}" if axis_names && !Array(axis_names).empty?}"
+          say tier_parts_line(parts) if parts
           say "note: #{searcher.place_note}" if searcher.place_note
+          say_lane_tier(searcher.tier_scope, registry, note: searcher.tier_note)
           return
         end
 
@@ -2398,6 +2504,13 @@ module Nabu
                                      place_note: searcher.place_note,
                                      undated: (searcher.undated_count if options[:sort]))
         print_lemma_form_of_hint(lemma, catalog: catalog, fulltext: fulltext) if results.empty?
+        say_lane_tier(searcher.tier_scope, registry, note: searcher.tier_note,
+                                                     short: results.size < options[:limit].to_i) do |other|
+          probe = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+          probe.tier_scope = Nabu::Query::TierScope.bounded(other, Nabu::Store::TierRuns.snapshot(catalog),
+                                                            registry.tier_slugs("print"))
+          probe.run(lemma, limit: 1, lang: options[:lang], license: options[:license]).any?
+        end
         print_display_footer
       rescue Nabu::Query::MorphFacets::Error, Nabu::Query::TokenGlosses::Error, Nabu::Error => e
         raise Thor::Error, "search: #{e.message}"
@@ -2517,14 +2630,27 @@ module Nabu
         searcher = Nabu::Query::Proximity.new(catalog: catalog, fulltext: fulltext,
                                               lects: require_lects!(config, options[:lect]) || :auto,
                                               places: lemma_places(config))
+        registry = Nabu::TierList.load(config.sources_path)
+        searcher.tier_scope = lane_tier_scope(catalog, registry)
+        anchor = { query: lemma ? nil : positional_query, lemma: lemma, near: near, window: window }
         results = searcher.run(
-          query: lemma ? nil : positional_query, lemma: lemma, near: near, window: window,
-          lang: options[:lang], license: options[:license], limit: options[:limit].to_i,
-          source: options[:source], sources: axis_slugs, loans: loans_filter, **lemma_document_filters(catalog)
+          **anchor, lang: options[:lang], license: options[:license], limit: options[:limit].to_i,
+                    source: options[:source], sources: axis_slugs, loans: loans_filter,
+                    **lemma_document_filters(catalog)
         )
         print_search_results(results, loans: loans_filter, axis: axis_names, facets: facet_filters,
                                       incomplete: searcher.incomplete_hint, proximity: true,
-                                      place_note: searcher.place_note, catalog: catalog)
+                                      place_note: searcher.place_note, catalog: catalog,
+                                      tier_label: (searcher.tier_scope.label if registry.tier_slugs("print").any?))
+        say "note: #{searcher.tier_note}" if searcher.tier_note
+        if results.size < options[:limit].to_i
+          say_tier_pointer(searcher.tier_scope, registry) do |other|
+            probe = Nabu::Query::Proximity.new(catalog: catalog, fulltext: fulltext)
+            probe.tier_scope = Nabu::Query::TierScope.bounded(other, Nabu::Store::TierRuns.snapshot(catalog),
+                                                              registry.tier_slugs("print"))
+            probe.run(**anchor, lang: options[:lang], license: options[:license], limit: 1).any?
+          end
+        end
         print_display_footer
       rescue Nabu::Error => e
         raise Thor::Error, "search: #{e.message}"

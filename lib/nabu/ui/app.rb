@@ -69,11 +69,11 @@ module Nabu
       # const: the reading slice's endpoints and the arguments each passes
       # to its tool — the reader's filters, never include_restricted.
       ENDPOINTS = {
-        "search" => ["nabu_search", %w[query lemma lang source from to century limit offset total]],
+        "search" => ["nabu_search", %w[query lemma lang source tier from to century limit offset total count]],
         "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context]],
         "define" => ["nabu_define", %w[lemma lang limit]],
         "char" => ["nabu_char", %w[query as limit offset tone]],
-        "concord" => ["nabu_concord", %w[query lemma lang source from to century sort limit offset]],
+        "concord" => ["nabu_concord", %w[query lemma lang source tier from to century sort limit offset]],
         "etym" => ["nabu_etym", %w[lemma lang limit expand entry]],
         "lemma" => ["nabu_lemma", %w[lemma language earliest]],
         "align" => ["nabu_align", %w[ref work long renderings base witnesses]],
@@ -160,7 +160,10 @@ module Nabu
         stranger = arguments.keys - allowed
         return error(400, "#{name} does not take #{stranger.sort.join(', ')} here") unless stranger.empty?
 
-        arguments = ENDPOINT_DEFAULTS.fetch(name, {}).merge(arguments)
+        defaults = ENDPOINT_DEFAULTS.fetch(name, {})
+        # A count is its own total: the page's default total does not ride beside it.
+        defaults = defaults.except("total") if arguments["count"] == true
+        arguments = defaults.merge(arguments)
         json(200, envelope(run_tool(tool, arguments)))
       rescue MCP::Tools::InvalidArguments => e
         json(200, { ok: false, data: nil, note: e.message, error: e.message, library: library, version: version })

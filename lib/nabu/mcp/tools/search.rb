@@ -130,10 +130,12 @@ module Nabu
                                  "Composes with every lane except similar_to; an unknown slug is refused " \
                                  "naming the held ones (never an empty page)." },
           tier: { type: "string", enum: Query::TierScope::TIERS,
-                  description: "Which part of the library plain text search reads: core (the default — " \
+                  description: "Which part of the library a search reads: core (the default — " \
                                "everything outside the printed books of 1500–1800, such as EEBO and the " \
                                "early-print collections), print (those printed books alone) or all. A named " \
-                               "source reads its own tier. Plain text search only." },
+                               "source reads its own tier. Every lane: text, lemma, near, scan, count, " \
+                               "fuzzy, translations, annotations, gloss, similar_to; the note names the " \
+                               "tier read." },
           axis: { type: "string",
                   description: "Scope hits to the member sources of a research axis (config/axes.yml — " \
                                "the library's desks, e.g. classical, slavic, epigraphy) or a functional " \
@@ -344,24 +346,24 @@ module Nabu
       # exactly the args its CLI flag composes with (the MCP-available
       # subset) — anything else is a usage error, never a silent drop.
       # const: argument vocabularies mirroring the CLI flags, not corpus claims
-      FUZZY_ARGS = %w[fuzzy query lang license source axis from to century date_basis place kind facets limit
-                      include_restricted].freeze
+      FUZZY_ARGS = %w[fuzzy query lang license source axis tier from to century date_basis place kind facets
+                      limit include_restricted].freeze
       # const: the --translations composition set
-      TRANSLATIONS_ARGS = %w[translations query lang license source axis limit include_restricted].freeze
+      TRANSLATIONS_ARGS = %w[translations query lang license source axis tier limit include_restricted].freeze
       # const: the sibling-editions lane's label in its edition_note
       EDITIONS_LANE = "sibling translation editions (the translation-beside pairing); hits are the original " \
                       "passages each matching translation line aligns to"
       # const: the --annotations composition set
-      ANNOTATIONS_ARGS = %w[annotations query lang license source axis limit include_restricted].freeze
+      ANNOTATIONS_ARGS = %w[annotations query lang license source axis tier limit include_restricted].freeze
       # const: the --gloss-alone composition set (gloss with no lemma)
-      GLOSS_ARGS = %w[gloss lang license source axis limit include_restricted].freeze
+      GLOSS_ARGS = %w[gloss lang license source axis tier limit include_restricted].freeze
       # const: the sense desk composition set (`nabu sense` takes --source, not --axis)
       SENSE_ARGS = %w[sense sense_gloss source limit include_restricted].freeze
       # const: the similar_to composition set — the neighbor scan is
       # same-language and unscoped, so lang (checked against the anchor's
       # pinned language) is the only filter it can honor; every other
       # search filter is refused, never silently dropped
-      SIMILAR_ARGS = %w[similar_to limit include_restricted lang].freeze
+      SIMILAR_ARGS = %w[similar_to limit include_restricted lang tier].freeze
       # The filters a scan walk honors — lemma: lang/license/source/axis and
       # the document filters (facets checked beside them).
       # const: argument vocabularies mirroring the CLI flags, not corpus claims
@@ -478,7 +480,7 @@ module Nabu
         if walk == :count
           return count_search(mode, term, catalog: catalog, fulltext: fulltext,
                                           include_restricted: include_restricted, filters: filters,
-                                          left_out: left_out)
+                                          left_out: left_out, tier_scope: lane_tier_scope(args, source, catalog))
         end
         scan_filter_required!(filters, mode) if walk == :scan
 
@@ -486,7 +488,7 @@ module Nabu
         window = clamp(args["window"], default: SEARCH_DEFAULT_WINDOW, max: SEARCH_MAX_WINDOW, min: 0)
         plain = mode == :text && near.nil? && walk.nil? && !words
         by_work = search_by_work?(args, plain)
-        tier_scope = search_tier_scope(args, plain, source)
+        tier_scope = lane_tier_scope(args, source, catalog, bounded: !plain)
         precedence = plain && Query::Precedence.phrase(term, args["lang"])
         fetch = (offset + limit + 1) *
                 [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
@@ -508,9 +510,10 @@ module Nabu
         results = results.drop(offset)
         groups = groups&.drop(offset)
         if with_total
+          counted_tier = plain ? lane_tier_scope(args, source, catalog) : tier_scope
           total = budgeted_total(catalog, fulltext) do
             exact_total(mode, term, catalog: catalog, fulltext: fulltext, include_restricted: include_restricted,
-                                    filters: filters)
+                                    filters: filters, tier_scope: counted_tier)
           end
         end
         return past_last_page(offset, total, left_out) if offset.positive? && results.empty?
@@ -522,7 +525,10 @@ module Nabu
                                       place_note: place_note, groups: groups, precedence: moved,
                                       date_note: date_note, form_of: form_of, left_out: left_out,
                                       tier: tier_record(tier_scope, searcher, short: results.size < limit,
-                                                                              source: source))
+                                                                              source: source, catalog: catalog,
+                                                                              probe: lane_probe(mode, term, near,
+                                                                                                window, args,
+                                                                                                catalog, fulltext)))
         with_page_keys(page, offset: offset, total: total)
       rescue Query::MorphFacets::Error, Query::TokenGlosses::Error => e
         raise InvalidArguments, e.message
@@ -547,24 +553,30 @@ module Nabu
 
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         include_restricted = args["include_restricted"] == true
-        page = Query::Similar.new(catalog: catalog, vectors: vectors)
-                             .run(args["similar_to"], limit: limit, language: string_arg(args, "lang"))
+        finder = Query::Similar.new(catalog: catalog, vectors: vectors)
+        tier = lane_tier_scope(args, nil, catalog, bounded: false)
+        page = finder.run(args["similar_to"], limit: limit, language: string_arg(args, "lang"), tier_scope: tier)
         results = page.results
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         sources = sources_by_urn(catalog, results.map(&:urn))
-        json({
-               anchor: page.anchor_urn, language: page.language, model: page.model,
-               note: "banded semantic similarity (close/near/loose), same-language only — " \
-                     "statistical, never a curated alignment",
-               results: results.map do |result|
-                 {
-                   urn: result.urn, language: result.language, band: result.band,
-                   snippet: result.snippet, document_title: result.document_title,
-                   license_class: result.license_class, source: sources[result.urn],
-                   credit: result.credit
-                 }.compact
-               end
-             })
+        record = lane_tier_record(tier, catalog, short: results.size < limit, source: nil) do |other|
+          finder.run(args["similar_to"], limit: 1, language: string_arg(args, "lang"), tier_scope: other)
+                .results.any?
+        end
+        payload = {
+          anchor: page.anchor_urn, language: page.language, model: page.model,
+          note: "banded semantic similarity (close/near/loose), same-language only — " \
+                "statistical, never a curated alignment",
+          results: results.map do |result|
+            {
+              urn: result.urn, language: result.language, band: result.band,
+              snippet: result.snippet, document_title: result.document_title,
+              license_class: result.license_class, source: sources[result.urn],
+              credit: result.credit
+            }.compact
+          end
+        }
+        json(with_tier(payload, record))
       rescue InvalidArguments
         raise # the server's isError contract — never folded into a note
       rescue Nabu::Error => e
@@ -593,9 +605,11 @@ module Nabu
 
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         searcher = Query::Fuzzy.new(catalog: catalog, fulltext: fulltext)
-        results = searcher.run(fragment, lang: args["lang"], license: license, limit: limit + 1,
-                                         from: from, to: to, place: place, date_basis: date_basis,
-                                         facets: facets.empty? ? nil : facets, source: source, sources: sources)
+        tier = lane_tier_scope(args, source, catalog, bounded: false)
+        lane = { lang: args["lang"], license: license, from: from, to: to, place: place, date_basis: date_basis,
+                 facets: facets.empty? ? nil : facets, source: source }
+        in_tier = tier_lane_sources(tier, Array(searcher.scope), sources)
+        results = in_tier == [] ? [] : searcher.run(fragment, **lane, sources: in_tier, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         shown = results.first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
@@ -609,6 +623,11 @@ module Nabu
                           searcher.incomplete_hint),
           coverage: searcher.scope || []
         }
+        payload = with_tier(payload, lane_tier_record(tier, catalog, short: results.size < limit,
+                                                                     source: source) do |other|
+          across = tier_lane_sources(other, Array(searcher.scope), sources)
+          across != [] && searcher.run(fragment, **lane, sources: across, limit: 1).any?
+        end)
         # Present-only: how a starred fragment was read (Query::Pattern).
         payload[:pattern] = searcher.pattern_note if searcher.pattern_note
         json(payload)
@@ -632,20 +651,27 @@ module Nabu
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         fulltext = resolve(@fulltext)
         searcher = Query::TranslationSearch.new(catalog: catalog, fulltext: fulltext)
+        edition_slugs = translation_source_slugs
         editions = Query::SiblingTranslationSearch.new(catalog: catalog, fulltext: fulltext,
-                                                       translation_sources: translation_source_slugs)
-        edition_scope = editions.scope(lang: args["lang"], source: source, sources: sources)
-        filters = { lang: args["lang"], license: license, source: source, sources: sources, limit: limit + 1 }
+                                                       translation_sources: edition_slugs)
+        tier = lane_tier_scope(args, source, catalog, bounded: false)
+        lane_slugs = Array(searcher.scope).map(&:first)
+        lane_sources = tier_lane_sources(tier, lane_slugs, sources)
+        edition_sources = tier_lane_sources(tier, edition_slugs, sources)
+        edition_scope = []
+        edition_scope = editions.scope(lang: args["lang"], source: source, sources: edition_sources) unless
+          edition_sources == []
+        filters = { lang: args["lang"], license: license, source: source, limit: limit + 1 }
         lane_missing = nil
         begin
-          results = searcher.run(query, **filters)
+          results = lane_sources == [] ? [] : searcher.run(query, **filters, sources: lane_sources)
         rescue Query::TranslationSearch::IndexMissing => e
           lane_missing = e.message
           results = []
         end
         return note(lane_missing) if lane_missing && edition_scope.empty?
 
-        edition_results = editions.run(query, **filters)
+        edition_results = edition_sources == [] ? [] : editions.run(query, **filters, sources: edition_sources)
         unless include_restricted
           results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) }
           edition_results = edition_results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) }
@@ -671,7 +697,15 @@ module Nabu
                       { source: slug, translation_documents: documents }.compact
                     end }
         payload[:lane_missing] = lane_missing if lane_missing
-        json(payload)
+        record = lane_tier_record(tier, catalog, short: (results + edition_results).size < limit,
+                                                 source: source) do |other|
+          across = tier_lane_sources(other, lane_slugs, sources)
+          across_editions = tier_lane_sources(other, edition_slugs, sources)
+          probe = filters.merge(limit: 1)
+          (across != [] && !lane_missing && searcher.run(query, **probe, sources: across).any?) ||
+            (across_editions != [] && editions.run(query, **probe, sources: across_editions).any?)
+        end
+        json(with_tier(payload, record))
       end
 
       # One sibling-edition hit: the ORIGINAL passage (the hit), the
@@ -714,19 +748,38 @@ module Nabu
         source, sources = search_scope(args, catalog)
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         searcher = Query::AnnotationSearch.new(catalog: catalog, fulltext: resolve(@fulltext))
-        results = searcher.run(query, lang: args["lang"], license: license, source: source, sources: sources,
-                                      limit: limit + 1)
+        tier = lane_tier_scope(args, source, catalog, bounded: false)
+        lane = { lang: args["lang"], license: license, source: source }
+        lane_slugs = Array(searcher.scope).map(&:first)
+        excluded = []
+        if tier
+          excluded = Query::TierScope.scoped_exclusion(tier, resolve(@registry).tier_slugs("print"), lane_slugs,
+                                                       sources)
+        end
+        in_tier = excluded.empty? ? tier_lane_sources(tier, lane_slugs, sources) : sources
+        results = if in_tier == []
+                    []
+                  else
+                    searcher.run(query, **lane, sources: in_tier, exclude_sources: excluded, limit: limit + 1)
+                  end
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         shown = results.first(limit)
-        sources = sources_by_urn(catalog, shown.map(&:urn))
-        json(matches: shown.map do |result|
-          { urn: result.urn, language: result.language, license_class: result.license_class,
-            source: sources[result.urn], document: result.document_title, layer: result.layer,
-            snippet: result.snippet, text: truncate(result.text) }.merge(credit_field(result))
-        end,
-             note: lane_note(results, limit, "declared annotation layers; hits are the layer-bearing passages",
-                             searcher.incomplete_hint),
-             coverage: searcher.scope.map { |slug, passages| { source: slug, passages: passages } })
+        slugs = sources_by_urn(catalog, shown.map(&:urn))
+        payload = {
+          matches: shown.map do |result|
+            { urn: result.urn, language: result.language, license_class: result.license_class,
+              source: slugs[result.urn], document: result.document_title, layer: result.layer,
+              snippet: result.snippet, text: truncate(result.text) }.merge(credit_field(result))
+          end,
+          note: lane_note(results, limit, "declared annotation layers; hits are the layer-bearing passages",
+                          searcher.incomplete_hint),
+          coverage: searcher.scope.map { |slug, passages| { source: slug, passages: passages } }
+        }
+        json(with_tier(payload, lane_tier_record(tier, catalog, short: results.size < limit,
+                                                                source: source) do |other|
+          across = tier_lane_sources(other, lane_slugs, sources)
+          across != [] && searcher.run(query, **lane, sources: across, limit: 1).any?
+        end))
       rescue Query::AnnotationSearch::IndexMissing => e
         note(e.message)
       end
@@ -746,18 +799,28 @@ module Nabu
         source, sources = search_scope(args, catalog)
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         searcher = Query::GlossSearch.new(catalog: catalog, fulltext: resolve(@fulltext))
-        results = searcher.run(gloss, lang: args["lang"], license: license, source: source, sources: sources,
-                                      limit: limit + 1)
+        tier = lane_tier_scope(args, source, catalog, bounded: false)
+        lane = { lang: args["lang"], license: license, source: source }
+        lane_slugs = Array(searcher.scope).map(&:first)
+        in_tier = tier_lane_sources(tier, lane_slugs, sources)
+        results = in_tier == [] ? [] : searcher.run(gloss, **lane, sources: in_tier, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
-        json(matches: results.first(limit).map do |result|
-          { lemma: result.lemma, form: result.form, gloss: result.gloss, source: result.source,
-            language: result.language, tokens: result.tokens, passages: result.passages, urn: result.urn,
-            license_class: result.license_class, document: result.document_title }.merge(credit_field(result))
-        end,
-             note: lane_note(results, limit, "upstream token glosses across lemmas; urn = the word's first " \
-                                             "attestation — every attestation: lemma + gloss",
-                             searcher.incomplete_hint),
-             coverage: searcher.scope.map { |slug, words, tokens| { source: slug, words: words, tokens: tokens } })
+        payload = {
+          matches: results.first(limit).map do |result|
+            { lemma: result.lemma, form: result.form, gloss: result.gloss, source: result.source,
+              language: result.language, tokens: result.tokens, passages: result.passages, urn: result.urn,
+              license_class: result.license_class, document: result.document_title }.merge(credit_field(result))
+          end,
+          note: lane_note(results, limit, "upstream token glosses across lemmas; urn = the word's first " \
+                                          "attestation — every attestation: lemma + gloss",
+                          searcher.incomplete_hint),
+          coverage: searcher.scope.map { |slug, words, tokens| { source: slug, words: words, tokens: tokens } }
+        }
+        json(with_tier(payload, lane_tier_record(tier, catalog, short: results.size < limit,
+                                                                source: source) do |other|
+          across = tier_lane_sources(other, lane_slugs, sources)
+          across != [] && searcher.run(gloss, **lane, sources: across, limit: 1).any?
+        end))
       rescue Query::GlossSearch::IndexMissing => e
         note(e.message)
       end
@@ -826,9 +889,15 @@ module Nabu
       # Restricted license classes are held out of the total unless
       # include_restricted — subtracted class by class, so the number never
       # reveals what the page would withhold.
-      def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:, left_out: nil)
-        total = exact_total(mode, term, catalog: catalog, fulltext: fulltext, include_restricted: include_restricted,
-                                        filters: filters)
+      def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:, left_out: nil,
+                       tier_scope: nil)
+        parts = tier_parts(tier_scope, catalog) do |part|
+          exact_total(mode, term, catalog: catalog, fulltext: fulltext, include_restricted: include_restricted,
+                                  filters: filters, tier_scope: part)
+        end
+        total = parts&.values&.sum ||
+                exact_total(mode, term, catalog: catalog, fulltext: fulltext, include_restricted: include_restricted,
+                                        filters: filters, tier_scope: tier_scope)
         held_out = include_restricted ? "" : " (restricted license classes held out)"
         stage = @counted_stage
         within = " in #{stage.name}" if stage
@@ -840,9 +909,16 @@ module Nabu
                    "the filters, never sampled#{held_out}"
                end
         note += "; #{@counted_copies}" if @counted_copies
-        payload = { count: total, note: note }
+        counted_note = @counter.respond_to?(:tier_note) ? @counter.tier_note : nil
+        payload = with_tier({ count: total, note: note },
+                            lane_tier_record(tier_scope, catalog, short: false, source: nil, note: counted_note))
         payload[:count_bounded] = true if @counted_floor
         payload[:stage] = { lect: stage.lect, name: stage.name } if stage
+        if parts
+          payload[:parts] = parts
+          payload[:note] = "#{payload[:note]} — of them in the core #{parts['core']}, " \
+                           "in the print tier #{parts['print']}"
+        end
         json(with_left_out(payload, left_out))
       rescue Nabu::Error => e
         raise InvalidArguments, e.message
@@ -852,8 +928,9 @@ module Nabu
       # beside a page). Restricted license classes are held out unless
       # include_restricted; @counted_floor is set when only a floor could
       # be counted.
-      def exact_total(mode, term, catalog:, fulltext:, include_restricted:, filters:)
+      def exact_total(mode, term, catalog:, fulltext:, include_restricted:, filters:, tier_scope: nil)
         exclude = include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
+        @total_tier = tier_scope
         total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters, exclude: exclude)
         @counted_stage = @counter.language_stage
         @counted_copies = @counter.respond_to?(:copies_note) ? @counter.copies_note : nil
@@ -970,12 +1047,14 @@ module Nabu
         facets = (filters[:facets] || {}).merge(filters[:kind] ? { "kind" => filters[:kind] } : {})
         if mode == :lemma
           @counter = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
+          @counter.tier_scope = @total_tier
           return @counter.count(term, **filters.slice(:lang, :license, :morph, :gloss, :source, :sources,
                                                       :from, :to, :place, :lect, :script, :date_basis),
                                       facets: facets.empty? ? nil : facets, exclude: exclude)
         end
 
         @counter = Query::Search.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
+        @counter.tier_scope = @total_tier
         @counter.count(term, **filters.slice(:lang, :license, :from, :to, :place, :meter, :meter_pattern,
                                              :lect, :script, :date_basis, :source, :sources),
                              facets: facets.empty? ? nil : facets)
@@ -1174,6 +1253,7 @@ module Nabu
         results, searcher =
           if near
             searcher = Query::Proximity.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
+            searcher.tier_scope = tier_scope
             [searcher.run(query: mode == :lemma ? nil : term, lemma: mode == :lemma ? term : nil,
                           near: near, window: window, lang: lang, license: license, limit: limit,
                           source: source, sources: sources, **documents), searcher]
@@ -1182,12 +1262,14 @@ module Nabu
             book_order = Query::BookOrder.from_registry(resolve(@alignments)) if scan
             searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
                                               book_order: book_order)
+            searcher.tier_scope = tier_scope
             walk = scan ? { walk_ceiling: nil } : {}
             [searcher.run(term, lang: lang, license: license, limit: limit, morph: morph, gloss: gloss,
                                 source: source, sources: sources, sort: sort, exclude: exclude, **documents,
                                 **walk), searcher]
           elsif scan
             searcher = Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
+            searcher.tier_scope = tier_scope
             [searcher.run_scan(term, lang: lang, license: license, limit: limit,
                                      from: from, to: to, place: place, script: script, date_basis: date_basis,
                                      facets: facets.empty? ? nil : facets, meter: meter,
@@ -1312,37 +1394,38 @@ module Nabu
         [shown, groups, shown.first&.urn != results.first&.urn]
       end
 
-      # The index tier a plain text search reads (Query::TierScope), or nil
-      # when the library has no print tier or the lane is not plain text
-      # search; `tier` on another lane is refused in a sentence.
-      def search_tier_scope(args, plain, source)
-        if args["tier"] && !plain
-          raise InvalidArguments, "tier chooses the part of the library plain text search reads; this lane " \
-                                  "still reads the whole library — drop tier"
-        end
-        return nil unless plain
-
-        registry = resolve(@registry)
-        print_slugs = registry ? registry.tier_slugs("print") : []
-        return nil if print_slugs.empty?
-
-        Query::TierScope.resolve(tier: args["tier"], print_slugs: print_slugs, source: source,
-                                 source_tier: source && registry[source]&.tier)
-      end
-
-      # The tier facts of the page: the tier read, the searched clause, and
-      # — on a short page — one bounded probe of the other tier.
-      def tier_record(scope, searcher, short:, source:)
-        return nil unless scope
-
-        pointer = nil
-        if short && source.nil?
-          other = scope.other(resolve(@registry).tier_slugs("print"))
-          if other && searcher.respond_to?(:other_tier_match?) && searcher.other_tier_match?(other)
-            pointer = "the #{other.tier} tier also has matches (#{other.label}) — set tier to #{other.tier} or all"
+      # The tier facts of the page: the tier read, the searched clause (with
+      # the note when the tier could not be bounded), and — on a short page
+      # — one bounded probe of the other tier: the searcher's own when it
+      # has one (text search and scan), else the lane read again for one
+      # hit (lemma, near).
+      def tier_record(scope, searcher, short:, source:, catalog:, probe: nil)
+        note = searcher.respond_to?(:tier_note) ? searcher.tier_note : nil
+        lane_tier_record(scope, catalog, short: short, source: source, note: note) do |other|
+          if searcher.respond_to?(:other_tier_match?)
+            searcher.other_tier_match?(other)
+          elsif probe
+            probe.call(other)
           end
         end
-        { tier: scope.tier, label: scope.label, searched: "searched #{scope.label}", pointer: pointer }
+      end
+
+      # The lemma and near lanes' probe of another tier: the lane read
+      # again under +other+ for one hit.
+      def lane_probe(mode, term, near, window, args, catalog, fulltext)
+        lambda do |other|
+          filters = { lang: args["lang"], license: license_arg(args), limit: 1 }
+          if near
+            probe = Query::Proximity.new(catalog: catalog, fulltext: fulltext)
+            probe.tier_scope = other
+            probe.run(query: mode == :lemma ? nil : term, lemma: mode == :lemma ? term : nil, near: near,
+                      window: window, **filters).any?
+          else
+            probe = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+            probe.tier_scope = other
+            probe.run(term, **filters).any?
+          end
+        end
       end
 
       def render_search(results, limit:, catalog:, incomplete: nil, rank_note: nil, meter_note: nil,

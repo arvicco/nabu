@@ -17,6 +17,13 @@ module Nabu
     # "deus" 0.43–0.74 s. A negative `source :` MATCH conjunct over the same
     # sources cost 3.5–45 s and was set aside.
     #
+    # Every other lane reads the tier by rowid ranges: .bounded joins the
+    # tier table's runs (Store::TierRuns) into the tier's stretches, and
+    # Scope#segments hands a lane those stretches (read unfiltered) and the
+    # live tail past the build (read through the catalogue filter). The
+    # scoped lanes, whose own index covers a listed set of sources, read
+    # the tier as a source set instead (.scoped_sources).
+    #
     # +print_slugs+ is the registry's print list
     # (SourceRegistry#tier_slugs("print")), handed in by the caller so the
     # query layer reads no registry of its own.
@@ -31,8 +38,14 @@ module Nabu
         "all" => "the whole library (the core and the printed books of 1500–1800)"
       }.freeze
 
-      # One resolved tier: its name and the catalog-side filters it adds.
-      Scope = Data.define(:tier, :filters) do
+      # One resolved tier: its name, the catalog-side filters it adds, and —
+      # for the lanes that read the full-text index's rowid space — its
+      # +ranges+ (a Ranges, nil = not bounded: the tier `all`, or no usable
+      # tier table) and +unbounded+ (why a core or print read could not be
+      # bounded, nil when it was or did not need to be).
+      Scope = Data.define(:tier, :filters, :ranges, :unbounded) do
+        def initialize(ranges: nil, unbounded: nil, **) = super
+
         # What a reader is told was searched.
         def label = TierScope::LABELS.fetch(tier)
 
@@ -44,7 +57,35 @@ module Nabu
           when "print" then TierScope.build("core", print_slugs)
           end
         end
+
+        # Does the scope narrow anything (a core or print read)?
+        def narrowing? = !filters.empty?
+
+        # The lanes' segments: [lo, hi, live] ascending — rowid ranges of
+        # the tier (live false: every id in them is the tier's), then the
+        # passages filed since the tier table was built (hi nil, live
+        # true: read through the catalogue's tier filter). nil when the
+        # scope is not bounded.
+        def segments
+          return nil unless ranges
+
+          ranges.bounded.map { |lo, hi| [lo, hi, false] } + [[ranges.live_from, nil, true]]
+        end
+
+        # The line a lane reads out when the tier could not be bounded and
+        # it read the whole library instead; nil otherwise.
+        def unbounded_note
+          return nil unless unbounded
+
+          "#{unbounded}, so this read the whole library, not #{TierScope::LABELS.fetch(tier).sub(/ \(.*\)\z/, '')} " \
+            "alone"
+        end
       end
+
+      # The rowid ranges of one tier (Store::TierRuns snapshot): +bounded+
+      # the merged [lo, hi] stretches holding the tier's passages up to the
+      # build's high-water mark, +live_from+ the first id past it.
+      Ranges = Data.define(:bounded, :live_from)
 
       module_function
 
@@ -67,6 +108,63 @@ module Nabu
                   else {}
                   end
         Scope.new(tier: tier, filters: filters)
+      end
+
+      # The sources a SCOPED lane reads under +scope+ — a lane whose own
+      # index covers a listed set of sources (+scope_slugs+: the
+      # translations, annotations, gloss and fragment lanes), where the
+      # tier is a source filter the lane's index already answers: the
+      # lane's sources in the tier, intersected with +axis_slugs+ (an
+      # --axis, nil when none). nil when the tier narrows nothing here
+      # (every source of the lane is in it): the lane reads as it always
+      # has. [] when none of the lane's sources is in the tier.
+      def scoped_sources(scope, print_slugs, scope_slugs, axis_slugs)
+        return axis_slugs unless scope.narrowing?
+
+        print = print_slugs.to_set
+        in_tier = scope_slugs.select { |slug| print.include?(slug) == (scope.tier == "print") }
+        return axis_slugs if in_tier.size == scope_slugs.size
+
+        axis_slugs ? axis_slugs & in_tier : in_tier
+      end
+
+      # The lane's print sources to leave out, for the core read of a scoped
+      # lane whose index can say NOT (the annotations lane): the print
+      # slugs among +scope_slugs+ when the scope is the core and no --axis
+      # narrows it — the few sources to exclude rather than the many to
+      # include; [] otherwise (the caller reads .scoped_sources).
+      def scoped_exclusion(scope, print_slugs, scope_slugs, axis_slugs)
+        return [] unless scope.tier == "core" && scope.narrowing? && axis_slugs.nil?
+
+        scope_slugs & print_slugs
+      end
+
+      # +scope+ with its rowid ranges taken from +snapshot+ (a
+      # Store::TierRuns::Snapshot) for the lanes that bound index reads —
+      # or, when the snapshot is not usable, marked unbounded with its
+      # reason. A scope that narrows nothing (all, or a library with no
+      # print tier, or a named source) is returned as it is.
+      def bounded(scope, snapshot, print_slugs)
+        return scope unless scope.narrowing?
+        return scope.with(unbounded: snapshot.reason) unless snapshot.usable?
+
+        print = print_slugs.to_set
+        want = scope.tier == "print"
+        stretches = []
+        snapshot.runs.each do |lo, hi, slug|
+          if print.include?(slug) == want
+            last = stretches.last
+            if last && last[2] == :open
+              last[1] = hi
+            else
+              stretches << [lo, hi, :open]
+            end
+          elsif stretches.last
+            stretches.last[2] = :closed
+          end
+        end
+        scope.with(ranges: Ranges.new(bounded: stretches.map { |lo, hi, _| [lo, hi] },
+                                      live_from: snapshot.high_water + 1))
       end
     end
   end

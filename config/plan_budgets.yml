@@ -100,6 +100,15 @@ surfaces:
       - [search, --gloss-lines, word, --limit, 2]
       - [search, --annotations, word, --limit, 2]
       - [search, 世尊, --limit, 2]
+      # the index tier on the counting and walking lanes (the tier table's ranges)
+      - [search, λόγος, --count, --tier, print]
+      - [search, λόγος, --count, --tier, all]
+      - [search, λόγος, --scan, --lang, grc, --tier, print, --limit, 2]
+      - [search, λόγος, --near, θεός, --window, 5, --lang, grc, --tier, print, --limit, 2]
+      - [search, --lemma, λέγω, --lang, grc, --tier, print, --limit, 2]
+      - [search, --lemma, λέγω, --lang, grc, --count, --tier, all]
+      - [search, --fuzzy, λογο, --tier, print, --limit, 2]
+      - [search, --annotations, word, --tier, print, --limit, 2]
     per_row:
       - match: 'SELECT `id`, `urn`, `title`, `language` FROM `documents` WHERE ((`urn` >= ?) AND (`urn` < ?))'
         reason: 'the translation lane looks up the held editions of each hit''s work one by one; the enlarged library holds every work four times, a real work a handful of editions'
@@ -137,10 +146,13 @@ surfaces:
     probes:
       - [concord, λόγος, --lang, grc, --limit, 2]
       - [concord, --lemma, λέγω, --lang, grc, --limit, 2]
+      - [concord, λόγος, --lang, grc, --tier, print, --limit, 2]
+      - [concord, λόγος, --lang, grc, --tier, all, --limit, 2]
   vocab:
     probes:
       - [vocab, "urn:nabu:proiel:cic-off", --limit, 5]
       - [vocab, --by-century, λογ, --lang, grc]
+      - [vocab, --by-century, λογ, --lang, grc, --tier, print]
     scans:
       - table: 'lemma_frequencies'
         reason: 'the log-odds denominator sums the gold tier over the whole frequency table (1.8 million rows on the live library) at every call; it belongs in a precompiled total'

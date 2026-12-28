@@ -128,6 +128,19 @@ module Nabu
       # search does. +book_order+ (a BookOrder, or nil) orders the scan
       # (#book_ordered_page): an edition minted one document per book is
       # walked in the verse hub's book order, not its sigla's.
+      # The index tier this lane reads (Query::TierScope::Scope, bounded by
+      # TierScope.bounded; nil = the whole library). Every read of the
+      # lemma postings carries the tier's passage-id stretches (the screen
+      # #arm_layer_screen arms), and the catalogue judges the passages
+      # filed since the tier table was built by the tier's source filter.
+      # Unbounded (no usable table), the lane reads the whole library and
+      # #tier_note says so. (Not the gold/silver tier of a lemma row.)
+      attr_accessor :tier_scope
+
+      # nil, or the line the last read leaves when its index tier could
+      # not be bounded.
+      attr_reader :tier_note
+
       def initialize(catalog:, fulltext:, token_slice: TOKEN_SLICE, lects: :auto, places: nil, book_order: nil)
         @catalog = catalog
         @fulltext = fulltext
@@ -395,7 +408,7 @@ module Nabu
       # index read that carries the layer screen carries it too.
       def arm_layer_screen(filters, variants, gold_only:, exclude: [])
         layer = @layers.condition(license: filters[:license], exclude: Array(exclude))
-        @layer_screen = [layer, @key_screen].compact.reduce { |left, right| Sequel.&(left, right) }
+        @layer_screen = [layer, @key_screen, index_tier_screen].compact.reduce { |left, right| Sequel.&(left, right) }
         layer_ids, lesser = @layers.lift(filters[:license])
         @lift = nil
         return unless layer_ids && layer_column?
@@ -448,6 +461,41 @@ module Nabu
         @crosswalk = nil # per-run lexeme memo — never stale across a rebuild
         @layer_screen = nil
         @lift = nil
+        @tier_note = nil
+      end
+
+      # DocumentFilters#resolved_filters plus the index tier's source
+      # filter (#tier_scope note).
+      def resolved_filters(**)
+        super.merge(index_tier_filters)
+      end
+
+      # The bounded index tier's segments, or nil (the scope narrows
+      # nothing, or cannot be bounded).
+      def index_tier_segments
+        scope = @tier_scope
+        scope&.narrowing? ? scope.segments : nil
+      end
+
+      # The catalogue half of the index tier: its source filter while the
+      # scope is bounded (a no-op on the stretches, the filter on the
+      # live tail); none when it cannot be, #tier_note saying so.
+      def index_tier_filters
+        scope = @tier_scope
+        return {} unless scope&.narrowing?
+        return scope.filters if index_tier_segments || scope.unbounded.nil?
+
+        @tier_note = scope.unbounded_note
+        {}
+      end
+
+      # The index half: the postings' passage ids inside the tier's
+      # stretches or past the build (the live tail), nil when unbounded.
+      def index_tier_screen
+        segments = index_tier_segments or return nil
+        Sequel.|(*segments.map do |low, high, _live|
+          high ? Sequel[:passage_id] =~ (low..high) : Sequel[:passage_id] >= low
+        end)
       end
 
       # The token-pass filter for +morph+ / +gloss+, or nil when neither is given.

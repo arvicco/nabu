@@ -484,5 +484,17 @@ module UI
       assert_match %r{\AHTTP/1\.1 200 OK\r\n}, connection.written
       assert_includes connection.written.force_encoding(Encoding::UTF_8), "<title>Nabu Server</title>"
     end
+
+    # The index tier rides the search and concordance routes; a count asks
+    # no total beside it (the tool refuses the pair).
+    def test_the_tier_and_a_count_pass_to_the_tools
+      tools = RecordingTools.new
+      app(tools: tools).call(post("/api/search", { "query" => "nasty brutish", "count" => true, "tier" => "print" }))
+      app(tools: tools).call(post("/api/concord", { "query" => "Rodrigue", "tier" => "print" }))
+      app(tools: tools).call(post("/api/search", { "query" => "arma" }))
+      assert_equal [["nabu_search", { "query" => "nasty brutish", "count" => true, "tier" => "print" }],
+                    ["nabu_concord", { "query" => "Rodrigue", "tier" => "print" }],
+                    ["nabu_search", { "total" => true, "query" => "arma" }]], tools.calls
+    end
   end
 end
