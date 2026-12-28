@@ -1,0 +1,600 @@
+# frozen_string_literal: true
+
+require_relative "../errors"
+require_relative "../normalize"
+require_relative "../store/indexer"
+require_relative "../store/fts5_tokens"
+require_relative "../store/tier_runs"
+require_relative "catalog_join"
+require_relative "language_aliases"
+
+module Nabu
+  module Query
+    # The part of the library a word count is taken over, for the word
+    # commands (`collocates`, `keywords`): a language, a source, both, or one
+    # document, under an index tier and a date window — and the counts read
+    # inside it, in the full-text index's own unit.
+    #
+    # == A word is the index's token
+    #
+    # Every count here is of the tokens passages_fts stores: a passage's
+    # stored search form (passages.text_search, what the Indexer feeds the
+    # index) cut and folded by the index's own tokenizer (Store::Fts5Tokens,
+    # `unicode61 remove_diacritics 2`), and a typed word is folded the same
+    # way (Normalize.search_form, then the tokenizer). So the passages a word
+    # is counted in are the ones `search WORD --count` counts, and a size is
+    # the index's own record of how many tokens a passage holds
+    # (passages_fts_docsize).
+    #
+    # == What is exact, and what is read through a sample
+    #
+    # - The passages carrying a word (#term_ids) and their number: exact —
+    #   one MATCH of the word with the scope's language and source tokens.
+    # - A word's occurrences in the scope (#term_count): exact — the index's
+    #   per-token record (fts5vocab, instance grain) of the word, kept to
+    #   the scope's passages. Its cost grows with the word's occurrences in
+    #   the whole library (measured 2026-12-28 on the live index: μῆνιν
+    #   0.00 s, λόγος 0.05 s, καί 2.1 s), so the commands ask it of the
+    #   words that are not common in the scope.
+    # - The scope's passages and words (#passage_count, #size): exact when
+    #   the scope's passages number READ_WHOLE or fewer, or the scope is a
+    #   language or source the index can count (a passage count is one
+    #   index count; the words are each passage's size record — 0.01 s for
+    #   Gothic, 0.3 s for a source of 416,000 passages, 27 s cold for the
+    #   5.7 million Greek passages, measured the same day). Past
+    #   SIZE_EXACT passages the words are estimated: the passages counted
+    #   exactly, times the mean size of a seeded sample of them — said so.
+    # - A seeded sample of the scope's passages (#sample): uniform. Passage
+    #   ids are drawn at random over the id ranges of the sources the scope
+    #   can hold (the tier table's runs), and kept when the catalogue puts
+    #   the passage in the scope (language, source, tier, date window) — so
+    #   no list of millions of ids is read. The same seed over the same
+    #   library draws the same passages.
+    #
+    # A date window is read on the catalogue (the document's dated rows,
+    # as every search filter reads it), so under one the passages of a word
+    # are checked there too, and the scope's own size comes from a sample.
+    class WordScope
+      INSTANCE_TABLE = :word_scope_instances
+      DOCSIZE_TABLE = :passages_fts_docsize
+      LANGUAGE_INDEX = :passages_language_index
+
+      # const: scope passages read and tokenized whole instead of sampled — a speed choice (about 1 s of tokenizing)
+      READ_WHOLE = 2_000
+      # const: scope passages whose words are summed from the size record — a speed choice (about 0.3 s per 400,000)
+      SIZE_EXACT = 500_000
+      # const: ids read per statement (SQLite bound-parameter comfort)
+      SLICE = 2_000
+      # const: draws per sampling round, as a multiple of the passages still wanted — a speed choice
+      PROBE_FACTOR = 4
+      # const: the id gap inside which the language index is read as one range — a speed choice
+      STRETCH_GAP = 256
+      # const: consecutive ids drawn together from each random point — a speed choice (cold pages read once)
+      BLOCK = 50
+      # const: sampling rounds before a sample is taken as it stands — a speed choice
+      PROBE_ROUNDS = 12
+
+      # How a number was read: +value+, and whether it is exact.
+      Count = Data.define(:value, :exact)
+
+      attr_reader :language, :source, :document, :from, :to, :tier_scope
+
+      # +lang+ a language code (its aliases read with it), +source+ a slug,
+      # +document+ a document urn, +from+/+to+ signed years, +tier_scope+ a
+      # bounded Query::TierScope::Scope (nil: the whole library).
+      def initialize(catalog:, fulltext:, lang: nil, source: nil, document: nil, from: nil, to: nil, tier_scope: nil)
+        @catalog = catalog
+        @fulltext = fulltext
+        @language = lang
+        @languages = lang ? LanguageAliases.variants(lang) : nil
+        @source = source
+        @document = document
+        @from = from
+        @to = to
+        @tier_scope = source || document ? nil : tier_scope
+        @tokens = Store::Fts5Tokens.new
+        @join = Joiner.new(catalog)
+        check!
+      end
+
+      def close = @tokens.close
+
+      # A document scope, or one small enough to be read whole.
+      def document? = !@document.nil?
+
+      def dated? = !(@from.nil? && @to.nil?)
+
+      # The folded index token of a typed word, or nil when the tokenizer
+      # makes more or less than one token of it.
+      def fold(word)
+        form = Nabu::Normalize.search_form(word.to_s, language: @language || "und")
+        @tokens.fold([form]).first
+      end
+
+      # The indexed token streams of passages' stored search forms.
+      def streams(texts) = @tokens.streams(texts)
+
+      # { id => stored search form } of +ids+ (live passages only).
+      def texts(ids)
+        out = {}
+        ids.each_slice(SLICE) do |slice|
+          @catalog[:passages].where(id: slice, withdrawn: false).select(:id, :text_search)
+                             .each { |row| out[row[:id]] = row[:text_search].to_s }
+        end
+        out
+      end
+
+      # The passages in scope that carry +term+ (a folded token), ascending.
+      def term_ids(term)
+        return document_ids.select { |id| document_terms(id).include?(term) } if document?
+
+        ids = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("#{Store::Indexer::TABLE} MATCH ?", match(term)))
+                                              .select_map(Sequel.lit("rowid")).sort
+        ids = keep_by_runs(ids) if @tier_scope&.narrowing?
+        dated? ? catalog_keep(ids) : ids
+      end
+
+      # The occurrences of +term+ in scope (Count, exact).
+      def term_count(term)
+        return Count.new(value: document_streams.sum { |stream| stream.count(term) }, exact: true) if document?
+
+        ranged = ranged_count(term)
+        Count.new(value: ranged || instances(term).values.sum, exact: true)
+      end
+
+      # The passages in scope carrying +term+, counted on the index (no
+      # date window).
+      def term_passage_count(term)
+        document? ? term_ids(term).size : index_count(term)
+      end
+
+      # The scope's live passages (Count).
+      def passage_count
+        @passage_count ||= if document?
+                             Count.new(value: document_ids.size, exact: true)
+                           elsif dated?
+                             Count.new(value: catalog_scope.count, exact: true)
+                           else
+                             Count.new(value: index_count, exact: true)
+                           end
+      end
+
+      # The scope's running words (Count): exact up to SIZE_EXACT passages
+      # (class note), else the passages times a seeded sample's mean size.
+      def size(sample_ids: nil)
+        @size ||= begin
+          count = passage_count.value
+          if count <= SIZE_EXACT
+            Count.new(value: words(all_ids), exact: true)
+          else
+            ids = sample_ids || sample(READ_WHOLE, seed: 0)
+            mean = ids.empty? ? 0 : words(ids).fdiv(ids.size)
+            Count.new(value: (mean * count).round, exact: false)
+          end
+        end
+      end
+
+      # Every passage id in scope (used where the scope is small).
+      def all_ids
+        return document_ids if document?
+        return catalog_scope.select_map(Sequel[:passages][:id]).sort if dated?
+
+        keep(scope_ids)
+      end
+
+      # +n+ passages of the scope drawn at random with +seed+ (all of them
+      # when it holds n or fewer), ascending.
+      def sample(wanted, seed:)
+        return all_ids if passage_count.value <= wanted
+
+        probe(wanted, ::Random.new(seed))
+      end
+
+      # The tokens of +ids+ by the index's size record.
+      def words(ids)
+        total = 0
+        ids.each_slice(SLICE) do |slice|
+          total += @fulltext[DOCSIZE_TABLE].where(id: slice).select_map(:sz).sum { |sz| first_varint(sz) }
+        end
+        total
+      end
+
+      # The scope in words (CLI and tool headers).
+      def label(names = {})
+        return @document if document?
+
+        parts = []
+        parts << (names[@language] ? "#{names[@language]} (#{@language})" : @language) if @language
+        parts << "source #{@source}" if @source
+        parts << window_label if dated?
+        parts.join(" · ")
+      end
+
+      def window_label
+        return "#{year(@from)} to #{year(@to)}" if @from && @to
+
+        @from ? "from #{year(@from)}" : "up to #{year(@to)}"
+      end
+
+      private
+
+      def year(value) = value.negative? ? "#{-value} BCE" : "#{value} CE"
+
+      def check!
+        if @source && @catalog[:sources].where(slug: @source).empty?
+          raise Nabu::Error, "no source #{@source.inspect} — `nabu status` lists them"
+        end
+        return unless @document
+
+        @document_id = @catalog[:documents].where(urn: @document).get(:id) or
+          raise Nabu::Error, "no document #{@document.inspect} — `nabu list SOURCE` lists a source's documents"
+      end
+
+      def document_ids
+        @document_ids ||= @catalog[:passages].where(document_id: @document_id, withdrawn: false)
+                                             .order(:id).select_map(:id)
+      end
+
+      def document_streams
+        @document_streams ||= streams(texts(document_ids).values)
+      end
+
+      def document_terms(id)
+        @document_terms ||= begin
+          map = texts(document_ids)
+          map.keys.zip(streams(map.values)).to_h { |key, stream| [key, stream.to_set] }
+        end
+        @document_terms.fetch(id, Set.new)
+      end
+
+      # The MATCH of +term+ (nil: every passage) inside the scope's
+      # language and source tokens.
+      def match(term = nil)
+        parts = []
+        parts << "text_normalized : #{quote(term)}" if term
+        if @languages
+          parts << "language : (#{@languages.map { |code| Store::Indexer.language_token(code) }.join(' OR ')})"
+        end
+        parts << "source : (#{Store::Indexer.source_token(@source)})" if @source
+        raise Nabu::Error, "a word count needs a language, a source or a document" if parts.empty?
+
+        parts.join(" AND ")
+      end
+
+      def quote(term) = "\"#{term.to_s.gsub('"', '""')}\""
+
+      # The scope's passage ids off the index (no term).
+      def scope_ids
+        @fulltext[Store::Indexer::TABLE].where(Sequel.lit("#{Store::Indexer::TABLE} MATCH ?", match))
+                                        .select_map(Sequel.lit("rowid")).sort
+      end
+
+      # The scope's passages counted on the index: one count, or under a
+      # bounded tier one count per stretch (FTS5 seeks a rowid range) and
+      # the rows past the tier table's mark judged on the catalogue.
+      def index_count(term = nil)
+        matching = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("#{Store::Indexer::TABLE} MATCH ?", match(term)))
+        segments = @tier_scope&.narrowing? ? @tier_scope.segments : nil
+        return keep(term ? term_ids(term) : scope_ids).size if @tier_scope&.narrowing? && segments.nil?
+        return matching.count unless segments
+
+        segments.sum do |lo, hi, live|
+          if live
+            tail = matching.where(Sequel.lit("rowid >= ?", lo)).select_map(Sequel.lit("rowid"))
+            tail.empty? ? 0 : catalog_keep(tail, tier: true).size
+          else
+            matching.where(Sequel.lit("rowid >= ? AND rowid <= ?", lo, hi)).count
+          end
+        end
+      end
+
+      # Ids the index matched, kept to the scope: the tier's stretches
+      # (rows past the tier table's mark judged on the catalogue), and — under
+      # a date window — the catalogue's dated documents.
+      def keep(ids)
+        return ids if ids.empty?
+
+        ids = tier_keep(ids) if @tier_scope&.narrowing?
+        ids = catalog_keep(ids) if dated?
+        ids
+      end
+
+      def tier_keep(ids)
+        segments = @tier_scope.segments
+        return catalog_keep(ids, tier: true) unless segments
+
+        bounded = segments.reject { |_, _, live| live }
+        live_from = segments.find { |_, _, live| live }&.first
+        inside = ids.select { |id| bounded.any? { |lo, hi, _| id.between?(lo, hi) } }
+        tail = live_from ? ids.select { |id| id >= live_from } : []
+        (inside + (tail.empty? ? [] : catalog_keep(tail, tier: true))).sort
+      end
+
+      def catalog_keep(ids, tier: false, dated: true)
+        kept = []
+        ids.each_slice(SLICE) do |slice|
+          kept.concat(catalog_scope(tier_only: tier, dated: dated).where(Sequel[:passages][:id] => slice)
+                                                    .select_map(Sequel[:passages][:id]))
+        end
+        kept.sort
+      end
+
+      # The visible passages of the scope on the catalogue (language,
+      # source, tier, date window); +tier_only+ judges the tier alone.
+      def catalog_scope(tier_only: false, dated: true)
+        filters = @tier_scope&.filters || {}
+        return @join.visible_passages(lang: nil, license: nil, **filters) if tier_only
+
+        @join.visible_passages(lang: @language, license: nil, from: (@from if dated), to: (@to if dated),
+                               source: @source, **filters)
+      end
+
+      # { passage id => occurrences of term } in scope: the index's
+      # per-token record of the term (every occurrence in the library, read
+      # without a MATCH — 0.005 s for σάρξ's 7,947 passages on the live
+      # index), each passage then placed by #keep_by_runs.
+      def instances(term)
+        out = {}
+        @fulltext.synchronize do
+          @fulltext.run("CREATE VIRTUAL TABLE IF NOT EXISTS temp.#{INSTANCE_TABLE} USING " \
+                        "fts5vocab(main, #{Store::Indexer::TABLE}, 'instance')")
+          @fulltext[Sequel[:temp][INSTANCE_TABLE]].where(term: term, col: "text_normalized")
+                                                  .group(:doc).select(:doc, Sequel.function(:count).*.as(:n))
+                                                  .each { |row| out[row[:doc]] = row[:n] }
+        end
+        kept = keep_by_runs(out.keys.sort)
+        kept = catalog_keep(kept) if dated?
+        out.slice(*kept)
+      end
+
+      # The passages of +ids+ (ascending) in the scope's language, source
+      # and tier, placed by the tier table's runs: a passage in a run of a
+      # source outside the scope is dropped, one in a source holding the
+      # scope's language alone is kept, and only the rest — mixed-language
+      # sources, passages filed since the table was built — is judged on
+      # the catalogue. The catalogue judges everything when the table is
+      # not usable.
+      def keep_by_runs(ids)
+        snapshot = Store::TierRuns.snapshot(@catalog)
+        return light_keep(ids).sort unless snapshot.usable?
+
+        runs = snapshot.runs
+        slugs = holding_slugs
+        kept = []
+        judge = []
+        mixed = []
+        ids.each do |id|
+          run = runs.bsearch { |_lo, hi, _slug| hi >= id }
+          if run.nil? || run[0] > id
+            judge << id
+            next
+          end
+          slug = run[2]
+          next unless slugs.include?(slug) && in_tier?(slug)
+
+          single_language?(slug) ? kept << id : mixed << id
+        end
+        (kept + language_keep(mixed) + light_keep(judge)).sort
+      end
+
+      # The occurrences of +term+ in scope read by id range (nil when the
+      # tier table is not usable or a date window is set): those in runs of
+      # sources holding the scope's language alone summed in SQL, those in
+      # runs of mixed-language sources and past the table's mark judged per
+      # passage (#language_keep, #light_keep).
+      def ranged_count(term)
+        return nil if dated?
+
+        ranges = run_ranges or return nil
+        single, mixed, tail = ranges
+        occurrences = nil
+        @fulltext.synchronize do
+          @fulltext.run("CREATE VIRTUAL TABLE IF NOT EXISTS temp.#{INSTANCE_TABLE} USING " \
+                        "fts5vocab(main, #{Store::Indexer::TABLE}, 'instance')")
+          base = @fulltext[Sequel[:temp][INSTANCE_TABLE]].where(term: term, col: "text_normalized")
+          occurrences = single.empty? ? 0 : base.where(within(single)).count
+          per = if mixed.empty?
+                  {}
+                else
+                  base.where(within(mixed)).group(:doc).select_hash(:doc,
+                                                                    Sequel.function(:count).*.as(:n))
+                end
+          late = base.where(Sequel[:doc] >= tail).group(:doc).select_hash(:doc, Sequel.function(:count).*.as(:n))
+          occurrences += language_keep(per.keys).sum { |id| per[id] }
+          occurrences += light_keep(late.keys).sum { |id| late[id] }
+        end
+        occurrences
+      end
+
+      def within(ranges)
+        Sequel.|(*ranges.map { |lo, hi| (Sequel[:doc] >= lo) & (Sequel[:doc] <= hi) })
+      end
+
+      # [single-language ranges, mixed ranges, first id past the mark] of
+      # the runs in scope, or nil when the tier table is not usable.
+      def run_ranges
+        return @run_ranges if defined?(@run_ranges)
+
+        snapshot = Store::TierRuns.snapshot(@catalog)
+        @run_ranges = if snapshot.usable?
+                        slugs = holding_slugs
+                        runs = snapshot.runs.select { |_lo, _hi, slug| slugs.include?(slug) && in_tier?(slug) }
+                        single, mixed = runs.partition { |_lo, _hi, slug| single_language?(slug) }
+                        [single.map { |lo, hi, _| [lo, hi] }, mixed.map { |lo, hi, _| [lo, hi] },
+                         snapshot.high_water + 1]
+                      end
+      end
+
+      # The passages of +ids+ in the scope's language — their source and
+      # tier already known, and the index holding live passages only: seeks
+      # in the language index (language, id), never the passage rows.
+      def language_keep(ids)
+        return [] if ids.empty?
+
+        wanted = ids.to_set
+        kept = []
+        stretches(ids.sort).each do |lo, hi|
+          kept.concat(@catalog.from(Sequel.lit("passages INDEXED BY #{LANGUAGE_INDEX}"))
+                              .where(language: @languages).where((Sequel[:id] >= lo) & (Sequel[:id] <= hi))
+                              .select_map(:id).select { |id| wanted.include?(id) })
+        end
+        kept
+      end
+
+      # Ascending ids cut into stretches whose gaps stay under STRETCH_GAP:
+      # one range read of the language index per stretch, not one seek per
+      # id (2,000 single seeks cost 1.2 s cold on the live library).
+      def stretches(ids)
+        ids.slice_when { |a, b| b - a > STRETCH_GAP }.map { |run| [run.first, run.last] }
+      end
+
+      # The passages of +ids+ the catalogue puts in the scope's language,
+      # source and tier — the index's own grain (live passages of live
+      # documents), without the reading filters' edition rules.
+      def light_keep(ids)
+        kept = []
+        filters = @tier_scope&.filters || {}
+        ids.each_slice(SLICE) do |slice|
+          ds = @catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
+                                  .join(:sources, id: Sequel[:documents][:source_id])
+                                  .where(Sequel[:passages][:id] => slice, Sequel[:passages][:withdrawn] => false)
+          ds = ds.where(Sequel[:passages][:language] => @languages) if @languages
+          ds = ds.where(Sequel[:sources][:slug] => @source) if @source
+          ds = ds.exclude(Sequel[:sources][:slug] => filters[:exclude_sources]) if filters[:exclude_sources]&.any?
+          ds = ds.where(Sequel[:sources][:slug] => filters[:only_sources]) if filters[:only_sources]
+          kept.concat(ds.select_map(Sequel[:passages][:id]))
+        end
+        kept
+      end
+
+      def single_language?(slug)
+        return true unless @languages
+
+        @single ||= begin
+          rows = @catalog[:source_stats_languages].join(:sources, id: :source_id)
+                                                  .select_map([Sequel[:sources][:slug], :language])
+          rows.group_by(&:first).transform_values { |pairs| pairs.map(&:last).uniq }
+        end
+        languages = @single.fetch(slug, [])
+        languages.size == 1 && @languages.include?(languages.first)
+      end
+
+      # Uniform draws (class note): ids at random over the candidate
+      # ranges, kept when the catalogue puts them in scope.
+      def probe(total, rng)
+        ranges = candidate_ranges
+        span = ranges.sum { |lo, hi| hi - lo + 1 }
+        return [] if span <= 0
+
+        found = Set.new
+        PROBE_ROUNDS.times do
+          wanted = total - found.size
+          break if wanted <= 0
+
+          blocks = [(wanted * PROBE_FACTOR / BLOCK) + 1, 1].max
+          draws = Array.new(blocks) { block(ranges, rng.rand(span)) }.flatten.uniq - found.to_a
+          catalog_probe(draws.sort).each { |id| found << id }
+        end
+        found.to_a.sort
+      end
+
+      # BLOCK consecutive ids from the draw's point, inside its range: the
+      # catalogue's pages are read a block at a time rather than an id at a
+      # time (a cold read on the live library cost 20 s for 16,000 single
+      # draws of Latin, measured 2026-12-28).
+      def block(ranges, offset)
+        ranges.each do |lo, hi|
+          width = hi - lo + 1
+          return ((lo + offset)..[lo + offset + BLOCK - 1, hi].min).to_a if offset < width
+
+          offset -= width
+        end
+        []
+      end
+
+      def catalog_probe(ids)
+        ranges = dated? ? nil : run_ranges
+        return range_probe(ids, *ranges) if ranges
+
+        kept = []
+        ids.each_slice(SLICE) do |slice|
+          kept.concat(catalog_scope.where(Sequel[:passages][:id] => slice).select_map(Sequel[:passages][:id]))
+        end
+        kept
+      end
+
+      # Draws placed by the runs in scope: one in a run of a source holding
+      # the scope's language alone is kept when the index holds it (its
+      # size record — the live passages); one in a mixed-language run when
+      # the language index also puts it in the language; one past the
+      # table's mark is judged on the catalogue.
+      def range_probe(ids, single, mixed, tail)
+        inside = ->(id, ranges) { ranges.any? { |lo, hi| id.between?(lo, hi) } }
+        late, early = ids.partition { |id| id >= tail }
+        mixed_ids = early.select { |id| inside.call(id, mixed) }
+        single_ids = early.select { |id| inside.call(id, single) }
+        indexed(single_ids + language_keep(mixed_ids)) + light_keep(late)
+      end
+
+      def indexed(ids)
+        kept = []
+        ids.each_slice(SLICE) { |slice| kept.concat(@fulltext[DOCSIZE_TABLE].where(id: slice).select_map(:id)) }
+        kept
+      end
+
+      # The id ranges the scope's passages lie in: the tier table's runs
+      # of the sources that hold the scope's language (or the named
+      # source), in the tier, and the ids filed since the table was built;
+      # the whole id range when the table is not usable.
+      def candidate_ranges
+        top = @catalog[:passages].max(:id).to_i
+        runs = Store::TierRuns.snapshot(@catalog)
+        return [[1, top]] unless runs.usable?
+
+        slugs = holding_slugs
+        ranges = runs.runs.filter_map { |lo, hi, slug| [lo, hi] if slugs.include?(slug) && in_tier?(slug) }
+        ranges << [runs.high_water + 1, top] if top > runs.high_water
+        ranges
+      end
+
+      def holding_slugs
+        return [@source].to_set if @source
+
+        ids = @catalog[:source_stats_languages].where(language: @languages).select_map(:source_id)
+        @catalog[:sources].where(id: ids).select_map(:slug).to_set
+      end
+
+      def in_tier?(slug)
+        filters = @tier_scope&.filters || {}
+        return false if filters[:exclude_sources]&.include?(slug)
+        return filters[:only_sources].include?(slug) if filters[:only_sources]
+
+        true
+      end
+
+      # The text column's token count: the first SQLite varint of a size
+      # record (big-endian 7-bit groups, the high bit marking a following
+      # byte) — the record Store::CenturyWords decodes in SQL.
+      def first_varint(blob)
+        value = 0
+        blob.to_s.each_byte do |byte|
+          value = (value << 7) | (byte & 0x7f)
+          return value if byte < 0x80
+        end
+        value
+      end
+
+      # A CatalogJoin over the catalogue alone (its visibility rule and
+      # filters).
+      class Joiner
+        include CatalogJoin
+
+        def initialize(catalog)
+          @catalog = catalog
+        end
+
+        public :visible_passages
+      end
+    end
+  end
+end
