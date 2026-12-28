@@ -134,10 +134,17 @@ module Nabu
       # FULL: "load" (its load ran — not --fetch-only) and "crawl" (it
       # fetched, and every paced lane's last slice reached its cone's end,
       # PacedCrawl.cone_done? — a slice short of it is not the crawl's job
-      # done). Read offline from the crawl ledgers.
+      # done), and "sync" (a source that is no paced crawl, fetched and
+      # loaded: the fetching read `runs start sync` runs). Read offline from
+      # the crawl ledgers.
       def self.kinds_done_by_sync(adapter:, canonical:, parse_only:, fetch_only:)
         kinds = fetch_only ? [] : ["load"]
-        return kinds if parse_only || !adapter.respond_to?(:paced_crawls)
+        return kinds if parse_only
+
+        unless adapter.respond_to?(:paced_crawls)
+          kinds << "sync" unless fetch_only
+          return kinds
+        end
 
         lanes = adapter.paced_crawls(canonical).values
         kinds << "crawl" if lanes.any? && lanes.all? { |lane| PacedCrawl.cone_done?(lane.last_slice) }
@@ -145,8 +152,13 @@ module Nabu
       end
 
       # A plain sync's close of the answered requests it did the job of
-      # (RunApprovals#close_by_sync!): the cards it ended.
-      def self.close_requests_done_by_sync(config:, entry:, parse_only:, fetch_only:, done:)
+      # (RunApprovals#close_by_sync!): the cards it ended. The step of a
+      # detached run (its run's card id in NABU_RUN_PARENT, +env+) closes
+      # nothing: its run ends its own card when every step is done, so a
+      # first step never closes the request before the rest has run.
+      def self.close_requests_done_by_sync(config:, entry:, parse_only:, fetch_only:, done:, env: ENV)
+        return [] if parent_id(env: env)
+
         kinds = kinds_done_by_sync(adapter: entry.build_adapter, canonical: File.join(config.canonical_dir, entry.slug),
                                    parse_only: parse_only, fetch_only: fetch_only)
         gateway = RunApprovals.new(dir: RunApprovals.dir(config.local_dir))
