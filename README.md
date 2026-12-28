@@ -98,7 +98,7 @@ Nabu Server <version> — http://127.0.0.1:8790/
 Read-only. Stop it with Ctrl-C.
 ```
 
-Eight screens:
+Twelve screens:
 
 - **Search** — words, a phrase in quotes or a prefix, across every text
   held; accents optional; every word must be in the passage, and a hit
@@ -188,6 +188,17 @@ Eight screens:
   Proto-Indo-European \*werdʰom) and how every witness renders a word
   across the work (Greek λόγος: Gothic waurd, Slavonic слово, Latin
   verbum and sermo).
+- **Places** — a place by its gazetteer name or number: its references,
+  kind and periods, and the documents found or written there by source
+  and by century, with a link into Search kept to the place.
+- **People** — every passage naming someone, counted exactly across the
+  name's forms (Κροῖσος finds Κροίσου), with the documents naming them most.
+- **Languages** — the held languages, filtered as you type, and each
+  language's card: family, line of descent, note, holdings, dictionaries
+  and its stages with their dates and documents; every language label
+  opens it.
+- **Holdings** — every source under the map's headings with its counts and
+  licence, and each source's card with its documents, each opening in Read.
 
 On Search and Concordance the **Language** box takes a code (`lat`) or a
 language with its stage (`lat:med`, Medieval Latin): a stage keeps the
@@ -478,9 +489,9 @@ abuts Lebanon."
   officium, honestas, decorum), and `export --format jsonl` streaming the
   corpus to your own tooling with license filters.
 - **AI-tooling builders.** A hand-rolled, dependency-free MCP server over
-  stdio (`bin/nabu mcp`, `.mcp.json` ships in-repo) exposes nineteen read-only
+  stdio (`bin/nabu mcp`, `.mcp.json` ships in-repo) exposes twenty read-only
   tools — search, show, concord, align, define, etym, parallels, cognates,
-  links, place, char, signs, clarify, entity, list, status — every passage carrying its license class, so a model
+  links, place, char, signs, clarify, entity, list, language, status — every passage carrying its license class, so a model
   can quote *and* cite responsibly. See [docs/mcp.md](docs/mcp.md).
 
 ## What's on the shelves
@@ -642,7 +653,7 @@ text, and `links`-wired to the passages its manifest entry names as
 | `nabu sync SLUG` / `sync --all` | Fetch and load a source (git, zip, or single-file HTTP — or re-scan a local shelf); idempotent, non-destructive, every run recorded. The name resolves slug-first-then-axis: `sync celtic` (or `--axis a,b`) expands a research axis to its enabled members, grouped, and names any unwired members on one skip line — feature modules on their own `skipped (module — sync directly)` line — (an axis is not an explicit request, so an unwired member is skipped where an explicit `sync SLUG` would sync it anyway). |
 | `nabu list [SOURCE]` | The what-is-held view (`status` is the sync-state view): bare, a content census — one line per shelf with document/passage/entry counts, languages, the effective license-class mix, withdrawn/retired counts when nonzero. With a SOURCE, one shelf's card (identity, credit line, counts, per-language breakdown, dictionaries, date-axis coverage, facet and collection summaries). `--documents` / `--entries` / `--collections` enumerate (default `--limit 50`, `0` = all, honest "… N more" tail), with `--lang`/`--license`/`--withdrawn`/`--from`/`--to`/`--century` filters on documents and `--prefix` folded headword-prefix filtering on entries (`bh` finds `*bʰer-`). `--axis` groups the census under the research axes (the owner's desks) — bare, every axis in ratified order with its persona line; `--axis slavic` or `--axis a,b` selects some — a source appearing under each axis it serves. |
 | `nabu status` / `health` / `verify` | Per-source counts and run history, each row carrying an `up=` upstream-drift column (`up=ok(2d)` / `up=BEHIND(2d)` / `up=stale(30d)` / `up=?(never)` / `up=?(re-probe)` when a cached verdict predates the last sync / `up=frozen`) so an update is an informed decision — `nabu status --remote` probes upstreams inline and refreshes it in one command; local trend + upstream drift checks; full bitrot/tamper re-verification of every canonical file. `health` also runs the mechanical postcondition invariants (P18-7): failed-run/partial-load surfacing, flag-vs-artifact and synced-vs-populated mismatches, pending migrations, and quarantine counts as a DELTA against an audited baseline — plus an optional `sync --review CMD` AI-review hook, off by default. Its default view prints findings only (ok rows and by-design notes fold into one rollup; `nabu health --all` shows every row). |
-| `nabu mcp` | The read-only MCP server — nineteen tools for Claude Code/Desktop and any MCP client. Recipes and the user-perspective walkthroughs in [docs/mcp.md](docs/mcp.md). |
+| `nabu mcp` | The read-only MCP server — twenty tools for Claude Code/Desktop and any MCP client. Recipes and the user-perspective walkthroughs in [docs/mcp.md](docs/mcp.md). |
 
 Two more tastes. Facing translation, span-grouped, honest when the English
 is coarser than the Greek:

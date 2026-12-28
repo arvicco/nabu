@@ -314,3 +314,26 @@ table.syn .it { font-style: italic; }
   table.syn tr { border-bottom: 1px solid var(--line); padding: 4px 0; }
   table.syn th, table.syn td { border-bottom: 0; padding: 2px 4px; }
 }
+/* Cards — places, people, languages, holdings (placeScreen … sourceScreen in
+   app.js): a definition list of facts, small tables by century and by stage
+   (the witnesses' table style), lists that filter as the reader types. A
+   language label is a link to its card and keeps the label's look. */
+a.lab { text-decoration: none; }
+a.lab.lang { color: var(--fam-ink); }
+a.lab:hover, a.lab:focus-visible { text-decoration: underline; }
+a.lab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 8px 0 12px; }
+dl.facts dt { color: var(--mute); }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+.place-card h2, .entity h2, .language h2, .source-card h2, .card-section h2 { font-size: 1.05em; margin: 16px 0 4px; }
+.language h3 { font-size: .95em; margin: 12px 0 4px; }
+.lang-note { margin: 6px 0 10px; }
+table.card-table { width: auto; min-width: 50%; }
+table.card-table td { text-align: right; }
+label.inline { display: inline-flex; gap: 6px; align-items: center; color: var(--mute); font-size: .9em; }
+label.inline input { padding: 4px 8px; }
+ul.lang-list, ul.holdings { list-style: none; padding: 0; margin: 6px 0 14px; }
+ul.lang-list li, ul.holdings li { margin: 4px 0; overflow-wrap: anywhere; }
+ul.holdings li p.count { margin: 2px 0 0; }
+ol.doc-list li { margin: 3px 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { dl.facts { grid-template-columns: 1fr; } dl.facts dd { margin-bottom: 4px; } }

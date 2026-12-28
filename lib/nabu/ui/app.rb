@@ -25,7 +25,8 @@ module Nabu
     #   the folder, so nothing outside it can be named.
     # - POST /api/search, /api/show, /api/define, /api/char, /api/concord,
     #   /api/etym, /api/lemma, /api/align, /api/cognates, /api/parallels,
-    #   /api/links — a JSON object
+    #   /api/links, /api/list, /api/works, /api/place, /api/entity,
+    #   /api/language — a JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
     #   `include_restricted` can never travel from a browser.
@@ -69,7 +70,7 @@ module Nabu
       # const: the reading slice's endpoints and the arguments each passes
       # to its tool — the reader's filters, never include_restricted.
       ENDPOINTS = {
-        "search" => ["nabu_search", %w[query lemma lang source tier from to century limit offset total count]],
+        "search" => ["nabu_search", %w[query lemma lang source tier from to century place limit offset total count]],
         "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context]],
         "define" => ["nabu_define", %w[lemma lang limit]],
         "char" => ["nabu_char", %w[query as limit offset tone]],
@@ -81,7 +82,10 @@ module Nabu
         "parallels" => ["nabu_parallels", %w[urn lang limit]],
         "links" => ["nabu_links", %w[urn limit]],
         "list" => ["nabu_list", %w[source browse lang prefix author license from to century withdrawn limit offset]],
-        "works" => ["nabu_list", %w[author source lang prefix limit offset]]
+        "works" => ["nabu_list", %w[author source lang prefix limit offset]],
+        "place" => ["nabu_place", %w[query]],
+        "entity" => ["nabu_entity", %w[name also source limit]],
+        "language" => ["nabu_language", %w[code list]]
       }.freeze
 
       # const: the tools that run on the slow table when one is given —

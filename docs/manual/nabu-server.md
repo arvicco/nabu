@@ -33,7 +33,7 @@ port is the same.
 
 ## The screens
 
-The bar at the top of the page names eight screens. Each screen's address
+The bar at the top of the page names twelve screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -505,6 +505,94 @@ Concordance; the witnesses that give nothing (no lemmas stored, not in
 the library, none of the verses held) are counted. A whole-work read
 takes a few seconds.
 
+### Places
+
+The place card (`bin/nabu place NAME|ID`). Type an exact gazetteer name
+(`Lilybaeum`; matching ignores case but never guesses: `Lilyb` finds
+nothing), a Pleiades number (`462281`) or another gazetteer's reference
+(`tm:2788`, `cigs:GIR`). A name several places carry gives one card each.
+
+- **The place.** Its name, its reference (`pleiades:462281`) with a link to
+  the gazetteer's page, the other references asserted to be the same place
+  (each opening its card), the kind of place, the periods it is attested
+  in, its point, and the gazetteer's licence.
+- **Documents here.** Two counts, by source, each source opening its
+  card: the documents whose source records the place by its number, and
+  the documents placed there by their source or by a matching decision in
+  the place registry (one count per document).
+- **By century.** A table of the same documents century by century, each
+  in the century of its earliest date; the undated are counted under it.
+  The command prints the same line under its card.
+- **Mentioned without an identifier.** Documents whose findspot text
+  names the place but carry no gazetteer number, counted apart and never
+  added to the place's own documents.
+- **Search the texts found or written here** opens Search with the place
+  filled in; type the words to look for.
+
+On Read, a passage whose document has a findspot shows it under *Where it
+was found*, a link to this card.
+
+### People
+
+Every passage that names someone (`bin/nabu entity NAME`). Type the name
+as written in one language, three letters or more (`Κροῖσος`,
+`Esarhaddon`). Three ways of finding it are counted together, a passage
+once: the names an edition marks in its text, every form a lemmatized
+text gives the name (Κροίσου, Κροίσῳ), and the listed forms as whole
+words elsewhere. The card says what that covers and what it cannot — a
+form no lemmatized text attests, the name in another script, a namesake.
+Add other forms or other-language names under *Also as*, separated by
+commas (`croesus`); narrow to one source under *Source*. The card lists
+the documents naming the person most and the first thirty passages, each
+with its labels and a link into Read, each source opening its card.
+Passages under a private licence are counted and not shown.
+
+### Languages
+
+The list of held languages (`bin/nabu language --list`) and each
+language's card (`bin/nabu language CODE`).
+
+- **The list** names every language with texts held, with its documents,
+  verified lemma rows and dictionaries; typing in the box filters it by
+  name or code, and the tick adds the languages held only in
+  dictionaries. Each name opens the card.
+- **The card**: the name, the family, the line of descent through the
+  language registry (Latin ← Proto-Italic ← Indo-European, each step
+  opening its own card), the curated note (or the family's, said so), the
+  research desks whose sources hold it, and the collections that file the
+  code as another stage. Then what the library holds — documents,
+  passages, verified lemma rows, etymology links — the dictionaries on
+  its shelf with their entries, and the documents by source.
+- **Stages**: a table, oldest first, of every stage the registry names
+  with its dates (*ca.* where the dates are conventional; a reconstructed
+  stage starred) and the documents filed under it — a stage with nothing
+  held is listed with 0 — then the registers and the documents with no
+  stage given. Each stage opens Search kept to that stage.
+- **Search its texts** and **Look a word up in its dictionaries** open
+  those screens kept to the language.
+
+Any code the library meets works, the etymology codes included
+(`zle-ort`). Every language label on every screen — on a search hit, a
+passage, a dictionary entry — and the language on Read's panel open this
+card.
+
+### Holdings
+
+Every source the library holds (`bin/nabu list`), under the headings of
+the map of sources (`bin/nabu list --sources`): Greek & Latin, Biblical &
+Near Eastern, Slavic, Celtic and the rest. Each row gives the documents,
+passages and dictionary entries, the licence classes and the start of
+the source's description; typing in the box filters by source, language
+code or a word of the description. A source held for private research is
+named and counted, never opened.
+
+A source opens its card (`bin/nabu list SOURCE`): its description, its
+counts, its passages by language (each language opening its card), the
+span of its dated documents, its licence in the source's own words, its
+facets and dictionaries, then its documents fifty at a time with *Earlier
+documents* and *Later documents*, each opening in Read. On Read, the
+passage's source under *Where it came from* opens this card.
+
 ## From the page to the command line
 
 Every screen shows, under its form and as soon as an answer is drawn, a
@@ -619,8 +707,8 @@ The pages ask the same read-only tools an AI assistant uses when it is
 connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
 prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
-`concord`, `etym`, `lemma`, `align` and `cognates` are the commands behind
-the eight screens.
+`concord`, `etym`, `lemma`, `align`, `cognates`, `place`, `entity`,
+`language` and `list` are the commands behind the twelve screens.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a

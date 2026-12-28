@@ -49,7 +49,7 @@ Three things hold on every page:
 
 ## The screens
 
-The bar at the top names eight screens. The address in the browser
+The bar at the top names twelve screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search
@@ -308,6 +308,57 @@ passage whose lemma was assigned by automatic lemmatization is marked
 looked up on the Dictionary screen has a *Lemma* link.
 
 ![The Lemma screen: Latin pietas, the command that gives the same answer in a terminal under the form, 1,881 attesting passages from the 3rd century BCE to the 20th century CE, the chart of occurrences per million words by century with its peak in the 4th and 5th centuries, the table of the same numbers with the verified and automatic passages apart and the undated last, the ten spellings with their passage counts, the eight dictionaries that hold the word with their headwords, glosses and licences, and the first two of the earliest attestations, lines of Plautus' Asinaria marked automatic]({{ '/assets/img/server/lemma.png' | relative_url }})
+
+### Places
+
+A place by its exact name in the gazetteer (*Segesta* works, *Seges*
+does not), its Pleiades number (`462281`) or a reference from another
+gazetteer (`tm:2788`, `cigs:GIR`). The card gives the place's name, its
+gazetteer reference with a link to the gazetteer's own page, the other
+references the same place carries, its kind, periods and point, and the
+documents found or written there: by source, and century by century in a
+small table (each document in the century of its earliest date, the
+undated counted apart). Documents that name the place in their findspot
+but carry no gazetteer number are counted on their own line, never added
+in. A link opens Search kept to the place: type the words and only the
+texts from there are searched. On Read, a passage's findspot opens this
+card.
+
+### People
+
+Every passage that names a person (or a place) by name, counted exactly:
+the names an edition marks, every form a lemmatized text gives the name
+(Κροῖσος finds Κροίσου and Κροίσῳ), and the listed forms elsewhere.
+Another script or language is another name: add it under *Also as*
+(Κροῖσος, also *croesus*). The card says what it covers and what it
+cannot, lists the documents naming the person most and the first
+passages, each opening in Read, each source opening its card.
+
+### Languages
+
+The list of every language the library holds text in, with its documents,
+verified lemma rows and dictionaries, filtered as you type a name or a
+code; a tick adds the languages held only in dictionaries. A language
+opens its card: its name and family, its line of descent (Latin ←
+Proto-Italic ← Indo-European, each step a link), its note, what the
+library holds in it, the dictionaries on its shelf, the documents by
+source, and its stages oldest first — each with its dates and the
+documents filed under it, an empty stage listed with none — with links
+into Search and Dictionary kept to the language, and from each stage into
+Search kept to that stage. Every language label on every screen opens the
+language's card.
+
+### Holdings
+
+Every source the library holds, under the headings of the map of sources
+(Greek & Latin, Biblical & Near Eastern, Slavic, …), each with its
+documents, passages, dictionary entries, licence and the start of its
+description, filtered as you type. A source opens its card: its
+description, its counts, its passages by language (each language opening
+its card), its dates, licence and dictionaries, and its documents fifty
+at a time, each opening in Read. A source held for private research is
+counted and named, never opened. On Read, the passage's source opens its
+card.
 
 ## From the page to the command line
 

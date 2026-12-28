@@ -117,6 +117,12 @@ module UI
     def notes(blocks) = blocks.select { |b| b["tag"] == "p" }.map { |b| b["text"] }
     def read_href(urn) = "#read?urn=#{CGI.escape(urn)}"
 
+    # An item's links into Read: the label strip's language label, which
+    # opens the language's card, is asserted on its own.
+    def reading_links(item)
+      item["links"].map { |l| l["href"] }.reject { |href| href.start_with?("#language?") }
+    end
+
     # -- the routes ---------------------------------------------------------------
 
     def test_the_routes_take_the_readers_arguments_and_refuse_the_rest
@@ -139,9 +145,11 @@ module UI
       assert_equal ["Sharing its wording (1)", "Cross-references (1)", "Shared formulas (2)",
                     "Cited in dictionaries (1)"], headings(blocks)
       lists = blocks.select { |b| b["tag"] == "ul" }
-      assert_equal([read_href("#{QUOTER}:1")], lists[0]["items"][0]["links"].map { |l| l["href"] })
-      assert_equal([read_href("#{QUOTER}:1")], lists[1]["items"][0]["links"].map { |l| l["href"] })
-      assert_equal([read_href("urn:nabu:dict:lsj:n1")], lists[3]["items"][0]["links"].map { |l| l["href"] })
+      assert_equal([read_href("#{QUOTER}:1")], reading_links(lists[0]["items"][0]))
+      assert_equal([read_href("#{QUOTER}:1")], reading_links(lists[1]["items"][0]))
+      assert_equal([read_href("urn:nabu:dict:lsj:n1")], reading_links(lists[3]["items"][0]))
+      assert_includes lists[0]["items"][0]["links"].map { |l| l["href"] }, "#language?code=grc",
+                      "the label strip names the language and opens its card"
       assert_includes lists[3]["items"][0]["text"], "μῆνις — A Greek-English Lexicon"
       assert_includes lists[3]["items"][0]["text"], "cited as Il. 1.1"
       lists.each do |list|
