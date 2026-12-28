@@ -48,6 +48,18 @@ module Query
       assert_equal 4, histogram("all").values.sum
     end
 
+    # The timeline has no year 0 (Nabu::Timeline: signed historical years,
+    # 1 BCE = -1, 1 CE = +1): a date row naming it is bad data, left out
+    # of the histogram and counted, never a crash.
+    def test_a_date_row_of_year_zero_is_left_out_and_counted
+      seed("poems", "urn:zero", "arma zero", 0, 0)
+      seed("poems", "urn:half", "arma half", 0, 40)
+      result = Nabu::Query::Century.new(catalog: @catalog, fulltext: @fulltext).run
+      assert_equal 4, result.total_documents
+      assert_equal 2, result.year_zero
+      refute_includes result.buckets.map(&:label), "1st c. CE"
+    end
+
     def test_a_word_by_tier_adds_up_to_the_whole
       core = histogram("core", query: "arma")
       print = histogram("print", query: "arma")

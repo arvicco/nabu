@@ -357,6 +357,9 @@ module Nabu
         # modern grammars, dictionaries or word lists about it, written in
         # another language, were left out (Query::ReferenceWorks).
         block[:reference_works_left_out] = result.reference_works if result.reference_works.positive?
+        # year_zero_left_out: present when date rows naming year 0 (no such
+        # year) left documents out.
+        block[:year_zero_left_out] = result.year_zero if result.year_zero.positive?
         if rated
           block[:per_million] = "matching words (#{result.terms.join(', ')}; a repeat counted each time) ÷ every " \
                                 "word of the dated documents of the same century, language and licence × " \

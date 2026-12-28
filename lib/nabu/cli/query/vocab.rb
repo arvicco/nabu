@@ -323,6 +323,7 @@ module Nabu
         multi = result.multi_century.positive? ? "; #{commafy(result.multi_century)} span multiple centuries" : ""
         say "  #{commafy(result.total_documents)} dated documents (bucketed by earliest year#{multi})"
         print_century_reference_works(result.reference_works)
+        print_century_year_zero(result.year_zero)
         print_century_rate_basis(result, language_name)
       end
 
@@ -333,6 +334,14 @@ module Nabu
 
         say "  #{commafy(count)} #{count == 1 ? 'reference work' : 'reference works'} about the language left out " \
             "(a grammar, dictionary or word list from 1500 on, written in another language: no text of its century)"
+      end
+
+      # The documents a date row of year 0 left out (Query::Century), counted.
+      def print_century_year_zero(count)
+        return unless count.positive?
+
+        say "  #{commafy(count)} #{count == 1 ? 'document' : 'documents'} left out: dated to year 0, which the " \
+            "calendar does not have (1 BCE is followed by 1 CE)"
       end
 
       def century_documents(count)

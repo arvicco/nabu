@@ -79,8 +79,13 @@ module Nabu
       # the folded words counted (a trailing * marks a prefix).
       # +reference_works+: the modern reference works about the language
       # asked for (Query::ReferenceWorks) left out of the count.
-      Result = Data.define(:buckets, :total_documents, :multi_century, :query, :rate, :terms, :reference_works) do
-        def initialize(buckets:, total_documents:, multi_century:, query:, rate: nil, terms: [], reference_works: 0)
+      # +year_zero+: the documents left out because a date row names year 0,
+      # which the timeline does not have (Nabu::Timeline: signed historical
+      # years, 1 BCE = -1, 1 CE = +1) — bad upstream data, counted.
+      Result = Data.define(:buckets, :total_documents, :multi_century, :query, :rate, :terms, :reference_works,
+                           :year_zero) do
+        def initialize(buckets:, total_documents:, multi_century:, query:, rate: nil, terms: [], reference_works: 0,
+                       year_zero: 0)
           super
         end
 
@@ -487,11 +492,13 @@ module Nabu
         pairs = Set.new
         documents = Set.new
         spanning = Set.new
+        zero = Set.new
         rows.each do |row|
           nb = row.fetch(:not_before)
           na = row.fetch(:not_after)
           year = nb || na
           next if year.nil?
+          next zero << row.fetch(:document_id) if nb&.zero? || na&.zero?
 
           id = row.fetch(:document_id)
           pairs << [id, Nabu::Timeline.century_index(year)]
@@ -506,7 +513,8 @@ module Nabu
           Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: n,
                      words: words&.fetch(index, 0), denominator: denominator)
         end
-        Result.new(buckets: ordered, total_documents: total, multi_century: multi, query: query)
+        Result.new(buckets: ordered, total_documents: total, multi_century: multi, query: query,
+                   year_zero: (zero - documents).size)
       end
     end
   end
