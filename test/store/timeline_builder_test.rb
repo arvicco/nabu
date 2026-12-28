@@ -232,6 +232,26 @@ module Store
       assert_equal "Nabonidus (555–539)", row[:date_raw]
     end
 
+    # A refreshed fragment's king carries the order only ({"orderGlobal":
+    # 162}, 791 fragments of the held batches): eBL's own king list
+    # (config/ebl_kings.yml) names him — Nebuchadnezzar II, 604–562 — so the
+    # reign band survives the refresh. An order the list does not date falls
+    # through to the period band.
+    def test_metadata_dates_ebl_kings_named_by_order_band_through_ebls_king_list
+      seed_metadata_doc("ebl", "urn:nabu:ebl:og1",
+                        { "period" => "Neo-Babylonian",
+                          "date" => { "king" => { "orderGlobal" => 162, "isBroken" => false,
+                                                  "isUncertain" => false } } })
+      seed_metadata_doc("ebl", "urn:nabu:ebl:og2",
+                        { "period" => "Neo-Babylonian", "date" => { "king" => { "orderGlobal" => 0 } } })
+      build!
+
+      row = timeline_for("urn:nabu:ebl:og1")
+      assert_equal [-604, -562], [row[:not_before], row[:not_after]]
+      assert_equal "Nebuchadnezzar II (604–562)", row[:date_raw]
+      assert_equal "Neo-Babylonian", timeline_for("urn:nabu:ebl:og2")[:date_raw]
+    end
+
     # The live API's Assyrian eponym date object (urn:nabu:ebl:1882,0522.533,
     # the real shape): the eponym year is a year of the list (648 BCE),
     # finer than the Neo-Assyrian band; a broken or uncertain eponym falls

@@ -8,6 +8,7 @@ require_relative "../../place_refs"
 require_relative "../../work_eras"
 require_relative "../../gregory_aland_dates"
 require_relative "../../timeline"
+require_relative "../../ebl_kings"
 
 module Nabu
   module Store
@@ -1746,6 +1747,8 @@ module Nabu
           king = date.is_a?(Hash) ? date["king"] : nil
           return nil unless king.is_a?(Hash)
 
+          king = ebl_king(king["orderGlobal"]) || king if king["date"].to_s.strip.empty?
+
           match = KING_REIGN.match(king["date"].to_s.strip) or return nil
 
           from = Integer(match[1], 10)
@@ -1754,6 +1757,11 @@ module Nabu
 
           [-from, -to, "#{king['name']} (#{king['date']})".strip]
         end
+
+        # eBL's own king list by order (Nabu::EblKings): the live API's king
+        # object carries {"orderGlobal"} where the 2023 snapshot named the
+        # king and his reign.
+        def ebl_king(order) = EblKings.find(order)
 
         # An Assyrian eponym date object (the eBL API's "eponym": {"date":
         # "648", "name"}) dates the tablet to the eponym's year of the list,

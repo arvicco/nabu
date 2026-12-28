@@ -1,0 +1,287 @@
+# config/ebl_kings.yml — the electronic Babylonian Library's king list (Brinkman's
+# chronology as eBL carries it): orderGlobal → name and reign, the key a refreshed eBL
+# fragment's date names its king by (the API's king object carries the order only).
+# Source: ElectronicBabylonianLiterature/ebl-api, ebl/chronology/brinkmanKings.json at
+# commit 63a3d5861c342d7d755e081720976776b0ec6811 (read 2026-12-28); licence MIT (the repository's LICENSE).
+# Only kings with a stated reign are kept; the reign is upstream's string verbatim
+# (descending years = BCE).
+kings:
+  0.19: {name: "Iri-KA-gina", date: "ca. 2324-2315", dynasty: "First Dynasty of Lagash"}
+  1: {name: "Sargon", date: "2334–2279", dynasty: "Dynasty of Akkad"}
+  2: {name: "Rimuš", date: "2278–2270", dynasty: "Dynasty of Akkad"}
+  3: {name: "Maništušu", date: "2269–2255", dynasty: "Dynasty of Akkad"}
+  4: {name: "Naram-Sin", date: "2254–2218", dynasty: "Dynasty of Akkad"}
+  5: {name: "Šar-kali-šarri", date: "2217–2193", dynasty: "Dynasty of Akkad"}
+  6: {name: "Igigi", date: "2192–2190", dynasty: "Dynasty of Akkad"}
+  10: {name: "Dudu", date: "2189–2169", dynasty: "Dynasty of Akkad"}
+  11: {name: "Šu-Durul", date: "2168–2154", dynasty: "Dynasty of Akkad"}
+  12: {name: "Ur-Namma", date: "2110–2093", dynasty: "Third Dynasty of Ur"}
+  13: {name: "Šulgi", date: "2092–2045", dynasty: "Third Dynasty of Ur"}
+  14: {name: "Amar-Suen", date: "2044–2036", dynasty: "Third Dynasty of Ur"}
+  15: {name: "Šu-Sin", date: "2035–2027", dynasty: "Third Dynasty of Ur"}
+  16: {name: "Ibbi-Sin", date: "2026–2003", dynasty: "Third Dynasty of Ur"}
+  17: {name: "Išbi-Erra", date: "2019–1987", dynasty: "First Dynasty of Isin"}
+  18: {name: "Šu-ilišu", date: "1986–1977", dynasty: "First Dynasty of Isin"}
+  19: {name: "Iddin-Dagan", date: "1976–1956", dynasty: "First Dynasty of Isin"}
+  20: {name: "Išme-Dagan", date: "1955–1937", dynasty: "First Dynasty of Isin"}
+  21: {name: "Lipit-Eštar", date: "1936–1926", dynasty: "First Dynasty of Isin"}
+  22: {name: "Ur-Ninurta", date: "1925–1898", dynasty: "First Dynasty of Isin"}
+  23: {name: "Bur-Sin", date: "1897–1876", dynasty: "First Dynasty of Isin"}
+  24: {name: "Lipit-Enlil", date: "1875–1871", dynasty: "First Dynasty of Isin"}
+  25: {name: "Erra-imitti", date: "1870–1863", dynasty: "First Dynasty of Isin"}
+  26: {name: "Enlil-bani", date: "1862–1839", dynasty: "First Dynasty of Isin"}
+  27: {name: "Zambiya", date: "1838–1836", dynasty: "First Dynasty of Isin"}
+  28: {name: "Iter-piša", date: "1835–1832", dynasty: "First Dynasty of Isin"}
+  29: {name: "Urdukuga", date: "1831–1828", dynasty: "First Dynasty of Isin"}
+  30: {name: "Sin-magir", date: "1827–1817", dynasty: "First Dynasty of Isin"}
+  31: {name: "Damiq-ilišu", date: "1816–1794", dynasty: "First Dynasty of Isin"}
+  31.11: {name: "Nur-Eštar", date: "ca. 2025", dynasty: "Malgium Dynasty"}
+  31.12: {name: "Šu-Kakka", date: "ca. 2000", dynasty: "Malgium Dynasty"}
+  31.13: {name: "Nabi-Enlil", date: "ca. 1975", dynasty: "Malgium Dynasty"}
+  31.14: {name: "Šu-Amurrum", date: "ca. 1950", dynasty: "Malgium Dynasty"}
+  31.16: {name: "Imgur-Sin", date: "?", dynasty: "Malgium Dynasty"}
+  31.19: {name: "Warassa", date: "ca. 1846", dynasty: "Malgium Dynasty"}
+  31.21: {name: "Ipiq-Eštar", date: "1761", dynasty: "Malgium Dynasty"}
+  32: {name: "Naplanum", date: "2025–2005", dynasty: "Larsa Dynasty"}
+  33: {name: "Emiṣum", date: "2004–1977", dynasty: "Larsa Dynasty"}
+  34: {name: "Samium", date: "1976–1942", dynasty: "Larsa Dynasty"}
+  35: {name: "Zabaya", date: "1941–1933", dynasty: "Larsa Dynasty"}
+  36: {name: "Gungunum", date: "1932–1906", dynasty: "Larsa Dynasty"}
+  37: {name: "Abisare", date: "1905–1895", dynasty: "Larsa Dynasty"}
+  38: {name: "Sumuel", date: "1894–1866", dynasty: "Larsa Dynasty"}
+  39: {name: "Nur-Adad", date: "1865–1850", dynasty: "Larsa Dynasty"}
+  40: {name: "Sin-iddinam", date: "1849–1843", dynasty: "Larsa Dynasty"}
+  41: {name: "Sin-iribam", date: "1842–1841", dynasty: "Larsa Dynasty"}
+  42: {name: "Sin-iqišam", date: "1840–1836", dynasty: "Larsa Dynasty"}
+  43: {name: "Ṣilli-Adad", date: "1835", dynasty: "Larsa Dynasty"}
+  44: {name: "Warad-Sin", date: "1834–1823", dynasty: "Larsa Dynasty"}
+  45: {name: "Rim-Sin I", date: "1822–1763", dynasty: "Larsa Dynasty"}
+  45.1: {name: "Rim-Sin II", date: "1740–1736", dynasty: "Larsa Dynasty"}
+  45.87: {name: "Halun-pi-umu", date: "ca. 1890/1885-1879", dynasty: "Marad Dynasty"}
+  45.88: {name: "Sumu-ditana", date: "ca. 1878-1871", dynasty: "Marad Dynasty"}
+  45.89: {name: "Sumu-atar", date: "1871?", dynasty: "Marad Dynasty"}
+  45.9: {name: "Sumu-numhim", date: "ca. 1870-1865", dynasty: "Marad Dynasty"}
+  45.91: {name: "Yamsi-El", date: "ca. 1863-1861", dynasty: "Marad Dynasty"}
+  46: {name: "Sumuabum", date: "1894–1881", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  47: {name: "Sumulael", date: "1880–1845", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  48: {name: "Sabium", date: "1844–1831", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  49: {name: "Apil-Sin", date: "1830–1813", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  50: {name: "Sin-muballiṭ", date: "1812–1793", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  51: {name: "Hammurapi", date: "1792–1750", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  52: {name: "Samsuiluna", date: "1749–1712", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  53: {name: "Abi-ešuh", date: "1711–1684", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  54: {name: "Ammiditana", date: "1683–1647", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  55: {name: "Ammiṣaduqa", date: "1646–1626", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  56: {name: "Samsuditana", date: "1625–1595", dynasty: "First Dynasty of Babylon (Hammurapi Dynasty)"}
+  87: {name: "Kadašman-Enlil I", date: "(1373)-1359", dynasty: "Kassite Dynasty"}
+  88: {name: "Burna-Buriaš II", date: "1358–1331", dynasty: "Kassite Dynasty"}
+  89: {name: "Kara-hardaš", date: "1331", dynasty: "Kassite Dynasty"}
+  90: {name: "Nazi-Bugaš", date: "1331", dynasty: "Kassite Dynasty"}
+  91: {name: "Kurigalzu II", date: "1330–1306", dynasty: "Kassite Dynasty"}
+  92: {name: "Nazi-Maruttaš", date: "1305–1280", dynasty: "Kassite Dynasty"}
+  93: {name: "Kadašman-Turgu", date: "1279–1262", dynasty: "Kassite Dynasty"}
+  94: {name: "Kadašman-Enlil II", date: "1261–1253", dynasty: "Kassite Dynasty"}
+  95: {name: "Kudur-Enlil", date: "1252–1244", dynasty: "Kassite Dynasty"}
+  96: {name: "Šagarakti-Šuriaš", date: "1243–1231", dynasty: "Kassite Dynasty"}
+  97: {name: "Kaštiliašu (IV)", date: "1230–1223", dynasty: "Kassite Dynasty"}
+  98: {name: "Tukulti-Ninurta (I)", date: "1223?", dynasty: "Kassite Dynasty"}
+  99: {name: "Enlil-nadin-šumi", date: "1222", dynasty: "Kassite Dynasty"}
+  100: {name: "Kadašman-Harbe II", date: "1221", dynasty: "Kassite Dynasty"}
+  101: {name: "Adad-šuma-iddina", date: "1220–1215", dynasty: "Kassite Dynasty"}
+  102: {name: "Adad-šuma-uṣur", date: "1214–1185", dynasty: "Kassite Dynasty"}
+  103: {name: "Meli-Šipak", date: "1184–1170", dynasty: "Kassite Dynasty"}
+  104: {name: "Marduk-apla-iddina I", date: "1169–1157", dynasty: "Kassite Dynasty"}
+  105: {name: "Zababa-šuma-iddina", date: "1156", dynasty: "Kassite Dynasty"}
+  106: {name: "Enlil-nadin-ahi", date: "1155–1153", dynasty: "Kassite Dynasty"}
+  107: {name: "Marduk-kabit-ahhešu", date: "1157–1140", dynasty: "Second Dynasty of Isin"}
+  108: {name: "Itti-Marduk-balaṭu", date: "1139–1132", dynasty: "Second Dynasty of Isin"}
+  109: {name: "Ninurta-nadin-šumi", date: "1131–1126", dynasty: "Second Dynasty of Isin"}
+  110: {name: "Nebuchadnezzar I", date: "1125–1104", dynasty: "Second Dynasty of Isin"}
+  111: {name: "Enlil-nadin-apli", date: "1103–1100", dynasty: "Second Dynasty of Isin"}
+  112: {name: "Marduk-nadin-ahhe", date: "1099–1082", dynasty: "Second Dynasty of Isin"}
+  113: {name: "Marduk-šapik-zeri", date: "1081–1069", dynasty: "Second Dynasty of Isin"}
+  114: {name: "Adad-apla-iddina", date: "1068–1047", dynasty: "Second Dynasty of Isin"}
+  115: {name: "Marduk-ahhe-eriba", date: "1046", dynasty: "Second Dynasty of Isin"}
+  116: {name: "Marduk-zer-x", date: "1045–1034", dynasty: "Second Dynasty of Isin"}
+  117: {name: "Nabu-šumu-libur", date: "1033–1026", dynasty: "Second Dynasty of Isin"}
+  118: {name: "Simbar-Šipak", date: "1025–1008", dynasty: "Second Dynasty of the Sealand"}
+  119: {name: "Ea-mukin-zeri", date: "1008", dynasty: "Second Dynasty of the Sealand"}
+  120: {name: "Kaššu-nadin-ahhe", date: "1007–1005", dynasty: "Second Dynasty of the Sealand"}
+  121: {name: "Eulmaš-šakin-šumi", date: "1004–988", dynasty: "Bazi Dynasty"}
+  122: {name: "Ninurta-kudurri-uṣur I", date: "987–985", dynasty: "Bazi Dynasty"}
+  123: {name: "Širikti-Šuqamuna", date: "985", dynasty: "Bazi Dynasty"}
+  124: {name: "Mar-biti-apla-uṣur", date: "984–979", dynasty: "Elamite Dynasty"}
+  125: {name: "Nabu-mukin-apli", date: "978–943", dynasty: "Miscellaneous Dynasties"}
+  126: {name: "Ninurta-kudurri-uṣur II", date: "943", dynasty: "Miscellaneous Dynasties"}
+  127: {name: "Mar-biti-ahhe-iddina", date: "942-?", dynasty: "Miscellaneous Dynasties"}
+  128: {name: "Šamaš-mudammiq", date: "?-c. 900", dynasty: "Miscellaneous Dynasties"}
+  129: {name: "Nabu-šuma-ukin I", date: "c. 899-c. 888", dynasty: "Miscellaneous Dynasties"}
+  130: {name: "Nabu-apla-iddina", date: "c. 887–851", dynasty: "Miscellaneous Dynasties"}
+  131: {name: "Marduk-zakir-šumi I", date: "850-c. 819", dynasty: "Miscellaneous Dynasties"}
+  132: {name: "Marduk-balassu-iqbi", date: "c. 818-c. 813", dynasty: "Miscellaneous Dynasties"}
+  133: {name: "Baba-aha-iddina", date: "c. 812", dynasty: "Miscellaneous Dynasties"}
+  139: {name: "Nabu-šuma-iškun", date: "(760)-748", dynasty: "Miscellaneous Dynasties"}
+  140: {name: "Nabu-naṣir", date: "747–734", dynasty: "Miscellaneous Dynasties"}
+  141: {name: "Nabu-nadin-zeri", date: "733–732", dynasty: "Miscellaneous Dynasties"}
+  142: {name: "Nabu-šuma-ukin II", date: "732", dynasty: "Miscellaneous Dynasties"}
+  143: {name: "Nabu-mukin-zeri", date: "731–729", dynasty: "Miscellaneous Dynasties"}
+  144: {name: "Tiglath-pileser / Pulu", date: "728–727", dynasty: "Miscellaneous Dynasties"}
+  145: {name: "Shalmaneser / Ululayu", date: "726–722", dynasty: "Miscellaneous Dynasties"}
+  146: {name: "Merodach-Baladan (II)", date: "721–710", dynasty: "Miscellaneous Dynasties"}
+  147: {name: "Sargon II", date: "709–705", dynasty: "Miscellaneous Dynasties"}
+  148: {name: "Sennacherib", date: "704–703", dynasty: "Miscellaneous Dynasties"}
+  149: {name: "Marduk-zakir-šumi II", date: "703", dynasty: "Miscellaneous Dynasties"}
+  150: {name: "Merodach-Baladan (II)", date: "703", dynasty: "Miscellaneous Dynasties"}
+  151: {name: "Bel-ibni", date: "702–700", dynasty: "Miscellaneous Dynasties"}
+  152: {name: "Aššur-nadin-šumi", date: "699–694", dynasty: "Miscellaneous Dynasties"}
+  153: {name: "Nergal-ušezib", date: "693", dynasty: "Miscellaneous Dynasties"}
+  154: {name: "Mušezib-Marduk", date: "692–689", dynasty: "Miscellaneous Dynasties"}
+  155: {name: "Sennacherib", date: "688–681", dynasty: "Miscellaneous Dynasties"}
+  156: {name: "Esarhaddon", date: "680–669", dynasty: "Miscellaneous Dynasties"}
+  157: {name: "Ashurbanipal", date: "668", dynasty: "Miscellaneous Dynasties"}
+  158: {name: "Šamaš-šum-ukin", date: "667–648", dynasty: "Miscellaneous Dynasties"}
+  159: {name: "Kandalanu", date: "647–627", dynasty: "Miscellaneous Dynasties"}
+  160: {name: "(interregnum)", date: "626", dynasty: "Miscellaneous Dynasties"}
+  161: {name: "Nabopolassar", date: "625–605", dynasty: "Neo-Babylonian Dynasty"}
+  162: {name: "Nebuchadnezzar II", date: "604–562", dynasty: "Neo-Babylonian Dynasty"}
+  163: {name: "Evil-Merodach", date: "561–560", dynasty: "Neo-Babylonian Dynasty"}
+  164: {name: "Neriglissar", date: "559–556", dynasty: "Neo-Babylonian Dynasty"}
+  165: {name: "Labaši-Marduk", date: "556", dynasty: "Neo-Babylonian Dynasty"}
+  166: {name: "Nabonidus", date: "555–539", dynasty: "Neo-Babylonian Dynasty"}
+  167: {name: "Cyrus", date: "538–530", dynasty: "Persian Rulers"}
+  168: {name: "Cambyses", date: "529–522", dynasty: "Persian Rulers"}
+  169: {name: "Bardiya", date: "522", dynasty: "Persian Rulers"}
+  170: {name: "Nebuchadnezzar III", date: "522", dynasty: "Persian Rulers"}
+  171: {name: "Nebuchadnezzar IV", date: "521", dynasty: "Persian Rulers"}
+  172: {name: "Darius I", date: "521–486", dynasty: "Persian Rulers"}
+  173: {name: "Xerxes (I)", date: "485–465", dynasty: "Persian Rulers"}
+  174: {name: "Bel-šimanni", date: "484", dynasty: "Persian Rulers"}
+  175: {name: "Šamaš-eriba", date: "484", dynasty: "Persian Rulers"}
+  176: {name: "Artaxerxes I", date: "464–424", dynasty: "Persian Rulers"}
+  177: {name: "Darius II", date: "423–405", dynasty: "Persian Rulers"}
+  178: {name: "Artaxerxes II Mnemon", date: "404–359", dynasty: "Persian Rulers"}
+  179: {name: "Artaxerxes III Ochus", date: "358–338", dynasty: "Persian Rulers"}
+  180: {name: "Artaxerxes IV Arses", date: "337–336", dynasty: "Persian Rulers"}
+  181: {name: "Darius III", date: "335–331", dynasty: "Persian Rulers"}
+  182: {name: "Alexander (III)", date: "330–323", dynasty: "Macedonian Rulers"}
+  183: {name: "Philip Arrhidaeus", date: "323–316", dynasty: "Macedonian Rulers"}
+  184: {name: "Antigonus", date: "315–311", dynasty: "Macedonian Rulers"}
+  185: {name: "Alexander (IV)", date: "311–306", dynasty: "Macedonian Rulers"}
+  186: {name: "Seleucus I Nicator", date: "305–281", dynasty: "Seleucid Rulers"}
+  187: {name: "Antiochus I Soter", date: "281–261", dynasty: "Seleucid Rulers"}
+  188: {name: "Antiochus II Theos", date: "261–246", dynasty: "Seleucid Rulers"}
+  189: {name: "Seleucus II Callinicus", date: "246–225", dynasty: "Seleucid Rulers"}
+  190: {name: "Seleucus III Soter", date: "225–223", dynasty: "Seleucid Rulers"}
+  191: {name: "Antiochus III (the Great)", date: "222–187", dynasty: "Seleucid Rulers"}
+  192: {name: "Seleucus IV Philopator", date: "187–175", dynasty: "Seleucid Rulers"}
+  193: {name: "Antiochus IV Epiphanes", date: "175–164", dynasty: "Seleucid Rulers"}
+  194: {name: "Antiochus V Eupator", date: "164–162", dynasty: "Seleucid Rulers"}
+  195: {name: "Demetrius I Soter", date: "162–150", dynasty: "Seleucid Rulers"}
+  196: {name: "Alexander I Balas", date: "150–145", dynasty: "Seleucid Rulers"}
+  197: {name: "Demetrius II Nicator", date: "145–138", dynasty: "Seleucid Rulers"}
+  198: {name: "Antiochus VI Epiphanes", date: "145–142", dynasty: "Seleucid Rulers"}
+  199: {name: "Antiochus VII Sidetes", date: "138–129", dynasty: "Seleucid Rulers"}
+  200: {name: "Demetrius II Nicator", date: "129–125", dynasty: "Seleucid Rulers"}
+  201: {name: "Alexander II Zabinas", date: "128–123", dynasty: "Seleucid Rulers"}
+  202: {name: "Antiochus VIII Grypus", date: "125–96", dynasty: "Seleucid Rulers"}
+  203: {name: "Seleucus V Philometor", date: "125", dynasty: "Seleucid Rulers"}
+  204: {name: "Antiochus IX Cyzicenus", date: "116–96", dynasty: "Seleucid Rulers"}
+  205: {name: "Demetrius III", date: "96–87", dynasty: "Seleucid Rulers"}
+  206: {name: "Seleucus VI Epiphanes Nicator", date: "96–94", dynasty: "Seleucid Rulers"}
+  207: {name: "Antiochus X Eusebes", date: "95–88?", dynasty: "Seleucid Rulers"}
+  208: {name: "Antiochus XI Epiphanes Philadelphus", date: "93?", dynasty: "Seleucid Rulers"}
+  209: {name: "Philip I", date: "94–83", dynasty: "Seleucid Rulers"}
+  210: {name: "Antiochus XII Dionysus", date: "87–83", dynasty: "Seleucid Rulers"}
+  211: {name: "Antiochus XIII Asiaticus", date: "69–64", dynasty: "Seleucid Rulers"}
+  212: {name: "Philip II", date: "65–64", dynasty: "Seleucid Rulers"}
+  213: {name: "Arsaces I", date: "247–211?", dynasty: "Parthian or Arsacid Rulers"}
+  214: {name: "Arsaces II", date: "211?-191", dynasty: "Parthian or Arsacid Rulers"}
+  215: {name: "Phriapatius", date: "191–176", dynasty: "Parthian or Arsacid Rulers"}
+  216: {name: "Phraates I", date: "176–171", dynasty: "Parthian or Arsacid Rulers"}
+  217: {name: "Mithradates I", date: "171–138", dynasty: "Parthian or Arsacid Rulers"}
+  218: {name: "Phraates II", date: "138–128", dynasty: "Parthian or Arsacid Rulers"}
+  219: {name: "Artabanus I", date: "127–124", dynasty: "Parthian or Arsacid Rulers"}
+  220: {name: "Mithradates II", date: "124–88", dynasty: "Parthian or Arsacid Rulers"}
+  221: {name: "Gotarzes I", date: "91–80", dynasty: "Parthian or Arsacid Rulers"}
+  222: {name: "Orodes I", date: "80–75", dynasty: "Parthian or Arsacid Rulers"}
+  223: {name: "Sinatruces", date: "77–70", dynasty: "Parthian or Arsacid Rulers"}
+  224: {name: "Phraates III", date: "70–57", dynasty: "Parthian or Arsacid Rulers"}
+  225: {name: "Orodes II", date: "57–37", dynasty: "Parthian or Arsacid Rulers"}
+  226: {name: "Phraates IV", date: "37–2", dynasty: "Parthian or Arsacid Rulers"}
+  227: {name: "Phraates V", date: "2 BCE - 4 CE", dynasty: "Parthian or Arsacid Rulers"}
+  228: {name: "Orodes III", date: "4–6", dynasty: "Parthian or Arsacid Rulers"}
+  229: {name: "Vonones", date: "8–12", dynasty: "Parthian or Arsacid Rulers"}
+  230: {name: "Artabanus II", date: "10–38", dynasty: "Parthian or Arsacid Rulers"}
+  231: {name: "Vardanes", date: "40–47", dynasty: "Parthian or Arsacid Rulers"}
+  232: {name: "Gotarzes II", date: "38–51", dynasty: "Parthian or Arsacid Rulers"}
+  233: {name: "Vologases I", date: "51–78", dynasty: "Parthian or Arsacid Rulers"}
+  234: {name: "Vologases II", date: "77–80", dynasty: "Parthian or Arsacid Rulers"}
+  235: {name: "Pacorus (II)", date: "78–105", dynasty: "Parthian or Arsacid Rulers"}
+  236: {name: "Artabanus III", date: "79–81", dynasty: "Parthian or Arsacid Rulers"}
+  237: {name: "Vologases III", date: "111–146", dynasty: "Parthian or Arsacid Rulers"}
+  238: {name: "Osroes", date: "109–129", dynasty: "Parthian or Arsacid Rulers"}
+  239: {name: "Vologases IV", date: "147–191", dynasty: "Parthian or Arsacid Rulers"}
+  240: {name: "Vologases V", date: "191–208", dynasty: "Parthian or Arsacid Rulers"}
+  241: {name: "Vologases VI", date: "207–226", dynasty: "Parthian or Arsacid Rulers"}
+  242: {name: "Artabanus IV", date: "216–224", dynasty: "Parthian or Arsacid Rulers"}
+  243: {name: "Tiridates", date: "226–228?", dynasty: "Parthian or Arsacid Rulers"}
+  276: {name: "Erišum I", date: "1972–1933", dynasty: "Rulers of Assyria"}
+  277: {name: "Ikunum", date: "1932–1918", dynasty: "Rulers of Assyria"}
+  278: {name: "Sargon I", date: "1917–1878", dynasty: "Rulers of Assyria"}
+  279: {name: "Puzur-Aššur II", date: "1877–1870", dynasty: "Rulers of Assyria"}
+  280: {name: "Naram-Sin", date: "1869-(1836)", dynasty: "Rulers of Assyria"}
+  281: {name: "Naram-Sin and Erišum II", date: "1835–1816", dynasty: "Rulers of Assyria"}
+  282: {name: "Erišum II", date: "(1815)-1809", dynasty: "Rulers of Assyria"}
+  283: {name: "Šamši-Adad I", date: "1808–1776?", dynasty: "Rulers of Assyria"}
+  284: {name: "Išme-Dagan I", date: "1775?-", dynasty: "Rulers of Assyria"}
+  314: {name: "Enlil-naṣir II", date: "1421–1416", dynasty: "Rulers of Assyria"}
+  315: {name: "Aššur-nirari II", date: "1415–1409", dynasty: "Rulers of Assyria"}
+  316: {name: "Aššur-bel-nišešu", date: "1408–1401", dynasty: "Rulers of Assyria"}
+  317: {name: "Aššur-rem-nišešu", date: "1400–1393", dynasty: "Rulers of Assyria"}
+  318: {name: "Aššur-nadin-ahhe II", date: "1392–1383", dynasty: "Rulers of Assyria"}
+  319: {name: "Eriba-Adad I", date: "1382–1357", dynasty: "Rulers of Assyria"}
+  320: {name: "Aššur-uballiṭ I", date: "1356–1322", dynasty: "Rulers of Assyria"}
+  321: {name: "Enlil-nirari", date: "1321–1313", dynasty: "Rulers of Assyria"}
+  322: {name: "Arik-den-ili", date: "1312–1301", dynasty: "Rulers of Assyria"}
+  323: {name: "Adad-nirari I", date: "1300–1270", dynasty: "Rulers of Assyria"}
+  324: {name: "Shalmaneser I", date: "1269–1241", dynasty: "Rulers of Assyria"}
+  325: {name: "Tukulti-Ninurta I", date: "1240–1205", dynasty: "Rulers of Assyria"}
+  326: {name: "Aššur-nadin-apli", date: "1204–1201", dynasty: "Rulers of Assyria"}
+  327: {name: "Aššur-nirari III", date: "1200–1195", dynasty: "Rulers of Assyria"}
+  328: {name: "Enlil-kudurri-uṣur", date: "1194–1190", dynasty: "Rulers of Assyria"}
+  329: {name: "Ninurta-apil-Ekur", date: "1189–1178", dynasty: "Rulers of Assyria"}
+  330: {name: "Aššur-dan I", date: "1177–1133", dynasty: "Rulers of Assyria"}
+  331: {name: "Ninurta-tukulti-Aššur", date: "1132", dynasty: "Rulers of Assyria"}
+  332: {name: "Mutakkil-Nusku", date: "1131", dynasty: "Rulers of Assyria"}
+  333: {name: "Aššur-reš-iši I", date: "1130–1114", dynasty: "Rulers of Assyria"}
+  334: {name: "Tiglath-pileser I", date: "1113–1076", dynasty: "Rulers of Assyria"}
+  335: {name: "Ašared-apil-Ekur", date: "1075–1074", dynasty: "Rulers of Assyria"}
+  336: {name: "Aššur-bel-kala", date: "1073–1056", dynasty: "Rulers of Assyria"}
+  337: {name: "Eriba-Adad II", date: "1055–1054", dynasty: "Rulers of Assyria"}
+  338: {name: "Šamši-Adad IV", date: "1053–1050", dynasty: "Rulers of Assyria"}
+  339: {name: "Aššurnaṣirpal I", date: "1049–1031", dynasty: "Rulers of Assyria"}
+  340: {name: "Shalmaneser II", date: "1030–1019", dynasty: "Rulers of Assyria"}
+  341: {name: "Aššur-nirari IV", date: "1018–1013", dynasty: "Rulers of Assyria"}
+  342: {name: "Aššur-rabi II", date: "1012–972", dynasty: "Rulers of Assyria"}
+  343: {name: "Aššur-reš-iši II", date: "971–967", dynasty: "Rulers of Assyria"}
+  344: {name: "Tiglath-pileser II", date: "966–935", dynasty: "Rulers of Assyria"}
+  345: {name: "Aššur-dan II", date: "934–912", dynasty: "Rulers of Assyria"}
+  346: {name: "Adad-nirari II", date: "911–891", dynasty: "Rulers of Assyria"}
+  347: {name: "Tukulti-Ninurta II", date: "890–884", dynasty: "Rulers of Assyria"}
+  348: {name: "Aššurnaṣirpal II", date: "883–859", dynasty: "Rulers of Assyria"}
+  349: {name: "Shalmaneser III", date: "858–824", dynasty: "Rulers of Assyria"}
+  350: {name: "Šamši-Adad V", date: "823–811", dynasty: "Rulers of Assyria"}
+  351: {name: "Adad-nirari III", date: "810–783", dynasty: "Rulers of Assyria"}
+  352: {name: "Shalmaneser IV", date: "782–773", dynasty: "Rulers of Assyria"}
+  353: {name: "Aššur-dan III", date: "772–755", dynasty: "Rulers of Assyria"}
+  354: {name: "Aššur-nirari V", date: "754–745", dynasty: "Rulers of Assyria"}
+  355: {name: "Tiglath-pileser III", date: "744–727", dynasty: "Rulers of Assyria"}
+  356: {name: "Shalmaneser V", date: "726–722", dynasty: "Rulers of Assyria"}
+  357: {name: "Sargon II", date: "721–705", dynasty: "Rulers of Assyria"}
+  358: {name: "Sennacherib", date: "704–681", dynasty: "Rulers of Assyria"}
+  359: {name: "Esarhaddon", date: "680–669", dynasty: "Rulers of Assyria"}
+  360: {name: "Ashurbanipal", date: "668–631", dynasty: "Rulers of Assyria"}
+  361: {name: "Aššur-etel-ilani", date: "630–627", dynasty: "Rulers of Assyria"}
+  362: {name: "Sin-šumu-lišir", date: "627?", dynasty: "Rulers of Assyria"}
+  363: {name: "Sin-šar-iškun", date: "626–612", dynasty: "Rulers of Assyria"}
+  364: {name: "Aššur-uballiṭ II", date: "611–609", dynasty: "Rulers of Assyria"}

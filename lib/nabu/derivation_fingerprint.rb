@@ -322,6 +322,7 @@ module Nabu
     BUILDER_CONFIG_READERS = {
       "ArchiveAxes" => %w[config/archive_axes.yml],
       "ArtifactScripts" => %w[config/artifact_scripts.yml],
+      "EblKings" => %w[config/ebl_kings.yml],
       "EntityIndex" => %w[config/entity_index.yml],
       "FacetMap" => %w[config/facet_map.yml],
       "GregoryAlandDates" => %w[config/gregory_aland_dates.yml],
