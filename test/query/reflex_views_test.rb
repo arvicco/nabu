@@ -246,5 +246,32 @@ module Query
       assert_equal with_census.attested_count, without_census.attested_count
       assert_equal with_census.silver_count, without_census.silver_count
     end
+
+    # The census is read for every reflex language at once: one statement
+    # per entry, not one per language (bogъ's 54 languages each took one),
+    # and a word counted in one language never lends its count to another.
+    def test_the_census_is_read_once_for_every_reflex_language
+      make_passages(source: @gold, language: "chu", lemma: "богъ", form: "ба", count: 2)
+      make_passages(source: @gold, language: "ru", lemma: "богъ", form: "богъ", count: 4)
+      rebuild!
+      views = Nabu::Query::ReflexViews.new(catalog: @catalog, fulltext: @fulltext)
+      reads = 0
+      logger = Object.new
+      logger.define_singleton_method(:info) do |sql|
+        return unless sql.include?("`passage_count` FROM `lemma_frequencies`")
+
+        reads += 1
+      end
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |*| nil } }
+      @fulltext.loggers << logger
+      rows = views.for_entry(bog_entry_id)
+      languages = rows.filter_map(&:language).uniq
+      assert_operator languages.size, :>, 2, "the fixture entry states reflexes in several languages"
+      assert_equal 1, reads
+      assert_equal 2, rows.find { |v| v.language == "chu" && v.word == "богъ" }.attested_count
+      refute(rows.any? { |v| v.language != "chu" && v.language != "ru" && v.attested_count })
+    ensure
+      @fulltext.loggers.delete(logger) if logger
+    end
   end
 end

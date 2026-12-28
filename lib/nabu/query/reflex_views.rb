@@ -146,15 +146,35 @@ module Nabu
       def attestation_counts(rows)
         return {} unless lemma_index?
 
-        rows.group_by { |row| row.fetch(:language) }.each_with_object({}) do |(language, group), out|
+        wanted = rows.group_by { |row| row.fetch(:language) }.each_with_object({}) do |(language, group), map|
           next if language.nil?
 
           folded = group.flat_map { |row| [row.fetch(:word_folded), row.fetch(:roman_folded)] }.compact
                         .flat_map { |form| Mimation.variants(form, language: language) }.uniq
-          next if folded.empty?
-
-          count_tiers(language, folded, out)
+          map[language] = folded unless folded.empty?
         end
+        return census_counts(wanted) if frequencies?
+
+        wanted.each_with_object({}) { |(language, folded), out| count_tiers(language, folded, out) }
+      end
+
+      # The census read for every language at once (one statement where
+      # each language took one: 54 for the Slavic etymon of bogъ): the
+      # folded words of all languages under all the languages, each row
+      # kept only for its own language's words.
+      def census_counts(wanted)
+        out = {}
+        pairs = wanted.flat_map { |language, folded| folded.map { |word| [language, word] } }.to_set
+        words = wanted.values.flatten.uniq
+        words.each_slice(500) do |slice|
+          @fulltext[Store::LemmaFrequencies::TABLE].where(language: wanted.keys, lemma_folded: slice)
+                                                   .select(:language, :lemma_folded, :tier, :passage_count)
+                                                   .each do |row|
+            key = [row[:language], row[:lemma_folded]]
+            (out[key] ||= {})[row[:tier]] = row[:passage_count] if pairs.include?(key)
+          end
+        end
+        out
       end
 
       # An Akkadian reflex cited with mimation (kalbum) counts under the
