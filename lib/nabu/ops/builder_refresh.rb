@@ -17,7 +17,8 @@ module Nabu
                             :dictionary_stats, :derge_titles,
                             :aes_titles,
                             :lemma_rollups, :works, :form_tables, :century_words, :century_terms,
-                            :passage_strata, :sign_search, :tier_runs, :lemma_totals)
+                            :passage_strata, :sign_search, :tier_runs, :lemma_totals,
+                            :findspot_texts)
 
       # The builders in run order — each one's wall time is a stage_timings
       # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
@@ -46,6 +47,7 @@ module Nabu
         "passage strata",
         "sign search",
         "tier runs",
+        "findspot texts",
         "form tables"
       ].freeze
       KIND = "builders"
@@ -210,6 +212,10 @@ module Nabu
         # passages added since the last build filed onto the runs.
         timer.stage("tier runs")
         tier_runs = Store::TierRuns.refresh!(catalog: catalog)
+        # The distinct findspot texts of the id-less documents
+        # (Store::FindspotTexts): what the place card's unlinked tail reads.
+        timer.stage("findspot texts")
+        findspot_texts = Store::FindspotTexts.refresh!(catalog: catalog)
         # The precompiled form tables behind define's Sanskrit and Latin
         # fallbacks (Query::FormTables): f(canonical) only, self-stamped —
         # rebuilt when a canonical file or the shaping code moved, kept
@@ -224,7 +230,8 @@ module Nabu
                     aes_titles: aes_titles,
                     lemma_rollups: lemma_rollups, works: works, form_tables: form_tables,
                     century_words: century_words, century_terms: century_terms, passage_strata: passage_strata,
-                    sign_search: sign_search, tier_runs: tier_runs, lemma_totals: lemma_totals)
+                    sign_search: sign_search, tier_runs: tier_runs, lemma_totals: lemma_totals,
+                    findspot_texts: findspot_texts)
       end
 
       # The totals of the live index's lemma-frequency table re-derived

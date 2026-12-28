@@ -93,7 +93,7 @@ capabilities:
   place_desk:
     desc: gazetteer facts plus the library's holdings at a place
     surfaces: {cli: [place], mcp: [nabu_place]}
-    layers: [place_index, facets_timeline, place_dossiers, catalog]
+    layers: [place_index, findspot_texts, facets_timeline, place_dossiers, catalog]
   person_desk:
     desc: the derived prosopography card for a person
     surfaces: {cli: [person]}
@@ -241,6 +241,11 @@ layers:
     producer: rebuild
     cost: derived
     desc: each source's runs of passage ids, what every search lane bounds its index reads with to read one tier (rake builders:tier_runs alone)
+  findspot_texts:
+    home: db/catalog.sqlite3 (findspot_texts, findspot_texts_stamps)
+    producer: rebuild
+    cost: derived
+    desc: the distinct findspot texts of the documents without a gazetteer id, what the place card's unlinked tail counts (rake builders:findspot_texts alone)
   place_index:
     home: db/catalog.sqlite3 (place_index, place_index_names, place_crosswalk)
     producer: rebuild

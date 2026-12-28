@@ -513,6 +513,9 @@ module Nabu
       # when its load changed something they read (a no-change sync keeps
       # them current).
       Store::PassageStrata.source_changed!(@db, source.id) if Store::PassageStrata.changes?(load_report)
+      # So do the distinct findspot texts (the place card's unlinked tail):
+      # the source is read as it stands until the next build.
+      Store::FindspotTexts.source_changed!(@db, source.id) if Store::PassageStrata.changes?(load_report)
       # Warnings compare against the PREVIOUS ok run's baseline, so compute
       # them before the baseline advances (P18-7: recorded at every ok run).
       # The quarantine baseline counts FILES either grain, so a lane's

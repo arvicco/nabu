@@ -784,6 +784,19 @@ tier_runs_stamps(key, value)
    -- incremental rebuild, builders:refresh and `rake builders:tier_runs`;
    -- a builder file). Read by every search lane through
    -- Query::TierScope.bounded (§5, "Index tiers").
+findspot_texts(source_id, folded, documents)
+findspot_texts_stamps(key, value)
+   -- Migration 082: the distinct findspot texts of the live documents
+   -- without a captured Pleiades id — per source, the four captured texts
+   -- lowered and joined by the unit separator, and how many documents
+   -- carry them (about 87,000 rows for 811,000 documents, 2026-12-28).
+   -- The stamps hold the builder's code and each source's live document
+   -- count at the build; a sync that changed a source drops its stamp.
+   -- Written by Store::FindspotTexts (wholesale, about 4 s, in both
+   -- rebuild flavours, builders:refresh and `rake
+   -- builders:findspot_texts`; a builder file). Read by the place card's
+   -- unlinked tail (Query::Place#unlinked) for the current sources, the
+   -- others walked from documents_findspot_text_index as before.
 works(id, key, title, language, identifiers, names, documents)  -- unique key
 work_documents(work_id, document_id, role, basis)  -- pk (work_id, document_id), index (document_id)
    -- Migration 058: the work registry (§10, "The work registry") — one

@@ -1863,6 +1863,7 @@ namespace :builders do
     puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
     puts "  #{Nabu::Store::PassageStrata.report_line(summary.passage_strata)}"
     puts "  #{Nabu::Store::SignSearch.report_line(summary.sign_search)}"
+    puts "  #{Nabu::Store::FindspotTexts.report_line(summary.findspot_texts)}"
     failures = Nabu::Ops::BuilderRefresh.failures(summary)
     abort "builders:refresh: #{failures.size} stage(s) did not write — #{failures.join('; ')}" if failures.any?
   ensure
@@ -2041,6 +2042,35 @@ namespace :builders do
     Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "tier runs",
                                               seconds: summary.seconds, rows: summary.runs)
+    puts builder.report_line(summary)
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The distinct findspot texts of the id-less documents alone
+  # (Store::FindspotTexts): what `nabu place NAME`'s unlinked tail reads.
+  # Replaces the table in one step, waiting on a locked catalogue. Applies
+  # pending migrations first (082 creates the tables). Timed into the
+  # ledger like a builder stage.
+  desc "Re-derive the findspot texts (the distinct findspots of id-less documents: the place card's unlinked tail)"
+  task :findspot_texts do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    $stdout.sync = true
+    config = Nabu::Config.load
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # the house busy timeout
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "findspot texts")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    builder = Nabu::Store::FindspotTexts
+    summary = builder.rebuild!(catalog: catalog)
+    abort builder.report_line(summary) if summary.nil?
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "findspot texts",
+                                              seconds: summary.seconds, rows: summary.rows)
     puts builder.report_line(summary)
   ensure
     catalog&.disconnect

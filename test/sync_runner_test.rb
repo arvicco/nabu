@@ -970,6 +970,22 @@ class SyncRunnerTest < Minitest::Test
                  "once projected, the class place reads lit — no standing cost"
   end
 
+  # A load that changed a source drops its findspot-texts stamp (the place
+  # card then walks that source live); a no-op load keeps it.
+  def test_a_changing_load_drops_the_sources_findspot_texts_stamp
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1], doc_metadata: { "findspot" => "Sparta" })
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker", parse_only: true)
+    Nabu::Store::FindspotTexts.rebuild!(catalog: @db)
+    key = "source:#{@db[:sources].where(slug: 'breaker').get(:id)}"
+    runner.sync("breaker", parse_only: true)
+    refute_empty @db[:findspot_texts_stamps].where(key: key).all, "a no-op load keeps the stamp"
+
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2], doc_metadata: { "findspot" => "Sparta" })
+    runner.sync("breaker", parse_only: true)
+    assert_equal 0, @db[:findspot_texts_stamps].where(key: key).count
+  end
+
   def write_kind_map(sources)
     FileUtils.mkdir_p(File.join(@root, "config"))
     FileUtils.cp(File.expand_path("../config/kind_classes.yml", __dir__), File.join(@root, "config"))

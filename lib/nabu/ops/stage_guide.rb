@@ -342,6 +342,10 @@ module Nabu
             "concordances and the other search lanes read one index tier — the core or the printed books of " \
             "1500–1800 — by id ranges instead of reading the other tier's matches; passages added since are " \
             "filtered as they are read."
+      stage :findspot_texts, "findspot texts",
+            "Files the distinct findspot texts of the documents that carry no gazetteer number, with how many " \
+            "documents of each source carry each, so the place card counts the documents whose findspot names " \
+            "the place without reading every findspot; a source changed since is read as it stands."
       stage :form_tables, "form tables",
             "Parses the Sanskrit form-to-lemma file and the LiLa Latin lemma bank into indexed lookup tables, " \
             "so `define` answers an inflected Sanskrit form or a Latin spelling variant without reading either " \

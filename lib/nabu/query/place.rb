@@ -4,6 +4,7 @@ require_relative "place_filter"
 require_relative "../timeline"
 require_relative "../store/century_words"
 require_relative "../place_roles"
+require_relative "../store/findspot_texts"
 
 module Nabu
   module Query
@@ -87,7 +88,9 @@ module Nabu
       # The other slices (tm, cigs, chgis, thurayya, …) answer by ref only.
       # const: the roster of name-searched slices, not a corpus claim
       NAME_GAZETTEERS = %w[syriaca].freeze
-      TEXT_PATHS = ["$.place.ancient", "$.place.modern", "$.place.settlement", "$.findspot"].freeze
+      # The findspot texts the unlinked tail matches: one list with the
+      # table of their distinct values (Store::FindspotTexts).
+      TEXT_PATHS = Store::FindspotTexts::TEXT_PATHS
       # Document ids per IN lookup (#centuries).
       # const: SQLite bound-parameter comfort, not a corpus claim
       SLICE = 500
@@ -332,8 +335,35 @@ module Nabu
       # Per-source counts of live, ID-LESS documents whose captured findspot
       # text contains +term+ (exact substring, ASCII-case-insensitive).
       # Never merged into holdings — the caller renders it labelled.
+      #
+      # Read from the distinct findspot texts (Store::FindspotTexts,
+      # migration 082) for every source whose rows are current, and walked
+      # from the index for the others only; with no usable table (not
+      # built, other code) — or a term carrying the table's separator — the
+      # whole walk answers, as before the table.
       def unlinked(term)
-        counts_by_slug(unlinked_rows(term).select_map(:source_id))
+        stamped = Store::FindspotTexts.stamped(@catalog)
+        if stamped.nil? || term.include?(Store::FindspotTexts::SEPARATOR)
+          return counts_by_slug(unlinked_rows(term).select_map(:source_id))
+        end
+
+        counted = Store::FindspotTexts.counts(@catalog, term, source_ids: stamped)
+        unstamped = @catalog[:sources].exclude(id: stamped).select_map(:id)
+        unless unstamped.empty?
+          unlinked_rows(term).where(Sequel[:documents][:source_id] => unstamped).select_map(:source_id)
+                             .tally.each { |id, n| counted[id] = counted.fetch(id, 0) + n }
+        end
+        ranked_counts(counted)
+      end
+
+      # [[slug, count], …] from {source_id => count}, as #counts_by_slug
+      # orders them (a source gone from the registry is not counted).
+      def ranked_counts(counted)
+        return [] if counted.empty?
+
+        slugs = @catalog[:sources].where(id: counted.keys).select_hash(:id, :slug)
+        counted.filter_map { |id, n| [slugs[id], n.to_i] if slugs.key?(id) && n.to_i.positive? }
+               .sort_by { |slug, count| [-count, slug] }
       end
 
       # The id-less documents whose findspot text contains +term+, read from

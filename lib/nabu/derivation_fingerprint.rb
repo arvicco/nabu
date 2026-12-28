@@ -137,7 +137,9 @@ module Nabu
     # (store/sign_search_descent.rb, with the grammar letter_descent.rb it
     # alone reads) rides with it. The tier runs
     # (store/tier_runs.rb) join on the strata's footing: a whole-table
-    # projection of the passage ids, stamped with its own code.
+    # projection of the passage ids, stamped with its own code. The
+    # findspot texts (store/findspot_texts.rb) join on the same footing: a
+    # whole-table projection of the id-less documents' findspot texts.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
@@ -145,6 +147,7 @@ module Nabu
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
       store/sentence_identity.rb store/work_registry.rb store/century_words.rb store/passage_strata.rb
       store/century_term_words.rb store/sign_search.rb store/sign_lists.rb store/han_keys.rb store/tier_runs.rb
+      store/findspot_texts.rb
       store/sign_search_descent.rb letter_descent.rb
       store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb work_dates.rb
     ].freeze
