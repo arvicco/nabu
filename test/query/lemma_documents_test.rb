@@ -148,6 +148,28 @@ module Query
       Nabu::Query::LemmaDocuments.define_method(:documents, original) if original
     end
 
+    # Where the class holds most of the lemma's passages the window reads
+    # first; a window that holds none of the class comes up short, and the
+    # page is filled past it, document-first, never left short.
+    def test_a_licence_window_that_comes_up_short_is_filled_past_it
+      open_doc = document(@gold, "urn:t:open")
+      11.times { |i| passage(open_doc, i + 1, "λέγειν", [%w[λέγω λέγειν]]) }
+      closed = source("closed")
+      closed.update(license_class: "nc")
+      closed_doc = document(closed, "urn:c:nc")
+      12.times { |i| passage(closed_doc, i + 1, "λέγειν", [%w[λέγω λέγειν]]) }
+      index!
+      Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path)
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      @fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+      search = searcher
+      refute search.send(:license_document_first?, variants, { license: "nc" }, false),
+             "the class holds most of the passages: the window reads first"
+      assert_operator Nabu::Query::LemmaSearch::INNER_LIMIT_FACTOR, :<, 11, "the window ends inside the open run"
+      assert_equal %w[urn:c:nc:1], search.run("λέγω", license: "nc", limit: 1).map(&:urn)
+      assert_equal %w[urn:c:nc:1 urn:c:nc:2], search.run("λέγω", license: "nc", limit: 2).map(&:urn)
+    end
+
     # Under filters answered at document grain the priced count judges no
     # rollup-tier attestation through the catalog: the documents passing
     # decide, so no ceiling binds it (the concordance total past its pool).
