@@ -8,7 +8,8 @@
 # "Bosworth–Toller" and "Littré" already resolve). A line is only for a
 # name that differs from the slug in its letters: a citation
 # abbreviation, a compiler's name, a full title. An alias never shadows
-# a real slug — the real names are tried first.
+# a real slug — the real names are tried first (an override, at the
+# end of the file, is the one exception).
 #
 # Each line: alias: target slug  # why readers use this name for it.
 # A target that the catalog does not hold is skipped at lookup (the
@@ -47,3 +48,10 @@ aliases:
   "說文解字": shuowen                    # the title in characters
   "說文": shuowen                        # the short title in characters
   "廣韻": guangyun                       # the title in characters
+
+# Overrides: a name readers use for one shelf although it folds onto
+# another shelf's slug. An override wins over that folded slug; the
+# exact slug (as the entry urns write it) still names its own shelf.
+# Same line form as above; a name is an alias or an override, never both.
+overrides:
+  "BDB": bdb-full                        # readers mean the full Brown-Driver-Briggs lexicon by its abbreviation; the slug bdb is the OSHB outline of it (still reached by its exact slug)
