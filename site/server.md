@@ -251,6 +251,20 @@ nearest related words sit beside each step, five at a time, with
 passage count in the Concordance. The same content follows as a plain
 list. A word looked up on the Dictionary screen has a *Descent* link.
 
+A single letter typed into the form (𐤀, A, ᚠ) draws the letter's descent
+across scripts with the same drawing: the chain up to the earliest letter
+the held character entries of English Wiktionary name, Translingual and
+language sections alike (𓃾, Phoenician
+𐤀, Greek Α, Old Italic 𐌀 for the Latin A), and the letters derived from
+it, each box opening the letter's sign card. The strip on the left names
+each letter's script and code point. Every step is what the cited entry
+says — its Descendants list or the wording of its etymology — not a
+ruling; a step the entry hedges ("Possibly from …") is drawn faint. A
+table under the drawing lists every step with the entry that states it.
+A sign card whose Translingual entry tells the letter's descent has a
+*Descent across scripts* link; *Draw the word instead* reads the same
+input as a word.
+
 ![The Descent screen: English father drawn as a tree, the command that gives the same answer in a terminal under the form, a legend of the line styles, then the line Proto-Indo-European \*ph₂tḗr, Proto-Germanic \*fadēr, Proto-West Germanic \*fader, Old English fæder, Middle English fader, English father down the left, each step's related words beside it with their passage counts, and each language's registry dates in the strip on the left]({{ '/assets/img/server/descent.png' | relative_url }})
 
 ### Witnesses

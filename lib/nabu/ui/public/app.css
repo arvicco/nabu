@@ -253,6 +253,13 @@ svg.dsc-sw .n.wk { stroke: var(--accent); stroke-width: 2.2; }
 .dsc-list ol, .dsc-list ul { padding-left: 22px; margin: 4px 0; }
 .dsc-list li { margin: 3px 0; }
 .dsc-from { color: var(--mute); font-size: .9em; }
+/* A letter's descent: its identity beside the glyph, every step in a table. */
+.dsc-letter-id { font-size: .55em; font-weight: 400; color: var(--mute); }
+.dsc-letter-table { border-collapse: collapse; width: 100%; font-size: .92em; }
+.dsc-letter-table th, .dsc-letter-table td { text-align: left; vertical-align: top; padding: 4px 8px;
+  border-bottom: 1px solid var(--line); }
+.dsc-letter-table th { color: var(--mute); font-weight: 600; }
+@media (max-width: 640px) { .dsc-letter-table { display: block; overflow-x: auto; } }
 @media print { .dsc-fig { overflow: visible; } }
 /* The command line under an answer: the command in a fixed-width face, a
    Copy button and the link to the Quickstart; long commands wrap, never clip. */

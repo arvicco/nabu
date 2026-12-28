@@ -408,6 +408,41 @@ order with its language, dates, the relation and the dictionary that
 states it, for screen readers and for print. A narrow window scrolls the
 drawing sideways rather than squeezing it.
 
+**A letter's descent across scripts.** Type a single letter (`𐤀`, `A`,
+`ᚠ`) and leave the language empty: the screen draws the letter's descent
+with the same drawing — the same answer as `nabu char 𐤀 --descent` at
+the command line. A sign card whose Translingual entry tells the letter's
+descent has a *Descent across scripts* link to it.
+
+- **Where it comes from.** English Wiktionary's character entries: the
+  Translingual ones (the shelf `wiktionary-mul`) and the letter entries of
+  every held language section (`wiktionary-phn` for Phoenician 𐤀 and its
+  Descendants tree, `wiktionary-grc` for Ancient Greek Ω, `wiktionary-got`,
+  `wiktionary-syc` …): an entry's Descendants list, and the wording of its
+  etymology ("From the Etruscan letter 𐌀 (a), from the Ancient Greek
+  letter Α (A, “alpha”), derived from the Phoenician letter 𐤀"), read
+  phrase by phrase. A letter with no entry of its own is reached through
+  the entries that name it; every shelf cited is named under the table.
+- **Up and down.** The line down the left runs from the earliest letter
+  the entries name to the letter asked; the letters derived from it sit
+  on the row below it, and the other letters an ancestor gave rise to
+  beside that ancestor, eight at a time — *+N more* opens that ancestor's
+  own descent. The strip on the left names each letter's script and code
+  point; there are no dates.
+- **Lines.** A step the entry words as "from", "derived from" or
+  "modified from" is solid; "ultimately from" is dotted; a letter listed
+  among an entry's descendants is a thin grey line; a step the entry
+  hedges ("Probably", "Possibly", "… or …") is drawn faint.
+- **Links.** Each box opens the letter's sign card. *Draw the word …
+  instead* reads the same input as a word.
+- **The table.** *Every step, with the entry that states it* lists each
+  step up and down with the letter's script, its romanization and name
+  where the entry gives them, and the entries that state it — linked to
+  the Dictionary — with the clause read from the etymology.
+- **Limits.** Each step is what the cited entry says, not a ruling of
+  the library; a step no held entry states is not drawn, and a letter the
+  entries say nothing about says so.
+
 ### Lemma
 
 A word's attestation over time, its spellings, its earliest attestations
