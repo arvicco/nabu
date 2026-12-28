@@ -228,6 +228,10 @@ module Query
       sblgnt = align("MARK 2.3", registry: registry).witnesses.last
       assert_equal :no_match, sblgnt.status
       assert_nil sblgnt.title, "a multi-book witness must not head a MARK miss with another book's title"
+      john = align("JOHN 2.1", registry: registry).witnesses.last
+      assert_equal :no_match, john.status
+      assert_equal "urn:nabu:sblgnt:john", john.document_urn,
+                   "the miss names the book the ref names, never the witness's first book"
       assert_equal "grc", sblgnt.language
       assert_equal "nc", sblgnt.license_class, "license labels ride even on no-match witnesses"
     end
@@ -528,6 +532,32 @@ module Query
       reindex!
       error = assert_raises(Nabu::Query::Align::Error) { align("urn:nabu:proiel:cic-off:1") }
       assert_match(/not aligned|not found/i, error.message)
+    end
+
+    # A held passage of a text no registered work holds (a SuttaCentral
+    # sutta, the Kangyur) is held, not unattested: the refusal says the
+    # hub pairs only the texts it registers, and where else the passage's
+    # parallels are kept. A urn the catalogue lacks stays "no such passage".
+    def test_a_held_passage_outside_every_work_is_said_to_be_held
+      yaml = REGISTRY_YAML + <<~YAML
+        psalter:
+          witnesses:
+            - document: urn:nabu:proiel:some-psalter
+      YAML
+      registry = load_registry(yaml)
+      seed_five_witnesses
+      @catalog[:documents].insert(source_id: @catalog[:sources].get(:id), urn: "urn:nabu:proiel:cic-off",
+                                  title: "De officiis", language: "lat", content_sha256: "x", revision: 1,
+                                  withdrawn: false)
+      add_sentence(@catalog, "urn:nabu:proiel:cic-off", urn_tail: "1", sequence: 0, language: "lat",
+                                                        text: "Quamquam", parts: [])
+      reindex!(registry)
+      [registry, @registry].each do |each|
+        error = assert_raises(Nabu::Query::Align::Error) { align("urn:nabu:proiel:cic-off:1", registry: each) }
+        assert_match(/\Aurn:nabu:proiel:cic-off:1 is held, but no registered work holds its text/, error.message)
+        assert_match(/parallels in other texts/, error.message)
+        refute_match(/not attested/, error.message)
+      end
     end
 
     # -- license coalesce -----------------------------------------------------------------

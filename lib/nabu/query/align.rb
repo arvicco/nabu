@@ -392,6 +392,7 @@ module Nabu
         case attesters.size
         when 1 then found_work(attesters.first)
         when 0
+          held_outside!(ref)
           raise Error, "#{describe_ref(ref)} is not attested in any registered work " \
                        "(#{@registry.works.map(&:id).join(', ')}) — check the ref, or pick " \
                        "a work with --work"
@@ -437,12 +438,31 @@ module Nabu
       end
 
       def pivot_ref(urn, work)
-        refs_table
-          .where(work: work.id, passage_urn: urn)
-          .order(:ref)
-          .get(:ref) ||
-          raise(Error, "#{urn} is not aligned under work #{work.id.inspect} — it is either " \
-                       "not a known passage urn or not a registered witness's sentence")
+        found = refs_table.where(work: work.id, passage_urn: urn).order(:ref).get(:ref)
+        return found if found
+
+        held_outside!(urn)
+        raise Error, "#{urn} is not aligned under work #{work.id.inspect} — it is either " \
+                     "not a known passage urn or not a registered witness's sentence"
+      end
+
+      # A held passage no registered work aligns (a SuttaCentral sutta, a
+      # Kangyur text, any edition outside config/alignments.yml) is refused
+      # as held, never as unattested: the hub pairs texts that share one
+      # citation scheme, and a held text's parallels are kept with its
+      # links instead (SuttaCentral's parallels are document-grain edges;
+      # Toh numbers join the Kangyur and 84000 as one work, read beside
+      # each other by folio). Returns quietly for a urn some work aligns
+      # or the catalogue does not hold.
+      def held_outside!(urn)
+        return unless urn.to_s.start_with?("urn:")
+        return unless refs_table.where(passage_urn: urn).empty?
+        return if @catalog[:passages].where(urn: urn).empty?
+
+        raise Error, "#{urn} is held, but no registered work holds its text " \
+                     "(#{@registry.works.map(&:id).join(', ')}): alignment pairs only the texts those works " \
+                     "register, by a citation they share; its parallels in other texts, where the library " \
+                     "holds them, are listed with the passage's links"
       end
 
       # +documents+ is hoisted by the range path (constant across a work's
@@ -477,7 +497,7 @@ module Nabu
                        refs: spans.fetch(hit.fetch(:passage_id)),
                        native_ref: native_ref(witness, hit.fetch(:document_urn), row.fetch(:urn), ref))
         end
-        attested_witness(witness, documents, hits, live, sentences)
+        attested_witness(witness, documents, hits, live, sentences, ref)
       end
 
       # The not-synced example urn: the book the queried ref names, when the
@@ -497,13 +517,14 @@ module Nabu
       # book for a multi-document witness, the sole document otherwise. On a
       # multi-document miss no single book may honestly head the column —
       # title nil, language/license from the live documents (uniform per
-      # edition).
-      def attested_witness(witness, documents, hits, live, sentences)
+      # edition), and the urn the book the ref names (#not_synced_urn), so
+      # a range's verse a witness lacks never carries its first book.
+      def attested_witness(witness, documents, hits, live, sentences, ref)
         header = hits.first && documents[hits.first.fetch(:document_urn)]
         header ||= live.first if witness.document_urns.size == 1
         Witness.new(
           label: witness.label,
-          document_urn: header ? header.fetch(:urn) : witness.document_urn,
+          document_urn: header ? header.fetch(:urn) : not_synced_urn(witness, ref),
           title: header&.fetch(:title),
           language: (header || live.first).fetch(:language),
           license_class: (header || live.first).fetch(:license_class),
