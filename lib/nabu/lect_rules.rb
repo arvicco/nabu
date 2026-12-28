@@ -37,12 +37,18 @@ module Nabu
   #   Middle Armenian axm). +years+ must sit inside the target's registry
   #   band (#validate!) — the rule narrows the registry, never widens it.
   #   No facet; runs with the map rules, before date-band inference.
+  #
+  # A map rule may name the rules it YIELDS TO (+yields_to+): a document
+  # one of them matches is never this rule's, whether or not that rule has
+  # compiled yet — so the outcome does not hang on run order (the rea
+  # dialect rule yields to the rea stage rule: compiled first, it used to
+  # leave a dialect-only row on a late text the stage rule then skipped).
   class LectRules
     Rule = Data.define(:id, :sources, :code, :facet, :map, :tier, :note,
-                       :kind, :match_prefix, :match_values, :variety, :onto, :target, :years) do
+                       :kind, :match_prefix, :match_values, :variety, :onto, :target, :years, :yields_to) do
       def initialize(id:, sources:, code:, facet:, map: nil, tier: nil, note: nil,
                      kind: "map", match_prefix: nil, match_values: nil, variety: nil, onto: nil,
-                     target: nil, years: nil)
+                     target: nil, years: nil, yields_to: [])
         super
       end
 
@@ -96,7 +102,8 @@ module Nabu
                  kind: kind, match_prefix: entry["match_prefix"],
                  match_values: entry["match_values"] && Array(entry["match_values"]).map(&:to_s),
                  variety: entry["variety"], onto: entry["onto"] && Array(entry["onto"]).map(&:to_s),
-                 target: entry["target"], years: entry["years"] && Array(entry["years"]))
+                 target: entry["target"], years: entry["years"] && Array(entry["years"]),
+                 yields_to: Array(entry["yields_to"]).map(&:to_s))
       end
       new(rules: rules)
     end
@@ -132,6 +139,12 @@ module Nabu
             (rule.map || {}).values
           end
         raise Nabu::Error, "lect rule #{rule.id}: no targets at all" if targets.empty?
+
+        rule.yields_to.each do |id|
+          next if find(id)
+
+          raise Nabu::Error, "lect rule #{rule.id}: yields to #{id.inspect}, which the file does not define"
+        end
 
         targets.each do |target|
           next if registry.lect(target)
@@ -331,7 +344,7 @@ module Nabu
     # the rule's code, in the rule's sources, carrying the rule's facet.
     # NOTE the verbatim value is normalized before both map lookup and note.
     def each_candidate(rule, catalog)
-      seen = Set.new
+      seen = yielded_urns(rule, catalog)
       catalog[:documents]
         .join(:sources, id: :source_id)
         .join(:document_facets, document_id: Sequel[:documents][:id])
@@ -346,6 +359,14 @@ module Nabu
           normalized = self.class.normalize_value(row[:value])
           yield row[:urn], normalized, (rule.map || {})[normalized]
         end
+    end
+
+    # The documents the rules +rule+ yields to would assign (class note).
+    def yielded_urns(rule, catalog)
+      rule.yields_to.each_with_object(Set.new) do |id, urns|
+        other = find(id) or next
+        each_candidate(other, catalog) { |urn, _normalized, lect_id| urns << urn if lect_id }
+      end
     end
   end
 end

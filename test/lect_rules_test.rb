@@ -206,6 +206,34 @@ class LectRulesTest < Minitest::Test
     end
   end
 
+  # The rea rules: a late text carrying a dialect gets goh:late composed
+  # with its dialect, a text with no stage the dialect alone. The dialect
+  # rule yields to the stage rule, so compiling it FIRST (one rule at a time,
+  # out of file order) no longer leaves a dialect-only row on a late text.
+  def test_the_rea_dialect_rule_never_takes_a_late_text_whatever_the_order
+    rules = Nabu::LectRules.load(RULES_PATH)
+    catalog = Nabu::Store.connect("sqlite::memory:")
+    Nabu::Store.migrate!(catalog)
+    rea = catalog[:sources].insert(slug: "rea", name: "ReA", adapter_class: "X", license_class: "attribution")
+    { "urn:t:rea:late" => { "language_stage" => "spätahd.", "dialect" => "alem." },
+      "urn:t:rea:plain" => { "language_stage" => "ahd.", "dialect" => "alem." } }.each do |urn, facets|
+      doc = catalog[:documents].insert(source_id: rea, urn: urn, language: "goh", content_sha256: "x")
+      facets.each { |facet, value| catalog[:document_facets].insert(document_id: doc, facet: facet, value: value) }
+    end
+    journal = Nabu::Store::LectJournal.connect("sqlite::memory:")
+    Nabu::Store::LectJournal.migrate!(journal)
+    %w[goh-rea-dialect goh-rea-stage goh-rea-late-alem].each do |id|
+      rules.apply!(rules.find(id), catalog: catalog, journal: journal)
+    end
+    lects = journal[:lect_assignments].to_h { |row| [row[:urn], row[:lect_id]] }
+    assert_equal({ "urn:t:rea:late" => "goh:late/alem", "urn:t:rea:plain" => "goh/alem" }, lects)
+    census = rules.census(rules.find("goh-rea-dialect"), catalog: catalog)
+    assert_equal({ ["alem.", "goh/alem"] => 1 }, census.matched, "the late text is not the dialect rule's")
+  ensure
+    journal&.disconnect
+    catalog&.disconnect
+  end
+
   # -- the compose kind (P59-2: eBL akk/lit — a register onto a stage) --------
 
   def test_a_compose_rule_refines_onto_stage_rows_in_place

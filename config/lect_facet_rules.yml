@@ -150,10 +150,12 @@ rules:
   # High German — the only stage the goh anchor mints; every other label
   # ("ahd." and the mixed-language ones) makes no stage claim and stays as
   # it is. Dialect: six labels onto the six dialect nodes. The three rule
-  # groups run in file order: the stage first, then the dialect composed
-  # onto a staged text (goh:late/alem), then the dialect alone for the
-  # texts with no stage (goh/alem) — a row already written is never
-  # overwritten, so the last group reaches only unstaged texts. Unlike the
+  # groups: the stage, the dialect composed onto a staged text
+  # (goh:late/alem), and the dialect alone for the texts with no stage
+  # (goh/alem). The last yields to the stage rule, so it never takes a late
+  # text whatever order the rules compile in (compiled first, it once left
+  # 12 dialect-only rows on late texts); the compose rules still follow the
+  # stage rule in file order. Unlike the
   # Greek dialect rules below, a stage-less dialect row pre-empts nothing
   # here: the one stage is upstream's explicit label, never inferred from a
   # date. No late text is South Rhine Franconian or Middle Franconian, so
@@ -211,6 +213,7 @@ rules:
     sources: [rea]
     code: goh
     facet: dialect
+    yields_to: [goh-rea-stage]
     map:
       "alem.": "goh/alem"
       "bair.": "goh/bair"
