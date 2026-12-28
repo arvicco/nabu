@@ -643,9 +643,12 @@ class LectsTest < Minitest::Test
     # the read view's translation refusals and the vocabulary profile name
     # languages and stages in words (Query::RecordLabels), read-only, as
     # the assistant's tools already do through mcp/tools.rb.
+    # cli/clarify.rb is admitted deliberately: the reference reader's
+    # route names a language the registry holds (Gothic → got), read-only,
+    # as the tool table already does for the assistants and the pages.
     # The CLI's callsites are named per carved-out file (cli/), never by a
     # blanket directory entry.
-    allowlist = %w[nabu/cli/admin.rb nabu/cli/lect.rb nabu/cli/layer.rb nabu/cli/lexicon.rb
+    allowlist = %w[nabu/cli/admin.rb nabu/cli/clarify.rb nabu/cli/lect.rb nabu/cli/layer.rb nabu/cli/lexicon.rb
                    nabu/cli/query/search.rb nabu/cli/query/show.rb nabu/cli/query/vocab.rb
                    nabu/cli/query/collocates.rb nabu/cli/query/keywords.rb
                    nabu/cli/reference.rb nabu/cli/signs.rb

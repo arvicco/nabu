@@ -26,7 +26,7 @@ module Nabu
     # - POST /api/search, /api/show, /api/define, /api/char, /api/concord,
     #   /api/etym, /api/lemma, /api/align, /api/cognates, /api/parallels,
     #   /api/links, /api/list, /api/works, /api/place, /api/entity,
-    #   /api/language, /api/status — a JSON object
+    #   /api/language, /api/status, /api/route — a JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
     #   `include_restricted` can never travel from a browser.
@@ -86,7 +86,8 @@ module Nabu
         "place" => ["nabu_place", %w[query]],
         "entity" => ["nabu_entity", %w[name also source limit]],
         "language" => ["nabu_language", %w[code list]],
-        "status" => ["nabu_status", %w[source]]
+        "status" => ["nabu_status", %w[source]],
+        "route" => ["nabu_clarify", %w[query]]
       }.freeze
 
       # const: the tools that run on the slow table when one is given —

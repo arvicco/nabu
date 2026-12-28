@@ -66,6 +66,8 @@ module Nabu
       LIST_CLI_LIMIT = 50
       # const: mirrors the command's own default; the law test pins it.
       ENTITY_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      CLARIFY_CLI_LIMIT = 10
       # const: the entity tool's own page, as its handler clamps it.
       ENTITY_TOOL_LIMIT = 20
 
@@ -172,7 +174,12 @@ module Nabu
                     option("limit", tool_default: ENTITY_TOOL_LIMIT, cli_default: ENTITY_CLI_LIMIT,
                                     max: Tools::ENTITY_LIMIT_MAX)]
         },
-        "nabu_language" => { command: "language", positional: "code", options: [option("list", kind: :flag)] }
+        "nabu_language" => { command: "language", positional: "code", options: [option("list", kind: :flag)] },
+        "nabu_clarify" => {
+          command: "clarify", positional: "query",
+          options: [option("limit", tool_default: Tools::CLARIFY_DEFAULT_LIMIT, cli_default: CLARIFY_CLI_LIMIT,
+                                    max: Tools::CLARIFY_MAX_LIMIT)]
+        }
       }.freeze
 
       # The tools a command line is built for.
@@ -422,6 +429,8 @@ module Nabu
       def refine_entity(positional, options) = [positional, options]
 
       def refine_language(positional, options) = [positional, options]
+
+      def refine_clarify(positional, options) = [positional, options]
 
       def refine_collocates(positional, options) = [positional, options]
 

@@ -2,7 +2,8 @@
 // document and draws the card screens' bodies (placeCard, entityCard,
 // languageCard, sourceCard, holdingRow) and the Read side panel from real
 // tool answers, reporting each one's text and the links it carries.
-// Driven by test/ui/cards_screen_test.rb: node cards_harness.js APP_JS ANSWERS_JSON
+// Driven by test/ui/cards_screen_test.rb and test/ui/route_box_test.rb (the
+// one box: routeLine, routeChoices): node cards_harness.js APP_JS ANSWERS_JSON
 "use strict";
 
 const fs = require("fs");
@@ -53,7 +54,7 @@ const source = fs.readFileSync(appPath, "utf8");
 const tail = /\}\)\(\);\s*$/;
 if (!tail.test(source)) throw new Error("app.js no longer ends with its closing })();");
 (0, eval)(source.replace(tail,
-  "globalThis.nabuCards = { placeCard, entityCard, languageCard, sourceCard, holdingRow, sidePanel };\n})();\n"));
+  "globalThis.nabuCards = { placeCard, entityCard, languageCard, sourceCard, holdingRow, sidePanel, routeLine, routeChoices };\n})();\n"));
 
 function report(node) {
   const links = [];
@@ -74,4 +75,13 @@ if (answers.language) out.language = report(cards.languageCard(answers.language)
 if (answers.source) out.source = report(cards.sourceCard(answers.source));
 if (answers.holdings) out.holdings = answers.holdings.map((row) => report(cards.holdingRow(row)));
 if (answers.panel) out.panel = report(cards.sidePanel(answers.panel));
+// The one box: { name: { q, route } } → the line it shows, and the list
+// when no reading was chosen.
+if (answers.routes) {
+  out.routes = {};
+  for (const [name, taken] of Object.entries(answers.routes)) {
+    out.routes[name] = { line: report(cards.routeLine(taken.q, taken.route)),
+                         choices: report(cards.routeChoices(taken.route)) };
+  }
+}
 process.stdout.write(JSON.stringify(out));

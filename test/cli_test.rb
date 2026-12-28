@@ -7879,6 +7879,19 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The one box's decision, printed first: what the input was taken for and
+  # the command that answers it, then the other readings.
+  def test_clarify_prints_what_it_took_the_input_for_and_its_command
+    with_parallels_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[clarify urn:h:od:1.1]) }
+      assert_nil status
+      assert_match(/^taken as a passage address.* → nabu show urn:h:od:1\.1$/, out)
+      out, _err, status = with_config(config) { run_cli(%w[clarify zzyzx]) }
+      assert_nil status
+      assert_match(/^taken as a word → nabu search zzyzx --limit 20$/, out)
+    end
+  end
+
   def test_clarify_without_a_query_exits_one
     with_parallels_corpus do |config|
       _out, err, status = with_config(config) { run_cli(%w[clarify]) }

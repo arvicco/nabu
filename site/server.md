@@ -47,6 +47,52 @@ Three things hold on every page:
   withheld from the pages entirely, as they are from an AI assistant.
   Every other text carries its licence beside it.
 
+## The one box
+
+At the top of every screen, beside the name, is one box that takes
+whatever you type and opens the screen that answers it. Under the bar,
+that screen then carries one line saying what the box took your input
+for, with the other readings as links: type μῆνις and the Dictionary
+opens, with the line *Took μῆνις as a word the dictionaries hold. Also:
+as a search · as a lemma*.
+
+The box decides in this order, and the first that holds wins:
+
+1. an address the library holds (`urn:nabu:sblgnt:matt:19.28`) opens it
+   in **Read**;
+2. a code point (`U+1202D`) or a single character that is not a plain
+   Latin letter or digit (`𒀭`, `水`, `𐤀`) opens its card in **Signs**;
+3. a reconstructed form with its star (`*bʰer-`) opens its **Descent**;
+4. a sign name or code (`AN`, `|ŠEŠ.AB|`, `G5`) opens it in **Signs**;
+5. a source's short name (`sblgnt`) opens its card under **Holdings**;
+6. a language's name (`Gothic`, `Old English`) or code (`grc`) opens its
+   card under **Languages** — unless a dictionary holds the very word as
+   typed (`got` is a word of Old Norse): then the word wins and the
+   language is offered;
+7. a reference — a title or book and a number — that one text holds
+   (`Beowulf 1`) opens it in **Read**; one held in several witnesses of
+   a work (`MATT 19:28`) opens **Witnesses**;
+8. the exact title of one held text opens it in **Read**;
+9. a place the gazetteer knows, typed with a capital (`Oxyrhynchus`),
+   opens its card under **Places** — unless a dictionary spells the very
+   word so as an ordinary word (`Rome`): then the word wins and the place
+   is offered;
+10. one word a dictionary holds opens the **Dictionary**;
+11. anything else — a word no dictionary holds, a phrase — goes to
+    **Search**, with any title a near spelling finds (`Ilaid` → Iliad)
+    offered.
+
+Beside the screen it opens, a word is offered as a search, as a
+dictionary headword, as a lemma of the lemmatized texts and with its
+descent — each only where that would answer. The box never guesses in
+silence: `Iliad 1.1`, held in Greek and in two English translations,
+opens none of them; the box's own page lists each, with the screen it
+opens. The decision is made by the Nabu program, the same one an AI
+assistant reads, and every lookup it makes is a quick one: it answers at
+once. In a terminal, the first line of
+`nabu clarify μῆνις` gives the same decision and the command for each
+reading.
+
 ## The screens
 
 The bar at the top names twelve screens. The address in the browser

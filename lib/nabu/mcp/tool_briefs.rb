@@ -303,10 +303,11 @@ module Nabu
             "reference — a title prefix (\"Ilia\"), a misspelling (\"Illiad\"), a title plus citation " \
             "(\"Iliad 1.1\"), or a full/partial urn — and get an honest reading of it. `resolved_urn` only " \
             "when the reading is unique (open it with nabu_show); otherwise every candidate is listed in " \
-            "`completions` with its type, match kind and urn — never a silent guess. E.g. {\"query\": " \
-            "\"Illiad 1.1\"}. #{HELP_HINT}",
+            "`completions` with its type, match kind and urn — never a silent guess. `route` says what " \
+            "ANY input is (a word, a sign, a place, a language, a source, a citation) and which reader " \
+            "answers it, with the other readings. E.g. {\"query\": \"Illiad 1.1\"}. #{HELP_HINT}",
           params: {
-            query: "A title, title plus citation, source name, headword, place name or urn.",
+            query: "Anything: a title, title plus citation, urn, word, sign, place, language or source.",
             limit: "Candidates returned.",
             include_restricted: RESTRICTED
           }

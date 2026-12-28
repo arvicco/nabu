@@ -1233,6 +1233,17 @@ reader-side twin of §9 and adds no engine of its own.
   form that is no lemma answers `form_of` and the page asks again with
   the first lemma. The chart by century is the page's own SVG, hidden
   from a screen reader; a captioned table carries the same numbers.
+- **The one box** (in the header of every screen; `#go?q=`) asks
+  nabu_clarify on `/api/route`, which passes `query` only, and follows the
+  record's `route` — `{screen, args, took_as, rule, command, also}`, decided
+  once by `Query::Route` (ordered rules over Clarify's address and citation
+  reading and bounded indexed probes: source slugs, the clarify lane's
+  exact-name B-tree, the lemma rollup's lemma index, the reflex index under
+  the headword's languages, the alignment index per work; registry and sign
+  list in memory) and given its command lines by `MCP::RouteCommands`. A
+  chosen screen replaces `#go` in the history and carries the "Took … as …"
+  line; with no choice (`screen` null) `#go` lists every reading. The page
+  decides nothing; `nabu clarify` prints the same decision first.
 - **Every text and entry is labelled.** One component, `labelStrip(record)`
   in `app.js`, draws the same strip on the search hit, the head of the read
   screen, the other copies of a work, a document's head, both sides of the

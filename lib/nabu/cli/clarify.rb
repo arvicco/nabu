@@ -4,6 +4,7 @@
 # Query::Clarify (served on MCP as nabu_clarify). Carved out of
 # lib/nabu/cli.rb, the registry that loads it.
 require_relative "../query/clarify"
+require_relative "../query/route"
 
 module Nabu
   class CLI < Thor
@@ -25,6 +26,15 @@ module Nabu
       class], and — when a citation was given — the passage urn it names
       there.
 
+      The first lines say what the input was taken for and the command
+      that answers it — the decision the one box of `nabu server` follows
+      (a urn or citation → show, a sign → char, a source → list, a
+      language → language, a place → place, a dictionary word → define,
+      anything else → search) — and every other reading that would
+      answer, each with its command. Never a silent guess: when no reading
+      can be chosen (a citation several editions hold) none is, and each
+      is listed.
+
       Reads precompiled data only: names resolve through the fulltext
       index's clarify lane (built by every sync/rebuild); an absent lane is
       a hint, never a scan. The same reading MCP clients get from
@@ -35,6 +45,8 @@ module Nabu
         nabu clarify Ilaid                    # the misspelling → Iliad candidates
         nabu clarify "Iliad 1.2"              # a title plus a citation
         nabu clarify urn:cts:greekLit:tlg0012.tlg001   # a urn prefix → its documents
+        nabu clarify μῆνις                    # a word → define, with search/lemma/etym offered
+        nabu clarify Oxyrhynchus              # a place → place
     HELP
     option :limit, type: :numeric, default: Nabu::Query::Clarify::DEFAULT_LIMIT,
                    desc: "Candidates listed (default #{Nabu::Query::Clarify::DEFAULT_LIMIT})"
@@ -49,21 +61,39 @@ module Nabu
       fulltext = open_fulltext(config)
       result = Nabu::Query::Clarify.new(catalog: catalog, fulltext: fulltext)
                                    .run(query, limit: options[:limit].to_i, include_restricted: true)
-      print_clarify(result)
+      route = clarify_route(config, catalog, fulltext, query, result)
+      print_clarify(result, route)
     ensure
       catalog&.disconnect
       fulltext&.disconnect
     end
 
     no_commands do
-      def print_clarify(result)
+      # The one box's decision (Query::Route), as the server's pages get it.
+      def clarify_route(config, catalog, fulltext, query, result)
+        decision = Nabu::Query::Route.new(
+          catalog: catalog, fulltext: fulltext, lects: Nabu::Lects.load_default(config: config),
+          sign_list: -> { Nabu::SignList.load_default(config: config) },
+          alignments: Nabu::AlignmentRegistry.load(config.alignments_path)
+        ).run(query, clarify: result, include_restricted: true)
+        Nabu::MCP::RouteCommands.payload(decision)
+      end
+
+      def print_clarify(result, route = nil)
         say "clarify #{result.query.inspect}#{' — a reference' if result.is_ref}"
+        print_clarify_route(route) if route
         print_clarify_ref(result.ref) if result.ref
         print_clarify_structure(result.structure) if result.structure
         print_clarify_candidates(result.completions)
         say "note: #{result.note}" if result.note
         say "(the clarify lane is not built — names cannot resolve until the next sync/rebuild)" \
           unless result.index_present || result.query.start_with?("urn:")
+      end
+
+      def print_clarify_route(route)
+        opens = route[:command] ? " → #{route[:command]}" : " — no one reading is chosen; choose one:"
+        say "taken as #{route[:took_as]}#{opens}"
+        route[:also].each { |choice| say "  or #{choice[:label]}#{" → #{choice[:command]}" if choice[:command]}" }
       end
 
       def print_clarify_ref(ref)

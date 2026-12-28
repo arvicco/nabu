@@ -98,6 +98,19 @@ Nabu Server <version> — http://127.0.0.1:8790/
 Read-only. Stop it with Ctrl-C.
 ```
 
+At the top of every screen one box takes anything: a word, a reference
+(`Iliad 1.1`, `MATT 19:28`, an address), a sign or a code point
+(`𒀭`, `U+1202D`, `AN`), a place, a language (`Gothic`, `grc`) or a
+source. It opens the screen that answers it — a passage in Read, a
+reference held in several witnesses in Witnesses, a sign in Signs, a
+place, language or source on its card, a word a dictionary holds in
+Dictionary, anything else in Search — and says in one line what it took
+the input for, with the other readings as links (μῆνις opens the
+Dictionary, with "as a search" and "as a lemma" beside it). When no one
+reading can be chosen — `Iliad 1.1`, held in Greek and in two English
+translations — it opens none and lists them all. In a terminal the same
+decision is the first line of `nabu clarify μῆνις`.
+
 Twelve screens:
 
 - **Search** — words, a phrase in quotes or a prefix, across every text

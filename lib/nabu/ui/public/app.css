@@ -344,3 +344,16 @@ ul.lang-list li, ul.holdings li { margin: 4px 0; overflow-wrap: anywhere; }
 ul.holdings li p.count { margin: 2px 0 0; }
 ol.doc-list li { margin: 3px 0; overflow-wrap: anywhere; }
 @media (max-width: 560px) { dl.facts { grid-template-columns: 1fr; } dl.facts dd { margin-bottom: 4px; } }
+/* The one box — in the header of every screen (boxWire, goScreen in app.js):
+   whatever is typed goes to /api/route; the screen it opens carries the line
+   saying what it was taken for, the other readings as links. */
+form.box { display: flex; gap: 6px; align-items: center; flex: 1 1 320px; max-width: 520px; flex-wrap: wrap; }
+form.box input { flex: 1 1 200px; min-width: 0; padding: 5px 9px; font-size: 1em; }
+form.box button { padding: 5px 12px; }
+form.box .box-note { flex-basis: 100%; color: var(--mute); font-size: .85em; }
+form.box .box-note:empty { display: none; }
+p.took { background: var(--chip); border-radius: 6px; padding: 6px 10px; margin: 0 0 10px; font-size: .92em;
+  overflow-wrap: anywhere; }
+p.took q { font-size: 1em; }
+p.took q::before, p.took q::after { color: var(--mute); }
+ul.route-choices li { margin: 4px 0; }

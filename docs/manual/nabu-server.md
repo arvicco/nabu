@@ -31,6 +31,79 @@ address it prints is the one to use. Leave the command running while you
 read. An address you bookmark keeps working the next time, as long as the
 port is the same.
 
+## The one box
+
+Beside the name at the top of every screen is one box that takes
+anything: type, press **Go** (or Enter), and the screen that answers
+opens. Above that screen's own form, one line says what the box took
+the input for, the other readings as links:
+
+```
+Took μῆνις as a word the dictionaries hold. Also: as a search · as a lemma
+```
+
+An empty box is refused in words under it (*Type a word, a reference, a
+sign, a place, a language or a source.*); nothing is asked of the
+library.
+
+**How it decides.** The decision is made once, by the program, not by
+the page: the page sends the input to `/api/route` (the same read-only
+reading an AI assistant gets from the reference reader, under `route`)
+and follows the answer — the screen, its arguments, what the input was
+taken for, and every other reading that would answer, each with its
+command line. The rules are ordered; the first that holds chooses the
+screen:
+
+| # | The input | Opens |
+|---|---|---|
+| 1 | an address the library holds (`urn:nabu:sblgnt:matt:19.28`) | Read |
+| 2 | a code point (`U+1202D`) | Signs |
+| 3 | one character that is not a plain Latin letter or digit (`𒀭`, `水`) | Signs |
+| 4 | a reconstructed form with its star (`*bʰer-`) | Descent |
+| 5 | a sign name or code the sign lists hold (`AN`, `\|ŠEŠ.AB\|`, `G5`) | Signs |
+| 6 | a source's short name (`sblgnt`) | the source's card (Holdings) |
+| 7 | a language name the registry holds (`Gothic`, `Old English`), or a language code (`grc`) that no dictionary holds as a word spelled so | the language's card |
+| 8 | a reference one text holds (`Beowulf 1`) | Read |
+| 8 | a reference an aligned work's witnesses hold (`MATT 19:28`) | Witnesses |
+| 9 | the exact title of one held text (`Beowulf`) | Read |
+| 10 | a place the gazetteer knows, typed with a capital, that no dictionary spells so as a word (`Oxyrhynchus`) | the place's card |
+| 11 | one word a dictionary holds (`μῆνις`) | Dictionary |
+| 12 | anything else: a word no dictionary holds, a phrase | Search |
+
+**What else is offered.** Beside the screen chosen, the line offers each
+other reading that would answer: the word *as a search*, *as a dictionary
+headword*, *as a lemma* (the lemmatized texts file it), *its descent*
+(an etymological dictionary states it as a descendant), *the place*, *the
+language*, the held texts of that exact title, and on Search the titles
+a near spelling finds (`Ilaid` → *Iliad (a near title)*). A code a
+dictionary also holds as a word (`got`, Old Norse "got") opens the
+Dictionary and offers *the language Gothic*; a place that is also an
+ordinary word (`Rome`) opens the Dictionary and offers *the place*.
+
+**Never a silent guess.** When no one reading can be chosen — `Iliad
+1.1` is held in Greek and in two English translations; an address the
+library does not hold — the box opens no screen: its own page (`#go?q=…`)
+lists every reading, each with the screen it opens, and the command
+`nabu clarify` that gives the same list.
+
+**The same in a terminal.** `nabu clarify` prints the decision first:
+
+```
+$ bin/nabu clarify μῆνις
+clarify "μῆνις"
+taken as a word the dictionaries hold → nabu define μῆνις --limit 3
+  or as a search → nabu search μῆνις --limit 20
+  or as a lemma → nabu lemma μῆνις
+…
+```
+
+**Its cost.** Every lookup the box makes is one quick indexed read: the
+source names, the exact-name index the reference reader keeps (titles,
+sources, dictionary headwords, places), the lemma index, the reflex index
+under the word's own languages, the alignment index under each work; the
+language registry and the sign list are held in memory. It never reads a
+whole table, and answers in a fraction of a second.
+
 ## The screens
 
 The bar at the top of the page names twelve screens. Each screen's address

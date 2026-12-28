@@ -263,6 +263,9 @@ surfaces:
   clarify:
     probes:
       - [clarify, λόγος]
+      - [clarify, "MARK 1.1"]
+      - [clarify, got]
+      - [clarify, Gothic]
   info:
     probes:
       - [info, grc]

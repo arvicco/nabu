@@ -57,7 +57,7 @@ module MCP
     # The tools the pages call (Nabu::UI::App::ENDPOINTS) and the shared
     # partials they answer through.
     PAGE_TOOL_FILES = %w[tools.rb tools/show.rb tools/search.rb tools/define.rb tools/char.rb
-                         tools/concord.rb tools/labels.rb tools/list.rb].freeze
+                         tools/concord.rb tools/labels.rb tools/list.rb tools/clarify.rb].freeze
 
     # The query files whose refusals a page tool passes on verbatim
     # (tool_error(e.message)) on the paths the pages take.
