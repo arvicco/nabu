@@ -529,6 +529,14 @@ module Nabu
       # lanes read the whole library, as before tiers, and #tier_note says
       # so; plain #run keeps its catalog-side over-fetch either way.
 
+      # const: below this many matches a tier count is one read with the
+      # stretches as an OR of rowid ranges, above it one bounded read per
+      # stretch (measured 2026-12-28 on the live index: 18 bounded reads of
+      # a rare phrase cost about 10 ms, one filtered read of its few
+      # hundred matches under 1 ms; "love", 1 M matches, 9 ms bounded
+      # against 190 ms filtered)
+      FEW_MATCHES = 20_000
+
       # The keys a tier adds to a filter set (TierScope.build).
       TIER_FILTER_KEYS = %i[exclude_sources only_sources].freeze
 
@@ -577,19 +585,31 @@ module Nabu
       # The rows +read+ (called with a rowid floor, a ceiling or nil, and a
       # row budget) gives across the current segments in rowid order, from
       # past +after+, at most +limit+ — one bounded read per segment
-      # reached, so the index seeks each stretch and never reads between.
-      def segment_rows(after:, limit:, &read)
-        segments = @rowid_segments or return read.call(after, nil, limit)
+      # reached, so the index seeks each stretch and never reads between;
+      # or, when +matching+ (the read's MATCH dataset) has FEW_MATCHES or
+      # fewer rows, one read kept to the segments by an OR of rowid ranges
+      # (the block's fourth argument).
+      def segment_rows(matching, after:, limit:, &read)
+        segments = @rowid_segments or return read.call(after, nil, limit, nil)
+        return read.call(after, nil, limit, rowid_ranges(segments)) if few_matches?(matching)
 
         rows = []
         segments.each do |low, high|
           next if after && high && high <= after
 
           floor = [after, low - 1].compact.max
-          rows.concat(read.call(floor, high, limit - rows.size))
+          rows.concat(read.call(floor, high, limit - rows.size, nil))
           break if rows.size >= limit
         end
         rows
+      end
+
+      # Does +matching+ hold FEW_MATCHES rows or fewer? Kept per statement
+      # for the searcher's life (a walk asks once per page).
+      def few_matches?(matching)
+        (@few_matches ||= {}).fetch(matching.sql) do |key|
+          @few_matches[key] = matching.limit(self.class::FEW_MATCHES + 1).count <= self.class::FEW_MATCHES
+        end
       end
 
       # +dataset+ (an fts table) bounded to rowids (floor, high].
@@ -1629,10 +1649,22 @@ module Nabu
         dataset = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match))
         return (cap ? dataset.limit(cap + 1) : dataset).count unless @rowid_segments
 
+        # A rare term: its whole match list is shorter than a stretch read
+        # costs, so one read kept to the stretches by an OR of rowid ranges
+        # counts it (each bounded read re-parses the MATCH and seeks again).
+        return dataset.where(rowid_ranges(@rowid_segments)).count if few_matches?(dataset)
+
         @rowid_segments.sum do |low, high|
           part = rowid_window(dataset, low - 1, high)
           (cap ? part.limit(cap + 1) : part).count
         end
+      end
+
+      # rowid inside one of +segments+ ([[low, high]], high nil = open).
+      def rowid_ranges(segments)
+        Sequel.|(*segments.map do |low, high|
+          high ? Sequel.lit("rowid BETWEEN ? AND ?", low, high) : Sequel.lit("rowid >= ?", low)
+        end)
       end
 
       def lane_posting_page(lane, after_rowid:, page_size:, index_match:)
@@ -1648,8 +1680,8 @@ module Nabu
       def cjk_scan_hits(expression, after_rowid:, page_size:, index_match:)
         expression = "(#{expression}) AND #{index_match}" if index_match
         matching = @fulltext[Store::Indexer::CJK_TABLE].where(Sequel.lit("passages_cjk MATCH ?", expression))
-        segment_rows(after: after_rowid, limit: page_size) do |floor, high, size|
-          rowid_window(matching, floor, high)
+        segment_rows(matching, after: after_rowid, limit: page_size) do |floor, high, size, ranges|
+          rowid_window(ranges ? matching.where(ranges) : matching, floor, high)
             .select(Sequel.lit("rowid").as(:passage_id), Sequel.lit("rowid").as(:scan_rowid))
             .order(Sequel.lit("rowid"))
             .limit(size)
@@ -1671,8 +1703,8 @@ module Nabu
       def scan_hits(match, after_rowid:, page_size:, index_match:)
         match = "(#{match}) AND #{index_match}" if index_match
         matching = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match))
-        segment_rows(after: after_rowid, limit: page_size) do |floor, high, size|
-          rowid_window(matching, floor, high)
+        segment_rows(matching, after: after_rowid, limit: page_size) do |floor, high, size, ranges|
+          rowid_window(ranges ? matching.where(ranges) : matching, floor, high)
             .select(Store::Indexer.fts_passage_id_expression(@fulltext),
                     Sequel.lit("rowid").as(:scan_rowid))
             .order(Sequel.lit("rowid"))

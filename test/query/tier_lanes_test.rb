@@ -99,6 +99,24 @@ class TierLanesTest < Minitest::Test
     assert_equal ["urn:nabu:poems:d:1"], searcher("core").browse(lang: "lat", limit: 1).map(&:urn)
   end
 
+  # A searcher that reads every term stretch by stretch (as the live
+  # library reads a common one): the same answers as the one filtered read.
+  class StretchSearch < Nabu::Query::Search
+    FEW_MATCHES = 0
+  end
+
+  def test_a_common_term_is_read_stretch_by_stretch_with_the_same_answers
+    Nabu::Store::TierRuns.rebuild!(catalog: @catalog)
+    tier_library_passage(@catalog, "books", "arma tardiora")
+    index!
+    %w[core print all].each do |tier|
+      stretched = StretchSearch.new(catalog: @catalog, fulltext: @fulltext)
+      stretched.tier_scope = tier_scope(tier, @catalog)
+      assert_equal count(tier), stretched.count("arma"), tier
+      assert_equal scan(tier, lang: "lat"), stretched.run_scan("arma", lang: "lat", limit: 20).map(&:urn), tier
+    end
+  end
+
   def test_a_passage_filed_after_the_build_is_read_through_the_catalogue
     Nabu::Store::TierRuns.rebuild!(catalog: @catalog)
     tier_library_passage(@catalog, "books", "arma tardiora")
