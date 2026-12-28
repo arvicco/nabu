@@ -5,6 +5,7 @@ require_relative "content_hash"
 require_relative "source_stats"
 require_relative "source_aggregates"
 require_relative "run_findings"
+require_relative "passage_lengths"
 
 module Nabu
   module Store
@@ -557,6 +558,7 @@ module Nabu
       # batch the enclosing #flush_batch already does. +retained+ is nil for live
       # documents, or the "retired" provenance params for attic rediscoveries.
       def load_document(document, counts, retained = nil, pass_urns:, savepoint: false)
+        note_oversized(document)
         txn = lambda do
           @db.transaction(savepoint: savepoint) do
             mark_index_behind(upsert_document(document, retained, pass_urns))
@@ -595,6 +597,21 @@ module Nabu
         # settles like a parse quarantine.
         note_failing(document.urn, QUARANTINED,
                      journal(event: "quarantined", params: { "urn" => document.urn, "error" => e.message }))
+      end
+
+      # A passage over PassageLengths::THRESHOLD is named in the run's
+      # findings ("oversized") and stored whole: the guard reports, it
+      # never cuts canonical text — the remedy is the adapter reading the
+      # edition's own divisions.
+      def note_oversized(document)
+        return unless @findings
+
+        document.passages.each do |passage|
+          characters = PassageLengths.oversized(passage) or next
+          @findings.add("oversized", passage.urn,
+                        "#{characters} characters in one passage (reported from #{PassageLengths::THRESHOLD}); " \
+                        "stored whole")
+        end
       end
 
       # Migration 054: flag the source's slice behind, in the document's own

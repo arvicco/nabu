@@ -173,7 +173,7 @@ module Nabu
         return 0 unless row[:status] == SUCCEEDED
 
         failing = findings(row)
-        (Store::RunFindings::KINDS - ["withdrawn"]).any? { |kind| failing.count(kind).positive? } ? 1 : 2
+        (Store::RunFindings::KINDS - Store::RunFindings::NOTICES).any? { |kind| failing.count(kind).positive? } ? 1 : 2
       end
     end
   end

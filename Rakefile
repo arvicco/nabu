@@ -488,6 +488,29 @@ namespace :scrub do
   end
 end
 
+# The census of passages of extreme length (Store::PassageLengths): per
+# source, then the longest by urn. Read-only; CATALOG=path reads another
+# catalogue. One pass over the passages table, about three minutes on the
+# full library.
+namespace :passages do
+  desc "Census of live passages of [threshold] characters or more (default 100,000): per source, longest (read-only)"
+  task :lengths, [:threshold] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    threshold = Integer(args[:threshold] || Nabu::Store::PassageLengths::THRESHOLD)
+    catalog_path = ENV.fetch("CATALOG") { Nabu::Config.load.catalog_path }
+    abort "passages:lengths — no catalog at #{catalog_path}" unless File.file?(catalog_path)
+
+    catalog = Nabu::Store.connect(catalog_path, readonly: true)
+    puts Nabu::Ops::PassageLengthCensus.new(catalog: catalog, threshold: threshold).report
+  rescue ArgumentError => e
+    abort "passages:lengths — #{e.message}"
+  ensure
+    catalog&.disconnect
+  end
+end
+
 # The clarify lane (nabu_clarify's title index) re-derived standalone over
 # the live catalog — a STAGE re-derive (the reconcile_stages! path the
 # incremental rebuild takes), never a full reindex: it reads only names
