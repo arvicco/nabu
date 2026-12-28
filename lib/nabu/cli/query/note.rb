@@ -92,13 +92,18 @@ module Nabu
         reader = Nabu::Query::Notes.new(catalog: catalog)
         return unless reader.available?
 
-        reader.for_urn(result.urn).each do |row|
-          say "  owner note (#{row.topic}, #{row.added}): #{row.note}#{note_tags_fragment(row)}"
-        end
+        print_owner_notes(reader.for_urn(result.urn))
         return unless result.is_a?(Nabu::Query::Show::DocumentResult)
 
         children = reader.child_count(result.urn)
         say "  passage notes: #{children}" if children.positive?
+      end
+
+      # The owner-note lines of one record's footer (+rows+: its Notes).
+      def print_owner_notes(rows)
+        rows.each do |row|
+          say "  owner note (#{row.topic}, #{row.added}): #{row.note}#{note_tags_fragment(row)}"
+        end
       end
 
       # Split note: also used by the links commands; kept with its primary user.

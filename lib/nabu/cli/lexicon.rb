@@ -1415,11 +1415,13 @@ module Nabu
         end
 
         crosswalk = define_crosswalk(results)
+        # The owner notes of every entry, one read (Notes#for_urns).
+        notes = catalog ? Nabu::Query::Notes.new(catalog: catalog).for_urns(results.map(&:urn)) : {}
         results.each_with_index do |result, index|
           say "" if index.positive?
           print_define_entry(result)
           print_define_crosswalk(result, crosswalk, catalog)
-          print_notes_footer(catalog, result) if catalog
+          print_owner_notes(notes.fetch(result.urn, []))
         end
       end
 
