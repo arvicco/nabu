@@ -57,7 +57,10 @@ module Nabu
     #   sync's load, an index refresh, the diet — CatalogWriteLock), a
     #   fetch lock held (a fetching sync or a trickle runner — FetchLock),
     #   or a writer process in the process table (a sync between its
-    #   windows, another rebuild, an index refresh/maintain) — plus any live
+    #   windows, another rebuild, an index refresh/maintain — of THIS
+    #   library: the table is the whole machine's, and a writer running
+    #   from another checkout, whose db/ is not this one, is named without
+    #   blocking; one whose checkout cannot be told blocks) — plus any live
     #   side-store run card (local/runs/: vectors, lemma shelf, reuse),
     #   which no lock or process pattern names. Probes are non-blocking and
     #   release at once; nothing is created. Each writer is classed for the
@@ -160,6 +163,10 @@ module Nabu
         end
       end
 
+      # The script a writer command runs (bin/nabu, by an absolute path or
+      # one relative to the process's working directory).
+      SCRIPT = %r{(?:\A|/)bin/nabu\z}
+
       # The process table's writer commands by overlap-table class.
       PROCESS_CLASSES = { "sync" => :catalog_writer, "rebuild" => :rebuild, "index" => :index_writer }.freeze
 
@@ -190,7 +197,8 @@ module Nabu
       def initialize(db_dir:, catalog_path:, fulltext_path:, canonical_dir:, slugs:, ledger: nil, trickle_dir: nil,
                      free_bytes: method(:df_free_bytes), holders: RebuildPreflight.method(:lsof_holders),
                      ps_output: -> { GitHooks.ps_output }, own_pids: [Process.pid, Process.ppid],
-                     live_runs: -> { [] }, record_path: nil)
+                     live_runs: -> { [] }, record_path: nil, cwd_of: GitHooks.method(:process_cwd))
+        @cwd_of = cwd_of
         @record_path = record_path
         @live_runs = live_runs
         @db_dir = db_dir
@@ -481,9 +489,46 @@ module Nabu
           next if command.match?(DRY_RUN) || @own_pids.include?(pid.to_i)
 
           verb = command.match(WRITER_COMMAND).to_s[/(sync|rebuild|index)/, 1]
-          Writer.new(kind: "writer process", detail: "pid #{pid}: #{command[0, 100]}",
-                     run_class: PROCESS_CLASSES.fetch(verb))
+          detail = "pid #{pid}: #{command[0, 100]}"
+          checkout = writer_checkout(pid, command)
+          next other_checkout_writer(detail, checkout) unless this_library?(checkout)
+
+          Writer.new(kind: "writer process", detail: detail, run_class: PROCESS_CLASSES.fetch(verb))
         end
+      end
+
+      # The checkout a writer process runs from: the tree its bin/nabu
+      # lives in — an absolute script path, or a relative one read against
+      # the process's working directory. nil when it cannot be told (no
+      # script path in the command, an unreadable working directory).
+      def writer_checkout(pid, command)
+        script = command.split(/\s+/).find { |word| word.match?(SCRIPT) } or return nil
+        unless script.start_with?("/")
+          cwd = @cwd_of.call(pid.to_i) or return nil
+          script = File.expand_path(script, cwd)
+        end
+        File.expand_path("../..", script)
+      end
+
+      # Does a writer running from +checkout+ write this library? Yes when
+      # its checkout cannot be told, is this one, or holds a db/ that
+      # resolves to this library's (a link into it).
+      def this_library?(checkout)
+        return true if checkout.nil? || same_place?(checkout, File.dirname(@db_dir))
+
+        theirs = File.join(checkout, "db")
+        File.exist?(theirs) && same_place?(theirs, @db_dir)
+      end
+
+      def same_place?(one, other)
+        File.realpath(one) == File.realpath(other)
+      rescue SystemCallError
+        File.expand_path(one) == File.expand_path(other)
+      end
+
+      def other_checkout_writer(detail, checkout)
+        Writer.new(kind: "writer process in another checkout", run_class: :catalog_writer, blocking: false,
+                   detail: "#{detail} — runs from #{checkout}, whose library is not this one, so it does not block")
       end
 
       # -- rendering --------------------------------------------------------------

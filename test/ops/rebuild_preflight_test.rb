@@ -29,7 +29,7 @@ class RebuildPreflightTest < Minitest::Test
   def fulltext = File.join(@db_dir, "fulltext.sqlite3")
 
   def preflight(slugs: %w[pap cdli], free: 10_000_000, holders: [], ps_text: "", trickle_dir: nil,
-                record_path: nil)
+                record_path: nil, cwds: {})
     P.new(db_dir: @db_dir, catalog_path: catalog, fulltext_path: fulltext, canonical_dir: @canonical,
           slugs: slugs, ledger: @ledger, trickle_dir: trickle_dir, free_bytes: ->(_dir) { free },
           record_path: record_path,
@@ -37,7 +37,8 @@ class RebuildPreflightTest < Minitest::Test
             @holder_calls << paths
             holders
           },
-          ps_output: -> { ps_text }, own_pids: [Process.pid])
+          ps_output: -> { ps_text }, own_pids: [Process.pid],
+          cwd_of: ->(pid) { cwds.fetch(pid.to_i, @dir) })
   end
 
   def record(scope, stage, seconds, at: T0)
@@ -341,14 +342,48 @@ class RebuildPreflightTest < Minitest::Test
       101 ruby bin/nabu sync pap
       102 ruby bin/nabu rebuild --dry-run
       103 ruby bin/nabu search wrath
-      104 /usr/bin/ruby /x/bin/nabu index refresh ndl
+      104 /usr/bin/ruby #{@dir}/bin/nabu index refresh ndl
       #{Process.pid} ruby bin/nabu rebuild
     PS
     writers = preflight(ps_text: ps).writers
 
-    assert_equal ["pid 101: ruby bin/nabu sync pap", "pid 104: /usr/bin/ruby /x/bin/nabu index refresh ndl"],
+    refresh = "pid 104: /usr/bin/ruby #{@dir}/bin/nabu index refresh ndl"[0, 109] # the command shown to 100 chars
+    assert_equal ["pid 101: ruby bin/nabu sync pap", refresh],
                  writers.map(&:detail), "dry runs, readers and the run itself are not writers"
     assert_match(/verdict: BLOCKED — writer process: pid 101/, P.render(preflight(ps_text: ps).report).last)
+  end
+
+  # The process table is the whole machine's: a writer running from
+  # another checkout — by its script's absolute path, or a relative one
+  # read against its working directory — writes that checkout's library,
+  # not this one, and is named without blocking. A writer whose checkout
+  # cannot be told, or whose checkout's db/ is this library's, blocks.
+  def test_a_writer_in_another_checkout_is_named_but_does_not_block
+    sibling = File.join(@dir, "sibling")
+    linked = File.join(@dir, "linked")
+    FileUtils.mkdir_p([File.join(sibling, "db"), linked])
+    File.symlink(@db_dir, File.join(linked, "db"))
+    ps = <<~PS
+      201 ruby #{sibling}/bin/nabu sync pap
+      202 ruby bin/nabu sync cdli
+      203 ruby bin/nabu index refresh pap
+      204 ruby bin/nabu sync ndl
+      205 nabu sync tla
+    PS
+    writers = preflight(ps_text: ps, cwds: { 202 => sibling, 203 => nil, 204 => linked }).writers
+
+    by_pid = writers.to_h { |writer| [writer.detail[/pid (\d+)/, 1].to_i, writer] }
+    assert_equal [201, 202, 203, 204, 205], by_pid.keys.sort
+    refute by_pid[201].blocking, "an absolute script path in another checkout"
+    refute by_pid[202].blocking, "a relative script run from another checkout"
+    assert_match(/another checkout/, by_pid[201].kind)
+    assert by_pid[203].blocking, "a working directory that cannot be read blocks"
+    assert by_pid[204].blocking, "another checkout whose db/ is this library"
+    assert by_pid[205].blocking, "a command whose script path is unknown blocks"
+    cwds = { 202 => sibling, 203 => nil, 204 => linked }
+    assert_match(/verdict: BLOCKED — writer process: pid 203/, P.render(preflight(ps_text: ps, cwds: cwds).report).last)
+    assert_equal "  verdict: CLEAR — nothing blocks the rebuild",
+                 P.render(preflight(ps_text: "201 ruby #{sibling}/bin/nabu sync pap\n").report).last
   end
 
   def test_a_clear_box_reads_clear
