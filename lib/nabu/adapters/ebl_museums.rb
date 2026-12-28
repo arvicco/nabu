@@ -118,6 +118,16 @@ module Nabu
         "WORLD_MUSEUM_LIVERPOOL" => "World Museum"
       }.freeze
 
+      # The snapshot's minority spellings of a museum HELD names (census of
+      # the held catalogue's museum values, 2026-12-26: 18 "National Museum
+      # of Iraq", 1 "The Iraq Museum" beside 1,235 "The Iraq Museum,
+      # Baghdad"): read as the majority name, so a snapshot fragment and a
+      # refreshed one never carry two facet values for one museum.
+      SNAPSHOT_SPELLINGS = {
+        "National Museum of Iraq" => "The Iraq Museum, Baghdad",
+        "The Iraq Museum" => "The Iraq Museum, Baghdad"
+      }.freeze
+
       # Upstream's no-museum code.
       UNKNOWN = "UNKNOWN"
 
@@ -127,12 +137,12 @@ module Nabu
 
       module_function
 
-      # The museum's name for +value+: a snapshot name verbatim, a code
+      # The museum's name for +value+: a snapshot name (its majority spelling), a code
       # through the tables, nil for UNKNOWN or an empty value.
       def name(value)
         text = value.to_s.strip
         return nil if text.empty? || text == UNKNOWN
-        return text unless text.match?(CODE)
+        return SNAPSHOT_SPELLINGS.fetch(text, text) unless text.match?(CODE)
 
         HELD[text] || UPSTREAM[text] || text
       end

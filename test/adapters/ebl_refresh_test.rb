@@ -154,6 +154,15 @@ module Adapters
       assert_empty museums::HELD.keys & museums::UPSTREAM.keys
     end
 
+    # The snapshot's minority spellings fold onto the majority one, so a held
+    # fragment and its refreshed copy carry one museum facet value.
+    def test_the_snapshots_minority_museum_spellings_fold_onto_the_majority
+      museums = Nabu::Adapters::EblMuseums
+      assert_equal "The Iraq Museum, Baghdad", museums.name("National Museum of Iraq")
+      assert_equal "The Iraq Museum, Baghdad", museums.name("The Iraq Museum")
+      assert_equal museums.name("THE_IRAQ_MUSEUM"), museums.name("National Museum of Iraq")
+    end
+
     # -- reconciliation ------------------------------------------------------------
 
     def test_a_partial_read_says_how_far_it_is
