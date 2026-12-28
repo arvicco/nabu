@@ -12,12 +12,14 @@
 
 # How the dictionaries holding a headword are ordered, first key
 # deciding. Implemented keys: common_nouns_first, declared_order,
-# best_match_first, language, slug.
+# open_licence_first, best_match_first, language, slug.
 dictionary_order:
   - key: common_nouns_first
     reason: a dictionary whose only entries under the headword are proper names answers a different question
   - key: declared_order
     reason: the standard dictionary of a language leads (the per-language lists below)
+  - key: open_licence_first
+    reason: among the dictionaries no list orders, an openly licensed one before a non-commercial one (Bailly before LSJ was the fault), on the command line and the assistant's tool alike
   - key: best_match_first
     reason: among the rest, a dictionary spelling the headword exactly as typed beats one reached only by folding
   - key: language
