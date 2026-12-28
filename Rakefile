@@ -2265,6 +2265,13 @@ namespace :demo do
   # fallback for the same act.
   desc "Publish server.json to the MCP Registry (self-contained: install, device-flow login, publish)"
   task :register do
+    require "json"
+    require_relative "lib/nabu/ops/listing_bundle"
+    if Nabu::Ops::ListingBundle.unfilled?(JSON.parse(File.read(File.join(__dir__, "server.json"))))
+      abort "demo:register — server.json offers the one-file bundle without its sha256; the listing is " \
+            "published by `gh workflow run demo-release.yml -f jobs=registry-publish` (it fills the hash " \
+            "from the release asset), or fill it first: script/listing-bundle server.json <the release's .mcpb>"
+    end
     sh "command -v mcp-publisher >/dev/null 2>&1 || brew install mcp-publisher"
     sh "mcp-publisher login github"
     sh "mcp-publisher publish ./server.json"

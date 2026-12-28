@@ -16,6 +16,13 @@
       "transport": {
         "type": "stdio"
       }
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/arvicco/nabu/releases/download/v1.9.0/nabu-ancient-corpora-1.9.0.mcpb",
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }

@@ -1656,7 +1656,9 @@ automatically; no per-release action.
    2026-11-07: the demo image's number IS the release number; the
    step-7 tag surfaces then follow via the pinned-tag guard, `rake
    demo:publish` refuses a drifted server.json, and the release
-   workflow fails a release whose server.json was not bumped); **bump
+   workflow fails a release whose server.json was not bumped — its
+   `mcpb` package's download URL carries the same number and moves with
+   it; `test/ops/listing_bundle_test.rb` fails until it does); **bump
    `mcpb/manifest.json` with it** (its `version` AND the image tag in
    both `args` lists — the demo bundle the release workflow packs and
    attaches; `test/ops/demo_bundle_test.rb` fails until it matches
@@ -1805,7 +1807,12 @@ automatically; no per-release action.
    passed for that release: the job reads `server.json`, and when it
    lists an `mcpb` package the release event publishes nothing (the
    run says so); fire it by hand with the command above once step 8
-   has passed.
+   has passed. The registry requires the bundle's sha256 beside its
+   URL, and the file exists only on the release, so the committed
+   `server.json` carries the URL without a hash: the job downloads the
+   release's own `.mcpb` and fills the hash (`script/listing-bundle`,
+   `Nabu::Ops::ListingBundle`) just before it publishes. `rake
+   demo:register` refuses a `server.json` whose hash is not filled.
 
 10. **The Glama listing's release:** a Glama release is the listing's
    OWN containerized build (their build spec installs Ruby into

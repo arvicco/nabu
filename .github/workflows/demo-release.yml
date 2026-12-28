@@ -140,6 +140,23 @@ jobs:
       - name: The OCI package server.json names must be public
         if: steps.listed.outputs.listed == 'false'
         run: docker manifest inspect "${{ steps.server.outputs.identifier }}" > /dev/null
+      # The registry requires the bundle's sha256 beside its URL; the file
+      # exists only on the release, so the committed server.json carries
+      # no hash and it is filled here from the release's own asset.
+      - uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
+        if: steps.listed.outputs.listed == 'false'
+        with:
+          ruby-version: "3.3"
+      - name: Fill the bundle's sha256 from the release asset
+        if: steps.listed.outputs.listed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.server.outputs.version }}
+        run: |
+          if jq -e '[.packages[] | select(.registryType == "mcpb")] | length > 0' server.json > /dev/null; then
+            gh release download "v$VERSION" --pattern "nabu-ancient-corpora-$VERSION.mcpb" --dir bundle
+            ruby script/listing-bundle server.json "bundle/nabu-ancient-corpora-$VERSION.mcpb"
+          fi
       - name: Install mcp-publisher
         if: steps.listed.outputs.listed == 'false'
         run: |

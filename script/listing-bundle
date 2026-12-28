@@ -1,0 +1,28 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Fill the one-file bundle's sha256 into server.json before the registry
+# listing is published (Nabu::Ops::ListingBundle). Dependency-free (stdlib
+# + lib/nabu/ops/listing_bundle.rb), so the release workflow runs it on a
+# bare runner Ruby with no bundle.
+#
+#   script/listing-bundle SERVER_JSON BUNDLE
+#   script/listing-bundle server.json bundle/nabu-ancient-corpora-1.10.0.mcpb
+#
+# Exit 0 with server.json rewritten in place, 1 (reason on stderr) otherwise.
+
+require_relative "../lib/nabu/ops/listing_bundle"
+
+server_json, bundle = ARGV
+unless server_json && bundle
+  warn "usage: script/listing-bundle SERVER_JSON BUNDLE"
+  exit 1
+end
+
+begin
+  File.write(server_json, Nabu::Ops::ListingBundle.fill(File.read(server_json), bundle_path: bundle))
+  puts "server.json: #{File.basename(bundle)} sha256 filled"
+rescue Nabu::Error, Errno::ENOENT => e
+  warn "listing-bundle REFUSED: #{e.message}"
+  exit 1
+end
