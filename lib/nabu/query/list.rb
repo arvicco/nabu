@@ -137,6 +137,15 @@ module Nabu
         [/germanic|anglic/i, "Germanic & Old English"],
         [/semitic|canaanite|aramaic|akkadian|sumerian|hebrew|ugaritic/i, "Biblical & Near Eastern"]
       ].freeze
+      # Family lanes that name no family (the dossiers' own words): never
+      # a heading. An isolate or an unclassified language goes under its
+      # region's heading when its name places it (ANCIENT_NEAR_EAST), else
+      # under a worded heading; "n/a" (a code for several languages) is no
+      # family evidence.
+      NO_FAMILY = { "language isolate" => "Language isolates", "isolate" => "Language isolates",
+                    "unclassified" => "Unclassified languages", "n/a" => nil }.freeze
+      # The ancient Near East's isolates and small families, by name.
+      ANCIENT_NEAR_EAST = /sumerian|elamite|hattic|hurrian|urartian|kassite|gutian/i
       # The local shelves (architecture §16 content grains :language /
       # :source / :notes + the library) — always "Your shelves".
       # const: the sanctioned local-shelf gateways — a new shelf is a code
@@ -482,9 +491,24 @@ module Nabu
         body = family_lanes[code] || family_lanes[code.split("-", 2).first]
         return nil unless body
 
-        FAMILY_GROUPS.each { |pattern, group| return group if body.match?(pattern) }
         derived = body.split("<").first.to_s.sub(/\s*\([^)]*\)\s*\z/, "").strip
+        return no_family_label(code, derived.downcase) if NO_FAMILY.key?(derived.downcase)
+
+        FAMILY_GROUPS.each { |pattern, group| return group if body.match?(pattern) }
         derived.empty? ? nil : derived
+      end
+
+      # The heading of a language whose lane names no family (NO_FAMILY).
+      def no_family_label(code, marker)
+        label = NO_FAMILY.fetch(marker) or return nil
+        name = language_names.name(code).to_s
+        return "Biblical & Near Eastern" if name.match?(ANCIENT_NEAR_EAST) || name.match?(FAMILY_GROUPS.last.first)
+
+        label
+      end
+
+      def language_names
+        @language_names ||= Nabu::Languages.new(catalog: @catalog)
       end
 
       # Family evidence per code: the owner-curated family lane wins; codes

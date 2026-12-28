@@ -656,6 +656,32 @@ module Query
       assert_equal "Other", group_of("local-library"), "no languages, no family lane — the honest residue"
     end
 
+    # A family lane that names no family ("language isolate",
+    # "unclassified", "n/a") is never printed as a heading: an ancient
+    # Near Eastern language goes under its region's heading by its name,
+    # an isolate or an unclassified language under a worded heading, and
+    # "n/a" (several languages) is no family evidence at all.
+    def test_a_lane_that_names_no_family_gives_a_worded_heading
+      { "sux" => ["language isolate", "Sumerian"], "xht" => ["language isolate (Anatolia)", "Hattic"],
+        "ain" => ["language isolate", "Ainu"], "xzh" => ["unclassified (Tibeto-Burman sphere)", "Old Zhangzhung"],
+        "mul" => ["n/a", "Multiple languages"] }.each do |code, (family, name)|
+        @catalog[:language_records].insert(lang_code: code, kind: "family", body: family, source: "dossier")
+        @catalog[:language_records].insert(lang_code: code, kind: "name", body: name, source: "dossier")
+        source = make_source(slug: "shelf-#{code}", name: code, license_class: "open")
+        doc = make_document(source: source, urn: "urn:nabu:shelf-#{code}:1", language: code)
+        make_passage(doc, urn: "urn:nabu:shelf-#{code}:1:1", sequence: 0, language: code)
+      end
+      assert_equal "Biblical & Near Eastern", group_of("shelf-sux")
+      assert_equal "Biblical & Near Eastern", group_of("shelf-xht"), "Hattic: an ancient Anatolian isolate"
+      assert_equal "Language isolates", group_of("shelf-ain")
+      assert_equal "Unclassified languages", group_of("shelf-xzh")
+      assert_equal "Other", group_of("shelf-mul")
+      headings = list.source_groups.map(&:first)
+      refute_includes headings, "n/a"
+      refute_includes headings, "unclassified"
+      refute_includes headings, "language isolate"
+    end
+
     def test_source_groups_dominant_language_family_decides_multi_family_shelves
       seed_family_lanes
       doc = make_document(source: @ccmh, urn: "urn:nabu:ccmh:mix", language: "grc")
