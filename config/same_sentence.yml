@@ -16,7 +16,12 @@ precedence:
   - torot    # the Tromsø Old Russian and OCS Treebank (PROIEL's sister project)
   - llct1    # the Late Latin Charter Treebank, part 1
   - perseus-latin-treebank   # the Latin Dependency Treebank 2.1 (Perseus AGLDT)
-  - ud       # Universal Dependencies — its Greek and Gothic PROIEL treebanks are conversions of proiel,
+  - lasla    # LASLA's Opera Latina — the origin of UD_Latin-CIRCSE, whose README says its text,
+  #            lemmas and morphology were "received ... from the Opera Latina corpus built by
+  #            the LASLA laboratory" (trees added at CIRCSE): the origin ranks above its
+  #            republication in ud, and stays below PROIEL and the Perseus Latin treebank,
+  #            which keep counting the sentences they hold
+  - ud      # Universal Dependencies — its Greek and Gothic PROIEL treebanks are conversions of proiel,
   #            UD_Latin-Perseus is "an automatic conversion of a selection of passages from the
   #            Ancient Greek and Latin Dependency Treebank 2.1" (its README), UD_Ancient_Greek-Perseus
   #            the Greek half's
