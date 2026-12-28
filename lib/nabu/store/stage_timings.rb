@@ -221,6 +221,8 @@ module Nabu
       # forecast that missed by more than MISS_FACTOR either way.
       FORECAST_KIND = "forecast"
       MISS_FACTOR = 5.0
+      # const: the misses the doctor names, newest first (the rest counted)
+      MISS_LINES = 10
 
       Check = Data.define(:scope, :stage, :rows, :forecast, :measured, :at) do
         def ratio = forecast.positive? && measured.positive? ? [forecast / measured, measured / forecast].max : nil
@@ -249,7 +251,8 @@ module Nabu
         end
       end
 
-      # The doctor's lines: a count, and one ⚠ line per miss. Empty
+      # The doctor's lines: a count, and one ⚠ line per miss — the
+      # newest MISS_LINES, newest first, the older ones counted. Empty
       # without a ledger.
       def forecast_lines(ledger, factor: MISS_FACTOR)
         return [] unless table?(ledger)
@@ -266,12 +269,19 @@ module Nabu
           return ["index forecasts: #{checks.size} recorded, every one within #{limit} of its measured time"]
         end
 
-        ["index forecasts: #{checks.size} recorded, #{misses.size} missed by more than #{limit}:"] +
-          misses.map do |check|
-            ratio = check.ratio ? "#{check.ratio.round}x #{check.direction}" : "no ratio"
-            "  ⚠ #{check.scope} #{check.stage} (#{commas(check.rows || 0)} rows) #{check.at.to_s[0, 10]}: " \
-              "forecast #{format_seconds(check.forecast)}, measured #{format_seconds(check.measured)} — #{ratio}"
-          end
+        shown = misses.last(MISS_LINES).reverse
+        newest = misses.size > shown.size ? " (the newest #{shown.size})" : ""
+        lines = ["index forecasts: #{checks.size} recorded, #{misses.size} missed by more than #{limit}#{newest}:"]
+        lines.concat(shown.map { |check| miss_line(check) })
+        older = misses.size - shown.size
+        lines << "  … and #{older} older miss#{'es' unless older == 1}" if older.positive?
+        lines
+      end
+
+      def miss_line(check)
+        ratio = check.ratio ? "#{check.ratio.round}x #{check.direction}" : "no ratio"
+        "  ⚠ #{check.scope} #{check.stage} (#{commas(check.rows || 0)} rows) #{check.at.to_s[0, 10]}: " \
+          "forecast #{format_seconds(check.forecast)}, measured #{format_seconds(check.measured)} — #{ratio}"
       end
 
       def format_seconds(seconds) = VOICE.format_duration(seconds.to_f)
