@@ -2841,6 +2841,24 @@ anchors:
   egy:
     name: Egyptian
     parent: afa
+    glottocode: egyp1246
+    note: "ISO 639-3 egy, Egyptian (Ancient), the Afro-Asiatic branch
+           of the Nile valley, written from c. 3200 BCE. Glottolog
+           egyp1246 carries the period nodes as dialects — Archaic
+           (arch1248), Old (olde1242), Middle (midd1369), Late
+           (late1256) and Demotic Egyptian (demo1234) — and Coptic
+           apart (copt1239). The ladder follows the conventional
+           division Allen (The Ancient Egyptian Language: An Historical
+           Study, 2013) and Loprieno (Ancient Egyptian: A Linguistic
+           Introduction, 1995) give: Archaic, Old, Middle, Late,
+           Demotic, then Coptic as its own anchor (cop, parent egy).
+           The stages are language periods, not scripts: hieroglyphic
+           and hieratic serve Old to Late Egyptian, and the Demotic
+           script the Demotic stage; the BCP 47 tag egy-Egyd, which
+           collections use for Demotic papyri held in transliteration,
+           names the artifact's script and stays a per-collection fold
+           onto egy:dem (the codemap's standing rule on artifact-claim
+           tags)"
     stages:
       arc:  {name: Archaic Egyptian, band: [-3200, -2600], ord: 5,
              band_note: "the conventional six-stage division of Egyptian
@@ -2868,9 +2886,25 @@ anchors:
                     no Wiktionary code. Minted ahead of any consumer so
                     the Egyptian ladder is whole"}
       old:  {name: Old Egyptian,    band: [-2600, -2000], ord: 10,
-             band_note: "approximate Egyptological convention"}
+             band_note: "approximate Egyptological convention",
+             note: "the language of the Old Kingdom and the First
+                    Intermediate Period, from the first connected texts
+                    of c. 2600 BCE (the Diary of Merer among the
+                    earliest) to the rise of Middle Egyptian; the
+                    Pyramid Texts are its largest body. Close to
+                    Middle Egyptian but on a different dialect base
+                    (Allen 2013; Loprieno 1995). Glottolog olde1242"}
       mid:  {name: Middle Egyptian, band: [-2000, -1350], ord: 20,
-             band_note: "approximate Egyptological convention"}
+             band_note: "approximate Egyptological convention",
+             note: "classical Egyptian, the language of the Middle
+                    Kingdom and the Second Intermediate Period to the
+                    Amarna age, when Late Egyptian displaces it in
+                    speech and in documents (Loprieno 1995: 5; Allen
+                    2013: 3); the best documented stage — Sinuhe, the
+                    Eloquent Peasant, the Coffin Texts. Kept on as the written
+                    language of religious and monumental texts to the
+                    Roman period, the register the trad variety carries
+                    (Égyptien de tradition). Glottolog midd1369"}
       nk:   {name: New Kingdom Egyptian, band: [-1550, -1070], ord: 25,
              band_note: "the New Kingdom span, deliberately overlapping mid and
                          late: corpora dated at period grain straddle the
@@ -2879,10 +2913,44 @@ anchors:
                          Egyptian vernacular. Where a document can be assigned
                          mid or late confidently, prefer those; this stage is
                          the honest coarser claim"}
-      late: {name: Late Egyptian,   band: [-1350, -700],  ord: 30,
-             band_note: "approximate Egyptological convention"}
+      late: {name: Late Egyptian,   band: [-1350, -650],  ord: 30,
+             band_note: "approximate Egyptological convention; closed at
+                         650 BCE since 2026-12-28 to share its seam with
+                         egy:dem (the 8th-to-7th-c. transition, earlier
+                         given as 700)",
+             note: "the language of the New Kingdom administration and
+                    literature from the Amarna period, written wholly in
+                    the vernacular from the 20th Dynasty on (Loprieno
+                    1995: 7): the Late Egyptian stories (Wenamun, the
+                    Two Brothers), the love songs of Papyrus Chester
+                    Beatty I, the Instruction of Any, the Deir el-Medina
+                    ostraca. Gives way to
+                    Demotic in the 8th–7th c. BCE. Glottolog late1256"}
       dem:  {name: Demotic,         band: [-650, 450],    ord: 40,
-             band_note: "approximate Egyptological convention"}
+             band_note: "approximate Egyptological convention: from the
+                         Early Demotic documents of the Saite 26th
+                         Dynasty (c. 650 BCE) to the last dated Demotic
+                         graffito, at Philae, of 12 December 452 CE",
+             note: "the stage of Egyptian written in the Demotic script,
+                    between Late Egyptian and Coptic (Loprieno 1995: 7;
+                    Allen 2013: 3). Bresciani (1986) divides it into
+                    Old Demotic (the 28th–30th Dynasties), Ptolemaic and
+                    Roman Demotic, the script's Early Demotic of the
+                    Saite period before them; the written language grew apart from
+                    speech as its use narrowed to literary, religious
+                    and legal texts in the Roman period. The record is
+                    documentary and literary at once — the archives of
+                    contracts, letters and accounts (Elephantine,
+                    Pathyris), the story cycles of the Ptolemaic and
+                    Roman periods (the Petiese cycle), the Demotic
+                    Chronicle and the Oracle of the Lamb.
+                    Held in scholarly transliteration, so a consumer's
+                    held text is ~latn where it states a script; the
+                    Demotic script is the artifact's, recorded on the
+                    consumer side. Glottolog demo1234. Consumers: the
+                    Demotic documents of the Elephantine papyri, the
+                    Pathyris archives and the papyri.info DDbDP, which
+                    tag them egy-Egyd"}
     varieties:
       trad: {name: Égyptien de tradition, kind: register,
              note: "the Middle Egyptian REGISTER maintained in later copies
@@ -3263,12 +3331,33 @@ anchors:
     name: Anatolian
     kind: family
     parent: ine
+    glottocode: anat1257
     note: "established Wiktionary family code; the earliest-attested
-           branch of Indo-European"
+           branch of Indo-European. Glottolog Anatolian (anat1257)
+           directly under Indo-European, the first branch to split off
+           in most current trees (the 'Indo-Hittite' position).
+           Members here: hit, xlu, hlu, plq, xld, xlc"
+    stages:
+      pro: {name: Proto-Anatolian, mode: reconstructed, ord: 5, wikt: ine-ana-pro,
+            note: "the common ancestor of Hittite, Palaic, the Luwic
+                   languages (Cuneiform and Hieroglyphic Luwian, Lycian,
+                   Carian, Sidetic, Pisidian) and Lydian, placed in
+                   Anatolia before the Old Hittite record of the 17th c.
+                   BCE. Reconstruction: Melchert, Anatolian Historical
+                   Phonology (1994); Kloekhorst, Etymological Dictionary
+                   of the Hittite Inherited Lexicon (2008), and the
+                   eDiAna dictionary of the minor Anatolian languages —
+                   the works Wiktionary's entries cite. Corpus: the
+                   Wiktionary Proto-Anatolian entries (31 entries in
+                   the held 2026-10-30 extraction, descendants in hit,
+                   xlu, xlc, plq, xcr and xld; the code named 401 times
+                   in all, as the Anatolian reflex in Proto-Indo-European
+                   descendant trees)"}
 
   hit:
     name: Hittite
     parent: ine-ana
+    glottocode: hitt1242
     band: [-1650, -1180]
     band_note: "conventional Hittitological span, approximate — the Old
                 Kingdom archives to the fall of Ḫattuša"
@@ -3278,10 +3367,19 @@ anchors:
            measures its holdings against the ISO 639-3 historical
            class: the stage iso fields let it read the three codes as
            slices of the held Hittite rather than as absent languages.
-           They are minted WITHOUT bands: the grid's absolute dates
-           differ between handbooks (the Old/Middle seam is drawn
-           anywhere from c. 1500 to c. 1450 BCE, the Middle/New seam
-           near 1350 BCE), and a text is dated on two separate
+           They were minted WITHOUT bands; since 2026-12-28 each
+           carries one (the whole-ladder rule), on the 1650–1500–
+           1350–1180 grid of Luraghi and Inglese's course
+           introduction (Hittite – Introduction, Part 1, Göttingen)
+           (Old Hittite ca. 1650–1500, Middle Hittite ca. 1500–1350,
+           New Hittite ca. 1350–1180), whose seams the band_notes name
+           with the alternatives: the grid's absolute dates differ
+           between handbooks (the Old/Middle seam is drawn anywhere
+           from c. 1500 to c. 1450 BCE, the Middle/New seam near 1350
+           BCE; Hoffner and Melchert's grammar, 2nd ed., dates the
+           Middle Hittite archive of Šapinuwa ca. 1400–1350, and
+           Melchert has argued that Middle Hittite as a language
+           stage should be given up), and a text is dated on two separate
            criteria — its language and its ductus (old, middle or new
            script, the palaeographic method of Neu and Rüster) — so an
            Old Hittite composition may survive only in a New Script
@@ -3292,18 +3390,34 @@ anchors:
            project sigla only, so the held corpus stays on the bare
            anchor until one does"
     stages:
-      old: {name: Old Hittite, ord: 10, iso: oht,
+      old: {name: Old Hittite, band: [-1650, -1500], ord: 10, iso: oht,
+            band_note: "the Old Kingdom, from Ḫattušili I to the end of
+                        Telipinu's line, on Luraghi and Inglese's
+                        grid (ca. 1650–1500); some
+                        handbooks close it at ca. 1450, others open it
+                        at ca. 1750 with Anitta (van den Hout 2011); approximate, and a language
+                        claim, not a script claim — Old Hittite
+                        compositions survive in Middle and New Script
+                        copies",
             note: "the language of the Old Kingdom (Ḫattušili I,
                    Muršili I, Telipinu): the Anitta text, the Laws,
                    the Palace Chronicle, the Telipinu Proclamation,
                    and the Old Script rituals (KBo 17.1). Archaic
                    morphology and the old ductus define it"}
-      mid: {name: Middle Hittite, ord: 20, iso: htx,
+      mid: {name: Middle Hittite, band: [-1500, -1350], ord: 20, iso: htx,
+            band_note: "the early Empire before Šuppiluliuma I, ca.
+                        1500–1350 on Luraghi and Inglese's grid (ca. 1450–1350
+                        in other handbooks); the
+                        Šapinuwa and Tapikka archives fall inside it;
+                        approximate",
             note: "the language of the early Empire before Šuppiluliuma
                    I (Tudḫaliya I/II to Tudḫaliya III): the Maşat
                    (Tapikka) letters, the Middle Script instructions
                    and treaties, the Kaška treaties"}
-      neo: {name: New Hittite, ord: 30, iso: nei,
+      neo: {name: New Hittite, band: [-1350, -1180], ord: 30, iso: nei,
+            band_note: "Šuppiluliuma I to the fall of Ḫattuša, ca.
+                        1350–1180, closing with the anchor's band;
+                        approximate",
             note: "the language of the later Empire, Šuppiluliuma I to
                    the fall of Ḫattuša (Muršili II's annals and plague
                    prayers, Ḫattušili III's Apology); most of the
@@ -3534,13 +3648,36 @@ anchors:
            Kautūhala's Līlāvaī, the Vajjālagga anthology, and the verse
            of the Sanskrit drama; the Jain narrative prose (Vimala's
            Paümacariya, Haribhadra's Samarāiccakahā and Dhuttakkhāṇa) is
-           Jain Māhārāṣṭrī — kept here as prose, not a variety, until a
-           consumer distinguishes it. Descendant: Marathi (mr), in prose
+           Jain Māhārāṣṭrī — the variety pmh/jain since 2026-12-28, when
+           a consumer came to hold it as such. Descendant: Marathi (mr), in prose
            (see mr). Corpus: prakrit-texts' kāvya and gāhā editions and
            GRETIL's Sattasaī and Dhuttakkhāṇa (all upstream-coded with
            the collective pra-Latn — a per-work consumer claim), SARIT's
            Setubandha, and the 72 Wiktionary pra-mah etymon/descendant
            rows (the codemap row)"
+    varieties:
+      jain: {name: Jain Māhārāṣṭrī, kind: register,
+             note: "the Māhārāṣṭrī of the Śvetāmbara Jains: the verse
+                    Paiṇṇayas (Prakīrṇakas) and the niryukti
+                    commentaries on the canon, the narrative literature
+                    (Vimala's Paümacariya, the oldest Jain Rāmāyaṇa;
+                    Haribhadra's Samarāiccakahā; Uddyotana's
+                    Kuvalayamālā, 779 CE) and the later story
+                    collections, hymns and doctrinal works — a version
+                    of Māhārāṣṭrī employed for Jain scripture and its
+                    commentaries (en.wikipedia 'Maharashtri Prakrit' and
+                    'Prakrit', after Ollett 2017: 8–9). A REGISTER, not a
+                    stage: it runs beside the poetic Māhārāṣṭrī of the
+                    gāhā and the epics through the first millennium,
+                    marked by its religious community and by features
+                    it shares with the canon's Ardhamāgadhī (pka), not
+                    by a period. No ISO 639-3 or Wiktionary code: ISO
+                    folds it into pmh. Consumer: a romanized edition of
+                    the Śvetāmbara canon whose Paiṇṇaya and niryukti
+                    works are labelled Māhārāṣṭrī (pmh-Latn, 14 works,
+                    3,411 passages) beside the Ardhamāgadhī Aṅgas and
+                    Upāṅgas (pka-Latn) — a per-collection claim, since
+                    the code itself does not separate the register"}
 
   psu:
     name: Śaurasenī Prakrit
@@ -3699,26 +3836,30 @@ anchors:
 
   kho:
     name: Khotanese
-    parent: ira:pro
+    parent: xsc-sak
     band: [400, 1000]
     band_note: "the Khotan and Dunhuang document horizon, approximate —
                 Old Khotanese (Book of Zambasta era) through Late
                 Khotanese business documents"
     note: "Eastern Middle Iranian (Saka); the Buddhist literary and
            documentary language of the Khotan oasis, written in Brahmi.
+           Parents xsc-sak Saka since 2026-12-28 (Glottolog Saka,
+           saka1298, which holds Khotanese and Tumshuqese; until then
+           ira:pro).
            Its sibling xtq is minted below (the no-consumer hold lifted
            2026-10-13). Consumers: 552 IEDC documents + the 2,357-record
            British Library transliteration set (censused 2026-09-28)"
 
   xtq:
     name: Tumshuqese
-    parent: ira:pro
+    parent: xsc-sak
     band: [600, 800]
     band_note: "the Tumshuq and Maralbashi manuscript horizon,
                 approximate — the Karmavācanā and jātaka fragments'
                 palaeographic window"
     note: "Eastern Middle Iranian (Saka), Khotanese's poorly attested
            northern sibling from the Tumshuq oasis — ISO 639-3 xtq;
+           parents xsc-sak since 2026-12-28, as kho;
            written in a distinctive Brahmi with Fremdzeichen. The
            corpus is ~70 known pieces (Maue's provisional handlist,
            2009): Konow's eight founding texts (1935), the Berlin and
@@ -3897,7 +4038,7 @@ anchors:
 
   xcl:
     name: Classical Armenian
-    parent: ine
+    parent: hyx
     glottocode: clas1249
     band: [405, 1100]
     band_note: "Mesrop Mashtots' alphabet (c. 405) and the 5th-c. Bible
@@ -3908,9 +4049,10 @@ anchors:
            Syriac patristics. Glottolog groups Classical and Middle Armenian
            as one language (clas1249); Wiktionary keeps xcl and axm apart,
            as here. Descent from Proto-Armenian (Wiktionary hyx-pro, 58
-           etymon edges in the kaikki Old Armenian extract) stays PROSE:
-           minting an hyx family node would re-parent xcl off ine — a
-           structural change deliberately deferred. Consumers: PROIEL (the
+           etymon edges in the kaikki Old Armenian extract) is the
+           hyx:pro stage, and xcl parents hyx, the Armenian family
+           (Glottolog Armenic, arme1241), since 2026-12-28 (until then
+           ine directly). Consumers: PROIEL (the
            New Testament), UD CAVaL, kaikki Old Armenian (8,541 records),
            iip"
 
@@ -4741,7 +4883,7 @@ anchors:
 
   otk:
     name: Old Turkic
-    parent: trk
+    parent: trk-cmn
     band: [700, 840]
     band_note: "the runiform corpus, approximate — the Orkhon
                 inscriptions (Kül Tegin, Bilge Kagan, Tonyukuk,
@@ -4855,7 +4997,7 @@ anchors:
 
   ota:
     name: Ottoman Turkish
-    parent: trk
+    parent: trk-ogz
     glottocode: otto1234
     band: [1200, 1928]
     band_note: "the Anatolian Oghuz written tradition to the alphabet
@@ -4868,9 +5010,10 @@ anchors:
            the Ottoman state — OGHUZ Turkic, continuing Old Anatolian
            Turkish, NOT the otk Orkhon lineage (Kerslake in Johanson &
            Csató, The Turkic Languages; Erdal): the parent edge
-           therefore stops at the trk family node beside otk, never
-           under it. Elite Ottoman carries heavy Persian and Arabic
-           strata over a Turkic frame. Consumers: the UD Ottoman
+           therefore runs to the Oghuz node, never under otk. Elite Ottoman carries heavy Persian and Arabic
+           strata over a Turkic frame. Since 2026-12-28 the edge is
+           trk-ogz Oghuz (Glottolog oghu1243 holds Ottoman Turkish under
+           West Oghuz), minted then; until then trk. Consumers: the UD Ottoman
            treebank (5 docs) + 8,556 Wiktionary etymology lines — the
            single largest unanchored historical code in the held etym
            layer (censused 2026-11-13). Periodization (Kerslake;
@@ -4951,8 +5094,8 @@ anchors:
            language from then on — the alphabet reform and the Turkish
            Language Association's purism (Türk Dil Kurumu, 1932) mark
            the seam, not a break in descent, so the edge is ota. The
-           Oghuz family node (trk-ogz) is not minted; trk stays the
-           family the walk reaches through ota. Turkish of the
+           walk reaches the Oghuz family node (trk-ogz, minted
+           2026-12-28) through ota. Turkish of the
            Ottoman period written by Christian communities in other
            scripts — Karamanli in Greek letters, Armeno-Turkish in
            Armenian, Turkish Garshuni in Syriac (the Turkish-speaking
@@ -4973,7 +5116,7 @@ anchors:
   trk-kip:
     name: Kipchak
     kind: family
-    parent: trk
+    parent: trk-cmn
     glottocode: kipc1239
     note: "established Wiktionary family code (no ISO 639-5 code):
            Johanson's Northwest Turkic, the Kipchak languages of the
@@ -4983,10 +5126,9 @@ anchors:
            and Glottolog's reading) and the Ponto-Caspian group
            (trk-kcu), beside the historical Cuman/Kipchak of the
            medieval steppe and Mamluk Egypt (qwm). The parent edge
-           reads trk directly: the Common Turkic intermediate
-           (Wiktionary trk-cmn, Glottolog comm1245 — everything but
-           Oghur) is real but unminted, the otk/ota edges' standing
-           discipline (Johanson, 'The history of Turkic', in Johanson
+           reads trk-cmn, the Common Turkic node (Glottolog comm1245 —
+           everything but Oghur), minted 2026-12-28; until then trk
+           directly (Johanson, 'The history of Turkic', in Johanson
            & Csató, The Turkic Languages, 1998). Glottolog kipc1239
            (Kipchak, under its Kipchak-Turkestan node) matches the
            Wiktionary scope member for member. Only the members the
@@ -6157,9 +6299,10 @@ anchors:
 
   ta:
     name: Tamil
-    parent: dra-sou
+    parent: dra-sdo
     glottocode: tami1289
-    note: "ISO 639-1; SD-I per Krishnamurti 2003. The Sangam corpus
+    note: "ISO 639-1; SD-I per Krishnamurti 2003 (parent dra-sdo since
+           2026-12-28, dra-sou before). The Sangam corpus
            (~1st c. BCE onward) opens its literature; the consuming
            collections hold classical and modern Tamil under the one
            code. RE-PARENTED dra → dra-sou 2026-10-11: the family node
@@ -6307,10 +6450,10 @@ anchors:
 
   kn:
     name: Kannada
-    parent: dra-sou
+    parent: dra-sdo
     glottocode: kann1255
     note: "ISO 639-1 (639-3 kan aliases here). SD-I, Tamil–Kannada
-           branch (Krishnamurti 2003). Attestation: the Halmidi
+           branch (Krishnamurti 2003; parent dra-sdo since 2026-12-28). Attestation: the Halmidi
            inscription (conventionally ~450 CE) opens the record; Bādāmi
            Cālukya and Rāṣṭrakūṭa epigraphy carry it on; literature
            opens with the Kavirājamārga (~850, the Rāṣṭrakūṭa court) and
@@ -6332,11 +6475,12 @@ anchors:
 
   ml:
     name: Malayalam
-    parent: dra-sou
+    parent: dra-sdo
     glottocode: mala1464
     note: "ISO 639-1 (639-3 mal aliases here). South Dravidian I, the
-           Tamil–Malayalam subgroup (Krishnamurti 2003; prose — the
-           anchor parents dra-sou directly, the ta/kn shape): the
+           Tamil–Malayalam subgroup (Krishnamurti 2003; the anchor
+           parents dra-sdo, South Dravidian I, since 2026-12-28, the
+           Tamil–Malayalam intermediate staying prose): the
            west-coast (Cēra) speech separated from Middle Tamil around
            the 9th c. Attestation: the Vāḻappaḷḷi copper plate of
            Rājaśēkhara (c. 830 CE, Vaṭṭeḻuttu) opens the Old Malayalam
@@ -6387,13 +6531,15 @@ anchors:
 
   os:
     name: Ossetian
-    parent: ira
+    parent: xsc-sar
     glottocode: osse1243
     note: "ISO 639-1 (639-3 oss aliases here). The Eastern Iranian language
            of North and South Ossetia, the sole living descendant of the
-           Scytho-Sarmatian–Alanic line (Glottolog: Iranian > Sogdic-Ossetic
-           > Ossetic). Parents ira DIRECTLY; the Eastern Iranian / Sogdic-
-           Ossetic intermediates stay prose. Its medieval ancestor, Alanic
+           Scytho-Sarmatian–Alanic line (Glottolog: Iranian > Ossetic). Parents xsc-sar Sarmatian since
+           2026-12-28 (Wiktionary's family for os and xln Alanic; until
+           then ira directly): Alanic was a Sarmatian dialect, so the
+           edge states descent, while the wider Scythian grouping
+           (xsc) and the Eastern Iranian intermediates stay prose. Its medieval ancestor, Alanic
            or Old Ossetic, is the stage os:old (minted 2026-12-23; until
            then prose here, 'no consumer holds an Alanic text', now
            minted on the rule that a held language's whole historic
@@ -6927,7 +7073,30 @@ anchors:
   cmc:
     name: Chamic
     kind: family
-    parent: poz
+    parent: poz-mcm
+    glottocode: cham1330
+    note: "ISO 639-5 cmc; Wiktionary cmc (parent poz-mcm Malayo-Chamic;
+           Module:families read 2026-12-28); Glottolog Chamic (cham1330)
+           under Aceh-Chamic under Malayo-Chamic. Acehnese in Sumatra and
+           the Chamic languages of mainland Southeast Asia — Cham
+           (Eastern and Western), Jarai, Rade, Roglai, Chru, Haroi and
+           Tsat on Hainan — the family Thurgood describes (From Ancient
+           Cham to Modern Dialects, 1999). Re-parented 2026-12-28 from poz
+           onto poz-mcm. Old Cham (ocm) is attested in inscriptions from
+           the 4th c. CE"
+    stages:
+      pro: {name: Proto-Chamic, mode: reconstructed, ord: 5, wikt: cmc-pro,
+            note: "the common ancestor of the Chamic languages,
+                   reconstructed by Thurgood (1999), whose forms
+                   Wiktionary's entries cite. Associated with the Sa
+                   Huỳnh culture of the central coast of present
+                   Vietnam; the numerals 7–9 it shares with the Malayic
+                   languages are part of the evidence for Malayo-Chamic.
+                   Corpus: the
+                   Wiktionary Proto-Chamic entries (63 entries in the
+                   held 2026-10-30 extraction, descendants in Acehnese,
+                   Cham, Jarai, Rade and others; the code named 161 times
+                   in all)"}
 
   ocm:
     name: Old Cham
@@ -6995,16 +7164,18 @@ anchors:
   poz-mly:
     name: Malayic
     kind: family
-    parent: poz
+    parent: poz-mcm
     note: "Wiktionary family poz-mly (Malayic; parent poz-mcm
            Malayo-Chamic, under poz-msa Malayo-Sumbawan; Module:families
            read 2026-12-26); no ISO 639-5 code. Malay in all its forms
            with Minangkabau, Iban and the other Ibanic languages,
            Banjarese, Urak Lawoi' and the Malayic languages of western
            Borneo, the region Adelaar and Blust take for the homeland.
-           Malayo-Chamic and Malayo-Sumbawan are proposals of Adelaar
-           (2005) and stay prose, the cmc edge under poz the precedent.
-           Members here: omy, ms"
+           Malayo-Chamic, which Glottolog also carries (mala1554), is
+           minted as poz-mcm and takes this node and cmc (2026-12-28);
+           Malayo-Sumbawan (poz-msa) is minted for its reconstruction
+           but draws no edge, its membership disputed. Members here:
+           omy, ms"
     stages:
       pro: {name: Proto-Malayic, mode: reconstructed, ord: 5, wikt: poz-mly-pro,
             note: "the common ancestor of the Malayic languages,
@@ -7098,9 +7269,30 @@ anchors:
            Greater Central Philippines hypothesis, Oceanic Linguistics
            30, 1991) holding Tagalog, the Bisayan languages, Bikol and
            others; whether Philippine is a clade or a geographic group is
-           debated, and the subgroups stay prose. Proto-Philippine
-           (Wiktionary phi-pro) is not minted: no consumer holds it.
-           Members here: tl"
+           debated, and the subgroups stay prose. Glottolog keeps no
+           Philippine node (Greater Central Philippine, grea1284, sits
+           directly under Malayo-Polynesian). Proto-Philippine is the
+           pro stage (minted 2026-12-28). Members here: tl"
+    stages:
+      pro: {name: Proto-Philippine, mode: reconstructed, ord: 5, wikt: phi-pro,
+            note: "the reconstructed ancestor of the Philippine
+                   languages, from Batanic in the north to the Sangiric
+                   and Minahasan languages of northern Sulawesi. Zorc's
+                   Philippine etyma files and 'The genetic relationships
+                   of Philippine languages' (FOCAL II, 1986) are its
+                   working reconstruction, with Blust and Trussel's
+                   Austronesian Comparative Dictionary for the
+                   Malayo-Polynesian inheritance — the two sources
+                   Wiktionary's entries cite. Its status follows the
+                   subgroup's: Lawrence Reid rejects the genetic unity of
+                   a Philippine group, and its phonology stays a set of
+                   proposals (Charles 1974; Pawley 1999; Ross 2005), so
+                   the node may be a convenience rather than a clade.
+                   Corpus: the Wiktionary Proto-Philippine
+                   entries (100 entries in the held 2026-10-30
+                   extraction, descendants into Tagalog, Cebuano,
+                   Ilocano, Bikol and others; the code named 336 times
+                   in all)"}
 
   tl:
     name: Tagalog
@@ -7194,8 +7386,9 @@ anchors:
            directly under Malayo-Polynesian. Blust's larger
            Central-Eastern Malayo-Polynesian node (Wiktionary poz-cet,
            which parents pqe there) is contested — Donohue & Grimes 2008
-           reject it — so the edge reads through to poz and CEMP stays
-           prose. Minted as the spine of the Pacific wing; no corpus
+           reject it — so the edge reads through to poz. poz-cet is
+           minted (2026-12-28) for its reconstruction, with no member
+           edges. Minted as the spine of the Pacific wing; no corpus
            consumes it directly"
 
   poz-oce:
@@ -7593,10 +7786,12 @@ anchors:
 
   th:
     name: Thai
-    parent: tai
+    parent: tai-swe
     glottocode: thai1261
     note: "ISO 639-1 (639-3 tha aliases here). Siamese; attested
-           from the Sukhothai-era inscriptions (13th–14th c.); the
+           from the Sukhothai-era inscriptions (13th–14th c.).
+           Southwestern Tai (tai-swe, Glottolog sout3184, which holds
+           Thai under Lao-Thai) is the parent since 2026-12-28; the
            consuming corpus is the royal chronicle compilation
            ประชุมพงศาวดาร in its early-Rattanakosin printings
            (≤ BE 2473 / 1930 CE by the edition rule). Corpus:
@@ -8305,10 +8500,18 @@ anchors:
     name: South Dravidian
     kind: family
     parent: dra
-    note: "the SD-I branch (Tamil-Malayalam-Kannada-Tulu-Nilgiri axis),
-           per Krishnamurti 2003; StarLing's sdret follows the DED's
-           South Dravidian scope. Corpus: starling-sdret (4,692
-           etymologies)"
+    glottocode: sout3133
+    note: "South Dravidian in Krishnamurti's wide sense (2003): SD I
+           (dra-sdo — Tamil, Malayalam, Kannada, Tulu and the Nilgiri
+           languages) and SD II or South-Central Dravidian (Teluguic
+           and Gondi-Kui, whose nodes parent here since 2026-12-28).
+           That is the scope of the stage's own crosswalk (Wiktionary
+           dra-sou-pro) and of Glottolog's South Dravidian (sout3133,
+           with sout3138 SD I and sout3139 SD II). Until 2026-12-28
+           this note read the node as SD I alone and the SD I anchors
+           parented it directly; they now parent dra-sdo. StarLing's
+           sdret follows the DED's South Dravidian scope, which is
+           SD I. Corpus: starling-sdret (4,692 etymologies)"
     stages:
       pro: {name: Proto-South-Dravidian, mode: reconstructed, ord: 5,
             wikt: dra-sou-pro}
@@ -8316,7 +8519,7 @@ anchors:
   dra-tkt:
     name: Toda-Kota
     kind: family
-    parent: dra-sou
+    parent: dra-sdo
     note: "the Nilgiri pair; StarLing's ktet ('KT') base. Corpus:
            starling-ktet (1,665 etymologies)"
     stages:
@@ -8326,7 +8529,7 @@ anchors:
   dra-tel:
     name: Teluguic
     kind: family
-    parent: dra
+    parent: dra-sou
     note: "Telugu and its closest relatives (SD-II's Telugu side).
            Parent kept coarse at dra: Krishnamurti groups Telugu with
            Gondi-Kui as South-Central; StarLing chains telet directly
@@ -8369,7 +8572,7 @@ anchors:
   dra-gki:
     name: Gondi-Kui
     kind: family
-    parent: dra
+    parent: dra-sou
     note: "the SD-II/South-Central core minus Telugu (see dra-tel's
            coarseness note): Gondi + Konda-Kui. StarLing's gndet
            ('Gondwan') base. Corpus: starling-gndet (1,428 etymologies)"
@@ -9262,12 +9465,27 @@ anchors:
            separate literary languages (Erzya 1922, Moksha 1923), both
            co-official in Mordovia with Russian; the extinct Meshchera
            is sometimes linked to them, on no connected text.
-           Proto-Mordvinic (Wiktionary urj-mdv-pro) is not minted until
-           a consumer holds it. Read: en.wikipedia 'Mordvinic
+           Proto-Mordvinic is the pro stage (minted 2026-12-28).
+           Read: en.wikipedia 'Mordvinic
            languages' and Glottolog, 2026-12-23. Corpus to come:
            Paasonen's Mordvin dialect dictionary (fieldwork 1889–1912,
            Erzya and Moksha in one work) and the Mordvin folk poetry of
            his and his successors' collections"
+    stages:
+      pro: {name: Proto-Mordvinic, mode: reconstructed, ord: 5, wikt: urj-mdv-pro,
+            note: "the common ancestor of Erzya and Moksha, a daughter
+                   of Proto-Uralic with no intermediate node the field
+                   agrees on (a Mordvin–Mari 'Volgaic' unity is out of
+                   favour). Reconstruction: Keresztes, Geschichte des
+                   mordwinischen Konsonantismus II: Etymologisches
+                   Belegmaterial (Studia Uralo-Altaica 26, Szeged,
+                   1986), the work Wiktionary's entries cite, on
+                   Paasonen's dialect material.
+                   Corpus: the Wiktionary Proto-Mordvinic entries (81
+                   entries in the held 2026-10-30 extraction, with
+                   descendants in myv and mdf; the code is named 491
+                   times there in all, most often as the Mordvinic
+                   reflex in Proto-Uralic descendant trees)"}
 
   myv:
     name: Erzya
@@ -9324,11 +9542,24 @@ anchors:
            Mari. First described in the 18th c. (an anonymous grammar
            of 1775, reprinted by Sebeok and Raun in 1956), Castrén's Elementa grammaticae
            tscheremissicae (1845); church texts throughout the 19th c.
-           Proto-Mari (Wiktionary chm-pro) is not minted until a
-           consumer holds it. Read: en.wikipedia 'Mari language',
+           Proto-Mari is the pro stage (minted 2026-12-28). Read:
+           en.wikipedia 'Mari language',
            'Meadow Mari language', 'Hill Mari language', and Glottolog,
            2026-12-23. Corpus to come: Castrén's Tscheremissica in
            Manuscripta Castreniana"
+    stages:
+      pro: {name: Proto-Mari, mode: reconstructed, ord: 5, wikt: chm-pro,
+            note: "the common ancestor of Meadow (Eastern) and Hill
+                   (Western) Mari, a direct daughter of Proto-Uralic in
+                   current classifications. Reconstruction: Bereczki,
+                   Etymologisches Wörterbuch des Tscheremissischen
+                   (Mari) (2013), with Aikio, 'On the reconstruction of
+                   Proto-Mari vocalism' (Journal of Language
+                   Relationship 11, 2014) — the two works Wiktionary's
+                   entries cite. Corpus: the
+                   Wiktionary Proto-Mari entries (99 entries in the held
+                   2026-10-30 extraction, descendants in mhr and mrj;
+                   the code named 343 times in all)"}
 
   mhr:
     name: Meadow Mari
@@ -9563,11 +9794,27 @@ anchors:
            Hunfalvy 1864), Munkácsi (1890s), Ahlqvist (1894); Western
            and Southern Mansi are also known from 18th–19th-c.
            pre-scientific records west of the Urals. Proto-Mansi
-           (Wiktionary mns-pro) is not minted until a consumer holds
-           it. Read: en.wikipedia 'Mansi languages', 'Ob-Ugric
+           is the pro stage (minted 2026-12-28). Read: en.wikipedia
+           'Mansi languages', 'Ob-Ugric
            languages' and Glottolog, 2026-12-23. Corpus to come: the
            Wiktionary Northern Mansi lexicon (1,098 words), the
            1920s–30s Fenno-Ugrica prints"
+    stages:
+      pro: {name: Proto-Mansi, mode: reconstructed, ord: 5, wikt: mns-pro,
+            note: "the common ancestor of the four Mansi groups
+                   (Northern, Eastern, Western, Southern), a daughter of
+                   Proto-Ugric beside Proto-Khanty (kca:pro); the Ugric
+                   node stays prose, the kca edge's precedent.
+                   Reconstruction: Honti, 'Ob-Ugrian' in Abondolo (ed.),
+                   The Uralic Languages (1998), and Az obi-ugri
+                   konszonantizmus története (1999); Wiktionary's
+                   entries cite Zhivlov, 'Studies in Uralic vocalism
+                   III' (Journal of Language Relationship 12, 2014) and
+                   the Uralic etymological dictionary drafts.
+                   Corpus: the Wiktionary Proto-Mansi entries (99
+                   entries in the held 2026-10-30 extraction,
+                   descendants in mns-nor, mns-wes, mns-eas and mns-sou;
+                   the code named 303 times in all)"}
     varieties:
       nor: {name: Northern Mansi, kind: dialect, wikt: mns-nor,
             note: "Sosva, Sygva, Ob and Upper Lozva — the only living
@@ -9734,6 +9981,23 @@ anchors:
            languages' and Glottolog, 2026-12-23. Corpus to come: the
            INEL Selkup corpus (Kuzmina's archive, 1962–77; Northern,
            Central and Southern dialects), the Fenno-Ugrica prints"
+    stages:
+      pro: {name: Proto-Selkup, mode: reconstructed, ord: 5, wikt: sel-pro,
+            note: "the common ancestor of the Selkup dialects, reached
+                   by comparing Northern (Taz), Central (Tym, Narym) and
+                   Southern (Ket) Selkup; a daughter of Proto-Samoyedic
+                   (syd:pro), Glottolog's Kamas-Selkup grouping staying
+                   prose. Wiktionary's entries rest on Janurik, 'A
+                   protoszölkup nyelvállapot és fejleményei'
+                   (Szamojéd Tudástár, 2023), with the dialect
+                   forms from Korobeynikova's Narym dictionary (2020)
+                   and Kostyuchenko (2023). A stage of the sel anchor,
+                   not a family: ISO and Glottolog keep Selkup one
+                   language, the kca:pro shape. Corpus: the Wiktionary
+                   Proto-Selkup entries (20 entries in the held
+                   2026-10-30 extraction; the code named 557 times in
+                   all, chiefly as the Selkup reflex in Proto-Samoyedic
+                   descendant trees)"}
     varieties:
       nor: {name: Northern Selkup, kind: dialect, wikt: sel-nor,
             note: "Taz and Turukhan; the literary base (Glottolog
@@ -10732,7 +10996,7 @@ anchors:
            Cayuga, Seneca, Tuscarora, Huron-Wyandot and the extinct
            Laurentian — against Southern Iroquoian, Cherokee alone.
            Wider links (Macro-Siouan) are claims, so the node is a root.
-           Members here: chr"
+           Members here: chr, iro-nor (minted 2026-12-28)"
     stages:
       pro: {name: Proto-Iroquoian, mode: reconstructed, ord: 5, wikt: iro-pro,
             note: "the common ancestor of Cherokee and Northern
@@ -12242,6 +12506,569 @@ anchors:
            is colonial-era. Corpus: Velten 1907 claims sw on the
            africa-pd shelf; Steere, Taylor and Büttner carry it as
            object language"
+
+  # ── Reconstruction nodes for Wiktionary proto codes (2026-12-28). Every
+  # code below is named in the held Wiktionary extraction (the 2026-10-30
+  # wiktextract release): as the language of its own entries, as an
+  # etymon, or in a descendant tree. Counts are entries (records whose
+  # language is the code) and mentions (every occurrence of the code in
+  # the extraction, the entries included). Families and their parents
+  # were read on Wiktionary's Module:families/data and
+  # Module:languages/data and on Glottolog 5.4 on 2026-12-28; the
+  # reconstruction sources are the ones Wiktionary's entries cite, read on
+  # its reference templates the same day. Groupings the field disputes
+  # get a node for their reconstruction but no member edges; the members
+  # keep their settled parent and the grouping stays in the note (the
+  # pqe / poz-cet precedent). ──────────────────────────────────────────
+
+  hyx:
+    name: Armenian (family)
+    kind: family
+    parent: ine
+    glottocode: arme1241
+    note: "ISO 639-5 hyx; Wiktionary family hyx (parent ine;
+           Module:families read 2026-12-28); Glottolog Armenic
+           (arme1241), under Classical Indo-European. Armenian's own
+           branch of Indo-European, a single lineage in the record:
+           Classical Armenian (xcl, from the 5th-c. alphabet), Middle
+           Armenian (axm) and modern Armenian (hy) chain below it.
+           Members here: xcl (re-parented from ine 2026-12-28)"
+    stages:
+      pro: {name: Proto-Armenian, mode: reconstructed, ord: 5, wikt: hyx-pro,
+            note: "the unattested ancestor of Classical Armenian,
+                   reconstructed from Armenian's inherited lexicon
+                   against Proto-Indo-European and from its early loans
+                   (Urartian, Hurrian, Iranian, Greek); its place among
+                   the branches is argued in Martirosyan, 'The place of
+                   Armenian in the Indo-European language family'
+                   (Journal of Language Relationship 10, 2013), and
+                   en.wikipedia 'Proto-Armenian language' (read
+                   2026-12-28) surveys the reconstruction. Wiktionary
+                   holds no Proto-Armenian entries of its own (0 in the
+                   held extraction); the code is named 359 times there,
+                   as the Armenian reflex in Proto-Indo-European
+                   descendant trees and in Armenian etymologies"}
+
+  iir-nur:
+    name: Nuristani
+    kind: family
+    parent: iir
+    glottocode: nuri1243
+    note: "Wiktionary family iir-nur (parent iir; Module:families read
+           2026-12-28); no ISO 639-5 code; Glottolog Nuristani
+           (nuri1243) under Iranian-Nuristani. The third branch of
+           Indo-Iranian beside Indo-Aryan and Iranian, in the Hindu Kush
+           of north-eastern Afghanistan: Kamkata-viri (Kati), Ashkun,
+           Prasun, Tregami and Waigali, six languages in
+           Glottolog. Recorded from the 19th c.; the
+           modern descriptions are Morgenstierne's and Strand's, with
+           Halfmann's grammar of Katë (2024). Members here: none — the
+           daughters carry no registry node yet"
+    stages:
+      pro: {name: Proto-Nuristani, mode: reconstructed, ord: 5, wikt: iir-nur-pro,
+            note: "the common ancestor of the Nuristani languages,
+                   reconstructed in Strand's Nûristânî Etymological
+                   Lexicon (online, 2016), the source Wiktionary's
+                   entries cite; a daughter of Proto-Indo-Iranian
+                   (iir:pro) independent of Proto-Iranian and
+                   Proto-Indo-Aryan. Corpus: the Wiktionary
+                   Proto-Nuristani entries (67 entries in the held
+                   2026-10-30 extraction, descendants in Kati, Ashkun,
+                   Prasun, Waigali and Tregami; the code named 259 times
+                   in all, often as the Nuristani reflex in
+                   Proto-Indo-Iranian descendant trees)"}
+
+  xsc:
+    name: Scythian
+    kind: family
+    parent: ira
+    note: "Wiktionary family xsc (Scythian; parent ira-nei
+           Northeastern Iranian; Module:families read 2026-12-28),
+           holding Saka-Wakhi (xsc-skw) and Sarmatian (xsc-sar). ISO
+           639-3 xsc names the ancient Scythian language of the
+           Pontic steppe, known from names and glosses in Greek
+           sources; Wiktionary reuses the code for the family. The
+           grouping is not settled: Glottolog keeps Saka-Wakhi
+           (saka1303) and Ossetic (osse1245) as separate branches
+           directly under Iranian and has no Scythian node, and
+           Lubotsky ('Scythian elements in Old Iranian', 2002) treats
+           the Scythian of the sources as a dialect cluster. So the
+           node is minted for its reconstruction and draws no member
+           edges: xsc-skw and xsc-sar parent ira directly, and
+           Northeastern Iranian stays prose"
+    stages:
+      pro: {name: Proto-Scythian, mode: reconstructed, ord: 5, wikt: xsc-pro,
+            note: "Wiktionary's reconstruction of the common ancestor of
+                   Saka-Wakhi and Sarmatian, built from Ossetic and
+                   Alanic (Abaev, Osetinskij jazyk i fol'klor I, 1949),
+                   Khotanese (Bailey, Dictionary of Khotan Saka, 1979) and
+                   Scythian names, as its entries cite. Corpus: the
+                   Wiktionary Proto-Scythian entries (62 entries in the
+                   held 2026-10-30 extraction, descendants into Sarmatian,
+                   Saka-Wakhi and Greek loans; the code named 235 times in
+                   all)"}
+
+  xsc-skw:
+    name: Saka-Wakhi
+    kind: family
+    parent: ira
+    glottocode: saka1303
+    note: "Wiktionary family xsc-skw (parent xsc; Module:families read
+           2026-12-28); Glottolog Saka-Wakhi (saka1303) directly under
+           Iranian, holding Saka (Khotanese, Tumshuqese) and Wakhi
+           (wakh1245, ISO wbl). The edge follows Glottolog, not
+           Wiktionary's Scythian node (see xsc). Members here: xsc-sak"
+    stages:
+      pro: {name: Proto-Saka-Wakhi, mode: reconstructed, ord: 5, wikt: xsc-skw-pro,
+            note: "the common ancestor of the Saka languages and Wakhi;
+                   Wiktionary's entries cite Kümmel, Introduction to
+                   Khotan Saka (Jena, 2008). Corpus: the Wiktionary
+                   Proto-Saka-Wakhi entries (5 entries in the held
+                   2026-10-30 extraction, descendants in Wakhi, Khotanese
+                   and Tumshuqese; the code named 170 times in all)"}
+
+  xsc-sak:
+    name: Saka
+    kind: family
+    parent: xsc-skw
+    glottocode: saka1298
+    note: "Wiktionary family xsc-sak (Saka, Sakan; parent xsc-skw;
+           Module:families read 2026-12-28); Glottolog Saka (saka1298)
+           under Saka-Wakhi. The Middle Iranian languages of the Tarim
+           basin's southern and western rims, written in Brahmi:
+           Khotanese and Tumshuqese. Members here: kho, xtq
+           (re-parented from ira:pro 2026-12-28)"
+    stages:
+      pro: {name: Proto-Saka, mode: reconstructed, ord: 5, wikt: xsc-sak-pro,
+            note: "the common ancestor of Khotanese and Tumshuqese,
+                   reached chiefly through their loans into Tocharian:
+                   Wiktionary's entries cite Dragoni, Watañi lāntaṃ:
+                   Khotanese and Tumshuqese loanwords in Tocharian (PhD
+                   Leiden, 2022). Corpus: the Wiktionary Proto-Saka
+                   entries (8 entries in the held 2026-10-30 extraction;
+                   the code named 126 times in all, chiefly as the Saka
+                   source of Tocharian loans)"}
+
+  xsc-sar:
+    name: Sarmatian
+    kind: family
+    parent: ira
+    note: "Wiktionary family xsc-sar (Sarmatian; parent xsc;
+           Module:families read 2026-12-28), holding Alanic (xln) and
+           Ossetian (os); no ISO 639-5 code and no Glottolog node
+           (Glottolog's Ossetic, osse1245, sits directly under Iranian).
+           The Iranian speech of the Sarmatian tribes of the steppe from
+           the late 1st millennium BCE, known from names in Greek and
+           Latin sources and inscriptions (Harmatta, Studies in the
+           History and Language of the Sarmatians, 1970); the Alans
+           were Sarmatian, and Ossetian continues their language — the
+           edge the node carries. Members here: os (re-parented from
+           ira 2026-12-28)"
+    stages:
+      pro: {name: Proto-Sarmatian, mode: reconstructed, ord: 5, wikt: xsc-sar-pro,
+            note: "Wiktionary's reconstructed Sarmatian, mostly personal
+                   and tribal names from the Greek inscriptions of the
+                   Black Sea cities and from Greek and Latin authors
+                   (Aspaurgos, Alanoi), with Alanic and Ossetic
+                   continuations. Corpus: the Wiktionary Proto-Sarmatian
+                   entries (19 entries in the held 2026-10-30 extraction;
+                   the code named 170 times in all)"}
+
+  trk-cmn:
+    name: Common Turkic
+    kind: family
+    parent: trk
+    glottocode: comm1245
+    note: "Wiktionary family trk-cmn (Common Turkic, Shaz Turkic;
+           parent trk; Module:families read 2026-12-28); no ISO 639-5
+           code; Glottolog Common Turkic (comm1245). All of Turkic but
+           the Oghur (Lir) branch of Bulgar and Chuvash, defined by š
+           and z against Oghur l and r; Johanson's subgroups are
+           Southwestern (Oghuz), Northwestern (Kipchak), Southeastern
+           (Karluk) and Northeastern (Siberian) Turkic, with Arghu
+           (Khalaj) apart (Johanson, 'The history of Turkic', in
+           Johanson & Csató, The Turkic Languages, 1998). Members here:
+           otk, trk-kip, trk-ogz (otk and trk-kip re-parented from trk
+           2026-12-28; Old Turkic is z-Turkic, so it belongs here
+           whatever its place among the subgroups)"
+    stages:
+      pro: {name: Proto-Common Turkic, mode: reconstructed, ord: 5, wikt: trk-cmn-pro,
+            note: "the ancestor of the Common Turkic languages after the
+                   Oghur split, the stage behind the 8th-c. runiform
+                   record. Wiktionary keeps no entries for it (0 in the
+                   held 2026-10-30 extraction); the code is named 448
+                   times, as the Common Turkic reflex in Proto-Turkic
+                   descendant trees and as the source of early Turkic
+                   loans in Mongolic, Iranian and Slavic etymologies.
+                   Reference: the Proto-Turkic literature it presupposes
+                   (Clauson's Etymological Dictionary of Pre-Thirteenth-
+                   Century Turkish, 1972; Johanson 1998)"}
+
+  trk-ogz:
+    name: Oghuz
+    kind: family
+    parent: trk-cmn
+    glottocode: oghu1243
+    note: "Wiktionary family trk-ogz (Oghuz, Southwestern Turkic;
+           parent trk-cmn; Module:families read 2026-12-28); no ISO
+           639-5 code; Glottolog Oghuz (oghu1243) under Common Turkic.
+           Turkish, Azerbaijani, Turkmen, Gagauz, Khorasani Turkic and
+           their historical stages — Old Anatolian Turkish and Ottoman
+           — a closely related bloc (Johanson). Members here: ota
+           (re-parented from trk 2026-12-28; tr follows through ota)"
+    stages:
+      pro: {name: Proto-Oghuz, mode: reconstructed, ord: 5, wikt: trk-ogz-pro,
+            note: "the common ancestor of the Oghuz languages, behind
+                   Early Old Oghuz (Wiktionary trk-eog) and the
+                   11th-c. Oghuz forms Maḥmūd al-Kāšġarī records.
+                   Wiktionary keeps no entries for it (0 in the held
+                   2026-10-30 extraction); the code is named 170 times,
+                   as the Oghuz reflex in Proto-Turkic descendant trees
+                   and in Turkish, Azerbaijani and Turkmen etymologies"}
+
+  dru:
+    name: Rukai
+    parent: map
+    glottocode: ruka1240
+    note: "ISO 639-3 dru; Wiktionary dru (Rukai); Glottolog Rukai
+           (ruka1240) directly under Austronesian. A Formosan language
+           of southern Taiwan with six dialects — Budai, Labuan,
+           Tanan, Maga, Tona and Mantauran — the last three divergent
+           from the rest; a primary branch of
+           Austronesian in the Formosan rake, so the edge is map"
+    stages:
+      pro: {name: Proto-Rukai, mode: reconstructed, ord: 5, wikt: dru-pro,
+            note: "the common ancestor of the Rukai dialects,
+                   reconstructed by Li, 'The Internal Relationships of
+                   Rukai' (Bulletin of the Institute of History and
+                   Philology, Academia Sinica 48, 1977), the work
+                   Wiktionary's entries cite beside Blust and Trussel's
+                   Austronesian Comparative Dictionary. Corpus: the
+                   Wiktionary Proto-Rukai entries (86 entries in the held
+                   2026-10-30 extraction; the code named 174 times in
+                   all)"}
+
+  map-ata:
+    name: Atayalic
+    kind: family
+    parent: map
+    glottocode: atay1246
+    note: "Wiktionary family map-ata (parent map; Module:families read
+           2026-12-28); Glottolog Atayalic (atay1246) directly under
+           Austronesian. Atayal (tay) and Seediq (trv) of northern
+           Taiwan, a primary Formosan branch"
+    stages:
+      pro: {name: Proto-Atayalic, mode: reconstructed, ord: 5, wikt: map-ata-pro,
+            note: "the common ancestor of Atayal and Seediq,
+                   reconstructed by Li, 'Reconstruction of
+                   Proto-Atayalic Phonology' (1981; reprinted in
+                   Selected Papers on Formosan Languages, 2004), which
+                   Wiktionary's entries cite; its final voiced stops
+                   survive in the Mayrinax dialect of Atayal. Corpus: the
+                   Wiktionary Proto-Atayalic entries (73 entries in the
+                   held 2026-10-30 extraction, descendants in Atayal and
+                   Seediq; the code named 156 times in all)"}
+
+  poz-msa:
+    name: Malayo-Sumbawan
+    kind: family
+    parent: poz
+    note: "Wiktionary family poz-msa (parent poz; Module:families read
+           2026-12-28); no ISO 639-5 code and no Glottolog node.
+           Adelaar's proposal (2005) joining Sundanese, Madurese and
+           Malayo-Chamic–Bali–Sasak–Sumbawa; rejected by Blust (2010)
+           and Smith (2017) for Greater North Borneo and Western
+           Indonesian, and later partly withdrawn by Adelaar (2019).
+           Minted for its reconstruction, with no member edges:
+           poz-mcm, osn, ban and sas keep their parent poz"
+    stages:
+      pro: {name: Proto-Malayo-Sumbawan, mode: reconstructed, ord: 5, wikt: poz-msa-pro,
+            note: "the reconstruction Wiktionary carries for Adelaar's
+                   subgroup, its forms drawn from Blust and Trussel's
+                   Austronesian Comparative Dictionary as its entries
+                   cite. Corpus: the Wiktionary Proto-Malayo-Sumbawan
+                   entries (19 entries in the held 2026-10-30
+                   extraction, descendants into Malayo-Chamic, Sundanese,
+                   Madurese, Balinese and Sasak; the code named 137 times
+                   in all)"}
+
+  poz-mcm:
+    name: Malayo-Chamic
+    kind: family
+    parent: poz
+    glottocode: mala1554
+    note: "Wiktionary family poz-mcm (parent poz-msa; Module:families
+           read 2026-12-28); Glottolog Malayo-Chamic (mala1554)
+           directly under Malayo-Polynesian. Malayic and Chamic,
+           joined on shared innovations such as the numerals 7–9;
+           Blust (2010) places the pair in Greater North Borneo. The
+           edge follows Glottolog (Malayo-Sumbawan disputed, see
+           poz-msa). Members here: poz-mly, cmc (both re-parented from
+           poz 2026-12-28)"
+    stages:
+      pro: {name: Proto-Malayo-Chamic, mode: reconstructed, ord: 5, wikt: poz-mcm-pro,
+            note: "the common ancestor of Proto-Malayic (poz-mly:pro)
+                   and Proto-Chamic (cmc:pro), placed in western Borneo;
+                   Wiktionary's forms follow Blust and Trussel's
+                   Austronesian Comparative Dictionary. Corpus: the
+                   Wiktionary Proto-Malayo-Chamic entries (18 entries in
+                   the held 2026-10-30 extraction; the code named 125
+                   times in all)"}
+
+  poz-cet:
+    name: Central-Eastern Malayo-Polynesian
+    kind: family
+    parent: poz
+    note: "Wiktionary family poz-cet (parent poz; Module:families read
+           2026-12-28); no ISO 639-5 code and no Glottolog node.
+           Blust's subgroup ('Central and Central-Eastern
+           Malayo-Polynesian', Oceanic Linguistics 32, 1993) joining
+           Central Malayo-Polynesian (the Lesser Sundas and southern
+           Moluccas) with Eastern Malayo-Polynesian; Donohue and Grimes
+           (2008) argue its defining features also occur in western
+           languages and reject it. Minted for its reconstruction, with
+           no member edges: pqe keeps its parent poz"
+    stages:
+      pro: {name: Proto-Central-Eastern Malayo-Polynesian, mode: reconstructed, ord: 5,
+            wikt: poz-cet-pro,
+            note: "Blust's reconstruction for the subgroup, carried in
+                   Blust and Trussel's Austronesian Comparative
+                   Dictionary, the source Wiktionary's entries cite.
+                   Corpus: the Wiktionary entries (18 in the held
+                   2026-10-30 extraction, descendants into Proto-Eastern
+                   Malayo-Polynesian and the Lesser Sunda languages; the
+                   code named 115 times in all)"}
+
+  bnt-ngu:
+    name: Nguni
+    kind: family
+    parent: bnt
+    glottocode: ngun1276
+    note: "Wiktionary family bnt-ngu (parent bnt-bso Southern Bantu;
+           Module:families read 2026-12-28); no ISO 639-5 code;
+           Glottolog Nguni (S.40) (ngun1276) under Southern Bantu.
+           Zulu, Xhosa, Swati, Northern and Southern Ndebele and Phuthi
+           (Guthrie S40), in the Zunda and Tekela divisions (Doke, The
+           Southern Bantu Languages, 1954). Southern Bantu stays prose,
+           the bnt-sab precedent"
+    stages:
+      pro: {name: Proto-Nguni, mode: reconstructed, ord: 5, wikt: bnt-ngu-pro,
+            note: "the common ancestor of the Nguni languages (Ndlovu,
+                   'Comparative Reconstruction of Proto-Nguni
+                   Phonology'; Ownby, Early Nguni History, PhD UCLA,
+                   1985); Wiktionary's entries derive it from Proto-Bantu
+                   forms. Corpus: the Wiktionary Proto-Nguni entries (114
+                   entries in the held 2026-10-30 extraction, descendants
+                   in Swati, Zulu, Xhosa, Phuthi and Ndebele; the code
+                   named 145 times in all)"}
+
+  mkh-ban:
+    name: Bahnaric
+    kind: family
+    parent: aav
+    glottocode: bahn1264
+    note: "Wiktionary family mkh-ban (parent mkh Mon-Khmer;
+           Module:families read 2026-12-28); Glottolog Bahnaric
+           (bahn1264) directly under Austroasiatic. Some thirty-five
+           languages in Glottolog, of the Central Highlands of Vietnam, southern Laos and
+           eastern Cambodia — Bahnar, Sedang, Stieng, Mnong, Koho and
+           others — in North, Central, South and West Bahnaric. Mon-Khmer
+           as a node is not kept: Glottolog and Sidwell set the
+           Austroasiatic branches side by side, as the registry does
+           with mkh-vie, omx and okz"
+    stages:
+      pro: {name: Proto-Bahnaric, mode: reconstructed, ord: 5, wikt: mkh-ban-pro,
+            note: "the common ancestor of the Bahnaric languages:
+                   Sidwell, Proto South Bahnaric (2000), Smith, A
+                   Phonological Reconstruction of Proto-North-Bahnaric
+                   (1972), and Sidwell's 2011 branch reconstructions
+                   that Wiktionary's entries cite branch by branch —
+                   the sources en.wikipedia 'Bahnaric languages' gives. Corpus: the
+                   Wiktionary Proto-Bahnaric entries (26 in the held
+                   2026-10-30 extraction; the code named 140 times in
+                   all, chiefly as the Bahnaric reflex in
+                   Proto-Austroasiatic trees)"}
+
+  mkh-kat:
+    name: Katuic
+    kind: family
+    parent: aav
+    glottocode: katu1271
+    note: "Wiktionary family mkh-kat (parent mkh; Module:families read
+           2026-12-28); Glottolog Katuic (katu1271) directly under
+           Austroasiatic. Katu, Pacoh, Ta'oi, Kuy, Bru and their
+           relatives in central Laos, Vietnam, Thailand and Cambodia.
+           Mon-Khmer stays prose (see mkh-ban)"
+    stages:
+      pro: {name: Proto-Katuic, mode: reconstructed, ord: 5, wikt: mkh-kat-pro,
+            note: "the common ancestor of the Katuic languages: Sidwell,
+                   The Katuic Languages: Classification, Reconstruction
+                   and Comparative Lexicon (Lincom, 2005), the source
+                   en.wikipedia 'Katuic languages' gives for its
+                   reconstructions. Wiktionary keeps no entries for it (0
+                   in the held 2026-10-30 extraction); the code is named
+                   102 times, as the Katuic reflex in Proto-Austroasiatic
+                   and Proto-Mon-Khmer descendant trees"}
+
+  mkh-pal:
+    name: Palaungic
+    kind: family
+    parent: aav
+    glottocode: pala1352
+    note: "Wiktionary family mkh-pal (parent mkh; Module:families read
+           2026-12-28); Glottolog Palaungic (pala1352) under
+           Khasi-Palaung, which stays prose. Palaung, Wa, Lamet, Blang
+           and their relatives of the Shan State, Yunnan and northern
+           Laos and Thailand; Sidwell places the homeland on the
+           Laos–Sipsongpanna border"
+    stages:
+      pro: {name: Proto-Palaungic, mode: reconstructed, ord: 5, wikt: mkh-pal-pro,
+            note: "the common ancestor of the Palaungic languages:
+                   Sidwell, The Palaungic Languages: Classification,
+                   Reconstruction and Comparative Lexicon (Lincom, 2015)
+                   and 'Proto Palaungic Phonology' (2010). Corpus: one
+                   Wiktionary entry in the held 2026-10-30 extraction;
+                   the code is named 100 times, chiefly as the Palaungic
+                   reflex in Proto-Austroasiatic trees"}
+
+  tbq-kuk:
+    name: Kuki-Chin
+    kind: family
+    parent: sit
+    glottocode: kuki1246
+    note: "Wiktionary family tbq-kuk (Kuki-Chin, South-Central
+           Tibeto-Burman; parent sit; Module:families read 2026-12-28);
+           Glottolog Kuki-Chin (kuki1246) under Kuki-Chin-Naga under
+           Sino-Tibetan. Mizo, the Chin languages of Myanmar and the
+           Kuki languages of north-eastern India and
+           Bangladesh — some fifty in Glottolog. The edge is sit, as
+           Wiktionary and Glottolog draw it; Kuki-Chin-Naga and the
+           conventional Tibeto-Burman (tbq) stay prose"
+    stages:
+      pro: {name: Proto-Kuki-Chin, mode: reconstructed, ord: 5, wikt: tbq-kuk-pro,
+            note: "the common ancestor of the Kuki-Chin languages,
+                   reconstructed by VanBik, Proto-Kuki-Chin: A
+                   Reconstructed Ancestor of the Kuki-Chin Languages
+                   (STEDT Monograph 8, Berkeley, 2009), which
+                   Wiktionary's entries cite. Corpus: the Wiktionary
+                   Proto-Kuki-Chin entries (9 in the held 2026-10-30
+                   extraction; the code named 135 times in all, chiefly
+                   as the Kuki-Chin reflex in Proto-Sino-Tibetan
+                   trees)"}
+
+  iro-nor:
+    name: North Iroquoian
+    kind: family
+    parent: iro
+    glottocode: nort2947
+    note: "Wiktionary family iro-nor (parent iro; Module:families read
+           2026-12-28); Glottolog Northern Iroquoian (nort2947). The
+           Iroquoian languages but Cherokee: Mohawk, Oneida, Onondaga,
+           Cayuga, Seneca, Tuscarora, Huron-Wyandot, Susquehannock,
+           Nottoway and Laurentian, ten languages in Glottolog. Members
+           here: none — the daughters carry no registry node yet"
+    stages:
+      pro: {name: Proto-North Iroquoian, mode: reconstructed, ord: 5, wikt: iro-nor-pro,
+            note: "the common ancestor of the Northern Iroquoian
+                   languages; Wiktionary's entries cite Julian, A
+                   History of the Iroquoian Languages (PhD Manitoba,
+                   2010), after Lounsbury and Mithun. Corpus: the
+                   Wiktionary Proto-North Iroquoian entries (65 in the
+                   held 2026-10-30 extraction, descendants in Onondaga,
+                   Seneca, Cayuga, Mohawk and others; the code named 131
+                   times in all)"}
+
+  dra-sdo:
+    name: South Dravidian I
+    kind: family
+    parent: dra-sou
+    glottocode: sout3138
+    note: "Wiktionary family dra-sdo (South Dravidian I; parent dra-sou
+           South Dravidian; Module:families read 2026-12-28); Glottolog
+           South Dravidian I (sout3138) under South Dravidian.
+           Krishnamurti's SD I (The Dravidian Languages, 2003): Tamil,
+           Malayalam, Kannada, Tulu, Kodagu, Irula, Badaga and the
+           Nilgiri languages Toda and Kota. Its intermediates
+           (Tamil-Kannada, Tamil-Malayalam) stay prose. Members here:
+           ta, ml, kn, dra-tkt (re-parented from dra-sou 2026-12-28)"
+    stages:
+      pro: {name: Proto-South Dravidian I, mode: reconstructed, ord: 5, wikt: dra-sdo-pro,
+            note: "the common ancestor of the SD I languages, on the
+                   comparative base of Burrow and Emeneau's Dravidian
+                   Etymological Dictionary (2nd ed., 1984) and
+                   Krishnamurti (2003), the sources Wiktionary's entries
+                   cite (Wiktionary labels it 'Proto-South Dravidian').
+                   Corpus: the Wiktionary entries (100 in the held
+                   2026-10-30 extraction, descendants in Malayalam,
+                   Tamil, Kannada and Tulu; the code named 114 times in
+                   all)"}
+
+  hmx:
+    name: Hmong-Mien
+    kind: family
+    glottocode: hmon1336
+    note: "ISO 639-5 hmx; Wiktionary hmx (Hmong-Mien, Miao-Yao; no
+           parent; Module:families read 2026-12-28); Glottolog
+           Hmong-Mien (hmon1336), a top-level family. Hmongic and
+           Mienic, some forty languages of southern China and the
+           adjoining uplands of Vietnam, Laos and Thailand. Links to
+           Sino-Tibetan or Austroasiatic are claims, so the node is a
+           root. Members here: none — the daughters carry no registry
+           node yet"
+    stages:
+      pro: {name: Proto-Hmong-Mien, mode: reconstructed, ord: 5, wikt: hmx-pro,
+            note: "the common ancestor of the Hmong-Mien languages,
+                   reconstructed by Ratliff, Hmong-Mien Language History
+                   (Pacific Linguistics, 2010), the work Wiktionary's
+                   entries cite. Corpus: the Wiktionary
+                   Proto-Hmong-Mien entries (85 in the held 2026-10-30
+                   extraction; the code named 110 times in all)"}
+
+  alv-yrd:
+    name: Yoruboid
+    kind: family
+    parent: alv
+    glottocode: yoru1244
+    note: "Wiktionary family alv-yrd (parent alv-von Volta-Niger;
+           Module:families read 2026-12-28); Glottolog Yoruboid
+           (yoru1244) under Defoid, Benue-Congo, Volta-Congo. Yoruba,
+           Itsekiri and Igala with their dialect clusters, in
+           south-western Nigeria and Benin (Capo, 'Defoid', in
+           Bendor-Samuel, ed., The Niger-Congo Languages, 1989).
+           Volta-Niger and Defoid stay prose, the alv-fwo shape"
+    stages:
+      pro: {name: Proto-Yoruboid, mode: reconstructed, ord: 5, wikt: alv-yrd-pro,
+            note: "the common ancestor of the Yoruboid languages,
+                   placed near the Niger–Benue confluence and broken up
+                   into Proto-Igala and Proto-Edekiri (the ancestor of
+                   Yoruba and Itsekiri) in the late 1st millennium BCE
+                   (en.wikipedia 'Proto-Yoruboid language', read
+                   2026-12-28). Corpus: the Wiktionary Proto-Yoruboid
+                   entries (105 in the held 2026-10-30 extraction,
+                   descendants in Yoruba, Igala, Ulukwumi, Ife and
+                   Itsekiri; the code named 107 times in all)"}
+
+  tai-swe:
+    name: Southwestern Tai
+    kind: family
+    parent: tai
+    glottocode: sout3184
+    note: "Wiktionary family tai-swe (parent tai-sap Sapa-Southwestern
+           Tai; Module:families read 2026-12-28); Glottolog
+           Southwestern Tai (sout3184), under Sapa-Southwestern and
+           Wenma-Southwestern Tai, which stay prose. Thai, Lao, Shan,
+           Khamti, Ahom, Northern Thai and Tai Nüa
+           (Chamberlain's four-way division, 1975). Members here: th
+           (re-parented from tai 2026-12-28)"
+    stages:
+      pro: {name: Proto-Southwestern Tai, mode: reconstructed, ord: 5, wikt: tai-swe-pro,
+            note: "the common ancestor of the Southwestern Tai languages,
+                   behind the Sukhothai and Ayutthaya inscriptions;
+                   Wiktionary's entries derive it from Pittayaporn's
+                   Proto-Tai (tai:pro). Corpus: 2 Wiktionary entries in
+                   the held 2026-10-30 extraction; the code is named 100
+                   times, as the Southwestern Tai reflex in Proto-Tai
+                   descendant trees"}
 
 # ── Scripts (the ~ axis) ─────────────────────────────────────────────────────
 #

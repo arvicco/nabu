@@ -7,6 +7,13 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-28 (twenty-eighth cut)** — the 2026-12-28 entry:
+  thirty reconstruction stages (seven on existing anchors, twenty-two with
+  new family anchors, Rukai), settled re-parentings in Dravidian, Turkic,
+  Iranian and Malayic, the Jain variety of Māhārāṣṭrī with its Latin-script
+  codemap row, bands on the Old, Middle and New Hittite stages, notes on
+  the Egyptian ladder; 562 anchors, 307 stages, 76 varieties, 428 codemap
+  rows (commit e2c480b).
 - **Retrieved 2026-12-27 (twenty-seventh cut)** — the 2026-12-27 entry:
   myz Classical Mandaic completed (glottocode, band, note); the new
   anchor mid Neo-Mandaic under it; pro Old Occitan and oc Occitan gain

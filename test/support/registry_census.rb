@@ -71,12 +71,16 @@ module Nabu
     # Arabian, Zhang-Zhung and the Phrygian stages, and re-parented the
     # Canaanite, Sabaic and Gaulish anchors and Sanskrit: 531 → 538
     # anchors, 274 → 277 stages, 389 → 390 codemap; the 2026-12-27
-    # twenty-seventh cut added Neo-Mandaic: 538 → 539 anchors).
+    # twenty-seventh cut added Neo-Mandaic: 538 → 539 anchors; the 2026-12-28
+    # twenty-eighth cut carried thirty reconstruction stages with the family
+    # anchors they needed, the Jain variety of Māhārāṣṭrī, bands on the
+    # Hittite stages and notes on the Egyptian ladder: 539 → 562 anchors,
+    # 277 → 307 stages, 75 → 76 varieties, 390 → 428 codemap).
     module RegistryCensus
-      ANCHORS = 539
-      STAGES = 277
-      VARIETIES = 75
-      CODEMAP_ROWS = 390
+      ANCHORS = 562
+      STAGES = 307
+      VARIETIES = 76
+      CODEMAP_ROWS = 428
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [
