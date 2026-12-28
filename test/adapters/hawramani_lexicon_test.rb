@@ -224,13 +224,14 @@ class HawramaniLexiconTest < Minitest::Test
       assert_requested :get, "#{BASE}/#{QALAM}/", times: 1
       ledger = JSON.parse(File.read(File.join(dir, ".hawramani-lexicon-crawl.json")))
       assert_equal 16, ledger["denied"].size
-      assert_equal ["%d8%a7%d9%84%d9%82%d9%86%d9%91"], ledger["no-entry"], "a 200 that is no entry post"
+      assert_empty ledger["no-entry"], "a 200 that is no entry post is no verdict"
       assert_empty ledger["server-error"]
-      assert_equal ["%d8%a7%d9%84%d9%82%d9%84%d8%b9"], ledger.fetch(Nabu::PacedCrawl::UNSERVED).keys,
-                   "a persistent 5xx: recorded not served, asked again at the next sync"
+      assert_equal %w[%d8%a7%d9%84%d9%82%d9%84%d8%b9 %d8%a7%d9%84%d9%82%d9%86%d9%91],
+                   ledger.fetch(Nabu::PacedCrawl::UNSERVED).keys.sort,
+                   "a persistent 5xx and a 200 that is no entry post: recorded not served, asked again next sync"
       refs = adapter(components: %w[risalat-al-khatt kashshaf-istilahat]).discover(dir).to_a
       assert_equal [{ "component" => "risalat-al-khatt", "listed" => 17, "held" => 1, "refused" => 16 },
-                    { "component" => "kashshaf-istilahat", "listed" => 3, "held" => 1, "refused" => 1 }],
+                    { "component" => "kashshaf-istilahat", "listed" => 3, "held" => 1, "refused" => 0 }],
                    refs.map(&:metadata)
     end
   end
@@ -311,6 +312,24 @@ class HawramaniLexiconTest < Minitest::Test
       end
     end
     adapter(slice: slice, components: %w[lisan-al-arab]).entry_crawl(dir)
+  end
+
+  # The lane has no empty verdict: a 200 that is no entry post is not served.
+  def paced_crawl_empty_answer? = false
+
+  # The 37 posts the first read ledgered timeout-stuck are asked again
+  # once (STUCK_RELEASE); one that times out again stays ledgered.
+  def test_the_timeout_stuck_posts_are_asked_again_once
+    Dir.mktmpdir do |dir|
+      engine = paced_crawl_engine(dir: dir, ids: %w[a b c], slice: 3, script: ->(id) { id == "b" ? :timeout : :ok })
+      File.write(engine.ledger_path, JSON.generate("denied" => [], "no-entry" => [], "timeout-stuck" => %w[a b],
+                                                   "server-error" => []))
+      engine.slice!
+      ledger = JSON.parse(File.read(engine.ledger_path))
+      assert_equal ["b"], ledger["timeout-stuck"], "a, asked again, was served; b timed out again"
+      assert_equal "timeout-stuck-2026-12", ledger.fetch("released").keys.first
+      assert File.file?(File.join(dir, "entries", "a.html.gz"))
+    end
   end
 
   def paced_crawl_hold!(dir, id)

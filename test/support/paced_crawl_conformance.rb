@@ -329,8 +329,10 @@ module PacedCrawlConformance
       assert_match(/3 request\(s\) in .*; ~3 slice\(s\) of 3 to the end of the cone/, text)
       last = pc_ledger_on_disk(engine).fetch(Nabu::PacedCrawl::LAST_SLICE)
       assert_equal %w[yield 3 3], [last["classification"], last["ok"].to_s, last["attempted"].to_s]
-      assert_equal pc_doc(engine.spec).keys.sort, (pc_ledger_on_disk(engine).keys - [Nabu::PacedCrawl::LAST_SLICE]).sort,
-                   "the ledger keeps its codec's shape (flat: one array of ids per class), beside last_slice"
+      engine_owned = [Nabu::PacedCrawl::LAST_SLICE, Nabu::PacedCrawl::RELEASED]
+      assert_equal pc_doc(engine.spec).keys.sort, (pc_ledger_on_disk(engine).keys - engine_owned).sort,
+                   "the ledger keeps its codec's shape (flat: one array of ids per class), beside the engine's " \
+                   "own last_slice and released sections"
     end
   end
 
