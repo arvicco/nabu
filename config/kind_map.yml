@@ -39,6 +39,22 @@ sources:
       "Milestone": boundary/milestone            # 1
       "Graffito": mark/graffito                  # 1 ("Graffito?" — the global ? strip)
       "Topos-inscription": mark/ownership        # 1 — a reserved-place mark (the edh seat fold)
+  ainu-ud:            # each work's genre, set by the adapter (metadata genre); dry parse
+    #                   2026-12-28 of the five Ainu files: 13 documents
+    metadata: genre
+    map:
+      "kamuy yukar": literary/narrative/myth   # 1 — Chiri's Ainu Shin'yōshū: the songs of the
+      #                                          gods, sung in the god's own voice (the owl, the
+      #                                          fox, the salmon's master) — sacred narrative
+      "conversation dictionary": lexical/glossary  # 1 — Jimbo & Kanazawa 1898: a Japanese
+      #                                          headword or phrase and its Ainu, entry by entry
+      "dictionary appendix texts": lexical     # 1 — Dobrotvorsky's appendix: specimen sentences
+      #                                          printed as language samples to his dictionary
+      "moral primer": literary/wisdom          # 1 — the Gorin meigi-kai: instruction in the five
+      #                                          Confucian relationships, rendered into Ainu
+      "museum publication": scholarly          # 9 — the National Ainu Museum's guidebook and
+      #                                          exhibition booklets: expository prose on Ainu
+      #                                          history, language and culture
   alim:               # the record's own genre label (book_type_s, else genere_s; the charters
     #                   carry the archive's section name). Counts = the 2026-12-24 metadata
     #                   census of all 7,439 records (works 785, 6 labelless; charters 6,654).

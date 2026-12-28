@@ -92,6 +92,10 @@ module Nabu
           "africa-pd" => :structured, # P124-1: each work's edition year (the slavistics-pd
           #                             mold); the imprint rides "imprint" — no place claim
           "agricola" => :structured, # the Korp text's text_datefrom/text_dateto — the work's print year
+          "ainu-ud" => :structured, # each work's own year from upstream's # doc line (the 1898
+          #                           dictionary, Chiri 1923, Dobrotvorsky 1875, the museum's
+          #                           2020–2024 publications), class composition; the Kaga
+          #                           manuscript's century band (class artifact); place = imprint
           "aio" => :structured, # P154: the inscription page's Date field (archon years, ranges,
           #                       centuries — AioDate); place = the Pleiades-linked Original
           #                       location/Findspot. The axis fields ride ONE document per

@@ -1485,3 +1485,18 @@ dictionary_date_bands:
     codes: [en, fra]
     field: lexicon_year
     parent_anchor_fallback: true
+
+  # ── ainu-ud: Dobrotvorsky's Ainu–Russian dictionary (Kazan, 1875) is a
+  # record of Sakhalin Ainu — the registry's own ain/sak note names it
+  # ("Recorded by Dobrotvorsky (Ainu–Russian dictionary, 1875)"). The
+  # adapter carries the `dialect` facet "Sakhalin Ainu" on that one
+  # document (the eight appendix sentences); the other works are Hokkaido
+  # Ainu, which the registry holds as the bare anchor. Tier approximation:
+  # the file itself names no dialect, the claim is the book's.
+  - id: ainu-ud-dialect
+    tier: approximation
+    sources: [ainu-ud]
+    code: ain
+    facet: dialect
+    map:
+      "Sakhalin Ainu": "ain/sak"

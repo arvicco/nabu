@@ -1,0 +1,34 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Documented selections of whole sentence blocks (a fresh fetch returns the
+# FULL files), so adapter_test stays null — a fresh-copy re-run would
+# false-fail the count assertions.
+source: ainu-ud
+adapter_test:
+retrieved: "2026-12-28"
+files:
+  - path: ain_kanazawa-ud-train.conllu
+    url: https://raw.githubusercontent.com/KoichiYasuoka/UD-Ainu/16e578aa0f821370bb37296c96ae4fbc3ba152f1/ain_kanazawa-ud-train.conllu
+    whole: false
+    trim: blocks 0-24 and 487-503 of 3,884 (pages 1, 2 and 35 whole), byte-verbatim (README)
+  - path: ain_syos-ud-test.conllu
+    url: https://raw.githubusercontent.com/KoichiYasuoka/UD-Ainu/16e578aa0f821370bb37296c96ae4fbc3ba152f1/ain_syos-ud-test.conllu
+    whole: false
+    trim: blocks 0 1 62 63 64 100 101 102 103 of 104, byte-verbatim (README)
+  - path: ain_kagake-ud-test.conllu
+    url: https://raw.githubusercontent.com/KoichiYasuoka/UD-Ainu/16e578aa0f821370bb37296c96ae4fbc3ba152f1/ain_kagake-ud-test.conllu
+    whole: false
+    trim: blocks 0 1 2 3 13 14 of 82, byte-verbatim (README)
+  - path: ain_cyrillic-ud-test.conllu
+    url: https://raw.githubusercontent.com/KoichiYasuoka/UD-Ainu/16e578aa0f821370bb37296c96ae4fbc3ba152f1/ain_cyrillic-ud-test.conllu
+    whole: true
+    trim: none
+  - path: ain_nam-ud-test.conllu
+    url: https://raw.githubusercontent.com/KoichiYasuoka/UD-Ainu/16e578aa0f821370bb37296c96ae4fbc3ba152f1/ain_nam-ud-test.conllu
+    whole: false
+    trim: blocks 0-4, 68-83, 144-150, 209-211 of 253, byte-verbatim (README)
+  - path: ja_syos-ud-test.conllu
+    url: https://raw.githubusercontent.com/KoichiYasuoka/UD-Ainu/16e578aa0f821370bb37296c96ae4fbc3ba152f1/ja_syos-ud-test.conllu
+    whole: false
+    trim: block 0 of 41 (the rejected grain's specimen), byte-verbatim (README)
