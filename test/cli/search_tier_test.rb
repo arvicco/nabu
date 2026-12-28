@@ -26,7 +26,7 @@ class SearchTierCliTest < Minitest::Test
     Nabu::Config.define_singleton_method(:load, original)
   end
 
-  def with_library(&)
+  def with_library(fuzzy_slugs: nil, &)
     Dir.mktmpdir("nabu-tier-search") do |root|
       sources = File.join(root, "sources.yml")
       File.write(sources, <<~YAML)
@@ -47,7 +47,8 @@ class SearchTierCliTest < Minitest::Test
       Nabu::Store.setup!(catalog)
       seed(catalog)
       fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
-      Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, alignments: nil)
+      Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, alignments: nil,
+                                    **(fuzzy_slugs ? { fuzzy_slugs: fuzzy_slugs } : {}))
       fulltext.disconnect
       catalog.disconnect
       stub_load(config, &)
@@ -76,6 +77,28 @@ class SearchTierCliTest < Minitest::Test
       assert_match(/searched the core library/, out)
       assert_match(/the print tier also has matches \(the printed books of 1500–1800\)/, out,
                    "a short page probes the other tier once")
+    end
+  end
+
+  # A scoped lane whose own index holds a print source reads the core by
+  # leaving that source out, never by naming every core source in an OR
+  # (TierScope.scoped_read) — here the fuzzy lane over both tiers.
+  def test_a_scoped_lane_holding_a_print_source_leaves_it_out_of_the_core_read
+    with_library(fuzzy_slugs: %w[books poems]) do
+      seen = []
+      original = Nabu::Query::Fuzzy.instance_method(:run)
+      Nabu::Query::Fuzzy.define_method(:run) do |fragment, **kwargs|
+        seen << kwargs.slice(:sources, :exclude_sources)
+        original.bind_call(self, fragment, **kwargs)
+      end
+      begin
+        out, = run_cli(%w[search rumque --fuzzy])
+      ensure
+        Nabu::Query::Fuzzy.define_method(:run, original)
+      end
+      assert_match(/urn:nabu:poems:d:1/, out)
+      refute_match(/urn:nabu:books:/, out)
+      assert_equal({ sources: nil, exclude_sources: %w[books] }, seen.first)
     end
   end
 

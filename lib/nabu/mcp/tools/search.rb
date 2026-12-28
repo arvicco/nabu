@@ -616,8 +616,8 @@ module Nabu
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane = { lang: args["lang"], license: license, from: from, to: to, place: place, date_basis: date_basis,
                  facets: facets.empty? ? nil : facets, source: source }
-        in_tier = tier_lane_sources(tier, Array(searcher.scope), sources)
-        results = in_tier == [] ? [] : searcher.run(fragment, **lane, sources: in_tier, limit: limit + 1)
+        read = tier_lane_read(tier, Array(searcher.scope), sources)
+        results = read[:sources] == [] ? [] : searcher.run(fragment, **lane, **read, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         shown = results.first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
@@ -633,8 +633,8 @@ module Nabu
         }
         payload = with_tier(payload, lane_tier_record(tier, catalog, short: results.size < limit,
                                                                      source: source) do |other|
-          across = tier_lane_sources(other, Array(searcher.scope), sources)
-          across != [] && searcher.run(fragment, **lane, sources: across, limit: 1).any?
+          across = tier_lane_read(other, Array(searcher.scope), sources)
+          across[:sources] != [] && searcher.run(fragment, **lane, **across, limit: 1).any?
         end)
         # Present-only: how a starred fragment was read (Query::Pattern).
         payload[:pattern] = searcher.pattern_note if searcher.pattern_note
@@ -664,7 +664,7 @@ module Nabu
                                                        translation_sources: edition_slugs)
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane_slugs = Array(searcher.scope).map(&:first)
-        lane_sources = tier_lane_sources(tier, lane_slugs, sources)
+        lane_read = tier_lane_read(tier, lane_slugs, sources)
         edition_sources = tier_lane_sources(tier, edition_slugs, sources)
         edition_scope = []
         edition_scope = editions.scope(lang: args["lang"], source: source, sources: edition_sources) unless
@@ -672,7 +672,7 @@ module Nabu
         filters = { lang: args["lang"], license: license, source: source, limit: limit + 1 }
         lane_missing = nil
         begin
-          results = lane_sources == [] ? [] : searcher.run(query, **filters, sources: lane_sources)
+          results = lane_read[:sources] == [] ? [] : searcher.run(query, **filters, **lane_read)
         rescue Query::TranslationSearch::IndexMissing => e
           lane_missing = e.message
           results = []
@@ -707,10 +707,10 @@ module Nabu
         payload[:lane_missing] = lane_missing if lane_missing
         record = lane_tier_record(tier, catalog, short: (results + edition_results).size < limit,
                                                  source: source) do |other|
-          across = tier_lane_sources(other, lane_slugs, sources)
+          across = tier_lane_read(other, lane_slugs, sources)
           across_editions = tier_lane_sources(other, edition_slugs, sources)
           probe = filters.merge(limit: 1)
-          (across != [] && !lane_missing && searcher.run(query, **probe, sources: across).any?) ||
+          (across[:sources] != [] && !lane_missing && searcher.run(query, **probe, **across).any?) ||
             (across_editions != [] && editions.run(query, **probe, sources: across_editions).any?)
         end
         json(with_tier(payload, record))
@@ -759,17 +759,8 @@ module Nabu
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane = { lang: args["lang"], license: license, source: source }
         lane_slugs = Array(searcher.scope).map(&:first)
-        excluded = []
-        if tier
-          excluded = Query::TierScope.scoped_exclusion(tier, resolve(@registry).tier_slugs("print"), lane_slugs,
-                                                       sources)
-        end
-        in_tier = excluded.empty? ? tier_lane_sources(tier, lane_slugs, sources) : sources
-        results = if in_tier == []
-                    []
-                  else
-                    searcher.run(query, **lane, sources: in_tier, exclude_sources: excluded, limit: limit + 1)
-                  end
+        read = tier_lane_read(tier, lane_slugs, sources)
+        results = read[:sources] == [] ? [] : searcher.run(query, **lane, **read, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         shown = results.first(limit)
         slugs = sources_by_urn(catalog, shown.map(&:urn))
@@ -785,8 +776,8 @@ module Nabu
         }
         json(with_tier(payload, lane_tier_record(tier, catalog, short: results.size < limit,
                                                                 source: source) do |other|
-          across = tier_lane_sources(other, lane_slugs, sources)
-          across != [] && searcher.run(query, **lane, sources: across, limit: 1).any?
+          across = tier_lane_read(other, lane_slugs, sources)
+          across[:sources] != [] && searcher.run(query, **lane, **across, limit: 1).any?
         end))
       rescue Query::AnnotationSearch::IndexMissing => e
         note(e.message)
@@ -810,8 +801,8 @@ module Nabu
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane = { lang: args["lang"], license: license, source: source }
         lane_slugs = Array(searcher.scope).map(&:first)
-        in_tier = tier_lane_sources(tier, lane_slugs, sources)
-        results = in_tier == [] ? [] : searcher.run(gloss, **lane, sources: in_tier, limit: limit + 1)
+        read = tier_lane_read(tier, lane_slugs, sources)
+        results = read[:sources] == [] ? [] : searcher.run(gloss, **lane, **read, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         payload = {
           matches: results.first(limit).map do |result|
@@ -826,8 +817,8 @@ module Nabu
         }
         json(with_tier(payload, lane_tier_record(tier, catalog, short: results.size < limit,
                                                                 source: source) do |other|
-          across = tier_lane_sources(other, lane_slugs, sources)
-          across != [] && searcher.run(gloss, **lane, sources: across, limit: 1).any?
+          across = tier_lane_read(other, lane_slugs, sources)
+          across[:sources] != [] && searcher.run(gloss, **lane, **across, limit: 1).any?
         end))
       rescue Query::GlossSearch::IndexMissing => e
         note(e.message)

@@ -172,6 +172,17 @@ module Query
                    "the same fragment in a literary passage stays invisible to --fuzzy"
     end
 
+    # The tier's core read of a lane holding a print source leaves that
+    # source out (TierScope.scoped_read), on the catalogue side.
+    def test_excluded_sources_are_left_out
+      make_passage(make_document, urn: "urn:d:pap:1", text: "στρατηγος", sequence: 0)
+      make_passage(make_document(source: @literary), urn: "urn:d:lit:1", text: "στρατηγος", sequence: 0)
+      rebuild!(fuzzy_slugs: %w[pap lit])
+
+      assert_equal %w[urn:d:lit:1 urn:d:pap:1], fuzzy_run("ρατηγ").map(&:urn).sort
+      assert_equal %w[urn:d:lit:1], fuzzy_run("ρατηγ", exclude_sources: %w[pap]).map(&:urn)
+    end
+
     # -- the facet filter composes (P17-2) --------------------------------------
 
     def test_facet_filter_composes_with_fuzzy

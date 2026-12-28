@@ -74,6 +74,15 @@ module Query
       refute_empty search.run("king", sources: %w[tlhdig achemenet])
     end
 
+    # The tier's core read leaves a print source out inside the MATCH.
+    def test_excluded_sources_are_left_out_inside_the_index
+      build!
+      assert_includes search.run("king", exclude_sources: %w[tlhdig]).map(&:source), "achemenet"
+      hits = search.run("king", exclude_sources: %w[achemenet])
+      refute_empty hits
+      refute_includes hits.map(&:source), "achemenet"
+    end
+
     def test_operator_shaped_input_is_matched_literally_never_an_fts_error
       build!
       assert_kind_of Array, search.run("king NOT")

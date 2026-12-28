@@ -122,10 +122,12 @@ module Nabu
       # — a fragmentary formula scoped `--type epitaph` is the designed use —
       # plus +source+ (P22-1) on the source slug and +loans+ (P34-2) on the
       # passage's stored loan-code counts, and +date_basis+ (P122-1) on the
-      # class of the document's primary dated row. Raises QueryTooShort
-      # below the trigram floor.
+      # class of the document's primary dated row, and +exclude_sources+
+      # (slugs left out on the catalogue side — the index tier's core read
+      # of a lane holding print sources, TierScope.scoped_read). Raises
+      # QueryTooShort below the trigram floor.
       def run(fragment, lang: nil, license: nil, limit: 20, from: nil, to: nil, place: nil, facets: nil,
-              source: nil, sources: nil, loans: nil, date_basis: nil)
+              source: nil, sources: nil, loans: nil, date_basis: nil, exclude_sources: nil)
         @incomplete_hint = nil
         @pattern_note = nil
         pattern = Pattern.fragment(fragment)
@@ -142,14 +144,14 @@ module Nabu
         rows = catalog_rows(verified.map(&:first), lang: lang, license: license,
                                                    from: from, to: to, place: place, facets: facets,
                                                    source: source, sources: sources, loans: loans,
-                                                   date_basis: date_basis)
+                                                   date_basis: date_basis, exclude_sources: exclude_sources)
                .to_h { |row| [row.fetch(:passage_id), row] }
         page = verified.filter_map { |id, folded, match| [rows[id], folded, match] if rows[id] }
                        .first(limit)
         note_page_completeness(
           window_exhausted: hits.size >= inner_limit,
           filters_active: [lang, license, from, to, place, source, loans, date_basis].compact.any? ||
-            (facets || {}).any? || Array(sources).any?,
+            (facets || {}).any? || Array(sources).any? || Array(exclude_sources).any?,
           page_size: page.size, limit: limit
         )
         page.map { |row, folded, match| build_result(row, folded, match) }

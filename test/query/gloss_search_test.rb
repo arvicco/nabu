@@ -55,6 +55,9 @@ module Query
     def test_filters_ride_inside_the_match
       assert(searcher.run("king", source: "bhsa").all? { |r| r.source == "bhsa" })
       assert(searcher.run("king", sources: %w[achemenet]).all? { |r| r.source == "achemenet" })
+      excluded = searcher.run("king", exclude_sources: %w[achemenet])
+      refute_empty excluded
+      refute(excluded.any? { |r| r.source == "achemenet" }, "an excluded source is left out inside the match")
       assert_equal %w[arc], searcher.run("king", source: "bhsa", lang: "arc").map(&:language)
       assert_empty searcher.run("könig", license: "open")
       refute_empty searcher.run("könig", license: "nc")

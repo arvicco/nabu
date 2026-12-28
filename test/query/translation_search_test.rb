@@ -70,6 +70,15 @@ module Query
       refute_empty search.run("merodach", sources: %w[cdli ebl])
     end
 
+    # The tier's core read of a lane holding a print source leaves that
+    # source out inside the MATCH (TierScope.scoped_read).
+    def test_excluded_sources_are_left_out_inside_the_index
+      build!
+      assert_empty search.run("merodach", exclude_sources: %w[cdli])
+      refute_empty search.run("brothers", exclude_sources: %w[cdli])
+      assert_empty search.run("brothers", lang: "cop", exclude_sources: %w[coptic-scriptorium])
+    end
+
     def test_license_filters_catalog_side
       build!
       assert_empty search.run("brothers", license: "open")
