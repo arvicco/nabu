@@ -46,26 +46,30 @@ module Nabu
       DEFAULT_MEASURE = "logdice"
       # const: node passages read before a seeded sample is drawn — sized to the reader budget (about 1 s of tokenizing)
       NODE_CAP = 2_000
-      # const: characters of node passages tokenized before the sample stops — about 0.6 s of tokenizing
-      CHAR_BUDGET = 2_500_000
+      # const: characters of node passages tokenized before the sample stops — about 0.25 s of tokenizing
+      CHAR_BUDGET = 1_000_000
       # const: the seed a sample uses when none is named — any fixed number, so a run repeats
       DEFAULT_SEED = 1
       # const: scope passages sampled to find the common words — a speed choice
-      SCOPE_SAMPLE = 4_000
+      SCOPE_SAMPLE = 2_000
       # const: occurrences in the scope sample from which a total is estimated — a speed choice
       COMMON = 25
+      # const: seconds the exact totals of the shown rows may take before the rest stay estimated — the reader budget
+      EXACT_BUDGET = 1.5
       # const: a node's occurrences in the scope sample from which its lines are the sample's own — a speed choice
-      NODE_COMMON = 400
+      NODE_COMMON = 100
 
       Row = Data.define(:word, :together, :passages, :total, :total_exact, :score)
 
       Result = Data.define(:status, :word, :term, :scope, :left, :right, :measure, :min, :node_passages,
                            :read_passages, :seed, :node_count, :size, :scope_passages, :rows, :candidates,
-                           :estimated, :node_from_sample, :seconds) do
+                           :estimated, :node_from_sample, :exact_cut, :sample_passages, :seconds) do
         def sampled? = read_passages < node_passages
       end
 
-      def initialize(scope:, cap: NODE_CAP, char_budget: CHAR_BUDGET, scope_sample: SCOPE_SAMPLE, common: COMMON)
+      def initialize(scope:, cap: NODE_CAP, char_budget: CHAR_BUDGET, scope_sample: SCOPE_SAMPLE, common: COMMON,
+                     exact_budget: EXACT_BUDGET)
+        @exact_budget = exact_budget
         @scope = scope
         @cap = cap
         @char_budget = char_budget
@@ -74,7 +78,7 @@ module Nabu
       end
 
       def run(word, left: DEFAULT_WINDOW, right: DEFAULT_WINDOW, min: DEFAULT_MIN, measure: DEFAULT_MEASURE,
-              limit: DEFAULT_LIMIT, seed: DEFAULT_SEED)
+              limit: DEFAULT_LIMIT, seed: DEFAULT_SEED, exact: false)
         started = clock
         measure = measure.to_s.downcase
         unless Association::COLLOCATION_MEASURES.include?(measure)
@@ -116,12 +120,15 @@ module Nabu
           f_xy = count * scale
           Association.collocation(measure, f_xy: f_xy, f_x: node_count.value, f_y: [f_y, f_xy].max, words: size.value)
         end
-        rows = ranked(candidates, frequency, whole, share, score, limit).map do |collocate, total|
-          Row.new(word: collocate, together: candidates[collocate], passages: passages[collocate], total: total.value,
+        rows = ranked(candidates, frequency, whole, share).map do |collocate, total|
+          floor = total.exact ? total.value : [total.value, (candidates[collocate] * scale).ceil].max
+          Row.new(word: collocate, together: candidates[collocate], passages: passages[collocate], total: floor,
                   total_exact: total.exact, score: score.call(candidates[collocate], total.value))
         end
-        rows = rows.sort_by { |row| [-row.score, -row.together, row.word] }
-        Result.new(status: :ok, term: term, node_passages: node_passages, read_passages: read.size,
+        rows = rows.sort_by { |row| [-row.score, -row.together, row.word] }.first(limit)
+        rows, counted = exact_rows(rows, score, clock) if exact
+        Result.new(exact_cut: exact && !counted, sample_passages: sample.size, status: :ok, term: term,
+                   node_passages: node_passages, read_passages: read.size,
                    node_count: node_count, size: size, scope_passages: @scope.passage_count, rows: rows.first(limit),
                    candidates: candidates.size, estimated: rows.first(limit).count { |row| !row.total_exact },
                    node_from_sample: common, seconds: clock - started, **head)
@@ -132,6 +139,7 @@ module Nabu
       def empty(status, head, started)
         Result.new(status: status, term: head[:term], node_passages: 0, read_passages: 0, node_count: nil,
                    size: nil, scope_passages: nil, rows: [], candidates: 0, estimated: 0, node_from_sample: false,
+                   exact_cut: false, sample_passages: 0,
                    seconds: clock - started,
                    **head.except(:term))
       end
@@ -178,36 +186,33 @@ module Nabu
         [together, passages]
       end
 
-      # [[collocate, WordScope::Count]] for every candidate that can reach
-      # the shown rows. A collocate common in the scope sample is estimated
-      # (class note); everything is exact when the sample is the whole
-      # scope. For the rest the exact count is read in the order of the
-      # best score each could have (its total no lower than its
-      # co-occurrences), and the reading stops once +limit+ exact or
-      # estimated rows score above the best any unread collocate could —
-      # every measure falls as f_y grows, so the rows shown are the rows a
-      # count of every candidate would show.
-      def ranked(candidates, frequency, whole, share, score, limit)
-        known = {}
-        open = []
-        candidates.each do |collocate, count|
-          if whole
-            known[collocate] = WordScope::Count.new(value: frequency[collocate], exact: true)
-          elsif frequency[collocate] >= @common
-            known[collocate] = WordScope::Count.new(value: (frequency[collocate] * share).round, exact: false)
-          else
-            open << [collocate, score.call(count, 0)]
-          end
+      # [[collocate, WordScope::Count]] for every candidate: from the scope
+      # sample (its count there times the scope's passages over the
+      # sample's, flagged as an estimate), exact when the sample is the
+      # whole scope.
+      def ranked(candidates, frequency, whole, share)
+        candidates.keys.map do |collocate|
+          [collocate, WordScope::Count.new(value: whole ? frequency[collocate] : (frequency[collocate] * share).round,
+                                           exact: whole)]
         end
-        best = known.map { |collocate, total| score.call(candidates[collocate], total.value) }.sort.reverse
-        open.sort_by { |collocate, ceiling| [-ceiling, collocate] }.each do |collocate, ceiling|
-          break if best.size >= limit && ceiling <= best[limit - 1]
+      end
 
-          total = @scope.term_count(collocate)
-          known[collocate] = total
-          best = (best << score.call(candidates[collocate], total.value)).sort.reverse
+      # The shown rows with their totals counted exactly, while the time
+      # budget lasts ([rows, every row counted?]).
+      def exact_rows(rows, score, started_exact)
+        done = true
+        counted = rows.map do |row|
+          next row if row.total_exact
+
+          if clock - started_exact > @exact_budget
+            done = false
+            next row
+          end
+
+          total = @scope.term_count(row.word)
+          row.with(total: total.value, total_exact: true, score: score.call(row.together, total.value))
         end
-        known.to_a
+        [counted.sort_by { |row| [-row.score, -row.together, row.word] }, done]
       end
 
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)

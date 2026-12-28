@@ -128,6 +128,19 @@ module Query
       assert_equal :unattested, Nabu::Query::WordCollocates.new(scope: scope(lang: "lat")).run("mare").status
     end
 
+    # A scope read through a one-passage sample: every total an estimate
+    # until --exact counts the shown rows (magnus 3, exact).
+    def test_collocates_estimate_totals_until_exact
+      seed
+      sampled = Nabu::Query::WordCollocates.new(scope: scope(lang: "lat"), scope_sample: 1)
+      estimated = sampled.run("rex", min: 1)
+      assert_operator estimated.estimated, :positive?
+      exact = sampled.run("rex", min: 1, exact: true)
+      assert_equal 0, exact.estimated
+      refute exact.exact_cut
+      assert_equal 3, exact.rows.find { |row| row.word == "magnus" }.total
+    end
+
     # A = source one (rex 2, magnus 2, et 1, pater 1; 6 words),
     # B = source two (magnus 1, mons 1, et 3; 5 words). rex a 2, b 0:
     # E1 = 2·6/11, E2 = 2·5/11; G² = 2·2·ln(11/6) = 2.424543; log ratio
