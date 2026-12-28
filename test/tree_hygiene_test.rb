@@ -42,7 +42,9 @@ class TreeHygieneTest < Minitest::Test
     63 => "reserved for the dictionary meaning lane, which lives in the fulltext file and needs no catalog migration",
     66 => "reserved for parallel work that shipped without a catalog migration",
     78 => "reserved for parallel work that shipped without a catalog migration",
-    79 => "reserved for parallel work that shipped without a catalog migration"
+    79 => "reserved for parallel work that shipped without a catalog migration",
+    81 => "reserved for parallel work that shipped without a catalog migration",
+    84 => "reserved for parallel work that shipped without a catalog migration"
   }.freeze
 
   # Anchor: two lanes each minted the same next migration number; the
