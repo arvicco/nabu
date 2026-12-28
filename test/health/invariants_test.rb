@@ -844,6 +844,20 @@ class InvariantsTest < Minitest::Test
     refute_match(/tianyige/, finding&.message.to_s, "the reign keys are declared consumed")
   end
 
+  # The ore census of 2026-12-28: holding towns, lineage and machinery
+  # are declared, the real ore projects through the facet map.
+  def test_ore_census_of_december_declares_holdings_and_maps_the_real_ore
+    exempt = Nabu::Health::Invariants::MINING_EXEMPT
+    assert_match(/holding library/, exempt.dig("edb", "repository_settlement").to_s)
+    assert_match(/ownership history/, exempt.dig("betamasaheft-manuscripts", "provenance").to_s)
+    assert_match(/onomastic/, exempt.dig("pnm", "origin_note").to_s)
+    facet_map = Nabu::FacetMap.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "facet_map.yml"))
+    { "koenigsfelden" => "material", "drat" => "period", "belgu" => "material",
+      "my-wikisource" => "period" }.each do |slug, field|
+      assert_includes facet_map.fields_for(slug).keys, field, slug
+    end
+  end
+
   def test_mining_exempt_entries_each_carry_a_reason
     Nabu::Health::Invariants::MINING_EXEMPT.each do |slug, keys|
       assert_kind_of Hash, keys, "#{slug}: exemptions are key => reason"

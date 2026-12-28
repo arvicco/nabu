@@ -248,6 +248,12 @@ module Nabu
       PERSEUS_IMPRINT_PLACE = "the printed edition's imprint place (Oxford, Leipzig, London) — " \
                               "edition lineage the citation names, not the text's origin"
 
+      HOLDING_PLACE = "the holding library's town — a present location, never the text's " \
+                      "origin (the rundata origin-axis stance)"
+
+      LINEAR_A_TABLET = "locates the TABLET the record describes, declared unplaced in the " \
+                        "source's posture — the held sigla documents carry the sites"
+
       MINING_EXEMPT = {
         "aclt" => { "region" => "find-region LABEL (Karkamiš, Tabal …) mined as the region " \
                                 "facet; gazetteer resolution via nabu-places is a recorded " \
@@ -517,7 +523,103 @@ module Nabu
                                            "a second place claim",
                              "genre_he" => "the Hebrew spelling of the category/subcategory, " \
                                            "which projects via the kind folds — a display " \
-                                           "mirror, not a second genre claim" }
+                                           "mirror, not a second genre claim" },
+        # The ore census of 2026-12-28 (live values sampled per key): the
+        # keys below are holding places, edition lineage, fetch machinery,
+        # qualifiers of a date already projected, or consumed by a lane
+        # whose row cannot trace by value. The real ore it found projects
+        # through config/facet_map.yml instead.
+        "edb" => { "repository_settlement" => HOLDING_PLACE },
+        "comma" => { "holding_place" => HOLDING_PLACE },
+        "castilian-htr" => { "holding_place" => HOLDING_PLACE },
+        "htromance-latin" => { "holding_place" => HOLDING_PLACE },
+        "htromance-spain" => { "holding_place" => HOLDING_PLACE },
+        "htromance-italian" => { "holding_place" => HOLDING_PLACE },
+        "cremma-medieval" => { "holding_place" => HOLDING_PLACE },
+        "gallicorpora-manuscripts" => { "holding_place" => HOLDING_PLACE },
+        "lupac-nt-1440" => { "holding_place" => HOLDING_PLACE },
+        "transcriboquest-2025" => { "holding_place" => HOLDING_PLACE },
+        "ciham-fabliaux" => { "holding_place" => HOLDING_PLACE },
+        "ciham-liber" => { "holding_place" => HOLDING_PLACE },
+        "digital-mishnah" => { "settlement" => HOLDING_PLACE },
+        "igntp" => { "settlement" => HOLDING_PLACE },
+        "igntp-coptic" => { "settlement" => HOLDING_PLACE },
+        "compaul" => { "settlement" => HOLDING_PLACE },
+        "rhyddiaith" => { "settlement" => HOLDING_PLACE },
+        "betamasaheft-manuscripts" => { "provenance" => "free-prose ownership history (\"In Church " \
+                                                        "Embilāṭē Yoḥannes when filmed\") — where the " \
+                                                        "manuscript was held, not where it was written" },
+        "e-rara" => { "place_country" => "the MARC 008 country code of the imprint (\"sz\", " \
+                                         "\"gw\") — a coarser restatement of the imprint town, " \
+                                         "which projects" },
+        "iforal" => { "place_country" => "the country (\"Portugal\") of the charter's place of " \
+                                         "issue, which projects — a coarser restatement" },
+        "pnm" => { "origin_note" => "the name's onomastic origin (\"Amun-Ra in the offering " \
+                                    "formula\") — a note on the name, not a place" },
+        "ben-yehuda" => { "site_author" => "the author's name as the site lists it — not a place" },
+        "ambuda" => { "provenance" => "data lineage (\"created by direct export from Ambuda's " \
+                                      "proofing environment\"), not a findspot" },
+        "mcvf-ppchf" => { "provenance" => "the corpus a file came from (\"mcvf\", \"penn\") — lineage" },
+        "cremma-medii-aevi" => { "origin_source" => "the catalogue URL the origin was read from — lineage" },
+        "adl" => { "pub_place" => "the imprint of the modern edition (København) — edition lineage; " \
+                                  "the author's years date the work" },
+        "saga-corpus" => { "pub_place" => "the imprint of the edition the text was keyed from — lineage" },
+        "mordvin-folk-poetry" => { "publication_place" => "the imprint of the twentieth-century edition " \
+                                                          "(Helsinki, Turku) — edition lineage",
+                                   "publication_year" => "the edition's year — lineage; the " \
+                                                         "recording dates project",
+                                   "correction_year" => "the digital correction campaign's year — machinery",
+                                   "e_correction_year" => "the digital correction campaign's year — machinery" },
+        "kytexts" => { "region" => "the federal region (\"the Sakha Republic\") around the recording " \
+                                   "village, which projects — a coarser restatement" },
+        "ibsen-skrifter" => { "imprint_place" => "the first print's imprint — the letters' own " \
+                                                 "dateline place projects",
+                              "place_raw" => "consumed: the dateline place in capitals (\"KRISTIANIA\"), " \
+                                             "projected in its register spelling (\"Kristiania\")",
+                              "place_register_id" => "consumed: the edition's place-register key " \
+                                                     "(\"plKri\") of the projected place" },
+        "pvl-collation" => { "site" => "the edition website's URL — lineage" },
+        "linear-a-accounting" => { "findspot" => LINEAR_A_TABLET, "site" => LINEAR_A_TABLET },
+        "polyglotta-tlb" => { "language_class" => "the language of the version (Sanskrit, Tibetan) — " \
+                                                  "not a genre" },
+        "makhzan" => { "category" => "the transcription's vetting state (\"clean; twice vetted\") — " \
+                                     "quality, not a genre" },
+        "calfa-inscriptions" => { "volume_year" => "the corpus volume's print year — edition lineage; " \
+                                                   "the inscription's own date projects where it has one" },
+        "dfhg" => { "edition_year" => "the Müller volume's print year — edition lineage" },
+        "corpus-coranicum" => { "edition_year" => "the Cairo edition's year (1924) — edition lineage" },
+        "rp-byzantine" => { "edition_year" => "the edition's year — lineage" },
+        "tischendorf" => { "edition_year" => "the edition's year — lineage" },
+        "digar-corpora" => { "author_dates" => "the author's life years (\"1866-1946\") — the book's " \
+                                               "own print year projects; a life is no print date",
+                             "genres" => "consumed: the same headings project from the facets key " \
+                                         "as the genre facet" },
+        "hgds" => { "retrieve_date" => "the deposit's retrieval date — machinery",
+                    "genre" => "one corpus-wide value (\"codices\") — no per-document signal" },
+        "perseus-latin-treebank" => { "release_date" => "the treebank release date — machinery" },
+        "bialek-annals" => { "date_of_annotation" => "when the annotation was made — machinery",
+                             "place_of_annotation" => "where the annotation was made — machinery" },
+        "cometa" => { "date_source" => "the catalogue URL the date was read from — lineage" },
+        "newar-wikisource" => { "date_basis" => "the qualifier of the projected date (its calendar) — " \
+                                                "not a date" },
+        "gutorglyn" => { "date_note" => "the editors' prose argument for the projected date" },
+        "freem" => { "date_note" => "the lane's own note that upstream gives the text no date" },
+        "ocp" => { "work_date" => "consumed: the composition envelope the lane projects, as a hash" },
+        "pathyris-topography" => { "date_from" => "consumed: the ISO bound the lane projects as a year",
+                                   "date_to" => "consumed: the ISO bound the lane projects as a year" },
+        "ipchg" => { "id_year" => "consumed: the file-name year the lane projects" },
+        "bardic" => { "period" => "consumed: the thirds-of-a-century codes the lane bands" },
+        "memo" => { "period" => "consumed: the year the lane projects, else prose (\"lidt " \
+                                "ubestemmeligt\")",
+                    "period_notes" => "the editors' prose notes beside the period — not a date" },
+        "cntr" => { "cntr_class" => "the witness class (continuous text, quotation, father) — a " \
+                                    "kind of witness, not a genre; every witness is scripture",
+                    "class_note" => "the gloss of the witness class" },
+        "nrich-geumseokmun" => { "era_code" => "the API's numeric code (\"341\") of the era label " \
+                                               "beside it, which the lane reads — the code adds nothing" },
+        "paths-colophons" => { "paths_place_ids" => "identifiers into the PAThs place gazetteer, " \
+                                                    "which the library does not hold; the named " \
+                                                    "places project" }
       }.freeze
 
       MINING_SAMPLE = 40
