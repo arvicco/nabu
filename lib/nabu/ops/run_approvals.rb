@@ -82,7 +82,8 @@ module Nabu
       # The meters each kind's runner can enforce while it runs.
       SUPPORTED = {
         "crawl" => %w[hours], "load" => %w[hours], "embed" => %w[hours passages bytes],
-        "lemma" => %w[hours passages bytes], "reuse" => %w[hours bytes], "maintain" => %w[hours]
+        "lemma" => %w[hours passages bytes], "reuse" => %w[hours bytes], "maintain" => %w[hours],
+        "sync" => %w[hours]
       }.freeze
       # The measurable wholes a share may name, per kind, and the meter
       # the share bounds.
@@ -694,6 +695,7 @@ module Nabu
       def self.on_yes(kind, scope)
         start = case kind
                 when "load" then "`sync #{scope} --parse-only`"
+                when "sync" then "`sync #{scope} --accept-long`"
                 when "crawl"
                   "the crawl of #{scope} at its declared pace (it fetches its list of pages first when none is held)"
                 else "`#{kind} #{scope}`"

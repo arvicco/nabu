@@ -4868,6 +4868,17 @@ process group) and tracked by its card. `nabu runs start KIND SCOPE` starts:
   under kind and scope, which nothing records yet, so they say "unpriced —
   the ledger holds no <kind> timing for <scope>". The lemma scope is the
   language's catalog code (`la` and `lat` are one scope).
+- `sync SLUG` — the first, fetching read of a source that is NO paced
+  crawl (an indexed wikisource read page by page for an hour): `bin/nabu
+  sync SLUG --accept-long`, the one step of a detached child like the
+  command kinds, admitted as a sync (a catalog writer). It is priced from
+  the adapter's OWN declaration of its read (`LongRuns.sync_price`: the
+  adapter class's `fetch_declaration` → `{requests:, delay:}`, priced
+  requests × delay — the fetch alone, the note saying the answers' time
+  and the load after it are not in it); an adapter declaring none is
+  "unpriced", said plainly, and the loop's start then always asks. A
+  `crawl SLUG` start, price or sample over a source whose adapter has no
+  paced lanes is refused in one sentence naming this kind.
 
 A step of a detached run carries `NABU_RUN_PARENT` (its run's card id): the
 command inside writes no card of its own (`CommandCard`: the run's card is

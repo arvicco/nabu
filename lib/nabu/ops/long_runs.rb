@@ -40,6 +40,10 @@ module Nabu
     #   lemma     `nabu lemma-enrich LANGUAGE` (scope the language)
     #   reuse     `nabu reuse build SCOPE`
     #   maintain  `nabu index maintain` (scope corpus)
+    #   sync      `nabu sync SLUG --accept-long`: the first, fetching read
+    #             of a source that is no paced crawl (an indexed wikisource
+    #             read page by page), priced from the adapter's own
+    #             declared read (LongRuns.sync_price)
     #
     # load and the four command kinds run in one detached child each
     # (StepRun): every step a `bin/nabu` subprocess streamed into the log
@@ -95,9 +99,9 @@ module Nabu
       TRANSIENT = "limit:"
 
       # The kinds `nabu runs start` starts.
-      STARTABLE = %w[crawl load embed lemma reuse maintain].freeze
+      STARTABLE = %w[crawl load embed lemma reuse maintain sync].freeze
       # The kinds whose run is one `bin/nabu` command in a StepRun.
-      COMMAND_KINDS = %w[embed lemma reuse maintain].freeze
+      COMMAND_KINDS = %w[embed lemma reuse maintain sync].freeze
       # The refusal line's head for a starter the rule does not admit.
       OWNER_ONLY = "long runs are started by the owner"
       BIN = File.join(DetachedSpawn::ROOT, "bin", "nabu")
@@ -300,6 +304,30 @@ module Nabu
         end
       end
 
+      # A fetching sync's price (the sync kind): the adapter's OWN
+      # declaration of its whole read — the class method
+      # `fetch_declaration` → {requests:, delay:}, the requests a full
+      # fetch makes and the seconds it waits between them — priced
+      # requests × delay. That is the fetch alone: the answers' own time
+      # and the parse, load and index after it are not in it, and the
+      # note says so. No declaration = unpriced, said plainly.
+      def self.sync_price(entry)
+        klass = entry.build_adapter.class
+        declared = klass.respond_to?(:fetch_declaration) ? klass.fetch_declaration : nil
+        requests = declared&.fetch(:requests, nil)
+        delay = declared&.fetch(:delay, nil)
+        changes = { "note" => "fetches into canonical/#{entry.slug}, then loads and indexes it" }
+        unless requests.to_i.positive? && delay
+          return Price.new(seconds: nil, changes: changes,
+                           note: "unpriced — #{entry.slug}'s adapter declares no request count and pace for its read")
+        end
+
+        Price.new(seconds: requests * delay.to_f, changes: changes.merge("remaining" => requests),
+                  note: "sync: #{Nabu::Eta.commas(requests)} requests × #{format('%g', delay)} s declared pace (the " \
+                        "adapter's own declaration) — the fetch alone; the answers' own time and the load after it " \
+                        "are not in it")
+      end
+
       def self.embed_price(ledger, owed)
         encode = Nabu::Eta.for(ledger, kind: Ops::EmbedTimings::KIND, scope: Ops::EmbedTimings::SCOPE,
                                        stage: "encode", rows: owed)
@@ -341,6 +369,7 @@ module Nabu
         when "lemma" then [["lemma-enrich", [BIN, "lemma-enrich", scope, *limit]]]
         when "reuse" then [["reuse build", [BIN, "reuse", "build", scope]]]
         when "maintain" then [["index maintain", [BIN, "index", "maintain"]]]
+        when "sync" then [["sync", [BIN, "sync", scope, "--accept-long"]]]
         else raise Refused, "#{kind} is not a command kind (#{COMMAND_KINDS.join(', ')})"
         end
       end
@@ -1391,7 +1420,7 @@ module Nabu
           scope = scope.to_s.strip
           case kind
           when "crawl" then paced!(@registry[scope] ? scope : raise(Refused, "unknown source: #{scope}"))
-          when "load" then @registry[scope] ? scope : raise(Refused, "unknown source: #{scope}")
+          when "load", "sync" then @registry[scope] ? scope : raise(Refused, "unknown source: #{scope}")
           when "embed", "maintain"
             return scope if scope == "corpus"
 
@@ -1677,6 +1706,8 @@ module Nabu
         # passages allotment is priced for the smaller of its owed count
         # and that allotment.
         def command_price_for(kind, scope, count, approval)
+          return LongRuns.sync_price(@registry[scope]) if kind == "sync"
+
           owed = count&.unembedded
           if approval && owed
             left = @approvals.remaining(approval, size_now: @size.call(kind, scope)&.call).passages

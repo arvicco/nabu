@@ -190,7 +190,7 @@ class LongRunsTest < Minitest::Test
   end
 
   def test_an_unknown_kind_or_source_is_refused
-    assert_match(/rebuild is not a kind this runner starts \(crawl, load, embed, lemma, reuse, maintain\)/,
+    assert_match(/rebuild is not a kind this runner starts \(crawl, load, embed, lemma, reuse, maintain, sync\)/,
                  assert_raises(L::Refused) { control.start!(kind: "rebuild", scope: "alpha") }.message)
     assert_match(/unknown source: nope/, assert_raises(L::Refused) do
       control.start!(kind: "load", scope: "nope")
@@ -1448,6 +1448,78 @@ class LongRunsTest < Minitest::Test
                  "the language resolves to its catalog code"
     assert_equal ["kanripo", 900.0, "ledger: 1 reuse stage(s) of kanripo"], by_kind["reuse"]
     assert_equal([%w[maintain corpus], %w[lemma lat], %w[reuse kanripo]], @spawned.map { |_, args, _| args.first(2) })
+  end
+
+  # -- the sync kind: a source's fetching read that is no paced crawl --------
+
+  # A source whose adapter declares its whole read (the indexed-wikisource
+  # family's first sync: page by page at the wiki's pace).
+  class DeclaredRead
+    def self.fetch_declaration = { requests: 985, delay: 3.0 }
+  end
+
+  def sync_pricer = Nabu::Ops::RunPricing::Pricer.new(config: @config, registry: @registry, ledger: -> {})
+
+  def test_a_sync_runs_the_fetching_sync_detached_priced_from_the_adapter_s_declared_read
+    @registry["alpha"] = Entry.new("alpha", false, DeclaredRead.new)
+    control.start!(kind: "sync", scope: "alpha")
+    script, args, log = @spawned.first
+    assert_equal [L::RUN_SCRIPT, "sync", "alpha"], [script, *args.first(2)]
+    card = cards.find(args.last)
+    assert_equal ["sync", "alpha", 2_955.0, log], [card.kind, card.scope, card.price_seconds, card.log]
+    assert_equal "sync: 985 requests × 3 s declared pace (the adapter's own declaration) — the fetch alone; the " \
+                 "answers' own time and the load after it are not in it", card.price_note
+    assert_match(/\Async alpha started \(pid 777\) — sync alpha --accept-long; run card #{card.id}$/, @out.string)
+    assert_equal [["sync", [L::BIN, "sync", "alpha", "--accept-long"]]], L.command_steps("sync", "alpha")
+  end
+
+  # The Catalan Wikisource's first read (about 985 requests at its 3 s
+  # pace) is priced from its own declaration — over the half-hour line.
+  def test_the_catalan_wikisource_declares_its_read
+    require "nabu/adapters/ca_wikisource"
+    entry = Entry.new("ca-wikisource", false, Nabu::Adapters::CaWikisource.allocate)
+    assert_equal 2_955.0, L.sync_price(entry).seconds
+  end
+
+  def test_a_sync_whose_adapter_declares_no_read_is_unpriced_and_says_so
+    control.start!(kind: "sync", scope: "beta")
+    assert_equal "unpriced — beta's adapter declares no request count and pace for its read",
+                 cards.all.first.price_note
+    assert_match(/^price: unpriced — beta's adapter declares no request count/, @out.string)
+    assert_match(/unknown source: nope/, assert_raises(L::Refused) do
+      control.start!(kind: "sync", scope: "nope")
+    end.message)
+  end
+
+  # The loop's sync goes through the one ask rule, priced by the tool: an
+  # hour's declared read (49m15s) over the line asks unless the phase
+  # allowance holds it; inside it, it starts under its transient limit;
+  # unpriced, it always asks and needs the caller's limit.
+  def test_the_loop_s_sync_is_asked_or_started_by_the_ask_rule
+    @registry["alpha"] = Entry.new("alpha", false, DeclaredRead.new)
+    @registry["gamma"] = Entry.new("gamma", false, DeclaredRead.new)
+    ask = L::Request.new(what: "First read of alpha", follows: "a search probe, then the source is wired")
+    error = assert_raises(L::Requested) do
+      loop_control(pricer: sync_pricer).start!(kind: "sync", scope: "alpha", request: ask)
+    end
+    assert_match(/\Anot started — sync alpha is over the line; filed run request sync-alpha: estimate ~49m15s /,
+                 error.message)
+    record = approvals.find("sync-alpha")
+    assert_equal ["sync", "alpha", 2_955.0, 9_000.0],
+                 [record.kind, record.scope, record.estimate_seconds, record.limit_seconds]
+    assert_equal "starts at once: `sync alpha --accept-long`; the log path is printed; the alarm rings when it ends",
+                 Nabu::Ops::RunApprovals.on_yes("sync", "alpha")
+    assert_empty @spawned
+
+    allowed = loop_control(pricer: sync_pricer, budget: Nabu::Ops::RunPricing::PHASE_BUDGET)
+    allowed.start!(kind: "sync", scope: "gamma")
+    assert_equal %w[sync gamma], @spawned.last[1].first(2)
+    assert_equal "limit:9000", @spawned.last[1].last, "3× the price, rounded up to the quarter hour"
+    assert_match(/^not asked — priced 49m15s, over the 30m line, inside the phase allowance/, @out.string)
+
+    error = assert_raises(L::Refused) { loop_control(pricer: sync_pricer).start!(kind: "sync", scope: "beta", request: ask) }
+    assert_match(/with --hours N \(no price to take 3x of\): it files a run request\z/, error.message)
+    assert_equal 1, @spawned.size
   end
 
   def test_each_command_kind_asks_the_overlap_table_with_its_own_kind

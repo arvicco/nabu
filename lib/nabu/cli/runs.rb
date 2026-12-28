@@ -89,8 +89,8 @@ module Nabu
       say "  (#{cards.unreadable.size} unreadable card file(s) skipped)" if cards.unreadable.any?
     end
 
-    desc "start KIND SCOPE | start ID", "Start a detached long run (crawl, load, embed, lemma, reuse, maintain) " \
-                                        "or a queued card"
+    desc "start KIND SCOPE | start ID", "Start a detached long run (crawl, load, embed, lemma, reuse, maintain, " \
+                                        "sync) or a queued card"
     long_desc <<~HELP, wrap: false
       Detaches ONE long run from this terminal — it survives the session
       that started it — and records its run card (local/runs/):
@@ -111,6 +111,10 @@ module Nabu
         lemma LANGUAGE   `nabu lemma-enrich LANGUAGE`.
         reuse SCOPE      `nabu reuse build SCOPE`.
         maintain corpus  `nabu index maintain`.
+        sync SLUG        `nabu sync SLUG --accept-long`: the fetching first
+                         read of a source that is no paced crawl, priced
+                         from the request count and pace its adapter
+                         declares (unpriced, said plainly, otherwise).
         ID               start a queued card (a crawl's load follow-up).
 
       Each run is priced at start from the stage-timings ledger
