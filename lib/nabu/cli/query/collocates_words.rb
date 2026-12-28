@@ -89,6 +89,9 @@ module Nabu
         case result.status
         when :not_a_word then return say("collocates: #{result.word} is not one word of the index")
         when :unattested then return say("collocates of #{result.word}: no passage of #{label} holds it")
+        when :out_of_time
+          return say("collocates of #{result.word} in #{label}: the #{result.budget} s time limit ran out before " \
+                     "its passages were counted — name a source (--source SLUG) or a date window to narrow the scope")
         end
 
         say "collocates of #{result.word} in #{label} — word forms, #{window}, ranked by " \
@@ -99,6 +102,7 @@ module Nabu
             "#{commafy(result.size.value)} words#{' (estimated from a sample)' unless result.size.exact}"
         say "  #{word_read_line(result)}"
         say "  #{word_totals_line(result)}"
+        say "  #{word_partial_line(result)}" if result.partial?
         say "  copies: a text held in several sources is counted in each of them — --source SLUG reads one"
         return say("  no collocate stands within the window #{result.min} times or more") if result.rows.empty?
 
@@ -120,8 +124,17 @@ module Nabu
         end
 
         "a seeded sample of #{commafy(result.read_passages)} of its passages read (seed #{result.seed}; at most " \
-          "#{commafy(Nabu::Query::WordCollocates::NODE_CAP)} passages or " \
+          "#{commafy(result.cap)} passages or " \
           "#{commafy(Nabu::Query::WordCollocates::CHAR_BUDGET)} characters) — together is scaled to all of them"
+      end
+
+      # What the time budget cut short, said plainly.
+      def word_partial_line(result)
+        said = { scope_sample: "fewer scope passages drawn for the totals than asked",
+                 node_lines: "fewer of its passages read than the cap allows",
+                 exact: "some shown totals left estimated (their exact count did not finish in time)" }
+        parts = result.partial.map { |part| said.fetch(part) }.join("; ")
+        "partial, within the #{result.budget} s time budget: #{parts}; the answer stands on what was read"
       end
 
       def word_totals_line(result)

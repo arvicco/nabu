@@ -10,6 +10,8 @@ module Query
   class WordStatisticsTest < Minitest::Test
     include StoreTestDB
 
+    WS = Nabu::Query::WordScope
+
     def setup
       @catalog = store_test_db
       @fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
@@ -125,6 +127,7 @@ module Query
       sampled = Nabu::Query::WordCollocates.new(scope: scope(lang: "lat"), cap: 1).run("rex", min: 1, seed: 7)
       assert_predicate sampled, :sampled?
       assert_equal [2, 1, 7], [sampled.node_passages, sampled.read_passages, sampled.seed]
+      assert_equal WS::Count.new(value: 2, exact: false), sampled.node_count
       assert_equal :unattested, Nabu::Query::WordCollocates.new(scope: scope(lang: "lat")).run("mare").status
     end
 
@@ -139,6 +142,70 @@ module Query
       assert_equal 0, exact.estimated
       refute exact.exact_cut
       assert_equal 3, exact.rows.find { |row| row.word == "magnus" }.total
+    end
+
+    # A spent budget: the node's lines read one statement at a time stop
+    # after the first, and the answer says it is partial; with exact
+    # totals asked and no time left, the rows keep their estimates.
+    def test_collocates_out_of_time_answer_as_they_stand
+      seed
+      partial = Nabu::Query::WordCollocates.new(scope: scope(lang: "lat"), budget: 0, read_slice: 1)
+                                           .run("rex", min: 1)
+      assert_equal :ok, partial.status
+      assert_equal [2, 1], [partial.node_passages, partial.read_passages]
+      assert_includes partial.partial, :node_lines
+      assert_predicate partial, :partial?
+      assert_equal 0, partial.budget
+
+      exact = Nabu::Query::WordCollocates.new(scope: scope(lang: "lat"), scope_sample: 1, ceiling: 0.4)
+                                         .run("rex", min: 1, exact: true)
+      assert exact.exact_cut
+      assert_includes exact.partial, :exact
+      assert_operator exact.estimated, :positive?
+      out = Nabu::Query::WordCollocates.new(scope: scope(lang: "lat"), ceiling: 0).run("rex", min: 1)
+      assert_equal :out_of_time, out.status
+      refute_predicate Nabu::Query::WordCollocates.new(scope: scope(lang: "lat")).run("rex", min: 1), :partial?
+    end
+
+    # A language or source scope's passages are the library's per-source
+    # counts when they are kept (one small read, not an index count): the
+    # stats here say 40 Latin passages in source one, and the answer
+    # follows them; a document scope still counts its own passages.
+    def test_scope_passages_from_the_per_source_counts
+      seed
+      Nabu::Query::WordScope.forget!
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      assert_equal 4, scope(lang: "lat").passage_count.value
+      Nabu::Query::WordScope.forget!
+      one = @catalog[:sources].where(slug: "one").get(:id)
+      @catalog[:source_stats_languages].where(source_id: one, language: "lat").update(passages: 40)
+      assert_equal 42, scope(lang: "lat").passage_count.value
+      assert_equal 40, scope(lang: "lat", source: "one").passage_count.value
+      assert_equal 2, scope(document: "urn:d:two").passage_count.value
+    ensure
+      Nabu::Query::WordScope.forget!
+    end
+
+    # Draws come in blocks of neighbouring ids; the sample keeps the number
+    # asked for, chosen among them with the seed.
+    def test_sample_keeps_the_number_asked
+      seed
+      (1..10).each { |number| assert_equal 3, scope(lang: "lat").sample(3, seed: number).size }
+      assert_equal scope(lang: "lat").sample(3, seed: 5), scope(lang: "lat").sample(3, seed: 5)
+    end
+
+    # One scope's sample is drawn once in a process: a second scope object
+    # over the same library and seed gets the same kept sample.
+    def test_scope_sample_is_reused_in_the_process
+      seed
+      Nabu::Query::WordScope.forget!
+      first = scope(lang: "lat").sample_streams(2, seed: 3)
+      again = scope(lang: "lat").sample_streams(2, seed: 3)
+      assert_predicate first, :complete?
+      assert_same first, again
+      refute_same first, scope(lang: "lat").sample_streams(2, seed: 4)
+    ensure
+      Nabu::Query::WordScope.forget!
     end
 
     # A = source one (rex 2, magnus 2, et 1, pater 1; 6 words),

@@ -74,8 +74,61 @@ module Nabu
       # const: sampling rounds before a sample is taken as it stands — a speed choice
       PROBE_ROUNDS = 12
 
+      # const: scope samples kept in the process for reuse (a server asks one scope again) — a memory choice
+      MEMO_SIZE = 8
+
       # How a number was read: +value+, and whether it is exact.
       Count = Data.define(:value, :exact)
+
+      # A seeded sample of the scope read into the index's tokens: +ids+
+      # (ascending), +streams+ { id => tokens }, +complete+ false when a
+      # deadline stopped the drawing or the reading early (then it is a
+      # smaller sample, still uniform, and never kept for reuse).
+      class Sample
+        attr_reader :ids, :streams
+
+        def initialize(streams, complete:)
+          @streams = streams
+          @ids = streams.keys.sort
+          @complete = complete
+        end
+
+        def complete? = @complete
+
+        def size = @ids.size
+
+        def empty? = @ids.empty?
+
+        # { token => occurrences in the sample }
+        def frequency
+          @frequency ||= Hash.new(0).tap do |counts|
+            @streams.each_value { |stream| stream.each { |token| counts[token] += 1 } }
+          end
+        end
+      end
+
+      # The samples and scope counts kept in this process, keyed by the
+      # library's state (its databases and their highest ids) and the
+      # scope: a reader asking the same scope twice — the assistant's
+      # server, a script — reads its sample once.
+      @memo = {}
+      @memo_lock = Mutex.new
+
+      class << self
+        def memo(key)
+          @memo_lock.synchronize { return @memo[key] if @memo.key?(key) }
+          value = yield
+          @memo_lock.synchronize do
+            @memo.delete(@memo.keys.first) while @memo.size >= MEMO_SIZE
+            @memo[key] = value
+          end
+          value
+        end
+
+        def memo_peek(key) = @memo_lock.synchronize { @memo[key] }
+
+        def forget! = @memo_lock.synchronize { @memo.clear }
+      end
 
       attr_reader :language, :source, :document, :from, :to, :tier_scope
 
@@ -99,10 +152,16 @@ module Nabu
 
       def close = @tokens.close
 
+      # The databases its counts read (Query::Deadline#guard interrupts them).
+      def databases = [@catalog, @fulltext]
+
       # A document scope, or one small enough to be read whole.
       def document? = !@document.nil?
 
       def dated? = !(@from.nil? && @to.nil?)
+
+      # Whether the last #sample or #texts stopped at its deadline.
+      def cut? = @cut == true
 
       # The folded index token of a typed word, or nil when the tokenizer
       # makes more or less than one token of it.
@@ -114,10 +173,16 @@ module Nabu
       # The indexed token streams of passages' stored search forms.
       def streams(texts) = @tokens.streams(texts)
 
-      # { id => stored search form } of +ids+ (live passages only).
-      def texts(ids)
+      # { id => stored search form } of +ids+ (live passages only), read by
+      # the passages' primary key — the cheapest stored text: the full-text
+      # index is contentless and keeps no text. Past +deadline+ the
+      # passages read so far are returned.
+      def texts(ids, deadline: nil, per: SLICE)
         out = {}
-        ids.each_slice(SLICE) do |slice|
+        @cut = false
+        ids.each_slice(per) do |slice|
+          break @cut = true if deadline&.expired? && !out.empty?
+
           @catalog[:passages].where(id: slice, withdrawn: false).select(:id, :text_search)
                              .each { |row| out[row[:id]] = row[:text_search].to_s }
         end
@@ -150,19 +215,21 @@ module Nabu
 
       # The scope's live passages (Count).
       def passage_count
-        @passage_count ||= if document?
-                             Count.new(value: document_ids.size, exact: true)
-                           elsif dated?
-                             Count.new(value: catalog_scope.count, exact: true)
-                           else
-                             Count.new(value: index_count, exact: true)
-                           end
+        @passage_count ||= self.class.memo([*memo_key, :passages]) do
+          if document?
+            Count.new(value: document_ids.size, exact: true)
+          elsif dated?
+            Count.new(value: catalog_scope.count, exact: true)
+          else
+            Count.new(value: kept_passages || index_count, exact: true)
+          end
+        end
       end
 
       # The scope's running words (Count): exact up to SIZE_EXACT passages
       # (class note), else the passages times a seeded sample's mean size.
       def size(sample_ids: nil)
-        @size ||= begin
+        @size ||= self.class.memo([*memo_key, :size, sample_ids&.hash]) do
           count = passage_count.value
           if count <= SIZE_EXACT
             Count.new(value: words(all_ids), exact: true)
@@ -184,10 +251,28 @@ module Nabu
 
       # +n+ passages of the scope drawn at random with +seed+ (all of them
       # when it holds n or fewer), ascending.
-      def sample(wanted, seed:)
+      # Past +deadline+ the passages drawn so far are returned.
+      def sample(wanted, seed:, deadline: nil)
+        @cut = false
         return all_ids if passage_count.value <= wanted
 
-        probe(wanted, ::Random.new(seed))
+        probe(wanted, ::Random.new(seed), deadline)
+      end
+
+      # The Sample of +wanted+ passages drawn with +seed+, read into the
+      # index's tokens; a complete one is kept for reuse in this process
+      # (class note). Past +deadline+ what was drawn and read is returned,
+      # marked incomplete.
+      def sample_streams(wanted, seed:, deadline: nil)
+        key = [*memo_key, :sample, wanted, seed]
+        kept = self.class.memo_peek(key)
+        return kept if kept
+
+        ids = sample(wanted, seed: seed, deadline: deadline)
+        drawn = !@cut
+        map = texts(ids, deadline: deadline, per: 500)
+        made = Sample.new(map.keys.zip(streams(map.values)).to_h, complete: drawn && !@cut)
+        made.complete? ? self.class.memo(key) { made } : made
       end
 
       # The tokens of +ids+ by the index's size record.
@@ -217,6 +302,37 @@ module Nabu
       end
 
       private
+
+      # The library's state and the scope, as the memo keys it: a database
+      # file by its path (an in-memory one by itself), and the highest
+      # passage id of the catalogue and of the index — a load or a rebuild
+      # moves them, so a sample is never reused across one.
+      def memo_key
+        @memo_key ||= [identity(@catalog), identity(@fulltext), @catalog[:passages].max(:id),
+                       @fulltext[DOCSIZE_TABLE].max(:id), @languages, @source, @document, @from, @to,
+                       @tier_scope&.filters]
+      end
+
+      # The scope's live passages from the library's per-source counts
+      # (Store::SourceStats: live passages of live documents by passage
+      # language, kept at every load) — the sources in the tier, holding
+      # the scope's language or named; nil when the counts are not kept.
+      def kept_passages
+        return nil unless @catalog.table_exists?(:source_stats_languages)
+
+        rows = @catalog[:source_stats_languages].join(:sources, id: :source_id)
+        rows = rows.where(language: @languages) if @languages
+        rows = rows.where(Sequel[:sources][:slug] => @source) if @source
+        pairs = rows.select_map([Sequel[:sources][:slug], :passages])
+        return nil if pairs.empty? && @catalog[:source_stats_languages].empty?
+
+        pairs.sum { |slug, passages| in_tier?(slug) ? passages : 0 }
+      end
+
+      def identity(database)
+        path = database.opts[:database].to_s
+        path.empty? || path.include?("memory") ? database.object_id : path
+      end
 
       def year(value) = value.negative? ? "#{-value} BCE" : "#{value} CE"
 
@@ -481,7 +597,7 @@ module Nabu
 
       # Uniform draws (class note): ids at random over the candidate
       # ranges, kept when the catalogue puts them in scope.
-      def probe(total, rng)
+      def probe(total, rng, deadline = nil)
         ranges = candidate_ranges
         span = ranges.sum { |lo, hi| hi - lo + 1 }
         return [] if span <= 0
@@ -490,12 +606,14 @@ module Nabu
         PROBE_ROUNDS.times do
           wanted = total - found.size
           break if wanted <= 0
+          break @cut = true if deadline&.expired? && !found.empty?
 
           blocks = [(wanted * PROBE_FACTOR / BLOCK) + 1, 1].max
           draws = Array.new(blocks) { block(ranges, rng.rand(span)) }.flatten.uniq - found.to_a
           catalog_probe(draws.sort).each { |id| found << id }
         end
-        found.to_a.sort
+        kept = found.to_a.sort
+        kept.size > total ? kept.sample(total, random: rng).sort : kept
       end
 
       # BLOCK consecutive ids from the draw's point, inside its range: the
