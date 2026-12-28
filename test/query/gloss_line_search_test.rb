@@ -90,6 +90,15 @@ module Query
       assert_empty search.run("(:)")
     end
 
+    # The completed walk: a page the licence filter leaves short says it
+    # holds every match.
+    def test_a_short_filtered_page_says_these_are_all
+      build!
+      searcher = search
+      assert_empty searcher.run("king", license: "no-such-class")
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, searcher.incomplete_hint
+    end
+
     def test_limit_caps_the_page
       build!
       assert_equal 2, search.run("and", limit: 2).size

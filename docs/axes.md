@@ -363,10 +363,10 @@ and the **desk card** (`nabu axis`), the reference page for one desk.
   multi-source generalization of `--source SLUG`. It composes with every
   search path (text, `--lemma`, `--fuzzy`, `--near`) and every other filter,
   and AND-composes with a single `--source`; the search footer names the
-  desk. Being an ordinary catalog-side filter, it also arms the inner-window
-  honesty hint (a clean-looking short page under the filter announces
-  `page may be incomplete under these filters — raise --limit`). An unknown
-  axis is refused naming the known set.
+  desk. Being an ordinary catalog-side filter, it thins a lane's ranked
+  window like any other, and the lane reads on until the page fills: a
+  short page then says it holds every match, or where the read stopped,
+  never a silent maybe. An unknown axis is refused naming the known set.
 
 - **`nabu axis [NAME]`** — the desk *card*, the `nabu language` mold pointed
   at a whole desk. Bare `nabu axis` lists every desk with its persona line;

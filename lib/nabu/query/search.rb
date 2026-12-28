@@ -1466,8 +1466,12 @@ module Nabu
           collect_verified(slice, query, filters, into: verified, limit: limit, exact: exact, word: word)
           break if verified.size >= limit
         end
-        @incomplete_hint = scan_truncated_hint(scan_ceiling, exact: exact, word: word) if
-          truncated && verified.size < limit
+        # the completed-walk rule (CatalogJoin#walked_page): a short page
+        # says where the scan stopped, or that every candidate was read
+        if verified.size < limit
+          @incomplete_hint = WALK_COMPLETE_NOTE
+          @incomplete_hint = scan_truncated_hint(scan_ceiling, exact: exact, word: word) if truncated
+        end
         verified.first(limit)
       end
 

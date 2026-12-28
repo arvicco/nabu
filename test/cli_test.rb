@@ -9882,11 +9882,17 @@ class CLITest < Minitest::Test
     end
   end
 
-  def test_proximity_incomplete_page_under_filters_prints_the_hint
+  # The completed walk (CatalogJoin#walked_page): the window the filter
+  # thinned is read on, and a short page says these are all.
+  def test_proximity_filtered_page_walks_past_the_window
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search arma --near cano --lang grc --limit 1]) }
       assert_nil status
-      assert_match(/page may be incomplete under these filters — raise --limit/, out)
+      assert_match(/^urn:w:grc:1 \[grc\]/, out, "the grc pair beyond the window is reached by the walk")
+      refute_match(/page may be incomplete/, out)
+
+      short, = with_config(config) { run_cli(%w[search arma --near cano --lang grc --limit 5]) }
+      assert_match(/note: these are all: every match was read under the filters/, short)
     end
   end
 
@@ -9900,11 +9906,12 @@ class CLITest < Minitest::Test
     end
   end
 
-  def test_fuzzy_incomplete_page_under_filters_prints_the_hint
+  def test_fuzzy_filtered_page_walks_past_the_window
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search --fuzzy arma --lang grc --limit 1]) }
       assert_nil status
-      assert_match(/page may be incomplete under these filters — raise --limit/, out)
+      assert_match(/^urn:w:grc:1 \[grc\]/, out, "the grc row beyond the window is reached by the walk")
+      refute_match(/page may be incomplete/, out)
     end
   end
 

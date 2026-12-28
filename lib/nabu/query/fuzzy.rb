@@ -134,30 +134,30 @@ module Nabu
         @pattern_note = pattern.note
         date_basis = Nabu::Query::DateBasis.parse(date_basis)
         variants = query_variants(pattern.core)
-        inner_limit = limit * INNER_LIMIT_FACTOR
-        hits = candidates(variants, inner_limit: inner_limit)
-        verified = hits.filter_map do |row|
-          match = locate(row.fetch(:text_normalized), variants, anchor: pattern.anchor)
-          [row.fetch(:passage_id), row.fetch(:text_normalized), match] if match
-        end
-
-        rows = catalog_rows(verified.map(&:first), lang: lang, license: license,
-                                                   from: from, to: to, place: place, facets: facets,
-                                                   source: source, sources: sources, loans: loans,
-                                                   date_basis: date_basis, exclude_sources: exclude_sources)
-               .to_h { |row| [row.fetch(:passage_id), row] }
-        page = verified.filter_map { |id, folded, match| [rows[id], folded, match] if rows[id] }
-                       .first(limit)
-        note_page_completeness(
-          window_exhausted: hits.size >= inner_limit,
-          filters_active: [lang, license, from, to, place, source, loans, date_basis].compact.any? ||
-            (facets || {}).any? || Array(sources).any? || Array(exclude_sources).any?,
-          page_size: page.size, limit: limit
-        )
+        filters = { lang: lang, license: license, from: from, to: to, place: place, facets: facets,
+                    source: source, sources: sources, loans: loans, date_basis: date_basis,
+                    exclude_sources: exclude_sources }
+        # the completed walk (CatalogJoin#walked_page): a window the
+        # filters thin is read on until the page fills or the candidates
+        # run out; the fragment's own check counts as a filter
+        page = walked_page(limit: limit, window: limit * INNER_LIMIT_FACTOR, filtered: true,
+                           read: ->(size) { candidates(variants, inner_limit: size) },
+                           keep: ->(hits) { kept(hits, variants, pattern, filters) })
         page.map { |row, folded, match| build_result(row, folded, match) }
       end
 
       private
+
+      # +hits+ whose folded text holds the fragment and whose passage the
+      # filters keep, in order, as [row, folded, match].
+      def kept(hits, variants, pattern, filters)
+        verified = hits.filter_map do |row|
+          match = locate(row.fetch(:text_normalized), variants, anchor: pattern.anchor)
+          [row.fetch(:passage_id), row.fetch(:text_normalized), match] if match
+        end
+        rows = catalog_rows(verified.map(&:first), **filters).to_h { |row| [row.fetch(:passage_id), row] }
+        verified.filter_map { |id, folded, match| [rows[id], folded, match] if rows[id] }
+      end
 
       # Fold the fragment into its variant set (class note): strip editorial
       # brackets, then the same generic + per-language union Search matches.

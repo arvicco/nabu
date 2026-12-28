@@ -293,14 +293,19 @@ module Query
       assert_nil query.incomplete_hint, "a text anchor never clips — and the flag resets per run"
     end
 
-    def test_exhausted_inner_window_under_filters_reports_the_incomplete_page
+    # The completed walk (CatalogJoin#walked_page): the ranked window the
+    # filter thinned is read on, so the pair beyond it is found, and a page
+    # left short after every match was read says these are all.
+    def test_exhausted_inner_window_under_filters_is_completed_by_the_walk
       seed_window_exhausting_pairs
 
       query = Nabu::Query::Proximity.new(catalog: @catalog, fulltext: @fulltext)
       results = query.run(query: "arma", near: "cano", lang: "grc", limit: 1)
-      assert_empty results, "the inner window holds only filter-rejected rows (the P34 gate repro)"
-      assert_equal Nabu::Query::CatalogJoin::INCOMPLETE_PAGE_HINT, query.incomplete_hint,
-                   "an empty page with matches beyond the window must announce itself"
+      assert_equal %w[urn:d:grc:1], results.map(&:urn), "the walk reads past the filter-rejected rows"
+      assert_nil query.incomplete_hint
+
+      assert_equal %w[urn:d:grc:1], query.run(query: "arma", near: "cano", lang: "grc", limit: 5).map(&:urn)
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, query.incomplete_hint
     end
 
     def test_unexhausted_window_or_full_page_carries_no_hint

@@ -284,14 +284,20 @@ module Query
       rebuild!
     end
 
-    def test_exhausted_inner_window_under_filters_reports_the_incomplete_page
+    # The completed walk (CatalogJoin#walked_page): the window the filter
+    # thinned is read on, so the match beyond it is found — the page that
+    # was an announced maybe is now the truth.
+    def test_exhausted_inner_window_under_filters_is_completed_by_the_walk
       seed_window_exhausting_fragments
 
       query = fuzzy
       results = query.run("ρατηγ", lang: "lat", limit: 1)
-      assert_empty results, "the candidate window holds only filter-rejected rows (the P34 gate repro)"
-      assert_equal Nabu::Query::CatalogJoin::INCOMPLETE_PAGE_HINT, query.incomplete_hint,
-                   "an empty page with matches beyond the window must announce itself"
+      assert_equal %w[urn:d:pap-lat:1], results.map(&:urn), "the walk reads past the ten filter-rejected rows"
+      assert_nil query.incomplete_hint, "a full page says nothing"
+
+      assert_empty query.run("ρατηγ", lang: "grc", license: "nc", limit: 1)
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, query.incomplete_hint,
+                   "an empty page after every candidate was read says these are all"
     end
 
     def test_unexhausted_window_or_full_page_carries_no_hint

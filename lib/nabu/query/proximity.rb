@@ -184,15 +184,20 @@ module Nabu
 
         match = near_match(anchor, near_variants, window.to_i)
         inner_limit = limit * Search::INNER_LIMIT_FACTOR
-        hits = fts_hits(match, inner_limit: inner_limit, ranked: lemma.nil?)
         # The two locator sides for the STORED two-term snippet (P40-w): the near
         # term, and the anchor as the reader spelled it — its pristine query for a
         # text anchor, its attested folded surface forms for a lemma anchor.
         anchor_terms = lemma ? anchor : [query]
-        page = assemble(hits, filters, limit: limit, inner_limit: inner_limit)
-        if lemma && page.size < limit && hits.size >= inner_limit && catalog_filtered?(filters)
-          page = walked_assembly(match, filters, limit: limit)
-        end
+        page = if lemma
+                 lemma_page(match, filters, limit: limit, inner_limit: inner_limit)
+               else
+                 # the completed walk (CatalogJoin#walked_page): a ranked
+                 # window the filters thin is read on until the page fills
+                 # or the matches run out, and a short page says which
+                 walked_page(limit: limit, window: inner_limit, filtered: catalog_filtered?(filters),
+                             read: ->(size) { fts_hits(match, inner_limit: size, ranked: true) },
+                             keep: ->(hits) { assemble(hits, filters, limit: hits.size, inner_limit: Float::INFINITY) })
+               end
         announce_expansion_clip
         page.map { |row| build_result(row, anchor_terms: anchor_terms, near_terms: [near]) }
       end
@@ -371,6 +376,19 @@ module Nabu
         page = ordered_ids.filter_map { |id| rows[id] }.first(limit)
         note_page_completeness(window_exhausted: hits.size >= inner_limit, filters_active: catalog_filtered?(filters),
                                page_size: page.size, limit: limit)
+        page
+      end
+
+      # A lemma anchor's page: its first window in corpus order, walked on
+      # (#walked_assembly) when the filters thinned it; a short filtered
+      # page that read every match says so (CatalogJoin::WALK_COMPLETE_NOTE).
+      def lemma_page(match, filters, limit:, inner_limit:)
+        hits = fts_hits(match, inner_limit: inner_limit, ranked: false)
+        page = assemble(hits, filters, limit: limit, inner_limit: inner_limit)
+        filtered = catalog_filtered?(filters)
+        thinned = page.size < limit && hits.size >= inner_limit && filtered
+        page = walked_assembly(match, filters, limit: limit) if thinned
+        @incomplete_hint ||= WALK_COMPLETE_NOTE if page.size < limit && filtered
         page
       end
 

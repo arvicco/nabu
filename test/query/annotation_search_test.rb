@@ -61,6 +61,15 @@ module Query
       assert_match(/Sobbota ali ⟪prasnik⟫/, hit.snippet, "the matching note, not the page's first one")
     end
 
+    # The completed walk: a page the licence filter leaves short says it
+    # holds every match.
+    def test_a_short_filtered_page_says_these_are_all
+      build!
+      searcher = search
+      assert_empty searcher.run("praesul", license: "no-such-class")
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, searcher.incomplete_hint
+    end
+
     def test_words_are_anded_and_prefixable
       build!
       assert_includes search.run("praesul cathedr*").map(&:urn), PRESUL

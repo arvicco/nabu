@@ -63,6 +63,14 @@ module Query
       refute_empty searcher.run("könig", license: "nc")
     end
 
+    # The completed walk: a page the licence filter leaves short says it
+    # holds every match.
+    def test_a_short_filtered_page_says_these_are_all
+      lane = searcher
+      assert_empty lane.run("könig", license: "open")
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, lane.incomplete_hint
+    end
+
     def test_scope_names_each_source_with_its_words_and_tokens
       scope = searcher.scope
       assert_equal %w[achemenet bhsa tlhdig], scope.map(&:first)

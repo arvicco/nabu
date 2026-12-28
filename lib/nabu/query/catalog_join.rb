@@ -86,6 +86,29 @@ module Nabu
         clauses.empty? ? Sequel.expr(false) : Sequel.|(*clauses)
       end
 
+      # == The completed walk (#walked_page) — one rule for every filtered lane
+      #
+      # A lane's ranked window that the catalogue filters thin below the
+      # page is widened (WALK_GROWTH times, up to WALK_READ_CEILING index
+      # hits) until the page fills or the lane's matches run out, so a short
+      # page is never a silent maybe: it says WALK_COMPLETE_NOTE (every
+      # match was read) or #walk_cut_note (where the read stopped). The line
+      # rides #incomplete_hint, which the command line prints as its note
+      # and the assistant tool's record carries in its note — one code path.
+      WALK_COMPLETE_NOTE = "these are all: every match was read under the filters"
+      # const: index hits a lane's filtered walk reads before it stops and
+      # says so — a speed choice (each step re-reads the ranked window)
+      WALK_READ_CEILING = 20_000
+      # const: how many times wider each step of the walk reads — a speed
+      # choice (three reads reach the ceiling from a page of 20)
+      WALK_GROWTH = 10
+
+      # The line a walk cut at +read+ hits leaves.
+      def self.walk_cut_note(read)
+        "stopped at the limit of #{read.to_s.reverse.scan(/\d{1,3}/).join(',').reverse} matches scanned — " \
+          "more may exist"
+      end
+
       # nil, or INCOMPLETE_PAGE_HINT after a #run whose page may be missing
       # matches beyond the inner window. Reset on every run.
       attr_reader :incomplete_hint
@@ -97,6 +120,41 @@ module Nabu
       # AND a short page).
       def note_page_completeness(window_exhausted:, filters_active:, page_size:, limit:)
         @incomplete_hint = window_exhausted && filters_active && page_size < limit ? INCOMPLETE_PAGE_HINT : nil
+      end
+
+      # The page of a lane read through the completed walk: +read+ (size →
+      # the lane's first +size+ hits in rank order) and +keep+ (hits → the
+      # page rows the filters keep, in order); +filtered+ whether any
+      # catalogue filter can thin the window (without one the first window
+      # is the page). Sets #incomplete_hint to the walk's line.
+      def walked_page(limit:, window:, filtered:, read:, keep:)
+        size = window
+        page = []
+        taken = 0
+        loop do
+          hits = read.call(size)
+          hits.drop(taken).each_slice(window) do |slice|
+            page.concat(keep.call(slice))
+            break if page.size >= limit
+          end
+          taken = hits.size
+          exhausted = hits.size < size
+          if page.size >= limit || exhausted || !filtered || size >= WALK_READ_CEILING
+            note_walk(shown: page.size, limit: limit, filtered: filtered, cut: (taken unless exhausted))
+            return page.first(limit)
+          end
+          size = [size * WALK_GROWTH, WALK_READ_CEILING].min
+        end
+      end
+
+      # The walk's line for a page of +shown+ rows: nil when the page is
+      # full or nothing filtered it; otherwise "these are all", or where
+      # the read was +cut+ (nil: the matches ran out).
+      def note_walk(shown:, limit:, filtered:, cut:)
+        @incomplete_hint = if shown >= limit || !filtered then nil
+                           elsif cut then CatalogJoin.walk_cut_note(cut)
+                           else WALK_COMPLETE_NOTE
+                           end
       end
 
       # Look the index hits' passage_ids up in the catalog, applying the

@@ -85,6 +85,18 @@ module Query
       refute_empty search.run("brothers", license: "attribution")
     end
 
+    # The completed walk: a page the licence filter leaves short says it
+    # holds every match, never "may be incomplete".
+    def test_a_short_filtered_page_says_these_are_all
+      build!
+      searcher = search
+      results = searcher.run("brothers", license: "attribution", limit: 20)
+      assert_operator results.size, :<, 20
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, searcher.incomplete_hint
+      searcher.run("brothers", limit: 20)
+      assert_nil searcher.incomplete_hint, "no filter, nothing thinned: the count says it all"
+    end
+
     def test_limit_caps_the_page
       build!
       assert_equal 2, search.run("the", limit: 2).size

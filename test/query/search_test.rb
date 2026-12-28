@@ -456,7 +456,8 @@ module Query
     end
 
     # An exact scan that reaches stream exhaustion before the ceiling is an
-    # honest complete answer — no truncation hint.
+    # honest complete answer — no truncation hint, and the short page says
+    # it holds every match (the completed-walk rule).
     def test_exact_exhausted_scan_carries_no_truncation_hint
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
       doc = make_document(source: @open, urn: "urn:d:jp", title: "Ben", language: "jpn")
@@ -466,7 +467,8 @@ module Query
 
       results = searcher.run("学", lang: "jpn", exact: true, limit: 20, scan_ceiling: 10)
       assert_equal ["urn:d:jp:1"], results.map(&:urn), "the one literal hit is found"
-      assert_nil searcher.incomplete_hint, "the whole stream was scanned — this page is complete"
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, searcher.incomplete_hint,
+                   "the whole stream was scanned — this page is complete and says so"
     end
 
     # P39-r3: the snippet is a window of the STORED text, not the folded index

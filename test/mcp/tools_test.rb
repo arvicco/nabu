@@ -254,6 +254,17 @@ module MCP
       refute_match(/page may be incomplete/, fixed["note"].to_s)
     end
 
+    # The completed walk on the other lanes (CatalogJoin#walked_page): the
+    # tool's note carries the same line as the command line's footer.
+    def test_search_lanes_say_a_short_filtered_page_holds_every_match
+      seed_starved_window
+
+      body = payload(call("nabu_search", { "query" => "arma", "near" => "cano", "lang" => "lat", "limit" => 25 }))
+      assert_equal 20, body.fetch("matches").size, "the twenty Latin rows, every one"
+      assert_includes body.fetch("note"), Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE
+      refute_match(/page may be incomplete/, body.fetch("note"))
+    end
+
     def test_search_finds_the_filtered_match_beyond_the_window
       seed_starved_window(nc_hit: true)
 
