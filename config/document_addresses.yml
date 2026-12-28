@@ -79,6 +79,17 @@ tr-wikisource: url            # 3 of 3
 vakk: permalink               # 300 of 300
 wellcome: permalink           # 297 of 300, the work's page
 
+# Editions and volumes whose page shows the document among its parts
+# (read 2026-12-28).
+hab-edoc: start_url           # 12 of 300, the edition's start page (an edition's parts share it)
+bdrc-transcriptions: bdrc_url # 41 of 300, the instance's record (its volumes share it)
+pleias-french-books: source_url # 300 of 300, the book's Gallica page (the text is Gallica's own reading)
+# Left out, read 2026-12-28: honkoku holds only the scan's IIIF manifest
+# (a machine file, not a page); dfhg only the Internet Archive scan of the
+# whole printed volume (4 of 300; the text is the digital edition's own);
+# gallicorpora-manuscripts and -incunabula only the Gallica scan of the
+# witness the project transcribed.
+
 # Public-domain volumes whose upstream IS the Internet Archive item (the
 # source's upstream address is an archive.org item too).
 africa-pd: ia_url             # 10 of 10
