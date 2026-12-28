@@ -74,6 +74,20 @@ module Query
       assert(deferring.with_snippets(extra).none? { |hit| hit.snippet.nil? })
     end
 
+    # The precedence rule reads five ranked hits per hit shown; a page too
+    # common to rank is a corpus-wide sample the rule never reorders, so
+    # the reach applies to a ranked page only. (Drawing five times the
+    # sample and showing its lowest ids made the page slow — a draw is a
+    # posting seek per common word — and no longer corpus-wide.)
+    def test_the_reach_past_the_page_is_read_on_a_ranked_page_only
+      ranked = searcher.run("καὶ", limit: 1, reach: 3)
+      assert_equal 3, ranked.size, "ranked: the page and the reach past it"
+      sampled = searcher
+      page = sampled.run("καὶ", limit: 1, reach: 3, ubiquity_threshold: 1)
+      refute_nil sampled.rank_note
+      assert_equal 1, page.size, "a sample is drawn for the page alone"
+    end
+
     def test_the_command_line_and_the_tool_show_the_snippets_of_the_hits_shown
       tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext)
       result = tools.call("nabu_search", { "query" => "ἀργὸν καὶ ἀδιάκριτον", "limit" => 1 })

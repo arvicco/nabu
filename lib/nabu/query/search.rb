@@ -410,11 +410,15 @@ module Nabu
       # String) — only documents whose PRIMARY dated row carries one of the
       # classes (CatalogJoin#primary_date_exists); an unknown class raises
       # Nabu::Error naming the known set.
+      # +reach+: a ranked page reads +limit+ × +reach+ hits (the precedence
+      # rule's look past the page); a page too common to rank is a
+      # corpus-wide sample the rule never reorders and is drawn for +limit+
+      # alone. +snippets: false+ leaves the snippets to #with_snippets.
       def run(query, lang: nil, license: nil, limit: 20, urn: nil, from: nil, to: nil, place: nil,
               facets: nil, source: nil, sources: nil, loans: nil, meter: nil, meter_pattern: nil,
               exact: false, word: false, words: false, lect: nil, script: nil, within: nil,
               date_basis: nil, scan_ceiling: SCAN_CEILING, walk_ceiling: WALK_CEILING,
-              ubiquity_threshold: self.class.ubiquity_threshold, snippets: true)
+              ubiquity_threshold: self.class.ubiquity_threshold, snippets: true, reach: 1)
         reset_notes
         @snippet_run = { query: query, exact: exact, word: word, deferred: !snippets }
         raise Nabu::Error, WORD_REFUSAL if word && self.class.word_refusal_for(query)
@@ -437,7 +441,7 @@ module Nabu
                  # the filtered walk (WALK_CEILING note) — a short page is
                  # the truth, or says it was bounded.
                  folded_page(variants, filters, limit: limit, urn: urn, ubiquity_threshold: ubiquity_threshold,
-                                                walk_ceiling: walk_ceiling)
+                                                walk_ceiling: walk_ceiling, reach: reach)
                end
         page = word_grain_page(page, query) if words
         note_meter(meter, meter_pattern, empty: page.empty?)
@@ -1156,11 +1160,12 @@ module Nabu
       # corpus order; it is just drawn from the whole corpus, announced by
       # the note. A fixture-scale corpus samples exhaustively (the attempt
       # budget dwarfs the posting list), where sample == the full match set.
-      def folded_page(variants, filters, limit:, urn:, ubiquity_threshold:, walk_ceiling:)
+      def folded_page(variants, filters, limit:, urn:, ubiquity_threshold:, walk_ceiling:, reach: 1)
         index_match = index_match_filter(filters)
         filters = catalog_side_filters(filters)
         ranked = urn ? true : rank?(variants, ubiquity_threshold)
         @rank_note = ranked ? nil : RANK_SKIP_NOTE
+        limit *= reach if ranked
         inner_limit = limit * INNER_LIMIT_FACTOR
         cjk = ranked ? cjk_lane_expression(variants) : nil
         hits = if cjk

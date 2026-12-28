@@ -774,11 +774,13 @@ module Nabu
         precedence = Nabu::Query::Precedence.phrase(query, options[:lang]) && !options[:exact] && !options[:word]
         fetch = limit * [options[:by_work] ? BY_WORK_FETCH : 1,
                          precedence ? Nabu::Query::Precedence::SEARCH_FETCH : 1].max
-        # The hits past the page are read for the rule only: their
+        # The hits past the page are read for the rule only: on a ranked
+        # page alone (a sampled page is never reordered), and their
         # snippets are built for the hits shown (Search#with_snippets).
         deferred = precedence && !options[:by_work]
         results = searcher.run(query, lang: options[:lang], license: options[:license], snippets: !deferred,
-                                      limit: fetch,
+                                      limit: deferred ? limit : fetch,
+                                      reach: deferred ? Nabu::Query::Precedence::SEARCH_FETCH : 1,
                                       from: from, to: to, place: place,
                                       date_basis: date_basis_filter,
                                       facets: facets, source: options[:source], sources: axis_slugs,
