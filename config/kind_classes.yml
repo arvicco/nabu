@@ -69,8 +69,12 @@ classes:
     desc: "Words about words: sign lists, word lists, glossaries, grammars."
     subs: [sign-list, word-list, glossary, grammar]
   scholarly:
-    desc: "The learned disciplines: mathematics, astronomy, medicine, commentary, recipes."
-    subs: [mathematics, astronomy, medicine, commentary, recipe]
+    desc: "The learned disciplines: mathematics, astronomy, medicine, music, mechanics, alchemy,
+      commentary, recipes."
+    # music, mechanics, alchemy named 2026-12-28 (the list's own header: sub-classes are
+    # extensible without re-ruling): the TLG canon's Mus., Mech. and Alchem. authors were
+    # folded onto the bare head while their texts are held (cllg-freed, first1k-greek).
+    subs: [mathematics, astronomy, medicine, music, mechanics, alchemy, commentary, recipe]
   school:
     desc: "Exercises and the schoolroom's own products."
     subs: []
