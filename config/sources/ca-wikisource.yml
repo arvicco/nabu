@@ -2,7 +2,7 @@ ca-wikisource:
   adapter: Nabu::Adapters::CaWikisource
   adopted: "2026-12-27"
   axes: [romance]
-  wired: false   # first sync pending
+  wired: true
   sync_policy: manual
   # The medieval works on the Catalan Wikisource, census 2026-12-27 read
   # first-hand on the API: twelve works on nine scan Indexes — the

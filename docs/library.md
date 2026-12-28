@@ -1043,6 +1043,14 @@ accounts of the consuls of Montferrand in Auvergne, 1273–1319, every
 word lemmatised by hand against the Dictionnaire de l'occitan médiéval
 (8 / 2,298; CC BY-SA 4.0).
 
+**Old Catalan.** `ca-wikisource` — the medieval works of Catalan
+Wikisource in their medieval spelling: the chronicles of Desclot,
+Muntaner and Peter the Ceremonious, four works of Ramon Llull, Ausiàs
+March twice (the 1884 edition and the Escorial manuscript), Bernat
+Metge's Lo somni and Griselda, and the first volume of Tirant lo Blanch,
+each on the Old Catalan stage by its date of composition (814 / 7,766;
+CC BY-SA 4.0).
+
 ## 8aj. The P82 wave — the granted doors (`menota`, `cme`; P82 — first syncs owner-fired 2026-08-24, both wired 2026-08-26)
 
 | | |
