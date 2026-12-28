@@ -436,6 +436,12 @@ sources:
   # whole edition bare cs. Tier certain: one dated print, inside the band.
   prague-bible-1488:
     cs: { lect: "cs:old", tier: certain }
+  # The New Testament of Martin Lupáč (ÖNB Cod. 3304) was written in 1440,
+  # inside cs:old's [1100, 1500]: the whole deposit IS Old Czech. A
+  # per-collection fact: the adapter codes every run bare cs. Tier
+  # certain: one dated manuscript, inside the band.
+  lupac-nt-1440:
+    cs: { lect: "cs:old", tier: certain }
   # P155: EMMO's 100 manuscripts declare textLang "eng" every one, and every
   # catalogue date (origin@when, 1552–1697 — census 2026-11-03) sits inside
   # en:early's [1500, 1700] band: the whole collection IS Early Modern

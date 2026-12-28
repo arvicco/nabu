@@ -1214,6 +1214,8 @@ Petersburg Corpus of Hagiographic Texts, 24 Russian saints' lives in
 16th–18th-century manuscripts at folio-side grain (24 / 2,446;
 share-alike), `prague-bible-1488` —
 Medieval Czech ground truth from the 1488 Prague Bible (31 / 2,939),
+`lupac-nt-1440` — the Old Czech New Testament of Martin Lupáč, a
+manuscript of 1440, line by line (10 / 7,686; open),
 `litopys` — the Ipatiev chronicle and glossaries from Izbornyk
 (41 / 964; 923 entries; open), `slouniki-nasovic` — Nasovič's 1870
 Belarusian dictionary (35,159 entries; open), and two public-domain

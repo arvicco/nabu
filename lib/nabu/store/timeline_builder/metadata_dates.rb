@@ -703,6 +703,8 @@ module Nabu
           #                         19xx, the court testimony's range); place = the dialect's
           #                         town/region localization (Regensburg, Cracow, Prague …)
           "prague-bible-1488" => :structured,
+          "lupac-nt-1440" => :structured, # the manuscript's own 1440 on every run of folios (no
+          #                                 class — the artifact's date); orig_place Bohemia
           "prakrit-texts" => :source_edition_year, # the printed edition each TEI follows
           #                                         (sourceDesc → source_edition.date: Pischel
           #                                         1880, Jacobi 1962), class edition; its

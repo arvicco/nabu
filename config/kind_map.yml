@@ -3376,6 +3376,9 @@ sources:
     source_kind: scripture   # Coptic NT manuscripts (John, Paul) — every passage a verse (or a book's incipit/explicit) of a NT witness
   prague-bible-1488:
     source_kind: scripture   # P116-1: GT pages of the 1488 Czech Bible print
+  lupac-nt-1440:
+    source_kind: scripture   # GT lines of an Old Czech New Testament manuscript (1440) — every run
+    #                          of folios is Gospel, Acts, Epistle or Revelation text with its prefaces
   syriac-htr-gt:
     source_kind: scripture   # GT pages of two Syriac New Testament manuscripts (ÖNB Cod. Syr. 1,
     #                          the Gospels; SMMJ 36, Matthew to the Epistles) — margins and folio
