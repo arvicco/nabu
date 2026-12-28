@@ -264,7 +264,6 @@ Egyptian Hieroglyphs, Noto Sans Cuneiform, Segoe UI Historic).
 
 ![The Signs screen searching by sense: "star" typed with the choice set to Sense, the command that gives the same answer in a terminal under the form, the count of 85 signs by script, then the list grouped by script — two cuneiform signs (3×AN "star, constellation" and GU₂×NUN "evening star"), eight Egyptian hieroglyphs, the newest of them shown as boxes where the computer has no font for them, and the Han characters, 星 first, each with its code point and the gloss that matched]({{ '/assets/img/server/sign-search.png' | relative_url }})
 
-![The Signs screen on the Linear A sign 𐘀: its Unicode card (code point U+10600, name LINEAR A SIGN AB001, script, block, the Unicode version and a note on the script), what the name tells — GORILA number AB001, shared with Linear B as B001 — and the sign list's card: number AB01, value da, its Linear B counterpart 𐀅 DA, the drawing it is taken from and how often the list's corpus attests it, with the sources line naming SigLA]({{ '/assets/img/server/sign-linear-a.png' | relative_url }})
 
 ### Concordance
 
