@@ -627,6 +627,23 @@ tasks:
         expect:
           - {path: status, equals: empty}
 
+  # -- freq --------------------------------------------------------------------
+  - id: freq-john-commonest-word
+    difficulty: lookup
+    question: >-
+      What is the commonest word of the Gospel of John in the SBL Greek New
+      Testament, and is the count read from the whole book or a sample?
+    answer: >-
+      καί ("and"), counted over the whole book (878 verses) — a document is
+      always counted exactly, never sampled.
+    steps:
+      - tool: nabu_freq
+        args: {urn: "urn:nabu:sblgnt:john", limit: 10}
+        expect:
+          - {path: status, equals: ok}
+          - {path: whole, equals: true}
+          - {path: rows.0.word, equals: και}
+
   # -- list --------------------------------------------------------------------
   - id: list-sblgnt-books
     difficulty: lookup
@@ -641,6 +658,22 @@ tasks:
           - {path: total, equals: 27}
           - {path: rows, size: 27}
           - {path: rows.*.urn, includes: "urn:nabu:sblgnt:matt"}
+
+  # -- language ----------------------------------------------------------------
+  - id: language-hebrew-holdings
+    difficulty: lookup
+    question: >-
+      What does the demo library hold in Biblical Hebrew (code hbo), and from
+      which source?
+    answer: >-
+      The Hebrew Bible, from the Open Scriptures Hebrew Bible (oshb); the
+      card names the language and lists oshb among the sources holding it.
+    steps:
+      - tool: nabu_language
+        args: {code: hbo}
+        expect:
+          - {path: code, equals: hbo}
+          - {path: holdings.sources.*.source, includes: oshb}
 
   # -- clarify -----------------------------------------------------------------
   - id: clarify-resolve-joannes

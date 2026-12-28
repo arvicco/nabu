@@ -122,8 +122,8 @@ module MCP
       names = list.fetch("result").fetch("tools").map { |tool| tool["name"] }
       assert_equal %w[nabu_search nabu_show nabu_concord nabu_align nabu_define nabu_etym
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
-                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_list
-                      nabu_language nabu_status].sort, names.sort
+                      nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_freq
+                      nabu_list nabu_language nabu_status].sort, names.sort
     end
 
     def assert_status_call(call)

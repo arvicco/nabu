@@ -42,7 +42,7 @@ The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url 
 | Word senses | `nabu sense TERM` | command line only | `nabu sense finger` — the finger of the hand apart from the measure |
 | Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
 | An ancient place | `nabu place NAME` | `nabu_place` | `nabu place Segesta` — Pleiades 462487 and the holdings found there |
-| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | command line only | `nabu language gkm` — Medieval Greek, its family and holdings |
+| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | `nabu_language` (desks and kinds: command line only) | `nabu language gkm` — Medieval Greek, its family and holdings |
 | What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_list` · `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
 | Take data out | `nabu export` | command line only | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
 | Read in the browser | `nabu server` | the browser pages themselves | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card, the concordance; for local installs only |
@@ -626,7 +626,8 @@ Where the code is a registered anchor in the
 ends with the **stage ladder** — live holdings per historical stage
 (Classical, Late, Medieval Latin…), reconstructed stages asterisked.
 An unknown code is reported honestly, with a family hint;
-`nabu language --list` prints the held languages.
+`nabu language --list` prints the held languages. The assistant reads
+the same card, and the same list, as `nabu_language`.
 
 ```
 $ bin/nabu language gkm

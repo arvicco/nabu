@@ -50,7 +50,9 @@
     { "name": "nabu_lemma", "description": "Lemma attestation profile" },
     { "name": "nabu_collocates", "description": "Collocates of a lemma" },
     { "name": "nabu_keywords", "description": "Keywords of one subcorpus against another" },
+    { "name": "nabu_freq", "description": "Frequency list of a language, source or document" },
     { "name": "nabu_list", "description": "Browse documents, authors and works" },
+    { "name": "nabu_language", "description": "Language desk" },
     { "name": "nabu_status", "description": "Corpus coverage status" }
   ],
   "keywords": ["ancient texts", "philology", "corpus", "greek", "latin", "hebrew", "cuneiform", "dictionary", "docker"],
