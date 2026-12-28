@@ -196,9 +196,10 @@ module Query
     end
 
     # The expansion reads the precompiled surface-form table
-    # (Store::LemmaForms); a file without it, or with it flagged stale,
-    # takes the live read of every lemma row. Both give the same forms and
-    # the same hits.
+    # (Store::LemmaForms); a file without it takes the live read of every
+    # lemma row. Both give the same forms and the same hits. A table
+    # flagged stale is still read — never the live scan, seconds over a
+    # common lemma — and the answer says the table lags (#stale_forms_note).
     def test_lemma_expansion_from_the_forms_table_matches_the_live_read
       doc = make_document(urn: "urn:d:grc")
       make_passage(doc, urn: "urn:d:grc:1", text: "τάδε λέγει κύριος ὁ θεός", sequence: 0,
@@ -214,9 +215,13 @@ module Query
 
       Nabu::Store::StaleAggregates.mark!(@fulltext, aggregate: Nabu::Store::LemmaForms::AGGREGATE,
                                                     scope: "corpus", reason: "test")
-      @fulltext[Nabu::Store::LemmaForms::TABLE].delete # a stale table is never read
-      assert_equal table_forms.sort, query.send(:lemma_surface_forms, "λέγω").sort
-      assert_equal table_hits, prox(lemma: "λέγω", near: "κύριος", window: 3).map(&:urn)
+      assert_nil query.incomplete_hint, "a fresh table says nothing"
+      @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].delete # a stale table is read, not the live rows
+      assert_equal table_forms, query.send(:lemma_surface_forms, "λέγω")
+      stale = Nabu::Query::Proximity.new(catalog: @catalog, fulltext: @fulltext)
+      stale.run(lemma: "λέγω", near: "κύριος", window: 3)
+      assert_match(/surface-form table is out of date.*nabu index maintain/, stale.incomplete_hint.to_s)
+      rebuild!
 
       @fulltext.drop_table(Nabu::Store::LemmaForms::TABLE)
       assert_equal table_forms.sort, query.send(:lemma_surface_forms, "λέγω").sort
