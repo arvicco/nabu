@@ -88,7 +88,7 @@ module Nabu
       def available?
         return false unless @catalog&.table_exists?(:sign_search)
 
-        !@catalog[:sign_search].where(script: "letter").empty?
+        !@catalog[:sign_search].where(kind: %w[descent-up descent-down], script: "letter").empty?
       end
 
       # The record for +glyph+ (string keys).
