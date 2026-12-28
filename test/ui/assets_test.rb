@@ -96,7 +96,7 @@ module UI
       js = read("app.js")
       assert_includes js, "function hanCard("
       assert_includes js, 'data.kind === "han"'
-      %w[readings_sinoxenic readings_ja held_shelves radical total_strokes corpus].each do |key|
+      %w[readings_sinoxenic readings_ja held_shelves radical total_strokes corpus definition].each do |key|
         assert_includes js, key, "the Han card reads #{key}"
       end
       assert_includes js, "data.nearest"

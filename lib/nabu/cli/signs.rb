@@ -1352,6 +1352,7 @@ module Nabu
         return say("no dictionary shelf in this catalog yet — run nabu sync unihan") if card.nil?
 
         say "#{card.glyph}  #{card.codepoint}#{char_header_tail(card)}"
+        say "definition (Unihan): #{card.definition}" if card.definition
         print_char_decomposition(card)
         print_char_components(card)
         print_char_variants(card)

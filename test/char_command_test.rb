@@ -42,6 +42,20 @@ class CharCommandTest < Minitest::Test
   # stratum rides beside the romanized kKorean layer on the card. 棄
   # carries no kHangul upstream, so the whole-card test above stays an
   # honest-absence witness; 一 carries both.
+  # Unihan's own definition (kDefinition) is the card's first gloss for a
+  # Han character: carried in the record and printed under the header.
+  def test_char_carries_the_unihan_definition
+    with_char_catalog do |config|
+      out, _err, status = with_config(config) { run_cli(%w[char 棄 --json]) }
+      assert_nil status
+      assert_equal "reject, abandon, discard", JSON.parse(out).dig("card", "definition")
+
+      text, _err2, status2 = with_config(config) { run_cli(%w[char 棄]) }
+      assert_nil status2
+      assert_match(/^definition \(Unihan\): reject, abandon, discard$/, text)
+    end
+  end
+
   def test_char_carries_the_hangul_stratum_after_the_census_revisit
     with_char_catalog do |config|
       out, _err, status = with_config(config) { run_cli(%w[char 一 --json]) }

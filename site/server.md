@@ -250,7 +250,8 @@ the Raetic and Lepontic wikis of Vienna file it. Where the Unicode name states a
 value or traditional name (Linear B 𐀀 B008, a; Ugaritic alpa; runic fehu;
 an Old Turkic letter's vowel class; an Anatolian hieroglyph's Laroche
 number and logogram name), the card shows it as a field with its source.
-A Han card also gives the character's dictionary keys from Unihan: its
+A Han card gives Unihan's English definition of the character ("water,
+liquid, lotion, juice" for 水) and its dictionary keys from Unihan: its
 place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi, the Guangyun
 and Karlgren's Grammata Serica, its phonetic series, Cangjie and
 four-corner codes and Cantonese readings; typed with the dictionary's name

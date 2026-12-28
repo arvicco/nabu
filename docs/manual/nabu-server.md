@@ -326,8 +326,9 @@ Linear B Bennett number (`B008`, `B100`), a Linear A number of a sign
 shared with Linear B (`AB001`) or a Cypro-Minoan number (`CM001`) opens
 that sign's card.
 
-The Han card adds the character's dictionary keys, from the Unihan
-database: its place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi's
+The Han card gives the character's English definition as the Unihan
+database states it ("water, liquid, lotion, juice" for 水), and its
+dictionary keys, from the same database: its place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi's
 Dai Kan-Wa jiten, the Song edition of the Guangyun and Karlgren's
 Grammata Serica Recensa, its phonetic series (Casey), its Cangjie and
 four-corner codes, and its Cantonese readings. Each of those keys is also
