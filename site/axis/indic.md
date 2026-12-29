@@ -9,7 +9,7 @@ description: >-
 
 The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-Williams, the Vedic UD treebank, and SuttaCentral's canon.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 28 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 29 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -60,7 +60,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 61 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `ambuda` | Ambuda — the online Sanskrit library (TEI export) | texts | attribution | 342 docs / 111,972 passages |
 | `ap90` | Apte | dictionary | nc | 34,882 entries |
@@ -73,7 +73,7 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `dpd` | Digital Pāḷi Dictionary | dictionary | nc | 89,860 entries |
 | `dsbc` | Digital Sanskrit Buddhist Canon | texts | nc | 427 docs / 162,308 passages |
 | `gra` | Grassmann | dictionary | nc | 12,783 entries |
-| `gretil` | GRETIL — Göttingen Register of Electronic Texts in Indian Languages (TEI corpus) | texts | nc | 784 docs / 714,263 passages |
+| `gretil` | GRETIL — Göttingen Register of Electronic Texts in Indian Languages (TEI corpus) | texts | nc | 784 docs / 750,343 passages |
 | `gretil-legacy` | GRETIL legacy e-texts | texts | nc | 22 docs / 83,383 passages |
 | `gretil-lemmas` | GRETIL lemmatized | feature module | nc | lemma layer — automatic lemmas on the GRETIL Sanskrit texts |
 | `gu-wikisource` | Gujarati Wikisource | texts | attribution | 207 docs / 1,462 passages |
@@ -124,9 +124,9 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `wiktionary-ta` | Wiktionary Tamil | dictionary | attribution | 13,855 entries |
 | `wiktionary-te` | Wiktionary Telugu | dictionary | attribution | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `san` 982,846 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,985 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 39 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `san` 982,846 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,985 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 39 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 
 ## Terminal setup
 

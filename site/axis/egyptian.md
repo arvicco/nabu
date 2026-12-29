@@ -9,7 +9,7 @@ description: >-
 
 The Egyptian-Coptic continuum: the TLA corpora and word list (tla-hf, aes, aed), the Coptic lexicon with its egy-cop crosswalk, and Coptic Scriptorium.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 28 December 2026)</span>: AES (`aes`) · Coptic Scriptorium corpora (`coptic-scriptorium`) · Elephantine (`elephantine`) · Persons and Names of the Middle Kingdom and early New Kingdom (`pnm`) · Thesaurus Linguae Aegyptiae (`tla-hf`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 29 December 2026)</span>: AES (`aes`) · Coptic Scriptorium corpora (`coptic-scriptorium`) · Elephantine (`elephantine`) · Persons and Names of the Middle Kingdom and early New Kingdom (`pnm`) · Thesaurus Linguae Aegyptiae (`tla-hf`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -62,12 +62,12 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `aed` | AED — Ägyptische Wortliste (TLA/BBAW dictionary export) | dictionary | attribution | 35,052 entries |
 | `aes` | AES — Ancient Egyptian Sentences (TLA/BBAW snapshot, January 2018) | texts | attribution | 26,011 docs / 202,426 passages |
 | `ccl` | Comprehensive Coptic Lexicon v1.2 | dictionary | attribution | 11,284 entries |
-| `coptic-scriptorium` | Coptic Scriptorium corpora | texts | nc | 502 docs / 74,778 passages |
+| `coptic-scriptorium` | Coptic Scriptorium corpora | texts | nc | 503 docs / 74,829 passages |
 | `drat` | DRAT — the Database of Ritual and Alchemical Texts (Egypt, 2000 BCE–1100 CE; version 1) | texts | attribution | 501 docs |
 | `edubba-overlay` | Edubba didactic overlay | feature module | attribution | didactic overlay — course keywords and chapters on the sign cards |
 | `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | papyri & ostraca | attribution | 15,539 docs / 69,350 passages |
@@ -84,9 +84,9 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 | `unikemet` | Unikemet — Unicode Egyptian Hieroglyph data (sign spine instrument) | feature module | open | Egyptian hieroglyph sign spine behind nabu char |
 | `wiktionary-xmr` | Wiktionary Meroitic | dictionary | attribution | 53 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `egy` 69,945 · `cop` 25,032 · `ger` 12,985 · `eng` 5,214 · `grc` 4,105 · `egy-Egyd` 1,483 · `arc` 1,216 · `ara` 967 · `xmr` 462 · `und` 168 … and 6 more (`nabu axis egyptian` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `egy` 69,945 · `cop` 25,033 · `ger` 12,985 · `eng` 5,214 · `grc` 4,105 · `egy-Egyd` 1,483 · `arc` 1,216 · `ara` 967 · `xmr` 462 · `und` 168 … and 6 more (`nabu axis egyptian` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 39 more (`nabu axis egyptian` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 39 more (`nabu axis egyptian` lists all).
 
 ## Terminal setup
 

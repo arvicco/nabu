@@ -93,7 +93,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 84 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | Arkiv for Dansk Litteratur | texts | open | 161 docs / 520,701 passages |
 | `aspr` | ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009) | texts | attribution | 349 docs / 30,550 passages |
@@ -111,10 +111,10 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 | `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | inscriptions | attribution | 978 docs / 2,699 passages |
 | `doec` | DOEC — Dictionary of Old English Corpus in Electronic Form (2000) | texts | research_private | 3,037 docs / 202,251 passages |
 | `dta` | Deutsches Textarchiv | texts | attribution | 5,478 docs / 729,090 passages |
-| `ecco-tcp` | ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership | texts | open | 3,101 docs / 2,697,714 passages |
+| `ecco-tcp` | ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership | texts | open | 3,101 docs / 2,698,257 passages |
 | `eebo-tcp` | EEBO-TCP — Early English Books Online, Text Creation Partnership (Phases I–II) | texts | open | 60,325 docs / 25,065,921 passages |
 | `emmo` | EMMO — Early Modern Manuscripts Online (Folger Shakespeare Library) | texts | attribution | 100 docs / 196 passages |
-| `evans-tcp` | Evans-TCP — Early American Imprints, Text Creation Partnership | texts | open | 5,012 docs / 1,724,124 passages |
+| `evans-tcp` | Evans-TCP — Early American Imprints, Text Creation Partnership | texts | open | 5,012 docs / 1,724,184 passages |
 | `farpahc` | FarPaHC — Faroese Parsed Historical Corpus 0.1 | texts | attribution | 3 docs / 3,713 passages |
 | `fornsvenska` | Fornsvenska textbanken | texts | attribution | 155 docs / 170,872 passages |
 | `fritzner` | Fritzner, Ordbog over det gamle norske Sprog | dictionary | attribution | 42,021 entries |
@@ -158,7 +158,7 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 | `sdhk` | SDHK medieval charters | texts | attribution | 12,169 docs / 150,522 passages |
 | `sks` | Søren Kierkegaards Skrifter | texts | open | 211 docs / 44,242 passages |
 | `stationers-register` | Stationers' Register Online | texts | attribution | 10,453 docs / 26,047 passages |
-| `statutes-realm` | Statutes of the Realm, vols 5–7 | texts | open | 661 docs / 8,053 passages |
+| `statutes-realm` | Statutes of the Realm, vols 5–7 | texts | open | 661 docs / 8,797 passages |
 | `transcriboquest-2025` | TranscriboQuest 2025 — medieval vernacular religious manuscripts, 11th–15th c. | texts | attribution | 7 docs / 1,272 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `wellcome` | Wellcome Collection | texts | open | 26,014 docs / 5,939,759 passages |
@@ -182,9 +182,9 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 60 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 60 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 
 ## Terminal setup
 

@@ -72,7 +72,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 73 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `abbott-smith` | Abbott-Smith, A Manual Greek Lexicon of the New Testament | dictionary | open | 5,896 entries |
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | inscriptions | attribution | 4,002 docs / 67,429 passages |
@@ -86,7 +86,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `cllg-freed` | CLLG Freed Corpus | texts | attribution | 6,290 docs / 1,258,099 passages |
 | `cllg-sc` | CLLG Sources Chrétiennes | texts | attribution | 366 docs / 94,713 passages |
 | `comma` | CoMMA — HTR of medieval Latin and Old French manuscripts (declared sample) | texts | attribution | 200 docs / 97,216 passages |
-| `corpus-corporum` | Corpus Córporum | texts | nc | 5,263 docs / 902,214 passages |
+| `corpus-corporum` | Corpus Córporum | texts | nc | 5,263 docs / 902,955 passages |
 | `corpus-thomisticum` | Corpus Thomisticum — the complete works of Thomas Aquinas (Enrique Alarcón's edition) | texts | research_private | 226 docs / 79,967 passages |
 | `cremma-medii-aevi` | CREMMA Medii Aevi — Latin manuscript transcriptions, 12th–16th c. | texts | attribution | 21 docs / 6,811 passages |
 | `croala` | Croatiae auctores Latini | texts | attribution | 571 docs / 309,223 passages |
@@ -104,7 +104,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | texts | research_private | 19,068 docs / 3,446,025 passages |
 | `ennius` | Quintus Ennius opera omnia | texts | nc | 6 docs / 750 passages |
 | `etrulab` | EtruLab Pilot Corpus | texts | attribution | 425 docs / 721 passages |
-| `first1k-greek` | Open Greek and Latin | texts | attribution | 1,161 docs / 263,003 passages |
+| `first1k-greek` | Open Greek and Latin | texts | attribution | 1,163 docs / 274,515 passages |
 | `formulae-open` | Formulae | texts | attribution | 5,170 docs / 5,287 passages |
 | `georges` | Georges, Ausführliches lateinisch-deutsches Handwörterbuch | dictionary | open | 54,831 entries |
 | `glaux` | GLAUx — the Greek Language Automated (Keersmaekers) | texts | attribution | 1,421 docs / 968,578 passages |
@@ -148,9 +148,9 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `wiktionary-grk-pro` | Wiktionary Proto-Hellenic | dictionary | attribution | 253 entries |
 | `wiktionary-la` | Wiktionary Latin | dictionary | attribution | 54,642 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `grc` 569,117 · `lat` 390,070 · `eng` 56,436 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `rus` 946 … and 37 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `grc` 569,119 · `lat` 390,070 · `eng` 56,436 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `rus` 946 … and 37 more (`nabu axis classical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
 
 ## Terminal setup
 
