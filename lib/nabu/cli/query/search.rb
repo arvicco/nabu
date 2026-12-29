@@ -34,6 +34,17 @@ module Nabu
       search for candidates, then keeps only glyph-literal hits — so it does
       not combine with --fuzzy/--near/--lemma/--morph or the character filters.
 
+      CONSONANTS (Ugaritic and like transliterations): where a
+      transliteration's marks are consonants — Ugaritic, Hurrian in the
+      Ugaritic alphabet, Phoenician and Punic, Ancient North and Old South
+      Arabian — a hit stands only with the word's consonants as typed: ḫlm is
+      not hlm or ḥlm, tn is not ṯn (case aside). The passages set aside are
+      counted, by the form they hold, in a note; --fold includes them; with
+      none held as typed the folded hits are served, said so. Other languages
+      keep the fold. A word typed in the Ugaritic alphabet (𐎁𐎓𐎍) is read as
+      the transliteration the texts are held in (bʿl), in Ugaritic unless a
+      language or source is named, said in a note.
+
       WHOLE-WORD (--word): keep only hits where the query lands on a WORD
       BOUNDARY in the stored text — a fold-aware whole-word match. ἦ finds the
       standalone particle ἦ but NOT ἦμαρ (the query sits mid-word there); 学
@@ -591,6 +602,9 @@ module Nabu
     option :exact, type: :boolean, default: false,
                    desc: "Glyph-literal match; the default fold matches modern reading habits " \
                          "(学 finds 學, 弁 finds 辨/瓣/辯) — --exact does not"
+    option :fold, type: :boolean, default: false,
+                  desc: "Fold the marks that are consonants in Ugaritic and like transliterations " \
+                        "(ḫlm then also finds hlm, ḥlm)"
     option :word, type: :boolean, default: false,
                   desc: "Whole-word match: the query must land on a word boundary in the stored " \
                         "text (ἦ finds ἦ, not ἦμαρ); refuses spaceless CJK/kana"
@@ -789,7 +803,8 @@ module Nabu
                                       meter_pattern: options[:meter_pattern],
                                       exact: options[:exact], word: options[:word], words: options[:words],
                                       lect: options[:lect], script: options[:script],
-                                      within: within_filter)
+                                      within: within_filter, fold: options[:fold])
+        say "note: #{searcher.script_note}" if searcher.script_note
         copies = Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
         ranked = results
         if precedence && (searcher.rank_note.nil? || searcher.phrase_lead)
@@ -806,6 +821,7 @@ module Nabu
                                       place_note: searcher.place_note, groups: groups,
                                       precedence: results.first&.urn != ranked.first&.urn, catalog: catalog,
                                       tier_label: (searcher.tier_scope.label if registry.tier_slugs("print").any?))
+        say "note: #{searcher.consonant_note}" if searcher.consonant_note
         print_tier_pointer(searcher, registry, short: results.size < limit)
         print_display_footer
       rescue Nabu::Error => e
@@ -1333,12 +1349,14 @@ module Nabu
                                            loans: loans, meter: options[:meter],
                                            meter_pattern: options[:meter_pattern],
                                            lect: options[:lect], script: options[:script],
-                                           within: within_filter)
+                                           within: within_filter, fold: options[:fold])
+        say "note: #{searcher.script_note}" if searcher.script_note
         print_search_results(results, facets: facets, query: query, loans: loans, axis: axis_names,
                                       incomplete: searcher.incomplete_hint,
                                       rank_note: searcher.rank_note,
                                       meter_note: searcher.meter_note,
                                       place_note: searcher.place_note, catalog: catalog)
+        say "note: #{searcher.consonant_note}" if searcher.consonant_note
         say_lane_tier(searcher.tier_scope, registry, note: searcher.tier_note,
                                                      short: results.size < options[:limit].to_i) do |other|
           searcher.other_tier_match?(other)

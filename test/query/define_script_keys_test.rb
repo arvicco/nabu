@@ -142,6 +142,19 @@ module Query
       assert_includes slugs, "tamilex-lexicon"
     end
 
+    # -- the Ugaritic alphabet → the Ugaritic glossaries' transliteration ----
+
+    # The ORACC dcclt glossary files bʿl 'lord' under its transliteration.
+    def test_the_ugaritic_alphabet_reaches_the_transliterated_headword
+      source = Nabu::Store::Source.create(slug: "oracc-dcclt-uga", name: "dcclt", adapter_class: "T",
+                                          license_class: "open")
+      store_entry(@catalog, source, slug: "oracc-dcclt-uga", language: "uga", entry_id: "x0025887", headword: "bʿl")
+      store_entry(@catalog, source, slug: "control-akk", language: "akk", entry_id: "bel", headword: "bʿl")
+      results = define("𐎁𐎓𐎍", limit: nil)
+      assert_equal ["oracc-dcclt-uga"], results.map(&:dictionary_slug)
+      assert_equal "matched by the Ugaritic alphabet transliteration of 𐎁𐎓𐎍: bʿl", results.first.matched
+    end
+
     # -- the two surfaces: the assistant's record and the card ---------------
 
     def test_the_assistant_record_carries_the_match_and_a_headword_hit_does_not

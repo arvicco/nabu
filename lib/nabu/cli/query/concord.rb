@@ -20,7 +20,13 @@ module Nabu
       without quotes around the whole query), "quoted phrase", prefix* — and
       --lemma FORM for exact dictionary-form lookup over the treebanks (finds
       every inflected attestation; the keyword column shows the inflected
-      form). A quoted phrase is the keyword whole; unquoted words that stand
+      form). Where a transliteration's marks are consonants (Ugaritic, Hurrian
+      in the Ugaritic alphabet, Phoenician and Punic, Ancient North and Old
+      South Arabian) a line stands only with the consonants as typed — ḫlm is
+      not hlm or ḥlm, tn is not ṯn; the lines set aside are counted in a note,
+      --fold includes them, and with none as typed the fold is served. A word
+      typed in the Ugaritic alphabet (𐎁𐎓𐎍) is read as the transliteration
+      (bʿl), said in a note. A quoted phrase is the keyword whole; unquoted words that stand
       together in the line are too; otherwise the earliest word. One line per
       passage: a passage with the keyword twice shows its first occurrence.
 
@@ -148,6 +154,9 @@ module Nabu
     option :script, type: :string, banner: "TAG", desc: "Script filter, ISO 15924-style registry tag (latn, xsux)"
     option :loans, type: :string, banner: "CODE", desc: "Keep passages carrying a loan token of this origin code"
     option :limit, type: :numeric, default: 20, desc: "Maximum number of KWIC lines shown"
+    option :fold, type: :boolean, default: false,
+                  desc: "Fold the marks that are consonants in Ugaritic and like transliterations " \
+                        "(ḫlm then also finds hlm, ḥlm)"
     option :offset, type: :numeric, default: 0,
                     desc: "Skip this many lines first, in the lines' order (the next page: --offset 20)"
     option :width, type: :numeric, default: Nabu::Query::Concord::DEFAULT_WIDTH,
@@ -201,7 +210,7 @@ module Nabu
                                     limit: offset + options[:limit].to_i, width: options[:width].to_i,
                                     filters: filters,
                                     sort: options[:sort], sample: request[:sample], seed: request[:seed],
-                                    all: !options[:out].nil?
+                                    all: !options[:out].nil?, fold: options[:fold]
       )
       if options[:out]
         write_concordance(page, request, catalog: catalog, config: config)

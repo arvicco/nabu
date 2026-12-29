@@ -356,15 +356,22 @@ module Nabu
       # tally the matches read (Page#counts).
       def page(query = nil, lemma: nil, lang: nil, license: nil, limit: 20, width: DEFAULT_WIDTH, filters: {},
                sort: nil, sample: nil, seed: nil, all: false, hold_out: [], pool: POOL_CEILING,
-               walk_ceiling: WALK_CEILING, count_ceiling: COUNT_CEILING, counts: false)
+               walk_ceiling: WALK_CEILING, count_ceiling: COUNT_CEILING, counts: false, fold: false)
         sort = self.class.sort_name(sort)
         filters = self.class.active(filters)
         @language_stage = nil
         @uncounted = false
+        @fold = fold
+        notes = []
+        unless lemma
+          reading = Search.script_reading(query, lang: lang, source: filters[:source], sources: filters[:sources])
+          query = reading.query
+          lang = reading.lang
+          notes << reading.note if reading.note
+        end
         lang, lect = stage_language(lang, filters[:lect])
         filters = filters.merge(lect: lect) if lect
         self.class.refuse_lemma_filters!(filters) if lemma
-        notes = []
         read, tiers_for, cut = read_pool(query, lemma, lang: lang, license: license, filters: filters, pool: pool,
                                                        walk_ceiling: walk_ceiling, notes: notes,
                                                        dated: lemma && sort == "date" && sample.nil?)
@@ -506,10 +513,11 @@ module Nabu
         else
           tiers = query_tiers(query)
           hits = @search.run_scan(query, lang: lang, license: license, limit: pool + 1, scan_ceiling: walk_ceiling,
-                                         snippets: false, **filters.slice(*TEXT_FILTERS))
+                                         snippets: false, fold: @fold, **filters.slice(*TEXT_FILTERS))
           hint = @search.incomplete_hint
           notes << walk_note(hint) if hint
           notes << @search.place_note if @search.place_note
+          notes << @search.consonant_note if @search.consonant_note
           [hits, ->(_hit) { tiers }, !hint.nil?]
         end
       end
@@ -539,7 +547,9 @@ module Nabu
           total = lemma_total(lemma, lang: lang, license: license, filters: filters, hold_out: hold_out,
                                      ceiling: ceiling)
           total ? [total, false] : [floor, true]
-        elsif (filters.keys - INDEX_FILTERS).empty?
+        elsif (filters.keys - INDEX_FILTERS).empty? && @search.consonant_note.nil?
+          # (with consonants set aside the index's count, taken under the
+          # fold, is no total of these lines: the floor stands)
           total = text_total(query, lang: lang, license: license, filters: filters, hold_out: hold_out,
                                     ceiling: [ceiling, TEXT_COUNT_CEILING].min)
           total ? [total, false] : [floor, true]

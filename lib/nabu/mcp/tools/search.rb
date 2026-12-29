@@ -1317,6 +1317,12 @@ module Nabu
         words_note = searcher.respond_to?(:words_note) ? searcher.words_note : nil
         word_grain = searcher.respond_to?(:word_grain) ? searcher.word_grain : nil
         place_note = searcher.respond_to?(:place_note) ? searcher.place_note : nil
+        # the query's script reading and the consonants set aside ride the
+        # same free-text note clause (no new key)
+        reading = %i[script_note consonant_note].filter_map do |name|
+          searcher.public_send(name) if searcher.respond_to?(name)
+        end
+        place_note = [*reading, place_note].compact.join(" — ") unless reading.empty?
         date_note = (lemma_date_note(searcher.undated_count, results) if sort)
         [results, searcher.incomplete_hint, rank_note, meter_note, words_note, word_grain, place_note, date_note,
          searcher]

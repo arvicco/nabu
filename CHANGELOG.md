@@ -42,6 +42,17 @@ Changes merged from 2026-11-25 to 2026-12-28.
 - **Column-and-line citations resolve.** `clarify "KTU 1.4 IV 41"` (also
   `iv 41`, `IV.41`, `1.4:IV:41`) names line 41 of column IV of KTU 1.4;
   it no longer offers KTU 1.41 or 1.141.
+- **Ugaritic consonants are kept apart.** In `search` and `concord` (and the
+  assistant's tools), a Ugaritic line — and one of Hurrian in the Ugaritic
+  alphabet, Phoenician, Punic, Ancient North or Old South Arabian — stands
+  only with the consonants as typed: `concord ḫlm --source cuc` gives the
+  one line of ḫlm, not the 27 of hlm, ḥlm and ḫlm; `tn` is no longer `ṯn`.
+  A note counts the lines set aside by the form they hold; `--fold` brings
+  them back, and when nothing holds the word as typed the folded lines are
+  served, said so. Other languages keep the diacritic-blind fold.
+- **A word typed in the Ugaritic alphabet is read.** `search 𐎁𐎓𐎍`,
+  `concord 𐎁𐎓𐎍` and `define 𐎁𐎓𐎍` read it as bʿl, the transliteration
+  the texts and glossaries are held in, and say so.
 
 ### Added on 2026-12-28
 
