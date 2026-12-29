@@ -534,13 +534,18 @@ sources:
     # The Telugu Wikisource cone is composition-bounded by construction
     # (73 works of pre-1800 classical poets, Nannaya onward — the scan
     # Index year admits only pre-1800 WORKS, whatever the print year), so
-    # the whole source IS the kāvya language: te:cls (Classical Telugu,
-    # the registry's 2026-10-22 stage). The override states the collection
-    # fact the per-document print year cannot (an 1870 edition of Nannaya
-    # is still Classical Telugu). Transcription of the cone's own
-    # admission rule — parse-time work, the 2026-10-18 generalization.
-    tel: { lect: "te:cls", tier: certain }
-    te: { lect: "te:cls", tier: certain }
+    # the whole source IS the kāvya language: te/cls (Classical Telugu,
+    # the registry's literary REGISTER variety — minted 2026-10-22 as the
+    # banded stage te:cls, re-modelled 2026-12-28 as an unbanded variety
+    # because its [1000, 1850] band overlapped both te:old and te:mid).
+    # The override states the collection fact the per-document print year
+    # cannot (an 1870 edition of Nannaya is still Classical Telugu). No
+    # period stage is composed (te:mid/cls): the cone carries no per-work
+    # composition date, only the print year, and its poets run from the
+    # 11th century to the 18th. Transcription of the cone's own admission
+    # rule — parse-time work, the 2026-10-18 generalization.
+    tel: { lect: "te/cls", tier: certain }
+    te: { lect: "te/cls", tier: certain }
   tipitaka-lk:
     # The surface-script claim (the D60-b ~script axis, the itant ~latn
     # shape): tipitaka.lk holds its Pali (the Buddha Jayanti canon and the
@@ -1076,8 +1081,11 @@ sources:
     # ("Tenannt en fee simple est celuy"), Natura brevium, the Exposiciones
     # terminorum legum anglorum, Perkins' Profitable Booke and Davies'
     # Irish Reports (3,812 passages). Law French is the insular French of
-    # English law, the registry's xno Anglo-Norman, whose band note names
-    # it ("as a fossilized legal register it lingers centuries longer").
+    # English law, the registry's xno Anglo-Norman; the row claims the bare
+    # anchor and date-band inference over the imprint years stages the
+    # books onto the registry's Law French stage xno:law [1485, 1733]
+    # (2026-12-28) — ten of the eleven at the census; Littleton's Tenures
+    # of 1482 is printed before the band and stays bare xno.
     # Tier certain; roa carries nothing else in eebo-tcp. (This row
     # replaces the source's identity posture, whose claim stands for the
     # rest: 97.6% of the corpus declares LANGUSAGE eng, mapped by the
