@@ -1648,7 +1648,13 @@ Atom feed), and documented (GitHub release notes) — one pass, no drift.
 want a DOI for. From then on every GitHub *release* mints a versioned DOI
 automatically; no per-release action.
 
-**Per release, in order (the gate checklist):**
+**Per release (the gate checklist).** The steps are numbered by subject;
+they RUN in this order: 1, 2, the owner's merge of the bumps, 7 (the
+image built, pushed and public), then 4 (the release, which mints the
+tag of 3 and starts the release workflows), 5, 8, 9, 10. Cutting the
+release before step 7 fails the workflow's image smoke and registry job
+on an image that is not there yet (v1.8.0 and v1.9.0 both did, and
+their halves were fired again by hand).
 
 1. **Green gate first.** `rake test && rake lint` exit 0 on the release
    commit; the phase-gate pull request body is written (it is the
@@ -1702,8 +1708,15 @@ automatically; no per-release action.
    and pushed LOCALLY**: the demo slice needs this box's full library,
    which a GitHub-hosted runner never has, so the order is
    `rake demo:build` (a FRESH slice — a kept tmp/demo can be a stale
-   release's) then `rake demo:publish` (self-contained: auth probe,
-   builder, multi-arch verify, smoke — one command). A first push
+   release's), then the eval pack against that slice, every task
+   passing (`bundle exec rake demo:eval MCP_COMMAND="env
+   NABU_ROOT=$PWD/tmp/demo NABU_CONFIG=$PWD/tmp/demo/config/nabu.yml
+   bundle exec bin/nabu mcp"`; the slice's sizes quoted in
+   `eval/demo/README.md` and `eval/demo/pack.yml` are re-read from the
+   new `tmp/demo/demo-census.json` at the next change to the pack), then `rake
+   demo:publish` (self-contained: auth probe, builder, multi-arch
+   verify, smoke — one command; the smoke fails when the image serves
+   other tools than `mcpb/manifest.json` declares). A first push
    under a new package name lands PRIVATE on GHCR, and the verify and
    smoke run under the pusher's own login, so they cannot see it;
    `rake demo:publish` therefore refuses to report success until an
