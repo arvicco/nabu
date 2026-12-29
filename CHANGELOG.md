@@ -106,6 +106,10 @@ licence), and every screen prints the equivalent `nabu` command.
   letter` (and `class` on `nabu_kind` and the `/api/kind` route) lists the
   sources holding a class family with their documents, the largest
   first: the letters lead with CDLI and the Duke Databank's papyri.
+- **A dictionary's entries list in the dictionary's own order.** `nabu
+  list SOURCE --entries` and the list tool read each dictionary in the
+  order of its pages, not its entry ids as strings: Lewis & Short opens
+  A, a, ā, Aaron, where it opened A, a, abaculus, abjungo, Adria.
 
 ### Added on 2026-12-28
 

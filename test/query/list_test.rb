@@ -418,6 +418,19 @@ module Query
       assert_equal ["μῆνις"], list.entries("ccmh", dictionary: "lsj").rows.map(&:headword)
     end
 
+    # The whole-dictionary browse reads in the dictionary's own order —
+    # the order its entries were read from upstream — never the entry ids
+    # as strings: Lewis & Short's n0 A, n1 a, n2 ā, n3 Aaron, where a
+    # string sort puts n10 ăbăcŭlus and n100 ab-jungo third and fourth.
+    def test_entries_read_in_the_dictionarys_own_order
+      dict = make_dictionary(source: @ccmh, slug: "lewis-short", language: "lat")
+      [%w[n0 A a], %w[n1 a a], %w[n2 ā a], %w[n3 Ăărōn aaron], %w[n10 ăbăcŭlus abaculus],
+       %w[n100 ab-jungo ab-jungo]].each do |entry_id, headword, folded|
+        make_entry(dict, entry_id: entry_id, headword: headword, folded: folded)
+      end
+      assert_equal %w[A a ā Ăărōn ăbăcŭlus ab-jungo], list.entries("ccmh", lang: "lat").rows.map(&:headword)
+    end
+
     # A prefix browse walks the headwords alphabetically (folded), not in
     # upstream's entry-id order (LSJ's ids sort n100 before n67).
     def test_a_prefix_browse_reads_in_folded_headword_order

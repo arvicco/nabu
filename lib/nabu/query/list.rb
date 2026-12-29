@@ -269,7 +269,11 @@ module Nabu
       end
 
       # Enumerate a dictionary source's live entries (headword + gloss) in
-      # (dictionary, entry_id) order. nil when the source owns no dictionaries
+      # each dictionary's own order: the row id, which is the order the
+      # loader read the entries from upstream (a revision updates its row
+      # in place). The entry ids are no order — as strings LSJ's and Lewis
+      # & Short's n0, n1, n10, n100 run askew, and Bailly's ids are its
+      # headwords in code-point order. nil when the source owns no dictionaries
       # (the CLI words the honest miss). +prefix+ filters headwords by FOLDED
       # prefix — the define contract: every Normalize.query_forms variant is
       # tried, so ASCII `bh` (and a quoted `*bʰ`) reach *bʰer-.
@@ -294,7 +298,7 @@ module Nabu
         order = kin.empty? ? [] : [Sequel.case({ { Sequel[:dictionaries][:language] => kin.keys } => 1 }, 0)]
         order << Sequel[:dictionaries][:slug]
         order << Sequel[:dictionary_entries][:headword_folded] if prefix
-        dataset = dataset.order(*order, Sequel[:dictionary_entries][:entry_id])
+        dataset = dataset.order(*order, Sequel[:dictionary_entries][:id])
         page(dataset, limit) { |row| build_entry_row(row).with(kin: kin[row.fetch(:language)]) }
       end
 
