@@ -86,6 +86,20 @@ licence), and every screen prints the equivalent `nabu` command.
 
 
 ### Searching
+### Mended on 2026-12-29
+
+- **Restored text is shown as restored.** An editor's restorations print
+  in Leiden brackets wherever a passage is read — `show`, search hits,
+  concordance lines and the assistant tools: letters supplied where the
+  stone is lost in square brackets (θάρσ[ει]), letters the carver left out
+  in angle brackets. This covers the Ugaritic tablets of CUC (KTU 1.3 III 1
+  reads "ttpp . anhb[m . d alp . šd]"; about 3,600 of its 9,390 lines) and
+  the EpiDoc inscriptions of IIP, EDR, EDB, AIO, I.Sicily, IOSPE, USEP,
+  IRCyr, IRT, AshLI, ECG, EtruLab, ItAnt, OG(H)AM, RIIG and ArmEpiC. A
+  search finds every word it found before: a word with a bracket inside
+  is indexed whole. Reaches the library as each source is re-read.
+
+### Added on 2026-12-28
 
 - **The print tier on every lane.** `search --count`, `--scan`, `--near`,
   `--lemma`, `--fuzzy`, `--similar`, the translation, annotation and gloss
