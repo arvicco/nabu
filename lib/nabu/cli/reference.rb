@@ -96,6 +96,7 @@ module Nabu
     end
 
     desc "kind census", "The document-kind axis: cross-corpus class counts"
+    option :class, type: :string, desc: "The sources holding one class family (letter, funerary…), the largest first"
     option :unmapped, type: :boolean, default: false,
                       desc: "List the unmapped raw values by count per source — the curation worklist"
     option :uncovered, type: :boolean, default: false,
@@ -114,18 +115,21 @@ module Nabu
       remainder. Filter the corpus with `nabu search --kind CLASS[/SUB]`.
 
         nabu kind census              # the class board
+        nabu kind census --class letter  # the sources holding a class
         nabu kind census --unmapped   # raw values awaiting a rule
         nabu kind census --uncovered  # open-vocabulary values no rule covers (top 50; --limit N)
     HELP
     def kind(subcommand = "census")
-      raise Thor::Error, "usage: nabu kind census [--unmapped|--uncovered]" unless subcommand == "census"
+      raise Thor::Error, "usage: nabu kind census [--class CLASS|--unmapped|--uncovered]" unless subcommand == "census"
 
       config = Nabu::Config.load
       catalog = open_catalog(config)
       raise Thor::Error, "kind census: no catalog — run nabu sync or nabu rebuild" if catalog.nil?
 
       census = Nabu::Query::KindCensus.new(catalog: catalog)
-      if options[:unmapped]
+      if options[:class]
+        print_kind_class(census, options[:class])
+      elsif options[:unmapped]
         print_kind_unmapped(census, Nabu::Kinds.load_default(config: config))
       elsif options[:uncovered]
         print_kind_uncovered(census, limit: options[:limit].to_i)
@@ -1106,6 +1110,17 @@ module Nabu
         say "kind census: #{report.classes.size} class families · " \
             "#{commafy(report.classified_documents)} classified docs (#{share}%) " \
             "(#{format_duration(report.seconds)})"
+      end
+
+      # One class family's sources (`--class`): the census row's source
+      # count opened up, the largest first.
+      def print_kind_class(census, klass)
+        rows = census.class_sources(klass)
+        raise Thor::Error, "kind census: no document of the class #{klass.inspect} is held" if rows.empty?
+
+        say "#{klass.split('/').first}: #{commafy(rows.sum(&:documents))} docs in #{pluralize(rows.size, 'source')}"
+        width = rows.map { |row| row.slug.length }.max
+        rows.each { |row| say "  #{row.slug.ljust(width)}  #{commafy(row.documents).rjust(9)} docs" }
       end
 
       # The curation worklist (reworked P101 after the owner read the

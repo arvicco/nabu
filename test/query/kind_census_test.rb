@@ -131,5 +131,15 @@ module Query
       assert_empty worklist.rows
       assert_equal 0, census.uncovered_values
     end
+
+    # One class's sources: which sources hold its documents, the largest
+    # first, from the same precompiled rows (a sub-class names its family).
+    def test_a_class_lists_its_sources_by_documents
+      rows = Nabu::Query::KindCensus.new(catalog: @db).class_sources("funerary")
+      assert_equal([["edr", 2], ["cdli", 1]], rows.map { |r| [r.slug, r.documents] })
+      sub = Nabu::Query::KindCensus.new(catalog: @db).class_sources("funerary/epitaph")
+      assert_equal(%w[edr cdli], sub.map(&:slug))
+      assert_empty Nabu::Query::KindCensus.new(catalog: @db).class_sources("letter")
+    end
   end
 end

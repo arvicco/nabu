@@ -110,7 +110,7 @@ module Nabu
         "language" => ["nabu_language", %w[code list curve mixing]],
         "status" => ["nabu_status", %w[source tier]],
         "person" => ["nabu_person", %w[name limit]],
-        "kind" => ["nabu_kind", %w[unmapped uncovered limit]],
+        "kind" => ["nabu_kind", %w[class unmapped uncovered limit]],
         "route" => ["nabu_clarify", %w[query]],
         "collocates" => ["nabu_collocates", %w[lemma lang with lemma_tier tier window left right words measure source
                                                from to century exact seed min limit]],

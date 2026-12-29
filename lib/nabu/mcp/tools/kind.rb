@@ -17,11 +17,16 @@ module Nabu
         "from precompiled tables: filter texts by class with nabu_search `kind` (a family prefix, " \
         "funerary or literary/narrative). `unmapped: true` lists the raw upstream values awaiting a " \
         "rule, per source; `uncovered: true` the open-vocabulary values no rule covers — both by " \
-        "document count, the largest first, `limit` rows with the total beside."
+        "document count, the largest first, `limit` rows with the total beside. `class` (letter, " \
+        "funerary…) names the sources holding that class, each with its documents, the largest first."
 
       KIND_SCHEMA = {
         type: "object",
         properties: {
+          class: { type: "string",
+                   description: "A class family (letter, legal, funerary…; a sub-class answers by its " \
+                                "family): the sources holding it, each with its documents, instead of the " \
+                                "census." },
           unmapped: { type: "boolean", default: false,
                       description: "List the raw upstream values with no fold rule, per source, instead of " \
                                    "the census." },
@@ -46,10 +51,15 @@ module Nabu
       def kind_census(args)
         unmapped = args["unmapped"] == true
         uncovered = args["uncovered"] == true
-        raise InvalidArguments, "give unmapped or uncovered, not both" if unmapped && uncovered
+        klass = string_arg(args, "class")
+        if [unmapped, uncovered, klass].count(&:itself) > 1
+          raise InvalidArguments, "give one of class, unmapped or uncovered"
+        end
 
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         census = Query::KindCensus.new(catalog: catalog)
+        return kind_class(census, klass) if klass
+
         limit = clamp(args["limit"], default: KIND_DEFAULT_LIMIT, max: KIND_MAX_LIMIT)
         return json(kind_worklist("unmapped", census.unmapped_worklist, limit)) if unmapped
 
@@ -76,6 +86,20 @@ module Nabu
                 "(unmapped: true lists them); uncovered = open-vocabulary values no rule covers, which " \
                 "mint no class (uncovered: true lists them); unclassified = sources carrying nothing " \
                 "genre-shaped. A search's kind filter reads the texts of a class." }
+      end
+
+      # One class family's sources, the largest first; a class no source
+      # holds is said in words with the classes held.
+      def kind_class(census, klass)
+        rows = census.class_sources(klass)
+        if rows.empty?
+          report = census.run or return note(KIND_UNBUILT_NOTE)
+          return note("no document of the class #{klass.inspect} is held; the classes held: " \
+                      "#{report.classes.map(&:head).join(', ')}")
+        end
+
+        json({ type: "kind_class", class: klass.split("/").first, documents: rows.sum(&:documents),
+               rows: rows.map { |row| { source: row.slug, documents: row.documents } } })
       end
 
       def kind_worklist(view, rows, limit, total: rows.size)

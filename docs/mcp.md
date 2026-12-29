@@ -1328,8 +1328,11 @@ open-vocabulary values no rule covers, which mint no class),
 `classified_documents` with its share. `unmapped: true` lists the raw
 upstream values awaiting a rule and `uncovered: true` the open-vocabulary
 values, each row `{source, value, documents}`, the largest first, `limit`
-rows (default 50, up to 200) with `total` beside. `nabu_search`'s `kind`
-reads the texts of a class. The record carries the equivalent `command`.
+rows (default 50, up to 200) with `total` beside. `class` (`letter`,
+`funerary`; a sub-class answers by its family) names the sources holding
+that class instead, each row `{source, documents}`, the largest first —
+`nabu kind census --class letter`. `nabu_search`'s `kind` reads the texts
+of a class. The record carries the equivalent `command`.
 
 ### `nabu_status`
 

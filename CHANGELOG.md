@@ -102,6 +102,10 @@ licence), and every screen prints the equivalent `nabu` command.
   and `nabu_person` show the held texts before the bare citations, each
   part in the authority's order: Ephrem's card (Syriaca, 245 texts) now
   opens on the Hymns on Nisibis instead of ten unheld hagiographies.
+- **Which sources hold a kind of document.** `nabu kind census --class
+  letter` (and `class` on `nabu_kind` and the `/api/kind` route) lists the
+  sources holding a class family with their documents, the largest
+  first: the letters lead with CDLI and the Duke Databank's papyri.
 
 ### Added on 2026-12-28
 

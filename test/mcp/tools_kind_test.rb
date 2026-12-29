@@ -91,6 +91,22 @@ module MCP
       assert_equal "nabu kind census --uncovered --limit 1", list["command"]
     end
 
+    # Asked for one class, the tool names the sources holding it — the
+    # census row's source count opened up.
+    def test_a_class_names_the_sources_holding_it
+      list = call({ "class" => "funerary" })
+
+      assert_equal "kind_class", list["type"]
+      assert_equal "funerary", list["class"]
+      assert_equal 3, list["documents"]
+      assert_equal [{ "source" => "edr", "documents" => 2 }, { "source" => "cdli", "documents" => 1 }], list["rows"]
+      assert_equal "nabu kind census --class funerary", list["command"]
+    end
+
+    def test_a_class_the_library_does_not_hold_is_said_in_words
+      assert_match(/no document of the class "letter".*funerary, legal/, call({ "class" => "letter" }))
+    end
+
     def test_one_list_at_a_time
       assert_raises(Nabu::MCP::Tools::InvalidArguments) do
         @tools.call("nabu_kind", { "unmapped" => true, "uncovered" => true })

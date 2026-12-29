@@ -5320,6 +5320,16 @@ class CLITest < Minitest::Test
     end
   end
 
+  def test_kind_census_class_lists_the_sources_holding_it
+    with_indexed_corpus do |config|
+      seed_kind_rows(config)
+      out, _err, status = with_config(config) { run_cli(%w[kind census --class funerary]) }
+      assert_nil status
+      assert_match(/funerary: 1 docs in 1 source/, out)
+      assert_match(/^  \S+\s+1 docs$/, out)
+    end
+  end
+
   # The deliberate: section (P101): reviewed not-genre values render
   # as their own labelled block with reasons, apart from the TODO tail.
   def test_kind_census_unmapped_renders_the_deliberate_section

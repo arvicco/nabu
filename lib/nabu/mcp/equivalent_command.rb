@@ -215,7 +215,7 @@ module Nabu
         "nabu_person" => { command: "person", positional: "name", options: [] },
         "nabu_kind" => {
           command: "kind", positional: nil,
-          options: [option("unmapped", kind: :flag), option("uncovered", kind: :flag),
+          options: [option("class"), option("unmapped", kind: :flag), option("uncovered", kind: :flag),
                     option("limit", tool_default: Tools::KIND_DEFAULT_LIMIT, cli_default: KIND_CLI_LIMIT,
                                     max: Tools::KIND_MAX_LIMIT)]
         },
