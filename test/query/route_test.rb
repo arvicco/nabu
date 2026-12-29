@@ -228,6 +228,22 @@ module Query
       assert_equal %w[search phrase], [phrase.screen, phrase.rule]
     end
 
+    # Cuneiform transliteration (a determinative in braces, or syllables
+    # joined by hyphens with a sign index) is searched, and read sign by
+    # sign is offered; an ordinary phrase or hyphenated word is not.
+    def test_transliteration_is_offered_sign_by_sign
+      decision = route("lugal-e {d}en-lil2-ra")
+      assert_equal "search", decision.screen
+      offer = decision.also.find { |c| c.screen == "signs" }
+      refute_nil offer, "sign by sign is offered"
+      assert_equal [{ "q" => "lugal-e {d}en-lil2-ra" }, "sign by sign"], [offer.args, offer.label]
+      assert_includes screens(route("szu-nu-tag4")), "signs"
+      refute_includes screens(route("μῆνιν ἄειδε")), "signs"
+      refute_includes screens(route("well-known")), "signs"
+      refute_includes screens(route("covid-19")), "signs"
+      refute_includes screens(route("mp3")), "signs"
+    end
+
     def test_a_misspelled_title_searches_and_offers_the_near_title
       decision = route("Ilaid")
       assert_equal "search", decision.screen

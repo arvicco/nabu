@@ -182,6 +182,7 @@ module Nabu
           options: [option("work"), option("langs", kind: :list), option("all", kind: :flag), option("lect")]
         },
         "nabu_place" => { command: "place", positional: "query", options: [] },
+        "nabu_signs" => { command: "signs", positional: "text", options: [option("lang"), option("dialect")] },
         "nabu_entity" => {
           command: "entity", positional: "name",
           options: [option("source"), option("also", kind: :words),
@@ -442,6 +443,15 @@ module Nabu
       end
 
       def refine_place(positional, options) = [positional, options]
+
+      # The sign desk reads an address or the typed lines in its one
+      # argument; the command prints every line, so a line cap is said.
+      def refine_signs(positional, options)
+        if @args["max_lines"].is_a?(Integer)
+          note("The command line reads every line of the text; it has no cap on the lines it prints.")
+        end
+        [text(@args["urn"]) || positional, options]
+      end
 
       def refine_entity(positional, options) = [positional, options]
 

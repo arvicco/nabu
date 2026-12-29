@@ -122,6 +122,16 @@ module MCP
       assert_match(/one tone/, build("nabu_char", { "query" => "ma", "tone" => 3 }).note)
     end
 
+    def test_signs_reads_an_address_or_the_typed_lines
+      assert_equal "nabu signs 'lugal-e {d}en-lil2-ra' --lang sux --dialect etcsl",
+                   build("nabu_signs", { "text" => "lugal-e {d}en-lil2-ra", "lang" => "sux",
+                                         "dialect" => "etcsl" }).command
+      urn = build("nabu_signs", { "urn" => "urn:nabu:cdli:p469841" })
+      assert_equal "nabu signs urn:nabu:cdli:p469841", urn.command
+      assert_nil urn.note
+      assert_match(/every line/, build("nabu_signs", { "text" => "a", "max_lines" => 5 }).note)
+    end
+
     def test_concord_offset_and_etym_descent_are_written_as_options
       concord = build("nabu_concord", { "query" => "arma", "limit" => 25, "offset" => 25 })
       assert_equal "nabu concord arma --offset 25 --limit 25", concord.command

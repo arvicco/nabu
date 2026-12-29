@@ -22,7 +22,8 @@ module Nabu
         "source" => ["nabu_list", ->(a) { { "browse" => "card", "source" => a["slug"] } }],
         "lemma" => ["nabu_lemma", ->(a) { { "lemma" => a["w"], "language" => a["lang"] }.compact }],
         "descent" => ["nabu_etym", ->(a) { { "lemma" => a["w"], "limit" => 10 }.merge(a.slice("lang")) }],
-        "align" => ["nabu_align", ->(a) { { "ref" => a["ref"], "work" => a["work"] }.compact }]
+        "align" => ["nabu_align", ->(a) { { "ref" => a["ref"], "work" => a["work"] }.compact }],
+        "signs" => ["nabu_signs", ->(a) { { a["q"].to_s.start_with?("urn:") ? "urn" : "text" => a["q"] } }]
       }.freeze
 
       module_function
