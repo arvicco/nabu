@@ -371,3 +371,31 @@ table.by-century .bar { display: block; height: .8em; width: var(--bar, 0); min-
   border-radius: 2px; margin-top: .3em; }
 a.lab-card { text-decoration: none; font-size: .9em; margin-left: -3px; }
 a.lab-card:hover, a.lab-card:focus-visible { text-decoration: underline; }
+/* Statistics — four panels (statsScreen in app.js): the panel links, the
+   form's fields, the counts as plain tables with a caption (the witnesses'
+   table style), numbers right-aligned. */
+p.stat-tabs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; }
+p.stat-tabs a { color: var(--mute); text-decoration: none; }
+p.stat-tabs a.on { color: var(--fg); border-bottom: 2px solid var(--accent); }
+.stat-fields select { padding: 4px 8px; }
+.stat-fields input[type="checkbox"] { width: auto; }
+table.stat-table td.num, table.stat-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.stat-table tbody th { font-weight: 400; }
+/* Sign by sign (signsScreen in app.js): each line of transliteration, then
+   its tokens as small cards — the glyph, the value as typed, the sign's
+   name (a link to its card) and its status; a doubtful status is marked. */
+textarea.q { flex: 1 1 420px; font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line);
+  border-radius: 6px; padding: 8px 10px; }
+.sign-line { margin: 14px 0; }
+.sign-line p.atf { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .95em; margin: 2px 0 6px; }
+ul.sign-tokens { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+ul.sign-tokens li.tok { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+  display: grid; justify-items: center; min-width: 5em; text-align: center; }
+li.tok .sg { font-size: 1.8em; line-height: 1.2; min-height: 1.2em; }
+form.signs-ask { align-items: flex-start; }
+li.tok .val { font-size: .95em; }
+li.tok .st, li.tok .cands { color: var(--mute); font-size: .8em; }
+li.tok .cands { display: grid; gap: 2px; margin-top: 2px; }
+li.tok.st-ambiguous, li.tok.st-unknown, li.tok.st-no-codepoint { border-style: dashed; }
+li.tok.st-broken { background: transparent; color: var(--mute); }
+li.tok .sg-small { font-size: 1.4em; vertical-align: middle; }

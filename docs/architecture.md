@@ -1308,6 +1308,23 @@ reader-side twin of §9 and adds no engine of its own.
   chosen screen replaces `#go` in the history and carries the "Took … as …"
   line; with no choice (`screen` null) `#go` lists every reading. The page
   decides nothing; `nabu clarify` prints the same decision first.
+- **The statistics screen** (`#stats?panel=…`) draws one panel at a time
+  from one tool each: `/api/collocates` → nabu_collocates, `/api/keywords`
+  → nabu_keywords, `/api/freq` → nabu_freq, and `/api/century` →
+  nabu_concord with `by_century` set by the route (the table of `vocab
+  --by-century`; the route passes `query lang tier from to century place`
+  only). Each route passes the reader's arguments of its tool and never
+  `include_restricted`; the counts come from the precompiled lemma
+  rollups, the lemma index and the word-form scope samples the commands
+  read, inside the commands' own time budgets. A text's vocabulary
+  profile (`vocab URN`) has no tool and so no panel.
+- **The sign-by-sign screen** (`#signs?q=`) asks nabu_signs on
+  `/api/signs` (`urn` or `text`, `lang`, `dialect`, `max_lines`): the
+  frozen sign-desk record, each token drawn from its code points, each
+  sign name a link to the sign screen. The record gains `command`
+  (`nabu signs …`) like every reading tool's. The one box offers
+  transliteration (a determinative in braces, or hyphen-joined syllables
+  with a sign index) sign by sign when a sign list is held.
 - **Every text and entry is labelled.** One component, `labelStrip(record)`
   in `app.js`, draws the same strip on the search hit, the head of the read
   screen, the other copies of a work, a document's head, both sides of the

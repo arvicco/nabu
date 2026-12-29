@@ -108,7 +108,7 @@ whole table, and answers in a fraction of a second.
 
 ## The screens
 
-The bar at the top of the page names twelve screens. Each screen's address
+The bar at the top of the page names fourteen screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -763,6 +763,74 @@ found, with that check's date), then its documents fifty at a time with *Earlier
 documents* and *Later documents*, each opening in Read. On Read, the
 passage's source under *Where it came from* opens this card.
 
+### Statistics
+
+Four counts over the library, one panel at a time, chosen by the links
+at the top of the screen (the address keeps the panel: `#stats?panel=…`).
+Each table carries the numbers the command prints; an index your library
+has not built yet is said in one plain line.
+
+- **Collocates** (`bin/nabu collocates`): a lemma and its language →
+  the lemmas found with it more often than their own frequency would
+  lead you to expect, ranked by logDice, with the passages they share
+  and their own passages. *Together* means in the same passage (a verse,
+  a sentence, a section as the source cuts it). Each collocate opens the
+  passages holding both lemmas, each with its labels and licence and
+  opening in Read. *Word forms* — or a window, a source, a date or a
+  century, which only word forms take — counts the words of the text
+  within a few words of it (five either side unless the window says
+  otherwise), scored by logDice, log-likelihood or mutual information;
+  a large language is read through an even sample, and the page says how
+  many passages were read and marks with ≈ the totals estimated. *Tier*
+  names the part of the library read (core, the printed books of
+  1500–1800, or all); *Lemmas* one grade (gold: checked by hand; silver:
+  automatic). *Together at least* is the floor (default 5).
+- **Keywords** (`bin/nabu keywords`): the words commoner in A than in B.
+  A is a language, narrowed by a century and a source; B is named by a
+  century, a language or a source, which combine. Or set documents
+  against documents: their addresses, separated by spaces, under *A:
+  documents* and *B: documents*. Each row gives the count in A and in B,
+  G² (how sure the difference is; 10.83 is p < 0.001) and the log ratio
+  (how big it is; 1 is twice as frequent in A); the lines above the table
+  say what was counted on each side and every rule the list was read by.
+- **Frequency list** (`bin/nabu freq`): the commonest words of a
+  language, a source or one document, with each count and its rate per
+  million words; *Lemmas* lists dictionary forms instead. A large scope
+  is read through a sample of passages, said so with its size and seed
+  (*Sample seed* draws another). A word opens Search, a lemma its Lemma
+  page.
+- **By century** (the table of `bin/nabu vocab --by-century`): how many
+  dated documents hold a word in each century, and — for one word or one
+  prefix (`στρατηγ*`) — the words counted and their rate per million
+  words of the dated documents of that century in the same language. A
+  link opens the lines in the Concordance. The command shown is the
+  concordance command whose tool gives the table, with a line saying
+  that the command line prints the table from `vocab --by-century`.
+
+A text's vocabulary profile against the whole library (`bin/nabu vocab
+URN`: its distinctive words and its hapax legomena) has no panel yet; it
+stays at the command line.
+
+### Sign by sign
+
+Cuneiform transliteration read token by token through the Oracc Sign
+List (`bin/nabu signs`): type lines of transliteration (`lugal-e
+{d}en-lil2-ra`; the ASCII spellings fold, `sz` → š, `s,` → ṣ, `u2` → u₂)
+or give the address of a tablet or a line of the cuneiform corpora
+(CDLI, Oracc, eBL, ETCSL). *Language* keeps the readings marked for one
+language (`sux`, `akk`); *ETCSL* reads the ETCSL spelling (`c` → š, `j` →
+ŋ), and is taken by itself for an ETCSL address. Each token is a small
+card: the sign drawn from its code point, the value as read, the sign's
+name — which opens its card on the Signs screen — and one status: *one
+sign*; *the sign named* (a value with its sign given, valueₓ(SIGN));
+*one of several signs*, each listed; *a sign not in Unicode*; *broken*
+(x, [...]); *not in the sign list*. Determinatives ({d}, {gesz}) are
+marked. A tablet shows its licence class beside its address; the sign
+list's licence is named under the reading. A long tablet shows its first
+lines and says how many it has. Transliteration typed into the one box
+is searched, and *sign by sign* is offered beside the search. Install a
+font with the cuneiform signs (see *Fonts for signs*) to see the glyphs.
+
 ## From the page to the command line
 
 Every screen shows, under its form and as soon as an answer is drawn, a
@@ -811,6 +879,7 @@ command, and the command shown is the nearest that gives the same texts:
 | A Descent node opened (*+N more*) or *Draw from this entry* | prints the line of descent as text, from every entry that names the word |
 | The first cognate sets of a long list (Witnesses) | prints every verse and root found, up to 200 at once |
 | *How many, by century* on Search | gives the table from `nabu vocab --by-century`; the command shown prints the concordance's lines |
+| The table by century (Statistics) | `concord` prints the lines; `vocab --by-century` prints the table |
 
 ## Stop it
 
@@ -879,7 +948,8 @@ connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
 prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
 `concord`, `etym`, `lemma`, `align`, `cognates`, `place`, `entity`,
-`language` and `list` are the commands behind the twelve screens.
+`language`, `list`, `collocates`, `keywords`, `freq`, `vocab --by-century` and
+`signs` are the commands behind the fourteen screens.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a

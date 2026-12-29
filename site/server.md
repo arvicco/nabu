@@ -97,7 +97,7 @@ reading.
 
 ## The screens
 
-The bar at the top names twelve screens. The address in the browser
+The bar at the top names fourteen screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search
@@ -467,6 +467,62 @@ counted and named, never opened. On Read, the passage's source opens its
 card.
 
 ![The Holdings screen on the SBL Greek New Testament: the command that gives the same answer in a terminal, the card with its description, its 27 documents and their passages, its passages by language, its dates and its licence, CC BY 4.0, then its 27 documents, the books from 1 Corinthians to Titus, each with its language and licence and opening in Read]({{ '/assets/img/server/holdings.png' | relative_url }})
+
+### Statistics
+
+Four counts over the library, one at a time, chosen by the links at the
+top of the screen; each table carries the numbers the command prints.
+
+- **Collocates.** The lemmas found with a lemma more often than their
+  own frequency would lead you to expect, ranked by logDice: together
+  means in the same passage. Each collocate opens the passages that hold
+  both, each passage with its labels and opening in Read. Tick *Word
+  forms*, or give a window, a source or dates, to count the words of the
+  text standing within a few words of it instead, scored by logDice,
+  log-likelihood or mutual information; a large language is read through
+  an even sample, and the page says how much was read and which totals
+  are estimated (marked ≈).
+- **Keywords.** The words commoner in one part of the library (A: a
+  language, a century, a source) than in another (B), with their counts
+  on each side, G² (how sure the difference is) and the log ratio (how
+  big it is), and every rule the list was read by — or one set of
+  documents against another, by their addresses.
+- **Frequency list.** The commonest words, or with *Lemmas* the
+  commonest dictionary forms, of a language, a source or one document,
+  each with its count and its rate per million. A word opens a search, a
+  lemma its Lemma page.
+- **By century.** How many dated documents hold a word in each century
+  and, for one word or one prefix (στρατηγ*), the words counted and their
+  rate per million words of that century in the same language; a link
+  opens the lines in the Concordance.
+
+An index not built yet in your library is said in a plain line, never
+an empty table. A text's own vocabulary profile against the library
+(`nabu vocab URN`) stays at the command line.
+
+![The Statistics screen on the collocates of Latin hostis: the four panel links, the form with its language, word forms, window, measure, source, dates, tier and floor, the command that gives the same answer in a terminal, the count of 6,375 passages, what together means, and the table of fifteen collocates — miles, castra, proelium, exercitus, acies … — with the passages they share, their own passages and their logDice]({{ '/assets/img/server/statistics.png' | relative_url }})
+
+![The Keywords panel: Latin of the 1st century CE against Latin of the 1st century BCE, the command, the counts on each side, the reading rules — compared like for like across three lemmatizing sources, two closed-class words left out — and the twelve keywords, quomodo, animal, ideoque, alioqui … each with its count in A and in B, G² and log ratio]({{ '/assets/img/server/keywords.png' | relative_url }})
+
+![The Frequency list panel: the commonest lemmas of Ancient Greek, ὁ, καί, δέ, εἰμί, αὐτός … each with its count and its rate per million, after the line saying what is counted]({{ '/assets/img/server/frequency.png' | relative_url }})
+
+![The By century panel on στρατηγ* in Ancient Greek: 5,994 dated documents, a link to the lines in the Concordance, and the table century by century from the 8th century BCE, each with its documents, the words counted and their rate per million]({{ '/assets/img/server/by-century.png' | relative_url }})
+
+### Sign by sign
+
+Cuneiform transliteration read through the Oracc Sign List, token by
+token: type lines of transliteration as the corpora spell it
+(`lugal-e {d}en-lil2-ra`; `sz` for š, a digit for the index) or give the
+address of a tablet or a line of the cuneiform corpora. Each token shows
+its sign drawn from its code point, the value as read, the sign's name —
+which opens the sign's card on the Signs screen — and one plain status:
+one sign, the sign named, one of several signs (all of them listed), a
+sign not in Unicode, broken, or not in the sign list. Determinatives are
+marked. A tablet shows its licence; the sign list's own licence is named
+under the reading. Transliteration typed into the box at the top is
+offered *sign by sign* beside the search.
+
+![The Sign by sign screen on a CDLI tablet: the command that gives the same answer in a terminal, the tablet's address and licence, then its lines — 1(gesz2) 4(disz) 1/2(disz) gurusz u4 1(disz)-sze3 and the next ones — each token a small card with its cuneiform sign, the value, the sign's name as a link and its status, the determinative marked]({{ '/assets/img/server/sign-by-sign.png' | relative_url }})
 
 ## From the page to the command line
 

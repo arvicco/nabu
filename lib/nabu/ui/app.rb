@@ -26,7 +26,8 @@ module Nabu
     # - POST /api/search, /api/show, /api/define, /api/char, /api/concord,
     #   /api/etym, /api/lemma, /api/align, /api/cognates, /api/parallels,
     #   /api/links, /api/list, /api/works, /api/place, /api/entity,
-    #   /api/language, /api/status, /api/route — a JSON object
+    #   /api/language, /api/status, /api/route, /api/collocates,
+    #   /api/keywords, /api/freq, /api/century, /api/signs — a JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
     #   `include_restricted` can never travel from a browser.
@@ -94,7 +95,14 @@ module Nabu
         "entity" => ["nabu_entity", %w[name also source limit]],
         "language" => ["nabu_language", %w[code list]],
         "status" => ["nabu_status", %w[source]],
-        "route" => ["nabu_clarify", %w[query]]
+        "route" => ["nabu_clarify", %w[query]],
+        "collocates" => ["nabu_collocates", %w[lemma lang with lemma_tier tier window left right words measure source
+                                               from to century exact seed min limit]],
+        "keywords" => ["nabu_keywords", %w[lang century source against against_lang against_source lemma_tier min
+                                           min_ratio all_words of against_of measure limit]],
+        "freq" => ["nabu_freq", %w[urn lang source lemma from to century lemma_tier tier seed limit]],
+        "century" => ["nabu_concord", %w[query lang tier from to century place]],
+        "signs" => ["nabu_signs", %w[urn text lang dialect max_lines]]
       }.freeze
 
       # const: the tools that run on the slow table when one is given —
@@ -103,8 +111,11 @@ module Nabu
 
       # const: what a route asks of its tool unless the request says
       # otherwise — a search page carries its exact total; the works route
-      # is the list tool's works browse.
-      ENDPOINT_DEFAULTS = { "search" => { "total" => true }, "works" => { "browse" => "works" } }.freeze
+      # is the list tool's works browse; the century route is the
+      # concordance tool's table by century (the `vocab --by-century`
+      # table), with its first lines.
+      ENDPOINT_DEFAULTS = { "search" => { "total" => true }, "works" => { "browse" => "works" },
+                            "century" => { "by_century" => true } }.freeze
 
       SECURITY_HEADERS = {
         "Content-Security-Policy" => "default-src 'self'; base-uri 'none'; form-action 'self'; " \

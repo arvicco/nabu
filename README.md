@@ -111,7 +111,7 @@ reading can be chosen — `Iliad 1.1`, held in Greek and in two English
 translations — it opens none and lists them all. In a terminal the same
 decision is the first line of `nabu clarify μῆνις`.
 
-Twelve screens:
+Fourteen screens:
 
 - **Search** — words, a phrase in quotes or a prefix, across every text
   held; accents optional; every word must be in the passage, and a hit
@@ -231,6 +231,18 @@ Twelve screens:
   opens it.
 - **Holdings** — every source under the map's headings with its counts and
   licence, and each source's card with its documents, each opening in Read.
+- **Statistics** — four counts as tables: a lemma's collocates (in the
+  same passage, or as word forms within a window, by logDice,
+  log-likelihood or mutual information), each opening the passages that
+  hold both; the keywords of one part of the library against another (a
+  language, century or source, or documents against documents) with G²
+  and the log ratio; the frequency list of a language, a source or a
+  document, words or lemmas, per million; and a word by century with its
+  rate per million words.
+- **Sign by sign** — cuneiform transliteration typed in, or a tablet of
+  the cuneiform corpora by its address, read token by token through the
+  Oracc Sign List: each sign drawn, named (opening its card on Signs) and
+  marked certain, ambiguous (every candidate listed), broken or unknown.
 
 On Search and Concordance the **Language** box takes a code (`lat`) or a
 language with its stage (`lat:med`, Medieval Latin): a stage keeps the

@@ -53,6 +53,16 @@ Changes merged from 2026-11-25 to 2026-12-28.
 - **A word typed in the Ugaritic alphabet is read.** `search 𐎁𐎓𐎍`,
   `concord 𐎁𐎓𐎍` and `define 𐎁𐎓𐎍` read it as bʿl, the transliteration
   the texts and glossaries are held in, and say so.
+- **Nabu Server: Statistics and Sign by sign.** A Statistics screen
+  counts in four panels — a lemma's collocates (or a word's, within a
+  window), keywords of one part of the library against another, a
+  frequency list, a word by century with its rate per million — each a
+  table of the numbers `collocates`, `keywords`, `freq` and `vocab
+  --by-century` print. A Sign by sign screen reads cuneiform
+  transliteration, or a tablet by its address, token by token through
+  the Oracc Sign List, each sign opening its card (`nabu signs`); the one
+  box offers transliteration sign by sign, and the sign tool's answers
+  carry their command.
 
 ### Added on 2026-12-28
 
