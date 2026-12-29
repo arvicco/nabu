@@ -110,6 +110,9 @@ licence), and every screen prints the equivalent `nabu` command.
   list SOURCE --entries` and the list tool read each dictionary in the
   order of its pages, not its entry ids as strings: Lewis & Short opens
   A, a, ā, Aaron, where it opened A, a, abaculus, abjungo, Adria.
+- **A concordance by sense counts like every concordance.** Its last line
+  reads "N lines of M matching passages citing the sense", the words of
+  the other concordance footers.
 
 ### Added on 2026-12-28
 

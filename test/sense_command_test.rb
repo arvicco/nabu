@@ -73,7 +73,8 @@ class SenseCommandTest < Minitest::Test
       assert_nil status
       assert_match(/^sense 59344 finger — the length of breadth of a finger used as a linear measure$/, out)
       assert_match(/aṅgula.*  #{Regexp.escape(ANGULA)} \[san\]  \(aṅgula\)$/, out)
-      assert_match(/^1 line of 1 passage citing the sense \(KWIC; the keyword is the token citing the sense; /, out)
+      assert_match(/^1 line of 1 matching passage citing the sense \(KWIC; the keyword is the token citing the sense; /,
+                   out)
     end
   end
 
@@ -82,9 +83,9 @@ class SenseCommandTest < Minitest::Test
       out, = with_config(config) { run_cli(%w[concord --sense 25349 --lemma parimāṇa]) }
       # the token is written inside a compound: the keyword starts there
       assert_match(/dvātriṃśadaṅgulaparimāṇau bhujau .*  \(parimāṇa\)$/, out)
-      assert_match(/1 line of 1 passage citing the sense through parimāṇa/, out)
+      assert_match(/1 line of 1 matching passage citing the sense through parimāṇa/, out)
       none, = with_config(config) { run_cli(%w[concord --sense 25349 --lemma aṅguli]) }
-      assert_match(/0 lines of 0 passages citing the sense through aṅguli/, none)
+      assert_match(/0 lines of 0 matching passages citing the sense through aṅguli/, none)
       assert_match(/the sense is cited through other words in: parimāṇa \(1\), āyāma \(1\)|āyāma \(1\), parimāṇa \(1\)/,
                    none)
     end

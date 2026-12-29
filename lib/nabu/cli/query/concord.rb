@@ -293,7 +293,7 @@ module Nabu
       def sense_concord_footer(page, offset)
         shown = page.lines.count { |line| line.row.located }
         total = "#{'at least ' if page.bounded}#{commas(page.total)} " \
-                "#{page.total == 1 ? 'passage' : 'passages'} citing the sense"
+                "#{page.total == 1 ? 'matching passage' : 'matching passages'} citing the sense"
         total += " through #{page.lemma}" if page.lemma
         range = offset.positive? && shown.positive? ? " — lines #{offset + 1}–#{offset + shown}" : ""
         note = page.bounded ? "; the first #{commas(page.read)} of its #{commas(page.passages)} passages read" : ""
