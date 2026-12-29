@@ -408,13 +408,13 @@ module Nabu
       app = Nabu::UI::App.new(tools: mcp_tools(config, settle_vectors: false),
                               slow_tools: mcp_tools(config, settle_vectors: false), port: port, bind: host,
                               allowed_hosts: Nabu::UI::Launch.allowed_hosts(host),
-                              started_state: server_library_state(config))
+                              started_state: server_library_state(config), desk: server_desk(config))
       install_mcp_signal_traps
       # The first screen should not pay for opening the stores: warm both
       # tables while the reader's browser loads the page.
       Thread.new { app.warm_up! }
       puts "Nabu Server #{Nabu::VERSION} — #{url}"
-      puts "Read-only. Stop it with Ctrl-C."
+      puts "Reads the library; writes only the result sets you save. Stop it with Ctrl-C."
       server_open_browser(url) if options[:browser]
       Nabu::MCP::HttpServer.new(transport: app, log: $stderr).run(listener)
     rescue Nabu::Error, SystemCallError => e
@@ -435,6 +435,22 @@ module Nabu
           puts "port #{Nabu::UI::Launch::DEFAULT_PORT} is taken — using a free one"
           Nabu::MCP::HttpServer.listen(host: host, port: 0)
         end
+      end
+
+      # The Vocabulary and Saved sets screens' answers (UI::Desk), on read
+      # handles of their own; a set is saved by the command line's --save.
+      def server_desk(config)
+        openers = {
+          catalog: Nabu::ReadonlyOpener.new(config.catalog_path) do
+            Nabu::Store.connect(config.catalog_path, readonly: true)
+          end,
+          fulltext: Nabu::ReadonlyOpener.new(config.fulltext_path) do
+            Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+          end
+        }
+        Nabu::ReadonlyOpener.watch(openers.values)
+        Nabu::UI::Desk.new(catalog: openers[:catalog].to_proc, fulltext: openers[:fulltext].to_proc,
+                           sets_dir: Nabu::SavedSetShelf.dir(config))
       end
 
       # The library state the server starts on (read-only), so the pages can

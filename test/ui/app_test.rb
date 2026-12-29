@@ -548,5 +548,62 @@ module UI
                     ["nabu_concord", { "query" => "Rodrigue", "tier" => "print" }],
                     ["nabu_search", { "total" => true, "query" => "arma" }]], tools.calls
     end
+
+    # -- the Vocabulary and Saved sets routes -------------------------------------
+
+    # A desk that records every call and answers a canned record.
+    class RecordingDesk
+      attr_reader :calls
+
+      def call(name, arguments)
+        @calls ||= []
+        @calls << [name, arguments]
+        { content: [{ type: "text", text: JSON.generate({ "ok" => name }) }], isError: false }
+      end
+    end
+
+    def test_the_sense_route_asks_the_search_tools_sense_desk
+      tools = RecordingTools.new
+      app(tools: tools).call(post("/api/sense", { "sense" => "finger", "sense_gloss" => true, "limit" => 20 }))
+      assert_equal [["nabu_search", { "sense" => "finger", "sense_gloss" => true, "limit" => 20 }]], tools.calls
+      refused = app(tools: tools).call(post("/api/sense", { "sense" => "finger", "include_restricted" => true }))
+      assert_equal 400, refused.status
+    end
+
+    def test_the_desk_routes_pass_their_own_arguments_only
+      desk = RecordingDesk.new
+      server = app(desk: desk)
+      answer = json_body(server.call(post("/api/vocab", { "urn" => "urn:d:1", "limit" => 5 })))
+      assert answer["ok"]
+      assert_equal({ "ok" => "vocab" }, answer["data"])
+      server.call(post("/api/set_save", { "name" => "a", "screen" => "search", "args" => { "query" => "x" } }))
+      assert_equal [["vocab", { "urn" => "urn:d:1", "limit" => 5 }],
+                    ["set_save", { "name" => "a", "screen" => "search", "args" => { "query" => "x" } }]], desk.calls
+      refused = server.call(post("/api/notes", { "topic" => "x", "path" => "/etc" }))
+      assert_equal 400, refused.status
+      assert_equal 405, server.call(get("/api/sets")).status
+    end
+
+    def test_a_server_open_to_the_network_neither_saves_nor_reruns
+      desk = RecordingDesk.new
+      server = app(desk: desk, bind: "0.0.0.0", allowed_hosts: nil)
+      assert_equal 403, server.call(post("/api/set_save", { "name" => "a", "screen" => "search", "args" => {} })).status
+      assert_equal 403, server.call(post("/api/set_rerun", { "name" => "a" })).status
+      assert_equal 200, server.call(post("/api/sets", {})).status
+      assert_equal [["sets", {}]], desk.calls
+    end
+
+    def test_without_a_desk_its_routes_are_not_found
+      assert_equal 404, app.call(post("/api/vocab", { "urn" => "x" })).status
+    end
+
+    def test_a_desk_refusal_is_a_note_to_the_page
+      desk = Nabu::UI::Desk.new(catalog: @catalog, fulltext: @fulltext, sets_dir: Dir.mktmpdir("nabu-app-sets"),
+                                runner: ->(_argv) { raise "nothing runs" })
+      body = json_body(app(desk: desk).call(post("/api/set_save", { "name" => "../x", "screen" => "search",
+                                                                    "args" => {} })))
+      refute body["ok"]
+      assert_match(/name/, body["note"])
+    end
   end
 end

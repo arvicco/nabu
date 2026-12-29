@@ -8,6 +8,7 @@ require_relative "../version"
 require_relative "../mcp/http_transport"
 require_relative "../mcp/tools"
 require_relative "launch"
+require_relative "desk"
 
 module Nabu
   module UI
@@ -27,10 +28,15 @@ module Nabu
     #   /api/etym, /api/lemma, /api/align, /api/cognates, /api/parallels,
     #   /api/links, /api/list, /api/works, /api/place, /api/entity,
     #   /api/language, /api/status, /api/route, /api/collocates,
-    #   /api/keywords, /api/freq, /api/century, /api/signs — a JSON object
+    #   /api/keywords, /api/freq, /api/century, /api/signs, /api/sense — a
+    #   JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
     #   `include_restricted` can never travel from a browser.
+    # - POST /api/vocab, /api/formulas, /api/notes, /api/sets,
+    #   /api/set_save, /api/set_rerun — the answers no tool gives, from
+    #   +desk+ (UI::Desk), under the same allowlist (Desk::ENDPOINTS); 404
+    #   when the server was started without one.
     # - GET /api/about — the running version, the version on disk, the
     #   bind, the library state the server started on, and the held-out
     #   licence classes (MCP::Tools::EXCLUDED_LICENSE_CLASSES).
@@ -41,8 +47,11 @@ module Nabu
     #   403 — the DNS-rebinding guard.
     # - An Origin other than the server's own (loopback name AND its port):
     #   403, on every bind.
-    # - Every verb but GET and POST: 405. Nothing here writes; the tool
-    #   table opens every store read-only at the engine.
+    # - Every verb but GET and POST: 405. The library is never written: the
+    #   tool table opens every store read-only at the engine. The one write
+    #   a page can ask for is a saved result set (/api/set_save), and the
+    #   command line's own `--save` makes it, through its gateway
+    #   (SavedSetShelf, under local/).
     #
     # Every answer carries a Content-Security-Policy of 'self' only, so a
     # page can fetch nothing from the network.
@@ -102,7 +111,8 @@ module Nabu
                                            min_ratio all_words of against_of measure limit]],
         "freq" => ["nabu_freq", %w[urn lang source lemma from to century lemma_tier tier seed limit]],
         "century" => ["nabu_concord", %w[query lang tier from to century place]],
-        "signs" => ["nabu_signs", %w[urn text lang dialect max_lines]]
+        "signs" => ["nabu_signs", %w[urn text lang dialect max_lines]],
+        "sense" => ["nabu_search", %w[sense sense_gloss source limit]]
       }.freeze
 
       # const: the tools that run on the slow table when one is given —
@@ -132,10 +142,12 @@ module Nabu
       # bind). +port+: the bound port (the Origin check's own origin).
       # +started_state+: the library state id when the server started (nil =
       # the first answer's state sets it). +slow_tools+: a second tool
-      # table for SLOW_TOOLS (nil = they share +tools+).
+      # table for SLOW_TOOLS (nil = they share +tools+). +desk+: the
+      # UI::Desk behind the Vocabulary and Saved sets screens (nil = none).
       def initialize(tools:, port:, allowed_hosts: MCP::HttpTransport::LOOPBACK_HOSTS, bind: Launch::DEFAULT_HOST,
-                     started_state: nil, version_file: VERSION_FILE, slow_tools: nil)
+                     started_state: nil, version_file: VERSION_FILE, slow_tools: nil, desk: nil)
         @tools = tools
+        @desk = desk
         @tools_lock = Mutex.new
         @slow_tools = slow_tools
         @slow_lock = Mutex.new
@@ -196,6 +208,7 @@ module Nabu
       def api(request)
         name = request.path.delete_prefix("/api/")
         return about(request) if name == "about"
+        return desk_api(request, name) if @desk && Desk::ENDPOINTS.key?(name)
         return text(404, "not found") unless ENDPOINTS.key?(name)
         return text(405, "method not allowed: POST a JSON object", "Allow" => "POST") unless request.verb == "POST"
         return error(415, "Content-Type must be application/json") unless json_content?(request)
@@ -210,6 +223,25 @@ module Nabu
         defaults = defaults.except("total") if arguments["count"] == true
         arguments = defaults.merge(arguments)
         json(200, envelope(run_tool(tool, arguments)))
+      rescue MCP::Tools::InvalidArguments => e
+        json(200, { ok: false, data: nil, note: e.message, error: e.message, library: library, version: version })
+      end
+
+      # A desk route: the same checks as a tool's, the desk's own allowlist.
+      # Saving and rerunning a set start the command line, so they answer
+      # only a server bound to this computer.
+      def desk_api(request, name)
+        return text(405, "method not allowed: POST a JSON object", "Allow" => "POST") unless request.verb == "POST"
+        return error(415, "Content-Type must be application/json") unless json_content?(request)
+        if Desk::RUNS.include?(name) && !Launch.loopback?(@bind)
+          return error(403, "saved sets are saved and run again only on a server bound to this computer")
+        end
+
+        arguments = parse_object(request.body) or return error(400, "the body must be a JSON object")
+        stranger = arguments.keys - Desk::ENDPOINTS.fetch(name)
+        return error(400, "#{name} does not take #{stranger.sort.join(', ')} here") unless stranger.empty?
+
+        json(200, envelope(@desk.call(name, arguments)))
       rescue MCP::Tools::InvalidArguments => e
         json(200, { ok: false, data: nil, note: e.message, error: e.message, library: library, version: version })
       end
