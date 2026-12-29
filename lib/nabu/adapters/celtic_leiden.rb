@@ -28,6 +28,9 @@ module Nabu
     #   cut in error, printed but excluded from the regularized reading.
     # - <supplied>/<unclear> read through; their non-whitespace grapheme
     #   counts ride as annotations ("letters restored"/"letters dotted").
+    #   A walker that keeps a SuppliedBrackets prints the supplied letters
+    #   in the Leiden brackets of their reason (SUPPLIED_MARKS) — θάρσ[ει]
+    #   — so a restoration never reads as preserved text.
     module CelticLeiden
       GAP_MARKER = "[…]"
       CANCELLATION_OPEN = "⟦"
@@ -38,6 +41,144 @@ module Nabu
       # The kept branch of a <choice>, by name preference then document
       # order (see module note).
       CHOICE_PREFERENCE = %w[corr reg lem expan].freeze
+
+      # <supplied @reason> → the Leiden brackets the print edition sets the
+      # letters in (Krummrey–Panciera 1980; the EpiDoc guidelines' table):
+      # lost (and no reason, or "undefined") → [ ], omitted by the carver →
+      # ⟨ ⟩. Other reasons (subaudible, explanation) read through unmarked.
+      SUPPLIED_MARKS = {
+        "lost" => %w[[ ]].freeze, "undefined" => %w[[ ]].freeze, "omitted" => %w[⟨ ⟩].freeze
+      }.freeze
+
+      # The bracket pair for a <supplied> element, or nil.
+      def self.supplied_marks(node)
+        reason = node["reason"].to_s.strip
+        SUPPLIED_MARKS[reason.empty? ? "lost" : reason]
+      end
+
+      # The bracket state of one walk, which appends the reading text to
+      # the walker's line buffers. Only the OUTERMOST <supplied> is marked.
+      # Its opening bracket waits for the first text with a non-blank
+      # character (a bracket never opens on bare whitespace; a supplied
+      # element holding only a gap or a space prints none); its closing
+      # bracket goes ahead of the trailing whitespace of the buffers the
+      # walker holds when the element ends — a restoration that runs over
+      # a line break opens on one line and closes on the next, as the print
+      # edition sets it. Two restorations with only whitespace between them
+      # print as one, as an edition prints them (το[ῦ δούλου σου], not
+      # το[ῦ] [δούλου] [σου]). Word-form buffers never see the brackets.
+      #
+      # The index joins a word across a bracket only between letters
+      # (Normalize.join_split_words), so a restoration whose bracket would
+      # stand between a letter and a digit or between two digits (ב[4],
+      # [1]0) is left unmarked: the word must index as it did before.
+      class SuppliedBrackets
+        TOKEN_CHAR = /[\p{L}\p{M}\p{N}]/
+        JOINABLE_BEFORE = /[\p{L}\p{M}]/
+        JOINABLE_AFTER = /\p{L}/
+
+        def initialize
+          @stack = []
+          @closed = nil
+        end
+
+        # Entering a <supplied> element.
+        def enter(node)
+          @stack.push(@stack.empty? ? { marks: CelticLeiden.supplied_marks(node), opened: false, opens: nil } : nil)
+        end
+
+        # Append +text+ to each of +buffers+, opening the pending bracket in
+        # front of its first non-blank character.
+        def append(text, *buffers)
+          buffers = buffers.compact
+          return buffers.each { |buffer| buffer << text } unless text.match?(/\S/)
+
+          outer = @stack.first
+          if outer && outer[:marks] && !outer[:opened]
+            outer[:opened] = true
+            text = opened(outer, text, buffers) unless rejoined?(outer, buffers)
+          elsif @closed
+            unmark_closed(text)
+          end
+          @closed = nil
+          buffers.each { |buffer| buffer << text }
+        end
+
+        # Leaving a <supplied> element: its closing bracket goes into each
+        # of +buffers+ ahead of their trailing whitespace.
+        def leave(*buffers)
+          entry = @stack.pop
+          return unless entry&.dig(:opens)
+
+          buffers = buffers.compact
+          closes = buffers.map do |buffer|
+            at = buffer.length - buffer[/\s*\z/].length
+            buffer.insert(at, entry[:marks].last)
+            [buffer, at]
+          end
+          @closed = { marks: entry[:marks], closes: closes, opens: entry[:opens],
+                      lengths: buffers.map(&:length) }
+        end
+
+        private
+
+        # The opening bracket put in front of +text+'s first non-blank
+        # character, unless it would split an indexed word there.
+        def opened(outer, text, buffers)
+          lead = text[/\A\s*/]
+          before = lead.empty? ? buffers.first&.[](-1) : " "
+          return text if splits?(before, text[lead.length])
+
+          outer[:opens] = buffers.map { |buffer| [buffer, buffer.length + lead.length] }
+          "#{lead}#{outer[:marks].first}#{text[lead.length..]}"
+        end
+
+        # Join +outer+ to the restoration just closed when the same marks
+        # closed in exactly these buffers and only whitespace followed (any
+        # other notation the walker appended — a gap marker — prevents it):
+        # the closing brackets are taken out, no opening bracket is put in.
+        def rejoined?(outer, buffers)
+          return false unless @closed && @closed[:marks] == outer[:marks] && same_buffers?(buffers)
+          return false unless blank_since_close?
+
+          @closed[:closes].each { |buffer, at| buffer.slice!(at) }
+          outer[:opens] = @closed[:opens]
+          true
+        end
+
+        # Text glued to the restoration just closed whose seam would split
+        # an indexed word: that restoration loses both its brackets.
+        def unmark_closed(text)
+          return unless @closed[:closes].all? { |buffer, _| buffer.length == @closed[:lengths][closes_index(buffer)] }
+
+          buffer, at = @closed[:closes].first
+          return unless splits?(buffer[at - 1], text[0])
+
+          @closed[:closes].each { |closing, position| closing.slice!(position) }
+          @closed[:opens].each { |opening, position| opening.slice!(position) }
+        end
+
+        def closes_index(buffer) = @closed[:closes].index { |closing, _| closing.equal?(buffer) }
+
+        def same_buffers?(buffers)
+          @closed[:closes].map(&:first).map(&:object_id) == buffers.map(&:object_id)
+        end
+
+        def blank_since_close?
+          @closed[:closes].each_with_index.all? do |(buffer, _), index|
+            length = @closed[:lengths][index]
+            buffer.length >= length && buffer[length..].match?(/\A\s*\z/)
+          end
+        end
+
+        # A bracket between +before+ and +after+ would split a word the
+        # index reads as one.
+        def splits?(before, after)
+          return false unless before&.match?(TOKEN_CHAR) && after&.match?(TOKEN_CHAR)
+
+          !(before.match?(JOINABLE_BEFORE) && after.match?(JOINABLE_AFTER))
+        end
+      end
 
       # Upstream ISO 639-1 tags → Nabu's ISO 639-3 (conventions §4); script
       # subtags survive (la-Latn → lat-Latn). Tags already 639-3 (xtg, pgl,

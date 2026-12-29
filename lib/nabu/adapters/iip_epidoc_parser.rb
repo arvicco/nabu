@@ -62,7 +62,9 @@ module Nabu
     #   the letters-only edited text, the I.Sicily doctrine).
     # - expan reads abbr+ex expanded; <am> (197) drops — the expanded
     #   reading excludes the graphical siglum.
-    # - supplied/unclear read through and count; gap → "[…]"; del → ⟦…⟧;
+    # - supplied prints in the Leiden brackets of its reason (lost → [ ],
+    #   omitted → ⟨ ⟩: CelticLeiden::SuppliedBrackets) and counts;
+    #   unclear reads through and counts; gap → "[…]"; del → ⟦…⟧;
     #   surplus → {…}; space → one space; g/num/hi/foreign keep their
     #   text (the word-dividing-dot <g>·</g> is reading text; inline
     #   <foreign> spans — Greek inside Aramaic lines — read through, the
@@ -352,6 +354,7 @@ module Nabu
           @supplied_depth = 0
           @unclear_depth = 0
           @del_depth = 0
+          @brackets = CelticLeiden::SuppliedBrackets.new
         end
 
         def edition(node)
@@ -393,12 +396,18 @@ module Nabu
           when "lb" then close_line
           when "gap" then gap(node)
           when "space" then emit_marker(" ")
-          when "supplied" then counted(node, :@supplied_depth)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :@unclear_depth)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
           else recurse(node)
           end
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :@supplied_depth)
+          @brackets.leave((@current || @raw_lines.last)&.[](:buffer))
         end
 
         def recurse(node)
@@ -415,7 +424,7 @@ module Nabu
           return if @current.nil? && text.strip.empty?
 
           open_line
-          @current[:buffer] << text
+          @brackets.append(text, @current[:buffer])
           count_certainty(text)
         end
 

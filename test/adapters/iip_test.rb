@@ -17,8 +17,8 @@ class IipTest < Minitest::Test
 
   ALL_URNS = %w[
     urn:nabu:iip:abur0001 urn:nabu:iip:caes0022 urn:nabu:iip:caes0371
-    urn:nabu:iip:dabb0001 urn:nabu:iip:hkur0001 urn:nabu:iip:idum0080
-    urn:nabu:iip:jeru0490 urn:nabu:iip:masa0797 urn:nabu:iip:zoor0395
+    urn:nabu:iip:dabb0001 urn:nabu:iip:deir0001 urn:nabu:iip:hkur0001
+    urn:nabu:iip:idum0080 urn:nabu:iip:jeru0490 urn:nabu:iip:masa0797 urn:nabu:iip:zoor0395
   ].freeze
 
   def conformance_adapter
@@ -107,16 +107,35 @@ class IipTest < Minitest::Test
                  "before the first <lb/> is line 1"
     assert_equal "Κύριε Ἰησοῦ Χριστέ μνήσθητι", document.first.text,
                  "expan reads abbr+ex expanded"
-    assert_equal "τοῦ δούλου σου […]ά", document.to_a[1].text,
-                 "supplied reads through; the gap marker fuses with the following bare orig"
+    assert_equal "το[ῦ δούλου σου] […]ά", document.to_a[1].text,
+                 "supplied prints in square brackets, three adjacent restorations as one; the " \
+                 "gap marker fuses with the following bare orig"
     assert_equal "τόπῳ τούτῳ", document.to_a.last.text
     assert_equal 10, document.to_a[1].annotations["leiden"]["supplied_chars"]
     assert_equal 1, document.to_a[1].annotations["leiden"]["gaps"].size
   end
 
+  # deir0001: θάρσ<supplied reason="lost">ει</supplied>, and a name whose
+  # restorations run over two break="no" line ends.
+  def test_supplied_letters_print_in_leiden_square_brackets
+    document = parse("urn:nabu:iip:deir0001")
+    assert_equal "θάρσ[ει]", document.first.text
+    assert_equal ["Δο[μ]", "ετ[ια]", "νέ ἐτῶν ο"], document.to_a[1..].map(&:text)
+    assert_equal 2, document.first.annotations["leiden"]["supplied_chars"], "the count is unchanged"
+  end
+
+  def test_the_brackets_leave_every_indexed_word_as_it_was
+    passages = %w[abur0001 caes0022 deir0001 idum0080 dabb0001].flat_map { |id| parse("urn:nabu:iip:#{id}").to_a }
+    plain = passages.map do |passage|
+      Nabu::Normalize.passage_form(passage.text.delete("[]⟨⟩"), language: passage.language, urn: passage.urn)
+    end
+    tokens = Nabu::Store::Fts5Tokens.new
+    assert_equal tokens.streams(plain), tokens.streams(passages.map(&:text_normalized))
+  end
+
   def test_break_no_delimits_lines_like_any_lb
     document = parse("urn:nabu:iip:abur0001")
-    assert_equal ["πρεσβυτέρου καί πάν", "των τῶν προσκυ"],
+    assert_equal ["πρε[σβυτέρου καί π]άν", "των [τῶν π]ροσκυ"],
                  document.to_a[3..4].map(&:text),
                  "<lb break=\"no\"/> still opens a new line (the print-margin rule): πάν|των"
   end
@@ -135,7 +154,7 @@ class IipTest < Minitest::Test
                  "textpart's ORDINAL (p1, p2…), uniform for all; the stray <lb/> BETWEEN " \
                  "the two textparts mints nothing"
     assert_equal "Sexto […]", document.first.text
-    assert_equal "[…] legato Augusti pro praetore Syriae Palaestinae", document.to_a[1].text
+    assert_equal "[…] le[g]ato [Augusti pro praetore Syriae Palaestinae]", document.to_a[1].text
     assert_equal "cher", document.to_a.last.text
     assert_equal({ "subtype" => "section", "n" => "a" },
                  document.first.annotations["textpart"],
@@ -174,9 +193,9 @@ class IipTest < Minitest::Test
 
   def test_aramaic_text_is_byte_verbatim_under_the_nfc_exemption
     document = parse("urn:nabu:iip:dabb0001")
-    assert_equal "אלעזר בר רבה עבד עמודיה דעל מן", document.first.text
+    assert_equal "אלעזר בר [ר]בה עבד עמודיה דעל מן", document.first.text
     greek_inline = document.to_a.last
-    assert_equal "Ῥούστικος ἔκτισεν כפתה ופצ ימיה […]", greek_inline.text,
+    assert_equal "[Ῥο]ύστικος ἔκτ[ισεν] כפתה ופצ [ימיה] […]", greek_inline.text,
                  "arc is on Normalize::NFC_EXEMPT_LANGUAGES: the file's U+1F7B (upsilon+oxia) " \
                  "survives byte-verbatim where NFC would rewrite it to U+03CD — foreign Greek " \
                  "spans read through inline"
