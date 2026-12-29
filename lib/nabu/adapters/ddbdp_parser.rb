@@ -2,6 +2,8 @@
 
 require "nokogiri"
 
+require_relative "celtic_leiden"
+
 module Nabu
   module Adapters
     # Streaming parser for one DDbDP (Duke Databank of Documentary Papyri)
@@ -43,8 +45,12 @@ module Nabu
     #               final intent (the paired <del> renders in ⟦…⟧ beside it);
     #               standalone (place="above" insertions) it is equally part
     #               of the text
-    #   <supplied>  editorial restorations ARE the readable text — print
-    #               editions read straight through their square brackets
+    #   <supplied>  editorial restorations ARE the readable text, printed in
+    #               the Leiden brackets of their reason as the print edition
+    #               sets them: lost → [ ], omitted by the scribe → ⟨ ⟩ (the
+    #               shared rule, CelticLeiden::SuppliedBrackets — outermost
+    #               only, adjacent restorations merged, never a bracket that
+    #               would split an indexed word); other reasons read through
     #   <unclear>   dotted-but-read letters
     #   <expan>     full content INCLUDING the <ex> expansions — abbreviations
     #               read expanded ("plur(imam)" reads "plurimam")
@@ -225,8 +231,10 @@ module Nabu
     #
     # Readings render under the SAME Leiden policy as the text (gap → "[…]",
     # reg over orig, del in ⟦…⟧, supplied/unclear/expan read through,
-    # note/figure drop). An <app> nested inside a reading contributes its
-    # lemma to the reading's text and is itself recorded on the reading's
+    # note/figure drop) — save the restoration brackets: lemma and readings
+    # read their supplied letters through unmarked, as they always have.
+    # An <app> nested inside a reading contributes its lemma to the
+    # reading's text and is itself recorded on the reading's
     # "apparatus"; an <app> nested inside a lemma is kept content and gets
     # its own entry, after its enclosing one (document order). An <app>
     # inside a dropped branch (<orig>) drops with that branch. A line break
@@ -617,6 +625,7 @@ module Nabu
           @textparts = [] # [{n:, depth:}, …] — the current textpart path
           @drop_depth = nil # depth of the open dropped subtree, nil when keeping
           @supplied_depths = []
+          @brackets = CelticLeiden::SuppliedBrackets.new # restorations in Leiden brackets
           @unclear_depths = []
           @current = nil # the open line's accumulation state
           @lb_ordinal = 0
@@ -670,7 +679,7 @@ module Nabu
           when "gap" then add_gap(node)
           when "handShift" then add_hand(node)
           when "div" then push_textpart(node)
-          when "supplied" then @supplied_depths << node.depth unless node.empty_element?
+          when "supplied" then open_supplied(node)
           when "unclear" then @unclear_depths << node.depth unless node.empty_element?
           when "subst" then @subst_depths << node.depth unless node.empty_element?
           when "app" then open_app(node)
@@ -689,7 +698,7 @@ module Nabu
           when "ab" then finish_line
           when "div" then end_div(node)
           when "del" then close_cancellation(node)
-          when "supplied" then @supplied_depths.pop if @supplied_depths.last == node.depth
+          when "supplied" then close_supplied(node)
           when "unclear" then @unclear_depths.pop if @unclear_depths.last == node.depth
           when "subst" then @subst_depths.pop if @subst_depths.last == node.depth
           when "app", "lem" then @apps.close(local_name(node), node)
@@ -705,9 +714,37 @@ module Nabu
           return unless in_edition? && @current && !dropping?
 
           value = node.value.to_s
-          @current[:buffer] << value
+          @brackets.append(value, @current[:buffer])
           @apps.emit(value)
           count_certainty(value)
+        end
+
+        # -- restorations (<supplied>, in Leiden brackets) --------------------------
+
+        # The shared bracket rule (CelticLeiden::SuppliedBrackets): the
+        # outermost restoration prints in the brackets of its reason, its
+        # closing bracket goes into the line that holds it when it ends —
+        # unless that line holds no text (an <lb> just before </supplied>,
+        # or a line of glyphs only): the bracket then ends the last line
+        # minted, the last that holds restored text, and the empty line
+        # stays no passage.
+        def open_supplied(node)
+          return if node.empty_element?
+
+          @supplied_depths << node.depth
+          @brackets.enter(node)
+        end
+
+        def close_supplied(node)
+          return unless @supplied_depths.last == node.depth
+
+          @supplied_depths.pop
+          buffer = @current&.[](:buffer)
+          return @brackets.leave(buffer) if buffer.nil? || buffer.match?(/\S/) || @lines.empty?
+
+          closing = +""
+          @brackets.leave(closing)
+          @lines[-1] = @lines.last.with(text: @lines.last.text + closing) unless closing.empty?
         end
 
         # -- the apparatus layer (see file header) --------------------------------

@@ -83,4 +83,15 @@ class CelticLeidenTest < Minitest::Test
     assert_equal "δ\u{E000}μος", render("δ\u{E000}", [:supplied, "lost", "μος"])
     assert_equal "δὲ\u{E000}ναι", render("δ", [:supplied, "lost", "ὲ\u{E000}"], "ναι")
   end
+
+  # The streaming walkers (DDbDP, EDH) hand the element over as the
+  # Nokogiri::XML::Reader positioned on it, not as a DOM node.
+  def test_a_reader_positioned_on_the_element_gives_the_reason
+    marks = %w[lost omitted subaudible].map do |reason|
+      reader = Nokogiri::XML::Reader(%(<supplied reason="#{reason}">x</supplied>))
+      reader.read
+      Nabu::Adapters::CelticLeiden.supplied_marks(reader)
+    end
+    assert_equal [%w[[ ]], %w[⟨ ⟩], nil], marks
+  end
 end

@@ -60,6 +60,19 @@ They sit OUTSIDE the walked trees (discovery never sees them);
 | `origdate-cases/243958.xml` | `243958` | `notBefore="0199" notAfter="0050"` — "199 - 50", no era word (Herculaneum) |
 | `origdate-cases/382584.xml` | `382584` | `notBefore="0199" notAfter="0079"` — "199 - 79", no era word (Herculaneum) |
 
+### `leiden-cases/` — restorations by reason (whole, 2026-12-29)
+
+Two whole DDbDP files, copied byte-verbatim from the box's canonical clone
+(`canonical/papyri-ddbdp/DDbDP/`, master at upstream commit
+`22a1401cdae751f19b6dd194217f73650c69faf0`). They sit OUTSIDE the walked
+trees (discovery never sees them); `ddbdp_parser_test.rb` parses them
+directly.
+
+| Path | Bytes | ddb-hybrid | What it pins |
+|---|---|---|---|
+| `leiden-cases/28410.xml` | 7,354 | `p.oxy;1;119` (Theon's letter) | `<supplied reason="lost">` (line r 7, παρὰ [σ]οῦ) beside `<supplied reason="omitted">` (line r 3, the scribe's ⟨με⟩); restorations inside a dropped `<orig>` (lines r 9, r 11) and inside a `<lem>` (line r 12) |
+| `leiden-cases/78006.xml` | 7,067 | `p.berl.salmen;;8` | a restoration that runs from line 1 17 over line 18 to `<lb n="19"/></supplied>`: the closing bracket ends line 18, and the empty line 19 stays no passage |
+
 ### `pre-switchover/` — the layout-migration proof
 
 The same six text documents as cut from the old layout, kept byte-identical

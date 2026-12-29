@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "nokogiri"
+
 module Nabu
   module Adapters
     # The shared Leiden vocabulary of the Celtic epigraphy pair (P25-1):
@@ -51,8 +53,13 @@ module Nabu
       # third volume alone), which Leiden underlines rather than brackets.
       SUPPLIED_MARKS = { "lost" => %w[[ ]].freeze, "omitted" => %w[⟨ ⟩].freeze }.freeze
 
-      # The bracket pair for a <supplied> element, or nil.
-      def self.supplied_marks(node) = SUPPLIED_MARKS[node["reason"].to_s.strip]
+      # The bracket pair for a <supplied> element, or nil. +node+ is the DOM
+      # element, or — for the streaming walkers (DDbDP, EDH) — the
+      # Nokogiri::XML::Reader positioned on its start tag.
+      def self.supplied_marks(node)
+        reason = node.is_a?(Nokogiri::XML::Reader) ? node.attribute("reason") : node["reason"]
+        SUPPLIED_MARKS[reason.to_s.strip]
+      end
 
       # The bracket state of one walk, which appends the reading text to
       # the walker's line buffers. Only the OUTERMOST <supplied> is marked.
