@@ -19,9 +19,11 @@ module Nabu
       # The ceiling on what `tools/list` makes an assistant read: every
       # tool's description plus every parameter description, in characters
       # (measured 2026-12-27 before the cut: 64,243 in all, nabu_search
-      # alone 15,792).
+      # alone 15,792). Set at 24,000 for twenty-one tools (23,960 used);
+      # raised 2026-12-29 by about the three new tools' share when
+      # nabu_vocab, nabu_person and nabu_kind joined.
       # const: a budget the project sets for the assistant's reading, not a corpus claim
-      TOTAL_BUDGET = 24_000
+      TOTAL_BUDGET = 27_500
       # const: a budget the project sets for the assistant's reading, not a corpus claim
       TOOL_BUDGET = 4_000
 
@@ -405,6 +407,48 @@ module Nabu
             code: "A language code, a lect id (grc:koi) or an etymology code; not with list.",
             list: "Every held language with its counts instead of one card."
           }
+        },
+        "nabu_vocab" => {
+          description:
+            "The vocabulary of a text — the CLI's `nabu vocab URN`: the lemma profile of one document, a " \
+            "citation range or a passage: its most distinctive vocabulary against the library and its " \
+            "hapax; `chars` the character profile of a Han-script text; `by_century` the dated library " \
+            "(or a `query`) per century. E.g. " \
+            "{\"urn\": \"urn:nabu:proiel:caes-gal\"}; {\"by_century\": true, \"query\": \"στρατηγ*\", " \
+            "\"lang\": \"grc\"}. #{HELP_HINT}",
+          params: {
+            urn: "Document, range or passage urn; not with by_century.",
+            limit: "Distinctive lemmas and hapax listed.",
+            chars: "Han character profile instead of lemmas.",
+            coverage: "With chars: a character set to measure the text against.",
+            by_century: "The dated library per century instead.",
+            query: "With by_century: a word or prefix* plotted.",
+            lang: LANG, license: LICENSE, from: FROM, to: TO, century: CENTURY,
+            place: "With by_century: provenance LIKE pattern.",
+            tier: "With by_century: core, print or all.",
+            include_restricted: RESTRICTED
+          }
+        },
+        "nabu_person" => {
+          description:
+            "The person desk — the CLI's `nabu person NAME|REF`: a person looked up in the library's derived " \
+            "person index (CBDB, EDH, DPRR, PNA, Syriaca…) by name in any script or authority ref, exact " \
+            "under the fold; each card with dates, fields and texts (held ones with urn, license_class, " \
+            "source — PRESERVE them), plus " \
+            "the catalogue values naming the person. E.g. {\"name\": \"王安石\"}; {\"name\": \"cbdb:1762\"}. " \
+            "#{HELP_HINT}",
+          params: { name: "A name or an authority ref (cbdb:1762).", limit: "Cards listed.",
+                    include_restricted: RESTRICTED }
+        },
+        "nabu_kind" => {
+          description:
+            "The kind axis — the CLI's `nabu kind census`: what KINDS of document the library holds. The " \
+            "classes (funerary, legal, literary/narrative…) with documents and sources, beside the " \
+            "unknown, unmapped, uncovered and unclassified counts. Filter texts by class with nabu_search " \
+            "`kind`. E.g. {}; {\"unmapped\": " \
+            "true}. #{HELP_HINT}",
+          params: { unmapped: "Raw values awaiting a fold rule instead.",
+                    uncovered: "Open-vocabulary values no rule covers instead.", limit: "Rows of either list." }
         },
         "nabu_status" => {
           description:

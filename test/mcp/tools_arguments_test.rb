@@ -37,7 +37,7 @@ module MCP
     end
 
     def test_the_per_tool_regression_covers_all_tools
-      assert_equal 21, Nabu::MCP::Tools::TOOLS.size,
+      assert_equal 24, Nabu::MCP::Tools::TOOLS.size,
                    "a new tool is covered by the generated test above; bump this count with it"
     end
 

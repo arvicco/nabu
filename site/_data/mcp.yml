@@ -4,7 +4,7 @@ version: 1.9.0
 image: ghcr.io/arvicco/nabu-ancient-corpora:1.9.0
 image_repo: ghcr.io/arvicco/nabu-ancient-corpora
 protocol_version: '2025-11-25'
-tool_count: 21
+tool_count: 24
 tools:
 - name: nabu_search
   title: Search the corpus
@@ -46,6 +46,12 @@ tools:
   title: Browse documents, authors and works
 - name: nabu_language
   title: Language desk
+- name: nabu_vocab
+  title: Vocabulary of a text
+- name: nabu_person
+  title: Person desk
+- name: nabu_kind
+  title: Kinds of document
 - name: nabu_status
   title: Corpus coverage status
 client_config: |-

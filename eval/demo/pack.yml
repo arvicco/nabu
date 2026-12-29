@@ -676,6 +676,42 @@ tasks:
           - {path: code, equals: hbo}
           - {path: holdings.sources.*.source, includes: oshb}
 
+  # -- vocab / person / kind ---------------------------------------------------
+  - id: vocab-unknown-text
+    difficulty: negative
+    question: Profile the vocabulary of John chapter 99 in the Vulgate.
+    answer: There is no such text — the server answers that the urn is not found.
+    steps:
+      - tool: nabu_vocab
+        args: {urn: "urn:nabu:vulgate:jhn:99"}
+        expect:
+          - {text_includes: "urn not found: urn:nabu:vulgate:jhn:99"}
+
+  - id: person-not-held
+    difficulty: negative
+    question: Who was Gilgamesh, according to the library's person index?
+    answer: >-
+      The demo library holds no person index and no catalogue value naming
+      him; the server says no person of that name is found.
+    steps:
+      - tool: nabu_person
+        args: {name: Gilgamesh}
+        expect:
+          - {text_includes: "no person named \"Gilgamesh\""}
+
+  - id: kind-census
+    difficulty: lookup
+    question: What kinds of document does the demo library hold?
+    answer: >-
+      The kind census lists the class families with their document and
+      source counts, beside the unknown, unmapped and unclassified counts.
+    steps:
+      - tool: nabu_kind
+        args: {}
+        expect:
+          - {path: type, equals: kinds}
+          - {path: classes, min_size: 1}
+
   # -- clarify -----------------------------------------------------------------
   - id: clarify-resolve-joannes
     difficulty: lookup

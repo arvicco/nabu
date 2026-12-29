@@ -1946,7 +1946,8 @@ and P84 added a fifth:
   `nabu_concord`, `nabu_align`, `nabu_define`, `nabu_etym`,
   `nabu_parallels`, `nabu_cognates`, `nabu_links`, `nabu_status`,
   `nabu_place`, `nabu_char`, `nabu_signs`, `nabu_clarify`, `nabu_entity`,
-  `nabu_lemma`, `nabu_collocates`, `nabu_keywords`, `nabu_freq`, `nabu_list`, `nabu_language` — see
+  `nabu_lemma`, `nabu_collocates`, `nabu_keywords`, `nabu_freq`, `nabu_list`, `nabu_language`,
+  `nabu_vocab`, `nabu_person`, `nabu_kind` — see
   `docs/mcp.md`): exposes the library to Claude and other MCP
   clients. Every passage carries `license_class` + `source` so quoting
   decisions are informed. All licensed shelves including `nc` are served;

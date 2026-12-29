@@ -17,6 +17,12 @@ module MCP
       assert_empty missing, "declare each gap in config/mcp_parity.yml with its reason (or close it)"
     end
 
+    def test_no_declared_gap_outlives_the_option_lists
+      stale = parity.stale.map { |gap| "#{gap.tool} #{gap.side}-only #{gap.name}" }
+
+      assert_empty stale, "a gap declared in config/mcp_parity.yml that both sides now share: remove it"
+    end
+
     def test_every_tool_is_paired_with_a_real_command
       assert_empty parity.unpaired, "pair each tool with its command in config/mcp_parity.yml"
     end

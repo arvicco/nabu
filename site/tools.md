@@ -30,7 +30,7 @@ The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url 
 | How each version renders a word | `nabu align --renderings LEMMA --work ID` | `nabu_align` (its `renderings`) | `nabu align --renderings λόγος --work nt` — Gothic *waurd*, Slavonic *слово*, Latin *verbum* and *sermo*, each with its verses |
 | Who quotes this passage | `nabu parallels URN` | `nabu_parallels` | `nabu parallels urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the texts that quote μῆνιν ἄειδε |
 | The mined cross-references | `nabu links URN` | `nabu_links` | `nabu links urn:nabu:sblgnt:matt:4.4` — the verse's other editions and the patristic echoes |
-| Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | command line only | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
+| Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | `nabu_vocab` (formulas: command line only) | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
 | Cite a passage | `nabu cite URN` · `nabu changelog SOURCE` | `nabu_show` (its `citation`) | `nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — licence, revision, text hash, library state |
 | Save a result and run it again | `nabu search QUERY --save NAME` · `nabu rerun NAME` | command line only | `nabu rerun gallia` — the same search on today's library: the two library states, the totals, what was added or is gone |
 | Look a word up | `nabu define LEMMA` · `--senses` for the passages under each sense | `nabu_define` | `nabu define μῆνις` — LSJ first, its citations resolved to held passages |
@@ -38,11 +38,11 @@ The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url 
 | Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
 | A word's history | `nabu lemma FORM` | `nabu_lemma` | `nabu lemma tulit --lang lat` — a form of *fero*, with the card's command |
 | A word's company · a period's words · a frequency list | `nabu collocates LEMMA` · `nabu keywords` · `nabu freq` | `nabu_collocates` · `nabu_keywords` · `nabu_freq` | `nabu keywords --lang grc --century -4 --against 2` — *nomos*, *dikaios*, *dikastes* mark fourth-century BCE Greek off from the second century CE |
-| Names of people and places | `nabu entity NAME` · `nabu person NAME` | `nabu_entity` | `nabu entity Κροῖσος` — every passage naming Croesus, counted exactly |
-| Word senses | `nabu sense TERM` · `nabu concord --sense ID` | command line only | `nabu sense finger` — the finger of the hand apart from the measure |
+| Names of people and places | `nabu entity NAME` · `nabu person NAME` | `nabu_entity` · `nabu_person` | `nabu entity Κροῖσος` — every passage naming Croesus, counted exactly |
+| Word senses | `nabu sense TERM` · `nabu concord --sense ID` | `nabu_concord` (its `sense`; the sense desk: command line only) | `nabu sense finger` — the finger of the hand apart from the measure |
 | Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
 | An ancient place | `nabu place NAME` | `nabu_place` | `nabu place Segesta` — Pleiades 462487 and the holdings found there |
-| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | `nabu_language` (desks and kinds: command line only) | `nabu language gkm` — Medieval Greek, its family and holdings |
+| Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | `nabu_language` · `nabu_kind` (desks: command line only) | `nabu language gkm` — Medieval Greek, its family and holdings |
 | What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_list` · `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
 | Take data out | `nabu export` | command line only | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
 | Read in the browser | `nabu server` | the browser pages themselves | `nabu server` — Nabu Server, a local front end with a screen for searching, reading, the dictionary, signs, the concordance, descent, lemmas, witnesses, places, people, languages, holdings, word statistics, cuneiform sign by sign, a text's vocabulary and saved result sets; for local installs only |

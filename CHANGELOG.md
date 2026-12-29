@@ -16,7 +16,7 @@ below is true of the tree on that date.
   Read, Dictionary, Signs, Concordance, Descent, Lemma, Witnesses,
   Places, People, Languages, Holdings, Statistics, Sign by sign,
   Vocabulary, Saved sets).
-- **The assistant (MCP) server** serves 21 tools (14 at 1.9.0).
+- **The assistant (MCP) server** serves 24 tools (14 at 1.9.0).
 - **The registry** holds 822 rows (414 at 1.9.0): 398 sources and 10
   feature modules were added.
 - **The index tiers.** The printed books of 1500–1800 form the print
@@ -272,7 +272,10 @@ licence), and every screen prints the equivalent `nabu` command.
 - New tools: `nabu_lemma` (rates per million by century and stage),
   `nabu_entity`, `nabu_collocates`, `nabu_keywords`, `nabu_freq`,
   `nabu_list` (the census of sources, a source's card, and its documents,
-  authors and works, paged, with exact totals) and `nabu_language`.
+  authors and works, paged, with exact totals), `nabu_language`,
+  `nabu_vocab` (a text's vocabulary and the dated library by century),
+  `nabu_person` (the person card) and `nabu_kind` (the kinds of document
+  held).
 - `nabu_search` gains `scan`, `count`, `offset`, `total` and `tier`, and
   returns `form_of` and an author per hit.
 - `nabu_show` gains `author`, `license`, `upstream`, `works`, `context`,

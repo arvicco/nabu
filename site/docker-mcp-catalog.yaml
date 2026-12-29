@@ -48,6 +48,9 @@ registry:
       - name: nabu_freq
       - name: nabu_list
       - name: nabu_language
+      - name: nabu_vocab
+      - name: nabu_person
+      - name: nabu_kind
       - name: nabu_status
     metadata:
       category: search

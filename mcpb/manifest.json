@@ -53,6 +53,9 @@
     { "name": "nabu_freq", "description": "Frequency list of a language, source or document" },
     { "name": "nabu_list", "description": "Browse documents, authors and works" },
     { "name": "nabu_language", "description": "Language desk" },
+    { "name": "nabu_vocab", "description": "Vocabulary of a text" },
+    { "name": "nabu_person", "description": "Person desk" },
+    { "name": "nabu_kind", "description": "Kinds of document" },
     { "name": "nabu_status", "description": "Corpus coverage status" }
   ],
   "keywords": ["ancient texts", "philology", "corpus", "greek", "latin", "hebrew", "cuneiform", "dictionary", "docker"],

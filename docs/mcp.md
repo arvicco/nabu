@@ -2,7 +2,7 @@
 
 `bin/nabu mcp` runs a **Model Context Protocol** server: a read-only,
 conversational surface over your local nabu corpus, spoken to by an AI client
-(Claude Code, Claude Desktop) over stdio. It exposes twenty-one tools — search,
+(Claude Code, Claude Desktop) over stdio. It exposes twenty-four tools — search,
 read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
@@ -1172,6 +1172,76 @@ held language (corpus documents, gold lemma rows or a dictionary): `code`,
 when the row sums several stored codes, and the `family`/`branch` the
 pages colour by. Counts only. The record carries the equivalent `command`
 (`nabu language CODE`, `nabu language --list`).
+
+### `nabu_vocab`
+
+The vocabulary of one text — `nabu vocab URN` for the assistant. `urn` is
+a document, a citation range (`urn:nabu:proiel:hdt:1.1-1.100`) or a
+passage. The record gives `scope` (document, range or passage),
+`passages`, `lemma_count` (the tokens carrying a lemma), `distinct_lemmas`,
+`distinctive` — the lemmas over-represented here against the library,
+ranked by a log-odds z-score with an informative prior, each `{lemma,
+here, library, z}` — and `hapax` (lemmas attested once here; `hapax_count`
+counts them all). `lemmas_from` says whether the lemmas come from the
+text's own annotation (`lemma_tier` gold or silver) or from an automatic
+lemma layer, which is counted once per passage (`counted_per`) and
+compared with the same language's layer. A text with no lemmas answers
+`lemma_count: 0` and `gold_languages`, where a profile works. `limit`
+(default 20, up to 50) sizes the distinctive list and the hapax shown.
+`chars: true` gives the character profile of a Han-script document
+instead (`characters`, `distinct`, `top`, `hapax`), and `coverage` (a
+character set) measures it against that set: the share of occurrences
+inside, the distinct characters inside and the commonest `strangers`
+outside. Every profile names the text's `license_class` and `source`; a
+research_private/restricted text is withheld unless `include_restricted`.
+
+`by_century: true` is the command's `--by-century`: the dated documents
+of the library per century, or with `query` the dated documents attesting
+the query, and — for one word or one prefix (`στρατηγ*`) — the matching
+words and their rate per million words of the same century and language;
+`lang`, `license`, `from`/`to`/`century`, `place` and `tier` (core,
+print, all) narrow it. The block is the one `nabu_concord` gives beside
+its lines (`centuries`, `total_documents`, `multi_century`, the rate's
+basis). The record carries the equivalent `command` (`nabu vocab URN`,
+`nabu vocab --by-century QUERY --lang grc`).
+
+### `nabu_person`
+
+The person desk — `nabu person NAME|REF` for the assistant. `name` is a
+name in any script the person index keys (王安石, `Wang Anshi`, `Iulius
+Optatus`) or an authority ref (`cbdb:1762`, `edh:HD000001/3`,
+`pna:Bēl-ibni_18`, `nikh:p094190`); matching is exact under the shared
+fold, never fuzzy. Each card carries `authority`, `person_id`, `ref`, the
+names (`name`, `name_han`), `birth_year`/`death_year`/`index_year`,
+`dynasty`, `female`, the authority's `refs` into other prosopographies,
+its own `attributes` (PNA: name language, profession, era…), and the
+`texts` it cites (`texts_total`, `texts_held`; the first ten listed), a
+held one with its document's `urn`, `title`, `language`, `license_class`
+and `source`. A text in a research_private/restricted document is named
+as `withheld` unless `include_restricted`. Homonyms give several cards;
+`limit` (default 10, up to 50) bounds them, `total` counts them all. A
+name also lists `mentions`: the person-shaped document facets (ruler,
+author, translator, recipient, eponym…) whose value is the name or
+continues it, each with the sources cataloguing it and their document
+counts — catalogue strings, not persons. No card and no mention answers a
+note. The passages naming a person are `nabu_entity`'s. The record
+carries the equivalent `command`; the command's census scans (`nabu person
+mine`, `nabu person candidates`) stay at the command line.
+
+### `nabu_kind`
+
+The kind axis — `nabu kind census` for the assistant. `classes` lists each
+class family (funerary, legal, literary/narrative…) with its `documents`
+and the `sources` holding it, read from the precompiled kind table;
+beside them `unknown_documents` (upstream's own "cannot determine"),
+`unmapped_documents` (values awaiting a fold rule), `uncovered` (the
+open-vocabulary values no rule covers, which mint no class),
+`unclassified` (sources whose records carry nothing genre-shaped) and
+`classified_documents` with its share. `unmapped: true` lists the raw
+upstream values awaiting a rule and `uncovered: true` the open-vocabulary
+values, each row `{source, value, documents}`, the largest first, `limit`
+rows (default 50, up to 200) with `total` beside. `nabu_search`'s `kind`
+reads the texts of a class. The record carries the equivalent `command`.
 
 ### `nabu_status`
 

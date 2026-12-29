@@ -169,7 +169,7 @@ module Nabu
     desc "mcp", "Serve the corpus to an AI client over MCP (stdio, read-only) — see docs/mcp.md"
     long_desc <<~HELP, wrap: false
       Run the Model Context Protocol server on stdin/stdout: a READ-ONLY
-      conversational surface over the local nabu corpus, exposing twenty-one
+      conversational surface over the local nabu corpus, exposing twenty-four
       tools — nabu_search (full-text, lemma, morph, similar), nabu_show,
       nabu_concord (KWIC), nabu_align, nabu_parallels, nabu_links,
       nabu_define (the dictionary shelves), nabu_etym, nabu_cognates,
@@ -179,7 +179,9 @@ module Nabu
       collocates by logDice), nabu_freq (the commonest words or lemmas of a language, source
       or document), nabu_keywords (keywords of one subcorpus
       against another), nabu_list (a source's documents, authors, works, the
-      sources), nabu_language (the language desk),
+      sources), nabu_language (the language desk), nabu_vocab (a text's
+      vocabulary, the dated library by century), nabu_person (the person
+      desk), nabu_kind (the kinds of document held),
       and nabu_status (coverage) — to
       any MCP client (Claude Code, Claude Desktop). The catalog and index are opened
       SQLITE_OPEN_READONLY: this process is POSITIVELY unable to write to db/.

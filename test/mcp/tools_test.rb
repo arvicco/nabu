@@ -176,7 +176,7 @@ module MCP
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
                       nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_freq
                       nabu_list
-                      nabu_language nabu_status],
+                      nabu_language nabu_vocab nabu_person nabu_kind nabu_status],
                    defs.map { |d| d[:name] })
       defs.each do |definition|
         refute_empty definition[:description]

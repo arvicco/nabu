@@ -293,6 +293,9 @@ module Nabu
       require_relative "tools/passage_connections"
       require_relative "tools/list"
       require_relative "tools/language"
+      require_relative "tools/vocab"
+      require_relative "tools/person"
+      require_relative "tools/kind"
       require_relative "tools/holdings"
       require_relative "equivalent_command"
       require_relative "tool_briefs"
@@ -352,6 +355,12 @@ module Nabu
                          input_schema: LIST_SCHEMA, handler: :list_browse },
         "nabu_language" => { title: "Language desk", description: LANGUAGE_DESCRIPTION,
                              input_schema: LANGUAGE_SCHEMA, handler: :language },
+        "nabu_vocab" => { title: "Vocabulary of a text", description: VOCAB_DESCRIPTION,
+                          input_schema: VOCAB_SCHEMA, handler: :vocab },
+        "nabu_person" => { title: "Person desk", description: PERSON_DESCRIPTION,
+                           input_schema: PERSON_SCHEMA, handler: :person },
+        "nabu_kind" => { title: "Kinds of document", description: KIND_DESCRIPTION,
+                         input_schema: KIND_SCHEMA, handler: :kind_census },
         "nabu_status" => { title: "Corpus coverage status", description: STATUS_DESCRIPTION,
                            input_schema: STATUS_SCHEMA, handler: :status }
       }.freeze

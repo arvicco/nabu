@@ -40,6 +40,9 @@ pairs:
   nabu_list: {command: list, positional: [source], aliases: {browse: [documents, authors, works, sources]}}
   nabu_status: {command: status, positional: [source]}
   nabu_language: {command: language, positional: [code]}
+  nabu_vocab: {command: vocab, positional: [urn, query]}
+  nabu_person: {command: person, positional: [name]}
+  nabu_kind: {command: kind}
 
 every_tool:
   include_restricted: the command line is the owner's own desk and shows private and restricted text; the assistant holds it out unless asked by name
@@ -129,6 +132,9 @@ gaps:
   nabu_entity:
     cli:
       type: the marked-name desk's type filter, kept to the command
+  nabu_person:
+    tool:
+      limit: the tool bounds its cards (homonyms) for a model's context; the command prints them all
   nabu_list:
     cli:
       all: lists disabled sources beside enabled ones in the census, an operator's view
@@ -163,10 +169,7 @@ no_tool:
   cite: the citation of a passage with the library state; every tool answer carries the state for citing
   help: the command line's own help
   info: the program's own paths and versions
-  kind: the kind taxonomy and its census, not yet a tool
-  person: the prosopography card, not yet a tool (the entity tool finds passages naming a person)
   sense: the sense desk is the search tool's sense argument
   tree: the command line's own command tree
   version: the program's version
   rerun: runs a saved query again from the reader's own saved list on this machine, a command-line convenience
-  vocab: a text's vocabulary and the by-century table, not yet a tool (the concordance tool's by_century gives the table)

@@ -11,7 +11,8 @@ module MCP
   class ToolCountDocsTest < Minitest::Test
     ROOT = File.expand_path("../..", __dir__)
     WORDS = %w[zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen
-               fifteen sixteen seventeen eighteen nineteen twenty twenty-one].freeze
+               fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three
+               twenty-four].freeze
 
     def tools = Nabu::MCP::Tools::TOOLS.keys
     def count_word = WORDS.fetch(tools.size)

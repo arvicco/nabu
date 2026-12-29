@@ -72,6 +72,10 @@ module Nabu
       CLARIFY_CLI_LIMIT = 10
       # const: the entity tool's own page, as its handler clamps it.
       ENTITY_TOOL_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      VOCAB_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      KIND_CLI_LIMIT = 50
 
       # How the show tool's note words a cut answer (Tools#document_payload,
       # #range_payload, #parallel_payload).
@@ -190,6 +194,21 @@ module Nabu
                                     max: Tools::ENTITY_LIMIT_MAX)]
         },
         "nabu_language" => { command: "language", positional: "code", options: [option("list", kind: :flag)] },
+        "nabu_vocab" => {
+          command: "vocab", positional: "urn",
+          options: [option("by_century", kind: :flag), option("lang"), option("license"), option("from"),
+                    option("to"), option("century"), option("place"), option("tier"),
+                    option("chars", kind: :flag), option("coverage"),
+                    option("limit", tool_default: VOCAB_CLI_LIMIT, cli_default: VOCAB_CLI_LIMIT,
+                                    max: Tools::VOCAB_MAX_LIMIT)]
+        },
+        "nabu_person" => { command: "person", positional: "name", options: [] },
+        "nabu_kind" => {
+          command: "kind", positional: nil,
+          options: [option("unmapped", kind: :flag), option("uncovered", kind: :flag),
+                    option("limit", tool_default: Tools::KIND_DEFAULT_LIMIT, cli_default: KIND_CLI_LIMIT,
+                                    max: Tools::KIND_MAX_LIMIT)]
+        },
         "nabu_clarify" => {
           command: "clarify", positional: "query",
           options: [option("limit", tool_default: Tools::CLARIFY_DEFAULT_LIMIT, cli_default: CLARIFY_CLI_LIMIT,
@@ -470,6 +489,34 @@ module Nabu
       def refine_language(positional, options) = [positional, options]
 
       def refine_clarify(positional, options) = [positional, options]
+
+      # The dated library by century: the command reads its word as the
+      # query to plot, and takes no size there.
+      def refine_vocab(positional, options)
+        return [positional, options] unless @args["by_century"] == true
+
+        [text(@args["query"]), options.reject { |words| words.first == "--limit" }]
+      end
+
+      # The cards shown: the tool shows a page of homonyms, the command
+      # every one.
+      def refine_person(positional, options)
+        shown = Array(@payload["cards"]).size
+        note("The command line prints every card; the page shows the first #{shown}.") if
+          @payload["total"].to_i > shown
+        [positional, options]
+      end
+
+      # The census is the command's word; the unmapped list is printed
+      # whole, so a size is written for the uncovered list alone.
+      def refine_kind(_positional, options)
+        options = options.reject { |words| words.first == "--limit" } unless @args["uncovered"] == true
+        shown = Array(@payload["rows"]).size
+        if @args["unmapped"] == true && @payload["total"].to_i > shown
+          note("The command line prints every unmapped value; the page shows the first #{shown}.")
+        end
+        ["census", options]
+      end
 
       def refine_collocates(positional, options) = [positional, options]
 
