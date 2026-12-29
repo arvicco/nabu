@@ -334,6 +334,9 @@ module Nabu
       def shelf_row(slug, census)
         entry = @registry[slug]
         holds = holds_label(slug, entry)
+        # The index tier (architecture §5): a print-tier source says so, so
+        # a reader sees why a plain search on the desk leaves it out.
+        holds = "#{holds} · [print tier]({{ '/library/' | relative_url }}#the-two-tiers)" if entry&.print_tier?
         license = entry ? entry.manifest.license_class : "?"
         holdings = entry&.feature_module? ? module_cell(census, slug) : holdings_cell(census, slug)
         "| `#{slug}` | #{row_name(slug, entry)} | #{holds} | #{license} | #{holdings} |"

@@ -42,9 +42,20 @@ module Site
          gold_lemmas gold_lemmas_display gold_lemmas_m gold_languages
          silver_lemmas silver_lemmas_display silver_lemmas_m silver_languages
          desks kind_class_count kind_documents kind_documents_display
-         kind_coverage_pct redistributable_pct].each do |key|
+         kind_coverage_pct redistributable_pct
+         core_documents core_documents_display core_passages core_passages_display
+         print_documents print_documents_display print_passages print_passages_display tiers].each do |key|
         assert census.key?(key), "census.yml lost the #{key} key the site prose cites"
       end
+      %w[core print].each do |tier|
+        row = census.fetch("tiers").fetch(tier)
+        %w[label sources documents documents_display passages passages_display slugs].each do |key|
+          assert row.key?(key), "census.yml tiers.#{tier} lost #{key}"
+        end
+      end
+      assert_operator census.fetch("print_passages"), :>, 0, "the live library holds print-tier text"
+      assert_operator census.fetch("core_passages"), :>, census.fetch("print_passages"),
+                      "the core is the larger tier on the live library"
       assert_operator census.fetch("kind_class_count"), :>, 0,
                       "the live catalog carries kind classes — a zero means the census read a " \
                       "catalog without kind_stats"
@@ -349,8 +360,9 @@ module Site
       path
     end
 
-    def seeded_sources(dir, disk: nil)
+    def seeded_sources(dir, disk: nil, print_source: false)
       path = seed_sources_catalog(dir)
+      seed_print_source(path) if print_source
       canonical = disk && File.join(dir, "canonical")
       Nabu::Ops::SiteData.new(registry: registry, data_dir: dir, catalog_path: path,
                               canonical_dir: canonical, disk: disk, as_of: Date.new(2026, 11, 3)).sources
@@ -365,7 +377,7 @@ module Site
                        "documents" => 1_234, "documents_display" => "1,234",
                        "passages" => 56_789, "passages_display" => "56,789",
                        "entries" => 0, "entries_display" => "0",
-                       "holdings" => "1,234 documents / 56,789 passages" }, row)
+                       "holdings" => "1,234 documents / 56,789 passages", "tier" => "core" }, row)
         lexica = data["sources"].fetch("lexica")
         assert_equal 2, lexica["entries"], "withdrawn entries never count"
         assert_equal "2 entries", lexica["holdings"]
@@ -376,6 +388,55 @@ module Site
         unsynced = data["sources"].fetch("perseus-greek")
         assert_equal "—", unsynced["holdings"], "a source the catalog holds nothing of reads as a dash"
       end
+    end
+
+    # The index tiers on the census (architecture §5, "Index tiers"): each
+    # tier's live public sources summed from source_stats, by the tier the
+    # registry declares — the same rows sources.yml lists, so a tier figure
+    # and the per-source table never disagree; blocked holdings stay out.
+    def test_tier_census_sums_the_live_public_sources_by_declared_tier
+      Dir.mktmpdir do |dir|
+        path = seed_sources_catalog(dir)
+        seed_print_source(path)
+        tiers = Nabu::Ops::SiteData.new(registry: registry, data_dir: dir, catalog_path: path).tier_census
+        print_slugs = registry.tier_slugs("print").select { |slug| live_public?(slug) }.sort
+        assert_equal({ "label" => Nabu::SourceRegistry::TIER_LABELS.fetch("print"),
+                       "sources" => print_slugs.size,
+                       "documents" => 7, "documents_display" => "7",
+                       "passages" => 900, "passages_display" => "900",
+                       "slugs" => print_slugs }, tiers.fetch("print"))
+        core = tiers.fetch("core")
+        assert_equal 1_244, core["documents"], "cdli + oracc; the blocked titus-avestan never counts"
+        assert_equal 56_989, core["passages"]
+        assert_equal "56,989", core["passages_display"]
+        assert_empty core["slugs"], "the core is everything else: the census never lists its hundreds of sources"
+      end
+    end
+
+    def test_sources_rows_carry_the_declared_tier
+      Dir.mktmpdir do |dir|
+        data = seeded_sources(dir, print_source: true)
+        assert_equal "core", data["sources"].fetch("cdli")["tier"]
+        assert_equal "print", data["sources"].fetch("eebo-tcp")["tier"]
+        assert_equal "7 documents / 900 passages · print tier", data["sources"].fetch("eebo-tcp")["holdings"],
+                     "the Sources page's holdings cell names a print source's tier"
+        refute_includes data["sources"].fetch("cdli")["holdings"], "tier"
+      end
+    end
+
+    def seed_print_source(path)
+      assert_equal "print", registry["eebo-tcp"].tier, "the fixture's print source"
+      catalog = Nabu::Store.connect("sqlite://#{path}")
+      eebo = catalog[:sources].insert(slug: "eebo-tcp", name: "EEBO-TCP", adapter_class: "X", license_class: "open")
+      catalog[:source_stats].insert(source_id: eebo, live_documents: 7, live_passages: 900,
+                                    updated_at: Time.now, note: "seeded")
+    ensure
+      catalog&.disconnect
+    end
+
+    def live_public?(slug)
+      entry = registry[slug]
+      entry.source? && entry.wired && entry.public?
     end
 
     def test_sources_projection_sums_each_shelf_from_the_shelf_map

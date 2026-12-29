@@ -122,6 +122,27 @@ class AxisPagesTest < Minitest::Test
     end
   end
 
+  # The index tiers on the desk pages: a print-tier member's row names its
+  # tier (a reader sees why a plain search on the desk leaves it out); a
+  # core member's row never does.
+  def test_shelf_rows_name_the_print_tier
+    seen = 0
+    axes.each_axis do |axis|
+      body(axis.name).lines.each do |line|
+        slug = line[/^\|\s*`([^`]+)`\s*\|/, 1]
+        next unless slug && registry[slug]&.source?
+
+        if registry[slug].print_tier?
+          seen += 1
+          assert_includes line, "print tier", "#{axis.name}: #{slug}'s row names its tier"
+        else
+          refute_includes line, "print tier", "#{axis.name}: #{slug} is in the core"
+        end
+      end
+    end
+    assert_operator seen, :>, 0, "the desks list print-tier sources"
+  end
+
   # No STALE pages: a site/axis/*.md file with no matching axis (a renamed or
   # removed desk left behind) fails until it is regenerated/removed.
   def test_no_orphan_axis_pages

@@ -136,3 +136,49 @@ kind_documents: 3294995
 kind_documents_display: '3,294,995'
 kind_coverage_pct: 81
 redistributable_pct: 86
+tiers:
+  core:
+    label: the core library (everything outside early-modern print)
+    sources: 741
+    documents: 3837059
+    documents_display: '3,837,059'
+    passages: 119460831
+    passages_display: '119,460,831'
+    slugs: []
+  print:
+    label: printed books of 1500–1800
+    sources: 21
+    documents: 215567
+    documents_display: '215,567'
+    passages: 47200913
+    passages_display: '47,200,913'
+    slugs:
+    - blbooks
+    - croala
+    - cy-wikisource
+    - delpher-newspapers
+    - e-rara
+    - ecco-tcp
+    - eebo-tcp
+    - evans-tcp
+    - hab-edoc
+    - korba
+    - korpus16
+    - mazarinades
+    - mdz-protestant
+    - nb-no
+    - ndl-kotenseki
+    - noscemus
+    - nysvenska
+    - pl-wikisource
+    - pleias-french-books
+    - theatre-classique
+    - wellcome
+core_documents: 3837059
+core_documents_display: '3,837,059'
+core_passages: 119460831
+core_passages_display: '119,460,831'
+print_documents: 215567
+print_documents_display: '215,567'
+print_passages: 47200913
+print_passages_display: '47,200,913'

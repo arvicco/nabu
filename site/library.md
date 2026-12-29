@@ -102,6 +102,34 @@ collection's [licence class]({{ '/glossary/' | relative_url }}#licence-class).
 | <span id="shelf-isolates"></span>[Isolates](#isolates) | Modern documentary records of languages without relatives: glossed Kolyma Yukaghir narratives and Nivkh texts in three dialects | 1890s – 2022 | {{ shelves["isolates"].size_display }} | CC0 / MIT |
 | <span id="shelf-reference"></span>[Reference shelf](#reference-shelf) | LSJ, Lewis &amp; Short, Bosworth-Toller, Monier-Williams, LEME's early modern English word-books, Wiktionary lexica and reconstruction dictionaries, the IE-CoR, LIV, and de Vaan etymological witnesses, the StarLing / Tower of Babel databases, three Slovenian historical dictionaries, Brückner and Nasovič, the Welsh GPC, the Hebrew and Egyptian lexica, the Sino-Japanese desk (Unihan, KANJIDIC2/JMdict, HDIC, the Chinese rime books), the Tibetan rack (Mahāvyutpatti, the Verbs Database, the Monlam headwords), Dillmann's Gǝʿǝz lexicon, DÉRom, CLICS and WOLD | reconstructed ancestors to the modern languages; compiled 19th–21st c. | {{ census.dictionary_entries_display }} entries | CC BY-SA / CC BY / CC BY-NC-SA / written grant |
 
+## The two tiers
+
+Every text source is filed in one of two tiers. A source belongs to the
+**print tier** when nine-tenths of its dated text is from 1500 on and it
+is held as the printed book itself; letters and records, editions of
+older works, and the oldest written record of a language stay in the
+**core**, which holds everything else, from the oldest tablets to
+nineteenth- and twentieth-century literature. Every search reads the
+core unless asked otherwise: `--tier print` reads the printed books
+alone and `--tier all` the whole library (the assistant's tools take the
+same choice as `tier`). The figures below sum each tier's sources as
+listed on [Sources]({{ '/sources/' | relative_url }}), read on
+{{ census.as_of }}.
+
+| Tier | What it holds | Sources | Documents | Passages |
+|---|---|---|---|---|
+| Core | {{ census.tiers.core.label }} | {{ census.tiers.core.sources }} | {{ census.core_documents_display }} | {{ census.core_passages_display }} |
+| Print | {{ census.tiers.print.label }} | {{ census.tiers.print.sources }} | {{ census.print_documents_display }} | {{ census.print_passages_display }} |
+
+The print tier's sources:
+
+| Source | Documents | Passages |
+|---|---|---|
+{% for slug in census.tiers.print.slugs -%}
+{%- assign row = site.data.sources.sources[slug] -%}
+| {{ row.name }} (`{{ slug }}`) | {{ row.documents_display }} | {{ row.passages_display }} |
+{% endfor %}
+
 ## Classical Greek literature
 
 The Perseus Digital Library's canonical-greekLit collection: Homer, Hesiod,

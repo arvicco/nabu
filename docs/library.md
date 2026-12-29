@@ -25,6 +25,16 @@ documentation by rule. The code-per-language map lives in
 through the EEBO wave (2026-08-27) with figures as of their own
 dates; §8al registers every shelf added since.
 
+**Two tiers.** Every text source is filed in one of two index tiers
+(architecture §5, "Index tiers"): the **print tier** holds the printed
+books of 1500–1800 — a source whose dated text is nine-tenths from 1500
+on, held as the printed book itself, with no exemption (records and
+letters, editions of older works and the oldest written record of a
+language stay out) — and the **core** holds everything else. Searches
+read the core unless given `--tier print` or `--tier all`; `nabu list
+--tier print` lists the print sources with their sizes, and the site's
+library page states each tier's dated totals from the census.
+
 This is a living document. Numbers are read from the live catalog, not
 estimated — via a `readonly: true` Sequel/sqlite3 session (the WAL-safe
 read-only convention, ops §10; the catalog is past 100 GB, so the

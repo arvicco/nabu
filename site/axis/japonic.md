@@ -89,7 +89,7 @@ A source wears every desk it serves — these 27 answer this desk. Holdings are 
 | `kokubunken` | NIJL kokubunken TEI | texts | attribution | 3 docs / 1,723 passages |
 | `kouigenji` | 校異源氏物語テキストDB | texts | attribution | 54 docs / 25,065 passages |
 | `kradfile` | KRADFILE — EDRDG kanji→component decomposition index (Raine, Breen & EDRDG) | dictionary | attribution | 6,355 entries |
-| `ndl-kotenseki` | NDL 次世代デジタルライブラリー | texts | open | 73,090 docs / 4,069,077 passages |
+| `ndl-kotenseki` | NDL 次世代デジタルライブラリー | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 73,090 docs / 4,069,077 passages |
 | `ninjal-textdb` | NINJAL Text Data Sets for Research on the History of Japanese | texts | attribution | 3 docs / 22,105 passages / 32,878 entries |
 | `nrct` | NRCT — 日本歴史地名大系 historical placenames (gazetteer instrument) | feature module | attribution | historical placenames of Japan — the Japanese place lane |
 | `okinawa-go-jiten` | Okinawa-go Jiten 沖縄語辞典 | dictionary | attribution | 14,549 entries |

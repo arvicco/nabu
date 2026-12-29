@@ -89,7 +89,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `corpus-corporum` | Corpus Córporum | texts | nc | 5,263 docs / 902,955 passages |
 | `corpus-thomisticum` | Corpus Thomisticum — the complete works of Thomas Aquinas (Enrique Alarcón's edition) | texts | research_private | 226 docs / 79,967 passages |
 | `cremma-medii-aevi` | CREMMA Medii Aevi — Latin manuscript transcriptions, 12th–16th c. | texts | attribution | 21 docs / 6,811 passages |
-| `croala` | Croatiae auctores Latini | texts | attribution | 571 docs / 309,223 passages |
+| `croala` | Croatiae auctores Latini | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 571 docs / 309,223 passages |
 | `csel` | Open Greek and Latin | texts | attribution | 271 docs / 84,368 passages |
 | `damos` | DĀMOS | texts | nc | 5,890 docs / 14,421 passages |
 | `dbbe` | Database of Byzantine Book Epigrams | texts | open | 20,728 docs / 91,942 passages |
@@ -101,7 +101,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `diorisis` | Diorisis Ancient Greek Corpus | texts | attribution | 767 docs / 516,505 passages |
 | `dprr` | DPRR — Digital Prosopography of the Roman Republic (person authority) | feature module | nc | person authority for the elite of the Roman Republic |
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis | dictionary | nc | 114,611 entries |
-| `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | texts | research_private | 19,068 docs / 3,446,025 passages |
+| `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | research_private | 19,068 docs / 3,446,025 passages |
 | `ennius` | Quintus Ennius opera omnia | texts | nc | 6 docs / 750 passages |
 | `etrulab` | EtruLab Pilot Corpus | texts | attribution | 425 docs / 721 passages |
 | `first1k-greek` | Open Greek and Latin | texts | attribution | 1,163 docs / 274,515 passages |
@@ -126,7 +126,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `linear-a-accounting` | An accounting edition of the Linear A administrative documents | texts | attribution | 1,418 docs / 2,376 passages |
 | `matenagirk` | Digital Matenagirk Hayots | texts | attribution | 13 docs / 2,136 passages |
 | `mqdq` | Musisque Deoque | texts | attribution | 642 docs / 346,887 passages |
-| `noscemus` | NOSCEMUS Digital Sourcebook | texts | attribution | 1,038 docs / 555,797 passages |
+| `noscemus` | NOSCEMUS Digital Sourcebook | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 1,038 docs / 555,797 passages |
 | `openmgh` | openMGH — Monumenta Germaniae Historica editions (MGH / BSB, digital MGH) | texts | attribution | 153 docs / 36,143 passages |
 | `papygreek` | PapyGreek Treebanks | texts | attribution | 558 docs / 4,554 passages |
 | `papyri-wl` | Papyri-Wörterlisten | dictionary | attribution | 38,606 entries |
@@ -143,7 +143,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | texts | nc | 3,993 docs / 11,205 passages |
 | `vulgate` | Biblia Sacra Vulgata Clementina | texts | open | 73 docs / 35,809 passages |
-| `wellcome` | Wellcome Collection | texts | open | 26,014 docs / 5,939,759 passages |
+| `wellcome` | Wellcome Collection | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 26,014 docs / 5,939,759 passages |
 | `wiktionary-grc` | Wiktionary Ancient Greek | dictionary | attribution | 69,171 entries |
 | `wiktionary-grk-pro` | Wiktionary Proto-Hellenic | dictionary | attribution | 253 entries |
 | `wiktionary-la` | Wiktionary Latin | dictionary | attribution | 54,642 entries |

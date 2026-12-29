@@ -132,6 +132,7 @@ module Nabu
         entries = catalog[:dictionary_entries].where(withdrawn: false).count
         reg = registry_breakdown
         kind = kind_headline(catalog)
+        index_tiers = tier_census(catalog)
         {
           # Liquid cannot comma- or million-format, so every number the
           # prose cites ships BOTH raw and display-ready. This hash is the
@@ -186,11 +187,51 @@ module Nabu
           # P118-R5: the licensing prose's "roughly N% of documents are
           # public-domain or attribution-class" (index, faq, sources) — it
           # had rotted from 99% to 96% as nc-class growth landed.
-          "redistributable_pct" => self.class.redistributable_pct(catalog)
-        }
+          "redistributable_pct" => self.class.redistributable_pct(catalog),
+          # The index tiers (architecture §5): the core and the print tier
+          # as the registry declares them, each summed over its live public
+          # sources. The flat fields feed the prose; the block feeds the
+          # library page's Tiers section.
+          "tiers" => index_tiers
+        }.merge(tier_headline(index_tiers))
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+
+      # { "core" => row, "print" => row }: each tier's label, live public
+      # source count, documents and passages (source_stats, the sanctioned
+      # per-source reader — the same figures sources.yml lists, so a tier
+      # total and the per-source table never disagree), and — for the
+      # print tier only — its slugs; the core is "everything else" and the
+      # census never lists its hundreds of sources. Grant-gated blocked
+      # holdings stay out, as on every public census surface.
+      def tier_census(catalog = nil)
+        own = catalog.nil?
+        catalog ||= Store.connect(@catalog_path, readonly: true)
+        ids = catalog[:sources].select_hash(:slug, :id)
+        stats = Store::SourceStats.available?(catalog) ? catalog[Store::SourceStats::TABLE].to_hash(:source_id) : {}
+        SourceRegistry::TIERS.to_h do |tier|
+          slugs = live_public_slugs.select { |slug| @registry[slug].tier == tier }
+          rows = slugs.map { |slug| stats[ids[slug]] || {} }
+          documents = rows.sum { |row| row[:live_documents].to_i }
+          passages = rows.sum { |row| row[:live_passages].to_i }
+          [tier, { "label" => SourceRegistry::TIER_LABELS.fetch(tier), "sources" => slugs.size,
+                   "documents" => documents, "documents_display" => self.class.commas(documents),
+                   "passages" => passages, "passages_display" => self.class.commas(passages),
+                   "slugs" => tier == SourceRegistry::DEFAULT_TIER ? [] : slugs }]
+        end
+      ensure
+        catalog&.disconnect if own
+      end
+
+      # The four flat tier figures the prose cites (and their displays).
+      def tier_headline(index_tiers)
+        index_tiers.each_with_object({}) do |(tier, row), hash|
+          %w[documents documents_display passages passages_display].each do |key|
+            hash["#{tier}_#{key}"] = row.fetch(key)
+          end
+        end
       end
 
       # The registry shape as counts (config/sources/): total rows split
@@ -508,6 +549,9 @@ module Nabu
           stat = stats[source[:id]] || {}
           row = source_row(source, slug: slug, documents: stat[:live_documents].to_i,
                                    passages: stat[:live_passages].to_i, entries: entries[source[:id]].to_i)
+          row["tier"] = @registry[slug].tier
+          # The Sources page's holdings cell names a print source's tier.
+          row["holdings"] = "#{row['holdings']} · print tier" if @registry[slug].print_tier?
           kb = sizes[slug]
           row["canonical_display"] = self.class.disk_display(kb) if kb
           [slug, row]

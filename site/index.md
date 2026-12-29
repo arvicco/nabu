@@ -102,6 +102,12 @@ As of **{{ census.as_of }}**, the catalog records
 {{ census.language_codes }} language codes across
 {{ census.live_sources }} live sources — from proto-cuneiform
 tablets of the late fourth millennium BCE to Meiji-era Japanese.
+Searches read the **core library — {{ census.core_passages_display }}
+passages** — by default; the printed books of 1500–1800
+({{ census.print_passages_display }} passages in
+{{ census.tiers.print.sources }} sources) form a separate
+[print tier]({{ '/library/' | relative_url }}#the-two-tiers), searched with
+`--tier print` or, with the core, `--tier all`.
 **{{ name1 }} is the largest language on the shelves
 ({{ top1.millions }} million passages)**, ahead of {{ name2 }}
 ({{ top2.millions }} million) and {{ name3 }} ({{ top3.millions }}
