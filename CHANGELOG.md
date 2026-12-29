@@ -179,6 +179,15 @@ Changes merged from 2026-11-25 to 2026-12-28.
   reader opts into the numbering rule; a text that vanishes inside an
   edited upstream file is kept in the attic; a page that is not the item
   is recorded as not served, not refused for good.
+- **The published datasets (`nabu data build`).** A sentence held in
+  several sources counts in the lemma and reflex tables under its
+  highest-ranked openly licensed copy, so a non-commercial copy no longer
+  removes it (the Hebrew Bible, GLAUx and DCS return to the lemma table);
+  the curve and lemma tables publish one code per language; every
+  multilingual dataset's `languages.csv` names each code its tables use;
+  document dates carry their class (composition, artifact, edition); the
+  lemma table's language list is read from the built table; the dataset
+  index dates each dataset from its own first commit.
 
 ### Fetching: robots files are read by code
 
