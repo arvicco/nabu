@@ -126,9 +126,9 @@ gold_lemmas_copies_not_counted: 1707707
 gold_lemmas_note: 'gold lemma rows count a sentence held in more than one source once
   (the same-sentence link: the primary copy only)'
 gold_languages: 90
-silver_lemmas: 72058994
-silver_lemmas_display: '72,058,994'
-silver_lemmas_m: '72.1'
+silver_lemmas: 72518403
+silver_lemmas_display: '72,518,403'
+silver_lemmas_m: '72.5'
 silver_languages: 26
 desks: 32
 kind_class_count: 30
