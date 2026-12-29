@@ -390,7 +390,61 @@ module Nabu
                  withheld: withheld, stage: @language_stage, uncounted: @uncounted)
       end
 
+      # One line cut around the +occurrence+-th written match of +terms+
+      # (0 = the first), for a lane that knows WHICH token it shows (the
+      # sense lane, Query::SenseConcord: a word written twice in two senses
+      # shows the token citing the sense asked for). Whole-word matches are
+      # counted first, bare substrings when the whole words run short (a
+      # form written inside a compound); when even those run short, the
+      # first one found stands in. A form the line does not show as written
+      # gives an unlocated row (no context), as on every concordance.
+      def token_line(hit, terms, occurrence: 0, width: DEFAULT_WIDTH)
+        display = flatten(hit.text)
+        needles = needle_tiers([terms], hit.language).first || []
+        folded, map = fold_map(display, hit.language)
+        index, length = nth_match(folded, needles, occurrence)
+        unless index
+          return Row.new(urn: hit.urn, language: hit.language, license_class: hit.license_class, left: "",
+                         keyword: "", right: "", located: false)
+        end
+
+        span = [map[index], extend_to_word_end(display, map[index + length - 1] + 1)]
+        left, keyword, right = split_on_span(display, span)
+        Row.new(urn: hit.urn, language: hit.language, license_class: hit.license_class,
+                left: trim_left(left, width), keyword: keyword, right: trim_right(right, width))
+      end
+
       private
+
+      # [index, length] of the +occurrence+-th match (token_line's order).
+      def nth_match(folded, needles, occurrence)
+        %i[word bare].each do |mode|
+          found = all_matches(folded, needles, mode)
+          return found[occurrence] if found.size > occurrence
+        end
+        all_matches(folded, needles, :bare).first
+      end
+
+      # Every [index, length] of +needles+ in +folded+, in order (the
+      # longest at one index); :word keeps whole words only.
+      def all_matches(folded, needles, mode)
+        found = needles.flat_map do |needle, prefix|
+          hits = []
+          offset = 0
+          while (index = folded.index(needle, offset))
+            hits << [index, needle.length] if mode == :bare || whole_word?(folded, index, needle.length, prefix)
+            offset = index + 1
+          end
+          hits
+        end
+        found.sort_by { |index, length| [index, -length] }.uniq(&:first)
+      end
+
+      def whole_word?(folded, index, length, prefix)
+        after = index + length
+        starts = index.zero? || !folded[index - 1].match?(WORD_CHAR)
+        starts && (prefix || after >= folded.length || !folded[after].match?(WORD_CHAR))
+      end
 
       # The matches the held-out classes left out (Page#withheld): every
       # one read when the pool held them all; past the pool, the total
@@ -966,10 +1020,7 @@ module Nabu
       def word_index(folded, needle, prefix:)
         offset = 0
         while (index = folded.index(needle, offset))
-          after = index + needle.length
-          starts = index.zero? || !folded[index - 1].match?(WORD_CHAR)
-          ends = prefix || after >= folded.length || !folded[after].match?(WORD_CHAR)
-          return index if starts && ends
+          return index if whole_word?(folded, index, needle.length, prefix)
 
           offset = index + 1
         end

@@ -39,7 +39,7 @@ The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url 
 | A word's history | `nabu lemma FORM` | `nabu_lemma` | `nabu lemma tulit --lang lat` — a form of *fero*, with the card's command |
 | A word's company · a period's words · a frequency list | `nabu collocates LEMMA` · `nabu keywords` · `nabu freq` | `nabu_collocates` · `nabu_keywords` · `nabu_freq` | `nabu keywords --lang grc --century -4 --against 2` — *nomos*, *dikaios*, *dikastes* mark fourth-century BCE Greek off from the second century CE |
 | Names of people and places | `nabu entity NAME` · `nabu person NAME` | `nabu_entity` | `nabu entity Κροῖσος` — every passage naming Croesus, counted exactly |
-| Word senses | `nabu sense TERM` | command line only | `nabu sense finger` — the finger of the hand apart from the measure |
+| Word senses | `nabu sense TERM` · `nabu concord --sense ID` | command line only | `nabu sense finger` — the finger of the hand apart from the measure |
 | Signs and characters | `nabu char CHAR` · `nabu signs TEXT` · `nabu info QUERY` | `nabu_char` · `nabu_signs` | `nabu signs "lugal-e e2 mu-du3"` — sign by sign, 𒈗 𒂊 𒂍 𒈬 𒆕 |
 | An ancient place | `nabu place NAME` | `nabu_place` | `nabu place Segesta` — Pleiades 462487 and the holdings found there |
 | Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | `nabu_language` (desks and kinds: command line only) | `nabu language gkm` — Medieval Greek, its family and holdings |
@@ -410,6 +410,11 @@ words are annotated with, where a corpus records senses — the Digital
 Corpus of Sanskrit's tokens cite WordNet-shaped sense ids, so `nabu sense
 finger` keeps the finger of the hand apart from the finger as a measure
 of length (two senses, 320 passages between them, 24 December 2026).
+`nabu concord --sense 59344` gives the concordance of one sense: the
+keyword is the very token that cites it, so `--sense 59344 --lemma aṅguli`
+shows *aṅguli* only where it means the measure, and the footer names the
+other words the sense is cited through (*aṅgula*, *aṅgulaka*…). A sense
+name that names several senses is answered with their ids.
 
 **Semantic search** (`search --similar URN`, September 2026) finds
 passages by *meaning*: anchor on any passage of the literary core and

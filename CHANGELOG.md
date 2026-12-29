@@ -18,6 +18,13 @@ Changes merged from 2026-11-25 to 2026-12-28.
   of EEBO-TCP dated 1485–1733 as Law French (`xno:law`). Classical Telugu
   is now the literary register `te/cls`, no longer a dated stage
   `te:cls`, so a filter on `te:cls` should read `te/cls`.
+- **A concordance by word sense.** `concord --sense ID|NAME` lists the
+  lines of one dictionary sense where the corpus annotates token senses
+  (the Digital Corpus of Sanskrit and the Vedic treebank): the keyword is
+  the token that cites the sense, cut where that token is written, with
+  its lemma at the line's end. `--lemma FORM` keeps that word's tokens in
+  the sense and names the other words the sense is cited through; a name
+  that names several senses is answered with their ids.
 
 ### Added on 2026-12-28
 

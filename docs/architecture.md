@@ -409,8 +409,12 @@ passage_facets(value_id, passage_id)          -- WITHOUT ROWID, PK (value_id, pa
    -- name/gloss resolved to entry urns in the shelf, then the pair
    -- ranges) and `show --senses` read WHICH token from the listed
    -- passages' own stored tokens — at most --limit passages parsed, never
-   -- a scan. A token-grain table (position, sense) would be a new
-   -- migration; nothing reads at that grain yet.
+   -- a scan. `concord --sense` (Query::SenseConcord) does the same for its
+   -- lines, the keyword cut at the citing token's own written occurrence;
+   -- with --lemma it parses the sense's passages up to the concordance's
+   -- pool (2,000) to count the lemma's, a floor past it. A token-grain
+   -- table (position, sense) would be a new migration; nothing needs it
+   -- yet.
 passage_entity_names(id, source_id, type, text, identity, key, ref, subtype, search_key)
 passage_entities(name_id, passage_id)         -- WITHOUT ROWID, PK (name_id, passage_id)
    -- Migration 049: the inline-entity index — the "entities" passage
