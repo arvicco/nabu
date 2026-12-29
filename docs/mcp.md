@@ -968,7 +968,10 @@ per-token records `input_value` / `status` / `sign_name` / `codepoints[]` /
 parent — a sign and its same-named form never render as indistinguishable
 twins), script-consumed downstream (the Edubba
 reading panels — the boundary holds: **the sign list adds identity, not
-curriculum**). Bounded (default 40 lines, max 200, honest truncation note);
+curriculum**). Beside its tokens each line carries `glyphs` (an addition
+of the tool, outside the frozen records): the tokens' signs in order as
+the command line prints them — 𒉌 for i₃ — an ambiguous token's
+candidates joined by "/", an unresolved token empty. Bounded (default 40 lines, max 200, honest truncation note);
 with the sign list not on this box the tool answers a graceful state note
 with the sync hint (every other tool byte-identical — the lane-off rule);
 urn mode passes the restricted-exclusion gate.

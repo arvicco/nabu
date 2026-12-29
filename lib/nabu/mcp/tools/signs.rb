@@ -115,12 +115,26 @@ module Nabu
       # The reference envelope on the sign desk (additive keys): the OSL's
       # license as `sign_list`, and — urn mode — the TEXT's effective
       # license_class beside the source slug the contract already carries.
+      #
+      # Each line also carries `glyphs` (additive; the token records stay
+      # the frozen contract): its tokens' signs as the command line prints
+      # them, in token order — an ambiguous token its candidates joined by
+      # "/", an unresolved one empty.
       def signs_envelope(result, payload)
+        payload = payload.merge("lines" => payload.fetch("lines").map { |line| signs_line_glyphs(line) })
         sign_list = reference_strings("osl")
         payload = payload.merge("sign_list" => sign_list) if sign_list
         return payload unless result.respond_to?(:license_class) && result.license_class
 
         payload.merge("license_class" => result.license_class)
+      end
+
+      def signs_line_glyphs(line)
+        glyphs = line.fetch("tokens").map do |token|
+          sets = token["codepoints"].empty? ? token["candidates"].map { |c| c["codepoints"] } : [token["codepoints"]]
+          sets.map { |codes| codes.map { |code| code.delete_prefix("U+").to_i(16) }.pack("U*") }.join("/")
+        end
+        line.merge("glyphs" => glyphs)
       end
     end
   end

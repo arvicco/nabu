@@ -1757,6 +1757,18 @@ module MCP
       assert_equal "osl", urn_mode.dig("sign_list", "source")
     end
 
+    # The signs themselves, as the command line prints them: each line
+    # carries its tokens' glyphs in token order (an unresolved token
+    # empty, an ambiguous one its candidates joined by "/"), so a reader
+    # of the tool sees 𒋀 without converting U+122C0. The token records
+    # stay the frozen contract.
+    def test_signs_lines_carry_the_glyphs
+      line = payload(signs_tools.call("nabu_signs", { "text" => "szesz idₓ x" })).fetch("lines").first
+      assert_equal ["𒋀", "𒀀𒁈/𒌓𒋀𒆠", ""], line.fetch("glyphs")
+      assert_equal(%w[input_value status sign_name codepoints candidates language_qualifier],
+                   line.fetch("tokens").first.keys)
+    end
+
     def test_signs_needs_exactly_one_of_urn_and_text
       assert_raises(Nabu::MCP::Tools::InvalidArguments) { signs_tools.call("nabu_signs", {}) }
       assert_raises(Nabu::MCP::Tools::InvalidArguments) do

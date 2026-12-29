@@ -114,6 +114,9 @@ licence), and every screen prints the equivalent `nabu` command.
   Statistics screen gave an empty list for a text longer than the sample
   (the Iliad's 15,687 passages: "holds nothing to count"); the sample is
   now drawn from the text's own passages — καὶ, δὲ, τε lead the Iliad.
+- **The sign tool shows the signs.** `nabu_signs` and the `/api/signs`
+  route give each line its signs as glyphs (`glyphs`: 𒉌 𒉡 𒀭 for
+  i₃-nu an), as `nabu signs` prints them, beside the codepoints.
 - **A concordance by sense counts like every concordance.** Its last line
   reads "N lines of M matching passages citing the sense", the words of
   the other concordance footers.
