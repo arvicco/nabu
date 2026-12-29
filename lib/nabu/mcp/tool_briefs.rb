@@ -20,8 +20,9 @@ module Nabu
       # tool's description plus every parameter description, in characters
       # (measured 2026-12-27 before the cut: 64,243 in all, nabu_search
       # alone 15,792). Set at 24,000 for twenty-one tools (23,960 used);
-      # raised 2026-12-29 by about the three new tools' share when
-      # nabu_vocab, nabu_person and nabu_kind joined.
+      # raised 2026-12-29 when nabu_vocab, nabu_person and nabu_kind joined
+      # and the command line's remaining search, list and census options
+      # became tool arguments (27,445 used then).
       # const: a budget the project sets for the assistant's reading, not a corpus claim
       TOTAL_BUDGET = 27_500
       # const: a budget the project sets for the assistant's reading, not a corpus claim
@@ -81,6 +82,14 @@ module Nabu
             exact: "Text search: the query's own glyphs, no fold.", word: "Text search: whole words only.",
             gold_only: "With lemma: gold rows only.", loans: LOANS,
             within: "\"LAT,LON,KM\": documents found within the radius.",
+            sign: "A cuneiform sign (𒀝, AK, a value): passages holding its readings; no query.",
+            charset: "Han passages read inside this character set.",
+            signset: "Cuneiform passages read inside this sign set (AK, ŠEŠ).",
+            max_foreign: "With charset/signset: strangers allowed per passage.",
+            min_chars: "With charset: at least this many distinct characters.",
+            radical: "Han passages holding a character of this KangXi radical.",
+            strokes: "Han character stroke count N or A-B.", char_component: "Han characters containing this.",
+            gloss_lines: "Search query in the token glosses (bhsa, achemenet, aes, tlhdig).",
             fuzzy: "Fragment lane: query is a literal fragment (]μηνιν αει[; * anchors it).",
             translations: "Match query against the translations held; hits are the originals.",
             annotations: "Match query against annotation layers (spellings, notes); hits are the passages.",

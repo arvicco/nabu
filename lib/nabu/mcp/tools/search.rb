@@ -236,6 +236,7 @@ module Nabu
           within: { type: "string",
                     description: "Geo-radius filter \"LAT,LON,KM\" (59.86,17.64,50) over the find-locations " \
                                  "sources assert (rundata); documents without coordinates fall out." },
+          **SHAPE_SEARCH_SCHEMA,
           lect: { type: "string",
                   description: "Lect filter (nabu-lects module; query, lemma or near): keep only " \
                                "hits whose (language, source) resolves to this lect id or a more " \
@@ -397,7 +398,10 @@ module Nabu
         "similar_to" => ->(args) { args["similar_to"] }, "sense" => ->(args) { !args["sense"].nil? },
         "translations" => ->(args) { args["translations"] == true },
         "annotations" => ->(args) { args["annotations"] == true }, "fuzzy" => ->(args) { args["fuzzy"] == true },
-        "gloss" => ->(args) { !args["gloss"].nil? && args["lemma"].nil? }
+        "gloss" => ->(args) { !args["gloss"].nil? && args["lemma"].nil? },
+        "charset" => ->(args) { !args["charset"].nil? }, "signset" => ->(args) { !args["signset"].nil? },
+        "the character filters" => ->(args) { %w[radical strokes char_component].any? { |key| !args[key].nil? } },
+        "gloss_lines" => ->(args) { args["gloss_lines"] == true }
       }.freeze
 
       private
@@ -480,6 +484,9 @@ module Nabu
         refuse_staged_lane!(args)
         return similar_neighbors(args) if args["similar_to"]
         return sense_search(args) unless args["sense"].nil?
+
+        shape = shape_lane(args)
+        return shape_search(shape, args) if shape
         raise InvalidArguments, "sense_gloss applies with sense only" if args["sense_gloss"] == true
         return translations_search(args) if args["translations"] == true
         return annotations_search(args) if args["annotations"] == true

@@ -40,10 +40,12 @@ module MCP
       # sort: the date-order bump (2026-12-23), the CLI's --sort date.
       # tier: the index-tier bump (2026-12-27), the CLI's --tier.
       # offset/total: the paging bump (2026-12-27) — a later page, and the exact total beside a page.
-      # exact/word/gold_only/loans/within: the filter bump (2026-12-29), the CLI's flags of the same names.
+      # exact/word/gold_only/loans/within and the shape lanes sign/charset/signset/max_foreign/min_chars/
+      # radical/strokes/char_component/gloss_lines: the filter bump (2026-12-29), the CLI's flags of the same names.
       assert_equal %i[query similar_to lemma morph gloss near window lang license source tier axis from to century
                       date_basis
-                      place script kind facets meter meter_pattern words exact word gold_only loans within lect fuzzy
+                      place script kind facets meter meter_pattern words exact word gold_only loans within
+                      sign charset signset max_foreign min_chars radical strokes char_component gloss_lines lect fuzzy
                       translations annotations
                       sense sense_gloss betacode scan count by_work sort limit offset total include_restricted], search
       show = Nabu::MCP::Tools::SHOW_SCHEMA.fetch(:properties).keys

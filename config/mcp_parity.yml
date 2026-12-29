@@ -59,19 +59,10 @@ every_command:
 gaps:
   nabu_search:
     cli:
-      sign: the cuneiform sign filter, not yet a tool argument
-      signset: sign-coverage graded search, not yet a tool argument
-      max_foreign: sign-coverage graded search, not yet a tool argument
-      min_chars: sign-coverage graded search, not yet a tool argument
-      charset: character-set graded search, not yet a tool argument
-      radical: the Han character filters, not yet tool arguments
-      strokes: the Han character filters, not yet tool arguments
-      char_component: the Han character filters, not yet tool arguments
       withdrawn: shows withdrawn passages, an owner's stewardship view
       type: the inscription-type shorthand for a facet; the tool's facets argument asks the same
       province: the province shorthand for a facet; the tool's facets argument asks the same
       material: the material shorthand for a facet; the tool's facets argument asks the same
-      gloss_lines: token gloss-line search, not yet a tool argument
     tool:
       sense: the sense desk is its own command (nabu sense); the tool folds it into search
       sense_gloss: the sense desk's gloss form, its own command (nabu sense --gloss)

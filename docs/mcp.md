@@ -229,6 +229,27 @@ documents whose find-location — the coordinates a source asserts (rundata)
 — lies within the radius; documents without coordinates fall out. Each is
 the CLI's flag of the same name, written in the record's `command`.
 
+Five further lanes search the SHAPE of the text, each the CLI's flag of
+the same name over the same query class and composing with the
+arguments that flag composes with (anything else is refused by name):
+`sign` (a glyph 𒀝, an OSL name `AK`/`|ŠEŠ.AB|` or an unambiguous reading
+value — the passages holding any of the sign's reading values; it IS the
+query, so no `query` or `lemma`; with the document filters, `loans`,
+`lect` and `script`; the record names the sign and its values);
+`charset` (graded reading: the passages whose distinct Han characters
+all fall inside the set, fewest characters first, with an optional
+`query`, `max_foreign` strangers allowed and named per hit, and
+`min_chars`); `signset` (the same over the cuneiform corpora's signs, a
+comma-separated set of OSL names or values, with `max_foreign`); the Han
+structure filters `radical` (KangXi 1–214), `strokes` (`8` or `8-12`)
+and `char_component`, which intersect and compose with a `query`, each
+hit naming its `matched` characters; and `gloss_lines: true` with a
+`query` — the token glosses upstream lays on the words (bhsa and
+achemenet English, aes and tlhdig German), one hit per passage with the
+glossed `words`, under `tier`. `charset`, `signset` and the structure
+filters take `lang`, `license`, `source` and `limit` only. Every hit
+carries urn, language, license_class and source.
+
 Optional document-grain filters (with `query`, `lemma` and `near` alike —
 since the 2026-12-23 bump; before it `lemma`/`near` refused them): a `lemma`
 under them is read document-first (the lemma rollup names the sources
@@ -1637,7 +1658,9 @@ nabu_search's `exact`, `word`, `gold_only`, `loans` and `within` keys
 (additive — the CLI's flags of the same names, passed through to the
 same query options and refused where the command refuses them: `exact`
 and `word` a plain text query only, not near/words/scan/count/total;
-`gold_only` a lemma page, not near; `within` the string `"LAT,LON,KM"`),
+`gold_only` a lemma page, not near; `within` the string `"LAT,LON,KM"`) and
+the shape lanes `sign`, `charset`, `signset` (with `max_foreign`,
+`min_chars`), `radical`, `strokes`, `char_component` and `gloss_lines`,
 with `loans` on nabu_concord too; nabu_show's `roots` key (the CLI's
 `show --roots`); nabu_list's `entries`, `collections`, `loans` and
 `by_date` browse values with the `loans` and `tier` keys; nabu_status's

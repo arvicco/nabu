@@ -267,6 +267,7 @@ module Nabu
       # The per-tool partials (description + schema + handler + its internals),
       # loaded here because their constants read the shared limits above and
       # the TOOLS registry below reads their constants.
+      require_relative "tools/search_shapes"
       require_relative "tools/search"
       require_relative "tools/search_tier"
       require_relative "tools/show"

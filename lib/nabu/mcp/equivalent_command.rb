@@ -100,6 +100,8 @@ module Nabu
             option("count", kind: :flag), option("by_work", kind: :flag),
             option("exact", kind: :flag), option("word", kind: :flag), option("gold_only", kind: :flag),
             option("loans"), option("within"),
+            option("sign"), option("charset"), option("signset"), option("max_foreign"), option("min_chars"),
+            option("radical"), option("strokes"), option("char_component"), option("gloss_lines", kind: :flag),
             option("limit", tool_default: Tools::SEARCH_DEFAULT_LIMIT, cli_default: SEARCH_CLI_LIMIT,
                             max: Tools::SEARCH_MAX_LIMIT)
           ]
