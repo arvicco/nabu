@@ -466,6 +466,61 @@ module Site
       end
     end
 
+    # The desks index's size line (the newcomer review: "disk and time per
+    # desk"): per desk, its live public members summed — documents,
+    # passages, dictionary entries and, with a tree, the canonical bytes.
+    def test_sources_projection_sums_each_desk
+      Dir.mktmpdir do |dir|
+        disk = FakeDisk.new("cdli" => 4_900_000, "oracc" => 16_493_284, "titus-avestan" => 1_048_576)
+        data = seeded_sources(dir, disk: disk)
+        cuneiform = data.fetch("desks").fetch("cuneiform")
+        members = registry.public_axis_members("cuneiform").select { |slug| live_public?(slug) }
+        assert_equal members.size, cuneiform["sources"]
+        assert_includes members, "cdli"
+        assert_equal 1_244, cuneiform["documents"], "cdli + oracc"
+        assert_equal "56,989", cuneiform["passages_display"]
+        assert_equal "20 GB", cuneiform["canonical_display"], "the members' canonical trees summed"
+        assert_equal registry.axes.each_axis.map(&:name).sort, data["desks"].keys.sort, "one row per desk"
+        iranian = data["desks"].fetch("iranian")
+        assert_includes registry.blocked_axis_members("iranian"), "titus-avestan"
+        assert_equal "20 GB", iranian["canonical_display"],
+                     "cdli + oracc only: a blocked member's bytes are never advertised"
+      end
+    end
+
+    # The desk's measured sync time: per member, the longest fetch and the
+    # longest load the ledger records for a sync, summed over the desk — the
+    # time this library's machine took, never an estimate.
+    def test_sources_projection_states_each_desks_measured_sync_time
+      Dir.mktmpdir do |dir|
+        path = seed_sources_catalog(dir)
+        ledger_path = File.join(dir, "history.sqlite3")
+        ledger = Nabu::Store::Ledger.connect("sqlite://#{ledger_path}")
+        Nabu::Store::Ledger.migrate!(ledger)
+        [["cdli", "fetch", 600], ["cdli", "fetch", 3_000], ["cdli", "load", 1_200], ["oracc", "load", 300],
+         ["oracc", "index_slice", 9_999]].each do |scope, stage, seconds|
+          ledger[:stage_timings].insert(kind: "sync", scope: scope, stage: stage, seconds: seconds,
+                                        finished_at: Time.now)
+        end
+        ledger[:stage_timings].insert(kind: "rebuild", scope: "cdli", stage: "load", seconds: 99_999,
+                                      finished_at: Time.now)
+        ledger.disconnect
+        data = Nabu::Ops::SiteData.new(registry: registry, data_dir: dir, catalog_path: path,
+                                       ledger_path: ledger_path).sources
+        assert_equal "1 h 15 min", data.dig("desks", "cuneiform", "sync_display"),
+                     "cdli 3,000 + 1,200 s and oracc 300 s; other stages and rebuilds never count"
+        refute data.dig("desks", "classical").key?("sync_display"), "no recorded sync, no time claim"
+        Dir.mktmpdir { |other| assert_nil seeded_sources(other).dig("desks", "cuneiform", "sync_display"), "no ledger" }
+      end
+    end
+
+    def test_sync_time_display
+      { 30 => "under a minute", 59 => "under a minute", 60 => "1 min", 3_599 => "1 h",
+        3_600 => "1 h", 4_500 => "1 h 15 min", 90_000 => "25 h" }.each do |seconds, text|
+        assert_equal text, Nabu::Ops::SiteData.duration_display(seconds), seconds.to_s
+      end
+    end
+
     def test_sources_projection_without_a_tree_makes_no_disk_claims
       Dir.mktmpdir do |dir|
         assert_equal({}, seeded_sources(dir)["disk"])

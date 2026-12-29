@@ -88,8 +88,9 @@ module Nabu
       end
 
       def initialize(registry:, data_dir:, catalog_path: nil, fulltext_path: nil, canonical_dir: nil,
-                     disk: Disk, as_of: Date.today, project_root: Config::PROJECT_ROOT)
+                     disk: Disk, as_of: Date.today, project_root: Config::PROJECT_ROOT, ledger_path: nil)
         @registry = registry
+        @ledger_path = ledger_path
         @project_root = project_root
         @data_dir = data_dir
         @catalog_path = catalog_path
@@ -336,7 +337,7 @@ module Nabu
         sizes = canonical_sizes
         rows = source_rows(catalog, sizes)
         { "as_of" => @as_of.strftime("%-d %B %Y"), "sources" => rows,
-          "shelves" => shelf_rows(rows), "disk" => disk_totals(sizes) }
+          "shelves" => shelf_rows(rows), "desks" => desk_rows(rows, sizes), "disk" => disk_totals(sizes) }
       ensure
         catalog&.disconnect
       end
@@ -351,6 +352,17 @@ module Nabu
 
         gb = mb / 1024
         gb < 10 ? "#{gb.round(1)} GB" : "#{gb.round} GB"
+      end
+
+      # Seconds as the desks index states a sync time: whole minutes under an
+      # hour, hours and minutes above.
+      def self.duration_display(seconds)
+        minutes = (seconds / 60.0).round
+        return "under a minute" if minutes.zero? || seconds < 60
+        return "#{minutes} min" if minutes < 60
+
+        hours, rest = minutes.divmod(60)
+        rest.zero? ? "#{hours} h" : "#{hours} h #{rest} min"
       end
 
       def self.commas(number)
@@ -597,6 +609,42 @@ module Nabu
                  "passages" => passages, "passages_display" => self.class.commas(passages),
                  "size_display" => "#{self.class.commas(documents)} / #{self.class.commas(passages)}" }]
         end
+      end
+
+      # The desks index's size line: per desk, its live public members (the
+      # rows above — blocked holdings never reach them) summed, and the
+      # canonical bytes of those members when a tree was measured.
+      def desk_rows(rows, sizes)
+        timings = sync_seconds
+        @registry.axes.each_axis.to_h do |axis|
+          members = @registry.public_axis_members(axis.name).select { |slug| rows.key?(slug) }
+          sums = %w[documents passages entries].to_h { |key| [key, members.sum { |slug| rows[slug][key].to_i }] }
+          row = { "sources" => members.size }
+          sums.each { |key, value| row.merge!(key => value, "#{key}_display" => self.class.commas(value)) }
+          measured = members.filter_map { |slug| sizes[slug] }
+          row["canonical_display"] = self.class.disk_display(measured.sum) unless measured.empty?
+          timed = members.filter_map { |slug| timings[slug] }
+          row["sync_display"] = self.class.duration_display(timed.sum) unless timed.empty?
+          [axis.name, row]
+        end
+      end
+
+      # { slug => seconds }: per source, the longest fetch plus the longest
+      # load the ledger's stage timings record for a sync — what a full
+      # fetch and load took on this library's machine. Empty without a
+      # ledger (no ledger, no time claim).
+      def sync_seconds
+        return {} unless @ledger_path && File.exist?(@ledger_path)
+
+        ledger = Store.connect(@ledger_path, readonly: true)
+        return {} unless ledger.table_exists?(:stage_timings)
+
+        ledger[:stage_timings].where(kind: "sync", stage: %w[fetch load])
+                              .group(:scope, :stage).select(:scope) { max(seconds).as(:seconds) }.all
+                              .group_by { |row| row[:scope] }
+                              .transform_values { |stages| stages.sum { |row| row[:seconds].to_f } }
+      ensure
+        ledger&.disconnect
       end
 
       # { slug => kilobytes } for every child of the canonical tree; empty

@@ -51,6 +51,9 @@ module Nabu
       # Sources named by the lead's main-holdings line.
       MAIN_HOLDINGS_ITEMS = 5
 
+      # Languages and holdings named per desk by the index's field finder.
+      FINDER_ITEMS = 3
+
       # One desk's live language holdings: +list+ is every [code, count]
       # over the desk's public members (holdings descending); +proper+ the
       # codes some NON-multilingual member holds; +packs+ the desk's
@@ -107,7 +110,7 @@ module Nabu
           Result.new(path: path, axis: axis.name)
         end
         index_path = File.join(@output_dir, "index.md")
-        File.write(index_path, render_index)
+        File.write(index_path, render_index(census, language_holdings))
         results + [Result.new(path: index_path, axis: nil)]
       end
 
@@ -217,7 +220,7 @@ module Nabu
         PAGE
       end
 
-      def render_index
+      def render_index(census = nil, language_holdings = nil)
         <<~PAGE
           ---
           title: Research desks
@@ -248,7 +251,24 @@ module Nabu
           page, where the member shelves, live holdings, instruments, CLI recipes
           and terminal setup live.
 
-          #{quickstart_pointer}## The #{desk_count_word} desks
+          Under each desk a size line sums its public sources: their documents,
+          passages and dictionary entries, the disk their downloaded files
+          take, and a measured sync time — for each source, the longest fetch
+          and the longest load recorded on the machine that publishes this
+          site, added up. A source shared by two desks counts at both. The
+          time is a guide to what a first `nabu sync` of the desk costs, not a
+          promise: a network, a disk and a paced crawl's slices all move it.
+
+          #{quickstart_pointer}## Field finder
+
+          Each field's desk, the languages it holds most of, its main holdings,
+          and one command to try first (read from the live catalogue on
+          #{as_of_human}; a desk whose shelves are not synchronized on the
+          machine that publishes this site shows a dash).
+
+          #{field_finder(census, language_holdings)}
+
+          ## The #{desk_count_word} desks
 
           #{jump_line}
 
@@ -278,9 +298,71 @@ module Nabu
 
             #{axis.desc}
 
+            #{desk_size_line(axis)}
+
             [Open the #{axis.name} desk]({{ '/axis/#{axis.name}/' | relative_url }})
           ENTRY
         end.join("\n\n")
+      end
+
+      # The field finder (the newcomer review): field → languages → main
+      # holdings → a command to try, one row per desk in registry order. The
+      # languages are the desk's own (multilingual packs left out), the
+      # holdings the desk page's main holdings, the command the desk's first
+      # curated recipe that names no grant-gated source — else the desk's
+      # census, a real command with nothing to fill in.
+      def field_finder(census, language_holdings)
+        rows = @axes.each_axis.map do |axis|
+          members = @registry.public_axis_members(axis.name)
+          desk = "[#{persona_lead(axis).delete_prefix('The ')}]({{ '/axis/#{axis.name}/' | relative_url }})"
+          "| #{desk} | #{finder_languages(axis, language_holdings)} | " \
+            "#{finder_holdings(axis, members, census)} | `#{finder_command(axis)}` |"
+        end
+        (["| Desk | Languages | Main holdings | Try |", "|---|---|---|---|"] + rows).join("\n")
+      end
+
+      def finder_languages(axis, language_holdings)
+        proper = language_holdings&.fetch(axis.name, nil)&.desk_proper || []
+        codes = proper.first(FINDER_ITEMS).map { |code, _count| "`#{code}`" }
+        codes.empty? ? "—" : codes.join(", ")
+      end
+
+      def finder_holdings(axis, members, census)
+        curated = fragment(axis.name)["holdings"]
+        slugs = if curated
+                  curated.select { |slug| members.include?(slug) && @registry[slug] }
+                elsif census
+                  ranked_holdings(members, census)
+                else
+                  []
+                end
+        names = slugs.map { |slug| self.class.short_name(@registry[slug].manifest.name) }.uniq.first(FINDER_ITEMS)
+        names.empty? ? "—" : names.join(" · ").gsub(/([|\[\]])/) { "\\#{::Regexp.last_match(1)}" }
+      end
+
+      def finder_command(axis)
+        blocked = @registry.blocked_axis_members(axis.name)
+        recipe = Array(fragment(axis.name)["recipes"]).map { |entry| entry.fetch("cmd") }
+                                                      .find { |cmd| blocked.none? { |slug| cmd.include?(slug) } }
+        recipe || "nabu list --axis #{axis.name}"
+      end
+
+      # The desk's size and measured sync time on the index (the newcomer
+      # review: "disk and time per desk"), rendered from sources.yml's desk
+      # rows (Ops::SiteData#sources) through Liquid — a figure is never typed
+      # here, and a part the data does not carry (no measured tree, no
+      # recorded sync) is left out rather than guessed.
+      def desk_size_line(axis)
+        data = %(site.data.sources.desks["#{axis.name}"])
+        "{% assign desk = #{data} -%}\n" \
+          "{% if desk.sources == 0 %}*Size:* nothing to download — this desk's shelves hold " \
+          "a library's own material, filed locally.{% else %}" \
+          "*Size:* {{ desk.sources }} sources — {{ desk.documents_display }} documents, " \
+          "{{ desk.passages_display }} passages{% if desk.entries > 0 %}, " \
+          "{{ desk.entries_display }} dictionary entries{% endif %}" \
+          "{% if desk.canonical_display %}; {{ desk.canonical_display }} on disk{% endif %}" \
+          "{% if desk.sync_display %}; a full sync measured at {{ desk.sync_display }}{% endif %} " \
+          "({{ site.data.sources.as_of }}).{% endif %}"
       end
 
       # ---- fragment-driven blocks -----------------------------------------

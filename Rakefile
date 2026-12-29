@@ -1653,7 +1653,10 @@ namespace :site do
     written = Nabu::Ops::SiteData.new(
       registry: Nabu::SourceRegistry.load(config.sources_path),
       data_dir: File.expand_path("site/_data", __dir__),
-      catalog_path: catalog_path, fulltext_path: fulltext_path, canonical_dir: canonical_dir
+      catalog_path: catalog_path, fulltext_path: fulltext_path, canonical_dir: canonical_dir,
+      # The desks index's measured sync times read the ledger's stage
+      # timings; a worktree run points NABU_SITE_LEDGER at the main checkout's.
+      ledger_path: ENV.fetch("NABU_SITE_LEDGER", config.history_path)
     ).generate!
     # llms.txt renders from the SSOT files just written — never typed.
     written << Nabu::Ops::LlmsTxt.write!(site_dir: File.expand_path("site", __dir__))

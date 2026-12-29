@@ -48,7 +48,17 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
       `NABU_SITE_CANONICAL` at the main checkout's tree, beside
       `NABU_AXES_CATALOG` / `NABU_SITE_FULLTEXT`). A newly wired source that
       holds documents must join a shelf in that map — the suite fails
-      until it does.
+      until it does. Each source row carries its index tier (a print
+      source's holdings cell says so), and a `desks` block sums each
+      desk's members for the /axis/ index's size line, with a measured
+      sync time read from the ledger's stage timings (`NABU_SITE_LEDGER`
+      points a worktree run at the main checkout's ledger). The census
+      carries the tier figures (`tiers`, `core_*`, `print_*`) the front
+      page and the library page's "The two tiers" section render.
+   Two further data files are HAND-curated, like `language_notes.yml`:
+   `capabilities.yml` (the News page's "What each release made
+   possible" — a release adds its row with its announcement post) and
+   `family.yml` (the project family strip on the home and About pages).
    3. **Commit** the regenerated `site/_data/*.yml`, `site/llms.txt` and
       the axis pages.
 
