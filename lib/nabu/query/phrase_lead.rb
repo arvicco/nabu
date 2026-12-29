@@ -35,7 +35,12 @@ module Nabu
       # the apostrophe inside a word among the letters: Wylie writes the
       # a-chung with it ("'di skad bdag gis thos pa"), and a phrase keeps it
       # as the index reads it.
-      PLAIN = /\A[\p{L}\p{M}\p{N}\s'’]+\z/
+      PLAIN = /\A[\p{L}\p{M}\p{N}\s'’་༌།]+\z/
+      # What parts the words: white space, and in Tibetan script the tsheg
+      # between syllables (with its non-breaking twin and the shad that
+      # closes a clause) — the script writes no spaces, and the index reads
+      # each syllable as a word.
+      BREAK = /[\s་༌།]+/
 
       # The number of leading hits of the last #run that hold the query as
       # one phrase (0 when none does); nil when no phrase pass led the page
@@ -50,12 +55,14 @@ module Nabu
       private
 
       # The folded variants as FTS phrases, or [] when the query is not two
-      # or more plain words in every fold.
+      # or more plain words in every fold (Tibetan syllables parted by the tsheg count as words).
       def phrase_variants(variants)
-        return [] unless variants.all? { |variant| variant.match?(PLAIN) && variant.split.size >= 2 }
+        return [] unless variants.all? { |variant| variant.match?(PLAIN) && phrase_words(variant).size >= 2 }
 
-        variants.map { |variant| %("#{variant.split.join(' ')}") }.uniq
+        variants.map { |variant| %("#{phrase_words(variant).join(' ')}") }.uniq
       end
+
+      def phrase_words(variant) = variant.split(BREAK).reject(&:empty?)
 
       # The ranked holders of the phrase under +filters+ ([] when none),
       # or nil when the pass does not lead the page; sets the clause the

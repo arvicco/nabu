@@ -133,6 +133,16 @@ module Query
       assert_equal 2, search.phrase_lead
     end
 
+    # Tibetan script writes no spaces: the tsheg between syllables is the
+    # word break, as the index reads it. A homage typed in script is a
+    # phrase of its syllables like any other; one syllable is one word.
+    def test_tibetan_syllables_joined_by_the_tsheg_are_the_words_of_a_phrase
+      search = searcher
+      assert_equal ['"ཤེས རབ ཀྱི ཕ རོལ ཏུ ཕྱིན པ"'], search.send(:phrase_variants, ["ཤེས་རབ་ཀྱི་ཕ་རོལ་ཏུ་ཕྱིན་པ།"])
+      assert_empty search.send(:phrase_variants, ["ཤེས་"])
+      assert_equal ['"in principio"'], search.send(:phrase_variants, ["in  principio"])
+    end
+
     def test_one_word_has_no_phrase
       search = searcher
       search.run("erat", limit: 3, ubiquity_threshold: 1)
