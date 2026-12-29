@@ -80,5 +80,18 @@ module Ops
       refute_empty urns
       assert_empty outside, "urns outside the demo slice"
     end
+
+    # The pack's README states its size; it said 43 tasks and 15 tools
+    # while the pack held 50 and covered 21. Counts written in it must be
+    # the pack's own.
+    def test_the_readme_states_the_packs_own_counts
+      readme = File.read(File.join(File.dirname(E::PACK), "README.md"))
+      task_counts = readme.scan(/\b(\d+) tasks\b/).flatten.map(&:to_i)
+      tool_counts = readme.scan(/\b(\d+) MCP tools\b/).flatten.map(&:to_i)
+
+      refute_empty task_counts, "the README names the pack's task count"
+      assert_equal [tasks.size], task_counts.uniq
+      assert_equal [E::TOOLS.size], tool_counts.uniq unless tool_counts.empty?
+    end
   end
 end

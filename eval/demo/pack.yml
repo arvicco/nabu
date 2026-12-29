@@ -352,14 +352,15 @@ tasks:
   - id: concord-jesus-wept
     difficulty: lookup
     question: Show "Jesus wept" as a keyword-in-context row.
-    answer: One row, urn:nabu:eng-web:jhn:11.35, keyword "Jesus", right context " wept.".
+    answer: One row, urn:nabu:eng-web:jhn:11.35, the phrase "Jesus wept" as the keyword, right context ".".
     steps:
       - tool: nabu_concord
         args: {query: '"Jesus wept"', width: 10}
         expect:
           - {path: rows, size: 1}
           - {path: rows.0.urn, equals: "urn:nabu:eng-web:jhn:11.35"}
-          - {path: rows.0.right, includes: wept.}
+          - {path: rows.0.keyword, equals: Jesus wept}
+          - {path: rows.0.right, includes: .}
 
   # -- align -------------------------------------------------------------------
   - id: align-mark-2-3
@@ -436,12 +437,12 @@ tasks:
   - id: char-negative-no-hieroglyph-spine
     difficulty: negative
     question: Give the character card for the Egyptian hieroglyph 𓅃.
-    answer: Not available in the demo — the Egyptian sign card needs the Unikemet spine, which the slice does not carry.
+    answer: Not available in the demo — the Egyptian sign card needs the Unikemet sign list, which the slice does not carry.
     steps:
       - tool: nabu_char
         args: {query: 𓅃}
         expect:
-          - {text_includes: Unikemet spine}
+          - {text_includes: Unikemet sign list}
 
   - id: signs-text-lugal
     difficulty: lookup
@@ -642,7 +643,7 @@ tasks:
         expect:
           - {path: status, equals: ok}
           - {path: whole, equals: true}
-          - {path: rows.0.word, equals: και}
+          - {path: rows.0.token, equals: και}
 
   # -- list --------------------------------------------------------------------
   - id: list-sblgnt-books
