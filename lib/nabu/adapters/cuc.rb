@@ -66,6 +66,14 @@ module Nabu
     # line is assembled byte-verbatim, NFC at the boundary, trailing
     # whitespace stripped. Leading spaces are tablet position ("gap"
     # signs), "x" the illegible sign, "…" a break — all kept as shipped.
+    # The edition's emendations (emen.tf, per sign) are printed into the
+    # line in Leiden brackets — restored signs in [ ], signs the scribe
+    # omitted in ⟨ ⟩ (EMENDATION_MARKS) — so a restoration never reads as
+    # preserved text: "ttpp . anhb[m . d alp . šd]" (KTU 1.3 III 1). The
+    # index form joins a word across a bracket (Normalize.join_split_words),
+    # so every word indexes as before; the whole release was checked token
+    # for token against the unmarked rendering (2026-12-29: 3,637 of 9,390
+    # lines marked, no indexed word changed).
     # Lines that render whitespace-only are SKIPPED (a text store cannot
     # hold an empty passage) and listed in document metadata "empty_lines"
     # as citation labels, so the gap is visible.
@@ -179,6 +187,14 @@ module Nabu
       RIH_FINDSPOT = "Ras Ibn Hani"
 
       # Sign-grain features riding each token's "signs" entries verbatim.
+      # emen.tf values printed as Leiden brackets in the passage text
+      # (Krummrey–Panciera): "restored" (63,879 signs at the pin) → [ ],
+      # "missing" (142, a sign the scribe left out, supplied) → ⟨ ⟩.
+      # "excised", "redundant" and "remark" stay unmarked in the text: CUC
+      # does not say which bracket its sources print for them; the value
+      # rides every sign's token entry either way.
+      EMENDATION_MARKS = { "restored" => %w[[ ]].freeze, "missing" => %w[⟨ ⟩].freeze }.freeze
+
       SIGN_FEATURES = %w[after uafter type cert emen alt cont sign_source sign_index].freeze
 
       # Word-grain features riding tokens verbatim (beside form = g_cons).
@@ -347,7 +363,7 @@ module Nabu
         span = corpus.slot_span(line.node)
         raise ParseError, "#{corpus.dir}: line node #{line.node} has no slots" if span.nil?
 
-        text = Nabu::Normalize.nfc((span.first..span.last).map { |slot| corpus.rendered(slot) }.join.rstrip)
+        text = Nabu::Normalize.nfc(marked_text(corpus, span))
         words = corpus.words_in(span)
         word_codes = words.filter_map { |word| corpus.word_language(word.node) }
         {
@@ -360,6 +376,42 @@ module Nabu
           boundaries: corpus.boundaries_of(line.node),
           tokens: words.map { |word| token(corpus, word) }
         }
+      end
+
+      # text-orig-full ({sign}{after}) with the edition's EMENDATION_MARKS
+      # around each run of equally emended signs. A bracket opens at the
+      # run's first non-blank sign and closes after its last sign, before
+      # that sign's divider; a run of blank positions only (lost signs
+      # with no reading) takes no bracket — tablet layout, as shipped.
+      def marked_text(corpus, span)
+        text = +""
+        run = nil
+        opened = false
+        pending_after = ""
+        (span.first..span.last).each do |slot|
+          mark = EMENDATION_MARKS[corpus.sign_feature("emen", slot)]
+          if mark != run
+            close_mark(text, run.last) if opened
+            run = mark
+            opened = false
+          end
+          text << pending_after
+          sign = corpus.sign(slot)
+          if run && !opened && sign.match?(/\S/)
+            text << run.first
+            opened = true
+          end
+          text << sign
+          pending_after = corpus.sign_feature("after", slot).to_s
+        end
+        close_mark(text, run.last) if opened
+        (text << pending_after).rstrip
+      end
+
+      # +mark+ appended to +text+ ahead of its trailing blanks.
+      def close_mark(text, mark)
+        blanks = text[/\s*\z/]
+        text.insert(text.length - blanks.length, mark)
       end
 
       def line_language(corpus, line, word_codes, tablet_codes)
