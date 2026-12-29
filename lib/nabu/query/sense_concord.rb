@@ -45,8 +45,10 @@ module Nabu
       Page = Data.define(:query, :senses, :lemma, :lines, :total, :bounded, :read, :passages, :others)
 
       # Senses named when a name is refused for naming several.
+      # const: a render bound on the refusal, not a corpus claim
       REFUSAL_LIMIT = 8
       # Passages read per statement.
+      # const: a statement-size bound (bound parameters per read), not a corpus claim
       SLICE = 500
 
       def initialize(catalog:, facet_map:, concord: nil)

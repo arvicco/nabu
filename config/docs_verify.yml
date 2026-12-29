@@ -276,7 +276,7 @@ steps:
       {"jsonrpc":"2.0","id":2,"method":"tools/list"}
     claim:
       page: docs/mcp.md
-      quote: "## 2. The twenty-four tools"
+      quote: "It exposes twenty-four tools"
     expect:
       exit: 0
       mcp_tools: 24
