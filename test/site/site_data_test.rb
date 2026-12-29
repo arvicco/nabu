@@ -602,6 +602,12 @@ module Site
         refute hand_count.match?(text), "site/#{name} states a hand-written tool count (#{text[hand_count]}) — " \
                                         "render site.data.mcp.tool_count"
       end
+      # llms-install.md is read by agents installing the released image; a
+      # count written there outlived the 1.9.0 image ("14 tools") into a
+      # tree whose server serves more. It names tools, never a count.
+      install = File.read(File.join(ROOT, "llms-install.md"))
+      refute hand_count.match?(install.gsub(/\*\*/, "")),
+             "llms-install.md states a hand-written tool count (#{install.gsub(/\*\*/, '')[hand_count]})"
       assert hand_count.match?("exposing fourteen tools"), "the guard must catch the retired phrasing"
       refute hand_count.match?("usually two or three tools"), "composition prose must pass"
       refute mcp_page.include?("ghcr.io/arvicco/nabu-ancient-corpora"),
