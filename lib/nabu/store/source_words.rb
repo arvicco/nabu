@@ -158,12 +158,14 @@ module Nabu
       end
 
       # +ids+ (ascending) that lie in none of +ranges+ ([[lo, hi]]
-      # ascending, disjoint) — one walk of both.
-      def outside(ids, ranges)
+      # ascending, disjoint) — one walk of both. With a block, +ids+ are
+      # items in ascending order of the id the block gives, kept whole.
+      def outside(ids, ranges, &id_of)
         return ids if ranges.empty?
 
         at = 0
-        ids.reject do |id|
+        ids.reject do |item|
+          id = id_of ? id_of.call(item) : item
           at += 1 while at < ranges.size && ranges[at][1] < id
           at < ranges.size && ranges[at][0] <= id
         end

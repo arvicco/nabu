@@ -262,6 +262,10 @@ licence), and every screen prints the equivalent `nabu` command.
   letter's sender or destination) is labelled with its role. A name's
   card lists each text once, under the edition a reader can cite, and
   says in how many other documents it is held.
+- The entity card of a very common name (`nabu entity Caesar`, nearly two
+  hundred thousand passages) answers about a fifth faster: the texts
+  table reads the same-sentence links only for the treebanks that hold
+  them, and the passages are read in evenly dealt shares.
 - Texts staged on the stages their dates and works name (Middle French,
   Old Icelandic, Jewish Palestinian Aramaic, Māhārāṣṭrī, Middle Tamil,
   Dano-Norwegian and others); the Quran's suras placed at Mecca or

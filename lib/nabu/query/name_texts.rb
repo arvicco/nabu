@@ -42,20 +42,20 @@ module Nabu
 
       module_function
 
-      # +rows+: the card's passages ({id:, document_id:}); +once+: the ids
-      # the counted-once tally keeps. [the first +limit+ texts of +once+ by
-      # the shown document's passages (ties by document id), how many
-      # texts there are].
+      # +rows+: the card's passages ({id:, document_id:, source:}); +once+:
+      # those of them the counted-once tally keeps. [the first +limit+
+      # texts of +once+ by the shown document's passages (ties by document
+      # id), how many texts there are].
       def texts(catalog, rows, once, limit:)
         docs = rows.map { |row| row[:document_id] }.uniq
         works, editions = registry(catalog, docs)
-        unfiled = rows.filter_map { |row| row[:id] unless works.key?(row[:document_id]) }
-        keys = keys(rows, works, group_works(catalog, unfiled, works))
-        counted = once.to_set { |id| keys.fetch(id) }
+        unfiled = rows.reject { |row| works.key?(row[:document_id]) }
+        key_of = key_of(rows, works, group_works(catalog, linkable(catalog, unfiled), works))
+        counted = once.to_set(&key_of)
         own = Hash.new(0)
         folded = Hash.new { |hash, key| hash[key] = Hash.new(0) }
         rows.each do |row|
-          key = keys.fetch(row[:id])
+          key = key_of.call(row)
           next unless counted.include?(key)
 
           key.is_a?(Integer) ? own[key] += 1 : folded[key][row[:document_id]] += 1
@@ -96,6 +96,23 @@ module Nabu
 
       def roles = [Store::SourceWords::EDITION, Store::SourceWords::EXCERPT]
 
+      # The ids of +rows+ ({id:, source:}) a linked same-sentence row can
+      # hold. A link row carries its passage's own source, and only the
+      # gold treebanks have any, so past one slice of ids the rows of the
+      # other sources are left unread: a common name's tens of thousands
+      # of print and inscription passages cost one read of the link
+      # table's sources instead of a lookup slice by slice. The same ids
+      # come out of #group_works either way.
+      def linkable(catalog, rows)
+        return [] if rows.empty? || !catalog.table_exists?(:same_sentence_links)
+        return rows.map { |row| row[:id] } if rows.size <= Store::SourceWords::SLICE
+
+        linked = Sequel[:same_sentence_links]
+        slugs = catalog[:same_sentence_links].join(:sources, id: linked[:source_id]).where(linked[:linked] => true)
+                                             .distinct.select_map(Sequel[:sources][:slug]).to_set
+        rows.filter_map { |row| row[:id] if slugs.include?(row[:source]) }
+      end
+
       # { passage id => [work id, language] } of the linked same-sentence
       # copies among +ids+ whose group's holdings are registry editions of
       # one work.
@@ -132,15 +149,17 @@ module Nabu
         end
       end
 
-      # { passage id => its text key } (class note): a [work id, language]
-      # pair, or the document id itself for a document that is its own text.
-      def keys(rows, works, groups)
-        linked = rows.select { |row| groups.key?(row[:id]) }.group_by { |row| row[:document_id] }
+      # A row's text key (class note): a [work id, language] pair, or the
+      # document id itself for a document that is its own text — as a
+      # callable, row → key, read off the few linked passages and the
+      # documents rather than a table of every passage.
+      def key_of(rows, works, groups)
+        linked = groups.empty? ? {} : rows.select { |row| groups.key?(row[:id]) }.group_by { |row| row[:document_id] }
         found = linked.transform_values { |held| held.map { |row| groups[row[:id]] }.uniq }
         adopted = found.select { |_, works_found| works_found.one? }.transform_values(&:first)
-        rows.to_h do |row|
+        lambda do |row|
           doc = row[:document_id]
-          [row[:id], works[doc] || groups[row[:id]] || adopted[doc] || doc]
+          works[doc] || groups[row[:id]] || adopted[doc] || doc
         end
       end
 

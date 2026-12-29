@@ -7,6 +7,7 @@ require_relative "../normalize"
 require_relative "../store"
 require_relative "catalog_join"
 require_relative "fork_map"
+require_relative "../store/array_rows"
 require_relative "../store/source_aggregates"
 require_relative "../store/source_words"
 require_relative "name_texts"
@@ -60,7 +61,7 @@ module Nabu
       # const: union size from which the visible rows are read in forked shares — a speed choice
       VISIBLE_FORK_FLOOR = 2_000
       # const: ids dealt to a share at a time — a speed choice, never a corpus claim
-      SHARE_RUN = 1_000
+      SHARE_RUN = 100
       # const: the processes the command line places a large card's snippets in — measured on the live library
       SNIPPET_WORKERS = 6
 
@@ -121,18 +122,19 @@ module Nabu
               document_limit: DOCUMENT_LIMIT)
         names = Array(names).map { |name| name.to_s.strip }.reject(&:empty?)
         variants = names.flat_map { |name| Nabu::LemmaKeys.query_variants(name) }.uniq.reject(&:empty?)
-        lemma_ids = lemma_passage_ids(variants)
         all_forms = form_list(names, variants)
         forms = all_forms.first(MAX_FORMS)
-        form_ids, marked_ids = form_and_marked(forms, marked ? -> { marked.call((names + forms).uniq) } : -> { [] })
+        form_ids, (marked_ids, lemma_ids) = form_and_marked(
+          forms, -> { [marked ? marked.call((names + forms).uniq) : [], lemma_passage_ids(variants)] }
+        )
 
         lanes = { marked: Set.new(marked_ids), lemma: Set.new(lemma_ids), form: Set.new(form_ids) }
         union = (lanes[:marked] | lanes[:lemma] | lanes[:form]).to_a.sort
         rows = visible_rows(union, source: source, indexed: lanes[:form])
-        kept = rows.reject { |row| exclude_licenses.include?(row[:license_class]) }
+        kept = exclude_licenses.empty? ? rows : rows.reject { |row| exclude_licenses.include?(row[:license_class]) }
         kept_ids = Set.new(kept.map { |row| row[:id] })
         once = source ? nil : without_copies(kept, exclude_licenses)
-        texts, texts_total = once && NameTexts.texts(@catalog, kept, once.map { |row| row[:id] }, limit: document_limit)
+        texts, texts_total = once && NameTexts.texts(@catalog, kept, once, limit: document_limit)
 
         Result.new(
           names: names, forms: forms, forms_clipped: all_forms.size > forms.size,
@@ -155,7 +157,8 @@ module Nabu
       # when the holding copied is itself readable here (its licence not
       # left out) and the copy's source is as the table counted it; nil
       # when the copies are not built. A tally of a name then counts each
-      # text once, as the word commands do.
+      # text once, as the word commands do. +rows+ come in id order
+      # (#visible_rows), walked against the copy runs as they stand.
       def without_copies(rows, exclude_licenses)
         return nil unless Store::SourceWords.built?(@catalog)
 
@@ -163,8 +166,7 @@ module Nabu
         readable = @catalog[:sources].exclude(license_class: exclude_licenses).select_map(:id).to_set
         held = @catalog[:sources].where(slug: rows.map { |row| row[:source] }.uniq).select_map(:id)
         ranges = Store::SourceWords.ranges(@catalog, source_ids: current & held, copied: readable)
-        kept = Store::SourceWords.outside(rows.map { |row| row[:id] }.sort, ranges).to_set
-        rows.select { |row| kept.include?(row[:id]) }
+        Store::SourceWords.outside(rows, ranges) { |row| row[:id] }
       end
 
       private
@@ -208,25 +210,26 @@ module Nabu
         words.empty? ? nil : words.join(" ")
       end
 
-      # [the form lane's ids, the marked lane's ids]. With workers given and
+      # [the form lane's ids, what +beside+ returns]. With workers given and
       # the index on disk, the form lane's MATCH runs in a forked process
-      # on its own connection while the marked lane is read here.
-      def form_and_marked(forms, marked)
+      # on its own connection while +beside+ (the marked and lemma lanes)
+      # is read here.
+      def form_and_marked(forms, beside)
         path = @fulltext&.opts&.dig(:database).to_s
         forkable = @snippet_workers > 1 && !forms.empty? && ForkMap.available? && !path.empty? && File.file?(path)
-        return [form_passage_ids(forms), marked.call] unless forkable
+        return [form_passage_ids(forms), beside.call] unless forkable
 
         pending = ForkMap.start([forms]) do |share|
           @fulltext = Store.connect_fulltext(path, readonly: true)
           form_passage_ids(share)
         end
-        marked_ids = begin
-          marked.call
+        read_here = begin
+          beside.call
         rescue StandardError
           pending.abandon
           raise
         end
-        [pending.finish.first, marked_ids]
+        [pending.finish.first, read_here]
       end
 
       def form_passage_ids(forms)
@@ -324,12 +327,20 @@ module Nabu
           @catalog.indexes(:passages).key?(:passages_id_document_index)
       end
 
+      # { passage id => document id } off the passage → document index:
+      # the ids handed over as one JSON array bound as a parameter
+      # (json_each) rather than an IN list per chunk, so a share's tens of
+      # thousands of ids cost one statement and no SQL text to parse, read
+      # as plain arrays (Store::ArrayRows) — a row hash each was a third of
+      # the read for a common name.
       def passage_documents(ids)
-        ids.each_slice(ID_CHUNK).with_object({}) do |chunk, out|
-          @catalog.from(Sequel.lit("passages AS p INDEXED BY passages_id_document_index"))
-                  .where(Sequel[:p][:id] => chunk).select_map([Sequel[:p][:id], Sequel[:p][:document_id]])
-                  .each { |id, document_id| out[id] = document_id }
-        end
+        return {} if ids.empty?
+
+        dataset = @catalog.from(Sequel.function(:json_each, ids.to_json).as(:j))
+                          .join(Sequel.lit("passages AS p INDEXED BY passages_id_document_index"),
+                                Sequel[:p][:id] => Sequel[:j][:value])
+                          .select(Sequel[:p][:id], Sequel[:p][:document_id])
+        {}.tap { |out| Store::ArrayRows.each(dataset) { |id, document_id| out[id] = document_id } }
       end
 
       def document_meta(ids)
