@@ -160,11 +160,19 @@ class ToolJsonCliTest < Minitest::Test
     assert_equal json_of(%w[define λόγος --json]), json_of(%w[define λόγος --long --json])
   end
 
-  def test_an_option_the_record_cannot_carry_is_refused_on_stderr
+  # --exact is a tool argument now: its record carries it (no total beside
+  # an exact page, as the tool counts none there).
+  def test_a_search_filter_the_tool_takes_is_carried
     out, err, status = run_cli(%w[search arma --exact --json])
+    assert_nil status, err
+    refute JSON.parse(out).key?("total")
+  end
+
+  def test_an_option_the_record_cannot_carry_is_refused_on_stderr
+    out, err, status = run_cli(%w[search arma --withdrawn --json])
     assert_equal 1, status
     assert_empty out
-    assert_match(/--exact/, err)
+    assert_match(/--withdrawn/, err)
     assert_match(/--json/, err)
     _out, err, status = run_cli(%w[lemma λόγος --earliest 3 --json])
     assert_equal 1, status

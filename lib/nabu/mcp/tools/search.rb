@@ -236,6 +236,10 @@ module Nabu
           within: { type: "string",
                     description: "Geo-radius filter \"LAT,LON,KM\" (59.86,17.64,50) over the find-locations " \
                                  "sources assert (rundata); documents without coordinates fall out." },
+          fold: { type: "boolean", default: false,
+                  description: "Fold the marks that are consonants in Ugaritic and like transliterations: " \
+                               "ḫlm then also finds hlm and ḥlm (by default a hit keeps the consonants as " \
+                               "typed, the others counted in the note). Text query only." },
           **SHAPE_SEARCH_SCHEMA,
           lect: { type: "string",
                   description: "Lect filter (nabu-lects module; query, lemma or near): keep only " \
@@ -522,6 +526,7 @@ module Nabu
                                                                       with_total: with_total)
         loans = string_arg(args, "loans")
         within = search_within(args)
+        fold = search_fold(args, mode, near: near, walk: walk, with_total: with_total)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
         fulltext = search_index(mode) or return note(mode == :lemma ? LEMMA_REBUILDING_NOTE : REBUILDING_NOTE)
@@ -561,7 +566,7 @@ module Nabu
                                  source: source, sources: sources, scan: walk == :scan, sort: sort,
                                  exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES,
                                  tier_scope: tier_scope, exact: exact, word: word, gold_only: gold_only,
-                                 loans: loans, within: within)
+                                 loans: loans, within: within, fold: fold)
         admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
         results = results.select(&admit) if admit
         ordered = precedence && (rank_note.nil? || searcher.phrase_lead)
@@ -1145,7 +1150,7 @@ module Nabu
       # source, license, limit, count and include_restricted only.
       def morph_walk_search(args)
         others = %w[near gloss sense translations annotations fuzzy similar_to scan from to century place kind
-                    facets meter lect script sort words by_work exact word gold_only loans within]
+                    facets meter lect script sort words by_work exact word gold_only loans within fold]
                  .select { |key| !args[key].nil? && args[key] != false }
         unless others.empty?
           raise InvalidArguments, "morph without lemma composes with lang, source, license, limit and count " \
@@ -1302,6 +1307,15 @@ module Nabu
         [exact, word, gold_only]
       end
 
+      # The consonant fold (the CLI's --fold): a text query's page or scan
+      # only, as Query::Search takes it.
+      def search_fold(args, mode, near:, walk:, with_total:)
+        return false unless args["fold"] == true
+        return true if mode == :text && near.nil? && walk != :count && !with_total
+
+        raise InvalidArguments, "fold reads the consonants of a text query's hits — not lemma, near, count or total"
+      end
+
       # The geo-radius filter "LAT,LON,KM" as three numbers, or nil — the
       # ranges Query::Search#within_spec enforces, refused here in words.
       def search_within(args)
@@ -1337,7 +1351,7 @@ module Nabu
                      from: nil, to: nil, place: nil, kind: nil, facets: nil, meter: nil, meter_pattern: nil,
                      words: false, lect: nil, lects: nil, script: nil, date_basis: nil, gloss: nil,
                      source: nil, sources: nil, scan: false, sort: nil, exclude: [], tier_scope: nil, snippets: true,
-                     reach: 1, exact: false, word: false, gold_only: false, loans: nil, within: nil)
+                     reach: 1, exact: false, word: false, gold_only: false, loans: nil, within: nil, fold: false)
         # kind is one more named facet (the CLI's facet_filters shape); an
         # explicit kind arg wins over a facets "kind" key.
         facets = (facets || {}).merge(kind ? { "kind" => kind } : {})
@@ -1367,7 +1381,7 @@ module Nabu
                                      from: from, to: to, place: place, script: script, date_basis: date_basis,
                                      facets: facets.empty? ? nil : facets, meter: meter,
                                      meter_pattern: meter_pattern, lect: lect, source: source,
-                                     sources: sources, loans: loans, within: within), searcher]
+                                     sources: sources, loans: loans, within: within, fold: fold), searcher]
           else
             searcher = Query::Search.new(catalog: catalog, fulltext: fulltext,
                                          tibetan_words: words ? tibetan_words_seam : nil,
@@ -1378,7 +1392,7 @@ module Nabu
                                 facets: facets.empty? ? nil : facets,
                                 meter: meter, meter_pattern: meter_pattern, words: words, lect: lect,
                                 source: source, sources: sources, snippets: snippets, reach: reach,
-                                exact: exact, word: word, loans: loans, within: within), searcher]
+                                exact: exact, word: word, loans: loans, within: within, fold: fold), searcher]
           end
         rank_note = searcher.respond_to?(:rank_note) ? searcher.rank_note : nil
         meter_note = searcher.respond_to?(:meter_note) ? searcher.meter_note : nil

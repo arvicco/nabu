@@ -1198,6 +1198,11 @@ reader-side twin of §9 and adds no engine of its own.
   (`Query::Notes#list`) and `/api/sets` (`SavedSetShelf#list`), each under
   its own argument allowlist and each withholding a held-out licence class
   as the tools do; the word senses ride the search tool (`/api/sense`).
+  The person card and the kind census have routes of their own over their
+  tools (`/api/person` → `nabu_person`, `/api/kind` → `nabu_kind`), and
+  every tool argument a reader can ask is on its route's allowlist; the
+  Vocabulary screen keeps its desk read (`/api/vocab`), whose record the
+  screen draws under names of its own.
   The one write a page can ask for is a saved result set
   (`/api/set_save`): the desk builds the command the page showed
   (`MCP::EquivalentCommand`, from the screen's allowlisted request) and

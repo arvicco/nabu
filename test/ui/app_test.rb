@@ -248,6 +248,24 @@ module UI
       assert_equal 400, server.call(post("/api/status", { "include_restricted" => true })).status
     end
 
+    # The person card and the kind census have routes over their tools,
+    # and the census arguments of the other tools pass on theirs.
+    def test_the_person_kind_and_census_routes_pass_their_tool_arguments
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      server.call(post("/api/person", { "name" => "王安石", "limit" => 5 }))
+      server.call(post("/api/kind", { "unmapped" => true }))
+      server.call(post("/api/status", { "tier" => "print" }))
+      server.call(post("/api/language", { "code" => "lat", "curve" => true }))
+      server.call(post("/api/list", { "browse" => "loans", "source" => "cs", "loans" => "grc" }))
+      server.call(post("/api/concord", { "sense" => "finger", "fold" => true }))
+
+      assert_equal(%w[nabu_person nabu_kind nabu_status nabu_language nabu_list nabu_concord],
+                   tools.calls.map(&:first))
+      assert_equal({ "name" => "王安石", "limit" => 5 }, tools.calls.first.last)
+      assert_equal 400, server.call(post("/api/person", { "include_restricted" => true })).status
+    end
+
     # The search screen's controls: the words or a lemma, the part of the
     # library, a century, a kind of text, a place, and a plain count.
     def test_search_takes_the_screens_controls

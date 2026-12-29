@@ -28,7 +28,8 @@ module Nabu
     #   /api/etym, /api/lemma, /api/align, /api/cognates, /api/parallels,
     #   /api/links, /api/list, /api/works, /api/place, /api/entity,
     #   /api/language, /api/status, /api/route, /api/collocates,
-    #   /api/keywords, /api/freq, /api/century, /api/signs, /api/sense — a
+    #   /api/keywords, /api/freq, /api/century, /api/signs, /api/sense,
+    #   /api/person, /api/kind — a
     #   JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
@@ -86,24 +87,30 @@ module Nabu
       # `vocab --by-century`).
       ENDPOINTS = {
         "search" => ["nabu_search",
-                     %w[query lemma lang source tier from to century place kind limit offset total count]],
-        "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context]],
+                     %w[query lemma lang source tier from to century place kind limit offset total count
+                        exact word gold_only loans within fold sign charset signset max_foreign min_chars
+                        radical strokes char_component gloss_lines]],
+        "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context roots]],
         "define" => ["nabu_define", %w[lemma lang limit]],
         "char" => ["nabu_char", %w[query as limit offset tone descent]],
         "concord" => ["nabu_concord",
-                      %w[query lemma lang source tier from to century place kind sort limit offset by_century]],
+                      %w[query lemma lang source tier from to century place kind sort limit offset by_century
+                         loans fold sense width]],
         "etym" => ["nabu_etym", %w[lemma lang limit expand entry]],
         "lemma" => ["nabu_lemma", %w[lemma language earliest]],
         "align" => ["nabu_align", %w[ref work long renderings base witnesses]],
         "cognates" => ["nabu_cognates", %w[target work langs all limit]],
         "parallels" => ["nabu_parallels", %w[urn lang limit]],
         "links" => ["nabu_links", %w[urn limit]],
-        "list" => ["nabu_list", %w[source browse lang prefix author license from to century withdrawn limit offset]],
+        "list" => ["nabu_list", %w[source browse lang prefix author license from to century withdrawn loans tier
+                                   limit offset]],
         "works" => ["nabu_list", %w[author source lang prefix limit offset]],
         "place" => ["nabu_place", %w[query]],
         "entity" => ["nabu_entity", %w[name also source limit]],
-        "language" => ["nabu_language", %w[code list]],
-        "status" => ["nabu_status", %w[source]],
+        "language" => ["nabu_language", %w[code list curve mixing]],
+        "status" => ["nabu_status", %w[source tier]],
+        "person" => ["nabu_person", %w[name limit]],
+        "kind" => ["nabu_kind", %w[unmapped uncovered limit]],
         "route" => ["nabu_clarify", %w[query]],
         "collocates" => ["nabu_collocates", %w[lemma lang with lemma_tier tier window left right words measure source
                                                from to century exact seed min limit]],

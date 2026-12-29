@@ -281,7 +281,8 @@ licence), and every screen prints the equivalent `nabu` command.
   (`nabu_concord` takes `loans` too) and its searches by cuneiform sign
   (`sign`), character or sign set (`charset`, `signset`), Han character
   structure (`radical`, `strokes`, `char_component`) and token glosses
-  (`gloss_lines`); it returns `form_of` and an author
+  (`gloss_lines`), and `fold`; `nabu_concord` takes `fold` and the
+  concordance by word sense (`sense`); it returns `form_of` and an author
   per hit.
 - `nabu_list` lists a dictionary's entries, a source's collections and
   its loan-origin census, and the dated library by century, and takes

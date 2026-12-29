@@ -21,10 +21,10 @@ module Nabu
       # (measured 2026-12-27 before the cut: 64,243 in all, nabu_search
       # alone 15,792). Set at 24,000 for twenty-one tools (23,960 used);
       # raised 2026-12-29 when nabu_vocab, nabu_person and nabu_kind joined
-      # and the command line's remaining search, list and census options
-      # became tool arguments (27,445 used then).
+      # and the command line's remaining search, list, census, fold and
+      # sense options became tool arguments, the briefs trimmed to fit.
       # const: a budget the project sets for the assistant's reading, not a corpus claim
-      TOTAL_BUDGET = 27_500
+      TOTAL_BUDGET = 27_000
       # const: a budget the project sets for the assistant's reading, not a corpus claim
       TOOL_BUDGET = 4_000
 
@@ -50,7 +50,7 @@ module Nabu
       KIND = "Document kind, a family prefix (funerary, literary/narrative) or unknown/unmapped."
       FACETS = "{facet: pattern}, all must hold (e.g. {\"genre\": \"hymn%\"})."
       LECT = "Lect id; matches it and every lect under it (lat matches lat:med)."
-      LOANS = "Passages with a word borrowed from this code (grc, hbo, arc, lat, egy)."
+      LOANS = "Words borrowed from this code (grc, hbo, arc, lat, egy)."
       RESTRICTED = "Also serve private/restricted texts; only when the requester will honour the restriction."
       LEMMA_TIER = "gold or silver; `tier` gold/silver is its old name, read for one release."
 
@@ -79,17 +79,18 @@ module Nabu
             meter: "Scanned passages of this meter (H, 'dactylic hexameter'); text search only.",
             meter_pattern: "Scanned passages of this foot pattern; text search only.",
             words: "Tibetan: keep hits that fall on word boundaries.",
-            exact: "Text search: the query's own glyphs, no fold.", word: "Text search: whole words only.",
+            exact: "Text: its own glyphs, no fold.", word: "Text: whole words only.",
             gold_only: "With lemma: gold rows only.", loans: LOANS,
-            within: "\"LAT,LON,KM\": documents found within the radius.",
-            sign: "A cuneiform sign (𒀝, AK, a value): passages holding its readings; no query.",
-            charset: "Han passages read inside this character set.",
-            signset: "Cuneiform passages read inside this sign set (AK, ŠEŠ).",
-            max_foreign: "With charset/signset: strangers allowed per passage.",
-            min_chars: "With charset: at least this many distinct characters.",
-            radical: "Han passages holding a character of this KangXi radical.",
-            strokes: "Han character stroke count N or A-B.", char_component: "Han characters containing this.",
-            gloss_lines: "Search query in the token glosses (bhsa, achemenet, aes, tlhdig).",
+            within: "\"LAT,LON,KM\" geo radius.",
+            sign: "Cuneiform sign (𒀝, AK, a value); it is the query.",
+            charset: "Han text within this character set.",
+            signset: "Cuneiform text within this sign set.",
+            max_foreign: "Charset/signset: strangers allowed.",
+            min_chars: "Charset: minimum distinct characters.",
+            radical: "Han: a KangXi radical (1–214).",
+            strokes: "Han: strokes N or A-B.", char_component: "Han: containing this component.",
+            gloss_lines: "Search query in upstream token glosses.",
+            fold: "Fold Ugaritic consonant marks (ḫlm ~ hlm).",
             fuzzy: "Fragment lane: query is a literal fragment (]μηνιν αει[; * anchors it).",
             translations: "Match query against the translations held; hits are the originals.",
             annotations: "Match query against annotation layers (spellings, notes); hits are the passages.",
@@ -122,7 +123,7 @@ module Nabu
             max_passages: "Passages listed at most.",
             segmented: "Tibetan: add a word-segmented rendering.",
             senses: "Add each passage's token senses.",
-            roots: "Quranic texts: each token's root and its dictionary heading.",
+            roots: "Quranic: word roots and headings.",
             context: "On a passage urn: also the N lines before and after it.",
             include_restricted: RESTRICTED
           }
@@ -142,6 +143,8 @@ module Nabu
             lang: LANG_STAGE, license: LICENSE, source: SOURCE, axis: AXIS, from: FROM, to: TO,
             century: CENTURY, date_basis: DATE_BASIS, place: PLACE, script: SCRIPT, kind: KIND,
             facets: FACETS, lect: LECT, loans: LOANS,
+            fold: "Fold Ugaritic consonant marks.",
+            sense: "One word sense (id or name) instead of query.",
             tier: "Lines and total from core by default; print = the printed books of 1500–1800; all = both.",
             sort: "left1/left2/right1/right2 (word before/after the keyword), date or source.",
             sample: "Draw this many rows at random.",
@@ -401,13 +404,13 @@ module Nabu
             "carries the exact `total`; `offset` reads on. E.g. {\"source\": \"sblgnt\"}; " \
             "{\"browse\": \"works\", \"author\": \"Vergil\"}. #{HELP_HINT}",
           params: {
-            browse: "documents (needs source), authors, works, sources (the census), card, a source's entries, " \
-                    "collections or loans, or by_date (dated documents per century).",
+            browse: "documents (needs source), authors, works, sources (the census), card, entries, collections, " \
+                    "loans or by_date.",
             source: SOURCE, lang: LANG, license: LICENSE, from: FROM, to: TO, century: CENTURY,
             prefix: "Authors/works: the name's first letters.",
             author: "Works: one author's works (part of the name will do).",
             withdrawn: "Documents: only the withdrawn ones.",
-            loans: "Loans: the documents carrying this code's loanwords.",
+            loans: "Loans: one code's documents.",
             tier: "Sources: core or print only.",
             limit: "Rows per page.", offset: "Rows to skip first.",
             include_restricted: RESTRICTED
@@ -423,8 +426,8 @@ module Nabu
           params: {
             code: "A language code, a lect id (grc:koi) or an etymology code; not with list.",
             list: "Every held language with its counts instead of one card.",
-            curve: "With code: documents and passages per century.",
-            mixing: "The multilingualism census (no code)."
+            curve: "With code: per century.",
+            mixing: "Multilingualism census."
           }
         },
         "nabu_vocab" => {
@@ -433,17 +436,17 @@ module Nabu
             "citation range or a passage: its most distinctive vocabulary against the library and its " \
             "hapax; `chars` the character profile of a Han-script text; `by_century` the dated library " \
             "(or a `query`) per century. E.g. " \
-            "{\"urn\": \"urn:nabu:proiel:caes-gal\"}; {\"by_century\": true, \"query\": \"στρατηγ*\", " \
-            "\"lang\": \"grc\"}. #{HELP_HINT}",
+            "{\"urn\": \"urn:nabu:proiel:caes-gal\"}; {\"by_century\": true, \"query\": \"στρατηγ*\"}. " \
+            "#{HELP_HINT}",
           params: {
-            urn: "Document, range or passage urn; not with by_century.",
-            limit: "Distinctive lemmas and hapax listed.",
-            chars: "Han character profile instead of lemmas.",
-            coverage: "With chars: a character set to measure the text against.",
-            by_century: "The dated library per century instead.",
-            query: "With by_century: a word or prefix* plotted.",
+            urn: "Document, range or passage urn.",
+            limit: "Rows listed.",
+            chars: "Han character profile.",
+            coverage: "With chars: a character set.",
+            by_century: "Dated library per century.",
+            query: "With by_century: word or prefix*.",
             lang: LANG, license: LICENSE, from: FROM, to: TO, century: CENTURY,
-            place: "With by_century: provenance LIKE pattern.",
+            place: "With by_century: place pattern.",
             tier: "With by_century: core, print or all.",
             include_restricted: RESTRICTED
           }
@@ -466,8 +469,8 @@ module Nabu
             "unknown, unmapped, uncovered and unclassified counts. Filter texts by class with nabu_search " \
             "`kind`. E.g. {}; {\"unmapped\": " \
             "true}. #{HELP_HINT}",
-          params: { unmapped: "Raw values awaiting a fold rule instead.",
-                    uncovered: "Open-vocabulary values no rule covers instead.", limit: "Rows of either list." }
+          params: { unmapped: "Values awaiting a fold rule.",
+                    uncovered: "Values no rule covers.", limit: "Rows listed." }
         },
         "nabu_status" => {
           description:
@@ -477,7 +480,7 @@ module Nabu
             "source, or period even ingested here? — before concluding a text is unattested. `source` " \
             "gives one source's row alone; `help` the full guide.",
           params: { source: "One source slug: its row alone, without the census.",
-                    tier: "core or print: only that tier's sources." }
+                    tier: "Core or print only." }
         }
       }.freeze
 

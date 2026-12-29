@@ -226,7 +226,11 @@ equivalence rows. Optional `loans` (with `query`, `lemma` or `near`, and on
 (`grc`, `hbo`, `arc`, `lat`, `egy` — the Coptic Scriptorium loan layer).
 Optional `within`, the string `"LAT,LON,KM"` (`"59.86,17.64,50"`), keeps the
 documents whose find-location — the coordinates a source asserts (rundata)
-— lies within the radius; documents without coordinates fall out. Each is
+— lies within the radius; documents without coordinates fall out.
+Optional `fold` (a text query, not lemma/near/count/total): where a
+transliteration's marks are consonants (Ugaritic, Phoenician and the
+like) a hit keeps the word's consonants as typed — ḫlm is not hlm or ḥlm,
+the others counted in the note — and `fold: true` lets them go. Each is
 the CLI's flag of the same name, written in the record's `command`.
 
 Five further lanes search the SHAPE of the text, each the CLI's flag of
@@ -543,6 +547,16 @@ Contract additions (2026-12-26, all additive — no existing key changed):
   `per_million` (`null` where a date window cuts the century), with the
   basis under `per_million`; otherwise a `note` says why there is no
   rate (counts not built yet, a phrase, a place filter).
+- **Consonants and senses** — `fold` and `loans` as on nabu_search.
+  `sense` (an id or a sense name, as `nabu sense` takes it) replaces the
+  query: the lines whose token cites that dictionary sense (the DCS gold
+  tokens and the Vedic treebank cite the dcs-senses shelf), the keyword
+  being that token; with `lemma`, that word's tokens in the sense. It
+  composes with `lemma`, `source`, `limit`, `offset` and `width`; the
+  record (`type: "sense_concordance"`) names the `senses`, the `total`
+  (`total_bounded` when only a floor is known) and, with a lemma, the
+  `others` words citing the sense. A name that names several senses is
+  refused with their ids. The CLI's `concord --sense`.
 
 ### `nabu_align`
 
@@ -1661,7 +1675,7 @@ and `word` a plain text query only, not near/words/scan/count/total;
 `gold_only` a lemma page, not near; `within` the string `"LAT,LON,KM"`) and
 the shape lanes `sign`, `charset`, `signset` (with `max_foreign`,
 `min_chars`), `radical`, `strokes`, `char_component` and `gloss_lines`,
-with `loans` on nabu_concord too; nabu_show's `roots` key (the CLI's
+and `fold`, with `loans`, `fold` and `sense` on nabu_concord; nabu_show's `roots` key (the CLI's
 `show --roots`); nabu_list's `entries`, `collections`, `loans` and
 `by_date` browse values with the `loans` and `tier` keys; nabu_status's
 `tier`; and nabu_language's `curve` and `mixing` keys (all additive, the
