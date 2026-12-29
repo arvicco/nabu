@@ -5,7 +5,8 @@ description: >-
   Read your Nabu library in your web browser: one command opens pages for
   search, reading a passage, the dictionaries, the sign cards, the
   concordance, a word's descent, a lemma's attestation over time and a
-  verse across its witnesses, served from your own computer and read-only.
+  verse across its witnesses, a text's vocabulary and your saved result
+  sets, served from your own computer; the library itself is never changed.
 ---
 
 Nabu Server is the way into your library for readers who would rather
@@ -28,7 +29,7 @@ opens the address in your browser:
 
 ```
 Nabu Server <version> — http://127.0.0.1:8790/
-Read-only. Stop it with Ctrl-C.
+Reads the library; writes only the result sets you save. Stop it with Ctrl-C.
 ```
 
 Leave the command running while you read, and press **Ctrl-C** in its
@@ -40,8 +41,10 @@ Three things hold on every page:
 
 - **It serves this computer only.** The address `127.0.0.1` is the
   computer's name for itself; no other machine can open these pages.
-- **It is read-only.** Nothing on the pages changes the library; growing
-  and updating it stays on the command line.
+- **It does not change the library.** Nothing on the pages changes the
+  library; growing and updating it stays on the command line. The one
+  thing a page writes is a result set you save (*Saved sets* below), and
+  it goes to your own folder, as a set saved in a terminal does.
 - **Restricted-licence texts are never shown.** Texts the library holds
   for private research, or under terms that forbid passing them on, are
   withheld from the pages entirely, as they are from an AI assistant.
@@ -97,7 +100,7 @@ reading.
 
 ## The screens
 
-The bar at the top names fourteen screens. The address in the browser
+The bar at the top names sixteen screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search
@@ -523,6 +526,59 @@ under the reading. Transliteration typed into the box at the top is
 offered *sign by sign* beside the search.
 
 ![The Sign by sign screen on a CDLI tablet: the command that gives the same answer in a terminal, the tablet's address and licence, then its lines — 1(gesz2) 4(disz) 1/2(disz) gurusz u4 1(disz)-sze3 and the next ones — each token a small card with its cuneiform sign, the value, the sign's name as a link and its status, the determinative marked]({{ '/assets/img/server/sign-by-sign.png' | relative_url }})
+### Vocabulary
+
+Four answers in four tabs, each list saved as a file with one button:
+
+- **A text's words** — the address of a document, a passage or a range
+  of one (`bin/nabu vocab`): how many of its words carry a lemma, its
+  distinct lemmas, its most distinctive lemmas (used there far more than
+  in the rest of the library: Caesar's Gallic War leads with the Aedui,
+  the Helvetii and Caesar), each opening the Lemma screen, and the lemmas
+  it uses only once. A text whose words carry no lemma says so and names
+  the languages that have them; a text lemmatized by a lemma layer
+  counts by passage, and says so.
+- **Word senses** — the passages whose words are annotated with a
+  numbered word sense, as the Digital Corpus of Sanskrit's are
+  (`bin/nabu sense`): by the sense's number or its name (finger), or a
+  word inside its gloss, each passage with its annotated words.
+- **Formulas** — the runs of words a tradition repeats
+  (`bin/nabu formulas`): in one source, or in the works whose address
+  begins with what you type (`urn:cts:greekLit:tlg0012`, Homer), each
+  with how often it occurs and the first places, each opening in Read.
+  The page mines up to 300,000 passages at once; for a larger source it
+  says so and gives the command that mines it.
+- **Your notes** — the notes you wrote with `bin/nabu note`, oldest
+  first, each opening what it is written on.
+
+![The Vocabulary screen on Caesar's Gallic War: the command that gives the same answer in a terminal, the counts of its words with a lemma, its distinct lemmas and those it uses once, then the table of the most distinctive lemmas — the Aedui, the Helvetii, Caesar, Gallia, Ariovistus — each with its count in the text and in the library]({{ '/assets/img/server/vocabulary.png' | relative_url }})
+
+![The Formulas tab on Homer: urn:cts:greekLit:tlg0012 in Greek, 27,800 passages read, and the table of the word runs repeated most — ὡς ἔφατ', οἱ δ', τὸν δ' αὖτε προσέειπε, τὸν δ' ἀπαμειβόμενος προσέφη — each with how often it occurs and its first places in the Iliad and the Odyssey]({{ '/assets/img/server/formulas.png' | relative_url }})
+
+![The Word senses tab on "finger": the command nabu sense finger, the two senses of the Digital Corpus of Sanskrit's sense list named finger, the length of a finger as a measure and the member of the hand, and the first passages annotated with either, each with its annotated word]({{ '/assets/img/server/senses.png' | relative_url }})
+
+### Saved sets
+
+A result set keeps a search, a concordance or a lemma's passages as they
+were: the question, the library state it ran on, the total and every
+address (`--save NAME` in a terminal). Under the command on Search,
+Concordance and Lemma a box saves what that command prints under a name
+you give; the server runs the command with `--save` itself, so the set is
+the same as one saved in a terminal, and it is kept in your own folder
+(`local/saved-sets/`), which a rebuild never touches. A name already used
+is replaced, after the page asks.
+
+The Saved sets screen lists them (`bin/nabu rerun --list`), each with its
+command, its total, the library state it ran on and the line to cite it.
+**Run again** runs it on today's library and shows what changed — the
+library states, the totals, the addresses added and gone
+(`bin/nabu rerun NAME`); **Open on its screen** asks the same question on
+Search, Concordance or Lemma. A server opened to other machines
+(`--open-to-network`) lists the sets but neither saves nor runs them.
+
+![The Saved sets screen: two sets — gallia, a phrase search with 1 hit, and pietas, a concordance of the Latin lemma pietas with 1,796 matching passages — each with its command, the library state it ran on, the line to cite it, a Run again button and a link to open it on its screen]({{ '/assets/img/server/saved-sets.png' | relative_url }})
+
+![The box under the command on the Concordance screen: the concordance of the lemma pietas in Latin, the command nabu concord --lemma pietas --lang lat --limit 25, and beneath it "Keep these results as a set:" with a field for the name and a Save as a set button]({{ '/assets/img/server/save-set.png' | relative_url }})
 
 ## From the page to the command line
 

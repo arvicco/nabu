@@ -399,3 +399,15 @@ li.tok .cands { display: grid; gap: 2px; margin-top: 2px; }
 li.tok.st-ambiguous, li.tok.st-unknown, li.tok.st-no-codepoint { border-style: dashed; }
 li.tok.st-broken { background: transparent; color: var(--mute); }
 li.tok .sg-small { font-size: 1.4em; vertical-align: middle; }
+/* Vocabulary: one tab per answer; Saved sets: a card per set, its rerun report as printed. */
+p.tabs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; border-bottom: 1px solid var(--line); }
+p.tabs a { color: var(--mute); text-decoration: none; padding: 4px 0; }
+p.tabs a.on { color: var(--fg); border-bottom: 2px solid var(--accent); }
+form.save-set { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: .9em;
+  color: var(--mute); }
+form.save-set input { padding: 4px 8px; width: 12em; }
+article.set.on { border-color: var(--accent); }
+article.set code.cmd { display: block; }
+pre.set-lines { font: 13px/1.45 ui-monospace, Menlo, Consolas, monospace; background: var(--chip); border-radius: 6px;
+  padding: 8px 10px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.filters input[type="checkbox"] { width: auto; padding: 0; }

@@ -1188,6 +1188,22 @@ reader-side twin of §9 and adds no engine of its own.
   safely (Sequel's pool gives each thread its own SQLite connection). The
   parallels lookup runs on a second table built with its own read handles
   (`UI::App` `slow_tools:`), so the other screens answer while it runs.
+- **The desk: answers no tool gives.** The Vocabulary and Saved sets
+  screens ask `UI::Desk` (`lib/nabu/ui/desk.rb`, `UI::App` `desk:`) on read
+  handles of its own: `/api/vocab` (`Query::Vocab`), `/api/formulas`
+  (`Query::Formulas`, up to `FORMULAS_MAX_PASSAGES` passages; a larger
+  slice is answered with its size and the command), `/api/notes`
+  (`Query::Notes#list`) and `/api/sets` (`SavedSetShelf#list`), each under
+  its own argument allowlist and each withholding a held-out licence class
+  as the tools do; the word senses ride the search tool (`/api/sense`).
+  The one write a page can ask for is a saved result set
+  (`/api/set_save`): the desk builds the command the page showed
+  (`MCP::EquivalentCommand`, from the screen's allowlisted request) and
+  runs it with `--save NAME` in a process of its own (`Shell.run`), so the
+  set is written by the command line through its gateway
+  (`SavedSetShelf`, §16) exactly as in a terminal; `/api/set_rerun` runs
+  `nabu rerun NAME`. Both answer only a server bound to a loopback
+  address.
 - **Pages.** `lib/nabu/ui/public/` holds `index.html`, `app.css`, `app.js` —
   plain files, no build step, served by exact name (no path is joined onto
   the folder). Screens are routed by the address after `#`, so a passage or

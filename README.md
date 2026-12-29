@@ -95,7 +95,7 @@ port if 8790 is taken; `--port N` and `--no-browser` choose otherwise):
 
 ```
 Nabu Server <version> — http://127.0.0.1:8790/
-Read-only. Stop it with Ctrl-C.
+Reads the library; writes only the result sets you save. Stop it with Ctrl-C.
 ```
 
 At the top of every screen one box takes anything: a word, a reference
@@ -243,6 +243,16 @@ Fourteen screens:
   the cuneiform corpora by its address, read token by token through the
   Oracc Sign List: each sign drawn, named (opening its card on Signs) and
   marked certain, ambiguous (every candidate listed), broken or unknown.
+- **Vocabulary** — four answers in tabs, each list saved as a file: a
+  text's most distinctive lemmas and those it uses once (`nabu vocab`),
+  the passages annotated with a word sense (`nabu sense`), the word runs
+  a tradition repeats in a source or a work (`nabu formulas`, up to
+  300,000 passages on the page), and your own notes (`nabu note --list`).
+- **Saved sets** — the result sets saved with `--save`, each with its
+  command, total, library state and citation, run again on today's
+  library to show what was added or dropped (`nabu rerun`); a box under
+  the command on Search, Concordance and Lemma saves what that command
+  prints, by running it with `--save`.
 
 On Search and Concordance the **Language** box takes a code (`lat`) or a
 language with its stage (`lat:med`, Medieval Latin): a stage keeps the
@@ -253,7 +263,8 @@ how many matches it leaves out because their licence keeps them to
 private research.
 
 It serves this computer only (127.0.0.1; no other machine can open it),
-it is read-only, and it never shows texts held under a restricted
+it never changes the library (the one thing it writes is a result set
+you save, in `local/saved-sets/`), and it never shows texts held under a restricted
 licence. The pages ask the same tools an AI assistant uses, so both give
 the same answers. Under every answer the page shows the `nabu` command
 that gives it in a terminal, with a Copy button — a way into the command

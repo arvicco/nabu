@@ -63,6 +63,20 @@ Changes merged from 2026-11-25 to 2026-12-28.
   the Oracc Sign List, each sign opening its card (`nabu signs`); the one
   box offers transliteration sign by sign, and the sign tool's answers
   carry their command.
+- **Nabu Server: Vocabulary and Saved sets.** Two more screens. Vocabulary
+  gives, in four tabs, a text's most distinctive lemmas and those it uses
+  once (`vocab`), the passages annotated with a word sense (`sense`), the
+  word runs a source or a work repeats (`formulas`, up to 300,000
+  passages on the page) and your own notes (`note --list`), each list
+  saved as a file. Saved sets lists the result sets saved with `--save`,
+  runs one again on today's library (`rerun`) and opens it on its screen;
+  a box under the command on Search, Concordance and Lemma saves what that
+  command prints, the server running it with `--save`. The server's
+  start line now reads "Reads the library; writes only the result sets
+  you save."
+- **The sense desk's command.** The line under a word-sense answer, on
+  the page and for an assistant, is now `nabu sense TERM` (with
+  `--gloss`, `--source`, `--limit`), not a word search with a note.
 
 ### Added on 2026-12-28
 

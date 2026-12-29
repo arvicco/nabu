@@ -3,7 +3,9 @@
 Nabu Server shows your library in your own web browser: you type one
 command, and everything after that happens in the browser window. It is
 for reading — searching, opening a passage, looking a word up, a sign
-card, a concordance — and it changes nothing in the library.
+card, a concordance — and it changes nothing in the library. The one
+thing a page writes is a result set you save (see *Saved sets*), into
+your own folder, as `--save` does in a terminal.
 
 You need a Nabu checkout that already holds something (the
 [Quickstart](../quickstart.md) takes you there). The pages are served by the
@@ -21,7 +23,7 @@ It prints two lines and opens the address in your browser:
 
 ```
 Nabu Server <version> — http://127.0.0.1:8790/
-Read-only. Stop it with Ctrl-C.
+Reads the library; writes only the result sets you save. Stop it with Ctrl-C.
 ```
 
 `127.0.0.1` is the name every computer has for itself: only a browser on
@@ -108,7 +110,7 @@ whole table, and answers in a fraction of a second.
 
 ## The screens
 
-The bar at the top of the page names fourteen screens. Each screen's address
+The bar at the top of the page names sixteen screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -830,6 +832,79 @@ list's licence is named under the reading. A long tablet shows its first
 lines and says how many it has. Transliteration typed into the one box
 is searched, and *sign by sign* is offered beside the search. Install a
 font with the cuneiform signs (see *Fonts for signs*) to see the glyphs.
+### Vocabulary
+
+Four answers of the command line in four tabs. Each list has a button
+that saves it as a tab-separated file, built in the page.
+
+- **A text's words** (`bin/nabu vocab URN`). Type the address of a
+  document, a passage or a range of one
+  (`urn:nabu:proiel:caes-gal`). The screen gives how many of its words
+  carry a lemma, its distinct lemmas and how many it uses once; the
+  table of its most distinctive lemmas — used there far more than in the
+  rest of the library, ranked by a log-odds score — with each lemma's
+  count in the text and in the library, each opening the Lemma screen;
+  and the first lemmas it uses only once. Lemmas come from the treebanks,
+  the lemmatized editions and the lemma layers: a text without any says
+  so and names the languages that have them; a text lemmatized by a
+  lemma layer is counted by passage (a layer gives each passage its
+  lemmas, not each word) and compared with the same layer across the
+  library, as the screen says. A text held under a restricted licence is
+  named, not profiled.
+- **Word senses** (`bin/nabu sense TERM`). The passages whose words are
+  annotated with a numbered word sense — the Digital Corpus of
+  Sanskrit's words cite the senses of its sense list. Type a sense's
+  number (59344) or its name (finger; `%` stands for any letters); tick
+  *also inside the gloss* to match a word of the sense's gloss ("linear
+  measure"); a source narrows it. The screen lists the senses found, each
+  with its gloss, its passage count and its entry, then the passages,
+  each with the annotated words and their sense numbers, twenty at a time
+  (a link shows fifty).
+- **Formulas** (`bin/nabu formulas SCOPE`). The runs of words a
+  tradition repeats. Type a source (`aspr`) or the start of an address
+  (`urn:cts:greekLit:tlg0012`, the Iliad and the Odyssey); *Language*
+  keeps one language of a source that holds translations too, *Words*
+  sets the length of a run (2 to 8, four by default) and *At least* how
+  often it must recur (three by default). The screen counts the passages
+  and words read, then lists the runs repeated most, ranked by count
+  times length, each with its count and its first three places, each
+  opening in Read; a work held in several editions is counted once. The
+  words are shown as the index folds them, accents and marks taken off.
+  The page mines up to 300,000 passages at once: a larger source is
+  answered with its size and the command that mines it, and a source or
+  range holding restricted texts is left to the command line.
+- **Your notes** (`bin/nabu note --list`). The notes you wrote with
+  `bin/nabu note`, oldest first, twenty at a time, each with its topic,
+  date and tags and a link to what it is written on (a language note to
+  the language's card); *A topic* narrows them. A note on a text held
+  under a restricted licence is counted, not shown.
+
+### Saved sets
+
+A result set keeps the answer to a search, a concordance or a lemma as
+it was: the command, every filter, the library state it ran on (the
+identifier `bin/nabu cite` prints), the total and every address. At the
+command line it is saved by adding `--save NAME`; on the pages, from the
+box *Keep these results as a set* under the command on Search,
+Concordance and Lemma: type a name (letters, digits, `-`, `_` and `.`)
+and press **Save as a set**. The server runs the command shown with
+`--save NAME` itself, so the set holds exactly what that command prints
+— a search its first page of hits, a concordance its lines with the
+total of matching passages — and it is written where a terminal writes
+it, in your own folder `local/saved-sets/`, which a rebuild never
+touches. A name already used is replaced, after the page asks.
+
+The Saved sets screen lists every set (`bin/nabu rerun --list`): its
+name, total, the date it was saved, the library state it ran on, its
+command and the line to cite it. **Run again** runs it on today's library
+(`bin/nabu rerun NAME`) and shows the command's report: the two library
+states, the total before and after, and the addresses added and gone, or
+*unchanged*. **Open on its screen** asks the same question on Search,
+Concordance or Lemma. A server opened to other machines
+(`--open-to-network`) lists the sets but neither saves nor runs them.
+
+The command line has no way yet to use a saved set as a filter of
+another search, so neither do the pages.
 
 ## From the page to the command line
 
@@ -931,7 +1006,9 @@ the font decides how it looks.
 - **Nothing is changed.** The server opens every part of the library
   read-only: no button on these pages syncs, edits or deletes anything.
   Growing and updating the library stays on the command line
-  (`bin/nabu sync`).
+  (`bin/nabu sync`). The one write is a result set you save, which the
+  command line's own `--save` makes in `local/saved-sets/`; a server
+  opened to the network neither saves nor runs one.
 - **Long answers are bounded.** A search shows its first twenty hits, a
   concordance a page of lines at a time, and each says how many there
   are; refine the question or page on for the rest.
@@ -948,8 +1025,12 @@ connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
 prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
 `concord`, `etym`, `lemma`, `align`, `cognates`, `place`, `entity`,
-`language`, `list`, `collocates`, `keywords`, `freq`, `vocab --by-century` and
-`signs` are the commands behind the fourteen screens.
+`language`, `list`, `collocates`, `keywords`, `freq`, `vocab`, `signs`,
+`sense`, `formulas`, `note --list` and `rerun` are the commands behind
+the sixteen screens. The Vocabulary and
+Saved sets screens read the same query code those commands use (no
+assistant tool gives a text's vocabulary, the formulas, your notes or the
+saved sets yet), and the word senses come from the search tool.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a

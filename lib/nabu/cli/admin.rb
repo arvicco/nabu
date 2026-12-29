@@ -352,7 +352,7 @@ module Nabu
       end
     end
 
-    desc "server", "Open the library in your web browser — Nabu Server (read-only, this computer only)"
+    desc "server", "Open the library in your web browser — Nabu Server (reads the library, this computer only)"
     long_desc <<~HELP, wrap: false
       Start Nabu Server: pages served from this computer and opened in your
       web browser, for reading the library without the command line —
@@ -362,11 +362,14 @@ module Nabu
       counted, ordered, paged and saved as a file), draw a word's line
       of descent from the etymological dictionaries, and see a lemma's
       attestation century by century with its earliest passages, count
-      collocates, keywords and frequencies, and read cuneiform
-      transliteration sign by sign. The pages call the
+      collocates, keywords and frequencies, read cuneiform transliteration
+      sign by sign; a text's vocabulary, word senses, formulas and your
+      notes; your saved result sets. The pages call the
       same read-only tools the assistants use (`nabu mcp`), in this process: every database is opened read-only,
       restricted-licence texts are never shown, and the pages fetch nothing
-      from the network.
+      from the network. The one write is a result set saved from a page,
+      made by running the command shown with --save (local/saved-sets/),
+      and only on a server bound to this computer.
 
       It listens on 127.0.0.1 (this computer only) on port #{Nabu::UI::Launch::DEFAULT_PORT}, or any
       free port when that one is taken, prints the address and opens it in
