@@ -218,22 +218,41 @@ module UI
       ], tools.calls
     end
 
-    # The browse routes: a source's documents, and an author's works
-    # through the same list tool; a search page pages on and carries its
-    # total unless asked not to.
+    # The browse route: a source's documents through the list tool; a
+    # search page pages on and carries its total unless asked not to.
     def test_the_browse_routes_and_the_search_page
       tools = RecordingTools.new
       server = app(tools: tools)
       server.call(post("/api/list", { "source" => "sblgnt", "limit" => 50 }))
-      server.call(post("/api/works", { "author" => "Vergil" }))
       server.call(post("/api/search", { "query" => "arma", "offset" => 5, "total" => false }))
 
       assert_equal [
         ["nabu_list", { "source" => "sblgnt", "limit" => 50 }],
-        ["nabu_list", { "browse" => "works", "author" => "Vergil" }],
         ["nabu_search", { "total" => false, "query" => "arma", "offset" => 5 }]
       ], tools.calls
-      assert_equal 400, server.call(post("/api/works", { "browse" => "authors" })).status
+    end
+
+    # No screen called the works or the status route (an author's works and
+    # a source's counts reach the pages through the list route the Holdings
+    # screen calls): both are gone, so the server serves only what a screen
+    # asks.
+    def test_routes_no_screen_calls_are_not_served
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      assert_equal 404, server.call(post("/api/works", { "author" => "Vergil" })).status
+      assert_equal 404, server.call(post("/api/status", {})).status
+      assert_empty tools.calls
+    end
+
+    # The search screen's controls: the words or a lemma, the part of the
+    # library, a century, a kind of text, a place, and a plain count.
+    def test_search_takes_the_screens_controls
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      args = { "lemma" => "pietas", "lang" => "lat:cla", "tier" => "all", "century" => -1, "kind" => "letter",
+               "place" => "Sippar", "count" => true }
+      assert_equal 200, server.call(post("/api/search", args)).status
+      assert_equal [["nabu_search", args]], tools.calls
     end
 
     # Bad input is answered with an error key and a 200 or 4xx, never a
@@ -263,22 +282,26 @@ module UI
     end
 
     # The concordance screen passes the reader's arguments of nabu_concord
-    # (the words or a lemma, language, source, date window, order, how many
-    # and from where) and nothing else: no restricted classes, no sample,
-    # no serialized export, no licence or kind switches.
+    # (the words or a lemma, language, source, date window, place, kind of
+    # text, part of the library, order, how many and from where, and the
+    # count by century the Search screen draws) and nothing else: no
+    # restricted classes, no sample, no serialized export, no licence switch.
     def test_concord_takes_the_readers_arguments_and_refuses_the_rest
       tools = RecordingTools.new
       server = app(tools: tools)
       args = { "query" => "arma", "lang" => "lat", "source" => "perseus", "from" => -50, "to" => 50,
-               "century" => -1, "sort" => "right1", "limit" => 25, "offset" => 25 }
+               "century" => -1, "place" => "Roma", "kind" => "literary", "tier" => "all", "sort" => "right1",
+               "limit" => 25, "offset" => 25 }
       assert_equal 200, server.call(post("/api/concord", args)).status
       assert_equal 200, server.call(post("/api/concord", { "lemma" => "λόγος" })).status
-      %w[include_restricted sample seed format license kind axis].each do |switch|
+      assert_equal 200, server.call(post("/api/concord", { "query" => "pietas", "by_century" => true })).status
+      %w[include_restricted sample seed format license axis].each do |switch|
         response = server.call(post("/api/concord", { "query" => "arma", switch => "x" }))
         assert_equal 400, response.status, switch
         assert_match(/#{switch}/, json_body(response).fetch("error"))
       end
-      assert_equal [["nabu_concord", args], ["nabu_concord", { "lemma" => "λόγος" }]], tools.calls
+      assert_equal [["nabu_concord", args], ["nabu_concord", { "lemma" => "λόγος" }],
+                    ["nabu_concord", { "query" => "pietas", "by_century" => true }]], tools.calls
     end
 
     # The descent screen passes a word, its language, how many entries, the

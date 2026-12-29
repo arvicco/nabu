@@ -360,3 +360,14 @@ p.took { background: var(--chip); border-radius: 6px; padding: 6px 10px; margin:
 p.took q { font-size: 1em; }
 p.took q::before, p.took q::after { color: var(--mute); }
 ul.route-choices li { margin: 4px 0; }
+/* Search and Concordance — the count, the count by century (a bar beside
+   each century, its length set from the script as --bar) and the arrow
+   beside a result's language and place label that opens its card while
+   the label itself narrows the results. */
+.filters select { padding: 4px 8px; }
+.big-count { font-size: 1.6em; font-weight: 600; margin: 12px 0 4px; }
+table.by-century td.bar-cell { width: 40%; }
+table.by-century .bar { display: block; height: .8em; width: var(--bar, 0); min-width: 1px; background: var(--accent);
+  border-radius: 2px; margin-top: .3em; }
+a.lab-card { text-decoration: none; font-size: .9em; margin-left: -3px; }
+a.lab-card:hover, a.lab-card:focus-visible { text-decoration: underline; }

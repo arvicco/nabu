@@ -25,8 +25,8 @@ module Nabu
     #   the folder, so nothing outside it can be named.
     # - POST /api/search, /api/show, /api/define, /api/char, /api/concord,
     #   /api/etym, /api/lemma, /api/align, /api/cognates, /api/parallels,
-    #   /api/links, /api/list, /api/works, /api/place, /api/entity,
-    #   /api/language, /api/status, /api/route — a JSON object
+    #   /api/links, /api/list, /api/place, /api/entity,
+    #   /api/language, /api/route — a JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
     #   `include_restricted` can never travel from a browser.
@@ -68,13 +68,19 @@ module Nabu
       }.freeze
 
       # const: the reading slice's endpoints and the arguments each passes
-      # to its tool — the reader's filters, never include_restricted.
+      # to its tool — the reader's filters, never include_restricted. Every
+      # route is called by a screen (the works and status routes no screen
+      # called were dropped). The concordance route also carries the Search
+      # screen's count by century (by_century: the command line's
+      # `vocab --by-century`).
       ENDPOINTS = {
-        "search" => ["nabu_search", %w[query lemma lang source tier from to century place limit offset total count]],
+        "search" => ["nabu_search",
+                     %w[query lemma lang source tier from to century place kind limit offset total count]],
         "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context]],
         "define" => ["nabu_define", %w[lemma lang limit]],
         "char" => ["nabu_char", %w[query as limit offset tone descent]],
-        "concord" => ["nabu_concord", %w[query lemma lang source tier from to century sort limit offset]],
+        "concord" => ["nabu_concord",
+                      %w[query lemma lang source tier from to century place kind sort limit offset by_century]],
         "etym" => ["nabu_etym", %w[lemma lang limit expand entry]],
         "lemma" => ["nabu_lemma", %w[lemma language earliest]],
         "align" => ["nabu_align", %w[ref work long renderings base witnesses]],
@@ -82,11 +88,9 @@ module Nabu
         "parallels" => ["nabu_parallels", %w[urn lang limit]],
         "links" => ["nabu_links", %w[urn limit]],
         "list" => ["nabu_list", %w[source browse lang prefix author license from to century withdrawn limit offset]],
-        "works" => ["nabu_list", %w[author source lang prefix limit offset]],
         "place" => ["nabu_place", %w[query]],
         "entity" => ["nabu_entity", %w[name also source limit]],
         "language" => ["nabu_language", %w[code list]],
-        "status" => ["nabu_status", %w[source]],
         "route" => ["nabu_clarify", %w[query]]
       }.freeze
 
@@ -95,9 +99,8 @@ module Nabu
       SLOW_TOOLS = %w[nabu_parallels].freeze
 
       # const: what a route asks of its tool unless the request says
-      # otherwise — a search page carries its exact total; the works route
-      # is the list tool's works browse.
-      ENDPOINT_DEFAULTS = { "search" => { "total" => true }, "works" => { "browse" => "works" } }.freeze
+      # otherwise — a search page carries its exact total.
+      ENDPOINT_DEFAULTS = { "search" => { "total" => true } }.freeze
 
       SECURITY_HEADERS = {
         "Content-Security-Policy" => "default-src 'self'; base-uri 'none'; form-action 'self'; " \
