@@ -1,13 +1,23 @@
 # frozen_string_literal: true
 
-# Nabu::CLI — box profile commands: enable, disable, focus. Carved out of
+# Nabu::CLI — box profile commands: enable, disable. Carved out of
 # lib/nabu/cli.rb, the registry that loads it.
 module Nabu
   class CLI < Thor
-    # The one pointer line every deprecated `focus` alias prints (P44-r3b).
-    FOCUS_POINTER = "focus is now enable/disable; this alias will be removed in a future release"
+    # The answer the removed `focus` command gives. P44-r3b promoted the
+    # focus profile to the enablement config and kept `focus` as an alias
+    # "for one release"; it was removed in 1.10.0. Hidden from help, it
+    # changes nothing and names each replacement.
+    FOCUS_REMOVED = <<~TEXT.chomp
+      `nabu focus` was removed; the enabled set is kept by nabu enable / nabu disable:
+        nabu focus                →  nabu enable              (no names: shows the enabled set)
+        nabu focus add  <names…>  →  nabu enable  <names…>
+        nabu focus drop <names…>  →  nabu disable <names…>
+        nabu focus only <names…>  →  nabu disable what should go, then nabu enable <names…>
+    TEXT
 
-    desc "enable AXIS|SOURCE...|all", "Enable sources or axes on this box — `all` is every ungated source in one move"
+    desc "enable [AXIS|SOURCE...|all]",
+         "Enable sources or axes on this box — `all` is every ungated source; no names shows the enabled set"
     long_desc <<~HELP, wrap: false
       Add axes and/or sources to local/config/profile.yml — this box's ENABLEMENT
       CONFIG (P44-r3b). The entries govern BOTH what `nabu sync` / `sync --all`
@@ -28,7 +38,10 @@ module Nabu
       terms and demands a typed `granted` (or --grant-acknowledged) once,
       recorded in the ledger; a later enable skips the prompt.
 
+      With no names, enable changes nothing and shows the enabled set.
+
       Examples:
+        nabu enable                   # show what is enabled on this box
         nabu enable germanic          # the germanic desk's public sources
         nabu enable sblgnt proiel     # two sources by slug
         nabu enable titus-avestan     # a grant-gated source: shows terms, asks
@@ -40,7 +53,7 @@ module Nabu
       config = Nabu::Config.load
       registry = Nabu::SourceRegistry.load(config.sources_path)
       names = names.map(&:strip).reject(&:empty?)
-      raise Thor::Error, "enable: name at least one axis, source, or group to enable" if names.empty?
+      return show_enabled_set(config, registry) if names.empty?
 
       # `enable all` (owner feature, 2026-10-13): the fast path to a whole
       # library — every source the box can sync unattended, in one move.
@@ -116,49 +129,9 @@ module Nabu
       catalog&.disconnect
     end
 
-    desc "focus [only|add|drop|clear] [NAMES…]",
-         "DEPRECATED — alias for enable/disable (will be removed in a future release)"
-    long_desc <<~HELP, wrap: false
-      DEPRECATED (P44-r3b): the focus profile was promoted to the local
-      enablement config, and the verbs moved to `nabu enable` / `nabu disable`.
-      Each focus subcommand still works for one release as an alias, printing a
-      pointer to its replacement:
-
-        nabu focus only <names…>  →  clear, then nabu enable <names…>
-        nabu focus add  <names…>  →  nabu enable  <names…>
-        nabu focus drop <names…>  →  nabu disable <names…>
-        nabu focus clear          →  enable nothing (empty enabled set)
-        nabu focus                →  show the current enabled set
-    HELP
-    def focus(action = nil, *names)
-      config = Nabu::Config.load
-      registry = Nabu::SourceRegistry.load(config.sources_path)
-      names = names.map(&:strip).reject(&:empty?)
-      say FOCUS_POINTER
-      ledger = open_or_create_ledger(config)
-      catalog = open_catalog(config) # read-only: only the migration detector needs it
-      case action.to_s.strip
-      when "" then show_enablement(effective_profile(config, registry, catalog: catalog), registry)
-      when "only"
-        Nabu::Focus.validate_names!(names, registry)
-        Nabu::Profile.new([]).save(config.profile_path) # clear first (only = clear + enable)
-        run_enable(config, registry, names, ledger: ledger, catalog: catalog)
-      when "add"
-        Nabu::Focus.validate_names!(names, registry)
-        run_enable(config, registry, names, ledger: ledger, catalog: catalog)
-      when "drop" then run_disable(config, registry, names, catalog: catalog)
-      when "clear"
-        Nabu::Profile.new([]).save(config.profile_path)
-        say "cleared — no sources enabled (nabu enable <axis|source> to add)"
-      else
-        raise Thor::Error, "focus: unknown action #{action.inspect} — use only, add, drop, clear " \
-                           "(or the new nabu enable/disable)"
-      end
-    rescue Nabu::Focus::UnknownName => e
-      raise Thor::Error, "focus: #{e.message}"
-    ensure
-      catalog&.disconnect
-      ledger&.disconnect
+    desc "focus", "Removed — use enable / disable", hide: true
+    def focus(*)
+      raise Thor::Error, FOCUS_REMOVED
     end
 
     no_commands do
@@ -384,6 +357,15 @@ module Nabu
           warn "#{name} stays enabled — required by #{dependents.join(', ')} " \
                "(disable the dependent to drop it)"
         end
+      end
+
+      # Bare `nabu enable`: the current enabled set, nothing written (the
+      # absent-config migration still runs, as every enablement read does).
+      def show_enabled_set(config, registry)
+        catalog = open_catalog(config)
+        show_enablement(effective_profile(config, registry, catalog: catalog), registry)
+      ensure
+        catalog&.disconnect
       end
 
       # Confirm a write: what changed, then the current enabled set.

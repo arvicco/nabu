@@ -37,7 +37,9 @@ What each command does and its exit contract:
   its grant terms once; enabling an axis never drags a blocked member in. An
   absent config on a box that already built a library **migrates once** (every
   synced source is written out, announced) — no visibility is silently lost.
-  `nabu focus …` still works for one release as a deprecated alias.
+  Bare `nabu enable` (no names) shows the enabled set and writes nothing. The
+  old `nabu focus …` alias was removed in 1.10.0; it now fails with a message
+  naming the enable/disable command that replaces each of its verbs.
 - **`nabu sync <source>`** — refuses a source not enabled on this box, printing
   the `nabu enable` on-ramp; `--parse-only` (repair/rebuild, no acquisition) is
   exempt.

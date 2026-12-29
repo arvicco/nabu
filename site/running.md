@@ -23,8 +23,8 @@ failure means, every flag — is the repository's
 `bin/nabu enable NAME` adds a source or a whole
 [research desk]({{ '/axis/' | relative_url }}) to it, `bin/nabu disable
 NAME` takes one off (the data stays on disk), and `bin/nabu sync` fetches
-only what is enabled, so nothing large downloads by accident. The older
-`nabu focus` verbs are aliases of these two for one release.
+only what is enabled, so nothing large downloads by accident.
+`bin/nabu enable` with no name shows what is enabled.
 
 ```
 $ bin/nabu enable celtic
