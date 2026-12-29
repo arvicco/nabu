@@ -200,6 +200,21 @@ class LemmaFrequenciesBuilderTest < Minitest::Test
     end
   end
 
+  # The README's language sentence is generated from the built table, so
+  # it never names a language the file does not carry: the languages in
+  # order of attestations published, named from the static declarations
+  # or the lect registry, a code the registry lacks named by its code.
+  def test_the_overview_names_the_languages_the_table_carries
+    rollup("ankh", "xyz", nil, nil, "gold", @dcs, 2, 1)
+    Dir.mktmpdir do |dir|
+      overview = Nabu::DataBuild::LemmaFrequenciesBuilder.new(registry: registry_rig, anchors: {})
+                                                         .build(catalog: @catalog, out_dir: dir).overview
+      assert_match(/3 languages/, overview)
+      assert_match(/Sanskrit, Egyptian \(Ancient\) and xyz\./, overview)
+      refute_match(/Coptic|Middle Dutch|Sumerian/, overview, "nothing the file does not carry")
+    end
+  end
+
   def test_refuses_a_rollup_built_before_the_count_once_columns
     @catalog[:lemma_rollup].where(lemma: "nfr").update(occurrences_once: nil)
     Dir.mktmpdir do |dir|

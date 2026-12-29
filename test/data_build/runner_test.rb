@@ -289,6 +289,30 @@ class DataBuildRunnerTest < Minitest::Test
     end
   end
 
+  # A multilingual table: languages.csv names the feature's own language
+  # and every code the written table uses (LanguagesTable.codes_used).
+  class TwoLanguageBuilder
+    def build(catalog:, out_dir:) # rubocop:disable Lint/UnusedMethodArgument
+      rows = [{ "ID" => "a", "Language_ID" => "grc", "Form" => "x", "Headword" => "x" },
+              { "ID" => "b", "Language_ID" => "lat", "Form" => "y", "Headword" => "y" }]
+      Nabu::DataBuild::CsvWriter.write(path: File.join(out_dir, "forms.csv"), columns: FakeFormsBuilder::COLUMNS,
+                                       rows: rows)
+      Nabu::DataBuild::BuildResult.new(resources: [DataBuildFake.forms_resource], recipe: "two v1", citations: [])
+    end
+  end
+
+  def test_languages_csv_names_every_code_the_tables_use
+    with_env do |root, _config, runner|
+      summary = runner.run(feature: DataBuildFake.feature(builder: TwoLanguageBuilder),
+                           into: File.join(root, "nabu-data"))
+      table = CSV.read(File.join(summary.out_dir, "languages.csv"))
+      assert_equal [%w[san Sanskrit sans1269 san], ["grc", "Ancient Greek", "anci1242", "grc"],
+                    %w[lat Latin lati1261 lat]],
+                   table.drop(1)
+      assert_includes summary.files, ["languages.csv", 3]
+    end
+  end
+
   def test_the_runner_never_touches_git_in_the_output_clone
     with_env do |root, _config, runner|
       into = File.join(root, "nabu-data")

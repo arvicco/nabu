@@ -9,6 +9,7 @@ require_relative "builder"
 require_relative "csv_writer"
 require_relative "rollup_slice"
 require_relative "published_copies"
+require_relative "languages_table"
 
 module Nabu
   module DataBuild
@@ -62,22 +63,26 @@ module Nabu
 
       GOLD_GRADE = "gold"
 
-      OVERVIEW =
+      # The overview's language sentence is generated from the built table
+      # (#overview), so it can never name a language the file does not carry.
+      OVERVIEW_HEAD =
         "How often does a word occur in a premodern language, and how did that change over the " \
         "centuries? Frequency dictionaries exist for almost none of the ancient and premodern " \
         "languages, and diachronic ones for none. This dataset publishes Nabu's lemma census " \
         "built from human-verified (gold) lemmatization only: for each lemma, language, century " \
-        "and corpus, how many passages and documents attest it — Sanskrit, Sumerian, Middle High " \
-        "German, Middle Dutch, Hebrew, Egyptian, Latin, Akkadian, Greek, Old East Slavic, " \
-        "Classical Chinese, Old Norse, Coptic and dozens more. Teaching tools get real core " \
-        "vocabularies; historical linguists get the rise and fall of words at century grain."
+        "and corpus, how many passages and documents attest it."
+      OVERVIEW_TAIL =
+        "Teaching tools get real core vocabularies; historical linguists get the rise and fall " \
+        "of words at century grain."
 
       # +fulltext+: the fulltext connection the restored copies are read
       # from (PublishedCopies); nil opens the configured index, and only
-      # when a copy is restored.
-      def initialize(registry: nil, fulltext: nil)
+      # when a copy is restored. +anchors+: the lect registry's anchors
+      # naming the languages (LanguagesTable); nil reads the synced registry.
+      def initialize(registry: nil, fulltext: nil, anchors: nil)
         @registry = registry
         @fulltext = fulltext
+        @anchors = anchors
       end
 
       def build(catalog:, out_dir:)
@@ -95,10 +100,29 @@ module Nabu
           recipe: recipe(state[:sha].hexdigest),
           citations: RollupSlice.citations(registry, state[:slugs].keys.sort),
           evaluation: census(catalog, state, count),
-          overview: OVERVIEW,
+          overview: overview(state[:by_language]),
           notes: "#{RollupSlice::COUNT_ONCE_NOTE}\n\n#{RollupSlice::LANGUAGE_FOLD_NOTE}"
         )
       end
+
+      # The languages the table carries, most attested first, the first
+      # OVERVIEW_LANGUAGES named.
+      OVERVIEW_LANGUAGES = 15
+
+      def overview(by_language)
+        codes = by_language.sort_by { |code, occurrences| [-occurrences, code] }.map(&:first)
+        return "#{OVERVIEW_HEAD} #{OVERVIEW_TAIL}" if codes.empty?
+
+        anchors = @anchors || LanguagesTable.registry_anchors(Nabu::Config.load.canonical_dir)
+        names = LanguagesTable.languages_for(codes.first(OVERVIEW_LANGUAGES), anchors: anchors)
+                              .map { |language| language.name || language.id }
+        more = codes.size - names.size
+        listed = more.positive? ? "#{names.join(', ')} and #{more} more" : join(names)
+        "#{OVERVIEW_HEAD} This build carries #{codes.size} languages; by attestations published: #{listed}. " \
+          "#{OVERVIEW_TAIL}"
+      end
+
+      def join(names) = names.size < 2 ? names.join : "#{names[0..-2].join(', ')} and #{names.last}"
 
       private
 
