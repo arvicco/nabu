@@ -73,6 +73,8 @@ module MCP
       assert_includes body["forms"], "κροισου"
       assert_match(/form no lemma layer attests/, body["cannot_cover"])
       assert_includes body["documents"].map { |doc| doc["urn"] }, HERODOTUS
+      assert(body["documents"].all? { |doc| doc["other_documents"].zero? }, "no copies folded: each its own")
+      assert_nil body["texts_total"], "the texts are counted only when the copies are folded"
       hit = body["passages"].find { |row| row["urn"] == "#{HERODOTUS}:1" }
       assert_equal %w[form], hit["lanes"]
       assert_equal "open", hit["license_class"]

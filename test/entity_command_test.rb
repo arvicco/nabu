@@ -91,6 +91,22 @@ class EntityCommandTest < Minitest::Test
     end
   end
 
+  # With the copies folded, the table lists each text once under the
+  # edition a reader cites — the Perseus Herodotus, though its passages
+  # are the copies and GLAUx's the counted ones — and says so in its
+  # heading; the counted-once line and the exact total stay.
+  def test_folded_copies_list_each_text_once_under_the_edition_to_cite
+    with_entity_corpus(fulltext: true, copies: true) do |config|
+      out, _err, status = with_config(config) { run_cli(%w[entity Κροῖσος]) }
+      assert_nil status
+      assert_match(/6 passages name it \(exact count, 2 documents\)/, out)
+      assert_match(/counted once: 3 passages in 1 document — 3 passages that copy a text held elsewhere/, out)
+      assert_match(/^texts \(1 of 1, each once under the edition to cite, by that edition's passages\):$/, out)
+      assert_match(/^\s+3\s+perseus-greek\s+#{Regexp.escape(HERODOTUS)}\s.*\(also in 1 other document\)$/, out)
+      refute_match(/^\s+\d+\s+glaux\s+urn:nabu:glaux/, out, "GLAUx holds the same text: no row of its own")
+    end
+  end
+
   def test_also_unions_the_name_in_another_language
     with_entity_corpus(fulltext: true) do |config|
       out, _err, status = with_config(config) { run_cli(%w[entity Κροῖσος --also croesus]) }
@@ -216,7 +232,7 @@ class EntityCommandTest < Minitest::Test
 
   private
 
-  def with_entity_corpus(build: true, fulltext: false)
+  def with_entity_corpus(build: true, fulltext: false, copies: false)
     Dir.mktmpdir("nabu-entity-desk") do |root|
       config = Nabu::Config.new(
         canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
@@ -230,6 +246,7 @@ class EntityCommandTest < Minitest::Test
       seed_name_forms if fulltext
       Nabu::Store::EntityIndex.rebuild!(catalog: db, sources: %w[perseus-greek coptic-scriptorium oracc]) if build
       build_fulltext(db, config) if fulltext
+      seed_copies(db) if copies
       db.disconnect
       yield config
     end
@@ -281,6 +298,27 @@ class EntityCommandTest < Minitest::Test
       content_sha_raw: "x", revision: 1,
       annotations_json: JSON.generate("tokens" => tokens.map { |lemma, form| { "lemma" => lemma, "form" => form } })
     )
+  end
+
+  # The tables Store::SourceWords and the work registry write, filled by
+  # hand: the Perseus and GLAUx Herodotus two editions of one work, the
+  # Perseus passages the copies (GLAUx the fuller), every source current.
+  def seed_copies(catalog)
+    Nabu::Store::SourceAggregates.set_counts!(catalog, catalog[:sources].select_map(:id).to_h { |id| [id, [1, 1]] })
+    Nabu::Store::SourceAggregates.index_rebuilt!(catalog)
+    catalog[:source_aggregates].select_map(%i[source_id last_index_refresh_at fts_member_count]).each do |id, at, n|
+      catalog[:source_word_stamps].insert(source_id: id, refreshed_at: at.to_s, members: n, high_water: 99)
+    end
+    perseus, glaux = %w[perseus-greek glaux].map { |slug| catalog[:sources].where(slug: slug).get(:id) }
+    work = catalog[:works].insert(key: "cts:tlg0016.tlg001", title: "Historiae", language: "grc",
+                                  identifiers: "[]", names: "", documents: 2)
+    catalog[:documents].where(source_id: [perseus, glaux]).select_map(:id).each do |doc|
+      catalog[:work_documents].insert(work_id: work, document_id: doc, role: "edition", basis: "cts")
+    end
+    ids = catalog[:passages].where(document_id: catalog[:documents].where(source_id: perseus).select(:id))
+                            .order(:id).select_map(:id)
+    catalog[:word_copy_runs].insert(lo: ids.first, hi: ids.last, source_id: perseus, primary_source_id: glaux,
+                                    language: "grc", passages: ids.size, words: 10)
   end
 
   def build_fulltext(catalog, config)

@@ -236,6 +236,42 @@ module Query
       refute_predicate @query.run("Κροῖσος", source: "glaux"), :folded?
     end
 
+    # Where the copies chain — Perseus' Herodotus a copy of GLAUx's (the
+    # work registry's fullest edition), GLAUx's sentences copies of
+    # PROIEL's by the same-sentence link — the documents table still names
+    # the text once, under the edition a reader can cite by its CTS urn,
+    # with that edition's own passages; the treebanks holding the same text
+    # are counted as its other documents, not listed as texts of their own.
+    def test_a_chain_of_copies_is_listed_once_under_the_citable_edition
+      proiel = source("proiel")
+      treebank = document(proiel, "urn:nabu:proiel:hdt")
+      linked = passage(treebank, "ὦ Κροῖσε")
+      passage(treebank, "Κροῖσος ἦν βασιλεύς")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      work = @catalog[:works].insert(key: "cts:tlg0016.tlg001", title: "Historiae", language: "grc",
+                                     identifiers: "[]", names: "", documents: 2)
+      [@herodotus, @lemmatized].each do |doc|
+        @catalog[:work_documents].insert(work_id: work, document_id: doc.id, role: "edition", basis: "cts")
+      end
+      [[@vocative, @glaux, false], [linked, proiel, true]].each do |row, holder, counted|
+        @catalog[:same_sentence_links].insert(passage_id: row.id, source_id: holder.id, language: "grc",
+                                              group_key: "k1", words: 2, gold_lemmas: 0, linked: true,
+                                              counted: counted)
+      end
+      copies_built!(@perseus, of: @glaux)
+      @catalog[:word_copy_runs].insert(lo: @vocative.id, hi: @vocative.id, source_id: @glaux.id,
+                                       primary_source_id: proiel.id, language: "grc", passages: 1, words: 2)
+
+      result = @query.run("Κροῖσος")
+      assert_equal [10, 6], [result.total, result.once], "the exact total stays; the copies leave the once-count"
+      assert_equal 2, result.texts_total, "Herodotus and the private text"
+      first = result.documents.first
+      assert_equal ["urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", 3, 2],
+                   [first.urn, first.passages, first.others],
+                   "the citable edition with its own passages; GLAUx and PROIEL hold the same text"
+      assert_equal ["urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", "urn:x:private"], result.documents.map(&:urn)
+    end
+
     # A Perseus-family edition with no higher edition of its work held is
     # counted off the index like any other document; a lower edition with
     # a higher one beside it is read by urn, and the passage the higher

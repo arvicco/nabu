@@ -176,13 +176,17 @@ module Nabu
         return if result.documents.empty?
 
         say ""
-        total = result.folded? ? result.documents_once : result.document_total
-        once = result.folded? ? ", each text once" : ""
-        say "documents (#{result.documents.size} of #{commas(total)}, by passages#{once}):"
+        if result.folded?
+          say "texts (#{result.documents.size} of #{commas(result.texts_total)}, each once under the edition " \
+              "to cite, by that edition's passages):"
+        else
+          say "documents (#{result.documents.size} of #{commas(result.document_total)}, by passages):"
+        end
         width = result.documents.map { |doc| doc.source.length }.max
         result.documents.each do |doc|
+          others = doc.others.positive? ? "  (also in #{entity_tally(doc.others, 'other document')})" : ""
           say "  #{commas(doc.passages).rjust(6)}  #{doc.source.ljust(width)}  #{doc.urn}  " \
-              "#{truncate_line(doc.title.to_s, 50)}"
+              "#{truncate_line(doc.title.to_s, 50)}#{others}"
         end
       end
 

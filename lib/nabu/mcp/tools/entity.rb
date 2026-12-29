@@ -113,13 +113,16 @@ module Nabu
         return "a text held in several sources is counted in each of them" unless result.folded?
 
         "total_once leaves out #{result.total - result.once} passages that copy a text held elsewhere (another " \
-          "edition of a work, a treebank's copy of a sentence); documents lists each text once"
+          "edition of a work, a treebank's copy of a sentence); documents lists each text once (texts_total of " \
+          "them), under the edition to cite, with that edition's own passages and other_documents the other " \
+          "documents holding the same text"
       end
 
       def entity_payload(names, result)
         {
           type: "entity", names: names, total: result.total, documents_total: result.document_total,
           withheld: result.withheld, total_once: result.once, documents_total_once: result.documents_once,
+          texts_total: result.texts_total,
           copies: entity_copies_note(result),
           lanes: { marked: result.marked_passages, lemma: result.lemma_passages,
                    lemma_sources: result.lemma_sources, form: result.form_passages },
@@ -131,7 +134,8 @@ module Nabu
                         "given in `also`; a mention without the name. A form matches the name, not " \
                         "the person: namesakes are counted",
           documents: result.documents.map do |doc|
-            { urn: doc.urn, title: doc.title, source: doc.source, passages: doc.passages }
+            { urn: doc.urn, title: doc.title, source: doc.source, passages: doc.passages,
+              other_documents: doc.others }
           end,
           passages: result.hits.map do |hit|
             { urn: hit.urn, language: hit.language, license_class: hit.license_class, source: hit.source,
