@@ -1,0 +1,80 @@
+# HAND-curated (not generated): the capabilities digest on /news/ — what
+# a reader could newly ASK of the library, release by release, newest
+# first. Each release names the news post that announced it (`url`, a
+# post permalink; test/site/news_posts_test.rb checks each one exists)
+# and the commands that answer the new questions. Holdings figures stay
+# in the posts and the census; this list carries capabilities only.
+# A release adds its row with its news post; the row for the changes
+# since the last release is the CHANGELOG's "Unreleased" in short.
+- release: since 1.9.0
+  date: "2026-12-29"
+  url: https://github.com/arvicco/nabu/blob/main/CHANGELOG.md
+  capabilities:
+    - "Nabu Server: the library in the browser, one screen per reader task (`nabu server`)"
+    - "the print tier: the printed books of 1500–1800 searched apart from the core (`--tier core|print|all`)"
+    - "corpus statistics: collocates, keywords and frequency lists (`nabu collocates`, `nabu keywords`, `nabu freq`)"
+    - "a dictionary sense with the held passages its citations reach (`nabu define WORD --senses`)"
+    - "citations with the library state, and saved result sets re-run later (`nabu cite`, `--save`, `nabu rerun`)"
+    - "a letter's descent across scripts (`nabu char LETTER --descent`)"
+- release: "1.9.0"
+  date: "2026-11-24"
+  url: /news/2026/11/24/v1-9-0-the-settled-name-and-the-rebuilt-library/
+  capabilities:
+    - "the assistant server under its settled name, nabu-ancient-corpora"
+    - "search that stays fast as the library grows, its index work priced before it runs"
+    - "text reuse found in batches across a whole corpus"
+- release: "1.8.0"
+  date: "2026-11-09"
+  url: /news/2026/11/09/v1-8-0-four-waves-and-a-demo-that-earns-its-keep/
+  capabilities:
+    - "the editors' annotation layers searched beside the text (`search --annotations`)"
+    - "scholars' word glosses searched as text (`search --gloss-lines`)"
+    - "the cuneiform sign desk in the public demo"
+- release: "1.7.0"
+  date: "2026-10-20"
+  url: /news/2026/10/20/v1-7-0-the-entity-wave-and-the-replay-engine/
+  capabilities:
+    - "who: one person index across eight authority traditions (`nabu person`)"
+    - "the variant readings of two editorial apparatus layers"
+    - "early-modern imprint towns placed on the map"
+- release: "1.6.0"
+  date: "2026-09-18"
+  url: /news/2026/09/18/v1-6-0-four-axes-and-a-data-wave/
+  capabilities:
+    - "what kind of text a document is, the fourth axis (`search --kind`, `nabu kind census`)"
+    - "the layers of the library on one page"
+- release: "1.5.0"
+  date: "2026-08-23"
+  url: /news/2026/08/23/v1-5-0-and-a-versioned-registry/
+  capabilities:
+    - "time as an axis: every source's own date forms read as machine bounds"
+    - "a chronological browse of the library (`nabu list --by-date`)"
+- release: "1.4.0"
+  date: "2026-08-01"
+  url: /news/2026/08/01/v1-4-0-the-loop-closes/
+  capabilities:
+    - "cuneiform transliteration read sign by sign (`nabu signs`)"
+    - "derived datasets published as nabu-data and read back by the library"
+- release: "1.3.0"
+  date: "2026-07-26"
+  url: /news/2026/07/26/v1-3-0-from-sumer-to-the-scriptoria/
+  capabilities:
+    - "verse by its meter (`search --meter`)"
+    - "place lookups from a derived gazetteer index (`nabu place`)"
+- release: "1.2.0"
+  date: "2026-07-22"
+  url: /news/2026/07/22/v1-2-0-east-asia-and-the-germanic-wave/
+  capabilities:
+    - "a Han character across four millennia (`nabu char`)"
+    - "whole-word search (`--word`) and a compact `nabu status`"
+- release: "1.1.0"
+  date: "2026-07-19"
+  url: /news/2026/07/19/v1-1-0-the-library-triples/
+  capabilities:
+    - "one verse across the witnesses of a work: seven for the Old Testament, fifteen for the New (`nabu align`)"
+- release: "1.0.0"
+  date: "2026-07-14"
+  url: /news/2026/07/14/v1-0-0-nabu-1-0/
+  capabilities:
+    - "one's own scans and articles filed beside the corpora (`nabu ingest`)"
+    - "damaged text found by fragment (`search --fuzzy`) and the mined links graph (`nabu links`)"

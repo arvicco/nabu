@@ -73,6 +73,30 @@ class NewsPostsTest < Minitest::Test
     refute_match tag, "nabu-data v11.7.0"
   end
 
+  # The capabilities digest beside the posts (site/_data/capabilities.yml,
+  # rendered on /news/): every release row links a post that exists, every
+  # published version has its row, and the News page renders the list.
+  CAPABILITIES = File.expand_path("../../site/_data/capabilities.yml", __dir__)
+
+  def test_the_capabilities_digest_links_real_posts_and_covers_every_release
+    rows = YAML.safe_load_file(CAPABILITIES, permitted_classes: [Date])
+    names = Dir.glob(File.join(POSTS_DIR, "*.md")).map { |path| File.basename(path, ".md") }
+    permalinks = names.to_h do |name|
+      year, month, day, slug = name.match(/\A(\d{4})-(\d{2})-(\d{2})-(.+)\z/).captures
+      ["/news/#{year}/#{month}/#{day}/#{slug}/", name]
+    end
+    rows.each do |row|
+      refute_empty Array(row["capabilities"]), "#{row['release']}: a release row names what became possible"
+      next if row["url"].start_with?("https://")
+
+      assert permalinks.key?(row["url"]), "#{row['release']}: #{row['url']} is no news post"
+    end
+    released = names.filter_map { |name| name.match(/-v(\d+)-(\d+)-(\d+)-/)&.captures&.join(".") }
+    assert_operator released.size, :>=, 10, "the release posts are found"
+    assert_empty released - rows.map { |row| row["release"] }, "every release post has its digest row"
+    assert_includes File.read(File.expand_path("../../site/news/index.md", __dir__)), "site.data.capabilities"
+  end
+
   private
 
   def announcement_tag(version)

@@ -12,6 +12,17 @@ added at every phase gate (the same pass that re-syncs the rest of this
 site from the repository documentation). Subscribe by
 [Atom feed]({{ '/feed.xml' | relative_url }}).
 
+## What each release made possible
+
+The questions a reader could newly ask, release by release, newest
+first; each release links the post that announced it, and the commands
+are described on [Tools]({{ '/tools/' | relative_url }}).
+
+{% for row in site.data.capabilities -%}
+{%- if row.url contains "https://" %}{% assign row_url = row.url %}{% else %}{% assign row_url = row.url | relative_url %}{% endif -%}
+- **[{{ row.release }}]({{ row_url }})**, {{ row.date | date: "%-d %B %Y" }}: {{ row.capabilities | join: "; " }}.
+{% endfor %}
+
 {% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
 {% for year in by_year %}
 ## {{ year.name }}
