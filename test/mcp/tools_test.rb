@@ -176,7 +176,7 @@ module MCP
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
                       nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_freq
                       nabu_list
-                      nabu_language nabu_status],
+                      nabu_language nabu_vocab nabu_person nabu_kind nabu_status],
                    defs.map { |d| d[:name] })
       defs.each do |definition|
         refute_empty definition[:description]
@@ -1755,6 +1755,18 @@ module MCP
       urn_mode = payload(signs_tools.call("nabu_signs", { "urn" => "urn:nabu:cdli:p1:o.1" }))
       assert_equal %w[cdli attribution], [urn_mode.fetch("source"), urn_mode.fetch("license_class")]
       assert_equal "osl", urn_mode.dig("sign_list", "source")
+    end
+
+    # The signs themselves, as the command line prints them: each line
+    # carries its tokens' glyphs in token order (an unresolved token
+    # empty, an ambiguous one its candidates joined by "/"), so a reader
+    # of the tool sees 𒋀 without converting U+122C0. The token records
+    # stay the frozen contract.
+    def test_signs_lines_carry_the_glyphs
+      line = payload(signs_tools.call("nabu_signs", { "text" => "szesz idₓ x" })).fetch("lines").first
+      assert_equal ["𒋀", "𒀀𒁈/𒌓𒋀𒆠", ""], line.fetch("glyphs")
+      assert_equal(%w[input_value status sign_name codepoints candidates language_qualifier],
+                   line.fetch("tokens").first.keys)
     end
 
     def test_signs_needs_exactly_one_of_urn_and_text

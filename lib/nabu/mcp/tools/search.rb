@@ -219,6 +219,28 @@ module Nabu
                                 "the nabu-data xct/segmentation dataset (present-only word_grain " \
                                 "key when applied). Non-Tibetan queries or an unsynced module " \
                                 "degrade to plain search with a word_grain_note, never an error." },
+          exact: { type: "boolean", default: false,
+                   description: "Glyph-literal matching (text search only): the default fold matches " \
+                                "variant forms (学 finds 學); exact keeps only hits holding the query's " \
+                                "own glyphs." },
+          word: { type: "boolean", default: false,
+                  description: "Whole-word matching (text search only, composes with exact): the query " \
+                               "must land on a word boundary (ἦ finds ἦ, not ἦμαρ); refused for " \
+                               "spaceless CJK and kana." },
+          gold_only: { type: "boolean", default: false,
+                       description: "With lemma (not near): keep only gold, hand-verified lemma attestations; " \
+                                    "the silver and equivalence rows are left out." },
+          loans: { type: "string",
+                   description: "Loan-origin filter: only passages with a token borrowed from this code " \
+                                "(grc, hbo, arc, lat, egy — the Coptic Scriptorium layer); query or lemma." },
+          within: { type: "string",
+                    description: "Geo-radius filter \"LAT,LON,KM\" (59.86,17.64,50) over the find-locations " \
+                                 "sources assert (rundata); documents without coordinates fall out." },
+          fold: { type: "boolean", default: false,
+                  description: "Fold the marks that are consonants in Ugaritic and like transliterations: " \
+                               "ḫlm then also finds hlm and ḥlm (by default a hit keeps the consonants as " \
+                               "typed, the others counted in the note). Text query only." },
+          **SHAPE_SEARCH_SCHEMA,
           lect: { type: "string",
                   description: "Lect filter (nabu-lects module; query, lemma or near): keep only " \
                                "hits whose (language, source) resolves to this lect id or a more " \
@@ -368,10 +390,10 @@ module Nabu
       # The filters a scan walk honors — lemma: lang/license/source/axis and
       # the document filters (facets checked beside them).
       # const: argument vocabularies mirroring the CLI flags, not corpus claims
-      LEMMA_WALK_FILTERS = %i[lang license source from to place kind lect script date_basis].freeze
+      LEMMA_WALK_FILTERS = %i[lang license source from to place kind lect script date_basis loans within].freeze
       # const: the text walk's filter set (axis and facets checked beside it)
       TEXT_WALK_FILTERS = %i[lang license source from to place kind meter meter_pattern lect script
-                             date_basis].freeze
+                             date_basis loans within].freeze
 
       # The lanes of nabu_search that read the language alone (a stage in
       # `lang` is refused there in a sentence, never dropped); the text,
@@ -380,7 +402,10 @@ module Nabu
         "similar_to" => ->(args) { args["similar_to"] }, "sense" => ->(args) { !args["sense"].nil? },
         "translations" => ->(args) { args["translations"] == true },
         "annotations" => ->(args) { args["annotations"] == true }, "fuzzy" => ->(args) { args["fuzzy"] == true },
-        "gloss" => ->(args) { !args["gloss"].nil? && args["lemma"].nil? }
+        "gloss" => ->(args) { !args["gloss"].nil? && args["lemma"].nil? },
+        "charset" => ->(args) { !args["charset"].nil? }, "signset" => ->(args) { !args["signset"].nil? },
+        "the character filters" => ->(args) { %w[radical strokes char_component].any? { |key| !args[key].nil? } },
+        "gloss_lines" => ->(args) { args["gloss_lines"] == true }
       }.freeze
 
       private
@@ -463,6 +488,9 @@ module Nabu
         refuse_staged_lane!(args)
         return similar_neighbors(args) if args["similar_to"]
         return sense_search(args) unless args["sense"].nil?
+
+        shape = shape_lane(args)
+        return shape_search(shape, args) if shape
         raise InvalidArguments, "sense_gloss applies with sense only" if args["sense_gloss"] == true
         return translations_search(args) if args["translations"] == true
         return annotations_search(args) if args["annotations"] == true
@@ -494,6 +522,11 @@ module Nabu
         sort = search_sort(args, mode, near)
         walk = search_walk(args, near: near, words: words)
         offset, with_total = search_paging(args, walk: walk, near: near, words: words)
+        exact, word, gold_only = search_match_flags(args, term, mode, near: near, words: words, walk: walk,
+                                                                      with_total: with_total)
+        loans = string_arg(args, "loans")
+        within = search_within(args)
+        fold = search_fold(args, mode, near: near, walk: walk, with_total: with_total)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
         fulltext = search_index(mode) or return note(mode == :lemma ? LEMMA_REBUILDING_NOTE : REBUILDING_NOTE)
@@ -501,7 +534,7 @@ module Nabu
         filters = { lang: args["lang"], license: license, morph: morph, gloss: gloss, from: from, to: to,
                     place: place, kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern,
                     lect: lect, lects: lects, script: script, date_basis: date_basis, source: source,
-                    sources: sources }
+                    sources: sources, loans: loans, within: within, gold_only: gold_only }
         left_out = window_left_out(catalog, filters, include_restricted: include_restricted)
         if walk == :count
           return count_search(mode, term, catalog: catalog, fulltext: fulltext,
@@ -515,7 +548,7 @@ module Nabu
         plain = mode == :text && near.nil? && walk.nil? && !words
         by_work = search_by_work?(args, plain)
         tier_scope = lane_tier_scope(args, source, catalog, bounded: !plain)
-        precedence = plain && Query::Precedence.phrase(term, args["lang"])
+        precedence = plain && !exact && !word && Query::Precedence.phrase(term, args["lang"])
         fetch = (offset + limit + 1) *
                 [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
         # The hits past the page are read for the rule only: on a ranked
@@ -532,7 +565,8 @@ module Nabu
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
                                  source: source, sources: sources, scan: walk == :scan, sort: sort,
                                  exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES,
-                                 tier_scope: tier_scope)
+                                 tier_scope: tier_scope, exact: exact, word: word, gold_only: gold_only,
+                                 loans: loans, within: within, fold: fold)
         admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
         results = results.select(&admit) if admit
         ordered = precedence && (rank_note.nil? || searcher.phrase_lead)
@@ -1074,14 +1108,16 @@ module Nabu
           @counter = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
           @counter.tier_scope = @total_tier
           return @counter.count(term, **filters.slice(:lang, :license, :morph, :gloss, :source, :sources,
-                                                      :from, :to, :place, :lect, :script, :date_basis),
+                                                      :from, :to, :place, :lect, :script, :date_basis,
+                                                      :loans, :within),
+                                      gold_only: filters[:gold_only] == true,
                                       facets: facets.empty? ? nil : facets, exclude: exclude)
         end
 
         @counter = Query::Search.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
         @counter.tier_scope = @total_tier
         @counter.count(term, **filters.slice(:lang, :license, :from, :to, :place, :meter, :meter_pattern,
-                                             :lect, :script, :date_basis, :source, :sources),
+                                             :lect, :script, :date_basis, :source, :sources, :loans, :within),
                              facets: facets.empty? ? nil : facets)
       end
 
@@ -1114,7 +1150,8 @@ module Nabu
       # source, license, limit, count and include_restricted only.
       def morph_walk_search(args)
         others = %w[near gloss sense translations annotations fuzzy similar_to scan from to century place kind
-                    facets meter lect script sort words by_work].select { |key| !args[key].nil? && args[key] != false }
+                    facets meter lect script sort words by_work exact word gold_only loans within fold]
+                 .select { |key| !args[key].nil? && args[key] != false }
         unless others.empty?
           raise InvalidArguments, "morph without lemma composes with lang, source, license, limit and count " \
                                   "only — not #{others.join(', ')}"
@@ -1246,6 +1283,50 @@ module Nabu
       # Search#script_code.
       def search_script(args) = string_arg(args, "script")
 
+      # [exact, word, gold_only], each refused where the command line
+      # refuses its flag: exact and word filter the words of a plain text
+      # query (not near, words, scan or a count); gold_only narrows a
+      # lemma page (not near).
+      def search_match_flags(args, term, mode, near:, words:, walk:, with_total:)
+        exact = args["exact"] == true
+        word = args["word"] == true
+        gold_only = args["gold_only"] == true
+        if exact || word
+          named = [("exact" if exact), ("word" if word)].compact.join(" and ")
+          if mode != :text || near || words || walk || with_total
+            raise InvalidArguments, "#{named} filter the words of a plain text query — not lemma, near, words, " \
+                                    "scan, count or total"
+          end
+          message = (Query::Search.word_refusal_for(term) if word)
+          raise InvalidArguments, message if message
+        end
+        if gold_only && (mode != :lemma || near)
+          raise InvalidArguments, "gold_only narrows a lemma search to its gold rows — it needs lemma, not near"
+        end
+
+        [exact, word, gold_only]
+      end
+
+      # The consonant fold (the CLI's --fold): a text query's page or scan
+      # only, as Query::Search takes it.
+      def search_fold(args, mode, near:, walk:, with_total:)
+        return false unless args["fold"] == true
+        return true if mode == :text && near.nil? && walk != :count && !with_total
+
+        raise InvalidArguments, "fold reads the consonants of a text query's hits — not lemma, near, count or total"
+      end
+
+      # The geo-radius filter "LAT,LON,KM" as three numbers, or nil — the
+      # ranges Query::Search#within_spec enforces, refused here in words.
+      def search_within(args)
+        spec = string_arg(args, "within") or return nil
+        lat, lon, km = values = spec.split(",").map { |part| Float(part.strip, exception: false) }
+        return values if values.size == 3 && values.none?(&:nil?) && lat.abs <= 90 && lon.abs <= 180 && km.positive?
+
+        raise InvalidArguments, "within takes \"LAT,LON,KM\" — latitude −90..90, longitude −180..180, a positive " \
+                                "radius in km (59.86,17.64,50) — got #{spec.inspect}"
+      end
+
       # The sort arg: "date" orders lemma hits oldest first
       # (Query::LemmaSearch sort: :date) — lemma only, a page (not near,
       # scan or count).
@@ -1270,12 +1351,12 @@ module Nabu
                      from: nil, to: nil, place: nil, kind: nil, facets: nil, meter: nil, meter_pattern: nil,
                      words: false, lect: nil, lects: nil, script: nil, date_basis: nil, gloss: nil,
                      source: nil, sources: nil, scan: false, sort: nil, exclude: [], tier_scope: nil, snippets: true,
-                     reach: 1)
+                     reach: 1, exact: false, word: false, gold_only: false, loans: nil, within: nil, fold: false)
         # kind is one more named facet (the CLI's facet_filters shape); an
         # explicit kind arg wins over a facets "kind" key.
         facets = (facets || {}).merge(kind ? { "kind" => kind } : {})
         documents = { from: from, to: to, place: place, facets: facets.empty? ? nil : facets, lect: lect,
-                      script: script, date_basis: date_basis }
+                      script: script, date_basis: date_basis, loans: loans, within: within }
         results, searcher =
           if near
             searcher = Query::Proximity.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
@@ -1292,7 +1373,7 @@ module Nabu
             walk = scan ? { walk_ceiling: nil } : {}
             [searcher.run(term, lang: lang, license: license, limit: limit, morph: morph, gloss: gloss,
                                 source: source, sources: sources, sort: sort, exclude: exclude, **documents,
-                                **walk), searcher]
+                                gold_only: gold_only, **walk), searcher]
           elsif scan
             searcher = Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
             searcher.tier_scope = tier_scope
@@ -1300,7 +1381,7 @@ module Nabu
                                      from: from, to: to, place: place, script: script, date_basis: date_basis,
                                      facets: facets.empty? ? nil : facets, meter: meter,
                                      meter_pattern: meter_pattern, lect: lect, source: source,
-                                     sources: sources), searcher]
+                                     sources: sources, loans: loans, within: within, fold: fold), searcher]
           else
             searcher = Query::Search.new(catalog: catalog, fulltext: fulltext,
                                          tibetan_words: words ? tibetan_words_seam : nil,
@@ -1310,13 +1391,20 @@ module Nabu
                                 from: from, to: to, place: place, script: script, date_basis: date_basis,
                                 facets: facets.empty? ? nil : facets,
                                 meter: meter, meter_pattern: meter_pattern, words: words, lect: lect,
-                                source: source, sources: sources, snippets: snippets, reach: reach), searcher]
+                                source: source, sources: sources, snippets: snippets, reach: reach,
+                                exact: exact, word: word, loans: loans, within: within, fold: fold), searcher]
           end
         rank_note = searcher.respond_to?(:rank_note) ? searcher.rank_note : nil
         meter_note = searcher.respond_to?(:meter_note) ? searcher.meter_note : nil
         words_note = searcher.respond_to?(:words_note) ? searcher.words_note : nil
         word_grain = searcher.respond_to?(:word_grain) ? searcher.word_grain : nil
         place_note = searcher.respond_to?(:place_note) ? searcher.place_note : nil
+        # the query's script reading and the consonants set aside ride the
+        # same free-text note clause (no new key)
+        reading = %i[script_note consonant_note].filter_map do |name|
+          searcher.public_send(name) if searcher.respond_to?(name)
+        end
+        place_note = [*reading, place_note].compact.join(" — ") unless reading.empty?
         date_note = (lemma_date_note(searcher.undated_count, results) if sort)
         [results, searcher.incomplete_hint, rank_note, meter_note, words_note, word_grain, place_note, date_note,
          searcher]

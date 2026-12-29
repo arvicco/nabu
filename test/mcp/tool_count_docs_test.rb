@@ -11,21 +11,28 @@ module MCP
   class ToolCountDocsTest < Minitest::Test
     ROOT = File.expand_path("../..", __dir__)
     WORDS = %w[zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen
-               fifteen sixteen seventeen eighteen nineteen twenty twenty-one].freeze
+               fifteen sixteen seventeen eighteen nineteen twenty twenty-one twenty-two twenty-three
+               twenty-four].freeze
 
     def tools = Nabu::MCP::Tools::TOOLS.keys
     def count_word = WORDS.fetch(tools.size)
 
     # [file, pattern capturing the count word] — every live statement of
-    # the count (dated history, such as news posts, is left as written).
+    # the count (dated history, such as news posts and the changelog's
+    # dated counts, is left as written). The other documents name the
+    # tool list instead of counting it, so a new tool changes one sentence.
     PLACES = [
-      ["docs/mcp.md", /It exposes ([\w-]+) tools/],
-      ["docs/mcp.md", /^## 2\. The ([\w-]+) tools$/],
-      ["docs/README.md", /the ([\w-]+) tools, the restricted-source stance/],
-      ["README.md", /The read-only MCP server — ([\w-]+) tools/],
-      ["docs/library.md", /\*\*MCP server\*\* \(\*\*([\w-]+) read-only tools\*\*/],
-      ["docs/architecture.md", %r{under `mcp/tools/`\): ([\w-]+) read-only tools}]
+      ["docs/mcp.md", /It exposes ([\w-]+) tools/]
     ].freeze
+
+    COUNTLESS = %w[README.md docs/README.md docs/library.md docs/architecture.md].freeze
+
+    def test_the_other_documents_name_the_tools_without_counting_them
+      pattern = /\b(?:#{WORDS.drop(10).join('|')}) (?:read-only )?tools\b/i
+      COUNTLESS.each do |file|
+        refute_match pattern, File.read(File.join(ROOT, file)), "#{file} counts the tools again"
+      end
+    end
 
     def test_every_written_count_is_the_registrys
       PLACES.each do |file, pattern|

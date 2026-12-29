@@ -6,7 +6,7 @@ require "stringio"
 # EdhEpidocParser unit tests against the three real EDH fixtures (P17-2,
 # .docs/surveys/edh-survey.md §5 fixture plan). Every expected string below is derived
 # from the fixture bytes under the policy in the parser header: expansions
-# read EXPANDED, supplied read through, gap → "[…]" (a gap-only line is not
+# read EXPANDED, supplied read through in Leiden brackets ([ ]), gap → "[…]" (a gap-only line is not
 # citable), <del> KEPT in ⟦…⟧ (the per-source damnatio divergence), line =
 # passage, textpart-relative line numbering in the urn, per-passage language
 # by script (the langUsage header lies — survey §1).
@@ -65,13 +65,14 @@ class EdhEpidocParserTest < Minitest::Test
     doc = parse80825
     line1 = doc.passages[0]
     assert_equal "#{HD80825_URN}:1", line1.urn
-    assert_equal "Severus", line1.text
+    assert_equal "Severu[s]", line1.text
+    assert_equal ["seuerus"], line1.text_normalized.scan(/\p{L}+/), "the bracket never splits the indexed word"
     assert_equal 1, line1.annotations.dig("leiden", "supplied_chars")
   end
 
   def test_supplied_expansions_expand_inside_the_restoration
     line2 = parse80825.passages[1]
-    assert_equal "votum solvit libens merito", line2.text
+    assert_equal "votum [solvit libens merito]", line2.text
     assert_equal "solvitlibensmerito".size, line2.annotations.dig("leiden", "supplied_chars")
   end
 

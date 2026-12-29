@@ -16,7 +16,11 @@ module Nabu
     # precision marker where a lane records one, and the VERBATIM
     # upstream dating string (date_raw) — the honesty column that lets a
     # consumer see what the normalization was made from. An open-ended
-    # bound stays empty; nothing is ever invented.
+    # bound stays empty; nothing is ever invented. Date_Class says what
+    # the years date (document_axes.date_class): the text's composition,
+    # the artifact/witness, or a print edition — the catalogue keeps an
+    # edition year only where nothing else dates the text, and without
+    # the class a consumer would read it as a dating (NOTES).
     #
     # == The license slice (owner ruling 2026-08-11)
     #
@@ -36,7 +40,25 @@ module Nabu
     # on a re-derive once ruled.
     class DocumentDatesBuilder
       FILENAME = "document-dates.csv"
-      COLUMNS = %w[ID URN Not_Before Not_After Precision Date_Raw Source].freeze
+      COLUMNS = %w[ID URN Not_Before Not_After Precision Date_Class Date_Raw Source].freeze
+
+      # A row written before the catalogue required the class reads as the
+      # artifact date it then meant (migration 059).
+      ARTIFACT_CLASS = "artifact"
+
+      NOTES = <<~NOTES.strip
+        ## What a date is a date of (`Date_Class`)
+
+        Every row says what its years date. `composition`: when the text was
+        composed or written by its author, as the source or an attributed
+        authority states it. `artifact`: the date the source asserts of the
+        object or witness itself (a tablet, an inscription, a manuscript, a
+        dated charter). `edition`: the year of the printed edition the text
+        was taken from, carried only where nothing else dates the text; it
+        dates the print, never the composition, and a nineteenth-century
+        year on a classical text is an edition year of this kind. Filter on
+        the class before reading the years as a dating of the text.
+      NOTES
 
       PUBLISHABLE_LICENSE_CLASSES = %w[open attribution].freeze
 
@@ -63,7 +85,8 @@ module Nabu
           recipe: recipe(digest),
           citations: citations(published_slugs),
           evaluation: census,
-          overview: OVERVIEW
+          overview: OVERVIEW,
+          notes: NOTES
         )
       end
 
@@ -71,7 +94,7 @@ module Nabu
 
       def published_rows(catalog)
         sources = catalog[:sources].select_hash(:id, %i[slug license_class])
-        state = { rows: [], excluded: Hash.new(0), slugs: {}, dated: 0,
+        state = { rows: [], excluded: Hash.new(0), slugs: {}, dated: 0, classes: Hash.new(0),
                   seq: Hash.new(0), sha: Digest::SHA256.new }
         each_dated_row(catalog) do |row|
           state[:dated] += 1
@@ -84,7 +107,8 @@ module Nabu
           publish(state, row, slug)
         end
         census = { "dated_axis_rows" => state[:dated], "published_rows" => state[:rows].size,
-                   "excluded_rows" => state[:excluded].sort_by { |reason, _| reason.to_s }.to_h }
+                   "excluded_rows" => state[:excluded].sort_by { |reason, _| reason.to_s }.to_h,
+                   "published_rows_by_date_class" => state[:classes].sort.to_h }
         [state[:rows], census, state[:slugs].keys.sort, state[:sha].hexdigest]
       end
 
@@ -97,7 +121,8 @@ module Nabu
           .where(withdrawn: false)
           .select(Sequel[:documents][:urn], Sequel[:documents][:source_id],
                   Sequel[:document_axes][:not_before], Sequel[:document_axes][:not_after],
-                  Sequel[:document_axes][:precision], Sequel[:document_axes][:date_raw])
+                  Sequel[:document_axes][:precision], Sequel[:document_axes][:date_raw],
+                  Sequel.function(:coalesce, Sequel[:document_axes][:date_class], ARTIFACT_CLASS).as(:date_class))
           .order(Sequel[:documents][:urn], Sequel[:document_axes][:id])
           .paged_each(&)
       end
@@ -109,11 +134,13 @@ module Nabu
         state[:slugs][slug] = true
         seq = (state[:seq][row[:urn]] += 1)
         id = seq == 1 ? CsvWriter.mint_id(row[:urn]) : CsvWriter.mint_id(row[:urn], seq.to_s)
+        state[:classes][row[:date_class]] += 1
         state[:sha] << [row[:urn], row[:not_before], row[:not_after],
-                        row[:precision], row[:date_raw]].join("\x1f") << "\n"
+                        row[:precision], row[:date_class], row[:date_raw]].join("\x1f") << "\n"
         state[:rows] << { "ID" => id, "URN" => row[:urn],
                           "Not_Before" => row[:not_before], "Not_After" => row[:not_after],
-                          "Precision" => row[:precision], "Date_Raw" => row[:date_raw],
+                          "Precision" => row[:precision], "Date_Class" => row[:date_class],
+                          "Date_Raw" => row[:date_raw],
                           "Source" => slug }
       end
 
@@ -126,7 +153,8 @@ module Nabu
       end
 
       def recipe(digest)
-        "document-dates v1: project dated document_axes rows at URN grain, license classes " \
+        "document-dates v2: project dated document_axes rows at URN grain with their date_class " \
+          "(artifact | composition | edition; silver estimates never), license classes " \
           "#{PUBLISHABLE_LICENSE_CLASSES.join('+')} only, ordered (urn, axis row); " \
           "published-slice sha256=#{digest}"
       end

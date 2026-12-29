@@ -48,7 +48,7 @@ class DocumentDatesBuilderTest < Minitest::Test
     Dir.mktmpdir do |dir|
       result = build!(dir)
       table = CSV.read(File.join(dir, "document-dates.csv"), headers: true)
-      assert_equal %w[ID URN Not_Before Not_After Precision Date_Raw Source], table.headers
+      assert_equal %w[ID URN Not_Before Not_After Precision Date_Class Date_Raw Source], table.headers
       assert_equal %w[urn:nabu:alpha:d1 urn:nabu:alpha:d2], table.map { |row| row["URN"] },
                    "dated publishable rows only — the odbl slice and undated rows never appear"
       first = table.first
@@ -72,6 +72,31 @@ class DocumentDatesBuilderTest < Minitest::Test
       table = CSV.read(File.join(dir, "document-dates.csv"), headers: true)
       refute_includes table.map { |row| row["URN"] }, "urn:nabu:alpha:d3"
       assert_equal 3, result.evaluation["dated_axis_rows"], "the estimate is not even censused as a dated row"
+    end
+  end
+
+  # The catalogue separates a text's composition date from the object's
+  # (artifact) date and from a print edition's year; a published year
+  # without its class would pass an edition year off as a dating. One
+  # row of each class publishes with the class beside it.
+  def test_every_row_carries_its_date_class
+    { "urn:nabu:alpha:c1" => [-30, -19, "composition"], "urn:nabu:alpha:e1" => [1881, 1881, "edition"] }
+      .each do |urn, (not_before, not_after, date_class)|
+        doc = Nabu::Store::Document.create(source_id: @alpha.id, urn: urn, title: urn, language: "la",
+                                           content_sha256: "x", revision: 1)
+        @catalog[:document_axes].insert(document_id: doc.id, not_before: not_before, not_after: not_after,
+                                        date_raw: date_class, axis_source: "alpha", date_class: date_class)
+      end
+    Dir.mktmpdir do |dir|
+      result = build!(dir)
+      table = CSV.read(File.join(dir, "document-dates.csv"), headers: true)
+      classes = table.to_h { |row| [row["URN"], row["Date_Class"]] }
+      assert_equal({ "urn:nabu:alpha:c1" => "composition", "urn:nabu:alpha:d1" => "artifact",
+                     "urn:nabu:alpha:d2" => "artifact", "urn:nabu:alpha:e1" => "edition" }, classes)
+      assert_match(/document-dates v2: .*date_class/, result.recipe)
+      assert_match(/edition/, result.notes, "the README says what each class means")
+      assert_equal({ "artifact" => 2, "composition" => 1, "edition" => 1 },
+                   result.evaluation["published_rows_by_date_class"])
     end
   end
 

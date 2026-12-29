@@ -154,7 +154,8 @@ module UI
       assert_includes js, "api(\"concord\""
       assert_includes js, "text/tab-separated-values"
       assert_includes js, "URL.createObjectURL"
-      assert_match(/class: "kwic-meta", role: "cell" \}, labelStrip\(row\)/, js, "each line carries the label strip")
+      assert_match(/class: "kwic-meta", role: "cell" \}, labelStrip\(row, narrow\)/, js,
+                   "each line carries the label strip, its labels narrowing the lines")
       css = read("app.css")
       assert_includes css, ".kwic"
       assert_match(/\.kwic \.left[^}]*text-align: right/, css)

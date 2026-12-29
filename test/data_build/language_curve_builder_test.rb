@@ -75,6 +75,24 @@ class LanguageCurveBuilderTest < Minitest::Test
     end
   end
 
+  # One language, one code: a language its sources tag with two spellings
+  # (eng and en, la and lat) publishes under the lect registry's code, its
+  # rows summed, and the manifest names each folded spelling.
+  def test_two_spellings_of_one_language_publish_under_the_registry_code
+    curve("eng", 19, "artifact", @perseus, 1, 7)
+    curve("en", 19, "artifact", @perseus, 2, 3)
+    curve("la", 1, "composition", @perseus, 5, 50)
+    Dir.mktmpdir do |dir|
+      result = build!(dir)
+      rows = table(dir).map { |row| row.values_at("Language_ID", "Century", "Documents", "Passages") }
+      assert_includes rows, %w[en 19 3 10]
+      assert_includes rows, %w[lat 1 15 950]
+      refute(rows.any? { |language, *| %w[eng la].include?(language) })
+      assert_equal({ "eng" => "en", "la" => "lat" }, result.evaluation["language_codes_folded"])
+      assert_match(/language-curve v2: .*registry code/, result.recipe)
+    end
+  end
+
   def test_the_recipe_digest_tracks_the_published_slice
     Dir.mktmpdir do |dir|
       first = build!(dir).recipe

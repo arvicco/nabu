@@ -276,10 +276,10 @@ steps:
       {"jsonrpc":"2.0","id":2,"method":"tools/list"}
     claim:
       page: docs/mcp.md
-      quote: "## 2. The twenty-one tools"
+      quote: "It exposes twenty-four tools"
     expect:
       exit: 0
-      mcp_tools: 21
+      mcp_tools: 24
 
   - id: mcp-user-scope
     run: cd / && BUNDLE_GEMFILE={root}/Gemfile bundle exec {root}/bin/nabu mcp

@@ -1,0 +1,229 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "json"
+require "open3"
+require "tmpdir"
+require "uri"
+
+module UI
+  # The Search and Concordance screens (searchScreen, concordScreen in
+  # app.js): the part of the library, the lemma, the count and the count by
+  # century offered as controls, the concordance's filters beside a lemma,
+  # and a click on a result's label as that filter. The pages' script runs
+  # under a stand-in for the browser's document (search_screen_harness.js);
+  # each call it makes is answered by the REAL route over a seeded library,
+  # and the test checks the call the page made as well as what it drew.
+  class SearchConcordScreensTest < Minitest::Test
+    include StoreTestDB
+
+    Request = Nabu::MCP::HttpTransport::Request
+    HARNESS = File.expand_path("search_screen_harness.js", __dir__)
+    APP_JS = File.join(Nabu::UI::App::PUBLIC_DIR, "app.js")
+    LETTER = "urn:nabu:oracc:letter"
+    AENEID = "urn:cts:latinLit:phi0690.phi003.perseus-lat2"
+    LATER = "urn:cts:latinLit:test.later.perseus-lat2"
+
+    def setup
+      @catalog = store_test_db
+      @fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+      seed
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, lects: LabelRegistry.lects,
+                                   lect_override_tiers: { "oracc" => { "akk" => "approximation" } })
+      @app = Nabu::UI::App.new(tools: tools, port: 8790)
+    end
+
+    def teardown
+      @fulltext.disconnect
+    end
+
+    def seed
+      oracc = source("oracc", "open")
+      perseus = source("perseus-latin", "attribution")
+      letter = document(oracc, LETTER, "akk", "ana belija qibima")
+      @catalog[:document_facets].insert(document_id: letter.id, facet: "lect", value: "akk:ob", raw: "override:oracc")
+      @catalog[:document_facets].insert(document_id: letter.id, facet: "kind", value: "letter")
+      @catalog[:document_axes].insert(document_id: letter.id, not_before: -1800, not_after: -1750,
+                                      date_class: "artifact", axis_source: "test", place_name: "Sippar")
+      aeneid = document(perseus, AENEID, "lat", "arma virumque cano")
+      @catalog[:document_axes].insert(document_id: aeneid.id, not_before: -29, not_after: -19,
+                                      date_class: "composition", axis_source: "test")
+      later = document(perseus, LATER, "lat", "arma tenent")
+      @catalog[:document_axes].insert(document_id: later.id, not_before: 50, not_after: 150,
+                                      date_class: "composition", axis_source: "test")
+    end
+
+    def source(slug, license_class)
+      Nabu::Store::Source.create(slug: slug, name: slug, adapter_class: "TestAdapter", license_class: license_class,
+                                 enabled: true)
+    end
+
+    def document(source, urn, language, line)
+      doc = Nabu::Store::Document.create(source_id: source.id, urn: urn, title: urn.split(":").last,
+                                         language: language, content_sha256: "x", revision: 1)
+      Nabu::Store::Passage.create(document_id: doc.id, urn: "#{urn}:1.1", sequence: 1, language: language,
+                                  text: line, text_normalized: Nabu::Normalize.search_form(line, language: language),
+                                  annotations_json: "{}", content_sha_raw: "x", revision: 1)
+      doc
+    end
+
+    # The real route's answer to +args+ (the envelope the page reads).
+    def answer(route, args)
+      request = Request.new(verb: "POST", path: "/api/#{route}", body: JSON.generate(args),
+                            headers: { "host" => "127.0.0.1:8790", "content-type" => "application/json" })
+      JSON.parse(@app.call(request).body)
+    end
+
+    # +scenarios+: name → [address, the calls the page is expected to make
+    # in order — { route => arguments }, or [[route, arguments], …] when a
+    # route is called twice]. Each expected call is answered by the real
+    # route.
+    def drawn(scenarios)
+      skip "node is not installed" unless system("node", "--version", out: File::NULL, err: File::NULL)
+      prepared = scenarios.transform_values do |(address, expected)|
+        answers = Hash.new { |hash, route| hash[route] = [] }
+        expected.each { |route, args| answers[route] << answer(route, args) }
+        { address: address, answers: answers }
+      end
+      Dir.mktmpdir("nabu-search-screen") do |dir|
+        path = File.join(dir, "scenarios.json")
+        File.write(path, JSON.generate(prepared))
+        out, err, status = Open3.capture3("node", HARNESS, APP_JS, path)
+        assert status.success?, "the harness ran app.js: #{err}"
+        result = JSON.parse(out)
+        scenarios.each do |name, (_, expected)|
+          calls = result.fetch(name).fetch("calls").map { |call| [call.fetch("route"), call.fetch("body")] }
+          assert_equal expected.to_a, calls, "#{name}: the calls the page made"
+        end
+        result
+      end
+    end
+
+    def params(href)
+      URI.decode_www_form(href.split("?", 2).last.to_s).to_h
+    end
+
+    def link(screen, text)
+      screen.fetch("links").find { |l| l.fetch("text") == text } or flunk "no link #{text.inspect} on the screen"
+    end
+
+    def selected(screen, name)
+      screen.fetch("choices").fetch(name).find { |o| o.fetch("selected") }&.fetch("value")
+    end
+
+    def test_search_offers_the_part_of_the_library_the_lemma_and_the_counts
+      screen = drawn("hits" => ["search?q=virumque&tier=all&lang=lat",
+                                { "search" => { "query" => "virumque", "lang" => "lat", "tier" => "all",
+                                                "limit" => 20 } }]).fetch("hits")
+
+      assert_equal(["", "print", "all"], screen.fetch("choices").fetch("tier").map { |o| o.fetch("value") })
+      assert_equal "all", selected(screen, "tier")
+      assert_equal(["", "lemma"], screen.fetch("choices").fetch("mode").map { |o| o.fetch("value") })
+      assert_equal(["", "count", "century"], screen.fetch("choices").fetch("show").map { |o| o.fetch("value") })
+      assert_includes screen.fetch("fields"), "century"
+      assert_includes screen.fetch("fields"), "kind"
+      assert_includes screen.fetch("text"), "arma virumque cano"
+    end
+
+    def test_search_counts_and_counts_by_century
+      out = drawn(
+        "count" => ["search?q=arma&show=count",
+                    { "search" => { "query" => "arma", "count" => true, "limit" => 20 } }],
+        "by century" => ["search?q=arma&show=century&lang=lat",
+                         { "concord" => { "query" => "arma", "lang" => "lat", "by_century" => true, "limit" => 1 } }],
+        "lemma by century" => ["search?q=pietas&mode=lemma&show=century&lang=lat:cla", {}],
+        "lemma" => ["search?q=cano&mode=lemma&kind=literary&century=-1",
+                    { "search" => { "lemma" => "cano", "kind" => "literary", "century" => -1, "limit" => 20 } }]
+      )
+
+      count = out.fetch("count").fetch("text")
+      assert_includes count, "2 matching passages"
+      assert_includes count, "nabu search arma --count", "the command line's own count"
+      refute_includes count, "--limit", "a count has no page size"
+      assert_equal({ "q" => "arma" }, params(link(out.fetch("count"), "Read the passages →").fetch("href")))
+      century = out.fetch("by century").fetch("text")
+      assert_includes century, "Documents holding the words, by century"
+      assert_includes century, "1st c. BCE"
+      assert_includes century, "2 dated documents hold the words"
+      lemma = link(out.fetch("lemma by century"), "pietas →").fetch("href")
+      assert_equal "#lemma?w=pietas&lang=lat", lemma, "a lemma's centuries are the Lemma screen's"
+    end
+
+    # A click on a hit's language, date, kind or place keeps only the hits
+    # that share it; the arrow beside the language and the place opens the
+    # card. The other filters of the search stay.
+    def test_a_hits_labels_narrow_the_search
+      expected = { "search" => { "query" => "belija", "tier" => "all", "limit" => 20 } }
+      screen = drawn("letter" => ["search?q=belija&tier=all", expected]).fetch("letter")
+
+      language = params(link(screen, "Old Babylonian Akkadian").fetch("href"))
+      assert_equal({ "q" => "belija", "tier" => "all", "lang" => "akk:ob" }, language)
+      date = screen.fetch("links").find { |l| l.fetch("text").start_with?("1800") } or flunk "no date link"
+      assert_equal "-18", params(date.fetch("href")).fetch("century")
+      assert_equal "letter", params(link(screen, "letter").fetch("href")).fetch("kind")
+      assert_equal "Sippar", params(link(screen, "Sippar").fetch("href")).fetch("place")
+      arrows = screen.fetch("links").select { |l| l.fetch("classes") == "lab-card" }.map { |l| l.fetch("href") }
+      assert_equal ["#language?code=akk", "#place?q=Sippar"], arrows
+    end
+
+    # A date spanning two centuries narrows by its years, never a century.
+    def test_a_date_over_two_centuries_narrows_by_its_years
+      screen = drawn("later" => ["search?q=tenent", { "search" => { "query" => "tenent", "limit" => 20 } }])
+               .fetch("later")
+      date = screen.fetch("links").find { |l| l.fetch("text").start_with?("50") } or flunk "no date link"
+      narrowed = params(date.fetch("href"))
+      assert_equal %w[50 150], narrowed.values_at("from", "to")
+      refute narrowed.key?("century")
+    end
+
+    def test_the_concordance_takes_a_lemma_with_its_filters_and_its_lines_narrow
+      out = drawn(
+        "lemma" => ["concord?q=cano&mode=lemma&lang=lat&source=perseus-latin&century=-1&place=Roma&kind=literary" \
+                    "&tier=all",
+                    { "concord" => { "lemma" => "cano", "limit" => 25, "lang" => "lat", "source" => "perseus-latin",
+                                     "place" => "Roma", "kind" => "literary", "tier" => "all", "century" => -1 } }],
+        "lines" => ["concord?q=belija&page=2&sort=right1",
+                    { "concord" => { "query" => "belija", "limit" => 25, "offset" => 25, "sort" => "right1" } }],
+        "first page" => ["concord?q=belija", { "concord" => { "query" => "belija", "limit" => 25 } }]
+      )
+
+      lemma = out.fetch("lemma")
+      assert_equal "lemma", selected(lemma, "mode")
+      assert_equal "all", selected(lemma, "tier")
+      assert_includes lemma.fetch("fields"), "place"
+      assert_includes lemma.fetch("fields"), "kind"
+      line = out.fetch("first page")
+      language = params(link(line, "Old Babylonian Akkadian").fetch("href"))
+      assert_equal({ "q" => "belija", "lang" => "akk:ob" }, language, "a narrowed concordance starts at its first page")
+    end
+
+    # The source card (Holdings) carries the source's status line from the
+    # status route: when it was last read and what the last upstream check
+    # found.
+    def test_the_source_card_carries_its_status_line
+      @catalog[:sources].where(slug: "perseus-latin").update(last_sync_at: Time.utc(2026, 12, 20, 10))
+      calls = [["list", { "browse" => "card", "source" => "perseus-latin" }],
+               ["status", { "source" => "perseus-latin" }]]
+      text = drawn("card" => ["source?slug=perseus-latin", calls]).fetch("card").fetch("text")
+
+      assert_includes text, "Last read from upstream 2026-12-20"
+      assert_includes text, "Upstream not checked yet"
+    end
+
+    # The People card lists the works the library holds by an author of
+    # that name, from the works route.
+    def test_the_people_card_lists_the_authors_works
+      aeneid = @catalog[:documents].where(urn: AENEID).get(:id)
+      @catalog[:document_facets].insert(document_id: aeneid, facet: "author", value: "Vergil")
+      Nabu::Store::WorkRegistry.rebuild!(catalog: @catalog,
+                                         declared: Nabu::Store::WorkRegistry::Declared.new(holders: []))
+      calls = { "entity" => { "name" => "Vergil", "limit" => 30 }, "works" => { "author" => "Vergil", "limit" => 20 } }
+      screen = drawn("person" => ["entity?name=Vergil", calls]).fetch("person")
+
+      assert_includes screen.fetch("text"), "Works by Vergil held"
+      read = screen.fetch("links").find { |l| l.fetch("href").to_s.start_with?("#read?") } or flunk "no Read link"
+      assert_equal AENEID, params(read.fetch("href")).fetch("urn"), "a work held once opens in Read"
+    end
+  end
+end

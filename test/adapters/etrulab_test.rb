@@ -60,7 +60,7 @@ class EtrulabTest < Minitest::Test
   end
 
   def test_the_apparatus_alternative_stays_out_of_the_text
-    assert_equal "[…] ceicna av · selcia · ril · LX", parse("urn:nabu:etrulab:cie_27").first.text
+    assert_equal "[…] [ceicna] av · selcia · ril · LX", parse("urn:nabu:etrulab:cie_27").first.text
   end
 
   def test_latin_and_forged_records

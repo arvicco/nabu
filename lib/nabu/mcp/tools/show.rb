@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../query/root_link"
+
 # Nabu::MCP::Tools — the nabu_show tool. A partial of
 # lib/nabu/mcp/tools.rb, the registry that loads it.
 module Nabu
@@ -19,6 +21,10 @@ module Nabu
       # listing cap).
       # const: a render cap, not a corpus census
       SHOW_CONTEXT_CAP = 99
+
+      SHOW_ROOTS_UNBUILT_NOTE = "the root keys are not built in this catalogue yet — they come with the next " \
+                                "refresh of the derived tables once a dictionary shelf with a keyed root rule " \
+                                "(Lane's Lexicon) is held"
 
       SHOW_DESCRIPTION =
         "Read the nabu corpus by urn: one passage, a whole document, an inclusive range, or " \
@@ -109,6 +115,12 @@ module Nabu
                                  "{headword, gloss} resolved against the sense shelf (an id the " \
                                  "shelf lacks is absent from the map). A source with no ruled " \
                                  "token senses answers a top-level `senses_note` instead." },
+          roots: { type: "boolean", default: false,
+                   description: "Add each shown Quranic passage's token roots (the CLI's show --roots): a " \
+                                "passage record gains a present-only `roots` list — one row per root-bearing " \
+                                "token (form, root, its Arabic form, the dictionary heading(s) it reaches, how " \
+                                "many entries, the first entry's urn). Other sources, or unbuilt root keys, " \
+                                "answer a top-level `roots_note`." },
           context: { type: "integer", minimum: 1, maximum: SHOW_CONTEXT_CAP,
                      description: "On a passage urn: also list the N lines before and after it " \
                                   "(`window`: anchor, passages in document order, more_before, " \
@@ -126,6 +138,8 @@ module Nabu
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         bound = clamp(args["max_passages"], default: SHOW_DEFAULT_MAX_PASSAGES, max: SHOW_MAX_PASSAGES_CAP)
         include_restricted = args["include_restricted"] == true
+        raise InvalidArguments, "roots reads the passage's own tokens — not beside parallel" if
+          args["roots"] == true && args["parallel"] == true
         return show_parallel(catalog, urn, args, bound, include_restricted) if args["parallel"] == true
 
         query = Query::Show.new(catalog: catalog, pleiades: @pleiades, tibetan_words: @tibetan_words,
@@ -149,6 +163,7 @@ module Nabu
         payload = window_payload(query, result, payload, args["context"]) unless args["context"].nil?
         payload = segmented_payload(query, result, payload) if args["segmented"] == true
         payload = senses_payload(catalog, result, payload) if args["senses"] == true
+        payload = roots_payload(catalog, result, payload) if args["roots"] == true
         # Owner notes ride BY DEFAULT (P24-1: "your own library metadata is
         # useful context") — and only here, after the withhold gate, so a
         # note can never leak a withheld text's content frame.
@@ -545,6 +560,45 @@ module Nabu
         payload.merge(sense_entries: entries.sort_by { |id, _| [id.to_i, id] }.to_h do |id, entry|
           [id, { headword: entry.headword, gloss: entry.gloss }]
         end)
+      end
+
+      # nabu_show `roots` (the CLI's show --roots, Query::RootLink): each
+      # shown passage's root-bearing tokens (the Quranic sources), each
+      # root stepped to the Arabic dictionary shelf — the heading it is
+      # filed under, how many entries it reaches and the first one's urn.
+      # A source with no declared root scheme, or root keys not built: one
+      # top-level `roots_note`.
+      def roots_payload(catalog, result, payload)
+        unless result.respond_to?(:source_slug) && Query::RootLink.scheme_for(result.source_slug)
+          return payload.merge(roots_note: "no token root scheme is declared for this source (the Quranic " \
+                                           "sources carry one)")
+        end
+        roots = Query::RootLink.new(catalog: catalog)
+        return payload.merge(roots_note: SHOW_ROOTS_UNBUILT_NOTE) unless roots.built?
+
+        if result.is_a?(Query::Show::PassageResult)
+          rows = roots.token_links(result.annotations, source: result.source_slug)
+                      .map { |token, link| root_token_row(token, link, roots) }
+          return payload.merge(rows.empty? ? { roots_note: "no token roots stored for this passage" } : { roots: rows })
+        end
+
+        found = false
+        lines = payload.fetch(:passages).each_with_index.map do |line, index|
+          pairs = roots.token_links(result.passages.fetch(index).annotations, source: result.source_slug)
+          next line if pairs.empty?
+
+          found = true
+          line.merge(roots: pairs.map { |token, link| root_token_row(token, link, roots) })
+        end
+        found ? payload.merge(passages: lines) : payload.merge(roots_note: "no token roots stored for these passages")
+      end
+
+      def root_token_row(token, link, roots)
+        row = { form: token["form"], root: link.root, arabic: link.arabic }
+        return row.compact unless link.hit?
+
+        row.merge(tier: link.tier.to_s, headings: link.headings, entries: link.total,
+                  first_entry: roots.entries(link, limit: 1).first&.urn).compact
       end
 
       def passage_senses(senses, result, payload)

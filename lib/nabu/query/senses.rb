@@ -60,6 +60,19 @@ module Nabu
       def shelves = @facet_map ? @facet_map.token_shelves(FACET) : []
 
       def run(query, gloss: false, source: nil, limit: DEFAULT_LIMIT)
+        chosen = select(query, gloss: gloss, source: source)
+        Result.new(query: chosen.term, senses: chosen.senses, sense_total: chosen.sense_total,
+                   passage_total: chosen.pairs.select(:passage_id).distinct.count,
+                   hits: hits(chosen.values, chosen.pairs, limit))
+      end
+
+      # What TERM selects, before any passage is read: the facet value rows
+      # (+values+), their (passage, value) pairs (+pairs+), the most-attested
+      # senses resolved against the shelf and how many there are. The
+      # concordance by sense (Query::SenseConcord) reads from it too.
+      Selection = Data.define(:term, :values, :pairs, :senses, :sense_total)
+
+      def select(query, gloss: false, source: nil)
         term = query.to_s.strip
         raise Error, "sense: give a sense id (59344) or a sense name (finger)" if term.empty?
 
@@ -67,11 +80,12 @@ module Nabu
         values = matching_values(term, gloss: gloss)
         values = values.where(source_id: source_id!(source)) if source
         pairs = @catalog[:passage_facets].where(value_id: values.select(:id))
-        listed = top_senses(values, pairs)
-        Result.new(query: term, senses: listed, sense_total: values.select(:value, :ref).distinct.count,
-                   passage_total: pairs.select(:passage_id).distinct.count,
-                   hits: hits(values, pairs, limit))
+        Selection.new(term: term, values: values, pairs: pairs, senses: top_senses(values, pairs),
+                      sense_total: values.select(:value, :ref).distinct.count)
       end
+
+      # Whether TERM is a sense id or a comma-joined list of them.
+      def self.id_list?(term) = term.to_s.strip.match?(ID_LIST)
 
       # The index census: distinct senses, passages and (passage, sense)
       # pairs per source.

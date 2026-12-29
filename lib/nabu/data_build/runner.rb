@@ -46,7 +46,7 @@ module Nabu
         FileUtils.mkdir_p(out_dir)
 
         result = feature.builder.new.build(catalog: @catalog, out_dir: out_dir)
-        language_count = LanguagesTable.write(dir: out_dir, languages: [feature.language])
+        language_count = LanguagesTable.write(dir: out_dir, languages: languages(feature, result, out_dir))
         SourcesBib.write(dir: out_dir, citations: result.citations, slug: feature.slug)
         resources = result.resources + [LanguagesTable.resource(count: language_count), SourcesBib.resource]
         File.write(File.join(out_dir, "datapackage.json"),
@@ -70,6 +70,17 @@ module Nabu
       LICENSE_TEXTS_DIR = File.expand_path("licenses", __dir__)
 
       private
+
+      # The feature's own language, then every other code the written
+      # tables use (LanguagesTable), named from the lect registry synced
+      # under canonical/.
+      def languages(feature, result, out_dir)
+        used = LanguagesTable.codes_used(dir: out_dir, resources: result.resources) - [feature.language.id]
+        return [feature.language] if used.empty?
+
+        [feature.language] +
+          LanguagesTable.languages_for(used, anchors: LanguagesTable.registry_anchors(@config.canonical_dir))
+      end
 
       # Owner-ruled 2026-08-11: a dataset whose license differs from the repo
       # default ships its own LICENSE file (the canonical CC plaintext) — the

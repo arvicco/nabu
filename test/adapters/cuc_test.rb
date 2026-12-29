@@ -140,7 +140,39 @@ module Adapters
 
     def test_leading_gap_positions_and_breaks_render_as_shipped
       assert_equal "   w kbdt . t", passage_at("urn:nabu:cuc:ktu-1.73", "urn:nabu:cuc:ktu-1.73:I.12").text
-      assert_equal "bn . x…", passage_at("urn:nabu:cuc:rih-83.20C", "urn:nabu:cuc:rih-83.20C:II.1").text
+      assert_equal "bn . x[…]", passage_at("urn:nabu:cuc:rih-83.20C", "urn:nabu:cuc:rih-83.20C:II.1").text
+    end
+
+    # -- the edition's restorations, marked (emen.tf) ---------------------------
+
+    def test_restored_signs_are_shown_in_square_brackets
+      assert_equal "šmm . aṯḫlm . in ṯ[l]nd", passage_at("urn:nabu:cuc:ktu-1.111", "urn:nabu:cuc:ktu-1.111:I.8").text
+      assert_equal "ild . tṯbd . km[rbnd]", passage_at("urn:nabu:cuc:ktu-1.111", "urn:nabu:cuc:ktu-1.111:I.9").text
+      assert_equal "rtm[…]", passage_at("urn:nabu:cuc:ktu-9.452", "urn:nabu:cuc:ktu-9.452:I.1").text
+    end
+
+    def test_a_restoration_bracket_never_encloses_bare_lacuna_spaces
+      assert_equal "[um]       km . rʿy . ht . alk",
+                   passage_at("urn:nabu:cuc:ktu-1.21", "urn:nabu:cuc:ktu-1.21:II.6").text
+      assert_equal "   w kbdt . t", passage_at("urn:nabu:cuc:ktu-1.73", "urn:nabu:cuc:ktu-1.73:I.12").text,
+                   "a run of restored blank positions is tablet layout, not a restored reading"
+    end
+
+    def test_signs_the_scribe_omitted_are_shown_in_angle_brackets
+      assert_equal "ʿ . l kṯrt . ⟨l bnt⟩  hll [sn]nt",
+                   passage_at("urn:nabu:cuc:ktu-1.24", "urn:nabu:cuc:ktu-1.24:I.15").text
+    end
+
+    # The index's own tokenizer reads the marked and the unmarked line to
+    # the same words: no word the index found before is lost or split.
+    def test_the_marks_leave_every_indexed_word_as_it_was
+      passages = conformance_adapter.discover(FIXTURES).flat_map { |ref| conformance_adapter.parse(ref).passages }
+      plain = passages.map do |passage|
+        Nabu::Normalize.passage_form(passage.text.delete("[]⟨⟩"), language: passage.language, urn: passage.urn)
+      end
+      refute_equal plain, passages.map(&:text_normalized), "the fixture carries marked lines"
+      tokens = Nabu::Store::Fts5Tokens.new
+      assert_equal tokens.streams(plain), tokens.streams(passages.map(&:text_normalized))
     end
 
     def test_whitespace_only_lines_are_skipped_and_recorded

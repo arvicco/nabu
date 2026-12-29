@@ -288,11 +288,12 @@ class PapyriTest < Minitest::Test
     # The ostracon opens with a lost line marked <lb n="1"/> + gap, then
     # RESTARTS at <lb n="1"/> — the P5-1 implicit block engages, so the
     # Aeneid lines live in block b2 (and the trailing lost-line lb n="5"
-    # collides again into b3). Line 3 is "arma virumque…".
+    # collides again into b3). Line 3 is "arma virumque…", its lost
+    # letters in Leiden brackets.
     aeneid = document.to_a.find { |p| p.urn == "urn:nabu:dclp:62952:b2:3" }
     refute_nil aeneid, "restart-block line 3 must mint under the dclp namespace " \
                        "(got #{document.to_a.map(&:urn).inspect})"
-    assert_equal "arma virumque cano Troiae qui primus ab oris", aeneid.text
+    assert_equal "[ar]ma virumque [cano Troiae qui primus ab oris]", aeneid.text
   end
 
   def test_dclp_parse_textparts_ride_in_the_urn_path

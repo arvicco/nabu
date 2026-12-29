@@ -183,3 +183,13 @@ files:
     retrieved: 2026-10-21
     whole: true
     trim: none (dclp 382584 — notBefore "0199" / notAfter "0079", display "199 - 79", no era word)
+  - path: leiden-cases/28410.xml
+    url: https://raw.githubusercontent.com/papyri/idp.data/22a1401cdae751f19b6dd194217f73650c69faf0/DDbDP/28/28410.xml
+    retrieved: 2026-12-29
+    whole: true
+    trim: none (p.oxy;1;119 — supplied reason="lost" and reason="omitted" side by side, supplied inside a dropped orig and inside a lemma)
+  - path: leiden-cases/78006.xml
+    url: https://raw.githubusercontent.com/papyri/idp.data/22a1401cdae751f19b6dd194217f73650c69faf0/DDbDP/78/78006.xml
+    retrieved: 2026-12-29
+    whole: true
+    trim: none (p.berl.salmen;;8 — a restoration running from line 17 to an empty line 19 before it closes)

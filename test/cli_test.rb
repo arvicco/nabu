@@ -2573,58 +2573,40 @@ class CLITest < Minitest::Test
     Nabu::Profile.new(entries).save(config.profile_path)
   end
 
-  # P44-r3b: `focus` is a deprecated alias — bare `focus` prints the pointer and
-  # shows the (migrated) enabled set, since an absent config on a built library
-  # migrates to every synced source.
-  def test_focus_bare_prints_pointer_and_shows_enabled_set
+  # The `focus` alias promised "one release" when enable/disable replaced
+  # it and outlived that by several; it is gone. The word still answers —
+  # with an error naming each replacement — so an old script fails loudly
+  # and tells its reader what to type instead, and the profile is untouched.
+  def test_focus_is_removed_with_an_error_naming_the_replacements
     with_axis_corpus do |config|
-      out, _err, status = with_config(config) { run_cli(%w[focus]) }
+      write_profile(config, "slavic")
+      [%w[focus], %w[focus only lex], %w[focus add lex], %w[focus drop slavic], %w[focus clear]].each do |argv|
+        _out, err, status = with_config(config) { run_cli(argv) }
+        assert_equal 1, status, "#{argv.join(' ')} fails"
+        assert_match(/`nabu focus` was removed/, err)
+        assert_match(/nabu enable/, err)
+        assert_match(/nabu disable/, err)
+        assert_equal %w[slavic], Nabu::Profile.load(config.profile_path).entries, "#{argv.join(' ')} changes nothing"
+      end
+    end
+  end
+
+  # Bare `enable` shows the enabled set (the one thing bare `focus` did that
+  # no other command did); an absent config on a built library migrates to
+  # every synced source, so the fixture's three sources show.
+  def test_bare_enable_shows_the_enabled_set
+    with_axis_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[enable]) }
       assert_nil status
-      assert_match(%r{focus is now enable/disable}, out)
-      assert_match(/enabled \(3 entries → 3 distinct sources\)/, out,
-                   "P77-r2: the headline carries the deduped union count")
+      assert_match(/enabled \(3 entries → 3 distinct sources\)/, out)
       assert_match(/sources:.*lex.*library.*shelf/, out)
     end
   end
 
-  # P90-3 (CLI-consistency lane 4a): the deprecation stopped naming a release that
-  # already shipped — the pointer promises "a future release", honestly.
-  def test_focus_pointer_no_longer_promises_next_release
-    with_axis_corpus do |config|
-      out, = with_config(config) { run_cli(%w[focus]) }
-      assert_match(/will be removed in a future release/, out)
-      refute_match(/next release/, out, "v1.5.0 shipped with focus alive — 'next release' was a stale promise")
-    end
-  end
-
-  # The focus subcommands still work as aliases onto enable/disable, each
-  # printing the pointer (P44-r3b).
-  def test_focus_aliases_onto_enable_disable_and_print_the_pointer
-    with_axis_corpus do |config|
-      out, = with_config(config) { run_cli(%w[focus only slavic lex]) }
-      assert_match(%r{focus is now enable/disable}, out, "only prints the pointer")
-      assert_equal %w[lex slavic], Nabu::Profile.load(config.profile_path).entries, "only = clear + enable"
-
-      with_config(config) { run_cli(%w[focus add reference]) }
-      assert_equal %w[lex reference slavic], Nabu::Profile.load(config.profile_path).entries
-
-      with_config(config) { run_cli(%w[focus drop lex]) }
-      assert_equal %w[reference slavic], Nabu::Profile.load(config.profile_path).entries
-
-      out, = with_config(config) { run_cli(%w[focus clear]) }
-      assert_match(%r{focus is now enable/disable}, out)
-      assert_match(/no sources enabled/, out)
-      assert_predicate Nabu::Profile.load(config.profile_path), :empty?
-    end
-  end
-
-  def test_focus_only_refuses_an_unknown_name_with_a_suggestion
-    with_axis_corpus do |config|
-      _out, err, status = with_config(config) { run_cli(%w[focus only slavc]) }
-      assert_equal 1, status
-      assert_match(/unknown name "slavc"/, err)
-      assert_match(/did you mean slavic/, err)
-    end
+  def test_focus_is_not_listed_in_help
+    out, = run_cli(%w[help])
+    assert_match(/ enable \[AXIS/, out, "the help listing is the one read")
+    refute_match(/ focus /, out)
   end
 
   def test_focus_drift_in_the_file_warns_and_is_ignored_never_crashes
@@ -5335,6 +5317,16 @@ class CLITest < Minitest::Test
       assert_match(/"Plague\."\s+×2/, out)
       refute_match(/Ireland/, out, "the cap holds")
       assert_match(/showing 1 of 2 uncovered values/, out, "a truncated list announces itself")
+    end
+  end
+
+  def test_kind_census_class_lists_the_sources_holding_it
+    with_indexed_corpus do |config|
+      seed_kind_rows(config)
+      out, _err, status = with_config(config) { run_cli(%w[kind census --class funerary]) }
+      assert_nil status
+      assert_match(/funerary: 1 docs in 1 source/, out)
+      assert_match(/^  \S+\s+1 docs$/, out)
     end
   end
 

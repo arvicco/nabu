@@ -1,0 +1,8 @@
+<nav class="family-strip" aria-label="The Nabu project family">
+<p class="family-title">The project family: {{ site.data.family | size }} repositories</p>
+<ul>
+{%- for member in site.data.family %}
+  <li><a href="{{ member.url }}">{{ member.name }}</a> <span>{{ member.job }}</span></li>
+{%- endfor %}
+</ul>
+</nav>

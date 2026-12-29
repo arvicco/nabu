@@ -144,7 +144,7 @@ class EdbTest < Minitest::Test
   def test_greek_record_and_its_symbol_description
     document = parse("urn:nabu:edb:10699")
     assert_equal "grc", document.language
-    assert_equal ["Γλυκέρις", "ἐν εἰρήνῃ", "((avis cum palma))"], document.map(&:text),
+    assert_equal ["Γλυκέρις", "ἐν ⟨εἰ⟩ρήνῃ", "((avis cum palma))"], document.map(&:text),
                  "a <g type=\"descriptive\"> is the editor's description of a carved symbol: " \
                  "upstream's own Leiden (( )) rendering, never bare reading text"
     document.each { |passage| assert_equal "grc", passage.language }
@@ -160,7 +160,7 @@ class EdbTest < Minitest::Test
     document = parse("urn:nabu:edb:12677")
     assert_equal "lat", document.language, "\"la, grc\" — the first declared language leads"
     assert_equal %w[lat grc], document.metadata["edition_languages"]
-    assert_equal ["Στερκορι ιν πακε"], document.map(&:text)
+    assert_equal ["Στερκορι ιν ⟨π⟩ακ⟨ε⟩"], document.map(&:text)
     assert_equal "grc", document.first.language,
                  "the family's script rule (declared residue: this line is Latin in Greek letters)"
     refute document.metadata.key?("findspot"), "a title without a locus names no findspot"
@@ -224,7 +224,7 @@ class EdbTest < Minitest::Test
     document = parse_doctored("EDB10699.xml") do |xml|
       xml.sub('<g type="descriptive">avis cum palma</g>', '<g type="Epifania"/>')
     end
-    assert_equal ["Γλυκέρις", "ἐν εἰρήνῃ"], document.map(&:text)
+    assert_equal ["Γλυκέρις", "ἐν ⟨εἰ⟩ρήνῃ"], document.map(&:text)
     refute document.metadata.key?("symbols")
   end
 

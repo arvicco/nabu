@@ -358,6 +358,31 @@ class LectDatesTest < Minitest::Test
     assert_equal "gn:old", dates.infer(code: "gn", source: "langas", not_before: 1753, not_after: 1753)
   end
 
+  # The registry's 2026-12-28 nodes reach their consumers by date alone,
+  # with no rule: the Inscriptions of Israel/Palestine store their Hebrew
+  # as heb, whose one banded stage is Second Temple Hebrew [-539, 135]
+  # (an ossuary of the 1st century stages; a 4th-century synagogue
+  # inscription stays bare heb, Rabbinic Hebrew carrying no band); the
+  # Law French books of EEBO-TCP claim xno by their source override, and
+  # their imprint years stage onto Law French [1485, 1733] — Littleton's
+  # Tenures of 1482 sits before the band and stays bare.
+  def test_second_temple_hebrew_and_law_french_stage_by_date
+    assert_equal "heb:sec", dates.infer(code: "heb", source: "iip", not_before: -20, not_after: 70)
+    assert_equal :outside_bands, dates.infer(code: "heb", source: "iip", not_before: 300, not_after: 400)
+    assert_equal "xno:law", dates.infer(code: "roa", source: "eebo-tcp", not_before: 1586, not_after: 1586)
+    refute_equal "xno:law", dates.infer(code: "roa", source: "eebo-tcp", not_before: 1482, not_after: 1482)
+  end
+
+  # Classical Telugu is a register variety (te/cls) since the registry's
+  # 2026-12-28 re-model, no longer a banded stage: the Telugu Wikisource
+  # cone claims it by its source override and is never date-staged (its
+  # dates are print years, and the variety carries no stage_by_date flag).
+  def test_the_telugu_cone_claims_the_classical_register_and_stays_refined
+    assert_equal "te/cls", registry.resolve("tel", source: "te-wikisource")
+    assert_equal :already_refined, dates.infer(code: "tel", source: "te-wikisource",
+                                               not_before: 1400, not_after: 1400)
+  end
+
   # The wipe class, caught live 2026-10-19: a per-source apply used to
   # supersede the WHOLE inference basis, so the second source's run
   # deleted the first source's 45,869 freshly-journaled rows.

@@ -86,7 +86,7 @@ A source wears every desk it serves — these 78 answer this desk. Holdings are 
 | `corpus-thomisticum` | Corpus Thomisticum — the complete works of Thomas Aquinas (Enrique Alarcón's edition) | texts | research_private | 226 docs / 79,967 passages |
 | `cremma-medieval` | CREMMA Medieval — Old French manuscript transcriptions, 13th–15th c. (CremmaLab) | texts | attribution | 14 docs / 22,843 passages |
 | `cremma-medii-aevi` | CREMMA Medii Aevi — Latin manuscript transcriptions, 12th–16th c. | texts | attribution | 21 docs / 6,811 passages |
-| `croala` | Croatiae auctores Latini | texts | attribution | 571 docs / 309,223 passages |
+| `croala` | Croatiae auctores Latini | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 571 docs / 309,223 passages |
 | `ctilc` | CTILC public-domain works slice | texts | attribution | 967 docs / 256,685 passages |
 | `cv-sardinian` | Common Voice Sardinian sentence text | texts | open | 1 docs / 5,237 passages |
 | `derom` | DÉRom | dictionary | nc | 233 entries |
@@ -96,14 +96,14 @@ A source wears every desk it serves — these 78 answer this desk. Holdings are 
 | `divinum-officium` | Divinum Officium — the Tridentine Latin Office and Mass (Breviarium and Missale Romanum) | texts | open | 4,003 docs / 26,381 passages |
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis | dictionary | nc | 114,611 entries |
 | `e-ndp` | e-NDP — the chapter registers of Notre-Dame of Paris, 1326–1504 (PAGE ground truth) | texts | attribution | 25 docs / 33,767 passages |
-| `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | texts | research_private | 19,068 docs / 3,446,025 passages |
+| `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | research_private | 19,068 docs / 3,446,025 passages |
 | `formulae-open` | Formulae | texts | attribution | 5,170 docs / 5,287 passages |
 | `freem` | FreEM LPM | texts | nc | 103 docs / 150,521 passages |
 | `gallicorpora-incunabula` | Gallicorpora | texts | attribution | 13 docs / 7,607 passages |
 | `gallicorpora-manuscripts` | Gallicorpora | texts | attribution | 11 docs / 5,937 passages |
 | `geste` | Geste — un corpus de chansons de geste (dir. J.-B. Camps) | texts | attribution | 33 docs / 40,993 passages |
 | `gregobase` | GregoBase — a database of Gregorian scores (gregobase.selapa.net) | texts | open | 18,422 docs / 20,810 passages |
-| `hab-edoc` | Herzog August Bibliothek Wolfenbüttel | texts | attribution | 1,050 docs / 37,229 passages |
+| `hab-edoc` | Herzog August Bibliothek Wolfenbüttel | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 1,050 docs / 37,229 passages |
 | `hrcak-marulana` | Colloquia Maruliana | texts | attribution | 644 docs / 9,757 passages |
 | `htromance-french` | HTRomance | texts | attribution | 33 docs / 10,430 passages |
 | `htromance-italian` | HTRomance | texts | attribution | 11 docs / 2,956 passages |
@@ -115,25 +115,25 @@ A source wears every desk it serves — these 78 answer this desk. Holdings are 
 | `littre` | Littré, Dictionnaire de la langue française | dictionary | attribution | 78,483 entries |
 | `llct1` | LLCT1 — Late Latin Charter Treebank 1 (Korkiakangas; Zenodo 3633607, v1.2) | treebank | attribution | 519 docs / 9,227 passages |
 | `lo-congres` | Lo Congrès Occitan news corpus | texts | attribution | 12 docs / 10,304 passages |
-| `mazarinades` | Mazarinades — the Antonomaz corpus of Fronde pamphlets (1648–1653) | texts | attribution | 3,067 docs / 40,883 passages |
+| `mazarinades` | Mazarinades — the Antonomaz corpus of Fronde pamphlets (1648–1653) | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 3,067 docs / 40,883 passages |
 | `mcvf-ppchf` | MCVF 2.0 and PPCHF 1.0 | texts | nc | 40 docs / 80,348 passages |
 | `meloniromance` | Meloni et al. 2021 Romance cognate sets | cognacy dataset | attribution | 5,419 entries |
 | `memis` | MEMIS — Epigraphic corpus of Medieval and Early Modern inscriptions in Slovenia 1.0 (Pobežin, ZRC SAZU) | inscriptions | attribution | 51 docs / 473 passages |
-| `nb-no` | Nasjonalbiblioteket | texts | open | 9 docs / 3,940 passages |
-| `noscemus` | NOSCEMUS Digital Sourcebook | texts | attribution | 1,038 docs / 555,797 passages |
+| `nb-no` | Nasjonalbiblioteket | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 9 docs / 3,940 passages |
+| `noscemus` | NOSCEMUS Digital Sourcebook | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 1,038 docs / 555,797 passages |
 | `openmgh` | openMGH — Monumenta Germaniae Historica editions (MGH / BSB, digital MGH) | texts | attribution | 153 docs / 36,143 passages |
 | `osta` | OSTA — Old Spanish Textual Archive (Hispanic Seminary of Medieval Studies) | texts | nc | 758 docs / 113,937 passages |
-| `pleias-french-books` | French Public Domain Books | texts | open | 6,477 docs / 1,107,938 passages |
+| `pleias-french-books` | French Public Domain Books | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 6,477 docs / 1,107,938 passages |
 | `pmh` | Portugaliae Monumenta Historica | texts | open | 1 docs / 976 passages |
 | `saenkoromance` | Saenko 2015 annotated Swadesh wordlists for the Romance group | dictionary | attribution | 465 entries |
 | `salom` | Şalom Ladino articles text corpus | texts | attribution | 1 docs / 10,685 passages |
 | `sdhk` | SDHK medieval charters | texts | attribution | 12,169 docs / 150,522 passages |
 | `socinian-letters` | Die sozinianischen Briefwechsel | texts | attribution | 1,869 docs / 18,067 passages |
-| `theatre-classique` | Théâtre Classique | texts | nc | 1,939 docs / 1,601,085 passages |
+| `theatre-classique` | Théâtre Classique | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | nc | 1,939 docs / 1,601,085 passages |
 | `transcriboquest-2025` | TranscriboQuest 2025 — medieval vernacular religious manuscripts, 11th–15th c. | texts | attribution | 7 docs / 1,272 passages |
 | `typikon-bible` | typikon.info Bible layer | texts | attribution | 229 docs / 105,698 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
-| `wellcome` | Wellcome Collection | texts | open | 26,014 docs / 5,939,759 passages |
+| `wellcome` | Wellcome Collection | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 26,014 docs / 5,939,759 passages |
 | `wiktionary-ca` | Wiktionary Catalan | dictionary | attribution | 198,685 entries |
 | `wiktionary-eu` | Wiktionary Basque | dictionary | attribution | 18,747 entries |
 | `wiktionary-frm` | Wiktionary Middle French | dictionary | attribution | 4,956 entries |

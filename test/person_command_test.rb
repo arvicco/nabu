@@ -147,6 +147,27 @@ class PersonCommandTest < Minitest::Test
     end
   end
 
+  # The held texts print first, then the bare citations — each part in
+  # the authority's order; the count stays the whole list's.
+  def test_person_card_prints_the_held_texts_first
+    with_person_env do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      text = Nabu::Store::PersonIndex::Text
+      texts = [text.new(publication: "Jonah (text)", urn: nil), text.new(publication: "Julian Saba (text)", urn: nil),
+               text.new(publication: "Hymn 1 on Nisibis", urn: "urn:nabu:syriac-corpus:259")]
+      person = Nabu::Store::PersonIndex::Person.new(
+        authority: "syriaca", person_id: "13", name: "Ephrem", name_han: nil, birth_year: nil, death_year: 373,
+        index_year: nil, dynasty: nil, dynasty_han: nil, female: false,
+        name_keys: [Nabu::Pleiades.name_key("Ephrem")], texts: texts
+      )
+      Nabu::Store::PersonIndex.derive!(catalog, authority: "syriaca", persons: [person])
+      catalog.disconnect
+      out, err, status = with_config(config) { run_cli(%w[person syriaca:13]) }
+      assert_nil status, err
+      assert_match(/  texts: 3 \(1 held\) — Hymn 1 on Nisibis → urn:nabu:syriac-corpus:259 · Jonah \(text\) · /, out)
+    end
+  end
+
   private
 
   def with_person_env

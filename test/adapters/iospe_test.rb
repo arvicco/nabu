@@ -109,7 +109,7 @@ class IospeTest < Minitest::Test
     document = parse("urn:nabu:iospe:1.24")
     assert_equal "lat", document.language
     assert_equal "Building inscription of the Roman garrison", document.title
-    assert_match(/Imperatori Nervae Traiano Caesari/, document.first.text)
+    assert_match(/\[Imperatori Nervae Tr\]aian\[o Caesari/, document.first.text)
     meta = document.metadata
     assert_equal [114, 117], meta["date"].values_at("not_before", "not_after")
     assert_equal "Tyras", meta.dig("place", "ancient")
@@ -145,7 +145,7 @@ class IospeTest < Minitest::Test
   def test_the_byzantine_block_cites_textpart_lines_and_envelopes_its_dates
     document = parse("urn:nabu:iospe:5.38")
     assert_equal %w[urn:nabu:iospe:5.38:1:1 urn:nabu:iospe:5.38:1:2 urn:nabu:iospe:5.38:2:1], document.map(&:urn)
-    assert_equal "Φῶς.", document.first.text
+    assert_equal "Φῶ[ς].", document.first.text
     meta = document.metadata
     assert_equal [301, 700], meta["date"].values_at("not_before", "not_after")
     assert_equal "Demonstrative", meta.dig("facets", "genre", "value"), "two msParts, one value"

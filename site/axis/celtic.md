@@ -68,7 +68,7 @@ A source wears every desk it serves — these 41 answer this desk. Holdings are 
 | `br-wikisource` | Breton Wikisource | texts | attribution | 3,155 docs / 137,115 passages |
 | `celt` | CELT — Corpus of Electronic Texts (University College Cork), the texts composed before 1700 | texts | research_private | 491 docs / 123,564 passages |
 | `corph` | CorPH — Corpus PalaeoHibernicum (ChronHib, Maynooth) | texts | attribution | 76 docs / 17,942 passages |
-| `cy-wikisource` | Welsh Wikisource | texts | attribution | 321 docs / 40,126 passages |
+| `cy-wikisource` | Welsh Wikisource | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 321 docs / 40,126 passages |
 | `early-irish-glossaries` | Early Irish Glossaries Database | texts | attribution | 18 docs / 9,825 passages |
 | `en-wikisource-macbain` | English Wikisource | dictionary | attribution | 7,671 entries |
 | `fr-wikisource-catholicon` | French Wikisource | dictionary | attribution | 5,273 entries |

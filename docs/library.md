@@ -25,6 +25,16 @@ documentation by rule. The code-per-language map lives in
 through the EEBO wave (2026-08-27) with figures as of their own
 dates; §8al registers every shelf added since.
 
+**Two tiers.** Every text source is filed in one of two index tiers
+(architecture §5, "Index tiers"): the **print tier** holds the printed
+books of 1500–1800 — a source whose dated text is nine-tenths from 1500
+on, held as the printed book itself, with no exemption (records and
+letters, editions of older works and the oldest written record of a
+language stay out) — and the **core** holds everything else. Searches
+read the core unless given `--tier print` or `--tier all`; `nabu list
+--tier print` lists the print sources with their sizes, and the site's
+library page states each tier's dated totals from the census.
+
 This is a living document. Numbers are read from the live catalog, not
 estimated — via a `readonly: true` Sequel/sqlite3 session (the WAL-safe
 read-only convention, ops §10; the catalog is past 100 GB, so the
@@ -1932,11 +1942,12 @@ and P84 added a fifth:
 - **Concordance** (`concord`): KWIC lines with fold-aware matching that maps
   hits back to pristine (accented) text.
 - **Parallel display** (`show --parallel`): §7.
-- **MCP server** (**twenty-one read-only tools**: `nabu_search`, `nabu_show`,
+- **MCP server** (**read-only tools**: `nabu_search`, `nabu_show`,
   `nabu_concord`, `nabu_align`, `nabu_define`, `nabu_etym`,
   `nabu_parallels`, `nabu_cognates`, `nabu_links`, `nabu_status`,
   `nabu_place`, `nabu_char`, `nabu_signs`, `nabu_clarify`, `nabu_entity`,
-  `nabu_lemma`, `nabu_collocates`, `nabu_keywords`, `nabu_freq`, `nabu_list`, `nabu_language` — see
+  `nabu_lemma`, `nabu_collocates`, `nabu_keywords`, `nabu_freq`, `nabu_list`, `nabu_language`,
+  `nabu_vocab`, `nabu_person`, `nabu_kind` — see
   `docs/mcp.md`): exposes the library to Claude and other MCP
   clients. Every passage carries `license_class` + `source` so quoting
   decisions are informed. All licensed shelves including `nc` are served;

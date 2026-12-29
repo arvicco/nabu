@@ -7,10 +7,12 @@ the server on a user's machine.
 ## What you are installing
 
 A self-contained demo of Nabu, a local research library of ancient-world
-texts. The demo image bundles a frozen sample library and serves **14
-MCP tools** over stdio (search, show, concordance, dictionary lookup,
-etymology, parallels, and more). It needs no API keys, no configuration,
-and no network at runtime.
+texts. The demo image bundles a frozen sample library and serves its
+MCP tools over stdio: search, reading by URN, concordance, dictionary
+lookup, lemma profiles, collocates, keywords and frequency lists,
+alignment of parallel witnesses, etymology, parallels, the cuneiform sign
+desk, browsing of documents and authors, a language desk, and more. It
+needs no API keys, no configuration, and no network at runtime.
 
 ## Requirement
 
@@ -53,10 +55,10 @@ claude mcp add nabu -- docker run -i --rm ghcr.io/arvicco/nabu-ancient-corpora:1
 
 ## Verifying the install
 
-After the client connects, the server should list **14 tools**, all
-prefixed `nabu_` (`nabu_search`, `nabu_show`, `nabu_define`,
-`nabu_concord`, …). A good smoke test: call `nabu_search` with the
-query `In the beginning God created` — it returns Genesis 1:1 from
+After the client connects, the server lists its tools, all prefixed
+`nabu_` (`nabu_search`, `nabu_show`, `nabu_define`, `nabu_concord`,
+…). A good smoke test: call `nabu_search` with the query
+`In the beginning God created` — it returns Genesis 1:1 from
 the demo library (`urn:nabu:eng-web:gen:1.1`) with its parallel
 witnesses one `nabu_align` call away.
 

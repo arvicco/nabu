@@ -32,6 +32,8 @@ produces something the library can use, Nabu consumes it back as an
 ordinary optional module — the same ingestion door every external source
 walks through.
 
+{% include family_strip.html %}
+
 - **[Nabu](https://github.com/arvicco/nabu)** — the library itself: the
   canonical texts, the catalog, the query tools, this site.
 - **[nabu-data](https://github.com/arvicco/nabu-data)** (the **Data ↗**

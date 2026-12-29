@@ -1,0 +1,22 @@
+# HAND-curated (not generated): the project family strip on the home and
+# About pages (_includes/family_strip.html) — every repository of the
+# family, one job each. test/site/newcomer_pages_test.rb pins the set; the
+# About page's "The project family" section tells each one at length.
+- name: Nabu
+  url: https://github.com/arvicco/nabu
+  job: the library and its tools
+- name: nabu-lects
+  url: https://arvicco.github.io/nabu-lects
+  job: the registry of language varieties and their stages
+- name: nabu-places
+  url: https://arvicco.github.io/nabu-places
+  job: the registry of place-matching decisions
+- name: nabu-data
+  url: https://github.com/arvicco/nabu-data
+  job: the datasets the library publishes, with DOIs
+- name: Edubba
+  url: https://arvicco.github.io/nabu-edubba
+  job: the scribal school that teaches the scripts
+- name: nabu-skill
+  url: https://github.com/arvicco/nabu-skill
+  job: the skill that teaches an AI assistant to use a library

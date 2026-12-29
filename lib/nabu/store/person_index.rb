@@ -69,6 +69,16 @@ module Nabu
 
       module_function
 
+      # The order a card lists a person's texts in: the held ones (those a
+      # reader can open) first, then the bare citations, each part in the
+      # authority's order. Syriaca's Ephrem cites 245 texts, the held
+      # Hymns on Nisibis at position 133 behind a run of unheld
+      # hagiographies — a card that shows ten would never reach them.
+      def held_first(texts)
+        held, bare = Array(texts).partition(&:urn)
+        held + bare
+      end
+
       def available?(db)
         !db.nil? && db.table_exists?(TABLE)
       end

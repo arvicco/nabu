@@ -71,8 +71,13 @@ jobs:
           ruby-version: "3.3"
       - name: Pull the public image (anonymous)
         run: docker pull "$IMAGE"
+      # On a release the image must also serve exactly the tools the
+      # release's listings declare (mcpb/manifest.json): an image pushed
+      # from a stale slice or checkout fails here, by name.
       - name: MCP stdio smoke
-        run: ruby script/demo-smoke "$IMAGE" -- --memory=512m
+        env:
+          EXPECT: ${{ github.event_name == 'release' && '--expect-tools' || '' }}
+        run: ruby script/demo-smoke "$IMAGE" $EXPECT -- --memory=512m
 
   registry-publish:
     if: github.event_name == 'release' || inputs.jobs == 'all' || inputs.jobs == 'registry-publish'

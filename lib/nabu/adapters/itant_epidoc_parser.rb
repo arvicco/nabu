@@ -53,7 +53,7 @@ module Nabu
     #   kept, GLUED to the preceding token ("pakis: heleviis") — a floating
     #   ":" would misread as a token.
     # - choice → corr over sic (CelticLeiden preference); expan/abbr/ex
-    #   read expanded, plainly; supplied/unclear read through and count;
+    #   read expanded, plainly; supplied (in Leiden brackets: SuppliedBrackets)/unclear read through and count;
     #   gap → "[…]"; del → ⟦…⟧; surplus → {…}.
     # - <hi rend="ligature"> keeps its letters; the count rides the line's
     #   leiden annotations ("ligatures") — the packet's ligature promise.
@@ -424,6 +424,7 @@ module Nabu
           @path = path
           @document_language = document_language
           @raw_lines = []
+          @brackets = CelticLeiden::SuppliedBrackets.new
           @current = nil
           @textpart = nil # {n:, direction:, ductus:, language:}
           @lb_ordinal = 0
@@ -474,7 +475,7 @@ module Nabu
           when "space" then emit(" ", literal: true)
           when "pc" then interpunct(node)
           when "hi" then highlight(node)
-          when "supplied" then counted(node, :supplied)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :unclear)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
@@ -496,7 +497,7 @@ module Nabu
           text = text.gsub(/[[:space:]]+/, "") if !literal && !@words.empty?
           return if text.empty?
 
-          @current[:buffer] << text if @current
+          @brackets.append(text, @current&.[](:buffer))
           @words.last[:form] << text unless @words.empty?
           count_certainty(text)
         end
@@ -574,6 +575,12 @@ module Nabu
         def highlight(node)
           @current[:ligatures] += 1 if @current && node["rend"] == "ligature"
           recurse(node)
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :supplied)
+          @brackets.leave(@current&.[](:buffer))
         end
 
         def counted(node, kind)

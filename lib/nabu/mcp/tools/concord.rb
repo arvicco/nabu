@@ -20,7 +20,7 @@ module Nabu
         "names the seed used). `format` (csv|jsonl) adds the rows serialized under `export`. " \
         "Every payload carries a `manifest` (query, filters, library state, total, date) for " \
         "citing the concordance. Filters as nabu_search: lang, license, source, axis, from/to/" \
-        "century, date_basis, place, script, kind, facets, lect — with query and lemma alike " \
+        "century, date_basis, place, script, kind, facets, lect, loans — with query and lemma alike " \
         "(on a lemma, as on nabu_search's lemma lane). Context is trimmed to `width` characters per side (default " \
         "#{CONCORD_DEFAULT_WIDTH}, max #{CONCORD_MAX_WIDTH}; … marks clipped context). Bounded " \
         "(default #{CONCORD_DEFAULT_LIMIT}, max #{CONCORD_MAX_LIMIT}) with an honest 'showing k' " \
@@ -32,10 +32,13 @@ module Nabu
 
       # The document filters nabu_concord shares with nabu_search — the
       # same argument schema, the same resolution helpers and refusals.
-      CONCORD_FILTER_ARGS = %i[source axis tier from to century date_basis place script kind facets lect].freeze
+      CONCORD_FILTER_ARGS = %i[source axis tier from to century date_basis place script kind facets lect loans].freeze
 
       # The filters the per-century view composes with (Query::Century).
       BY_CENTURY_FILTERS = %w[lang license from to century place].freeze
+      # The concordance-by-sense composition set (the CLI's SENSE_CONCORD_OPTIONS).
+      # const: an argument vocabulary mirroring the CLI flags, not a corpus claim
+      CONCORD_SENSE_ARGS = %w[sense lemma source limit offset width include_restricted].freeze
 
       BY_CENTURY_RATE_NOTES = {
         unbuilt: "no rate per million: the word counts per century are not built in this library yet",
@@ -77,6 +80,12 @@ module Nabu
                    default: CONCORD_DEFAULT_WIDTH,
                    description: "Context characters per side (left and right)." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA,
+          fold: SEARCH_SCHEMA.dig(:properties, :fold),
+          sense: { type: "string",
+                   description: "Concordance by word sense instead of a query: the lines whose token cites this " \
+                                "sense (a DCS WordSem id or a sense name, as the sense lane of nabu_search); with " \
+                                "lemma, that word's tokens in the sense. Composes with lemma, source, limit, " \
+                                "offset and width." },
           by_century: { type: "boolean",
                         description: "Also return `by_century`: the dated documents attesting the query " \
                                      "per century, and — for one word or one prefix (στρατηγ*) — the " \
@@ -91,6 +100,8 @@ module Nabu
       private
 
       def concord(args)
+        return sense_concord(args) unless args["sense"].nil?
+
         term, mode = search_term(args)
         license = license_arg(args)
         include_restricted = args["include_restricted"] == true
@@ -117,7 +128,8 @@ module Nabu
           mode == :lemma ? nil : term, lemma: mode == :lemma ? term : nil,
                                        lang: args["lang"], license: license, limit: offset + limit + 1,
                                        width: width, filters: filters, sort: sort, sample: sample, seed: seed,
-                                       hold_out: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES, counts: true
+                                       hold_out: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES, counts: true,
+                                       fold: args["fold"] == true
         )
         request = { query: (term if mode == :text), lemma: (term if mode == :lemma), sample: sample, width: width,
                     filters: { lang: args["lang"], license: license }.merge(filters) }
@@ -140,6 +152,53 @@ module Nabu
       # -- concord internals -------------------------------------------------------
 
       # [sort, sample, seed, format], validated.
+      # The concordance by sense (the CLI's concord --sense,
+      # Query::SenseConcord): the lines whose token cites one dictionary
+      # sense, read from the sense index alone. Held-out licence classes
+      # are dropped from the page unless include_restricted.
+      def sense_concord(args)
+        lane_conflicts!(args, "sense", CONCORD_SENSE_ARGS)
+        return note(NO_FACET_MAP_NOTE) unless @facet_map
+
+        term = string_arg(args, "sense") or raise InvalidArguments, "sense names a sense id or a sense name"
+        catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
+        source = string_arg(args, "source")
+        Query::SourceScope.validate_source!(catalog, source)
+        limit = clamp(args["limit"], default: CONCORD_DEFAULT_LIMIT, max: CONCORD_MAX_LIMIT)
+        width = clamp(args["width"], default: CONCORD_DEFAULT_WIDTH, max: CONCORD_MAX_WIDTH)
+        offset = concord_offset(args, nil)
+        page = Query::SenseConcord.new(catalog: catalog, facet_map: @facet_map)
+                                  .page(term, lemma: string_arg(args, "lemma"), source: source, limit: limit,
+                                              offset: offset, width: width)
+        json(sense_concord_payload(page, args["include_restricted"] == true, offset))
+      rescue Query::Senses::Error, Query::SourceScope::Error => e
+        raise InvalidArguments, e.message
+      end
+
+      def sense_concord_payload(page, include_restricted, offset)
+        lines = page.lines.reject { |line| !include_restricted && withhold?(line.row.license_class, false) }
+        withheld = page.lines.size - lines.size
+        payload = {
+          type: "sense_concordance", query: page.query, lemma: page.lemma,
+          senses: page.senses.map { |sense| { id: sense.id, headword: sense.headword, gloss: sense.gloss }.compact },
+          total: page.total, total_bounded: page.bounded, offset: offset,
+          rows: lines.map do |line|
+            row = line.row
+            { urn: row.urn, language: row.language, license_class: row.license_class, source: row.source,
+              left: row.left, keyword: row.keyword, right: row.right, lemma: line.lemma, located: row.located }
+          end
+        }.compact
+        payload[:withheld] = withheld if withheld.positive?
+        payload[:others] = page.others.first(8).to_h unless page.others.empty?
+        read = "; the first #{page.read} of the sense's #{page.passages} passages read" if page.bounded
+        payload[:note] = if page.senses.empty?
+                           "no sense matches #{page.query.inspect} in the sense index (an id, or a sense name)"
+                         else
+                           "the keyword is the token citing the sense; corpus order#{read}"
+                         end
+        payload
+      end
+
       def concord_shape(args)
         sort = Query::Concord.sort_name(string_arg(args, "sort"))
         sample = int_arg(args, "sample")
@@ -182,7 +241,8 @@ module Nabu
         facets = (search_facets(args) || {}).merge(kind ? { "kind" => kind } : {})
         lect, lects = search_lect(args)
         filters = { from: from, to: to, place: place, date_basis: search_date_basis(args),
-                    script: search_script(args), facets: (facets unless facets.empty?), lect: lect }
+                    script: search_script(args), facets: (facets unless facets.empty?), lect: lect,
+                    loans: string_arg(args, "loans") }
         [filters, lects]
       end
 

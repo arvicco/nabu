@@ -2,6 +2,8 @@
 
 require "nokogiri"
 
+require_relative "celtic_leiden"
+
 module Nabu
   module Adapters
     # Streaming parser for one EDH (Epigraphic Database Heidelberg) EpiDoc
@@ -18,7 +20,8 @@ module Nabu
     #
     # EDH's markup is a SMALL subset of DDbDP's: expan/abbr/ex (abbreviations
     # read EXPANDED — "v(otum)" reads "votum"), supplied reason="lost" (read
-    # through; grapheme count → annotations), gap (the single "[…]" marker,
+    # through in Leiden brackets — Severu[s] — by the shared rule,
+    # CelticLeiden::SuppliedBrackets; grapheme count → annotations), gap (the single "[…]" marker,
     # length data → annotations), del rend="erasure" — and nothing else. No
     # choice/reg/orig, no unclear, no handShift (all censused at ZERO).
     # rdg/orig/note/figure still drop defensively (DDbDP keep/drop policy).
@@ -286,6 +289,7 @@ module Nabu
           @textparts = [] # [{n:, depth:}, …]
           @drop_depth = nil
           @supplied_depths = []
+          @brackets = CelticLeiden::SuppliedBrackets.new # restorations in Leiden brackets
           @del_depths = []
           @current = nil
           @lb_ordinal = 0
@@ -380,7 +384,7 @@ module Nabu
           when "lb" then start_line(node)
           when "gap" then add_gap(node)
           when "div" then push_textpart(node)
-          when "supplied" then @supplied_depths << node.depth unless node.empty_element?
+          when "supplied" then open_supplied(node)
           end
         end
 
@@ -398,7 +402,7 @@ module Nabu
           when "ab" then finish_line
           when "div" then end_div(node)
           when "del" then close_cancellation(node)
-          when "supplied" then @supplied_depths.pop if @supplied_depths.last == node.depth
+          when "supplied" then close_supplied(node)
           end
         end
 
@@ -410,9 +414,32 @@ module Nabu
           return unless in_edition? && !dropping?
 
           value = node.value.to_s
-          @whole[:buffer] << value
-          @current[:buffer] << value if @current
+          @brackets.append(value, @whole[:buffer], @current&.[](:buffer))
           count_supplied(value)
+        end
+
+        # The shared bracket rule (CelticLeiden::SuppliedBrackets), kept in
+        # both the line and the whole-inscription buffers. A restoration
+        # that ends on a line with nothing citable (only whitespace or gap
+        # markers) closes on the last line minted instead, so that line
+        # stays no passage (the DdbdpParser rule).
+        def open_supplied(node)
+          return if node.empty_element?
+
+          @supplied_depths << node.depth
+          @brackets.enter(node)
+        end
+
+        def close_supplied(node)
+          return unless @supplied_depths.last == node.depth
+
+          @supplied_depths.pop
+          buffer = @current&.[](:buffer)
+          return @brackets.leave(@whole[:buffer], buffer) if buffer.nil? || citable?(buffer) || @lines.empty?
+
+          closing = +""
+          @brackets.leave(@whole[:buffer], closing)
+          @lines[-1] = @lines.last.with(text: @lines.last.text + closing) unless closing.empty?
         end
 
         def count_supplied(value)
@@ -470,9 +497,13 @@ module Nabu
           text = Normalize.nfc(current[:buffer].gsub(/[[:space:]]+/, " ").strip)
           # Empty or gap-markers-only (lb n="0", a fully lost line): nothing
           # citable was read — not a passage (survey §3, line grain).
-          return if text.gsub(EdhEpidocParser::GAP_MARKER, "").gsub(/[[:space:]]/, "").empty?
+          return unless citable?(text)
 
           @lines << Line.new(urn_suffix: mint_suffix(current), text: text, leiden: leiden(current))
+        end
+
+        def citable?(text)
+          !text.gsub(EdhEpidocParser::GAP_MARKER, "").gsub(/[[:space:]]/, "").empty?
         end
 
         # Restart-aware suffix minting (the DdbdpParser P5-1 mechanism):

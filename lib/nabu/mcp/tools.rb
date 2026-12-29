@@ -33,6 +33,7 @@ require_relative "../query/sibling_translation_search"
 require_relative "../query/annotation_search"
 require_relative "../query/gloss_search"
 require_relative "../query/senses"
+require_relative "../query/sense_concord"
 require_relative "../query/align"
 require_relative "../query/collation"
 require_relative "../query/define"
@@ -267,6 +268,7 @@ module Nabu
       # The per-tool partials (description + schema + handler + its internals),
       # loaded here because their constants read the shared limits above and
       # the TOOLS registry below reads their constants.
+      require_relative "tools/search_shapes"
       require_relative "tools/search"
       require_relative "tools/search_tier"
       require_relative "tools/show"
@@ -293,6 +295,9 @@ module Nabu
       require_relative "tools/passage_connections"
       require_relative "tools/list"
       require_relative "tools/language"
+      require_relative "tools/vocab"
+      require_relative "tools/person"
+      require_relative "tools/kind"
       require_relative "tools/holdings"
       require_relative "equivalent_command"
       require_relative "tool_briefs"
@@ -352,6 +357,12 @@ module Nabu
                          input_schema: LIST_SCHEMA, handler: :list_browse },
         "nabu_language" => { title: "Language desk", description: LANGUAGE_DESCRIPTION,
                              input_schema: LANGUAGE_SCHEMA, handler: :language },
+        "nabu_vocab" => { title: "Vocabulary of a text", description: VOCAB_DESCRIPTION,
+                          input_schema: VOCAB_SCHEMA, handler: :vocab },
+        "nabu_person" => { title: "Person desk", description: PERSON_DESCRIPTION,
+                           input_schema: PERSON_SCHEMA, handler: :person },
+        "nabu_kind" => { title: "Kinds of document", description: KIND_DESCRIPTION,
+                         input_schema: KIND_SCHEMA, handler: :kind_census },
         "nabu_status" => { title: "Corpus coverage status", description: STATUS_DESCRIPTION,
                            input_schema: STATUS_SCHEMA, handler: :status }
       }.freeze

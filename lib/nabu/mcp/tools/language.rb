@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+require_relative "../../query/language_census"
+require_relative "../../query/date_basis"
+
 # Nabu::MCP::Tools — the nabu_language tool. A partial of
 # lib/nabu/mcp/tools.rb, the registry that loads it.
 module Nabu
@@ -15,7 +18,10 @@ module Nabu
         "conventional) and the documents filed under it, an empty rung listed with 0, the registers " \
         "beside them, and `unstaged` — the documents under the bare code. Any code the library surfaces " \
         "works, the etymology tail included (zle-ort, gkm). `list: true` instead lists every held " \
-        "language (corpus documents, gold lemma rows or a dictionary) with its counts. Counts only: " \
+        "language (corpus documents, gold lemma rows or a dictionary) with its counts. `curve: true` with " \
+        "a code gives its documents and passages per century instead; `mixing: true` (no code) the " \
+        "multilingualism census — documents by how many passage languages they hold, the commonest " \
+        "mixed inventories, and per source whether the languages run in blocks or interleave. Counts only: " \
         "nabu_search with `lang` reads the texts, nabu_define the dictionaries."
 
       LANGUAGE_SCHEMA = {
@@ -25,9 +31,21 @@ module Nabu
                   description: "A language code (lat, chu, grc), a lect id (grc:koi) or an etymology code " \
                                "(zle-ort); not with list." },
           list: { type: "boolean", default: false,
-                  description: "List every held language with its counts instead of one card." }
+                  description: "List every held language with its counts instead of one card." },
+          curve: { type: "boolean", default: false,
+                   description: "With a code: its documents and passages per century instead of the card." },
+          mixing: { type: "boolean", default: false,
+                    description: "The multilingualism census instead (no code)." }
         },
         additionalProperties: false
+      }.freeze
+
+      # census: 200000, 2026-12-29, tokens — model-context norms (H5/H6, tools.rb)
+      LANGUAGE_MIX_SOURCES = 30
+
+      LANGUAGE_ROLLUP_NOTES = {
+        absent: "the per-language rollups are not in this catalogue yet — the next nabu rebuild builds them",
+        unbuilt: "the per-language rollups are not built yet — the next refresh of the derived tables builds them"
       }.freeze
 
       private
@@ -35,6 +53,7 @@ module Nabu
       def language(args)
         code = string_arg(args, "code")
         list = args["list"] == true
+        return language_census(args, code, list) if args["curve"] == true || args["mixing"] == true
         raise InvalidArguments, "nabu_language needs a code (lat, chu, zle-ort) or list: true" if code.nil? && !list
         raise InvalidArguments, "give a code or list: true, not both" if code && list
 
@@ -52,6 +71,44 @@ module Nabu
         labels = record_labels(catalog).names(code)
         json(language_payload(card).merge(labels.slice(:language_name, :branch))
                                    .merge({ family_code: labels[:family] }.compact))
+      end
+
+      # The precompiled per-language rollups (Query::LanguageCensus): one
+      # code's curve by century, or the multilingualism census.
+      def language_census(args, code, list)
+        curve = args["curve"] == true
+        raise InvalidArguments, "give curve or mixing, not both" if curve && args["mixing"] == true
+        raise InvalidArguments, "curve and mixing are not lists — drop list" if list
+        raise InvalidArguments, "curve draws one code — give code (lat, grc)" if curve && code.nil?
+        raise InvalidArguments, "mixing is the whole library's census — drop code" if !curve && code
+
+        catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
+        census = Query::LanguageCensus.new(catalog: catalog)
+        result = curve ? census.curve(code, lects: lects_seam) : census.mixing
+        state = LANGUAGE_ROLLUP_NOTES[result.status]
+        return note(state) if state
+
+        json(curve ? language_curve_payload(result) : language_mixing_payload(result))
+      end
+
+      def language_curve_payload(result)
+        { type: "language_curve", code: result.code, documents: result.documents, passages: result.passages,
+          centuries: result.points.map do |point|
+            { century: point.label, documents: point.documents, passages: point.passages,
+              date_basis: point.bases.map { |basis| Query::DateBasis.label(basis) } }
+          end,
+          note: "each document at the midpoint of its date envelope; undated documents last" }
+      end
+
+      def language_mixing_payload(result)
+        mixed = result.by_size.sum { |size, count| size > 1 ? count : 0 }
+        { type: "language_mixing", documents: result.documents, mixed_documents: mixed,
+          by_size: result.by_size.map { |size, count| { languages: size, documents: count } },
+          inventories: result.inventories.map { |languages, count| { languages: languages, documents: count } },
+          sources: result.sources.first(LANGUAGE_MIX_SOURCES).map(&:to_h),
+          sources_total: result.sources.size,
+          note: "a document's inventory is the languages of its passages; per source, block = each language " \
+                "one contiguous run, interleaved = switching back and forth" }
       end
 
       def language_miss_note(code, languages)

@@ -121,14 +121,14 @@ module MCP
 
     # -- tools/list ---------------------------------------------------------------
 
-    def test_tools_list_exposes_the_twenty_one_tools_with_schemas
+    def test_tools_list_exposes_the_twenty_four_tools_with_schemas
       initialize!
       response = roundtrip(request("tools/list", {}, id: 2))
       tools = response.dig("result", "tools")
       assert_equal(%w[nabu_search nabu_show nabu_concord nabu_align nabu_define nabu_etym
                       nabu_parallels nabu_cognates nabu_links nabu_char nabu_place nabu_signs
                       nabu_clarify nabu_entity nabu_lemma nabu_collocates nabu_keywords nabu_freq
-                      nabu_list nabu_language nabu_status],
+                      nabu_list nabu_language nabu_vocab nabu_person nabu_kind nabu_status],
                    tools.map { |t| t.fetch("name") })
       tools.each do |tool|
         refute_empty tool.fetch("description")
@@ -143,7 +143,7 @@ module MCP
     def test_tools_list_tolerates_absent_params
       initialize!
       response = roundtrip(request("tools/list", nil, id: 3))
-      assert_equal 21, response.dig("result", "tools").size
+      assert_equal 24, response.dig("result", "tools").size
     end
 
     # -- tools/call ----------------------------------------------------------------

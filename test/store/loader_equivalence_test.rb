@@ -105,7 +105,11 @@ module Store
     # when letters follow its closing parenthesis, so a group at a word's
     # end stays a token of its own (52 of those passages now differ from
     # before the join, 10 are back as they were; both grains still agree).
-    FIXTURE_DIGEST = "16e4c93cc9563f06f71e6b5ae57b8b2a6357efaf8eaa2d98a6c60238ea6f4471"
+    # Re-taken again when the DDbDP and EDH parsers began printing
+    # restorations in Leiden brackets (the papyri and EDH fixture passages'
+    # text changes; no loader change — the parsers before it yield the
+    # previous digest, and both grains still agree byte for byte).
+    FIXTURE_DIGEST = "83ff2fa426bd99009a8e1055cbe399ad283a312853e12b54a072e580619c679e"
     WALK_DIGEST = "1829fe2ffc6de3b33c14cd34a909bad6964d17c3c781f40bde5477685d3ba2cf"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains

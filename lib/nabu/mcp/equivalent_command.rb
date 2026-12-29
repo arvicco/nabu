@@ -72,6 +72,10 @@ module Nabu
       CLARIFY_CLI_LIMIT = 10
       # const: the entity tool's own page, as its handler clamps it.
       ENTITY_TOOL_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      VOCAB_CLI_LIMIT = 20
+      # const: mirrors the command's own default; the law test pins it.
+      KIND_CLI_LIMIT = 50
 
       # How the show tool's note words a cut answer (Tools#document_payload,
       # #range_payload, #parallel_payload).
@@ -94,13 +98,18 @@ module Nabu
             option("words", kind: :flag), option("fuzzy", kind: :flag), option("translations", kind: :flag),
             option("annotations", kind: :flag), option("betacode", kind: :flag), option("scan", kind: :flag),
             option("count", kind: :flag), option("by_work", kind: :flag),
+            option("exact", kind: :flag), option("word", kind: :flag), option("gold_only", kind: :flag),
+            option("loans"), option("within"), option("fold", kind: :flag),
+            option("sign"), option("charset"), option("signset"), option("max_foreign"), option("min_chars"),
+            option("radical"), option("strokes"), option("char_component"), option("gloss_lines", kind: :flag),
             option("limit", tool_default: Tools::SEARCH_DEFAULT_LIMIT, cli_default: SEARCH_CLI_LIMIT,
                             max: Tools::SEARCH_MAX_LIMIT)
           ]
         },
         "nabu_show" => {
           command: "show", positional: "urn",
-          options: [option("context"), option("segmented", kind: :flag), option("senses", kind: :flag)]
+          options: [option("context"), option("segmented", kind: :flag), option("senses", kind: :flag),
+                    option("roots", kind: :flag)]
         },
         "nabu_define" => {
           command: "define", positional: "lemma",
@@ -118,7 +127,8 @@ module Nabu
             option("lemma"), option("lang"), option("license"), option("source"), option("axis"), option("tier"),
             option("from"), option("to"), option("century"), option("date_basis"), option("place"), option("script"),
             option("kind"), option("facets", "--facet", kind: :facets), option("lect"), option("sort"),
-            option("sample"), option("seed"), option("offset"),
+            option("loans"), option("fold", kind: :flag), option("sense"), option("sample"), option("seed"),
+            option("offset"),
             option("width", tool_default: CONCORD_CLI_WIDTH, cli_default: CONCORD_CLI_WIDTH,
                             max: Tools::CONCORD_MAX_WIDTH),
             option("limit", tool_default: Tools::CONCORD_DEFAULT_LIMIT, cli_default: CONCORD_CLI_LIMIT,
@@ -155,7 +165,8 @@ module Nabu
           command: "list", positional: "source",
           options: [
             option("lang"), option("license"), option("from"), option("to"), option("century"),
-            option("withdrawn", kind: :flag), option("prefix"), option("author"), option("offset"),
+            option("withdrawn", kind: :flag), option("prefix"), option("author"), option("loans"), option("tier"),
+            option("offset"),
             option("limit", tool_default: Tools::LIST_DEFAULT_LIMIT, cli_default: LIST_CLI_LIMIT,
                             max: Tools::LIST_MAX_LIMIT)
           ]
@@ -182,18 +193,46 @@ module Nabu
           options: [option("work"), option("langs", kind: :list), option("all", kind: :flag), option("lect")]
         },
         "nabu_place" => { command: "place", positional: "query", options: [] },
+        "nabu_signs" => { command: "signs", positional: "text", options: [option("lang"), option("dialect")] },
         "nabu_entity" => {
           command: "entity", positional: "name",
           options: [option("source"), option("also", kind: :words),
                     option("limit", tool_default: ENTITY_TOOL_LIMIT, cli_default: ENTITY_CLI_LIMIT,
                                     max: Tools::ENTITY_LIMIT_MAX)]
         },
-        "nabu_language" => { command: "language", positional: "code", options: [option("list", kind: :flag)] },
+        "nabu_language" => {
+          command: "language", positional: "code",
+          options: [option("list", kind: :flag), option("curve", kind: :flag), option("mixing", kind: :flag)]
+        },
+        "nabu_vocab" => {
+          command: "vocab", positional: "urn",
+          options: [option("by_century", kind: :flag), option("lang"), option("license"), option("from"),
+                    option("to"), option("century"), option("place"), option("tier"),
+                    option("chars", kind: :flag), option("coverage"),
+                    option("limit", tool_default: VOCAB_CLI_LIMIT, cli_default: VOCAB_CLI_LIMIT,
+                                    max: Tools::VOCAB_MAX_LIMIT)]
+        },
+        "nabu_person" => { command: "person", positional: "name", options: [] },
+        "nabu_kind" => {
+          command: "kind", positional: nil,
+          options: [option("class"), option("unmapped", kind: :flag), option("uncovered", kind: :flag),
+                    option("limit", tool_default: Tools::KIND_DEFAULT_LIMIT, cli_default: KIND_CLI_LIMIT,
+                                    max: Tools::KIND_MAX_LIMIT)]
+        },
         "nabu_clarify" => {
           command: "clarify", positional: "query",
           options: [option("limit", tool_default: Tools::CLARIFY_DEFAULT_LIMIT, cli_default: CLARIFY_CLI_LIMIT,
                                     max: Tools::CLARIFY_MAX_LIMIT)]
         }
+      }.freeze
+
+      # The search tool's sense desk is its own command, `nabu sense TERM`
+      # (its --gloss, --source and --limit; both list 20 passages).
+      SENSE_SPEC = {
+        command: "sense", positional: "sense",
+        options: [option("sense_gloss", "--gloss", kind: :flag), option("source"),
+                  option("limit", tool_default: Query::Senses::DEFAULT_LIMIT,
+                                  cli_default: Query::Senses::DEFAULT_LIMIT, max: Tools::SEARCH_MAX_LIMIT)]
       }.freeze
 
       # The tools a command line is built for.
@@ -208,8 +247,14 @@ module Nabu
       # nil for a tool with no command.
       def self.build(tool, arguments, payload = {})
         spec = SPECS[tool] or return nil
+        arguments ||= {}
+        return new(SENSE_SPEC, arguments, payload || {}).result("nabu_sense") if sense_desk?(tool, arguments)
 
-        new(spec, arguments || {}, payload || {}).result(tool)
+        new(spec, arguments, payload || {}).result(tool)
+      end
+
+      def self.sense_desk?(tool, arguments)
+        tool == "nabu_search" && !(arguments["sense"] || arguments[:sense]).nil?
       end
 
       # A word as a shell needs it.
@@ -328,9 +373,6 @@ module Nabu
       # -- per tool -------------------------------------------------------------
 
       def refine_search(positional, options)
-        unless @args["sense"].nil? && @args["sense_gloss"].nil?
-          note("The command line cannot search by word sense yet; this command searches the words alone.")
-        end
         offset = @args["offset"]
         if offset.is_a?(Integer) && offset.positive?
           note("The command line prints its hits from the first; this page starts at hit #{offset + 1}.")
@@ -338,6 +380,8 @@ module Nabu
         if @args["total"] == true
           note("The command line gives the total when the same search is counted, not beside its hits.")
         end
+        # A count prints no page: no page size, asked or not.
+        options = options.reject { |words| words.first == "--limit" } if @args["count"] == true
         [positional, options]
       end
 
@@ -427,25 +471,71 @@ module Nabu
       # The enumeration: a documents page names --documents (a source's
       # bare card is another answer); authors and works their own flag.
       def refine_list(positional, options)
-        browse = text(@args["browse"]) || (text(@args["author"]) ? "works" : "documents")
+        browse = text(@args["browse"]) || (text(@args["author"]) && "works") || (text(@args["loans"]) && "loans") ||
+                 "documents"
         # The census and a source's card are whole answers: no page size.
         return [positional, options.reject { |words| %w[--limit --offset].include?(words.first) }] if browse == "card"
 
         if browse == "sources"
           note("The command line groups its map of sources under the same headings with each source's " \
                "description; this command prints the counts, one source to a line.")
-          return [positional, []]
+          return [positional, options.select { |words| words.first == "--tier" }]
         end
+        return [nil, [["--by-date"]]] if browse == "by_date"
+
+        options = options.reject { |words| words.first == "--offset" } if %w[entries collections loans].include?(browse)
+        coded = options.any? { |words| words.first == "--loans" }
+        options = options.reject { |words| words.first == "--limit" } if browse == "collections" ||
+                                                                         (browse == "loans" && !coded)
+        return [positional, coded ? options : [["--loans"], *options]] if browse == "loans"
+
         [positional, [["--#{browse}"], *options]]
       end
 
       def refine_place(positional, options) = [positional, options]
+
+      # The sign desk reads an address or the typed lines in its one
+      # argument; the command prints every line, so a line cap is said.
+      def refine_signs(positional, options)
+        if @args["max_lines"].is_a?(Integer)
+          note("The command line reads every line of the text; it has no cap on the lines it prints.")
+        end
+        [text(@args["urn"]) || positional, options]
+      end
 
       def refine_entity(positional, options) = [positional, options]
 
       def refine_language(positional, options) = [positional, options]
 
       def refine_clarify(positional, options) = [positional, options]
+
+      # The dated library by century: the command reads its word as the
+      # query to plot, and takes no size there.
+      def refine_vocab(positional, options)
+        return [positional, options] unless @args["by_century"] == true
+
+        [text(@args["query"]), options.reject { |words| words.first == "--limit" }]
+      end
+
+      # The cards shown: the tool shows a page of homonyms, the command
+      # every one.
+      def refine_person(positional, options)
+        shown = Array(@payload["cards"]).size
+        note("The command line prints every card; the page shows the first #{shown}.") if
+          @payload["total"].to_i > shown
+        [positional, options]
+      end
+
+      # The census is the command's word; the unmapped list is printed
+      # whole, so a size is written for the uncovered list alone.
+      def refine_kind(_positional, options)
+        options = options.reject { |words| words.first == "--limit" } unless @args["uncovered"] == true
+        shown = Array(@payload["rows"]).size
+        if @args["unmapped"] == true && @payload["total"].to_i > shown
+          note("The command line prints every unmapped value; the page shows the first #{shown}.")
+        end
+        ["census", options]
+      end
 
       def refine_collocates(positional, options) = [positional, options]
 
@@ -467,6 +557,8 @@ module Nabu
       end
 
       def refine_etym(positional, options) = [positional, options]
+
+      def refine_sense(positional, options) = [positional, options]
 
       def refine_lemma(positional, options)
         if @args["earliest"]

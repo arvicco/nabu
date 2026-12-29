@@ -58,3 +58,8 @@ files:
     blob_sha: 08b689911ff7bf28c059115afd24789af69588f4
     whole: true
     trim: none (x-unknown→und metadata-only — no edition divs, period="Unknown", place-only axis row)
+  - path: epidoc-files/deir0001.xml
+    url: https://raw.githubusercontent.com/Brown-University-Library/iip-texts/0b7dc8358ccdfd0c9391f049da4839fbd91c26e5/epidoc-files/deir0001.xml
+    blob_sha: 8583cda9351956b5b6040eb9b1f609a340fcc8d8
+    whole: true
+    trim: none (grc; supplied reason="lost" mid-word, θάρσ[ει], and restorations running over lb break="no"; added 2026-12-29 from a clone at the same commit)

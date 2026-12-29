@@ -76,11 +76,14 @@ module Nabu
     # anchors they needed, the Jain variety of Māhārāṣṭrī, bands on the
     # Hittite stages and notes on the Egyptian ladder: 539 → 562 anchors,
     # 277 → 307 stages, 75 → 76 varieties, 390 → 428 codemap; the same
-    # day's twenty-ninth cut added the codemap row ukr → uk: 428 → 429).
+    # day's twenty-ninth cut added the codemap row ukr → uk: 428 → 429; the
+    # same day's thirtieth cut turned Classical Telugu from the stage te:cls
+    # into the register variety te/cls and added Second Temple Hebrew
+    # heb:sec and Law French xno:law: 307 → 308 stages, 76 → 77 varieties).
     module RegistryCensus
       ANCHORS = 562
-      STAGES = 307
-      VARIETIES = 76
+      STAGES = 308
+      VARIETIES = 77
       CODEMAP_ROWS = 429
 
       # The one-line census rendering shared by status/list surfaces.

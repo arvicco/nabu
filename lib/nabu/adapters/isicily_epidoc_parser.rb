@@ -95,7 +95,7 @@ module Nabu
     #   DDbDP-family drop applies only to the choice-superseded branch.
     # - expan/abbr/ex read expanded; <am> (the abbreviation MARK itself)
     #   drops — the expanded reading excludes the graphical siglum.
-    # - supplied/unclear read through and count; gap → "[…]"; del → ⟦…⟧;
+    # - supplied (in Leiden brackets: SuppliedBrackets)/unclear read through and count; gap → "[…]"; del → ⟦…⟧;
     #   surplus → {…}; g/num/hi/persName/name/roleName/placeName/orgName/
     #   rs/seg keep their text (a SELF-CLOSED <g ref="#ivy-leaf"/> — 431
     #   corpus-wide — contributes nothing; decorative glyphs are not
@@ -569,6 +569,7 @@ module Nabu
           @path = path
           @document_language = document_language
           @raw_lines = []
+          @brackets = CelticLeiden::SuppliedBrackets.new
           @current = nil
           @textparts = []
           @textpart_counters = [0]
@@ -655,7 +656,7 @@ module Nabu
           when "gap" then gap(node)
           when "space" then emit(" ")
           when "w" then word(node)
-          when "supplied" then counted(node, :supplied)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :unclear)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
@@ -674,8 +675,7 @@ module Nabu
         def emit(text)
           return if text.empty?
 
-          @whole[:buffer] << text
-          @current[:buffer] << text if @current
+          @brackets.append(text, @current&.[](:buffer), @whole[:buffer])
           @words.last[:form] << text unless @words.empty?
           count_certainty(text)
         end
@@ -754,6 +754,12 @@ module Nabu
           @whole[:buffer] << marker
           @current[:buffer] << marker if @current
           @words.last[:form] << marker unless @words.empty?
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :supplied)
+          @brackets.leave(@current&.[](:buffer), @whole[:buffer])
         end
 
         def counted(node, kind)

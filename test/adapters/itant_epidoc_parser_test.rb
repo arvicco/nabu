@@ -82,9 +82,9 @@ class ItantEpidocParserTest < Minitest::Test
     assert_equal 1, document.size
     line = document.first
     assert_equal "urn:nabu:itant:oscan-492:face_a:1", line.urn
-    assert_equal "baez. s", line.text,
+    assert_equal "baez[. s]", line.text,
                  "choice keeps corr (e, not sic v), ligature keeps its letters, the empty <ex/> " \
-                 "adds nothing, supplied reads through"
+                 "adds nothing, the supplied interpunct and s print in square brackets"
     assert_equal [{ "form" => "baez", "type" => "praenomen" }, { "form" => "s", "type" => "gentilicium" }],
                  line.annotations["words"]
     assert_equal 2, line.annotations["leiden"]["supplied_chars"], "the supplied interpunct + the supplied s"
@@ -98,7 +98,7 @@ class ItantEpidocParserTest < Minitest::Test
     assert_equal ["urn:nabu:itant:lepontic-1:side_a-A:1", "urn:nabu:itant:lepontic-1:side_a-B:2"],
                  interpretative.map(&:urn)
     assert_equal "kuaśoni pala telialui", interpretative.first.text
-    assert_equal "akiui piuotialui", interpretative.to_a.last.text
+    assert_equal "akiui p[i]uotialui", interpretative.to_a.last.text
     leiden = interpretative.to_a.last.annotations["leiden"]
     assert_equal 1, leiden["supplied_chars"]
     assert_equal 1, leiden["unclear_chars"]

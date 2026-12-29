@@ -3,7 +3,9 @@
 Nabu Server shows your library in your own web browser: you type one
 command, and everything after that happens in the browser window. It is
 for reading — searching, opening a passage, looking a word up, a sign
-card, a concordance — and it changes nothing in the library.
+card, a concordance — and it changes nothing in the library. The one
+thing a page writes is a result set you save (see *Saved sets*), into
+your own folder, as `--save` does in a terminal.
 
 You need a Nabu checkout that already holds something (the
 [Quickstart](../quickstart.md) takes you there). The pages are served by the
@@ -21,7 +23,7 @@ It prints two lines and opens the address in your browser:
 
 ```
 Nabu Server <version> — http://127.0.0.1:8790/
-Read-only. Stop it with Ctrl-C.
+Reads the library; writes only the result sets you save. Stop it with Ctrl-C.
 ```
 
 `127.0.0.1` is the name every computer has for itself: only a browser on
@@ -108,7 +110,7 @@ whole table, and answers in a fraction of a second.
 
 ## The screens
 
-The bar at the top of the page names twelve screens. Each screen's address
+The bar at the top of the page names the screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -118,10 +120,38 @@ Words, a phrase in double quotes, or the start of a word followed by `*`,
 across every text in the library. Accents and other marks are optional:
 `μηνιν` finds μῆνιν. Below the box you can narrow by language (a code such
 as `grc` or `lat`), by source, and by years (`From` and `To`; a year before
-the common era is negative, `-300`). Each hit shows its work, date, source
-and licence, and opens in Read. Every word you give must be in the
-passage; when some of them stand further on than the lines shown, the hit
-names them under the lines (*Also in the passage, outside this window*).
+the common era is negative, `-300`), by one century (`5` the 5th century,
+`-2` the 2nd century BCE), by place, by kind of text (`letter`,
+`funerary`, `literary/narrative/epic`) and by the part of the library
+(*Part*: the core library, the default; the printed books of 1500–1800
+alone; or everything held). Each hit shows its work, date, source and
+licence, and opens in Read. Every word you give must be in the passage;
+when some of them stand further on than the lines shown, the hit names
+them under the lines (*Also in the passage, outside this window*).
+
+Two choices beside the box change what is asked and what is shown:
+
+- *the words* or *every form of a lemma*: a lemma finds every inflected
+  form in the annotated texts (`pietas` finds *pietatis*, *pietate*); a
+  form that is no lemma (`tulit`) names the lemmas it is a form of, each
+  a link (`nabu search --lemma`).
+- *the passages*, *how many* or *how many, by century*: *how many* counts
+  every match under the filters, never a sample (`nabu search --count`);
+  *by century* gives, for the words typed, the dated documents that hold
+  them century by century and — for one word or a prefix — the matching
+  words and their rate per million words of that century, with a bar for
+  each (`nabu vocab --by-century`). It takes the language, years, century,
+  place and part of the library; a lemma's centuries are on the Lemma
+  screen, which the page links to.
+
+**A click on a label narrows.** On every hit, and on every Concordance
+line, the language, date, kind and place labels are links: a click keeps
+only the results that share it — the language or language stage, the
+century (or the years, when the date spans more than one), the kind of
+text, the place — with the other filters kept. The small arrow ↗ beside
+the language and the place opens its card on the Languages or Places
+screen. A place in another role (a letter's sender's place) is not where
+the text was written or found, so it is not a filter.
 
 ### Read
 
@@ -409,7 +439,10 @@ language or a source narrows to it. *Before* and *After* order the lines
 by the neighbouring word; the lines come a page at a time, and the shown
 lines can be saved as a file (tab-separated, with each line's address,
 language, date, source and licence). Each keyword opens its passage in
-Read.
+Read. The filters are the Search screen's, for the words and for a lemma
+alike: language, source, years, century, place, kind of text and part of
+the library; a click on a line's language, date, kind or place label
+narrows the lines to it, from their first page.
 
 The **Language** box, on this screen and on Search, takes a language code
 (`lat`, `grc`) or a language with its stage (`lat:med` Medieval Latin,
@@ -679,6 +712,9 @@ the people of exactly that name in the held person records (the ones
 dates — Plato, 427–347 BCE — then the documents naming the person most
 and the first thirty passages, each
 with its labels and a link into Read, each source opening its card.
+Where the name is an author's, the card ends with *Works by NAME held*
+(`bin/nabu list --works --author NAME`): each work with the number of
+copies the library holds, a work held once opening in Read.
 Passages under a private licence are counted and not shown.
 
 ### Languages
@@ -723,9 +759,152 @@ named and counted, never opened.
 A source opens its card (`bin/nabu list SOURCE`): its description, its
 counts, its passages by language (each language opening its card), the
 span of its dated documents, its licence in the source's own words, its
-facets and dictionaries, then its documents fifty at a time with *Earlier
+facets and dictionaries, a status line (`bin/nabu status SOURCE`: the
+date the library last read it, and what the last check of its upstream
+found, with that check's date), then its documents fifty at a time with *Earlier
 documents* and *Later documents*, each opening in Read. On Read, the
 passage's source under *Where it came from* opens this card.
+
+### Statistics
+
+Four counts over the library, one panel at a time, chosen by the links
+at the top of the screen (the address keeps the panel: `#stats?panel=…`).
+Each table carries the numbers the command prints; an index your library
+has not built yet is said in one plain line.
+
+- **Collocates** (`bin/nabu collocates`): a lemma and its language →
+  the lemmas found with it more often than their own frequency would
+  lead you to expect, ranked by logDice, with the passages they share
+  and their own passages. *Together* means in the same passage (a verse,
+  a sentence, a section as the source cuts it). Each collocate opens the
+  passages holding both lemmas, each with its labels and licence and
+  opening in Read. *Word forms* — or a window, a source, a date or a
+  century, which only word forms take — counts the words of the text
+  within a few words of it (five either side unless the window says
+  otherwise), scored by logDice, log-likelihood or mutual information;
+  a large language is read through an even sample, and the page says how
+  many passages were read and marks with ≈ the totals estimated. *Tier*
+  names the part of the library read (core, the printed books of
+  1500–1800, or all); *Lemmas* one grade (gold: checked by hand; silver:
+  automatic). *Together at least* is the floor (default 5).
+- **Keywords** (`bin/nabu keywords`): the words commoner in A than in B.
+  A is a language, narrowed by a century and a source; B is named by a
+  century, a language or a source, which combine. Or set documents
+  against documents: their addresses, separated by spaces, under *A:
+  documents* and *B: documents*. Each row gives the count in A and in B,
+  G² (how sure the difference is; 10.83 is p < 0.001) and the log ratio
+  (how big it is; 1 is twice as frequent in A); the lines above the table
+  say what was counted on each side and every rule the list was read by.
+- **Frequency list** (`bin/nabu freq`): the commonest words of a
+  language, a source or one document, with each count and its rate per
+  million words; *Lemmas* lists dictionary forms instead. A large scope
+  is read through a sample of passages, said so with its size and seed
+  (*Sample seed* draws another). A word opens Search, a lemma its Lemma
+  page.
+- **By century** (the table of `bin/nabu vocab --by-century`): how many
+  dated documents hold a word in each century, and — for one word or one
+  prefix (`στρατηγ*`) — the words counted and their rate per million
+  words of the dated documents of that century in the same language. A
+  link opens the lines in the Concordance. The command shown is the
+  concordance command whose tool gives the table, with a line saying
+  that the command line prints the table from `vocab --by-century`.
+
+A text's vocabulary profile against the whole library (`bin/nabu vocab
+URN`: its distinctive words and its hapax legomena) has no panel yet; it
+stays at the command line.
+
+### Sign by sign
+
+Cuneiform transliteration read token by token through the Oracc Sign
+List (`bin/nabu signs`): type lines of transliteration (`lugal-e
+{d}en-lil2-ra`; the ASCII spellings fold, `sz` → š, `s,` → ṣ, `u2` → u₂)
+or give the address of a tablet or a line of the cuneiform corpora
+(CDLI, Oracc, eBL, ETCSL). *Language* keeps the readings marked for one
+language (`sux`, `akk`); *ETCSL* reads the ETCSL spelling (`c` → š, `j` →
+ŋ), and is taken by itself for an ETCSL address. Each token is a small
+card: the sign drawn from its code point, the value as read, the sign's
+name — which opens its card on the Signs screen — and one status: *one
+sign*; *the sign named* (a value with its sign given, valueₓ(SIGN));
+*one of several signs*, each listed; *a sign not in Unicode*; *broken*
+(x, [...]); *not in the sign list*. Determinatives ({d}, {gesz}) are
+marked. A tablet shows its licence class beside its address; the sign
+list's licence is named under the reading. A long tablet shows its first
+lines and says how many it has. Transliteration typed into the one box
+is searched, and *sign by sign* is offered beside the search. Install a
+font with the cuneiform signs (see *Fonts for signs*) to see the glyphs.
+### Vocabulary
+
+Four answers of the command line in four tabs. Each list has a button
+that saves it as a tab-separated file, built in the page.
+
+- **A text's words** (`bin/nabu vocab URN`). Type the address of a
+  document, a passage or a range of one
+  (`urn:nabu:proiel:caes-gal`). The screen gives how many of its words
+  carry a lemma, its distinct lemmas and how many it uses once; the
+  table of its most distinctive lemmas — used there far more than in the
+  rest of the library, ranked by a log-odds score — with each lemma's
+  count in the text and in the library, each opening the Lemma screen;
+  and the first lemmas it uses only once. Lemmas come from the treebanks,
+  the lemmatized editions and the lemma layers: a text without any says
+  so and names the languages that have them; a text lemmatized by a
+  lemma layer is counted by passage (a layer gives each passage its
+  lemmas, not each word) and compared with the same layer across the
+  library, as the screen says. A text held under a restricted licence is
+  named, not profiled.
+- **Word senses** (`bin/nabu sense TERM`). The passages whose words are
+  annotated with a numbered word sense — the Digital Corpus of
+  Sanskrit's words cite the senses of its sense list. Type a sense's
+  number (59344) or its name (finger; `%` stands for any letters); tick
+  *also inside the gloss* to match a word of the sense's gloss ("linear
+  measure"); a source narrows it. The screen lists the senses found, each
+  with its gloss, its passage count and its entry, then the passages,
+  each with the annotated words and their sense numbers, twenty at a time
+  (a link shows fifty).
+- **Formulas** (`bin/nabu formulas SCOPE`). The runs of words a
+  tradition repeats. Type a source (`aspr`) or the start of an address
+  (`urn:cts:greekLit:tlg0012`, the Iliad and the Odyssey); *Language*
+  keeps one language of a source that holds translations too, *Words*
+  sets the length of a run (2 to 8, four by default) and *At least* how
+  often it must recur (three by default). The screen counts the passages
+  and words read, then lists the runs repeated most, ranked by count
+  times length, each with its count and its first three places, each
+  opening in Read; a work held in several editions is counted once. The
+  words are shown as the index folds them, accents and marks taken off.
+  The page mines up to 300,000 passages at once: a larger source is
+  answered with its size and the command that mines it, and a source or
+  range holding restricted texts is left to the command line.
+- **Your notes** (`bin/nabu note --list`). The notes you wrote with
+  `bin/nabu note`, oldest first, twenty at a time, each with its topic,
+  date and tags and a link to what it is written on (a language note to
+  the language's card); *A topic* narrows them. A note on a text held
+  under a restricted licence is counted, not shown.
+
+### Saved sets
+
+A result set keeps the answer to a search, a concordance or a lemma as
+it was: the command, every filter, the library state it ran on (the
+identifier `bin/nabu cite` prints), the total and every address. At the
+command line it is saved by adding `--save NAME`; on the pages, from the
+box *Keep these results as a set* under the command on Search,
+Concordance and Lemma: type a name (letters, digits, `-`, `_` and `.`)
+and press **Save as a set**. The server runs the command shown with
+`--save NAME` itself, so the set holds exactly what that command prints
+— a search its first page of hits, a concordance its lines with the
+total of matching passages — and it is written where a terminal writes
+it, in your own folder `local/saved-sets/`, which a rebuild never
+touches. A name already used is replaced, after the page asks.
+
+The Saved sets screen lists every set (`bin/nabu rerun --list`): its
+name, total, the date it was saved, the library state it ran on, its
+command and the line to cite it. **Run again** runs it on today's library
+(`bin/nabu rerun NAME`) and shows the command's report: the two library
+states, the total before and after, and the addresses added and gone, or
+*unchanged*. **Open on its screen** asks the same question on Search,
+Concordance or Lemma. A server opened to other machines
+(`--open-to-network`) lists the sets but neither saves nor runs them.
+
+The command line has no way yet to use a saved set as a filter of
+another search, so neither do the pages.
 
 ## From the page to the command line
 
@@ -774,6 +953,8 @@ command, and the command shown is the nearest that gives the same texts:
 | A page of a long Han reading list | lists every character at once |
 | A Descent node opened (*+N more*) or *Draw from this entry* | prints the line of descent as text, from every entry that names the word |
 | The first cognate sets of a long list (Witnesses) | prints every verse and root found, up to 200 at once |
+| *How many, by century* on Search | gives the table from `nabu vocab --by-century`; the command shown prints the concordance's lines |
+| The table by century (Statistics) | `concord` prints the lines; `vocab --by-century` prints the table |
 
 ## Stop it
 
@@ -825,7 +1006,9 @@ the font decides how it looks.
 - **Nothing is changed.** The server opens every part of the library
   read-only: no button on these pages syncs, edits or deletes anything.
   Growing and updating the library stays on the command line
-  (`bin/nabu sync`).
+  (`bin/nabu sync`). The one write is a result set you save, which the
+  command line's own `--save` makes in `local/saved-sets/`; a server
+  opened to the network neither saves nor runs one.
 - **Long answers are bounded.** A search shows its first twenty hits, a
   concordance a page of lines at a time, and each says how many there
   are; refine the question or page on for the rest.
@@ -842,7 +1025,12 @@ connected to your library, inside the same program, so the pages and an
 assistant give the same answer to the same question. The command line
 prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
 `concord`, `etym`, `lemma`, `align`, `cognates`, `place`, `entity`,
-`language` and `list` are the commands behind the twelve screens.
+`language`, `list`, `collocates`, `keywords`, `freq`, `vocab`, `signs`,
+`sense`, `formulas`, `note --list` and `rerun` are the commands behind
+the screens. The Vocabulary and
+Saved sets screens read the same query code those commands use (no
+assistant tool gives a text's vocabulary, the formulas, your notes or the
+saved sets yet), and the word senses come from the search tool.
 
 If you sync or rebuild the library while the server runs, the pages say
 so in a line at the top: the answers come from the new state, and a

@@ -4,6 +4,7 @@ require "json"
 require_relative "../normalize"
 require_relative "../lemma_keys"
 require_relative "../taml"
+require_relative "../ugaritic_script"
 require_relative "../romanization_keys"
 require_relative "../lects"
 require_relative "lect_filter"
@@ -278,7 +279,11 @@ module Nabu
       }.freeze
       QUERY_TRANSLITERATIONS = [
         { script: Nabu::Taml::TAMIL, shelf_language: "tam-Latn", scheme: "ISO 15919",
-          convert: Nabu::Taml.method(:to_iso15919) }
+          convert: Nabu::Taml.method(:to_iso15919) },
+        # The Ugaritic alphabet → the transliteration the Ugaritic shelves
+        # file their headwords in (Nabu::UgariticScript: 𐎁𐎓𐎍 → bʿl).
+        { script: Nabu::UgariticScript::BLOCK, shelf_language: Nabu::UgariticScript::LANGUAGE,
+          scheme: "Ugaritic alphabet", convert: Nabu::UgariticScript.method(:to_latin) }
       ].freeze
       HEBREW = /\p{Hebrew}/
       FINAL_ALTERNATION = { "ה" => ["א", "final aleph for the final he"],

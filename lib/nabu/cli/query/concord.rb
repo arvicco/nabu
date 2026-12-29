@@ -20,7 +20,13 @@ module Nabu
       without quotes around the whole query), "quoted phrase", prefix* — and
       --lemma FORM for exact dictionary-form lookup over the treebanks (finds
       every inflected attestation; the keyword column shows the inflected
-      form). A quoted phrase is the keyword whole; unquoted words that stand
+      form). Where a transliteration's marks are consonants (Ugaritic, Hurrian
+      in the Ugaritic alphabet, Phoenician and Punic, Ancient North and Old
+      South Arabian) a line stands only with the consonants as typed — ḫlm is
+      not hlm or ḥlm, tn is not ṯn; the lines set aside are counted in a note,
+      --fold includes them, and with none as typed the fold is served. A word
+      typed in the Ugaritic alphabet (𐎁𐎓𐎍) is read as the transliteration
+      (bʿl), said in a note. A quoted phrase is the keyword whole; unquoted words that stand
       together in the line are too; otherwise the earliest word. One line per
       passage: a passage with the keyword twice shows its first occurrence.
 
@@ -75,6 +81,21 @@ module Nabu
       as a different --lect is refused. Commands that read the language
       alone refuse a stage in their --lang rather than drop it.
 
+      BY SENSE (--sense ID|NAME): where the annotated corpus carries token
+      senses (the Digital Corpus of Sanskrit's gold tokens and the Vedic
+      treebank cite the ids of the dcs-senses shelf), the lines of ONE
+      dictionary sense: the sense picked as `nabu sense` picks it (an id,
+      ids joined by commas, or a sense name — a name that names several
+      senses is refused with their ids), the passages read from the sense
+      index in corpus order, and the keyword the very token that cites the
+      sense, cut where that token is written. Each line ends with the
+      token's lemma. With --lemma FORM, only that word's tokens in the
+      sense: a passage citing the sense through another word gives no
+      line, and the footer names those words. The total is exact (with
+      --lemma, a floor past the #{Nabu::Query::Concord::POOL_CEILING} passages read). It takes --lemma,
+      --source, --limit, --offset and --width; an unbuilt sense index is a
+      hint, never a scan.
+
       KEYWORD: the keyword is found from the terms the match used, so quotes
       of any kind ('word', "word", «word», “word”) and punctuation around a
       word change nothing. A match whose word cannot be found in the line as
@@ -98,6 +119,8 @@ module Nabu
         nabu concord sapientia --lang lat --sample 25 --seed 7
         nabu concord sapientia --lang lat --from -100 --to 100 --out sapientia.csv
         nabu concord --lemma λόγος --lang grc --from -500 --to -300
+        nabu concord --sense 59344                # the sense "finger" (a linear measure)
+        nabu concord --sense 59344 --lemma aṅguli # aṅguli in that sense only
     HELP
     option :lang, type: :string, banner: "CODE[:STAGE]",
                   desc: "Restrict to a passage language (e.g. grc, lat); with a stage (lat:med) also to that " \
@@ -131,12 +154,18 @@ module Nabu
     option :script, type: :string, banner: "TAG", desc: "Script filter, ISO 15924-style registry tag (latn, xsux)"
     option :loans, type: :string, banner: "CODE", desc: "Keep passages carrying a loan token of this origin code"
     option :limit, type: :numeric, default: 20, desc: "Maximum number of KWIC lines shown"
+    option :fold, type: :boolean, default: false,
+                  desc: "Fold the marks that are consonants in Ugaritic and like transliterations " \
+                        "(ḫlm then also finds hlm, ḥlm)"
     option :offset, type: :numeric, default: 0,
                     desc: "Skip this many lines first, in the lines' order (the next page: --offset 20)"
     option :width, type: :numeric, default: Nabu::Query::Concord::DEFAULT_WIDTH,
                    desc: "Context characters per side (default #{Nabu::Query::Concord::DEFAULT_WIDTH})"
     option :lemma, type: :string, banner: "FORM",
                    desc: "Exact-lemma concordance over the treebanks (replaces the text query)"
+    option :sense, type: :string, banner: "ID|NAME",
+                   desc: "Concordance by word sense (DCS WordSem): the lines whose token cites this sense — " \
+                         "an id or a sense name, as `nabu sense`; with --lemma, that word's tokens in the sense"
     option :sort, type: :string, banner: "POSITION",
                   desc: "Order: left1, left2, right1, right2 (left/right = left1/right1), date, source"
     option :sample, type: :numeric, banner: "N", desc: "Draw N lines at random from the matches read"
@@ -153,6 +182,8 @@ module Nabu
 
       query = words.join(" ").strip
       display_mode
+      return concord_by_sense(query) if options[:sense]
+
       lemma = concord_lemma(query)
       request = concord_request(query, lemma)
 
@@ -179,7 +210,7 @@ module Nabu
                                     limit: offset + options[:limit].to_i, width: options[:width].to_i,
                                     filters: filters,
                                     sort: options[:sort], sample: request[:sample], seed: request[:seed],
-                                    all: !options[:out].nil?
+                                    all: !options[:out].nil?, fold: options[:fold]
       )
       if options[:out]
         write_concordance(page, request, catalog: catalog, config: config)
@@ -201,7 +232,81 @@ module Nabu
       fulltext&.disconnect
     end
 
+    # const: the concord options the sense lane takes beside --sense
+    # (and the presentation switches) — code, not corpus
+    SENSE_CONCORD_OPTIONS = %w[sense lemma source limit offset width display json].freeze
+
     no_commands do
+      # `concord --sense`: the lines of one word sense (Query::SenseConcord),
+      # read from the catalog's sense index alone — no full-text index.
+      def concord_by_sense(query)
+        raise Thor::Error, "concord: --sense replaces the text query — give one or the other" unless query.empty?
+
+        extra = options.keys.map(&:to_s) - SENSE_CONCORD_OPTIONS
+        extra.reject! { |key| options[key] == self.class.commands["concord"].options[key.to_sym]&.default }
+        unless extra.empty?
+          raise Thor::Error, "concord: --sense takes --lemma, --source, --limit, --offset and --width — " \
+                             "not #{extra.map { |key| "--#{key.tr('_', '-')}" }.join(', ')}"
+        end
+
+        config = Nabu::Config.load
+        catalog = open_catalog(config)
+        raise Thor::Error, "no catalog — run nabu sync or nabu rebuild" unless catalog
+
+        offset = concord_offset(nil)
+        lemma = options[:lemma]&.strip
+        query = Nabu::Query::SenseConcord.new(catalog: catalog,
+                                              facet_map: Nabu::FacetMap.load_default(config: config))
+        page = query.page(options[:sense], lemma: (lemma unless lemma.to_s.empty?), source: options[:source],
+                                           limit: options[:limit].to_i, offset: offset,
+                                           width: options[:width].to_i)
+        print_sense_concord(page, offset: offset)
+        print_display_footer
+      rescue Nabu::Query::Senses::Error => e
+        raise Thor::Error, e.message.start_with?("concord:") ? e.message : "concord: #{e.message}"
+      ensure
+        catalog&.disconnect
+      end
+
+      def print_sense_concord(page, offset:)
+        say "sense #{sense_concord_heading(page)}" unless page.senses.empty?
+        lines = page.lines
+        located = lines.select { |line| line.row.located }
+        print_concord_rows(located.map(&:row), suffix: located.map { |line| "  (#{line.lemma})" })
+        print_unlocated_rows(lines.map(&:row).reject(&:located))
+        if page.senses.empty?
+          return say "no sense matches #{page.query.inspect} in the sense index (an id, or a sense name — " \
+                     "`nabu sense` lists them)"
+        end
+
+        say sense_concord_footer(page, offset)
+        say "  the sense is cited through other words in: #{sense_concord_others(page.others)}" if page.others.any?
+      end
+
+      def sense_concord_heading(page)
+        page.senses.map do |sense|
+          label = sense.headword ? sense_name_gloss(sense.headword, sense.gloss) : "(not in a loaded shelf)"
+          "#{sense.id} #{label}"
+        end.join("; ")
+      end
+
+      def sense_concord_footer(page, offset)
+        shown = page.lines.count { |line| line.row.located }
+        total = "#{'at least ' if page.bounded}#{commas(page.total)} " \
+                "#{page.total == 1 ? 'matching passage' : 'matching passages'} citing the sense"
+        total += " through #{page.lemma}" if page.lemma
+        range = offset.positive? && shown.positive? ? " — lines #{offset + 1}–#{offset + shown}" : ""
+        note = page.bounded ? "; the first #{commas(page.read)} of its #{commas(page.passages)} passages read" : ""
+        "#{shown} #{shown == 1 ? 'line' : 'lines'} of #{total} (KWIC; the keyword is the token citing the " \
+          "sense; corpus order#{note})#{range}"
+      end
+
+      def sense_concord_others(others)
+        shown = others.first(8).map { |word, count| "#{word} (#{commas(count)})" }
+        shown << "… #{others.size - 8} more" if others.size > 8
+        shown.join(", ")
+      end
+
       # Does the other tier (+other+, an unbounded scope) hold a line? One
       # capped count (a text query) or a one-hit lemma read.
       def concord_other_tier?(catalog, fulltext, registry, other, query, lemma)
@@ -310,12 +415,13 @@ module Nabu
       # context is a fixed width, so keyword columns align down the page.
       # Non-gold lemma-mode rows carry the search --lemma tag (P26-4 silver,
       # P34-3 equivalence); gold and text-mode rows render exactly as before.
-      def print_concord_rows(rows)
+      # +suffix+: a text per row put at its end (the sense lane's lemma).
+      def print_concord_rows(rows, suffix: [])
         width = options[:width].to_i
-        rows.each do |row|
+        rows.each_with_index do |row, index|
           tier = row.tier && row.tier != "gold" ? " [#{row.tier}]" : ""
           left, keyword, right = concord_display_pieces(row, width)
-          say "#{left}#{keyword}#{right}  #{row.urn}#{" [#{row.language}]" if row.language}#{tier}"
+          say "#{left}#{keyword}#{right}  #{row.urn}#{" [#{row.language}]" if row.language}#{tier}#{suffix[index]}"
         end
       end
 

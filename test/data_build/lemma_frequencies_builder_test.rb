@@ -186,6 +186,35 @@ class LemmaFrequenciesBuilderTest < Minitest::Test
     end
   end
 
+  # One language, one code: a lemma held under two spellings of its
+  # language (la and lat) publishes once, under the registry's code.
+  def test_two_spellings_of_one_language_publish_under_the_registry_code
+    rollup("rex", "lat", 1, "composition", "gold", @dcs, 4, 2)
+    rollup("rex", "la", 1, "composition", "gold", @dcs, 3, 1)
+    Dir.mktmpdir do |dir|
+      result = build!(dir)
+      rex = table(dir).select { |row| row["Lemma"] == "rex" }
+      assert_equal([%w[lat 7 3]], rex.map { |row| row.values_at("Language_ID", "Occurrences", "Documents") })
+      assert_equal({ "la" => "lat" }, result.evaluation["language_codes_folded"])
+      assert_equal 7, result.evaluation["published_occurrences_by_language"]["lat"]
+    end
+  end
+
+  # The README's language sentence is generated from the built table, so
+  # it never names a language the file does not carry: the languages in
+  # order of attestations published, named from the static declarations
+  # or the lect registry, a code the registry lacks named by its code.
+  def test_the_overview_names_the_languages_the_table_carries
+    rollup("ankh", "xyz", nil, nil, "gold", @dcs, 2, 1)
+    Dir.mktmpdir do |dir|
+      overview = Nabu::DataBuild::LemmaFrequenciesBuilder.new(registry: registry_rig, anchors: {})
+                                                         .build(catalog: @catalog, out_dir: dir).overview
+      assert_match(/3 languages/, overview)
+      assert_match(/Sanskrit, Egyptian \(Ancient\) and xyz\./, overview)
+      refute_match(/Coptic|Middle Dutch|Sumerian/, overview, "nothing the file does not carry")
+    end
+  end
+
   def test_refuses_a_rollup_built_before_the_count_once_columns
     @catalog[:lemma_rollup].where(lemma: "nfr").update(occurrences_once: nil)
     Dir.mktmpdir do |dir|

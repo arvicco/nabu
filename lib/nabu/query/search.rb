@@ -3,6 +3,7 @@
 require_relative "../lects"
 require_relative "../languages"
 require_relative "../normalize"
+require_relative "../ugaritic_script"
 require_relative "../store/indexer"
 require_relative "../store/loan_index"
 require_relative "../tibetan_words"
@@ -18,6 +19,7 @@ require_relative "lect_filter"
 require_relative "stored_snippet"
 require_relative "term_frequency"
 require_relative "language_aliases"
+require_relative "consonant_exact"
 
 module Nabu
   # Query surface over the derived store (architecture §2: lib/nabu/query/).
@@ -433,8 +435,66 @@ module Nabu
               facets: nil, source: nil, sources: nil, loans: nil, meter: nil, meter_pattern: nil,
               exact: false, word: false, words: false, lect: nil, script: nil, within: nil,
               date_basis: nil, scan_ceiling: SCAN_CEILING, walk_ceiling: WALK_CEILING,
-              ubiquity_threshold: self.class.ubiquity_threshold, snippets: true, reach: 1)
+              ubiquity_threshold: self.class.ubiquity_threshold, snippets: true, reach: 1, fold: false)
+        args = { query: query, lang: lang, license: license, limit: limit, urn: urn, from: from, to: to,
+                 place: place, facets: facets, source: source, sources: sources, loans: loans, meter: meter,
+                 meter_pattern: meter_pattern, exact: exact, word: word, words: words, lect: lect,
+                 script: script, within: within, date_basis: date_basis, scan_ceiling: scan_ceiling,
+                 walk_ceiling: walk_ceiling, ubiquity_threshold: ubiquity_threshold, snippets: snippets,
+                 reach: reach }
+        reading = self.class.script_reading(query, lang: lang, source: source, sources: sources)
+        args = args.merge(query: reading.query, lang: reading.lang)
+        page = with_consonant_fallback(reading.query, fold: fold || urn) { |judge| run_page(**args, judge: judge) }
+        @script_note = reading.note
+        page
+      end
+
+      # A query typed in a script the library holds only in
+      # transliteration, read as it (Nabu::UgariticScript: 𐎁𐎓𐎍 → bʿl).
+      # +lang+ becomes the script's language when no language or source
+      # was named. +note+: the line saying so (nil when nothing was read).
+      ScriptReading = Data.define(:query, :lang, :note)
+
+      def self.script_reading(query, lang:, source: nil, sources: nil)
+        latin = Nabu::UgariticScript.reading(query)
+        return ScriptReading.new(query: query, lang: lang, note: nil) unless latin
+
+        scoped = lang || source || !Array(sources).empty?
+        ScriptReading.new(query: latin, lang: scoped ? lang : Nabu::UgariticScript::LANGUAGE,
+                          note: Nabu::UgariticScript.note(query.to_s.strip, latin))
+      end
+
+      # nil, or the line saying the query was read from the script it was
+      # typed in (#script_reading).
+      attr_reader :script_note
+
+      # nil, or the line saying what the consonant judge set aside (or that
+      # nothing held the consonants as typed and the fold was served).
+      attr_reader :consonant_note
+
+      # The page under the consonant judge (Query::ConsonantExact) unless
+      # +fold+; nothing standing while the judge set some aside, the
+      # page under the fold — the fold is the fallback, never a word lost.
+      def with_consonant_fallback(query, fold:)
+        judge = fold ? nil : ConsonantExact.for(query)
+        page = yield judge
+        return page unless judge&.any_set_aside?
+
+        fallback = page.empty?
+        page = yield nil if fallback
+        @consonant_note = judge.note(fallback: fallback)
+        page
+      end
+
+      # #run under the consonant judge (Query::ConsonantExact, nil = the
+      # fold alone): a scope that is all such text reads its candidates
+      # through the judge (the verified page, so the page fills); any other
+      # page drops what the judge sets aside.
+      def run_page(query:, lang:, license:, limit:, urn:, from:, to:, place:, facets:, source:, sources:, loans:,
+                   meter:, meter_pattern:, exact:, word:, words:, lect:, script:, within:, date_basis:,
+                   scan_ceiling:, walk_ceiling:, ubiquity_threshold:, snippets:, reach:, judge:)
         reset_notes
+        @consonant = judge
         @snippet_run = { query: query, exact: exact, word: word, deferred: !snippets }
         raise Nabu::Error, WORD_REFUSAL if word && self.class.word_refusal_for(query)
 
@@ -448,7 +508,8 @@ module Nabu
                                  source: source, sources: sources, loans: loans, meter: meter,
                                  meter_pattern: meter_pattern, lect: lect, script: script, within: within,
                                  date_basis: date_basis)
-        page = if exact || word
+        judged_scope = judge && ConsonantExact.scope?(lang: lang, source: source, sources: sources)
+        page = if exact || word || judged_scope
                  verified_page(variants, query, filters, limit: limit, urn: urn,
                                                          scan_ceiling: scan_ceiling, exact: exact, word: word)
                else
@@ -468,6 +529,13 @@ module Nabu
                  end
                end
         variants = phrase_variants(variants) if @phrase_lead&.positive? # the rule's holders: the phrase's
+        page = page.select { |row| consonant_keep?(row) }
+        if judge&.any_set_aside? && !judged_scope && page.size < limit
+          # the judge thinned a folded page: read the candidates through it
+          # instead, so the page holds what stands
+          page = verified_page(variants, query, filters, limit: limit, urn: urn, scan_ceiling: scan_ceiling,
+                                                         exact: exact, word: word)
+        end
         page = word_grain_page(page, query) if words
         note_meter(meter, meter_pattern, empty: page.empty?)
         @folded_run = { query: query, variants: variants, filters: filters } unless exact || word || words
@@ -920,8 +988,27 @@ module Nabu
       def run_scan(query, lang: nil, license: nil, limit: 20, from: nil, to: nil, place: nil,
                    facets: nil, source: nil, sources: nil, loans: nil, meter: nil, meter_pattern: nil,
                    lect: nil, script: nil, within: nil, date_basis: nil,
-                   scan_page: SCAN_MODE_PAGE, scan_ceiling: nil, snippets: true)
+                   scan_page: SCAN_MODE_PAGE, scan_ceiling: nil, snippets: true, fold: false)
+        args = { lang: lang, license: license, limit: limit, from: from, to: to, place: place, facets: facets,
+                 source: source, sources: sources, loans: loans, meter: meter, meter_pattern: meter_pattern,
+                 lect: lect, script: script, within: within, date_basis: date_basis, scan_page: scan_page,
+                 scan_ceiling: scan_ceiling, snippets: snippets }
+        reading = self.class.script_reading(query, lang: lang, source: source, sources: sources)
+        args = args.merge(lang: reading.lang)
+        page = with_consonant_fallback(reading.query, fold: fold) do |judge|
+          run_scan_page(reading.query, judge: judge, **args)
+        end
+        @script_note = reading.note
+        page
+      end
+
+      # #run_scan under the consonant judge (nil = the fold alone): the walk
+      # keeps only the rows the judge lets stand, so the page still fills.
+      def run_scan_page(query, judge:, lang:, license:, limit:, from:, to:, place:, facets:, source:, sources:,
+                        loans:, meter:, meter_pattern:, lect:, script:, within:, date_basis:, scan_page:,
+                        scan_ceiling:, snippets:)
         reset_notes
+        @consonant = judge
         refuse_pattern!(query)
         lang, lect = stage_language(lang, lect)
         @rank_note = SCAN_MODE_NOTE
@@ -1055,6 +1142,9 @@ module Nabu
 
       # Every per-run note starts nil (each attr's reset-every-run contract).
       def reset_notes
+        @consonant = nil
+        @consonant_note = nil
+        @script_note = nil
         @incomplete_hint = nil
         @rank_note = nil
         @meter_note = nil
@@ -1512,14 +1602,21 @@ module Nabu
       # as a whole word (--word), or both (the word filter enforces the glyph
       # literality on the exact path via StoredSnippet.word_match?(exact: true)).
       def verified_hit?(row, query, exact:, word:)
-        if word
-          Nabu::Query::StoredSnippet.word_match?(
-            text: row.fetch(:text), language: row.fetch(:language),
-            terms: word_terms(query, exact: exact), exact: exact
-          )
-        else
-          exact_glyph_match?(row.fetch(:text), query)
-        end
+        literal = if word
+                    Nabu::Query::StoredSnippet.word_match?(
+                      text: row.fetch(:text), language: row.fetch(:language),
+                      terms: word_terms(query, exact: exact), exact: exact
+                    )
+                  else
+                    !exact || exact_glyph_match?(row.fetch(:text), query)
+                  end
+        literal && consonant_keep?(row)
+      end
+
+      # Whether the consonant judge of the run (Query::ConsonantExact; none
+      # = the fold alone) lets +row+ stand.
+      def consonant_keep?(row)
+        @consonant.nil? || @consonant.keep?(row)
       end
 
       # The query's locator tokens for the word filter / snippet: the raw
@@ -1574,7 +1671,8 @@ module Nabu
       def scan_truncated_hint(scan_ceiling, exact:, word:)
         kind = if exact && word then "whole-word glyph-literal"
                elsif exact then "glyph-literal"
-               else "whole-word"
+               elsif word then "whole-word"
+               else "exact-consonant"
                end
         "scanned the first #{scan_ceiling} fold candidates for #{kind} matches — " \
           "later candidates were not checked, so more may exist"
@@ -1701,6 +1799,8 @@ module Nabu
           ids.each do |id|
             row = rows[id] or next
             seen[id] = true
+            next unless consonant_keep?(row)
+
             into << row
             break if into.size >= limit
           end

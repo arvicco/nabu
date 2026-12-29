@@ -351,21 +351,35 @@ module Nabu
 
         Result = Data.define(:server, :protocol, :tools, :status_text)
 
-        # Runs the sequence; returns a Result or raises SmokeFailed.
-        # +session+ opens the stdio session (default Nabu::Shell.duplex).
-        def self.run!(image:, docker_args: [], session: nil)
-          argv = ["docker", "run", "-i", "--rm", *docker_args, image]
-          session ||= ->(*cmd, &blk) { Nabu::Shell.duplex(*cmd, &blk) }
-          session.call(*argv) { |io| converse(io) }
+        BUNDLE_MANIFEST = "mcpb/manifest.json"
+
+        # The tools the listings declare: the bundle manifest's list, which
+        # the suite holds equal to the server's tool table and to Docker's
+        # catalogue file. Stdlib only, so the workflow reads it bare.
+        def self.declared_tools(root:)
+          JSON.parse(File.read(File.join(root, BUNDLE_MANIFEST))).fetch("tools").map { |tool| tool.fetch("name") }
         end
 
-        def self.converse(io)
+        # Runs the sequence; returns a Result or raises SmokeFailed.
+        # +session+ opens the stdio session (default Nabu::Shell.duplex).
+        # +expected_tools+ (names) makes a served list that lacks or adds a
+        # tool a failure: the release's image must serve what its listings
+        # declare.
+        def self.run!(image:, docker_args: [], session: nil, expected_tools: nil)
+          argv = ["docker", "run", "-i", "--rm", *docker_args, image]
+          session ||= ->(*cmd, &blk) { Nabu::Shell.duplex(*cmd, &blk) }
+          session.call(*argv) { |io| converse(io, expected_tools) }
+        end
+
+        def self.converse(io, expected_tools)
           init = call(io, 1, "initialize",
                       "protocolVersion" => PROTOCOL_VERSION, "capabilities" => {},
                       "clientInfo" => { "name" => "nabu-demo-smoke", "version" => "1" })
           io.write_line(JSON.generate("jsonrpc" => "2.0", "method" => "notifications/initialized"))
           tools = Array(call(io, 2, "tools/list", {})["tools"]).map { |tool| tool["name"] }
           raise SmokeFailed, "tools/list returned no tools" if tools.empty?
+
+          check_tools!(tools, expected_tools) if expected_tools
 
           status = call(io, 3, "tools/call", "name" => STATUS_TOOL, "arguments" => {})
           text = Array(status["content"]).filter_map { |part| part["text"] }.join("\n")
@@ -376,6 +390,19 @@ module Nabu
                      tools: tools, status_text: text)
         end
         private_class_method :converse
+
+        def self.check_tools!(served, expected)
+          missing = expected - served
+          extra = served - expected
+          return if missing.empty? && extra.empty?
+
+          parts = []
+          parts << "missing: #{missing.join(', ')}" unless missing.empty?
+          parts << "not declared: #{extra.join(', ')}" unless extra.empty?
+          raise SmokeFailed, "the image serves #{served.size} tools, the listings declare #{expected.size} " \
+                             "(#{parts.join('; ')}) — a stale image or slice under this tag"
+        end
+        private_class_method :check_tools!
 
         def self.call(io, id, method, params)
           io.write_line(JSON.generate("jsonrpc" => "2.0", "id" => id, "method" => method, "params" => params))

@@ -90,7 +90,7 @@ class DdbdpParserTest < Minitest::Test
     # rdg vanishes INCLUDING its gaps — no "[…]" may leak out of a dropped
     # subtree.
     line = parse102.first
-    assert_equal "Θεόφιλος Λουκιφέρου Καίσαρος οἰκονόμου οὐικάριος", line.text
+    assert_equal "Θεόφιλος Λουκιφέρου Καίσαρος ο[ἰ]κον[ό]μ[ο]υ οὐικάριος", line.text
     refute_includes line.text, "[…]"
     # lem content: <unclear>ο κ ν μ</unclear> → 4, <supplied>ἰ ό ο</supplied> → 3.
     # The rdg's gaps never reach the leiden certainty data; the rdg itself
@@ -119,7 +119,7 @@ class DdbdpParserTest < Minitest::Test
   def test_choice_inside_lem_inside_app_nested_keep_stack
     # Line 3 nests <choice><reg> INSIDE <app><lem> (Σοκνοπαίων), plus a
     # supplied-wrapped <expan><ex>ἔτους</ex></expan> and <num>α</num>.
-    assert_equal "κώμης Σοκνοπαίων Νήσου φόρου προβάτων ἔτους α", parse102.to_a[2].text
+    assert_equal "κώμης Σοκνοπαίων Νήσου φ[ό]ρου πρ[ο]βάτων [ἔτους] α", parse102.to_a[2].text
   end
 
   # --- gap marker + annotations ---------------------------------------------
@@ -129,7 +129,7 @@ class DdbdpParserTest < Minitest::Test
     # unit="character"/> inside the kept <lem>: one "[…]" regardless of
     # quantity; the length data lives in annotations only.
     line = parse102.to_a[5]
-    assert_equal "καὶ Οὐήρου τῶν κυρίων Σεβαστῶν Ἐπεὶφ η […]", line.text
+    assert_equal "καὶ Οὐήρου τῶν κυρίων Σεβαστῶν Ἐπ[εὶφ] η […]", line.text
     assert_equal [{ "reason" => "illegible", "quantity" => 3, "unit" => "character" }],
                  line.annotations.dig("leiden", "gaps")
   end
@@ -140,7 +140,7 @@ class DdbdpParserTest < Minitest::Test
     # letters IN PLACE (no space invented: "[…]θως"), and the hand change is
     # metadata, not text.
     line = parse102.to_a[6]
-    assert_equal "Αἴλιος […]θως ἐπηκολούθησα ταῖς τοῦ ἀργυρίου", line.text
+    assert_equal "Αἴλιος […]θως ἐπηκολο[ύ]θησα ταῖς τοῦ ἀργυρίου", line.text
     assert_equal(
       { "leiden" => {
         "gaps" => [{ "reason" => "lost", "quantity" => 2, "unit" => "character" }],
@@ -224,7 +224,7 @@ class DdbdpParserTest < Minitest::Test
     # monstrabit</reg> must yield "demonstrabit": if <g> contributed a space
     # the regularized word would be torn apart.
     line = parse_cel10.to_a[4]
-    assert_equal "pernicies hominibus est vel maxima deinde ipse tibi demonstrabit", line.text
+    assert_equal "pernicies homin[i]bus est vel maxima deinde ipse tibi demonstrabit", line.text
     assert_equal({ "leiden" => { "supplied_chars" => 1, "unclear_chars" => 2 } }, line.annotations)
   end
 
@@ -289,7 +289,7 @@ class DdbdpParserTest < Minitest::Test
     # A real text line from the main block (b2, line 5), derived from the
     # fixture bytes: plain text + one <supplied reason="lost"> restoration.
     line5 = document.find { |passage| passage.urn == "#{AEG240_URN}:b2:5" }
-    assert_equal "θώτου, λιβὸς δημοσία ῥύμη ἐν ᾗ εἴσοδος καὶ ἔξοδος τῆς οἰκίας δεῖνος", line5.text
+    assert_equal "θώτου, λιβὸς δημοσία ῥύμη ἐν ᾗ εἴσοδος καὶ ἔξ[οδος τῆς οἰκίας δεῖνος]", line5.text
   end
 
   def test_restart_urns_are_stable_across_two_independent_parses
@@ -303,6 +303,61 @@ class DdbdpParserTest < Minitest::Test
   # within-document urn collision, which by definition never happens in a
   # cleanly parsed document. These three lists are the complete known-good
   # urns of all pre-P5-1 papyri fixtures, captured before the change.
+  # --- restorations in Leiden brackets (P.Oxy. I 119) --------------------------
+  #
+  # Fixture leiden-cases/28410.xml, whole: <supplied reason="lost"> prints in
+  # [ ], <supplied reason="omitted"> (the scribe left the word out) in ⟨ ⟩,
+  # as Grenfell–Hunt print them; supplied inside a dropped <orig> prints
+  # nothing (line 9). Word forms and letter counts are unchanged.
+  POXY119 = File.join(FIXTURES, "leiden-cases", "28410.xml")
+  POXY119_URN = "urn:nabu:ddbdp:p.oxy:1:119"
+
+  def poxy119_lines
+    parser.parse(POXY119, urn: POXY119_URN, language: "grc").to_h do |passage|
+      [passage.urn.delete_prefix("#{POXY119_URN}:"), passage]
+    end
+  end
+
+  def test_restorations_print_in_the_brackets_of_their_reason
+    lines = poxy119_lines
+    assert_equal "μὴ λάβω χεῖρα παρὰ [σ]οῦ οὔτε πάλι χαίρω", lines["r:7"].text
+    assert_equal "σοῦ εἰς πόλιν. εἰ οὐ θέλεις ἀπενεγκεῖν ⟨με⟩ με", lines["r:3"].text
+    assert_equal "σε λοιπόν. ἂν μὴ θέλῃς ἀπενέγκαι μ[ε]", lines["r:8"].text
+    assert_equal "τῇ ἡμέρᾳ ιβ ὅτι ἔπλευσας. λοιπὸν πέμψον εἴ[ς]", lines["r:13"].text
+    assert_equal "μεγάλα ἀράκια πεπλάνηκαν ἡμᾶς ἐκε[ῖ]", lines["r:12"].text
+    assert_equal "ταῦτα γίνεται. καὶ ἡ μήτηρ μου εἶπε Ἀρ", lines["r:9"].text
+  end
+
+  def test_restoration_brackets_leave_word_forms_and_counts_alone
+    line = poxy119_lines["r:7"]
+    assert_equal %w[μη λαβω χειρα παρα σου ουτε παλι χαιρω], line.text_normalized.scan(/\p{L}+/)
+    assert_equal({ "leiden" => { "supplied_chars" => 1 } }, line.annotations)
+    assert_equal({ "leiden" => { "supplied_chars" => 2 } }, poxy119_lines["r:3"].annotations)
+  end
+
+  # leiden-cases/78006.xml (P.Berl.Salmen. 8), whole: a restoration that
+  # runs from line 1 17 to an <lb n="19"/> with nothing after it before
+  # </supplied>. Its closing bracket ends line 18, the last line holding
+  # restored text; line 19 stays empty and is no passage, as before.
+  SALMEN8 = File.join(FIXTURES, "leiden-cases", "78006.xml")
+  SALMEN8_URN = "urn:nabu:ddbdp:p.berl.salmen::8"
+
+  def test_a_restoration_ending_on_an_empty_line_closes_on_the_last_line_with_text
+    document = parser.parse(SALMEN8, urn: SALMEN8_URN, language: "grc").to_a
+    urns = document.map { |passage| passage.urn.delete_prefix("#{SALMEN8_URN}:") }
+    refute_includes urns, "1:19"
+    line17, line18 = %w[1:17 1:18].map { |n| document[urns.index(n)] }
+    assert_equal "εἰς ταῦτα ὑπολογῆται, [καὶ] σύμβολον κα[ὶ ἀντισύμβολον ποίησαι πρὸς αὐτοὺς", line17.text
+    assert_equal "ὡς καθήκει.]", line18.text
+  end
+
+  # The apparatus keeps its plain rendering: the lemma reads as before,
+  # without the passage's restoration brackets.
+  def test_apparatus_lemma_reads_without_restoration_brackets
+    entry = poxy119_lines["r:12"].annotations["apparatus"].first
+    assert_equal "πεπλάνηκαν ἡμᾶς ἐκεῖ", entry["lemma"]
+  end
+
   def test_golden_urn_lists_of_pre_existing_fixtures_are_byte_identical
     assert_equal (1..9).map { |n| "#{BGU102_URN}:#{n}" }, parse102.map(&:urn),
                  "bgu.1.102 (flat, no restarts) urns must be unchanged by restart-aware minting"
@@ -373,12 +428,14 @@ class DdbdpParserTest < Minitest::Test
   # dels now render — THE ruled corpus revision, conventions.md §5);
   # bgu.1.102 and aegyptus.89.240 contain no <del> and remain byte-identical
   # to the pre-P6-2 capture, proving the migration touches only del-bearing
-  # documents.
+  # documents. All four were re-captured when restorations began to print
+  # in Leiden brackets (2026-12-29); with the brackets switched off the
+  # earlier digests reproduce exactly, so the brackets are the only change.
   GOLDEN_TEXT_SHA256 = {
-    "bgu.1.102" => "64d39af962444877f338011edd6c5e4ce714706f17125fbc8b23735cd84ba793",
-    "bgu.1.100" => "d6d22e9c6a3bd6c77b42d8eaf1c3710aa94889800309ec69b5f3e30ec3e2848d",
-    "c.epist.lat.10" => "e8e50782f86a7fadbc6940001ea0ba23a4b8dc4da23e0465cc128dacd0a6fbf5",
-    "aegyptus.89.240" => "ea17abe89429a38f6be6970de969ab4aa80393bf654635e755292a079a32f201"
+    "bgu.1.102" => "d74751768a3e50403ca5b50a11659b4767d7f77d12efc8dbe22d710f33a6ef62",
+    "bgu.1.100" => "5c0bae3fe154e9008dad9430b126e56345ec6d3aaaddd3be3b5014990a57d0fd",
+    "c.epist.lat.10" => "729ce49773345240449849af10c47361782f4b3f5a4ea77f01e4ed3d28ab9ac4",
+    "aegyptus.89.240" => "11675255214e331f5b28f83ec8f38527a8fec9d9c7233dbf4a4988aee3d401ad"
   }.freeze
 
   def test_golden_text_sha256_of_fixtures_are_byte_identical
@@ -651,27 +708,30 @@ class DdbdpParserTest < Minitest::Test
   # pre-existing annotations as the parser did before the apparatus layer
   # (digests captured from the pre-change parser; the "apparatus" key is the
   # only addition). Digest = SHA-256 of JSON [[urn, text, annotations−apparatus]…].
+  # Re-captured when restorations began to print in Leiden brackets
+  # (2026-12-29): with the brackets switched off every earlier digest
+  # reproduces exactly, so the brackets are the only change.
   PRE_APPARATUS_DIGESTS = {
     ["ddbdp/DCLP/62/62952.xml", "urn:nabu:dclp:62952", "lat"] =>
-      [7, "4de9c583be2bcf7cd38101ee3cab0e96b8d7d6f9f0592cd9c48fba5214ea825d"],
+      [7, "1a90004cc36f1e4dde5cdb749c1fce90b1d6528fdad61ac2e1acee1612e41fbc"],
     ["ddbdp/DCLP/64/64388.xml", "urn:nabu:dclp:64388", "grc"] =>
       [11, "a5782b7ad673ae584fe5ef2df1c8fc239a2a4df762aa06265a19b3f143fc06b3"],
     ["ddbdp/DCLP/805/805566.xml", "urn:nabu:dclp:805566", "grc"] =>
-      [7, "2cfbe82c96db34e96c662a713af7297415f24c7cd06882a119629cdef201996b"],
+      [7, "49ad5e5bcf2089db7ac50dab5bfb8f67bdc53c1b879e76f8fa578caa806d44d0"],
     ["ddbdp/DDbDP/13/13581.xml", "urn:nabu:ddbdp:p.tebt:2:484v", "grc"] =>
       [2, "476fa9313eb60e242b0a087c9a1fd0c24677ebec7604d72bff16da989eaa394e"],
     ["ddbdp/DDbDP/2/2416.xml", "urn:nabu:ddbdp:p.ryl:4:560", "grc"] =>
       [7, "70728746812a8125c47cce7e12b7905616415ab306350f0b04fdbf0f5b6d1ef3"],
     ["ddbdp/DDbDP/8/8875.xml", BGU100_URN, "grc"] =>
-      [12, "04901746a5e4349aca5842b9affd32ef841c2f95431aa9e4d5c7a53c67b21a0a"],
+      [12, "5e66a669b37e65be6b56d23e22526eb61f2c2396d609e54986c73f24615d2907"],
     ["ddbdp/DDbDP/8/8877.xml", BGU102_URN, "grc"] =>
-      [9, "d3a534b5c6129d29960d9cb8a03fd39a38a3f40b1866fda480685cf2f2fc05fd"],
+      [9, "956703142e8c651deee02b5e45f59cf1accd4f3b039547e2b1f9a1967771614a"],
     ["ddbdp/Historical/c.epist.lat/10.xml", CEL10_URN, "lat"] =>
-      [11, "f71e18fdb504c963ef29f02a9fb648e03c8bc100148c9eff1dd160cfc4cb22a8"],
+      [11, "16e4274a79ea91c79f58154a86e10b62e6b2447435d259859e8da0457282fe63"],
     ["papyri-ddbdp/DDbDP/25/25457.xml", AEG240_URN, "grc"] =>
-      [13, "88cfbbf454fbfd54d5824c4009d97db378c51a8383a3ecbc4da4b5e1e0585d34"],
+      [13, "52a07cbace0911059e545224bf34072ebe4d7ce3b2d3df8369a381cea652d12e"],
     ["papyri-ddbdp/DDbDP/35/35046.xml", PSELECT16_URN, "grc"] =>
-      [22, "e4760c4774a6d33ebd412862ad85529ee8a2a538db0492ce30e135ddfb7de012"],
+      [22, "b37856334a6b0074076992a22b4494e2300f2e58bedcb9f0745a85758a06791f"],
     ["papyri-ddbdp/DDbDP/73/73640.xml", OC457_URN, "grc"] =>
       [2, "7e72c8b397779382273936a3513c465296886eb08367fb8beaa88fb335d0ddc3"],
     ["papyri-ddbdp/DDbDP/135/135776.xml", SB30_17872_URN, "grc"] =>

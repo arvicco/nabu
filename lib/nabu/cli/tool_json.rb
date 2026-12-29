@@ -74,7 +74,8 @@ module Nabu
 
       # const: the search arguments under which the tool counts no total
       # beside its page (a count, a walk, near, words and the lanes)
-      UNTOTALLED = %w[count scan near words similar_to sense fuzzy translations annotations].freeze
+      UNTOTALLED = %w[count scan near words similar_to sense fuzzy translations annotations exact word fold sign
+                      charset signset radical strokes char_component gloss_lines].freeze
 
       # A search page carries its exact total, as the front end's does: a
       # plain query or lemma page, counted within the tool's time budget

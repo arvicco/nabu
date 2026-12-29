@@ -19,9 +19,12 @@ module Nabu
       # The ceiling on what `tools/list` makes an assistant read: every
       # tool's description plus every parameter description, in characters
       # (measured 2026-12-27 before the cut: 64,243 in all, nabu_search
-      # alone 15,792).
+      # alone 15,792). Set at 24,000 for twenty-one tools (23,960 used);
+      # raised 2026-12-29 when nabu_vocab, nabu_person and nabu_kind joined
+      # and the command line's remaining search, list, census, fold and
+      # sense options became tool arguments, the briefs trimmed to fit.
       # const: a budget the project sets for the assistant's reading, not a corpus claim
-      TOTAL_BUDGET = 24_000
+      TOTAL_BUDGET = 27_500
       # const: a budget the project sets for the assistant's reading, not a corpus claim
       TOOL_BUDGET = 4_000
 
@@ -47,6 +50,7 @@ module Nabu
       KIND = "Document kind, a family prefix (funerary, literary/narrative) or unknown/unmapped."
       FACETS = "{facet: pattern}, all must hold (e.g. {\"genre\": \"hymn%\"})."
       LECT = "Lect id; matches it and every lect under it (lat matches lat:med)."
+      LOANS = "Words borrowed from this code (grc, hbo, arc, lat, egy)."
       RESTRICTED = "Also serve private/restricted texts; only when the requester will honour the restriction."
       LEMMA_TIER = "gold or silver; `tier` gold/silver is its old name, read for one release."
 
@@ -75,6 +79,18 @@ module Nabu
             meter: "Scanned passages of this meter (H, 'dactylic hexameter'); text search only.",
             meter_pattern: "Scanned passages of this foot pattern; text search only.",
             words: "Tibetan: keep hits that fall on word boundaries.",
+            exact: "Text: its own glyphs, no fold.", word: "Text: whole words only.",
+            gold_only: "With lemma: gold rows only.", loans: LOANS,
+            within: "\"LAT,LON,KM\" geo radius.",
+            sign: "Cuneiform sign (𒀝, AK, a value); it is the query.",
+            charset: "Han text within this character set.",
+            signset: "Cuneiform text within this sign set.",
+            max_foreign: "Charset/signset: strangers allowed.",
+            min_chars: "Charset: minimum distinct characters.",
+            radical: "Han: a KangXi radical (1–214).",
+            strokes: "Han: strokes N or A-B.", char_component: "Han: containing this component.",
+            gloss_lines: "Search query in upstream token glosses.",
+            fold: "Fold Ugaritic consonant marks (ḫlm ~ hlm).",
             fuzzy: "Fragment lane: query is a literal fragment (]μηνιν αει[; * anchors it).",
             translations: "Match query against the translations held; hits are the originals.",
             annotations: "Match query against annotation layers (spellings, notes); hits are the passages.",
@@ -107,6 +123,7 @@ module Nabu
             max_passages: "Passages listed at most.",
             segmented: "Tibetan: add a word-segmented rendering.",
             senses: "Add each passage's token senses.",
+            roots: "Quranic: word roots and headings.",
             context: "On a passage urn: also the N lines before and after it.",
             include_restricted: RESTRICTED
           }
@@ -125,7 +142,9 @@ module Nabu
             lemma: "Dictionary form; the keyword is each inflected form.",
             lang: LANG_STAGE, license: LICENSE, source: SOURCE, axis: AXIS, from: FROM, to: TO,
             century: CENTURY, date_basis: DATE_BASIS, place: PLACE, script: SCRIPT, kind: KIND,
-            facets: FACETS, lect: LECT,
+            facets: FACETS, lect: LECT, loans: LOANS,
+            fold: "Fold Ugaritic consonant marks.",
+            sense: "One word sense (id or name) instead of query.",
             tier: "Lines and total from core by default; print = the printed books of 1500–1800; all = both.",
             sort: "left1/left2/right1/right2 (word before/after the keyword), date or source.",
             sample: "Draw this many rows at random.",
@@ -385,11 +404,14 @@ module Nabu
             "carries the exact `total`; `offset` reads on. E.g. {\"source\": \"sblgnt\"}; " \
             "{\"browse\": \"works\", \"author\": \"Vergil\"}. #{HELP_HINT}",
           params: {
-            browse: "documents (needs source), authors, works, sources (the census) or card (one source's card).",
+            browse: "documents (needs source), authors, works, sources (the census), card, entries, collections, " \
+                    "loans or by_date.",
             source: SOURCE, lang: LANG, license: LICENSE, from: FROM, to: TO, century: CENTURY,
             prefix: "Authors/works: the name's first letters.",
             author: "Works: one author's works (part of the name will do).",
             withdrawn: "Documents: only the withdrawn ones.",
+            loans: "Loans: one code's documents.",
+            tier: "Sources: core or print only.",
             limit: "Rows per page.", offset: "Rows to skip first.",
             include_restricted: RESTRICTED
           }
@@ -403,8 +425,52 @@ module Nabu
             "{\"list\": true}. #{HELP_HINT}",
           params: {
             code: "A language code, a lect id (grc:koi) or an etymology code; not with list.",
-            list: "Every held language with its counts instead of one card."
+            list: "Every held language with its counts instead of one card.",
+            curve: "With code: per century.",
+            mixing: "Multilingualism census."
           }
+        },
+        "nabu_vocab" => {
+          description:
+            "The vocabulary of a text — the CLI's `nabu vocab URN`: the lemma profile of one document, a " \
+            "citation range or a passage: its most distinctive vocabulary against the library and its " \
+            "hapax; `chars` the character profile of a Han-script text; `by_century` the dated library " \
+            "(or a `query`) per century. E.g. " \
+            "{\"urn\": \"urn:nabu:proiel:caes-gal\"}; {\"by_century\": true, \"query\": \"στρατηγ*\"}. " \
+            "#{HELP_HINT}",
+          params: {
+            urn: "Document, range or passage urn.",
+            limit: "Rows listed.",
+            chars: "Han character profile.",
+            coverage: "With chars: a character set.",
+            by_century: "Dated library per century.",
+            query: "With by_century: word or prefix*.",
+            lang: LANG, license: LICENSE, from: FROM, to: TO, century: CENTURY,
+            place: "With by_century: place pattern.",
+            tier: "With by_century: core, print or all.",
+            include_restricted: RESTRICTED
+          }
+        },
+        "nabu_person" => {
+          description:
+            "The person desk — the CLI's `nabu person NAME|REF`: a person looked up in the library's derived " \
+            "person index (CBDB, EDH, DPRR, PNA, Syriaca…) by name in any script or authority ref, exact " \
+            "under the fold; each card with dates, fields and texts (held ones with urn, license_class, " \
+            "source — PRESERVE them), plus " \
+            "the catalogue values naming the person. E.g. {\"name\": \"王安石\"}; {\"name\": \"cbdb:1762\"}. " \
+            "#{HELP_HINT}",
+          params: { name: "A name or an authority ref (cbdb:1762).", limit: "Cards listed.",
+                    include_restricted: RESTRICTED }
+        },
+        "nabu_kind" => {
+          description:
+            "The kind axis — the CLI's `nabu kind census`: what KINDS of document the library holds. The " \
+            "classes (funerary, legal, literary/narrative…) with documents and sources, beside the " \
+            "unknown, unmapped, uncovered and unclassified counts. Filter texts by class with nabu_search " \
+            "`kind`. E.g. {}; {\"unmapped\": " \
+            "true}. #{HELP_HINT}",
+          params: { unmapped: "Values awaiting a fold rule.",
+                    uncovered: "Values no rule covers.", limit: "Rows listed." }
         },
         "nabu_status" => {
           description:
@@ -413,7 +479,8 @@ module Nabu
             "(research_private/restricted). Call this to interpret an empty search — is the language, " \
             "source, or period even ingested here? — before concluding a text is unattested. `source` " \
             "gives one source's row alone; `help` the full guide.",
-          params: { source: "One source slug: its row alone, without the census." }
+          params: { source: "One source slug: its row alone, without the census.",
+                    tier: "Core or print only." }
         }
       }.freeze
 

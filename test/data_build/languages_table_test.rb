@@ -19,6 +19,40 @@ class DataBuildLanguagesTableTest < Minitest::Test
     end
   end
 
+  # A multilingual dataset's languages.csv names every code its tables
+  # use, not only "mul": the codes are read back from the written data
+  # (plain and gzipped), named from the static declarations, else the
+  # lect registry's anchors (the verbatim fixture registry here); a code
+  # the registry does not know keeps its row with the name empty.
+  def test_every_language_code_used_gets_a_row
+    table = Nabu::DataBuild::LanguagesTable
+    Dir.mktmpdir("nabu-languages") do |dir|
+      Nabu::DataBuild::CsvWriter.write(path: File.join(dir, "a.csv"), columns: %w[ID Language_ID],
+                                       rows: [{ "ID" => "x1", "Language_ID" => "lat" },
+                                              { "ID" => "x2", "Language_ID" => "en" },
+                                              { "ID" => "x3", "Language_ID" => "lat" }])
+      Zlib::GzipWriter.open(File.join(dir, "b.csv.gz")) { |gz| gz.write("ID,Language_ID\ny1,qqq\ny2,\n") }
+      resources = [resource("a", "a.csv"), resource("b", "b.csv.gz"), resource("c", "c.csv", language: false)]
+      codes = table.codes_used(dir: dir, resources: resources)
+      assert_equal %w[en lat qqq], codes
+
+      anchors = table.registry_anchors(File.expand_path("../fixtures", __dir__))
+      languages = table.languages_for(codes, anchors: anchors)
+      rows = languages.map { |language| language.to_h.values_at(:id, :name, :glottocode, :iso639p3) }
+      assert_equal [["en", "English", anchors.dig("en", "glottocode"), "eng"],
+                    %w[lat Latin lati1261 lat],
+                    ["qqq", nil, nil, nil]], rows,
+                   "the two-letter registry code carries its ISO 639-3 twin; an unknown code is not guessed"
+    end
+  end
+
+  def resource(name, path, language: true)
+    columns = language ? %w[ID Language_ID] : %w[ID]
+    Nabu::DataBuild::Resource.new(name: name, path: path, rows: 0,
+                                  fields: columns.map { |column| { name: column, type: "string" } },
+                                  primary_key: ["ID"])
+  end
+
   def test_resource_entry_is_tabular_with_id_primary_key
     resource = Nabu::DataBuild::LanguagesTable.resource(count: 2)
     assert_equal "languages", resource.name

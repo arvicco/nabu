@@ -169,7 +169,7 @@ module Nabu
     desc "mcp", "Serve the corpus to an AI client over MCP (stdio, read-only) — see docs/mcp.md"
     long_desc <<~HELP, wrap: false
       Run the Model Context Protocol server on stdin/stdout: a READ-ONLY
-      conversational surface over the local nabu corpus, exposing twenty-one
+      conversational surface over the local nabu corpus, exposing twenty-four
       tools — nabu_search (full-text, lemma, morph, similar), nabu_show,
       nabu_concord (KWIC), nabu_align, nabu_parallels, nabu_links,
       nabu_define (the dictionary shelves), nabu_etym, nabu_cognates,
@@ -179,7 +179,9 @@ module Nabu
       collocates by logDice), nabu_freq (the commonest words or lemmas of a language, source
       or document), nabu_keywords (keywords of one subcorpus
       against another), nabu_list (a source's documents, authors, works, the
-      sources), nabu_language (the language desk),
+      sources), nabu_language (the language desk), nabu_vocab (a text's
+      vocabulary, the dated library by century), nabu_person (the person
+      desk), nabu_kind (the kinds of document held),
       and nabu_status (coverage) — to
       any MCP client (Claude Code, Claude Desktop). The catalog and index are opened
       SQLITE_OPEN_READONLY: this process is POSITIVELY unable to write to db/.
@@ -352,7 +354,7 @@ module Nabu
       end
     end
 
-    desc "server", "Open the library in your web browser — Nabu Server (read-only, this computer only)"
+    desc "server", "Open the library in your web browser — Nabu Server (reads the library, this computer only)"
     long_desc <<~HELP, wrap: false
       Start Nabu Server: pages served from this computer and opened in your
       web browser, for reading the library without the command line —
@@ -361,10 +363,15 @@ module Nabu
       cuneiform), see a word in context (the concordance, its lines
       counted, ordered, paged and saved as a file), draw a word's line
       of descent from the etymological dictionaries, and see a lemma's
-      attestation century by century with its earliest passages. The pages call the
+      attestation century by century with its earliest passages, count
+      collocates, keywords and frequencies, read cuneiform transliteration
+      sign by sign; a text's vocabulary, word senses, formulas and your
+      notes; your saved result sets. The pages call the
       same read-only tools the assistants use (`nabu mcp`), in this process: every database is opened read-only,
       restricted-licence texts are never shown, and the pages fetch nothing
-      from the network.
+      from the network. The one write is a result set saved from a page,
+      made by running the command shown with --save (local/saved-sets/),
+      and only on a server bound to this computer.
 
       It listens on 127.0.0.1 (this computer only) on port #{Nabu::UI::Launch::DEFAULT_PORT}, or any
       free port when that one is taken, prints the address and opens it in
@@ -406,13 +413,13 @@ module Nabu
       app = Nabu::UI::App.new(tools: mcp_tools(config, settle_vectors: false),
                               slow_tools: mcp_tools(config, settle_vectors: false), port: port, bind: host,
                               allowed_hosts: Nabu::UI::Launch.allowed_hosts(host),
-                              started_state: server_library_state(config))
+                              started_state: server_library_state(config), desk: server_desk(config))
       install_mcp_signal_traps
       # The first screen should not pay for opening the stores: warm both
       # tables while the reader's browser loads the page.
       Thread.new { app.warm_up! }
       puts "Nabu Server #{Nabu::VERSION} — #{url}"
-      puts "Read-only. Stop it with Ctrl-C."
+      puts "Reads the library; writes only the result sets you save. Stop it with Ctrl-C."
       server_open_browser(url) if options[:browser]
       Nabu::MCP::HttpServer.new(transport: app, log: $stderr).run(listener)
     rescue Nabu::Error, SystemCallError => e
@@ -433,6 +440,22 @@ module Nabu
           puts "port #{Nabu::UI::Launch::DEFAULT_PORT} is taken — using a free one"
           Nabu::MCP::HttpServer.listen(host: host, port: 0)
         end
+      end
+
+      # The Vocabulary and Saved sets screens' answers (UI::Desk), on read
+      # handles of their own; a set is saved by the command line's --save.
+      def server_desk(config)
+        openers = {
+          catalog: Nabu::ReadonlyOpener.new(config.catalog_path) do
+            Nabu::Store.connect(config.catalog_path, readonly: true)
+          end,
+          fulltext: Nabu::ReadonlyOpener.new(config.fulltext_path) do
+            Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+          end
+        }
+        Nabu::ReadonlyOpener.watch(openers.values)
+        Nabu::UI::Desk.new(catalog: openers[:catalog].to_proc, fulltext: openers[:fulltext].to_proc,
+                           sets_dir: Nabu::SavedSetShelf.dir(config))
       end
 
       # The library state the server starts on (read-only), so the pages can

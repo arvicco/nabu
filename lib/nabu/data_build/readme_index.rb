@@ -68,10 +68,13 @@ module Nabu
 
       # slug => "YYYY-MM-DD": the first-add commit date of the dataset's
       # manifest in the clone's own history; a dataset git has never seen
-      # is being published now, so it dates today.
+      # is being published now, so it dates today. The path's own history
+      # only, never --follow: the manifests of two datasets are near-identical
+      # files, and rename-following walked a later dataset's manifest back
+      # into an earlier one's, dating it from the other dataset's first add.
       def published_dates(out_dir:, slugs:)
         slugs.to_h do |slug|
-          log = Nabu::Shell.run("git", "-C", out_dir, "log", "--diff-filter=A", "--follow",
+          log = Nabu::Shell.run("git", "-C", out_dir, "log", "--diff-filter=A",
                                 "--format=%as", "--", "#{slug}/datapackage.json")
           first = log.split("\n").reject(&:empty?).last
           [slug, first || Time.now.strftime("%Y-%m-%d")]

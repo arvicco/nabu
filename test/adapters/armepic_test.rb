@@ -120,9 +120,9 @@ class ArmepicTest < Minitest::Test
     assert_equal [{ "subtype" => "section", "n" => "2" }], document.to_a[4].annotations.fetch("textpart")
   end
 
-  def test_supplied_letters_read_through_and_count
+  def test_supplied_letters_print_in_brackets_and_count
     last = parse("urn:nabu:armepic:art0013").to_a.last
-    assert last.text.start_with?("սի,"), last.text
+    assert last.text.start_with?("[ս]ի,"), last.text
     assert_equal 1, last.annotations.dig("leiden", "supplied_chars")
   end
 

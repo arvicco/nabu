@@ -236,6 +236,47 @@ module UI
       assert_equal 400, server.call(post("/api/works", { "browse" => "authors" })).status
     end
 
+    # The status route: one source's row (the source card's status line),
+    # or the whole census; nothing else passes.
+    def test_the_status_route_takes_a_source_only
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      server.call(post("/api/status", { "source" => "sblgnt" }))
+      server.call(post("/api/status", {}))
+
+      assert_equal [["nabu_status", { "source" => "sblgnt" }], ["nabu_status", {}]], tools.calls
+      assert_equal 400, server.call(post("/api/status", { "include_restricted" => true })).status
+    end
+
+    # The person card and the kind census have routes over their tools,
+    # and the census arguments of the other tools pass on theirs.
+    def test_the_person_kind_and_census_routes_pass_their_tool_arguments
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      server.call(post("/api/person", { "name" => "王安石", "limit" => 5 }))
+      server.call(post("/api/kind", { "unmapped" => true }))
+      server.call(post("/api/status", { "tier" => "print" }))
+      server.call(post("/api/language", { "code" => "lat", "curve" => true }))
+      server.call(post("/api/list", { "browse" => "loans", "source" => "cs", "loans" => "grc" }))
+      server.call(post("/api/concord", { "sense" => "finger", "fold" => true }))
+
+      assert_equal(%w[nabu_person nabu_kind nabu_status nabu_language nabu_list nabu_concord],
+                   tools.calls.map(&:first))
+      assert_equal({ "name" => "王安石", "limit" => 5 }, tools.calls.first.last)
+      assert_equal 400, server.call(post("/api/person", { "include_restricted" => true })).status
+    end
+
+    # The search screen's controls: the words or a lemma, the part of the
+    # library, a century, a kind of text, a place, and a plain count.
+    def test_search_takes_the_screens_controls
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      args = { "lemma" => "pietas", "lang" => "lat:cla", "tier" => "all", "century" => -1, "kind" => "letter",
+               "place" => "Sippar", "count" => true }
+      assert_equal 200, server.call(post("/api/search", args)).status
+      assert_equal [["nabu_search", args]], tools.calls
+    end
+
     # Bad input is answered with an error key and a 200 or 4xx, never a
     # 5xx: a refused argument, and a fault inside a tool.
     def test_bad_input_carries_an_error_and_no_server_failure
@@ -263,22 +304,26 @@ module UI
     end
 
     # The concordance screen passes the reader's arguments of nabu_concord
-    # (the words or a lemma, language, source, date window, order, how many
-    # and from where) and nothing else: no restricted classes, no sample,
-    # no serialized export, no licence or kind switches.
+    # (the words or a lemma, language, source, date window, place, kind of
+    # text, part of the library, order, how many and from where, and the
+    # count by century the Search screen draws) and nothing else: no
+    # restricted classes, no sample, no serialized export, no licence switch.
     def test_concord_takes_the_readers_arguments_and_refuses_the_rest
       tools = RecordingTools.new
       server = app(tools: tools)
       args = { "query" => "arma", "lang" => "lat", "source" => "perseus", "from" => -50, "to" => 50,
-               "century" => -1, "sort" => "right1", "limit" => 25, "offset" => 25 }
+               "century" => -1, "place" => "Roma", "kind" => "literary", "tier" => "all", "sort" => "right1",
+               "limit" => 25, "offset" => 25 }
       assert_equal 200, server.call(post("/api/concord", args)).status
       assert_equal 200, server.call(post("/api/concord", { "lemma" => "λόγος" })).status
-      %w[include_restricted sample seed format license kind axis].each do |switch|
+      assert_equal 200, server.call(post("/api/concord", { "query" => "pietas", "by_century" => true })).status
+      %w[include_restricted sample seed format license axis].each do |switch|
         response = server.call(post("/api/concord", { "query" => "arma", switch => "x" }))
         assert_equal 400, response.status, switch
         assert_match(/#{switch}/, json_body(response).fetch("error"))
       end
-      assert_equal [["nabu_concord", args], ["nabu_concord", { "lemma" => "λόγος" }]], tools.calls
+      assert_equal [["nabu_concord", args], ["nabu_concord", { "lemma" => "λόγος" }],
+                    ["nabu_concord", { "query" => "pietas", "by_century" => true }]], tools.calls
     end
 
     # The descent screen passes a word, its language, how many entries, the
@@ -520,6 +565,63 @@ module UI
       assert_equal [["nabu_search", { "query" => "nasty brutish", "count" => true, "tier" => "print" }],
                     ["nabu_concord", { "query" => "Rodrigue", "tier" => "print" }],
                     ["nabu_search", { "total" => true, "query" => "arma" }]], tools.calls
+    end
+
+    # -- the Vocabulary and Saved sets routes -------------------------------------
+
+    # A desk that records every call and answers a canned record.
+    class RecordingDesk
+      attr_reader :calls
+
+      def call(name, arguments)
+        @calls ||= []
+        @calls << [name, arguments]
+        { content: [{ type: "text", text: JSON.generate({ "ok" => name }) }], isError: false }
+      end
+    end
+
+    def test_the_sense_route_asks_the_search_tools_sense_desk
+      tools = RecordingTools.new
+      app(tools: tools).call(post("/api/sense", { "sense" => "finger", "sense_gloss" => true, "limit" => 20 }))
+      assert_equal [["nabu_search", { "sense" => "finger", "sense_gloss" => true, "limit" => 20 }]], tools.calls
+      refused = app(tools: tools).call(post("/api/sense", { "sense" => "finger", "include_restricted" => true }))
+      assert_equal 400, refused.status
+    end
+
+    def test_the_desk_routes_pass_their_own_arguments_only
+      desk = RecordingDesk.new
+      server = app(desk: desk)
+      answer = json_body(server.call(post("/api/vocab", { "urn" => "urn:d:1", "limit" => 5 })))
+      assert answer["ok"]
+      assert_equal({ "ok" => "vocab" }, answer["data"])
+      server.call(post("/api/set_save", { "name" => "a", "screen" => "search", "args" => { "query" => "x" } }))
+      assert_equal [["vocab", { "urn" => "urn:d:1", "limit" => 5 }],
+                    ["set_save", { "name" => "a", "screen" => "search", "args" => { "query" => "x" } }]], desk.calls
+      refused = server.call(post("/api/notes", { "topic" => "x", "path" => "/etc" }))
+      assert_equal 400, refused.status
+      assert_equal 405, server.call(get("/api/sets")).status
+    end
+
+    def test_a_server_open_to_the_network_neither_saves_nor_reruns
+      desk = RecordingDesk.new
+      server = app(desk: desk, bind: "0.0.0.0", allowed_hosts: nil)
+      assert_equal 403, server.call(post("/api/set_save", { "name" => "a", "screen" => "search", "args" => {} })).status
+      assert_equal 403, server.call(post("/api/set_rerun", { "name" => "a" })).status
+      assert_equal 200, server.call(post("/api/sets", {})).status
+      assert_equal [["sets", {}]], desk.calls
+    end
+
+    def test_without_a_desk_its_routes_are_not_found
+      assert_equal 404, app.call(post("/api/vocab", { "urn" => "x" })).status
+    end
+
+    def test_a_desk_refusal_is_a_note_to_the_page
+      desk = Nabu::UI::Desk.new(catalog: @catalog, fulltext: @fulltext, sets_dir: Dir.mktmpdir("nabu-app-sets"),
+                                runner: ->(_argv) { raise "nothing runs" })
+      body = json_body(app(desk: desk).call(post("/api/set_save", { "name" => "../x", "screen" => "search",
+                                                                    "args" => {} })))
+      refute body["ok"]
+      assert_match(/name/, body["note"])
     end
   end
 end

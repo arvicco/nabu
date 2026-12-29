@@ -5,7 +5,8 @@ description: >-
   Read your Nabu library in your web browser: one command opens pages for
   search, reading a passage, the dictionaries, the sign cards, the
   concordance, a word's descent, a lemma's attestation over time and a
-  verse across its witnesses, served from your own computer and read-only.
+  verse across its witnesses, a text's vocabulary and your saved result
+  sets, served from your own computer; the library itself is never changed.
 ---
 
 Nabu Server is the way into your library for readers who would rather
@@ -28,7 +29,7 @@ opens the address in your browser:
 
 ```
 Nabu Server <version> — http://127.0.0.1:8790/
-Read-only. Stop it with Ctrl-C.
+Reads the library; writes only the result sets you save. Stop it with Ctrl-C.
 ```
 
 Leave the command running while you read, and press **Ctrl-C** in its
@@ -40,8 +41,10 @@ Three things hold on every page:
 
 - **It serves this computer only.** The address `127.0.0.1` is the
   computer's name for itself; no other machine can open these pages.
-- **It is read-only.** Nothing on the pages changes the library; growing
-  and updating it stays on the command line.
+- **It does not change the library.** Nothing on the pages changes the
+  library; growing and updating it stays on the command line. The one
+  thing a page writes is a result set you save (*Saved sets* below), and
+  it goes to your own folder, as a set saved in a terminal does.
 - **Restricted-licence texts are never shown.** Texts the library holds
   for private research, or under terms that forbid passing them on, are
   withheld from the pages entirely, as they are from an AI assistant.
@@ -97,18 +100,30 @@ reading.
 
 ## The screens
 
-The bar at the top names twelve screens. The address in the browser
+The bar at the top names the screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search
 
 Words, a phrase in double quotes, or the start of a word with `*`, across
 every text held. Accents are optional (μηνιν finds μῆνιν). Narrow by
-language, source and years; each hit names its work, date, source and
-licence, and opens in Read. Every word given must be in the passage; a
-hit names the words that stand beyond the lines it shows.
+language, source, years or one century, place, kind of text and the part
+of the library (the core, the default; the printed books of 1500–1800;
+or everything held); each hit names its work, date, source and licence,
+and opens in Read. Every word given must be in the passage; a hit names
+the words that stand beyond the lines it shows.
 
-![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, then the four matches, the words found highlighted — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source, and the count above them naming the part of the library searched]({{ '/assets/img/server/search.png' | relative_url }})
+Beside the box, choose *the words* or *every form of a lemma* (pietas
+finds pietatis and pietate in the annotated texts), and *the passages*,
+*how many* (every match counted) or *how many, by century*: the dated
+documents holding the words, century by century, and for one word the
+rate per million words of each century, drawn as a bar. A click on a
+hit's language, date, kind or place keeps only the hits that share it;
+the small arrow beside the language and the place opens its card.
+
+![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the choices of the words or a lemma and of the passages or a count beside the box, the filters by language, source, years, century, place, kind and part of the library under it, the command that gives the same answer in a terminal, then the four matches, the words found highlighted — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source, and the count above them naming the part of the library searched]({{ '/assets/img/server/search.png' | relative_url }})
+
+![The Search screen counting by century: Latin pietas, 2,365 dated documents holding it, then the table from the 6th century BCE to the 21st century CE — documents, matching words and the rate per million words for each century, with a bar beside each — and the line saying how the rate is counted]({{ '/assets/img/server/search-by-century.png' | relative_url }})
 
 ### Read
 
@@ -273,7 +288,10 @@ neighbours either side. Match the spelling you type, or every form of a
 dictionary word. The matches are counted by language, century and
 source above the lines; order them by the word before or after; page
 through them; save the shown lines as a file with each line's address,
-date, source and licence.
+date, source and licence. The filters are the Search screen's, for a
+word and a lemma alike — language, source, years, century, place, kind
+of text and part of the library — and a click on a line's language,
+date, kind or place label narrows the lines to it.
 
 The **Language** box (here and on Search) takes a language code such as
 `lat`, or a language with its stage such as `lat:med` for Medieval
@@ -285,7 +303,7 @@ cannot be shown in its line is listed apart with a link to read it
 whole, never drawn as a line, and a sentence says how many matches the
 page leaves out because their licence keeps them to private research.
 
-![The Concordance screen: the Latin word pietas in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, the 332 matches counted by language, century and source, then the lines in corpus order, the keyword in a column of its own and each line's labels beneath it]({{ '/assets/img/server/concordance.png' | relative_url }})
+![The Concordance screen: every form of the Latin lemma pietas in the 1st century CE, the filters by language, source, years, century, place, kind, part of the library and order under the form, the command that gives the same answer in a terminal, the 452 matches counted by language, century and source, then the lines in corpus order — pietatis, pietate, pietas in the Appendix Vergiliana and Curtius — the keyword in a column of its own and each line's labels beneath it]({{ '/assets/img/server/concordance.png' | relative_url }})
 
 ### Descent
 
@@ -415,7 +433,8 @@ Another script or language is another name: add it under *Also as*
 cannot, lists the people of that name the held person records know,
 with their life dates where the records give them, the documents naming
 the person most and the first passages, each opening in Read, each source
-opening its card.
+opening its card. Where the name is an author's, the works the library
+holds by that author follow, each with its number of copies.
 
 ![The People screen on Κροῖσος: the command that gives the same answer in a terminal, the passages and documents counted, those marked by an edition, found by lemma and by the listed forms, the forms, what the card covers and cannot, the documents naming him most — Herodotus' Histories in several editions, then Xenophon's Cyropaedia — and the first passages, each with its language, licence, source and how it was found]({{ '/assets/img/server/people.png' | relative_url }})
 
@@ -444,12 +463,122 @@ Every source the library holds, under the headings of the map of sources
 documents, passages, dictionary entries, licence and the start of its
 description, filtered as you type. A source opens its card: its
 description, its counts, its passages by language (each language opening
-its card), its dates, licence and dictionaries, and its documents fifty
-at a time, each opening in Read. A source held for private research is
+its card), its dates, licence and dictionaries, a line saying when the
+library last read it and what the last check of its upstream found, and
+its documents fifty at a time, each opening in Read. A source held for private research is
 counted and named, never opened. On Read, the passage's source opens its
 card.
 
 ![The Holdings screen on the SBL Greek New Testament: the command that gives the same answer in a terminal, the card with its description, its 27 documents and their passages, its passages by language, its dates and its licence, CC BY 4.0, then its 27 documents, the books from 1 Corinthians to Titus, each with its language and licence and opening in Read]({{ '/assets/img/server/holdings.png' | relative_url }})
+
+### Statistics
+
+Four counts over the library, one at a time, chosen by the links at the
+top of the screen; each table carries the numbers the command prints.
+
+- **Collocates.** The lemmas found with a lemma more often than their
+  own frequency would lead you to expect, ranked by logDice: together
+  means in the same passage. Each collocate opens the passages that hold
+  both, each passage with its labels and opening in Read. Tick *Word
+  forms*, or give a window, a source or dates, to count the words of the
+  text standing within a few words of it instead, scored by logDice,
+  log-likelihood or mutual information; a large language is read through
+  an even sample, and the page says how much was read and which totals
+  are estimated (marked ≈).
+- **Keywords.** The words commoner in one part of the library (A: a
+  language, a century, a source) than in another (B), with their counts
+  on each side, G² (how sure the difference is) and the log ratio (how
+  big it is), and every rule the list was read by — or one set of
+  documents against another, by their addresses.
+- **Frequency list.** The commonest words, or with *Lemmas* the
+  commonest dictionary forms, of a language, a source or one document,
+  each with its count and its rate per million. A word opens a search, a
+  lemma its Lemma page.
+- **By century.** How many dated documents hold a word in each century
+  and, for one word or one prefix (στρατηγ*), the words counted and their
+  rate per million words of that century in the same language; a link
+  opens the lines in the Concordance.
+
+An index not built yet in your library is said in a plain line, never
+an empty table. A text's own vocabulary profile against the library
+(`nabu vocab URN`) stays at the command line.
+
+![The Statistics screen on the collocates of Latin hostis: the four panel links, the form with its language, word forms, window, measure, source, dates, tier and floor, the command that gives the same answer in a terminal, the count of 6,375 passages, what together means, and the table of fifteen collocates — miles, castra, proelium, exercitus, acies … — with the passages they share, their own passages and their logDice]({{ '/assets/img/server/statistics.png' | relative_url }})
+
+![The Keywords panel: Latin of the 1st century CE against Latin of the 1st century BCE, the command, the counts on each side, the reading rules — compared like for like across three lemmatizing sources, two closed-class words left out — and the twelve keywords, quomodo, animal, ideoque, alioqui … each with its count in A and in B, G² and log ratio]({{ '/assets/img/server/keywords.png' | relative_url }})
+
+![The Frequency list panel: the commonest lemmas of Ancient Greek, ὁ, καί, δέ, εἰμί, αὐτός … each with its count and its rate per million, after the line saying what is counted]({{ '/assets/img/server/frequency.png' | relative_url }})
+
+![The By century panel on στρατηγ* in Ancient Greek: 5,994 dated documents, a link to the lines in the Concordance, and the table century by century from the 8th century BCE, each with its documents, the words counted and their rate per million]({{ '/assets/img/server/by-century.png' | relative_url }})
+
+### Sign by sign
+
+Cuneiform transliteration read through the Oracc Sign List, token by
+token: type lines of transliteration as the corpora spell it
+(`lugal-e {d}en-lil2-ra`; `sz` for š, a digit for the index) or give the
+address of a tablet or a line of the cuneiform corpora. Each token shows
+its sign drawn from its code point, the value as read, the sign's name —
+which opens the sign's card on the Signs screen — and one plain status:
+one sign, the sign named, one of several signs (all of them listed), a
+sign not in Unicode, broken, or not in the sign list. Determinatives are
+marked. A tablet shows its licence; the sign list's own licence is named
+under the reading. Transliteration typed into the box at the top is
+offered *sign by sign* beside the search.
+
+![The Sign by sign screen on a CDLI tablet: the command that gives the same answer in a terminal, the tablet's address and licence, then its lines — 1(gesz2) 4(disz) 1/2(disz) gurusz u4 1(disz)-sze3 and the next ones — each token a small card with its cuneiform sign, the value, the sign's name as a link and its status, the determinative marked]({{ '/assets/img/server/sign-by-sign.png' | relative_url }})
+### Vocabulary
+
+Four answers in four tabs, each list saved as a file with one button:
+
+- **A text's words** — the address of a document, a passage or a range
+  of one (`bin/nabu vocab`): how many of its words carry a lemma, its
+  distinct lemmas, its most distinctive lemmas (used there far more than
+  in the rest of the library: Caesar's Gallic War leads with the Aedui,
+  the Helvetii and Caesar), each opening the Lemma screen, and the lemmas
+  it uses only once. A text whose words carry no lemma says so and names
+  the languages that have them; a text lemmatized by a lemma layer
+  counts by passage, and says so.
+- **Word senses** — the passages whose words are annotated with a
+  numbered word sense, as the Digital Corpus of Sanskrit's are
+  (`bin/nabu sense`): by the sense's number or its name (finger), or a
+  word inside its gloss, each passage with its annotated words.
+- **Formulas** — the runs of words a tradition repeats
+  (`bin/nabu formulas`): in one source, or in the works whose address
+  begins with what you type (`urn:cts:greekLit:tlg0012`, Homer), each
+  with how often it occurs and the first places, each opening in Read.
+  The page mines up to 300,000 passages at once; for a larger source it
+  says so and gives the command that mines it.
+- **Your notes** — the notes you wrote with `bin/nabu note`, oldest
+  first, each opening what it is written on.
+
+![The Vocabulary screen on Caesar's Gallic War: the command that gives the same answer in a terminal, the counts of its words with a lemma, its distinct lemmas and those it uses once, then the table of the most distinctive lemmas — the Aedui, the Helvetii, Caesar, Gallia, Ariovistus — each with its count in the text and in the library]({{ '/assets/img/server/vocabulary.png' | relative_url }})
+
+![The Formulas tab on Homer: urn:cts:greekLit:tlg0012 in Greek, 27,800 passages read, and the table of the word runs repeated most — ὡς ἔφατ', οἱ δ', τὸν δ' αὖτε προσέειπε, τὸν δ' ἀπαμειβόμενος προσέφη — each with how often it occurs and its first places in the Iliad and the Odyssey]({{ '/assets/img/server/formulas.png' | relative_url }})
+
+![The Word senses tab on "finger": the command nabu sense finger, the two senses of the Digital Corpus of Sanskrit's sense list named finger, the length of a finger as a measure and the member of the hand, and the first passages annotated with either, each with its annotated word]({{ '/assets/img/server/senses.png' | relative_url }})
+
+### Saved sets
+
+A result set keeps a search, a concordance or a lemma's passages as they
+were: the question, the library state it ran on, the total and every
+address (`--save NAME` in a terminal). Under the command on Search,
+Concordance and Lemma a box saves what that command prints under a name
+you give; the server runs the command with `--save` itself, so the set is
+the same as one saved in a terminal, and it is kept in your own folder
+(`local/saved-sets/`), which a rebuild never touches. A name already used
+is replaced, after the page asks.
+
+The Saved sets screen lists them (`bin/nabu rerun --list`), each with its
+command, its total, the library state it ran on and the line to cite it.
+**Run again** runs it on today's library and shows what changed — the
+library states, the totals, the addresses added and gone
+(`bin/nabu rerun NAME`); **Open on its screen** asks the same question on
+Search, Concordance or Lemma. A server opened to other machines
+(`--open-to-network`) lists the sets but neither saves nor runs them.
+
+![The Saved sets screen: two sets — gallia, a phrase search with 1 hit, and pietas, a concordance of the Latin lemma pietas with 1,796 matching passages — each with its command, the library state it ran on, the line to cite it, a Run again button and a link to open it on its screen]({{ '/assets/img/server/saved-sets.png' | relative_url }})
+
+![The box under the command on the Concordance screen: the concordance of the lemma pietas in Latin, the command nabu concord --lemma pietas --lang lat --limit 25, and beneath it "Keep these results as a set:" with a field for the name and a Save as a set button]({{ '/assets/img/server/save-set.png' | relative_url }})
 
 ## From the page to the command line
 

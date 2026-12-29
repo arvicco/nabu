@@ -47,7 +47,8 @@ module Nabu
     #
     # Beside the chosen screen, a word is offered as a search, as a
     # dictionary headword, as a lemma of the lemmatized texts and with its
-    # descent — each only when that lookup would answer.
+    # descent — each only when that lookup would answer; cuneiform
+    # transliteration ({d}en-lil₂, szu-nu-tag4) is offered sign by sign.
     #
     # Every probe is one bounded, indexed read: the catalogue's unique
     # source slugs, the clarify lane's name B-tree (exact folded name), the
@@ -81,9 +82,13 @@ module Nabu
       # list's operators, at least one capital.
       SIGN_NAME = /\A(?=.*\p{Lu})[\p{Lu}\p{N}×.&%@~+-]+\z/
       LANGUAGE_CODE = %r{\A[a-z]{2,3}(?:[-:/][a-z0-9]{2,8})*\z}
+      # ATF transliteration: a determinative in braces before or after a
+      # sign; syllables joined by a hyphen, one carrying a sign index.
+      ATF_DETERMINATIVE = /\{[\p{L}\p{N}₀-₉ₓ]+\}[\p{L}\p{N}]|[\p{L}\p{N}]\{[\p{L}\p{N}₀-₉ₓ]+\}/
+      ATF_INDEXED = /\p{Ll}(?:[0-9]+|[₀-₉ₓ]+)-\p{Ll}|\p{Ll}-\p{Ll}+(?:[0-9]+|[₀-₉ₓ]+)(?!\p{L})/
       # A trailing token carrying a digit reads as a citation (Clarify's
       # own split).
-      CITATION = /\A(?<title>.+?)\s+(?<citation>[\p{L}\p{N}]*\p{N}[\p{L}\p{N}.:-]*)\z/
+      CITATION = /\A(?<title>.+?)\s+(?<citation>[\p{L}\p{N}.:-]*\p{N}[\p{L}\p{N}.:-]*)\z/
 
       # +lects+: the lect registry (nil = no names, codes by the
       # catalogue only). +sign_list+: a sign list or a callable giving
@@ -300,7 +305,19 @@ module Nabu
         if primary != "sign" && @text.match?(/\A[A-Za-z0-9]\z/)
           offers << Choice.new(screen: "sign", args: { "q" => @text }, label: "the character")
         end
+        offers << Choice.new(screen: "signs", args: { "q" => @text }, label: "sign by sign") if transliteration?
         offers.first(OFFERED_TOTAL)
+      end
+
+      # Cuneiform transliteration as ATF spells it: a determinative in
+      # braces ({d}en-lil₂), or syllables joined by hyphens with a sign
+      # index on one of them (szu-nu-tag4, lil₂-la) — read sign by sign
+      # where a sign list is held.
+      def transliteration?
+        return false unless @text.match?(ATF_DETERMINATIVE) || @text.match?(ATF_INDEXED)
+
+        list = @sign_list.respond_to?(:call) ? @sign_list.call : @sign_list
+        !list.nil?
       end
 
       def language_offer

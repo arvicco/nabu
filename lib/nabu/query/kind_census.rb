@@ -19,6 +19,7 @@ module Nabu
     class KindCensus
       ClassRow = Data.define(:head, :documents, :sources)
       UnmappedRow = Data.define(:slug, :raw, :documents)
+      SourceRow = Data.define(:slug, :documents)
       # The open-vocabulary worklist: the capped top rows plus the FULL
       # distinct-value count, so a truncated render can announce itself.
       UncoveredWorklist = Data.define(:rows, :total)
@@ -80,6 +81,23 @@ module Nabu
                  UnmappedRow.new(slug: row[:slug], raw: row[:head].delete_prefix(UNCOVERED), documents: row[:docs])
                end
         UncoveredWorklist.new(rows: rows, total: uncovered_values.count)
+      end
+
+      # One class family's sources: which sources hold documents of
+      # +klass+ and how many each, the largest first — the census row's
+      # source count opened up, from the same precompiled kind_stats rows.
+      # The rows are kept at the family grain, so a sub-class
+      # (funerary/epitaph) is answered by its family. Empty when no source
+      # holds the class (or the census is unbuilt).
+      def class_sources(klass)
+        head = klass.to_s.strip.split("/").first.to_s
+        return [] if head.empty? || !@catalog.table_exists?(:kind_stats)
+
+        @catalog[:kind_stats].where(head: head)
+                             .join(:sources, id: :source_id)
+                             .select(Sequel[:sources][:slug].as(:slug), Sequel[:kind_stats][:documents].as(:docs))
+                             .order(Sequel.desc(:docs), :slug)
+                             .map { |row| SourceRow.new(slug: row[:slug], documents: row[:docs]) }
       end
 
       # The curation worklist: every raw value that fell into the

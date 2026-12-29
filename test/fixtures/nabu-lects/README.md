@@ -7,6 +7,17 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-28 (thirtieth cut)** — the third 2026-12-28 entry:
+  Classical Telugu becomes the register variety te/cls (it was the banded
+  stage te:cls, which overlapped both te:old and te:mid); new stages
+  heb:sec Second Temple Hebrew [-539, 135] and xno:law Law French
+  [1485, 1733], the xno band widened to [1066, 1733]; codemap.yml
+  unchanged. 562 anchors, 308 stages, 77 varieties, 429 codemap rows
+  (commit 053bd10). Copied verbatim from canonical/nabu-lects (`main`).
+  `lects.yml` 730,405 B, sha256
+  `53714afdf57ee67ea089520c5751ed7824fb99c014c7982d1f4cb37f5fd02e1d`;
+  `codemap.yml` 29,901 B, sha256
+  `b34c3860a9cd8212d3260ad371c43bf6c1596ca1ed7e9e86c1defb19182e8d47`.
 - **Retrieved 2026-12-28 (twenty-ninth cut)** — the second 2026-12-28
   entry: the codemap row ukr → uk (the 639-2/3 spelling of the two-letter
   Ukrainian anchor, for Ukrainian translations held under ukr); lects.yml

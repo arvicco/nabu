@@ -292,7 +292,7 @@ module MCP
     # The arguments a command_note stands for, per tool.
     NOTED_ARGUMENTS = {
       "nabu_concord" => %w[by_century], "nabu_show" => [], "nabu_char" => %w[tone],
-      "nabu_etym" => [], "nabu_search" => %w[sense sense_gloss offset total], "nabu_define" => [],
+      "nabu_etym" => [], "nabu_search" => %w[offset total], "nabu_define" => [],
       "nabu_list" => []
     }.freeze
 

@@ -176,7 +176,7 @@ class IsicilyTest < Minitest::Test
 
   def test_supplied_reads_through_and_counts
     document = parse("urn:nabu:isicily:isic000764")
-    assert_equal "Hic requiescit", document.first.text
+    assert_equal "[Hic requiescit]", document.first.text
     assert_equal 13, document.first.annotations["leiden"]["supplied_chars"],
                  "non-whitespace graphemes of \"Hic requiescit\" — the letters a print edition's " \
                  "brackets would enclose"

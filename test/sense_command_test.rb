@@ -65,6 +65,52 @@ class SenseCommandTest < Minitest::Test
     end
   end
 
+  # -- nabu concord --sense -----------------------------------------------------
+
+  def test_concord_by_sense_cuts_the_line_at_the_citing_token
+    with_sense_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[concord --sense finger]) }
+      assert_nil status
+      assert_match(/^sense 59344 finger — the length of breadth of a finger used as a linear measure$/, out)
+      assert_match(/aṅgula.*  #{Regexp.escape(ANGULA)} \[san\]  \(aṅgula\)$/, out)
+      assert_match(/^1 line of 1 matching passage citing the sense \(KWIC; the keyword is the token citing the sense; /,
+                   out)
+    end
+  end
+
+  def test_concord_by_sense_and_lemma_shows_that_words_token_and_names_the_others
+    with_sense_corpus do |config|
+      out, = with_config(config) { run_cli(%w[concord --sense 25349 --lemma parimāṇa]) }
+      # the token is written inside a compound: the keyword starts there
+      assert_match(/dvātriṃśadaṅgulaparimāṇau bhujau .*  \(parimāṇa\)$/, out)
+      assert_match(/1 line of 1 matching passage citing the sense through parimāṇa/, out)
+      none, = with_config(config) { run_cli(%w[concord --sense 25349 --lemma aṅguli]) }
+      assert_match(/0 lines of 0 matching passages citing the sense through aṅguli/, none)
+      assert_match(/the sense is cited through other words in: parimāṇa \(1\), āyāma \(1\)|āyāma \(1\), parimāṇa \(1\)/,
+                   none)
+    end
+  end
+
+  def test_concord_by_sense_refuses_an_ambiguous_name_and_other_filters
+    with_sense_corpus do |config|
+      _out, err, status = with_config(config) { run_cli(%w[concord --sense %]) }
+      assert_equal 1, status
+      assert_match(/concord: "%" names \d+ senses — give one id \(--sense ID\): .*59344 finger/, err)
+      _out, err, = with_config(config) { run_cli(%w[concord --sense 59344 --lang san]) }
+      assert_match(/--sense takes --lemma, --source, --limit, --offset and --width — not --lang/, err)
+      _out, err, = with_config(config) { run_cli(%w[concord aṅgula --sense 59344]) }
+      assert_match(/--sense replaces the text query/, err)
+    end
+  end
+
+  def test_concord_by_sense_on_an_unbuilt_index_is_an_honest_hint
+    with_sense_corpus(build: false) do |config|
+      _out, err, status = with_config(config) { run_cli(%w[concord --sense 59344]) }
+      assert_equal 1, status
+      assert_match(/concord: sense: the sense index is not built yet — run `bundle exec rake builders:refresh`/, err)
+    end
+  end
+
   # -- nabu show --senses ------------------------------------------------------
 
   def test_show_senses_lists_each_citing_token_with_its_resolved_senses

@@ -402,11 +402,47 @@ anchors:
     name: Anglo-Norman
     parent: fro
     glottocode: angl1258
-    band: [1066, 1500]
-    band_note: "the Conquest to the end of Law French's literary
-                vitality, approximate (Short, Manual of Anglo-Norman
-                2013); as a fossilized legal register it lingers
-                centuries longer"
+    band: [1066, 1733]
+    band_note: "the Conquest to the end of Law French, approximate:
+                insular French as a written language of England
+                (Short, Manual of Anglo-Norman 2013) to the Proceedings
+                in Courts of Justice Act (4 Geo. II c. 26, of the
+                session of 1730/31, in force 25 March 1733), which
+                made English the language of the courts. Widened
+                2026-12-28 from [1066, 1500] to contain the xno:law
+                stage"
+    stages:
+      law: {name: Law French, band: [1485, 1733], ord: 10,
+            band_note: "approximate: from the end of French as the
+                        language of statute (the statutes pass into
+                        English under Richard III and Henry VII) and the first printed Year
+                        Books (Lettou and Machlinia, c. 1481–82) to the
+                        Act of 1730/31 in force 1733. Earlier legal
+                        French — the manuscript Year Books from the
+                        1260s, Britton, the Statutes of the Realm in
+                        French — is the language while it was still
+                        written beside the vernacular, and stays on the
+                        bare anchor. The only stage on xno, so no
+                        sibling band to meet",
+            note: "the technical language of English common law once
+                   insular French had ceased to be spoken or used in
+                   general administration: the language of the printed
+                   Year Books and of the named law reports (Plowden,
+                   Dyer, Coke's Reports, Yelverton, Croke …) and of
+                   pleading manuals and abridgments through the 16th and
+                   17th centuries. Anglo-Norman in origin, increasingly
+                   shaped by Parisian spelling and then by English
+                   syntax and vocabulary, its forms fossilized and
+                   abbreviated (J. H. Baker, Manual of Law French, 1979;
+                   2nd ed. 1990). Reports kept appearing in it,
+                   ever more anglicized, until the end of the 17th
+                   century; the 1730/31 Act abolished it in the courts
+                   (Ireland followed in 1737). Modelled as a late period
+                   stage, not a variety, because the field bounds it in
+                   time: after the vernacular, before the Act. No ISO
+                   639-3 code, no Glottocode, no Wiktionary code.
+                   Consumers: 3,812 passages of printed 16th–17th-c. law
+                   reports held under xno (counted 2026-12-28)"}
     note: "the Old French of post-Conquest England — insular Old
            French with Norman and Picard traits, the language of
            administration, law and a major literature (the Voyage of
@@ -2622,9 +2658,64 @@ anchors:
   heb:
     name: Hebrew
     parent: hbo
+    note: "ISO 639-1 he / 639-3 heb: post-biblical Hebrew to the modern
+           language, continuing the Biblical Hebrew lineage (hbo, whose
+           epi stage carries the Iron Age inscriptions and whose bare
+           claim is the biblical literary language). The ladder follows
+           the chapters of Sáenz-Badillos, A History of the Hebrew
+           Language (1993): Second Temple Hebrew (heb:sec — the Hebrew
+           of the Persian, Hellenistic and Roman periods outside the
+           biblical canon), Rabbinic Hebrew (heb:rab), Medieval Hebrew
+           (heb:med), and Modern Hebrew as the bare anchor's open end.
+           heb:rab and heb:med stay unbanded label stages: Rabbinic
+           Hebrew is chiefly a literary language transmitted in late
+           manuscripts, and medieval Hebrew writing runs into the
+           modern period without a seam the field agrees on, so a
+           consumer claims them from the work, not from a date"
     stages:
-      rab: {name: Rabbinic Hebrew, ord: 10}
-      med: {name: Medieval Hebrew, ord: 20}
+      sec: {name: Second Temple Hebrew, band: [-539, 135], ord: 5,
+            band_note: "approximate: from the end of the Exile (the
+                        Persian conquest of Babylon, 539 BCE) to the
+                        fall of the Bar Kokhba revolt (135 CE), the
+                        close of the Second Temple–era record. The span
+                        of Sáenz-Badillos' chapters on Late Biblical
+                        Hebrew and the Hebrew of Qumran (A History of
+                        the Hebrew Language, 1993), and of the period
+                        Qimron's Hebrew of the Dead Sea Scrolls (1986)
+                        describes. It shares no band with hbo:epi
+                        [-1000, -586]. heb:rab carries no band; were it
+                        banded, 135 would be its opening seam",
+            note: "the Hebrew written between the Exile and the Bar
+                   Kokhba revolt outside the biblical canon: Ben Sira
+                   (early 2nd c. BCE), the non-biblical Dead Sea Scrolls
+                   (3rd c. BCE – 1st c. CE, the 'Qumran Hebrew' that
+                   Qimron reads as dialects between Late Biblical and
+                   Mishnaic Hebrew), Hasmonean and revolt coin legends,
+                   ossuary and tomb inscriptions, and the Judean Desert
+                   documents of the two revolts (the Copper Scroll, the
+                   Bar Kokhba letters and deeds, 132–135 CE), which
+                   already show Mishnaic traits. The late biblical books
+                   (Chronicles, Ezra–Nehemiah, Esther, Qohelet, Daniel's
+                   Hebrew) are the Late Biblical Hebrew of Hurvitz's
+                   linguistic dating and stay on hbo, the canon's claim;
+                   this stage is the period language of everything
+                   else. No ISO 639-3 code, no Glottocode, no Wiktionary
+                   code. Consumers: the Inscriptions of Israel/Palestine
+                   (281 Hebrew inscriptions dated before 135 CE, counted
+                   2026-12-28), which reach it by date inference"}
+      rab: {name: Rabbinic Hebrew, ord: 10,
+            note: "Mishnaic Hebrew and its continuation: the Tannaitic
+                   language of the Mishnah, Tosefta and halakhic
+                   midrashim (spoken into the early 3rd c. CE), then the
+                   literary Hebrew of the Amoraic period (the Hebrew of
+                   the Talmuds and the aggadic midrashim). Unbanded: see
+                   the anchor note"}
+      med: {name: Medieval Hebrew, ord: 20,
+            note: "the Hebrew of the piyyut, the Masoretes, the Andalusian
+                   poets and grammarians, Rashi and the commentators, the
+                   codes (Mishneh Torah, Tur, Shulchan Arukh) and the
+                   philosophical translations, to the Haskalah.
+                   Unbanded: see the anchor note"}
 
   obm:
     name: Moabite
@@ -6377,7 +6468,16 @@ anchors:
            passages). The epigraphic consumers date at the document grain
            and claim the bare anchor; Old Telugu proper (the pre-Nannaya
            epigraphic language) is the te:old stage (minted 2026-10-27),
-           which the dated epigraphy reaches by date inference"
+           which the dated epigraphy reaches by date inference.
+           The ladder is Krishnamurti's linguistic periodization — te:old
+           [575, 1100] → te:mid [1100, 1600] → Modern Telugu, the bare
+           anchor's open end — with consecutive bands sharing their
+           seams. The classical kāvya language is the te/cls register
+           (a variety, 2026-12-28; it was a banded stage [1000, 1850]
+           until then, which overlapped both period stages and so left
+           every text dated 1000–1600 in two bands at once). Andronov's
+           alternative grid (Old to 1000, Middle 1000–1600) is not
+           followed"
     stages:
       old: {name: Old Telugu, band: [575, 1100], ord: 10,
             band_note: "Krishnamurti's periodization (Krishnamurti 1998,
@@ -6386,67 +6486,74 @@ anchors:
                         Telugu from the first full Telugu inscription —
                         the Renāṭi Cōḷa Erragudipāḍu/Kalamalla record
                         (~575) — to ~1100; Middle Telugu 1100–1600 is
-                        te:mid, Modern Telugu thereafter the bare anchor's
-                        open end. Overlaps
-                        te:cls (from 1000) by design: cls is a register
-                        stage, old the epigraphic period language",
+                        te:mid (seam 1100), Modern Telugu thereafter the
+                        bare anchor's open end",
             note: "the pre-Nannaya inscriptional language — Renāṭi Cōḷa and
                    Eastern (Vēṅgī) Cālukya grants and stone records, the
                    Addaṅki verse inscription of Paṇḍaraṅga (~848, the first
-                   metrical Telugu) — before the kāvya register of te:cls
-                   standardizes the written language. Prehistoric Telugu
-                   (place and personal names in the Prakrit epigraphy of
-                   the Amarāvatī region, ~2nd c. BCE – 5th c. CE) stays
-                   prose: no connected text. Glottolog oldt1249 (no ISO
-                   code). Corpus: sii-clean's Telugu volumes (12 tel-Latn
-                   editions dated inside the band, censused 2026-10-27)
-                   and the dharma-deccan Vēṅgī Cālukya bilinguals (undated
-                   at the axis — a per-document consumer claim)"}
-      cls: {name: Classical Telugu, band: [1000, 1850], ord: 20,
-            band_note: "the kāvya (grānthika) literary language from
-                        Nannaya's Āndhra Mahābhāratamu (begun under
-                        Rājarājanarēndra, r. 1022–1061) and the Kavitraya
-                        (Tikkana, 13th c.; Errāpragaḍa, 14th c.) through
-                        Śrīnātha and Pōtana (15th c.), the Vijayanagara
-                        prabandha (16th c.) and the Nāyaka/Thanjavur courts,
-                        to the 18th-c. prabandha (Kūcimañci Timmana) — the
-                        register the Āndhraśabdacintāmaṇi codified and
-                        Chinnaya Sūri's Bālavyākaraṇamu (1858) still
-                        prescribed; approximate",
-            note: "a REGISTER stage (cls, not old/mid): Krishnamurti's own
-                   periodization is linguistic (Old Telugu to ~1100 from
-                   the epigraphy, Middle 1100–1600, Modern after 1600), but
-                   the literary corpus is written in the classical kāvya
-                   register whatever the century of composition — the
-                   ms:cls precedent. Old Telugu is the pre-Nannaya
-                   epigraphic language and is NOT this stage (ord 20 leaves
-                   it room). Corpus: te-wikisource — 73 work trees by
-                   pre-1800 poets (Nannaya, Tikkana, Errāpragaḍa, Śrīnātha,
-                   Pōtana, Pālkuriki Sōmanātha, Molla, Kūcimañci Timmana …)
-                   in their 1891–1930 Madras prints, ~533 pages"}
+                   metrical Telugu) — before the kāvya register (te/cls)
+                   standardizes the written language. Krishnamurti notes
+                   that the deliberately archaic forms of the early kāvya
+                   are often cited as Old Telugu; the stage is the
+                   epigraphic language, not those citations. Prehistoric
+                   Telugu (place and personal names in the Prakrit
+                   epigraphy of the Amarāvatī region, ~2nd c. BCE – 5th c.
+                   CE) stays prose: no connected text. Glottolog oldt1249
+                   (no ISO code). Corpus: sii-clean's Telugu volumes (12
+                   tel-Latn editions dated inside the band, censused
+                   2026-10-27) and the dharma-deccan Vēṅgī Cālukya
+                   bilinguals (undated at the axis — a per-document
+                   consumer claim)"}
       mid: {name: Middle Telugu, band: [1100, 1600], ord: 15,
             band_note: "Krishnamurti's periodization (Krishnamurti 1998,
                         'Telugu', in Steever ed., The Dravidian Languages;
                         Krishnamurti 2003): Middle Telugu from ~1100 to
-                        ~1600, between te:old and Modern Telugu;
-                        approximate. Overlaps te:cls by design, as te:old
-                        does: cls is the register, mid the period
-                        language",
+                        ~1600, between te:old (seam 1100) and Modern
+                        Telugu; approximate. The only banded stage over
+                        these centuries: the kāvya language is the te/cls
+                        register, not a stage",
             note: "the period language of the Kākatīya, Reḍḍi and
                    Vijayanagara centuries as the inscriptions and the
                    less Sanskritized writing show it — the Kākatīya and
                    Vijayanagara stone and copper-plate record, the
                    dvipada poetry of Pālkuriki Sōmanātha (13th c.) and
-                   the padam of Annamācārya (15th c.) — whose spoken developments the kāvya
-                   norm of te:cls holds back; Krishnamurti dates the
-                   period's sound and grammatical changes from the
-                   dated inscriptions. Minted on the rule that a staged
-                   language carries its whole historic ladder
-                   (2026-12-23), until then named in te:old's band note
-                   as unminted. No ISO 639-3 code, no Glottocode, no
-                   Wiktionary code. A dated text claims te:mid as the
-                   period language or te:cls as the register, never
-                   both by default"}
+                   the padam of Annamācārya (15th c.) — whose spoken
+                   developments the kāvya norm of te/cls holds back;
+                   Krishnamurti dates the period's sound and grammatical
+                   changes from the dated inscriptions. Minted on the
+                   rule that a staged language carries its whole
+                   historic ladder (2026-12-23). No ISO 639-3 code, no
+                   Glottocode, no Wiktionary code. A dated kāvya text of
+                   these centuries composes both axes, te:mid/cls; the
+                   dated inscriptions (the South Indian Inscriptions
+                   volumes above all) take te:mid by date inference"}
+    varieties:
+      cls: {name: Classical Telugu, kind: register,
+            note: "the kāvya (grānthika) literary language — a REGISTER,
+                   not a period: from Nannaya's Āndhra Mahābhāratamu (begun
+                   under Rājarājanarēndra, r. 1022–1061) and the Kavitraya
+                   (Tikkana, 13th c.; Errāpragaḍa, 14th c.) through
+                   Śrīnātha and Pōtana (15th c.), the Vijayanagara
+                   prabandha (16th c.) and the Nāyaka/Thanjavur courts to
+                   the 18th-c. prabandha (Kūcimañci Timmana); the norm the
+                   Āndhraśabdacintāmaṇi codified and Chinnaya Sūri's
+                   Bālavyākaraṇamu (1858) still prescribed against the
+                   spoken (vyāvahārika) language until Gidugu Rāmamūrti's
+                   20th-c. reform. Krishnamurti's periodization is
+                   linguistic (Old to ~1100, Middle 1100–1600, Modern
+                   after), and the literary corpus is written in this
+                   register whatever the century of composition. Modelled
+                   as the registry models a literary register beside a
+                   chronological ladder — egy/trad (Égyptien de
+                   tradition), akk/lit (Standard Babylonian), zho/lit:
+                   a variety carries no band, so it never competes with
+                   the period stages in date inference, and a dated text
+                   combines both axes (te:mid/cls). A banded stage
+                   [1000, 1850] until 2026-12-28. Corpus: te-wikisource —
+                   73 work trees by pre-1800 poets (Nannaya, Tikkana,
+                   Errāpragaḍa, Śrīnātha, Pōtana, Pālkuriki Sōmanātha,
+                   Molla, Kūcimañci Timmana …) in their 1891–1930 Madras
+                   prints, ~533 pages"}
 
   kn:
     name: Kannada

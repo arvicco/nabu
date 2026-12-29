@@ -122,6 +122,27 @@ class AxisPagesTest < Minitest::Test
     end
   end
 
+  # The index tiers on the desk pages: a print-tier member's row names its
+  # tier (a reader sees why a plain search on the desk leaves it out); a
+  # core member's row never does.
+  def test_shelf_rows_name_the_print_tier
+    seen = 0
+    axes.each_axis do |axis|
+      body(axis.name).lines.each do |line|
+        slug = line[/^\|\s*`([^`]+)`\s*\|/, 1]
+        next unless slug && registry[slug]&.source?
+
+        if registry[slug].print_tier?
+          seen += 1
+          assert_includes line, "print tier", "#{axis.name}: #{slug}'s row names its tier"
+        else
+          refute_includes line, "print tier", "#{axis.name}: #{slug} is in the core"
+        end
+      end
+    end
+    assert_operator seen, :>, 0, "the desks list print-tier sources"
+  end
+
   # No STALE pages: a site/axis/*.md file with no matching axis (a renamed or
   # removed desk left behind) fails until it is regenerated/removed.
   def test_no_orphan_axis_pages
@@ -211,6 +232,42 @@ class AxisPagesTest < Minitest::Test
                    "#{axis.name}: the index persona must be VERBATIM from config/axes.yml"
       assert_includes block, "/axis/#{axis.name}/",
                       "#{axis.name}: the index block must link to /axis/#{axis.name}/"
+    end
+  end
+
+  # The field finder (the newcomer review): before the desk list, one row
+  # per desk — the field, its languages, its main holdings and a command to
+  # try, every command a real one, never a placeholder.
+  def test_index_opens_with_a_field_finder_row_per_desk
+    body = index_body
+    finder = body[/^## Field finder\n(.*?)(?=^## )/m, 1]
+    refute_nil finder, "the /axis/ index carries a '## Field finder' section"
+    assert_operator body.index("## Field finder"), :<, body.index(desks_heading), "the finder precedes the desk list"
+    rows = finder.lines.select { |line| line.start_with?("| [") }
+    assert_equal axes.each_axis.map(&:name), rows.map { |row|
+      row[%r{/axis/([\w-]+)/}, 1]
+    }, "one row per desk, in order"
+    commands = Nabu::CLI.all_commands.keys.map { |name| name.tr("_", "-") }
+    rows.each do |row|
+      cells = row.gsub(/\{\{.*?\}\}/, "URL").split(" | ")
+      assert_equal 4, cells.size, "four cells: #{row}"
+      command = row[/`nabu ([\w-]+)[^`]*`/, 1]
+      assert_includes commands, command, "a real command to try: #{row}"
+      refute_match(/\b(WORD|QUERY|LEMMA|URN|CODE|NAME)\b/, cells.last, "no placeholder in the command: #{row}")
+    end
+  end
+
+  # The newcomer review's "disk and time per desk": each index block states
+  # the desk's size and measured sync time, read from the generated
+  # sources.yml desk rows through Liquid (never a typed figure).
+  def test_index_states_each_desks_size_and_sync_time_from_data
+    blocks = index_blocks.to_h { |name, block| [name.strip, block] }
+    desks = YAML.safe_load_file(File.join(ROOT, "site", "_data", "sources.yml")).fetch("desks")
+    axes.each_axis do |axis|
+      block = blocks.fetch(axis.name)
+      assert_includes block, %(site.data.sources.desks["#{axis.name}"]), "#{axis.name}: the size line reads the data"
+      refute_match(/\d{1,3}(,\d{3})+/, block, "#{axis.name}: no typed figure in the index block")
+      assert desks.key?(axis.name), "sources.yml carries the #{axis.name} desk row"
     end
   end
 

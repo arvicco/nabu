@@ -62,7 +62,7 @@ module Adapters
       assert_equal "grc", greek.language
       assert_equal 7, greek.count
       line = greek.find { |p| p.urn == "urn:nabu:ecg:ecg002:2" }
-      assert_equal "ἐγὼ Τικᾶς καὶ ἡσυχαστὴς", line.text
+      assert_equal "ἐγὼ Τικᾶς καὶ ἡσυ[χαστὴς]", line.text, "the restored letters print in square brackets"
       assert_includes line.annotations["words"], { "form" => "ἐγὼ", "lemma" => "ἐγώ" }
       assert_nil greek.metadata["upstream_language"]
     end

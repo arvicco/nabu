@@ -53,7 +53,7 @@ module Nabu
     #   back to CelticLeiden.choice_branch.
     # - expan reads abbr+ex (the house expanded reading); <am> drops (the
     #   graphical monogram glyph — ART0026's monograms read their <ex>).
-    # - supplied/unclear read through and count; gap → "[…]"; del → ⟦…⟧;
+    # - supplied (in Leiden brackets: SuppliedBrackets)/unclear read through and count; gap → "[…]"; del → ⟦…⟧;
     #   surplus → {…}; space → one space; g/hi/num/add/seg read through
     #   (the vertical-dot word dividers ":" and crosses "†" are carved).
     # - DROP: note, bibl, figure, desc, rdg, certainty, am, join.
@@ -339,6 +339,7 @@ module Nabu
           @supplied_depth = 0
           @unclear_depth = 0
           @del_depth = 0
+          @brackets = CelticLeiden::SuppliedBrackets.new
         end
 
         def run(edition)
@@ -363,7 +364,7 @@ module Nabu
           when "milestone" then milestone(node)
           when "gap" then gap(node)
           when "space" then emit_marker(" ")
-          when "supplied" then counted(node, :@supplied_depth)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :@unclear_depth)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
@@ -384,7 +385,7 @@ module Nabu
           return if @current.nil? && text.strip.empty?
 
           open_line
-          @current[:buffer] << text
+          @brackets.append(text, @current[:buffer])
           @word[:form] << text if @word
           @spans.each do |span|
             span[:buffer] << text
@@ -506,6 +507,12 @@ module Nabu
         def gap(node)
           emit_marker(CelticLeiden::GAP_MARKER)
           @current[:gaps] << CelticLeiden.gap_annotation(node)
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :@supplied_depth)
+          @brackets.leave((@current || @lines.last)&.[](:buffer))
         end
 
         def counted(node, variable)

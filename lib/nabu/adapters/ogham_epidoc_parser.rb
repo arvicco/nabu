@@ -57,7 +57,7 @@ module Nabu
     #   (else drops — the DDbDP interpunct rationale).
     # - <space/> (deliberate spacing, unit/quantity attrs) reads as one
     #   space; <damage>/<sic>/<add> read through; choice → corr over sic
-    #   (either order); del → ⟦…⟧; surplus → {…}; supplied/unclear count.
+    #   (either order); del → ⟦…⟧; surplus → {…}; supplied (in Leiden brackets: SuppliedBrackets)/unclear count.
     # - <ab type="list"> (a derived one-line summary rendering some records
     #   append) is DROPPED — it duplicates the lb-grain text.
     # - DROP: note, bibl, figure, desc, rdg, certainty.
@@ -401,6 +401,7 @@ module Nabu
           @layer = layer
           @document_language = document_language
           @raw_lines = []
+          @brackets = CelticLeiden::SuppliedBrackets.new
           @current = nil
           @textparts = []
           @lb_ordinal = 0
@@ -470,7 +471,7 @@ module Nabu
           when "space" then emit(" ")
           when "g" then glyph(node)
           when "w", "name" then word(node)
-          when "supplied" then counted(node, :supplied)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :unclear)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
@@ -485,8 +486,7 @@ module Nabu
         def emit(text)
           return if text.empty?
 
-          @whole[:buffer] << text
-          @current[:buffer] << text if @current
+          @brackets.append(text, @current&.[](:buffer), @whole[:buffer])
           @words.last[:form] << text unless @words.empty?
           count_certainty(text)
         end
@@ -576,6 +576,12 @@ module Nabu
         def presence_of(value)
           value = value.to_s.strip
           value.empty? ? nil : value
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :supplied)
+          @brackets.leave(@current&.[](:buffer), @whole[:buffer])
         end
 
         def counted(node, kind)

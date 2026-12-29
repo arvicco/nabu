@@ -95,6 +95,8 @@ module Query
       assert_equal "ὁ ⟪λ/όγος⟫ ἦν", build("ὁ λ/όγος ἦν", ["λόγος"])
       assert_equal "ὁ ⟪(λ)όγος⟫ ἦν", build("ὁ (λ)όγος ἦν", ["λόγος"])
       assert_equal "θ(εο)υ ⟪λ(όγος)⟫", build("θ(εο)υ λ(όγος)", ["λόγος"])
+      assert_equal "⟪θάρσ[ει]⟫", build("θάρσ[ει]", ["θαρσει"]), "an edition's restoration inside the word"
+      assert_equal "ttpp . ⟪anhb[m⟫ . d alp . šd]", build("ttpp . anhb[m . d alp . šd]", ["anhbm"], language: "uga")
       assert_equal "ὁ ⟪λόγος⟫ καὶ λ/όγος", build("ὁ λόγος καὶ λ/όγος", ["λόγος"]),
                    "a whole occurrence is preferred; the split one is read only when none stands"
     end

@@ -81,14 +81,14 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `hrcak-marulana` | Colloquia Maruliana | texts | attribution | 644 docs / 9,757 passages |
 | `imp` | IMP — digital library and corpus of historical Slovene (CLARIN.SI) | texts | attribution | 658 docs / 404,897 passages |
 | `kdsp` | KDSP — Corpus of longer narrative Slovenian prose 1836–1918 (ZRC SAZU, CLARIN.SI) | texts | attribution | 262 docs / 290,394 passages |
-| `korba` | KorBa — manually annotated subcorpus 2.0 (17th–18th-c. Polish, IJP PAN) | texts | attribution | 2,091 docs / 10,281 passages |
-| `korpus16` | Korpus 16 — the 16th-century Slovene Protestant writers (ZRC SAZU, fran.si) | texts | attribution | 45 docs / 12,902 passages |
+| `korba` | KorBa — manually annotated subcorpus 2.0 (17th–18th-c. Polish, IJP PAN) | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 2,091 docs / 10,281 passages |
+| `korpus16` | Korpus 16 — the 16th-century Slovene Protestant writers (ZRC SAZU, fran.si) | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 45 docs / 12,902 passages |
 | `litopys` | Izbornyk | texts | open | 41 docs / 964 passages / 923 entries |
 | `lupac-nt-1440` | New Testament of Martin Lupáč | texts | attribution | 10 docs / 7,686 passages |
-| `mdz-protestant` | MDZ | texts | open | 6 docs / 1,518 passages |
+| `mdz-protestant` | MDZ | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 6 docs / 1,518 passages |
 | `mk-wikisource` | Macedonian Wikisource | texts | attribution | 836 docs / 31,114 passages |
 | `old-serbian-diac` | UD_Old_Serbian-DiaC | texts | attribution | 8 docs / 142 passages |
-| `pl-wikisource` | Polish Wikisource | texts | attribution | 1,228 docs / 15,823 passages / 5,711 entries |
+| `pl-wikisource` | Polish Wikisource | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 1,228 docs / 15,823 passages / 5,711 entries |
 | `ponomar` | Ponomar — Church Slavonic service texts (the Hours kit) | texts | attribution | 246 docs / 246 passages |
 | `prague-bible-1488` | Prague Bible 1488 — HTR Winter School 2024 Medieval Czech ground truth | texts | attribution | 31 docs / 2,939 passages |
 | `prilit` | PriLit — older Slovenian narrative prose (ZRC SAZU/JSI, CLARIN.SI) | texts | attribution | 43 docs / 8,526 passages |

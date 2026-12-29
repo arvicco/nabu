@@ -68,6 +68,14 @@ module MCP
                    build("nabu_concord", { "query" => "arma", "width" => 40 }).command
     end
 
+    # A count prints no page, so it names no page size, asked or not.
+    def test_a_count_names_no_page_size
+      assert_equal "nabu search arma --tier all --count",
+                   build("nabu_search", { "query" => "arma", "count" => true, "tier" => "all" }).command
+      assert_equal "nabu search --lemma pietas --count",
+                   build("nabu_search", { "lemma" => "pietas", "count" => true, "limit" => 20 }).command
+    end
+
     def test_flags_and_facets_map_to_the_commands_switches
       line = build("nabu_search", { "lemma" => "λόγος", "fuzzy" => false, "by_work" => true,
                                     "facets" => { "domain" => "medicine", "genre" => "letter%" } }).command
@@ -114,6 +122,16 @@ module MCP
       assert_match(/one tone/, build("nabu_char", { "query" => "ma", "tone" => 3 }).note)
     end
 
+    def test_signs_reads_an_address_or_the_typed_lines
+      assert_equal "nabu signs 'lugal-e {d}en-lil2-ra' --lang sux --dialect etcsl",
+                   build("nabu_signs", { "text" => "lugal-e {d}en-lil2-ra", "lang" => "sux",
+                                         "dialect" => "etcsl" }).command
+      urn = build("nabu_signs", { "urn" => "urn:nabu:cdli:p469841" })
+      assert_equal "nabu signs urn:nabu:cdli:p469841", urn.command
+      assert_nil urn.note
+      assert_match(/every line/, build("nabu_signs", { "text" => "a", "max_lines" => 5 }).note)
+    end
+
     def test_concord_offset_and_etym_descent_are_written_as_options
       concord = build("nabu_concord", { "query" => "arma", "limit" => 25, "offset" => 25 })
       assert_equal "nabu concord arma --offset 25 --limit 25", concord.command
@@ -130,13 +148,24 @@ module MCP
       notes = [
         build("nabu_concord", { "query" => "a", "by_century" => true }).note,
         build("nabu_char", { "query" => "qi", "tone" => 2 }).note,
-        build("nabu_search", { "sense" => "x" }).note,
         build("nabu_search", { "query" => "x", "offset" => 10, "total" => true }).note
       ]
       notes.each do |note|
         refute_nil note
         refute_match(/--|urn:/, note)
       end
+    end
+
+    # The search tool's sense desk is the command line's own sense command.
+    def test_the_sense_desk_is_the_sense_command
+      plain = build("nabu_search", { "sense" => "finger" })
+      assert_equal "nabu sense finger", plain.command
+      assert_nil plain.note
+      full = build("nabu_search", { "sense" => "linear measure", "sense_gloss" => true, "source" => "dcs",
+                                    "limit" => 5 })
+      assert_equal "nabu sense 'linear measure' --gloss --source dcs --limit 5", full.command
+      known = Nabu::CLI.all_commands.fetch("sense").options.values.map(&:switch_name)
+      Nabu::MCP::EquivalentCommand::SENSE_SPEC[:options].each { |opt| assert_includes known, opt[:switch] }
     end
 
     def test_a_tool_without_a_command_line_has_no_builder

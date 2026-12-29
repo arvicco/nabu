@@ -173,6 +173,17 @@ module Query
       assert_equal ["#{ILIAD_ENG}:1.1", "#{ILIAD}:1.1"].sort, several.also.map { |c| c.args["urn"] }.sort
     end
 
+    def test_a_column_and_line_citation_opens_its_line
+      document("urn:nabu:cuc:ktu-1.4", title: "KTU 1.4", citations: %w[IV.27 IV.41], language: "uga")
+      document("urn:nabu:cuc:ktu-1.41", title: "KTU 1.41", citations: %w[I.41], language: "uga")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      ["KTU 1.4 IV 41", "KTU 1.4 IV.41"].each do |input|
+        decision = route(input)
+        assert_equal ["read", { "urn" => "urn:nabu:cuc:ktu-1.4:IV.41" }, "citation"],
+                     [decision.screen, decision.args, decision.rule], input
+      end
+    end
+
     def test_a_citation_an_aligned_work_holds_opens_the_witnesses
       decision = route("Mark 2:3")
       assert_equal ["align", { "ref" => "Mark 2:3", "work" => "nt" }, "aligned"],
@@ -215,6 +226,22 @@ module Query
       assert_empty word.also, "nothing else would answer, so nothing is offered"
       phrase = route("μῆνιν ἄειδε")
       assert_equal %w[search phrase], [phrase.screen, phrase.rule]
+    end
+
+    # Cuneiform transliteration (a determinative in braces, or syllables
+    # joined by hyphens with a sign index) is searched, and read sign by
+    # sign is offered; an ordinary phrase or hyphenated word is not.
+    def test_transliteration_is_offered_sign_by_sign
+      decision = route("lugal-e {d}en-lil2-ra")
+      assert_equal "search", decision.screen
+      offer = decision.also.find { |c| c.screen == "signs" }
+      refute_nil offer, "sign by sign is offered"
+      assert_equal [{ "q" => "lugal-e {d}en-lil2-ra" }, "sign by sign"], [offer.args, offer.label]
+      assert_includes screens(route("szu-nu-tag4")), "signs"
+      refute_includes screens(route("μῆνιν ἄειδε")), "signs"
+      refute_includes screens(route("well-known")), "signs"
+      refute_includes screens(route("covid-19")), "signs"
+      refute_includes screens(route("mp3")), "signs"
     end
 
     def test_a_misspelled_title_searches_and_offers_the_near_title

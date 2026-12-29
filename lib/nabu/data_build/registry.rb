@@ -341,7 +341,7 @@ module Nabu
         # the recipe embeds the published-slice sha256 instead. Contributing
         # corpora are cited in sources.bib per build.
         inputs: [], canonical_cones: [], builder: LectAssignmentsBuilder,
-        rationale: "Publishes the per-document journal behind Nabu's lect facet — ~482K (URN, " \
+        rationale: "Publishes the per-document journal behind Nabu's lect facet — every (URN, " \
                    "language-code) → historical-stage assignments (Old vs Neo-Babylonian, Ur III " \
                    "vs OB Sumerian, Vedic vs Classical Sanskrit, ...) with the basis and note " \
                    "in-band per row — the corpus-scale stage stratification no other project " \
@@ -418,7 +418,7 @@ module Nabu
         # published-slice sha256.
         inputs: ["nabu-places"], canonical_cones: ["nabu-places"], builder: PlaceRefsBuilder,
         rationale: "Publishes the compiled doc→place projection behind Nabu's places desk — " \
-                   "~586K (URN, claim) rows, every historical ref spelling (verbatim upstream " \
+                   "one row per (URN, claim), every historical ref spelling (verbatim upstream " \
                    "URLs, multi-URL fields, namespaced mints) folded to clean namespace:id form " \
                    "(pleiades:, tm:, geonames:, cigs:, np:) ready to join gazetteer geometry, " \
                    "with the verbatim upstream name and the Basis (upstream-asserted vs " \
@@ -469,10 +469,11 @@ module Nabu
         # (the lect-assignments posture); the recipe embeds the
         # published-slice sha256. The regnal-precision table (owner-ruled 2026-08-11) re-derives in.
         inputs: [], canonical_cones: [], builder: DocumentDatesBuilder,
-        rationale: "Publishes the dating layer behind Nabu's timeline — ~700K dated documents " \
+        rationale: "Publishes the dating layer behind Nabu's timeline — the dated documents " \
                    "as normalized signed year spans (negative = BCE) with the VERBATIM upstream " \
                    "dating string riding every row, so each normalization is checkable against " \
-                   "its source. License classes open+attribution only — the nc slices AND the " \
+                   "its source, and the class of each date (composition, artifact or print " \
+                   "edition) beside it. License classes open+attribution only — the nc slices AND the " \
                    "rundata ODbL lane (a copyleft class of its own) are excluded row-by-row, " \
                    "censused in nabu.eval; CC BY-SA 4.0 — the share-alike carve-out (2026-08-11) carrying the " \
                    "share-alike lanes (edh, tla-hf, aes, ...).",

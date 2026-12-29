@@ -15,7 +15,8 @@ module Nabu
     # (Store::LemmaRollup) published: the library-wide diachronic
     # attestation census. One row per (language, century, basis, source):
     # live documents and passages. Language_ID is the passage code falling
-    # back to the document's; Century the signed century index of the
+    # back to the document's, published under the lect registry's code for
+    # the language (RollupSlice.language_fold); Century the signed century index of the
     # document's date-envelope midpoint; Basis its date class (composition |
     # artifact); both empty = undated, silver-estimate datings folded in
     # (RollupSlice).
@@ -44,7 +45,7 @@ module Nabu
       def build(catalog:, out_dir:)
         raise Error, "mul/language-curve needs the catalog open — language_curve lives there" if catalog.nil?
 
-        state = { excluded: Hash.new(0), excluded_passages: Hash.new(0), slugs: {},
+        state = { excluded: Hash.new(0), excluded_passages: Hash.new(0), slugs: {}, folds: {},
                   minter: IdMinter.new, sha: Digest::SHA256.new }
         stream = RollupSlice::Stream.new { |&emit| each_published(catalog, state, &emit) }
         count = CsvWriter.write(path: File.join(out_dir, FILENAME), columns: COLUMNS, rows: stream)
@@ -53,7 +54,8 @@ module Nabu
           recipe: recipe(state[:sha].hexdigest),
           citations: RollupSlice.citations(registry, state[:slugs].keys.sort),
           evaluation: census(catalog, state, count),
-          overview: OVERVIEW
+          overview: OVERVIEW,
+          notes: RollupSlice::LANGUAGE_FOLD_NOTE
         )
       end
 
@@ -64,7 +66,7 @@ module Nabu
       end
 
       def each_published(catalog, state)
-        grouped(catalog).each do |row|
+        grouped(catalog, state).each do |row|
           unless RollupSlice.publishable?(row[:license_class])
             state[:excluded][row[:license_class]] += 1
             state[:excluded_passages][row[:license_class]] += row[:passages]
@@ -75,19 +77,20 @@ module Nabu
         end
       end
 
-      def grouped(catalog)
+      # Regrouped on the registry's code (RollupSlice.language_fold).
+      def grouped(catalog, state)
         curve = :language_curve
         century = RollupSlice.century_expression(curve)
         basis = RollupSlice.basis_expression(curve)
+        language, state[:folds] = RollupSlice.language_fold(catalog, curve)
         catalog[curve]
           .join(:sources, id: Sequel[curve][:source_id])
-          .group(Sequel[curve][:language], century, basis, Sequel[:sources][:slug],
-                 Sequel[:sources][:license_class])
-          .select(Sequel[curve][:language], century.as(:century), basis.as(:basis),
+          .group(language, century, basis, Sequel[:sources][:slug], Sequel[:sources][:license_class])
+          .select(language.as(:language), century.as(:century), basis.as(:basis),
                   Sequel[:sources][:slug], Sequel[:sources][:license_class],
                   Sequel.function(:sum, Sequel[curve][:documents]).as(:documents),
                   Sequel.function(:sum, Sequel[curve][:passages]).as(:passages))
-          .order(Sequel[curve][:language], century, basis, Sequel[:sources][:slug])
+          .order(language, century, basis, Sequel[:sources][:slug])
       end
 
       def publish(state, row)
@@ -105,6 +108,7 @@ module Nabu
         { "curve_rows" => curve.count,
           "silver_dated_rows_folded" => curve.where(basis: RollupSlice::SILVER_BASIS).count,
           "published_rows" => count,
+          "language_codes_folded" => state[:folds],
           "excluded_rows" => RollupSlice.sorted_census(state[:excluded]),
           "excluded_passages" => RollupSlice.sorted_census(state[:excluded_passages]) }
       end
@@ -116,7 +120,8 @@ module Nabu
       end
 
       def recipe(digest)
-        "language-curve v1: project language_curve at (language, century, basis, source) grain, " \
+        "language-curve v2: project language_curve at (language, century, basis, source) grain, " \
+          "the language as the lect registry code (spellings of one language summed), " \
           "silver-estimate datings folded undated, license classes " \
           "#{RollupSlice::PUBLISHABLE_LICENSE_CLASSES.join('+')} only, ordered (language, century, " \
           "basis, source); published-slice sha256=#{digest}"

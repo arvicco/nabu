@@ -50,7 +50,7 @@ module Nabu
     #   ("nanton{t}icnos", not "nanto n{t} icn os"). Upstream marks REAL
     #   word division inside <w> with explicit <space/> elements, which
     #   contribute one space ("v(otum) s(olvit)…" → "votum solvit…").
-    # - expan/abbr/ex read expanded; supplied/unclear read through and
+    # - expan/abbr/ex read expanded; supplied (in Leiden brackets: SuppliedBrackets)/unclear read through and
     #   count; gap → "[…]"; del → ⟦…⟧; surplus → {…}; rs/hi/num/g keep
     #   their text.
     # - DROP: note, bibl, figure, desc, rdg, certainty (apparatus/metadata).
@@ -309,6 +309,7 @@ module Nabu
           @path = path
           @document_language = document_language
           @raw_lines = [] # accumulation hashes, finalized in #lines
+          @brackets = CelticLeiden::SuppliedBrackets.new
           @current = nil
           @seg = nil # {key:, resp:, cert:, language:}
           @seg_ordinal = 0
@@ -359,7 +360,7 @@ module Nabu
           when "gap" then gap(node)
           when "space" then emit(" ", literal: true)
           when "w" then word(node)
-          when "supplied" then counted(node, :supplied)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :unclear)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
@@ -381,7 +382,7 @@ module Nabu
           text = text.gsub(/[[:space:]]+/, "") if !literal && !@words.empty?
           return if text.empty?
 
-          @current[:buffer] << text if @current
+          @brackets.append(text, @current&.[](:buffer))
           @words.last[:form] << text unless @words.empty?
           count_certainty(text)
         end
@@ -433,6 +434,12 @@ module Nabu
           annotation = CelticLeiden.gap_annotation(node)
           @current[:gaps] << annotation if @current
           emit(CelticLeiden::GAP_MARKER, literal: true)
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :supplied)
+          @brackets.leave(@current&.[](:buffer))
         end
 
         def counted(node, kind)

@@ -121,4 +121,29 @@ class DataBuildReadmeIndexTest < Minitest::Test
       assert_equal Time.now.strftime("%Y-%m-%d"), dates["bbb/two"], "an uncommitted dataset publishes today"
     end
   end
+
+  # Two datasets' manifests are near-identical files. Following renames
+  # (git log --follow) walked the second manifest back into the first
+  # one's history, so a dataset added later inherited the earlier
+  # dataset's publication date (fourteen of thirty-three dates wrong in
+  # the published README). The date is the first add of the path itself.
+  def test_a_later_dataset_never_inherits_a_similar_manifests_date
+    Dir.mktmpdir("nabu-readme") do |dir|
+      seed(dir, "aaa/one", rows: 7)
+      commit = lambda do |path, date|
+        Dir.chdir(dir) do
+          system("git add #{path} && git -c user.email=t@t -c user.name=t commit -qm seed --date=#{date}",
+                 exception: true)
+        end
+      end
+      Dir.chdir(dir) { system("git init -q", exception: true) }
+      commit.call("aaa", "2026-07-29T12:00:00")
+      FileUtils.mkdir_p(File.join(dir, "bbb/two"))
+      FileUtils.cp(File.join(dir, "aaa/one/datapackage.json"), File.join(dir, "bbb/two/datapackage.json"))
+      commit.call("bbb", "2026-10-16T12:00:00")
+      dates = INDEX.published_dates(out_dir: dir, slugs: ["aaa/one", "bbb/two"])
+      assert_equal "2026-07-29", dates["aaa/one"]
+      assert_equal "2026-10-16", dates["bbb/two"], "the later dataset dates from its own first add"
+    end
+  end
 end

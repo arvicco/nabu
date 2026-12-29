@@ -97,7 +97,7 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 |---|---|---|---|---|
 | `adl` | Arkiv for Dansk Litteratur | texts | open | 161 docs / 520,701 passages |
 | `aspr` | ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009) | texts | attribution | 349 docs / 30,550 passages |
-| `blbooks` | British Library Digitised Books c.1510–c.1900 | texts | open | 2,497 docs / 230,206 passages |
+| `blbooks` | British Library Digitised Books c.1510–c.1900 | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 2,497 docs / 230,206 passages |
 | `bokselskap` | Bokselskap — digital editions of Norwegian literature (Det norske språk- og litteraturselskap) | texts | research_private | 460 docs / 659,851 passages |
 | `bosworth-toller` | Bosworth-Toller — An Anglo-Saxon Dictionary (LINDAT dump) | dictionary | attribution | 62,815 entries |
 | `clark-hall` | Clark Hall — A Concise Anglo-Saxon Dictionary (2nd ed., 1916), Project Gutenberg | dictionary | open | 36,700 entries |
@@ -107,20 +107,20 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 | `corpus-oudfries` | Corpus Oudfries — Old Frisian text witnesses c. 1200–1550, lemma+POS (INT/IvdNT) | texts | research_private | 177 docs / 14,136 passages |
 | `corpus-oudnederlands` | Corpus Oudnederlands — Old Dutch word material 475–1200 (INT/IvdNT) | texts | research_private | 89 docs / 5,745 passages |
 | `dbnl` | DBNL — Digitale Bibliotheek voor de Nederlandse Letteren, public-domain collection (KB) | texts | attribution | 3,653 docs / 950,870 passages |
-| `delpher-newspapers` | Delpher open newspaper archive 1618–1879 | texts | attribution | 8,559 docs / 68,690 passages |
+| `delpher-newspapers` | Delpher open newspaper archive 1618–1879 | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 8,559 docs / 68,690 passages |
 | `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | inscriptions | attribution | 978 docs / 2,699 passages |
 | `doec` | DOEC — Dictionary of Old English Corpus in Electronic Form (2000) | texts | research_private | 3,037 docs / 202,251 passages |
 | `dta` | Deutsches Textarchiv | texts | attribution | 5,478 docs / 729,090 passages |
-| `ecco-tcp` | ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership | texts | open | 3,101 docs / 2,698,257 passages |
-| `eebo-tcp` | EEBO-TCP — Early English Books Online, Text Creation Partnership (Phases I–II) | texts | open | 60,325 docs / 25,065,921 passages |
+| `ecco-tcp` | ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 3,101 docs / 2,698,257 passages |
+| `eebo-tcp` | EEBO-TCP — Early English Books Online, Text Creation Partnership (Phases I–II) | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 60,325 docs / 25,065,921 passages |
 | `emmo` | EMMO — Early Modern Manuscripts Online (Folger Shakespeare Library) | texts | attribution | 100 docs / 196 passages |
-| `evans-tcp` | Evans-TCP — Early American Imprints, Text Creation Partnership | texts | open | 5,012 docs / 1,724,184 passages |
+| `evans-tcp` | Evans-TCP — Early American Imprints, Text Creation Partnership | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 5,012 docs / 1,724,184 passages |
 | `farpahc` | FarPaHC — Faroese Parsed Historical Corpus 0.1 | texts | attribution | 3 docs / 3,713 passages |
 | `fornsvenska` | Fornsvenska textbanken | texts | attribution | 155 docs / 170,872 passages |
 | `fritzner` | Fritzner, Ordbog over det gamle norske Sprog | dictionary | attribution | 42,021 entries |
 | `fsv-lexica` | Språkbanken Old Swedish dictionaries | dictionary | attribution | 51,811 entries |
 | `grand-tour` | Grand Tour digital | texts | attribution | 4 docs / 515 passages |
-| `hab-edoc` | Herzog August Bibliothek Wolfenbüttel | texts | attribution | 1,050 docs / 37,229 passages |
+| `hab-edoc` | Herzog August Bibliothek Wolfenbüttel | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 1,050 docs / 37,229 passages |
 | `helipad` | HeliPaD — the Heliand Parsed Database (Walkden; Zenodo 4395040, v0.9) | treebank | attribution | 1 docs / 3,549 passages |
 | `helsinki` | Helsinki Corpus of English Texts | texts | research_private | 432 docs / 24,065 passages |
 | `ibsen-skrifter` | Henrik Ibsens skrifter | texts | nc | 2,728 docs / 97,098 passages |
@@ -138,8 +138,8 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 | `menota` | Menota — the Medieval Nordic Text Archive (clarino.uib.no) | texts | attribution | 91 docs / 229,501 passages |
 | `menotec` | Menotec — Old Norwegian treebanks + the Poetic Edda (Codex Regius), PROIEL scheme | texts | nc | 7 docs / 20,308 passages |
 | `mhdbdb` | MHDBDB — Mittelhochdeutsche Begriffsdatenbank (Salzburg), TEI-XML repository v1.1.0 | texts | nc | 658 docs / 1,500,502 passages |
-| `nb-no` | Nasjonalbiblioteket | texts | open | 9 docs / 3,940 passages |
-| `nysvenska` | Early Modern Swedish | texts | attribution | 59 docs / 222,049 passages |
+| `nb-no` | Nasjonalbiblioteket | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 9 docs / 3,940 passages |
+| `nysvenska` | Early Modern Swedish | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 59 docs / 222,049 passages |
 | `oedt` | Old English Dependency Treebank | texts | attribution | 9 docs / 2,813 passages |
 | `oic-htr` | OICEN corpus | texts | attribution | 373 docs / 25,792 passages |
 | `pceec2` | PCEEC2 — Parsed Corpus of Early English Correspondence, second edition | treebank | nc | 4,969 docs / 105,382 passages |
@@ -161,7 +161,7 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 | `statutes-realm` | Statutes of the Realm, vols 5–7 | texts | open | 661 docs / 8,797 passages |
 | `transcriboquest-2025` | TranscriboQuest 2025 — medieval vernacular religious manuscripts, 11th–15th c. | texts | attribution | 7 docs / 1,272 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
-| `wellcome` | Wellcome Collection | texts | open | 26,014 docs / 5,939,759 passages |
+| `wellcome` | Wellcome Collection | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 26,014 docs / 5,939,759 passages |
 | `wiktionary-ang` | Wiktionary Old English | dictionary | attribution | 68,904 entries |
 | `wiktionary-dum` | Wiktionary Middle Dutch | dictionary | attribution | 2,342 entries |
 | `wiktionary-enm` | Wiktionary Middle English | dictionary | attribution | 56,687 entries |
