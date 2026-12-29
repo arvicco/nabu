@@ -2438,7 +2438,8 @@ namespace :demo do
     publish.publish!(**options)
     publish.verify_pushed!(root: __dir__)
     image = "#{publish::IMAGE}:#{publish.version(root: __dir__)}"
-    result = publish::Smoke.run!(image: image, docker_args: ["--pull=always"])
+    result = publish::Smoke.run!(image: image, docker_args: ["--pull=always"],
+                                 expected_tools: publish::Smoke.declared_tools(root: __dir__))
     # The verify and the smoke both ran under this box's ghcr login; a new
     # package lands PRIVATE, so success is reported only once an
     # anonymous registry read of both tags answers 200 (demo:public).

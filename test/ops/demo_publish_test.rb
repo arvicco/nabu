@@ -7,6 +7,7 @@ require "json"
 require "yaml"
 require "stringio"
 require "nabu/ops/demo_publish"
+require "nabu/mcp/tools"
 
 module Ops
   # Nabu::Ops::DemoPublish — the LOCAL half of the demo-image rail
@@ -212,6 +213,10 @@ module Ops
       steps = workflow.dig("jobs", "image-smoke", "steps").filter_map { |step| step["run"] }.join("\n")
       assert_match(/docker pull/, steps)
       assert_match(%r{script/demo-smoke}, steps)
+      smoke = workflow.dig("jobs", "image-smoke", "steps").find { |step| step["run"].to_s.include?("demo-smoke") }
+      assert_includes smoke.dig("env", "EXPECT"), "--expect-tools",
+                      "on a release the image must serve the tools its listings declare"
+      assert_includes smoke.dig("env", "EXPECT"), "github.event_name == 'release'"
     end
 
     # -- preflight: the owner's ONE command carries its own checks --------------
@@ -537,6 +542,22 @@ module Ops
       replies[2]["result"]["isError"] = true
       error = assert_raises(P::SmokeFailed) { run_smoke(replies) }
       assert_match(/nabu_status/, error.message)
+    end
+
+    # The listings (the bundle manifest, Docker's catalogue file) declare
+    # the tools; an image that serves fewer — a stale slice or a stale
+    # build under the release's tag — fails the smoke, naming them.
+    def test_smoke_fails_when_the_image_serves_other_tools_than_declared
+      error = assert_raises(P::SmokeFailed) do
+        run_smoke(good_replies, expected_tools: %w[nabu_search nabu_status nabu_freq nabu_list])
+      end
+      assert_match(/missing: nabu_freq, nabu_list/, error.message)
+      result, = run_smoke(good_replies, expected_tools: %w[nabu_status nabu_search])
+      assert_equal %w[nabu_search nabu_status], result.tools
+    end
+
+    def test_the_declared_tools_are_read_from_the_bundle_manifest
+      assert_equal Nabu::MCP::Tools::TOOLS.keys, P::Smoke.declared_tools(root: ROOT)
     end
 
     def test_smoke_fails_on_a_mismatched_response_id
