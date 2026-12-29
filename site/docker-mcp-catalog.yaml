@@ -13,8 +13,10 @@ registry:
     title: Nabu
     description: >-
       Ancient-text research library over MCP (read-only): full-text and
-      lemma search, concordance, dictionaries, parallel-witness alignment,
-      etymology and intertext tools. The image bakes an open demo library
+      lemma search, concordance, dictionaries, lemma profiles, collocates,
+      keywords and frequency lists, parallel-witness alignment, etymology,
+      intertext parallels, the cuneiform sign desk, browsing of documents
+      and authors, and a language desk. The image bakes an open demo library
       slice; the full library is a local build from the same repo. Code MIT;
       the baked data carries per-source open licenses, listed in
       /demo/demo-census.json inside the image.
