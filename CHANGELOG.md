@@ -310,7 +310,13 @@ lexicons, and the Welsh Prose manuscripts.
   published demo image and needs Docker. The registry listing offers it
   beside the container.
 - The demo image publish proves an anonymous pull of both tags before it
-  reports success.
+  reports success, and fails when the image serves other tools than the
+  bundle and the catalogue entry declare.
+- The demo's listing texts (the registry entry, the bundle, Docker's
+  catalogue file, the agent install guide) describe the tools it serves
+  now: lemma profiles, collocates, keywords, frequency lists, browsing and
+  the language desk beside search, concordance, dictionaries and
+  alignment.
 
 ### Migrations
 
