@@ -342,6 +342,11 @@ module Nabu
       def sample(wanted, seed:, deadline: nil)
         @cut = false
         return all_ids if passage_count.value <= wanted
+        # A document's passages are listed whole (#document_ids): drawn from
+        # that list, never probed for across the library's id ranges, which
+        # are placed by language and source — neither of which a document
+        # scope names.
+        return document_ids.sample(wanted, random: ::Random.new(seed)).sort if document?
 
         probe(wanted, ::Random.new(seed), deadline)
       end

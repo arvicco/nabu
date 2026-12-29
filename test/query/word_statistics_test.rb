@@ -249,5 +249,21 @@ module Query
       assert_in_delta 600_000.0, result.rows.first.per_million, 1e-6
       assert(result.whole && result.size.exact)
     end
+
+    # A document longer than the sample (the Iliad: 15,687 passages) is
+    # read through a sample of its OWN passages — never an empty list, and
+    # never another document's words.
+    def test_frequency_list_of_a_document_longer_than_the_sample
+      seed
+      (1..8).each do |number|
+        Nabu::Query::WordScope.forget!
+        result = Nabu::Query::WordFreq.new(sample: 1).words(scope(document: "urn:d:two"), seed: number)
+        assert_equal :ok, result.status, "seed #{number}"
+        refute result.whole
+        assert_empty result.rows.map(&:word) - %w[et magnus mons], "seed #{number}: only the document's words"
+      end
+    ensure
+      Nabu::Query::WordScope.forget!
+    end
   end
 end

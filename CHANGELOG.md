@@ -110,6 +110,10 @@ licence), and every screen prints the equivalent `nabu` command.
   list SOURCE --entries` and the list tool read each dictionary in the
   order of its pages, not its entry ids as strings: Lewis & Short opens
   A, a, ā, Aaron, where it opened A, a, abaculus, abjungo, Adria.
+- **The word list of a long text.** `nabu freq URN`, `nabu_freq` and the
+  Statistics screen gave an empty list for a text longer than the sample
+  (the Iliad's 15,687 passages: "holds nothing to count"); the sample is
+  now drawn from the text's own passages — καὶ, δὲ, τε lead the Iliad.
 - **A concordance by sense counts like every concordance.** Its last line
   reads "N lines of M matching passages citing the sense", the words of
   the other concordance footers.
