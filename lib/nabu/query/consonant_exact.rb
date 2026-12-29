@@ -86,7 +86,7 @@ module Nabu
         key = row[:urn] || row[:text]
         return @verdicts[key] if @verdicts.key?(key)
 
-        held = folded_forms(row[:text].to_s, row[:language])
+        held = folded_forms(row[:text].to_s, row[:language], row[:urn])
         unless held.nil?
           @set_aside += 1
           held.each { |form| @forms[form] += 1 }
@@ -123,9 +123,12 @@ module Nabu
 
       # nil when every term is held as typed, or some term is not found
       # even folded (a bridge matched it: not judged); else the folded
-      # forms the passage holds in place of the typed ones.
-      def folded_forms(text, language)
-        words = Nabu::Normalize.nfc(text).downcase.scan(WORD).uniq
+      # forms the passage holds in place of the typed ones. A word is read
+      # across an editor's bracket inside it exactly as the index joins it
+      # (Normalize.join_split_words): ḥ[l]m is ḥlm, [ḫ]lm is ḫlm.
+      def folded_forms(text, language, urn)
+        joined = Nabu::Normalize.join_split_words(Nabu::Normalize.nfc(text).downcase, language: language, urn: urn)
+        words = joined.scan(WORD).uniq
         held = []
         @terms.each do |term|
           exact = words.select { |word| hit?(word, term) }

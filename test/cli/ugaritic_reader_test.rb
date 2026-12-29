@@ -12,6 +12,7 @@ class UgariticReaderCliTest < Minitest::Test
   LINES = [
     ["urn:nabu:cuc:ktu-1.100:I.73", "tn . nḥšm . y ḥr . tn . km"],
     ["urn:nabu:cuc:ktu-1.105:I.12", "l kṯr . ṯn šm ʿlm"],
+    ["urn:nabu:cuc:ktu-1.16:II.46", "qdš . nny . ḥ[l]m . adr"],
     ["urn:nabu:cuc:ktu-1.179:I.35", "xxxnh . w ḫlm aṯt . iṯt . k yṯnyn . bn . ʿnm"],
     ["urn:nabu:cuc:ktu-1.2:IV.21", "bd bʿl . km . nšr b uṣbʿth . hlm . qdq"],
     ["urn:nabu:cuc:ktu-1.4:IV.41", "tḥmk . il . ḥkm . ḥkmt"],
@@ -62,7 +63,7 @@ class UgariticReaderCliTest < Minitest::Test
       document = catalog[:documents].insert(source_id: source, urn: urn.sub(/:[^:]+\z/, ""), title: urn,
                                             language: "uga", content_sha256: "x", revision: 1, withdrawn: false)
       catalog[:passages].insert(document_id: document, urn: urn, sequence: index, language: "uga", text: text,
-                                text_normalized: Nabu::Normalize.search_form(text, language: "uga"),
+                                text_normalized: Nabu::Normalize.passage_form(text, language: "uga", urn: urn),
                                 annotations_json: "{}", content_sha_raw: "x", revision: 1, withdrawn: false)
     end
   end
@@ -74,7 +75,8 @@ class UgariticReaderCliTest < Minitest::Test
       assert_match(/^1 line of 1 matching passage\b/, out)
       assert_includes out, "urn:nabu:cuc:ktu-1.179:I.35"
       refute_includes out, "urn:nabu:cuc:ktu-1.2:IV.21"
-      assert_match(/2 passages .*\(hlm 1, ḥlm 1\) set aside — --fold includes them/, out)
+      refute_includes out, "urn:nabu:cuc:ktu-1.16:II.46", "ḥ[l]m is ḥlm, read across the bracket"
+      assert_match(/3 passages .*\(ḥlm 2, hlm 1\) set aside — --fold includes them/, out)
 
       plain, = run_cli(%w[concord tn --source cuc])
       assert_match(/^1 line of 1 matching passage\b/, plain, "ṯn is not tn")
@@ -85,7 +87,7 @@ class UgariticReaderCliTest < Minitest::Test
     with_library do
       out, _err, status = run_cli(%w[concord ḫlm --source cuc --fold])
       assert_nil status
-      assert_match(/^3 lines of 3 matching passages\b/, out)
+      assert_match(/^4 lines of 4 matching passages\b/, out)
       refute_match(/set aside/, out)
     end
   end

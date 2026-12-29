@@ -27,6 +27,20 @@ module Query
       assert_match(/2 passages .*\(hlm 1, ḥlm 1\) set aside — --fold includes them/, filter.note)
     end
 
+    # The corpus prints restored signs in [ ] inside a word (KTU 1.16 II 46,
+    # KTU 1.14 II 19): the word is read across the bracket, as the index
+    # joins it.
+    def test_a_word_is_read_across_a_restoration_bracket
+      restored_l = "qdš . nny . ḥ[l]m . adr"
+      restored_h = "yn . b gl .  [ḫ]rṣ . nbt"
+      dream = Nabu::Query::ConsonantExact.for("ḫlm")
+      refute dream.keep?(row(restored_l)), "ḥ[l]m is ḥlm, not ḫlm"
+      assert_equal({ "ḥlm" => 1 }, dream.forms)
+      assert Nabu::Query::ConsonantExact.for("ḥlm").keep?(row(restored_l))
+      assert Nabu::Query::ConsonantExact.for("ḫrṣ").keep?(row(restored_h)), "[ḫ]rṣ is ḫrṣ"
+      refute Nabu::Query::ConsonantExact.for("ḥrṣ").keep?(row(restored_h))
+    end
+
     def test_a_plain_letter_is_a_consonant_too
       filter = Nabu::Query::ConsonantExact.for("tn")
       assert filter.keep?(row(TN))
