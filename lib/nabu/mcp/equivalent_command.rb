@@ -106,7 +106,8 @@ module Nabu
         },
         "nabu_show" => {
           command: "show", positional: "urn",
-          options: [option("context"), option("segmented", kind: :flag), option("senses", kind: :flag)]
+          options: [option("context"), option("segmented", kind: :flag), option("senses", kind: :flag),
+                    option("roots", kind: :flag)]
         },
         "nabu_define" => {
           command: "define", positional: "lemma",
@@ -161,7 +162,8 @@ module Nabu
           command: "list", positional: "source",
           options: [
             option("lang"), option("license"), option("from"), option("to"), option("century"),
-            option("withdrawn", kind: :flag), option("prefix"), option("author"), option("offset"),
+            option("withdrawn", kind: :flag), option("prefix"), option("author"), option("loans"), option("tier"),
+            option("offset"),
             option("limit", tool_default: Tools::LIST_DEFAULT_LIMIT, cli_default: LIST_CLI_LIMIT,
                             max: Tools::LIST_MAX_LIMIT)
           ]
@@ -195,7 +197,10 @@ module Nabu
                     option("limit", tool_default: ENTITY_TOOL_LIMIT, cli_default: ENTITY_CLI_LIMIT,
                                     max: Tools::ENTITY_LIMIT_MAX)]
         },
-        "nabu_language" => { command: "language", positional: "code", options: [option("list", kind: :flag)] },
+        "nabu_language" => {
+          command: "language", positional: "code",
+          options: [option("list", kind: :flag), option("curve", kind: :flag), option("mixing", kind: :flag)]
+        },
         "nabu_vocab" => {
           command: "vocab", positional: "urn",
           options: [option("by_century", kind: :flag), option("lang"), option("license"), option("from"),
@@ -463,15 +468,24 @@ module Nabu
       # The enumeration: a documents page names --documents (a source's
       # bare card is another answer); authors and works their own flag.
       def refine_list(positional, options)
-        browse = text(@args["browse"]) || (text(@args["author"]) ? "works" : "documents")
+        browse = text(@args["browse"]) || (text(@args["author"]) && "works") || (text(@args["loans"]) && "loans") ||
+                 "documents"
         # The census and a source's card are whole answers: no page size.
         return [positional, options.reject { |words| %w[--limit --offset].include?(words.first) }] if browse == "card"
 
         if browse == "sources"
           note("The command line groups its map of sources under the same headings with each source's " \
                "description; this command prints the counts, one source to a line.")
-          return [positional, []]
+          return [positional, options.select { |words| words.first == "--tier" }]
         end
+        return [nil, [["--by-date"]]] if browse == "by_date"
+
+        options = options.reject { |words| words.first == "--offset" } if %w[entries collections loans].include?(browse)
+        coded = options.any? { |words| words.first == "--loans" }
+        options = options.reject { |words| words.first == "--limit" } if browse == "collections" ||
+                                                                         (browse == "loans" && !coded)
+        return [positional, coded ? options : [["--loans"], *options]] if browse == "loans"
+
         [positional, [["--#{browse}"], *options]]
       end
 

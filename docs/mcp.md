@@ -415,6 +415,16 @@ simply absent from the map). Not applicable (a source with no ruled token
 senses, a dictionary entry, a server started without the facet map): one
 top-level `senses_note`. Flag off: byte-identical payloads.
 
+`roots: true` (contract bump 2026-12-29) mirrors `nabu show --roots`: each
+shown passage of a Quranic source (the Quranic Arabic Corpus, Corpus
+Coranicum) gains a present-only `roots` list — one row per root-bearing
+token: `form`, `root` as stored, its `arabic` form, and where the root
+reaches the Arabic dictionary shelf the `headings` it is filed under, its
+`tier` (strict key, or loose — weak radicals folded), how many `entries`
+and the `first_entry` urn (`nabu_define` with `root` reads them all).
+Another source, or root keys not built yet: one top-level `roots_note`.
+Not with `parallel`.
+
 `context: N` (contract bump 2026-12-26) mirrors `nabu show URN --context N`:
 on a passage urn the payload gains a present-only `window` — `{anchor,
 passages, more_before, more_after}`: up to N lines before and N after the
@@ -1166,6 +1176,23 @@ named), its dictionaries, the dated span (`dated`: documents, from, to)
 and the facets. A private source's card answers a note, like its
 documents.
 
+A source's shelves, each with a `source` (`nabu list SOURCE --entries`,
+`--collections`, `--loans`): `browse: "entries"` lists a dictionary
+source's entries in order — headword, gloss, dictionary, language —
+narrowed by `prefix` (the folded headword's first letters) and `lang`;
+`source` may name one dictionary (`ls`, `lsj`), which reads that
+dictionary alone; `limit` rows with `total` beside (no `offset`: raise
+the limit). `browse: "collections"` counts the source's documents per
+collection (the second segment of a `urn:nabu:SOURCE:COLLECTION:…`
+address). `browse: "loans"` is the loan-origin census — per code its
+documents, passages and borrowed tokens — and with `loans` (a code, which
+implies the browse) the documents carrying that code's loanwords, the
+most first. `browse: "by_date"` (no other argument) is `nabu list
+--by-date`: the dated documents of the whole library per century, each
+century with its sources, beside `dated_documents` and `live_documents`.
+`tier` (`core` or `print`) narrows `browse: "sources"` to the sources of
+that index tier, as `nabu list --tier` does.
+
 ### `nabu_language`
 
 The language desk — `nabu language CODE` for the assistant. `code` is any
@@ -1188,6 +1215,16 @@ held language (corpus documents, gold lemma rows or a dictionary): `code`,
 when the row sums several stored codes, and the `family`/`branch` the
 pages colour by. Counts only. The record carries the equivalent `command`
 (`nabu language CODE`, `nabu language --list`).
+
+`curve: true` with a code is `nabu language CODE --curve`: the code's
+documents and passages per century (each document at the midpoint of its
+date envelope, undated last), each century with the date classes that
+placed it. `mixing: true` with no code is `nabu language --mixing`, the
+multilingualism census: documents by how many passage languages they
+hold (`by_size`), the commonest mixed inventories, and per source
+(`sources`, the first 30, `sources_total` beside) how the mixing runs —
+`block` (each language one contiguous run) or `interleaved`, with the
+switches. Both read precompiled rollups; an unbuilt one answers a note.
 
 ### `nabu_vocab`
 
@@ -1272,7 +1309,9 @@ deciding where to search. `source` (a slug) answers that source's row alone, the
 the precompiled aggregates — `source_stats` (its licence-override passage
 counts included, migration 065) and `dictionary_stats` for the per-source
 `entries` and the `dictionary_entries` total (a source whose dictionaries
-carry no stats row yet is counted live) — never a corpus scan. A source whose
+carry no stats row yet is counted live) — never a corpus scan. `tier`
+(`core` or `print`, not with `source`) lists only the sources of that
+index tier, as `nabu status --tier` does; the totals stay the library's. A source whose
 stats row predates the override passage counts (NULL until `rake
 builders:override_passages` or the next rebuild fills it) has its overridden
 documents' passages counted live, as before; the payload is the same either
@@ -1599,7 +1638,11 @@ nabu_search's `exact`, `word`, `gold_only`, `loans` and `within` keys
 same query options and refused where the command refuses them: `exact`
 and `word` a plain text query only, not near/words/scan/count/total;
 `gold_only` a lemma page, not near; `within` the string `"LAT,LON,KM"`),
-with `loans` on nabu_concord too.
+with `loans` on nabu_concord too; nabu_show's `roots` key (the CLI's
+`show --roots`); nabu_list's `entries`, `collections`, `loans` and
+`by_date` browse values with the `loans` and `tier` keys; nabu_status's
+`tier`; and nabu_language's `curve` and `mixing` keys (all additive, the
+CLI's options of the same names).
 Live MCP servers serve the old schema until restarted.
 
 The option-by-option table is generated from the two option lists —
@@ -1614,7 +1657,7 @@ is the capability-level history.
 | Term-less browse: whole document by urn | `nabu show <document-urn>` | `nabu_show` (document shape, bounded) | parity (pinned P8-1) |
 | Term-less browse: range slice | `nabu show <doc>:1.1-1.10` | `nabu_show` (range shape) | parity (pinned P8-1) |
 | Term-less browse: citation-prefix listing | `nabu show <doc>:Y.19.1` (shortened urn, P44) | `nabu_show` — the same `Query::Show` prefix walk, range shape, boundary-exact | parity (pinned P44-3) |
-| Term-less browse: a source's documents, the authors, the works | `nabu list SOURCE --documents`, `nabu list [SOURCE] --authors/--works [--author NAME]` | `nabu_list` — the same `Query::List#documents` and `Query::Browse`, paged by `limit`/`offset` with the exact `total` | **added 2026-12-27** (pinned both sides); a dictionary's entries in order (`--entries`) stay a documented gap |
+| Term-less browse: a source's documents, the authors, the works | `nabu list SOURCE --documents`, `nabu list [SOURCE] --authors/--works [--author NAME]` | `nabu_list` — the same `Query::List#documents` and `Query::Browse`, paged by `limit`/`offset` with the exact `total` | **added 2026-12-27** (pinned both sides); a dictionary's entries in order (`--entries`) added 2026-12-29 (`browse: "entries"`) |
 | Random sampling | `nabu show --random [--source] [--lang]` | — | documented gap: the sampler is the owner's sync-time eyeball ritual, not a citation-anchored lookup; exposing it would also mean relaxing `nabu_show`'s frozen required-`urn` input contract |
 | Owner notes on a urn / dictionary entry | `nabu note --list`, `show`/`define` note lines | `nabu_show` / `nabu_define` — `notes` lane served by default, withheld with a withheld target | parity (pinned P24-1) |
 | Guarded (research_private) library pages | CLI shows everything (owner surface) | default-excluded everywhere, per-call `include_restricted` opt-in; open-override pages served | parity-by-design (pinned P13-11/P41) — the never-leak stance is the surface's contract, not a missing feature |

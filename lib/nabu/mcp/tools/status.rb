@@ -11,11 +11,17 @@ module Nabu
         "excluded by default (research_private/restricted). Call this to interpret an empty " \
         "search — is the language, source, or period even ingested here? — before concluding " \
         "a text is unattested. With `source` (a slug), that source's row alone — the CLI's " \
-        "`nabu status SOURCE` — without the census."
+        "`nabu status SOURCE` — without the census. `tier` (core or print) lists only the sources of " \
+        "that index tier."
 
       STATUS_SCHEMA = {
         type: "object",
-        properties: { source: { type: "string", description: "One source's row alone (a source slug)." } },
+        properties: {
+          source: { type: "string", description: "One source's row alone (a source slug)." },
+          tier: { type: "string", enum: SourceRegistry::TIERS,
+                  description: "Only the sources of one index tier: core, or print (the printed books of 1500–1800); " \
+                               "the totals stay the library's." }
+        },
         additionalProperties: false
       }.freeze
 
@@ -24,13 +30,15 @@ module Nabu
       def status(args)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source = string_arg(args, "source")
+        tier = string_arg(args, "tier")
+        raise InvalidArguments, "give source or tier, not both" if source && tier
         return json(status_of_source(catalog, source)) if source
 
         census = corpus_census(catalog)
         languages, stored = fold_language_counts(census.fetch(:languages))
         entries = dictionary_entry_counts(catalog)
         json(
-          sources: source_rows(catalog, entries),
+          sources: source_rows(catalog, entries, tier: tier),
           languages: languages,
           languages_stored: stored,
           license_classes: census.fetch(:license_classes),
@@ -75,11 +83,11 @@ module Nabu
       end
 
       # +only+: one slug's row, whatever the enabled set says.
-      def source_rows(catalog, entries, only: nil)
+      def source_rows(catalog, entries, only: nil, tier: nil)
         descriptions = source_descriptions(catalog)
         probes = probe_cache
         stats = Store::SourceStats.available?(catalog)
-        shown = ->(slug) { only ? slug == only : enabled_row?(slug) }
+        shown = ->(slug) { only ? slug == only : enabled_row?(slug) && source_in_tier?(slug, tier) }
         catalog[:sources].order(:slug).to_a.select { |source| shown.call(source[:slug]) }.map do |source|
           holdings = source_holdings(catalog, source[:id], stats: stats)
           row = { slug: source[:slug], enabled: enabled_field(source),

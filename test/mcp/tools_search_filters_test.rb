@@ -23,7 +23,7 @@ module MCP
       passage(iliad, "urn:d:grc:whole", "ἦ μὲν οὖν", "grc")
       passage(iliad, "urn:d:grc:frag", "ἦμαρ ἤ", "grc")
       coptic = document("urn:d:cop", "cop")
-      passage(coptic, "urn:d:cop:1", "ⲡⲛⲟⲩⲧⲉ ⲡⲛⲉⲩⲙⲁ", "cop", annotations: { "loans" => { "grc" => ["ⲡⲛⲉⲩⲙⲁ"] } })
+      passage(coptic, "urn:d:cop:1", "ⲡⲛⲟⲩⲧⲉ ⲡⲛⲉⲩⲙⲁ", "cop", annotations: { "loans" => { "grc" => 1 } })
       passage(coptic, "urn:d:cop:2", "ⲡⲛⲟⲩⲧⲉ ⲡⲉ", "cop")
       sigtuna = document("urn:d:sigtuna", "grc", place: [59.62, 17.72])
       passage(sigtuna, "urn:d:sigtuna:1", "στρατηγος", "grc")

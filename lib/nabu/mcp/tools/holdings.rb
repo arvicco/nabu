@@ -15,12 +15,15 @@ module Nabu
       # heading on the map of sources. A held-out licence class is named on
       # its row, its counts aggregate only, as nabu_status gives them. A
       # description is cut at 300 characters (the card gives it whole).
-      def list_sources_payload(catalog)
+      # +tier+ (core or print) keeps the sources of that index tier, as
+      # the command's --tier does.
+      def list_sources_payload(catalog, tier: nil)
         query = Query::List.new(catalog: catalog)
         groups = query.source_groups
         heading = groups.flat_map { |group, lines| lines.map { |line| [line.slug, group] } }.to_h
         described = groups.flat_map(&:last).to_h { |line| [line.slug, line.description] }
-        rows = query.census.select { |row| enabled_row?(row.slug) }.map do |row|
+        census = query.census.select { |row| enabled_row?(row.slug) && source_in_tier?(row.slug, tier) }
+        rows = census.map do |row|
           { source: row.slug, group: heading[row.slug], documents: row.docs, passages: row.passages,
             entries: row.entries, dictionaries: row.dictionaries, languages: row.languages,
             license_classes: row.license_classes, withdrawn: row.withdrawn,
@@ -30,6 +33,16 @@ module Nabu
         { type: "list", browse: "sources", total: rows.size, groups: groups.map(&:first) & shown, rows: rows,
           note: "counts are live documents and passages (withdrawn ones apart); a source under a private " \
                 "or restricted licence is counted here and never opened" }
+      end
+
+      # Is +slug+ in index tier +tier+ (nil: every tier)? A source the
+      # registry does not name, or names no tier for, is core.
+      def source_in_tier?(slug, tier)
+        return true if tier.nil?
+
+        registry = resolve(@registry)
+        entry = registry.respond_to?(:[]) ? registry[slug] : nil
+        (entry.respond_to?(:tier) && entry.tier ? entry.tier : SourceRegistry::DEFAULT_TIER) == tier
       end
 
       # One source's card: identity, description, licence, counts, the

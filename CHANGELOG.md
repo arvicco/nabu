@@ -280,6 +280,11 @@ licence), and every screen prints the equivalent `nabu` command.
   the command line's `exact`, `word`, `gold_only`, `loans` and `within`
   (`nabu_concord` takes `loans` too); it returns `form_of` and an author
   per hit.
+- `nabu_list` lists a dictionary's entries, a source's collections and
+  its loan-origin census, and the dated library by century, and takes
+  `tier`; `nabu_status` takes `tier`; `nabu_language` gives a language's
+  curve by century and the multilingualism census; `nabu_show` gives
+  the roots of a Quranic passage's words.
 - `nabu_show` gains `author`, `license`, `upstream`, `works`, `context`,
   the citation text and a `document_url`.
 - `nabu_define` gains `root`, `scheme`, `meaning`, `stages` and the

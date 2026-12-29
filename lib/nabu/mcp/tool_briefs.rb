@@ -113,6 +113,7 @@ module Nabu
             max_passages: "Passages listed at most.",
             segmented: "Tibetan: add a word-segmented rendering.",
             senses: "Add each passage's token senses.",
+            roots: "Quranic texts: each token's root and its dictionary heading.",
             context: "On a passage urn: also the N lines before and after it.",
             include_restricted: RESTRICTED
           }
@@ -391,11 +392,14 @@ module Nabu
             "carries the exact `total`; `offset` reads on. E.g. {\"source\": \"sblgnt\"}; " \
             "{\"browse\": \"works\", \"author\": \"Vergil\"}. #{HELP_HINT}",
           params: {
-            browse: "documents (needs source), authors, works, sources (the census) or card (one source's card).",
+            browse: "documents (needs source), authors, works, sources (the census), card, a source's entries, " \
+                    "collections or loans, or by_date (dated documents per century).",
             source: SOURCE, lang: LANG, license: LICENSE, from: FROM, to: TO, century: CENTURY,
             prefix: "Authors/works: the name's first letters.",
             author: "Works: one author's works (part of the name will do).",
             withdrawn: "Documents: only the withdrawn ones.",
+            loans: "Loans: the documents carrying this code's loanwords.",
+            tier: "Sources: core or print only.",
             limit: "Rows per page.", offset: "Rows to skip first.",
             include_restricted: RESTRICTED
           }
@@ -409,7 +413,9 @@ module Nabu
             "{\"list\": true}. #{HELP_HINT}",
           params: {
             code: "A language code, a lect id (grc:koi) or an etymology code; not with list.",
-            list: "Every held language with its counts instead of one card."
+            list: "Every held language with its counts instead of one card.",
+            curve: "With code: documents and passages per century.",
+            mixing: "The multilingualism census (no code)."
           }
         },
         "nabu_vocab" => {
@@ -461,7 +467,8 @@ module Nabu
             "(research_private/restricted). Call this to interpret an empty search — is the language, " \
             "source, or period even ingested here? — before concluding a text is unattested. `source` " \
             "gives one source's row alone; `help` the full guide.",
-          params: { source: "One source slug: its row alone, without the census." }
+          params: { source: "One source slug: its row alone, without the census.",
+                    tier: "core or print: only that tier's sources." }
         }
       }.freeze
 

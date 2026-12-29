@@ -48,7 +48,8 @@ module MCP
                       sense sense_gloss betacode scan count by_work sort limit offset total include_restricted], search
       show = Nabu::MCP::Tools::SHOW_SCHEMA.fetch(:properties).keys
       # context: the reading-window bump (2026-12-26), the CLI's show --context.
-      assert_equal %i[urn parallel parallel_lang max_passages segmented senses context include_restricted], show
+      # roots: the filter bump (2026-12-29), the CLI's show --roots.
+      assert_equal %i[urn parallel parallel_lang max_passages segmented senses roots context include_restricted], show
     end
 
     # The tool-annotations bump (2026-10-22): every registered tool advertises
