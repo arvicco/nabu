@@ -91,11 +91,13 @@ licence), and every screen prints the equivalent `nabu` command.
 - **Restored text is shown as restored.** An editor's restorations print
   in Leiden brackets wherever a passage is read — `show`, search hits,
   concordance lines and the assistant tools: letters supplied where the
-  stone is lost in square brackets (θάρσ[ει]), letters the carver left out
-  in angle brackets. This covers the Ugaritic tablets of CUC (KTU 1.3 III 1
-  reads "ttpp . anhb[m . d alp . šd]"; about 3,600 of its 9,390 lines) and
-  the EpiDoc inscriptions of IIP, EDR, EDB, AIO, I.Sicily, IOSPE, USEP,
-  IRCyr, IRT, AshLI, ECG, EtruLab, ItAnt, OG(H)AM, RIIG and ArmEpiC. A
+  stone or papyrus is lost in square brackets (θάρσ[ει]), letters the
+  carver or scribe left out in angle brackets. This covers the Ugaritic
+  tablets of CUC (KTU 1.3 III 1 reads "ttpp . anhb[m . d alp . šd]"; about
+  3,600 of its 9,390 lines), the EpiDoc inscriptions of IIP, EDR, EDB, AIO,
+  I.Sicily, IOSPE, USEP, IRCyr, IRT, AshLI, ECG, EtruLab, ItAnt, OG(H)AM,
+  RIIG, ArmEpiC and EDH, and the papyri of the DDbDP and DCLP (P.Oxy. I 119
+  line 7 reads παρὰ [σ]οῦ, line 3 the scribe's omitted ⟨με⟩). A
   search finds every word it found before: a word with a bracket inside
   is indexed whole. Reaches the library as each source is re-read.
 - **A person card lists the texts you can open first.** `nabu person`
