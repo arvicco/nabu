@@ -173,6 +173,17 @@ module Query
       assert_equal ["#{ILIAD_ENG}:1.1", "#{ILIAD}:1.1"].sort, several.also.map { |c| c.args["urn"] }.sort
     end
 
+    def test_a_column_and_line_citation_opens_its_line
+      document("urn:nabu:cuc:ktu-1.4", title: "KTU 1.4", citations: %w[IV.27 IV.41], language: "uga")
+      document("urn:nabu:cuc:ktu-1.41", title: "KTU 1.41", citations: %w[I.41], language: "uga")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      ["KTU 1.4 IV 41", "KTU 1.4 IV.41"].each do |input|
+        decision = route(input)
+        assert_equal ["read", { "urn" => "urn:nabu:cuc:ktu-1.4:IV.41" }, "citation"],
+                     [decision.screen, decision.args, decision.rule], input
+      end
+    end
+
     def test_a_citation_an_aligned_work_holds_opens_the_witnesses
       decision = route("Mark 2:3")
       assert_equal ["align", { "ref" => "Mark 2:3", "work" => "nt" }, "aligned"],

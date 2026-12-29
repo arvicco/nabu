@@ -37,6 +37,11 @@ Changes merged from 2026-11-25 to 2026-12-28.
   and a source's Holdings card says when it was last read and what the
   last upstream check found. The command shown for a count carries no
   page size.
+### Ugaritic, mended on 2026-12-29
+
+- **Column-and-line citations resolve.** `clarify "KTU 1.4 IV 41"` (also
+  `iv 41`, `IV.41`, `1.4:IV:41`) names line 41 of column IV of KTU 1.4;
+  it no longer offers KTU 1.41 or 1.141.
 
 ### Added on 2026-12-28
 

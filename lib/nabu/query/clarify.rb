@@ -75,7 +75,14 @@ module Nabu
       TRANSPOSE_SPAN = 24
       TRANSPOSE_POOL = 8
       # A trailing token carrying a digit reads as a citation ("Iliad 1.1").
-      CITATION = /\A(?<title>.+?)\s+(?<citation>[\p{L}\p{N}]*\p{N}[\p{L}\p{N}.:-]*)\z/
+      # The token may open with letters and stops ("IV.41", "fragm.a.3").
+      CITATION = /\A(?<title>.+?)\s+(?<citation>[\p{L}\p{N}.:-]*\p{N}[\p{L}\p{N}.:-]*)\z/
+      # A column-and-line citation, the column a roman numeral apart from
+      # the line ("KTU 1.4 IV 41", "KTU 1.4 iv.41", "KTU 1.4:IV:41"): read
+      # as the citation "IV.41" in the title "KTU 1.4" — the shape of the
+      # urns that file a column before the line. Tried first, kept only
+      # when an exact title holds that line.
+      COLUMN_CITATION = /\A(?<title>.+?)[\s:]+(?<column>[ivxlc]+)[\s.:]+(?<line>\p{N}[\p{L}\p{N}']*)\z/i
       # Document candidates probed for a title + citation reading.
       # const: a probe bound, not a corpus claim
       CITATION_PROBES = 10
@@ -196,8 +203,23 @@ module Nabu
                                     "every rebuild does; urn input still resolves without it")
         end
 
+        column = column_result(text, limit)
+        return column if column
+
         split = text.match(CITATION)
         split ? citation_result(text, split, limit) : title_result(text, limit)
+      end
+
+      # A column-and-line citation (COLUMN_CITATION) held by an exact
+      # title, as #citation_result reads it; nil when the shape does not
+      # fit or no exact title holds that line.
+      def column_result(text, limit)
+        split = text.match(COLUMN_CITATION) or return nil
+        citation = "#{split[:column].upcase}.#{split[:line]}"
+        documents = lookup(split[:title], CITATION_PROBES).select { |c| c.type == "document" }
+        return nil if citation_holders(documents, citation).none? { |c| c.match == "exact" }
+
+        citation_result(text, { title: split[:title], citation: citation }, limit)
       end
 
       # The whole input as a name: an EXACT document title is a reference

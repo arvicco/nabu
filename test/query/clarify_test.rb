@@ -130,6 +130,35 @@ module Query
                    ambiguous.completions.filter_map(&:ref_urn).sort
     end
 
+    # A KTU citation names tablet, column (roman) and line: "KTU 1.4 IV 41"
+    # is line 41 of column IV of KTU 1.4 — never KTU 1.41 or 1.141.
+    def seed_ktu
+      cuc = Nabu::Store::Source.create(slug: "cuc", name: "Copenhagen Ugarit Corpus", adapter_class: "TestAdapter",
+                                       license_class: "nc")
+      document("urn:nabu:cuc:ktu-1.4", title: "KTU 1.4", citations: %w[I.2 IV.27 IV.41], source: cuc,
+                                       language: "uga")
+      document("urn:nabu:cuc:ktu-1.41", title: "KTU 1.41", citations: %w[I.4 I.41], source: cuc, language: "uga")
+      document("urn:nabu:cuc:ktu-1.141", title: "KTU 1.141", citations: %w[I.1], source: cuc, language: "uga")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    end
+
+    def test_a_ktu_citation_with_a_roman_column_resolves_to_its_line
+      seed_ktu
+      ["KTU 1.4 IV 41", "KTU 1.4 iv 41", "KTU 1.4 IV.41", "KTU 1.4:IV:41", "ktu 1.4 IV:41"].each do |input|
+        result = clarify(input)
+        assert result.is_ref, input
+        assert_equal "urn:nabu:cuc:ktu-1.4:IV.41", result.resolved_urn, input
+        assert_equal "urn:nabu:cuc:ktu-1.4:IV.41", result.completions.first.ref_urn, input
+      end
+    end
+
+    def test_a_ktu_citation_whose_line_is_not_held_resolves_to_nothing
+      seed_ktu
+      result = clarify("KTU 1.4 IV 99")
+      assert_nil result.resolved_urn
+      refute_includes result.completions.filter_map(&:ref_urn), "urn:nabu:cuc:ktu-1.41:I.41"
+    end
+
     def test_diacritics_are_optional_both_ways
       result = clarify("odysseia")
       refute_includes result.completions.map(&:key), ODYSSEY, "a transliteration is not a fold"

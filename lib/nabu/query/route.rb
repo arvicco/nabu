@@ -83,7 +83,7 @@ module Nabu
       LANGUAGE_CODE = %r{\A[a-z]{2,3}(?:[-:/][a-z0-9]{2,8})*\z}
       # A trailing token carrying a digit reads as a citation (Clarify's
       # own split).
-      CITATION = /\A(?<title>.+?)\s+(?<citation>[\p{L}\p{N}]*\p{N}[\p{L}\p{N}.:-]*)\z/
+      CITATION = /\A(?<title>.+?)\s+(?<citation>[\p{L}\p{N}.:-]*\p{N}[\p{L}\p{N}.:-]*)\z/
 
       # +lects+: the lect registry (nil = no names, codes by the
       # catalogue only). +sign_list+: a sign list or a callable giving
