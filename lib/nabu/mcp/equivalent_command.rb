@@ -197,6 +197,15 @@ module Nabu
         }
       }.freeze
 
+      # The search tool's sense desk is its own command, `nabu sense TERM`
+      # (its --gloss, --source and --limit; both list 20 passages).
+      SENSE_SPEC = {
+        command: "sense", positional: "sense",
+        options: [option("sense_gloss", "--gloss", kind: :flag), option("source"),
+                  option("limit", tool_default: Query::Senses::DEFAULT_LIMIT,
+                                  cli_default: Query::Senses::DEFAULT_LIMIT, max: Tools::SEARCH_MAX_LIMIT)]
+      }.freeze
+
       # The tools a command line is built for.
       def self.tools
         SPECS.keys
@@ -209,8 +218,14 @@ module Nabu
       # nil for a tool with no command.
       def self.build(tool, arguments, payload = {})
         spec = SPECS[tool] or return nil
+        arguments ||= {}
+        return new(SENSE_SPEC, arguments, payload || {}).result("nabu_sense") if sense_desk?(tool, arguments)
 
-        new(spec, arguments || {}, payload || {}).result(tool)
+        new(spec, arguments, payload || {}).result(tool)
+      end
+
+      def self.sense_desk?(tool, arguments)
+        tool == "nabu_search" && !(arguments["sense"] || arguments[:sense]).nil?
       end
 
       # A word as a shell needs it.
@@ -329,9 +344,6 @@ module Nabu
       # -- per tool -------------------------------------------------------------
 
       def refine_search(positional, options)
-        unless @args["sense"].nil? && @args["sense_gloss"].nil?
-          note("The command line cannot search by word sense yet; this command searches the words alone.")
-        end
         offset = @args["offset"]
         if offset.is_a?(Integer) && offset.positive?
           note("The command line prints its hits from the first; this page starts at hit #{offset + 1}.")
@@ -479,6 +491,8 @@ module Nabu
       end
 
       def refine_etym(positional, options) = [positional, options]
+
+      def refine_sense(positional, options) = [positional, options]
 
       def refine_lemma(positional, options)
         if @args["earliest"]

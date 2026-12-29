@@ -148,13 +148,24 @@ module MCP
       notes = [
         build("nabu_concord", { "query" => "a", "by_century" => true }).note,
         build("nabu_char", { "query" => "qi", "tone" => 2 }).note,
-        build("nabu_search", { "sense" => "x" }).note,
         build("nabu_search", { "query" => "x", "offset" => 10, "total" => true }).note
       ]
       notes.each do |note|
         refute_nil note
         refute_match(/--|urn:/, note)
       end
+    end
+
+    # The search tool's sense desk is the command line's own sense command.
+    def test_the_sense_desk_is_the_sense_command
+      plain = build("nabu_search", { "sense" => "finger" })
+      assert_equal "nabu sense finger", plain.command
+      assert_nil plain.note
+      full = build("nabu_search", { "sense" => "linear measure", "sense_gloss" => true, "source" => "dcs",
+                                    "limit" => 5 })
+      assert_equal "nabu sense 'linear measure' --gloss --source dcs --limit 5", full.command
+      known = Nabu::CLI.all_commands.fetch("sense").options.values.map(&:switch_name)
+      Nabu::MCP::EquivalentCommand::SENSE_SPEC[:options].each { |opt| assert_includes known, opt[:switch] }
     end
 
     def test_a_tool_without_a_command_line_has_no_builder
