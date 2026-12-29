@@ -4,6 +4,7 @@ require_relative "../errors"
 require_relative "../source_registry"
 require_relative "../store/silver_dates"
 require_relative "../query/lemma_layers"
+require_relative "../query/language_aliases"
 require_relative "builder"
 
 module Nabu
@@ -53,6 +54,38 @@ module Nabu
       end
 
       def publishable?(license_class) = PUBLISHABLE_LICENSE_CLASSES.include?(license_class)
+
+      # One language, one code: the stored code of +table+'s language
+      # column folded under the lect registry's code for that language
+      # (Query::LanguageAliases#canonical — eng and en publish as en, la
+      # and lat as lat), as a SQL expression to group and order by, and the
+      # folds it applies ({stored => registry code}, for the census). Only
+      # the codes the table holds are mapped, so the CASE stays short.
+      def language_fold(catalog, table)
+        column = Sequel[table][:language]
+        aliases = Query::LanguageAliases.table
+        folds = catalog[table].distinct.select_map(:language).compact.sort.filter_map do |code|
+          canonical = aliases.canonical(code)
+          [code, canonical] unless canonical == code
+        end.to_h
+        [folds.empty? ? column : Sequel.case(folds, column, column), folds]
+      end
+
+      # What the fold means for the reader, in the dataset README.
+      LANGUAGE_FOLD_NOTE = <<~NOTE.strip
+        ## Language codes
+
+        `Language_ID` is the code the lect registry (nabu-lects) gives the
+        language: the bare anchor code, two letters where the registry
+        uses the ISO 639-1 code (`en`, `de`) and three otherwise (`lat`,
+        `grc`, `san`). Sources tag one language with different spellings
+        (`eng` and `en`, `la` and `lat`, `ger` and `deu`); their rows are
+        summed under the registry's code, and the manifest's nabu.eval
+        lists every spelling folded. A document tagged with two spellings of
+        one language counts once per spelling in a summed `Documents`
+        cell. Codes the registry does not alias are published as stored.
+        `languages.csv` names every code used.
+      NOTE
 
       # The lemma layers (Store::LemmaLayers; lemma_rollup.layer_source_id,
       # migration 069): a cell a layer asserted carries the stricter of its

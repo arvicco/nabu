@@ -186,6 +186,20 @@ class LemmaFrequenciesBuilderTest < Minitest::Test
     end
   end
 
+  # One language, one code: a lemma held under two spellings of its
+  # language (la and lat) publishes once, under the registry's code.
+  def test_two_spellings_of_one_language_publish_under_the_registry_code
+    rollup("rex", "lat", 1, "composition", "gold", @dcs, 4, 2)
+    rollup("rex", "la", 1, "composition", "gold", @dcs, 3, 1)
+    Dir.mktmpdir do |dir|
+      result = build!(dir)
+      rex = table(dir).select { |row| row["Lemma"] == "rex" }
+      assert_equal([%w[lat 7 3]], rex.map { |row| row.values_at("Language_ID", "Occurrences", "Documents") })
+      assert_equal({ "la" => "lat" }, result.evaluation["language_codes_folded"])
+      assert_equal 7, result.evaluation["published_occurrences_by_language"]["lat"]
+    end
+  end
+
   def test_refuses_a_rollup_built_before_the_count_once_columns
     @catalog[:lemma_rollup].where(lemma: "nfr").update(occurrences_once: nil)
     Dir.mktmpdir do |dir|

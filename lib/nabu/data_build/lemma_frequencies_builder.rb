@@ -87,7 +87,7 @@ module Nabu
           citations: RollupSlice.citations(registry, state[:slugs].keys.sort),
           evaluation: census(catalog, state, count),
           overview: OVERVIEW,
-          notes: RollupSlice::COUNT_ONCE_NOTE
+          notes: "#{RollupSlice::COUNT_ONCE_NOTE}\n\n#{RollupSlice::LANGUAGE_FOLD_NOTE}"
         )
       end
 
@@ -101,7 +101,7 @@ module Nabu
       # another source holds as the primary is left out); a row the rule
       # empties is not published, and what the rule took out is censused.
       def each_published(catalog, state)
-        grouped(catalog).each do |row|
+        grouped(catalog, state).each do |row|
           state[:not_counted][row[:language]] += row[:all_occurrences] - row[:occurrences]
           unless RollupSlice.publishable?(row[:license_class])
             state[:excluded][row[:license_class]] += 1
@@ -117,7 +117,7 @@ module Nabu
       # Gold rows, silver-estimate datings folded undated, regrouped on the
       # folded key; ordered (language, lemma, century, basis, source slug) —
       # slug, not source id, so the order survives a catalog rebuild.
-      def grouped(catalog)
+      def grouped(catalog, state)
         rollup = :lemma_rollup
         century = RollupSlice.century_expression(rollup)
         basis = RollupSlice.basis_expression(rollup)
@@ -125,15 +125,17 @@ module Nabu
         # and is credited to the layer.
         joined = catalog[rollup].join(:sources, id: Sequel[rollup][:source_id])
         dataset, license_class, slug = RollupSlice.with_layer(catalog, joined, rollup)
+        # One language, one code (RollupSlice.language_fold).
+        language, state[:folds] = RollupSlice.language_fold(catalog, rollup)
         dataset
           .where(Sequel[rollup][:grade] => GOLD_GRADE)
-          .group(Sequel[rollup][:language], Sequel[rollup][:lemma], century, basis, slug, license_class)
-          .select(Sequel[rollup][:lemma], Sequel[rollup][:language], century.as(:century),
+          .group(language, Sequel[rollup][:lemma], century, basis, slug, license_class)
+          .select(Sequel[rollup][:lemma], language.as(:language), century.as(:century),
                   basis.as(:basis), slug.as(:slug), license_class.as(:license_class),
                   Sequel.function(:sum, Sequel[rollup][:occurrences]).as(:all_occurrences),
                   Sequel.function(:sum, Sequel[rollup][:occurrences_once]).as(:occurrences),
                   Sequel.function(:sum, Sequel[rollup][:documents_once]).as(:documents))
-          .order(Sequel[rollup][:language], Sequel[rollup][:lemma], century, basis, slug)
+          .order(language, Sequel[rollup][:lemma], century, basis, slug)
       end
 
       # The ID keys on a lemma DIGEST: a folded lemma is mostly non-ASCII
@@ -161,6 +163,7 @@ module Nabu
           "silver_grade_rows_skipped" => rollup.exclude(grade: GOLD_GRADE).count,
           "silver_dated_rows_folded" => gold.where(basis: RollupSlice::SILVER_BASIS).count,
           "published_rows" => count,
+          "language_codes_folded" => state[:folds],
           "excluded_rows" => RollupSlice.sorted_census(state[:excluded]),
           "excluded_occurrences" => RollupSlice.sorted_census(state[:excluded_occurrences]),
           "published_occurrences_by_language" => RollupSlice.sorted_census(state[:by_language]),
@@ -175,8 +178,9 @@ module Nabu
       end
 
       def recipe(digest)
-        "lemma-frequencies v2: project lemma_rollup grade gold at (lemma, language, century, basis, " \
-          "source) grain from the count-once columns (a sentence held in more than one source counts " \
+        "lemma-frequencies v3: project lemma_rollup grade gold at (lemma, language, century, basis, " \
+          "source) grain, the language as the lect registry code (spellings of one language summed), " \
+          "from the count-once columns (a sentence held in more than one source counts " \
           "under its primary copy only; rows left empty unpublished), silver-estimate datings folded " \
           "undated, license classes " \
           "#{RollupSlice::PUBLISHABLE_LICENSE_CLASSES.join('+')} only, ordered (language, lemma, " \
