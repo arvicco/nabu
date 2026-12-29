@@ -1283,9 +1283,11 @@ reader-side twin of §9 and adds no engine of its own.
   same screen with that filter set (`lang` the lect or language, the date
   as its one `century` or its `from`/`to` span, `kind` the first kind,
   `place` the provenance name — a role place stays plain); a small arrow
-  beside the language and the place opens its card. Every route is called
-  by a screen: the `works` and `status` routes no screen called were
-  dropped.
+  beside the language and the place opens its card. The `works` route
+  (nabu_list's works browse, `author` given) lists an author's works on
+  the People card; the `status` route (nabu_status, `source` only) gives
+  a source's status line on its Holdings card — last read, and the last
+  upstream check's verdict.
 - **The lemma screen** (`#lemma`) asks nabu_lemma on `/api/lemma`, which
   passes `lemma`, `language` and `earliest` only. The card draws first
   (rollup reads, milliseconds); the earliest passages come in a second

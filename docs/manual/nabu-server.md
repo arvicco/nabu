@@ -710,6 +710,9 @@ the people of exactly that name in the held person records (the ones
 dates — Plato, 427–347 BCE — then the documents naming the person most
 and the first thirty passages, each
 with its labels and a link into Read, each source opening its card.
+Where the name is an author's, the card ends with *Works by NAME held*
+(`bin/nabu list --works --author NAME`): each work with the number of
+copies the library holds, a work held once opening in Read.
 Passages under a private licence are counted and not shown.
 
 ### Languages
@@ -754,7 +757,9 @@ named and counted, never opened.
 A source opens its card (`bin/nabu list SOURCE`): its description, its
 counts, its passages by language (each language opening its card), the
 span of its dated documents, its licence in the source's own words, its
-facets and dictionaries, then its documents fifty at a time with *Earlier
+facets and dictionaries, a status line (`bin/nabu status SOURCE`: the
+date the library last read it, and what the last check of its upstream
+found, with that check's date), then its documents fifty at a time with *Earlier
 documents* and *Later documents*, each opening in Read. On Read, the
 passage's source under *Where it came from* opens this card.
 

@@ -218,30 +218,34 @@ module UI
       ], tools.calls
     end
 
-    # The browse route: a source's documents through the list tool; a
-    # search page pages on and carries its total unless asked not to.
+    # The browse routes: a source's documents, and an author's works
+    # through the same list tool; a search page pages on and carries its
+    # total unless asked not to.
     def test_the_browse_routes_and_the_search_page
       tools = RecordingTools.new
       server = app(tools: tools)
       server.call(post("/api/list", { "source" => "sblgnt", "limit" => 50 }))
+      server.call(post("/api/works", { "author" => "Vergil" }))
       server.call(post("/api/search", { "query" => "arma", "offset" => 5, "total" => false }))
 
       assert_equal [
         ["nabu_list", { "source" => "sblgnt", "limit" => 50 }],
+        ["nabu_list", { "browse" => "works", "author" => "Vergil" }],
         ["nabu_search", { "total" => false, "query" => "arma", "offset" => 5 }]
       ], tools.calls
+      assert_equal 400, server.call(post("/api/works", { "browse" => "authors" })).status
     end
 
-    # No screen called the works or the status route (an author's works and
-    # a source's counts reach the pages through the list route the Holdings
-    # screen calls): both are gone, so the server serves only what a screen
-    # asks.
-    def test_routes_no_screen_calls_are_not_served
+    # The status route: one source's row (the source card's status line),
+    # or the whole census; nothing else passes.
+    def test_the_status_route_takes_a_source_only
       tools = RecordingTools.new
       server = app(tools: tools)
-      assert_equal 404, server.call(post("/api/works", { "author" => "Vergil" })).status
-      assert_equal 404, server.call(post("/api/status", {})).status
-      assert_empty tools.calls
+      server.call(post("/api/status", { "source" => "sblgnt" }))
+      server.call(post("/api/status", {}))
+
+      assert_equal [["nabu_status", { "source" => "sblgnt" }], ["nabu_status", {}]], tools.calls
+      assert_equal 400, server.call(post("/api/status", { "include_restricted" => true })).status
     end
 
     # The search screen's controls: the words or a lemma, the part of the

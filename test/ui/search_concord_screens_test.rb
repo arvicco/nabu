@@ -75,12 +75,16 @@ module UI
       JSON.parse(@app.call(request).body)
     end
 
-    # +scenarios+: name → [address, { route => the arguments the page is
-    # expected to send }]. Each expected call is answered by the real route.
+    # +scenarios+: name → [address, the calls the page is expected to make
+    # in order — { route => arguments }, or [[route, arguments], …] when a
+    # route is called twice]. Each expected call is answered by the real
+    # route.
     def drawn(scenarios)
       skip "node is not installed" unless system("node", "--version", out: File::NULL, err: File::NULL)
       prepared = scenarios.transform_values do |(address, expected)|
-        { address: address, answers: expected.to_h { |route, args| [route, answer(route, args)] } }
+        answers = Hash.new { |hash, route| hash[route] = [] }
+        expected.each { |route, args| answers[route] << answer(route, args) }
+        { address: address, answers: answers }
       end
       Dir.mktmpdir("nabu-search-screen") do |dir|
         path = File.join(dir, "scenarios.json")
@@ -192,6 +196,34 @@ module UI
       line = out.fetch("first page")
       language = params(link(line, "Old Babylonian Akkadian").fetch("href"))
       assert_equal({ "q" => "belija", "lang" => "akk:ob" }, language, "a narrowed concordance starts at its first page")
+    end
+
+    # The source card (Holdings) carries the source's status line from the
+    # status route: when it was last read and what the last upstream check
+    # found.
+    def test_the_source_card_carries_its_status_line
+      @catalog[:sources].where(slug: "perseus-latin").update(last_sync_at: Time.utc(2026, 12, 20, 10))
+      calls = [["list", { "browse" => "card", "source" => "perseus-latin" }],
+               ["status", { "source" => "perseus-latin" }]]
+      text = drawn("card" => ["source?slug=perseus-latin", calls]).fetch("card").fetch("text")
+
+      assert_includes text, "Last read from upstream 2026-12-20"
+      assert_includes text, "Upstream not checked yet"
+    end
+
+    # The People card lists the works the library holds by an author of
+    # that name, from the works route.
+    def test_the_people_card_lists_the_authors_works
+      aeneid = @catalog[:documents].where(urn: AENEID).get(:id)
+      @catalog[:document_facets].insert(document_id: aeneid, facet: "author", value: "Vergil")
+      Nabu::Store::WorkRegistry.rebuild!(catalog: @catalog,
+                                         declared: Nabu::Store::WorkRegistry::Declared.new(holders: []))
+      calls = { "entity" => { "name" => "Vergil", "limit" => 30 }, "works" => { "author" => "Vergil", "limit" => 20 } }
+      screen = drawn("person" => ["entity?name=Vergil", calls]).fetch("person")
+
+      assert_includes screen.fetch("text"), "Works by Vergil held"
+      read = screen.fetch("links").find { |l| l.fetch("href").to_s.start_with?("#read?") } or flunk "no Read link"
+      assert_equal AENEID, params(read.fetch("href")).fetch("urn"), "a work held once opens in Read"
     end
   end
 end

@@ -430,7 +430,8 @@ Another script or language is another name: add it under *Also as*
 cannot, lists the people of that name the held person records know,
 with their life dates where the records give them, the documents naming
 the person most and the first passages, each opening in Read, each source
-opening its card.
+opening its card. Where the name is an author's, the works the library
+holds by that author follow, each with its number of copies.
 
 ![The People screen on Κροῖσος: the command that gives the same answer in a terminal, the passages and documents counted, those marked by an edition, found by lemma and by the listed forms, the forms, what the card covers and cannot, the documents naming him most — Herodotus' Histories in several editions, then Xenophon's Cyropaedia — and the first passages, each with its language, licence, source and how it was found]({{ '/assets/img/server/people.png' | relative_url }})
 
@@ -459,8 +460,9 @@ Every source the library holds, under the headings of the map of sources
 documents, passages, dictionary entries, licence and the start of its
 description, filtered as you type. A source opens its card: its
 description, its counts, its passages by language (each language opening
-its card), its dates, licence and dictionaries, and its documents fifty
-at a time, each opening in Read. A source held for private research is
+its card), its dates, licence and dictionaries, a line saying when the
+library last read it and what the last check of its upstream found, and
+its documents fifty at a time, each opening in Read. A source held for private research is
 counted and named, never opened. On Read, the passage's source opens its
 card.
 

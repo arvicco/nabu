@@ -33,8 +33,10 @@ Changes merged from 2026-11-25 to 2026-12-28.
   Concordance takes these filters for a lemma as for a word. A click on a
   result's language, date, kind or place label keeps only the results
   that share it; an arrow beside the language and the place opens its
-  card. The server's two routes no screen called (works, status) are
-  gone, and the command shown for a count carries no page size.
+  card. The People card lists the works held by an author of that name,
+  and a source's Holdings card says when it was last read and what the
+  last upstream check found. The command shown for a count carries no
+  page size.
 
 ### Added on 2026-12-28
 

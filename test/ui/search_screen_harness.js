@@ -1,9 +1,11 @@
 // Runs lib/nabu/ui/public/app.js under a minimal stand-in for the browser's
-// document and draws the Search and Concordance screens for each scenario
-// (an address after "#"), answering the page's calls from REAL tool
-// answers the test prepared per route, and reports what each screen asked
-// and drew: its calls, its text, its links and its choices.
-// Driven by test/ui/search_concord_screens_test.rb:
+// document and draws the Search, Concordance, source and People screens
+// for each scenario (an address after "#"), answering the page's calls
+// from REAL tool answers the test prepared per route (a list: one per
+// call, in order), and reports what each screen asked and drew: its
+// calls, its text, its links and its choices.
+// Driven by test/ui/search_concord_screens_test.rb and
+// test/ui/holdings_routes_test.rb:
 //   node search_screen_harness.js APP_JS SCENARIOS_JSON
 "use strict";
 
@@ -62,14 +64,17 @@ globalThis.fetch = (url, init) => {
   if (url === "/api/about") return new Promise(() => {});
   const name = url.replace("/api/", "");
   calls.push({ route: name, body: JSON.parse(init.body) });
-  const answer = answers[name] || { ok: false, error: "no answer prepared for " + name };
+  const queue = answers[name] || [];
+  const answer = queue.shift() || { ok: false, error: "no answer prepared for " + name };
   return Promise.resolve({ status: 200, json: () => Promise.resolve(answer) });
 };
 
 const source = fs.readFileSync(appPath, "utf8");
 const tail = /\}\)\(\);\s*$/;
 if (!tail.test(source)) throw new Error("app.js no longer ends with its closing })();");
-(0, eval)(source.replace(tail, "globalThis.nabuScreens = { searchScreen, concordScreen };\n})();\n"));
+(0, eval)(source.replace(tail,
+  "globalThis.nabuScreens = { search: searchScreen, concord: concordScreen, source: sourceScreen, " +
+  "entity: entityScreen };\n})();\n"));
 
 function report(node) {
   const links = [];
@@ -94,7 +99,7 @@ function report(node) {
     answers = scenario.answers || {};
     calls = [];
     const [screen, query] = scenario.address.split("?", 2);
-    await globalThis.nabuScreens[screen === "concord" ? "concordScreen" : "searchScreen"](new URLSearchParams(query || ""));
+    await globalThis.nabuScreens[screen](new URLSearchParams(query || ""));
     out[name] = Object.assign(report(main), { calls: calls });
   }
   process.stdout.write(JSON.stringify(out));
