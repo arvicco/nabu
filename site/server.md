@@ -100,7 +100,7 @@ reading.
 
 ## The screens
 
-The bar at the top names sixteen screens. The address in the browser
+The bar at the top names the screens. The address in the browser
 changes as you go, so a search or a passage can be bookmarked.
 
 ### Search

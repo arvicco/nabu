@@ -85,7 +85,7 @@ corpus. What you register today is what that surface promises.
 
 ---
 
-## 2. The twenty-one tools
+## 2. The tools
 
 Every passage in every response carries **urn**, **language**, and
 **license_class** (search, concord, align, parallels, similar_to, and links
@@ -1430,7 +1430,7 @@ and, in urn mode, the text's `license_class` beside its `source`. The
 
 ---
 
-## 7. Parity with the CLI (the P44-3 audit)
+## 7. Parity with the CLI
 
 The standing table: every CLI capability a conversational user would reach
 for, the MCP tool that answers it, and the honest status. Statuses: **parity**
@@ -1549,7 +1549,7 @@ is the capability-level history.
 | Meter line | `nabu show` meter (P44-6/7 enrichments) | `nabu_show` — additive `meter` key on scanned passages | **added P44-3** (pinned) |
 | Sign-coverage graded search (`search --signset "ŠEŠ, AK" --max-foreign N`, P77-r16) | CLI only | no `nabu_search` parameter yet | **documented gap** — MCP exposure pending |
 | The Han character card (`nabu char 棄 --json`, contract frozen P72-2; reading lane P77-r15) and the qualifiers (`--as`) | `nabu char` | `nabu_char` — the Han card under `kind: "han"`, the reading list under `kind: "han-reading"`, `as` the same words as `--as`, every answering lens under `groups` (one dispatch, `Query::SignLookup`); the sign searches (`--as component`, `sense`, the five Han readings by language) under `kind: "sign-search"` | parity |
-| Reading→character reverse lane (`nabu char wen`, P65) | CLI only | not exposed | **documented gap** |
+| Reading→character reverse lane (`nabu char wen`) | `nabu char` | `nabu_char` — the reading list under `kind: "han-reading"` (the row above) | parity |
 | Meter search facet | `search --meter CODE [--meter-pattern PATTERN]` (P45-5) | `nabu_search` `meter`/`meter_pattern` — text mode only, refusal parity with lemma/near; the honesty note (source layer named, empty layer explained) rides the free-text `note` | **added P45-5** (pinned; no frozen payload key changed) |
 | Tibetan word-grain search | `search --words` (P54-4) | `nabu_search` `words` — text mode only, refusal parity with lemma/near; present-only `word_grain` key when the filter ran, present-only `word_grain_note` when it degraded (non-Tibetan query / nabu-data not synced) | **added P54-4** (pinned; additive keys only, flag-off byte-identical) |
 | `--lang` on search/concordance | `search`/`concord` `--lang` | `nabu_search` / `nabu_concord` `lang` | parity (pinned P8) |
@@ -1567,7 +1567,7 @@ is the capability-level history.
 | Passages naming a person | `nabu entity NAME [--also NAME …] [--source] [--limit]` (the marked, lemma and form lanes; 2026-12-23) | `nabu_entity` — the same `Query::NameForms`; restricted classes withheld and counted; keys, substrings and `--type` stay CLI-only (the marked-name desk) | **added 2026-12-23** (pinned both sides) |
 | The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
 | The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` is the tool's `earliest` (also `nabu_search` `lemma` + `sort: "date"`); spellings, dictionaries and a form's lemma beside the card | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides); **2026-12-27** — `earliest`, `forms`, `dictionaries`, `form_of` for the lemma page |
-| A lemma's collocates | `nabu collocates LEMMA --lang CODE [--with LEMMA] [--tier] [--min] [--limit]` (2026-12-26) | `nabu_collocates` — the same `Query::Collocates`; `with` lists the passages holding both, restricted classes left out unless `include_restricted` | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` ranks the same rows) |
+| A lemma's collocates | `nabu collocates LEMMA --lang CODE [--with LEMMA] [--tier] [--min] [--limit] [--window N \| --left N --right N] [--words [--measure logdice\|ll\|mi] [--source] [--from] [--to] [--century] [--exact] [--seed]]` (2026-12-26; the window, word forms and measures 2026-12-28) | `nabu_collocates` — the same `Query::Collocates`; `with` lists the passages holding both, restricted classes left out unless `include_restricted` | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` ranks the same rows) |
 | A frequency list of words or lemmas | `nabu freq [URN] [--lang CODE] [--source SLUG] [--lemma] [--century N] [--tier] [--limit]` (2026-12-28) | `nabu_freq` — the same `Query::WordFreq` | **added 2026-12-28** — new tool, read-only; the command prints the tool's record |
 | Keywords of one subcorpus against another | `nabu keywords --lang CODE [--century N] [--source SLUG] --against N [--against-lang CODE] [--against-source SLUG] [--min-ratio] [--all-words]` (2026-12-26) | `nabu_keywords` — the same `Query::Keywords`; `reading` states every rule | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` lists the same rows) |
 | Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
@@ -1579,7 +1579,7 @@ is the capability-level history.
 
 ---
 
-## 8. The user perspective — one desk at a time (P44-4)
+## 8. The user perspective — one desk at a time
 
 The tools above are the plumbing. What a person actually does with them is
 ask their model desk-shaped questions — and the answer is almost always a

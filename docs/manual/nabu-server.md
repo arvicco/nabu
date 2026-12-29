@@ -110,7 +110,7 @@ whole table, and answers in a fraction of a second.
 
 ## The screens
 
-The bar at the top of the page names sixteen screens. Each screen's address
+The bar at the top of the page names the screens. Each screen's address
 changes as you use it (the part after `#`), so a search or a passage can
 be bookmarked or sent to someone who runs Nabu too.
 
@@ -1027,7 +1027,7 @@ prints the same facts too: `bin/nabu search`, `show`, `define`, `char`,
 `concord`, `etym`, `lemma`, `align`, `cognates`, `place`, `entity`,
 `language`, `list`, `collocates`, `keywords`, `freq`, `vocab`, `signs`,
 `sense`, `formulas`, `note --list` and `rerun` are the commands behind
-the sixteen screens. The Vocabulary and
+the screens. The Vocabulary and
 Saved sets screens read the same query code those commands use (no
 assistant tool gives a text's vocabulary, the formulas, your notes or the
 saved sets yet), and the word senses come from the search tool.

@@ -1932,7 +1932,7 @@ and P84 added a fifth:
 - **Concordance** (`concord`): KWIC lines with fold-aware matching that maps
   hits back to pristine (accented) text.
 - **Parallel display** (`show --parallel`): §7.
-- **MCP server** (**twenty-one read-only tools**: `nabu_search`, `nabu_show`,
+- **MCP server** (**read-only tools**: `nabu_search`, `nabu_show`,
   `nabu_concord`, `nabu_align`, `nabu_define`, `nabu_etym`,
   `nabu_parallels`, `nabu_cognates`, `nabu_links`, `nabu_status`,
   `nabu_place`, `nabu_char`, `nabu_signs`, `nabu_clarify`, `nabu_entity`,

@@ -1123,7 +1123,7 @@ decision: the field moves fast, we keep control; the conformant core is
   `bin/nabu mcp` entrypoint's job (P8-2). stdout carries protocol messages
   ONLY.
 - **Tools** (`mcp/tools.rb`, the explicit registry, plus one partial per
-  tool under `mcp/tools/`): twenty-one read-only tools — the
+  tool under `mcp/tools/`): the read-only tools (docs/mcp.md §2 lists them) — the
   founding trio `nabu_search` (full-text XOR lemma, lang/license/limit),
   `nabu_show` (passage/document/range urn, `parallel`), `nabu_status`
   (coverage: sources, counts, languages, license classes, last-sync

@@ -27,13 +27,13 @@ The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url 
 | Read a passage | `nabu show URN` | `nabu_show` | `nabu show urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the line, its licence and date, the work's other holdings |
 | Mend a reference | `nabu clarify QUERY` | `nabu_clarify` | `nabu clarify "Aenied 1.1"` — Aeneid 1.1, the misspelling named as a guess |
 | One verse in every witness | `nabu align REF` | `nabu_align` | `nabu align "MARK 2.3"` — Greek, Latin, Gothic, Armenian, Slavonic … |
-| How each version renders a word | `nabu align --renderings LEMMA --work ID` | command line only | `nabu align --renderings λόγος --work nt` — Gothic *waurd*, Slavonic *слово*, Latin *verbum* and *sermo*, each with its verses |
+| How each version renders a word | `nabu align --renderings LEMMA --work ID` | `nabu_align` (its `renderings`) | `nabu align --renderings λόγος --work nt` — Gothic *waurd*, Slavonic *слово*, Latin *verbum* and *sermo*, each with its verses |
 | Who quotes this passage | `nabu parallels URN` | `nabu_parallels` | `nabu parallels urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — the texts that quote μῆνιν ἄειδε |
 | The mined cross-references | `nabu links URN` | `nabu_links` | `nabu links urn:nabu:sblgnt:matt:4.4` — the verse's other editions and the patristic echoes |
 | Formulas and a text's vocabulary | `nabu formulas SCOPE` · `nabu vocab URN` | command line only | `nabu formulas aspr --min-count 5` — *saga hwæt ic hatte* among the Old English formulas |
 | Cite a passage | `nabu cite URN` · `nabu changelog SOURCE` | `nabu_show` (its `citation`) | `nabu cite urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1` — licence, revision, text hash, library state |
 | Save a result and run it again | `nabu search QUERY --save NAME` · `nabu rerun NAME` | command line only | `nabu rerun gallia` — the same search on today's library: the two library states, the totals, what was added or is gone |
-| Look a word up | `nabu define LEMMA` | `nabu_define` | `nabu define μῆνις` — LSJ first, its citations resolved to held passages |
+| Look a word up | `nabu define LEMMA` · `--senses` for the passages under each sense | `nabu_define` | `nabu define μῆνις` — LSJ first, its citations resolved to held passages |
 | Walk a word's etymology | `nabu etym LEMMA` | `nabu_etym` | `nabu etym богъ --lang chu` — \*bogъ, then \*bʰeh₂g- |
 | Cognates side by side | `nabu cognates TARGET` | `nabu_cognates` | `nabu cognates "LUKE 14.34" --langs got,chu` — Gothic *salt* beside Slavonic *солъ* |
 | A word's history | `nabu lemma FORM` | `nabu_lemma` | `nabu lemma tulit --lang lat` — a form of *fero*, with the card's command |
@@ -45,7 +45,7 @@ The house terms the table uses, a word's [lemma]({{ '/glossary/' | relative_url 
 | Languages, desks, kinds | `nabu language CODE` · `nabu axis NAME` · `nabu kind census` | `nabu_language` (desks and kinds: command line only) | `nabu language gkm` — Medieval Greek, its family and holdings |
 | What the library holds | `nabu list [SOURCE]` · `nabu status` | `nabu_list` · `nabu_status` | `nabu list sblgnt` — the shelf's card: licence, counts, dates |
 | Take data out | `nabu export` | command line only | `nabu export documents --source sblgnt --with-axes` — a table with its licence manifest; `export passages --stratum` draws a seeded sample |
-| Read in the browser | `nabu server` | the browser pages themselves | `nabu server` — Nabu Server, a local front end: search, read, define, the sign card, the concordance, the word statistics, cuneiform sign by sign; for local installs only |
+| Read in the browser | `nabu server` | the browser pages themselves | `nabu server` — Nabu Server, a local front end with a screen for searching, reading, the dictionary, signs, the concordance, descent, lemmas, witnesses, places, people, languages, holdings, word statistics, cuneiform sign by sign, a text's vocabulary and saved result sets; for local installs only |
 | Ask an assistant | `nabu mcp` | every tool above | `nabu mcp` — the read-only server an assistant connects to ([Assistant]({{ '/mcp/' | relative_url }})) |
 
 Growing, syncing, backing up and rebuilding a copy of the library are
@@ -96,7 +96,9 @@ CLASS`) cuts by what a document *is* — funerary, legal, literary/narrative/epi
 over the ruled cross-corpus classes that upstream genre vocabularies fold
 onto ({{ site.data.census.kind_documents_display }} documents classified
 as of {{ site.data.census.as_of }}; `nabu kind census` prints the class
-board).
+board, `--unmapped` the raw upstream values still to be mapped, by count
+per source, and `--uncovered` the open-vocabulary values no rule covers,
+`--limit N` rows of them).
 
 **Chinese, Japanese and Korean text** searches first-class (September
 2026): the classical Sinitic shelves — the Chinese canons, the Korean
@@ -370,9 +372,9 @@ never reads as a century that used the word more; the card states what
 it counts as a word and how much of the language is dated
 (December 2026; the assistant reads it as `nabu_lemma`). `--earliest N`
 lists the N earliest attesting passages instead, each with its date and
-the kind of date it is. The same rollups serve `nabu lang CODE --curve`
+the kind of date it is. The same rollups serve `nabu language CODE --curve`
 (a language's attestation curve across the centuries) and
-`nabu lang --mixing` (the multilingual-documents census) — the
+`nabu language --mixing` (the multilingual-documents census) — the
 demography questions as desk commands.
 
 **From a form to its lemma.** Given a word that is not a dictionary form
@@ -452,6 +454,16 @@ urn:cts:greekLit:tlg0012.tlg001.perseus-grc2 — Iliad [grc]
     Sing, O goddess, the anger [mênis] of Achilles son of Peleus, that brought
     countless ills upon the Achaeans. …
 ```
+
+**Mending a reference** (`nabu clarify QUERY`) reads a half-remembered
+reference honestly: a urn or its prefix, a title or its misspelling, or a
+title with a citation ("Aenied 1.1" is taken for Aeneid 1.1, the guess
+named as one). Its first lines say what the input was taken for and the
+command that answers it, then every other reading with its own command;
+an ambiguous reference — a citation several editions hold — resolves to
+none of them and lists each. `--limit N` sets how many candidates are
+listed (ten by default). The box at the top of Nabu Server makes the same
+decision.
 
 **Alignment** (`nabu align REF`) renders one citation across every witness
 of a registered work — the parallel New Testament (the Greek editions and
@@ -596,6 +608,16 @@ lists the Greek headwords defined as *anger* — χόλος, σκυσμός and 
 hundred more, those defined as the word first, then those among whose
 senses it stands, then mentions), and `--root` looks an Arabic root up in
 Lane's *Lexicon* in Arabic script, Buckwalter or DMG transliteration.
+
+**Attestations per sense** (`define WORD --senses`, or `--attest`) prints,
+in place of each entry's body, its senses, and under each the held
+passages its own citations reach: how many citations the sense carries
+and how many resolve, the earliest dated passage, then the passages oldest
+first with the first three quoted (`--long`: all), and at the end the
+coverage and the unresolved by reason. LSJ and Lewis & Short attach their
+citations to senses: `define μῆνις --lang grc --senses` lists LSJ's sense
+"wrath" with 18 of its 22 citations in held passages, from Iliad 5.34 and
+1.1 down to Themistius (29 December 2026).
 
 **Etymology** (`nabu etym LEMMA`) walks an attested lemma to the
 reconstructions that name it among their descendants, then up the

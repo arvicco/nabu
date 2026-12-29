@@ -153,10 +153,10 @@ licence), and every screen prints the equivalent `nabu` command.
 - `nabu lemma FORM --earliest N`; a form that is not a lemma is named as
   a form of its lemma ("tulit is a form of: fero"); `--lang` lists that
   language only, gold before silver.
-- **Corpus statistics.** `nabu collocates LEMMA --lang CODE` (logDice,
-  log-likelihood or mutual information with `--measure logdice|ll|mi`; a
-  window with `--window`, `--left`, `--right`; word forms where no lemma
-  layer covers the scope with `--words`); `nabu keywords --lang CODE
+- **Corpus statistics.** `nabu collocates LEMMA --lang CODE` (logDice;
+  a window with `--window`, `--left`, `--right`; word forms where no lemma
+  layer covers the scope with `--words`, ranked by `--measure
+  logdice|ll|mi`); `nabu keywords --lang CODE
   --century N --against M` (G2; `--of` and `--against-of` compare one set
   of documents with another); `nabu freq` lists the most frequent word
   forms or lemmas of a language, a source or a document;
