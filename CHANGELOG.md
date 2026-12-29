@@ -85,8 +85,7 @@ licence), and every screen prints the equivalent `nabu` command.
   `--gloss`, `--source`, `--limit`), not a word search with a note.
 
 
-### Searching
-### Mended on 2026-12-29
+### Reader faults mended
 
 - **Restored text is shown as restored.** An editor's restorations print
   in Leiden brackets wherever a passage is read — `show`, search hits,
@@ -123,7 +122,7 @@ licence), and every screen prints the equivalent `nabu` command.
   reads "N lines of M matching passages citing the sense", the words of
   the other concordance footers.
 
-### Added on 2026-12-28
+### Searching
 
 - **The print tier on every lane.** `search --count`, `--scan`, `--near`,
   `--lemma`, `--fuzzy`, `--similar`, the translation, annotation and gloss

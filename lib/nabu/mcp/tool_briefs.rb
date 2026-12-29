@@ -24,7 +24,7 @@ module Nabu
       # and the command line's remaining search, list, census, fold and
       # sense options became tool arguments, the briefs trimmed to fit.
       # const: a budget the project sets for the assistant's reading, not a corpus claim
-      TOTAL_BUDGET = 27_000
+      TOTAL_BUDGET = 27_500
       # const: a budget the project sets for the assistant's reading, not a corpus claim
       TOOL_BUDGET = 4_000
 
