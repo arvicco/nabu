@@ -115,8 +115,11 @@ Twelve screens:
 
 - **Search** — words, a phrase in quotes or a prefix, across every text
   held; accents optional; every word must be in the passage, and a hit
-  names those beyond the lines it shows; narrow by language, source and
-  years.
+  names those beyond the lines it shows; narrow by language, source,
+  years or century, place, kind of text and part of the library; search
+  every form of a lemma; show the passages, the count, or the count by
+  century with the rate per million words; a click on a hit's language,
+  date, kind or place label narrows to it.
 - **Read** — a passage with the lines around it, its own counterpart
   beside it (the original from a translation, the translation from an
   original, named on the button; a parallel another source states — the
@@ -187,7 +190,8 @@ Twelve screens:
   "GSR 535").
 - **Concordance** — keyword in context, counted by language, century and
   source, ordered by the neighbouring word, paged, the lines saved as a
-  file.
+  file; the words or every form of a lemma, with the Search screen's
+  filters, and a line's labels narrowing the lines.
 - **Descent** — a word's line of descent drawn as a tree, from the
   reconstructed root down to the word: inherited steps solid, loans
   dashed, each step with the dictionary that states it and the dates of

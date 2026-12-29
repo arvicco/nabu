@@ -118,10 +118,38 @@ Words, a phrase in double quotes, or the start of a word followed by `*`,
 across every text in the library. Accents and other marks are optional:
 `μηνιν` finds μῆνιν. Below the box you can narrow by language (a code such
 as `grc` or `lat`), by source, and by years (`From` and `To`; a year before
-the common era is negative, `-300`). Each hit shows its work, date, source
-and licence, and opens in Read. Every word you give must be in the
-passage; when some of them stand further on than the lines shown, the hit
-names them under the lines (*Also in the passage, outside this window*).
+the common era is negative, `-300`), by one century (`5` the 5th century,
+`-2` the 2nd century BCE), by place, by kind of text (`letter`,
+`funerary`, `literary/narrative/epic`) and by the part of the library
+(*Part*: the core library, the default; the printed books of 1500–1800
+alone; or everything held). Each hit shows its work, date, source and
+licence, and opens in Read. Every word you give must be in the passage;
+when some of them stand further on than the lines shown, the hit names
+them under the lines (*Also in the passage, outside this window*).
+
+Two choices beside the box change what is asked and what is shown:
+
+- *the words* or *every form of a lemma*: a lemma finds every inflected
+  form in the annotated texts (`pietas` finds *pietatis*, *pietate*); a
+  form that is no lemma (`tulit`) names the lemmas it is a form of, each
+  a link (`nabu search --lemma`).
+- *the passages*, *how many* or *how many, by century*: *how many* counts
+  every match under the filters, never a sample (`nabu search --count`);
+  *by century* gives, for the words typed, the dated documents that hold
+  them century by century and — for one word or a prefix — the matching
+  words and their rate per million words of that century, with a bar for
+  each (`nabu vocab --by-century`). It takes the language, years, century,
+  place and part of the library; a lemma's centuries are on the Lemma
+  screen, which the page links to.
+
+**A click on a label narrows.** On every hit, and on every Concordance
+line, the language, date, kind and place labels are links: a click keeps
+only the results that share it — the language or language stage, the
+century (or the years, when the date spans more than one), the kind of
+text, the place — with the other filters kept. The small arrow ↗ beside
+the language and the place opens its card on the Languages or Places
+screen. A place in another role (a letter's sender's place) is not where
+the text was written or found, so it is not a filter.
 
 ### Read
 
@@ -409,7 +437,10 @@ language or a source narrows to it. *Before* and *After* order the lines
 by the neighbouring word; the lines come a page at a time, and the shown
 lines can be saved as a file (tab-separated, with each line's address,
 language, date, source and licence). Each keyword opens its passage in
-Read.
+Read. The filters are the Search screen's, for the words and for a lemma
+alike: language, source, years, century, place, kind of text and part of
+the library; a click on a line's language, date, kind or place label
+narrows the lines to it, from their first page.
 
 The **Language** box, on this screen and on Search, takes a language code
 (`lat`, `grc`) or a language with its stage (`lat:med` Medieval Latin,
@@ -774,6 +805,7 @@ command, and the command shown is the nearest that gives the same texts:
 | A page of a long Han reading list | lists every character at once |
 | A Descent node opened (*+N more*) or *Draw from this entry* | prints the line of descent as text, from every entry that names the word |
 | The first cognate sets of a long list (Witnesses) | prints every verse and root found, up to 200 at once |
+| *How many, by century* on Search | gives the table from `nabu vocab --by-century`; the command shown prints the concordance's lines |
 
 ## Stop it
 

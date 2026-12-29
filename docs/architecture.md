@@ -1252,8 +1252,10 @@ reader-side twin of §9 and adds no engine of its own.
   go through the lookup.
 - **The concordance screen** (`#concord`) asks nabu_concord on
   `/api/concord`, which passes the reader's arguments only — `query` or
-  `lemma`, `lang`, `source`, `from`/`to`/`century`, `sort`, `limit`,
-  `offset` (never `include_restricted`, `sample`, `format`, `license`).
+  `lemma`, `lang`, `source`, `from`/`to`/`century`, `place`, `kind`,
+  `tier`, `sort`, `limit`, `offset`, and `by_century` for the Search
+  screen's count by century (never `include_restricted`, `sample`,
+  `format`, `license`).
   The lines are one CSS grid of four columns (before · keyword · after ·
   label), so the keyword column lines up down the page; each context is a
   flex cell anchored on the keyword's side and clipped on its far side. A
@@ -1271,6 +1273,19 @@ reader-side twin of §9 and adds no engine of its own.
   the shown lines in the page (a Blob download; the server writes
   nothing). Each line carries the label strip (`labelStrip`) from the row's label
   fields — the search hit's: date, names, family, lect, kind, place.
+- **The search screen's controls** (`#search`): `/api/search` passes
+  `query` or `lemma`, `lang`, `source`, `from`/`to`/`century`, `place`,
+  `kind`, `tier`, `limit`, `offset`, `total` and `count`. *How many* asks
+  `count`; *how many, by century* asks nabu_concord's `by_century` on
+  `/api/concord` (a text query only — a lemma's centuries are the lemma
+  screen's). On a search hit and a concordance line, `labelStrip(record,
+  narrow)` makes the language, date, kind and place labels links to the
+  same screen with that filter set (`lang` the lect or language, the date
+  as its one `century` or its `from`/`to` span, `kind` the first kind,
+  `place` the provenance name — a role place stays plain); a small arrow
+  beside the language and the place opens its card. Every route is called
+  by a screen: the `works` and `status` routes no screen called were
+  dropped.
 - **The lemma screen** (`#lemma`) asks nabu_lemma on `/api/lemma`, which
   passes `lemma`, `language` and `earliest` only. The card draws first
   (rollup reads, milliseconds); the earliest passages come in a second

@@ -104,11 +104,23 @@ changes as you go, so a search or a passage can be bookmarked.
 
 Words, a phrase in double quotes, or the start of a word with `*`, across
 every text held. Accents are optional (μηνιν finds μῆνιν). Narrow by
-language, source and years; each hit names its work, date, source and
-licence, and opens in Read. Every word given must be in the passage; a
-hit names the words that stand beyond the lines it shows.
+language, source, years or one century, place, kind of text and the part
+of the library (the core, the default; the printed books of 1500–1800;
+or everything held); each hit names its work, date, source and licence,
+and opens in Read. Every word given must be in the passage; a hit names
+the words that stand beyond the lines it shows.
 
-![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, then the four matches, the words found highlighted — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source, and the count above them naming the part of the library searched]({{ '/assets/img/server/search.png' | relative_url }})
+Beside the box, choose *the words* or *every form of a lemma* (pietas
+finds pietatis and pietate in the annotated texts), and *the passages*,
+*how many* (every match counted) or *how many, by century*: the dated
+documents holding the words, century by century, and for one word the
+rate per million words of each century, drawn as a bar. A click on a
+hit's language, date, kind or place keeps only the hits that share it;
+the small arrow beside the language and the place opens its card.
+
+![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the choices of the words or a lemma and of the passages or a count beside the box, the filters by language, source, years, century, place, kind and part of the library under it, the command that gives the same answer in a terminal, then the four matches, the words found highlighted — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source, and the count above them naming the part of the library searched]({{ '/assets/img/server/search.png' | relative_url }})
+
+![The Search screen counting by century: Latin pietas, 2,365 dated documents holding it, then the table from the 6th century BCE to the 21st century CE — documents, matching words and the rate per million words for each century, with a bar beside each — and the line saying how the rate is counted]({{ '/assets/img/server/search-by-century.png' | relative_url }})
 
 ### Read
 
@@ -273,7 +285,10 @@ neighbours either side. Match the spelling you type, or every form of a
 dictionary word. The matches are counted by language, century and
 source above the lines; order them by the word before or after; page
 through them; save the shown lines as a file with each line's address,
-date, source and licence.
+date, source and licence. The filters are the Search screen's, for a
+word and a lemma alike — language, source, years, century, place, kind
+of text and part of the library — and a click on a line's language,
+date, kind or place label narrows the lines to it.
 
 The **Language** box (here and on Search) takes a language code such as
 `lat`, or a language with its stage such as `lat:med` for Medieval
@@ -285,7 +300,7 @@ cannot be shown in its line is listed apart with a link to read it
 whole, never drawn as a line, and a sentence says how many matches the
 page leaves out because their licence keeps them to private research.
 
-![The Concordance screen: the Latin word pietas in the Perseus Latin texts, the command that gives the same answer in a terminal under the form, the 332 matches counted by language, century and source, then the lines in corpus order, the keyword in a column of its own and each line's labels beneath it]({{ '/assets/img/server/concordance.png' | relative_url }})
+![The Concordance screen: every form of the Latin lemma pietas in the 1st century CE, the filters by language, source, years, century, place, kind, part of the library and order under the form, the command that gives the same answer in a terminal, the 452 matches counted by language, century and source, then the lines in corpus order — pietatis, pietate, pietas in the Appendix Vergiliana and Curtius — the keyword in a column of its own and each line's labels beneath it]({{ '/assets/img/server/concordance.png' | relative_url }})
 
 ### Descent
 

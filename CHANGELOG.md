@@ -25,6 +25,16 @@ Changes merged from 2026-11-25 to 2026-12-28.
   its lemma at the line's end. `--lemma FORM` keeps that word's tokens in
   the sense and names the other words the sense is cited through; a name
   that names several senses is answered with their ids.
+- **Nabu Server: Search and Concordance.** Both screens offer the part of
+  the library (core, the printed books of 1500–1800, or everything), a
+  century, a place and a kind of text; Search adds every form of a lemma
+  and shows the passages, how many (`search --count`) or how many by
+  century with the rate per million words (`vocab --by-century`); the
+  Concordance takes these filters for a lemma as for a word. A click on a
+  result's language, date, kind or place label keeps only the results
+  that share it; an arrow beside the language and the place opens its
+  card. The server's two routes no screen called (works, status) are
+  gone, and the command shown for a count carries no page size.
 
 ### Added on 2026-12-28
 
