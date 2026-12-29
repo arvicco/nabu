@@ -20,7 +20,7 @@ module Nabu
         "names the seed used). `format` (csv|jsonl) adds the rows serialized under `export`. " \
         "Every payload carries a `manifest` (query, filters, library state, total, date) for " \
         "citing the concordance. Filters as nabu_search: lang, license, source, axis, from/to/" \
-        "century, date_basis, place, script, kind, facets, lect — with query and lemma alike " \
+        "century, date_basis, place, script, kind, facets, lect, loans — with query and lemma alike " \
         "(on a lemma, as on nabu_search's lemma lane). Context is trimmed to `width` characters per side (default " \
         "#{CONCORD_DEFAULT_WIDTH}, max #{CONCORD_MAX_WIDTH}; … marks clipped context). Bounded " \
         "(default #{CONCORD_DEFAULT_LIMIT}, max #{CONCORD_MAX_LIMIT}) with an honest 'showing k' " \
@@ -32,7 +32,7 @@ module Nabu
 
       # The document filters nabu_concord shares with nabu_search — the
       # same argument schema, the same resolution helpers and refusals.
-      CONCORD_FILTER_ARGS = %i[source axis tier from to century date_basis place script kind facets lect].freeze
+      CONCORD_FILTER_ARGS = %i[source axis tier from to century date_basis place script kind facets lect loans].freeze
 
       # The filters the per-century view composes with (Query::Century).
       BY_CENTURY_FILTERS = %w[lang license from to century place].freeze
@@ -182,7 +182,8 @@ module Nabu
         facets = (search_facets(args) || {}).merge(kind ? { "kind" => kind } : {})
         lect, lects = search_lect(args)
         filters = { from: from, to: to, place: place, date_basis: search_date_basis(args),
-                    script: search_script(args), facets: (facets unless facets.empty?), lect: lect }
+                    script: search_script(args), facets: (facets unless facets.empty?), lect: lect,
+                    loans: string_arg(args, "loans") }
         [filters, lects]
       end
 

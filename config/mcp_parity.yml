@@ -60,9 +60,6 @@ gaps:
   nabu_search:
     cli:
       sign: the cuneiform sign filter, not yet a tool argument
-      within: the sign filter's scope, not yet a tool argument
-      exact: the sign filter's exact form, not yet a tool argument
-      word: the sign filter's whole-word form, not yet a tool argument
       signset: sign-coverage graded search, not yet a tool argument
       max_foreign: sign-coverage graded search, not yet a tool argument
       min_chars: sign-coverage graded search, not yet a tool argument
@@ -70,9 +67,7 @@ gaps:
       radical: the Han character filters, not yet tool arguments
       strokes: the Han character filters, not yet tool arguments
       char_component: the Han character filters, not yet tool arguments
-      gold_only: the verified-lemma filter, not yet a tool argument
       withdrawn: shows withdrawn passages, an owner's stewardship view
-      loans: the loan-origin filter, not yet a tool argument
       type: the inscription-type shorthand for a facet; the tool's facets argument asks the same
       province: the province shorthand for a facet; the tool's facets argument asks the same
       material: the material shorthand for a facet; the tool's facets argument asks the same
@@ -96,7 +91,6 @@ gaps:
       parallel_lang: the command takes the language as the value of --parallel itself
   nabu_concord:
     cli:
-      loans: the loan-origin filter, not yet a tool argument
       type: the inscription-type shorthand for a facet; the tool's facets argument asks the same
       out: writes the lines to a file; the tool's format argument returns them inline
     tool:

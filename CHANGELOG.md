@@ -277,7 +277,9 @@ licence), and every screen prints the equivalent `nabu` command.
   `nabu_person` (the person card) and `nabu_kind` (the kinds of document
   held).
 - `nabu_search` gains `scan`, `count`, `offset`, `total` and `tier`, and
-  returns `form_of` and an author per hit.
+  the command line's `exact`, `word`, `gold_only`, `loans` and `within`
+  (`nabu_concord` takes `loans` too); it returns `form_of` and an author
+  per hit.
 - `nabu_show` gains `author`, `license`, `upstream`, `works`, `context`,
   the citation text and a `document_url`.
 - `nabu_define` gains `root`, `scheme`, `meaning`, `stages` and the

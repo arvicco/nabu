@@ -7,7 +7,8 @@ read by urn, concordance, cross-source alignment, dictionary lookup, the
 reconstruction walk, intertext (quotation/echo finding), cognates-in-parallel,
 the mined links graph, the place desk, the character card, the cuneiform
 sign desk, the reference normalizer, passages naming a person, the lemma
-card, collocates, keywords, frequency lists, browsing documents, authors, works and the sources, the language desk, and coverage —
+card, collocates, keywords, frequency lists, browsing documents, authors, works and the sources, the language desk,
+a text's vocabulary, the person desk, the kinds of document held, and coverage —
 so a model can look things up in your texts, quote them, and cite them,
 without any ability to change the collection.
 
@@ -212,6 +213,21 @@ absent). When the filter ran, the response carries a present-only
 `word_grain: true`; a non-Tibetan query or an unsynced nabu-data module
 degrades to plain search with a present-only `word_grain_note` mirroring the
 CLI note — never an error.
+
+Optional `exact` and `word` (text search only — refused with `lemma`/`near`/
+`words`, `scan`, `count` and `total`, as the CLI refuses `--exact`/`--word`):
+`exact: true` keeps only hits holding the query's own glyphs (the default
+fold finds 學 for 学; `exact` does not); `word: true` keeps only hits where
+the query lands on a word boundary (ἦ finds ἦ, not ἦμαρ), and is refused for
+spaceless CJK and kana. Optional `gold_only` (with `lemma`, not `near`)
+keeps the gold, hand-verified rows and leaves out the silver and
+equivalence rows. Optional `loans` (with `query`, `lemma` or `near`, and on
+`nabu_concord`) keeps the passages carrying a token borrowed from the code
+(`grc`, `hbo`, `arc`, `lat`, `egy` — the Coptic Scriptorium loan layer).
+Optional `within`, the string `"LAT,LON,KM"` (`"59.86,17.64,50"`), keeps the
+documents whose find-location — the coordinates a source asserts (rundata)
+— lies within the radius; documents without coordinates fall out. Each is
+the CLI's flag of the same name, written in the record's `command`.
 
 Optional document-grain filters (with `query`, `lemma` and `near` alike —
 since the 2026-12-23 bump; before it `lemma`/`near` refused them): a `lemma`
@@ -1576,6 +1592,14 @@ command line gained the options the pages' arguments had lacked:
 `concord --offset`, `show --max-passages`, `char --limit/--offset` for a
 Han reading list, `etym --descent/--entry/--expand` (the line of descent),
 and `list --authors/--works/--author/--offset`.
+The 2026-12-29 bump added three tools — `nabu_vocab`, `nabu_person` and
+`nabu_kind`, the command line's `vocab`, `person` and `kind census` — and
+nabu_search's `exact`, `word`, `gold_only`, `loans` and `within` keys
+(additive — the CLI's flags of the same names, passed through to the
+same query options and refused where the command refuses them: `exact`
+and `word` a plain text query only, not near/words/scan/count/total;
+`gold_only` a lemma page, not near; `within` the string `"LAT,LON,KM"`),
+with `loans` on nabu_concord too.
 Live MCP servers serve the old schema until restarted.
 
 The option-by-option table is generated from the two option lists —

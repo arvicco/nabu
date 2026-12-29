@@ -49,6 +49,7 @@ module Nabu
       KIND = "Document kind, a family prefix (funerary, literary/narrative) or unknown/unmapped."
       FACETS = "{facet: pattern}, all must hold (e.g. {\"genre\": \"hymn%\"})."
       LECT = "Lect id; matches it and every lect under it (lat matches lat:med)."
+      LOANS = "Passages with a word borrowed from this code (grc, hbo, arc, lat, egy)."
       RESTRICTED = "Also serve private/restricted texts; only when the requester will honour the restriction."
       LEMMA_TIER = "gold or silver; `tier` gold/silver is its old name, read for one release."
 
@@ -77,6 +78,9 @@ module Nabu
             meter: "Scanned passages of this meter (H, 'dactylic hexameter'); text search only.",
             meter_pattern: "Scanned passages of this foot pattern; text search only.",
             words: "Tibetan: keep hits that fall on word boundaries.",
+            exact: "Text search: the query's own glyphs, no fold.", word: "Text search: whole words only.",
+            gold_only: "With lemma: gold rows only.", loans: LOANS,
+            within: "\"LAT,LON,KM\": documents found within the radius.",
             fuzzy: "Fragment lane: query is a literal fragment (]μηνιν αει[; * anchors it).",
             translations: "Match query against the translations held; hits are the originals.",
             annotations: "Match query against annotation layers (spellings, notes); hits are the passages.",
@@ -127,7 +131,7 @@ module Nabu
             lemma: "Dictionary form; the keyword is each inflected form.",
             lang: LANG_STAGE, license: LICENSE, source: SOURCE, axis: AXIS, from: FROM, to: TO,
             century: CENTURY, date_basis: DATE_BASIS, place: PLACE, script: SCRIPT, kind: KIND,
-            facets: FACETS, lect: LECT,
+            facets: FACETS, lect: LECT, loans: LOANS,
             tier: "Lines and total from core by default; print = the printed books of 1500–1800; all = both.",
             sort: "left1/left2/right1/right2 (word before/after the keyword), date or source.",
             sample: "Draw this many rows at random.",
