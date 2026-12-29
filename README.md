@@ -860,7 +860,7 @@ Nabu has three public siblings:
 | [docs/library.md](docs/library.md) | The shelf map: every corpus with contents, counts, licenses, and research uses. |
 | [docs/axes.md](docs/axes.md) | the research axes: the twenty-four scholarly desks, their personas, and which sources each tags. |
 | [docs/01-concept.md](docs/01-concept.md) | The vision: what Nabu is, workflows, principles, what success looks like. |
-| [docs/mcp.md](docs/mcp.md) | The MCP server: twelve read-only tools, registration recipes, quoting etiquette. |
+| [docs/mcp.md](docs/mcp.md) | The MCP server: its read-only tools, registration recipes, quoting etiquette. |
 | [docs/conventions.md](docs/conventions.md) | Field notes for working with ancient-text corpora (Unicode/NFC, citations, editions, licensing) — start here if you're new to the domain. |
 | [docs/architecture.md](docs/architecture.md) | The design: layer model, adapter contract, store schema, retention machinery. |
 | [docs/02-sources.md](docs/02-sources.md) | The source inventory: every corpus scouted, scored, and license-checked. |
