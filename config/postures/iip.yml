@@ -1,7 +1,10 @@
 sources:
   iip:
     # lect: machine-postured — date-band inference stages the dated
-    # documents onto their code's banded stages; the georgian-old-georgian
+    # documents onto their code's banded stages (the Hebrew stones dated
+    # inside Second Temple Hebrew's band, before 135 CE, take heb:sec — 281
+    # at the 2026-12-28 census; later Hebrew stays bare heb, Rabbinic
+    # Hebrew carrying no band); the georgian-old-georgian
     # rule in config/lect_facet_rules.yml puts the three Georgian stones
     # dated inside Old Georgian's band (475–600) on oge.
     dating: {posture: dated}

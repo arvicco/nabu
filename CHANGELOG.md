@@ -9,6 +9,16 @@ site's News; this file starts with the changes since 1.9.0
 
 Changes merged from 2026-11-25 to 2026-12-28.
 
+### Added on 2026-12-29
+
+- **Three language stages from the registry.** Hebrew inscriptions dated
+  before 135 CE (the Inscriptions of Israel/Palestine and five Hebrew
+  epitaphs and amulets of the Epigraphic Corpus of Georgia) are filed as
+  Second Temple Hebrew (`heb:sec`); the printed Year Books and law books
+  of EEBO-TCP dated 1485–1733 as Law French (`xno:law`). Classical Telugu
+  is now the literary register `te/cls`, no longer a dated stage
+  `te:cls`, so a filter on `te:cls` should read `te/cls`.
+
 ### Added on 2026-12-28
 
 - **The print tier on every lane.** `search --count`, `--scan`, `--near`,
