@@ -74,13 +74,17 @@ Changes merged from 2026-11-25 to 2026-12-28.
   scanned"). A word an edition splits with a line stroke or an editor's
   bracket is found when typed with the stroke, and is one word in the
   index from the next rebuild. `search --lang bo` finds Classical Tibetan
-  and says so.
+  and says so. A phrase typed in Tibetan script is read as its syllables,
+  so the passages that hold it lead the page and the same query gives the
+  same page.
 - **Cards.** The lemma page's earliest passages, the concordance of a Han
   character, the entity card of a common name, `define --long`, the
   language card and list, `vocab`, `info`, `list` and `place` read
   prepared tables or bounded walks; five declared plan faults are gone
   from the plan check. A place held in another role (a letter's sender or
-  destination) is labelled with its role.
+  destination) is labelled with its role. A name's card lists each text
+  once, under the edition a reader can cite, and says in how many other
+  documents it is held.
 - **Dictionaries.** `define --senses` resolves more citations (LSJ 87% of
   a sample where it resolved 72%; Lewis & Short 63% from 55%); "BDB"
   means the full lexicon; a word a dictionary files under another spelling
