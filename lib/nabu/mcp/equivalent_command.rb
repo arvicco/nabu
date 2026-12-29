@@ -338,6 +338,8 @@ module Nabu
         if @args["total"] == true
           note("The command line gives the total when the same search is counted, not beside its hits.")
         end
+        # A count prints no page: no page size, asked or not.
+        options = options.reject { |words| words.first == "--limit" } if @args["count"] == true
         [positional, options]
       end
 

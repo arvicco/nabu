@@ -68,6 +68,14 @@ module MCP
                    build("nabu_concord", { "query" => "arma", "width" => 40 }).command
     end
 
+    # A count prints no page, so it names no page size, asked or not.
+    def test_a_count_names_no_page_size
+      assert_equal "nabu search arma --tier all --count",
+                   build("nabu_search", { "query" => "arma", "count" => true, "tier" => "all" }).command
+      assert_equal "nabu search --lemma pietas --count",
+                   build("nabu_search", { "lemma" => "pietas", "count" => true, "limit" => 20 }).command
+    end
+
     def test_flags_and_facets_map_to_the_commands_switches
       line = build("nabu_search", { "lemma" => "λόγος", "fuzzy" => false, "by_work" => true,
                                     "facets" => { "domain" => "medicine", "genre" => "letter%" } }).command
