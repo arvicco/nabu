@@ -67,6 +67,28 @@ module MCP
       assert_equal "nabu person pna:Aššur-ahu-iddina_1", card["command"]
     end
 
+    # Syriaca's Ephrem cites 245 texts in the authority's order, the
+    # held Hymns on Nisibis at position 133: the card lists the texts a
+    # reader can open first, then the rest, each part in the authority's
+    # order — and the counts stay the whole list's.
+    def test_the_held_texts_are_listed_first
+      texts = Array.new(11) { |i| Nabu::Store::PersonIndex::Text.new(publication: "Mēmrā #{i}", urn: nil) }
+      texts << Nabu::Store::PersonIndex::Text.new(publication: "Hymn 1 on Nisibis", urn: "urn:nabu:oracc:saao:P313428")
+      person = Nabu::Store::PersonIndex::Person.new(
+        authority: "syriaca", person_id: "13", name: "Ephrem", name_han: nil, birth_year: nil,
+        death_year: 373, index_year: nil, dynasty: nil, dynasty_han: nil, female: false,
+        name_keys: [Nabu::Pleiades.name_key("Ephrem")], texts: texts
+      )
+      Nabu::Store::PersonIndex.derive!(@catalog, authority: "syriaca", persons: [person])
+      card = call({ "name" => "syriaca:13" })["cards"].first
+
+      assert_equal 12, card["texts_total"]
+      assert_equal 1, card["texts_held"]
+      assert_equal "Hymn 1 on Nisibis", card["texts"].first["publication"]
+      assert_equal "urn:nabu:oracc:saao:P313428", card["texts"].first["urn"]
+      assert_equal(["Mēmrā 0", "Mēmrā 8"], [card["texts"][1], card["texts"].last].map { |text| text["publication"] })
+    end
+
     def test_a_restricted_text_is_named_as_withheld
       texts = call({ "name" => "pna:Aššur-ahu-iddina_1" })["cards"].first["texts"]
 

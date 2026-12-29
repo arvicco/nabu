@@ -98,6 +98,10 @@ licence), and every screen prints the equivalent `nabu` command.
   IRCyr, IRT, AshLI, ECG, EtruLab, ItAnt, OG(H)AM, RIIG and ArmEpiC. A
   search finds every word it found before: a word with a bracket inside
   is indexed whole. Reaches the library as each source is re-read.
+- **A person card lists the texts you can open first.** `nabu person`
+  and `nabu_person` show the held texts before the bare citations, each
+  part in the authority's order: Ephrem's card (Syriaca, 245 texts) now
+  opens on the Hymns on Nisibis instead of ten unheld hagiographies.
 
 ### Added on 2026-12-28
 

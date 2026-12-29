@@ -89,7 +89,7 @@ module Nabu
         row[:female] = true if card.female
         row[:refs] = card.refs unless card.refs.to_s.strip.empty?
         row[:attributes] = card.attributes if card.attributes && !card.attributes.empty?
-        texts = Array(card.texts)
+        texts = Store::PersonIndex.held_first(card.texts)
         return row if texts.empty?
 
         row.merge(texts_total: texts.size, texts_held: texts.count(&:urn),
@@ -113,7 +113,9 @@ module Nabu
       # urn → { title, language, license_class, source } for the held
       # texts of the cards shown (one query).
       def person_held_documents(catalog, cards)
-        urns = cards.flat_map { |card| Array(card.texts).first(PERSON_TEXTS_SHOWN).filter_map(&:urn) }.uniq
+        urns = cards.flat_map do |card|
+          Store::PersonIndex.held_first(card.texts).first(PERSON_TEXTS_SHOWN).filter_map(&:urn)
+        end.uniq
         return {} if urns.empty?
 
         catalog[:documents].join(:sources, id: Sequel[:documents][:source_id])

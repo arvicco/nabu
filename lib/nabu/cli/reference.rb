@@ -493,12 +493,13 @@ module Nabu
         say "  #{parts.join(' · ')}"
       end
 
-      # The texts lane: how many, how many HELD, then the first few — a
-      # held one with the document it resolved to (10 shown: a render
-      # bound, not a corpus claim).
+      # The texts lane: how many, how many HELD, then the first few, the
+      # held ones first — each with the document it resolved to (10
+      # shown: a render bound, not a corpus claim).
       def print_person_texts(texts, shown_max: 10)
         return if texts.nil? || texts.empty?
 
+        texts = Store::PersonIndex.held_first(texts)
         held = texts.count(&:urn)
         shown = texts.first(shown_max).map do |text|
           text.urn ? "#{text.publication} → #{text.urn}" : text.publication
