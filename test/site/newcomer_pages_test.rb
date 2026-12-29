@@ -59,6 +59,23 @@ module Site
                       "the doors stand before the first section"
     end
 
+    # -- the project family strip ----------------------------------------------
+
+    FAMILY = %w[nabu nabu-lects nabu-places nabu-data nabu-edubba nabu-skill].freeze
+
+    def test_the_family_strip_names_every_repository_on_home_and_about
+      family = YAML.safe_load_file(File.join(SITE, "_data", "family.yml"))
+      repos = family.map { |member| member.fetch("url")[%r{(?:github\.com/arvicco/|arvicco\.github\.io/)([\w-]+)}, 1] }
+      assert_equal FAMILY, repos, "the strip names all six repositories, the skill included"
+      family.each { |member| refute_empty member.fetch("job").strip, "#{member['name']} says what it does" }
+      %w[index.md about.md].each do |page|
+        assert_includes body(page), "{% include family_strip.html %}", "#{page} carries the family strip"
+      end
+      family.each do |member|
+        assert_includes body("about.md"), member.fetch("url"), "About tells #{member['name']} at length"
+      end
+    end
+
     def test_the_sentence_of_corpora_became_a_table_by_field
       home = body("index.md")
       refute_includes home, "the universal\nCDLI catalog of cuneiform"

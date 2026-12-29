@@ -128,6 +128,8 @@ A survey of the collections is given on [The Library]({{ '/library/' | relative_
 page; the full attribution and licensing record is on
 [Sources]({{ '/sources/' | relative_url }}).
 
+{% include family_strip.html %}
+
 ## Recently on the shelves
 
 The latest entries from the [News]({{ '/news/' | relative_url }}) page,
