@@ -4311,7 +4311,7 @@ inverse direction (data_build consuming the rest of Nabu) stays free.
 
 The CONSUMER side (P51-W6, widened P54): the published repo is itself a
 registered `kind: module` source — `nabu sync nabu-data` lands it under
-`canonical/nabu-data/`, and three read seams in shared core consume the
+`canonical/nabu-data/`, and four read seams in shared core consume the
 published files back, all in the same posture (feature-detected at query
 time via `load_default`, absent file = lane off with byte-identical
 behavior, NO catalog table, NO migration — the lila shape):
@@ -4319,8 +4319,9 @@ behavior, NO catalog table, NO migration — the lila shape):
 `Nabu::TibetanWords` (xct/segmentation token counts train the shared-core
 `Nabu::TibetanSegmenter` — promoted out of data_build in P54-1, so it DOES
 participate in the derivation digest — serving `show --segmented` and
-`search --words`), and `Nabu::VerbLemma` (xct/verb-lemma → define's
-Tibetan verb lane).
+`search --words`), `Nabu::VerbLemma` (xct/verb-lemma → define's
+Tibetan verb lane), and `Nabu::LanguageDossiers` (mul/language-dossiers
+→ the language card's overlay, beneath the instance's own curation).
 
 Three of define's whole-file fallbacks — the Sanskrit form→lemma file
 (36 MB), the LiLa lemma bank (`Nabu::Lila`, 72 MB of Turtle) and the

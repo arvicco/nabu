@@ -91,7 +91,8 @@ optional README notes). Builders write their own data files into `out_dir`
 <lang>/<feature>/
   datapackage.json    Frictionless Data Package v2 manifest + nabu block
   *.csv               the data (CLDF nomenclature, see below)
-  languages.csv       ID, Name, Glottocode, ISO639P3code (ID = Nabu's code)
+  languages.csv       ID, Name, Glottocode, ISO639P3code (ID = Nabu's code; the
+                      feature's language, then every code a Language_ID column uses)
   sources.bib         structured citations; keys citable from Source columns
   README.md           title, rationale, maintenance, provenance, fingerprint
 ```
@@ -319,7 +320,7 @@ The first full-corpus re-publication: the complete secular lyric of medieval Gal
 
 **Status**: available · **Tier**: gold-derived · **Anchoring**: document-urn · **Inputs**: —
 
-Publishes the per-document journal behind Nabu's lect facet — ~482K (URN, language-code) → historical-stage assignments (Old vs Neo-Babylonian, Ur III vs OB Sumerian, Vedic vs Classical Sanskrit, ...) with the basis and note in-band per row — the corpus-scale stage stratification no other project publishes; the id grammar and registry are public in nabu-lects (cited). License classes open+attribution only (nc/odbl/research_private slices excluded row-by-row, censused in nabu.eval); CC BY-SA 4.0 — the share-alike carve-out dataset (owner ruling 2026-08-11) carrying the share-alike lanes (edh, aes, ...).
+Publishes the per-document journal behind Nabu's lect facet — every (URN, language-code) → historical-stage assignments (Old vs Neo-Babylonian, Ur III vs OB Sumerian, Vedic vs Classical Sanskrit, ...) with the basis and note in-band per row — the corpus-scale stage stratification no other project publishes; the id grammar and registry are public in nabu-lects (cited). License classes open+attribution only (nc/odbl/research_private slices excluded row-by-row, censused in nabu.eval); CC BY-SA 4.0 — the share-alike carve-out dataset (owner ruling 2026-08-11) carrying the share-alike lanes (edh, aes, ...).
 
 **Maintenance**: re-derive after journal-moving events (a sync wave re-running lect rules, new owner rulings, a rebuild) — the published-slice digest makes an unchanged journal a fingerprint no-op
 
@@ -343,7 +344,7 @@ The BY-SA sense-lane sidecar the P73 sign-table deliberately deferred so its cor
 
 **Status**: available · **Tier**: gold-derived · **Anchoring**: document-urn · **Inputs**: nabu-places
 
-Publishes the compiled doc→place projection behind Nabu's places desk — ~586K (URN, claim) rows, every historical ref spelling (verbatim upstream URLs, multi-URL fields, namespaced mints) folded to clean namespace:id form (pleiades:, tm:, geonames:, cigs:, np:) ready to join gazetteer geometry, with the verbatim upstream name and the Basis (upstream-asserted vs nabu-places-applied) in-band per row. License classes open+attribution only (the iip nc slice excluded row-by-row, censused in nabu.eval); CC BY-SA 4.0 — the share-alike carve-out of 2026-08-11 (edh/aes/elephantine/ceipom share-alike lanes and the conservative tm:-index inheritance ride inside it).
+Publishes the compiled doc→place projection behind Nabu's places desk — one row per (URN, claim), every historical ref spelling (verbatim upstream URLs, multi-URL fields, namespaced mints) folded to clean namespace:id form (pleiades:, tm:, geonames:, cigs:, np:) ready to join gazetteer geometry, with the verbatim upstream name and the Basis (upstream-asserted vs nabu-places-applied) in-band per row. License classes open+attribution only (the iip nc slice excluded row-by-row, censused in nabu.eval); CC BY-SA 4.0 — the share-alike carve-out of 2026-08-11 (edh/aes/elephantine/ceipom share-alike lanes and the conservative tm:-index inheritance ride inside it).
 
 **Maintenance**: re-derive after place-moving events (a sync wave, a nabu-places registry sync + apply, a rebuild) — the published-slice digest makes an unchanged projection a fingerprint no-op
 
@@ -359,7 +360,7 @@ Publishes every place the catalog's documents reference as an LPF v1.3 FeatureCo
 
 **Status**: available · **Tier**: gold-derived · **Anchoring**: document-urn · **Inputs**: —
 
-Publishes the dating layer behind Nabu's timeline — ~700K dated documents as normalized signed year spans (negative = BCE) with the VERBATIM upstream dating string riding every row, so each normalization is checkable against its source. License classes open+attribution only — the nc slices AND the rundata ODbL lane (a copyleft class of its own) are excluded row-by-row, censused in nabu.eval; CC BY-SA 4.0 — the share-alike carve-out (2026-08-11) carrying the share-alike lanes (edh, tla-hf, aes, ...).
+Publishes the dating layer behind Nabu's timeline — the dated documents as normalized signed year spans (negative = BCE) with the VERBATIM upstream dating string riding every row, so each normalization is checkable against its source, and the class of each date (composition, artifact or print edition) beside it. License classes open+attribution only — the nc slices AND the rundata ODbL lane (a copyleft class of its own) are excluded row-by-row, censused in nabu.eval; CC BY-SA 4.0 — the share-alike carve-out (2026-08-11) carrying the share-alike lanes (edh, tla-hf, aes, ...).
 
 **Maintenance**: re-derive after dating-moving events (sync waves, infer-dates rule changes — the regnal-precision upgrade ruled 2026-08-11 lands here on its next build); the published-slice digest makes an unchanged projection a fingerprint no-op
 
@@ -490,8 +491,8 @@ Maps every lemmatized Ancient Greek word form of the GLAUx corpus (8th c. BC –
 Since P51-W6 the published repo is also a REGISTERED SOURCE (`nabu-data`
 in config/sources/, `kind: module` — docs/02-sources.md row 141): `nabu
 sync nabu-data` clones the publication back under `canonical/nabu-data/`
-through the sanctioned GitFetch gateway, where THREE read seams consume
-it (P54 widened the original one):
+through the sanctioned GitFetch gateway, where FOUR read seams consume
+it (P54 widened the original one; the language overlay came later):
 
 - **`Nabu::FormLemma`** serves the `san/form-lemma` table to `nabu
   define`'s Sanskrit query expansion (P51-W6).
@@ -501,8 +502,11 @@ it (P54 widened the original one):
 - **`Nabu::VerbLemma`** serves the `xct/verb-lemma` paradigm table to
   define's Tibetan verb lane — a queried tense stem reaches its lemma's
   dictionary entry, suppletion included (P54-3).
+- **`Nabu::LanguageDossiers`** reads the `mul/language-dossiers` overlay
+  back for the language card, beneath the instance's own curation and
+  above the canonical reference.
 
-All three share the FormLemma posture: feature-detected at query time,
+All four share the FormLemma posture: feature-detected at query time,
 absent file = lane off with byte-identical behavior, no catalog table, no
 migration. The remaining features are single-truth PROJECTIONS — their
 internal consumers read the same upstream truth the builders flatten
