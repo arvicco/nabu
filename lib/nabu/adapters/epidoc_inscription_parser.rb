@@ -47,7 +47,9 @@ module Nabu
     # - choice → corr > reg > lem > expan; expan/abbr/ex read expanded;
     #   <am> (the abbreviation mark) drops; a bare <orig> outside a choice
     #   is KEPT (the letters-only edited text).
-    # - supplied/unclear read through and count; gap → "[…]"; del → ⟦…⟧;
+    # - supplied prints in the Leiden brackets of its reason (lost → [ ],
+    #   omitted → ⟨ ⟩: CelticLeiden::SuppliedBrackets) and counts;
+    #   unclear reads through and counts; gap → "[…]"; del → ⟦…⟧;
     #   surplus → {…}; space → " ".
     # - DROP: note, bibl, figure, desc, rdg, certainty, am, head (an
     #   edition's own "Text" label, never the inscription).
@@ -365,6 +367,7 @@ module Nabu
           @block = 1
           @lb_ordinal = 0
           @whole = { buffer: +"", gaps: [], supplied: 0, unclear: 0, cancelled: false, language: nil }
+          @brackets = CelticLeiden::SuppliedBrackets.new
         end
 
         def edition(node, segment:)
@@ -429,7 +432,7 @@ module Nabu
           when "space" then emit(" ")
           when "l" then verse_line(node)
           when "w" then word(node)
-          when "supplied" then counted(node, :supplied)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :unclear)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
@@ -444,9 +447,8 @@ module Nabu
         def emit(text)
           return if text.empty?
 
-          @whole[:buffer] << text
+          @brackets.append(text, @current&.[](:buffer), @whole[:buffer])
           @whole[:language] ||= language unless text.strip.empty?
-          @current[:buffer] << text if @current
           @words.last[:form] << text unless @words.empty?
           count_certainty(text)
         end
@@ -518,6 +520,12 @@ module Nabu
           @whole[:buffer] << text
           @current[:buffer] << text if @current
           @words.last[:form] << text unless @words.empty?
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :supplied)
+          @brackets.leave(@current&.[](:buffer), @whole[:buffer])
         end
 
         def counted(node, kind)

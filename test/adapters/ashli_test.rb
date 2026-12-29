@@ -48,7 +48,7 @@ class AshliTest < Minitest::Test
   def test_brickstamp_lines_and_consular_date
     document = parse("urn:nabu:ashli:an_1872_1489")
     assert_equal "lat", document.language, "edition xml:lang=\"Latn\" reads as Latin"
-    assert_equal ["Doliare ex figlinis Anterotis Caesaris nostri servi", "Paetino et Aproniano", "consulibus"],
+    assert_equal ["Doliare ex figlinis Anterotis Caesaris [nostri servi]", "Paetino et Aproniano", "consulibus"],
                  document.map(&:text)
     assert_equal 123, document.metadata.dig("date", "not_before")
     assert_equal 123, document.metadata.dig("date", "not_after")
