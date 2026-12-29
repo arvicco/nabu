@@ -103,7 +103,7 @@ class RiigEpidocParserTest < Minitest::Test
                  "explicit <space/> divides words inside <w>; pretty-print whitespace strips"
     greek = document.find { |p| p.urn == "urn:nabu:riig:gar-10-03:MLE-1-a:2" }
     assert_equal "xtg-Grek", greek.language
-    assert_equal "[…] βρατουδεκαντεν", greek.text
+    assert_equal "[…] [βρατουδεκ]αντεν", greek.text
     assert_equal 9, greek.annotations.dig("leiden", "supplied_chars")
   end
 

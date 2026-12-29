@@ -44,6 +44,7 @@ class CelticLeidenTest < Minitest::Test
 
   def test_other_reasons_read_through
     assert_equal "ab", render("a", [:supplied, "subaudible", "b"])
+    assert_equal "ab", render("a", [:supplied, "undefined", "b"]), "letters an earlier editor saw"
   end
 
   def test_the_bracket_never_opens_or_closes_on_whitespace
@@ -74,5 +75,12 @@ class CelticLeidenTest < Minitest::Test
     assert_equal "ב4 למלך", render("ב", [:supplied, "lost", "4"], " למלך")
     assert_equal "10", render([:supplied, "lost", "1"], "0")
     assert_equal "[1] 0", render([:supplied, "lost", "1"], " 0")
+  end
+
+  # A private-use letter (AIO writes Attic signs so) is a word character
+  # to the index's tokenizer but not a letter the bracket join reads.
+  def test_no_bracket_splits_a_word_at_a_private_use_letter
+    assert_equal "δ\u{E000}μος", render("δ\u{E000}", [:supplied, "lost", "μος"])
+    assert_equal "δὲ\u{E000}ναι", render("δ", [:supplied, "lost", "ὲ\u{E000}"], "ναι")
   end
 end

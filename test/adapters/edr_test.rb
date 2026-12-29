@@ -142,10 +142,10 @@ class EdrTest < Minitest::Test
     assert_equal "grc", document.language,
                  "the root TEI xml:lang says \"la\" on every record — the edition div is the truth"
     assert_equal (1..8).map { |n| "urn:nabu:edr:edr125195:#{n}" }, document.map(&:urn)
-    assert_equal "Τῇδε θανόντα", document.first.text
+    assert_equal "[Τῇδε θανόντα]", document.first.text
     assert_equal "λεία Νεῖλον τὸν ἀσ", document.to_a[3].text,
                  "a corr-only <choice> (no sic branch) still reads corr"
-    assert_equal "κερὸν παρὰ Λήθην", document.to_a.last.text
+    assert_equal "[κερὸ]ν παρὰ Λήθην", document.to_a.last.text
     document.each { |passage| assert_equal "grc", passage.language }
     assert_equal 11, document.first.annotations["leiden"]["supplied_chars"]
     refute metadata_has_date?(document), "an empty origDate mints no date key"
@@ -184,7 +184,7 @@ class EdrTest < Minitest::Test
                  "the urn; textpart 1's empty trailing <lb n=\"7\"/> and textpart 2's empty " \
                  "<lb n=\"1\"/> mint nothing"
     assert_equal "[…]um sibi et Lucio C[…].", document.to_a.last.text
-    assert_equal "Cornelia", document.to_a[1].text
+    assert_equal "[Co]rnelia", document.to_a[1].text
     leiden = document.to_a[1].annotations["leiden"]
     assert_equal 2, leiden["supplied_chars"]
     assert_equal 1, leiden["unclear_chars"]

@@ -65,7 +65,7 @@ module Nabu
     #   the expanded reading (the IIP policy). A small residue of converter
     #   mis-nestings (aEDR200012: an <am> swallowing following prose) reads
     #   imperfectly either way and is left as upstream wrote it.
-    # - supplied/unclear read through and count; gap → "[…]" with
+    # - supplied (in Leiden brackets: SuppliedBrackets)/unclear read through and count; gap → "[…]" with
     #   reason/quantity/extent/unit riding annotations; del → ⟦…⟧ +
     #   cancelled; surplus → {…}; g/hi/name keep their text (EDR spells
     #   symbols out: <g type="mulieris">mulieris</g> — the ((mulieris))
@@ -359,6 +359,7 @@ module Nabu
 
         def initialize
           @raw_lines = []
+          @brackets = CelticLeiden::SuppliedBrackets.new
           @current = nil
           @path = []
           @supplied_depth = 0
@@ -393,7 +394,7 @@ module Nabu
           when "choice" then choice(node)
           when "lb" then start_line(node)
           when "gap" then gap(node)
-          when "supplied" then counted(node, :@supplied_depth)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :@unclear_depth)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
@@ -428,7 +429,7 @@ module Nabu
         def emit(text)
           return if @current.nil? || text.empty?
 
-          @current[:buffer] << text
+          @brackets.append(text, @current[:buffer])
           count_certainty(text)
         end
 
@@ -468,6 +469,12 @@ module Nabu
 
           emit_marker(CelticLeiden::GAP_MARKER)
           @current[:gaps] << CelticLeiden.gap_annotation(node)
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :@supplied_depth)
+          @brackets.leave(@current&.[](:buffer))
         end
 
         def counted(node, variable)

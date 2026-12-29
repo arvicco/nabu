@@ -57,7 +57,7 @@ module Nabu
     #
     # - choice → corr > sic (1,864 choices, all but one corr-only).
     # - expan reads abbr+ex expanded ("dep(ositio)" reads "depositio").
-    # - supplied/unclear read through and count; gap → "[…]" with
+    # - supplied (in Leiden brackets: SuppliedBrackets)/unclear read through and count; gap → "[…]" with
     #   reason/quantity/extent/unit riding annotations; del → ⟦…⟧ +
     #   cancelled; surplus → {…}; hi (rend="ligature") keeps its text.
     # - <g type="descriptive">avis cum palma</g> (12,054) is the EDITOR'S
@@ -431,6 +431,7 @@ module Nabu
 
         def initialize
           @raw_lines = []
+          @brackets = CelticLeiden::SuppliedBrackets.new
           @current = nil
           @path = []
           @supplied_depth = 0
@@ -467,7 +468,7 @@ module Nabu
           when "lb" then start_line(node)
           when "gap" then gap(node)
           when "g" then symbol(node)
-          when "supplied" then counted(node, :@supplied_depth)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :@unclear_depth)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
@@ -495,7 +496,7 @@ module Nabu
         def emit(text)
           return if @current.nil? || text.empty?
 
-          @current[:buffer] << text
+          @brackets.append(text, @current[:buffer])
           count_certainty(text)
         end
 
@@ -539,6 +540,12 @@ module Nabu
 
           emit_marker("#{EdbEpidocParser::SYMBOL_OPEN}#{description}#{EdbEpidocParser::SYMBOL_CLOSE}")
           @symbols << description unless @symbols.include?(description)
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :@supplied_depth)
+          @brackets.leave(@current&.[](:buffer))
         end
 
         def counted(node, variable)

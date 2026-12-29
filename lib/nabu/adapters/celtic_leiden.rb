@@ -44,17 +44,15 @@ module Nabu
 
       # <supplied @reason> → the Leiden brackets the print edition sets the
       # letters in (Krummrey–Panciera 1980; the EpiDoc guidelines' table):
-      # lost (and no reason, or "undefined") → [ ], omitted by the carver →
-      # ⟨ ⟩. Other reasons (subaudible, explanation) read through unmarked.
-      SUPPLIED_MARKS = {
-        "lost" => %w[[ ]].freeze, "undefined" => %w[[ ]].freeze, "omitted" => %w[⟨ ⟩].freeze
-      }.freeze
+      # lost → [ ], omitted by the carver → ⟨ ⟩. Other reasons read through
+      # unmarked: subaudible and explanation are not restorations, and
+      # "undefined" is EDR's and EDB's mark for letters an earlier editor
+      # saw that are now gone (evidence="previouseditor", 17,636 in EDR's
+      # third volume alone), which Leiden underlines rather than brackets.
+      SUPPLIED_MARKS = { "lost" => %w[[ ]].freeze, "omitted" => %w[⟨ ⟩].freeze }.freeze
 
       # The bracket pair for a <supplied> element, or nil.
-      def self.supplied_marks(node)
-        reason = node["reason"].to_s.strip
-        SUPPLIED_MARKS[reason.empty? ? "lost" : reason]
-      end
+      def self.supplied_marks(node) = SUPPLIED_MARKS[node["reason"].to_s.strip]
 
       # The bracket state of one walk, which appends the reading text to
       # the walker's line buffers. Only the OUTERMOST <supplied> is marked.
@@ -71,9 +69,14 @@ module Nabu
       # The index joins a word across a bracket only between letters
       # (Normalize.join_split_words), so a restoration whose bracket would
       # stand between a letter and a digit or between two digits (ב[4],
-      # [1]0) is left unmarked: the word must index as it did before.
+      # [1]0, or beside a private-use letter such as AIO's Attic signs,
+      # which the index's tokenizer keeps inside a word) is left unmarked:
+      # the word must index as it did before.
       class SuppliedBrackets
-        TOKEN_CHAR = /[\p{L}\p{M}\p{N}]/
+        # Anything but whitespace and punctuation may sit inside an indexed
+        # word (the tokenizer keeps private-use letters and some symbols —
+        # I.Sicily's 𐆠 — inside one), so only those two count as free seams.
+        TOKEN_CHAR = /[^\s\p{P}\p{Z}]/
         JOINABLE_BEFORE = /[\p{L}\p{M}]/
         JOINABLE_AFTER = /\p{L}/
 
@@ -91,6 +94,7 @@ module Nabu
         # front of its first non-blank character.
         def append(text, *buffers)
           buffers = buffers.compact
+          return if buffers.empty?
           return buffers.each { |buffer| buffer << text } unless text.match?(/\S/)
 
           outer = @stack.first
@@ -105,12 +109,14 @@ module Nabu
         end
 
         # Leaving a <supplied> element: its closing bracket goes into each
-        # of +buffers+ ahead of their trailing whitespace.
+        # of +buffers+ ahead of their trailing whitespace — or, when the
+        # walker holds no line any more, into the buffers it opened in.
         def leave(*buffers)
           entry = @stack.pop
-          return unless entry&.dig(:opens)
+          return @closed = nil unless entry&.dig(:opens)&.any?
 
           buffers = buffers.compact
+          buffers = entry[:opens].map(&:first) if buffers.empty?
           closes = buffers.map do |buffer|
             at = buffer.length - buffer[/\s*\z/].length
             buffer.insert(at, entry[:marks].last)
@@ -152,7 +158,7 @@ module Nabu
           return unless @closed[:closes].all? { |buffer, _| buffer.length == @closed[:lengths][closes_index(buffer)] }
 
           buffer, at = @closed[:closes].first
-          return unless splits?(buffer[at - 1], text[0])
+          return unless at.positive? && splits?(buffer[at - 1], text[0])
 
           @closed[:closes].each { |closing, position| closing.slice!(position) }
           @closed[:opens].each { |opening, position| opening.slice!(position) }

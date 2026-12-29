@@ -44,7 +44,7 @@ class AioRecordParserTest < Minitest::Test
     assert_equal "urn:nabu:aio:2103:p1:1", first.urn
     assert_equal "ἐπὶ ἄρχοντος Κλαυδίου Ἡρακλεί", first.text, "expan reads abbr+ex expanded"
     fifth = document.passages[4]
-    assert_equal "καὶ συστάται αὑτοὺς ἀνέ", fifth.text
+    assert_equal "καὶ συστάται αὑτο[ὺ]ς ἀνέ", fifth.text
     assert_equal "5", fifth.annotations["line"], "upstream's own <lb n=\"5\"/> label rides the annotation"
     assert_equal({ "supplied_chars" => 1 }, fifth.annotations["leiden"])
     assert_equal({ "n" => "1" }, first.annotations["textpart"])

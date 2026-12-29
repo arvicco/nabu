@@ -47,7 +47,7 @@ module Nabu
     #
     # == Text policy (CelticLeiden)
     #
-    # supplied/unclear read through and count; gap → "[…]"; del → ⟦…⟧;
+    # supplied (in Leiden brackets: SuppliedBrackets)/unclear read through and count; gap → "[…]"; del → ⟦…⟧;
     # surplus → {…}; space → one space; choice → corr > reg > lem > expan >
     # first; expan reads abbr+ex; DROP bibl/figure/desc/rdg/certainty/am.
     # Notes: a footnote marker (<note type="footnote">1</note>) never
@@ -414,6 +414,7 @@ module Nabu
           @language = language
           @translation = translation
           @raw_lines = []
+          @brackets = CelticLeiden::SuppliedBrackets.new
           @current = nil
           @pending_label = nil
           @path = []
@@ -453,7 +454,7 @@ module Nabu
           when "milestone" then milestone(node)
           when "gap" then gap(node)
           when "space" then emit_marker(" ")
-          when "supplied" then counted(node, :@supplied_depth)
+          when "supplied" then supplied(node)
           when "unclear" then counted(node, :@unclear_depth)
           when "del" then wrapped(node, CelticLeiden::CANCELLATION_OPEN, CelticLeiden::CANCELLATION_CLOSE)
           when "surplus" then wrapped(node, CelticLeiden::SURPLUS_OPEN, CelticLeiden::SURPLUS_CLOSE)
@@ -476,7 +477,7 @@ module Nabu
           return if @current.nil? && text.strip.empty?
 
           open_line
-          @current[:buffer] << text
+          @brackets.append(text, @current[:buffer])
           count_certainty(text)
         end
 
@@ -558,6 +559,12 @@ module Nabu
         def gap(node)
           emit_marker(CelticLeiden::GAP_MARKER)
           @current[:gaps] << CelticLeiden.gap_annotation(node)
+        end
+
+        def supplied(node)
+          @brackets.enter(node)
+          counted(node, :@supplied_depth)
+          @brackets.leave((@current || @raw_lines.last)&.[](:buffer))
         end
 
         def counted(node, variable)

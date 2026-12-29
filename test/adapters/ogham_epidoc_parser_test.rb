@@ -143,7 +143,7 @@ class OghamEpidocParserTest < Minitest::Test
     assert_equal 1, document.size
     passage = document.first
     assert_equal "urn:nabu:ogham:i-wat-042:text", passage.urn
-    assert_equal "ᚉᚒᚅᚐᚅᚓᚈᚐᚄ ᚋᚐᚊᚔ ᚋᚒᚉᚑᚔ ᚅᚓᚈᚐᚄᚓᚌᚐᚋᚑᚅᚐᚄ", passage.text
+    assert_equal "ᚉᚒᚅ[ᚐ]ᚅᚓᚈᚐᚄ ᚋᚐᚊᚔ ᚋᚒᚉ[ᚑᚔ] ᚅᚓᚈᚐᚄᚓᚌᚐᚋᚑᚅᚐᚄ", passage.text
     assert_equal 3, passage.annotations.dig("leiden", "supplied_chars"), "ᚐ + ᚑᚔ read through, counted"
   end
 
