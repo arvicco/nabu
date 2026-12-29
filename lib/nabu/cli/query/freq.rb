@@ -26,8 +26,12 @@ module Nabu
       document's from its passages' lemmas (exact; one attestation per lemma
       per passage). --tier gold|silver reads one grade.
 
-      A text held in several sources is counted in each of them; --source
-      reads one.
+      Each word is shown as the passages read write it most often. A
+      language's list counts a text once: another edition of a work, or a
+      treebank's copy of a sentence held elsewhere, is left out (where the
+      list of copies is built); --source or a URN reads every passage of
+      that holding. A language's size is exact where the prepared word
+      counts are built, else estimated and said so.
 
       Examples:
         nabu freq --lang grc --lemma
@@ -63,7 +67,7 @@ module Nabu
 
         say "frequency list of #{record['scope']} — #{record['unit']}"
         say "  #{freq_counted_line(record)}"
-        say "  copies: a text held in several sources is counted in each of them — --source SLUG reads one"
+        say "  copies: #{record['copies']}"
         say ""
         print_freq_table(record)
         say ""

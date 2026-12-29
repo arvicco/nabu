@@ -80,7 +80,11 @@ module Nabu
         @fulltext[Store::GlossLineIndex::SCOPE_TABLE].order(:slug).select_map(%i[slug passages])
       end
 
-      def run(query, lang: nil, license: nil, source: nil, sources: nil, limit: 20)
+      # +exclude_sources+ (slugs) leaves those sources out inside the MATCH
+      # — `NOT source : (…)`: the index tier's core read of a lane holding
+      # print sources (TierScope.scoped_read), the few left out rather than
+      # every other source named in an OR.
+      def run(query, lang: nil, license: nil, source: nil, sources: nil, limit: 20, exclude_sources: nil)
         raise IndexMissing unless available?
 
         @incomplete_hint = nil
@@ -89,12 +93,19 @@ module Nabu
 
         filters = index_filters(lang, source, sources)
         match = "(#{match}) AND #{filters}" if filters
-        inner_limit = limit * INNER_LIMIT_FACTOR
-        ids = hits(match, inner_limit)
-        rows = catalog_rows(ids, lang: nil, license: license).to_h { |row| [row.fetch(:passage_id), row] }
-        page = ids.filter_map { |id| rows[id] }.first(limit)
-        note_page_completeness(window_exhausted: ids.size >= inner_limit, filters_active: !license.nil?,
-                               page_size: page.size, limit: limit)
+        excluded = Array(exclude_sources)
+        unless excluded.empty?
+          match = "(#{match}) NOT #{column_filter('source', excluded.map { |slug| Store::Indexer.source_token(slug) })}"
+        end
+        # the completed walk (CatalogJoin#walked_page): a page the licence
+        # filter thins is read on until it fills or the matches run out
+        page = walked_page(limit: limit, window: limit * INNER_LIMIT_FACTOR, filtered: !license.nil?,
+                           read: ->(size) { hits(match, size) },
+                           keep: lambda { |slice|
+                             rows = catalog_rows(slice, lang: nil, license: license)
+                                    .to_h { |row| [row.fetch(:passage_id), row] }
+                             slice.filter_map { |id| rows[id] }
+                           })
         build_results(page, terms(query))
       end
 

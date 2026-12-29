@@ -87,9 +87,10 @@ module Nabu
           note: "holdings count live documents whose parsers captured this upstream-asserted " \
                 "Pleiades id (no fuzzy matching anywhere); axis_holdings is the SEPARATE " \
                 "place_ref lane (adapter-asserted + nabu-places registry decisions, both " \
-                "spellings, doc-deduped); unlinked counts id-less documents whose captured " \
-                "findspot text mentions the name — never merged into holdings; counts are " \
-                "aggregate only, nabu_search/nabu_show read the texts"
+                "spellings, doc-deduped; an axis row's roles count the documents held here in another " \
+                "role — a letter's sender place, its destination, where it was received); " \
+                "unlinked counts id-less documents whose captured findspot text mentions the name — " \
+                "never merged into holdings; counts are aggregate only; a search or a passage reading reads the texts"
         }
       end
 
@@ -99,7 +100,7 @@ module Nabu
       def place_card_payload(card, dump_loaded)
         base = { pleiades_id: card.pleiades_id, ref: card.ref,
                  holdings: source_count_rows(card.holdings),
-                 axis_holdings: source_count_rows(card.axis_holdings) }
+                 axis_holdings: axis_holding_rows(card) }
         # P75 C-3: crosswalk equivalences, present-only (no rows → no key —
         # pre-P75 payloads stay byte-identical).
         unless card.equivalences.empty?
@@ -147,6 +148,19 @@ module Nabu
 
       def source_count_rows(counts)
         counts.map { |slug, count| { source: slug, documents: count } }
+      end
+
+      # The axis lane's rows; a source whose documents the place holds in
+      # another role (a letter's sender place, its destination) carries
+      # `roles` [{role, label, documents}] — present only then.
+      def axis_holding_rows(card)
+        roles = card.axis_roles.group_by(&:first)
+        source_count_rows(card.axis_holdings).map do |row|
+          held = roles[row[:source]] or next row
+          row.merge(roles: held.map do |_slug, role, count|
+            { role: role, label: Nabu::PlaceRoles.label(role), documents: count }
+          end)
+        end
       end
     end
   end

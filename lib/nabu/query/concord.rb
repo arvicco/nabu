@@ -173,10 +173,12 @@ module Nabu
       # of the lines and the total — exact where the total is, else
       # counted among the matches read (0 when nothing is held out).
       # +stage+: the LanguageStage::Resolution when the language filter
-      # named a stage (nil otherwise).
+      # named a stage (nil otherwise). +uncounted+: the total past the pool
+      # was not counted because no index count answers it (#text_total) —
+      # a floor that no other command would count quickly either.
       Page = Data.define(:rows, :total, :bounded, :read, :complete, :cut, :seed, :sort, :notes, :counts,
-                         :withheld, :stage) do
-        def initialize(counts: nil, withheld: 0, stage: nil, **rest) = super
+                         :withheld, :stage, :uncounted) do
+        def initialize(counts: nil, withheld: 0, stage: nil, uncounted: false, **rest) = super
       end
 
       DEFAULT_WIDTH = 40
@@ -238,6 +240,11 @@ module Nabu
       # total was counted anyway (#counted_notes).
       WALK_FLOOR = ", so the total is a floor (narrow the filters or the term)"
       WALK_COUNTED = "; the lines come from those, the total counts every match"
+
+      # Said when a total past the pool is not counted (#text_total).
+      UNCOUNTED_NOTE = "the total is not counted: this term is read through the Han character index, " \
+                       "whose exact count checks every passage holding it one by one (millions for a " \
+                       "common character); the total shown is the matches read, a floor"
 
       # Bytes per locate window on a long passage (class note).
       # const: engine knob — the mapped fold's read grain
@@ -353,6 +360,7 @@ module Nabu
         sort = self.class.sort_name(sort)
         filters = self.class.active(filters)
         @language_stage = nil
+        @uncounted = false
         lang, lect = stage_language(lang, filters[:lect])
         filters = filters.merge(lect: lect) if lect
         self.class.refuse_lemma_filters!(filters) if lemma
@@ -373,12 +381,13 @@ module Nabu
         hits = hits.sample(sample, random: ::Random.new(seed)).sort_by(&:urn) if sample
         rows = ordered_rows(hits, tiers_for, sort: sort, width: width, take: all || sample ? nil : limit)
         notes = counted_notes(notes) if cut && !bounded
+        notes << UNCOUNTED_NOTE if @uncounted
         withheld = withheld_count(query, lemma, read: read, kept: kept, complete: complete, total: total,
                                                 bounded: bounded, hold_out: hold_out, lang: lang, license: license,
                                                 filters: filters, ceiling: count_ceiling)
         Page.new(rows: rows, total: total, bounded: bounded, read: kept.first(pool).size, complete: complete,
                  cut: cut, seed: seed, sort: sort, notes: notes, counts: (tally(kept.first(pool)) if counts),
-                 withheld: withheld, stage: @language_stage)
+                 withheld: withheld, stage: @language_stage, uncounted: @uncounted)
       end
 
       private
@@ -494,10 +503,21 @@ module Nabu
       # of mixed licence are judged through the catalog. The classes held
       # out are counted so and taken off (a document has one effective
       # licence).
+      #
+      # A term read through the Han character index (Search#index_countable?
+      # false) has no such count: its exact total walks every posting
+      # through the catalog (王, three million postings: past a minute on
+      # the live library, 2026-12-28), so it is not taken — nil, the floor,
+      # and the page says so (UNCOUNTED_NOTE).
       def text_total(query, lang:, license:, filters:, hold_out:, ceiling:)
-        return @search.count(query, lang: lang, **filters) if license.nil? && hold_out.empty?
         return 0 if license && hold_out.include?(license)
-        return nil unless Store::Indexer.fts_source_column?(@fulltext) && @search.index_countable?(query, lang: lang)
+
+        unless @search.index_countable?(query, lang: lang)
+          @uncounted = true
+          return nil
+        end
+        return @search.count(query, lang: lang, **filters) if license.nil? && hold_out.empty?
+        return nil unless Store::Indexer.fts_source_column?(@fulltext)
 
         scope = Array(filters[:source]) | Array(filters[:sources])
         scope = nil if scope.empty?

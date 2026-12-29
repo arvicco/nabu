@@ -156,6 +156,9 @@ class SaritParserTest < Minitest::Test
     v = find(doc, "1-1-1")
     assert_equal "xml-id", v.annotations["addressing"]
     assert_equal "नारायणं नमस्कृत्य नरं चैव नरोत्तमम् । देवीं सरस्वतीं चैव(व्यासं) ततो जयमुदीरयेत् ॥", v.text
+    # The edition's alternative reading (vyasam), glued in parentheses to
+    # the word's end, stays a token of its own in the index form
+    # (Normalize.join_split_words joins a round group only inside a word).
     assert_equal "narayanam namaskrtya naram caiva narottamam | " \
                  "devim sarasvatim caiva(vyasam) tato jayamudirayet ||", v.text_normalized
   end

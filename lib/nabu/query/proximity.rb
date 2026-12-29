@@ -103,6 +103,11 @@ module Nabu
       # visibly, never silently.
       MAX_LEMMA_FORMS = 1000
 
+      # The note a lemma expansion read off a surface-form table flagged
+      # stale carries (#lemma_surface_forms).
+      STALE_FORMS_NOTE = "the surface-form table is out of date, so a form added by the latest " \
+                         "syncs may be missed — nabu index maintain refreshes it"
+
       # The filtered walk's bound (#walked_assembly): FTS matches read in
       # corpus order when the catalog filters thin a full window short.
       # const: engine knob — each match read costs one catalog probe (about
@@ -168,6 +173,7 @@ module Nabu
         @place_note = nil
         @tier_note = nil
         @expansion_clipped = false
+        @forms_stale = false
         lang, lect = stage_language(lang, lect)
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
@@ -178,15 +184,20 @@ module Nabu
 
         match = near_match(anchor, near_variants, window.to_i)
         inner_limit = limit * Search::INNER_LIMIT_FACTOR
-        hits = fts_hits(match, inner_limit: inner_limit, ranked: lemma.nil?)
         # The two locator sides for the STORED two-term snippet (P40-w): the near
         # term, and the anchor as the reader spelled it — its pristine query for a
         # text anchor, its attested folded surface forms for a lemma anchor.
         anchor_terms = lemma ? anchor : [query]
-        page = assemble(hits, filters, limit: limit, inner_limit: inner_limit)
-        if lemma && page.size < limit && hits.size >= inner_limit && catalog_filtered?(filters)
-          page = walked_assembly(match, filters, limit: limit)
-        end
+        page = if lemma
+                 lemma_page(match, filters, limit: limit, inner_limit: inner_limit)
+               else
+                 # the completed walk (CatalogJoin#walked_page): a ranked
+                 # window the filters thin is read on until the page fills
+                 # or the matches run out, and a short page says which
+                 walked_page(limit: limit, window: inner_limit, filtered: catalog_filtered?(filters),
+                             read: ->(size) { fts_hits(match, inner_limit: size, ranked: true) },
+                             keep: ->(hits) { assemble(hits, filters, limit: hits.size, inner_limit: Float::INFINITY) })
+               end
         announce_expansion_clip
         page.map { |row| build_result(row, anchor_terms: anchor_terms, near_terms: [near]) }
       end
@@ -218,13 +229,17 @@ module Nabu
       # The precompiled path (Store::LemmaForms): the lemma's folded forms
       # are one primary-key range of the surface-form table, most-attested
       # first — the clip, when it bites, keeps the commonest forms. A
-      # fulltext file without the table, or with it flagged stale, takes
-      # the live read below (every row of the lemma), exactly as before.
+      # fulltext file without the table takes the live read below (every
+      # row of the lemma), exactly as before. A table flagged stale is
+      # still read: the live read of a common lemma is seconds, and a form
+      # added since the flag is the most it can miss — the answer says the
+      # table lags (STALE_FORMS_NOTE) instead of scanning.
       def lemma_surface_forms(lemma)
         variants = Nabu::LemmaKeys.query_variants(lemma)
         return [] if variants.first.strip.empty?
 
-        distinct = if Store::LemmaForms.usable?(@fulltext)
+        distinct = if Store::LemmaForms.available?(@fulltext)
+                     @forms_stale = !Store::LemmaForms.usable?(@fulltext)
                      Store::LemmaForms.forms(@fulltext, variants).reject(&:empty?)
                    else
                      live_surface_forms(variants)
@@ -251,6 +266,7 @@ module Nabu
       # paradigm — the clip rides the same announcement channel the
       # inner-window hint uses (CLI 'note:' line, MCP note field).
       def announce_expansion_clip
+        @incomplete_hint = [@incomplete_hint, STALE_FORMS_NOTE].compact.join("; ") if @forms_stale
         return unless @expansion_clipped
 
         clip = "lemma expansion clipped at #{MAX_LEMMA_FORMS} surface forms — " \
@@ -360,6 +376,19 @@ module Nabu
         page = ordered_ids.filter_map { |id| rows[id] }.first(limit)
         note_page_completeness(window_exhausted: hits.size >= inner_limit, filters_active: catalog_filtered?(filters),
                                page_size: page.size, limit: limit)
+        page
+      end
+
+      # A lemma anchor's page: its first window in corpus order, walked on
+      # (#walked_assembly) when the filters thinned it; a short filtered
+      # page that read every match says so (CatalogJoin::WALK_COMPLETE_NOTE).
+      def lemma_page(match, filters, limit:, inner_limit:)
+        hits = fts_hits(match, inner_limit: inner_limit, ranked: false)
+        page = assemble(hits, filters, limit: limit, inner_limit: inner_limit)
+        filtered = catalog_filtered?(filters)
+        thinned = page.size < limit && hits.size >= inner_limit && filtered
+        page = walked_assembly(match, filters, limit: limit) if thinned
+        @incomplete_hint ||= WALK_COMPLETE_NOTE if page.size < limit && filtered
         page
       end
 

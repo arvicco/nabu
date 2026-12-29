@@ -62,13 +62,13 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 78 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `alim` | ALIM — Archivio della Latinità Italiana del Medioevo | texts | nc | 7,405 docs / 343,592 passages |
 | `analecta-hymnica` | Analecta Hymnica Medii Aevi, Bd. 1–55 | texts | open | 55 docs / 17,211 passages |
 | `aranese` | ES-OC Parallel Corpus | texts | attribution | 2 docs / 839,816 passages |
 | `bdcamoes` | BDCamões | texts | attribution | 127 docs / 69,812 passages |
-| `bfm` | Base de français médiéval | texts | attribution | 219 docs / 333,819 passages |
+| `bfm` | Base de français médiéval | texts | attribution | 219 docs / 334,530 passages |
 | `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | texts | attribution | 456 docs / 215,662 passages |
 | `bim-sahcoba` | BIM/SAHCOBA — Syntactically Annotated Historical Corpus in Basque (HiTZ, University of the Basque Country) | texts | attribution | 15 docs / 19,361 passages |
 | `bomm` | BOMM — the accounts of the consuls of Montferrand (1273–1319), lemmatised Old Occitan | texts | attribution | 8 docs / 2,298 passages |
@@ -82,7 +82,7 @@ A source wears every desk it serves — these 78 answer this desk. Holdings are 
 | `ciham-liber` | CIHAM-HTR Liber | texts | attribution | 4 docs / 3,788 passages |
 | `cometa` | COMETA — Corpus de l'occitan médiéval comparatif et annoté: Provence et Languedoc (Wiedner) | texts | attribution | 17 docs / 50,101 passages |
 | `comma` | CoMMA — HTR of medieval Latin and Old French manuscripts (declared sample) | texts | attribution | 200 docs / 97,216 passages |
-| `corpus-corporum` | Corpus Córporum | texts | nc | 5,263 docs / 902,214 passages |
+| `corpus-corporum` | Corpus Córporum | texts | nc | 5,263 docs / 902,955 passages |
 | `corpus-thomisticum` | Corpus Thomisticum — the complete works of Thomas Aquinas (Enrique Alarcón's edition) | texts | research_private | 226 docs / 79,967 passages |
 | `cremma-medieval` | CREMMA Medieval — Old French manuscript transcriptions, 13th–15th c. (CremmaLab) | texts | attribution | 14 docs / 22,843 passages |
 | `cremma-medii-aevi` | CREMMA Medii Aevi — Latin manuscript transcriptions, 12th–16th c. | texts | attribution | 21 docs / 6,811 passages |
@@ -122,7 +122,7 @@ A source wears every desk it serves — these 78 answer this desk. Holdings are 
 | `nb-no` | Nasjonalbiblioteket | texts | open | 9 docs / 3,940 passages |
 | `noscemus` | NOSCEMUS Digital Sourcebook | texts | attribution | 1,038 docs / 555,797 passages |
 | `openmgh` | openMGH — Monumenta Germaniae Historica editions (MGH / BSB, digital MGH) | texts | attribution | 153 docs / 36,143 passages |
-| `osta` | OSTA — Old Spanish Textual Archive (Hispanic Seminary of Medieval Studies) | texts | nc | 758 docs / 5,214 passages |
+| `osta` | OSTA — Old Spanish Textual Archive (Hispanic Seminary of Medieval Studies) | texts | nc | 758 docs / 113,937 passages |
 | `pleias-french-books` | French Public Domain Books | texts | open | 6,477 docs / 1,107,938 passages |
 | `pmh` | Portugaliae Monumenta Historica | texts | open | 1 docs / 976 passages |
 | `saenkoromance` | Saenko 2015 annotated Swadesh wordlists for the Romance group | dictionary | attribution | 465 entries |
@@ -143,9 +143,9 @@ A source wears every desk it serves — these 78 answer this desk. Holdings are 
 | `wiktionary-osp` | Wiktionary Old Spanish | dictionary | attribution | 1,501 entries |
 | `wiktionary-pro` | Wiktionary Old Occitan | dictionary | attribution | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `lat` 332,367 · `cat` 200,466 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `lat` 332,367 · `cat` 200,466 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 
 ---
 

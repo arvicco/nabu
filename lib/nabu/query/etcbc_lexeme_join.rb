@@ -30,7 +30,10 @@ module Nabu
     # words), rule 1 glosses 1,523 (30,519 words), rule 2 310 (2,241
     # words), and 577 (2,469 words) stay unglossed. Rule 2 assumes the
     # word's sense is one BHSA attests; a post-biblical homograph BHSA
-    # lacks would borrow the biblical gloss.
+    # lacks would borrow the biblical gloss. So the two rabbinic works of
+    # the corpus (POST_BIBLICAL: Pirqe Avot and the Mekhilta's tractate
+    # Shirata, Mishnaic Hebrew) take rule 1 alone — the lexeme BHSA itself
+    # files unmarked — and a word rule 2 alone would gloss stays unglossed.
     module EtcbcLexemeJoin
       # The target tokens' language: the inscriptions are Hebrew-frame
       # throughout (language.tf), so Aramaic lexemes never answer.
@@ -42,6 +45,9 @@ module Nabu
       # const: BHSA passages read for one rule-2 answer (a read bound, not a census claim)
       PASSAGE_CAP = 5_000
 
+      # const: the corpus's two rabbinic works (Mishnaic Hebrew), read off its document list
+      POST_BIBLICAL = %w[urn:nabu:extrabiblical:pirqe urn:nabu:extrabiblical:shirata].freeze
+
       module_function
 
       # The BHSA lexeme ids rule 1 accepts for +lex+ ([] for a marked one).
@@ -49,15 +55,24 @@ module Nabu
         lex.include?("=") ? [] : MARKS.map { |mark| "#{lex}#{mark}" }
       end
 
+      # Whether a word of the passage +urn+ may take rule 2 (class note):
+      # every passage but those of the POST_BIBLICAL works.
+      def homographs?(urn)
+        urn.nil? || POST_BIBLICAL.none? { |document| urn == document || urn.start_with?("#{document}:") }
+      end
+
       # The gloss for +token+ (its lex, lex_utf8 and sp), or nil.
       # +each_batch+ is called with a block, yields arrays of BHSA tokens
       # (the passages attesting the consonantal lexeme), and returns
-      # whether it yielded every such passage.
-      def gloss(token, each_batch)
+      # whether it yielded every such passage. +homographs+ false: rule 1
+      # alone.
+      def gloss(token, each_batch, homographs: true)
         lex, consonantal, pos = token.values_at("lex", "lex_utf8", "sp")
         return nil unless [lex, consonantal, pos].all? { |value| value.is_a?(String) && !value.empty? }
 
         ids = unmarked_ids(lex)
+        return nil if ids.empty? && !homographs
+
         seen = {}
         complete = each_batch.call do |tokens|
           tokens.each do |target|
@@ -66,7 +81,7 @@ module Nabu
             found = TokenGlosses.gloss(target, source: "bhsa") or next
             return found if ids.include?(target["lex"])
 
-            seen[target["lex"]] ||= found if target["lex_utf8"] == consonantal
+            seen[target["lex"]] ||= found if homographs && target["lex_utf8"] == consonantal
           end
         end
         glosses = seen.values.uniq

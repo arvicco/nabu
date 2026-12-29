@@ -364,7 +364,34 @@ module Nabu
         git_fetch!(repo_url: repo_url, workdir: workdir, progress: progress, force: force)
       end
 
+      # The documentary roots an edit can empty of its document.
+      EDIT_ROOTS = [DDBDP_ROOT, HISTORICAL_ROOT, DCLP_ROOT].freeze
+      private_constant :EDIT_ROOTS
+
+      # The fetch's identity check for edited files (GitFetch::EditKeeper):
+      # the urn a documentary or DCLP file yields by the discover peek, so
+      # an edit that drops it (the December 2026 re-edition of SB 6 9085
+      # [16055] lost its edition wrapper, and with it the text) keeps the
+      # old version in the attic. Translations are not watched: they are
+      # siblings of an edition, never the only copy of a text.
+      def edit_keeper
+        Nabu::GitFetch::EditKeeper.new(
+          watch: ->(rel) { rel.end_with?(".xml") && EDIT_ROOTS.include?(rel.split("/").first) },
+          ids: ->(rel, path) { file_document_ids(rel, path) }
+        )
+      end
+
       private
+
+      # The urn(s) one documentary or DCLP file yields on its own.
+      def file_document_ids(rel, path)
+        if rel.start_with?("#{DCLP_ROOT}/")
+          header = peek_dclp_header(path)
+          return header ? ["urn:nabu:dclp:#{header[:hybrid]}"] : []
+        end
+        header = peek_header(path)
+        header && !header[:unwrapped] ? ["urn:nabu:ddbdp:#{header[:hybrid].tr(';', ':')}"] : []
+      end
 
       def translation_walk(workdir, bases)
         PapyriTranslations.new(workdir: workdir, bases: bases, source_id: manifest.id)

@@ -1,6 +1,9 @@
 sources:
   iip:
-    lect: {posture: dates}
+    # lect: machine-postured — date-band inference stages the dated
+    # documents onto their code's banded stages; the georgian-old-georgian
+    # rule in config/lect_facet_rules.yml puts the three Georgian stones
+    # dated inside Old Georgian's band (475–600) on oge.
     dating: {posture: dated}
     places: {posture: linked, note: "P64-1 apply: refs on 1,828/5,499 axis rows (33%) — English-exonym
         tail stays named"}

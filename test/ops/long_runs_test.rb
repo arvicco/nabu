@@ -190,7 +190,7 @@ class LongRunsTest < Minitest::Test
   end
 
   def test_an_unknown_kind_or_source_is_refused
-    assert_match(/rebuild is not a kind this runner starts \(crawl, load, embed, lemma, reuse, maintain, sync\)/,
+    assert_match(/rebuild is not a kind this runner starts \(crawl, load, embed, lemma, reuse, maintain, sync, index\)/,
                  assert_raises(L::Refused) { control.start!(kind: "rebuild", scope: "alpha") }.message)
     assert_match(/unknown source: nope/, assert_raises(L::Refused) do
       control.start!(kind: "load", scope: "nope")
@@ -1120,6 +1120,23 @@ class LongRunsTest < Minitest::Test
     ledger&.disconnect
   end
 
+  # With loads on record that count the documents written beside those
+  # read, the price follows what this load writes (Ops::LoadCost), not
+  # the held count alone.
+  def test_a_crawl_s_load_price_follows_the_documents_it_writes_when_the_loads_are_fitted
+    ledger = Nabu::Store::Ledger.open!(File.join(@tmp, "history.sqlite3"))
+    [[100_000, 0, 100.0], [100_000, 20_000, 160.0], [120_000, 40_000, 240.0]].each do |read, written, seconds|
+      Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "alpha", stage: "load", seconds: seconds,
+                                                rows: read, written: written)
+    end
+    price = L.load_price(ledger, slug: "alpha", added: 10_000, index: append_index(0))
+    assert_in_delta (0.001 * 130_000) + (0.003 * 10_000), price.seconds, 0.001
+    assert_match(/load ~2m40s \(130,000 documents read, the 10,000 the crawl added written; fitted over the last 3/,
+                 price.note)
+  ensure
+    ledger&.disconnect
+  end
+
   def test_a_load_price_without_a_recorded_row_count_says_it_is_not_scaled
     ledger = ledger_with_load(seconds: 420, rows: nil)
     price = L.load_price(ledger, slug: "alpha", added: 1982, index: append_index(0))
@@ -1469,6 +1486,32 @@ class LongRunsTest < Minitest::Test
                  "the language resolves to its catalog code"
     assert_equal ["kanripo", 900.0, "ledger: 1 reuse stage(s) of kanripo"], by_kind["reuse"]
     assert_equal([%w[maintain corpus], %w[lemma lat], %w[reuse kanripo]], @spawned.map { |_, args, _| args.first(2) })
+  end
+
+  # -- the index kind: one source's index refresh as a run of its own -------
+
+  # `runs start index SLUG` runs `index refresh SLUG --accept-long`,
+  # priced from the ledger: the source's last refresh stages (the stages
+  # its sync's and refresh's index step record); none = unpriced, said so.
+  def test_an_index_run_refreshes_one_source_priced_from_its_last_refresh_stages
+    ledger = Nabu::Store::Ledger.open!(File.join(@tmp, "history.sqlite3"))
+    Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "alpha", stage: "index_slice", seconds: 80)
+    Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "alpha", stage: "fts_merge", seconds: 20)
+    Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "alpha", stage: "load", seconds: 999)
+    control(ledger: -> { ledger }).start!(kind: "index", scope: "alpha")
+    card = cards.all.first
+    assert_equal ["index", "alpha", 100.0], [card.kind, card.scope, card.price_seconds]
+    assert_equal "ledger: alpha's last index refresh stages (index_slice, fts_merge)", card.price_note
+    assert_equal([%w[index alpha]], @spawned.map { |_, args, _| args.first(2) })
+    assert_equal [["index refresh", [L::BIN, "index", "refresh", "alpha", "--accept-long"]]],
+                 L.command_steps("index", "alpha")
+    assert_match(/unknown source: nope/,
+                 assert_raises(L::Refused) { control.start!(kind: "index", scope: "nope") }.message)
+  end
+
+  def test_an_index_run_without_ledger_rows_is_unpriced
+    control.start!(kind: "index", scope: "alpha")
+    assert_equal "unpriced — the ledger holds no index refresh timing for alpha", cards.all.first.price_note
   end
 
   # -- the sync kind: a source's fetching read that is no paced crawl --------

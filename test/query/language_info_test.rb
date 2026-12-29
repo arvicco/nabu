@@ -97,6 +97,26 @@ module Query
       assert_equal 2, held.lemma_rows
     end
 
+    # The automatic rows are counted BESIDE the gold ones, never into them:
+    # a language whose only lemma layer is automatic (Classical Syriac's
+    # tagged corpus) must not read as having none.
+    def test_silver_lemma_rows_are_counted_beside_gold
+      make_document(source: @texts, language: "chu", urn: "urn:nabu:test:chu:1",
+                    passages: 2, lemma: "богъ")
+      make_document(source: @more, language: "syc", urn: "urn:nabu:test:syc:1",
+                    passages: 3, lemma: "ܐܠܗܐ")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext,
+                                    lemma_tiers: { "more-texts" => "silver" })
+
+      syc = info.held.find { |h| h.code == "syc" }
+      assert_equal 0, syc.lemma_rows, "no gold rows for the silver-only language"
+      assert_equal 3, syc.silver_lemma_rows, "the automatic rows are shown beside"
+      assert_equal 0, info.held.find { |h| h.code == "chu" }.silver_lemma_rows
+      assert_equal 3, info.relevance("syc").silver_lemma_rows
+      assert_equal 0, info.relevance("syc").lemma_rows
+      refute info.relevance("syc").empty?
+    end
+
     # P45-r3 (owner report: `axis romance` took ~30 s): per-language gold
     # lemma counts are a read-time PROBE against the write-time
     # lemma_frequencies shelf (P42-1) — never a live COUNT over the
@@ -124,6 +144,21 @@ module Query
       assert_operator shelf.entries, :>, 0
       assert_operator rel.reflex_edges, :>, 0, "PIE/PBS descendants name Proto-Slavic forms"
       assert_equal 0, rel.documents
+    end
+
+    # A shelf's entries are read off the dictionary census (the card law:
+    # cards touch only precompiled data), not counted live; a shelf the
+    # census does not carry yet is counted live.
+    def test_shelf_entries_come_from_the_dictionary_census
+      live = info.relevance("sla-pro").shelves.find { |s| s.slug == "wiktionary-sla-pro" }.entries
+      Nabu::Store::DictionaryStats.rebuild!(catalog: @catalog, lects: nil)
+      dictionary = @catalog[:dictionaries].where(slug: "wiktionary-sla-pro").get(:id)
+      @catalog[:dictionary_stats].where(dictionary_id: dictionary).update(entries: live + 7)
+      assert_equal live + 7, info.relevance("sla-pro").shelves.find { |s| s.slug == "wiktionary-sla-pro" }.entries,
+                   "the census answers"
+      @catalog[:dictionary_stats].where(dictionary_id: dictionary).delete
+      assert_equal live, info.relevance("sla-pro").shelves.find { |s| s.slug == "wiktionary-sla-pro" }.entries,
+                   "a shelf the census lacks is counted live"
     end
 
     def test_relevance_for_a_tail_code_counts_verbatim_edges_only

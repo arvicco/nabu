@@ -47,6 +47,14 @@ module Query
       Nabu::Query::TermFrequency.new(fulltext: fulltext)
     end
 
+    def vocabulary_reads
+      reads = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| reads << message if message.include?("passages_fts_vocab` WHERE") }
+      end
+      reads
+    end
+
     # -- the candidate ceiling ---------------------------------------------
 
     def test_single_term_ceiling_is_its_document_frequency
@@ -121,6 +129,65 @@ module Query
     def test_empty_variant_contributes_zero
       seed_corpus
       assert_equal 0, probe.candidate_ceiling([""])
+    end
+
+    # -- the capped read (a guard's question: above the cap or not?) --------
+
+    # The vocabulary counts a word's documents by reading its whole posting
+    # list: on the live index "the" took 2.1 s and "of" 1.6 s, to tell the
+    # rank guard what it only needs to know as "more than 50,000". Under a
+    # cap the word's matches are counted up to cap + 1 instead (5 ms on the
+    # live index), and the vocabulary is not read.
+    def test_a_capped_read_counts_up_to_one_past_the_cap_without_the_vocabulary
+      seed_corpus
+      frequency = probe
+      reads = vocabulary_reads
+      assert_equal 3, frequency.candidate_ceiling(["aurora"], cap: 2), "4 holders, counted to cap + 1"
+      assert_equal 1, frequency.candidate_ceiling(["rara"], cap: 2), "under the cap the count is exact"
+      assert_equal 1, frequency.candidate_ceiling(["aurora rara"], cap: 2), "the rarest word still bounds the AND"
+      assert_empty reads, "the capped read never asks the vocabulary"
+    end
+
+    # A capped count is kept as what it is: a larger cap, or an exact read,
+    # reads the word again; a smaller cap reuses it.
+    def test_a_capped_count_is_reused_only_where_it_answers
+      seed_corpus
+      frequency = probe
+      assert_equal 2, frequency.candidate_ceiling(["aurora"], cap: 1)
+      assert_equal 2, frequency.candidate_ceiling(["aurora"], cap: 0), "still past the smaller cap"
+      assert_equal 4, frequency.candidate_ceiling(["aurora"], cap: 10), "a larger cap reads again"
+      assert_equal 4, frequency.candidate_ceiling(["aurora"]), "exact once read whole"
+    end
+
+    def test_document_frequencies_take_the_cap
+      seed_corpus
+      assert_equal({ "aurora" => 2, "rara" => 1 }, probe.document_frequencies(%w[aurora rara], cap: 1))
+    end
+
+    # A quoted phrase misses the vocabulary (the uncapped read bounds it at
+    # 0, test above), which let a phrase of two common words ("of the",
+    # millions of holders) rank every holder: 26 s on the live index. Under
+    # a cap the phrase's own matches are counted up to cap + 1.
+    def test_a_capped_read_counts_a_quoted_phrase
+      seed_corpus
+      assert_equal 3, probe.candidate_ceiling(['"aurora nox"'], cap: 5), "three passages hold the phrase"
+      assert_equal 3, probe.candidate_ceiling(['"aurora nox"'], cap: 2), "counted to cap + 1"
+      assert_equal 0, probe.candidate_ceiling(['"nox aurora"'], cap: 5), "the order is the phrase's"
+      assert_equal 0, probe.candidate_ceiling(['"aurora'], cap: 5), "a broken phrase fails open"
+      assert_equal 0, probe.candidate_ceiling(["auror*"], cap: 5), "a prefix stays open"
+    end
+
+    # A word the tokenizer reads otherwise than it is typed (a capital, an
+    # apostrophe: the Wylie a-chung of "'di") missed the vocabulary and so
+    # let its query rank every match: "'di skad bdag gis thos pa dus gcig na",
+    # nine syllables each in more than 50,000 passages, took 2.2 s to
+    # rank. Under a cap it is counted as the index reads it — the same
+    # reading the search's own literal retry gives it.
+    def test_a_capped_read_counts_a_word_as_the_tokenizer_reads_it
+      seed_corpus
+      assert_equal 0, probe.candidate_ceiling(["Aurora"]), "uncapped: the vocabulary holds no capital"
+      assert_equal 3, probe.candidate_ceiling(["Aurora"], cap: 2)
+      assert_equal 3, probe.candidate_ceiling(["'aurora nox"], cap: 5), "the apostrophe is no letter to the index"
     end
 
     # -- feature detection --------------------------------------------------

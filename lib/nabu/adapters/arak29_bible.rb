@@ -102,9 +102,9 @@ module Nabu
     # order — each book's chapters, then its note page — SLICE pages a
     # sync, held = book/<page>. Paced at DELAY = 5 s (robots.txt names no
     # delay). Ledgered in .arak29-bible-crawl.json and never re-asked:
-    # 403/404/410 ("denied"), a 200 that is not the page asked for
-    # ("no-text"), a timeout after the retries ("timeout-stuck"). A 5xx is
-    # the engine's unserved rule: asked once more, recorded with status
+    # 403/404/410 ("denied"), a timeout after the retries
+    # ("timeout-stuck"). A 5xx, or a 200 that is not the page asked for (a
+    # maintenance page; "no-text" before), is the engine's unserved rule: asked once more, recorded with status
     # and date, asked again at the next sync (the old "server-error" class
     # hands its ids to that record). A held page is never re-fetched: to take a revised
     # page, delete it.
@@ -673,8 +673,8 @@ module Nabu
       end
 
       # One GET → a PacedCrawl::Outcome: :ok (the page held), :denied (a
-      # refusal), :empty (a 200 that is not the page asked for), :timeout
-      # (transport timeout), :unserved (a 5xx).
+      # refusal), :timeout (transport timeout), :unserved (a 5xx, or a 200
+      # that is not the page asked for).
       def fetch_page!(workdir, name)
         response, = Nabu::RedirectFollow.get(
           format(PAGE_URL, name), http: @http, error: Nabu::FetchError,
@@ -685,7 +685,10 @@ module Nabu
         return outcome(:unserved, response) if SERVER_ERRORS.include?(response.status)
 
         body = response.body.to_s.b
-        return outcome(:empty, response) unless page_shaped?(name, body)
+        # A 200 that is not the page asked for (a maintenance page) is no
+        # verdict: the engine's unserved rule — after the yellow-cell
+        # release the full read ledgered no page as without text.
+        return outcome(:unserved, response) unless page_shaped?(name, body)
 
         write_atomic!(page_path(workdir, name), body) unless File.file?(page_path(workdir, name))
         outcome(:ok, response)

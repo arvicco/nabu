@@ -25,8 +25,15 @@ module Nabu
       CAP = 100
       # const: characters of an error message or reason kept per finding
       DETAIL_MAX = 300
-      # The kinds, in the order a reader sees them: failures first.
-      KINDS = %w[quarantined collided held deferred withdrawn].freeze
+      # The kinds, in the order a reader sees them: failures first;
+      # "oversized" names a passage over Store::PassageLengths::THRESHOLD,
+      # loaded whole; "renumbered" names a passage id upstream repeats in
+      # one document, kept under the numbering rule (Nabu::Document).
+      # Both are notices, like a withdrawal, not failures.
+      KINDS = %w[quarantined collided held deferred withdrawn oversized renumbered].freeze
+      # The kinds that report and do not fail a run.
+      NOTICES = %w[withdrawn oversized renumbered].freeze
+      UNFAILING_KINDS = NOTICES
 
       # One finding: +kind+ (KINDS), +subject+ (a file reference, a
       # document urn, a stage's name) and +detail+ (the error or reason;

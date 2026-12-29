@@ -19,6 +19,16 @@ class SyncExitEaccesAdapter < TestAdapter
   end
 end
 
+# A fetch whose one request is a path its host's robots file disallows
+# for all agents.
+class SyncExitRobotsRefusedAdapter < TestAdapter
+  def fetch(_workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
+    url = "https://refusing.example/private/corpus.zip"
+    Nabu::RedirectFollow.get(url, http: Faraday.new, error: Nabu::FetchError)
+    Nabu::FetchReport.new(sha: "never", fetched_at: Time.now)
+  end
+end
+
 # A fetch that succeeds with nothing on the network.
 class SyncExitFetchOkAdapter < TestAdapter
   def fetch(_workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
@@ -103,6 +113,39 @@ class SyncExitStatusTest < Minitest::Test
     end
   end
 
+  REFUSAL = "robots: refused's fetch stops before requesting https://refusing.example/private/corpus.zip: " \
+            "the robots file of refusing.example disallows the path /private/corpus.zip for all agents " \
+            "(line 2: \"Disallow: /private/\"); declare `robots_ruling:` in config/sources/refused.yml " \
+            "with a reason and a date to record a ruling (or one for the host in config/robots_rulings.yml)"
+
+  def stub_refusing_host
+    stub_request(:get, "https://refusing.example/robots.txt")
+      .to_return(status: 200, body: "User-agent: *\nDisallow: /private/\n")
+    stub_request(:get, "https://refusing.example/private/corpus.zip")
+  end
+
+  def test_a_robots_refusal_is_one_plain_sentence_and_a_failed_sync
+    zip = stub_refusing_host
+    with_env("refused" => ["SyncExitRobotsRefusedAdapter", false, "manual"]) do
+      _out, err, status = run_cli(%w[sync refused])
+      assert_equal 1, status
+      assert_equal [REFUSAL], err.lines.map(&:strip).reject(&:empty?), "one sentence, nothing else on stderr"
+    end
+    assert_not_requested zip
+  end
+
+  def test_sync_all_goes_on_past_a_robots_refusal
+    stub_refusing_host
+    with_env("refused" => ["SyncExitRobotsRefusedAdapter", true, "auto"],
+             "good" => ["SyncExitFetchOkAdapter", true, "auto"]) do
+      out, err, status = run_cli(%w[sync --all])
+      assert_equal 1, status
+      assert_includes out, "FAILED — #{REFUSAL}"
+      assert_match(/good\s+deadbeefcafe/, out, "the next source still runs")
+      assert_match(/sync --all: 1 of 2 failed — refused/, err)
+    end
+  end
+
   def test_sync_all_with_nothing_failed_exits_zero
     with_env("good" => ["SyncExitFetchOkAdapter", true, "auto"]) do
       _out, _err, status = run_cli(%w[sync --all])
@@ -125,5 +168,29 @@ class SyncExitStatusTest < Minitest::Test
       assert_equal 1, status
       assert_match(/held fetch failed into .*Permission denied/, err)
     end
+  end
+end
+
+# The heal a stall kill of a hand-started sync starts once, detached: the
+# index refresh of its one source, logged under local/runs/ — never for a
+# run's own sync (its run heals) nor for a sweep (no one slice).
+class SyncHealTest < Minitest::Test
+  def cli(options = {}) = Nabu::CLI.new([], options, {})
+
+  def config
+    Nabu::Config.new(canonical_dir: "/x/canonical", db_dir: "/x/db", local_dir: "/x/local",
+                     sources_path: "/x/sources.yml", config_path: "/x/config/nabu.yml")
+  end
+
+  def test_a_hand_started_one_source_sync_heals_its_slice_once
+    heal = cli.sync_heal(config, "pap", env: {}, now: Time.utc(2026, 12, 28, 9))
+    assert_equal [Nabu::Ops::LongRuns::BIN, "index", "refresh", "pap", "--accept-long"], heal.argv
+    assert_equal "/x/local/runs/heal-pap-20261228T090000Z.log", heal.log_path
+  end
+
+  def test_no_heal_for_a_runs_own_sync_a_sweep_or_no_one_source
+    assert_nil cli.sync_heal(config, "pap", env: { Nabu::Ops::LongRuns::PARENT_ENV => "card-1" })
+    assert_nil cli({ all: true }).sync_heal(config, "pap", env: {})
+    assert_nil cli.sync_heal(config, nil, env: {})
   end
 end

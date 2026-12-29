@@ -50,6 +50,20 @@ module Query
       assert_nil join(word("MLK", "adjv"))
     end
 
+    # The rabbinic works (Mishnaic Hebrew) take rule 1 alone: a homograph
+    # BHSA lacks never borrows the biblical gloss by its consonants.
+    def test_a_post_biblical_word_takes_the_unmarked_lexeme_only
+      refute Nabu::Query::EtcbcLexemeJoin.homographs?("urn:nabu:extrabiblical:pirqe:1.1")
+      refute Nabu::Query::EtcbcLexemeJoin.homographs?("urn:nabu:extrabiblical:shirata:2.3")
+      assert Nabu::Query::EtcbcLexemeJoin.homographs?("urn:nabu:extrabiblical:mesa:1.1")
+      each_batch = lambda do |&block|
+        block.call(BHSA)
+        true
+      end
+      assert_nil Nabu::Query::EtcbcLexemeJoin.gloss(word("MLK=", "subs"), each_batch, homographs: false)
+      assert_equal "king", Nabu::Query::EtcbcLexemeJoin.gloss(word("MLK", "subs"), each_batch, homographs: false)
+    end
+
     def test_a_token_without_its_lexeme_fields_has_no_gloss
       assert_nil join({ "lex" => "=", "sp" => "advb" })
     end

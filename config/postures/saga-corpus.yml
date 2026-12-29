@@ -2,11 +2,15 @@ sources:
   saga-corpus:
     # kind machine-postured — the saga-corpus fold in kind_map.yml over each header's monograph
     # title (collection; all 49 texts; the two Íslendingasögur volumes declared coarse).
-    lect: {posture: identity, note: "isl, bare. The works are Old Icelandic (13th–14th-century
-        compositions) but the release normalizes their spelling to Modern Icelandic and changes some
-        inflectional endings to modern forms, and it dates nothing but the modern editions (class
-        edition, which date-banding ignores) — so no isl:old stage is claimed; a per-work composition
-        table would be the honest way to stage it"}
+    # lect: machine-postured — the saga-corpus-old-icelandic rule in
+    # config/lect_facet_rules.yml is the per-work composition table: the
+    # works composed before 1350 take isl:old by their work title (the
+    # work facet, config/facet_map.yml); the post-classical sagas, the later
+    # reworkings and the þættir collection stay bare isl. The release
+    # normalizes spelling to Modern Icelandic and some endings to modern
+    # forms (see script), and dates only its modern editions (class
+    # edition, which date-banding ignores) — so the stage names the
+    # language of the works, tier approximation.
     dating: {posture: dated, note: "all 49 texts (:structured): the source edition's imprint year from
         each header (Svart á hvítu 1985/1986, Sturlunga 1988, Heimskringla 1991, Landnámabók 1968),
         class EDITION — it dates the print the text was taken from, never the work; the files carry no

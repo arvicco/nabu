@@ -118,42 +118,123 @@ module Nabu
       # { passage_id => document_id } for the passages of +document_ids+
       # that are in +wanted+ (a Set of passage ids) — read off the covering
       # (document_id, sequence) index, never the passage rows.
-      # One row per document with its ids comma-joined (group_concat over
-      # the same index range): a row per passage would allocate a Ruby hash
-      # for each of hundreds of thousands of passages, which measured slower
-      # than the index read itself.
+      #
+      # A document's passages are nearly always one run of ids (loaded
+      # together): one grouped row per document gives its lowest and
+      # highest id and its count, and where the run is whole (count =
+      # span) the wanted ids inside it are taken from the sorted wanted
+      # list by binary search, with no id read one by one. A document whose
+      # ids interleave with another's is read id by id: its ids
+      # comma-joined (group_concat over the same index range — a row per
+      # passage would allocate a Ruby hash for each of hundreds of
+      # thousands of passages). The undated documents of `sum` (53,000,
+      # 2.3 million passages): 0.8 s by ids, 0.2 s by runs (2026-12-28).
       def passages_in(document_ids, wanted)
-        document_ids.each_slice(DOCUMENT_SLICE).with_object({}) do |slice, found|
-          @catalog[:passages].where(document_id: slice).group(:document_id)
-                             .select(:document_id, Sequel.function(:group_concat, :id).as(:ids))
-                             .each do |row|
-            row[:ids].to_s.split(",").each do |text|
-              id = text.to_i
-              found[id] = row[:document_id] if wanted.include?(id)
-            end
+        sorted = sorted_ids(wanted)
+        scattered = []
+        found = document_ids.each_slice(DOCUMENT_SLICE).with_object({}) do |slice, map|
+          id_runs(slice).each do |row|
+            next scattered << row[:document_id] unless row[:high] - row[:low] + 1 == row[:n]
+
+            take_run(sorted, row[:low], row[:high]) { |id| map[id] = row[:document_id] }
+          end
+        end
+        scattered.each_slice(DOCUMENT_SLICE) { |slice| scattered_passages(slice, wanted, found) }
+        found
+      end
+
+      # The signed rollup century of each dated one of +document_ids+
+      # ({ document_id => century }; an undated document has no key).
+      def centuries(document_ids)
+        document_ids.each_slice(DOCUMENT_SLICE).with_object({}) do |slice, centuries|
+          Store::LemmaRollup.document_dates(@catalog, documents: slice).each do |row|
+            centuries[row[:document_id]] = row[:century]
           end
         end
       end
 
       # +document_ids+ as DocumentDate values in the date order (class
       # note): the dated ones first, oldest first, then the undated ones.
-      def in_date_order(document_ids)
-        centuries = {}
-        document_ids.each_slice(DOCUMENT_SLICE) do |slice|
-          Store::LemmaRollup.document_dates(@catalog, documents: slice).each do |row|
-            centuries[row[:document_id]] = row[:century]
-          end
+      def in_date_order(document_ids) = date_slices(document_ids).flat_map(&:itself)
+
+      # The date order of +document_ids+ (#in_date_order) as slices of
+      # +size+ DocumentDate values, read as they are taken: a century's
+      # primary dated rows are read only when the order reaches it, so a
+      # reader that wants the earliest few documents of a lemma held in
+      # 200,000 does not date-sort them all. +centuries+ is #centuries'
+      # map when the caller has read it already.
+      def date_slices(document_ids, size: DOCUMENT_SLICE, centuries: nil)
+        return to_enum(:date_slices, document_ids, size: size, centuries: centuries) unless block_given?
+
+        centuries ||= centuries(document_ids)
+        dated, undated = document_ids.partition { |id| centuries.key?(id) }
+        buffer = []
+        dated.group_by { |id| centuries.fetch(id) }.sort_by(&:first).each do |century, ids|
+          buffer.concat(dated_in_order(ids, century))
+          yield buffer.shift(size) while buffer.size >= size
         end
-        primary = document_ids.each_slice(DOCUMENT_SLICE).with_object({}) do |slice, rows|
-          rows.merge!(primary_rows(slice))
+        undated.sort.each_slice(size) do |ids|
+          buffer.concat(undated_dates(ids))
+          yield buffer.shift(size) while buffer.size >= size
         end
-        dates = document_ids.map { |id| document_date(id, centuries[id], primary[id]) }
-        dated, undated = dates.partition(&:dated?)
-        dated.sort_by { |date| [date.century, date.not_before || date.not_after || 0, date.document_id] } +
-          undated.sort_by(&:document_id)
+        yield buffer unless buffer.empty?
       end
 
       private
+
+      # One century's documents in the order within it (class note).
+      def dated_in_order(ids, century)
+        primary = primary_in_slices(ids)
+        ids.map { |id| document_date(id, century, primary[id]) }
+           .sort_by { |date| [date.not_before || date.not_after || 0, date.document_id] }
+      end
+
+      # Undated documents keep any primary row they hold, for display.
+      def undated_dates(ids)
+        primary = primary_in_slices(ids)
+        ids.map { |id| document_date(id, nil, primary[id]) }
+      end
+
+      def primary_in_slices(ids)
+        ids.each_slice(DOCUMENT_SLICE).with_object({}) { |slice, rows| rows.merge!(primary_rows(slice)) }
+      end
+
+      # One row per document of +slice+: its lowest and highest passage id
+      # and its passage count, off the covering index.
+      def id_runs(slice)
+        @catalog[:passages].where(document_id: slice).group(:document_id)
+                           .select(:document_id, Sequel.function(:min, :id).as(:low),
+                                   Sequel.function(:max, :id).as(:high), Sequel.function(:count, :id).as(:n))
+      end
+
+      # The ids of +sorted+ from +low+ to +high+, each yielded.
+      def take_run(sorted, low, high)
+        index = sorted.bsearch_index { |id| id >= low } or return
+        while index < sorted.size && (id = sorted[index]) <= high
+          yield id
+          index += 1
+        end
+      end
+
+      def scattered_passages(slice, wanted, found)
+        @catalog[:passages].where(document_id: slice).group(:document_id)
+                           .select(:document_id, Sequel.function(:group_concat, :id).as(:ids))
+                           .each do |row|
+          row[:ids].to_s.split(",").each do |text|
+            id = text.to_i
+            found[id] = row[:document_id] if wanted.include?(id)
+          end
+        end
+      end
+
+      # +wanted+ as a sorted array, kept for the set last asked about (a
+      # date-ordered run asks about the same set slice after slice).
+      def sorted_ids(wanted)
+        return @sorted_ids if @sorted_for.equal?(wanted) && @sorted_ids.size == wanted.size
+
+        @sorted_for = wanted
+        @sorted_ids = wanted.to_a.sort
+      end
 
       # { document_id => its primary dated row } — document grain, at least
       # one bound, the least (DateBasis.rank, coalesce(not_before,

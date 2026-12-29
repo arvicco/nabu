@@ -300,7 +300,8 @@ module Nabu
         notes = page.notes.dup
         return notes if page.complete || page.cut
 
-        tail = ", and the total past them is a floor — `nabu search --count` counts every one" if page.bounded
+        tail = ", and the total past them is a floor — `nabu search --count` counts every one" if
+          page.bounded && !page.uncounted
         notes << "the lines come from the first #{commas(page.read)} matches in corpus order#{tail}"
       end
 

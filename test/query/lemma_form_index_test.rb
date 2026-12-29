@@ -57,6 +57,28 @@ module Query
       assert_empty Index.lemmas_of(@fulltext, ["ουδεν"])
     end
 
+    # On the language-keyed table the index carries the language, and a
+    # reader may count a spelling in some languages only; on a table built
+    # before the key the languages are not asked (no count is claimed for
+    # one language — the caller says the count is every language's).
+    def test_lemmas_of_counts_in_the_languages_asked_where_the_table_is_keyed
+      seed
+      lat = Nabu::Store::Document.create(source_id: @source.id, urn: "urn:l", title: "T", language: "lat",
+                                         content_sha256: "x", revision: 1, withdrawn: false)
+      Nabu::Store::Passage.create(
+        document_id: lat.id, urn: "urn:l:1", sequence: 0, language: "lat", text: "λέγει", text_normalized: "λέγει",
+        annotations_json: JSON.generate({ "tokens" => [{ "lemma" => "λέγω", "form" => "λέγει" }] }),
+        content_sha_raw: "xl", revision: 1, withdrawn: false
+      )
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      Index.ensure!(@fulltext)
+
+      assert Index.per_language?(@fulltext)
+      assert_equal [["λεγω", 2]], Index.lemmas_of(@fulltext, ["λεγει"])
+      assert_equal [["λεγω", 1]], Index.lemmas_of(@fulltext, ["λεγει"], languages: ["lat"])
+      assert_empty Index.lemmas_of(@fulltext, ["λεγει"], languages: ["fin"])
+    end
+
     def test_the_index_is_kept_through_the_incremental_path
       seed
       Index.ensure!(@fulltext)

@@ -432,6 +432,7 @@ module Nabu
 
       print_define_overview(lookup, catalog: catalog)
       print_define_results(lemma, lookup.entries, catalog: catalog)
+      print_define_lemma_bank(lookup)
       print_define_hidden(lookup, cap: per_dictionary)
       # The stages are joined from the language asked for: a kin shelf's
       # entry above stays in the stage section with its stated relation.
@@ -588,9 +589,10 @@ module Nabu
       the passages whose lemma rows carry that spelling, the lemma's own
       attestations in the language (gold / silver) and its top sources —
       and the command to open the lemma's card. Read from the lemma index's
-      precompiled form lookup (and, for Sanskrit, the published nabu-data
-      form–lemma table with its part of speech); an ambiguous form lists
-      every lemma. Under --lang, a lemma some source verified (gold) comes
+      precompiled form lookup (and, for Sanskrit, Ancient Greek, Old Norse
+      and Old Irish, the published nabu-data form–lemma tables with their
+      part of speech); an ambiguous form lists every lemma, and lemmatizer
+      noise is set aside by rule and named in a note. Under --lang, a lemma some source verified (gold) comes
       before one only a lemmatizer proposed (silver), then the most
       passages spelled so, taken in the lemma's share of the language (the
       spelling counts are kept across every language); with no --lang the
@@ -767,8 +769,9 @@ module Nabu
         end
         return if found.candidates.empty?
 
+        counted = found.counted_in ? "in #{found.counted_in} only" : "in every language"
         say "  source: the lemma index of the lemmatized texts — \"passages spelled\" counts the spelling under " \
-            "that lemma in every language; attestations are the lemma's own (gold = verified annotation, " \
+            "that lemma #{counted}; attestations are the lemma's own (gold = verified annotation, " \
             "silver = automatic)"
       end
 
@@ -1463,6 +1466,13 @@ module Nabu
       # read inline in the body text.
       # +catalog+ (P24-1): when given, each entry's owner notes render after
       # its body — the note lane on the dictionary surface.
+      # A Greek miss the Greek lemma bank knows: one line per bank record.
+      def print_define_lemma_bank(lookup)
+        lookup.lemma_bank.each do |record|
+          say "the Greek lemma bank (LiGre) holds it: #{Nabu::Query::Define.lemma_bank_line(record)}"
+        end
+      end
+
       def print_define_results(lemma, results, catalog: nil)
         if results.empty?
           return say("no dictionary entry for #{lemma} — #{@shelf_summary}; " \

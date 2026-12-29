@@ -168,9 +168,25 @@ module Nabu
 
     private
 
-    # One (code, kind) lane — the derived dossier record.
+    # One (code, kind) lane — the derived dossier record. The curated
+    # names are read once, all together, the first time one is asked: a
+    # page names dozens of languages (define --long on a Slavic etymon:
+    # 58 of them, two statements each before).
     def lane(code, kind)
+      return curated_names[code.to_s] if kind == "name"
+
       record(code, kind)
+    end
+
+    # The first record of a code wins, as a single read takes it.
+    def curated_names
+      @curated_names ||= if records?
+                           @catalog[:language_records].where(kind: "name").order(:id)
+                                                      .select_map(%i[lang_code body])
+                                                      .each_with_object({}) { |(code, body), map| map[code] ||= body }
+                         else
+                           {}
+                         end
     end
 
     # A kind → body map for +code+ over the records layer; the yielded
@@ -192,11 +208,15 @@ module Nabu
     end
 
     def records?
-      !@catalog.nil? && @catalog.table_exists?(:language_records)
+      return @records unless @records.nil?
+
+      @records = !@catalog.nil? && @catalog.table_exists?(:language_records)
     end
 
     def census?
-      !@catalog.nil? && @catalog.table_exists?(:language_names)
+      return @census unless @census.nil?
+
+      @census = !@catalog.nil? && @catalog.table_exists?(:language_names)
     end
   end
 end

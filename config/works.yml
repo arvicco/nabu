@@ -6,15 +6,29 @@
 # numbers, Trismegistos numbers, CDLI P/Q numbers, record cross-
 # references). This file declares the holders the data cannot place —
 # each under the work key it joins, with its role (edition, witness,
-# translation or excerpt) and the evidence, read from the held record.
+# translation, excerpt, or commentary — a work of its own that comments on
+# the work it joins, never merged with it) and the evidence, read from the
+# held record.
 # A declared holder the catalog does not hold is reported, never an error.
 #
 # works:
 #   <work key>:
 #     - urn: <document urn>
-#       role: <edition|witness|translation|excerpt>
+#       role: <edition|witness|translation|excerpt|commentary>
 #       evidence: <what in the held record says so>
 works:
+  # Aristotle, Nicomachean Ethics. Michael of Ephesus's commentary on its
+  # fifth book (TLG 4034.006), held in three copies.
+  cts:tlg0086.tlg010:
+    - urn: urn:cts:greekLit:tlg4034.tlg006.1st1K-grc1
+      role: commentary
+      evidence: 'First1KGreek head "MICHAELIS EPHESII IN LIBRUM QUINTUM ETHICORUM NICOMACHEORUM COMMENTARIUM"'
+    - urn: urn:cts:greekLit:tlg4034.tlg006.cllg-grc1
+      role: commentary
+      evidence: 'the TLG canon''s work 4034.006, the same commentary (First1KGreek head above)'
+    - urn: urn:cts:greekLit:tlg4034.tlg006.humanitext-grc1
+      role: commentary
+      evidence: 'the TLG canon''s work 4034.006, the same commentary (First1KGreek head above)'
   # Homer, Iliad. The DCLP papyri carry their own Trismegistos number (the
   # papyrus), not the work's; their records name the work.
   cts:tlg0012.tlg001:

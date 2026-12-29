@@ -61,6 +61,7 @@ RELEASE repo flattens them.
 | `0646IbnNamawarKhunaji.JumalFiMantiq.JK010719-ara1` | **falsafa/logic**, ara | prose `#`/`~~`; inline `msNN` + folio notes `(73 وجه)` |
 | `0792Hafiz.Muntasab.PDL00074-per1` | **poetry**, per | `%~%` hemistich notation; Persian orthography |
 | `0428IbnSina.RisalaJudiya.AOCP202502141162-per1` | **prose/falsafa**, per | OCR (eScriptorium) #META#; inline image tags `![](.jpg)` |
+| `1204SulaymanJamal.Hashiya.JK007041-ara1` | **fiqh commentary**, ara | head of a book wrapped as ONE unit to its end (7.4 M characters); `msNNNN` milestones the split cites (cut from the held tree, 2026-12-28) |
 
 Plus `OpenITI_metadata_2025-1-9.sample.tsv` — a stratified trim of the index
 (header + the six books + ~290 assorted rows; pri/sec + ara/per/MSS mix).

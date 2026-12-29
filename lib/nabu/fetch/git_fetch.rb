@@ -3,6 +3,7 @@
 require "fileutils"
 require "json"
 require "time"
+require_relative "git_edit_keeper"
 
 module Nabu
   # Non-destructive git clone/pull — the ONE shared fetch path behind every
@@ -157,8 +158,12 @@ module Nabu
     # already-atticked paths), the Reset event when the sync took the
     # divergence path and the RelocationEvent when it performed a declared
     # relocation (nil otherwise).
-    Result = Data.define(:sha, :atticked, :reset, :relocation) do
-      def initialize(sha:, atticked:, reset: nil, relocation: nil)
+    #
+    # +kept_edits+: the relative paths of edited files whose OLD version the
+    # sync kept in the attic because the edit dropped a document (the
+    # EditKeeper, git_edit_keeper.rb).
+    Result = Data.define(:sha, :atticked, :reset, :relocation, :kept_edits) do
+      def initialize(sha:, atticked:, reset: nil, relocation: nil, kept_edits: [])
         super
       end
     end
@@ -241,18 +246,21 @@ module Nabu
     #
     # +subtree+ and +relocation+ are the declared reshapes (class note).
     def self.sync!(repo_url:, dir:, attic_dir:, progress: nil, guard: nil, ref: nil, sparse: nil,
-                   reset_on_divergence: false, subtree: nil, relocation: nil)
+                   reset_on_divergence: false, subtree: nil, relocation: nil, edit_keeper: nil)
       pull = new(repo_url: repo_url, dir: dir, attic_dir: attic_dir, progress: progress, ref: ref,
                  sparse: sparse, reset_on_divergence: reset_on_divergence, subtree: subtree,
-                 relocation: relocation)
+                 relocation: relocation, edit_keeper: edit_keeper)
       pull.prepare!
       guard&.call(pull.doomed_paths)
       pull.complete!
-      Result.new(sha: pull.pin_sha, atticked: pull.atticked, reset: pull.reset, relocation: pull.relocation)
+      Result.new(sha: pull.pin_sha, atticked: pull.atticked, reset: pull.reset, relocation: pull.relocation,
+                 kept_edits: pull.kept_edits)
     end
 
+    # +edit_keeper+ (an EditKeeper, or nil) keeps the old version of an
+    # edited file whose edit drops a document (git_edit_keeper.rb).
     def initialize(repo_url:, dir:, attic_dir:, progress: nil, ref: nil, sparse: nil,
-                   reset_on_divergence: false, subtree: nil, relocation: nil)
+                   reset_on_divergence: false, subtree: nil, relocation: nil, edit_keeper: nil)
       raise ArgumentError, "a subtree projection and a sparse cone do not combine" if subtree && sparse
 
       @repo_url = repo_url
@@ -267,6 +275,8 @@ module Nabu
       @doomed_relpaths = []
       @changed_relpaths = []
       @atticked = []
+      @edit_keeper = edit_keeper
+      @kept_edits = []
       @cloned = false
       @diverged_from = nil
       @reset = nil
@@ -278,6 +288,10 @@ module Nabu
 
     # Relative paths copied into the attic by complete! (first copies only).
     attr_reader :atticked
+
+    # Relative paths of edited files whose old version complete! kept in
+    # the attic (EditKeeper; first copies only).
+    attr_reader :kept_edits
 
     # The Reset event complete! performed (nil unless the sync diverged).
     attr_reader :reset
@@ -337,6 +351,7 @@ module Nabu
         complete_reset!
       else
         attic_doomed!
+        keep_vanished_edits!("FETCH_HEAD")
         Shell.run("git", "-C", @dir, "merge", "--ff-only", "--quiet", "FETCH_HEAD")
       end
       widen_sparse_cone!
@@ -559,6 +574,7 @@ module Nabu
     def complete_projection!
       if @target
         attic_doomed!
+        keep_vanished_edits!(@target)
         Shell.run("git", "-C", @dir, "merge", "--ff-only", "--quiet", @target)
       end
       finish_relocation! if @relocating
@@ -713,6 +729,18 @@ module Nabu
         @atticked << rel
       end
       record_manifest! unless @atticked.empty?
+    end
+
+    # The EditKeeper's rule over HEAD..+target+, before the merge (the
+    # reset path needs none: it attics every file it changes in place).
+    def keep_vanished_edits!(target)
+      return unless @edit_keeper
+
+      pairs = @edit_keeper.vanished(dir: @dir, from: "HEAD", to: target, pathspec: cone_pathspec)
+      return if pairs.empty?
+
+      @kept_edits = self.class.keep_in_attic(@attic_dir, pairs, rev_parse("FETCH_HEAD"))
+      @progress&.call("kept #{@kept_edits.size} edited file(s) whose document vanished\n") unless @kept_edits.empty?
     end
 
     def record_manifest!

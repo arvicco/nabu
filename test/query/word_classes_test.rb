@@ -30,6 +30,26 @@ module Query
       refute classes.closed?("lat", "quo"), "only a lemma spelled as the key, never a hypolemma of another form"
     end
 
+    # The Greek table's word class of the lemma spelled as the key (its
+    # most attested class): the article, conjunctions, particles,
+    # prepositions and pronouns are closed; nouns, verbs and adverbs not.
+    class GreekResolver
+      CLASSES = { "και" => "conjunction", "ο" => "article", "γαρ" => "particle", "εν" => "preposition",
+                  "λογος" => "noun", "ου" => "adverb" }.freeze
+
+      def lemma_class(key) = CLASSES[Nabu::Normalize.search_form(key, language: "grc")]
+    end
+
+    def test_a_greek_lemma_is_closed_class_by_its_glaux_word_class
+      greek = Nabu::Query::WordClasses.new(greek: GreekResolver.new)
+      assert greek.held?("grc")
+      %w[και ο γαρ εν].each { |key| assert greek.closed?("grc", key), key }
+      refute greek.closed?("grc", "λογος")
+      refute greek.closed?("grc", "ου"), "the negation is an adverb in the AGDT tags"
+      refute greek.closed?("grc", "αλλος"), "a lemma the table does not hold is open"
+      refute greek.held?("lat")
+    end
+
     def test_no_part_of_speech_is_claimed_where_none_is_held
       refute classes.held?("grc")
       refute classes.closed?("grc", "και")

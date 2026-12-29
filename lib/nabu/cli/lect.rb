@@ -315,21 +315,34 @@ module Nabu
         unless options[:"dry-run"] || report.written.empty?
     end
 
-    desc "check-dates", "The reverse audit: journal assignments whose document dates fall outside the stage band"
+    desc "check-dates", "Audit date bands: assignments dated outside their band, datable documents never compiled"
+    long_desc <<~HELP, wrap: false
+      Two audits, read-only. The forward one names, per source, the dated
+      documents date-band inference would stage but that carry no lect
+      assignment at all — inference never ran over them (a sync does not
+      run it) — with the infer-dates command that compiles each source.
+      The reverse one lists journal assignments whose stage carries a band
+      that the document's own dates fall entirely outside.
+    HELP
     def check_dates
       config = Nabu::Config.load
       registry = require_lects_module!(config)
       journal = Nabu::Store::LectJournal.open_readonly(config.lects_journal_path)
-      return say "no lect journal — nothing to audit" unless journal
       unless File.exist?(config.catalog_path)
         raise Thor::Error,
               "lect check-dates: no catalog at #{config.catalog_path}"
       end
 
       catalog = Nabu::Store.connect(config.catalog_path)
-      findings = Nabu::LectDates.new(registry: registry).check(catalog: catalog, journal: journal)
+      dates = Nabu::LectDates.new(registry: registry)
+      pending = dates.uncompiled(catalog: catalog, journal: journal)
+      say_uncompiled(pending)
+      return say "no lect journal — nothing else to audit" unless journal
+
+      findings = dates.check(catalog: catalog, journal: journal)
       if findings.empty?
-        say "check-dates clean — no assignment contradicts its document's dates"
+        say "check-dates clean — no assignment contradicts its document's dates" if pending.empty?
+        say "no assignment contradicts its document's dates" unless pending.empty?
       else
         findings.each do |finding|
           say format("  %<urn>-42s %<lect>-12s dated %<nb>s..%<na>s outside band %<band>s (%<basis>s)",
@@ -405,6 +418,22 @@ module Nabu
                      entries: members.sum { |staging| entries.fetch(staging.dictionary_id, 0) })
         end
         say "  covered shelves: #{stagings.size} (#{stagings.values.count(&:staged?)} staged)"
+      end
+
+      # check-dates' forward half: per source and stage, the documents
+      # date-band inference would stage but never compiled, with the
+      # command that compiles each source.
+      def say_uncompiled(pending)
+        return if pending.empty?
+
+        pending.group_by(&:source).sort_by { |_slug, rows| -rows.size }.each do |slug, rows|
+          rows.group_by(&:lect_id).sort_by { |_lect, group| -group.size }.each do |lect_id, group|
+            say format("  %<slug>-16s %<n>d document%<s>s datable onto %<lect>s, never compiled",
+                       slug: slug, n: group.size, s: group.size == 1 ? "" : "s", lect: lect_id)
+          end
+          say "    → nabu lect infer-dates --source #{slug}"
+        end
+        say "#{pending.size} document#{'s' unless pending.size == 1} awaiting date-band inference"
       end
 
       def require_lects_module!(config)

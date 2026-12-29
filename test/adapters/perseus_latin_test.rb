@@ -175,10 +175,12 @@ class PerseusLatinTest < Minitest::Test
   #
   # Upstream retired Cicero's Cato Maior eng1 (Falconer) for eng2, the same
   # translation re-encoded with div citation. The attic keeps eng1, whose
-  # header declares div citation over a body cited by milestones: it does
-  # not parse. With a live edition of the same language beside it in the
-  # work, it is a superseded copy — skipped by rule, naming the successor —
-  # never a quarantine counted on every sync.
+  # header declares div citation over a body cited by milestones: the
+  # parser's milestone retry cites it by its chapters and sections, and it
+  # loads as a retained document. An attic copy that still does not parse
+  # while a live edition of the same language stands beside it in the work
+  # is a superseded copy — skipped by rule, naming the successor — never a
+  # quarantine counted on every sync.
   ATTIC_FIXTURE = File.join(FIXTURES, "attic", "latinLit")
   CATO_ENG1 = "urn:cts:latinLit:phi0474.phi051.perseus-eng1"
   CATO_ENG2 = "urn:cts:latinLit:phi0474.phi051.perseus-eng2"
@@ -188,40 +190,64 @@ class PerseusLatinTest < Minitest::Test
   def attic_adapter = Nabu::Adapters::PerseusLatin.new(translations: true)
 
   # A workdir with the fixture's live tree (when +live+) and its retired
-  # half under .attic/.
-  def with_attic_workdir(live: true)
+  # half under .attic/; +retired+ rewrites the retired copy's text.
+  def with_attic_workdir(live: true, retired: nil)
     Dir.mktmpdir do |dir|
       FileUtils.cp_r(File.join(ATTIC_FIXTURE, "live", "data"), dir) if live
       FileUtils.mkdir_p(File.join(dir, ".attic"))
       FileUtils.cp_r(File.join(ATTIC_FIXTURE, "retired", "data"), File.join(dir, ".attic"))
+      if retired
+        copy = File.join(dir, ".attic", "data", "phi0474", "phi051", File.basename(CATO_ENG1_FILE))
+        File.write(copy, retired.call(File.read(copy)))
+      end
       yield dir
     end
   end
 
-  def test_an_attic_copy_that_does_not_parse_beside_a_live_successor_is_skipped_by_rule
+  def test_an_attic_copy_cited_by_milestones_loads_beside_its_live_successor
     with_attic_workdir do |dir|
       refs = attic_adapter.discover_with_attic(dir).to_a
       assert_equal [CATO_ENG2, CATO_ENG1], refs.map(&:id)
       retained = refs.find { |ref| ref.id == CATO_ENG1 }
       assert retained.metadata[Nabu::Adapter::RETAINED_KEY]
-      skipped = assert_raises(Nabu::DocumentSkipped) { attic_adapter.parse(retained) }
-      assert_match(/phi0474\.phi051\.perseus-eng1\.xml: superseded attic copy that does not parse \(no citable/,
-                   skipped.message)
-      assert_match(/the live phi0474\.phi051\.perseus-eng2\.xml holds the work in eng\z/, skipped.message)
-      assert_equal "superseded attic copy", skipped.reason
+      assert_equal %W[#{CATO_ENG1}:1.1 #{CATO_ENG1}:1.2 #{CATO_ENG1}:1.3],
+                   attic_adapter.parse(retained).passages.map(&:urn)
       assert_equal 3, attic_adapter.parse(refs.first).passages.size, "the live successor loads"
     end
   end
 
-  def test_the_same_file_live_or_without_a_successor_still_quarantines
+  def test_the_same_file_live_or_without_a_successor_loads_too
     Dir.mktmpdir do |dir|
       live = File.join(dir, "data", "phi0474", "phi051")
       FileUtils.mkdir_p(live)
       FileUtils.cp(CATO_ENG1_FILE, live)
       ref = attic_adapter.discover(dir).first
-      assert_raises(Nabu::ParseError) { attic_adapter.parse(ref) }
+      assert_equal 3, attic_adapter.parse(ref).passages.size
     end
     with_attic_workdir(live: false) do |dir|
+      ref = attic_adapter.discover_with_attic(dir).first
+      assert ref.metadata[Nabu::Adapter::RETAINED_KEY]
+      assert_equal 3, attic_adapter.parse(ref).passages.size
+    end
+  end
+
+  # String surgery on the retired copy (never a hand-written fixture): with
+  # its milestones gone nothing in it is citable.
+  NO_MILESTONES = ->(xml) { xml.gsub(%r{<milestone [^>]*/>}, "") }
+
+  def test_an_attic_copy_that_does_not_parse_beside_a_live_successor_is_skipped_by_rule
+    with_attic_workdir(retired: NO_MILESTONES) do |dir|
+      retained = attic_adapter.discover_with_attic(dir).find { |ref| ref.id == CATO_ENG1 }
+      skipped = assert_raises(Nabu::DocumentSkipped) { attic_adapter.parse(retained) }
+      assert_match(/phi0474\.phi051\.perseus-eng1\.xml: superseded attic copy that does not parse \(no citable/,
+                   skipped.message)
+      assert_match(/the live phi0474\.phi051\.perseus-eng2\.xml holds the work in eng\z/, skipped.message)
+      assert_equal "superseded attic copy", skipped.reason
+    end
+  end
+
+  def test_an_unparseable_attic_copy_without_a_successor_still_quarantines
+    with_attic_workdir(live: false, retired: NO_MILESTONES) do |dir|
       ref = attic_adapter.discover_with_attic(dir).first
       assert ref.metadata[Nabu::Adapter::RETAINED_KEY]
       assert_raises(Nabu::ParseError) { attic_adapter.parse(ref) }

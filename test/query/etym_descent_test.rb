@@ -245,6 +245,38 @@ module Query
       assert_equal "*fader-", tree_root_form(descent("*fader-"))
     end
 
+    # Akkadian kalbu, as a cognate class lists it, and 𒌨 (kalbum), as the
+    # Proto-Semitic root's descendants list writes it — with mimation, in
+    # cuneiform — are one word: one node, reached from both.
+    def test_an_akkadian_word_with_and_without_mimation_is_one_node
+      wikt = @catalog[:sources].where(slug: "wiktionary-recon").get(:id)
+      sem = @catalog[:dictionaries].insert(source_id: wikt, slug: "wiktionary-sem-pro", title: "sem-pro title",
+                                           language: "sem-pro")
+      root = @catalog[:dictionary_entries].insert(dictionary_id: sem, urn: "urn:nabu:dict:wiktionary-sem-pro:kalb-",
+                                                  entry_id: "kalb-", key_raw: "kalb-", headword: "kalb-",
+                                                  headword_folded: "kalb-", gloss: "dog", body: "dog",
+                                                  content_sha256: "x")
+      @catalog[:dictionary_reflexes].insert(dictionary_entry_id: root, seq: 0, lang_code: "akk", language: "akk",
+                                            word: "𒌨", roman: "kalbum", word_folded: fold("𒌨", "akk"),
+                                            roman_folded: "kalbum", borrowed: false, uncertain: false)
+      kitchen = @catalog[:dictionaries].insert(source_id: source("kitchensemitic", "nc").id, slug: "kitchensemitic",
+                                               title: "Kitchen", language: "sem")
+      klass = @catalog[:dictionary_entries].insert(dictionary_id: kitchen, urn: "urn:nabu:dict:kitchensemitic:dog",
+                                                   entry_id: "dog", key_raw: "Dog", headword: "Dog",
+                                                   headword_folded: "dog", gloss: "Dog", body: "Dog",
+                                                   content_sha256: "x")
+      @catalog[:dictionary_reflexes].insert(dictionary_entry_id: klass, seq: 0, lang_code: "akk", language: "akk",
+                                            word: "kalbu", word_folded: "kalbu", borrowed: false, uncertain: false,
+                                            relation: "cognate")
+
+      tree = descent("kalbu", lang: "akk")
+      akkadian = tree.fetch(:nodes).select { |n| n[:language] == "akk" }
+      assert_equal 1, akkadian.size, "kalbu and 𒌨 (kalbum) are one node"
+      id = akkadian.first[:id]
+      assert(tree.fetch(:edges).any? { |e| e[:to] == id && e[:from] == node(tree, "*kalb-")[:id] })
+      assert_empty tree.fetch(:other_entries), "the class listing kalbu joins the tree, not set beside it"
+    end
+
     def test_nothing_to_draw_is_nil
       assert_nil Nabu::Query::EtymDescent.new(catalog: @catalog, lects: @lects).build([])
     end

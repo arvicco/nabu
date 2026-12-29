@@ -137,7 +137,13 @@ module Nabu
     # (store/sign_search_descent.rb, with the grammar letter_descent.rb it
     # alone reads) rides with it. The tier runs
     # (store/tier_runs.rb) join on the strata's footing: a whole-table
-    # projection of the passage ids, stamped with its own code.
+    # projection of the passage ids, stamped with its own code. The
+    # findspot texts (store/findspot_texts.rb) join on the same footing: a
+    # whole-table projection of the id-less documents' findspot texts.
+    # source words (store/source_words.rb) join on the century-terms
+    # footing: a whole-table projection of the index's size record, the
+    # tier runs and the copies' identities, re-derived in both rebuild
+    # flavours and every builder pass.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
@@ -145,6 +151,8 @@ module Nabu
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
       store/sentence_identity.rb store/work_registry.rb store/century_words.rb store/passage_strata.rb
       store/century_term_words.rb store/sign_search.rb store/sign_lists.rb store/han_keys.rb store/tier_runs.rb
+      store/findspot_texts.rb
+      store/source_words.rb
       store/sign_search_descent.rb letter_descent.rb
       store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb work_dates.rb
     ].freeze
@@ -236,7 +244,12 @@ module Nabu
     # fork pool, the postings producer and its bulk first-found writer) is
     # out on the same footing: heavy producer code run only by `nabu reuse
     # build` / `parallels --batch --engine postings`, writing local/ and
-    # the mined-links layer, never a db/ row.
+    # the mined-links layer, never a db/ row. The fetch transport
+    # (fetch/, url_download.rb, redirect_follow.rb, the paced engine and
+    # dropped_wire.rb — the one rule for a dropped wire, which decides only
+    # whether a fetch asks again) brings canonical bytes, which the
+    # canonical identity covers; it shapes no parsed row
+    # (derivation_fingerprint_test pins that no core file names the rule).
     EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
       store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
@@ -253,7 +266,7 @@ module Nabu
       ccl_etymologies.rb
       fetch/git_fetch.rb fetch/zip_fetch.rb fetch/file_fetch.rb fetch/lfs_fetch.rb fetch/wiki_fetch.rb
       fetch/kanripo_fetch.rb fetch/sefaria_fetch.rb fetch/local_fetch.rb url_download.rb
-      redirect_follow.rb paced_crawl.rb paced_crawl_chain.rb
+      redirect_follow.rb dropped_wire.rb paced_crawl.rb paced_crawl_chain.rb
       sync_runner.rb source_registry.rb axis_registry.rb config.rb
       ingest.rb language_shelf.rb library_shelf.rb source_shelf.rb
       note_shelf.rb
@@ -314,6 +327,7 @@ module Nabu
     BUILDER_CONFIG_READERS = {
       "ArchiveAxes" => %w[config/archive_axes.yml],
       "ArtifactScripts" => %w[config/artifact_scripts.yml],
+      "EblKings" => %w[config/ebl_kings.yml],
       "EntityIndex" => %w[config/entity_index.yml],
       "FacetMap" => %w[config/facet_map.yml],
       "GregoryAlandDates" => %w[config/gregory_aland_dates.yml],

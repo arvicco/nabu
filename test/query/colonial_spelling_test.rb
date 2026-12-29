@@ -126,6 +126,16 @@ module Query
       assert_includes search("oher tzih").map(&:urn), "urn:nabu:popolwuj:ximenez:p01"
     end
 
+    # The hit's snippet marks the word the reading matched in Parra's
+    # letters (Ꜩih for tzih), so the hit never says "outside this window"
+    # of a word the window shows.
+    def test_the_snippet_marks_the_word_read_in_parra_letters
+      seed
+      hit = search("oher tzih").find { |result| result.urn == "urn:nabu:popolwuj:ximenez:p01" }
+      assert_equal "ARE V XE ⟪OHER⟫ ⟪Ꜩih⟫ varal Quiche vbi.", hit.snippet
+      assert_empty hit.elsewhere
+    end
+
     def test_the_huarochiri_opening_is_found_from_the_manuscript_spelling
       seed
       assert_equal %w[urn:nabu:langas:59:2], search("machoncuna ñaupa pacha", source: "langas").map(&:urn)

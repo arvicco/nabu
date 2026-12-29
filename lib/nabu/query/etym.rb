@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative "../lemma_keys"
 require_relative "../lects"
 require_relative "../normalize"
 require_relative "../store/reflex_descent"
@@ -8,6 +9,7 @@ require_relative "reflex_views"
 require_relative "etymon_ascent"
 require_relative "gloss_mend"
 require_relative "language_aliases"
+require_relative "mimation"
 
 module Nabu
   module Query
@@ -82,6 +84,10 @@ module Nabu
       end
 
       DEFAULT_LIMIT = 5
+      # The Akkadian code a reflex row is filed under, asked the other
+      # spelling of a citation form (Query::Mimation).
+      # const: the one code the crosswalk stores Akkadian under, not a census
+      AKKADIAN = %w[akk].freeze
 
       # +lects+ (P57-4) is the recon-predicate/display-mapping seam: :auto
       # feature-detects Nabu::Lects.load_default LAZILY on first use (the
@@ -155,10 +161,23 @@ module Nabu
 
       # The ids of the reflex rows whose folded word or romanization is one
       # of +variants+ (a subquery; each half read from its own index).
-      def reflexes_spelled(variants)
-        @catalog[:dictionary_reflexes].where(word_folded: variants).select(:id)
-                                      .union(@catalog[:dictionary_reflexes].where(roman_folded: variants).select(:id),
-                                             from_self: false)
+      def reflexes_spelled(variants, mimated = [])
+        spelled = @catalog[:dictionary_reflexes].where(word_folded: variants).select(:id)
+                                                .union(@catalog[:dictionary_reflexes].where(roman_folded: variants)
+                                                                                     .select(:id), from_self: false)
+        return spelled if mimated.empty?
+
+        spelled.union(@catalog[:dictionary_reflexes].where(language: AKKADIAN, roman_folded: mimated).select(:id),
+                      from_self: false)
+      end
+
+      # The other spelling of each variant, with or without the final -m,
+      # asked of Akkadian rows only — none when the language named is not
+      # Akkadian.
+      def mimation_variants(variants, lang)
+        return [] if lang && !Mimation.akkadian?(LanguageAliases.canonical(lang))
+
+        variants.flat_map { |form| Mimation.variants(form, language: "akk") }.uniq - variants
       end
 
       # -- entry finders -----------------------------------------------------------
@@ -167,13 +186,17 @@ module Nabu
       # query_forms union, deduplicated to entries (first matching reflex in
       # stored order wins as the MatchedVia).
       def proto_rows_by_reflex(term, lang:, limit:)
-        variants = Nabu::Normalize.query_forms(term)
+        variants = Nabu::LemmaKeys.query_variants(term)
+        mimated = mimation_variants(variants, lang)
+        spelled = Sequel.|({ Sequel[:dictionary_reflexes][:word_folded] => variants },
+                           { Sequel[:dictionary_reflexes][:roman_folded] => variants })
+        unless mimated.empty?
+          spelled = Sequel.|(spelled, Sequel.&({ Sequel[:dictionary_reflexes][:language] => AKKADIAN },
+                                               { Sequel[:dictionary_reflexes][:roman_folded] => mimated }))
+        end
         dataset = descent(entry_dataset.join(:dictionary_reflexes,
                                              dictionary_entry_id: Sequel[:dictionary_entries][:id]))
-                  .where(
-                    Sequel.|({ Sequel[:dictionary_reflexes][:word_folded] => variants },
-                             { Sequel[:dictionary_reflexes][:roman_folded] => variants })
-                  )
+                  .where(spelled)
         # A language under any of its codes (Latin as la or lat): the alias
         # table every language filter expands through.
         dataset = dataset.where(Sequel[:dictionary_reflexes][:language] => LanguageAliases.variants(lang)) if lang
@@ -181,7 +204,7 @@ module Nabu
         # out of the planner's reach through the join, and it walked every
         # entry of every dictionary: the matching reflex rows are named
         # first, from those indexes alone, and the join starts from them.
-        dataset = dataset.where(Sequel[:dictionary_reflexes][:id] => reflexes_spelled(variants)) unless lang
+        dataset = dataset.where(Sequel[:dictionary_reflexes][:id] => reflexes_spelled(variants, mimated)) unless lang
         rows = dataset.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id],
                              Sequel[:dictionary_reflexes][:seq])
                       .select(*entry_columns,
@@ -256,7 +279,7 @@ module Nabu
         # The form as typed outranks its hyphen variants: *kalb- is the
         # Proto-Semitic root before the Proto-West Germanic *kalb "calf"
         # its stripped variant also reaches (stable within each group).
-        exact = Nabu::Normalize.query_forms(headword)
+        exact = Nabu::LemmaKeys.query_variants(headword)
         rows.each_with_index.sort_by { |row, index| [exact.include?(row.fetch(:headword_folded)) ? 0 : 1, index] }
                             .map(&:first).first(limit)
       end
@@ -267,7 +290,7 @@ module Nabu
       # reach the entry — and vice versa. Try each §9 fold variant as-is, with
       # a trailing hyphen appended, and with one stripped.
       def headword_variants(headword)
-        Nabu::Normalize.query_forms(headword)
+        Nabu::LemmaKeys.query_variants(headword)
                        .flat_map { |form| [form, "#{form}-", form.chomp("-")] }
                        .uniq
       end

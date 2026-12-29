@@ -171,6 +171,16 @@ class LevyTest < Minitest::Test
     assert_empty e.citations
   end
 
+  # A "s. …" pointer inside an article (אָב III: "… angewandt, s. גֵּר.")
+  # or after its locus (אדדם: "…, 23ᵃ, s. דדי ch.") links like a bare
+  # see-entry; "s." before a number or a German word ("s. 16", "s. d. W.")
+  # points at nothing in the shelf.
+  def test_a_see_pointer_inside_an_article_links_its_target
+    assert_equal ["גר"], talmudim.find { |e| e.entry_id == "00002" }.crossrefs.map(&:target_folded)
+    assert_equal ["דדי"], entry(talmudim, "אדדם").crossrefs.map(&:target_folded)
+    assert_empty entry(talmudim, "אַבְמָכוֹס").crossrefs, "s. 16 / s. 17 are page numbers"
+  end
+
   def test_a_supplement_stays_in_the_body_and_numbers_nothing
     e = entry(talmudim, "אַבְמָכוֹס")
     assert_equal "Nachtrag (Goldschmidt), S. 11ᵇ: Z. 5 v. u. st. s. 16 lies s. 17.", e.body.split("\n").last

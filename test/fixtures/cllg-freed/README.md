@@ -49,3 +49,9 @@ author-level `isSpuriaOf` extension).
 | `tlg1514/tlg002/tlg1514.tlg002.cllg-grc1.xml` | Mnaseas, fragments (whole file) — `div[@type='fragment']` with @n like `25 bis a`; `bibl type="fragment-source"`, inline `bibl`, `note`, and the Leiden sigla `supplied`/`surplus`/`del`/`gap`/`unclear`/`space` |
 | `tlg0545/tlg005/tlg0545.tlg005.cllg-grc1.xml` | Aelian (whole file) — one of the 331 files declaring NO citation tree (the rejected grain) |
 | `tlg2035/tlg043/tlg2035.tlg043.cllg-grc1.xml` | Athanasius, *Epistulae ad Serapionem* (praefatio chapter kept) — one of the 4 `SC_OVERLAP` editions whose version urn cllg-sc also mints (the second rejected grain: deferred to the SC record) |
+
+The page-split sample (`pages/`, kept outside `data/` so discovery never meets it):
+
+| File | Shape |
+|---|---|
+| `pages/tlg3023.tlg002.cllg-grc1.xml` | Constantine VII, *De virtutibus et vitiis* (Büttner-Wobst/Roos) — one `div[@type='section']` level cites (section 14 runs over 1.2 million characters in the full file) beside a physical `pb[@ed='BüttnerWobst']` page tree; sections pr-13 whole, section 14 cut before page 8 (pages 3-7), retrieved 2026-12-28 from the canonical snapshot at commit 281049a3 |

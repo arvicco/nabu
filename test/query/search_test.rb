@@ -391,6 +391,37 @@ module Query
                    "the literal hit past the first candidate page is found (was empty pre-P39-r3)"
     end
 
+    # The candidates are ranked once: each OFFSET page ranked every match
+    # again (bm25 scores them all before its LIMIT), so a scan to its
+    # ceiling of 5,000 read 25 ranks — 6–10 s for λόγος under --lang lat on
+    # the live index.
+    def test_exact_candidates_are_ranked_in_one_read
+      doc = make_document(source: @open, urn: "urn:d:jp", title: "Ben", language: "jpn")
+      11.times { |i| make_passage(doc, urn: "urn:d:jp:trad:#{i}", text: "學", sequence: i, language: "jpn") }
+      make_passage(doc, urn: "urn:d:jp:lit", text: "学 天 地 人 山 川 海 空 雨 風 火", sequence: 99, language: "jpn")
+      rebuild!
+      ranked = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| ranked << message if message.include?("bm25") }
+      end
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal ["urn:d:jp:lit"], searcher.run("学", exact: true, limit: 1).map(&:urn)
+      assert_equal 1, ranked.size, "one ranked read for the whole scan"
+    end
+
+    # --exact under a language: the language rides in the MATCH, so the
+    # candidates are the language's own (λόγος under --lang lat answered 0
+    # of 3, its window filled with Greek candidates the catalogue then
+    # dropped).
+    def test_exact_under_a_language_reads_that_languages_candidates
+      seed_window_exhausting_corpus
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      results = searcher.run("arma", lang: "grc", exact: true, limit: 1, scan_ceiling: 10)
+      assert_equal %w[urn:d:grc:1], results.map(&:urn), "the Greek row past ten Latin candidates"
+      assert_nil searcher.incomplete_hint
+      assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", word: true, limit: 1, scan_ceiling: 10).map(&:urn)
+    end
+
     # --limit is a true display cap: more literal matches exist than the limit,
     # so exactly +limit+ come back.
     def test_exact_limit_caps_the_displayed_hits
@@ -425,7 +456,8 @@ module Query
     end
 
     # An exact scan that reaches stream exhaustion before the ceiling is an
-    # honest complete answer — no truncation hint.
+    # honest complete answer — no truncation hint, and the short page says
+    # it holds every match (the completed-walk rule).
     def test_exact_exhausted_scan_carries_no_truncation_hint
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
       doc = make_document(source: @open, urn: "urn:d:jp", title: "Ben", language: "jpn")
@@ -435,7 +467,8 @@ module Query
 
       results = searcher.run("学", lang: "jpn", exact: true, limit: 20, scan_ceiling: 10)
       assert_equal ["urn:d:jp:1"], results.map(&:urn), "the one literal hit is found"
-      assert_nil searcher.incomplete_hint, "the whole stream was scanned — this page is complete"
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, searcher.incomplete_hint,
+                   "the whole stream was scanned — this page is complete and says so"
     end
 
     # P39-r3: the snippet is a window of the STORED text, not the folded index
@@ -1766,6 +1799,7 @@ module Query
       seed_window_exhausting_corpus
 
       query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      query.whole_window_cap = 0 # the window of ten, as on a library past the whole-window bound
       results = query.run("arma", license: "nc", limit: 1)
       assert_equal %w[urn:d:grc:1], results.map(&:urn),
                    "the inner window holds only filter-rejected rows (the P34 gate repro); the " \
@@ -1774,10 +1808,29 @@ module Query
       assert_match(/filters thinned the ranked window/, query.rank_note, "the page says how it was filled")
     end
 
+    # Under the whole-window bound the ranked window holds every match: the
+    # filtered page is read from it, no walk — the page is the
+    # truth (on the live library "in the beginning was the word" quoted:
+    # 825 holders, 816 in the printed books, the walk 0.6 s of 3 s).
+    def test_a_window_holding_every_match_needs_no_walk
+      seed_window_exhausting_corpus
+
+      query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      results = query.run("arma", license: "nc", limit: 1, walk_ceiling: 3)
+      assert_equal %w[urn:d:grc:1], results.map(&:urn), "the eleven matches are all in the window"
+      assert_nil query.rank_note, "a full page needs no word on how it was filled"
+      assert_nil query.incomplete_hint
+
+      assert_empty query.run("arma", license: "attribution", limit: 1, walk_ceiling: 3)
+      assert_equal Nabu::Query::Search::WHOLE_WINDOW_NOTE, query.rank_note, "the emptied page says how it was read"
+      assert_nil query.incomplete_hint, "every match was read: the empty page is the truth"
+    end
+
     def test_exhausted_inner_window_with_a_cut_walk_reports_the_bound
       seed_window_exhausting_corpus
 
       query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      query.whole_window_cap = 0
       assert_empty query.run("arma", license: "nc", limit: 1, walk_ceiling: 3)
       assert_match(/--scan walks every match/, query.incomplete_hint,
                    "an empty page over a cut walk must announce itself")
@@ -1838,6 +1891,23 @@ module Query
                    "skipping the rank must be announced, never silent"
       assert_includes results.first.snippet, "⟪aurora⟫",
                       "the guarded path still builds the stored-text snippet"
+    end
+
+    # A quoted phrase is its own candidate set: "of the" (millions of
+    # holders on the live index) ranked every one of them, 26 s, because
+    # the guard read the quoted words as vocabulary misses. The phrase is
+    # counted up to the threshold; past it the page is a sample, under it
+    # the phrase ranks as before.
+    def test_a_quoted_phrase_past_the_threshold_is_sampled
+      seed_ubiquity_corpus
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+
+      results = searcher.run('"aurora nox"', ubiquity_threshold: 2)
+      assert_equal %w[urn:d:1:0 urn:d:1:1 urn:d:1:2 urn:d:1:3], results.map(&:urn), "the four holders, in corpus order"
+      assert_equal Nabu::Query::Search::RANK_SKIP_NOTE, searcher.rank_note
+
+      searcher.run('"aurora nox"', ubiquity_threshold: 4)
+      assert_nil searcher.rank_note, "four holders under a threshold of four still rank"
     end
 
     # The P42-r3 regression pin (owner gate review): the pre-sample guard
@@ -2010,7 +2080,7 @@ module Query
     def test_unavailable_probe_fails_open_to_the_ranked_path
       seed_ubiquity_corpus
       no_probe = Object.new
-      def no_probe.candidate_ceiling(_variants) = nil
+      def no_probe.candidate_ceiling(_variants, **) = nil
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext, term_frequency: no_probe)
 
       results = searcher.run("aurora", ubiquity_threshold: 2)
@@ -2073,6 +2143,34 @@ module Query
                    "the in-MATCH lang filter reaches past the homograph wall (the P34/P40-r2 repro, fixed)"
       assert_nil searcher.incomplete_hint,
                  "lang rides in the MATCH — it cannot starve the window, so it no longer arms the hint"
+    end
+
+    # bm25 reads the document count of every phrase of its MATCH, the
+    # language and source tokens among them: under --lang lat the Latin
+    # token's millions of rows cost 0.7 s of a 0.8 s rank of 669 holders of
+    # "et in terra pax hominibus" on the live index. A match set known to
+    # be small is read with the filter as ids, then ranked by the query's
+    # own words over those ids only.
+    def test_a_small_filtered_match_set_is_ranked_by_its_words_alone
+      seed_window_exhausting_corpus
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      ranked = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| ranked << message if message.include?("bm25") }
+      end
+
+      assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", limit: 1).map(&:urn)
+      refute_empty ranked
+      assert(ranked.none? { |sql| sql.include?("language :") }, "the rank reads no language token")
+      assert(ranked.all? { |sql| sql.include?("+rowid IN") }, "over the filtered ids")
+
+      # the precedence rule's reach asks for the same ids: not read again
+      reads = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| reads << message if message.include?("MATCH") }
+      end
+      assert_equal 1, searcher.phrase_match_ids(cap: 10).size
+      assert_empty reads
     end
 
     def test_pre_rebuild_index_keeps_the_catalog_side_lang_path_byte_identical
@@ -2813,6 +2911,7 @@ module Query
     def test_ranked_window_thinned_by_filters_is_completed_by_the_filtered_walk
       seed_common_term_with_a_rare_filtered_hit
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      searcher.whole_window_cap = 0
 
       results = searcher.run("venus", place: "Pompeii", from: 1, to: 79, limit: 1)
       assert_equal %w[urn:v:cil:1], results.map(&:urn),
@@ -2845,6 +2944,7 @@ module Query
     def test_a_bounded_walk_says_it_was_bounded_and_names_the_flag_that_walks_everything
       seed_common_term_with_a_rare_filtered_hit
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      searcher.whole_window_cap = 0
 
       results = searcher.run("venus", place: "Pompeii", limit: 1, walk_ceiling: 5)
       assert_empty results, "the ceiling fell before the Pompeian row"
@@ -2948,25 +3048,32 @@ module Query
       refute_includes browse, PROBED_LANGUAGE
     end
 
-    # --exact/--word read the index in bm25 pages and keep --lang
-    # catalog-side even on an index with the language column (a ranked
-    # MATCH carrying the language token read 1.0 s for λόγος under grc
-    # against 0.2 s, measured 2026-12-23): their page probes are id
-    # probes, read by primary key.
+    # --exact/--word under --lang: the language rides in the MATCH (kept
+    # catalog-side, it let another language's candidates fill the scan),
+    # and the rank reads the query's words alone over the language's ids
+    # (a ranked MATCH carrying the language token read 1.0 s for λόγος
+    # under grc against 0.2 s, measured 2026-12-23). Their page probes are
+    # id probes, read by primary key, with no language conjunct left.
     def test_exact_and_word_pages_probe_by_primary_key_under_lang
       seed_window_exhausting_corpus
       live_catalog_statistics!
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
-      reads = statements_on(@catalog) do
-        assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", exact: true, limit: 1).map(&:urn)
-        assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", word: true, limit: 1).map(&:urn)
+      reads = nil
+      index_reads = statements_on(@fulltext) do
+        reads = statements_on(@catalog) do
+          assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", exact: true, limit: 1).map(&:urn)
+          assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", word: true, limit: 1).map(&:urn)
+        end
       end
       probes = reads.select { |sql| sql.include?("FROM `passages`") && sql.include?("`passages`.`id` IN") }
       refute_empty probes
       probes.each do |sql|
-        assert_includes sql, PROBED_LANGUAGE
+        refute_includes sql, PROBED_LANGUAGE, "the language left the catalogue side"
         refute(plan_of(sql).any? { |step| step.include?("passages_language_index") }, plan_of(sql).inspect)
       end
+      assert(index_reads.any? { |sql| sql.include?("language :") }, "the language rides in the MATCH")
+      assert(index_reads.select { |sql| sql.include?("bm25") }.none? { |sql| sql.include?("language :") },
+             "the rank reads no language token")
     end
   end
 end

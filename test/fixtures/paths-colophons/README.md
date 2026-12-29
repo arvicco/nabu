@@ -44,15 +44,23 @@ corpora carry no colophon grain).
   ("ϩⲛ̄ⲧⲙⲉϩ ⲯⲋ̇ ⲛ̇ⲣⲟⲙⲡⲉ ⲛ̇ⲇⲓⲟⲕⲗ(ⲏⲧⲓⲁⲛⲟⲥ)", AM 706); a placeName without ref.
 - `colophons/paths.colophons.16.xml` — the only file with TWO body `<p>`;
   a `<date type="liturgies_ceremonies">`; Greek inside a Coptic paragraph.
+- `colophons/paths.colophons.31.xml` (added 2026-12-28, copied from the
+  held tree at the same pin) — Greek, dated by the Hijra only ("ἔτους
+  Σαρακη[νῶν] τμθ", AH 349).
 - `colophons/paths.colophons.80.xml` — MALFORMED (tag mismatch); the
-  numeral fused to the ordinal prefix ("ϩⲛ̄ ⲧⲙⲉϩⲱ︦ⲡ︦ⲅ︦", AM 883); the
-  placeholder id `paths.places.000`.
+  numeral fused to the ordinal prefix ("ϩⲛ̄ ⲧⲙⲉϩⲱ︦ⲡ︦ⲅ︦", AM 883); a second
+  date in the editors' expansion ("ⲙ(ⲁ)ⲣ(ⲧⲩⲣⲱⲛ) ⲱⲡⲑ", AM 889) with the
+  Saracens' year beside it (AH 560); the placeholder id `paths.places.000`.
 - `colophons/paths.colophons.83.xml` — a wholly Greek colophon (grc).
 - `colophons/paths.colophons.85.xml` — MALFORMED (`<persName type="copyist"
   "paths.persons.9">`, an attribute without a name): libxml's recovery loses
   the paragraph after the first line; the adapter re-reads it from the markup.
 - `colophons/paths.colophons.104.xml` — eight `<p fol="…">` paragraphs, one
   per folio.
+- `colophons/paths.colophons.115.xml` (added 2026-12-28, copied from the
+  held tree at the same pin) — Bohairic and Greek; three eras side by side:
+  the world year "τοῦ κόσμου ͵ϛ︦φ︦ι︦ζ︦" (6517, the Alexandrian count),
+  "σταυρωθίς α︦ι︦ζ︦" and "μάρτυρος ψ︦μ︦α︦" (AM 741).
 - `colophons/paths.colophons.148.xml` — MALFORMED (no closing `</TEI>`).
 - `colophons/paths.colophons.184.xml` — Bohairic; the thousands numeral
   "͵ⲁ︦ⲟ︦ⲇ︦" (AM 1074).

@@ -64,6 +64,63 @@ Changes merged from 2026-11-25 to 2026-12-28.
 - **Migrations.** 077 (the tier table) and 080 (sign-list entries); 078
   and 079 are unused numbers.
 
+### Mended on 2026-12-28
+
+- **Search.** A quoted phrase of very common words answers in about a
+  second where it took half a minute; `--exact` and `--word` under a
+  language return a full page; every filtered lane (proximity, fuzzy,
+  translations, annotations, glosses) reads on to a full page or says
+  where it stopped ("these are all" or "stopped at the limit of N matches
+  scanned"). A word an edition splits with a line stroke or an editor's
+  bracket is found when typed with the stroke, and is one word in the
+  index from the next rebuild. `search --lang bo` finds Classical Tibetan
+  and says so. A phrase typed in Tibetan script is read as its syllables,
+  so the passages that hold it lead the page and the same query gives the
+  same page.
+- **Cards.** The lemma page's earliest passages, the concordance of a Han
+  character, the entity card of a common name, `define --long`, the
+  language card and list, `vocab`, `info`, `list` and `place` read
+  prepared tables or bounded walks; five declared plan faults are gone
+  from the plan check. A place held in another role (a letter's sender or
+  destination) is labelled with its role. A name's card lists each text
+  once, under the edition a reader can cite, and says in how many other
+  documents it is held.
+- **Dictionaries.** `define --senses` resolves more citations (LSJ 87% of
+  a sample where it resolved 72%; Lewis & Short 63% from 55%); "BDB"
+  means the full lexicon; a word a dictionary files under another spelling
+  is found, labelled; open dictionaries rank before non-commercial ones;
+  a Greek word without an entry falls back to the lemma bank; Levy's
+  cross-references link; Akkadian forms with and without mimation join.
+- **Citations.** `cite` names the Patristic Text Archive's printed
+  editions and says "translated by" for a translator.
+- **Passages of extreme length.** `rake "passages:lengths[N]"` lists them;
+  a load names them in its findings. The Old Spanish corpus, OpenITI, the
+  Syriac corpus, GRETIL, the Statutes of the Realm, First1KGreek, the
+  CLLG texts, the three TCP collections, the BFM and Corpus Corporum cite
+  a unit that swallowed a whole book by the edition's own folios, pages,
+  milestones or marks; every other citation is unchanged.
+- **What the library says it holds.** Texts staged on the stages their
+  dates and works name (Middle French, Old Icelandic, Jewish Palestinian
+  Aramaic, Māhārāṣṭrī, Middle Tamil, Dano-Norwegian and others); the
+  Quran's suras placed at Mecca or Medina; reversed date ranges refused at
+  load; Hijri, world-era and Diocletian years of colophons converted; 117
+  more New Testament witnesses and Augustine's works dated; kinds for 850
+  Greek technical and commentary texts.
+- **Loading.** A repeated passage id no longer costs a document where a
+  reader opts into the numbering rule; a text that vanishes inside an
+  edited upstream file is kept in the attic; a page that is not the item
+  is recorded as not served, not refused for good.
+
+### Fetching: robots files are read by code
+
+- Every fetch reads the host's robots file first (once per host per run)
+  and refuses a path its all-agents group disallows, in one sentence that
+  names the line; a group that names only AI crawlers does not bind. A
+  stated Crawl-delay is kept between two requests to a host (up to 60 s).
+  An exception is a dated line with its reason in
+  `config/robots_rulings.yml` or the source's own file; none is declared.
+  Git fetches are not web requests and are not checked.
+
 ### New commands and options
 
 Reading and searching:
@@ -169,6 +226,12 @@ and every screen prints the equivalent `nabu` command.
   `offset`; `nabu_align` `renderings`.
 - Hits and rows name the language, lect, family, branch, kind and place;
   results carry the library state and the equivalent command.
+- `tier` named two things: the index tier (core, print, all) and the
+  lemma grade (gold, silver). The grade is now `lemma_tier`, as an
+  argument of `nabu_collocates`, `nabu_keywords` and `nabu_freq` and as
+  the key on silver lemma hits and concordance rows; `tier` given gold or
+  silver, and a hit's `tier` key, stay as the old spelling for this
+  release only.
 - Tool descriptions were cut from 64,243 to 19,253 characters; the full
   text answers `help: true`. Parallels are bounded and say when they
   stop early. The status tool answers in 0.04 s (was 56 s).

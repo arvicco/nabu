@@ -127,7 +127,10 @@ module Nabu
       # the terminal keeps them.
       # +quiet_every+ (seconds, nil = off) asks the watcher for a named
       # quiet tick while ticks are silent (the full rebuild's).
-      def supervised_index_write(config, label:, estimate:, slug: nil, arm_kill: true, log: nil, quiet_every: nil, &)
+      # +heal+ (an IndexWatcher::Heal, nil = none): what a stall kill starts
+      # once, detached, after its hygiene.
+      def supervised_index_write(config, label:, estimate:, slug: nil, arm_kill: true, log: nil, quiet_every: nil,
+                                 heal: nil, &)
         deadline = Nabu::IndexWatcher.deadline_for(override_minutes: options[:deadline])
         stall_kill = Nabu::IndexWatcher.stall_kill_for(override_minutes: options[:deadline], arm_default: arm_kill)
         arming = Nabu::IndexWatcher.arming_line(deadline: deadline, estimate: estimate, stall_kill: stall_kill,
@@ -137,7 +140,7 @@ module Nabu
         Nabu::IndexWatcher.supervise(label: label, fulltext_path: config.fulltext_path, deadline: deadline,
                                      stall_kill: stall_kill, estimate: estimate,
                                      slug: slug, log_path: log&.path, echo: !log.nil?,
-                                     quiet_every: quiet_every) do |tee|
+                                     quiet_every: quiet_every, heal: heal) do |tee|
           @watch_tee = tee
           yield
         ensure

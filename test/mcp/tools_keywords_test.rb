@@ -50,6 +50,18 @@ module MCP
 
     def payload(args) = JSON.parse(call(args)[:content].fetch(0).fetch(:text))
 
+    # "tier" named two things in the tools: lemma_tier is the gold/silver
+    # grade; tier given gold or silver is its old spelling, read for one
+    # release, with the same answer.
+    def test_lemma_tier_names_the_grade_and_tier_still_reads_it
+      asked = { "lang" => "grc", "century" => -4, "against" => 2 }
+      named = payload(asked.merge("lemma_tier" => "silver")).fetch("rows")
+      assert_equal named, payload(asked.merge("tier" => "silver")).fetch("rows")
+      assert_empty payload(asked.merge("lemma_tier" => "gold")).fetch("rows", [])
+      refused = assert_raises(Nabu::MCP::Tools::InvalidArguments) { call(asked.merge("lemma_tier" => "core")) }
+      assert_match(/lemma_tier is one of gold, silver/, refused.message)
+    end
+
     def test_the_list_carries_measures_unit_and_every_reading_rule
       body = payload({ "lang" => "grc", "century" => -4, "against" => 2 })
       assert_equal %w[keywords ok], body.values_at("type", "status")

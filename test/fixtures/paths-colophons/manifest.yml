@@ -18,6 +18,14 @@ files:
     url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.16.xml
     whole: true
     trim: none
+  - path: colophons/paths.colophons.31.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.31.xml
+    whole: true
+    trim: none
+  - path: colophons/paths.colophons.115.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.115.xml
+    whole: true
+    trim: none
   - path: colophons/paths.colophons.80.xml
     url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.80.xml
     whole: true

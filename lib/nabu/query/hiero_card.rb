@@ -219,18 +219,29 @@ module Nabu
       # writes as a codepoint falls back to its code-keyed row (the
       # Gardiner-coded "Keine Entsprechung" notes, migration 043). No row
       # (unfetched cone, unattested sign) → no keys, never zero-filled.
+      # A sign AED writes BOTH ways (N35: 2,025 texts as the glyph, 443 as
+      # the coded note) carries the code-keyed row beside the glyph row,
+      # under aed_coded_ keys with the code it was read under: each
+      # occurrence is one or the other, but a text may hold both, so the
+      # two rows are shown apart, never summed.
       def aed_panel(sign, codes)
         return {} unless @catalog&.table_exists?(:hiero_postings)
 
         postings = @catalog[:hiero_postings]
-        row = (sign.glyph && postings.first(glyph: sign.glyph)) ||
-              codes.lazy.filter_map { |code| postings.first(code: code) }.first
+        glyph_row = sign.glyph && postings.first(glyph: sign.glyph)
+        coded = codes.lazy.filter_map { |code| postings.first(code: code) }.first
+        row = glyph_row || coded
         return {} unless row
 
         # The finer grain (migration 042): word-token attestations and
         # damaged (<unclear>) occurrences — further additive keys.
-        { "aed_texts" => row[:texts], "aed_signs" => row[:signs],
-          "aed_words" => row[:words], "aed_unclear" => row[:unclear] }
+        panel = { "aed_texts" => row[:texts], "aed_signs" => row[:signs],
+                  "aed_words" => row[:words], "aed_unclear" => row[:unclear] }
+        return panel unless glyph_row && coded
+
+        panel.merge("aed_coded_texts" => coded[:texts], "aed_coded_signs" => coded[:signs],
+                    "aed_coded_words" => coded[:words], "aed_coded_unclear" => coded[:unclear],
+                    "aed_coded_code" => coded[:code])
       end
 
       def count_source(slug, shape, sign, codes)

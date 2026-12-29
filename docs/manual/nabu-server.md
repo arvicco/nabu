@@ -29,7 +29,9 @@ this same computer can open the address. If port 8790 is already in use,
 the server says so in one more line and takes any free port instead; the
 address it prints is the one to use. Leave the command running while you
 read. An address you bookmark keeps working the next time, as long as the
-port is the same.
+port is the same. While the browser opens, the server opens the library
+in the background, so the first screen answers as fast as the ones after
+it.
 
 ## The one box
 
@@ -326,8 +328,9 @@ Linear B Bennett number (`B008`, `B100`), a Linear A number of a sign
 shared with Linear B (`AB001`) or a Cypro-Minoan number (`CM001`) opens
 that sign's card.
 
-The Han card adds the character's dictionary keys, from the Unihan
-database: its place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi's
+The Han card gives the character's English definition as the Unihan
+database states it ("water, liquid, lotion, juice" for 水), and its
+dictionary keys, from the same database: its place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi's
 Dai Kan-Wa jiten, the Song edition of the Guangyun and Karlgren's
 Grammata Serica Recensa, its phonetic series (Casey), its Cangjie and
 four-corner codes, and its Cantonese readings. Each of those keys is also
@@ -382,6 +385,8 @@ list, counted and grouped by script — cuneiform signs, Egyptian
 hieroglyphs, Han characters — each sign a link to its own card, with
 what answered beside it (the decomposition, the gloss and the
 dictionary that gives it, the reading as spelled), a page at a time.
+A hieroglyph is also named by its Gardiner code (𓈖 N35), since most
+computers have no font for the signs added in Unicode 16.
 "water" as a sense lists the cuneiform signs whose glosses say water,
 the hieroglyphs whose function or picture is water, and the Han
 characters defined as water, the exact glosses first and, among equals,
@@ -641,7 +646,10 @@ nothing), a Pleiades number (`462281`) or another gazetteer's reference
 - **Documents here.** Two counts, by source, each source opening its
   card: the documents whose source records the place by its number, and
   the documents placed there by their source or by a matching decision in
-  the place registry (one count per document).
+  the place registry (one count per document). Where a source's
+  documents are placed there in another role than where they were written
+  or found (a letter's sender place, its destination, where it was
+  received), the row says how many and in what role.
 - **By century.** A table of the same documents century by century, each
   in the century of its earliest date; the undated are counted under it.
   The command prints the same line under its card.
@@ -652,7 +660,8 @@ nothing), a Pleiades number (`462281`) or another gazetteer's reference
   filled in; type the words to look for.
 
 On Read, a passage whose document has a findspot shows it under *Where it
-was found*, a link to this card.
+was found*, a link to this card; a place the document holds in another
+role says it beside the name (*Jerusalem (destination)*).
 
 ### People
 
@@ -665,7 +674,10 @@ words elsewhere. The card says what that covers and what it cannot — a
 form no lemmatized text attests, the name in another script, a namesake.
 Add other forms or other-language names under *Also as*, separated by
 commas (`croesus`); narrow to one source under *Source*. The card lists
-the documents naming the person most and the first thirty passages, each
+the people of exactly that name in the held person records (the ones
+`bin/nabu person NAME` shows) whose records give a year, with their life
+dates — Plato, 427–347 BCE — then the documents naming the person most
+and the first thirty passages, each
 with its labels and a link into Read, each source opening its card.
 Passages under a private licence are counted and not shown.
 

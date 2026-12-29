@@ -11,6 +11,7 @@ require_relative "run_cards"
 require_relative "run_admission"
 require_relative "run_approvals"
 require_relative "run_pricing"
+require_relative "load_cost"
 require_relative "detached_spawn"
 require_relative "owner_alarm"
 require_relative "embed_backlog"
@@ -28,8 +29,10 @@ module Nabu
     #
     #   crawl     the trickle (Ops::Trickle) — its checks, pidfile, log, stop
     #             flag and messages unchanged under local/trickle/; its child
-    #             writes its own crawl card. A crawl that ends having added
-    #             payloads loads them itself when it was APPROVED (started
+    #             writes its own crawl card. A crawl that ends while its
+    #             source's unloaded backlog stands (held on disk beyond what
+    #             is loaded, whatever this run added) loads it itself when
+    #             it was APPROVED (started
     #             by the owner, or under a written approval) and nothing
     #             else writes (CrawlFollowUp); otherwise it leaves a QUEUED
     #             load card, the reason on it
@@ -40,6 +43,9 @@ module Nabu
     #   lemma     `nabu lemma-enrich LANGUAGE` (scope the language)
     #   reuse     `nabu reuse build SCOPE`
     #   maintain  `nabu index maintain` (scope corpus)
+    #   index     `nabu index refresh SLUG --accept-long`: one source's
+    #             index slice, priced from its last refresh stages in the
+    #             ledger (LongRuns.index_price)
     #   sync      `nabu sync SLUG --accept-long`: the first, fetching read
     #             of a source that is no paced crawl (an indexed wikisource
     #             read page by page), priced from the adapter's own
@@ -99,9 +105,9 @@ module Nabu
       TRANSIENT = "limit:"
 
       # The kinds `nabu runs start` starts.
-      STARTABLE = %w[crawl load embed lemma reuse maintain sync].freeze
+      STARTABLE = %w[crawl load embed lemma reuse maintain sync index].freeze
       # The kinds whose run is one `bin/nabu` command in a StepRun.
-      COMMAND_KINDS = %w[embed lemma reuse maintain sync].freeze
+      COMMAND_KINDS = %w[embed lemma reuse maintain sync index].freeze
       # The refusal line's head for a starter the rule does not admit.
       OWNER_ONLY = "long runs are started by the owner"
       BIN = File.join(DetachedSpawn::ROOT, "bin", "nabu")
@@ -212,6 +218,12 @@ module Nabu
         rows = basis.basis_rows&.positive? && added ? basis.basis_rows + added : nil
         load = rows ? Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load", rows: rows) : basis
         load_text = "load #{load.render.delete_suffix(')')}#{scale_note(load, added)})"
+        load_seconds = load.seconds
+        if rows && (fit = LoadCost.fit(ledger, slug: slug))
+          load_seconds = fit.seconds(read: rows, written: added)
+          load_text = "load ~#{Nabu::Eta.format_seconds(load_seconds)} (#{Nabu::Eta.commas(rows)} documents read, " \
+                      "the #{Nabu::Eta.commas(added)} the crawl added written; #{fit.describe})"
+        end
         unless load.scaled_rows
           return Price.new(seconds: nil, note: "unpriced — the parse+load cannot be scaled to this load; " \
                                                "ledger: #{load_text}")
@@ -224,7 +236,7 @@ module Nabu
 
         stages = Nabu::IndexPreflight.price_load_index(ledger, slug: slug, forecast: index.forecast)
         whole = stages.any? { |stage| stage.stage == Nabu::IndexPreflight::SHADOW_STAGE }
-        Price.new(seconds: load.seconds + stages.sum(&:seconds), whole_index: whole,
+        Price.new(seconds: load_seconds + stages.sum(&:seconds), whole_index: whole,
                   note: "ledger: #{load_text} + index ~#{Nabu::Eta.format_seconds(stages.sum(&:seconds))} " \
                         "(#{index_words(index, stages)})")
       end
@@ -301,6 +313,7 @@ module Nabu
       def self.command_price(ledger, kind:, scope:, owed: nil)
         case kind
         when "embed" then embed_price(ledger, owed)
+        when "index" then index_price(ledger, scope)
         when "maintain"
           seconds = Nabu::IndexWatcher.ledger_estimate(ledger, kind: Nabu::Store::IndexMaintenance::KIND) if ledger
           return Price.new(seconds: seconds, note: "ledger: the last index maintain run") if seconds
@@ -339,6 +352,22 @@ module Nabu
                         "adapter's own declaration) — the fetch alone; the answers' own time and the load after it " \
                         "are not in it")
       end
+
+      # An index run's price: the source's last index refresh stages
+      # (IndexWatcher::REFRESH_STAGES under the sync kind — a sync's index
+      # step and `index refresh` record the same stages), latest per stage.
+      def self.index_price(ledger, scope)
+        rows = ledger ? Nabu::Store::StageTimings.latest_per_stage(ledger, kind: "sync") : []
+        rows = rows.select { |row| row[:scope] == scope && Nabu::IndexWatcher::REFRESH_STAGES.include?(row[:stage]) }
+        seconds = rows.sum { |row| row[:seconds].to_f }
+        unless seconds.positive?
+          return Price.new(seconds: nil, note: "unpriced — the ledger holds no index refresh timing for #{scope}")
+        end
+
+        stages = Nabu::IndexWatcher::REFRESH_STAGES & rows.map { |row| row[:stage] }
+        Price.new(seconds: seconds, note: "ledger: #{scope}'s last index refresh stages (#{stages.join(', ')})")
+      end
+      private_class_method :index_price
 
       def self.embed_price(ledger, owed)
         encode = Nabu::Eta.for(ledger, kind: Ops::EmbedTimings::KIND, scope: Ops::EmbedTimings::SCOPE,
@@ -382,6 +411,7 @@ module Nabu
         when "reuse" then [["reuse build", [BIN, "reuse", "build", scope]]]
         when "maintain" then [["index maintain", [BIN, "index", "maintain"]]]
         when "sync" then [["sync", [BIN, "sync", scope, "--accept-long"]]]
+        when "index" then [["index refresh", [BIN, "index", "refresh", scope, "--accept-long"]]]
         else raise Refused, "#{kind} is not a command kind (#{COMMAND_KINDS.join(', ')})"
         end
       end
@@ -1432,7 +1462,7 @@ module Nabu
           scope = scope.to_s.strip
           case kind
           when "crawl" then paced!(@registry[scope] ? scope : raise(Refused, "unknown source: #{scope}"))
-          when "load", "sync" then @registry[scope] ? scope : raise(Refused, "unknown source: #{scope}")
+          when "load", "sync", "index" then @registry[scope] ? scope : raise(Refused, "unknown source: #{scope}")
           when "embed", "maintain"
             return scope if scope == "corpus"
 

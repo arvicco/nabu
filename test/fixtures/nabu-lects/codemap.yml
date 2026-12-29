@@ -366,6 +366,7 @@ map:
   hrv:     hr
   mkd:     mk
   mac:     mk
+  ukr:     uk   # the 639-2/3 spelling (2026-12-28: translations held under ukr)
 
   # The americas package (2026-10-11). grn is the 639-2/3 spelling of the
   # Guarani macrolanguage the registry anchors as gn (the nor precedent).

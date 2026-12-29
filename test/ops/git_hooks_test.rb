@@ -394,11 +394,16 @@ module Ops
         refute ok, "an attribution trailer must refuse the commit"
         assert_match(/AI co-author trailer/, out)
 
-        started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        # The hooks' cost is the processor time the commit's processes
+        # spend (git and both hooks, every child waited for): a loaded box
+        # stretches the wall clock by however long the processes wait to
+        # run, never their own work, so the budget is read on the work.
+        before = Process.times
         ok, out = git!(repo, "commit", "-q", "-m", "Add a")
-        elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+        after = Process.times
+        spent = (after.cutime + after.cstime) - (before.cutime + before.cstime)
         assert ok, out
-        assert_operator elapsed, :<, 5, "both hooks together stay cheap (budget <1s; slack for a loaded box)"
+        assert_operator spent, :<, 5, "both hooks together stay cheap (budget <1s of processor time; slack)"
       end
     end
 

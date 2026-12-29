@@ -423,6 +423,7 @@ module Nabu
 
         def open_verse(attrs)
           close_unit
+          @last_verse = attrs["verse_n"]
           @unit = new_unit("verse" => attrs["verse_n"])
           # the collapsed dialect: translation rides as a verse_n attribute
           aligned_span("translation", attrs["translation"]) if attrs["translation"]
@@ -468,6 +469,7 @@ module Nabu
         end
 
         def close_group
+          open_unwrapped_unit if @unit.nil? && !@stray_groups.empty?
           unsegmented! "bound group" if @unit.nil? && !@stray_groups.empty?
         end
 
@@ -503,6 +505,7 @@ module Nabu
         def close_token
           return unless @token
 
+          open_unwrapped_unit if @unit.nil?
           unsegmented! "token" if @unit.nil?
 
           finalize_token(@unit)
@@ -633,6 +636,20 @@ module Nabu
           @unit = new_unit("ordinal" => @ordinal)
         end
 
+        # Verse mode, no verse open, a translation span open since the last
+        # verse closed, and its tokens closing inside it: upstream left a
+        # translated stretch outside any verse_n (the Life of Longinus and
+        # Lucius part 2, between 15:8 and 15:9 — the one such stretch in the
+        # release). It becomes a unit of its own, cited by the verse it
+        # follows (the adapter's collision belt suffixes the repeat) and
+        # marked "unwrapped-after-verse"; never folded into a numbered
+        # verse. Any other stray still dies loudly.
+        def open_unwrapped_unit
+          return unless @verse_mode && @last_verse && @pending.key?("translation")
+
+          @unit = new_unit("verse" => @last_verse, "unwrapped" => true)
+        end
+
         def unsegmented!(what)
           raise ParseError, "#{@label}: #{what} outside any verse/translation unit — " \
                             "an unsegmented stretch must not vanish silently"
@@ -678,6 +695,7 @@ module Nabu
             result[key] = unit[key] if unit[key]
           end
           result["addressing"] = "translation-ordinal" unless @verse_mode
+          result["addressing"] = "unwrapped-after-verse" if unit["unwrapped"]
           result
         end
       end

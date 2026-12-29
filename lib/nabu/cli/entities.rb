@@ -141,6 +141,7 @@ module Nabu
         else
           say "entity #{asked}#{scope}: #{entity_tally(result.total, 'passage')} name it " \
               "(exact count, #{entity_tally(result.document_total, 'document')})"
+          print_named_once(result)
         end
         say "  marked by an edition  #{entity_tally(result.marked_passages, 'passage')}"
         say "  by lemma              #{entity_tally(result.lemma_passages, 'passage')} in " \
@@ -148,6 +149,16 @@ module Nabu
         say "  by listed form        #{entity_tally(result.form_passages, 'passage')}, whole words, " \
             "case and accents folded"
         say "  (a passage in two lanes counts once)"
+      end
+
+      # The tally with each text counted once (Query::NameForms#without_copies).
+      def print_named_once(result)
+        return say("  copies: a text held in several sources is counted in each of them") unless result.folded?
+
+        left = result.total - result.once
+        say "  counted once: #{entity_tally(result.once, 'passage')} in " \
+            "#{entity_tally(result.documents_once, 'document')} — #{entity_tally(left, 'passage')} that copy " \
+            "a text held elsewhere (another edition of a work, a treebank's copy of a sentence) left out"
       end
 
       def print_named_coverage(result)
@@ -165,11 +176,17 @@ module Nabu
         return if result.documents.empty?
 
         say ""
-        say "documents (#{result.documents.size} of #{commas(result.document_total)}, by passages):"
+        if result.folded?
+          say "texts (#{result.documents.size} of #{commas(result.texts_total)}, each once under the edition " \
+              "to cite, by that edition's passages):"
+        else
+          say "documents (#{result.documents.size} of #{commas(result.document_total)}, by passages):"
+        end
         width = result.documents.map { |doc| doc.source.length }.max
         result.documents.each do |doc|
+          others = doc.others.positive? ? "  (also in #{entity_tally(doc.others, 'other document')})" : ""
           say "  #{commas(doc.passages).rjust(6)}  #{doc.source.ljust(width)}  #{doc.urn}  " \
-              "#{truncate_line(doc.title.to_s, 50)}"
+              "#{truncate_line(doc.title.to_s, 50)}#{others}"
         end
       end
 

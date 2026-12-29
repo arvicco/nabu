@@ -197,6 +197,8 @@ module Nabu
       WALK_CEILING = SCAN_MODE_CEILING
       WALK_NOTE = "filters thinned the ranked window — completed by a corpus-order walk of the " \
                   "term's matches under the filters"
+      WHOLE_WINDOW_NOTE = "filters thinned the ranked window — it held every match of the term, each read " \
+                          "under the filters"
       SAMPLED_WALK_NOTE = "#{RANK_SKIP_NOTE} — filters thinned the sample; completed by a " \
                           "corpus-order walk of the term's matches under the filters".freeze
 
@@ -243,6 +245,11 @@ module Nabu
 
       # const: ids per catalog probe in #phrase_match_ids (an IN-list bound)
       ID_SLICE = 500
+
+      # const: the candidate bound up to which a ranked window holds every
+      # match (#whole_window) — a read bound: bm25 scores them all anyway,
+      # and the page reads their catalog rows ID_SLICE at a time
+      WHOLE_WINDOW = 5_000
 
       # --word (P40-w) has no honest meaning over the corpus's SPACELESS scripts:
       # Han ideographs and Japanese kana run without word delimiters, so there is
@@ -304,6 +311,12 @@ module Nabu
       # = both tiers, the behaviour before tiers): its catalog-side filter
       # joins every search's filter set.
       attr_accessor :tier_scope
+
+      # The whole-window bound (WHOLE_WINDOW), settable: a fixture corpus
+      # is far under it, so the filtered walk's own tests lower it.
+      attr_writer :whole_window_cap
+
+      def whole_window_cap = @whole_window_cap || WHOLE_WINDOW
 
       # The one bounded probe a short page makes into the OTHER tier
       # (Query::TierScope): postings read in corpus order, at most this many.
@@ -488,6 +501,9 @@ module Nabu
       # or when the last call was not a plain folded #run.
       def phrase_match_ids(cap:)
         run = @folded_run or return nil
+        known = phrase_ids_read(run.fetch(:variants), cap)
+        return known unless known == :unread
+
         ids = match_ids(run.fetch(:variants), index_match_filter(run.fetch(:filters)), limit: cap + 1)
         return nil if ids.size > cap
 
@@ -1054,6 +1070,8 @@ module Nabu
         @phrase_lead = nil
         @phrase_clause = nil
         @phrase_held = nil
+        @phrase_ids = nil
+        @match_ids_read = nil
       end
 
       # A suffix/infix/single-character pattern the word index cannot answer
@@ -1097,6 +1115,7 @@ module Nabu
       # query needs no variant: the shelf's form is already Arabic.
       def query_variants(query, lang:, source:, sources:)
         variants = Nabu::Normalize.query_forms(query.to_s, language: lang)
+        variants = joined_variants(variants, lang: lang)
         variants = colonial_variants(variants, query, lang: lang, source: source, sources: sources)
         variants = wylie_variants(variants, query, lang: lang, source: source, sources: sources)
         return variants unless buckwalter_scope?(lang, source, sources)
@@ -1104,6 +1123,15 @@ module Nabu
         reading = Nabu::Normalize.search_form(Nabu::Adapters::Buckwalter.to_arabic(query.to_s),
                                               language: BUCKWALTER_LANGUAGE)
         reading.strip.empty? ? variants : (variants | [reading])
+      end
+
+      # A query typed with a word's line stroke or bracket (ὑπογραμ/ματεύς,
+      # as the stone writes it) is also read with the word joined — the
+      # passage index form (Normalize.join_split_words), which the index
+      # holds for every passage loaded since the join: the stroke reading
+      # finds the passages indexed before it, the joined one those after.
+      def joined_variants(variants, lang:)
+        variants | variants.map { |variant| Nabu::Normalize.join_split_words(variant, language: lang) }
       end
 
       # The colonial-spelling readings (Query::ColonialSpelling), appended
@@ -1117,7 +1145,11 @@ module Nabu
       def colonial_variants(variants, query, lang:, source:, sources:)
         scope = { lang: lang, source: source, sources: sources }
         frequencies = lambda { |terms|
-          @term_frequency.document_frequencies(terms) if @term_frequency.respond_to?(:document_frequencies)
+          # counted up to the rank guard's threshold: only whether a spelling
+          # is held matters, and which of two held is commoner
+          if @term_frequency.respond_to?(:document_frequencies)
+            @term_frequency.document_frequencies(terms, cap: UBIQUITY_THRESHOLD)
+          end
         }
         if ColonialSpelling.parra_scope?(**scope)
           variants |= ColonialSpelling.parra_forms(query).flat_map do |form|
@@ -1183,12 +1215,15 @@ module Nabu
         limit *= reach if ranked
         inner_limit = limit * INNER_LIMIT_FACTOR
         cjk = ranked ? cjk_lane_expression(variants) : nil
+        window = inner_limit
+        inner_limit = whole_window(inner_limit) if ranked && urn.nil? && cjk.nil?
         hits = if cjk
                  cjk_merged_hits(cjk, variants, inner_limit: inner_limit, urn: urn,
                                                 index_match: index_match)
                elsif ranked
-                 fts_hits_with_literal_fallback(variants, inner_limit: inner_limit, urn: urn,
-                                                          ranked: true, index_match: index_match)
+                 (words_ranked_hits(variants, inner_limit: inner_limit, index_match: index_match) unless urn) ||
+                   fts_hits_with_literal_fallback(variants, inner_limit: inner_limit, urn: urn,
+                                                            ranked: true, index_match: index_match)
                else
                  sampled_hits_with_literal_fallback(variants, inner_limit: inner_limit,
                                                               index_match: index_match)
@@ -1198,12 +1233,14 @@ module Nabu
         return [] if hits.empty? && (ranked || !filters_active?(filters))
 
         ordered_ids = hits.map { |row| row.fetch(:passage_id) }.reject { |id| skip[id] }
-        rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
-        page = ordered_ids.filter_map { |id| rows[id] }.first(limit)
+        page = visible_head(ordered_ids, filters, limit)
         # A sampled page (guard fired) is cut in DRAW order for unbiasedness,
         # then sorted for presentation — id order reads as corpus order.
         page = page.sort_by { |row| row.fetch(:passage_id) } unless ranked
         window_exhausted = hits.size >= inner_limit
+        # A window that held every match, thinned by the filters: the short
+        # page is the truth, and says how it was read.
+        @rank_note = WHOLE_WINDOW_NOTE if inner_limit > window && page.size < limit && ordered_ids.size > page.size
         # An index-side filter (+index_match+) thins a sample as much as a
         # catalog-side one: a short sampled page under it is completed too.
         if urn.nil? && page.size < limit && (filters_active?(filters) || (index_match && !ranked)) &&
@@ -1242,13 +1279,83 @@ module Nabu
           "matches were not checked; --scan walks every match"
       end
 
+      # The ranked window for a page: +inner_limit+, or — when the guard
+      # bounded the candidate set at WHOLE_WINDOW or fewer — one past that
+      # bound, so the window holds every match and a page the catalog-side
+      # filters thin is the truth without a walk. bm25 scores every match
+      # before its LIMIT, so the wider window costs the rank nothing; the
+      # walk read the phrase a second time ("in the beginning was the
+      # word": 825 holders, 816 of them in the printed books the core
+      # leaves out — 0.6 s of a 3 s search).
+      def whole_window(inner_limit)
+        bound = @rank_ceiling
+        return inner_limit unless bound && bound <= whole_window_cap
+
+        [inner_limit, bound + 1].max
+      end
+
+      # A ranked window read in two steps when the index-side filter
+      # (language, source) narrows a match set the guard bounded at the
+      # whole-window cap or fewer: the ids the filtered MATCH selects, then
+      # those ids ranked by the query's own words. bm25 reads the document
+      # count of every phrase of its MATCH, the filter's tokens among them —
+      # the Latin language token's millions of rows were 0.7 s of a 0.8 s
+      # rank of the 669 holders of "et in terra pax hominibus" under --lang
+      # lat. nil when the window is read in one step.
+      def words_ranked_hits(variants, inner_limit:, index_match:)
+        bound = @rank_ceiling
+        return nil unless index_match && bound && bound <= whole_window_cap && rowid_is_passage_id?
+
+        ids = match_ids(variants, index_match, limit: whole_window_cap + 1)
+        return [] if ids.empty?
+
+        ranked_over(variants, ids, inner_limit).map { |id| { passage_id: id } }
+      end
+
+      # +ids+ in the index's bm25 order for +variants+ alone, at most
+      # +limit+ (+rowid: SQLite must not seek the full-text index by rowid,
+      # which reads it id by id), with the literal-fallback symmetry.
+      def ranked_over(variants, ids, limit)
+        read = lambda do |match|
+          @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match))
+                                          .where(Sequel.lit("+rowid IN ?", ids))
+                                          .order(Sequel.lit(RANK_SQL)).limit(limit)
+                                          .select_map(Sequel.lit("rowid"))
+        end
+        read.call(match_expression(variants))
+      rescue Sequel::DatabaseError => e
+        raise unless e.message.match?(/fts5|unterminated string|no such column/)
+
+        read.call(match_expression(variants.map { |variant| literal_expression(variant) }))
+      end
+
+      # The first +limit+ of +ids+ the catalog-side +filters+ keep, in the
+      # ids' order, as catalog rows — read ID_SLICE at a time until the
+      # page is full, so a whole window is not read text and all.
+      def visible_head(ids, filters, limit)
+        page = []
+        ids.each_slice(ID_SLICE) do |slice|
+          rows = catalog_rows(slice, **filters).to_h { |row| [row.fetch(:passage_id), row] }
+          page.concat(slice.filter_map { |id| rows[id] })
+          break if page.size >= limit
+        end
+        page.first(limit)
+      end
+
       # The guard verdict: rank when the estimated candidate set is bounded
       # (≤ threshold) or unknowable (nil — no vocabulary, fail open). The
-      # probe under-counts FTS power syntax to 0 by construction (quoted or
-      # starred tokens miss the vocabulary), so those queries always rank,
-      # exactly as before the guard.
+      # probe is asked only whether the set passes the threshold (its cap:
+      # each word's matches counted up to threshold + 1, where the
+      # vocabulary's whole count of "the" took 2.1 s on the live index). A
+      # quoted phrase is counted as the phrase ("of the": millions of
+      # holders, 26 s to rank, now a sample); a prefix star still misses
+      # and ranks, exactly as before the guard.
       def rank?(variants, threshold)
-        ceiling = @term_frequency.candidate_ceiling(variants)
+        @rank_ceiling = nil
+        return true if threshold.infinite?
+
+        ceiling = @term_frequency.candidate_ceiling(variants, cap: threshold)
+        @rank_ceiling = ceiling
         ceiling.nil? || ceiling <= threshold
       end
 
@@ -1336,40 +1443,61 @@ module Nabu
       # glyph-literal OR whole-word post-filter can reject an unbounded run of
       # fold candidates, so --limit CANNOT mean an internal candidate-pool size
       # (owner ruling 2026-07-22: "he will understand --limit as the number of
-      # ultimate hits to display"). Instead we PAGINATE the candidate scan —
-      # fetch candidate pages in bm25 order and keep verifying until +limit+
-      # VERIFIED hits accumulate or the stream is exhausted. A pathological
-      # fold-heavy zero-match query is bounded by +scan_ceiling+ candidates; a
-      # ceiling that truncates the scan before exhaustion arms the honesty hint
-      # (the page never poses as complete over an abandoned scan).
+      # ultimate hits to display"). Instead the candidates are read in bm25
+      # order and verified slice by slice until +limit+ VERIFIED hits
+      # accumulate or the candidates run out. A pathological fold-heavy
+      # zero-match query is bounded by +scan_ceiling+ candidates; a ceiling
+      # that truncates the scan before exhaustion arms the honesty hint (the
+      # page never poses as complete over an abandoned scan).
+      #
+      # The candidates are ranked in ONE read (#verified_candidates): each
+      # OFFSET page ranked every match again, so a scan to its ceiling read
+      # 25 ranks (6–10 s for λόγος under --lang lat on the live index). The
+      # index-side filters (language, source) ride in the MATCH as on a
+      # plain page: kept catalog-side, they filled the ceiling with another
+      # language's candidates (λόγος under --lang lat answered 0 of 3).
       def verified_page(variants, query, filters, limit:, urn:, scan_ceiling:, exact:, word:)
-        page_size = limit * INNER_LIMIT_FACTOR
+        index_match = index_match_filter(filters)
+        filters = catalog_side_filters(filters)
+        candidates = verified_candidates(variants, urn: urn, index_match: index_match, count: scan_ceiling + 1)
+        truncated = candidates.size > scan_ceiling
         verified = []
-        offset = 0
-        truncated = false
-        loop do
-          hits = fts_hits_with_literal_fallback(variants, inner_limit: page_size, offset: offset, urn: urn)
-          collect_verified(hits, query, filters, into: verified, limit: limit, exact: exact, word: word)
-          break if verified.size >= limit || hits.size < page_size # filled, or stream exhausted
-
-          offset += page_size
-          if offset >= scan_ceiling
-            truncated = true
-            break
-          end
+        candidates.first(scan_ceiling).each_slice(limit * INNER_LIMIT_FACTOR) do |slice|
+          collect_verified(slice, query, filters, into: verified, limit: limit, exact: exact, word: word)
+          break if verified.size >= limit
         end
-        @incomplete_hint = scan_truncated_hint(scan_ceiling, exact: exact, word: word) if truncated
+        # the completed-walk rule (CatalogJoin#walked_page): a short page
+        # says where the scan stopped, or that every candidate was read
+        if verified.size < limit
+          @incomplete_hint = WALK_COMPLETE_NOTE
+          @incomplete_hint = scan_truncated_hint(scan_ceiling, exact: exact, word: word) if truncated
+        end
         verified.first(limit)
       end
 
-      # Verify one candidate page in bm25 order, appending the catalog-visible
+      # +count+ fold candidates of +variants+ in bm25 order, as passage ids,
+      # ranked once. Under an index-side filter, the first +count+ the
+      # filtered MATCH selects in corpus order, ranked by the query's words
+      # alone (#ranked_over): bm25 over the filter's own tokens read the
+      # Latin language's millions of rows ("christus" under --lang lat: 3 s
+      # against 0.2 s on the live index). When more match than +count+, the
+      # scan's ceiling note says the first were read.
+      def verified_candidates(variants, urn:, index_match:, count:)
+        if index_match && urn.nil? && rowid_is_passage_id?
+          return ranked_over(variants, match_ids(variants, index_match, limit: count), count)
+        end
+
+        fts_hits_with_literal_fallback(variants, inner_limit: count, urn: urn, index_match: index_match)
+          .map { |row| row.fetch(:passage_id) }
+      end
+
+      # Verify one slice of candidate ids in bm25 order, appending the catalog-visible
       # rows whose PRISTINE stored text passes the active post-filter (the
       # candidates-then-verify pattern, the fuzzy/define precedent) until the
       # page limit is reached.
-      def collect_verified(hits, query, filters, into:, limit:, exact:, word:)
-        return if hits.empty?
+      def collect_verified(ordered_ids, query, filters, into:, limit:, exact:, word:)
+        return if ordered_ids.empty?
 
-        ordered_ids = hits.map { |row| row.fetch(:passage_id) }
         rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
         ordered_ids.each do |id|
           row = rows[id]
@@ -1882,8 +2010,21 @@ module Nabu
       end
 
       # The passage ids +variants+' MATCH selects (+index_match+ composed),
-      # at most +limit+, with the literal-fallback symmetry.
+      # at most +limit+, with the literal-fallback symmetry. Kept for the
+      # run: the ranked window, the phrase lead and the precedence rule's
+      # reach ask for the same ids, and a read that held fewer than its
+      # limit (or at least the limit asked) answers again without a read.
       def match_ids(variants, index_match, limit:)
+        key = [variants, index_match]
+        ids, read_limit = (@match_ids_read ||= {})[key]
+        return ids.first(limit) if ids && (ids.size < read_limit || limit <= read_limit)
+
+        ids = read_match_ids(variants, index_match, limit)
+        @match_ids_read[key] = [ids, limit]
+        ids
+      end
+
+      def read_match_ids(variants, index_match, limit)
         fts_ids(match_expression(variants), index_match, limit)
       rescue Sequel::DatabaseError => e
         raise unless e.message.match?(/fts5|unterminated string|no such column/)
@@ -2075,13 +2216,17 @@ module Nabu
       # first by the index's own document frequencies when it has two or
       # more, so the window opens at the rarest word and not at the
       # earliest ("of" before "wrath"). Once per query: a handful of
-      # vocabulary seeks. Unranked (query order) when the vocabulary cannot
-      # be read.
+      # bounded reads — counted up to the rank guard's threshold, past
+      # which words are equally common and keep the query's order (the
+      # vocabulary's whole counts of "in" and "the" took 4.2 s of a 5 s
+      # search on the live index). Unranked (query order) when the
+      # vocabulary cannot be read.
       def snippet_locators(query, exact:)
         (@snippet_locators ||= {})[[query, exact]] ||= begin
           terms = exact ? query.to_s.split : query.to_s.tr('"', " ").split.reject { |token| token.delete("*").empty? }
           frequencies = terms.size > 1 && @term_frequency.respond_to?(:document_frequencies) &&
-                        @term_frequency.document_frequencies(terms.map { |term| locator_form(term) }.uniq)
+                        @term_frequency.document_frequencies(terms.map { |term| locator_form(term) }.uniq,
+                                                             cap: UBIQUITY_THRESHOLD)
           if frequencies
             [terms.each_with_index.sort_by { |term, i| [frequencies.fetch(locator_form(term), 0), i] }.map(&:first),
              true]

@@ -196,9 +196,10 @@ module Query
     end
 
     # The expansion reads the precompiled surface-form table
-    # (Store::LemmaForms); a file without it, or with it flagged stale,
-    # takes the live read of every lemma row. Both give the same forms and
-    # the same hits.
+    # (Store::LemmaForms); a file without it takes the live read of every
+    # lemma row. Both give the same forms and the same hits. A table
+    # flagged stale is still read — never the live scan, seconds over a
+    # common lemma — and the answer says the table lags (#stale_forms_note).
     def test_lemma_expansion_from_the_forms_table_matches_the_live_read
       doc = make_document(urn: "urn:d:grc")
       make_passage(doc, urn: "urn:d:grc:1", text: "τάδε λέγει κύριος ὁ θεός", sequence: 0,
@@ -214,9 +215,13 @@ module Query
 
       Nabu::Store::StaleAggregates.mark!(@fulltext, aggregate: Nabu::Store::LemmaForms::AGGREGATE,
                                                     scope: "corpus", reason: "test")
-      @fulltext[Nabu::Store::LemmaForms::TABLE].delete # a stale table is never read
-      assert_equal table_forms.sort, query.send(:lemma_surface_forms, "λέγω").sort
-      assert_equal table_hits, prox(lemma: "λέγω", near: "κύριος", window: 3).map(&:urn)
+      assert_nil query.incomplete_hint, "a fresh table says nothing"
+      @fulltext[Nabu::Store::Indexer::LEMMA_TABLE].delete # a stale table is read, not the live rows
+      assert_equal table_forms, query.send(:lemma_surface_forms, "λέγω")
+      stale = Nabu::Query::Proximity.new(catalog: @catalog, fulltext: @fulltext)
+      stale.run(lemma: "λέγω", near: "κύριος", window: 3)
+      assert_match(/surface-form table is out of date.*nabu index maintain/, stale.incomplete_hint.to_s)
+      rebuild!
 
       @fulltext.drop_table(Nabu::Store::LemmaForms::TABLE)
       assert_equal table_forms.sort, query.send(:lemma_surface_forms, "λέγω").sort
@@ -288,14 +293,19 @@ module Query
       assert_nil query.incomplete_hint, "a text anchor never clips — and the flag resets per run"
     end
 
-    def test_exhausted_inner_window_under_filters_reports_the_incomplete_page
+    # The completed walk (CatalogJoin#walked_page): the ranked window the
+    # filter thinned is read on, so the pair beyond it is found, and a page
+    # left short after every match was read says these are all.
+    def test_exhausted_inner_window_under_filters_is_completed_by_the_walk
       seed_window_exhausting_pairs
 
       query = Nabu::Query::Proximity.new(catalog: @catalog, fulltext: @fulltext)
       results = query.run(query: "arma", near: "cano", lang: "grc", limit: 1)
-      assert_empty results, "the inner window holds only filter-rejected rows (the P34 gate repro)"
-      assert_equal Nabu::Query::CatalogJoin::INCOMPLETE_PAGE_HINT, query.incomplete_hint,
-                   "an empty page with matches beyond the window must announce itself"
+      assert_equal %w[urn:d:grc:1], results.map(&:urn), "the walk reads past the filter-rejected rows"
+      assert_nil query.incomplete_hint
+
+      assert_equal %w[urn:d:grc:1], query.run(query: "arma", near: "cano", lang: "grc", limit: 5).map(&:urn)
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, query.incomplete_hint
     end
 
     def test_unexhausted_window_or_full_page_carries_no_hint

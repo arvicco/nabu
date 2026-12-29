@@ -2,6 +2,7 @@
 
 require_relative "date_basis"
 require_relative "../timeline"
+require_relative "../place_roles"
 require_relative "../languages"
 require_relative "../lects"
 
@@ -368,7 +369,9 @@ module Nabu
       end
 
       # The place named on the document's document-grain axis rows, the
-      # primary row's first (the date rank, then row id).
+      # primary row's first (the date rank, then row id). A role place
+      # (Nabu::PlaceRoles: a letter's destination, its sender's place)
+      # answers only where no main row names one, and says its role.
       def places(document_ids)
         return {} unless @catalog.table_exists?(:document_axes)
 
@@ -377,7 +380,11 @@ module Nabu
                                 .select(:document_id, :id, :place_name, :date_class, :axis_source).all
                                 .group_by { |row| row[:document_id] }
                                 .transform_values do |rows|
-                                  rows.min_by { |row| [DateBasis.rank(row), row[:id]] }[:place_name]
+                                  row = rows.min_by do |candidate|
+                                    [Nabu::PlaceRoles.role?(candidate[:axis_source]) ? 1 : 0,
+                                     DateBasis.rank(candidate), candidate[:id]]
+                                  end
+                                  Nabu::PlaceRoles.labelled(row[:place_name], row[:axis_source])
                                 end
       end
     end

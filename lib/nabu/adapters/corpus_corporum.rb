@@ -153,6 +153,7 @@ module Nabu
           document_ref.path,
           urn: document_ref.id, language: LANGUAGE,
           license_mapper: self.class.method(:license_override_for),
+          page_split: CorpusCorporumTeiParser::SPLIT_COLUMNS, # a unit over a whole work, cited column by column
           metadata_mapper: lambda { |header|
             envelope = date_envelope(document_ref, header)
             envelope ? { "date" => envelope } : {}

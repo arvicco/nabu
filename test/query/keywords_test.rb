@@ -97,6 +97,17 @@ module Query
       assert_equal 80, result.rows.first.count_a
     end
 
+    # A page reads the full sample for each spelling; a long list reads
+    # fewer rows per spelling, so the whole list stays a bounded read.
+    def test_a_long_list_reads_fewer_index_rows_per_spelling
+      assert_equal 200, Nabu::Query::Keywords.spelling_sample(20)
+      assert_equal 200, Nabu::Query::Keywords.spelling_sample(100)
+      assert_equal 40, Nabu::Query::Keywords.spelling_sample(500)
+      assert_equal 20, Nabu::Query::Keywords.spelling_sample(1000)
+      assert_equal 20, Nabu::Query::Keywords.spelling_sample(5000)
+      assert_equal 200, Nabu::Query::Keywords.spelling_sample(0)
+    end
+
     # Two lemmatizers: X spells the particle ἠέ, Y spells it ἤ; X holds half
     # of A but a tenth of B. Pooled, ἠέ would read five times commoner in A;
     # compared like for like (B re-weighted to A's mix) it is not, while

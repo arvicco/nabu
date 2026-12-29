@@ -56,6 +56,16 @@ module Nabu
       # A scoped receive never takes the instance, the vectors or the
       # working notes: restoring them over a running box's own is the whole
       # receive's job (into a fresh clone), never a merge.
+      #
+      # The COMBINED set (no scope, a record that is not a whole copy's:
+      # the set `backupset --export` computes — the instance, the trees
+      # dear to re-fetch, the attics of trees it does not carry) comes in
+      # two passes of the same command (+combined+): :set takes every tree
+      # but the attic-only entries into a fresh clone, as a whole copy
+      # does (the same refusals, the record beside db/); :attics, run after
+      # each such source's first sync, takes the attic-only entries alone
+      # — a restored attic alone would leave canonical/SLUG non-empty, and
+      # a first fetch wants an empty directory.
       class Receive
         class Refused < Nabu::Error; end
 
@@ -90,7 +100,10 @@ module Nabu
         # copy's room check; nil skips it). grants_path / provenance_path:
         # this box's grants.yml and grants-provenance.yml (#carry_grants!).
         def initialize(manifest:, drive:, root:, scope:, marks:, position:, running:, out: $stdout, progress: nil,
-                       free: nil, grants_path: nil, provenance_path: nil)
+                       free: nil, grants_path: nil, provenance_path: nil, combined: nil)
+          raise ArgumentError, "combined: #{combined.inspect}" unless [nil, :set, :attics].include?(combined)
+
+          @combined = combined
           @progress = progress
           @manifest = manifest
           @drive = File.expand_path(drive)
@@ -105,7 +118,14 @@ module Nabu
           @provenance_path = provenance_path
         end
 
-        def whole? = @scope.nil?
+        def whole? = @scope.nil? && @combined.nil?
+
+        # A pass of the combined set (+combined+: :set or :attics).
+        def combined? = !@combined.nil?
+
+        # Does this pass land a library from nothing (the instance, the
+        # record): a whole copy, or the combined set's first pass.
+        def landing? = whole? || @combined == :set
 
         # Is the record a whole copy's? Its own word (`whole: true`); a
         # record written before exports said so (no `whole` key at all)
@@ -121,13 +141,16 @@ module Nabu
         # The record's trees the scope takes (every tree, for a whole copy).
         def trees
           all = Array(@manifest["trees"])
-          @trees ||= whole? ? all : all.select { |tree| @scope.tree?(**Manifest.tag(tree)) }
+          @trees ||= if whole? then all
+                     elsif combined? then all.select { |tree| attic_only?(tree) == (@combined == :attics) }
+                     else all.select { |tree| @scope.tree?(**Manifest.tag(tree)) }
+                     end
         end
 
         # Sources the scope names whose tree the record does not carry:
         # they re-sync from upstream here.
         def uncarried
-          return [] if whole?
+          return [] if whole? || combined?
 
           carried = Array(@manifest["trees"]).filter_map { |tree| Manifest.tag(tree)[:source] }
           (@scope.slugs.to_a - carried).sort
@@ -160,6 +183,8 @@ module Nabu
         # scope that takes the instance, the vectors or the working notes,
         # and for a whole receive of a record that is not a whole copy's.
         def plan
+          return combined_plan if combined?
+
           whole? ? whole_plan : scoped_plan
         end
 
@@ -169,7 +194,7 @@ module Nabu
         # for a whole copy, a checkout that is not a fresh clone or a
         # volume without room for the copy and the rebuild.
         def refuse!(items)
-          refuse_fresh! if whole?
+          refuse_fresh! if landing?
           crawl_slugs.each { |slug| refuse_crawl!(slug) }
           items.select { |item| item.kind == "attics" }.each do |item|
             tree = File.join(@root, "canonical", item.slug)
@@ -179,7 +204,7 @@ module Nabu
                            "#{item.slug} && bin/nabu sync #{item.slug}: a first fetch wants an empty directory), " \
                            "then receive again"
           end
-          refuse_space!(items) if whole?
+          refuse_space!(items) if landing?
         end
 
         # Copy every item (rsync -a, never --delete); returns the files
@@ -199,7 +224,7 @@ module Nabu
           end
           progress.finish
           sweep_temp_files!(items)
-          place_record! if whole?
+          place_record! if landing?
           copied
         end
 
@@ -263,6 +288,22 @@ module Nabu
           end
           items + state_items
         end
+
+        # The combined set's pass: its trees as recorded, sized; never a
+        # whole copy's record (that comes in by the whole receive).
+        def combined_plan
+          if self.class.whole_record?(@manifest)
+            raise Refused, "the record at #{@drive} is the whole library — --attics takes the attic-only entries " \
+                           "of a combined set; receive this one without it"
+          end
+
+          trees.map do |tree|
+            tag = Manifest.tag(tree)
+            Item.new(rel: tree["path"], kind: tag[:kind], slug: tag[:source], pending: nil, bytes: tree["bytes"])
+          end
+        end
+
+        def attic_only?(tree) = Manifest.tag(tree)[:kind] == "attics"
 
         def whole_plan
           unless self.class.whole_record?(@manifest)
@@ -429,13 +470,21 @@ module Nabu
         end
 
         def check!(root, failure)
-          rows = Manifest.check(@manifest, root: root, scope: @scope, progress: @progress || ByteProgress::Null.new)
-          @out.print(Manifest.render_check(rows, reference: @manifest["reference"], scope: @scope,
+          record = combined? ? @manifest.merge("trees" => trees) : @manifest
+          rows = Manifest.check(record, root: root, scope: @scope, progress: @progress || ByteProgress::Null.new)
+          @out.print(Manifest.render_check(rows, reference: @manifest["reference"], scope: @scope || pass_label,
                                                  total: Array(@manifest["trees"]).size))
           bad = rows.count { |row| row.status != :ok }
           raise Refused, "#{failure}: #{bad} tree(s) mismatched, absent or undigested (above)" if bad.positive?
 
           rows
+        end
+
+        # The check's label for a combined pass (nil otherwise).
+        def pass_label
+          return nil unless combined?
+
+          @combined == :attics ? "the attic-only entries" : "the combined set, its attic-only entries aside"
         end
 
         # The crawl state the export carried beside each crawl tree (its

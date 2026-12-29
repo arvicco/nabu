@@ -98,7 +98,7 @@ module MCP
       assert_equal ["collocates", "ok", "word forms"], body.values_at("type", "status", "unit")
       assert_equal({ "left" => 1, "right" => 1 }, body.fetch("window"))
       assert_match(/logDice/, body.fetch("measure"))
-      theos = body.fetch("rows").find { |row| row["word"] == "θεοσ" }
+      theos = body.fetch("rows").find { |row| row["token"] == "θεοσ" }
       assert_equal [7, 7], theos.values_at("together", "passages")
       assert_equal [10, 10, false, []], body.values_at("node_passages", "read_passages", "sampled", "partial")
       assert_equal "nabu collocates λόγος --lang grc --window 1 --words --min 1 --limit 10", body.fetch("command")

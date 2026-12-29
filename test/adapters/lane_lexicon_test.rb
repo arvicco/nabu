@@ -49,18 +49,19 @@ class LaneLexiconTest < Minitest::Test
 
   def test_discover_yields_one_ref_per_bucket_file_with_the_duplicate_collapsed
     refs = adapter.discover(FIXTURES).to_a
-    assert_equal %w[lane-lexicon:u_0.xml lane-lexicon:u_Y0.xml lane-lexicon:uq1.xml lane-lexicon:uq2.xml],
-                 refs.map(&:id)
+    assert_equal %w[lane-lexicon:u_0.xml lane-lexicon:u_Y0.xml lane-lexicon:uq1.xml], refs.map(&:id),
+                 "uq2.xml, the superseded copy, is skipped by rule"
     refs.each { |ref| assert_equal "lane-lexicon", ref.source_id }
     assert_equal refs.map(&:id).uniq, refs.map(&:id)
   end
 
   def test_discovery_skips_count_the_duplicate_and_every_rejected_grain
     skips = adapter.discovery_skips(FIXTURES)
-    assert_equal 4, skips.skipped_by_rule, skips.notes.inspect
+    assert_equal 5, skips.skipped_by_rule, skips.notes.inspect
     assert_equal 0, skips.unrecognized
     notes = skips.notes.join("\n")
     assert_match(/ua0\.xml: whitespace-equivalent duplicate of u_0\.xml/, notes)
+    assert_match(/uq2\.xml: superseded — an earlier copy of the Supplement pages 2984–3006/, notes)
     assert_match(%r{db/indexes/ara-lan-index\.xml: .*lemma index}, notes)
     assert_match(%r{dat/ara-lan-ids\.dat: .*id list}, notes)
     assert_match(/__contents__\.xml: .*eXist/, notes)
@@ -91,25 +92,26 @@ class LaneLexiconTest < Minitest::Test
     end
   end
 
-  def test_a_colliding_id_keeps_both_entries_under_distinct_ids
+  # uq2.xml re-uses uq1.xml's ids for its own earlier numbering of the same
+  # pages: superseded, it loads nothing, so no near-duplicate rides as a
+  # variant and the bare id is uq1.xml's alone.
+  def test_the_superseded_copy_loads_no_entry
     entries = entries_by_id
     assert_equal "قَبَعَ السِّقَاءَ", entries.fetch("n42507").headword, "uq1.xml owns the bare id"
-    assert_equal "قَبَّانٌ", entries.fetch("uq2.n42507").headword, "uq2.xml's reuse of n42507 is a different word"
-    assert_equal "variant", entries.fetch("uq2.n42507").annotations["copy"]
+    refute(entries.keys.any? { |id| id.start_with?("uq2.") })
     refute entries.fetch("n42507").annotations.key?("copy")
   end
 
   def test_supplement_files_are_marked_and_main_files_are_not
     entries = entries_by_id
     assert_equal "supplement", entries.fetch("n42506").annotations["section"]
-    assert_equal "supplement", entries.fetch("uq2.n42477").annotations["section"]
     refute entries.fetch("n14041").annotations.key?("section")
     refute entries.fetch("n42419").annotations.key?("section"), "u_Y0.xml is the main ي letter, not supplement"
   end
 
   def test_every_pointer_and_stub_entry_loads
     entries = entries_by_id
-    assert_equal 42, entries.size, "u_0 29 + u_Y0 2 + uq1 4 + uq2 7 — ua0's 29 collapsed"
+    assert_equal 35, entries.size, "u_0 29 + u_Y0 2 + uq1 4 — ua0's 29 collapsed, uq2's 7 superseded"
     assert_includes entries.keys, "n14041.1"
     assert_equal "See Supplement", entries.fetch("n42419.1").body
   end
@@ -152,10 +154,10 @@ class LaneLexiconTest < Minitest::Test
     db = store_test_db
     source = create_source
     first = Nabu::Store::DictionaryLoader.new(db: db, source: source).load_from(adapter, workdir: FIXTURES)
-    assert_equal [42, 0], [first.added, first.errored]
+    assert_equal [35, 0], [first.added, first.errored]
     revisions = db[:dictionary_entries].select_hash(:entry_id, :revision)
     second = Nabu::Store::DictionaryLoader.new(db: db, source: source).load_from(adapter, workdir: FIXTURES)
-    assert_equal [0, 42, 0], [second.added, second.skipped, second.errored]
+    assert_equal [0, 35, 0], [second.added, second.skipped, second.errored]
     assert_equal revisions, db[:dictionary_entries].select_hash(:entry_id, :revision)
     assert_includes db[:dictionary_entries].select_map(:urn), "urn:nabu:dict:lane:n14041.1"
 

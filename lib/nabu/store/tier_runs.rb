@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "digest"
 require "securerandom"
 
 require_relative "builder_write"
@@ -48,18 +47,28 @@ module Nabu
     # == Staleness
     #
     # snapshot checks, at question time and in a few milliseconds, that
-    # the table was built by this code and that each run's first passage
-    # still belongs to its source (a catalogue rebuilt or restored under
-    # the table reads as not built). Passages above the mark are the live
+    # the table's rows mean what this code reads (its FORMAT) and that each
+    # run's first passage still belongs to its source (a catalogue rebuilt
+    # or restored under the table reads as not built). Passages above the mark are the live
     # tail. refresh! files the tail (or builds wholesale when there is no
     # usable build); rebuild! always builds wholesale.
     module TierRuns
       TABLE = :tier_runs
       STAMPS = :tier_runs_stamps
 
-      # The files whose code decides the runs: an edit to any of them
-      # makes the table unusable until the next build.
-      CODE_FILES = %w[store/tier_runs.rb].freeze
+      # What a row means: one source's passages, every id from lo to hi
+      # that the catalogue holds, no other source's id among them, up to
+      # the stamped high-water mark. The table depends on the catalogue
+      # (checked by the owners test) and on this meaning — not on the
+      # bytes of the code that found it, so an edit to this file leaves a
+      # build usable. Raise FORMAT only when the meaning of a row changes;
+      # every earlier build then reads as built by other code.
+      FORMAT = "1"
+
+      # The builds stamped before FORMAT, by the code digest of their
+      # builder, whose rows already mean FORMAT 1 (the code on the live
+      # library at the change).
+      FORMAT_ONE_CODES = %w[3d15404366c1baaf].freeze
 
       SORT_INDEX = :passages_document_id_sequence_index
 
@@ -159,11 +168,18 @@ module Nabu
         rows = held[TABLE].order(:lo).select_map(%i[lo hi source_id slug])
         return Snapshot.new(runs: [], high_water: 0, reason: NOT_BUILT) if rows.empty? || high.zero?
         return Snapshot.new(runs: [], high_water: 0, reason: "the tier table was built by other code") unless
-          stamps["code"] == code_digest
+          current_format?(stamps)
         return Snapshot.new(runs: [], high_water: 0, reason: "the tier table no longer matches the catalogue") unless
           owners_hold?(catalog, rows)
 
         Snapshot.new(runs: rows.map { |lo, hi, _source, slug| [lo, hi, slug] }, high_water: high, reason: nil)
+      end
+
+      # Do the stamps name a build whose rows mean what FORMAT says?
+      def current_format?(stamps)
+        return stamps["format"] == FORMAT if stamps.key?("format")
+
+        FORMAT == "1" && FORMAT_ONE_CODES.include?(stamps["code"])
       end
 
       # Does each run's first passage still belong to the run's source?
@@ -269,7 +285,7 @@ module Nabu
       end
 
       def write!(catalog, runs, high)
-        stamps = { "high_water" => high.to_s, "code" => code_digest, "built_at" => Time.now.utc.strftime("%Y-%m-%d"),
+        stamps = { "high_water" => high.to_s, "format" => FORMAT, "built_at" => Time.now.utc.strftime("%Y-%m-%d"),
                    "build" => SecureRandom.hex(8) }
         BuilderWrite.replace!(catalog, builder: "tier runs", rows: -> { catalog[TABLE] }) do
           catalog[TABLE].delete
@@ -287,17 +303,10 @@ module Nabu
                     seconds: clock - started)
       end
 
-      def code_digest
-        @code_digest ||= begin
-          root = File.expand_path("..", __dir__)
-          Digest::SHA256.hexdigest(CODE_FILES.map { |file| File.read(File.join(root, file)) }.join("\0"))[0, 16]
-        end
-      end
-
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-      private_class_method :read_snapshot, :memo_key, :memo_of, :file_memo, :handle_memo, :document_spans,
-                           :overlapping, :cut, :join_runs, :write!, :summary, :clock
+      private_class_method :read_snapshot, :current_format?, :memo_key, :memo_of, :file_memo, :handle_memo,
+                           :document_spans, :overlapping, :cut, :join_runs, :write!, :summary, :clock
     end
   end
 end

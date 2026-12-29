@@ -148,6 +148,10 @@ module Nabu
         end
         forms = Array(raw["forms"]).filter_map { |form| form["n"] if form.is_a?(Hash) }.uniq
         lines << "forms: #{forms.join(', ')}" unless forms.empty?
+        # The glossary's own count of the entry's instances in the
+        # project's corpus, so a lexical-list rarity reads as one.
+        count = raw["icount"].to_s.strip
+        lines << "attestations: #{count}" if count.match?(/\A\d+\z/)
         Normalize.nfc(lines.uniq.join("\n"))
       end
 

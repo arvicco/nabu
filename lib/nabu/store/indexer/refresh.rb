@@ -477,46 +477,49 @@ module Nabu
             ReflexRootsIndexer.apply_language_moves!(catalog: catalog, fulltext: fulltext, **census_moves)
           end
         end
-        # The tail lanes below each ledger their wall time (rows = the
-        # count the lane returns) ONLY when they did work: unannounced, as
-        # before, and a hands-off nil records nothing, so a no-op never
-        # governs the next estimate.
+        # The tail lanes below each announce their own line (so the timer of
+        # the line before stops at them) and ledger their wall time (rows =
+        # the count the lane returns) ONLY when they did work: a hands-off
+        # nil records nothing, so a no-op never governs the next estimate.
         # The clarify lane's slice (names only — cheap; skipped on a
         # fulltext predating the lane, which the reconcile/rake path builds).
-        timed_sync_stage(ledger, slug, "clarify_slice", nil, progress, rows_of: :itself.to_proc, skip_nil: true) do
+        timed_sync_stage(ledger, slug, "clarify_slice", "index slice: #{slug} — the clarify lane (names)", progress,
+                         rows_of: :itself.to_proc, skip_nil: true) do
           refresh_clarify_source!(catalog: catalog, fulltext: fulltext, slug: slug)
         end
         # The translations lane's slice (registry sources only; hands-off
         # on a fulltext predating the lane — no bootstrap, the clarify
         # stance). Rides the load's delta when this refresh does.
-        timed_sync_stage(ledger, slug, "translations_slice", nil, progress, rows_of: :itself.to_proc,
-                                                                            skip_nil: true) do
+        timed_sync_stage(ledger, slug, "translations_slice", "index slice: #{slug} — the translations lane", progress,
+                         rows_of: :itself.to_proc, skip_nil: true) do
           TranslationIndex.refresh_source!(catalog: catalog, fulltext: fulltext, slug: slug,
                                            delta: (delta if use_delta))
         end
         # The token-gloss lane's slice (registry sources only, whole-slice
         # grain — a word row aggregates across passages; hands-off on a
         # fulltext predating the lane).
-        timed_sync_stage(ledger, slug, "glosses_slice", nil, progress, rows_of: :itself.to_proc, skip_nil: true) do
+        timed_sync_stage(ledger, slug, "glosses_slice", "index slice: #{slug} — the token-gloss lane", progress,
+                         rows_of: :itself.to_proc, skip_nil: true) do
           GlossIndex.refresh_source!(catalog: catalog, fulltext: fulltext, slug: slug)
         end
         # The annotations lane's slice (declared sources only; delta grain
         # like translations; hands-off on a fulltext predating the lane).
-        timed_sync_stage(ledger, slug, "annotations_slice", nil, progress, rows_of: :itself.to_proc,
-                                                                           skip_nil: true) do
+        timed_sync_stage(ledger, slug, "annotations_slice", "index slice: #{slug} — the annotations lane", progress,
+                         rows_of: :itself.to_proc, skip_nil: true) do
           AnnotationIndex.refresh_source!(catalog: catalog, fulltext: fulltext, slug: slug,
                                           delta: (delta if use_delta))
         end
         # The gloss-lines lane's slice (declared gloss sources only;
         # passage-keyed, so delta grain like annotations).
-        timed_sync_stage(ledger, slug, "gloss_lines_slice", nil, progress, rows_of: :itself.to_proc,
-                                                                           skip_nil: true) do
+        timed_sync_stage(ledger, slug, "gloss_lines_slice", "index slice: #{slug} — the gloss-lines lane", progress,
+                         rows_of: :itself.to_proc, skip_nil: true) do
           GlossLineIndex.refresh_source!(catalog: catalog, fulltext: fulltext, slug: slug,
                                          delta: (delta if use_delta))
         end
         # The meaning lane's slice (dictionary-bearing sources only, whole-
         # slice grain; hands-off on a fulltext predating the lane).
-        timed_sync_stage(ledger, slug, "meaning_slice", nil, progress, rows_of: :itself.to_proc, skip_nil: true) do
+        timed_sync_stage(ledger, slug, "meaning_slice", "index slice: #{slug} — the meaning lane", progress,
+                         rows_of: :itself.to_proc, skip_nil: true) do
           MeaningIndex.refresh_source!(catalog: catalog, fulltext: fulltext, slug: slug)
         end
         # P112-3: the finish stamp records the catalog state this slice now
@@ -535,9 +538,9 @@ module Nabu
         end
         # The bulk pass's final reclaim — AFTER the last write, so the WAL
         # file ends the refresh truncated, not holding the postings swaps.
-        # Ledgered (unannounced, as before) with the frames it checkpointed.
+        # Announced and ledgered with the frames it checkpointed.
         if bulk
-          timed_sync_stage(ledger, slug, "wal_checkpoint", nil, progress,
+          timed_sync_stage(ledger, slug, "wal_checkpoint", "index slice: #{slug} — WAL checkpoint", progress,
                            rows_of: ->(result) { result[:checkpointed] }) do
             checkpoint_wal!(fulltext, progress: progress)
           end

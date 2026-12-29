@@ -202,6 +202,22 @@ class LanguagesTest < Minitest::Test
     assert_nil Nabu::Languages.new(catalog: old_catalog).context("chu")
   end
 
+  # A page naming fifty languages reads their curated names in one
+  # statement, not two per language (define --long on a Slavic etymon).
+  def test_many_names_are_read_in_one_statement
+    50.times { |i| record!("x#{i}", "name", "Language #{i}") }
+    names = languages
+    statements = 0
+    logger = Object.new
+    logger.define_singleton_method(:info) { |*| statements += 1 }
+    %i[debug warn error].each { |level| logger.define_singleton_method(level) { |*| nil } }
+    @catalog.loggers << logger
+    assert_equal((0...50).map { |i| "Language #{i}" }, (0...50).map { |i| names.name("x#{i}") })
+    assert_operator statements, :<=, 3, "statements: #{statements}"
+  ensure
+    @catalog.loggers.delete(logger)
+  end
+
   private
 
   # A catalog with neither the census nor the records table.

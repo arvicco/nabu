@@ -9,7 +9,7 @@ description: >-
 
 Old Church Slavonic and its daughters: the OCS/Old Russian treebanks, the gospel and monument corpora, Freising, the Slovenian historical lane with PriLit's earliest narrative prose (1643–1866), Balkan damaskini, and the Church Slavonic dictionary shelves.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 28 December 2026)</span>: Serbian Wikisource (`sr-wikisource`) · IMP (`imp`) · eLektire (`elektire`) · KDSP (`kdsp`) · ELTeC-srp (`eltec-srp`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 29 December 2026)</span>: Serbian Wikisource (`sr-wikisource`) · IMP (`imp`) · eLektire (`elektire`) · KDSP (`kdsp`) · ELTeC-srp (`eltec-srp`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -62,7 +62,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `archiv-slav-phil` | Archiv für slavische Philologie, Bd. 1–35 | texts | open | 33 docs / 22,348 passages |
 | `bg-wikisource` | Bulgarian Wikisource | texts | attribution | 26 docs / 220 passages |
@@ -99,7 +99,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `scripta-bulgarica` | Scripta Bulgarica — Old/Middle Bulgarian written monuments (BAS) | texts | nc | 124 docs / 4,491 passages |
 | `senie` | SENIE — the Corpus of Early Written Latvian (AiLab IMCS UL / Latvian Language Institute, University of Latvia) | texts | attribution | 183 docs / 48,995 passages |
 | `sl-lexica` | sl-lexica — Slovenian historical dictionary shelf (ZRC SAZU / CLARIN.SI) | dictionary | attribution | 139,405 entries |
-| `sl-wikisource` | Wikivir | texts | attribution | 1,539 docs / 145,039 passages |
+| `sl-wikisource` | Wikivir | texts | attribution | 1,539 docs / 145,007 passages |
 | `slavistics-pd` | PD Slavistics reference shelf | texts | open | 21 docs / 5,833 passages |
 | `slouniki-nasovic` | Насовіч | dictionary | open | 35,159 entries |
 | `sr-wikisource` | Serbian Wikisource | texts | attribution | 4,607 docs / 581,424 passages |
@@ -120,9 +120,9 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `sl` 142,058 · `srp` 75,110 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,201 · `hrv` 2,324 · `pl` 2,091 … and 24 more (`nabu axis slavic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `sl` 142,058 · `srp` 75,110 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,201 · `hrv` 2,324 · `pl` 2,091 … and 24 more (`nabu axis slavic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 28 December 2026): `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 · `frm` 4 … and 36 more (`nabu axis slavic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 · `frm` 4 … and 36 more (`nabu axis slavic` lists all).
 
 ## Terminal setup
 

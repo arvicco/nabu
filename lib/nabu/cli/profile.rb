@@ -272,7 +272,7 @@ module Nabu
           if registry.axes[name]
             note_blocked_axis_members(registry, name)
           else
-            enable_source!(registry[name], ledger) # raises (adds nothing) on a refused grant
+            enable_source!(registry[name], ledger, config) # raises (adds nothing) on a refused grant
           end
           added << name unless entries.include?(name)
         end
@@ -321,11 +321,13 @@ module Nabu
 
       # One source being enabled by slug: a grant-gated (blocked) source with a
       # grant block runs the P42-r1 acknowledgment before it joins the enabled
-      # set — a refusal raises (and the caller adds nothing).
-      def enable_source!(entry, ledger)
+      # set — a refusal raises (and the caller adds nothing). The grants read
+      # and written are +config+'s — the instance being enabled (a receive
+      # into a drill's scratch tree passes that tree's config).
+      def enable_source!(entry, ledger, config)
         return unless entry.blocked? && entry.grant_required?
 
-        enable_grant!(entry, ledger)
+        enable_grant!(entry, ledger, config)
       end
 
       # Print the on-ramp line for every blocked (grant-gated) member an axis
@@ -341,8 +343,8 @@ module Nabu
       # the prompt with an honest one-liner; --grant-acknowledged records
       # non-interactively; otherwise show the terms and demand the typed word
       # (no TTY / refusal aborts with the request scaffold, adding nothing).
-      def enable_grant!(entry, ledger)
-        gate = Nabu::GrantGate.new(ledger: ledger, grants_path: Nabu::Config.load.grants_path)
+      def enable_grant!(entry, ledger, config)
+        gate = Nabu::GrantGate.new(ledger: ledger, grants_path: config.grants_path)
         return say("#{entry.slug}: grant already acknowledged — enabling.", :yellow) if gate.acknowledged?(entry.slug)
 
         if options[:grant_acknowledged]

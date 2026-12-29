@@ -391,6 +391,12 @@ module Nabu
                   axis_source: line.axis_source, date_class: line.date_class,
                   date_class_label: line.date_class && Nabu::Query::DateBasis.label(line.date_class) }.compact
         block.merge!(Nabu::Certainty.payload(:hgv_precision, line.precision)) if line.precision
+        # A role place (Nabu::PlaceRoles) names its role beside the verbatim
+        # place: it is not where the text was written or found.
+        if (role = line.place_role)
+          block[:place_role] = role
+          block[:place_role_label] = Nabu::PlaceRoles.label(role)
+        end
         if line.place_name.to_s.strip.end_with?("?")
           block[:place_certainty] = Nabu::Certainty.payload(:cataloguer_query, "?").fetch(:certainty)
         end

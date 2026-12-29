@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../../query/person"
+
 # Nabu::MCP::Tools — the nabu_entity tool. A partial of
 # lib/nabu/mcp/tools.rb, the registry that loads it.
 module Nabu
@@ -42,6 +44,9 @@ module Nabu
 
       ENTITY_LIMIT_MAX = 100
 
+      # const: a render bound on the people listed beside the passages, not a corpus claim
+      ENTITY_PEOPLE_MAX = 10
+
       NOT_A_NAME_NOTE = "a name is asked as a word (three letters or more); authority keys, " \
                         "short substrings and type filters are answered at the command line " \
                         "(`nabu entity`)"
@@ -63,7 +68,26 @@ module Nabu
                  exclude_licenses: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES,
                  limit: clamp(args["limit"], default: 20, max: ENTITY_LIMIT_MAX)
         )
-        json(entity_payload(names, result))
+        json(entity_payload(names, result).merge(entity_people(catalog, names)))
+      end
+
+      # The people the held person data (the person index `nabu person`
+      # reads) names exactly so, with their life dates — only those whose
+      # data carries a year, at most ENTITY_PEOPLE_MAX; {} when none.
+      def entity_people(catalog, names)
+        people = names.flat_map do |name|
+          Query::Person.new(catalog: catalog).run(name).cards
+        rescue Query::Person::Error
+          []
+        end
+        dated = people.uniq { |card| [card.authority, card.person_id] }
+                      .select { |card| card.birth_year || card.death_year }.first(ENTITY_PEOPLE_MAX)
+        return {} if dated.empty?
+
+        { people: dated.map do |card|
+          { name: card.name, name_han: card.name_han, authority: card.authority, person_id: card.person_id,
+            birth_year: card.birth_year, death_year: card.death_year, dynasty: card.dynasty }.compact
+        end }
       end
 
       def entity_names(args)
@@ -85,10 +109,21 @@ module Nabu
         raise InvalidArguments, e.message
       end
 
+      def entity_copies_note(result)
+        return "a text held in several sources is counted in each of them" unless result.folded?
+
+        "total_once leaves out #{result.total - result.once} passages that copy a text held elsewhere (another " \
+          "edition of a work, a treebank's copy of a sentence); documents lists each text once (texts_total of " \
+          "them), under the edition to cite, with that edition's own passages and other_documents the other " \
+          "documents holding the same text"
+      end
+
       def entity_payload(names, result)
         {
           type: "entity", names: names, total: result.total, documents_total: result.document_total,
-          withheld: result.withheld,
+          withheld: result.withheld, total_once: result.once, documents_total_once: result.documents_once,
+          texts_total: result.texts_total,
+          copies: entity_copies_note(result),
           lanes: { marked: result.marked_passages, lemma: result.lemma_passages,
                    lemma_sources: result.lemma_sources, form: result.form_passages },
           forms: result.forms, forms_clipped: result.forms_clipped,
@@ -99,7 +134,8 @@ module Nabu
                         "given in `also`; a mention without the name. A form matches the name, not " \
                         "the person: namesakes are counted",
           documents: result.documents.map do |doc|
-            { urn: doc.urn, title: doc.title, source: doc.source, passages: doc.passages }
+            { urn: doc.urn, title: doc.title, source: doc.source, passages: doc.passages,
+              other_documents: doc.others }
           end,
           passages: result.hits.map do |hit|
             { urn: hit.urn, language: hit.language, license_class: hit.license_class, source: hit.source,

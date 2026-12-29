@@ -144,7 +144,11 @@ module Nabu
 
         script.hits.map do |hit|
           glyph = SignSearch.shown_glyph(hit.glyph)
-          name = script.script == "cuneiform" ? [glyph, hit.sign].compact.join(" ") : glyph || hit.sign
+          name = case script.script
+                 when "cuneiform" then [glyph, hit.sign].compact.join(" ")
+                 when "hieroglyph" then [glyph || hit.sign, hit.code].compact.join(" ")
+                 else glyph || hit.sign
+                 end
           detail = if search == "sense"
                      "#{SignSearch::FIELD_LABELS.fetch(hit.field, hit.field)}: #{hit.text}"
                    else

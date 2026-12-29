@@ -296,15 +296,26 @@ module Store
     def builder_law_starve!(db) = db[:documents].update(withdrawn: true)
 
     def builder_law_rows(db) = db[:document_facets]
-  end
 
-  def test_a_bare_string_facet_entry_projects_as_a_single_value_row
-    doc = make_document("urn:nabu:edh:hd000009",
-                        metadata: { "facets" => { "shelf" => "mishneh-torah" } })
-    Nabu::Store::FacetBuilder.rebuild!(catalog: @db)
-    rows = @db[:document_facets].where(document_id: doc.id, facet: "shelf").all
-    assert_equal ["mishneh-torah"], rows.map { |r| r[:value] },
-                 "a bare string is an honest single-value facet claim"
-    assert_nil rows.first[:raw]
+    def test_a_bare_string_facet_entry_projects_as_a_single_value_row
+      doc = make_document("urn:nabu:edh:hd000009",
+                          metadata: { "facets" => { "shelf" => "mishneh-torah" } })
+      Nabu::Store::FacetBuilder.rebuild!(catalog: @db)
+      rows = @db[:document_facets].where(document_id: doc.id, facet: "shelf").all
+      assert_equal ["mishneh-torah"], rows.map { |r| r[:value] },
+                   "a bare string is an honest single-value facet claim"
+      assert_nil rows.first[:raw]
+    end
+
+    # The DIGAR books emit {"genre" => ["kavad", "teatmikud"]}: a bare array
+    # of values (the ERB record's genre headings). The reader took only a
+    # string or a {raw, value(s)} hash, so the whole source served no facet.
+    def test_a_bare_array_facet_entry_projects_one_row_per_value
+      doc = make_document("urn:nabu:edh:hd000010",
+                          metadata: { "facets" => { "genre" => ["kavad", "teatmikud", "", nil, "kavad"] } })
+      Nabu::Store::FacetBuilder.rebuild!(catalog: @db)
+      values = @db[:document_facets].where(document_id: doc.id, facet: "genre").select_order_map(:value)
+      assert_equal %w[kavad teatmikud], values
+    end
   end
 end

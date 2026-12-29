@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "nokogiri"
+require_relative "tei_page_split"
 
 module Nabu
   module Adapters
@@ -95,9 +96,20 @@ module Nabu
     # largest file (qgraal_cm.xml) is ~6.5 MB, over the house >5 MB DOM
     # threshold. One pass per document.
     class BfmTeiParser < StreamingTeiParser
-      def parse(source, urn:, language:, title: nil, canonical_path: nil)
+      # const: the printed pages a BFM prose block may run over before it is
+      # cited page by page (TeiPageSplit) — every block of 100,000
+      # characters or more runs over 104 printed pages or more (census of
+      # 2026-12-28: the Escoufle and three books of Commynes' Mémoires);
+      # 7 blocks exceed the limit, 3 of them shorter.
+      SPLIT_PAGES = 60
+
+      # +page_split+: the printed pages a prose block may run over before it
+      # is cited page by page (TeiPageSplit — <block>.pg<n> at each <pb n>,
+      # the piece's page riding a "page" annotation); nil, the default,
+      # never splits.
+      def parse(source, urn:, language:, title: nil, canonical_path: nil, page_split: nil)
         path = resolve_canonical_path(source, canonical_path)
-        extraction = extract(source, path: path)
+        extraction = extract(source, path: path, page_split: page_split)
         units = disambiguate_collisions(extraction.units)
         build_document(units, urn: urn, language: extraction.language || language,
                               title: title || extraction.title,
@@ -137,8 +149,10 @@ module Nabu
 
         Result = Data.define(:units, :title, :language, :metadata)
 
-        def initialize(reader:, path:)
-          super
+        def initialize(reader:, path:, page_split: nil)
+          super(reader: reader, path: path)
+          @page_split = TeiPageSplit.rule(page_split)
+          @page = nil # the last <pb n> of the body
           @seen_body = false
           @in_body = false
           @drop_depth = nil
@@ -176,6 +190,8 @@ module Nabu
 
         def start_element(node)
           name = local_name(node)
+          # The page a body opens on may be marked before <body> (<text><pb n="1"/><body>).
+          @page = presence(node.attribute("n")) || @page if name == "pb" && !@in_body
           return enter_body(node) if name == "body" && !@in_body
           return header_start(node, name) unless @seen_body
           return unless @in_body
@@ -189,7 +205,9 @@ module Nabu
           when "lb" then line_break(node)
           when "choice" then @choice_depth += 1 unless node.empty_element?
           when "w" then open_word(node)
-          when *SEPARATOR_ELEMENTS then separator
+          when *SEPARATOR_ELEMENTS
+            page_break(node) if name == "pb"
+            separator
           end
         end
 
@@ -408,7 +426,18 @@ module Nabu
         end
 
         def open_segment(line_n:)
-          @segment = { text: +"", tokens: [], line_n: line_n }
+          @segment = { text: +"", tokens: [], line_n: line_n, pages: [[@page, 0, 0]] }
+        end
+
+        # A <pb n> as a page boundary of the open prose segment
+        # (TeiPageSplit): where the page's text starts and how many tokens
+        # came before it. A break inside a word is no boundary.
+        def page_break(node)
+          page = presence(node.attribute("n")) or return
+          @page = page
+          return unless @page_split && @segment && @block && !@block[:verse] && @word.nil?
+
+          @segment[:pages] << [page, @segment[:text].length, @segment[:tokens].size]
         end
 
         def close_segment
@@ -421,8 +450,35 @@ module Nabu
           token = unit_token(frame)
           path = div_path
           citation = path.empty? ? token : "#{path}.#{token}"
+          return if emitted_by_page?(segment, frame, citation)
+
           @units << Unit.new(citation: citation, text: segment[:text],
                              annotations: annotations_for(segment, frame))
+        end
+
+        # A prose segment over more than @page_split pages that hold text,
+        # one unit per page (TeiPageSplit), each with its own tokens and its
+        # page; false when it stays whole.
+        def emitted_by_page?(segment, frame, citation)
+          return false unless @page_split && segment[:pages].size > @page_split.pages
+
+          pages = segment[:pages]
+          kept = pages.each_with_index.filter_map do |(page, start, tokens), index|
+            following = pages[index + 1]
+            text = segment[:text][start...(following ? following[1] : segment[:text].length)]
+            [page, text, tokens] unless text.strip.empty?
+          end
+          return false unless @page_split.split?(kept.size, segment[:text])
+
+          citations = TeiPageSplit.citations(citation, kept.map(&:first), mark: "pg")
+          kept.each_with_index do |(page, text, tokens), at|
+            first = at.zero? ? 0 : tokens
+            last = kept[at + 1] ? kept[at + 1][2] : segment[:tokens].size
+            part = segment.merge(text: text, tokens: segment[:tokens][first...last])
+            annotations = annotations_for(part, frame).merge("page" => page).compact
+            @units << Unit.new(citation: citations[at], text: text, annotations: annotations)
+          end
+          true
         end
 
         def unit_token(frame)
@@ -512,6 +568,9 @@ module Nabu
           stripped = buffer.rstrip
           joined = stripped.empty? || value.start_with?(",", ".") || stripped.end_with?("'", "’")
           buffer.replace(joined ? stripped : "#{stripped} ")
+          # A page boundary inside the whitespace just stripped moves to its
+          # end, so a page's text never starts past the buffer.
+          @segment[:pages].each { |page| page[1] = stripped.length if page[1] > stripped.length }
           buffer << value
         end
 

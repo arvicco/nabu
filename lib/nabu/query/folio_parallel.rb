@@ -79,6 +79,7 @@ module Nabu
         @journal = journal
         @names = names
         @counterparts = {}
+        @marks = {}
       end
 
       # Pair +document+ (a Parallel#locate row) against its translation-edge
@@ -233,7 +234,7 @@ module Nabu
       # a single block (every passage shown beside the opening lines).
       def original_left_groups(left_doc, right_doc)
         pages, page_lines, page_index = page_map(passage_lines(left_doc))
-        chunks = folio_chunks(right_doc, stream_slugs(left_doc.fetch(:urn)), bare_aliases(pages))
+        chunks = renumbered(folio_chunks(right_doc, stream_slugs(left_doc.fetch(:urn)), bare_aliases(pages)), pages)
                  .reject { |c| c[:folios].nil? }
         on_page = Hash.new { |hash, key| hash[key] = [] }
         orphans = []
@@ -265,7 +266,7 @@ module Nabu
       # chains.)
       def translation_left_groups(left_doc, right_doc)
         pages, page_lines, page_index = page_map(passage_lines(right_doc))
-        chunks = folio_chunks(left_doc, stream_slugs(right_doc.fetch(:urn)), bare_aliases(pages))
+        chunks = renumbered(folio_chunks(left_doc, stream_slugs(right_doc.fetch(:urn)), bare_aliases(pages)), pages)
 
         groups = []
         covered = {}
@@ -311,7 +312,24 @@ module Nabu
 
       def folio_words(token)
         volume, page = token.include?(".") ? token.split(".", 2) : [nil, token]
-        volume ? "#{page} (volume #{volume})" : page
+        words = volume ? "#{page} (volume #{volume})" : page
+        (mark = @marks[token]) ? "#{words} (#{mark} in the translation)" : words
+      end
+
+      # The translation numbers the folios otherwise than the held block
+      # (84000's toh509 marks 41b–42b where the held lines run 24b–25b;
+      # toh583 and toh1066 are one folio apart): when none of its marks
+      # meets a held page, and its marks, in reading order, run over as
+      # many pages as the held text holds, the n-th marked page is the n-th
+      # held page. Each mapped page keeps the translation's own mark for
+      # its label (#folio_words). Otherwise the chunks stand as marked.
+      def renumbered(chunks, pages)
+        marked = chunks.flat_map { |chunk| chunk[:folios] || [] }.uniq
+        return chunks if marked.empty? || marked.size != pages.size || marked.intersect?(pages)
+
+        map = marked.zip(pages).to_h
+        map.each { |mark, page| @marks[page] = mark }
+        chunks.map { |chunk| chunk[:folios] ? chunk.merge(folios: chunk[:folios].map { |token| map[token] }) : chunk }
       end
 
       # "paragraph 7.139", "paragraphs 7.137–7.139".

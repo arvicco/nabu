@@ -119,3 +119,26 @@ release changes the full-file sha and MAY renumber lines — re-derive the
 ranges by content (the tapas/bodhisattva blocks; the ཀེར/སྐྱེལ/
 འགྲོ/འཆོར blocks) and update the commit, sha and counts here and in
 the tests.
+
+## grc, non and sga form-lemma (Nabu::Query::PublishedFormLemma)
+
+- **Retrieved:** 2026-12-28, from the box's `canonical/nabu-data` checkout
+  of the published repo (the datasets as released 2026-10-17). Kept rows
+  are byte-verbatim published lines; only the row set was trimmed:
+  - `grc/form-lemma/form-lemma.csv` — 671,940 rows in full, sha256
+    `6c7804a696261cf20fc393367729c60a33999ed4ee1b468f0a53ecd2890036ed`;
+    kept: the header and the rows of γάρ, δέ, εἰμί, καί, λόγος, λόγου,
+    οὐ, τοῦ under ὁ, ἐν, ἔλεγε and ὁ (line numbers in manifest.yml).
+  - `non/form-lemma/form-lemma.csv` — 310,842 rows, sha256
+    `5798ead929d082676772496c250f127f1c817aff7436ef25d135d03502071b2b`;
+    kept: four diplomatic spellings of konungr and one of ok.
+  - `sga/form-lemma/form-lemma.csv` — 13,007 rows, sha256
+    `1592ca515468c70ca9c23345e71865f8fb61f4a0baaf8bf3ed63cde9a435f0aa`;
+    kept: three CorPH rows of the copula is.
+- **Recipe:** `sed -n '1p;<lines>p' <canonical file>` with the line numbers
+  the manifest's trim notes name.
+- **Licence:** grc and non CC BY-SA 4.0 (GLAUx, Menota share-alike), sga
+  CC BY 4.0 (the two St Gall editions are MIT) — each datapackage.json and
+  LICENSE in the published repo carry the chain.
+- The Hebrew table (`hbo/form-lemma`) is not sampled: its Lemma column is
+  the Strong's number, not a citation form, and no reader uses it.

@@ -22,16 +22,22 @@ class UnihanTxtParserTest < Minitest::Test
   end
 
   def test_one_entry_per_codepoint_with_a_carried_field_in_numeric_order
-    assert_equal %w[U+340A U+340B U+349A U+4E00 U+4E9A U+4E9C U+4E9E U+4EBA U+4F53
+    assert_equal %w[U+3403 U+340A U+340B U+349A U+4E00 U+4E9A U+4E9C U+4E9E U+4EBA U+4F53
                     U+5929 U+611B U+68C4 U+7231 U+9AD4 U+9B75 U+2000B],
                  entries.map(&:entry_id),
                  "numeric codepoint order — plane 2 (U+2000B) sorts LAST, " \
                  "though the upstream ASCII sort puts it before U+3400"
   end
 
-  def test_a_codepoint_with_only_censused_out_fields_mints_nothing
-    refute_includes by_id.keys, "U+3403",
-                    "U+3403 carries only kCantonese (censused out) and must not mint"
+  # The Cantonese reading rides like the other Sinoxenic readings: U+3403
+  # carries it alone in this slice and mints on it.
+  def test_the_cantonese_reading_is_carried
+    assert_equal "kCantonese: zim1", by_id.fetch("U+3403").body
+    assert_includes by_id.fetch("U+4E00").body, "kCantonese: jat1"
+  end
+
+  def test_the_censused_out_fields_stay_out
+    refute(entries.any? { |entry| entry.body.match?(/kXHC1983|kSMSZD2003Readings|kTGHZ2013|kHanyuPinlu/) })
   end
 
   def test_the_one_entry_carries_readings_definition_and_historical_strata
@@ -64,9 +70,9 @@ class UnihanTxtParserTest < Minitest::Test
     assert_empty by_id.fetch("U+4E9E").crossrefs, "the other variant fields stay body lines"
   end
 
-  def test_a_variants_only_codepoint_mints_with_the_variant_line_as_body
+  def test_a_codepoint_without_a_definition_mints_with_its_reading_and_variant_lines
     spoof = by_id.fetch("U+340A")
-    assert_equal "kSpoofingVariant: U+340B", spoof.body
+    assert_equal "kCantonese: si6\nkSpoofingVariant: U+340B", spoof.body
     assert_nil spoof.gloss
   end
 

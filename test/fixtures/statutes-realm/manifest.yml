@@ -50,3 +50,7 @@ files:
     url: https://www.british-history.ac.uk/statutes-realm/vol7/p750
     whole: false
     trim: main only
+  - path: oversized/pp307-364.html
+    url: https://www.british-history.ac.uk/statutes-realm/vol7/pp307-364
+    whole: false
+    trim: main only, cut from the held page 2026-12-28; div.inner kept through the third h4 sub-head of section V (h3-s5), every later block dropped

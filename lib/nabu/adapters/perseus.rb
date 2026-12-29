@@ -177,16 +177,19 @@ module Nabu
       # holds a live edition of the same language, the text it carried is
       # served by that successor: the copy is SKIPPED BY RULE
       # (Nabu::DocumentSkipped, naming the successor), never a quarantine
-      # repeated on every sync. Census over the held perseus-latin attic,
-      # 2026-12-26: five such copies, all Cicero translations whose eng2
-      # successor is the same translation re-encoded — phi0474.phi051,
-      # phi053 and phi055 perseus-eng1 (div citation declared over a body
-      # cited by milestones), phi056 and phi057 perseus-eng1 (duplicate
-      # citations). A live file that does not parse, or an attic copy whose
-      # work holds no live edition of its language, still quarantines.
+      # repeated on every sync. The five copies of the 2026-12-26 census
+      # (Cicero translations whose eng2 successor is the same translation
+      # re-encoded: phi0474.phi051, phi053 and phi055 perseus-eng1, div
+      # citation declared over a body cited by milestones; phi056 and phi057
+      # perseus-eng1, repeated letter citations) now parse — the parser's
+      # milestone retry and the numbering rule — and load as retained
+      # documents; the rule stays for a copy that still fails. A live file
+      # that does not parse, or an attic copy whose work holds no live
+      # edition of its language, still quarantines.
       def parse(document_ref)
         language = document_ref.metadata["language"]
         options = language == TRANSLATION_LANGUAGE ? { division_types: TRANSLATION_DIVISION_TYPES } : {}
+        options[:page_split] = page_split if page_split
         document = EpidocParser.new.parse(
           document_ref.path,
           urn: document_ref.id,
@@ -204,6 +207,11 @@ module Nabu
           reason: "superseded attic copy"
         )
       end
+
+      # The pages a leaf may run over before it is cited page by page
+      # (EpidocParser page_split:, TeiPageSplit); nil — the Perseus trees
+      # cite every leaf whole.
+      def page_split = nil
 
       # The edition's catalog + header metadata (aggressive mining):
       #

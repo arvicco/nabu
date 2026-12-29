@@ -495,7 +495,10 @@ module Nabu
         return page_outcome(:denied, response) if REFUSED_STATUSES.include?(response.status)
 
         body = utf8_body(response)
-        return page_outcome(:empty, response) unless parser.reading_page?(body)
+        # A 200 without the reading section is not the page (a maintenance
+        # page): no verdict, the engine's unserved rule — the full read of
+        # 2026-12 ledgered no page as not a reading.
+        return page_outcome(:unserved, response) unless parser.reading_page?(body)
 
         path = page_path(workdir, book.id, page)
         write_atomic!(path, body) unless File.file?(path)

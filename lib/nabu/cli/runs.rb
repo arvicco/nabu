@@ -136,7 +136,7 @@ module Nabu
     end
 
     desc "start KIND SCOPE | start ID", "Start a detached long run (crawl, load, embed, lemma, reuse, maintain, " \
-                                        "sync) or a queued card"
+                                        "sync, index) or a queued card"
     long_desc <<~HELP, wrap: false
       Detaches ONE long run from this terminal — it survives the session
       that started it — and records its run card (local/runs/):
@@ -144,11 +144,18 @@ module Nabu
         crawl SLUG       the trickle: a standing paced crawl of SLUG at its
                          declared pace (the same runner, checks, files and
                          messages as `rake "trickle:start[SLUG]"`). A crawl
-                         that ends having added payloads loads them itself
-                         when it was approved (started by the owner, or
-                         under a written approval) and nothing else writes;
+                         that ends while the disk holds more of SLUG than
+                         the library has loaded — whatever this run added,
+                         however it ended — loads that backlog itself when
+                         it was approved (started by the owner, or under a
+                         written approval) and nothing else writes;
                          otherwise it leaves a QUEUED load card for SLUG,
-                         the reason on the card.
+                         the reason on the card. A long crawl whose source
+                         declares a periodic load also loads between
+                         slices when that load is due, fetching paused
+                         (never one whose index step would rebuild the
+                         whole index, nor one priced past the hours its
+                         approval still leaves).
         load SLUG        load what SLUG has fetched: `nabu sync SLUG
                          --parse-only`, then `nabu index refresh SLUG` when
                          the source's index policy is deferred.
@@ -157,6 +164,9 @@ module Nabu
         lemma LANGUAGE   `nabu lemma-enrich LANGUAGE`.
         reuse SCOPE      `nabu reuse build SCOPE`.
         maintain corpus  `nabu index maintain`.
+        index SLUG       `nabu index refresh SLUG --accept-long`: one
+                         source's index slice, priced from its last
+                         refresh stages in the ledger.
         sync SLUG        `nabu sync SLUG --accept-long`: the fetching first
                          read of a source that is no paced crawl, priced
                          from the request count and pace its adapter
@@ -350,6 +360,14 @@ module Nabu
                     unloaded backlog and no crawl running,
                     `bin/nabu runs start load SLUG`
 
+      The roster closes with the paced long runs the runner cannot run:
+      the sources that pace their own fetch outside the paced-crawl
+      declaration (each with why), read by `bin/nabu sync SLUG` — then
+      the index refreshes owed: every source whose index slice reads
+      pending (a refresh that did not finish) or, for a source whose
+      index is deferred, behind its loaded text, each with the run that
+      refreshes it, `bin/nabu runs start index SLUG`.
+
       With SLUG: that source in full, lane by lane. Reads only (the
       trickle state files, the crawl ledgers, the run cards, the
       approvals and the run ledger's last load); `rake trickle:status`
@@ -369,11 +387,18 @@ module Nabu
       alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
       index = Nabu::Ops::RunRoster.index_reader(fulltext_path: config.fulltext_path, catalog_path: config.catalog_path)
       documents = Nabu::Ops::RunRoster.documents_reader(catalog_path: config.catalog_path)
-      roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
+      registry = Nabu::SourceRegistry.load(config.sources_path)
+      refreshes = Nabu::Ops::RunRoster.refresh_reader(fulltext_path: config.fulltext_path,
+                                                      catalog_path: config.catalog_path, registry: registry)
+      roster = Nabu::Ops::RunRoster.new(registry: registry,
                                         canonical_dir: config.canonical_dir, local_dir: config.local_dir, alive: alive,
                                         ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path),
-                                        index_state: index, documents: documents)
+                                        index_state: index, documents: documents, refreshes: refreshes)
       return roster_all(roster) if slug.nil?
+
+      if (note = roster.off_rail_note(slug))
+        raise Thor::Error, "runs roster: #{note}"
+      end
 
       row = roster.row(slug) or
         raise Thor::Error, "runs roster: #{slug} is no paced-crawl source (the roster: #{roster.slugs.join(', ')})"
@@ -592,9 +617,12 @@ module Nabu
 
       def roster_all(roster)
         return say(JSON.pretty_generate(roster.rows.map(&:to_json_h))) if options[:json]
-        return say(Nabu::Ops::RunRoster.render(roster.rows)) if options[:detail]
 
-        say(Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width))
+        block = Nabu::Ops::RunRoster.off_rail_block(roster.off_rail) +
+                Nabu::Ops::RunRoster.refresh_block(roster.refreshes)
+        return say(Nabu::Ops::RunRoster.render(roster.rows) + block) if options[:detail]
+
+        say(Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width) + block)
       end
 
       def find_card(ref, verb)

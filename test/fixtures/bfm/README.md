@@ -55,3 +55,11 @@ that layer from the reading stream, so the source registers class
 
 NAKALA language metadata reads `fro` on all 219 datas (censused 2026-07-25;
 no frm split upstream), matching each file's `<language ident="fro">`.
+
+## The page-split sample (`pages/`)
+
+`pages/escoufle.xml` — Jean Renart, *L'Escoufle*, retrieved 2026-12-28 from
+the canonical snapshot of the pinned file (nkl.f638e070). The whole romance
+is one `<p>` in the full file (282,617 characters over 297 printed pages,
+`<pb n>`, with the verse numbers as `<lb n>`). Kept: the header whole and the
+block over pages 1-3 (verses 1-93). Outside `xml/`, so discovery never meets it.

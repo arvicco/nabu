@@ -43,11 +43,13 @@ Inside the file, rows skipped by rule (specimens kept here):
 
 ## Cut
 
-14 rows, bytes verbatim, in file order (upstream line numbers, 0-based):
+16 rows, bytes verbatim, in file order (upstream line numbers, 0-based):
 `000License` (0), `002info` (2), `a` (3, non-NFC, four homograph
 articles), `aṃsa` (4), `aṃsi` (5, non-NFC), `akka` (21), `ati-ambila`
-(344), `atiambila` (352, the twin), `āraddha` (2817, a tab inside the
-article), `kasāya` (4890, three tabs, a variant before the etymology),
+(344), `atiambila` (352, the twin), `ābandhati` (2702, an etymology
+opened with "(" and closed with "]"), `āraddha` (2817, a tab inside the
+article), `āluḷa` (2883, a note opened with "(" that never closes),
+`kasāya` (4890, three tabs, a variant before the etymology),
 `nibbāna` (7572, opens on its etymology section), `bhikkhu` (10719),
 `vāseti1` (12297, a homograph digit in the key), `vāseti` (12298).
 Each kept line keeps its newline (the file's last line, not kept, has

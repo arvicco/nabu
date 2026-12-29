@@ -181,9 +181,10 @@ module Nabu
       end
 
       # urn from the page FILENAME (the encoded title), so discovery ids
-      # never depend on a readable envelope.
+      # never depend on a readable envelope — except a hashed name (a title
+      # too long to escape), whose title only its envelope carries.
       def urn_for(path)
-        title = Nabu::WikiFetch.decode_title(File.basename(path, ".json"))
+        title = Nabu::WikiFetch.title_of(path)
         "#{self.class.urn_prefix}#{self.class.title_segment(title)}"
       end
 

@@ -45,7 +45,9 @@ module Nabu
     # statute's words), the footnotes a section anchors as "footnotes"
     # ([{n, text}], each once; the inline "(fn. N)" marker leaves the text,
     # the editor's brackets stay). A section with no body lines mints no
-    # passage; its head is kept in document metadata "empty_sections".
+    # passage; its head is kept in document metadata "empty_sections". A
+    # section over SPLIT_HEADS sub-heads (the aid acts' county lists) is
+    # cited sub-head by sub-head instead, :s<K>.<n> (#sub_head_runs).
     #
     # The text is kept AS REKEYED: the double rekeying dropped the
     # contraction marks of the record type ("enaed" for enacted, "Cmons"
@@ -66,6 +68,22 @@ module Nabu
       LICENSE_STATEMENT = "This free content was digitised by double rekeying. Public Domain."
 
       VOLUME_LINE = /(Statutes of the Realm: Volume (\d+), [\d-]+)\.\s*Originally published by\s*(.+?)\.?\s*\z/m
+
+      # const: the sub-heads (h4) a section may carry before it is cited sub-
+      # head by sub-head. The aid acts name their commissioners county by
+      # county under one section, "For the County of Bedford." …: six
+      # sections of 165,151 to 242,935 characters on the census of
+      # 2026-12-28, each under 119 sub-heads or more; the only other section
+      # with sub-heads carries 105 (43,237 characters) and one. A section
+      # over the limit is cited s<K>.<n>, n the sub-head's ordinal in the
+      # section, the text before its first sub-head s<K>.0.
+      SPLIT_HEADS = 110
+
+      # +split_heads+: the sub-heads a section may carry before it is cited
+      # sub-head by sub-head (SPLIT_HEADS; a test passes a small number).
+      def initialize(split_heads: SPLIT_HEADS)
+        @split_heads = split_heads
+      end
 
       def parse(path, urn:, row: nil)
         page = Nokogiri::HTML(SourceRead.utf8_file(path, label: "statutes-realm page"))
@@ -143,7 +161,7 @@ module Nabu
         end
       end
 
-      def new_section(id) = { id: id, heading: nil, lines: [], marginal: [], notes: [] }
+      def new_section(id) = { id: id, heading: nil, lines: [], marginal: [], notes: [], heads: [], note_lines: {} }
 
       # Upstream's own head anchor is the section key. Most pages anchor
       # hN-sK (→ "K", urn :sK); some anchor page-wise, h2-p1/h3-p2 (vol5
@@ -168,6 +186,7 @@ module Nabu
           if marginal?(node, text)
             section[:marginal] << text.delete_suffix(".")
           else
+            section[:heads] << section[:lines].size if node.name == "h4"
             section[:lines] << text
           end
         end
@@ -188,7 +207,10 @@ module Nabu
       def note_refs(node, section)
         node.css("a[href^='#fnn']").each do |anchor|
           number = anchor["href"].delete_prefix("#fnn")
-          section[:notes] << number if @footnotes.key?(number) && !section[:notes].include?(number)
+          next unless @footnotes.key?(number) && !section[:notes].include?(number)
+
+          section[:notes] << number
+          section[:note_lines][number] = section[:lines].size
         end
       end
 
@@ -198,13 +220,35 @@ module Nabu
           return
         end
 
+        return sections.concat(sub_head_runs(section)) if section[:heads].size > @split_heads
+
+        sections << { id: section[:id], lines: section[:lines],
+                      annotations: section_annotations(section, section[:notes], marginal: true) }
+      end
+
+      def section_annotations(section, notes, marginal:)
         annotations = {}
         annotations["heading"] = section[:heading] if section[:heading] && !section[:heading].empty?
-        annotations["marginal_notes"] = section[:marginal] unless section[:marginal].empty?
-        unless section[:notes].empty?
-          annotations["footnotes"] = section[:notes].map { |n| { "n" => n, "text" => @footnotes[n] } }
+        annotations["marginal_notes"] = section[:marginal] if marginal && !section[:marginal].empty?
+        annotations["footnotes"] = notes.map { |n| { "n" => n, "text" => @footnotes[n] } } unless notes.empty?
+        annotations
+      end
+
+      # A section over SPLIT_HEADS sub-heads, one run per sub-head (the text
+      # before the first is run 0): the section's heading on every run, its
+      # marginal notes on the first, each footnote on the run that anchors it.
+      def sub_head_runs(section)
+        starts = ([0] + section[:heads]).uniq
+        starts.each_with_index.filter_map do |start, index|
+          finish = starts[index + 1] || section[:lines].size
+          next if start == finish
+
+          label = section[:heads].index(start)&.+(1) || 0
+          last = section[:lines].size - 1
+          notes = section[:notes].select { |n| section[:note_lines][n].clamp(0, last).between?(start, finish - 1) }
+          { id: "#{section[:id]}.#{label}", lines: section[:lines][start...finish],
+            annotations: section_annotations(section, notes, marginal: index.zero?) }
         end
-        sections << { id: section[:id], lines: section[:lines], annotations: annotations }
       end
 
       # A node's text with the footnote markers removed.

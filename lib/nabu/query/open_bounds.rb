@@ -3,6 +3,7 @@
 require_relative "catalog_join"
 require_relative "language_aliases"
 require_relative "lect_filter"
+require_relative "place_filter"
 require_relative "../store/silver_dates"
 
 module Nabu
@@ -49,10 +50,13 @@ module Nabu
       end
 
       # +lects+: the --lect resolution seam (LectFilter; :auto loads the
-      # default registry when the pair path needs it).
-      def initialize(catalog:, lects: :auto)
+      # default registry when the pair path needs it). +places+: the place
+      # registry a --place name is resolved through (PlaceFilter; nil reads
+      # the catalog's place index alone).
+      def initialize(catalog:, lects: :auto, places: nil)
         @catalog = catalog
         @lects = lects
+        @places = places
       end
 
       # The count of documents left out by their one known bound; 0 with no
@@ -66,6 +70,7 @@ module Nabu
 
         lang, lect = stage_language(lang, lect)
         filters = filters.merge(lect_filter(lect))
+        filters = filters.merge(place: resolved_place(filters[:place])) if filters[:place]
         ids = candidates(from: from, to: to, lang: lang, hold_out: hold_out, filters: filters)
         return 0 if ids.empty?
 
@@ -75,6 +80,15 @@ module Nabu
       end
 
       private
+
+      # A raw --place term resolved as the page resolves it
+      # (Search#place_resolution): its registered identities beside the
+      # name, so the count reads the documents the page reads.
+      def resolved_place(place)
+        return place unless place.is_a?(String)
+
+        PlaceFilter.resolve(place, catalog: @catalog, places: @places)
+      end
 
       # The documents, under the filters without the window, whose window
       # row (class note) the window turns away by its one bound.

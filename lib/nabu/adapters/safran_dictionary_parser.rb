@@ -48,8 +48,10 @@ module Nabu
     # - gloss: the first sense's opening words, else the opening words after
     #   the headword with the grammar labels, abbreviations and bracketed
     #   etymologies set aside, cut at the first full stop.
-    # - crossrefs: Levy's bare see-entries ("s. אָכְלוּשָׁא.") and Krauss's
-    #   dref links, kind "see", resolved by folded headword in the shelf.
+    # - crossrefs: Levy's "s. …" pointers — the bare see-entries ("s.
+    #   אָכְלוּשָׁא.") and those inside an article ("… angewandt, s. גֵּר.")
+    #   — and Krauss's dref links, kind "see", resolved by folded headword
+    #   in the shelf.
     # - annotations: "homograph" (the numeral after the headword: "II"),
     #   "heads" (upstream's spellings when there are several), "language" +
     #   "labels" on a +chaldaic_labels+ shelf (below), "etymon" (the Greek
@@ -79,6 +81,9 @@ module Nabu
       CHALDAIC = /(?:\A|\s)(b\.\s+ch\.|ch\.|chald\.)(?=[\s,]|\z)/
       SEE_POINTER = /(?:\A|\s)s\.\s/
       SEE_ENTRY = /\A(?:[IVX]+\.?\s+)?(?:crmp\.,?\s+)?s\.\s+(?<target>\p{Hebrew}+)(?:\s+(?<hom>[IVX]+))?\s*\.?\z/
+      # A see-pointer anywhere in an article: "s." then one Hebrew word and
+      # an optional homograph numeral.
+      INNER_SEE = /(?<![\p{L}\p{M}])s\.\s+(\p{Hebrew}+)(?:\s+([IVX]+)\b)?/
       # Leading tokens of a lead that are not its meaning.
       LEAD_NOISE = /\A(?:[\s,;:.=]+|[IVX]+\b\.?|\p{Hebrew}+|oder\b|und\b|N\.\s?pr\.|[A-D]\)|1[,)]|
                     \p{L}{1,6}\.(?=\s|,|\z))+/x
@@ -154,7 +159,8 @@ module Nabu
           gloss: gloss(senses, lead, language),
           body: display(body, language),
           citations: citations(links, senses),
-          crossrefs: (dref_crossrefs(lead, language) + see_crossrefs(after, language)).uniq(&:target_folded),
+          crossrefs: (dref_crossrefs(lead, language) + see_crossrefs(after, language) +
+                      inner_see_crossrefs(body, language)).uniq(&:target_folded),
           senses: senses.map(&:first),
           annotations: annotations(language, label, after, heads, lead)
         )
@@ -284,6 +290,18 @@ module Nabu
         label = ["s.", target, match[:hom]].compact.join(" ")
         [Nabu::DictionaryCrossref.new(kind: "see", label: Normalize.nfc(label), target: Normalize.nfc(target),
                                       target_folded: folded)]
+      end
+
+      # Every "s. <Hebrew word>" pointer inside the article (Levy's "…
+      # angewandt, s. גֵּר.", "…, 23ᵃ, s. דדי ch."), in body order. "s." before a
+      # number or a German word ("s. 16", "s. d. W.") points at nothing.
+      def inner_see_crossrefs(body, language)
+        body.scan(INNER_SEE).filter_map do |target, hom|
+          folded = fold(target, language) or next
+          label = ["s.", target, hom].compact.join(" ")
+          Nabu::DictionaryCrossref.new(kind: "see", label: Normalize.nfc(label), target: Normalize.nfc(target),
+                                       target_folded: folded)
+        end
       end
 
       def dref_crossrefs(lead, language)

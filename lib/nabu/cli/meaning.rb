@@ -34,15 +34,16 @@ module Nabu
         raise Thor::Error, "define: give a lemma or --meaning, not both" unless lemma.empty?
         raise Thor::Error, "define: --meaning and --root are separate lookups" if options[:root]
 
-        result = meaning_lookup(word, command: "define")
         limit = options[:limit].to_i
         limit = Nabu::Query::MeaningLookup::DEFAULT_LIMIT if limit == Nabu::Query::Define::DEFAULT_LIMIT
-        print_meaning_result(result, limit: options[:long] ? nil : limit)
+        limit = nil if options[:long]
+        result = meaning_lookup(word, command: "define", listed: limit)
+        print_meaning_result(result, limit: limit)
       end
 
       # Run the lookup on the live catalog and, when built, the meaning
       # lane of the fulltext index (usage errors become Thor's).
-      def meaning_lookup(word, command:, budget: nil)
+      def meaning_lookup(word, command:, budget: nil, listed: 0)
         config = Nabu::Config.load
         catalog = open_catalog(config)
         raise Thor::Error, "no corpus — run nabu sync or nabu rebuild" unless catalog
@@ -52,7 +53,7 @@ module Nabu
 
         fulltext = open_fulltext(config)
         Nabu::Query::MeaningLookup.new(catalog: catalog, fulltext: fulltext)
-                                  .run(word, lang: options[:lang], budget: budget)
+                                  .run(word, lang: options[:lang], budget: budget, listed: listed)
       rescue Nabu::Query::MeaningLookup::Error => e
         raise Thor::Error, "#{command}: #{e.message}"
       ensure
@@ -69,7 +70,9 @@ module Nabu
           shown = limit ? result.headwords.first(limit) : result.headwords
           shown.chunk_while { |a, b| a.tier == b.tier }.each do |run|
             say format(MEANING_TIER_HEADS.fetch(run.first.tier), word)
-            run.each { |headword| say meaning_line(headword, tag: result.language.nil?) }
+            run.each do |headword|
+              say meaning_line(headword, tag: result.language.nil?, listing: result.listing(headword))
+            end
           end
           hidden = result.headwords.size - shown.size
           if hidden.positive?
@@ -85,13 +88,29 @@ module Nabu
         say "open one: nabu define <headword> --lang #{result.language || '<language>'}" unless result.headwords.empty?
       end
 
-      # +tag+ names the headword's language (a lookup across languages).
-      def meaning_line(headword, tag: false)
+      # +tag+ names the headword's language (a lookup across languages);
+      # +listing+ (MeaningLookup::Listing) its written form and the
+      # attestations its glossaries count, so a lexical-list rarity reads
+      # as one ("i ‘king’ (written i₉ · 3 attestations)").
+      def meaning_line(headword, tag: false, listing: nil)
         names = headword.dictionaries.first(MEANING_DICTIONARIES_SHOWN).join(", ")
         more = headword.dictionaries.size - MEANING_DICTIONARIES_SHOWN
         names += " +#{more} more" if more.positive?
         language = tag ? " [#{headword.language}]" : ""
-        "  #{headword.headword}#{language} ‘#{truncate_gloss(headword.gloss, width: 60)}’ — #{names}"
+        "  #{headword.headword}#{language} ‘#{truncate_gloss(headword.gloss, width: 60)}’" \
+          "#{meaning_listing(listing)} — #{names}"
+      end
+
+      def meaning_listing(listing)
+        return "" if listing.nil?
+
+        parts = []
+        parts << "written #{listing.written.join(', ')}" unless listing.written.empty?
+        if listing.attestations
+          count = listing.attestations
+          parts << "#{count.to_s.gsub(/\B(?=(\d{3})+\z)/, ',')} #{count == 1 ? 'attestation' : 'attestations'}"
+        end
+        parts.empty? ? "" : " (#{parts.join(' · ')})"
       end
 
       # What was searched and what matched: named on a small shelf, counted

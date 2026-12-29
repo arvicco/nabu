@@ -205,21 +205,68 @@ module Nabu
       # One emitted passage: citation suffix, final (collapsed, NFC) text, the
       # addressing rung, lean context annotations, and — for verse-marker
       # rungs — the marker's abbreviation prefix (nil otherwise), used by the
-      # multi-prefix disambiguation.
-      Verse = Data.define(:citation, :text, :addressing, :context, :prefix)
+      # multi-prefix disambiguation. +pieces+ is nil, or — a prose paragraph
+      # of SPLIT_CHARACTERS or more — its [label, text, mark] runs.
+      Verse = Data.define(:citation, :text, :addressing, :context, :prefix, :pieces)
       private_constant :Verse
+
+      # const: the length, in characters, from which a prose paragraph that
+      # carries the edition's own marks is cited mark by mark — the library's
+      # bound for an over-long passage (Store::PassageLengths::THRESHOLD).
+      # Verse text whose groups carry no @n and no in-text marker accumulates
+      # until the next </p> and was filed whole as that paragraph: the
+      # Brahmapurāṇa's 13,899 verse groups as p1 (393,482 characters), the
+      # Mahābhāṣya's adhyāyas as p1-p9 (up to 846,566). The marks are the
+      # ones such a paragraph carries inside it: the @xml:id of a verse group
+      # (<lg>, or an <l> outside one) or of a <p>, and a line-initial
+      # reference "(P_1,1.1.1)" (the Mahābhāṣya's sūtra addresses;
+      # consecutive lines of one address are one mark). Such a paragraph
+      # becomes one passage per mark, cited p<n>.<mark> — the mark with its
+      # "<Abbr>_" prefix stripped, as rung (d) cites (urn
+      # …:sa_brahmapurANa-1-246:p1.1.1); text before the first mark is
+      # p<n>.0. The gate is the length, not a count of marks: on the census
+      # of 2026-12-28 the paragraphs of 100,000 characters or more carry 51
+      # to 9,479 marks, and 317 shorter paragraphs carry more than 40 — a
+      # count that cut the long ones would have moved those citations too.
+      # A shorter paragraph, or one with no marks, keeps its citation.
+      SPLIT_CHARACTERS = 100_000
+
+      # A line-initial parenthesised reference, "(P_1,2.21) …" / "(Pas_1) …".
+      LINE_REF = /(?:\A|\n)[ \t]*\((?<ref>\p{L}[\p{L}\d]*_\d[\d.,]*)\)/
+      private_constant :LINE_REF
+
+      # +split_characters+ (SPLIT_CHARACTERS) and +split_marks+ (the marks a
+      # paragraph must carry more than): a test passes a short length and a
+      # small count.
+      def initialize(split_characters: SPLIT_CHARACTERS, split_marks: 0)
+        super()
+        @split = { characters: split_characters, marks: split_marks }
+      end
 
       # +metadata+ is the adapter's header mining (author, genre ladder,
       # source edition), carried onto the Document verbatim.
       def parse(source, urn:, language:, title: nil, canonical_path: nil, metadata: {})
         path = resolve_canonical_path(source, canonical_path)
-        verses = extract(source, path: path, language: language)
+        verses = expand_pieces(extract(source, path: path, language: language))
         verses = apply_multi_prefix(verses)
         verses = disambiguate_collisions(verses)
         build_document(verses, urn: urn, language: language, title: title, path: path, metadata: metadata)
       end
 
       private
+
+      # A prose paragraph cut at its marks (SPLIT_CHARACTERS): one passage per
+      # mark, cited p<n>.<label>, the upstream mark verbatim in "mark".
+      def expand_pieces(verses)
+        verses.flat_map do |verse|
+          next [verse] unless verse.pieces
+
+          verse.pieces.map do |label, text, mark|
+            Verse.new(citation: "#{verse.citation}.#{label}", text: text, addressing: verse.addressing,
+                      context: mark ? { "mark" => mark } : {}, prefix: nil, pieces: nil)
+          end
+        end
+      end
 
       # P9-4c fix 3 (multi-prefix). When the marker verses carry ≥2 distinct
       # abbreviation prefixes AND their bare-number citations actually collide
@@ -325,7 +372,8 @@ module Nabu
 
       def run_extraction(io, path:, language:, marker:)
         Extraction.new(
-          reader: Nokogiri::XML::Reader(io, path), path: path, language: language, marker: marker
+          reader: Nokogiri::XML::Reader(io, path), path: path, language: language, marker: marker,
+          split: @split
         ).call
       end
 
@@ -362,10 +410,12 @@ module Nabu
         DROPPED_ELEMENTS = %w[reg note].freeze
         private_constant :DROPPED_ELEMENTS
 
-        def initialize(reader:, path:, language:, marker: MARKER)
+        def initialize(reader:, path:, language:, marker: MARKER, split: nil)
           super(reader: reader, path: path)
           @language = language
           @marker = marker
+          @split = split || { characters: SPLIT_CHARACTERS, marks: 0 }
+          @marks = [] # [[mark, offset in @buffer], …] — the edition's marks the buffer holds
           @in_body = false
           @text_lang = nil
           @capturing = false     # inside an <l> or <p>
@@ -401,10 +451,23 @@ module Nabu
 
           case name
           when "div" then push_div(node)
-          when "lg" then @lg_id = node.attribute("xml:id") || node.attribute("n")
+          when "lg" then open_group(node)
           when "l" then open_line(node)
           when "p" then open_paragraph(node)
           end
+        end
+
+        def open_group(node)
+          @lg_id = node.attribute("xml:id") || node.attribute("n")
+          mark(node.attribute("xml:id"))
+        end
+
+        # Record one of the edition's marks at the buffer's end (SPLIT_CHARACTERS);
+        # a mark repeating the last one is the same division.
+        def mark(id, at = @buffer.length)
+          return if id.nil? || id.empty? || @marks.last&.first == id
+
+          @marks << [id, at]
         end
 
         def end_element(node)
@@ -426,8 +489,25 @@ module Nabu
         def text_node(node)
           return unless @in_body && @capturing && !dropping?
 
-          @buffer << node.value.to_s
+          value = node.value.to_s
+          mark_line_refs(value)
+          @buffer << value
           scan_markers if @l_n.nil? # markers only segment unaddressed text (rung b)
+        end
+
+        # The line-initial references in +value+ (about to join the buffer),
+        # as marks; a node that opens mid-line opens no line.
+        def mark_line_refs(value)
+          return unless value.include?("(")
+
+          base = @buffer.length
+          line_start = @buffer.empty? || @buffer.end_with?("\n")
+          value.scan(LINE_REF) do
+            match = Regexp.last_match
+            next if match.begin(0).zero? && !match[0].start_with?("\n") && !line_start
+
+            mark(match[:ref], base + match.begin(0))
+          end
         end
 
         # -- header / body gating -----------------------------------------------
@@ -459,6 +539,7 @@ module Nabu
           separate
           @capturing = true
           @l_n = node.attribute("n")
+          mark(node.attribute("xml:id")) if @lg_id.nil? && @l_n.nil?
           @capturing = false if node.empty_element?
         end
 
@@ -486,12 +567,18 @@ module Nabu
             before = @buffer[0...match.begin(0)]
             emit_text(before, match[:num], addressing: "verse-marker", context: {}, prefix: match[:prefix])
             @buffer = +@buffer[match.end(0)..]
+            shift_marks(match.end(0))
           end
+        end
+
+        def shift_marks(cut)
+          @marks = @marks.filter_map { |id, at| [id, at - cut] if at >= cut }
         end
 
         # -- rung (c): unaddressed prose ----------------------------------------
 
         def open_paragraph(node)
+          mark(node.attribute("xml:id"))
           @capturing = true
           @capturing = false if node.empty_element?
         end
@@ -509,17 +596,43 @@ module Nabu
         # -- emission -----------------------------------------------------------
 
         def emit(citation, addressing:, context:, prefix: nil)
-          emit_text(@buffer, citation, addressing: addressing, context: context, prefix: prefix)
+          pieces = pieces_of(@buffer) if addressing == "prose-ordinal" && split?
+          emit_text(@buffer, citation, addressing: addressing, context: context, prefix: prefix, pieces: pieces)
           @buffer = +""
+          @marks = []
         end
 
-        def emit_text(raw, citation, addressing:, context:, prefix: nil)
-          text = Normalize.nfc(raw.gsub(/[[:space:]]+/, " ").strip)
+        # A paragraph long enough to cut (SPLIT_CHARACTERS) that carries marks.
+        def split?
+          return false unless @marks.size > @split[:marks] && @buffer.length >= @split[:characters]
+
+          collapse(@buffer).length >= @split[:characters]
+        end
+
+        def emit_text(raw, citation, addressing:, context:, prefix: nil, pieces: nil)
+          text = collapse(raw)
           return if text.empty?
 
           @verses << Verse.new(
-            citation: citation, text: text, addressing: addressing, context: context, prefix: prefix
+            citation: citation, text: text, addressing: addressing, context: context, prefix: prefix,
+            pieces: pieces
           )
+        end
+
+        def collapse(raw)
+          Normalize.nfc(raw.gsub(/[[:space:]]+/, " ").strip)
+        end
+
+        # +raw+ cut at the marks: [label, text, mark] per mark, the text
+        # before the first as label "0"; empty runs mint nothing.
+        def pieces_of(raw)
+          head = collapse(raw[0...@marks.first.last])
+          runs = head.empty? ? [] : [["0", head, nil]]
+          @marks.each_with_index do |(id, at), index|
+            text = collapse(raw[at...(@marks[index + 1]&.last || raw.length)])
+            runs << [GretilParser.strip_id_prefix(id), text, id] unless text.empty?
+          end
+          runs
         end
 
         # A single space between consecutive captured chunks (multi-<l> verses),
@@ -634,7 +747,7 @@ module Nabu
 
           @verses << Verse.new(
             citation: GretilParser.strip_id_prefix(@group_id),
-            text: text, addressing: "xml-id", context: {}, prefix: nil
+            text: text, addressing: "xml-id", context: {}, prefix: nil, pieces: nil
           )
         end
       end
@@ -746,7 +859,7 @@ module Nabu
           return if text.empty?
 
           @verses << Verse.new(
-            citation: num, text: text, addressing: "verse-marker", context: {}, prefix: prefix
+            citation: num, text: text, addressing: "verse-marker", context: {}, prefix: prefix, pieces: nil
           )
         end
       end

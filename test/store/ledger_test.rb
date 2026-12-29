@@ -101,6 +101,30 @@ module Store
       db&.disconnect
     end
 
+    # 019: a sync's load row takes the documents its run wrote (added +
+    # updated) from the run row stamped beside it; a row with no run
+    # within the window stays NULL.
+    def test_migration_019_backfills_the_documents_a_load_wrote_from_its_run_row
+      db = Nabu::Store::Ledger.connect("sqlite::memory:")
+      require "sequel/extensions/migration"
+      Sequel::Migrator.run(db, Nabu::Store::Ledger::MIGRATIONS_DIR, target: 18)
+      loaded = Time.utc(2026, 12, 24, 8, 48, 10)
+      db[:runs].insert(source_slug: "oracc", kind: "sync", started_at: loaded - 600, loaded_at: loaded,
+                       finished_at: loaded + 900, added: 38_193, updated: 7, status: "succeeded")
+      matched = db[:stage_timings].insert(kind: "sync", scope: "oracc", stage: "load", seconds: 323.0,
+                                          rows: 141_993, finished_at: loaded + 3)
+      alone = db[:stage_timings].insert(kind: "sync", scope: "oracc", stage: "load", seconds: 166.0,
+                                        rows: 130_607, finished_at: loaded - 86_400)
+
+      Nabu::Store::Ledger.migrate!(db)
+
+      written = db[:stage_timings].to_hash(:id, :written)
+      assert_equal 38_200, written.fetch(matched)
+      assert_nil written.fetch(alone)
+    ensure
+      db&.disconnect
+    end
+
     def test_pins_composite_unique_index_enforced
       @ledger[:pins].insert(source_slug: "ud", repo_url: "https://github.com/acme/one", last_sync_sha: "a")
       assert_raises(Sequel::DatabaseError) do
@@ -263,7 +287,9 @@ module Store
       # and pins.fetched_at (the citable state, the retrieval date)
       # + 017 backup_runs (a backup known to have run)
       # + 018 run_findings (what a sync found, by name, beside its row)
-      assert_equal 18, db[:schema_info].get(:version)
+      # + 019 stage_timings.written (the documents a load wrote)
+      assert_equal 19, db[:schema_info].get(:version)
+      assert_includes db[:stage_timings].columns, :written
       assert db.table_exists?(:run_findings)
       assert db.table_exists?(:library_states)
       assert_includes db[:pins].columns, :fetched_at

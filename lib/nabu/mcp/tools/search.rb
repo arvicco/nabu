@@ -11,7 +11,7 @@ module Nabu
         "parallel English translations). Give EXACTLY ONE of: `query` — full-text FTS5 " \
         "(words AND by default, \"quoted phrase\", prefix*; diacritics optional, μηνιν finds " \
         "μῆνιν) — or `lemma` — exact dictionary form over the lemma index, every tier it holds: " \
-        "gold treebank annotation unlabeled, silver/equivalence hits labeled by a `tier` field " \
+        "gold treebank annotation unlabeled, silver/equivalence hits labeled by a `lemma_tier` field " \
         "(λέγω finds εἶπας, " \
         "εἰπεῖν, every inflection; add `morph` — e.g. \"case=dat,number=pl\" — to keep only " \
         "attestations with that morphology, each hit showing the decoded evidence). Add `near` " \
@@ -25,7 +25,8 @@ module Nabu
         "#{SEARCH_DEFAULT_LIMIT}, max #{SEARCH_MAX_LIMIT}) with an honest 'showing k' note; " \
         "each carries urn, language, license_class, and source — PRESERVE the license fields " \
         "when quoting — `elsewhere` when some query words stand in the passage outside the snippet's " \
-        "window — and, when its document is dated, `date` {span, basis, century, the signed " \
+        "window — `beside` [{ref, urn, text}] on a note written beside another passage (a " \
+        "Masorah note's verse) — and, when its document is dated, `date` {span, basis, century, the signed " \
         "not_before/not_after, and `edition` — the print year — when the date is the text's}. " \
         "`meter`/`meter_pattern` (text search only) restrict hits to metrically " \
         "SCANNED passages — the pedecerto (Latin) / hypotactic (Greek) meter enrichment layer; " \
@@ -77,7 +78,7 @@ module Nabu
                                      "is refused." },
           lemma: { type: "string",
                    description: "Dictionary form for exact-lemma search over the lemma index " \
-                                "(every tier; non-gold hits carry `tier`). Mutually exclusive " \
+                                "(every lemma tier; non-gold hits carry `lemma_tier`). Mutually exclusive " \
                                 "with query. An inflected form (tulit) misses and returns `form_of`: " \
                                 "the lemmas it belongs to, with counts." },
           morph: { type: "string",
@@ -391,10 +392,35 @@ module Nabu
       # run the lane on the Greek, and echo the decode in a present-only
       # `betacode` key (flag off: the frozen payload, byte-identical).
       def search(args)
+        fallback = held_language(args)
+        return held_language_note(search(args.merge("lang" => fallback.code)), fallback) if fallback
+
         decoded = betacode_terms(args)
         return search_lanes(args) if decoded.nil?
 
         echo_betacode(search_lanes(args.merge(decoded).except("betacode")), decoded)
+      end
+
+      # A lang the library holds no text in reads the language it descends
+      # from (Query::HeldLanguage, as the command line does); nil otherwise.
+      def held_language(args)
+        lang = args["lang"]
+        return nil unless lang.is_a?(String) && !lang.strip.empty?
+
+        catalog = resolve(@catalog) or return nil
+        Query::HeldLanguage.fallback(catalog, lang)
+      end
+
+      # The fallback said in a present-only `language_note` key (a
+      # plain-text answer is prefixed instead).
+      def held_language_note(result, fallback)
+        text = result[:content].fetch(0).fetch(:text)
+        payload = JSON.parse(text)
+        return result unless payload.is_a?(Hash)
+
+        json(payload.merge("language_note" => fallback.note))
+      rescue JSON::ParserError
+        note("#{fallback.note} — #{text}")
       end
 
       # {term key => Greek} for a betacode: true call, nil when the flag is
@@ -616,8 +642,8 @@ module Nabu
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane = { lang: args["lang"], license: license, from: from, to: to, place: place, date_basis: date_basis,
                  facets: facets.empty? ? nil : facets, source: source }
-        in_tier = tier_lane_sources(tier, Array(searcher.scope), sources)
-        results = in_tier == [] ? [] : searcher.run(fragment, **lane, sources: in_tier, limit: limit + 1)
+        read = tier_lane_read(tier, Array(searcher.scope), sources)
+        results = read[:sources] == [] ? [] : searcher.run(fragment, **lane, **read, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         shown = results.first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
@@ -633,8 +659,8 @@ module Nabu
         }
         payload = with_tier(payload, lane_tier_record(tier, catalog, short: results.size < limit,
                                                                      source: source) do |other|
-          across = tier_lane_sources(other, Array(searcher.scope), sources)
-          across != [] && searcher.run(fragment, **lane, sources: across, limit: 1).any?
+          across = tier_lane_read(other, Array(searcher.scope), sources)
+          across[:sources] != [] && searcher.run(fragment, **lane, **across, limit: 1).any?
         end)
         # Present-only: how a starred fragment was read (Query::Pattern).
         payload[:pattern] = searcher.pattern_note if searcher.pattern_note
@@ -664,7 +690,7 @@ module Nabu
                                                        translation_sources: edition_slugs)
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane_slugs = Array(searcher.scope).map(&:first)
-        lane_sources = tier_lane_sources(tier, lane_slugs, sources)
+        lane_read = tier_lane_read(tier, lane_slugs, sources)
         edition_sources = tier_lane_sources(tier, edition_slugs, sources)
         edition_scope = []
         edition_scope = editions.scope(lang: args["lang"], source: source, sources: edition_sources) unless
@@ -672,7 +698,7 @@ module Nabu
         filters = { lang: args["lang"], license: license, source: source, limit: limit + 1 }
         lane_missing = nil
         begin
-          results = lane_sources == [] ? [] : searcher.run(query, **filters, sources: lane_sources)
+          results = lane_read[:sources] == [] ? [] : searcher.run(query, **filters, **lane_read)
         rescue Query::TranslationSearch::IndexMissing => e
           lane_missing = e.message
           results = []
@@ -707,10 +733,10 @@ module Nabu
         payload[:lane_missing] = lane_missing if lane_missing
         record = lane_tier_record(tier, catalog, short: (results + edition_results).size < limit,
                                                  source: source) do |other|
-          across = tier_lane_sources(other, lane_slugs, sources)
+          across = tier_lane_read(other, lane_slugs, sources)
           across_editions = tier_lane_sources(other, edition_slugs, sources)
           probe = filters.merge(limit: 1)
-          (across != [] && !lane_missing && searcher.run(query, **probe, sources: across).any?) ||
+          (across[:sources] != [] && !lane_missing && searcher.run(query, **probe, **across).any?) ||
             (across_editions != [] && editions.run(query, **probe, sources: across_editions).any?)
         end
         json(with_tier(payload, record))
@@ -759,17 +785,8 @@ module Nabu
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane = { lang: args["lang"], license: license, source: source }
         lane_slugs = Array(searcher.scope).map(&:first)
-        excluded = []
-        if tier
-          excluded = Query::TierScope.scoped_exclusion(tier, resolve(@registry).tier_slugs("print"), lane_slugs,
-                                                       sources)
-        end
-        in_tier = excluded.empty? ? tier_lane_sources(tier, lane_slugs, sources) : sources
-        results = if in_tier == []
-                    []
-                  else
-                    searcher.run(query, **lane, sources: in_tier, exclude_sources: excluded, limit: limit + 1)
-                  end
+        read = tier_lane_read(tier, lane_slugs, sources)
+        results = read[:sources] == [] ? [] : searcher.run(query, **lane, **read, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         shown = results.first(limit)
         slugs = sources_by_urn(catalog, shown.map(&:urn))
@@ -785,8 +802,8 @@ module Nabu
         }
         json(with_tier(payload, lane_tier_record(tier, catalog, short: results.size < limit,
                                                                 source: source) do |other|
-          across = tier_lane_sources(other, lane_slugs, sources)
-          across != [] && searcher.run(query, **lane, sources: across, limit: 1).any?
+          across = tier_lane_read(other, lane_slugs, sources)
+          across[:sources] != [] && searcher.run(query, **lane, **across, limit: 1).any?
         end))
       rescue Query::AnnotationSearch::IndexMissing => e
         note(e.message)
@@ -810,8 +827,8 @@ module Nabu
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane = { lang: args["lang"], license: license, source: source }
         lane_slugs = Array(searcher.scope).map(&:first)
-        in_tier = tier_lane_sources(tier, lane_slugs, sources)
-        results = in_tier == [] ? [] : searcher.run(gloss, **lane, sources: in_tier, limit: limit + 1)
+        read = tier_lane_read(tier, lane_slugs, sources)
+        results = read[:sources] == [] ? [] : searcher.run(gloss, **lane, **read, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         payload = {
           matches: results.first(limit).map do |result|
@@ -826,8 +843,8 @@ module Nabu
         }
         json(with_tier(payload, lane_tier_record(tier, catalog, short: results.size < limit,
                                                                 source: source) do |other|
-          across = tier_lane_sources(other, lane_slugs, sources)
-          across != [] && searcher.run(gloss, **lane, sources: across, limit: 1).any?
+          across = tier_lane_read(other, lane_slugs, sources)
+          across[:sources] != [] && searcher.run(gloss, **lane, **across, limit: 1).any?
         end))
       rescue Query::GlossSearch::IndexMissing => e
         note(e.message)
@@ -1472,6 +1489,7 @@ module Nabu
         # each hit's document date, lect, kind and place, never a read per hit.
         labels = record_labels(catalog)
         facts = labels.passages(shown.map(&:urn))
+        anchors = Query::HitAnchors.for(catalog, shown.map(&:urn))
         note = if results.size > limit
                  "more than #{limit} matches, showing #{limit} — raise limit " \
                    "(max #{SEARCH_MAX_LIMIT}) or refine"
@@ -1506,6 +1524,11 @@ module Nabu
           # The labels (present-only): language and lect by name, family,
           # kind, place.
           payload = payload.merge(hit_label_fields(labels, result.language, fact))
+          # beside: present only on a hit that stands beside another passage
+          # (a Masorah note's verse): its reference, urn and opening words.
+          if anchors[result.urn]
+            payload = payload.merge(beside: anchors[result.urn].map { |anchor| anchor.to_h.compact })
+          end
           also = folded[result.urn]
           also.nil? || also.empty? ? payload : payload.merge(also_held_in: also)
         end
@@ -1559,7 +1582,8 @@ module Nabu
         end
         { rows: rows,
           clause: "#{term} is not a lemma here — it is a form of #{found.listing(candidates)} " \
-                  "(passages whose lemma rows carry the spelling, every language): search lemma: " \
+                  "(passages whose lemma rows carry the spelling, " \
+                  "#{found.counted_in ? "in #{found.counted_in} only" : 'every language'}): search lemma: " \
                   "\"#{candidates.first.lemma}\"" }
       end
 
@@ -1583,7 +1607,9 @@ module Nabu
           lemma_hit = base.merge(lemma: result.lemma, surface_forms: result.surface_forms,
                                  snippet: Query::LemmaSnippet.render(result.text, result.surface_forms),
                                  gloss: result.gloss)
-          lemma_hit = lemma_hit.merge(tier: result.tier) unless result.tier == "gold"
+          # lemma_tier: silver (automatic) or another non-gold lemma tier;
+          # `tier` is its old spelling, kept beside it for one release.
+          lemma_hit = lemma_hit.merge(lemma_tier: result.tier, tier: result.tier) unless result.tier == "gold"
           # token_gloss: upstream's own token-level gloss, present only for a
           # source carrying a registered gloss layer (Query::TokenGlosses).
           lemma_hit = lemma_hit.merge(token_gloss: result.token_gloss) if result.token_gloss

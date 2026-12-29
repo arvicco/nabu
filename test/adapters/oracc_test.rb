@@ -1190,6 +1190,42 @@ module Adapters
     # copy goes quiet (superseded), as for any restored file; when the live
     # file is empty again, the kept copy answers and the still-served English
     # page aligns against it by its printed line labels.
+    # A tablet that moves from one project to another leaves the first
+    # project's copy in the attic under another address. Only an identical
+    # text is a move: that attic copy goes quiet (superseded) beside its live
+    # successor; a different text is the first project's own edition and
+    # stays a retained document.
+    def test_a_tablet_moved_to_another_project_loads_once_when_its_text_is_identical
+      Dir.mktmpdir do |workdir|
+        FileUtils.cp_r(File.join(FIXTURES, "rimanum"), File.join(workdir, "rimanum"))
+        move_to_attic(workdir, "P405432", from: "etcsri")
+        adapter = conformance_adapter
+
+        superseded = []
+        ids = adapter.discover_with_attic(workdir, on_superseded: ->(ref) { superseded << ref.id }).map(&:id)
+
+        assert_includes ids, "urn:nabu:oracc:rimanum:P405432"
+        refute_includes ids, "urn:nabu:oracc:etcsri:P405432", "the moved copy does not load twice"
+        assert_equal ["urn:nabu:oracc:etcsri:P405432"], superseded
+      end
+    end
+
+    def test_a_different_text_under_the_same_number_in_another_project_stays_retained
+      Dir.mktmpdir do |workdir|
+        FileUtils.cp_r(File.join(FIXTURES, "rimanum"), File.join(workdir, "rimanum"))
+        move_to_attic(workdir, "P405432", from: "etcsri")
+        File.write(File.join(workdir, "rimanum", "corpusjson", "P405432.json"),
+                   File.read(File.join(workdir, "rimanum", "corpusjson", "P405134.json"))
+                       .gsub("P405134", "P405432"))
+        adapter = conformance_adapter
+
+        refs = adapter.discover_with_attic(workdir).to_h { |ref| [ref.id, ref] }
+
+        assert refs.fetch("urn:nabu:oracc:etcsri:P405432").metadata["retained"]
+        assert refs.key?("urn:nabu:oracc:rimanum:P405432")
+      end
+    end
+
     def test_a_live_tablet_wins_over_its_kept_copy_and_the_english_page_follows_the_kept_copy
       Dir.mktmpdir do |workdir|
         FileUtils.cp_r(File.join(FIXTURES, "rimanum"), File.join(workdir, "rimanum"))
@@ -1319,6 +1355,16 @@ module Adapters
         FileUtils.cp_r(File.join(KEPT_RIG, "attic"), File.join(workdir, ".attic"))
         yield workdir
       end
+    end
+
+    # The attic copy project +from+ held of the live rimanum tablet +id+
+    # before upstream moved it: the same file, naming its own project
+    # (string surgery on the real file, never a hand-written one).
+    def move_to_attic(workdir, id, from:)
+      attic = File.join(workdir, ".attic", from, "corpusjson")
+      FileUtils.mkdir_p(attic)
+      live = File.read(File.join(workdir, "rimanum", "corpusjson", "#{id}.json"))
+      File.write(File.join(attic, "#{id}.json"), live.sub('"project": "rimanum"', %("project": "#{from}")))
     end
 
     # Writes +document+ in the kept-copy form (OraccKeptCopy), as the

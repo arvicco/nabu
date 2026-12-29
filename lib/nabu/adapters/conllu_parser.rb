@@ -130,7 +130,12 @@ module Nabu
       # Lattice, Komi-Permyak; census 2026-12-23) is the source's own
       # spelling: pre-reform orthography in the older Erzya books, the
       # grammar's hyphenated or stress-marked print in the cited examples.
-      READING_COMMENTS = %w[orig translit transliterated_text text_arabic text_orig].freeze
+      # Tundra Nenets keeps its pause-marked transcription (`<p>` pauses,
+      # `<n>` noises, the transcriber's own tags) beside `# text` under two
+      # spellings, `p_text` (93, the map tasks) and `text_p` (77, the Pear
+      # Story; census 2026-12-28) — mostly equal to the text, sometimes the
+      # fuller reading (`яда<a>дмʼ` where the text has `ядадмʼ`).
+      READING_COMMENTS = %w[orig translit transliterated_text text_arabic text_orig p_text text_p].freeze
 
       # Interlinear glosses — the sentence word by word, morphemes tagged
       # (Moksha JR `gloss_en` 28, Komi-Permyak UH `gloss_ru` 19; census

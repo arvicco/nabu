@@ -32,6 +32,17 @@ class WorkDatesTest < Minitest::Test
     end
   end
 
+  # The CSEL editions number some works and textgroups with a letter
+  # (Augustine's Contra Fortunatum is stoa0040.stoa024b, Cyprian's group
+  # stoa0104a): a work urn may end either part in one letter, and its
+  # prefix still never reaches the unlettered work beside it.
+  def test_a_lettered_work_number_is_a_work_urn
+    dates = table("urn:cts:latinLit:stoa0040.stoa024b" => row, "urn:cts:latinLit:stoa0104a.stoa001" => row)
+    assert_equal "urn:cts:latinLit:stoa0040.stoa024b.", dates.rows.first.prefix
+    assert_equal %w[lat lat], dates.rows.map(&:language)
+    assert_raises(Nabu::WorkDates::ConfigError) { table("urn:cts:latinLit:stoa0040.stoa024bc" => row) }
+  end
+
   def test_the_language_is_the_namespaces
     dates = table("urn:cts:greekLit:tlg0085.tlg002" => row, "urn:cts:latinLit:phi0690.phi003" => row)
     assert_equal %w[grc lat], dates.rows.map(&:language)
@@ -72,6 +83,32 @@ class WorkDatesTest < Minitest::Test
       refute_nil row, urn
       assert_equal years, [row.not_before, row.not_after], urn
     end
+  ensure
+    Nabu::WorkDates.reset!
+  end
+
+  # The re-reading of 2026-12-28 against the handbooks opened as full texts:
+  # the production years of Greek drama read in Christ, the imperial Latin
+  # rows in Schanz-Hosius, and the works no handbook fixes (the Historia
+  # Augusta, Curtius, the Metamorphoses of Apuleius) dated as the envelope
+  # of the views the handbook reports. Only rows no opened source dates stay
+  # unverified, and their number does not grow.
+  def test_the_reread_rows_and_the_disputed_works
+    Nabu::WorkDates.reset!
+    dates = Nabu::WorkDates.default
+    persians = dates.lookup("urn:cts:greekLit:tlg0085.tlg002")
+    assert_equal %w[verified C], [persians.verification.status, persians.verification.source]
+    ecclesiazusae = dates.lookup("urn:cts:greekLit:tlg0019.tlg010")
+    assert_equal [-392, -389, "disputed"], [ecclesiazusae.not_before, ecclesiazusae.not_after,
+                                            ecclesiazusae.verification.status]
+    hadrian = dates.lookup("urn:cts:latinLit:phi2331.phi001")
+    assert_equal [284, 395, "disputed"], [hadrian.not_before, hadrian.not_after, hadrian.verification.status]
+    assert_equal(30, dates.rows.count { |each| each.urn.start_with?("urn:cts:latinLit:phi2331.") })
+    %w[urn:cts:latinLit:phi0860.phi001 urn:cts:latinLit:phi1212.phi002 urn:cts:latinLit:phi0660.phi001].each do |urn|
+      refute_nil dates.lookup(urn), urn
+    end
+    unverified = dates.rows.select { |each| each.verification&.status == "unverified" }
+    assert_operator unverified.size, :<=, 13, unverified.map(&:urn).join(" ")
   ensure
     Nabu::WorkDates.reset!
   end

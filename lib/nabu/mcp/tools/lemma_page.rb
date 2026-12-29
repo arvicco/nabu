@@ -120,7 +120,7 @@ module Nabu
         facts = labels.passages(shown.map(&:urn))
         rows = shown.map do |hit|
           row = match_payload(hit, sources).except(:text)
-          row = row.merge(tier: hit.tier) unless row.key?(:tier)
+          row = row.merge(lemma_tier: hit.tier, tier: hit.tier) unless row.key?(:lemma_tier)
           row.merge(hit_label_fields(labels, hit.language, facts.fetch(hit.urn, {})))
         end
         undated = searcher.undated_count.to_i

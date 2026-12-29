@@ -50,7 +50,7 @@ module Nabu
 
       def run(signset:, max_foreign: 0, lang: nil, license: nil, source: nil, limit: 20)
         if max_foreign.negative? || max_foreign > MAX_FOREIGN_CEILING
-          raise Nabu::Error, "search: --max-foreign must be 0..#{MAX_FOREIGN_CEILING} " \
+          raise Nabu::Error, "search: the foreign-sign allowance must be 0..#{MAX_FOREIGN_CEILING} " \
                              "(the coverage index carries #{MAX_FOREIGN_CEILING + 1} rarest-sign slots)"
         end
 
@@ -76,7 +76,7 @@ module Nabu
       # in a curriculum must never silently shrink coverage.
       def expand_signset(signset)
         entries = signset.to_s.split(/[,\s]+/).reject(&:empty?)
-        raise Nabu::Error, "search: --signset carries no sign names or values" if entries.empty?
+        raise Nabu::Error, "search: the sign set carries no sign names or values" if entries.empty?
 
         unknown = []
         set = entries.each_with_object(Set.new) do |entry, acc|
@@ -84,7 +84,7 @@ module Nabu
           names ? names.each { |name| acc << name } : unknown << entry
         end
         unless unknown.empty?
-          raise Nabu::Error, "search: --signset entries not in the sign list: #{unknown.join(', ')} " \
+          raise Nabu::Error, "search: sign-set entries not in the sign list: #{unknown.join(', ')} " \
                              "(names, aliases, and reading values all resolve; check the spelling)"
         end
         set

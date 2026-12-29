@@ -42,14 +42,15 @@ module Nabu
       # (never a placeholder). `radical`/`total_strokes`/readings/variants ride
       # Unihan; `ids` BabelStone; `components` KRADFILE; the diachronic buckets
       # their named shelves; `corpus` the passages table; `unihan_keys` the
-      # dictionary positions and structure keys (Query::HanKeys).
+      # dictionary positions and structure keys (Query::HanKeys);
+      # `definition` Unihan's kDefinition.
       Card = Data.define(
         :glyph, :codepoint, :radical, :total_strokes,
         :ids, :components, :variants,
         :readings_ja, :readings_sinoxenic, :pedagogy, :desk_reference,
         :old_chinese, :shuowen, :middle_chinese, :early_japan, :tls, :corpus,
         :corpus_by_source, :held_shelves, :phonetic_series,
-        :unihan_keys
+        :unihan_keys, :definition
       )
 
       # One 諧聲 phonetic series the glyph belongs to (P146): the Karlgren
@@ -383,7 +384,10 @@ module Nabu
           corpus_by_source: corpus_attestation_by_source(glyph),
           held_shelves: by_slug.keys.sort,
           phonetic_series: phonetic_series(glyph, by_slug[SERIES_SLUG] || []),
-          unihan_keys: HanKeys.card_keys(@catalog, glyph)
+          unihan_keys: HanKeys.card_keys(@catalog, glyph),
+          # Unihan's own English definition (kDefinition), whole; nil when
+          # the character carries none upstream.
+          definition: body_field(unihan, "kDefinition")
         )
       end
 

@@ -239,8 +239,8 @@ module MCP
       refute result[:isError]
       body = payload(result)
       assert_empty body.fetch("matches")
-      assert_match(/completed by a corpus-order walk/, body.fetch("note"),
-                   "the empty page says it walked every match through the filters")
+      assert_match(/it held every match of the term, each read under the filters/, body.fetch("note"),
+                   "the empty page says it read every match through the filters")
       refute_match(/page may be incomplete/, body.fetch("note"), "a whole walk leaves nothing to doubt")
 
       honest = payload(call("nabu_search", { "query" => "arma", "lang" => "lat", "limit" => 1 }))
@@ -252,6 +252,17 @@ module MCP
       assert_equal ["urn:w:grc:1"], fixed.fetch("matches").map { |hit| hit.fetch("urn") },
                    "the in-MATCH lang filter reaches past the homograph wall over MCP too"
       refute_match(/page may be incomplete/, fixed["note"].to_s)
+    end
+
+    # The completed walk on the other lanes (CatalogJoin#walked_page): the
+    # tool's note carries the same line as the command line's footer.
+    def test_search_lanes_say_a_short_filtered_page_holds_every_match
+      seed_starved_window
+
+      body = payload(call("nabu_search", { "query" => "arma", "near" => "cano", "lang" => "lat", "limit" => 25 }))
+      assert_equal 20, body.fetch("matches").size, "the twenty Latin rows, every one"
+      assert_includes body.fetch("note"), Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE
+      refute_match(/page may be incomplete/, body.fetch("note"))
     end
 
     def test_search_finds_the_filtered_match_beyond_the_window
@@ -1542,6 +1553,24 @@ module MCP
       refute block.key?("place_certainty"), "an unqueried place merges nothing"
     end
 
+    # A role place (a letter's destination) carries its role in the record:
+    # the place stays verbatim, the role and its words ride beside it; a
+    # main row's block carries neither key.
+    def test_show_timeline_names_the_role_of_a_role_place
+      doc = make_document(urn: "urn:t:letter")
+      make_passage(doc, urn: "urn:t:letter:1", text: "שלום", sequence: 0)
+      @catalog[:document_axes].insert(document_id: doc.id, place_name: "Jerusalem",
+                                      axis_source: "pgp-geniza-destination")
+      rebuild!
+
+      block = payload(call("nabu_show", { "urn" => "urn:t:letter:1" })).fetch("timeline")
+      assert_equal %w[Jerusalem destination destination],
+                   block.values_at("place", "place_role", "place_role_label")
+      @catalog[:document_axes].update(axis_source: "pgp-geniza")
+      main = payload(call("nabu_show", { "urn" => "urn:t:letter:1" })).fetch("timeline")
+      refute main.key?("place_role"), "a main row's place is not a role place"
+    end
+
     # -- nabu_place (P44-3: the place desk, added for CLI parity) ---------------
 
     def test_place_by_id_returns_the_card_holdings_and_unlinked_tail
@@ -1558,6 +1587,23 @@ module MCP
       assert_equal [{ "source" => "isicily", "documents" => 1 }], body.fetch("unlinked"),
                    "the id-less findspot-text mention is a labelled tail, never merged"
       assert_match(/never merged/, body.fetch("note"))
+    end
+
+    # A source whose documents the place holds through a role place carries
+    # the role beside its axis row; a plain axis row carries no roles key.
+    def test_place_axis_rows_name_the_documents_held_in_another_role
+      seed_epigraphy
+      @catalog[:document_axes].insert(document_id: @stone.id, place_ref: "pleiades:462281",
+                                      axis_source: "oracc-sender")
+      card = payload(tools(pleiades: lilybaeum_resolver).call("nabu_place", { "query" => "462281" }))
+             .fetch("cards").fetch(0)
+      assert_equal [{ "source" => "isicily", "documents" => 1,
+                      "roles" => [{ "role" => "sender", "label" => "the sender's place", "documents" => 1 }] }],
+                   card.fetch("axis_holdings")
+      @catalog[:document_axes].update(axis_source: "isicily")
+      plain = payload(tools(pleiades: lilybaeum_resolver).call("nabu_place", { "query" => "462281" }))
+              .fetch("cards").fetch(0)
+      assert_equal [{ "source" => "isicily", "documents" => 1 }], plain.fetch("axis_holdings")
     end
 
     # The place card's documents by century — the earliest upstream date
@@ -2059,16 +2105,24 @@ module MCP
       result = call("nabu_show", { "urn" => "urn:d:nope" })
       refute result[:isError]
       assert_match(/not found/i, text_of(result))
-      assert_match(/nabu_search|nabu_status/, text_of(result), "points at the discovery tools")
+      assert_match(/a search finds passages.*status shows what it holds/, text_of(result),
+                   "points at the discovery tools")
+      refute_match(/nabu_\w+/, text_of(result), "a page prints this note: no tool names")
     end
 
     # Error messages name the normalizer so an agent self-corrects in one
-    # round trip.
-    def test_show_and_search_misses_name_nabu_clarify
+    # round trip — by its title (the tool's own "Reference normalizer"),
+    # since a page prints the same note to a reader.
+    def test_show_and_search_misses_name_the_reference_normalizer
       seed_corpus
-      assert_match(/nabu_clarify/, text_of(call("nabu_show", { "urn" => "urn:d:nope" })))
-      assert_match(/nabu_clarify/, payload(call("nabu_search", { "query" => "nonexistentword" })).fetch("note"))
-      assert_match(/nabu_clarify/, text_of(call("nabu_parallels", { "urn" => "urn:d:nope:1" })))
+      texts = [text_of(call("nabu_show", { "urn" => "urn:d:nope" })),
+               payload(call("nabu_search", { "query" => "nonexistentword" })).fetch("note"),
+               text_of(call("nabu_parallels", { "urn" => "urn:d:nope:1" }))]
+      texts.each do |text|
+        assert_match(/the reference normalizer turns a partial or misspelled title/, text)
+        refute_match(/nabu_clarify/, text)
+      end
+      assert_equal "Reference normalizer", tools.definitions.find { |d| d[:name] == "nabu_clarify" }[:title]
     end
 
     # -- nabu_clarify: the reference normalizer ---------------------------------
@@ -3104,6 +3158,32 @@ module MCP
       assert_match(/no dictionary entry/i, payload(result).fetch("note"))
     end
 
+    # A Greek word no dictionary holds and the Greek lemma bank knows: the
+    # miss carries the bank's record, as the command line prints it.
+    def test_define_greek_miss_carries_the_lemma_bank_record
+      seed_shelf
+      Dir.mktmpdir do |dir|
+        canonical = File.join(dir, "canonical")
+        FileUtils.mkdir_p(File.join(canonical, "ligre", "ttl"))
+        FileUtils.cp(File.join(Nabu::TestSupport.fixtures("ligre"), "ttl", "ligre_lemmabank.ttl"),
+                     File.join(canonical, "ligre", "ttl", "ligre_lemmabank.ttl"))
+        shelf = Nabu::Query::FormTables::Shelf.new(path: File.join(dir, "form-tables.sqlite3"),
+                                                   canonical_dir: canonical)
+        Nabu::Query::FormTables.ensure!(path: shelf.path, canonical_dir: canonical, lanes: %w[grc])
+        original = Nabu::Query::FormTables.method(:load_default)
+        Nabu::Query::FormTables.define_singleton_method(:load_default) { |*, **| shelf }
+        begin
+          miss = payload(call("nabu_define", { "lemma" => "αὐτοκράτωρ" }))
+        ensure
+          Nabu::Query::FormTables.define_singleton_method(:load_default, original)
+        end
+        assert_equal [], miss.fetch("entries")
+        assert_equal [{ "form" => "αὐτοκράτωρ", "pos" => "noun", "gender" => "masculine",
+                        "ligre_id" => "https://w3id.org/ligre/data/id/lemma/15308" }], miss.fetch("lemma_bank")
+        assert_match(/the Greek lemma bank \(LiGre\) holds it: αὐτοκράτωρ, noun, masculine/, miss.fetch("note"))
+      end
+    end
+
     # P12-3: the Old English shelf — content_kind inheritance made concrete on
     # the MCP surface: nabu_define reaches Bosworth-Toller through the same
     # tool, lang=ang is a legal shelf filter, and the ASCII folded form
@@ -3629,7 +3709,8 @@ module MCP
       seed_parallels
       result = call("nabu_links", { "urn" => "urn:d:od:1.1" })
       refute result[:isError]
-      assert_match(/no links journal.*parallels --batch/im, text_of(result))
+      assert_match(/no links journal.*batch producers/im, text_of(result))
+      refute_match(/--batch/, text_of(result), "a reader of the tool cannot type a flag")
     end
 
     def test_links_unknown_urn_is_a_graceful_note_and_missing_urn_invalid
@@ -3735,7 +3816,8 @@ module MCP
       refute_nil gold_hit
       refute_nil silver_hit
       refute gold_hit.key?("tier"), "gold hits stay unlabeled (the CLI mirror)"
-      assert_equal "silver", silver_hit.fetch("tier"), "silver hits say so"
+      assert_equal "silver", silver_hit.fetch("lemma_tier"), "silver hits say so"
+      assert_equal "silver", silver_hit.fetch("tier"), "the old spelling stays for one release"
     end
 
     # -- P34-3: the equivalence tier in the payloads -------------------------
@@ -3800,7 +3882,8 @@ module MCP
       refute_nil gold_row
       refute_nil silver_row
       refute gold_row.key?("tier"), "gold rows stay unlabeled (the lemma-hit mirror)"
-      assert_equal "silver", silver_row.fetch("tier"), "silver rows say so"
+      assert_equal "silver", silver_row.fetch("lemma_tier"), "silver rows say so"
+      assert_equal "silver", silver_row.fetch("tier"), "the old spelling stays for one release"
     end
 
     # P17-3: the payload nests the full shelf-visited chain and labels loan

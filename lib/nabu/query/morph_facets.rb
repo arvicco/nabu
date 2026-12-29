@@ -825,7 +825,7 @@ module Nabu
 
           [key, VALUE_ALIASES.fetch(value, value)]
         end
-        raise Error, "empty --morph filter — give at least one facet, e.g. case=dat,number=pl" if facets.empty?
+        raise Error, "empty morphology filter — give at least one facet, e.g. case=dat,number=pl" if facets.empty?
 
         facets
       end

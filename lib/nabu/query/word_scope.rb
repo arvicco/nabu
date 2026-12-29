@@ -5,6 +5,7 @@ require_relative "../normalize"
 require_relative "../store/indexer"
 require_relative "../store/fts5_tokens"
 require_relative "../store/tier_runs"
+require_relative "../store/source_words"
 require_relative "catalog_join"
 require_relative "language_aliases"
 
@@ -54,6 +55,26 @@ module Nabu
     # A date window is read on the catalogue (the document's dated rows,
     # as every search filter reads it), so under one the passages of a word
     # are checked there too, and the scope's own size comes from a sample.
+    #
+    # == Sizes from the prepared table
+    #
+    # Where Store::SourceWords is built and every source of the scope is
+    # as it was counted, a language scope's words (no date window) are
+    # read from it — exact, whatever the scope's size. Otherwise they are
+    # read as above.
+    #
+    # == Copies are counted once
+    #
+    # A language scope (no source, no document named) leaves out the
+    # passages Store::SourceWords keeps as copies of a text the scope
+    # holds already — the work registry's other editions of a work, the
+    # same-sentence copies that are not the counted ones — whenever the
+    # source copied is inside the scope too. Every count here is then of
+    # the text once: the passages carrying a word, its occurrences, the
+    # scope's passages and words, the sample. A source that moved since
+    # the table was built is read as it stands, copies and all. A scope
+    # that names a source or a document reads every passage of it: the
+    # reader asked for that holding.
     class WordScope
       INSTANCE_TABLE = :word_scope_instances
       DOCSIZE_TABLE = :passages_fts_docsize
@@ -76,6 +97,20 @@ module Nabu
 
       # const: scope samples kept in the process for reuse (a server asks one scope again) — a memory choice
       MEMO_SIZE = 8
+      # const: passages read per shown word to find how it is written — a speed choice
+      SPELLING_READS = 12
+      # One written word of a passage's text (the tokenizer's letters, marks and numbers).
+      WORD = /[\p{L}\p{M}\p{N}\p{Co}]+/
+
+      # The copies a language scope leaves out (class note): +ranges+ the
+      # merged runs of passage ids, ascending; +passages+ and +words+ what
+      # the index holds inside them.
+      Copies = Data.define(:ranges, :passages, :words)
+
+      # The copies line of a scope that leaves no copy out.
+      COPIES_COUNTED = "a text held in several sources is counted in each of them (the list of copies is " \
+                       "not built yet); name a source to read one"
+      COPIES_NAMED = "every passage of the named holding is counted, copies of texts held elsewhere included"
 
       # How a number was read: +value+, and whether it is exact.
       Count = Data.define(:value, :exact)
@@ -196,21 +231,70 @@ module Nabu
         ids = @fulltext[Store::Indexer::TABLE].where(Sequel.lit("#{Store::Indexer::TABLE} MATCH ?", match(term)))
                                               .select_map(Sequel.lit("rowid")).sort
         ids = keep_by_runs(ids) if @tier_scope&.narrowing?
-        dated? ? catalog_keep(ids) : ids
+        drop_copies(dated? ? catalog_keep(ids) : ids)
       end
 
       # The occurrences of +term+ in scope (Count, exact).
       def term_count(term)
         return Count.new(value: document_streams.sum { |stream| stream.count(term) }, exact: true) if document?
 
-        ranged = ranged_count(term)
+        ranged = copies ? nil : ranged_count(term)
         Count.new(value: ranged || instances(term).values.sum, exact: true)
       end
 
       # The passages in scope carrying +term+, counted on the index (no
-      # date window).
+      # date window; with copies left out, the passages are read).
       def term_passage_count(term)
-        document? ? term_ids(term).size : index_count(term)
+        document? || copies ? term_ids(term).size : index_count(term)
+      end
+
+      # Whether this scope leaves copies out (class note).
+      def copies? = !copies.nil?
+
+      # What the counts do with copies of one text, in one sentence for
+      # the reader.
+      def copies_note
+        return COPIES_NAMED unless fold_copies?
+        return COPIES_COUNTED unless copies
+
+        held = dated? ? "the passages" : "#{thousands(copies.passages)} passages"
+        "#{held} that copy a text the scope holds already (another edition of a work, a treebank's copy " \
+          "of a sentence) are left out: each text is counted once"
+      end
+
+      # The copies this scope leaves out (Copies), or nil: a scope naming a
+      # source or a document, or a library where Store::SourceWords is not
+      # built.
+      def copies
+        return @copies if defined?(@copies)
+
+        @copies = load_copies
+      end
+
+      # +ids+ (ascending) less the copies the scope leaves out.
+      def drop_copies(ids)
+        ranges = copies&.ranges
+        return ids if ranges.nil? || ranges.empty? || ids.empty?
+
+        Store::SourceWords.outside(ids, ranges)
+      end
+
+      # { folded token => its commonest written form } for +tokens+, read
+      # from the passages of +streams+ ({ passage id => token stream })
+      # that hold it — at most SPELLING_READS passages a token. A word the
+      # passages read never write as one token keeps its folded form.
+      def spellings(tokens, streams, per: SPELLING_READS)
+        wanted = tokens.to_set
+        picked = Hash.new { |hash, key| hash[key] = [] }
+        streams.each do |id, stream|
+          stream.uniq.each { |token| picked[token] << id if wanted.include?(token) && picked[token].size < per }
+        end
+        written = written_forms(picked.values.flatten.uniq, wanted)
+        tokens.to_h do |token|
+          forms = written[token]
+          best = forms&.max_by { |form, count| [count, form == form.downcase ? 1 : 0, form] }
+          [token, best ? Nabu::Normalize.nfc(best.first) : token]
+        end
       end
 
       # The scope's live passages (Count).
@@ -219,9 +303,9 @@ module Nabu
           if document?
             Count.new(value: document_ids.size, exact: true)
           elsif dated?
-            Count.new(value: catalog_scope.count, exact: true)
+            Count.new(value: copies ? all_ids.size : catalog_scope.count, exact: true)
           else
-            Count.new(value: kept_passages || index_count, exact: true)
+            Count.new(value: (kept_passages || index_count) - copies&.passages.to_i, exact: true)
           end
         end
       end
@@ -231,7 +315,10 @@ module Nabu
       def size(sample_ids: nil)
         @size ||= self.class.memo([*memo_key, :size, sample_ids&.hash]) do
           count = passage_count.value
-          if count <= SIZE_EXACT
+          table = table_size
+          if table
+            table
+          elsif count <= SIZE_EXACT
             Count.new(value: words(all_ids), exact: true)
           else
             ids = sample_ids || sample(READ_WHOLE, seed: 0)
@@ -244,9 +331,9 @@ module Nabu
       # Every passage id in scope (used where the scope is small).
       def all_ids
         return document_ids if document?
-        return catalog_scope.select_map(Sequel[:passages][:id]).sort if dated?
+        return drop_copies(catalog_scope.select_map(Sequel[:passages][:id]).sort) if dated?
 
-        keep(scope_ids)
+        drop_copies(keep(scope_ids))
       end
 
       # +n+ passages of the scope drawn at random with +seed+ (all of them
@@ -310,7 +397,72 @@ module Nabu
       def memo_key
         @memo_key ||= [identity(@catalog), identity(@fulltext), @catalog[:passages].max(:id),
                        @fulltext[DOCSIZE_TABLE].max(:id), @languages, @source, @document, @from, @to,
-                       @tier_scope&.filters]
+                       @tier_scope&.filters, fold_copies? ? Store::SourceWords.signature(@catalog) : nil]
+      end
+
+      def fold_copies? = @source.nil? && @document.nil?
+
+      # The copies of the scope's sources that are as Store::SourceWords
+      # counted them, each kept only when the source it copies is in the
+      # scope's tier; nil when nothing is built or the scope names a source.
+      def load_copies
+        return nil unless fold_copies? && @languages && Store::SourceWords.built?(@catalog)
+
+        slugs = @catalog[:sources].select_hash(:id, :slug)
+        ids = scope_source_ids(slugs) & Store::SourceWords.current_source_ids(@catalog).to_a
+        runs = Store::SourceWords.runs(@catalog, source_ids: ids, languages: @languages)
+                                 .select { |run| (slug = slugs[run.primary_source_id]) && in_tier?(slug) }
+        Copies.new(ranges: merge_ranges(runs.map { |run| [run.lo, run.hi] }), passages: runs.sum(&:passages),
+                   words: runs.sum(&:words))
+      end
+
+      # The ids of the sources holding the scope's language, in its tier.
+      def scope_source_ids(slugs = @catalog[:sources].select_hash(:id, :slug))
+        holding = holding_slugs
+        slugs.select { |_, slug| holding.include?(slug) && in_tier?(slug) }.keys
+      end
+
+      def merge_ranges(ranges)
+        ranges.sort.each_with_object([]) do |(lo, hi), out|
+          if out.any? && lo <= out.last[1] + 1
+            out.last[1] = [out.last[1], hi].max
+          else
+            out << [lo, hi]
+          end
+        end
+      end
+
+      # The scope's running words from Store::SourceWords (Count, exact),
+      # less its copies: a scope with no date window whose every source is
+      # as the table counted it; nil otherwise.
+      def table_size
+        return nil if dated? || document? || !Store::SourceWords.built?(@catalog)
+
+        ids = @source ? @catalog[:sources].where(slug: @source).select_map(:id) : scope_source_ids
+        return nil unless (ids - Store::SourceWords.current_source_ids(@catalog).to_a).empty?
+
+        rows = Store::SourceWords.sizes(@catalog, source_ids: ids, languages: @languages)
+        Count.new(value: rows.values.sum { |_, words| words } - copies&.words.to_i, exact: true)
+      end
+
+      # { folded token => { written form => occurrences read } } of +ids+.
+      def written_forms(ids, wanted)
+        return {} if ids.empty?
+
+        words = Hash.new(0)
+        ids.each_slice(SLICE) do |slice|
+          @catalog[:passages].where(id: slice).select_map(%i[text language]).each do |text, language|
+            text.to_s.scan(WORD) { |word| words[[word, language || @language || "und"]] += 1 }
+          end
+        end
+        keys = words.keys
+        folded = @tokens.fold(keys.map { |word, language| Nabu::Normalize.search_form(word, language: language) })
+        out = Hash.new { |hash, key| hash[key] = Hash.new(0) }
+        keys.each_with_index do |key, i|
+          token = folded[i]
+          out[token][key.first] += words[key] if token && wanted.include?(token)
+        end
+        out
       end
 
       # The scope's live passages from the library's per-source counts
@@ -335,6 +487,8 @@ module Nabu
       end
 
       def year(value) = value.negative? ? "#{-value} BCE" : "#{value} CE"
+
+      def thousands(number) = number.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
 
       def check!
         if @source && @catalog[:sources].where(slug: @source).empty?
@@ -460,7 +614,7 @@ module Nabu
         end
         kept = keep_by_runs(out.keys.sort)
         kept = catalog_keep(kept) if dated?
-        out.slice(*kept)
+        out.slice(*drop_copies(kept))
       end
 
       # The passages of +ids+ (ascending) in the scope's language, source
@@ -672,7 +826,27 @@ module Nabu
         slugs = holding_slugs
         ranges = runs.runs.filter_map { |lo, hi, slug| [lo, hi] if slugs.include?(slug) && in_tier?(slug) }
         ranges << [runs.high_water + 1, top] if top > runs.high_water
-        ranges
+        without_copies(ranges)
+      end
+
+      # +ranges+ (ascending, disjoint) less the copies' ranges.
+      def without_copies(ranges)
+        cuts = copies&.ranges
+        return ranges if cuts.nil? || cuts.empty?
+
+        ranges.flat_map do |lo, hi|
+          pieces = []
+          start = lo
+          i = cuts.bsearch_index { |_cut_lo, cut_hi| cut_hi >= start }
+          while i && i < cuts.size && cuts[i][0] <= hi
+            cut_lo, cut_hi = cuts[i]
+            pieces << [start, cut_lo - 1] if cut_lo > start
+            start = [start, cut_hi + 1].max
+            i += 1
+          end
+          pieces << [start, hi] if start <= hi
+          pieces
+        end
       end
 
       def holding_slugs

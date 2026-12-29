@@ -16,14 +16,18 @@ module Nabu
     #
     # Rows are the define lookup's row hashes (entry_row_id,
     # dictionary_slug, language, headword, headword_folded, entry_id,
-    # key_raw, gloss). #rank groups them by dictionary and orders both
+    # key_raw, gloss, and license_class where the lookup read it). #rank groups them by dictionary and orders both
     # the dictionaries and each dictionary's entries.
     class DefineRanking
       DEFAULT_PATH = File.expand_path("../../../config/define_ranking.yml", __dir__)
 
       # const: the rule file's key vocabulary — the named keys this class
       # implements, not a corpus claim.
-      DICTIONARY_KEYS = %w[common_nouns_first declared_order best_match_first language slug].freeze
+      DICTIONARY_KEYS = %w[common_nouns_first declared_order open_licence_first best_match_first language
+                           slug].freeze
+      # const: the licence classes the open_licence_first key puts behind
+      # the rest — a dictionary a reader may not reuse freely.
+      RESTRICTED_REUSE_CLASSES = %w[nc research_private restricted].freeze
       ENTRY_KEYS = %w[common_nouns_first best_match_first most_descendants_first_on_reconstructions
                       upstream_order].freeze
       # const: the row fields a marker may test — the define row's shape.
@@ -140,6 +144,8 @@ module Nabu
           when "declared_order"
             position = @positions.fetch(group.language.to_s, {})[group.dictionary_slug]
             position ? [0, position] : [1, 0]
+          when "open_licence_first"
+            RESTRICTED_REUSE_CLASSES.include?(group.rows.first[:license_class].to_s) ? 1 : 0
           when "best_match_first" then group.rows.map { |row| grades.fetch(row.fetch(:entry_row_id)) }.min
           when "language" then group.language.to_s
           when "slug" then group.dictionary_slug

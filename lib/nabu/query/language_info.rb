@@ -31,22 +31,27 @@ module Nabu
       include LectFilter
 
       Shelf = Data.define(:slug, :title, :entries)
+      SILVER_TIER = "silver"
       # P106-3 (the multi-shelf dictionary ruling, generalization 2): the dictionary GROUP — every shelf
       # whose resolved lect node is +node+ or under it, from the
       # dictionary_stats census. +node+ nil = the code resolves to no
       # registry node (or no registry): the group is the code's own shelves.
       Group = Data.define(:node, :rows, :total)
+      # +silver_lemma_rows+: the automatic (silver-tier) lemma rows, counted
+      # beside the gold +lemma_rows+ and never into them.
       Relevance = Data.define(:documents, :passages, :lemma_rows, :shelves,
-                              :reflex_edges, :edge_codes, :sources) do
+                              :reflex_edges, :edge_codes, :sources, :silver_lemma_rows) do
+        def initialize(silver_lemma_rows: 0, **rest) = super
+
         def empty?
-          documents.zero? && lemma_rows.zero? && shelves.empty? && reflex_edges.zero?
+          documents.zero? && lemma_rows.zero? && silver_lemma_rows.zero? && shelves.empty? && reflex_edges.zero?
         end
       end
       # +stored+: the stored codes the row sums (#held folds them), largest
       # first.
-      Held = Data.define(:code, :documents, :lemma_rows, :shelves, :stored) do
-        def initialize(stored: nil, **rest)
-          super(**rest, stored: stored || [rest.fetch(:code)])
+      Held = Data.define(:code, :documents, :lemma_rows, :shelves, :stored, :silver_lemma_rows) do
+        def initialize(stored: nil, silver_lemma_rows: 0, **rest)
+          super(**rest, stored: stored || [rest.fetch(:code)], silver_lemma_rows: silver_lemma_rows)
         end
       end
 
@@ -72,7 +77,7 @@ module Nabu
         Relevance.new(
           documents: documents_count(code) + (held&.documents || 0),
           passages: passages_count(code) + (held&.passages || 0),
-          lemma_rows: lemma_rows(code), shelves: shelves(code),
+          lemma_rows: lemma_rows(code), silver_lemma_rows: silver_lemma_rows(code), shelves: shelves(code),
           reflex_edges: reflex_edges(code), edge_codes: edge_codes(code),
           sources: sources
         )
@@ -98,13 +103,14 @@ module Nabu
         stored_held.group_by { |entry| LanguageAliases.canonical(entry.code) }.sort.map do |code, group|
           group = group.sort_by { |entry| [-entry.documents, -entry.lemma_rows, entry.code] }
           Held.new(code: code, documents: group.sum(&:documents), lemma_rows: group.sum(&:lemma_rows),
+                   silver_lemma_rows: group.sum(&:silver_lemma_rows),
                    shelves: group.flat_map(&:shelves), stored: group.map(&:code))
         end
       end
 
       # #held per STORED code, unfolded.
       def stored_held
-        codes = Hash.new { |hash, key| hash[key] = { documents: 0, lemma_rows: 0, shelves: [] } }
+        codes = Hash.new { |hash, key| hash[key] = { documents: 0, lemma_rows: 0, silver_lemma_rows: 0, shelves: [] } }
         held_document_counts.each do |language, count|
           codes[language][:documents] = count
         end
@@ -113,19 +119,22 @@ module Nabu
           # doctrine — probes at read time), the live aggregate only on a
           # pre-P42-1 fulltext.
           if Store::LemmaFrequencies.available?(@fulltext)
-            Store::LemmaFrequencies.gold_language_totals(@fulltext).each do |language, count|
-              codes[language][:lemma_rows] = count
+            # One grouped pass over the shelf for both tiers shown.
+            tier_totals.each do |(language, tier), count|
+              codes[language][:lemma_rows] = count if tier == Store::Indexer::GOLD_TIER
+              codes[language][:silver_lemma_rows] = count if tier == SILVER_TIER
             end
           else
             gold_lemma_rows.group_and_count(:language).each do |row|
               codes[row.fetch(:language)][:lemma_rows] = row.fetch(:count)
             end
+            silver_language_totals.each { |language, count| codes[language][:silver_lemma_rows] = count }
           end
         end
         shelf_rows.each { |shelf| codes[shelf[:language]][:shelves] << shelf[:title] }
         codes.sort.map do |code, held|
-          Held.new(code: code, documents: held[:documents],
-                   lemma_rows: held[:lemma_rows], shelves: held[:shelves])
+          Held.new(code: code, documents: held[:documents], lemma_rows: held[:lemma_rows],
+                   silver_lemma_rows: held[:silver_lemma_rows], shelves: held[:shelves])
         end
       end
 
@@ -331,11 +340,56 @@ module Nabu
         # P45-r3 (the owner's 30 s `axis romance`: 18 member languages ×
         # a live COUNT over the 16M-row lemma index): probe the write-time
         # freq shelf; the live count survives only for a pre-P42-1 fulltext.
-        if Store::LemmaFrequencies.available?(@fulltext)
-          return Store::LemmaFrequencies.gold_language_total(@fulltext, code)
-        end
+        return code_tiers(code).fetch(Store::Indexer::GOLD_TIER, 0) if Store::LemmaFrequencies.available?(@fulltext)
 
         gold_lemma_rows.where(language: code).count
+      end
+
+      # { tier => rows } of one code off the totals of the freq shelf (one
+      # row per language and tier; the frequency table itself summed only
+      # where the totals are not built), one grouped read for the card's
+      # gold and automatic lines.
+      def code_tiers(code)
+        (@code_tiers ||= {})[code] ||=
+          lemma_totals.where(language: code).group(:tier)
+                      .select(:tier, Sequel.function(:sum, :passage_count).as(:n))
+                      .to_h { |row| [row[:tier], row[:n].to_i] }
+      end
+
+      def lemma_totals
+        Store::LemmaFrequencies.totals_or_table(@fulltext)
+      end
+
+      # { [language, tier] => rows } over the freq shelf's totals, one grouped pass.
+      # (One key to group on, the tiers summed by condition: grouping on
+      # language and tier both sorts twice the rows.)
+      def tier_totals
+        tiers = [Store::Indexer::GOLD_TIER, SILVER_TIER]
+        sums = tiers.map do |tier|
+          Sequel.function(:sum, Sequel.case({ { tier: tier } => :passage_count }, nil)).as(:"n_#{tier}")
+        end
+        rows = lemma_totals.group(:language).select(:language, *sums).all
+        rows.each_with_object({}) do |row, out|
+          tiers.each { |tier| out[[row[:language], tier]] = row[:"n_#{tier}"].to_i if row[:"n_#{tier}"] }
+        end
+      end
+
+      # The automatic rows of one code (the silver tier), off the write-time
+      # freq shelf; a pre-tier index has none.
+      def silver_lemma_rows(code)
+        return 0 unless lemma_index?
+        return code_tiers(code).fetch(SILVER_TIER, 0) if Store::LemmaFrequencies.available?(@fulltext)
+        return 0 unless @fulltext[Store::Indexer::LEMMA_TABLE].columns.include?(:tier)
+
+        @fulltext[Store::Indexer::LEMMA_TABLE].where(tier: SILVER_TIER, language: code).count
+      end
+
+      # The live-index fallback of a fulltext predating the freq shelf.
+      def silver_language_totals
+        return {} unless @fulltext[Store::Indexer::LEMMA_TABLE].columns.include?(:tier)
+
+        @fulltext[Store::Indexer::LEMMA_TABLE].where(tier: SILVER_TIER).group_and_count(:language)
+                                              .to_h { |row| [row.fetch(:language), row.fetch(:count)] }
       end
 
       # The card's lemma line SAYS gold (P26-0): silver (automatic) rows are
@@ -352,11 +406,24 @@ module Nabu
       def shelves(code)
         return [] unless @catalog.table_exists?(:dictionaries)
 
-        @catalog[:dictionaries].where(language: code).order(:slug).map do |row|
-          Shelf.new(slug: row.fetch(:slug), title: row.fetch(:title),
-                    entries: @catalog[:dictionary_entries]
-                             .where(dictionary_id: row.fetch(:id), withdrawn: false).count)
+        rows = @catalog[:dictionaries].where(language: code).order(:slug).all
+        census = census_entries(rows.map { |row| row.fetch(:id) })
+        rows.map do |row|
+          entries = census.fetch(row.fetch(:id)) do
+            @catalog[:dictionary_entries].where(dictionary_id: row.fetch(:id), withdrawn: false).count
+          end
+          Shelf.new(slug: row.fetch(:slug), title: row.fetch(:title), entries: entries)
         end
+      end
+
+      # { dictionary id => live entries } off the dictionary census
+      # (Store::DictionaryStats) — a shelf it lacks is counted live by the
+      # caller. Counting Lewis & Short's entries live took a quarter of
+      # the Latin card (2026-12-28).
+      def census_entries(ids)
+        return {} if ids.empty? || !@catalog.table_exists?(:dictionary_stats)
+
+        @catalog[:dictionary_stats].where(dictionary_id: ids).select_hash(:dictionary_id, :entries)
       end
 
       # Verbatim upstream code OR catalog-side mapped tag, one count (never

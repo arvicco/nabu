@@ -11,4 +11,4 @@ files:
   - path: PTSPED-2021
     url: https://raw.githubusercontent.com/vpnry/ptsped/a88ef8153a75f15c0ecc8d23c4a7348a33a53991/tabfiles/Tabfile_PTSPED-2021.zip
     whole: false
-    trim: 14 of the zip member's 15,705 rows, bytes verbatim, in file order; recipe in README.md
+    trim: 16 of the zip member's 15,705 rows, bytes verbatim, in file order; recipe in README.md

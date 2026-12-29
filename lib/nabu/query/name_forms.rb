@@ -2,11 +2,14 @@
 
 require "strscan"
 
+require_relative "../lemma_keys"
 require_relative "../normalize"
 require_relative "../store"
 require_relative "catalog_join"
 require_relative "fork_map"
 require_relative "../store/source_aggregates"
+require_relative "../store/source_words"
+require_relative "name_texts"
 
 module Nabu
   module Query
@@ -56,7 +59,8 @@ module Nabu
       SNIPPET_FORK_FLOOR = 2_000_000
       # const: union size from which the visible rows are read in forked shares — a speed choice
       VISIBLE_FORK_FLOOR = 2_000
-      VISIBLE = %i[id document_id source license_class].freeze
+      # const: ids dealt to a share at a time — a speed choice, never a corpus claim
+      SHARE_RUN = 1_000
       # const: the processes the command line places a large card's snippets in — measured on the live library
       SNIPPET_WORKERS = 6
 
@@ -65,12 +69,25 @@ module Nabu
       # keys (tgn,7002681, pers:…) and short substrings stay marked-only.
       WORDLIKE = /\A[\p{L}\p{M}][\p{L}\p{M}'’ -]*\z/
 
-      Document = Data.define(:urn, :title, :source, :passages)
+      # +others+: the other documents holding the same text (the texts
+      # table of a folded card, Query::NameTexts; 0 otherwise).
+      Document = Data.define(:urn, :title, :source, :passages, :others) do
+        def initialize(others: 0, **) = super
+      end
       Hit = Data.define(:urn, :text, :language, :source, :license_class, :lanes)
+      # +once+ / +documents_once+: the passages and documents with copies of
+      # a text held elsewhere left out (#run; nil when not folded), and
+      # +documents+ then lists each text the once-count holds, once, under
+      # the edition a reader cites (Query::NameTexts) — +texts_total+ of
+      # them.
       Result = Data.define(:names, :forms, :forms_clipped, :lemma_passages, :lemma_sources,
                            :form_passages, :marked_passages, :total, :withheld, :documents,
-                           :document_total, :hits) do
+                           :document_total, :hits, :once, :documents_once, :texts_total) do
+        def initialize(once: nil, documents_once: nil, texts_total: nil, **) = super
+
         def empty? = total.zero?
+
+        def folded? = !once.nil?
       end
 
       def self.askable?(name)
@@ -103,7 +120,7 @@ module Nabu
       def run(names, marked: nil, source: nil, exclude_licenses: [], limit: 20,
               document_limit: DOCUMENT_LIMIT)
         names = Array(names).map { |name| name.to_s.strip }.reject(&:empty?)
-        variants = names.flat_map { |name| Nabu::Normalize.query_forms(name) }.uniq.reject(&:empty?)
+        variants = names.flat_map { |name| Nabu::LemmaKeys.query_variants(name) }.uniq.reject(&:empty?)
         lemma_ids = lemma_passage_ids(variants)
         all_forms = form_list(names, variants)
         forms = all_forms.first(MAX_FORMS)
@@ -114,6 +131,8 @@ module Nabu
         rows = visible_rows(union, source: source, indexed: lanes[:form])
         kept = rows.reject { |row| exclude_licenses.include?(row[:license_class]) }
         kept_ids = Set.new(kept.map { |row| row[:id] })
+        once = source ? nil : without_copies(kept, exclude_licenses)
+        texts, texts_total = once && NameTexts.texts(@catalog, kept, once.map { |row| row[:id] }, limit: document_limit)
 
         Result.new(
           names: names, forms: forms, forms_clipped: all_forms.size > forms.size,
@@ -122,10 +141,30 @@ module Nabu
           form_passages: lanes[:form].count { |id| kept_ids.include?(id) },
           marked_passages: lanes[:marked].count { |id| kept_ids.include?(id) },
           total: kept.size, withheld: rows.size - kept.size,
-          documents: documents(kept, document_limit),
+          documents: texts ? text_documents(texts, document_limit) : documents(kept, document_limit),
           document_total: kept.map { |row| row[:document_id] }.uniq.size,
-          hits: hits(kept.first(limit), lanes, forms)
+          hits: hits(kept.first(limit), lanes, forms),
+          once: once&.size, documents_once: once&.map { |row| row[:document_id] }&.uniq&.size,
+          texts_total: texts_total
         )
+      end
+
+      # +rows+ less the passages Store::SourceWords keeps as copies of a
+      # text another holding carries — the work registry's other editions
+      # of a work, the same-sentence copies that are not the counted ones —
+      # when the holding copied is itself readable here (its licence not
+      # left out) and the copy's source is as the table counted it; nil
+      # when the copies are not built. A tally of a name then counts each
+      # text once, as the word commands do.
+      def without_copies(rows, exclude_licenses)
+        return nil unless Store::SourceWords.built?(@catalog)
+
+        current = Store::SourceWords.current_source_ids(@catalog)
+        readable = @catalog[:sources].exclude(license_class: exclude_licenses).select_map(:id).to_set
+        held = @catalog[:sources].where(slug: rows.map { |row| row[:source] }.uniq).select_map(:id)
+        ranges = Store::SourceWords.ranges(@catalog, source_ids: current & held, copied: readable)
+        kept = Store::SourceWords.outside(rows.map { |row| row[:id] }.sort, ranges).to_set
+        rows.select { |row| kept.include?(row[:id]) }
       end
 
       private
@@ -214,7 +253,7 @@ module Nabu
         path = @catalog.opts[:database].to_s
         pending = ForkMap.start(shares.drop(1)) do |share|
           @catalog = Store.connect(path, readonly: true)
-          visible_share(share, source, indexed).map { |row| row.values_at(*VISIBLE) }
+          packed_rows(visible_share(share, source, indexed))
         end
         first = begin
           visible_share(shares.first, source, indexed)
@@ -222,7 +261,26 @@ module Nabu
           pending.abandon
           raise
         end
-        first + pending.finish.flat_map { |rows| rows.map { |values| VISIBLE.zip(values).to_h } }
+        rows = first + pending.finish.flat_map { |packed| unpacked_rows(packed) }
+        rows.sort_by! { |row| row[:id] }
+      end
+
+      # A share's rows as they cross back from its process (as JSON,
+      # Query::ForkMap): the ids and their documents as two lists of
+      # numbers, each document's source and licence once — a row per
+      # passage carrying its two strings cost as much to send as to read.
+      def packed_rows(rows)
+        documents = rows.uniq { |row| row[:document_id] }
+                        .map { |row| row.values_at(:document_id, :source, :license_class) }
+        [rows.map { |row| row[:id] }, rows.map { |row| row[:document_id] }, documents]
+      end
+
+      def unpacked_rows((ids, document_ids, documents))
+        about = documents.to_h { |document_id, source, license_class| [document_id, [source, license_class]] }
+        ids.zip(document_ids).map do |id, document_id|
+          source, license_class = about.fetch(document_id)
+          { id: id, document_id: document_id, source: source, license_class: license_class }
+        end
       end
 
       # One share's visible rows in id order: the form-lane passages of
@@ -240,8 +298,9 @@ module Nabu
       # is live: its document comes off the passage → document index and
       # the rest off its document. Read whole as before: every other id,
       # a source not recorded current, and a document either edition rule
-      # of the visibility test may apply to (a retired or a Perseus-family
-      # edition with a CTS urn — the rules read the passage's urn).
+      # of the visibility test may apply to (a retired CTS edition, or a
+      # Perseus-family one with a higher edition of its work held — the
+      # rules read the passage's urn; CatalogJoin#edition_rule_may_apply).
       def indexed_rows(ids, indexed, source)
         return [[], ids] unless @indexed_live && !indexed.empty? && indexed_reads?
 
@@ -276,9 +335,7 @@ module Nabu
       def document_meta(ids)
         documents = Sequel[:documents]
         sources = Sequel[:sources]
-        cts = Sequel.like(documents[:urn], "urn:cts:%")
-        edition = Sequel.&(cts, Sequel.|({ documents[:retired_upstream] => true },
-                                         { sources[:adapter_class] => EDITION_COVERAGE_ADAPTERS }))
+        edition = edition_rule_may_apply(documents)
         ids.each_slice(ID_CHUNK).with_object({}) do |chunk, out|
           @catalog[:documents].join(:sources, id: documents[:source_id]).where(documents[:id] => chunk)
                               .select(documents[:id], documents[:source_id], documents[:withdrawn],
@@ -293,11 +350,21 @@ module Nabu
 
       def flag?(value) = [true, 1].include?(value)
 
+      # The shares dealt round in runs of SHARE_RUN ids at most (each share
+      # in id order): the passages read by urn — an edition's, a source behind
+      # its index — stand together in id order, and dealt in slices they
+      # all fell to one process; a run keeps a document's passages
+      # together, so a document is looked up by one share or few.
       def visible_shares(ids)
         path = @catalog.opts[:database].to_s
         forkable = @snippet_workers > 1 && ids.size >= @visible_fork_floor && ForkMap.available? &&
                    !path.empty? && File.file?(path)
-        forkable ? ids.each_slice((ids.size.to_f / @snippet_workers).ceil).to_a : [ids]
+        return [ids] unless forkable
+
+        run = [SHARE_RUN, (ids.size.to_f / @snippet_workers).ceil].min
+        shares = Array.new(@snippet_workers) { [] }
+        ids.each_slice(run).with_index { |slice, index| shares[index % @snippet_workers].concat(slice) }
+        shares.reject(&:empty?)
       end
 
       def visible_chunk(ids, source)
@@ -311,19 +378,35 @@ module Nabu
       end
 
       def documents(rows, limit)
-        counts = rows.group_by { |row| row[:document_id] }.transform_values(&:size)
+        counts = rows.map { |row| row[:document_id] }.tally
         top = counts.sort_by { |id, count| [-count, id] }.first(limit)
-        return [] if top.empty?
-
-        meta = @catalog[:documents].join(:sources, id: Sequel[:documents][:source_id])
-                                   .where(Sequel[:documents][:id] => top.map(&:first))
-                                   .select(Sequel[:documents][:id], Sequel[:documents][:urn],
-                                           Sequel[:documents][:title], Sequel[:sources][:slug])
-                                   .to_h { |row| [row[:id], row] }
+        meta = listed_meta(top.map(&:first))
         top.map do |id, count|
           row = meta.fetch(id)
           Document.new(urn: row[:urn], title: row[:title], source: row[:slug], passages: count)
         end
+      end
+
+      # The texts table (Query::NameTexts), each text under its shown
+      # document.
+      def text_documents(texts, limit)
+        meta = listed_meta(texts.map(&:document_id))
+        texts.first(limit).map do |text|
+          row = meta.fetch(text.document_id)
+          Document.new(urn: row[:urn], title: row[:title], source: row[:slug], passages: text.passages,
+                       others: text.others)
+        end
+      end
+
+      # { document id => its urn, title and source slug } of the listed.
+      def listed_meta(ids)
+        return {} if ids.empty?
+
+        @catalog[:documents].join(:sources, id: Sequel[:documents][:source_id])
+                            .where(Sequel[:documents][:id] => ids)
+                            .select(Sequel[:documents][:id], Sequel[:documents][:urn],
+                                    Sequel[:documents][:title], Sequel[:sources][:slug])
+                            .to_h { |row| [row[:id], row] }
       end
 
       def hits(rows, lanes, forms)

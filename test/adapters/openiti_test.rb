@@ -270,6 +270,37 @@ class OpenitiTest < Minitest::Test
     refute first.annotations.key?("page_breaks"), "absent, never an empty list"
   end
 
+  # A unit that runs over more milestones than the limit — a whole book
+  # filed as one "# " paragraph wrapped by "~~" (the Hashiya of Sulaymān
+  # al-Jamal: one unit of 7.4 million characters over 6,490 milestones) —
+  # is cited milestone by milestone, <unit>.<ms>: each span closed by its
+  # milestone, the tail after the last one by the milestone that will close
+  # it. The fixture is the file's head; a test limit of 2 makes its units
+  # over-long, the real limit leaves them whole.
+  def test_a_unit_over_the_milestone_limit_is_cited_milestone_by_milestone
+    whole = hashiya_document(Nabu::Adapters::Openiti.new)
+    assert_equal(%w[1.2.1 1.4.1], whole.map { |passage| passage.urn.split(":").last })
+
+    split = hashiya_document(Nabu::Adapters::Openiti.new(split_milestones: 2))
+    citations = split.map { |passage| passage.urn.split(":").last }
+    assert_equal %w[1.2.1.ms0001 1.2.1.ms0002 1.2.1.ms0003 1.2.1.ms0004
+                    1.4.1.ms0004 1.4.1.ms0005 1.4.1.ms0006 1.4.1.ms0007], citations
+    whole.each do |unit|
+      pieces = split.select { |passage| passage.urn.start_with?("#{unit.urn}.") }
+      assert_equal unit.text, pieces.map(&:text).join(" "), "the pieces are the unit's text, nothing lost"
+    end
+    first, second = split.to_a
+    assert first.text.end_with?("وكثيرا من"), "ms0001 closes its span"
+    assert second.text.start_with?("تقرير أستاذنا")
+    assert_equal ["ms0001"], first.annotations["milestones"]
+    assert_equal [[1, 2]], second.annotations["page_breaks"], "PageV01P002 falls in the span of ms0002"
+    refute split.to_a[3].annotations.key?("milestones"), "the tail's milestone closes in the next unit"
+    assert_equal (0...split.size).to_a, split.map(&:sequence)
+
+    kept = hashiya_document(Nabu::Adapters::Openiti.new(split_milestones: 3))
+    assert_equal "1.2.1", kept.first.urn.split(":").last, "a unit within the limit keeps its citation"
+  end
+
   def test_parser_census_surfaces_in_document_metadata
     document = parse_urn("urn:nabu:openiti:0428IbnSina.RisalaJudiya.AOCP202502141162-per1")
     assert_equal({ "image" => 2 }, document.metadata["census"],
@@ -552,6 +583,14 @@ class OpenitiTest < Minitest::Test
   def parse_urn(urn)
     adapter = conformance_adapter
     adapter.parse(discover_ref(urn, adapter: adapter))
+  end
+
+  def hashiya_document(adapter)
+    adapter.parse(Nabu::DocumentRef.new(
+                    source_id: "openiti", id: "urn:nabu:openiti:1204SulaymanJamal.Hashiya.JK007041-ara1",
+                    path: File.join(FIXTURES, "1204SulaymanJamal.Hashiya.JK007041-ara1"),
+                    metadata: { "language" => "ara", "title" => "Hashiya" }
+                  ))
   end
 
   def parse_all

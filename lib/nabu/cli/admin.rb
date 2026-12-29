@@ -408,6 +408,9 @@ module Nabu
                               allowed_hosts: Nabu::UI::Launch.allowed_hosts(host),
                               started_state: server_library_state(config))
       install_mcp_signal_traps
+      # The first screen should not pay for opening the stores: warm both
+      # tables while the reader's browser loads the page.
+      Thread.new { app.warm_up! }
       puts "Nabu Server #{Nabu::VERSION} — #{url}"
       puts "Read-only. Stop it with Ctrl-C."
       server_open_browser(url) if options[:browser]

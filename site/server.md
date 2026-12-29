@@ -250,7 +250,8 @@ the Raetic and Lepontic wikis of Vienna file it. Where the Unicode name states a
 value or traditional name (Linear B 𐀀 B008, a; Ugaritic alpa; runic fehu;
 an Old Turkic letter's vowel class; an Anatolian hieroglyph's Laroche
 number and logogram name), the card shows it as a field with its source.
-A Han card also gives the character's dictionary keys from Unihan: its
+A Han card gives Unihan's English definition of the character ("water,
+liquid, lotion, juice" for 水) and its dictionary keys from Unihan: its
 place in the Kangxi zidian, the Hanyu Da Zidian, Morohashi, the Guangyun
 and Karlgren's Grammata Serica, its phonetic series, Cangjie and
 four-corner codes and Cantonese readings; typed with the dictionary's name
@@ -393,7 +394,10 @@ gazetteer reference with a link to the gazetteer's own page, the other
 references the same place carries, its kind, periods and point, and the
 documents found or written there: by source, and century by century in a
 small table (each document in the century of its earliest date, the
-undated counted apart). Documents that name the place in their findspot
+undated counted apart). Documents placed there in another role — a
+letter's sender place, its destination, where it was received — are
+counted with their role, on the card and beside the place on Read.
+Documents that name the place in their findspot
 but carry no gazetteer number are counted on their own line, never added
 in. A link opens Search kept to the place: type the words and only the
 texts from there are searched. On Read, a passage's findspot opens this
@@ -408,8 +412,10 @@ the names an edition marks, every form a lemmatized text gives the name
 (Κροῖσος finds Κροίσου and Κροίσῳ), and the listed forms elsewhere.
 Another script or language is another name: add it under *Also as*
 (Κροῖσος, also *croesus*). The card says what it covers and what it
-cannot, lists the documents naming the person most and the first
-passages, each opening in Read, each source opening its card.
+cannot, lists the people of that name the held person records know,
+with their life dates where the records give them, the documents naming
+the person most and the first passages, each opening in Read, each source
+opening its card.
 
 ![The People screen on Κροῖσος: the command that gives the same answer in a terminal, the passages and documents counted, those marked by an edition, found by lemma and by the listed forms, the forms, what the card covers and cannot, the documents naming him most — Herodotus' Histories in several editions, then Xenophon's Cyropaedia — and the first passages, each with its language, licence, source and how it was found]({{ '/assets/img/server/people.png' | relative_url }})
 

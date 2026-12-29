@@ -68,6 +68,14 @@ module Nabu
       def scoped_lane_sources(scope, registry, scope_slugs, axis_slugs)
         Nabu::Query::TierScope.scoped_sources(scope, registry.tier_slugs("print"), scope_slugs, axis_slugs)
       end
+
+      # The scoped lane's read as its run keywords ({ sources:,
+      # exclude_sources: }, TierScope.scoped_read): a core read of a lane
+      # holding print sources leaves those out rather than naming every
+      # core source.
+      def scoped_lane_read(scope, registry, scope_slugs, axis_slugs)
+        Nabu::Query::TierScope.scoped_read(scope, registry.tier_slugs("print"), scope_slugs, axis_slugs)
+      end
     end
   end
 end

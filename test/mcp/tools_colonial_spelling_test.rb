@@ -31,7 +31,7 @@ module MCP
     def test_a_parra_letter_hit_carries_its_reading
       hits = call("nabu_search", { "query" => "oher tzih", "lang" => "quc" }).fetch("matches")
       assert_equal(["urn:nabu:popolwuj:ximenez:p01"], hits.map { |hit| hit.fetch("urn") })
-      assert_match(/OHER\W*Tzih varal/, hits.first.fetch("reading"))
+      assert_equal "ARE V XE ⟪OHER⟫ ⟪Tzih⟫ varal Quiche vbi.", hits.first.fetch("reading")
       hits = call("nabu_search", { "query" => "machoncuna ñaupa pacha", "lang" => "qwc" }).fetch("matches")
       assert_equal(["urn:nabu:langas:59:2"], hits.map { |hit| hit.fetch("urn") })
       refute hits.first.key?("reading"), "no Parra letter, no reading"

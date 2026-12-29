@@ -217,7 +217,7 @@ module Nabu
       end
 
       def page_ref(path, category, taken)
-        title = Nabu::WikiFetch.decode_title(File.basename(path, ".json"))
+        title = Nabu::WikiFetch.title_of(path)
         key = taken.key?(title) ? "#{title} (#{category.downcase})" : title
         taken[key] = true
         Nabu::DocumentRef.new(

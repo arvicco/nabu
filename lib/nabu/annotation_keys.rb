@@ -108,6 +108,12 @@ module Nabu
   #     Cyrillic by the passage's own language; the adapter's dry parse
   #     2026-12-23, 2,443 sentences, pre-sync, not in the totals below)
   #
+  #   ud                   ~12,800 / 430,465    orig + translit + transliterated_text
+  #                                              + text_arabic + text_orig + p_text + text_p
+  #     (the treebanks' original readings beside `# text`, the ConlluParser
+  #     census of canonical/ud: 84 + 7,112 + 4,781 + 514 + 167 + 93 + 77;
+  #     not in the totals below)
+  #
   # 31 sources, 2,336,455 layer-bearing passages, 228.5 MB folded layer
   # text (a 194.7 MB lane, trial-built).
   module AnnotationKeys
@@ -268,7 +274,16 @@ module Nabu
       # The word a Masorah note is on (the BIMA label's Hebrew head) — the
       # note's text is often a bare count ("לׄ"), so the lemma is what a
       # reader searches by; the passage's own language.
-      "corpus-masoreticum" => [Spec.new(key: "lemma")]
+      "corpus-masoreticum" => [Spec.new(key: "lemma")],
+      # The treebanks' original readings beside `# text` (ConlluParser's
+      # READING_COMMENTS): DIPI's Leiden-bracketed orig, the Uralic
+      # text_orig and the Nenets pause transcriptions in the passage's own
+      # language; the Latin transliterations and BOUN's Ottoman-script
+      # text_arabic generic-folded (each is another script than the
+      # passage's own text).
+      "ud" => [Spec.new(key: "orig"), Spec.new(key: "translit", fold: :generic),
+               Spec.new(key: "transliterated_text", fold: :generic), Spec.new(key: "text_arabic", fold: :generic),
+               Spec.new(key: "text_orig"), Spec.new(key: "p_text"), Spec.new(key: "text_p")]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse

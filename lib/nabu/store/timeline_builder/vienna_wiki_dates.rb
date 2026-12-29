@@ -66,7 +66,7 @@ module Nabu
         end
 
         def urn_for(path, urn_prefix)
-          title = WikiFetch.decode_title(File.basename(path, ".json"))
+          title = WikiFetch.title_of(path)
           "#{urn_prefix}#{Adapters::ViennaWiki.title_segment(title)}"
         end
 

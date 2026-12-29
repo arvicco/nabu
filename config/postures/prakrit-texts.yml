@@ -3,11 +3,14 @@ sources:
     kind: {posture: unclassified, note: "no class field in the TEI (kāvya, kathā, gāhā
         anthologies, lexica, grammars, a metrics, canonical Āgamas) — a kind_map fold would
         be a ruled table"}
-    lect: {posture: identity, note: "the P118-3 pending retired 2026-10-12: the Indic
-        registry package minted pka (Ardhamāgadhī) under pra — the first individual
-        Prakrit a consumer distinguishes — so pka-Latn resolves on its own node;
-        pra-Latn stays deliberately coarse on the collective anchor, san-Latn as
-        before"}
+    # lect: machine-postured — the prakrit-texts-* rules in
+    # config/lect_facet_rules.yml stage the pra-Latn editions work by work
+    # (the title projects as the work facet, config/facet_map.yml): the
+    # Māhārāṣṭrī kāvya and gāhā editions onto pmh~latn, the Jain narrative
+    # and canon-commentary works onto pmh/jain~latn; the lexica, the
+    # Prākr̥tapaiṅgala, the Tārāyaṇa and the Vyavahārabhāṣya stay on the
+    # collective pra. pka-Latn resolves on Ardhamāgadhī's own node,
+    # san-Latn as before.
     dating: {posture: partial, note: "the headers carry modern edition years only
         (source_edition.date — Weber 1881, Bühler 1879 …), never the works'; the README
         dates nothing — no composition date is minted, declared. The edition years

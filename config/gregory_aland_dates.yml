@@ -36,6 +36,23 @@
 # its row date. The lists date a manuscript, never a supplement a later
 # hand added to it (IGNTP's 075S, 203S, 2865S): those stay undated.
 #
+# THE PRINTED LISTE. The witnesses of Galatians and Romans loaded later
+# carry 122 numbers the lists read above do not hold (and their sub-pages
+# were not re-read: the library fetches nothing from Wikimedia sites at
+# present). 117 of them are read from K. Aland, Kurzgefasste Liste der
+# griechischen Handschriften des Neuen Testaments (2nd ed., de Gruyter,
+# Berlin 1994), the copy on archive.org named under `pages:` as
+# aland-1994: each row's "Jh." cell read off the page image on 2026-12-28,
+# verbatim (a Roman century "XI", two centuries "V/VI", a span
+# "XII-XIV", "um 600", a scribe's year "1334", a year spanning two
+# "1138/39", a year the Liste questions "1454?"), the printed page in the
+# row's comment. A cell the Liste qualifies ("VII/VIII (?)" for 0289,
+# "XIII; 2J-Jd: XIV" for 206, "XIV; r: XV" for 429) keeps its first
+# reading. The dates are facts read from the printed list; this file's
+# licence stays as stated above. Five numbers postdate that edition (0311,
+# 2889, 2892, 2899, 2936): no open list read dates them, and they stay
+# undated.
+#
 # These dates are a third party's attribution, never the library's own
 # claim and never the holding source's: consumers mint date class
 # "attributed" and name the list in date_raw.
@@ -74,6 +91,8 @@ pages:
   minuscules-2801-2900: {title: "List of New Testament minuscules (2801–2900)", revision: 1374149406, revised: "2026-09-10"}
   papyri: {title: "List of New Testament papyri", revision: 1366826565, revised: "2026-07-30"}
   uncials: {title: "List of New Testament uncials", revision: 1354573610, revised: "2026-05-17"}
+  aland-1994: {title: "Aland, Kurzgefasste Liste der griechischen Handschriften des Neuen Testaments (2nd ed., Berlin 1994)",
+               url: "https://archive.org/details/kurt-aland-kurzgefasste-liste-der-griechischen-handschriften-des-neuen-testaments"}
 manuscripts:
   "P1": ["~250", papyri]
   "P4": ["150-300", papyri]
@@ -354,3 +373,122 @@ manuscripts:
   "L1440": ["1251", lectionaries-1001-1500]
   "L2010": ["15th", lectionaries]
   "L2058": ["1619", lectionaries]
+  # Read 2026-12-28 from the printed Liste (page key aland-1994), the numbers
+  # the Wikipedia lists read above do not carry; the comment is the printed page.
+  "P10":   ["IV",        aland-1994]  # p. 4
+  "P26":   ["um 600",    aland-1994]  # p. 6
+  "P31":   ["VII",       aland-1994]  # p. 6
+  "P61":   ["um 700",    aland-1994]  # p. 11
+  "P94":   ["V/VI",      aland-1994]  # p. 16
+  "015":   ["VI",        aland-1994]  # p. 20
+  "062":   ["V",         aland-1994]  # p. 25
+  "0122":  ["IX",        aland-1994]  # p. 31
+  "0158":  ["V/VI",      aland-1994]  # p. 33
+  "0172":  ["V",         aland-1994]  # p. 34
+  "0174":  ["V",         aland-1994]  # p. 35
+  "0209":  ["VII",       aland-1994]  # p. 37
+  "0254":  ["V",         aland-1994]  # p. 40
+  "0261":  ["V",         aland-1994]  # p. 41
+  "0289":  ["VII/VIII",  aland-1994]  # p. 43
+  "3":     ["XII",       aland-1994]  # p. 47
+  "5":     ["XIII",      aland-1994]  # p. 47
+  "43":    ["XI",        aland-1994]  # p. 49
+  "51":    ["XIII",      aland-1994]  # p. 49
+  "90":    ["XVI",       aland-1994]  # p. 52
+  "103":   ["XII",       aland-1994]  # p. 52
+  "122":   ["XII",       aland-1994]  # p. 53
+  "206":   ["XIII",      aland-1994]  # p. 59
+  "254":   ["XIV",       aland-1994]  # p. 62
+  "327":   ["XIII",      aland-1994]  # p. 66
+  "336":   ["XV",        aland-1994]  # p. 66
+  "378":   ["XIII",      aland-1994]  # p. 69
+  "394":   ["1330",      aland-1994]  # p. 70
+  "400":   ["XV",        aland-1994]  # p. 71
+  "421":   ["um 1300",   aland-1994]  # p. 72
+  "429":   ["XIV",       aland-1994]  # p. 72
+  "431":   ["XII",       aland-1994]  # p. 73
+  "441":   ["XIII",      aland-1994]  # p. 73
+  "454":   ["X",         aland-1994]  # p. 74
+  "455":   ["XIII/XIV",  aland-1994]  # p. 74
+  "582":   ["1334",      aland-1994]  # p. 81
+  "608":   ["XIV",       aland-1994]  # p. 82
+  "617":   ["XI",        aland-1994]  # p. 83
+  "620":   ["XII",       aland-1994]  # p. 83
+  "621":   ["XI",        aland-1994]  # p. 83
+  "623":   ["1037",      aland-1994]  # p. 84
+  "628":   ["XIV",       aland-1994]  # p. 84
+  "630":   ["XII/XIII",  aland-1994]  # p. 84
+  "632":   ["XII-XIV",   aland-1994]  # p. 84
+  "639":   ["XI",        aland-1994]  # p. 85
+  "655":   ["XI/XII",    aland-1994]  # p. 86
+  "720":   ["1138/39",   aland-1994]  # p. 90
+  "886":   ["1454?",     aland-1994]  # p. 99
+  "891":   ["XIV",       aland-1994]  # p. 100
+  "935":   ["XIV",       aland-1994]  # p. 102
+  "1105":  ["XV",        aland-1994]  # p. 111
+  "1243":  ["XI",        aland-1994]  # p. 119
+  "1250":  ["XV",        aland-1994]  # p. 119
+  "1251":  ["XIII",      aland-1994]  # p. 119
+  "1267":  ["XIV",       aland-1994]  # p. 120
+  "1297":  ["1290",      aland-1994]  # p. 122
+  "1359":  ["XII",       aland-1994]  # p. 127
+  "1367":  ["XV",        aland-1994]  # p. 127
+  "1405":  ["XV",        aland-1994]  # p. 129
+  "1424":  ["IX/X",      aland-1994]  # p. 130
+  "1506":  ["1320",      aland-1994]  # p. 134
+  "1523":  ["XIII/XIV",  aland-1994]  # p. 134
+  "1524":  ["XIV",       aland-1994]  # p. 134
+  "1563":  ["XIII",      aland-1994]  # p. 136
+  "1622":  ["XIV",       aland-1994]  # p. 139
+  "1730":  ["XI",        aland-1994]  # p. 145
+  "1736":  ["XIII",      aland-1994]  # p. 145
+  "1741":  ["XIV",       aland-1994]  # p. 145
+  "1750":  ["XV",        aland-1994]  # p. 145
+  "1753":  ["XIV",       aland-1994]  # p. 145
+  "1798":  ["XII",       aland-1994]  # p. 148
+  "1817":  ["XI",        aland-1994]  # p. 149
+  "1841":  ["IX/X",      aland-1994]  # p. 151
+  "1846":  ["XI",        aland-1994]  # p. 151
+  "1852":  ["XIII",      aland-1994]  # p. 152
+  "1863":  ["XII",       aland-1994]  # p. 152
+  "1875":  ["X",         aland-1994]  # p. 153
+  "1899":  ["XIV",       aland-1994]  # p. 155
+  "1909":  ["XII",       aland-1994]  # p. 155
+  "1929":  ["1387",      aland-1994]  # p. 157
+  "1930":  ["XVI",       aland-1994]  # p. 157
+  "1935":  ["XVI",       aland-1994]  # p. 157
+  "1943":  ["XIV",       aland-1994]  # p. 157
+  "1947":  ["XV",        aland-1994]  # p. 158
+  "1950":  ["1394",      aland-1994]  # p. 158
+  "1961":  ["XIV",       aland-1994]  # p. 159
+  "1969":  ["XIII",      aland-1994]  # p. 159
+  "1973":  ["XIII",      aland-1994]  # p. 159
+  "1978":  ["XV",        aland-1994]  # p. 160
+  "1984":  ["XIV",       aland-1994]  # p. 160
+  "1988":  ["XII",       aland-1994]  # p. 160
+  "1992":  ["1232",      aland-1994]  # p. 160
+  "1993":  ["XI",        aland-1994]  # p. 160
+  "1995":  ["XV",        aland-1994]  # p. 161
+  "2000":  ["XIV",       aland-1994]  # p. 161
+  "2002":  ["XIII",      aland-1994]  # p. 161
+  "2006":  ["X",         aland-1994]  # p. 161
+  "2102":  ["1451",      aland-1994]  # p. 167
+  "2105":  ["XIV",       aland-1994]  # p. 167
+  "2110":  ["X",         aland-1994]  # p. 168
+  "2197":  ["XIV",       aland-1994]  # p. 173
+  "2200":  ["XIV",       aland-1994]  # p. 173
+  "2221":  ["1432",      aland-1994]  # p. 174
+  "2248":  ["XIV",       aland-1994]  # p. 176
+  "2279":  ["XIV",       aland-1994]  # p. 178
+  "2356":  ["XIV",       aland-1994]  # p. 182
+  "2423":  ["XIII",      aland-1994]  # p. 187
+  "2482":  ["XIV",       aland-1994]  # p. 191
+  "2494":  ["1316",      aland-1994]  # p. 192
+  "2511":  ["XIV",       aland-1994]  # p. 192
+  "2574":  ["XII",       aland-1994]  # p. 196
+  "2596":  ["XI",        aland-1994]  # p. 198
+  "2659":  ["XVI",       aland-1994]  # p. 202
+  "2674":  ["1651",      aland-1994]  # p. 203
+  "2685":  ["XV",        aland-1994]  # p. 203
+  "2733":  ["1227",      aland-1994]  # p. 206
+  "2815":  ["XII",       aland-1994]  # p. 212

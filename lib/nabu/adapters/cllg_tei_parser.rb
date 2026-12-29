@@ -3,6 +3,7 @@
 require "nokogiri"
 require_relative "source_read"
 require_relative "streaming_tei_parser"
+require_relative "tei_page_split"
 
 module Nabu
   module Adapters
@@ -135,8 +136,14 @@ module Nabu
       # +identifiers+: the bibl's typed idnos ({"ISBN" => …, "CPL" => …}).
       Edition = Data.define(:n, :title, :editors, :date, :publisher, :place, :series, :volume, :identifiers)
 
-      # The header fields adapters mine, plus the citing tree (nil = none).
-      Header = Data.define(:title, :author, :languages, :editions, :tree) do
+      # The header fields adapters mine, plus the citing tree (nil = none)
+      # and the page tree (the Level of a one-level pb/cb tree beside it —
+      # refsDecl[@n='physical'] in practice — nil when none).
+      Header = Data.define(:title, :author, :languages, :editions, :tree, :pages) do
+        def initialize(title:, author:, languages:, editions:, tree:, pages: nil)
+          super
+        end
+
         def cited? = !tree.nil?
       end
 
@@ -170,7 +177,8 @@ module Nabu
           author: squash(tei.at_xpath("fileDesc/titleStmt/author")&.text),
           languages: tei.xpath("profileDesc/langUsage/language/@ident").map { |attr| attr.value.strip },
           editions: tei.xpath("fileDesc/sourceDesc/bibl | fileDesc/sourceDesc/biblStruct").map { |node| edition(node) },
-          tree: citing_tree(tei, path)
+          tree: citing_tree(tei, path),
+          pages: page_tree(tei, path)
         )
       rescue Nokogiri::XML::SyntaxError => e
         raise ParseError, "#{path}: malformed teiHeader: #{e.message}"
@@ -220,6 +228,32 @@ module Nabu
         levels
       end
 
+      # The page tree: the first refsDecl other than the citing one whose
+      # citeStructure is a single pb or cb level ("/TEI/text/body//pb[@ed=
+      # 'BüttnerWobst']"). It never cites; it marks where a citation unit
+      # that runs over a whole volume is cited page by page (TeiPageSplit).
+      def self.page_tree(tei, path)
+        decls = tei.xpath("encodingDesc/refsDecl[citeStructure]")
+        decl = decls.find { |node| node["n"] == "default" } || decls.find { |node| node["n"].nil? } || decls.first
+        decls.each do |candidate|
+          next if candidate == decl
+
+          level = page_level(candidate.at_xpath("citeStructure"), path)
+          return level if level
+        end
+        nil
+      end
+
+      # A one-level pb/cb citeStructure as a Level; nil for anything else.
+      def self.page_level(structure, path)
+        return nil if structure.at_xpath("citeStructure") || structure["use"].to_s.strip != "@n"
+
+        level = level(structure, path, depth: 0)
+        %w[pb cb].include?(level.xpath.leaf_name) ? level : nil
+      rescue ParseError
+        nil
+      end
+
       def self.level(node, path, depth:)
         use = node["use"].to_s.strip
         unless USES.include?(use)
@@ -256,13 +290,18 @@ module Nabu
       # "deleted" annotation — for corpora whose <del> marks the EDITOR's
       # expunction, printed in brackets as part of the edited text
       # (digilibLT), not letters the witness struck (the Leiden default).
+      #
+      # +page_split+: the pages (of the header's page tree) a citation unit
+      # may run over before it is cited page by page (TeiPageSplit); nil,
+      # the default, never splits.
       def parse(source, urn:, language:, title: nil, metadata: {}, header: nil, license_override: nil,
-                keep_deleted: false)
+                keep_deleted: false, page_split: nil)
         path = resolve_canonical_path(source, nil)
         header ||= self.class.header(path)
         raise NoCitationTree, "#{path}: the teiHeader declares no citeStructure" unless header.cited?
 
-        units = extract(source, path: path, levels: header.tree, keep_deleted: keep_deleted)
+        pages = page_split && header.pages ? { level: header.pages, limit: TeiPageSplit.rule(page_split) } : nil
+        units = extract(source, path: path, levels: header.tree, keep_deleted: keep_deleted, pages: pages)
                 .select { |unit| searchable?(unit, language) }
         units = disambiguate_collisions(units)
         build_document(units, urn: urn, language: language, title: title || header.title, path: path,
@@ -295,18 +334,22 @@ module Nabu
 
         # One open citation unit.
         Open = Struct.new(:level, :citation, :milestone, :depth, :context, :relaxed, :children,
-                          :counters, :buffer, :annotations, keyword_init: true)
+                          :counters, :buffer, :annotations, :pages, keyword_init: true)
 
         # The attributes the text policy reads; the tree's predicates add theirs.
         POLICY_ATTRIBUTES = %w[n rend type break].freeze
 
-        def initialize(reader:, path:, levels:, keep_deleted: false)
+        def initialize(reader:, path:, levels:, keep_deleted: false, pages: nil)
           super(reader: reader, path: path)
           @levels = levels
+          @page_level = pages&.fetch(:level)
+          @page_limit = pages&.fetch(:limit)
+          @page = nil # the page tree's current page (the last matching marker's @n)
           @dropped = keep_deleted ? DROPPED.except("del") : DROPPED
           # Only the attributes something reads are copied off the Reader —
           # a full attribute hash per element is the hot cost on freed's GB.
-          @attribute_names = (POLICY_ATTRIBUTES + levels.flat_map { |level| level.xpath.attribute_names }).uniq
+          @attribute_names = (POLICY_ATTRIBUTES + [*levels, @page_level].compact
+                                                     .flat_map { |level| level.xpath.attribute_names }).uniq
           @stack = []
           @open = Array.new(levels.size)
           @root_counter = Hash.new(0)
@@ -378,6 +421,7 @@ module Nabu
 
           space if BREAKS.include?(name) && !(JOINABLE.include?(name) && frame["break"] == "no")
           space if BLOCKS.include?(name)
+          page_break(frame) if @page_level && name == @page_level.xpath.leaf_name
           cite(node, frame)
         end
 
@@ -456,6 +500,18 @@ module Nabu
           value unless value.nil? || value.empty?
         end
 
+        # A marker of the page tree: the current page, and a page boundary
+        # in the unit text flows into — where its text starts in the buffer
+        # and how many of each annotation it holds before it.
+        def page_break(frame)
+          page = frame["n"]&.strip
+          return if page.nil? || page.empty? || !@page_level.xpath.matches?(@stack)
+
+          @page = page
+          unit = target or return
+          unit.pages << [page, unit.buffer.length, unit.annotations.transform_values(&:size)]
+        end
+
         def open_unit(level, spec, component, node)
           parent = level.zero? ? nil : @open[level - 1]
           parent.children += 1 if parent
@@ -464,7 +520,8 @@ module Nabu
           @open[level] = Open.new(
             level: level, citation: citation, milestone: spec.milestone, depth: element_depth,
             context: spec.milestone ? milestone_context(parent) : element_depth - 1,
-            relaxed: spec.milestone, children: 0, counters: Hash.new(0), buffer: +"", annotations: {}
+            relaxed: spec.milestone, children: 0, counters: Hash.new(0), buffer: +"", annotations: {},
+            pages: [[@page, 0, {}]]
           )
           @matched += 1
           close_from(level) if !spec.milestone && node.empty_element?
@@ -486,8 +543,42 @@ module Nabu
 
         def emit(unit)
           return if unit.buffer.gsub(/[[:space:]]+/, "").empty?
+          return if @page_limit && unit.pages.size > @page_limit.pages && emitted_by_page?(unit)
 
           @units << Unit.new(citation: unit.citation, text: unit.buffer, annotations: unit.annotations)
+        end
+
+        # A unit over more than @page_limit pages that hold text, one unit
+        # per such page (TeiPageSplit), each annotation on the page it was
+        # met on; false when the unit stays whole. A page left empty (a
+        # marker at the unit's very start) mints nothing and is not counted;
+        # what it met rides the page before it, or the first.
+        def emitted_by_page?(unit)
+          pages = unit.pages
+          kept = pages.each_with_index.filter_map do |(page, start, counts), index|
+            following = pages[index + 1]
+            text = unit.buffer[start...(following ? following[1] : unit.buffer.length)]
+            [page, text, counts] unless text.gsub(/[[:space:]]+/, "").empty?
+          end
+          return false unless @page_limit.split?(kept.size, unit.buffer)
+
+          mark = @page_level.xpath.leaf_name == "cb" ? "c" : "p"
+          citations = TeiPageSplit.citations(unit.citation, kept.map(&:first), mark: mark)
+          total = unit.annotations.transform_values(&:size)
+          kept.each_with_index do |(_page, text, _counts), at|
+            from = at.zero? ? {} : kept[at][2]
+            to = kept[at + 1] ? kept[at + 1][2] : total
+            @units << Unit.new(citation: citations[at], text: text, annotations: page_annotations(unit, from, to))
+          end
+          true
+        end
+
+        # The records of each annotation kind met between two page marks.
+        def page_annotations(unit, from, to)
+          unit.annotations.each_with_object({}) do |(kind, records), part|
+            slice = records[from.fetch(kind, 0)...to.fetch(kind, 0)]
+            part[kind] = slice unless slice.nil? || slice.empty?
+          end
         end
 
         def target

@@ -361,6 +361,25 @@ module Store
       refute link(l)[:counted], "LASLA's tree of the same text is listed below the treebank"
     end
 
+    # UD_Latin-CIRCSE is LASLA's text, lemmas and morphology with trees
+    # added at CIRCSE (its README): the origin, LASLA, is the counted copy
+    # with the shipped precedence — while a sentence the Perseus Latin
+    # treebank also holds stays counted under the treebank.
+    def test_lasla_outranks_its_circse_republication_in_ud
+      lasla = source("lasla")
+      text = "Thebana quid te verba vel facta hic iuvant"
+      circse = "urn:nabu:ud:latin-circse:la_circse-ud-test"
+      origin = passage(document(lasla, "urn:nabu:lasla:SenPhoen1", language: "lat",
+                                                                   metadata: { "lasla_code" => "SenPhoen1" }),
+                       1, text, language: "lat", id: 17)
+      republished = passage(document(@ud, circse, language: "lat"), 1, "#{text}.", language: "lat",
+                                                                                   id: "SenPhoen-P-17-182")
+      index!
+      build!(precedence: LINKS.load_precedence)
+      assert_equal [true, true], link(origin).values_at(:linked, :counted), "LASLA's own copy is the primary"
+      refute link(republished)[:counted], "the CIRCSE republication counts once, under LASLA"
+    end
+
     # The Suetonius file sits under Perseus' own "abo" work number, which
     # both the treebank's urn and UD's sent_id carry.
     def test_an_abo_work_links_the_treebank_and_its_conversion

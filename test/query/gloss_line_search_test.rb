@@ -74,11 +74,29 @@ module Query
       refute_empty search.run("king", sources: %w[tlhdig achemenet])
     end
 
+    # The tier's core read leaves a print source out inside the MATCH.
+    def test_excluded_sources_are_left_out_inside_the_index
+      build!
+      assert_includes search.run("king", exclude_sources: %w[tlhdig]).map(&:source), "achemenet"
+      hits = search.run("king", exclude_sources: %w[achemenet])
+      refute_empty hits
+      refute_includes hits.map(&:source), "achemenet"
+    end
+
     def test_operator_shaped_input_is_matched_literally_never_an_fts_error
       build!
       assert_kind_of Array, search.run("king NOT")
       assert_kind_of Array, search.run('king" OR "x')
       assert_empty search.run("(:)")
+    end
+
+    # The completed walk: a page the licence filter leaves short says it
+    # holds every match.
+    def test_a_short_filtered_page_says_these_are_all
+      build!
+      searcher = search
+      assert_empty searcher.run("king", license: "no-such-class")
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, searcher.incomplete_hint
     end
 
     def test_limit_caps_the_page

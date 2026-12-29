@@ -55,7 +55,9 @@ module Nabu
     # points Levy's Targum loci at the Targum quoted since 1.3.0 — Onkelos,
     # Jonathan, Pseudo-Jonathan, the Fragment Targum, the Targums of the
     # Writings — kept without a work key, as the Jastrow shelf keeps its
-    # Talmud and Targum refs). 474 + 324 bare see-entries become crossrefs.
+    # Talmud and Targum refs). Crossrefs: 6,404 + 925 "s. …" pointers (the
+    # bare see-entries and the pointers inside articles; 5,105 of the
+    # Talmud shelf's resolve to a headword of that shelf).
     #
     # == Licence (read first-hand 2026-12-28)
     #

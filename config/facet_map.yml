@@ -604,6 +604,18 @@ sources:
       author: author          # 427 — the titleStmt <author> (Nāgārjuna 24, Dharmakīrti 13 …)
       genre: genre            # 784 — the keywords ladder verbatim ("Sanskrit -- Poetry --
       #                         Kāvya"); config/kind_map.yml folds it onto the house kinds
+  gretil-legacy:              # 22 files (census 2026-12-28)
+    fields:
+      work: work              # GRETIL's own text id, the file stem (halsatsu = Hāla's Sattasaī,
+      #                         hadhut_u = Haribhadra's Dhuttakkhāṇa …) — the key the Prakrit
+      #                         lect rules stage work by work
+  saga-corpus:                # 49 texts (census 2026-12-28)
+    fields:
+      work_title: work        # the header's work title verbatim (Brennu-Njáls saga, Heimskringla …)
+      #                         — the key the saga-corpus-old-icelandic lect rule stages by
+  prakrit-texts:              # 19 TEI editions (census 2026-12-28)
+    fields:
+      title: work             # the edition's work title verbatim (Sattasaī, Gaüḍavahaṁ, Līlāvaī …)
   sarit:                      # 66 of 78 loaded editions
     fields:
       author: author          # the fileDesc titleStmt <author> names, array (Jitāri 6 ·
@@ -1123,6 +1135,10 @@ sources:
       #                         EModE "ENGLISH" 138
       text_type: genre        # 397 (X omitted; kind_map.yml folds)
       form: form              # all 432: PROSE 364 · VERSE 68
+      prototypical_category: text_category  # the header's prototypical text category (live census
+      #                         2026-12-28): INSTR REL 97 · NARR NON-IMAG 58 · NARR IMAG 28 ·
+      #                         INSTR SEC 28 · STAT 12 · EXPOS 10 … — the corpus's coarser class
+      #                         above text_type, kept apart from the genre facet
   ipchg:                      # census 2026-11-29 (whole-repo dry parse, main @41db43ac): 145 texts
     fields:
       genre: genre            # all 145, the trees' ID segment (kind_map.yml folds)
@@ -1285,3 +1301,43 @@ sources:
       note_type: note_type    # Masora parva 16,813 · Masora magna 10,147 · Masora finalis 9
     fields:
       repository: repository  # the holding library, where the label or attribution names it (16 of 18)
+  # The ore census of 2026-12-28 (live catalogue): fields the sources
+  # fetched and no lane projected. Values verbatim.
+  koenigsfelden:              # 1,099 charters
+    fields:
+      material: material      # Pergament 970 · Papier 126
+      genre: genre            # Kopialbuch 3 (the cartulary copies)
+  belgu:                      # 573 Old Turkic finds
+    fields:
+      material: material      # the find header's object and material, Turkish prose: Kaya yazıtı 127 ·
+      #                         Kaya 80 · El yazma kağıt 42 · Taş anıt 18 …
+  drat:                       # 501 Demotic and Coptic items
+    fields:
+      period: period          # Greco-Roman 269 · Pharaonic 146 · Medieval (636-1250) 33
+  my-wikisource:              # 324 Burmese works
+    fields:
+      period: period          # the site's period of the work: Konbaung 239 · Taungoo 25 · Pagan 21 ·
+      #                         Nyaungyan 18 · Pinya 12 · Ava 9 (labels carry the Burmese beside them)
+  mordvin-folk-poetry:        # 163 songs
+    fields:
+      genre_deu: genre        # Paasonen's German section heading: Balladenartige Lieder der Ersänen 108
+      #                         (and 23 with the edition's own "??" doubt mark) · Ersänische Lieder
+      #                         verschiedenen Inhalts 24
+  openampd:                   # 149 Middle Persian documents
+    fields:
+      material: material      # Papyrus 40 · Leather 34 · Textile 17 · Parchment 15 · parchment 12 ·
+      #                         leather 12 (upstream's own casing, verbatim)
+  ottoman-ocr:                # 59 prints
+    fields:
+      upstream_genre: genre   # book/printed material 53 · periodicals 6
+  newar-wikisource:           # 37 works
+    fields:
+      genre: genre            # devotional songs 17 · vrata narrative 4 · recitation 4 · story 3 ·
+      #                         avadāna 3 · sūtra 2 …
+  ceipp-rongorongo:           # 25 tablets
+    fields:
+      material: material      # the wood: unidentified 12 · Thespesia populnea 6 · Podocarpus sp. cf
+      #                         Latifolia 4 · Toromiro 1 …
+  pracalit-htr-gt:            # 1 manuscript
+    fields:
+      genre: genre            # tale collection

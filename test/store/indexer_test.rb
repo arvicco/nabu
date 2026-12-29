@@ -2413,7 +2413,7 @@ module Store
         # until the next rebuild, never rewritten inline.
         assert_equal [passage_id_of("urn:d:s:3")], cjk_rowids(@fulltext),
                      "the cjk lane keeps the pre-delta build's rows at the delta grain"
-        %i[passage_lemmas passages_trigram passages_trigram_scope lemma_frequencies
+        %i[passage_lemmas passages_trigram passages_trigram_scope lemma_frequencies lemma_frequency_totals
            passage_chars reflex_roots reflex_root_stats].each do |table|
           assert_equal table_rows(fresh, table), table_rows(@fulltext, table),
                        "#{table} must be row-identical to a from-scratch rebuild"

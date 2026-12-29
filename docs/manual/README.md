@@ -98,9 +98,10 @@ route breaks or a human wants the files directly:
 - [itkc.md](itkc.md) — data.go.kr bulk XML, seventeen datasets +
   the formal request path for the rest.
 
-Sources whose adapter is built but awaits the owner's first sync
-(research_private — the bytes never enter git; fixtures under gitignored
-`local/fixtures/`, the suite skips when absent):
+Sources delivered by their holders on request, all loaded and live
+(the four corpora are research_private — the bytes never enter git;
+their fixtures sit under gitignored `local/fixtures/`, the suite skips
+when absent):
 
 - [corpus-oudnederlands.md](corpus-oudnederlands.md) — INT/IvdNT Corpus
   Oudnederlands (Old Dutch 475–1200, TEI, gold lemma+POS; P84-7).

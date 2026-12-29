@@ -165,17 +165,27 @@ module Nabu
         return [] if slugs.empty?
 
         match = "(#{match}) AND #{source_filter(slugs)}"
-        inner_limit = limit * INNER_LIMIT_FACTOR
-        ids = hits(match, inner_limit)
-        ids = by_work(ids) unless @rank_note
-        page = []
-        ids.first(inner_limit).each_slice(limit * PAIR_CHUNK_FACTOR) do |chunk|
-          page.concat(pair(chunk, lang: lang, license: license))
-          break if page.size >= limit
-        end
-        page = page.first(limit)
-        note_page_completeness(window_exhausted: ids.size >= inner_limit, filters_active: true,
-                               page_size: page.size, limit: limit)
+        # the completed walk (CatalogJoin#walked_page): lines that pair with
+        # no original are read past until the page fills or the lines run
+        # out; a ranked read already holds every line (RANK_CEILING)
+        whole = nil
+        page = walked_page(limit: limit, window: limit * INNER_LIMIT_FACTOR, filtered: true,
+                           read: lambda { |size|
+                             next whole if whole
+
+                             @rank_note = nil
+                             ids = hits(match, size)
+                             ranked = @rank_note.nil?
+                             ids = by_work(ids) if ranked
+                             whole = ids if ranked
+                             ids
+                           },
+                           keep: lambda { |slice|
+                             slice.each_slice(limit * PAIR_CHUNK_FACTOR).with_object([]) do |chunk, kept|
+                               kept.concat(pair(chunk, lang: lang, license: license))
+                               break kept if kept.size >= limit
+                             end
+                           })
         terms = query.to_s.scan(WORD)
         @phrases = StoredSnippet.phrases(query)
         page.map { |pairing| build_result(pairing, terms) }

@@ -9,9 +9,12 @@ sources:
     # retired under the shadowing rule.
     # lect: machine-postured — the tamilex-cankam-old-tamil and
     # tamilex-classics-old-tamil rules in config/lect_facet_rules.yml stage
-    # the Caṅkam works onto ta:old~latn by the work facet; the devotional
-    # canons, the epics, the later grammars and the Collatikāram commentary
-    # files stay tam-Latn → ta~latn.
+    # the Caṅkam works onto ta:old~latn by the work facet; the
+    # tamilex-middle-tamil and tamilex-alvar-middle-tamil rules stage the
+    # medieval grammars and lexicon (the Naṉṉūl, the Tivākaram …) and the
+    # 8th–9th-century Āḻvār hymns onto ta:mid~latn; the epics, the earliest
+    # devotional poets and the Collatikāram commentary files stay
+    # tam-Latn → ta~latn.
     dating: {posture: undatable, note: "no origDate or composition date in any header
         (census 2026-10-12); the years inside the listWit witness descriptions date
         manuscripts and printed editions, ride metadata verbatim, and are never the

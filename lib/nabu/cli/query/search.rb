@@ -635,6 +635,7 @@ module Nabu
         query = query.to_s.strip
         tier_lane_refused!(query) if options[:tier]
         staged_lane_refused! if Nabu::Query::LanguageStage.staged?(options[:lang])
+        held_language_input
         by_work_conflicts!(query) if options[:by_work]
         if options[:similar]
           similar_lane_conflicts!(query)
@@ -933,6 +934,23 @@ module Nabu
         overrides = decoded.except("query")
         self.options = Thor::CoreExt::HashWithIndifferentAccess.new(options.merge(overrides)).freeze
         decoded.fetch("query", query)
+      end
+
+      # A --lang the library holds no text in reads the language it
+      # descends from (Query::HeldLanguage: --lang bo, modern Tibetan,
+      # reads Classical Tibetan), said in one line before the hits; the
+      # replaced code stands in for --lang on every lane below.
+      def held_language_input
+        return if options[:lang].nil?
+
+        catalog = open_catalog(Nabu::Config.load)
+        fallback = Nabu::Query::HeldLanguage.fallback(catalog, options[:lang])
+        return if fallback.nil?
+
+        say fallback.note
+        self.options = Thor::CoreExt::HashWithIndifferentAccess.new(options.merge("lang" => fallback.code)).freeze
+      ensure
+        catalog&.disconnect
       end
 
       # Reject an unknown --license up front (before opening any db) with the
@@ -1559,11 +1577,17 @@ module Nabu
         folded = groups.to_a.to_h { |group| [group.hit.urn, group] }
         labels = hit_label_lines(catalog, results)
         works = hit_work_lines(catalog, results)
+        anchors = catalog ? Nabu::Query::HitAnchors.for(catalog, results.map(&:urn)) : {}
         results.each do |result|
           tail = labels[result.urn] ? "  · #{labels[result.urn]}" : ""
           say "#{result.urn}#{" [#{result.language}]" if result.language}#{tail}"
           say "  from: #{works[result.urn]}" if works[result.urn]
           say "  #{display_snippet(result.snippet, result.language)}"
+          # The passage a note stands beside (a Masorah note's verse).
+          anchors.fetch(result.urn, []).each do |anchor|
+            verse = anchor.text && " — #{display_snippet(anchor.text, result.language)}"
+            say "  beside: #{anchor.ref}#{verse}"
+          end
           print_elsewhere(result)
           print_parra_reading(result)
           print_by_work_fold(folded[result.urn])
@@ -2087,7 +2111,7 @@ module Nabu
         editions = Nabu::Query::SiblingTranslationSearch.new(
           catalog: catalog, fulltext: fulltext, translation_sources: edition_slugs
         )
-        lane_sources = scoped_lane_sources(tier, registry, Array(searcher.scope).map(&:first), axis_slugs)
+        lane_read = scoped_lane_read(tier, registry, Array(searcher.scope).map(&:first), axis_slugs)
         edition_sources = scoped_lane_sources(tier, registry, edition_slugs, axis_slugs)
         edition_scope = if edition_sources == []
                           []
@@ -2096,7 +2120,7 @@ module Nabu
                         end
         lane_missing = nil
         results = begin
-          lane_sources == [] ? [] : searcher.run(query, **filters, sources: lane_sources)
+          lane_read[:sources] == [] ? [] : searcher.run(query, **filters, **lane_read)
         rescue Nabu::Query::TranslationSearch::IndexMissing => e
           raise Thor::Error, "search: #{e.message}" if edition_scope.empty?
 
@@ -2110,10 +2134,10 @@ module Nabu
                                             notes: [editions.incomplete_hint, editions.rank_note].compact)
         print_search_credits(results + edition_results)
         say_lane_tier(tier, registry, short: (results + edition_results).size < options[:limit].to_i) do |other|
-          across = scoped_lane_sources(other, registry, Array(searcher.scope).map(&:first), axis_slugs)
+          across = scoped_lane_read(other, registry, Array(searcher.scope).map(&:first), axis_slugs)
           across_editions = scoped_lane_sources(other, registry, edition_slugs, axis_slugs)
           probe = filters.merge(limit: 1)
-          (across != [] && !lane_missing && searcher.run(query, **probe, sources: across).any?) ||
+          (across[:sources] != [] && !lane_missing && searcher.run(query, **probe, **across).any?) ||
             (across_editions != [] && editions.run(query, **probe, sources: across_editions).any?)
         end
         print_display_footer
@@ -2221,19 +2245,13 @@ module Nabu
         tier = search_tier_scope(registry)
         lane = { lang: options[:lang], license: options[:license], source: options[:source] }
         lane_slugs = Array(searcher.scope).map(&:first)
-        excluded = Nabu::Query::TierScope.scoped_exclusion(tier, registry.tier_slugs("print"), lane_slugs, axis_slugs)
-        sources = excluded.empty? ? scoped_lane_sources(tier, registry, lane_slugs, axis_slugs) : axis_slugs
-        results = if sources == []
-                    []
-                  else
-                    searcher.run(query, **lane, sources: sources, exclude_sources: excluded,
-                                                limit: options[:limit].to_i)
-                  end
+        read = scoped_lane_read(tier, registry, lane_slugs, axis_slugs)
+        results = read[:sources] == [] ? [] : searcher.run(query, **lane, **read, limit: options[:limit].to_i)
         print_annotation_results(results, scope: searcher.scope, axis: axis_names,
                                           incomplete: searcher.incomplete_hint)
         say_lane_tier(tier, registry, short: results.size < options[:limit].to_i) do |other|
-          across = scoped_lane_sources(other, registry, lane_slugs, axis_slugs)
-          across != [] && searcher.run(query, **lane, sources: across, limit: 1).any?
+          across = scoped_lane_read(other, registry, lane_slugs, axis_slugs)
+          across[:sources] != [] && searcher.run(query, **lane, **across, limit: 1).any?
         end
         print_display_footer
       rescue Nabu::Query::AnnotationSearch::IndexMissing => e
@@ -2292,13 +2310,13 @@ module Nabu
         tier = search_tier_scope(registry)
         lane = { lang: options[:lang], license: options[:license], source: options[:source] }
         lane_slugs = Array(searcher.scope).map(&:first)
-        sources = scoped_lane_sources(tier, registry, lane_slugs, axis_slugs)
-        results = sources == [] ? [] : searcher.run(query, **lane, sources: sources, limit: options[:limit].to_i)
+        read = scoped_lane_read(tier, registry, lane_slugs, axis_slugs)
+        results = read[:sources] == [] ? [] : searcher.run(query, **lane, **read, limit: options[:limit].to_i)
         print_gloss_line_results(results, scope: searcher.scope, axis: axis_names,
                                           incomplete: searcher.incomplete_hint)
         say_lane_tier(tier, registry, short: results.size < options[:limit].to_i) do |other|
-          across = scoped_lane_sources(other, registry, lane_slugs, axis_slugs)
-          across != [] && searcher.run(query, **lane, sources: across, limit: 1).any?
+          across = scoped_lane_read(other, registry, lane_slugs, axis_slugs)
+          across[:sources] != [] && searcher.run(query, **lane, **across, limit: 1).any?
         end
         print_display_footer
       rescue Nabu::Query::GlossLineSearch::IndexMissing => e
@@ -2367,13 +2385,13 @@ module Nabu
         tier = search_tier_scope(registry)
         lane = { lang: options[:lang], license: options[:license], source: options[:source] }
         lane_slugs = Array(searcher.scope).map(&:first)
-        sources = scoped_lane_sources(tier, registry, lane_slugs, axis_slugs)
-        results = sources == [] ? [] : searcher.run(gloss, **lane, sources: sources, limit: options[:limit].to_i)
+        read = scoped_lane_read(tier, registry, lane_slugs, axis_slugs)
+        results = read[:sources] == [] ? [] : searcher.run(gloss, **lane, **read, limit: options[:limit].to_i)
         print_gloss_results(results, gloss: gloss.strip, scope: searcher.scope, axis: axis_names,
                                      incomplete: searcher.incomplete_hint)
         say_lane_tier(tier, registry, short: results.size < options[:limit].to_i) do |other|
-          across = scoped_lane_sources(other, registry, lane_slugs, axis_slugs)
-          across != [] && searcher.run(gloss, **lane, sources: across, limit: 1).any?
+          across = scoped_lane_read(other, registry, lane_slugs, axis_slugs)
+          across[:sources] != [] && searcher.run(gloss, **lane, **across, limit: 1).any?
         end
         print_gloss_dictionary_block(gloss.strip)
         print_display_footer
@@ -2433,14 +2451,14 @@ module Nabu
         tier = search_tier_scope(registry)
         lane = { lang: options[:lang], license: options[:license], from: from, to: to, place: options[:place],
                  date_basis: date_basis_filter, facets: facets, source: options[:source], loans: loans_filter }
-        sources = scoped_lane_sources(tier, registry, Array(fuzzy.scope), axis_slugs)
-        results = sources == [] ? [] : fuzzy.run(query, **lane, sources: sources, limit: options[:limit].to_i)
+        read = scoped_lane_read(tier, registry, Array(fuzzy.scope), axis_slugs)
+        results = read[:sources] == [] ? [] : fuzzy.run(query, **lane, **read, limit: options[:limit].to_i)
         print_fuzzy_results(results, scope: fuzzy.scope, long: options[:long], facets: facets,
                                      loans: loans_filter, axis: axis_names, incomplete: fuzzy.incomplete_hint,
                                      pattern_note: fuzzy.pattern_note)
         say_lane_tier(tier, registry, short: results.size < options[:limit].to_i) do |other|
-          across = scoped_lane_sources(other, registry, Array(fuzzy.scope), axis_slugs)
-          across != [] && fuzzy.run(query, **lane, sources: across, limit: 1).any?
+          across = scoped_lane_read(other, registry, Array(fuzzy.scope), axis_slugs)
+          across[:sources] != [] && fuzzy.run(query, **lane, **across, limit: 1).any?
         end
         print_display_footer
       rescue Nabu::Query::Pattern::Unsupported => e

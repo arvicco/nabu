@@ -133,7 +133,13 @@ module Nabu
       # +language+ is nil for a lookup across every language. +bounded+ is
       # true when a +budget+ read only the best-ranked candidates and more
       # entries carry the word (the headwords are then a sample).
-      Result = Data.define(:word, :language, :headwords, :searched, :read, :via, :unindexed, :bounded) do
+      # +listings+ maps a headword's urn to its Listing, for the leading
+      # headwords #run was asked to list.
+      Result = Data.define(:word, :language, :headwords, :searched, :read, :via, :unindexed, :bounded,
+                           :listings) do
+        def initialize(listings: {}, **) = super
+
+        def listing(headword) = listings[headword.urn]
         def matched_dictionaries = searched.count { |_, _, matched| matched.positive? }
         def by_tier(tier) = headwords.select { |headword| headword.tier == tier }
       end
@@ -156,9 +162,11 @@ module Nabu
       # best-ranked candidates and never refuses a common word — the
       # search --gloss footer's path, where a sample of the leading
       # headwords is the answer and the full lookup is one command away.
-      def run(word, lang:, exclude_license: [], budget: nil)
+      # +listed+ (a count, or nil for every headword) reads the Listing of
+      # that many leading headwords into the result (#listings); 0 reads none.
+      def run(word, lang:, exclude_license: [], budget: nil, listed: 0)
         word = Normalize.nfc(word.to_s).strip.gsub(/\s+/, " ")
-        raise Error, "give a meaning to look up, e.g. --meaning king" if word.empty?
+        raise Error, "give a meaning to look up, e.g. king" if word.empty?
 
         lang = lang.to_s.strip
         lang = nil if lang.empty?
@@ -183,12 +191,43 @@ module Nabu
         end
         searched = dictionaries.reject { |_, (slug, _, _)| unindexed.include?(slug) }
                                .map { |id, (slug, language, _)| [slug, language, matched[id]] }
-        Result.new(word: word, language: lang, headwords: group(scored, dictionaries, by_language: lang.nil?),
-                   searched: searched,
-                   read: rows.size, via: indexed ? :index : :scan, unindexed: unindexed, bounded: bounded)
+        headwords = group(scored, dictionaries, by_language: lang.nil?)
+        shown = listed ? headwords.first(listed) : headwords
+        Result.new(word: word, language: lang, headwords: headwords, searched: searched,
+                   read: rows.size, via: indexed ? :index : :scan, unindexed: unindexed, bounded: bounded,
+                   listings: shown.map(&:urn).zip(listings(shown)).to_h)
+      end
+
+      # What a headword's entries say of how it is written and how often it
+      # is attested: +written+ the written forms (the bodies' "forms:"
+      # line; at most WRITTEN_SHOWN, [] when the first is the headword
+      # itself), +attestations+ the sum of the counts its glossaries give
+      # ("attestations: N", the ORACC glossaries' own instance counts; nil
+      # when none counts) — so a word known from three lines of a lexical
+      # list reads as a rarity beside the ordinary word.
+      Listing = Data.define(:written, :attestations)
+
+      # const: written forms shown per headword — a display bound
+      WRITTEN_SHOWN = 2
+
+      # One Listing per headword of +headwords+, in order; one read of the
+      # entries' bodies for them all.
+      def listings(headwords)
+        urns = headwords.flat_map { |hw| hw.entries.map { |entry| entry[1] } }.uniq
+        bodies = urns.each_slice(FETCH_BATCH).with_object({}) do |slice, out|
+          out.merge!(@catalog[:dictionary_entries].where(urn: slice).select_hash(:urn, :body))
+        end
+        headwords.map { |hw| listing(hw, hw.entries.map { |entry| bodies[entry[1]].to_s }) }
       end
 
       private
+
+      def listing(headword, bodies)
+        forms = bodies.filter_map { |body| body[/^forms: (.+)$/, 1] }.first.to_s.split(", ").map(&:strip)
+        forms = [] if forms.first.nil? || Normalize.nfc(forms.first) == Normalize.nfc(headword.headword)
+        counts = bodies.filter_map { |body| body[/^attestations: (\d+)$/, 1]&.to_i }
+        Listing.new(written: forms.first(WRITTEN_SHOWN), attestations: counts.empty? ? nil : counts.sum)
+      end
 
       # {id => [slug, language, source_slug]} of the dictionaries --lang
       # names (its spelling variants and their private-use stage tags:

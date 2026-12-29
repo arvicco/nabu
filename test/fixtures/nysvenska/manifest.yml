@@ -15,7 +15,11 @@ files:
   - path: vasabibel-nt/vasabibel-nt.xml
     url: https://sprakbanken.se/nedladdningar/vasabibel-nt.xml.bz2
     whole: false
-    trim: decompressed; the one text, sentence 1109 with its paragraph tag; lines verbatim
+    trim: decompressed; the one text, sentences 1100, 1109 and 1181, each with its paragraph tags; lines verbatim
+  - path: vasabrev/vasabrev.xml
+    url: https://sprakbanken.se/nedladdningar/vasabrev.xml.bz2
+    whole: false
+    trim: decompressed; the corpus line + text 1, sentences 200, 201, 202, 208, 209, 215, 216, each in its paragraph tags; lines verbatim
   - path: tankebok/tankebok.xml
     url: https://sprakbanken.se/nedladdningar/tankebok.xml.bz2
     whole: false

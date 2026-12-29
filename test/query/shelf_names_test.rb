@@ -37,7 +37,8 @@ module Query
     end
 
     def names(aliases: ALIASES)
-      Nabu::Query::ShelfNames.new(catalog: @catalog, aliases: Nabu::Query::ShelfNames.alias_table(aliases))
+      Nabu::Query::ShelfNames.new(catalog: @catalog, aliases: Nabu::Query::ShelfNames.alias_table(aliases),
+                                  overrides: {})
     end
 
     # -- resolution -----------------------------------------------------------
@@ -78,6 +79,41 @@ module Query
     def test_an_unknown_or_blank_name_resolves_to_nothing
       assert_nil names.resolve("nope")
       assert_nil names.resolve("  ")
+    end
+
+    # -- overrides: a name that should win over a held name it folds to ---------
+
+    def test_a_declared_override_wins_over_the_held_name_it_folds_to
+      pdl = Nabu::Store::Source.find(slug: "pdlrefwk")
+      make_dictionary(pdl, "bdb", title: "Brown-Driver-Briggs (outline)")
+      make_dictionary(pdl, "bdb-full", title: "Brown-Driver-Briggs Hebrew and English Lexicon")
+      plain = names
+      assert_equal "bdb", plain.resolve("BDB").dictionary, "without the override the folded name wins"
+
+      overridden = Nabu::Query::ShelfNames.new(
+        catalog: @catalog, aliases: Nabu::Query::ShelfNames.alias_table(ALIASES),
+        overrides: Nabu::Query::ShelfNames.alias_table({ "BDB" => "bdb-full" })
+      )
+      assert_equal "bdb-full", overridden.resolve("BDB").dictionary
+      assert_equal "bdb-full", overridden.resolve("B.D.B.").dictionary
+      assert_equal "bdb", overridden.resolve("bdb").dictionary,
+                   "the exact slug of the entry urns still names the outline"
+    end
+
+    def test_an_override_whose_target_is_not_held_falls_back_to_the_held_name
+      pdl = Nabu::Store::Source.find(slug: "pdlrefwk")
+      make_dictionary(pdl, "bdb", title: "Brown-Driver-Briggs (outline)")
+      overridden = Nabu::Query::ShelfNames.new(
+        catalog: @catalog, aliases: {}, overrides: Nabu::Query::ShelfNames.alias_table({ "BDB" => "bdb-full" })
+      )
+      assert_equal "bdb", overridden.resolve("BDB").dictionary
+    end
+
+    def test_the_project_override_sends_bdb_to_the_full_lexicon
+      overrides = Nabu::Query::ShelfNames.load_overrides
+      assert_equal "bdb-full", overrides.fetch(Nabu::Query::ShelfNames.fold("BDB"))
+      assert_empty overrides.keys & Nabu::Query::ShelfNames.load_aliases.keys,
+                   "a name is an alias or an override, not both"
     end
 
     # -- the unknown-name answer ----------------------------------------------

@@ -24,29 +24,78 @@ module Query
     # Under a language the lemmas rank by their attestation in it: a lemma
     # some source verified (gold) before one only a lemmatizer proposed
     # (silver) — tulo, silver only, comes last though its spelling count
-    # is high — and the spelling's passages taken in the lemma's share of
-    # the language: tuli carries tulit in five passages, four of them
-    # Finnish, so in Latin it weighs one; fio, the most attested Latin
-    # lemma here, carries the spelling once and stays below fero. A lemma
-    # that is no word ("[!]", a lemmatizer's mark for an unknown token) is
-    # never listed.
+    # is high — and the spelling's passages in the language: tuli carries
+    # tulit in five passages, four of them Finnish, so in Latin it counts
+    # one; fio, the most attested Latin lemma here, carries the spelling
+    # once and stays below fero. A lemma that is no word ("[!]", a
+    # lemmatizer's mark for an unknown token) is never listed.
     def test_under_a_language_lemmas_rank_by_attestation_gold_before_silver
       with_corpus do |catalog, fulltext|
         result = form_of(catalog, fulltext).run("tulit", language: "lat")
-        assert_equal([["fero", 2], ["fio", 1], ["tollo", 1], ["tuli", 5], ["tulo", 3]],
+        assert_equal([["fero", 2], ["fio", 1], ["tollo", 1], ["tuli", 1], ["tulo", 3]],
                      result.candidates.map { |c| [c.lemma, c.passages] })
+      end
+    end
+
+    # The surface-form table is keyed by language, so under a language the
+    # passages spelled are that language's: tuli carries tulit in five
+    # passages, one of them Latin. A table built before the key counts
+    # every language and the result says so (counted_in nil).
+    def test_under_a_language_the_spelled_passages_are_that_languages
+      with_corpus do |catalog, fulltext|
+        result = form_of(catalog, fulltext).run("tulit", language: "lat")
+        assert_equal "lat", result.counted_in
+        assert_equal 1, result.candidates.find { |c| c.lemma == "tuli" }.passages
+        assert_nil form_of(catalog, fulltext).run("tulit").counted_in, "no language named: every language"
+
+        fulltext.drop_table(:lemma_forms)
+        fulltext.create_table(:lemma_forms, without_rowid: true) do
+          String :lemma_folded, null: false
+          String :form_folded, null: false
+          Integer :passage_count, null: false
+          primary_key %i[lemma_folded form_folded]
+        end
+        Nabu::Store::LemmaForms.derive!(fulltext)
+        Nabu::Query::LemmaFormIndex.ensure!(fulltext)
+        old = form_of(catalog, fulltext).run("tulit", language: "lat")
+        assert_nil old.counted_in, "a table without the key counts every language"
+        assert_equal 5, old.candidates.find { |c| c.lemma == "tuli" }.passages
       end
     end
 
     # Without a language the lemmas are grouped by the language that
     # attests each most, the passages carrying the spelling deciding the
     # order inside a group and the order of the groups.
+    # Noise is set aside, by rule, and the answer names what it set aside
+    # and why: a lemma the lemmatizer proposed for this spelling alone
+    # (automatic only, every attestation this spelling — ṯuluṯ for
+    # tulit); a lemma of another language with under one in twenty of its
+    # attestations here (tullo); a lemma that is itself a form of a lemma
+    # listed above it (fert, a form of fero). The rules apply only when a
+    # verified lemma heads the list, with a language named or not.
+    def test_noise_is_set_aside_by_rule_and_named
+      with_corpus do |catalog, fulltext|
+        result = form_of(catalog, fulltext).run("tulit", language: "lat")
+        lemmas = result.candidates.map(&:lemma)
+        %w[ṯuluṯ tullo fert].each { |junk| refute_includes lemmas, junk }
+        assert_includes lemmas, "tulo", "a silver lemma with spellings of its own stays"
+        note = result.notes.find { |line| line.start_with?("set aside") }
+        refute_nil note
+        assert_match(/ṯuluṯ \(automatic, this spelling only\)/, note)
+        assert_match(/tullo \(mostly another language/, note)
+        assert_match(/fert \(itself a form of fero\)/, note)
+        everywhere = form_of(catalog, fulltext).run("tulit").candidates.map(&:lemma)
+        %w[ṯuluṯ fert].each { |junk| refute_includes everywhere, junk }
+      end
+    end
+
     def test_without_a_language_the_lemmas_are_grouped_by_language
       with_corpus do |catalog, fulltext|
         groups = form_of(catalog, fulltext).run("tulit").by_language
         assert_equal %w[fin lat], groups.keys
         assert_equal %w[tulo fero fio tollo], groups.fetch("lat").map(&:lemma)
-        assert_equal %w[tuli tulla], groups.fetch("fin").map(&:lemma)
+        assert_equal %w[tuli tulla tullo], groups.fetch("fin").map(&:lemma),
+                     "with no language named, a lemma of Finnish is no stray"
       end
     end
 
@@ -127,6 +176,29 @@ module Query
       end
     end
 
+    # The published Greek, Old Norse and Old Irish tables answer beside the
+    # corpus (Query::PublishedFormLemma), each under its own language; an
+    # unbuilt one under its language's scope is named.
+    def test_the_published_greek_table_answers_with_its_word_class
+      with_corpus do |catalog, fulltext|
+        published = FakeShelf.new(resolver: FakeResolver.new([Nabu::Query::PublishedFormLemma::Row.new(
+          lemma: "λέγω", pos: "verb", count: 801
+        )]))
+        result = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext, published: published)
+                                    .run("ἔλεγε", language: "grc")
+        assert_equal([["λέγω", "verb", 801]], result.published.map { |p| [p.lemma, p.pos, p.count] })
+        assert_match(/grc/, result.published.first.table)
+        latin = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext, published: published)
+                                   .run("tulit", language: "lat")
+        assert_empty latin.published, "a Latin scope reads none of the three"
+
+        unbuilt = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext,
+                                          published: FakeShelf.new(resolver: nil, state: :unbuilt))
+                                     .run("ἔλεγε", language: "grc")
+        assert_match(/published Ancient Greek form–lemma table is unbuilt/, unbuilt.notes.join)
+      end
+    end
+
     FakeResolver = Struct.new(:rows) do
       def lookup(_form) = rows
     end
@@ -175,6 +247,17 @@ module Query
       passage(document(silver, "urn:s:lat"), 1, [%w[fero tulit]])
       (2..4).each { |n| passage(document(silver, "urn:s:lat#{n}"), 1, [%w[tulo tulit]]) }
       passage(document(silver, "urn:s:noise"), 1, [["[!]", "tulit"]])
+      passage(document(silver, "urn:s:tulo"), 1, [%w[tulo tulo]])
+      # Noise of three kinds (FormOf#drop_noise): a lemma a lemmatizer
+      # proposed for this one spelling only (an echo); a lemma of another
+      # language straying into Latin by one attestation; a form of fero
+      # standing as its own lemma.
+      passage(document(silver, "urn:s:echo"), 1, [%w[ṯuluṯ tulit]])
+      (1..30).each do |n|
+        passage(document(gold, "urn:t:stray#{n}", language: "fin"), 1, [%w[tullo tullo]], language: "fin")
+      end
+      passage(document(gold, "urn:t:stray"), 1, [%w[tullo tulit]])
+      passage(document(gold, "urn:t:fert"), 1, [%w[fert tulit]])
       (1..4).each do |n|
         passage(document(gold, "urn:t:fin#{n}", language: "fin"), 1, [%w[tuli tulit]], language: "fin")
       end

@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
+require "json"
 require_relative "../normalize"
+require_relative "../lemma_keys"
 require_relative "../taml"
 require_relative "../romanization_keys"
 require_relative "../lects"
@@ -152,8 +154,11 @@ module Nabu
       # its headword (MATCH_RULES) — the grouped overview's input
       # (Query::DefineGroups); +term+ is the word as typed, asterisk
       # stripped.
-      Lookup = Data.define(:entries, :overview, :total, :capped, :hints, :matches, :term) do
-        def initialize(hints: [], matches: [], term: nil, **) = super
+      # +lemma_bank+ is set on a Greek miss only: the Greek lemma bank's
+      # (LiGre) records of the typed word — the honest answer "the word is
+      # a known Greek lemma, no dictionary here has it" (Nabu::Ligre::Record).
+      Lookup = Data.define(:entries, :overview, :total, :capped, :hints, :matches, :term, :lemma_bank) do
+        def initialize(hints: [], matches: [], term: nil, lemma_bank: [], **) = super
       end
 
       # How a lookup reaches a headword, in the order the expansions run:
@@ -209,6 +214,9 @@ module Nabu
       # Latin-eligible query, and it folds/looks up in Latin.
       LILA_LANGUAGE = "lat"
 
+      # The LiGre lemma bank is Ancient Greek (Nabu::Ligre::LANGUAGE).
+      LIGRE_LANGUAGE = "grc"
+
       # The nabu-data form→lemma table is Sanskrit-only (P51-W6): expansion
       # fires only for a Sanskrit-eligible query, folded in san.
       FORM_LEMMA_LANGUAGE = "san"
@@ -251,12 +259,15 @@ module Nabu
       #   deterministic query-side transliteration (Tamil → ISO 15919,
       #   Nabu::Taml: முறம் → muṟam), scoped to those shelves alone.
       #   Joined to the direct hits.
-      # - FINAL_ALTERNATION: Hebrew script, on a MISS only — a word ending
-      #   in he retries with final aleph and the reverse (אכסדרה ↔
-      #   אכסדרא: Rabbinic Hebrew and Aramaic write the final -a both
-      #   ways, and the dictionaries file the word under one). A miss
-      #   only, because the alternation also joins different words
-      #   (מלכה 'queen' ≠ מלכא 'the king').
+      # - FINAL_ALTERNATION: Hebrew script — a word ending in he retries
+      #   with final aleph and the reverse (אכסדרה ↔ אכסדרא: Rabbinic
+      #   Hebrew and Aramaic write the final -a both ways, and the
+      #   dictionaries file the word under one). On a miss; and on a hit,
+      #   for the dictionaries that hold nothing under the typed spelling
+      #   (the Arukh files אכסדרא where Jastrow and Klein file אַכְסַדְרָה),
+      #   each such row saying the spelling that reached it. Never inside a
+      #   dictionary that answered, because the alternation also joins
+      #   different words (מלכה 'queen' ≠ מלכא 'the king').
       ROMANIZATION_FACET = "romanization"
       # The romanization-keyed facets, probed together, each with the words
       # its match note opens with: the dictionary's own romanization, and
@@ -272,6 +283,25 @@ module Nabu
       HEBREW = /\p{Hebrew}/
       FINAL_ALTERNATION = { "ה" => ["א", "final aleph for the final he"],
                             "א" => ["ה", "final he for the final aleph"] }.freeze
+      # const: the superscript homograph numerals stored keys carried (the
+      # Sefaria shelves, before their re-parse) — a notation, not a census.
+      SUPERSCRIPT_HOMOGRAPHS = %w[¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹].freeze
+      # const: the shelf languages whose entries list several spellings
+      # (Levy's two dictionaries and Krauss: heb and arc) — the languages
+      # #listed_spelling_rows scans, not a census.
+      SPELLING_LIST_LANGUAGES = %w[heb arc].freeze
+      # A citation's work-name token Lewis & Short writes ahead of the
+      # numbers ("Orat..3.36.145", "Rosc.28.77"; #candidate_forms).
+      WORK_TOKEN = /\A\p{L}+\.+(?=\d)/
+      # A Bekker page and column followed by the line ("1104a.3").
+      BEKKER_COLUMN = /\A(\d+[ab])\.\d+\z/
+      # One lemma-bank record as a reader line: "αὐτοκράτωρ, noun,
+      # masculine — <its address>" (the CLI and the assistant's tool).
+      def self.lemma_bank_line(record)
+        parts = [record.form, record.pos&.tr("_", " "), record.gender].compact
+        "#{parts.join(', ')} — #{record.ligre_id}"
+      end
+
       def self.sanskrit_stem_variants(term)
         word = Nabu::Normalize.nfc(term.to_s.strip).downcase
         return [] unless word.match?(SANSKRIT_IASTISH)
@@ -315,8 +345,13 @@ module Nabu
       # one indexed read; an absent or stale one falls back to the
       # whole-file resolver and leaves a hint on the Lookup. :auto reads the
       # instance's shelf; nil keeps the whole-file path (no hint).
+      # +ligre+ is the Greek lemma bank (Nabu::Ligre), the Greek twin of
+      # +lila+: :auto reads the precompiled Greek lane only (its whole
+      # dump takes about 8 s, so an unbuilt lane is skipped with a hint,
+      # never read whole on a card); nil turns the Greek fallback off.
       def initialize(catalog:, fulltext: nil, lila: :auto, form_lemma: :auto, verb_lemma: :auto,
-                     lects: :auto, scan_anchors: nil, ranking: DefineRanking.default, form_tables: :auto)
+                     lects: :auto, scan_anchors: nil, ranking: DefineRanking.default, form_tables: :auto,
+                     ligre: :auto)
         @catalog = catalog
         @form_tables = form_tables
         @hints = []
@@ -325,6 +360,7 @@ module Nabu
         @reflex_views = ReflexViews.new(catalog: catalog, fulltext: fulltext)
         @etymons = EtymonAscent.new(catalog: catalog)
         @lila = lila
+        @ligre = ligre
         @form_lemma = form_lemma
         @verb_lemma = verb_lemma
         @lects = lects
@@ -354,6 +390,11 @@ module Nabu
       # note. A miss that LiLa cannot map, or a canonical form still absent
       # from the shelf, stays an honest miss.
       #
+      # The Greek twin: a Greek-script miss retries through the LiGre lemma
+      # bank's written variants the same way ("via LiGre: ἀπεννέπω →
+      # ἀπενέπω"); a word the bank knows and no dictionary holds returns no
+      # entries and the bank's record on +lemma_bank+.
+      #
       # +facets+ ({facet name => pattern}, AND'd) narrows every lookup —
       # direct and fallback alike — to entries the entry facet surface tags
       # (#entry_facet_in): `define 仏 --facet domain=Buddhism`.
@@ -379,9 +420,17 @@ module Nabu
         term = lemma.to_s.strip
         recon_only = term.start_with?("*")
         bare = term.delete_prefix("*")
-        variants = Nabu::Normalize.query_forms(bare)
+        # The one lemma fold (LemmaKeys.query_variants): the generic folds
+        # of the word as typed, plus — for a Tibetan lemma typed with its
+        # closing tsheg — those of the citation form the shelves store.
+        variants = Nabu::LemmaKeys.query_variants(bare)
         return empty if variants.first.strip.empty?
 
+        # A Hebrew-script word also reaches the keys a library parsed before
+        # the Sefaria shelves dropped the superscript homograph numeral from
+        # their fold (BDB's father keyed "אב²"); the same word, its numeral
+        # display only.
+        variants += variants.product(SUPERSCRIPT_HOMOGRAPHS).map(&:join) if bare.match?(HEBREW)
         rules = {}
         note_rule(rules, variants, :exact)
 
@@ -423,16 +472,19 @@ module Nabu
         matched = {}
         spelled = {}
         rows = join_script_keys(rows, bare, matched, spelled, **scope) unless recon_only
+        rows += alternation_joins(rows, bare, matched, spelled, **scope) unless recon_only || rows.empty?
         typed = bare
         via = {}
         if rows.empty?
           return empty if recon_only # the reconstruction shelves are not LiLa's domain
 
-          rows = final_alternation_rows(bare, matched, spelled, **scope)
+          rows = listed_spelling_rows(bare, matched, spelled, **scope)
+          rows = final_alternation_rows(bare, matched, spelled, **scope) if rows.empty?
           rows, via, bare = lila_rows(term, **scope) if rows.empty?
+          rows, via, bare, known = ligre_rows(term, **scope) if rows.empty?
         end
         rows += kin_rows(variants, rows, rules, **scope) if lang && !recon_only
-        return empty if rows.empty?
+        return empty.with(lemma_bank: known || []) if rows.empty?
 
         rows = rows.reject { |row| exclude_license.include?(row.fetch(:license_class)) } unless exclude_license.empty?
         return empty if rows.empty?
@@ -564,7 +616,7 @@ module Nabu
         # standard dictionary's main entry, never a supplement's editorial
         # opening (Toller's "Add: , cynig (-eg)" for cyning).
         pairs.uniq.group_by(&:last).each_with_object({}) do |(language, group), out|
-          folded = group.to_h { |lemma, _| [Nabu::Normalize.search_form(lemma, language: language), lemma] }
+          folded = group.to_h { |lemma, _| [Nabu::LemmaKeys.fold(lemma, language: language), lemma] }
           ranked_glosses(gloss_rows(folded.keys, language), folded) { |lemma, gloss| out[[lemma, language]] = gloss }
           kin_glosses(folded.reject { |_, lemma| out.key?([lemma, language]) }, language, out)
         end
@@ -778,7 +830,7 @@ module Nabu
           # The via-LiLa provenance rides the displayed headword (the fenced
           # CLI/MCP renderers print it as-is), so `define eclypsans` reads
           # "via LiLa: eclypsans → eclipsans — A Latin Dictionary …".
-          headword: via_lila ? "via LiLa: #{via_lila}" : base_headword,
+          headword: via_lila ? "via #{via_bank(via_lila)}: #{via_lila}" : base_headword,
           key_raw: row.fetch(:key_raw),
           gloss: row.fetch(:gloss), body: row.fetch(:body),
           license: row.fetch(:license), license_class: row.fetch(:license_class),
@@ -893,6 +945,35 @@ module Nabu
         [rows.uniq { |row| row.fetch(:entry_row_id) }, via, seen.values.first || term]
       end
 
+      # The Greek twin of #lila_rows (LiGre, the Greek lemma bank): a
+      # Greek-script miss whose spelling is a written variant of a bank
+      # lemma is looked up under the lemma's citation form. Returns [rows,
+      # {entry_row_id => via note}, the first citation form, the bank's
+      # records of the typed word (the miss answer when no row is found)].
+      def ligre_rows(term, lang:, lect: nil, facets: nil, dictionary: nil)
+        return [[], {}, term, []] unless grc_eligible?(lang) && greek_script?(term)
+
+        resolver = ligre or return [[], {}, term, []]
+        records = resolver.lookup(term)
+        term_key = Nabu::Ligre.fold(term)
+        canonicals = records.map(&:form).uniq { |form| Nabu::Ligre.fold(form) }
+                                        .reject { |form| Nabu::Ligre.fold(form) == term_key }
+        via = {}
+        rows = canonicals.flat_map do |canonical|
+          found = entry_rows(Nabu::Normalize.query_forms(canonical), lang: LIGRE_LANGUAGE, limit: nil,
+                                                                     recon_only: false, lect: lect, facets: facets,
+                                                                     dictionary: dictionary)
+          found.reject { |row| via.key?(row.fetch(:entry_row_id)) }.each do |row|
+            via[row.fetch(:entry_row_id)] = "#{term} → #{canonical}"
+          end
+        end
+        [rows.uniq { |row| row.fetch(:entry_row_id) }, via, canonicals.first || term, records]
+      end
+
+      # Which lemma bank a via note came through: the Greek bank's notes
+      # are written in Greek letters, LiLa's in Latin ones.
+      def via_bank(note) = note.match?(/\p{Greek}/) ? "LiGre" : "LiLa"
+
       # -- script keys (the class note's three lanes) ------------------------------
 
       # The direct +rows+ joined by what the romanization keys and the
@@ -990,6 +1071,63 @@ module Nabu
         @romanization_keys
       end
 
+      # A Hebrew-script miss reaching an entry by another of the spellings
+      # it lists (its "heads" annotation: Levy's and Krauss's entries name
+      # every spelling, the first alone being the headword key — Krauss's
+      # איפטיא, איפטייא, איפטייאה). The typed word is matched unpointed
+      # against the listed spellings, whole; the scan reads the Hebrew and
+      # Aramaic shelves' annotations on a miss only. [] when nothing lists it.
+      def listed_spelling_rows(term, matched, spelled, **scope)
+        return [] unless term.match?(HEBREW) && annotations_column?
+
+        bare = Nabu::Normalize.nfc(term.unicode_normalize(:nfd).gsub(/\p{Mn}/, ""))
+        quoted = JSON.generate(bare)
+        ids = @catalog[:dictionary_entries]
+              .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
+              .where(Sequel[:dictionaries][:language] => SPELLING_LIST_LANGUAGES)
+              .where(Sequel.like(Sequel[:dictionary_entries][:annotations_json],
+                                 "%#{@catalog[:dictionary_entries].escape_like(quoted)}%"))
+              .select_map([Sequel[:dictionary_entries][:id], Sequel[:dictionary_entries][:annotations_json]])
+              .select { |_, json| Array(JSON.parse(json)["heads"]).include?(bare) }
+              .map(&:first)
+        return [] if ids.empty?
+
+        rows = entry_rows(nil, ids: ids, limit: nil, **scope)
+        rows.each do |row|
+          matched[row.fetch(:entry_row_id)] = "matched by #{bare}, one of the spellings the entry lists"
+          spelled[row.fetch(:entry_row_id)] = bare
+        end
+        rows
+      end
+
+      def annotations_column?
+        if @annotations_column.nil?
+          @annotations_column = @catalog.schema(:dictionary_entries).any? do |name, _|
+            name == :annotations_json
+          end
+        end
+        @annotations_column
+      end
+
+      # On a hit, the final he/aleph alternation's rows from the
+      # dictionaries that hold nothing under the typed spelling (class
+      # note, FINAL_ALTERNATION); their notes join +matched+/+spelled+.
+      def alternation_joins(rows, term, matched, spelled, **scope)
+        return [] unless term.match?(HEBREW)
+
+        answered = rows.to_set { |row| row.fetch(:dictionary_slug) }
+        notes = {}
+        spellings = {}
+        joined = final_alternation_rows(term, notes, spellings, **scope)
+                 .reject { |row| answered.include?(row.fetch(:dictionary_slug)) }
+        joined.each do |row|
+          id = row.fetch(:entry_row_id)
+          matched[id] = notes.fetch(id)
+          spelled[id] = spellings.fetch(id)
+        end
+        joined
+      end
+
       # A Hebrew-script miss retried with the final he/aleph alternated
       # (FINAL_ALTERNATION); +matched+ gains the note. [] when the term is
       # not Hebrew script, ends in neither letter, or the other spelling
@@ -1072,6 +1210,33 @@ module Nabu
       # `define <form>` carries no language) or --lang names Latin.
       def lat_eligible?(lang)
         lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).include?(LILA_LANGUAGE)
+      end
+
+      # LiGre is Greek-only: the lat_eligible? shape for grc.
+      def grc_eligible?(lang)
+        lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).include?(LIGRE_LANGUAGE)
+      end
+
+      # Greek letters (with their marks), nothing of another script.
+      def greek_script?(term)
+        term.to_s.match?(/\p{Greek}/) && !term.to_s.match?(/[^\p{Greek}\P{L}]/)
+      end
+
+      # The Greek bank through its precompiled lane only (class note on
+      # +ligre+): a lane not fresh is skipped with one honest line.
+      def ligre
+        return @ligre unless @ligre == :auto
+
+        shelf = form_tables
+        @ligre = if shelf.nil?
+                   Nabu::Ligre.load_default
+                 else
+                   shelf.resolver(LIGRE_LANGUAGE).tap do |table|
+                     state = table ? :fresh : shelf.status(LIGRE_LANGUAGE)
+                     @hints << FormTables.unbuilt_skip_hint(LIGRE_LANGUAGE, state) unless %i[fresh
+                                                                                             no_source].include?(state)
+                   end
+                 end
       end
 
       # Feature-detect + memoize the resolver (class note). :auto loads it from
@@ -1185,7 +1350,7 @@ module Nabu
         paged = paged?(entry_row_id)
         editions = paged ? @page[:editions] : {}
         existing = paged ? @page[:existing] : nil
-        rows.map do |row|
+        with_previous(rows).map do |row|
           resolved = resolve(row, editions, existing: existing)
           scan = @scan_resolver.anchor(row.fetch(:label)) if resolved.nil? && @scan_resolver
           seq = row[:sense_seq]
@@ -1248,8 +1413,13 @@ module Nabu
         # work reference there names an abstract work, not a show-able doc.
         return document_urn?(work) ? edition_urns.first : nil if citation.nil?
 
-        candidates = candidate_forms(work, citation).flat_map do |form|
-          edition_urns.map { |urn| "#{urn}:#{form}" }
+        # Every form in the original-language editions before any form in
+        # an English translation: a lexicon cites the source text, so a
+        # translation answers only when no original edition holds the place.
+        forms = candidate_forms(work, citation, previous: row[:previous])
+        originals, translations = edition_urns.partition { |urn| !translation?(urn) }
+        candidates = [originals, translations].flat_map do |urns|
+          forms.flat_map { |form| urns.map { |urn| "#{urn}:#{form}" } }
         end
         existing ||= @catalog[:passages]
                      .where(urn: candidates, withdrawn: false)
@@ -1279,10 +1449,57 @@ module Nabu
       # variant of the citation_forms fallback, tried in order so an exact
       # verse always wins). CTS works keep the classical chapter/section
       # fallback.
-      def candidate_forms(work, citation)
-        return citation_forms(citation) unless document_urn?(work)
+      #
+      # A CTS work's candidates, in order (each tried in every edition
+      # before the next; the exact form first, so an edition that holds the
+      # cited passage always wins), read from a study of the citations
+      # that named a held work and still missed:
+      # - the citation, then its chapter/section fallback (#citation_forms);
+      # - its first section: a chapter cited where the edition numbers
+      #   sections (Th. 4.87 → 4.87.1; Livy, Cicero's letters, Plutarch);
+      # - a continuation: a citation with fewer parts than the previous one
+      #   of the same work in the entry continues it ("Hdt. 7.134, cf. 137"
+      #   → 7.137; "Il. 5.34, 402" → 5.402), and its first section;
+      # - the reference without a work-name token Lewis & Short writes into
+      #   it ("Orat..3.36.145" → 3.36.145);
+      # - a Bekker reference's page and column without the line (Arist.
+      #   1104a3 → 1104a), for an edition divided by column.
+      def candidate_forms(work, citation, previous: nil)
+        return [citation, *%w[a b c d].map { |pada| "#{citation}#{pada}" }] if document_urn?(work)
 
-        [citation, *%w[a b c d].map { |pada| "#{citation}#{pada}" }]
+        continued = continuation(citation, previous)
+        stripped = citation.sub(WORK_TOKEN, "")
+        stripped = nil if stripped == citation || stripped.empty?
+        forms = citation_forms(citation) + ["#{citation}.1"]
+        forms += [continued, "#{continued}.1"] if continued
+        forms += citation_forms(stripped) + ["#{stripped}.1"] if stripped
+        forms += [citation, continued, stripped].compact.filter_map { |form| form[BEKKER_COLUMN, 1] }
+        forms.uniq
+      end
+
+      # +citation+ continued from +previous+ (the prior citation of the same
+      # work in the entry) when it has fewer parts: the previous one's
+      # leading parts stand before it. nil otherwise.
+      def continuation(citation, previous)
+        return nil if previous.nil?
+
+        parts = citation.split(".")
+        before = previous.split(".")
+        return nil unless parts.length < before.length && citation.match?(/\A[\d.]+[a-z]?\z/)
+
+        (before.first(before.length - parts.length) + parts).join(".")
+      end
+
+      # +rows+ (one entry's citations in order) each with :previous, the
+      # citation of the last earlier row citing the same work.
+      def with_previous(rows)
+        last = {}
+        rows.map do |row|
+          work = row[:cts_work]
+          merged = row.merge(previous: work && last[work])
+          last[work] = row[:citation] if work && row[:citation]
+          merged
+        end
       end
 
       # The citation as cited, then — for 3+-part citations — the classical
@@ -1305,13 +1522,22 @@ module Nabu
       def editions_of(work)
         return @catalog[:documents].where(urn: work, withdrawn: false).select_map(:urn) if document_urn?(work)
 
-        @catalog[:documents]
-          .where(Sequel.like(:urn, "#{work.gsub(/[%_]/) { |ch| "\\#{ch}" }}.%"))
-          .where(withdrawn: false)
-          .select_map(%i[urn language])
-          .sort_by { |urn, language| [language == "eng" ? 1 : 0, urn] }
-          .map(&:first)
+        rows = @catalog[:documents]
+               .where(Sequel.like(:urn, "#{work.gsub(/[%_]/) { |ch| "\\#{ch}" }}.%"))
+               .where(withdrawn: false)
+               .select_map(%i[urn language])
+        ordered_editions(rows)
       end
+
+      # Edition urns, original language first then urn order; the English
+      # translations among them are remembered (#translation?).
+      def ordered_editions(rows)
+        @translations ||= Set.new
+        rows.each { |urn, language| @translations << urn if language == "eng" }
+        rows.sort_by { |urn, language| [language == "eng" ? 1 : 0, urn] }.map(&:first)
+      end
+
+      def translation?(urn) = @translations&.include?(urn) || false
     end
   end
 end

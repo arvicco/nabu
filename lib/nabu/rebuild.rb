@@ -449,6 +449,19 @@ module Nabu
       profile.measure(scope: RebuildProfile::CORPUS, stage: :tier_runs) do
         Store::TierRuns.rebuild!(catalog: db)
       end
+      # The distinct findspot texts of the id-less documents
+      # (Store::FindspotTexts): what the place card's unlinked tail reads.
+      progress&.stage("findspot texts")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :findspot_texts) do
+        Store::FindspotTexts.rebuild!(catalog: db)
+      end
+      # Each source's words per language and the copy runs the word
+      # commands leave out (Store::SourceWords), off the tier runs just
+      # built and the index.
+      progress&.stage("source words")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :source_words) do
+        Store::SourceWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
+      end
       # P70-3b (the derivability contract): the links instrument is DERIVED —
       # every slug-scoped reference producer (the sync-time lane replayed
       # over the re-minted catalog) re-runs, and every CHEAP batch scope

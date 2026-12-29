@@ -53,6 +53,16 @@ module Nabu
         Query::TierScope.scoped_sources(scope, resolve(@registry).tier_slugs("print"), lane_slugs, sources)
       end
 
+      # The scoped lane's read as its run keywords ({ sources:,
+      # exclude_sources: }, TierScope.scoped_read): a core read of a lane
+      # holding print sources leaves those out rather than naming every
+      # core source.
+      def tier_lane_read(scope, lane_slugs, sources)
+        return { sources: sources, exclude_sources: [] } unless scope
+
+        Query::TierScope.scoped_read(scope, resolve(@registry).tier_slugs("print"), lane_slugs, sources)
+      end
+
       # The tier facts a lane's payload carries (render_search's +tier+):
       # the tier read, the searched clause, the unbounded note, and — on a
       # short page with no named source — the pointer when +probe+ (called

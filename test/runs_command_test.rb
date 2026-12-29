@@ -249,6 +249,16 @@ class RunsCommandTest < Minitest::Test
     ENV[name] = original
   end
 
+  # The help describes the crawl's end-of-run load by today's rule: the
+  # backlog decides (disk beyond the loaded), not what this run added.
+  def test_runs_start_help_names_the_backlog_rule_for_the_crawls_load
+    out, = run_cli(%w[runs help start])
+    assert_match(/holds more of SLUG than\s+the library has loaded/, out)
+    assert_match(/whatever this run added/, out)
+    refute_match(/ends having added payloads/, out)
+    assert_match(/loads between\s+slices/, out, "the periodic load is described")
+  end
+
   def test_runs_start_load_detaches_the_load_and_lists_its_card
     with_cards_env do |config, cards|
       with_source(config)
@@ -595,6 +605,31 @@ class RunsCommandTest < Minitest::Test
       row = JSON.parse(out)
       assert_equal [4, true, nil, "bin/nabu runs start load quiet"],
                    row.values_at("unloaded", "unloaded_exact", "last_load_at", "load_command")
+    end
+  end
+
+  # A registered source that paces its own fetch outside the paced-crawl
+  # declaration is no row the runner can run, but it is a known paced
+  # long run: it closes the roster in a block of its own, with its reason
+  # and the command that reads it.
+  def test_runs_roster_names_the_paced_sources_not_runnable_here
+    with_cards_env do |config, _cards|
+      with_roster_sources(config)
+      File.write(config.sources_path, "nb-no:\n  adapter: TestAdapter\n", mode: "a")
+
+      out, err, status = with_control_seams([]) { with_config(config) { run_cli(%w[runs roster]) } }
+      assert_nil status, err
+      assert_match(%r{^paced, not runnable here — each paces its own fetch, read by `bin/nabu sync SLUG`:$}, out)
+      assert_match(/^  nb-no +#{Regexp.escape(Nabu::Ops::RunRoster::OFF_RAIL.fetch('nb-no'))}$/, out)
+      refute_match(/^  lotsawa-house /, out, "only registered sources are named")
+
+      detail, = with_control_seams([]) { with_config(config) { run_cli(%w[runs roster --detail]) } }
+      assert_match(/^  nb-no +/, detail)
+
+      _out, err, status = with_config(config) { run_cli(%w[runs roster nb-no]) }
+      assert_equal 1, status
+      assert_match(%r{nb-no paces its own fetch, off the paced-crawl runner: .* — read it with `bin/nabu sync nb-no`},
+                   err)
     end
   end
 

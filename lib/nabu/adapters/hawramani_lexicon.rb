@@ -93,12 +93,13 @@ module Nabu
     # component asked once), SLICE posts a sync, held = entries/<post>.
     # Paced at DELAY = 5 s (robots.txt names no delay). Ledgered in
     # .hawramani-lexicon-crawl.json and never re-asked: 403/404/410
-    # ("denied"), a 200 that is not an entry post ("no-entry" — a
-    # maintenance or challenge page), a timeout after the retries
-    # ("timeout-stuck"). A 5xx is the engine's unserved rule: asked once
-    # more, recorded with status and date, asked again at the next sync
-    # (the old "server-error" class hands its ids to that record). A held
-    # post is never re-fetched.
+    # ("denied"), a timeout after the retries ("timeout-stuck"; the 37 of
+    # the first read are re-asked once, STUCK_RELEASE). A 5xx, or a 200
+    # that is not an entry post (a maintenance or challenge page), is the
+    # engine's unserved rule: asked once more, recorded with status and
+    # date, asked again at the next sync (the old "server-error" and
+    # "no-entry" classes hand their ids to that record). A held post is
+    # never re-fetched.
     #
     # == Documents and entries
     #
@@ -161,10 +162,15 @@ module Nabu
       # A re-read index page listing fewer headwords than this share of the
       # held page's is a broken page, never a dictionary that shrank.
       INDEX_FLOOR = 0.9
+      # A 200 that is not an entry post (a maintenance or challenge page —
+      # WordPress answers a post it does not have with a 404) is no verdict
+      # on a listed post: it is the engine's unserved rule, asked again at
+      # the next sync. The old "no-entry" class, ledgered for good before
+      # this rule, hands its ids to that record (unserved_from).
       ENTRY_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "entries", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: NO_ENTRY, timeout: STUCK },
-        subclasses: { timeout: [SERVER_ERROR] }, unserved_from: [SERVER_ERROR],
+        subclasses: { timeout: [SERVER_ERROR] }, unserved_from: [SERVER_ERROR, NO_ENTRY],
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
         schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 8, stop_after_zero_slices: 1)
@@ -173,6 +179,16 @@ module Nabu
       DENIED_STATUSES = [403, 404, 410].freeze
       SERVER_ERRORS = (500..599).to_a.freeze
       ENTRY_MARK = 'class="dictionary-entry-content"'
+      # The one-time release (PacedCrawl::Release) of the posts ledgered
+      # "timeout-stuck": a timeout after the retries says nothing about the
+      # post (37 on the live ledger, 2026-12-21, beside 70,387 held — the
+      # site answered the rest). Run once under its marker: the next sync
+      # asks them again in census order; one that times out again is
+      # ledgered again and stays.
+      STUCK_RELEASE = Nabu::PacedCrawl::Release.new(
+        name: "timeout-stuck-2026-12", ledger_class: STUCK, select: ->(_id) { true },
+        note: "re-asking %<count>d posts ledgered timeout-stuck"
+      )
       UNRESERVED = /[A-Za-z0-9\-._~]/
 
       # One component dictionary of the site. +upstream+ is the site's own
@@ -478,7 +494,7 @@ module Nabu
       def entry_crawl(workdir, progress: nil)
         Nabu::PacedCrawl::Engine.new(
           spec: ENTRY_CRAWL.with(delay: @delay, slice: @slice, timeout_backoff: @timeout_backoff),
-          dir: workdir, progress: progress, sleeper: @sleeper,
+          dir: workdir, progress: progress, sleeper: @sleeper, releases: [STUCK_RELEASE],
           universe: -> { universe(workdir) },
           held: ->(id) { File.file?(entry_path(workdir, id)) },
           fetch_one: ->(id) { fetch_entry!(workdir, id) }
@@ -619,8 +635,8 @@ module Nabu
       end
 
       # One GET → a PacedCrawl::Outcome: :ok (the post held), :denied (a
-      # refusal), :empty (a 200 that is not an entry post — no-entry),
-      # :timeout (transport timeout), :unserved (a 5xx).
+      # refusal), :timeout (transport timeout), :unserved (a 5xx, or a 200
+      # that is not an entry post — a maintenance page).
       def fetch_entry!(workdir, id)
         response, = Nabu::RedirectFollow.get(
           format(POST_URL, id), http: @http, error: Nabu::FetchError,
@@ -631,7 +647,7 @@ module Nabu
         return outcome(:unserved, response) if SERVER_ERRORS.include?(response.status)
 
         body = response.body.to_s.b
-        return outcome(:empty, response) unless body.include?(ENTRY_MARK) && body.include?("postid-")
+        return outcome(:unserved, response) unless body.include?(ENTRY_MARK) && body.include?("postid-")
 
         store!(entry_path(workdir, id), body)
         outcome(:ok, response)

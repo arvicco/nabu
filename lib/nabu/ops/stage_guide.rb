@@ -313,6 +313,10 @@ module Nabu
             "Builds the search index from scratch over every live passage — folded text, lemma postings, " \
             "fuzzy trigrams, character and sign coverage, alignment references, the reflex closure — " \
             "everything `nabu search` and the desks look up."
+      stage :lemma_totals, "lemma totals",
+            "Re-sums the gold and silver lemma totals of every language from the search index's lemma " \
+            "frequencies, so `vocab`, the language cards and the `list` census read one small table instead " \
+            "of adding up the whole frequency table at each call."
       stage :lemma_rollups, "lemma rollups",
             "Re-aggregates lemma attestations by language, century, grade and source — the precompiled " \
             "tables behind `nabu lemma` and `language --curve/--mixing`."
@@ -338,6 +342,14 @@ module Nabu
             "concordances and the other search lanes read one index tier — the core or the printed books of " \
             "1500–1800 — by id ranges instead of reading the other tier's matches; passages added since are " \
             "filtered as they are read."
+      stage :findspot_texts, "findspot texts",
+            "Files the distinct findspot texts of the documents that carry no gazetteer number, with how many " \
+            "documents of each source carry each, so the place card counts the documents whose findspot names " \
+            "the place without reading every findspot; a source changed since is read as it stands."
+      stage :source_words, "source words",
+            "Counts each source's words per language off the search index, and files the passages that copy " \
+            "a text held elsewhere (another edition of a work, a treebank's copy of a sentence), so `freq`, " \
+            "`collocates --words` and `entity` give a language's exact size and count each text once."
       stage :form_tables, "form tables",
             "Parses the Sanskrit form-to-lemma file and the LiLa Latin lemma bank into indexed lookup tables, " \
             "so `define` answers an inflected Sanskrit form or a Latin spelling variant without reading either " \

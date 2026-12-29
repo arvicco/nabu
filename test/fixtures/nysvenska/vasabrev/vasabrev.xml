@@ -1,0 +1,107 @@
+<corpus id="vasabrev">
+<text title="Konung Gustaf den förstes registratur del 1" published="1861" datefrom="15210101" dateto="15241231" timefrom="000000" timeto="235959">
+<paragraph>
+<sentence id="c3b96ad7-c3bbf030">
+<w pos="NN" msd="NN.NEU.SIN.IND.NOM" posset="|" lemma="|" lex="|" dalinlex="|dalinm--qvittobref..nn.1|" saldo="|" prefix="|" suffix="|" ref="01" dephead="" deprel="ROOT">Qvittobref</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|på|" lex="|på..pp.1|" dalinlex="|dalinm--på..pp.1|" saldo="|på..1|" prefix="|" suffix="|" ref="02" dephead="01" deprel="TA">på</w>
+<w pos="NN" msd="NN.UTR.SIN.DEF.NOM" posset="|NN|" lemma="|uppbörd|" lex="|uppbörd..nn.1|" dalinlex="|dalinm--uppbörd..nn.1|" saldo="|uppbörd..1|" prefix="|upp..ab.1|" suffix="|börd..nn.1|" ref="03" dephead="02" deprel="HD">uppbörden</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|till|" lex="|till..pp.1|" dalinlex="|dalinm--till..pp.1|" saldo="|till..1|" prefix="|" suffix="|" ref="04" dephead="01" deprel="RA">till</w>
+<w pos="PM" msd="PM.NOM" posset="|PM|" lemma="|Nils|" lex="|Nils..pm.1|" dalinlex="|" saldo="|Nils..1|" prefix="|" suffix="|" ref="05" dephead="07" deprel="DT">Nils</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|swedbergm--war..nn.1|" saldo="|" prefix="|" suffix="|" ref="06" dephead="05" deprel="HD">War</w>
+<w pos="NN" msd="NN.NEU.SIN.IND.NOM" posset="|NN|" lemma="|gli|" lex="|gli..nn.1|" dalinlex="|dalinm--gli..nn.1|" saldo="|gli..1|gli..2|" prefix="|" suffix="|" ref="07" dephead="04" deprel="PA">gli</w>
+<w pos="MID" msd="MID" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="08" dephead="01" deprel="IK">,</w>
+<w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|NN|" lemma="|fogde|" lex="|fogde..nn.1|" dalinlex="|dalinm--fogde..nn.1|" saldo="|fogde..1|" prefix="|" suffix="|" ref="09" dephead="01" deprel="AN">fogde</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|i|" lex="|i..pp.1|" dalinlex="|dalinm--i..pp.2|dalinm--i..nn.1|" saldo="|i..2|" prefix="|" suffix="|" ref="10" dephead="09" deprel="ET">i</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="11" dephead="10" deprel="PA">Upland</w>
+<w pos="MAD" msd="MAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="12" dephead="01" deprel="IP">.</w>
+</sentence>
+</paragraph>
+<paragraph>
+<sentence id="c3ef7718-c348dd1e">
+<w pos="PP" msd="PP" posset="|PP|" lemma="|efter|" lex="|efter..pp.1|" dalinlex="|dalinm--efter..pp.1|dalinm--efter..nn.2|" saldo="|efter..1|efter..2|" prefix="|" suffix="|" ref="01" dephead="" deprel="ROOT">Efter</w>
+<w pos="DT" msd="DT.NEU.SIN.DEF" posset="|DT|PN|" lemma="|en|den|" lex="|en..al.1|den..pn.1|" dalinlex="|dalinm--det..kn.2|dalinm--det..ab.1|dalinm--d..nn.1|" saldo="|den..1|en..2|den..2|" prefix="|" suffix="|" ref="02" dephead="01" deprel="PA">det</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|i|" lex="|i..pp.1|" dalinlex="|dalinm--i..pp.2|dalinm--i..nn.1|" saldo="|i..2|" prefix="|" suffix="|" ref="03" dephead="02" deprel="RA">i</w>
+<w pos="JJ" msd="JJ.AN" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="04" dephead="05" deprel="AT">k.</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="05" dephead="03" deprel="PA">Kammar-Archivet</w>
+<w pos="MID" msd="MID" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="06" dephead="02" deprel="IK">,</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|bland|" lex="|bland..pp.1|" dalinlex="|dalinm--bland..pp.1|dalinm--bland..nn.2|" saldo="|bland..1|" prefix="|" suffix="|" ref="07" dephead="15" deprel="RA">bland</w>
+<w pos="DT" msd="DT.UTR.SIN.IND" posset="|DT|" lemma="|en|" lex="|en..al.1|" dalinlex="|dalinm--en..nn.3|dalinm--en..nn.2|dalinm--en..nn.1|dalinm--en..ab.4|dalinm--e..nn.1|" saldo="|den..1|en..2|" prefix="|" suffix="|" ref="08" dephead="10" deprel="DT">en</w>
+<w pos="JJ" msd="JJ.KOM.UTR+NEU.SIN+PLU.IND+DEF.NOM" posset="|JJ|" lemma="|liten|" lex="|liten..av.1|" dalinlex="|dalinm--mindre..av.1|" saldo="|liten..1|" prefix="|" suffix="|" ref="09" dephead="10" deprel="AT">mindre</w>
+<w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|NN|" lemma="|samling|" lex="|samling..nn.1|" dalinlex="|dalinm--samling..nn.1|" saldo="|samling..1|samling..2|samling..3|samling..4|samling..5|" prefix="|" suffix="|" ref="10" dephead="11" deprel="DT">samling</w>
+<w pos="NN" msd="NN.NEU.PLU.IND.NOM" posset="|" lemma="|" lex="|" dalinlex="|dalinm--bref..nn.1|" saldo="|" prefix="|" suffix="|" ref="11" dephead="07" deprel="PA">bref</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|från|" lex="|från..pp.1|" dalinlex="|dalinm--från..pp.1|" saldo="|från..1|" prefix="|" suffix="|" ref="12" dephead="11" deprel="ET">från</w>
+<w pos="JJ" msd="JJ.AN" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="13" dephead="14" deprel="DT">k.</w>
+<w pos="PM" msd="PM.NOM" posset="|PM|" lemma="|Gustaf|" lex="|Gustaf..pm.1|" dalinlex="|" saldo="|Gustaf..1|" prefix="|" suffix="|" ref="14" dephead="12" deprel="PA">Gustaf</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|i|" lex="|i..pp.1|" dalinlex="|dalinm--i..pp.2|dalinm--i..nn.1|" saldo="|i..2|" prefix="|" suffix="|" ref="15" dephead="02" deprel="AN">I</w>
+<w pos="JJ" msd="JJ.POS.UTR+NEU.PLU.IND+DEF.NOM" posset="|JJ|" lemma="|befintlig|" lex="|befintlig..av.1|" dalinlex="|dalinm--befintlig..av.1|" saldo="|befintlig..1|" prefix="|" suffix="|" ref="16" dephead="17" deprel="CJ">befintliga</w>
+<w pos="MID" msd="MID" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="17" dephead="20" deprel="AT">,</w>
+<w pos="AB" msd="AB.POS" posset="|AB|" lemma="|mycket|" lex="|mycket..ab.1|" dalinlex="|" saldo="|mycket..1|mycket..2|" prefix="|" suffix="|" ref="18" dephead="19" deprel="AA">mycket</w>
+<w pos="PC" msd="PC.PRF.UTR+NEU.PLU.IND+DEF.NOM" posset="|VB|" lemma="|skada|" lex="|skada..vb.1|" dalinlex="|dalinm--skada..vb.1|" saldo="|skada..1|skada..4|" prefix="|" suffix="|" ref="19" dephead="17" deprel="CJ">skadade</w>
+<w pos="NN" msd="NN.NEU.SIN.DEF.NOM" posset="|NN|" lemma="|original|" lex="|original..nn.1|" dalinlex="|" saldo="|original..1|original..2|" prefix="|" suffix="|" ref="20" dephead="15" deprel="PA">originalet</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|på|" lex="|på..pp.1|" dalinlex="|dalinm--på..pp.1|" saldo="|på..1|" prefix="|" suffix="|" ref="21" dephead="20" deprel="ET">på</w>
+<w pos="NN" msd="NN.NEU.PLU.IND.NOM" posset="|NN|" lemma="|papper|" lex="|papper..nn.1|" dalinlex="|dalinm--papper..nn.1|" saldo="|papper..1|papper..2|" prefix="|" suffix="|" ref="22" dephead="21" deprel="PA">papper</w>
+<w pos="MAD" msd="MAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="23" dephead="01" deprel="IP">.</w>
+</sentence>
+</paragraph>
+<paragraph>
+<sentence id="c360fd75-c33a6c8d">
+<w pos="PAD" msd="PAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="01" dephead="13" deprel="IR">[</w>
+<w pos="PN" msd="PN.UTR.SIN.DEF.SUB" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="02" dephead="13" deprel="SS">Jak</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="03" dephead="02" deprel="ET">Göstaff</w>
+<w pos="PAD" msd="PAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="04" dephead="06" deprel="DT">]</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="05" dephead="04" deprel="HD">Erichson</w>
+<w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|NN|" lemma="|j|" lex="|j..nn.1|" dalinlex="|dalinm--j..nn.2|dalinm--j..nn.1|" saldo="|j..1|" prefix="|" suffix="|" ref="06" dephead="07" deprel="DT">j</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="07" dephead="03" deprel="HD">Rybboholm</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="08" dephead="03" deprel="HD">Swerigis</w>
+<w pos="PM" msd="PM.GEN" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="09" dephead="03" deprel="HD">Riigis</w>
+<w pos="NN" msd="NN.NEU.SIN.IND.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="10" dephead="03" deprel="HD">forstande</w>
+<w pos="PAD" msd="PAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="11" dephead="13" deprel="IC">[</w>
+<w pos="PN" msd="PN.NEU.SIN.DEF.SUB+OBJ" posset="|" lemma="|" lex="|" dalinlex="|dalinm--re..nn.1|" saldo="|" prefix="|" suffix="|" ref="12" dephead="13" deprel="SS">re</w>
+<w pos="VB" msd="VB.PRS.AKT" posset="|" lemma="|" lex="|" dalinlex="|swedbergm--giör..vb.1|" saldo="|" prefix="|" suffix="|" ref="13" dephead="14" deprel="MS">giör</w>
+<w pos="VB" msd="VB.SUP.AKT" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="14" dephead="" deprel="ROOT">witerligit</w>
+<w pos="SN" msd="SN" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="15" dephead="14" deprel="OO">at</w>
+<w pos="PAD" msd="PAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="16" dephead="17" deprel="DT">]</w>
+<w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="17" dephead="18" deprel="SS">iak</w>
+<w pos="VB" msd="VB.PRS.AKT" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="18" dephead="15" deprel="UA">haffuer</w>
+<w pos="VB" msd="VB.SUP.AKT" posset="|VB|" lemma="|ta|" lex="|ta..vb.1|" dalinlex="|" saldo="|ta..1|ta..2|ta..3|ta..4|" prefix="|" suffix="|" ref="19" dephead="18" deprel="VG">tagit</w>
+<w pos="RG" msd="RG.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="20" dephead="21" deprel="DT">oc</w>
+<w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="21" dephead="19" deprel="OO">anna-</w>
+</sentence>
+</paragraph>
+<paragraph>
+<sentence id="c3eb394f-c32b7423">
+<w pos="NN" msd="NN.NEU.SIN.DEF.NOM" posset="|NN|" lemma="|sigill|" lex="|sigill..nn.1|" dalinlex="|" saldo="|sigill..1|" prefix="|sigill..nn.1|" suffix="|l..nn.1|" ref="01" dephead="02" deprel="SS">Sigillet</w>
+<w pos="VB" msd="VB.INF.AKT" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="02" dephead="" deprel="ROOT">pä</w>
+<w pos="NN" msd="NN.UTR.SIN.DEF.NOM" posset="|NN|" lemma="|baksida|" lex="|baksida..nn.1|" dalinlex="|dalinm--baksida..nn.1|" saldo="|baksida..1|" prefix="|baka..vb.1|bak..nn.1|bak..nn.2|" suffix="|sida..nn.1|" ref="03" dephead="02" deprel="OO">baksidan</w>
+<w pos="VB" msd="VB.PRS.AKT" posset="|VB|" lemma="|föreställa|" lex="|föreställa..vb.1|" dalinlex="|dalinm--föreställa..vb.1|" saldo="|föreställa..1|föreställa..2|" prefix="|föreställa..vb.1|" suffix="|le..vb.1|" ref="04" dephead="02" deprel="VO">föreställer</w>
+<w pos="DT" msd="DT.UTR.SIN.IND" posset="|DT|" lemma="|en|" lex="|en..al.1|" dalinlex="|dalinm--en..nn.3|dalinm--en..nn.2|dalinm--en..nn.1|dalinm--en..ab.4|dalinm--e..nn.1|" saldo="|den..1|en..2|" prefix="|" suffix="|" ref="05" dephead="06" deprel="DT">en</w>
+<w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|NN|" lemma="|vase|" lex="|vase..nn.1|" dalinlex="|dalinm--vase..nn.1|" saldo="|vase..1|vase..2|" prefix="|" suffix="|" ref="06" dephead="04" deprel="OO">vase</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|mellan|" lex="|mellan..pp.1|" dalinlex="|dalinm--mellan..pp.1|" saldo="|mellan..1|" prefix="|" suffix="|" ref="07" dephead="06" deprel="ET">mellan</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="08" dephead="07" deprel="PA">bokstäfverna</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|dalinm--g..nn.1|" saldo="|" prefix="|" suffix="|" ref="09" dephead="08" deprel="HD">G</w>
+<w pos="PM" msd="PM.NOM" posset="|PM|" lemma="|E|" lex="|E..pma.1|" dalinlex="|dalinm--e..nn.1|" saldo="|E..1|" prefix="|" suffix="|" ref="10" dephead="08" deprel="HD">E</w>
+<w pos="MAD" msd="MAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="11" dephead="02" deprel="IP">.</w>
+</sentence>
+</paragraph>
+<paragraph>
+<sentence id="c3a7d4d4-c32c40ab">
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="1" dephead="" deprel="ROOT">Söderköping</w>
+<w pos="DT" msd="DT.UTR.SIN.DEF" posset="|DT|PN|" lemma="|en|den|" lex="|en..al.1|den..pn.1|" dalinlex="|dalinm--den..nn.4|dalinm--den..nn.3|dalinm--den..nn.2|dalinm--den..nn.1|dalinm--d..nn.1|" saldo="|den..1|en..2|den..2|" prefix="|" suffix="|" ref="2" dephead="4" deprel="DT">den</w>
+<w pos="RG" msd="RG.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="3" dephead="4" deprel="DT">29</w>
+<w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|NN|" lemma="|december|" lex="|december..nn.1|" dalinlex="|dalinm--december..nn.1|" saldo="|december..1|" prefix="|" suffix="|" ref="4" dephead="1" deprel="TA">December</w>
+<w pos="MAD" msd="MAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="5" dephead="1" deprel="IP">.</w>
+</sentence>
+</paragraph>
+<paragraph>
+<sentence id="c329e9d1-c302f700">
+<w pos="RG" msd="RG.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="1" dephead="" deprel="ROOT">1521</w>
+<w pos="MAD" msd="MAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="2" dephead="1" deprel="IP">.</w>
+</sentence>
+</paragraph>
+<paragraph>
+<sentence id="c36c6050-c3fd4f0a">
+<w pos="RG" msd="RG.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="1" dephead="" deprel="ROOT">9</w>
+</sentence>
+</paragraph>
+</text>
+</corpus>

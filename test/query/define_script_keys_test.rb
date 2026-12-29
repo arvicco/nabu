@@ -12,7 +12,8 @@ module Query
   #   projected as the romanization keys): matar → ματαρ, qore → 𐦳𐦣𐦫𐦡.
   # - Tamil script → the romanized TAMILEX lexicon (tam-Latn), by the
   #   query-side ISO 15919 transliteration: முறம் → muṟam.
-  # - Hebrew script, final he ↔ final aleph, on a miss only: the Arukh files
+  # - Hebrew script, final he ↔ final aleph, from a dictionary holding
+  #   nothing under the typed spelling: the Arukh files
   #   the portico under אכסדרא, the reader types אכסדרה.
   #
   # The shelves load end-to-end from the real fixtures (adapter →
@@ -168,12 +169,20 @@ module Query
       assert_equal "matched by the spelling אכסדרא (final aleph for the final he of אכסדרה)", result.matched
     end
 
-    def test_the_spelling_alternation_fires_only_on_a_miss
-      store_entry(@catalog, Nabu::Store::Source.first!(slug: "control"), slug: "control-heb", language: "heb",
-                                                                         entry_id: "אכסדרה", headword: "אכסדרה")
+    # A direct hit in one dictionary (Jastrow's and Klein's אַכְסַדְרָה) does
+    # not hide the Arukh, which files the word only as אכסדרא; inside a
+    # dictionary that answered, the other spelling is never joined (מלכה
+    # 'queen' is not מלכא 'the king').
+    def test_the_alternation_joins_only_the_dictionaries_that_did_not_answer
+      control = Nabu::Store::Source.first!(slug: "control")
+      store_entry(@catalog, control, slug: "control-heb", language: "heb", entry_id: "אכסדרה", headword: "אכסדרה")
+      store_entry(@catalog, control, slug: "control-heb", language: "heb", entry_id: "אכסדרא", headword: "אכסדרא")
       results = define("אכסדרה", limit: nil)
-      assert_equal ["אכסדרה"], results.map(&:headword), "a direct hit leaves the alternation unasked"
-      assert_nil results.first.matched
+      assert_equal ["urn:nabu:dict:control-heb:אכסדרה", "urn:nabu:dict:arukh:272:אכסדרא"].sort,
+                   results.map(&:urn).sort, "the Arukh joins; control's own אכסדרא does not"
+      assert_nil results.find { |r| r.urn.include?("control-heb") }.matched
+      assert_equal "matched by the spelling אכסדרא (final aleph for the final he of אכסדרה)",
+                   results.find { |r| r.urn.include?("arukh") }.matched
     end
 
     # -- the grouped overview carries the note -----------------------------------

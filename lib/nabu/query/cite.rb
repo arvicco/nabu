@@ -115,8 +115,14 @@ module Nabu
       # The printed edition a text was keyed from, as its source's adapter
       # recorded it: the TEI header's editors and biblStruct imprint, or
       # (+description+) the CTS catalogue's prose line for it, verbatim.
+      # +translators+: the translation's translators, whom the header lists
+      # among its editors; they are named as translators, not editors.
       PrintedEdition = Data.define(:editors, :title, :statement, :volume, :series, :series_volume,
-                                   :place, :publisher, :date, :description) do
+                                   :place, :publisher, :date, :description, :translators) do
+        def initialize(translators: [], **)
+          super
+        end
+
         # A structured imprint (place or publisher held apart), as opposed
         # to editors and a date alone or a catalogue line.
         def imprint? = !(place.nil? && publisher.nil?)
@@ -127,7 +133,7 @@ module Nabu
         def phrase
           return description.delete_suffix(".") if description && !imprint?
 
-          head = [editor_names, title, statement, volume && "vol. #{volume}"].compact.join(", ")
+          head = [editor_names, title, translator_words, statement, volume && "vol. #{volume}"].compact.join(", ")
           head = "#{head} (#{[series, series_volume].compact.join(' ')})" if series
           imprint = [place, publisher].compact.join(": ")
           return [head, date].compact.reject(&:empty?).join(", ") if imprint.empty?
@@ -135,10 +141,15 @@ module Nabu
           [head, [imprint, date].compact.join(", ")].reject(&:empty?).join(". ")
         end
 
-        def editor_names
-          return nil if editors.empty?
+        def editor_names = names(editors)
 
-          editors.size == 1 ? editors.first : "#{editors[0..-2].join(', ')} and #{editors.last}"
+        # "translated by Rev. Canon Roberts", nil without a translator.
+        def translator_words = (list = names(translators)) && "translated by #{list}"
+
+        def names(people)
+          return nil if people.empty?
+
+          people.size == 1 ? people.first : "#{people[0..-2].join(', ')} and #{people.last}"
         end
 
         # Where the edition line came from, as the text format says it.
@@ -197,6 +208,10 @@ module Nabu
       # (a new family member is added here with its header checked).
       EDITION_ADAPTERS = %w[Perseus PerseusLatin PerseusAnglit PerseusFarsilit First1kGreek Csel]
                          .map { |name| "Nabu::Adapters::#{name}" }.freeze
+      # const: the Patristic Text Archive's reader (#pta_printed): a class name
+      # matched against the catalogue's adapter_class, never the class
+      # itself (a reader boot leaves the adapter tree unloaded).
+      PTA_ADAPTER = %w[Pta].map { |name| "Nabu::Adapters::#{name}" }.first.freeze
 
       private
 
@@ -204,20 +219,38 @@ module Nabu
       # no editor, no imprint and no catalogue line (a date alone names
       # no edition).
       def printed_for(row)
+        return pta_printed(row) if row[:adapter_class].to_s == PTA_ADAPTER
         return nil unless EDITION_ADAPTERS.include?(row[:adapter_class].to_s)
 
         meta = JSON.parse(row[:metadata_json].to_s)
         value = ->(key) { blank_to_nil(meta[key]) }
+        translators = Array(meta["translator"]).map { |name| name.to_s.strip }.reject(&:empty?)
         printed = PrintedEdition.new(
-          editors: Array(meta["editors"]).map { |name| name.to_s.strip }.reject(&:empty?),
+          editors: Array(meta["editors"]).map { |name| name.to_s.strip }.reject(&:empty?) - translators,
+          translators: translators,
           title: value["edition_title"], statement: value["edition_statement"], volume: value["edition_volume"],
           series: value["edition_series"], series_volume: value["edition_series_volume"],
           place: value["edition_pub_place"], publisher: value["edition_publisher"], date: value["source_date"],
           description: value["edition_description"]
         )
-        return nil if printed.editors.empty? && !printed.imprint? && printed.description.nil?
+        return nil if printed.editors.empty? && printed.translators.empty? && !printed.imprint? &&
+                      printed.description.nil?
 
         printed
+      rescue JSON::ParserError
+        nil
+      end
+
+      # The Patristic Text Archive's printed edition: its edition's
+      # __cts__ description, which the reader keeps verbatim as "edition"
+      # ("Jean-Paul Migne (ed.), Patrologia graeca. 48. Paris 1862, …").
+      # Its other header keys are of another shape and are not read.
+      def pta_printed(row)
+        line = blank_to_nil(JSON.parse(row[:metadata_json].to_s)["edition"])
+        return nil if line.nil?
+
+        PrintedEdition.new(editors: [], title: nil, statement: nil, volume: nil, series: nil, series_volume: nil,
+                           place: nil, publisher: nil, date: nil, description: line)
       rescue JSON::ParserError
         nil
       end
@@ -330,7 +363,8 @@ module Nabu
       end
 
       def bibtex_print(printed)
-        [["editor", printed.editors.join(" and ")], ["edition", printed.statement], ["volume", printed.volume],
+        [["editor", printed.editors.join(" and ")], ["translator", printed.translators.join(" and ")],
+         ["edition", printed.statement], ["volume", printed.volume],
          ["series", printed.series], ["number", printed.series_volume], ["address", printed.place],
          ["publisher", printed.publisher], ["year", printed.date]]
           .reject { |_, value| value.nil? || value.empty? }
@@ -372,6 +406,7 @@ module Nabu
         {
           "container-title" => (printed.title if container?(citation, printed)),
           "editor" => (printed.editors.map { |name| { "literal" => name } } unless printed.editors.empty?),
+          "translator" => (printed.translators.map { |name| { "literal" => name } } unless printed.translators.empty?),
           "edition" => printed.statement, "volume" => printed.volume,
           "collection-title" => printed.series, "collection-number" => printed.series_volume,
           "publisher" => printed.publisher, "publisher-place" => printed.place,

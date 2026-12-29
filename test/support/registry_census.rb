@@ -75,12 +75,13 @@ module Nabu
     # twenty-eighth cut carried thirty reconstruction stages with the family
     # anchors they needed, the Jain variety of Māhārāṣṭrī, bands on the
     # Hittite stages and notes on the Egyptian ladder: 539 → 562 anchors,
-    # 277 → 307 stages, 75 → 76 varieties, 390 → 428 codemap).
+    # 277 → 307 stages, 75 → 76 varieties, 390 → 428 codemap; the same
+    # day's twenty-ninth cut added the codemap row ukr → uk: 428 → 429).
     module RegistryCensus
       ANCHORS = 562
       STAGES = 307
       VARIETIES = 76
-      CODEMAP_ROWS = 428
+      CODEMAP_ROWS = 429
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

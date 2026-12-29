@@ -75,11 +75,22 @@ class CorpusCoranicumVariantsTest < Minitest::Test
     assert_equal "ara-Latn", document.language
     assert_equal(%w[111.1 111.4 112.1 112.2 112.4].map { |tail| "#{PREFIX}reader-40:#{tail}" }, document.map(&:urn))
     verse = passage(document, "111.1")
-    assert_equal "lahbin; yadā ʾabī lahbin; yadā ʾabī lahbin", verse.text
+    # variant_1702 and variant_1977 record the same reading of the same
+    # three words: printed once, both item ids kept.
+    assert_equal "lahbin; yadā ʾabī lahbin", verse.text
     assert_equal({ "id" => "111:001:002", "form" => "yadā", "reading" => "variant_1702" },
                  verse.annotations["tokens"][1])
     assert_equal [{ "id" => "variant_1347", "with" => %w[reader-19 reader-44 reader-228] },
                   { "id" => "variant_1702" }, { "id" => "variant_1977" }], verse.annotations["readings"]
+  end
+
+  # Nāfiʿ at 112:4: six items, three distinct readings of the one word —
+  # the live passage read "kufuʾan; kufʾan; kufuʾan; kufuʾan; …" before.
+  def test_a_reading_recorded_by_several_items_is_printed_once
+    verse = passage(parse("reader-41"), "112.4")
+    assert_equal "kufuʾan; kufʾan; kufan", verse.text
+    ids = verse.annotations["readings"].map { |reading| reading["id"] }
+    assert_equal %w[variant_1365 variant_1700 variant_1980 variant_8105 variant_8106 variant_8107], ids
   end
 
   def test_the_reader_is_the_creator_dated_by_his_death_placed_by_his_city

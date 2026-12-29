@@ -168,6 +168,17 @@ class DocumentAddressesTest < Minitest::Test
     end
   end
 
+  # The scan and volume sources whose held field IS the page upstream
+  # shows the document on are addressed; those whose only field is a
+  # print witness's scan, a whole volume or a machine manifest are not.
+  def test_the_edition_pages_are_addressed_and_the_scans_are_not
+    fields = Nabu::DocumentAddresses.default.fields
+    assert_equal({ "hab-edoc" => "start_url", "bdrc-transcriptions" => "bdrc_url",
+                   "pleias-french-books" => "source_url" },
+                 fields.slice("hab-edoc", "bdrc-transcriptions", "pleias-french-books"))
+    %w[honkoku dfhg gallicorpora-manuscripts gallicorpora-incunabula].each { |slug| refute fields.key?(slug), slug }
+  end
+
   # Every line names a registered source (a line for a slug the library
   # does not know reads nothing and only hides a typo).
   def test_every_line_names_a_registered_source

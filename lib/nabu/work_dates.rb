@@ -18,8 +18,9 @@ module Nabu
 
     DEFAULT_PATH = File.expand_path("../../config/work_dates.yml", __dir__)
     BASES = %w[delivered performed composed published written].freeze
-    # urn:cts:<namespace>:<textgroup>.<work> — no edition part.
-    WORK_URN = /\Aurn:cts:(greekLit|latinLit):([a-z]+\d+)\.([a-z]+\d+)\z/
+    # urn:cts:<namespace>:<textgroup>.<work> — no edition part; either part
+    # may end in one letter, as the CSEL editions number some (stoa024b).
+    WORK_URN = /\Aurn:cts:(greekLit|latinLit):([a-z]+\d+[a-z]?)\.([a-z]+\d+[a-z]?)\z/
     # The work's original language by CTS namespace: translations are never
     # dated by the work's composition.
     LANGUAGE = { "greekLit" => "grc", "latinLit" => "lat" }.freeze

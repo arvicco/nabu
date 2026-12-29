@@ -301,8 +301,9 @@ module Nabu
       end
 
       # One GET → an Outcome: :ok (a transliteration with blocks, stored),
-      # :denied (403/404, or a 200 that is not the viewer fragment), :empty
-      # (the fragment with no <ab>), :timeout (a transport timeout).
+      # :denied (403/404), :empty (the fragment with no <ab>), :timeout (a
+      # transport timeout), :unserved (a 200 that is not the viewer
+      # fragment — a maintenance page, asked again at the next sync).
       def fetch_manuscript!(workdir, id)
         response, = Nabu::RedirectFollow.get(format(MANUSCRIPT_URL, id), http: @http, error: Nabu::FetchError,
                                                                          accept: [200, *DENIED_STATUSES],
@@ -311,7 +312,7 @@ module Nabu
 
         body = response.body.to_s
         verdict = if body.include?("manuscript_viewer") then body.include?("<ab") ? :ok : :empty
-                  else :denied
+                  else :unserved # a 200 that is not the viewer fragment: no verdict
                   end
         store!(manuscript_path(workdir, id), body) if verdict == :ok
         outcome(verdict, response)

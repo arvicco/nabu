@@ -188,6 +188,75 @@ module Query
       assert_equal "urn:cts:latinLit:phi0474.phi055.perseus-lat1:1.4", cite.resolved_urn
     end
 
+    # The reference forms that named a held work and still missed (a study
+    # of 200 misses of LSJ and Lewis & Short, 2026-12-28):
+
+    # LSJ cites Herodotus 7.134 and then "cf. 137": the bare number
+    # continues the previous citation of the same work (7.137).
+    def test_a_bare_number_continues_the_previous_citation_of_the_same_work
+      hdt = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", language: "grc")
+      make_passage(hdt, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.137")
+      cite = define("μῆνις").first.citations.find { |c| c.label == "137" }
+      assert_equal "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.137", cite.resolved_urn
+    end
+
+    # A chapter cited where the held edition numbers its sections (Th. 4.87
+    # → 4.87.1; Livy, Cicero's letters, Plutarch's Lives alike): the
+    # citation resolves to the chapter's first section.
+    def test_a_chapter_resolves_to_its_first_section_in_an_edition_numbering_sections
+      hdt = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", language: "grc")
+      make_passage(hdt, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134.1")
+      make_passage(hdt, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134.2", sequence: 1)
+      cite = define("μῆνις").first.citations.find { |c| c.label == "Hdt. 7.134" }
+      assert_equal "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134.1", cite.resolved_urn
+    end
+
+    # Aristotle by Bekker page, column and line (1104a3) where the held
+    # edition is divided by page and column only: the column's passage.
+    def test_a_bekker_line_resolves_to_its_page_and_column
+      ethics = make_document(urn: "urn:cts:greekLit:tlg0086.tlg010.cllg-grc1", language: "grc")
+      make_passage(ethics, urn: "urn:cts:greekLit:tlg0086.tlg010.cllg-grc1:1104a")
+      cite = define("λόγος", lang: "grc").first.citations
+                                         .find { |c| c.urn_raw.end_with?("tlg0086.tlg010.perseus-grc1:1104a:3") }
+      refute_nil cite
+      assert_equal "urn:cts:greekLit:tlg0086.tlg010.cllg-grc1:1104a", cite.resolved_urn
+    end
+
+    # An English translation numbering the chapter exactly never wins over
+    # the original edition numbering its sections (Lewis & Short's "Caes.
+    # B. G. 1, 1" reached the English 1.1, not the Latin 1.1.1).
+    def test_the_original_edition_wins_over_a_translation_holding_the_exact_form
+      eng = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-eng1", language: "eng")
+      make_passage(eng, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-eng1:7.134")
+      grc = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", language: "grc")
+      make_passage(grc, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134.1")
+      cite = define("μῆνις").first.citations.find { |c| c.label == "Hdt. 7.134" }
+      assert_equal "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134.1", cite.resolved_urn
+    end
+
+    # The exact passage still wins over every fallback.
+    def test_the_exact_passage_wins_over_the_fallbacks
+      hdt = make_document(urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", language: "grc")
+      make_passage(hdt, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134")
+      make_passage(hdt, urn: "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134.1", sequence: 1)
+      cite = define("μῆνις").first.citations.find { |c| c.label == "Hdt. 7.134" }
+      assert_equal "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134", cite.resolved_urn
+    end
+
+    # Lewis & Short writes a work-name token into some references
+    # ("Orat::3:36:145" for de Oratore 3, 36, 145): the token is dropped.
+    def test_a_work_name_token_inside_the_reference_is_dropped
+      bad = define("virtus").first.citations.find { |c| c.urn_raw.include?("Orat::") }
+      work = bad.urn_raw.split(":")[0..3].join(":").sub(/\.perseus-lat\d+\z/, "")
+      form = bad.urn_raw.split("Orat::").last.tr(":", ".")
+      parts = form.split(".")
+      held = parts.length >= 3 ? "#{parts.first}.#{parts.last}" : form
+      doc = make_document(urn: "#{work}.perseus-lat2", language: "lat")
+      make_passage(doc, urn: "#{work}.perseus-lat2:#{held}")
+      assert_equal "#{work}.perseus-lat2:#{held}", define("virtus").first.citations
+                                                                   .find { |c| c.urn_raw == bad.urn_raw }.resolved_urn
+    end
+
     # -- senses: the attestations of ONE sense ---------------------------------
 
     def test_an_entry_reads_sense_by_sense_with_each_citation_under_its_own_sense
@@ -863,6 +932,99 @@ module Query
                    "and direct lookups are entirely unchanged"
     end
 
+    # -- every spelling an entry lists is a way in ------------------------------
+
+    # Levy's and Krauss's entries list several spellings (upstream's
+    # "heads"; Krauss's איפטיא, איפטייא, איפטייאה); only the first is the
+    # headword key. A miss on another listed spelling reaches the entry.
+    def test_a_miss_on_a_listed_spelling_reaches_its_entry
+      dict = Nabu::Store::Dictionary.create(source_id: @source.id, slug: "test-heb", title: "Test", language: "heb")
+      entry = Nabu::Store::DictionaryEntry.create(
+        dictionary_id: dict.id, urn: "urn:nabu:dict:test-heb:a", entry_id: "a", key_raw: "איפטיא",
+        headword: "איפטיא", headword_folded: Nabu::Normalize.search_form("איפטיא", language: "heb"),
+        gloss: "das Consulat", body: "the body", content_sha256: "x", revision: 1, withdrawn: false,
+        annotations_json: '{"heads":["איפטיא","איפטייא","איפטייאה"]}'
+      )
+      lookup = Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: nil).lookup("אִיפְּטִייָא")
+      assert_equal [entry.urn], lookup.entries.map(&:urn)
+      assert_match(/one of the spellings the entry lists/, lookup.entries.first.matched)
+      assert_empty Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: nil).lookup("איפטי").entries,
+                   "a part of a spelling is not a spelling"
+    end
+
+    # A library parsed before the Sefaria shelves dropped the superscript
+    # homograph numeral from their keys holds BDB's father as "אב²": the
+    # plain word still reaches it.
+    def test_a_hebrew_word_reaches_a_key_stored_with_its_superscript_numeral
+      dict = Nabu::Store::Dictionary.create(source_id: @source.id, slug: "test-hbo", title: "Test", language: "hbo")
+      father = Nabu::Store::DictionaryEntry.create(
+        dictionary_id: dict.id, urn: "urn:nabu:dict:test-hbo:BDB00019", entry_id: "BDB00019", key_raw: "אָב²",
+        headword: "אָב²", headword_folded: "אב²", gloss: "n.m. father", body: "n.m. father",
+        content_sha256: "x", revision: 1, withdrawn: false
+      )
+      assert_equal [father.urn], Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: nil)
+                                                    .lookup("אב").entries.map(&:urn)
+    end
+
+    # -- the LiGre fallback: the Greek lemma bank ------------------------------
+
+    LIGRE_FIXTURE = File.join(Nabu::TestSupport.fixtures("ligre"), "ttl", "ligre_lemmabank.ttl")
+
+    def ligre_resolver = Nabu::Ligre.load(LIGRE_FIXTURE)
+
+    def make_grc_entry(headword, slug: "test-grc", gloss: "the gloss")
+      dict = Nabu::Store::Dictionary.find(slug: slug) ||
+             Nabu::Store::Dictionary.create(source_id: @source.id, slug: slug,
+                                            title: "Test Greek Dictionary", language: "grc")
+      Nabu::Store::DictionaryEntry.create(
+        dictionary_id: dict.id, urn: "urn:nabu:dict:#{slug}:#{headword}", entry_id: headword,
+        key_raw: headword, headword: headword,
+        headword_folded: Nabu::Normalize.search_form(headword, language: "grc"),
+        gloss: gloss, body: "the body", content_sha256: "x", revision: 1, withdrawn: false
+      )
+    end
+
+    def define_ligre(lemma, **)
+      Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: ligre_resolver).lookup(lemma, **)
+    end
+
+    def test_a_greek_miss_is_retried_via_the_ligre_lemma_of_its_spelling
+      entry = make_grc_entry("ἀπενέπω")
+      hit = define_ligre("ἀπεννέπω").entries.first
+      refute_nil hit, "a written variant of a LiGre lemma reaches the lemma's entry"
+      assert_equal entry.urn, hit.urn
+      assert_equal "ἀπεννέπω → ἀπενέπω", hit.via_lila
+      assert_equal "via LiGre: ἀπεννέπω → ἀπενέπω", hit.headword
+    end
+
+    def test_a_greek_word_no_dictionary_holds_answers_with_its_lemma_bank_record
+      make_grc_entry("λόγος")
+      lookup = define_ligre("αὐτοκράτωρ")
+      assert_empty lookup.entries
+      record = lookup.lemma_bank.first
+      refute_nil record, "the lemma bank knows the word the dictionaries lack"
+      assert_equal %w[αὐτοκράτωρ noun masculine], [record.form, record.pos, record.gender]
+      assert_equal "https://w3id.org/ligre/data/id/lemma/15308", record.ligre_id
+      assert_empty define_ligre("ζζζζ").lemma_bank, "a word the bank lacks stays a plain miss"
+    end
+
+    def test_a_direct_greek_hit_carries_no_lemma_bank_detour
+      make_grc_entry("λόγος")
+      lookup = define_ligre("λόγος")
+      assert_nil lookup.entries.first.via_lila
+      assert_empty lookup.lemma_bank
+    end
+
+    def test_the_greek_bank_is_not_consulted_for_another_language_or_script
+      make_grc_entry("λόγος")
+      never = Object.new
+      def never.lookup(_form) = raise "LiGre must not be consulted"
+      define = Nabu::Query::Define.new(catalog: @catalog, lila: nil, ligre: never)
+      assert_empty define.lookup("αὐτοκράτωρ", lang: "lat").entries
+      assert_empty define.lookup("thisisnotgreek").entries
+      assert_raises(RuntimeError) { define.lookup("αὐτοκράτωρ") }
+    end
+
     # -- the precompiled form tables (Query::FormTables) -------------------------
 
     # A canonical tree carrying the three fixture files, and the table shelf
@@ -875,7 +1037,8 @@ module Query
           File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl") =>
             File.join(canonical, "lila", "rdf", "lemmaBank.ttl"),
           File.join(Nabu::TestSupport.fixtures("nabu-data"), "xct", "verb-lemma", "verb-lemma.csv") =>
-            File.join(canonical, "nabu-data", "xct", "verb-lemma", "verb-lemma.csv") }.each do |from, to|
+            File.join(canonical, "nabu-data", "xct", "verb-lemma", "verb-lemma.csv"),
+          LIGRE_FIXTURE => File.join(canonical, "ligre", "ttl", "ligre_lemmabank.ttl") }.each do |from, to|
           FileUtils.mkdir_p(File.dirname(to))
           FileUtils.cp(from, to)
         end
@@ -922,6 +1085,27 @@ module Query
         lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("eclypsans")
         assert_equal ["eclypsans → eclipsans"], lookup.entries.map(&:via_lila), "the answer is unchanged"
         assert_includes lookup.hints, Nabu::Query::FormTables.fallback_hint("lat", :unbuilt)
+      end
+    end
+
+    # The Greek lane unbuilt: the 27 MB dump is NOT read whole on a card
+    # (about 8 s); the lookup answers as before and says what is not built.
+    def test_an_unbuilt_greek_table_is_not_read_whole_and_says_so
+      with_form_table_shelf(built: false) do |shelf|
+        guarded = SimpleDelegator.new(shelf)
+        def guarded.fallback(lane) = lane == "grc" ? raise("the Greek dump is never read whole") : super
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: guarded).lookup("αὐτοκράτωρ")
+        assert_empty lookup.entries
+        assert_empty lookup.lemma_bank
+        assert_includes lookup.hints, Nabu::Query::FormTables.unbuilt_skip_hint("grc", :unbuilt)
+      end
+    end
+
+    def test_a_built_greek_table_answers_the_lemma_bank_record
+      with_form_table_shelf(built: true) do |shelf|
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("αὐτοκράτωρ")
+        assert_equal ["αὐτοκράτωρ"], lookup.lemma_bank.map(&:form)
+        assert_empty lookup.hints
       end
     end
 

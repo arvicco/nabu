@@ -7,6 +7,15 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-28 (twenty-ninth cut)** — the second 2026-12-28
+  entry: the codemap row ukr → uk (the 639-2/3 spelling of the two-letter
+  Ukrainian anchor, for Ukrainian translations held under ukr); lects.yml
+  unchanged. 562 anchors, 307 stages, 76 varieties, 429 codemap rows
+  (commit d436b3c). Copied verbatim from canonical/nabu-lects (`main`).
+  `lects.yml` 723,175 B, sha256
+  `c6a995de051d0e084e6e3a7503ca79f212ca81905866d629c7e65882ea414774`;
+  `codemap.yml` 29,901 B, sha256
+  `b34c3860a9cd8212d3260ad371c43bf6c1596ca1ed7e9e86c1defb19182e8d47`.
 - **Retrieved 2026-12-28 (twenty-eighth cut)** — the 2026-12-28 entry:
   thirty reconstruction stages (seven on existing anchors, twenty-two with
   new family anchors, Rukai), settled re-parentings in Dravidian, Turkic,

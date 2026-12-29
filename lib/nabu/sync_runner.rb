@@ -247,9 +247,10 @@ module Nabu
       sweep = sweep.select { |entry| enabled.include?(entry.slug) } unless enabled.nil?
       sweep.to_h do |entry|
         result =
-          if @grant_gate.blocked?(entry)
+          if !parse_only && @grant_gate.blocked?(entry)
             # A permission-bound source with no acknowledgment is SKIPPED, never
             # prompted mid-batch (P42-r1) — the CLI renders the honest skip line.
+            # The grant is the right to fetch: a parse-only sweep loads it.
             GrantRequired.new(slug: entry.slug)
           else
             begin
@@ -513,6 +514,9 @@ module Nabu
       # when its load changed something they read (a no-change sync keeps
       # them current).
       Store::PassageStrata.source_changed!(@db, source.id) if Store::PassageStrata.changes?(load_report)
+      # So do the distinct findspot texts (the place card's unlinked tail):
+      # the source is read as it stands until the next build.
+      Store::FindspotTexts.source_changed!(@db, source.id) if Store::PassageStrata.changes?(load_report)
       # Warnings compare against the PREVIOUS ok run's baseline, so compute
       # them before the baseline advances (P18-7: recorded at every ok run).
       # The quarantine baseline counts FILES either grain, so a lane's
@@ -736,7 +740,20 @@ module Nabu
                  Store::SilverDates.upstream(@db[:document_axes]).where(document_id: ids)) ||
         lane_dark?(live, '"facets"', @db[:document_facets].where(document_id: ids)) ||
         mapped_facets_dark?(slug, live, ids) ||
-        ruled_kinds_dark?(slug, source_id, live, ids)
+        ruled_kinds_dark?(slug, source_id, live, ids) ||
+        class_places_dark?(slug, live, ids)
+    end
+
+    # The class-place twin: a ruled class place (MetadataDates
+    # CLASS_PLACES) added for a source whose documents are unchanged meets
+    # a no-op load, and its rows keep no place. Dark when the rule covers
+    # +slug+, none of the source's own axis rows names a place, and a live
+    # document carries the class field (the LIKE ore probe).
+    def class_places_dark?(slug, live, ids)
+      rule = Store::TimelineBuilder::MetadataDates::CLASS_PLACES[slug] or return false
+      return false unless @db[:document_axes].where(document_id: ids, axis_source: slug).exclude(place_name: nil).empty?
+
+      !live.where(Sequel.like(:metadata_json, %(%"#{rule[:key]}"%))).empty?
     end
 
     # The kind-map twin of #mapped_facets_dark?: a kind_map.yml rule added
@@ -901,8 +918,14 @@ module Nabu
     # mints no documents); the lane rebuilds only when its file or the
     # shaping code moved, so a no-op sync costs a stat.
     def refresh_form_tables(entry)
-      Query::FormTables.refresh_for_slug!(entry.slug, path: @config.form_tables_path,
-                                                      canonical_dir: @config.canonical_dir)
+      result = Query::FormTables.refresh_for_slug!(entry.slug, path: @config.form_tables_path,
+                                                               canonical_dir: @config.canonical_dir)
+      return result unless entry.slug == Query::PublishedFormLemma::SLUG
+
+      # The published Greek, Old Norse and Old Irish form–lemma tables follow
+      # the same module tree.
+      (result || {}).merge(Query::PublishedFormLemma.ensure!(path: @config.form_tables_path,
+                                                             canonical_dir: @config.canonical_dir))
     end
 
     # P42-4: after a BULK load, refresh the query-planner statistics — the
@@ -1324,9 +1347,14 @@ module Nabu
       # P78-r3: the fetch announces with the last sync's fetch estimate and
       # records its own wall time — the downloads themselves narrate via
       # fetch_line, but the estimate says how long the whole phase ran last.
+      # The robots check rides the same seam (Nabu::RobotsGate): every
+      # request of this fetch is checked against its host's robots file.
       timed_stage(slug, "fetch", "fetch: #{slug}", progress) do
         FetchLock.hold(canonical_dir: @config.canonical_dir, slug: slug) do
-          adapter.fetch(workdir, progress: progress&.method(:fetch_line), force: force)
+          RobotsGate.during(slug: slug, ruling: @registry[slug]&.robots_ruling,
+                            say: progress&.method(:fetch_line)) do
+            adapter.fetch(workdir, progress: progress&.method(:fetch_line), force: force)
+          end
         end
       end
     rescue SystemCallError => e
@@ -1361,7 +1389,8 @@ module Nabu
                                          on_document: progress&.method(:load_tick))
       Store::StageTimings.record!(@ledger, kind: "sync", scope: source.slug, stage: "load",
                                            seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started,
-                                           rows: report.added + report.updated + report.skipped)
+                                           rows: report.added + report.updated + report.skipped,
+                                           written: report.added + report.updated)
       report
     end
 

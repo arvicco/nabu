@@ -97,13 +97,14 @@ module Nabu
         say "collocates of #{result.word} in #{label} — word forms, #{window}, ranked by " \
             "#{Nabu::Query::Association::NAMES.fetch(result.measure)}"
         say "  #{result.word} (#{result.term} as the index folds it) stands #{commafy(result.node_count.value)} " \
-            "#{word_mark(result.node_count)}times in #{commafy(result.node_passages)} passages; the scope holds " \
+            "#{word_mark(result.node_count)}times in #{'≈' unless result.node_passages_exact}" \
+            "#{commafy(result.node_passages)} passages; the scope holds " \
             "#{commafy(result.scope_passages.value)} passages and #{word_mark(result.size)}" \
             "#{commafy(result.size.value)} words#{' (estimated from a sample)' unless result.size.exact}"
         say "  #{word_read_line(result)}"
         say "  #{word_totals_line(result)}"
         say "  #{word_partial_line(result)}" if result.partial?
-        say "  copies: a text held in several sources is counted in each of them — --source SLUG reads one"
+        say "  copies: #{result.copies}"
         return say("  no collocate stands within the window #{result.min} times or more") if result.rows.empty?
 
         say ""
@@ -153,7 +154,7 @@ module Nabu
         gap = [[result.left, result.right].max - 1, 0].max
         scope = word_check_scope
         "nabu search #{result.term} --near #{top} --window #{gap}#{scope} --count counts the passages in the " \
-          "\"passages\" column; nabu search #{top}#{scope} --count those holding #{top}"
+          "\"passages\" column; nabu search #{top}#{scope} --count those holding #{top} (search counts every copy)"
       end
 
       def word_check_scope

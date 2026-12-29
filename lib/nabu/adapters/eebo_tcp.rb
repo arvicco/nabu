@@ -173,6 +173,7 @@ module Nabu
           language_mapper: ->(header) { correction || langusage_claim(header) },
           license_mapper: ->(availability) { license_class(availability) },
           notes: true, # P118-R4 S6: the prints' own marginalia ride "notes"
+          page_split: TcpXmlParser::SPLIT_PAGES, # a unit over a whole book, cited page by page
           metadata_mapper: lambda { |header|
             dated = { "phase" => phase, "date" => self.class.imprint_envelope(header["source_date"]) }.compact
             dated.merge(self.class.imprint_place(header["source_pub_place"]))

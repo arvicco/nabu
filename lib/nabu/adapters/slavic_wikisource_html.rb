@@ -57,8 +57,11 @@ module Nabu
     # the page's edition statement — its EDITION_FIELDS, the <pages
     # index> scan names and the title's edition parenthetical, URLs
     # stripped — carries a year 1931 or later, or names a
-    # TAINTED_SERIES; a post-1930 edition layer is never ingested, the
-    # ruled ПВЛ-1997 case) · empty (the rendering yields no text).
+    # TAINTED_SERIES; a post-1930 edition layer is not ingested for a
+    # modern work) — EXCEPT a text composed before PRE_MODERN_BEFORE
+    # (1500), held whatever its edition (the owner's ruling on pre-modern
+    # texts; the ПВЛ in its 1997 edition is such a text) · empty (the
+    # rendering yields no text).
     class SlavicWikisourceHtml < Nabu::Adapter
       PAGES_DIRNAME = "pages"
       CONE = { categories: {}, prefixes: [], titles: [] }.freeze
@@ -91,6 +94,18 @@ module Nabu
       # keys the page to an edition whose editorial layer may still be
       # protected — excluded by rule (EDITION_TAINT_POST_1930).
       TAINT_AFTER_YEAR = 1930
+      # The ruled exception (owner ruling 2026-11-03, hardened 2026-12-11:
+      # pre-modern texts are acquired and credited whatever the edition): a
+      # text COMPOSED before this year is held whatever its edition's date,
+      # and its edition statement rides verbatim as for every page. The
+      # composition is known from the reader's own date for the page
+      # (#composition_window) or from a censused PRE_MODERN_WORKS entry.
+      # const: the owner's pre-modern line for the edition rule (ruling, not a corpus claim)
+      PRE_MODERN_BEFORE = 1500
+      # Works composed before PRE_MODERN_BEFORE whose pages state no
+      # composition date: title (or its root, before the first "/") → the
+      # reason, with the composition date it rests on.
+      PRE_MODERN_WORKS = {}.freeze
       YEAR = /(?<!\d)(1[0-9]\d\d|20\d\d)(?!\d)/
       # The zh 414 lesson: batches cap at 50 titles AND ~5,000 encoded bytes.
       BATCH_BYTE_CAP = 5_000
@@ -174,11 +189,29 @@ module Nabu
       end
 
       def edition_taint?(title, wikitext)
+        return false if pre_modern?(title, wikitext)
         return true if edition_years(title, wikitext).any? { |year| year > TAINT_AFTER_YEAR }
 
         statement = edition_statement(title, wikitext)
         self.class::TAINTED_SERIES.any? { |series| statement.include?(series) }
       end
+
+      # Composed before PRE_MODERN_BEFORE? A censused PRE_MODERN_WORKS entry
+      # (the title or its root), or a composition window the reader states
+      # whose latest year falls before the line; a window reaching past it,
+      # or none, leaves the edition rule in force.
+      def pre_modern?(title, wikitext)
+        works = self.class::PRE_MODERN_WORKS
+        return true if works.key?(title) || works.key?(title.split("/").first)
+
+        window = composition_window(title, wikitext)
+        !window.nil? && !window["not_after"].nil? && window["not_after"] < PRE_MODERN_BEFORE
+      end
+
+      # The page's composition window as the wiki states it
+      # ({"not_before", "not_after", …}), or nil. The base knows none; a
+      # reader whose pages date their composition (ru ДАТАСОЗДАНИЯ) answers.
+      def composition_window(_title, _wikitext) = nil
 
       # The page's author as the header states it, display-reduced: the
       # LAST occurrence of a field wins (MediaWiki renders a duplicated
@@ -562,11 +595,27 @@ module Nabu
         }
       end
 
+      # The family's batched revisions read, following the API's own
+      # continuation: a batch whose content passes the API's result-size
+      # cap comes back with some pages revision-less and an rvcontinue
+      # token (first met on the Odia Bhāgabata's 6.8 MB of wikitext) — the
+      # read asks again with the token until none comes back, so every
+      # page of the batch is read and none drops silently from the cone.
       def revisions_payload(batch)
-        payload = get_json("action" => "query", "format" => "json", "prop" => "revisions",
-                           "rvprop" => "content|ids|timestamp", "rvslots" => "main",
-                           "redirects" => "1", "titles" => batch.join("|"))
-        (payload.dig("query", "pages") || {}).values.reject { |page| page.key?("missing") || page.key?("invalid") }
+        pages = {}
+        continue = {}
+        loop do
+          payload = get_json("action" => "query", "format" => "json", "prop" => "revisions",
+                             "rvprop" => "content|ids|timestamp", "rvslots" => "main",
+                             "redirects" => "1", "titles" => batch.join("|"), **continue)
+          (payload.dig("query", "pages") || {}).each do |key, page|
+            pages[key] = page if !pages.key?(key) || page.key?("revisions")
+          end
+          token = payload.dig("continue", "rvcontinue") or break
+
+          continue = { "rvcontinue" => token, "continue" => payload.dig("continue", "continue").to_s }
+        end
+        pages.values.reject { |page| page.key?("missing") || page.key?("invalid") }
       end
 
       def title_batches(titles)

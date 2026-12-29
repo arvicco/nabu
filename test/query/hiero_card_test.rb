@@ -206,15 +206,28 @@ module Query
       db[:hiero_postings].insert(code: "N35", texts: 3, signs: 7, words: 6, unclear: 1)
       corpus = card_for("N35", catalog: db).card.corpus
       assert_equal [3, 7, 6, 1], corpus.values_at("aed_texts", "aed_signs", "aed_words", "aed_unclear")
+      refute corpus.key?("aed_coded_texts"), "the one row is the card's row, not a second one"
     ensure
       db&.disconnect
     end
 
-    def test_the_glyph_row_wins_over_the_code_row
+    # A sign AED writes both ways (N35 live: 2,025 texts as 𓈖, 443 as the
+    # coded note N35) shows both rows: the glyph row under the aed_ keys,
+    # the coded row beside it under aed_coded_ keys (occurrences are one or
+    # the other; texts may hold both, so the two are never summed).
+    def test_a_sign_with_both_rows_shows_both
       db = store_test_db
       db[:hiero_postings].insert(glyph: "𓈖", texts: 42, signs: 1_311, words: 1_200, unclear: 57)
       db[:hiero_postings].insert(code: "N35", texts: 3, signs: 7, words: 6, unclear: 1)
-      assert_equal 42, card_for("N35", catalog: db).card.corpus["aed_texts"]
+      card = card_for("N35", catalog: db)
+      corpus = card.card.corpus
+      assert_equal 42, corpus["aed_texts"]
+      assert_equal [3, 7, 6, 1, "N35"],
+                   corpus.values_at("aed_coded_texts", "aed_coded_signs", "aed_coded_words", "aed_coded_unclear",
+                                    "aed_coded_code")
+      out, = capture_io { Nabu::CLI.new.send(:print_hiero_card, card) }
+      assert_includes out, "across 42 text(s), 57 damaged (aed hieroglyph transcriptions); 7 more sign(s) " \
+                           "in 6 word(s) across 3 text(s), 1 damaged, written as the code N35"
     ensure
       db&.disconnect
     end

@@ -49,6 +49,7 @@
 # undated has no row.
 sources:
   T1: "W. S. Teuffel, A History of Roman Literature, tr. W. Wagner, vol. I (London 1873); archive.org/details/ahistoryromanli00teufgoog"
+  TS1: "W. S. Teuffel, History of Roman Literature, rev. L. Schwabe, tr. G. C. W. Warr, vol. I (London 1891); archive.org/details/teuffelshistoryo01teufuoft"
   SH1: "M. Schanz, Geschichte der römischen Litteratur I.1, 3rd ed. (München 1907); archive.org/details/bub_gb_HNUNAAAAIAAJ"
   SH2: "M. Schanz, C. Hosius, Geschichte der römischen Literatur II, 4th ed. (München 1935); archive.org/details/geschichtederrmi02scha"
   SH3: "M. Schanz, C. Hosius, G. Krüger, Geschichte der römischen Litteratur III, 3rd ed. (München 1922); archive.org/details/geschichtederrmi03scha"
@@ -67,8 +68,8 @@ works:
     {not_before: -200, not_after: -200, basis: performed, citation: "Schanz, Gesch. d. röm. Litteratur I.1 (3rd ed. 1907)",
      verified: {status: verified, source: "SH1", read: "der Stichus 200, der Pseudolus 191 aufgeführt wurde", day: "2026-12-28"}}
   urn:cts:latinLit:phi0134.phi001:
-    {not_before: -166, not_after: -166, basis: performed, citation: "handbooks as remembered, not re-read: didascalia (Megalesia, 166 BC); OCD4 s.v. Terence",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -166, not_after: -166, basis: performed, citation: "Teuffel-Schwabe, History of Roman Literature I (tr. Warr, 1891)",
+     verified: {status: verified, source: "TS1", read: "a. 588/166 the Andria in April (lud. meg.)", day: "2026-12-28"}}
   urn:cts:latinLit:phi0134.phi002:
     {not_before: -163, not_after: -163, basis: performed, citation: "Schanz, Gesch. d. röm. Litteratur I.1 (3rd ed. 1907)",
      verified: {status: verified, source: "SH1", read: "M'. Juventius war Konsul des Jahres 163", day: "2026-12-28"}}
@@ -169,8 +170,8 @@ works:
      note: "unfinished at Caesar's death; the envelope runs from the events to 44 BC",
      verified: {status: unverified, source: "T1", read: "those on the Civil war do not seem to have been finished", day: "2026-12-28"}}
   urn:cts:latinLit:phi0550.phi001:
-    {not_before: -60, not_after: -54, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Lucretius; Cicero, Q. fr. 2.10.3 (February 54 BC)",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -60, not_after: -54, basis: written, citation: "Teuffel-Schwabe, History of Roman Literature I (tr. Warr, 1891)",
+     verified: {status: verified, source: "TS1", read: "probably born 658/96, died 1 Oct. 699/55 ... de rerum natura", day: "2026-12-28"}}
   urn:cts:latinLit:phi0472.phi001:
     {not_before: -61, not_after: -54, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Valerius Catullus, Gaius; Conte",
      verified: {status: unverified, day: "2026-12-28"}}
@@ -178,8 +179,9 @@ works:
     {not_before: -43, not_after: -41, basis: written, citation: "Teuffel, History of Roman Literature I (tr. 1873)",
      verified: {status: verified, source: "T1", read: "written not before 711 and probably published in 712", day: "2026-12-28"}}
   urn:cts:latinLit:phi0631.phi002:
-    {not_before: -41, not_after: -39, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Sallust; Conte",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -42, not_after: -35, basis: written, citation: "Teuffel-Schwabe, History of Roman Literature I (tr. Warr, 1891)",
+     note: "Teuffel-Schwabe: after Caesar's death, after the Catiline (42 BC) and before the Histories, his last work; Sallust died 34 BC. No year of its own. The row was 41 BC-39 BC (OCD4 s.v. Sallust; Conte).",
+     verified: {status: adjusted, source: "TS1", read: "devoted the last years ... after Caesar's death to historical composition", day: "2026-12-28"}}
   # -- Augustan poets and prose ---------------------------------------------
   urn:cts:latinLit:phi0690.phi001:
     {not_before: -42, not_after: -39, basis: composed, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
@@ -241,32 +243,32 @@ works:
      verified: {status: verified, source: "SH2", read: "nach dem Jahre 12 ... Zeitspuren ... erlöschen mit dem Jahr 16 n. Chr.", day: "2026-12-28"}}
   # -- Early Empire ---------------------------------------------------------
   urn:cts:latinLit:phi1017.phi011:
-    {not_before: 54, not_after: 55, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Annaeus Seneca (2), Lucius; Conte",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: 54, not_after: 55, basis: written, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
+     verified: {status: verified, source: "SH2", read: "sie muß unmittelbar nach diesem Ereignis [the deification of Claudius] verfaßt sein", day: "2026-12-28"}}
   urn:cts:latinLit:phi1017.phi015:
     {not_before: 62, not_after: 65, basis: written, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
      verified: {status: verified, source: "SH2", read: "als Zeit der Abfassung die Jahre 63 und 64", day: "2026-12-28"}}
   urn:cts:latinLit:phi0917.phi001:
-    {not_before: 60, not_after: 65, basis: composed, citation: "handbooks as remembered, not re-read: OCD4 s.v. Annaeus Lucanus, Marcus; Conte",
+    {not_before: 60, not_after: 65, basis: composed, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
      note: "unfinished at Lucan's death in AD 65",
-     verified: {status: unverified, day: "2026-12-28"}}
+     verified: {status: verified, source: "SH2", read: "ersten Neronia ... im Jahre 60 ... legte er Hand an sein Hauptwerk", day: "2026-12-28"}}
   urn:cts:latinLit:phi0969.phi001:
-    {not_before: 50, not_after: 62, basis: composed, citation: "handbooks as remembered, not re-read: OCD4 s.v. Persius; Conte",
+    {not_before: 50, not_after: 62, basis: composed, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
      note: "published after Persius' death in AD 62",
-     verified: {status: unverified, day: "2026-12-28"}}
+     verified: {status: verified, source: "SH2", read: "= 62 n. Chr. ... Persius moritur anno aetatis XXVIIII", day: "2026-12-28"}}
   urn:cts:latinLit:phi0972.phi001:
     {not_before: 54, not_after: 68, basis: composed, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
      note: "the Neronian dating is the consensus, the exact years unknown: the reign, declared coarse",
      verified: {status: verified, source: "SH2", read: "Die Abfassungszeit unter Nero hat Th. Studer ... erwiesen", day: "2026-12-28"}}
   urn:cts:latinLit:phi0978.phi001:
-    {not_before: 77, not_after: 79, basis: published, citation: "handbooks as remembered, not re-read: OCD4 s.v. Plinius Secundus, Gaius; NH praef. (dedicated to Titus, AD 77)",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: 77, not_after: 79, basis: published, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
+     verified: {status: verified, source: "SH2", read: "Im Jahre 77 ... überreichte er sie dem Titus ... Tod abberufen (79)", day: "2026-12-28"}}
   urn:cts:latinLit:phi1020.phi001:
     {not_before: 80, not_after: 92, basis: composed, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
      verified: {status: verified, source: "SH2", read: "um das J. 80 mit ihr begonnen ... Silvae, das im J. 92 herausgegeben", day: "2026-12-28"}}
   urn:cts:latinLit:phi1294.phi002:
-    {not_before: 85, not_after: 103, basis: published, citation: "handbooks as remembered, not re-read: OCD4 s.v. Martial; Conte",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: 85, not_after: 103, basis: published, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
+     verified: {status: verified, source: "SH2", read: "Diesen Versuchen folgte von etwa 85 an eine reichere [Produktion]", day: "2026-12-28"}}
   urn:cts:latinLit:phi1351.phi001:
     {not_before: 98, not_after: 98, basis: written, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
      verified: {status: verified, source: "SH2", read: "Danach erschien das Werk unter Traian ... vor der Germania", day: "2026-12-28"}}
@@ -281,104 +283,108 @@ works:
      note: "the date of the Annals is contested; the envelope is the handbook's",
      verified: {status: verified, source: "SH2", read: "Ausdehnung ... durch Trajan im Jahre 116 ... nach dieser Zeit", day: "2026-12-28"}}
   urn:cts:latinLit:phi1318.phi001:
-    {not_before: 97, not_after: 113, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Plinius Caecilius Secundus, Gaius",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: 97, not_after: 113, basis: written, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
+     verified: {status: verified, source: "SH2", read: "Die Herausgabe dieser Einzelteile erstreckte sich auf die Jahre 97-110", day: "2026-12-28"}}
   urn:cts:latinLit:phi1276.phi001:
-    {not_before: 100, not_after: 130, basis: published, citation: "handbooks as remembered, not re-read: OCD4 s.v. Juvenal; Conte",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: 100, not_after: 130, basis: published, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
+     verified: {status: verified, source: "SH2", read: "Marius Priscus, die 99/100 n. Chr. erfolgte ... auf das Jahr 127", day: "2026-12-28"}}
   urn:cts:latinLit:phi1212.phi001:
-    {not_before: 158, not_after: 159, basis: delivered, citation: "handbooks as remembered, not re-read: OCD4 s.v. Apuleius",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: 155, not_after: 158, basis: delivered, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur III (3rd ed. 1922)",
+     note: "The row was AD 158-AD 159 (OCD4 s.v. Apuleius).",
+     verified: {status: adjusted, source: "SH3", read: "die Apologie, welche ungefähr in die Jahre 155 — 158 fällt", day: "2026-12-28"}}
   # -- Greek drama (production years from the hypotheses) -----------------
   urn:cts:greekLit:tlg0085.tlg002:
-    {not_before: -472, not_after: -472, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (472 BC); OCD4 s.v. Aeschylus",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -472, not_after: -472, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "da dieselben zum erstenmal 472 in Athen zur Aufführung [kamen]", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0085.tlg004:
-    {not_before: -467, not_after: -467, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (467 BC); OCD4 s.v. Aeschylus",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -467, not_after: -467, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "als drittes Stück ... im Jahre 467 aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0085.tlg005:
-    {not_before: -458, not_after: -458, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (the Oresteia, 458 BC); OCD4 s.v. Aeschylus",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -458, not_after: -458, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "bilden zusammen die sogenannte Orestie, welche 458 zur Aufführung kam", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0085.tlg006:
-    {not_before: -458, not_after: -458, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis to the Agamemnon (the Oresteia, 458 BC); OCD4 s.v. Aeschylus",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -458, not_after: -458, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "bilden zusammen die sogenannte Orestie, welche 458 zur Aufführung kam", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0085.tlg007:
-    {not_before: -458, not_after: -458, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis to the Agamemnon (the Oresteia, 458 BC); OCD4 s.v. Aeschylus",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -458, not_after: -458, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "bilden zusammen die sogenannte Orestie, welche 458 zur Aufführung kam", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0011.tlg006:
-    {not_before: -409, not_after: -409, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (409 BC); OCD4 s.v. Sophocles",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -409, not_after: -409, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "nach der didaskalischen Überlieferung 409 aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0011.tlg007:
-    {not_before: -401, not_after: -401, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (produced posthumously, 401 BC); OCD4 s.v. Sophocles",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -401, not_after: -401, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     note: "produced after the poet's death; Christ asks whether an earlier performance in the first years of the war preceded it",
+     verified: {status: verified, source: "C", read: "erst nach des Meisters Tod im J. 401 ... auf die Bühne gebracht", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0006.tlg002:
-    {not_before: -438, not_after: -438, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (438 BC); OCD4 s.v. Euripides",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -438, not_after: -438, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Alkestis wurde 438 an vierter Stelle ... aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0006.tlg003:
-    {not_before: -431, not_after: -431, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (431 BC); OCD4 s.v. Euripides",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -431, not_after: -431, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Die Medea wurde nach der Hypothesis 431 ... aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0006.tlg005:
-    {not_before: -428, not_after: -428, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (428 BC); OCD4 s.v. Euripides",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -428, not_after: -428, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "bald nach ihr im Jahre 428 mit durchschlagendem Erfolg aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0006.tlg011:
-    {not_before: -415, not_after: -415, basis: performed, citation: "handbooks as remembered, not re-read: Aelian, VH 2.8 (415 BC); OCD4 s.v. Euripides",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -415, not_after: -415, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Die Troades wurden nach der erhaltenen Didaskalie 415 ... aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0006.tlg014:
-    {not_before: -412, not_after: -412, basis: performed, citation: "handbooks as remembered, not re-read: schol. Ar. Thesm. 1012 (412 BC); OCD4 s.v. Euripides",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -412, not_after: -412, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "zugleich mit der verwandten Andromeda 412 aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0006.tlg016:
-    {not_before: -408, not_after: -408, basis: performed, citation: "handbooks as remembered, not re-read: schol. Or. 371 (408 BC); OCD4 s.v. Euripides",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -408, not_after: -408, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Orestes, nach den Scholien zu V. 371 im Jahre 408 aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0006.tlg017:
-    {not_before: -407, not_after: -405, basis: performed, citation: "handbooks as remembered, not re-read: schol. Ar. Ran. 67 (produced posthumously); OCD4 s.v. Euripides",
+    {not_before: -407, not_after: -405, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
      note: "written in Macedon before Euripides' death in 407/6 and staged after it, c. 405 BC",
-     verified: {status: unverified, day: "2026-12-28"}}
+     verified: {status: verified, source: "C", read: "Bakchen ... nach des Dichters Tod; starb er im Frühjahr 406", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0006.tlg018:
-    {not_before: -407, not_after: -405, basis: performed, citation: "handbooks as remembered, not re-read: schol. Ar. Ran. 67 (produced posthumously); OCD4 s.v. Euripides",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -407, not_after: -405, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Iphigenia in Aulis ... nach des Dichters Tod; starb er im Frühjahr 406", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg001:
-    {not_before: -425, not_after: -425, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (Lenaea, 425 BC); OCD4 s.v. Aristophanes",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -425, not_after: -425, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "aufgeführt 425 an den Lenäen durch Kallistratos", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg002:
-    {not_before: -424, not_after: -424, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (Lenaea, 424 BC); OCD4 s.v. Aristophanes",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -424, not_after: -424, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Die Ritter wurden im Jahre 424 an den Lenäen ... auf die Bühne gebracht", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg003:
-    {not_before: -423, not_after: -416, basis: composed, citation: "handbooks as remembered, not re-read: hypothesis (Dionysia, 423 BC); OCD4 s.v. Aristophanes",
+    {not_before: -423, not_after: -416, basis: composed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
      note: "the held text is the revision of the play staged in 423 BC, made c. 419–416 and never staged",
-     verified: {status: unverified, day: "2026-12-28"}}
+     verified: {status: verified, source: "C", read: "zuerst für die Dionysien von 423 gedichtet ... nochmals umgearbeitet", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg004:
-    {not_before: -422, not_after: -422, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (Lenaea, 422 BC); OCD4 s.v. Aristophanes",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -422, not_after: -422, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Mit den Wespen, aufgeführt an den Lenäen 422", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg005:
-    {not_before: -421, not_after: -421, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (Dionysia, 421 BC); OCD4 s.v. Aristophanes",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -421, not_after: -421, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Der Friede wurde an den Dionysien 421 ... aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg006:
-    {not_before: -414, not_after: -414, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (Dionysia, 414 BC); OCD4 s.v. Aristophanes",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -414, not_after: -414, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Die Vögel ... bei ihrer Aufführung an den Dionysien des Jahres 414", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg007:
-    {not_before: -411, not_after: -411, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (411 BC); OCD4 s.v. Aristophanes",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -411, not_after: -411, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Die Lysistrate, aufgeführt an den Lenäen 411", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg008:
-    {not_before: -411, not_after: -411, basis: performed, citation: "handbooks as remembered, not re-read: OCD4 s.v. Aristophanes (411 BC)",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -411, not_after: -411, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     note: "at the Dionysia of the Lysistrata's year (411); Christ's note reports Ritschl and others for 410",
+     verified: {status: verified, source: "C", read: "Die Thesmophoriazusen, aufgeführt an den Dionysien desselben Jahres", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg009:
-    {not_before: -405, not_after: -405, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (Lenaea, 405 BC); OCD4 s.v. Aristophanes",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -405, not_after: -405, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "Die Frösche, an den Lenäen 405 aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg010:
-    {not_before: -393, not_after: -390, basis: performed, citation: "handbooks as remembered, not re-read: OCD4 s.v. Aristophanes (c. 392 BC)",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -392, not_after: -389, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     note: "Christ: 389, others 392; the row is their envelope. The row was 393 BC-390 BC (OCD4 s.v. Aristophanes, c. 392 BC).",
+     verified: {status: disputed, source: "C", read: "im Jahre 389 (nach anderen 392) aufgeführt", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0019.tlg011:
-    {not_before: -388, not_after: -388, basis: performed, citation: "handbooks as remembered, not re-read: hypothesis (388 BC); OCD4 s.v. Aristophanes",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -388, not_after: -388, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     verified: {status: verified, source: "C", read: "in der uns erhaltenen zweiten Fassung 388 aufgeführt", day: "2026-12-28"}}
   # -- Greek prose ----------------------------------------------------------
   urn:cts:greekLit:tlg0016.tlg001:
-    {not_before: -430, not_after: -424, basis: published, citation: "handbooks as remembered, not re-read: OCD4 s.v. Herodotus; CHCL I",
-     note: "the latest events named are of 430 BC; known to Aristophanes' Acharnians (425 BC)",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -430, not_after: -424, basis: published, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     note: "Christ reports Kirchhoff (books I-III.119 at Athens 445-443, to V.76 at Thurii 443-432, the rest at Athens 431-428) and Bauer, who put the last three books earlier; the latest events named are of 430 BC, the work known to Aristophanes' Acharnians (425 BC)",
+     verified: {status: disputed, source: "C", read: "der Rest in ... Athen zwischen 431 und 428 [ent]standen sei", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0003.tlg001:
-    {not_before: -431, not_after: -395, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Thucydides (2); Thuc. 1.1",
-     note: "begun at the outbreak of the war (431 BC), unfinished after its end",
-     verified: {status: unverified, day: "2026-12-28"}}
+    {not_before: -431, not_after: -396, basis: written, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     note: "begun at the outbreak of the war (431 BC, Thuc. 1.1), unfinished at his death; Christ: probably before 399, surely before 396 The row was 431 BC-395 BC (OCD4 s.v. Thucydides (2); Thuc. 1.1).",
+     verified: {status: adjusted, source: "C", read: "Der Tod ereilte ihn wahrscheinlich vor ... (399), sicher vor 396", day: "2026-12-28"}}
   # -- Plautus (a play the handbooks date) -------------------------------------
   urn:cts:latinLit:phi0119.phi006:
     {not_before: -201, not_after: -184, basis: performed, citation: "Schanz, Gesch. d. röm. Litteratur I.1 (3rd ed. 1907)",
@@ -474,9 +480,9 @@ works:
     {not_before: -45, not_after: -45, basis: delivered, citation: "Teuffel, History of Roman Literature I (tr. 1873); Smith, Dictionary of Greek and Roman Biography I (1870)",
      verified: {status: verified, source: "T1+S", read: "delivered at Caesar's residence, October 709 (T1); B.C. 45 (S)", day: "2026-12-28"}}
   urn:cts:latinLit:phi0474.phi036:
-    {not_before: -91, not_after: -80, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Tullius Cicero, Marcus; Conte",
+    {not_before: -91, not_after: -80, basis: written, citation: "Teuffel-Schwabe, History of Roman Literature I (tr. Warr, 1891)",
      note: "a youthful work (Cic. De or. 1.5); the handbooks place it from the late 90s to the early 80s, declared coarse",
-     verified: {status: unverified, source: "T1", read: "an early and unripe work (no year given)", day: "2026-12-28"}}
+     verified: {status: verified, source: "TS1", read: "about the year 670/84 he put together an immature work on rhetoric", day: "2026-12-28"}}
   urn:cts:latinLit:phi0474.phi041:
     {not_before: -46, not_after: -44, basis: written, citation: "Teuffel, History of Roman Literature I (tr. 1873)",
      note: "Teuffel places it only 'perhaps' in 44 BC; the earlier 46 BC is kept as the envelope's lower bound. The row was 46 BC (OCD4 s.v. Tullius Cicero, Marcus; Conte).",
@@ -513,9 +519,9 @@ works:
      note: "the translation of Plato's Timaeus, c. 45 BC",
      verified: {status: verified, source: "T1", read: "Timaeus ... written after the Academica, a. 709 or 710", day: "2026-12-28"}}
   urn:cts:latinLit:phi0478.phi003:
-    {not_before: -65, not_after: -64, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Tullius Cicero, Quintus",
+    {not_before: -65, not_after: -64, basis: written, citation: "Teuffel-Schwabe, History of Roman Literature I (tr. Warr, 1891)",
      note: "written for Marcus' consular canvass of 64 BC; its authorship by Quintus is disputed, the date is not",
-     verified: {status: unverified, source: "T1", read: "We possess by him the epistle de petitione consulatus (no year given)", day: "2026-12-28"}}
+     verified: {status: verified, source: "TS1", read: "the commentariolum petitionis ... composed early in 690/64", day: "2026-12-28"}}
   # -- Cornelius Nepos, the Lives ----------------------------------------------
   urn:cts:latinLit:phi0588.abo001:
     {not_before: -35, not_after: -27, basis: published, citation: "Teuffel, History of Roman Literature I (tr. 1873)",
@@ -825,9 +831,9 @@ works:
      note: "dedicated to Tiberius, after the fall of Sejanus (AD 31)",
      verified: {status: verified, source: "SH2", read: "bald nach Sejans Tod im Jahre 31 an das Licht", day: "2026-12-28"}}
   urn:cts:latinLit:phi1254.phi001:
-    {not_before: 170, not_after: 180, basis: published, citation: "handbooks as remembered, not re-read: OCD4 s.v. Gellius, Aulus",
-     note: "c. AD 177–180 by the handbooks: the envelope, declared coarse",
-     verified: {status: unverified, source: "SH3", read: "Das führt in die Mitte des 2. Jahrhunderts (no year for completion)", day: "2026-12-28"}}
+    {not_before: 164, not_after: 174, basis: published, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur III (3rd ed. 1922)",
+     note: "the handbook's chronological table: c. 169 (its circa shown as an envelope); the text: written over a number of years, finished in the mid-second century The row was AD 170-AD 180 (OCD4 s.v. Gellius, Aulus).",
+     verified: {status: adjusted, source: "SH3", read: "Noctes Atticae des Gellius (c. 169)", day: "2026-12-28"}}
   urn:cts:latinLit:phi1345.phi001:
     {not_before: 83, not_after: 103, basis: composed, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
      note: "begun in the 80s, the books known to Martial; Silius died c. AD 103",
@@ -966,9 +972,9 @@ works:
      note: "after the plague of 430 BC, c. 429–425",
      verified: {status: verified, source: "C", read: "zur Zeit oder nicht lange nach der Pest im Anfang des ... Krieges", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0011.tlg005:
-    {not_before: -420, not_after: -410, basis: performed, citation: "handbooks as remembered, not re-read: OCD4 s.v. Sophocles",
-     note: "contested; c. 420–410",
-     verified: {status: unverified, source: "C", read: "In Ermangelung bestimmter Zeugnisse (no year given)", day: "2026-12-28"}}
+    {not_before: -445, not_after: -410, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     note: "no witness dates it: Christ reports Schroeder's 420-415 (from imitations) and Zielinski's view that it is perhaps the oldest extant play, not much younger than the Antigone (c. 442); the row is their envelope. The row was 420 BC-410 BC (OCD4 s.v. Sophocles); its earlier note: contested; c. 420-410.",
+     verified: {status: disputed, source: "C", read: "schliesst auf 420 — 415 Schroeder ... vielleicht das älteste", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0006.tlg004:
     {not_before: -431, not_after: -428, basis: performed, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
      note: "c. 430 BC: the handbook's approximate date (metrical criteria), declared as an envelope",
@@ -1038,14 +1044,14 @@ works:
   urn:cts:greekLit:tlg0014.tlg010:
     {not_before: -341, not_after: -340, basis: delivered, citation: "handbooks as remembered, not re-read: OCD4 s.v. Demosthenes (2)",
      note: "its authenticity is disputed",
-     verified: {status: unverified, source: "EB+C", read: "no date in the EB table; Christ gives no year", day: "2026-12-28"}}
+     verified: {status: unverified, source: "C", read: "Die zweite verdächtige Rede ist die 4. philippische (no year given)", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0014.tlg011:
     {not_before: -340, not_after: -339, basis: delivered, citation: "handbooks as remembered, not re-read: OCD4 s.v. Demosthenes (2)",
-     verified: {status: unverified, source: "EB+C", read: "no date in the EB table; Christ gives no year", day: "2026-12-28"}}
+     verified: {status: unverified, source: "C", read: "Unecht ist drittens auch die Rede [on Philip's letter] (no year given)", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0014.tlg012:
     {not_before: -340, not_after: -339, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Demosthenes (2)",
      note: "Philip's letter as transmitted with the speeches",
-     verified: {status: unverified, source: "EB+C", read: "no date in the EB table; Christ gives no year", day: "2026-12-28"}}
+     verified: {status: unverified, source: "C", read: "Dieser Brief selbst ist mit der Rede erhalten (no year given)", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0014.tlg014:
     {not_before: -354, not_after: -353, basis: delivered, citation: "Encyclopaedia Britannica 11th ed. (1911) s.v. Demosthenes (R. C. Jebb); Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
      verified: {status: verified, source: "EB+C", read: "On the Navy Boards 354 B.C. (EB); suchte er 354 (C)", day: "2026-12-28"}}
@@ -1085,7 +1091,7 @@ works:
      verified: {status: verified, source: "EB", read: "Against Aphobus I and II 364 B.C.", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0014.tlg029:
     {not_before: -364, not_after: -363, basis: delivered, citation: "handbooks as remembered, not re-read: OCD4 s.v. Demosthenes (2)",
-     verified: {status: unverified, source: "EB", read: "no date for Aphobus III in the EB table", day: "2026-12-28"}}
+     verified: {status: unverified, source: "C", read: "Die beiden Reden ... gegen Aphobos (364; the third speech not dated)", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0014.tlg030:
     {not_before: -362, not_after: -361, basis: delivered, citation: "Encyclopaedia Britannica 11th ed. (1911) s.v. Demosthenes (R. C. Jebb)",
      verified: {status: verified, source: "EB", read: "Against Onetor I and II 362", day: "2026-12-28"}}
@@ -1097,9 +1103,9 @@ works:
      note: "EB1911 (Jebb) gives 349 BC with Blass's 343-340. The row was 343 BC-340 BC (OCD4 s.v. Demosthenes (2)); its earlier note: by Apollodorus, transmitted with Demosthenes.",
      verified: {status: disputed, source: "EB", read: "Against Neaera 349 [343-0, Blass]", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0014.tlg060:
-    {not_before: -338, not_after: -337, basis: delivered, citation: "handbooks as remembered, not re-read: OCD4 s.v. Demosthenes (2)",
-     note: "for the dead of Chaeronea; its authenticity is disputed",
-     verified: {status: unverified, source: "EB", read: "no date for Or. 60, labelled a work of rhetoricians", day: "2026-12-28"}}
+    {not_before: -338, not_after: -337, basis: delivered, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
+     note: "Demosthenes gave the funeral speech after Chaeronea (338 BC); Christ holds the extant text spurious, so its own date is open",
+     verified: {status: disputed, source: "C", read: "er hielt ... die Leichenrede; Der erhaltene ἐπιτάφιος indes ist unecht", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0026.tlg001:
     {not_before: -346, not_after: -345, basis: delivered, citation: "Smith, Dictionary of Greek and Roman Biography I (1870)",
      verified: {status: verified, source: "S", read: "Aeschines ... attacked Timarchus (B.C. 345)", day: "2026-12-28"}}
@@ -1123,11 +1129,11 @@ works:
   urn:cts:greekLit:tlg0030.tlg005:
     {not_before: -324, not_after: -323, basis: delivered, citation: "handbooks as remembered, not re-read: OCD4 s.v. Hyperides",
      note: "the Harpalus affair",
-     verified: {status: unverified, source: "C", read: "no year for the speech in Christ or EB1911", day: "2026-12-28"}}
+     verified: {status: unverified, source: "C", read: "Anklagerede gegen den Salbenhändler Athenogenes (no year given)", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0030.tlg006:
-    {not_before: -323, not_after: -322, basis: delivered, citation: "handbooks as remembered, not re-read: OCD4 s.v. Hyperides",
+    {not_before: -323, not_after: -322, basis: delivered, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
      note: "for the dead of the Lamian War, winter 323/2 BC",
-     verified: {status: unverified, source: "C", read: "no year for the Epitaphios in Christ or EB1911", day: "2026-12-28"}}
+     verified: {status: verified, source: "C", read: "der Epitaphios ... zu Ehren der im lamischen Krieg Gefallenen", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0034.tlg001:
     {not_before: -331, not_after: -330, basis: delivered, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
      note: "Christ ties the prosecution to Leocrates' return in 331 BC; the trial year itself is not given, so 330 is kept as the upper bound. The row was 330 BC (OCD4 s.v. Lycurgus (3)).",
@@ -1473,7 +1479,7 @@ works:
   urn:cts:greekLit:tlg0074.tlg006:
     {not_before: 135, not_after: 136, basis: written, citation: "handbooks as remembered, not re-read: OCD4 s.v. Arrian",
      note: "the campaign against the Alans of 135",
-     verified: {status: unverified, source: "C", read: "tied to his legateship (131-137); no year for the Alan campaign", day: "2026-12-28"}}
+     verified: {status: unverified, source: "C", read: "Massregeln gegen die drohende Invasion der Alanen (no year given)", day: "2026-12-28"}}
   urn:cts:greekLit:tlg0074.tlg005:
     {not_before: 136, not_after: 137, basis: written, citation: "Christ, Gesch. d. griech. Litteratur (3rd ed. 1898)",
      verified: {status: verified, source: "C", read: "geschrieben im Jahre 136 im 20. Regierungsjahr des Kaisers Hadrian", day: "2026-12-28"}}
@@ -1529,6 +1535,345 @@ works:
     {not_before: 41, not_after: 65, basis: composed, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
      note: "Hercules Oetaeus: the datings Schanz-Hosius reports run from the Corsican exile (from AD 41) to Seneca's last years; his death in 65 the bound",
      verified: {status: disputed, source: "SH2", read: "in die Verbannungszeit ... H. O. und Phoen. in die letzten Lebensjahre", day: "2026-12-28"}}
+  # -- Latin works the handbooks date only within a band, or dispute ----------
+  urn:cts:latinLit:phi0660.phi001:
+    {not_before: -27, not_after: 8, basis: composed, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
+     note: "the Corpus Tibullianum as filed (books 1-3): Tibullus' first book after Messalla's triumph (27 BC), poem 7 presented in September 26 BC; Tibullus died 19 BC; the appended poems of Messalla's circle were collected long after Messalla's death (AD 8), their own years unfixed: the envelope runs to that death",
+     verified: {status: verified, source: "SH2", read: "Gedicht 7 ist nach dem Triumph verfaßt ... am 25. September 26", day: "2026-12-28"}}
+  urn:cts:latinLit:phi0692.phi003:
+    {not_before: -55, not_after: 40, basis: composed, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
+     note: "authorship and date disputed: Schanz-Hosius report Vergil in 44 BC (Schanz: written 55/4, presented 44), a date about 30 BC, a poem soon after Ovid, and Ribbeck's forgery of the 30s AD; the row is their envelope",
+     verified: {status: disputed, source: "SH2", read: "Vergil hätte also den Culex im Jahre 44 geschrieben", day: "2026-12-28"}}
+  urn:cts:latinLit:phi0860.phi001:
+    {not_before: 37, not_after: 79, basis: written, citation: "Schanz-Hosius, Gesch. d. röm. Literatur II (4th ed. 1935)",
+     note: "Schanz-Hosius read the accession passage (10.9) as written under Claudius (41-54); they report Zimmermann for Caligula, Stroux for Vespasian, and older views from Augustus to Constantine: the row is the envelope of the modern views they report",
+     verified: {status: disputed, source: "SH2", read: "Claudius regierte also noch, als Curtius diese Stelle ... schrieb", day: "2026-12-28"}}
+  urn:cts:latinLit:phi1212.phi002:
+    {not_before: 124, not_after: 180, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur III (3rd ed. 1922)",
+     note: "Schanz-Hosius-Krüger report a youthful work before the Apology (Rohde), a date under Marcus Aurelius after 169 (Hesky), after the Apology (Vallette, Helm) and about 180 (Butler-Owen); the row runs from Apuleius' birth (c. 124, Rohde) to the latest view",
+     verified: {status: disputed, source: "SH3", read: "Die Metamorphosen sieht man ... als ein Jugendwerk ... nach 169", day: "2026-12-28"}}
+  urn:cts:latinLit:phi1212.phi003:
+    {not_before: 161, not_after: 169, basis: published, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur III (3rd ed. 1922)",
+     note: "the Florida, after the Apology: the reign of Marcus Aurelius and Lucius Verus (161-169)",
+     verified: {status: verified, source: "SH3", read: "führen in die Regierungszeit des M. Aurel und L. Verus", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi001:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, De Vita Hadriani: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi002:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Helius: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi003:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Antoninus Pius: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi004:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Marcus Antoninus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi005:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Verus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi006:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Avidius Cassius: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi007:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Commodus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi008:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Pertinax: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi009:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Didius Julianus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi010:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Severus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi011:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Pescennius Niger: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi012:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Clodius Albinus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi013:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Caracalla: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi014:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Geta: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi015:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Macrinus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi016:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Diadumenus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi017:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Heliogabalus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi018:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Alexander Severus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi019:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Maximini Duo: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi020:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Gordiani Tres: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi021:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Maximus et Balbinus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi022:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Valeriani Duo: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi023:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Gallieni Duo: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi024:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Tyranni Triginta: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi025:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Divus Claudius: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi026:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Divus Aurelianus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi027:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Tacitus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi028:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Probus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi029:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Firmus Saturninus Proculus et Bonosus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  urn:cts:latinLit:phi2331.phi030:
+    {not_before: 284, not_after: 395, basis: written, citation: "Schanz, Gesch. d. röm. Litteratur IV.1 (2nd ed. 1914)",
+     note: "Historia Augusta, Carus et Carinus et Numerianus: Schanz reports Dessau (a forgery of the Valentinian-Theodosian age) against Mommsen and Klebs (a collection of the Diocletianic-Constantinian age, closed about 330); the row spans Diocletian's accession (284) to Theodosius' death (395)",
+     verified: {status: disputed, source: "S4a", read: "nicht der constantinisch-diokletianischen, sondern der valentinianisch-theodosischen Zeit", day: "2026-12-28"}}
+  # -- The Latin Church Fathers of the CSEL editions: Augustine (the handbook's table of his works) --
+  urn:cts:latinLit:stoa0040.stoa016:
+    {not_before: 386, not_after: 387, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "386—387 in Cassiciacum. Contra Academicos", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa034:
+    {not_before: 386, not_after: 387, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "386—387 in Cassiciacum ... De beata vita", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa056:
+    {not_before: 386, not_after: 387, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "386—387 in Cassiciacum ... De ordine", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa064:
+    {not_before: 391, not_after: 392, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "391 (392) in Hippo. De utilitate credendi", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa040:
+    {not_before: 391, not_after: 392, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "391 (392) in Hippo ... De duabus animabus", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa024b:
+    {not_before: 392, not_after: 392, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "392, 28. und 29. August. Acta seu disputatio ctr. Fortunatum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa006:
+    {not_before: 393, not_after: 393, basis: delivered, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "393, 8. Oktober. De fide et symbolo", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa042:
+    {not_before: 394, not_after: 395, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "394—395. De genesi ad litteram imperfectus liber", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa072:
+    {not_before: 394, not_after: 395, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "394—395 ... Psalmus ctr. partem Donati", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa017:
+    {not_before: 394, not_after: 395, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "394—395 ... Contra Adimantum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa050:
+    {not_before: 394, not_after: 395, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "394—395 ... De mendacio", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa037a:
+    {not_before: 395, not_after: 396, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "395 (396). De continentia", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa021a:
+    {not_before: 397, not_after: 397, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "397 Contra epistulam Manichaei, quam vocant fundamenti", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa032:
+    {not_before: 397, not_after: 397, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "397 ... De agone christiano", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa001:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... Confessiones", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa024:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... Contra Faustum Manichaeum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa001a:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... Adnotationes in Job", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa037:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... De consensu evangelistarum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa023:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... Contra epistulam Parmeniani", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa033a:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... De baptismo", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa055:
+    {not_before: 398, not_after: 402, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 400 ... De opere monachorum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa035:
+    {not_before: 399, not_after: 403, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 401. De bono coniugali", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa060:
+    {not_before: 399, not_after: 403, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 401 ... De sancta virginitate", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa042a:
+    {not_before: 401, not_after: 415, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "401—415. De genesi ad litteram", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa027:
+    {not_before: 401, not_after: 403, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "401—403. Contra litteras Petiliani", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa020:
+    {not_before: 401, not_after: 403, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "its authenticity doubted by the handbook",
+     verified: {status: verified, source: "S4b", read: "401—403 ... Epistula ad catholicos ... Echtheit zweifelhaft", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa031a:
+    {not_before: 404, not_after: 404, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "404, 7. und 12. Dezember. Contra Felicem Manichaeum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa053:
+    {not_before: 405, not_after: 405, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook queries the year",
+     verified: {status: verified, source: "S4b", read: "405 (?). De natura boni", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa031:
+    {not_before: 405, not_after: 405, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook queries the year",
+     verified: {status: verified, source: "S4b", read: "405 (?) ... Contra Secundinum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa019:
+    {not_before: 404, not_after: 408, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 406. Contra Cresconium", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa038a:
+    {not_before: 406, not_after: 411, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "406—411. De divinatione daemonum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa063:
+    {not_before: 410, not_after: 411, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "410 oder 411. De unico baptismo", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa014a:
+    {not_before: 411, not_after: 411, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "411 Ende. Breviculus collationis cum Donatistis", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa029a:
+    {not_before: 412, not_after: 412, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "412. Contra partem Donati post gesta", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa057:
+    {not_before: 412, not_after: 412, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "412. De peccatorum meritis et remissione", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa062:
+    {not_before: 412, not_after: 412, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "412 ... De spiritu et littera", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa041:
+    {not_before: 413, not_after: 413, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "413. De fide et operibus", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa003:
+    {not_before: 413, not_after: 426, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "Um 413—426. De civitate dei", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa035a:
+    {not_before: 414, not_after: 414, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "414. De bono viduitatis", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa054:
+    {not_before: 415, not_after: 415, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "415. De natura et gratia", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa057a:
+    {not_before: 415, not_after: 415, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "415 ... Ende. De perfectione iustitiae hominis", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa044:
+    {not_before: 417, not_after: 417, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "417. De gestis Pelagii", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa046:
+    {not_before: 418, not_after: 418, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "418. De gratia Christi et de peccato originali", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa056c:
+    {not_before: 418, not_after: 418, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "418. De gratia Christi et de peccato originali", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa077c:
+    {not_before: 418, not_after: 418, basis: delivered, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "418 ... Sermo ad Caesareensis plebis ecclesiam", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa066c:
+    {not_before: 418, not_after: 418, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "418 ... 20. September. Gesta ad Emeritum Donatistarum episcopum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa056a:
+    {not_before: 419, not_after: 420, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "419—420. De nuptiis et concupiscentia", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa033:
+    {not_before: 419, not_after: 419, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "419 Ende. De natura et origine animae", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa074:
+    {not_before: 417, not_after: 421, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 419. Quaestiones in Pentateuchum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa070:
+    {not_before: 417, not_after: 421, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 419 ... Locutiones in Heptateuchum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa036:
+    {not_before: 418, not_after: 422, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 420. De adulterinis coniugiis", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa025:
+    {not_before: 418, not_after: 422, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 420 ... Contra Gaudentium", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa029:
+    {not_before: 418, not_after: 422, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 420 ... Contra mendacium", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa021:
+    {not_before: 418, not_after: 422, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 420 ... Contra duas epistulas Pelagianorum", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa037c:
+    {not_before: 419, not_after: 423, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 421 ... De cura pro mortuis gerenda", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa077:
+    {not_before: 426, not_after: 427, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     verified: {status: verified, source: "S4b", read: "426 oder 427 ... Retractationes", day: "2026-12-28"}}
+  urn:cts:latinLit:stoa0040.stoa080:
+    {not_before: 425, not_after: 429, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as two years either side",
+     verified: {status: verified, source: "S4b", read: "Um 427. Speculum de scriptura sacra", day: "2026-12-28"}}
+  # -- Orosius --
+  urn:cts:latinLit:stoa0215c.stoa001:
+    {not_before: 416, not_after: 418, basis: written, citation: "Schanz-Hosius-Krüger, Gesch. d. röm. Litteratur IV.2 (1920)",
+     note: "the handbook's table says about (um) the year: its circa shown as one year either side",
+     verified: {status: verified, source: "S4b", read: "auf Augustins Veranlassung um 417 geschrieben", day: "2026-12-28"}}
 siblings:
   urn:cts:latinLit:phi0119.phi016: [urn:nabu:mqdq:PLAVT-pseu]
   urn:cts:latinLit:phi0119.phi018: [urn:nabu:mqdq:PLAVT-stic]

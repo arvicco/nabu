@@ -3,6 +3,7 @@
 require "json"
 
 require_relative "../normalize"
+require_relative "../lemma_keys"
 require_relative "../store/lemma_frequencies"
 require_relative "range"
 
@@ -225,8 +226,12 @@ module Nabu
       end
 
       # Tally exact per-lemma TOKEN counts over the scope's passages, folding
-      # each lemma the way the index folded it (search_form in the passage's
-      # language). Returns [{ folded => { raw:, count: } }, total_tokens]. The
+      # each lemma by the index's key fold (LemmaKeys.fold in the passage's
+      # language: a Tibetan lemma keys without its closing tsheg, the one
+      # fold search and the lemma card read). An index written before that
+      # fold keys the tsheg-closed form; the entry keeps that key too
+      # (:keys), so the corpus side reads either index.
+      # Returns [{ folded => { raw:, count:, keys: } }, total_tokens]. The
       # cheap '"lemma"' substring probe skips the JSON parse for un-annotated
       # passages (annotations default to "{}"), exactly as the Indexer does.
       def tally(rows)
@@ -252,8 +257,9 @@ module Nabu
           lemma = token["lemma"]
           next if lemma.nil? || lemma.empty?
 
-          folded = Nabu::Normalize.search_form(lemma, language: language)
-          entry = into[folded] ||= { raw: lemma, count: 0 }
+          folded = Nabu::LemmaKeys.fold(lemma, language: language)
+          entry = into[folded] ||= { raw: lemma, count: 0, keys: [folded] }
+          entry[:keys] |= [Nabu::Normalize.search_form(lemma, language: language)]
           entry[:count] += 1
           added += 1
         end
@@ -264,7 +270,7 @@ module Nabu
       # comparison corpus is GOLD (class note); the scope's own tier rides
       # the profile as the label.
       def gold_profile(scope, counts, total_tokens, limit:)
-        corpus = corpus_frequencies(counts.keys)
+        corpus = keyed_corpus(counts)
         corpus_total = corpus_total_count.to_f
         distinctive = rank_distinctive(counts, corpus, total_tokens, corpus_total, limit: limit)
         hapax = counts.select { |_, e| e[:count] == 1 }.map { |_, e| e[:raw] }.sort
@@ -337,6 +343,16 @@ module Nabu
               .each { |row| out[row.fetch(:lemma_folded)] = row.fetch(:count) }
         end
         [out, live.count]
+      end
+
+      # corpus_frequencies under every key an entry carries (#tally), summed
+      # onto the entry's own key: { folded => count }.
+      def keyed_corpus(counts)
+        read = corpus_frequencies(counts.flat_map { |folded, entry| entry.fetch(:keys, [folded]) }.uniq)
+        counts.each_with_object({}) do |(folded, entry), out|
+          found = entry.fetch(:keys, [folded]).filter_map { |key| read[key] }
+          out[folded] = found.sum unless found.empty?
+        end
       end
 
       # GOLD corpus passage-frequency per folded lemma (class note). Since P42-1

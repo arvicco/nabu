@@ -163,10 +163,6 @@ surfaces:
       - [vocab, "urn:nabu:proiel:cic-off", --limit, 5]
       - [vocab, --by-century, λογ, --lang, grc]
       - [vocab, --by-century, λογ, --lang, grc, --tier, print]
-    scans:
-      - table: 'lemma_frequencies'
-        reason: 'the log-odds denominator sums the gold tier over the whole frequency table (1.8 million rows on the live library) at every call; it belongs in a precompiled total'
-        mend: true
   entity:
     probes:
       - [entity]
@@ -210,11 +206,6 @@ surfaces:
       - [list, --by-date]
       - [list, lexica, --entries, --prefix, λ]
       - [list, sblgnt, --documents]
-    scans:
-      - table: 'lemma_frequencies'
-        reason: 'the census sums the silver tier over the whole frequency table (1.8 million rows) for its silver-shelf cell; the code takes the table for a small one; it belongs in a precompiled total'
-        mend: true
-        live_only: true
   status:
     probes:
       - [status]
@@ -222,18 +213,9 @@ surfaces:
     probes:
       - [language, grc, --long]
       - [language, lat, --curve]
-    scans:
-      - table: 'lemma_frequencies'
-        reason: 'the language card sums the language''s gold tier over the whole frequency table (1.8 million rows on the live library): its index leads with the lemma, not the tier or the language; it belongs in a precompiled total'
-        mend: true
   place:
     probes:
       - [place, Segesta]
-    scans:
-      - table: 'documents'
-        reason: 'the place card counts the documents whose findspot text names the place without an identifier: a substring match, which walks the whole id-less findspot index at each call (810,677 entries on the live library, 2026-12-28, about 0.2 s; the rows themselves are not read); a probe needs the distinct findspot texts in a table of their own, which is a migration'
-        mend: true
-        live_only: true
   rerun:
     probes:
       - [rerun, --list]
@@ -288,10 +270,6 @@ surfaces:
   info:
     probes:
       - [info, grc]
-    scans:
-      - table: 'lemma_frequencies'
-        reason: 'info on a language prints the language card, which sums the gold tier over the whole frequency table (as language)'
-        mend: true
   kind:
     probes:
       - [kind]

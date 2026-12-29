@@ -44,12 +44,15 @@ module Nabu
       # const: G² at p < 0.05, one degree of freedom (Hardie 2014's filter under a log-ratio ranking)
       SIGNIFICANT = 3.84
 
-      Row = Data.define(:word, :count_a, :rate_a, :count_b, :rate_b, :log_likelihood, :log_ratio)
+      # +word+ as A's passages read write it most often, +token+ the index token.
+      Row = Data.define(:word, :count_a, :rate_a, :count_b, :rate_b, :log_likelihood, :log_ratio, :token) do
+        def initialize(token: nil, **) = super
+      end
 
       # One side as read: its scope, the passages and words read, whether
       # that is the whole side, and the whole side's passages and words
-      # (WordScope::Count).
-      Side = Data.define(:scope, :passages_read, :words_read, :whole, :passages, :size)
+      # (WordScope::Count); +copies+ WordScope#copies_note.
+      Side = Data.define(:scope, :passages_read, :words_read, :whole, :passages, :size, :copies)
 
       Result = Data.define(:status, :a, :b, :measure, :min, :seed, :rows, :candidates, :seconds)
 
@@ -64,13 +67,16 @@ module Nabu
           raise Nabu::Error, "unknown measure #{measure.inspect} (choose #{Association::KEYNESS_MEASURES.join(', ')})"
         end
 
-        (a, freq_a), (b, freq_b) = [target, reference].map { |scope| read(scope, seed) }
+        (a, freq_a, streams_a), (b, freq_b) = [target, reference].map { |scope| read(scope, seed) }
         head = { a: a, b: b, measure: measure, min: min, seed: seed }
         hollow = [a, b].find { |side| side.words_read.zero? }
         return Result.new(status: :empty, rows: [], candidates: 0, seconds: clock - started, **head) if hollow
 
         rows = score(freq_a, freq_b, a.words_read, b.words_read, min, measure)
-        Result.new(status: :ok, rows: rows.first(limit), candidates: rows.size, seconds: clock - started, **head)
+        shown = rows.first(limit)
+        spelled = target.spellings(shown.map(&:word), streams_a)
+        shown = shown.map { |row| row.with(word: spelled.fetch(row.word, row.word), token: row.word) }
+        Result.new(status: :ok, rows: shown, candidates: rows.size, seconds: clock - started, **head)
       end
 
       private
@@ -79,7 +85,9 @@ module Nabu
         ids = scope.sample(@side_sample, seed: seed)
         frequency = Hash.new(0)
         words = 0
-        scope.streams(scope.texts(ids).values).each do |stream|
+        texts = scope.texts(ids)
+        streams = texts.keys.zip(scope.streams(texts.values)).to_h
+        streams.each_value do |stream|
           words += stream.size
           stream.each { |token| frequency[token] += 1 }
         end
@@ -87,7 +95,7 @@ module Nabu
         whole = ids.size == passages.value
         size = whole ? WordScope::Count.new(value: words, exact: true) : scope.size(sample_ids: ids)
         [Side.new(scope: scope, passages_read: ids.size, words_read: words, whole: whole, passages: passages,
-                  size: size), frequency]
+                  size: size, copies: scope.copies_note), frequency, streams]
       end
 
       def score(freq_a, freq_b, size_a, size_b, min, measure)

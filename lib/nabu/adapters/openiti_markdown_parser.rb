@@ -103,8 +103,18 @@ module Nabu
       # marker); +page_breaks+ the [volume, page] markers that fell inside
       # the unit; +milestones+ the raw msNN tokens (padding preserved);
       # +annotations+ extras like {"auto" => true} on AUTO headers.
+      # +content+ is the marker-stripped content before the verse reading
+      # (the very String of +text+ for prose and headers; a verse unit's
+      # text is its hemistichs, its content keeps the "%" fields).
+      # +milestone_offsets+ / +page_break_offsets+ parallel +milestones+ /
+      # +page_breaks+: the character offset in +content+ at which each
+      # marker stood (the start of the text that follows it; a marker after
+      # the unit's last word sits at content.length) — the edition's own
+      # division inside a unit, which the adapter cites when a unit runs
+      # over a whole book (OpenitiMilestoneSplit).
       Unit = Data.define(:kind, :text, :hemistichs, :verse_number, :level, :section_path,
-                         :volume, :page, :page_breaks, :milestones, :annotations)
+                         :volume, :page, :page_breaks, :milestones, :annotations,
+                         :content, :milestone_offsets, :page_break_offsets)
 
       # One file's body: units in document order + the loud census
       # (sorted shape → count; empty = clean).
@@ -268,7 +278,7 @@ module Nabu
         walk[:census]["bare-line"] += 1
         flush(walk)
         open_unit(walk)
-        walk[:open][:parts] << residue
+        push_part(walk[:open], residue)
       end
 
       # -- section headers ----------------------------------------------------
@@ -289,7 +299,7 @@ module Nabu
         return walk[:census]["empty-section-header"] += 1 if text.strip.empty?
 
         unit = open_unit(walk)
-        unit.merge!(kind: :section_header, text: text, level: level,
+        unit.merge!(kind: :section_header, text: text, content: text, level: level,
                     annotations: auto ? AUTO_ANNOTATIONS : EMPTY_ANNOTATIONS,
                     section_path: walk[:stack].dup.freeze)
         finish(unit, walk)
@@ -300,14 +310,23 @@ module Nabu
       def open_unit(walk)
         unit = { kind: :prose, text: nil, hemistichs: nil, verse_number: nil, level: nil,
                  section_path: walk[:stack].dup.freeze, volume: nil, page: nil,
-                 page_breaks: [], milestones: [], annotations: EMPTY_ANNOTATIONS, parts: [] }
+                 page_breaks: [], milestones: [], annotations: EMPTY_ANNOTATIONS, parts: [],
+                 length: 0, milestone_offsets: [], page_break_offsets: [] }
         walk[:pending] << unit
         walk[:open] = unit
       end
 
       def append(text, walk)
         part = extract_markers(text, walk)
-        walk[:open][:parts] << part unless part.empty?
+        push_part(walk[:open], part) unless part.empty?
+      end
+
+      # One part of a unit's text; +length+ keeps the length of the joined
+      # content (parts single-space joined) so a marker's offset is O(1).
+      def push_part(unit, part)
+        unit[:length] += 1 unless unit[:parts].empty?
+        unit[:length] += part.length
+        unit[:parts] << part
       end
 
       def flush(walk)
@@ -321,6 +340,7 @@ module Nabu
           walk[:open] = nil
         else
           census_spec_tag(content, walk)
+          unit[:content] = content
           classify(unit, content)
           finish(unit, walk)
         end
@@ -374,19 +394,41 @@ module Nabu
       # Strip PageVnnPnnn + msNN from +text+, recording the events. Each
       # marker is consumed together with its trailing whitespace, so a
       # mid-line marker leaves a single space and a standalone marker
-      # leaves nothing; edges are trimmed.
+      # leaves nothing; edges are trimmed. Each marker's place in the
+      # stripped residue rides along, so its offset in the unit's text is
+      # known (Unit#milestone_offsets).
       def extract_markers(text, walk)
-        text.gsub(ANY_MARKER) do
+        return text.strip unless text.match?(ANY_MARKER)
+
+        out = +""
+        marks = []
+        last = 0
+        text.scan(ANY_MARKER) do
           match = Regexp.last_match
-          match[3] ? record_milestone(match[3], walk) : record_page(match, walk)
-          ""
-        end.strip
+          out << text[last...match.begin(0)]
+          marks << [match, out.length]
+          last = match.end(0)
+        end
+        out << text[last..]
+        residue = out.strip
+        lead = out.length - out.lstrip.length
+        marks.each do |match, at|
+          in_part = (at - lead).clamp(0, residue.length)
+          match[3] ? record_milestone(match[3], walk, in_part) : record_page(match, walk, in_part)
+        end
+        residue
+      end
+
+      # The offset in the open unit's text at which the part now being
+      # extracted will begin, plus +in_part+.
+      def open_offset(unit, in_part)
+        unit[:length] + (unit[:parts].empty? ? 0 : 1) + in_part
       end
 
       # End-of-page semantics: this marker closes (volume, page), so every
       # unit begun since the previous marker STARTED on that page. A marker
       # with unit content before it also rides that unit's page_breaks.
-      def record_page(match, walk)
+      def record_page(match, walk, in_part)
         volume = match[1].to_i
         page = match[2].to_i
         walk[:pending].each { |unit| unit.merge!(volume: volume, page: page) }
@@ -396,24 +438,32 @@ module Nabu
 
         content_before = !open[:parts].empty? ||
                          !match.pre_match.gsub(ANY_MARKER, "").strip.empty?
-        open[:page_breaks] << [volume, page] if content_before
+        return unless content_before
+
+        open[:page_breaks] << [volume, page]
+        open[:page_break_offsets] << open_offset(open, in_part)
       end
 
       # Milestones also mark the end of their span: attach to the open
       # unit, else the last finished one.
-      def record_milestone(token, walk)
+      def record_milestone(token, walk, in_part)
         target = walk[:open] || walk[:units].last
         return walk[:census]["orphan-milestone"] += 1 unless target
 
         target[:milestones] << token
+        at = target.equal?(walk[:open]) ? open_offset(target, in_part) : target[:content].length
+        target[:milestone_offsets] << at
       end
 
       # -- finish -------------------------------------------------------------
 
       def finalize_units(walk)
         walk[:units].map do |unit|
+          length = unit[:content].length
           Unit.new(**unit.slice(:kind, :text, :hemistichs, :verse_number, :level, :section_path,
-                                :volume, :page, :page_breaks, :milestones, :annotations))
+                                :volume, :page, :page_breaks, :milestones, :annotations, :content),
+                   milestone_offsets: unit[:milestone_offsets].map { |at| at.clamp(0, length) },
+                   page_break_offsets: unit[:page_break_offsets].map { |at| at.clamp(0, length) })
         end
       end
     end

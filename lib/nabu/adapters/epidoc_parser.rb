@@ -2,6 +2,7 @@
 
 require "nokogiri"
 require_relative "celtic_leiden"
+require_relative "tei_page_split"
 
 module Nabu
   module Adapters
@@ -156,9 +157,11 @@ module Nabu
     #    components, dot-joined; text accumulating while at least one
     #    component is set flushes at every boundary; consecutive flushes with
     #    the SAME citation merge (a boundary that does not change the
-    #    citation did not create a new unit) — NON-adjacent repeats are
-    #    honest duplicate-urn quarantines (8 files at census, e.g. Cato's
-    #    praefatio div labeled chapter n="1" colliding with the real one).
+    #    citation did not create a new unit) — a NON-adjacent repeat is
+    #    upstream's (8 files at census, e.g. Cato's praefatio div labeled
+    #    chapter n="1" beside the real one) and is kept under the numbering
+    #    rule (Nabu::Document: ".2", stated on the document) rather than
+    #    costing the document.
     # 2. Numbered <lb n/> marks as per-line citation (Appendix Vergiliana
     #    verse: no divs, no milestones, lines as lb marks).
     # 3. Bare <p> ordinals, 1-based over ALL p elements in body order
@@ -179,6 +182,20 @@ module Nabu
     # that parses cleanly today never reaches it; quarantined documents never
     # entered the catalog. (Verified read-only against the live catalog; see
     # the P9-2 worklog entry.)
+    #
+    # == Milestone retry — a div citation declared over a milestone body
+    #
+    # Some P5 files declare a div citation (cRefPattern div/div[@n]) over a
+    # citation root whose body is cited by milestones instead (Cicero's
+    # Cato Maior, De amicitia and De officiis in English, perseus-eng1:
+    # upstream added a citeStructure on milestones to the header and kept
+    # the old cRefPattern). When BOTH the subtype pass and the structural
+    # retry find no citable unit, the P4 containers rung cites the body —
+    # the citation-root div minting no component, its numbered inner divs
+    # (books) and its milestones (chapter, section) the citation — under
+    # the numbering rule. A body without a single citation milestone keeps
+    # the combined quarantine message. Same frozen-urn argument: only files
+    # that fail today reach it.
     #
     # == Public API
     #
@@ -303,6 +320,23 @@ module Nabu
 
         def break!(above: nil)
           text(" ", above: above)
+        end
+
+        # The number of spans opened so far — a segment boundary's mark for
+        # #take_segments.
+        attr_reader :order
+
+        # The completed spans as one annotation hash per segment, each span
+        # in the segment it opened in: +bounds+ holds #order at each
+        # segment's start, ascending. Resets the completed set.
+        def take_segments(bounds)
+          segments = Array.new(bounds.size) { {} }
+          @done.sort_by(&:first).each do |order, layer, record|
+            index = bounds.rindex { |bound| bound < order } || 0
+            (segments[index][layer] ||= []) << record
+          end
+          @done = []
+          segments
         end
 
         # The completed spans as annotation layers; resets the completed set
@@ -487,6 +521,11 @@ module Nabu
       NO_DIVISION_ERROR = /: no div\[@type=.*\] found\z/
       private_constant :NO_DIVISION_ERROR
 
+      # The no-citable-unit failure of a div pass — the milestone retry's
+      # trigger when both the subtype pass and the structural retry raise it.
+      NO_CITABLE_ERROR = /: no citable passages found in /
+      private_constant :NO_CITABLE_ERROR
+
       # Raised internally by P4Extraction when the header declares a usable
       # CTS cRefPattern: the document is P5 territory and the original error
       # must stand byte-identical.
@@ -545,10 +584,16 @@ module Nabu
       # Parse one edition file into a Nabu::Document with ordered Passages at
       # the lowest citation level. Raises Nabu::ParseError on malformed XML,
       # missing/empty CTS refsDecl, urn mismatch, or zero citable passages.
+      #
+      # +page_split+: the pages a leaf unit may run over before it is cited
+      # page by page (TeiPageSplit — <unit>.p<page>, at the edition's own
+      # page breaks, pb with @n and no @ed); nil, the default, never splits,
+      # so every caller that does not ask reads exactly as before.
       def parse(source, urn:, language:, title: nil, canonical_path: nil, division_types: DIVISION_TYPES,
-                apparatus: NO_APPARATUS)
+                apparatus: NO_APPARATUS, page_split: nil)
         path = resolve_canonical_path(source, canonical_path)
         @apparatus = apparatus
+        @page_split = page_split
         attempt(source, path: path, urn: urn, language: language, title: title,
                         division_types: division_types, structural: false)
       rescue ParseError => e
@@ -574,8 +619,32 @@ module Nabu
         attempt(source, path: path, urn: urn, language: language, title: title,
                         division_types: division_types, structural: true)
       rescue ParseError => e
-        raise ParseError, "#{original.message}; structural retry (refsDecl replacementPattern xpath) " \
-                          "also failed: #{e.message.delete_prefix("#{path}: ")}"
+        failed = ParseError.new("#{original.message}; structural retry (refsDecl replacementPattern xpath) " \
+                                "also failed: #{e.message.delete_prefix("#{path}: ")}")
+        raise failed unless [original, e].all? { |error| NO_CITABLE_ERROR.match?(error.message) }
+        raise failed unless rewind_for_retry(source)
+
+        milestone_retry(source, path: path, urn: urn, language: language, title: title,
+                                division_types: division_types, failed: failed)
+      end
+
+      # The milestone retry (see the file header): both div passes found no
+      # citable unit inside the citation root, whose body is cited by
+      # milestones. The P4 containers rung cites it, the root div itself
+      # minting no component; nothing minted, or a refusal, leaves +failed+.
+      def milestone_retry(source, path:, urn:, language:, title:, division_types:, failed:)
+        extraction = nil
+        units = with_io(source) do |io|
+          extraction = P4Extraction.new(reader: Nokogiri::XML::Reader(io, path), path: path, mode: :containers,
+                                        declines: false, root_types: division_types)
+          extraction.call
+        end
+        raise failed if units.empty? || !extraction.milestones_seen
+
+        build_document(units, urn: urn, language: language, title: title, path: path,
+                              division_types: division_types, number_duplicates: true)
+      rescue Nokogiri::XML::SyntaxError, ParseError
+        raise failed
       end
 
       # The P4 fallback ladder (see the file header): each rung re-reads the
@@ -589,7 +658,8 @@ module Nabu
           units = extract_p4_units(source, path: path, mode: mode)
           next if units.empty?
 
-          return build_document(units, urn: urn, language: language, title: title, path: path)
+          return build_document(units, urn: urn, language: language, title: title, path: path,
+                                       number_duplicates: true)
         end
         raise ParseError, "#{path}: no citable passages found by any rung (numbered divs/milestones, " \
                           "lb lines, p ordinals)"
@@ -628,13 +698,15 @@ module Nabu
 
       def extract_units(source, path:, urn:, division_types:, structural:)
         extract(source, path: path, urn: urn, division_types: division_types, structural: structural,
-                        apparatus: @apparatus || NO_APPARATUS)
+                        apparatus: @apparatus || NO_APPARATUS, page_split: @page_split)
       end
 
       def extraction_class = Extraction
 
-      def build_document(units, urn:, language:, title:, path:, division_types: DIVISION_TYPES)
-        document = Document.new(urn: urn, language: language, title: title, canonical_path: path)
+      def build_document(units, urn:, language:, title:, path:, division_types: DIVISION_TYPES,
+                         number_duplicates: false)
+        document = Document.new(urn: urn, language: language, title: title, canonical_path: path,
+                                number_duplicate_passages: number_duplicates)
         units.each_with_index do |unit, sequence|
           document << Passage.new(
             urn: "#{urn}:#{unit.citation}",
@@ -665,7 +737,7 @@ module Nabu
         CRefPattern = Data.define(:unit, :depth, :replacement)
         Scheme = Data.define(:depth, :leaf_element, :unit_names, :deepest_unit)
         Capture = Struct.new(:name, :citation, :depth, :buffer, :drop_depths, :inline, :mute_depths, :choices,
-                             keyword_init: true)
+                             :pages, keyword_init: true)
         # One xpath step of the structural scheme: the element names it
         # selects (one, or a "*[self::tei:a or self::tei:b]" union), axis
         # (:child for /, :desc for //), the citation component it binds
@@ -689,10 +761,12 @@ module Nabu
         end
 
         def initialize(reader:, path:, urn:, division_types: DIVISION_TYPES, structural: false,
-                       apparatus: NO_APPARATUS)
+                       apparatus: NO_APPARATUS, page_split: nil)
           super(reader: reader, path: path)
           @urn = urn
           @apparatus = apparatus
+          @page_split = TeiPageSplit.rule(page_split)
+          @page = nil # the edition's current printed page (the last primary pb @n)
           @division_types = division_types
           @structural = structural
           @patterns = []
@@ -717,6 +791,7 @@ module Nabu
           name = local_name(node)
           return captured_start(node, name) if @capture
 
+          @page = node.attribute("n") if @page_split && @in_edition && primary_page_break?(node, name)
           if name == "cRefPattern"
             record_pattern(node)
           elsif name == "refsDecl"
@@ -880,7 +955,25 @@ module Nabu
 
           @capture = Capture.new(name: local_name(node), citation: citation, depth: node.depth, buffer: +"",
                                  drop_depths: [], mute_depths: [], inline: InlineLayer.new,
-                                 choices: ChoiceStack.new)
+                                 choices: ChoiceStack.new, pages: @page_split ? [[@page, 0, 0, 0]] : nil)
+        end
+
+        # The edition's own page break: a pb with @n and no @ed (a pb with
+        # @ed marks another edition's pagination beside it).
+        def primary_page_break?(node, name)
+          name == "pb" && !blank?(node.attribute("n")) && blank?(node.attribute("ed"))
+        end
+
+        # A page boundary inside the capture (TeiPageSplit): where the
+        # page's text starts in the buffer, and the inline spans and choice
+        # records made before it. A break inside a dropped note or an open
+        # choice is no boundary.
+        def page_break(node, name)
+          return unless @capture.pages && primary_page_break?(node, name)
+          return unless @capture.drop_depths.empty? && !@capture.choices.active?
+
+          @page = node.attribute("n")
+          @capture.pages << [@page, @capture.buffer.length, @capture.inline.order, @capture.choices.records.size]
         end
 
         def citation_components(node, leaf_n)
@@ -1083,6 +1176,7 @@ module Nabu
             @capture.drop_depths << node.depth unless node.empty_element?
           elsif BREAK_ELEMENTS.include?(name)
             emit(" ")
+            page_break(node, name)
           end
           # Any other nested markup (<p>, <q>, <foreign>, ...) keeps its text:
           # the text nodes stream past and accumulate via #text_node.
@@ -1127,6 +1221,12 @@ module Nabu
         end
 
         def finish_capture
+          return finish_pages if @capture.pages && @capture.pages.size > @page_split.pages
+
+          finish_whole
+        end
+
+        def finish_whole
           text = @capture.buffer.gsub(/[[:space:]]+/, " ").strip
           citation = @capture.citation
           annotations = @capture.inline.take
@@ -1136,6 +1236,40 @@ module Nabu
           return if text.empty?
 
           @units << Unit.new(citation: citation, text: Normalize.nfc(text), annotations: annotations)
+        end
+
+        # A leaf over more than @page_split pages that hold text, one unit
+        # per such page (TeiPageSplit); its spans and choices go to the page
+        # they open on. A page left empty (a break at the unit's very start)
+        # mints nothing and is not counted — what it opened rides the page
+        # before it, or the first.
+        def finish_pages
+          pages = @capture.pages
+          texts = page_texts(pages)
+          kept = texts.each_index.reject { |index| texts[index].empty? }
+          return finish_whole unless @page_split.split?(kept.size, @capture.buffer)
+
+          capture = @capture
+          @capture = nil
+          spans = capture.inline.take_segments(kept.map.with_index { |index, at| at.zero? ? 0 : pages[index][2] })
+          records = capture.choices.records
+          citations = TeiPageSplit.citations(capture.citation, kept.map { |index| pages[index][0] })
+          kept.each_with_index do |index, at|
+            first = at.zero? ? 0 : pages[index][3]
+            last = kept[at + 1] ? pages[kept[at + 1]][3] : records.size
+            annotations = spans[at]
+            annotations["choices"] = records[first...last] if last > first
+            @units << Unit.new(citation: citations[at], text: Normalize.nfc(texts[index]), annotations: annotations)
+          end
+        end
+
+        # Each page's text, cleaned as a leaf's is.
+        def page_texts(pages)
+          buffer = @capture.buffer
+          pages.each_with_index.map do |page, index|
+            following = pages[index + 1]
+            buffer[page[1]...(following ? following[1] : buffer.length)].gsub(/[[:space:]]+/, " ").strip
+          end
         end
       end
       private_constant :Extraction
@@ -1147,6 +1281,14 @@ module Nabu
       # P4Declined the moment the header shows a usable CTS cRefPattern.
       class P4Extraction < StreamingTeiParser::Walker
         MODES = %i[containers lines paragraphs].freeze
+
+        # Editorial milestone units (the print's cards and paragraphs, see
+        # "Upstream quirks"): never a citation in the milestone retry.
+        EDITORIAL_UNITS = %w[card para].freeze
+
+        # Whether the walk met a citation milestone (the milestone retry
+        # cites only a body that carries them).
+        attr_reader :milestones_seen
 
         # <note> parity with the P5 pass; <head> is title apparatus that the
         # P5 pass excludes structurally (it sits outside citation units) but a
@@ -1169,9 +1311,16 @@ module Nabu
           "lsquo" => "‘", "rsquo" => "’", "ldquo" => "“", "rdquo" => "”"
         }.freeze
 
-        def initialize(reader:, path:, mode:)
+        # +declines+: raise P4Declined on a usable cRefPattern (the P4
+        # fallback); the milestone retry passes false. +root_types+: a body
+        # div whose @type is one of these and which carries no @n is the
+        # citation root, a container that mints no component.
+        def initialize(reader:, path:, mode:, declines: true, root_types: [])
           super(reader: reader, path: path)
           @mode = mode
+          @declines = declines
+          @root_types = root_types
+          @milestones_seen = false
           @body_depth = 0
           @drop_depth = 0
           @frames = [] # one per open container div: { component:, counters: }
@@ -1224,7 +1373,7 @@ module Nabu
 
         def start_element(node)
           name = local_name(node)
-          raise P4Declined if name == "cRefPattern" && usable_cref_pattern?(node)
+          raise P4Declined if @declines && name == "cRefPattern" && usable_cref_pattern?(node)
           return enter_body(node) if name == "body"
           return if @body_depth.zero?
 
@@ -1306,6 +1455,8 @@ module Nabu
         # Component minting (file header): @n, else @type + ordinal among
         # same-type siblings of the parent, else "d" + ordinal.
         def component_for(node)
+          return nil if @frames.empty? && @root_types.include?(node.attribute("type"))
+
           n = node.attribute("n")
           return n unless n.nil? || n.empty?
 
@@ -1320,11 +1471,13 @@ module Nabu
         def citation_milestone?(node, name)
           return false if @mode == :paragraphs
           return false if blank?(node.attribute("n"))
+          return false if @root_types.any? && EDITORIAL_UNITS.include?(node.attribute("unit").to_s.downcase)
 
           (name == "milestone" && !blank?(node.attribute("unit"))) || (name == "lb" && @mode == :lines)
         end
 
         def milestone_event(unit, value)
+          @milestones_seen = true
           flush
           index = @milestone_units.index(unit) || ((@milestone_units << unit).size - 1)
           @milestone_values[unit] = value
@@ -1341,7 +1494,7 @@ module Nabu
         def citation
           return @paragraph.to_s if @mode == :paragraphs
 
-          (@frames.map { |frame| frame[:component] } +
+          (@frames.filter_map { |frame| frame[:component] } +
             @milestone_units.filter_map { |unit| @milestone_values[unit] }).join(".")
         end
 

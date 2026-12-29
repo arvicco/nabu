@@ -32,9 +32,11 @@ module Nabu
           from: { type: "integer", description: "Word forms: earliest date, signed year." },
           to: { type: "integer", description: "Word forms: latest date, signed year." },
           century: { type: "integer", description: "One century, signed (-4 = 4th c. BCE)." },
+          lemma_tier: { type: "string", enum: Query::WordFreq::GRADES,
+                        description: "gold or silver: lemmas of one tier only." },
           tier: { type: "string", enum: Query::WordFreq::GRADES + Query::TierScope::TIERS,
-                  description: "gold or silver (lemmas: one grade only); core, print or all (the index " \
-                               "tier, default core)." },
+                  description: "core, print or all (the index tier, default core); gold or silver here is " \
+                               "the old spelling of lemma_tier, read for one release." },
           seed: { type: "integer", description: "Word forms: the sample's seed (default 1)." },
           limit: { type: "integer", minimum: 1, maximum: FREQ_MAX_LIMIT,
                    description: "Rows returned (default #{FREQ_DEFAULT_LIMIT})." }
@@ -55,7 +57,7 @@ module Nabu
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         fulltext = resolve(@fulltext) or return note(LEMMA_REBUILDING_NOTE)
         limit = clamp(args["limit"], default: FREQ_DEFAULT_LIMIT, max: FREQ_MAX_LIMIT)
-        grade = Query::WordFreq::GRADES.include?(args["tier"]) ? args["tier"] : nil
+        grade = lemma_tier_arg(args, Query::WordFreq::GRADES)
         result = if args["lemma"] == true
                    freq_lemmas(args, catalog, fulltext, urn: urn, language: language, source: source,
                                                         grade: grade, limit: limit)
@@ -107,7 +109,7 @@ module Nabu
       def freq_payload(result)
         lemmas = result.mode == :lemmas
         record = { type: "freq", status: result.status.to_s, scope: result.label,
-                   unit: lemmas ? "lemmas" : "word forms, as the search index folds them",
+                   unit: lemmas ? "lemmas" : "word forms, as written (counted as the search index folds them)",
                    counted: freq_counted(result), total: result.read_words, distinct: result.distinct,
                    whole: result.whole }
         unless lemmas
@@ -116,9 +118,11 @@ module Nabu
           record[:sample] = { passages: result.read_passages, seed: result.seed } unless result.whole
           record[:partial] = result.partial
         end
-        record[:copies] = "a text held in several sources is counted in each of them; name a source to read one"
+        record[:copies] = result.copies ||
+                          "a text held in several sources is counted in each of them; name a source to read one"
         record.merge(rows: result.rows.map do |row|
-          { (lemmas ? :lemma : :word) => row.word, count: row.count, per_million: row.per_million.round(1) }
+          shown = { (lemmas ? :lemma : :word) => row.word, count: row.count, per_million: row.per_million.round(1) }
+          row.token ? shown.merge(token: row.token) : shown
         end)
       end
 

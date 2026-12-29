@@ -234,9 +234,11 @@ module Nabu
         lookup = Query::MeaningLookup.new(catalog: catalog, fulltext: resolve(@fulltext))
         return note(MEANING_UNINDEXED_NOTE) if lang.nil? && !lookup.indexed?
 
-        result = lookup.run(word, lang: lang, exclude_license: excluded)
+        result = lookup.run(word, lang: lang, exclude_license: excluded, listed: limit)
         json(meaning: result.word, lang: result.language,
-             headwords: result.headwords.first(limit).map { |headword| meaning_payload(headword) },
+             headwords: result.headwords.first(limit).map do |headword|
+               meaning_payload(headword, result.listing(headword))
+             end,
              total: result.headwords.size,
              searched: result.searched.size,
              matched: result.searched.select { |_, _, matched| matched.positive? }.map do |slug, language, matched|
@@ -248,9 +250,14 @@ module Nabu
         note(e.message)
       end
 
-      def meaning_payload(headword)
-        { headword: headword.headword, language: headword.language, tier: headword.tier.to_s,
-          gloss: headword.gloss, urn: headword.urn, dictionaries: headword.dictionaries }
+      # +listing+ adds the written forms and the attestation count where
+      # the glossaries give them (a lexical-list rarity reads as one).
+      def meaning_payload(headword, listing = nil)
+        row = { headword: headword.headword, language: headword.language, tier: headword.tier.to_s,
+                gloss: headword.gloss, urn: headword.urn, dictionaries: headword.dictionaries }
+        row[:written] = listing.written if listing && !listing.written.empty?
+        row[:attestations] = listing.attestations if listing&.attestations
+        row
       end
 
       def meaning_note(result, limit)
@@ -293,6 +300,19 @@ module Nabu
         catalog[:dictionaries].distinct.order(:language).select_map(:language)
       end
 
+      # The miss answer; a Greek word the Greek lemma bank (LiGre) knows
+      # carries the bank's records (form, part of speech, gender, address)
+      # and says so in the note.
+      def define_miss_payload(lookup, lemma)
+        return { entries: [], note: define_miss_note(lemma) } if lookup.lemma_bank.empty?
+
+        lines = lookup.lemma_bank.map { |record| Query::Define.lemma_bank_line(record) }
+        { entries: [], note: "#{define_miss_note(lemma)}; the Greek lemma bank (LiGre) holds it: #{lines.join('; ')}",
+          lemma_bank: lookup.lemma_bank.map do |record|
+            { form: record.form, pos: record.pos, gender: record.gender, ligre_id: record.ligre_id }
+          end }
+      end
+
       def define_miss_note(lemma)
         # The slot resolves per call like every other reader here — the raw
         # @catalog may be a lazy opener Proc, and a miss once crashed on it.
@@ -301,7 +321,7 @@ module Nabu
         "no dictionary entry for #{lemma.inspect} — the shelf holds " \
           "#{catalog[:dictionaries].count} dictionaries (#{langs.join(', ')}); " \
           "diacritics are optional; the lemma must be a dictionary form " \
-          "(nabu_search with lemma: finds attestations)"
+          "(a search by lemma finds attestations)"
       end
 
       # A ranked lookup (Query::Define#lookup): the overview of every
@@ -311,7 +331,7 @@ module Nabu
       # +group_limit+ is the limit the caller gave (nil when none): it bounds
       # the groups as it bounds the entries, the rest counted in groups_more.
       def render_define_lookup(lookup, lemma:, limit:, catalog:, stages: [], group_limit: nil, attest: false)
-        return json(entries: [], note: define_miss_note(lemma)) if lookup.entries.empty?
+        return json(define_miss_payload(lookup, lemma)) if lookup.entries.empty?
 
         # The attestations of every entry, read for the whole answer at once.
         reports = attest ? define_attestations(catalog, lookup.entries) : {}

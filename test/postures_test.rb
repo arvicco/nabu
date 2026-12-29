@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 517, lect.size,
+    assert_equal 510, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -1146,6 +1146,11 @@ class PosturesTest < Minitest::Test
     # 341→340.
     # or-wikisource joins dates (Middle Odia staged by each work's date band):
     # 82→83.
-    assert_equal({ "dates" => 83, "codemap" => 93, "identity" => 340, "pending" => 1 }, by_posture)
+    # iip and dio-epidoc leave dates (the georgian-old-georgian rule, the
+    # dio-epidoc heb override): 83→81; memo, prakrit-texts, gretil-legacy,
+    # bfm and saga-corpus leave identity (the memo-norwegian-authors,
+    # prakrit-texts-*, gretil-legacy-maharastri, bfm-middle-french and
+    # saga-corpus-old-icelandic rules): 340→335.
+    assert_equal({ "dates" => 81, "codemap" => 93, "identity" => 335, "pending" => 1 }, by_posture)
   end
 end

@@ -15,7 +15,7 @@ made **Classical Arabic the largest language on the shelves — 33.3
 million passages** — with the Persian lane (`fas`) riding the same
 corpus. Holdings below are read live.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 28 December 2026)</span>: OpenITI (`openiti`) · Princeton Geniza Project (`pgp-geniza`) · The Arabic Lexicon (`hawramani-lexicon`) · Glossarium Græco-Arabicum (`glossga`) · Lane's Arabic-English Lexicon (`lane-lexicon`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 29 December 2026)</span>: OpenITI (`openiti`) · Princeton Geniza Project (`pgp-geniza`) · The Arabic Lexicon (`hawramani-lexicon`) · Glossarium Græco-Arabicum (`glossga`) · Lane's Arabic-English Lexicon (`lane-lexicon`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -83,7 +83,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 28 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `althurayya` | al-Ṯurayyā Gazetteer | feature module | attribution | gazetteer of the early Islamic world — the Arabic place lane |
 | `corpus-coranicum` | Corpus Coranicum — the Cairo 1924 Qurʾān with the Talmon concordance (BBAW TEI export) | texts | attribution | 114 docs / 6,236 passages |
@@ -91,10 +91,10 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `corpus-coranicum-variants` | Corpus Coranicum | texts | attribution | 753 docs / 22,658 passages |
 | `diccas` | DiCCAS — Disaster Corpus in Classical Arabic Sources (Cicola, Bologna) | texts | nc | 10 docs / 879 passages |
 | `glossga` | Glossarium Græco-Arabicum | dictionary | attribution | 82,033 entries |
-| `hawramani-lexicon` | The Arabic Lexicon | dictionary | open | 135,950 entries |
+| `hawramani-lexicon` | The Arabic Lexicon | dictionary | open | 136,031 entries |
 | `kitab` | KITAB Text Reuse Data | feature module | nc | text-reuse alignments over the OpenITI Arabic library |
 | `kitab-reuse` | KITAB Text Reuse Data | feature module | nc | pairwise text-reuse statistics over the OpenITI Arabic library |
-| `lane-lexicon` | Lane's Arabic-English Lexicon | dictionary | attribution | 48,795 entries |
+| `lane-lexicon` | Lane's Arabic-English Lexicon | dictionary | attribution | 48,100 entries |
 | `makhzan` | OpenITI MAKHZAN | texts | nc | 30 docs / 3,762 passages |
 | `ociana` | OCIANA — Online Corpus of the Inscriptions of Ancient North Arabia | inscriptions | research_private | 36,794 docs / 36,794 passages |
 | `openiti` | OpenITI — Open Islamicate Texts Initiative (premodern Arabic + Persian), release 2025.1.9 | texts | nc | 9,079 docs / 34,631,499 passages |
@@ -104,7 +104,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `tanzil` | Tanzil Quran Text | texts | attribution | 114 docs / 6,236 passages |
 | `wiktionary-ar` | Wiktionary Arabic | dictionary | attribution | 36,974 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 December 2026)</span>: `ara` 231,870 · `grc` 82,056 · `xna` 36,758 · `jrb` 4,068 · `heb` 2,178 · `en` 1,396 · `und` 898 · `ara-Latn` 867 · `fas` 351 · `arc` 283 … and 10 more (`nabu axis arabic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `ara` 231,256 · `grc` 82,056 · `xna` 36,758 · `jrb` 4,068 · `heb` 2,178 · `en` 1,396 · `und` 898 · `ara-Latn` 867 · `fas` 351 · `arc` 283 … and 10 more (`nabu axis arabic` lists all).
 
 ## Terminal setup
 

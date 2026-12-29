@@ -14,7 +14,7 @@ class BdbFullTest < Minitest::Test
 
   def lexicon_adapter_class = Nabu::Adapters::BdbFull
   def lexicon_source = "bdb-full"
-  def lexicon_entry_ids = %w[BDB00001 BDB00002 BDB00201 BDB00567 BDB05717]
+  def lexicon_entry_ids = %w[BDB00001 BDB00002 BDB00018 BDB00201 BDB00567 BDB05717]
   def lexicon_language = "hbo"
   def lexicon_license_class = "open"
 
@@ -35,6 +35,26 @@ class BdbFullTest < Minitest::Test
     assert_equal ["I. אָוָה", "vb. incline, desire (cf. Stem 2).", "Pi."], lines.first(3)
     assert lines[3].start_with?("Pf. אִוָּה ψ 132:13; אִוְּתָה Mi 7:1 +, etc.;")
     assert_equal "Strong 183, 184 · GK 203, 204 · TWOT 40, 41", lines.last
+  end
+
+  # A root entry that is only its etymological note (II. אבה: "perhaps …
+  # existence & meaning wholly dub."): the gloss was the note cut open at
+  # its first citation; mended from the body it is nil, never a cut note.
+  def test_a_root_entry_that_is_only_its_note_has_no_gloss
+    root = lexicon_entry("BDB00018")
+    assert root.body.lines[1].start_with?("(perhaps at least formally justified as stem of")
+    assert_nil root.gloss
+    lexicon_document.entries.each do |entry|
+      refute Nabu::Query::GlossMend.cut_note?(entry.gloss), "#{entry.entry_id} keeps a cut note as its gloss"
+    end
+  end
+
+  # A homograph's superscript numeral (אַלּוּף²) is display, not key: the
+  # entry is found by the word (BDB's father, אָב², missed define אב).
+  def test_a_superscript_homograph_numeral_drops_out_of_the_fold
+    chief = lexicon_entry("BDB00567")
+    assert_equal "אַלּוּף²", chief.headword
+    assert_equal "אלוף", chief.headword_folded
   end
 
   # Tanakh refs → the held Masoretic text (oshb) at verse grain.

@@ -14,8 +14,14 @@ module Nabu
     #
     #   1. a source slug, exactly;
     #   2. a dictionary slug, exactly (→ its source + that dictionary);
-    #   3. either again up to case, accents and punctuation (#fold);
-    #   4. a declared alias (config/dictionary_aliases.yml, one reasoned
+    #   3. a declared override (the alias file's overrides section) whose
+    #      target is held — a name readers use for one shelf although it
+    #      folds onto another's slug ("BDB" for the full lexicon, while
+    #      the slug bdb is the outline); the exact slug of step 2 still
+    #      names the shelf it is;
+    #   4. a source or dictionary slug up to case, accents and
+    #      punctuation (#fold);
+    #   5. a declared alias (config/dictionary_aliases.yml, one reasoned
     #      line each) whose target is held.
     #
     # A source and its own same-named dictionary (bailly/bailly) resolve
@@ -60,6 +66,18 @@ module Nabu
         @default_aliases ||= load_aliases
       end
 
+      # {folded name => target slug} from the alias file's overrides
+      # section: names that win over the held name they fold to.
+      def self.load_overrides(path = DEFAULT_ALIASES_PATH)
+        raw = YAML.safe_load_file(path) || {}
+        alias_table(raw.fetch("overrides", {}) || {})
+      end
+
+      # The project's override table, loaded once per process.
+      def self.default_overrides
+        @default_overrides ||= load_overrides
+      end
+
       # Validates a {alias => target} hash into {folded alias => target}:
       # an empty target, or two aliases folding to one key, is a load error.
       def self.alias_table(pairs)
@@ -75,9 +93,10 @@ module Nabu
         end
       end
 
-      def initialize(catalog:, aliases: self.class.default_aliases)
+      def initialize(catalog:, aliases: self.class.default_aliases, overrides: self.class.default_overrides)
         @catalog = catalog
         @aliases = aliases
+        @overrides = overrides
       end
 
       # A Resolution for +name+, or nil when nothing held answers to it.
@@ -85,7 +104,7 @@ module Nabu
         name = name.to_s.strip
         return nil if name.empty?
 
-        exact(name) || folded(name) || aliased(name)
+        exact(name) || overridden(name) || folded(name) || aliased(name)
       end
 
       # The slug a dictionary filter takes for +name+ (Query::Define's
@@ -137,6 +156,11 @@ module Nabu
 
       def aliased(name)
         target = @aliases[self.class.fold(name)]
+        target && exact(target)
+      end
+
+      def overridden(name)
+        target = @overrides[self.class.fold(name)]
         target && exact(target)
       end
 

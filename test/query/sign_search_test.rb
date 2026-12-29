@@ -105,6 +105,20 @@ module Query
       assert_equal "Baxter–Sagart gloss", hit["field"]
     end
 
+    # Many hieroglyphs (the extended block above all) have no font on most
+    # machines: each one is also named by its Gardiner code, on every
+    # surface, so the list is readable without the glyph.
+    def test_a_hieroglyph_is_named_by_its_code_beside_its_glyph
+      group = only_group(lookup.run("water", as: "sense"))
+      hit = group.payload["scripts"].find { |row| row["script"] == "hieroglyph" }["hits"].first
+      assert_equal "𓈖", hit["glyph"]
+      assert_equal "N35", hit["code"]
+      lines = Nabu::Query::SignSearchLens.text_lines(group.result, group.payload)
+      assert(lines.any? { |line| line.start_with?("  𓈖 N35  depicts: A ripple of water") }, lines.inspect)
+      han = group.payload["scripts"].find { |row| row["script"] == "han" }["hits"].first
+      refute han.key?("code"), "only a hieroglyph carries a code"
+    end
+
     def test_the_cuneiform_glosses_answer_a_sense
       group = only_group(lookup.run("brother", as: "sense"))
       assert_includes signs(group, "cuneiform"), "ŠEŠ"

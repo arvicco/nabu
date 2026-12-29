@@ -470,8 +470,26 @@ module Nabu
         estimate = watcher_estimate(config, kind: "sync", scopes: scopes && (scopes + ["corpus"]))
         # The estimate is the OVERRUN line's basis only; the kill is the
         # stall kill (IndexWatcher), which needs no history to be honest.
+        slug = (slugs.first if slugs.size == 1)
         supervised_index_write(config, label: "sync #{slugs.join(' ')}".strip, estimate: estimate,
-                                       slug: (slugs.first if slugs.size == 1), &)
+                                       slug: slug, heal: sync_heal(config, slug), &)
+      end
+
+      # The heal a stall kill of this sync starts once, detached: the index
+      # refresh over the slice the hygiene left pending, its output in a
+      # log under local/runs/. Only for a sync started by hand on one
+      # source — a run's own sync (a detached load) heals in its run
+      # (Ops::LongRuns::LoadRun), and a sweep names no one slice.
+      def sync_heal(config, slug, env: ENV, now: Time.now)
+        return nil if slug.nil? || options[:all] || options[:axis]
+
+        require_relative "../ops/long_runs"
+        return nil if Nabu::Ops::LongRuns.parent_id(env: env)
+
+        stamp = now.utc.strftime("%Y%m%dT%H%M%SZ")
+        log = File.join(Nabu::Ops::RunCards.dir(config.local_dir), "heal-#{slug}-#{stamp}.log")
+        Nabu::IndexWatcher::Heal.new(argv: [Nabu::Ops::LongRuns::BIN, "index", "refresh", slug, "--accept-long"],
+                                     log_path: log)
       end
 
       # The registry entry for one slug, nil when the catalog source is not
@@ -663,8 +681,11 @@ module Nabu
         # P42-r1: an axis expansion is a batch, not an explicit per-source
         # request, so a grant-blocked member is SKIPPED with the honest line —
         # never prompted mid-group (the prompt is reserved for `sync <slug>`).
+        # A parse-only expansion fetches nothing, so no member is grant-skipped.
         gate = Nabu::GrantGate.new(ledger: ledger, grants_path: Nabu::Config.load.grants_path)
-        grant_blocked, runnable = wired.partition { |member| gate.blocked?(registry[member]) }
+        grant_blocked, runnable = wired.partition do |member|
+          !options[:parse_only] && gate.blocked?(registry[member])
+        end
         say axis_header(registry.axes[name])
         (runnable - synced).each do |member|
           sync_one(runner, registry, member, db, ledger)
@@ -719,8 +740,10 @@ module Nabu
         # the explicit path; the batch paths pre-skip blocked sources).
         # The credentials seam: a gated upstream with nothing stored refuses
         # FIRST — before the grant prompt, the redownload wipe, or any network.
+        # The grant is the right to FETCH, so it gates fetching syncs only: a
+        # parse-only sync (a load of text already on this box) fetches nothing.
         enforce_credentials!(entry, config_for_runner(runner)) unless options[:parse_only]
-        enforce_grant!(entry, ledger)
+        enforce_grant!(entry, ledger) unless options[:parse_only]
         redownload_wipe!(config_for_runner(runner), slug) if options[:redownload]
         # P78-r2: the runs history already answers "how long does this
         # usually take" — say it up front, before the wait begins. Coarse on

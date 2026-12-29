@@ -1232,6 +1232,18 @@ class KindsTest < Minitest::Test
     assert_equal "literary/poetry/lyric", shipped.source_kind("perseus-farsilit")
   end
 
+  # The learned disciplines the TLG canon names: music, mechanics and
+  # alchemy are sub-classes of scholarly, the philologists' commentary is
+  # exegesis, and First1KGreek walks the TLG concordance like Perseus.
+  def test_shipped_technical_labels_fold_onto_their_named_sub_classes
+    shipped = shipped_kinds
+    { "Mus." => "scholarly/music", "Mech." => "scholarly/mechanics", "Alchem." => "scholarly/alchemy",
+      "Philol." => "exegesis", "Scr. Rerum Nat." => "scholarly" }.each do |label, path|
+      assert_equal [path], shipped.normalize("cllg-freed", label), label
+    end
+    assert_equal "tlg-concordance", shipped.walk_for("first1k-greek")
+  end
+
   def shipped_kinds
     Nabu::Kinds.load(
       classes_path: File.expand_path("../config/kind_classes.yml", __dir__),

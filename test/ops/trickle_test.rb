@@ -344,9 +344,12 @@ class TrickleTest < Minitest::Test
                  "transport error for https://x/1: Failed to open TCP connection to x:443 (Connection refused)",
                  "transport error for https://x/1: end of file reached",
                  "transport error for https://x/1: SSL_read: unexpected eof while reading",
-                 "transport error for https://x/1: stream closed in another thread"]
+                 "transport error for https://x/1: stream closed in another thread",
+                 "transport error for https://x/1: Broken pipe",
+                 "transport error for https://x/1: Connection refused - connect(2) for x:443"]
     fatal = ["HTTP 429 for https://x/1", "HTTP 404 for https://x/1", "HTTP 403 for https://x/1",
-             "unreadable census: bad tsv"]
+             "unreadable census: bad tsv",
+             "transport error for https://x/1: SSL_connect returned=1 errno=0 state=error: certificate verify failed"]
     transient.each { |message| assert T.transient?(Nabu::FetchError.new(message)), message }
     fatal.each { |message| refute T.transient?(Nabu::FetchError.new(message)), message }
     refute T.transient?(Nabu::ParseError.new("HTTP 503 for https://x/1")), "only fetch errors are upstream's"

@@ -124,7 +124,7 @@ module Nabu
       # +tier+ (Query::TierScope::Scope, nil = the whole library): the
       # dated documents counted, and the words the rate divides by, are
       # the tier's — a document's tier is its source's. The terms counted
-      # ahead (Store::CenturyTermWords) carry no source, so under a tier
+      # ahead (Store::CenturyTermWords) are read whole, so under a tier
       # that narrows anything the word is counted at question time.
       #
       # +lang+ is folded through the reader's alias table
@@ -142,9 +142,9 @@ module Nabu
 
         terms = word_terms(term)
         rate = rate_status(terms, place: place)
-        if rate == :given && from.nil? && to.nil? && @references.empty? && @tier_sources.nil?
+        if rate == :given && from.nil? && to.nil? && @tier_sources.nil?
           ahead = counted_ahead(term, terms, lang: lang, license: license)
-          return ahead if ahead
+          return left_out(ahead) if ahead
         end
 
         rows = nil
@@ -233,7 +233,12 @@ module Nabu
         return nil unless terms.one? && !terms.first.end_with?("*")
         return nil unless Store::CenturyTermWords.listed(@catalog, terms.first)
         return nil unless counts.same_tokens?(terms)
+        return sources_ahead(query, terms, lang: lang, license: license) unless @references.empty?
+
         unless ahead_answers?(lang)
+          by_source = sources_ahead(query, terms, lang: lang, license: license)
+          return by_source if by_source
+
           return lang ? nil : partly_ahead(query, terms, license: license)
         end
 
@@ -248,14 +253,66 @@ module Nabu
         codes.all? { |code| Store::CenturyTermWords.answers?(@catalog, lang: code) }
       end
 
-      def ahead_result(query, terms, buckets, (total, spanning), lang:, license:)
-        whole = denominators(lang: lang, license: license)
+      def ahead_result(query, terms, buckets, (total, spanning), lang:, license:, whole: nil)
+        whole ||= denominators(lang: lang, license: license)
         ordered = buckets.sort.map do |index, (documents, words)|
           Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: documents.to_i,
                      words: words.to_i, denominator: whole[index]&.to_i)
         end
         Result.new(buckets: ordered, total_documents: total, multi_century: spanning, query: query,
                    rate: :given, terms: terms)
+      end
+
+      # A question while sources moved since the build, or over a language
+      # the library files reference works under (Query::ReferenceWorks),
+      # from rows kept per source (Store::CenturyTermWords.per_source?):
+      # every other source's rows are read from the table, and the
+      # documents of the moved sources and of the sources holding those
+      # reference works alone are counted now, the reference works then
+      # left out as the question-time count leaves them out (with a language, only their
+      # passages in the document's own language, as the table counts
+      # them). A document has one source, so the two parts are disjoint and
+      # their sums are the question-time answer. Nil (counted otherwise)
+      # when the moved sources cannot be read apart: a document of no
+      # language among them, or an index without its source column.
+      def sources_ahead(query, terms, lang:, license:)
+        return nil unless Store::CenturyTermWords.per_source?(@catalog, terms.first)
+
+        moved = Store::CenturyTermWords.stale_sources(@catalog) or return nil
+        ids = moved.keys | reference_sources
+        languages = lang || moved_holdings(ids) or return nil
+        slugs = @catalog[:sources].where(id: ids).select_map(:slug)
+        words = counts.document_words_within(terms, sources: slugs, languages: languages,
+                                                    same_language: !lang.nil?) or return nil
+        buckets, (total, spanning) = Store::CenturyTermWords.read(@catalog, terms.first, lang: lang, license: license,
+                                                                                         except_sources: ids)
+        rows = without_references(moved_rows(words.keys, languages, license: license))
+        live = build_result(rows, query, words: words_by_century(rows, words))
+        merged = buckets.transform_values { |documents, n| [documents.to_i, n.to_i] }
+        live.buckets.each do |bucket|
+          documents, n = merged.fetch(bucket.index, [0, 0])
+          merged[bucket.index] = [documents + bucket.documents, n + bucket.words]
+        end
+        whole = denominators(lang: lang, license: license)
+        whole = less_references(whole, moved_rows(@left_out.to_a, languages, license: license), lang: lang)
+        ahead_result(query, terms, merged, [total + live.total_documents, spanning + live.multi_century],
+                     lang: lang, license: license, whole: whole)
+      end
+
+      # The ids of the sources holding the reference works left out.
+      def reference_sources
+        return [] if @references.empty?
+
+        @catalog[:documents].where(id: @references.to_a).distinct.select_map(:source_id)
+      end
+
+      # The document languages the moved sources hold now and held at the
+      # build, or nil when one holds a document of no language.
+      def moved_holdings(ids)
+        held = Store::CenturyTermWords.holding(@catalog, ids) or return nil
+        stamped = Store::CenturyTermWords.stale_sources(@catalog).values_at(*ids).compact.flatten
+        languages = (held.values.flatten + stamped).uniq
+        languages.include?("") ? nil : languages
       end
 
       # A question without a language while sources moved since the

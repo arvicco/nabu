@@ -50,12 +50,12 @@ module Nabu
       def run(query = nil, charset:, max_foreign: 0, min_chars: 0, lang: nil, license: nil,
               source: nil, limit: 20)
         if max_foreign.negative? || max_foreign > MAX_FOREIGN_CEILING
-          raise Nabu::Error, "search: --max-foreign must be 0..#{MAX_FOREIGN_CEILING} " \
+          raise Nabu::Error, "search: the foreign-character allowance must be 0..#{MAX_FOREIGN_CEILING} " \
                              "(the coverage index carries #{MAX_FOREIGN_CEILING + 1} rarest-char slots)"
         end
 
         set = expand_charset(charset)
-        raise Nabu::Error, "search: --charset carries no Han characters" if set.empty?
+        raise Nabu::Error, "search: the character set carries no Han characters" if set.empty?
         return Outcome.new(results: [], charset_size: set.size, indexed: false, capped: false) unless indexed?
 
         rows, capped = candidate_rows(set, max_foreign, min_chars: min_chars, lang: lang, source: source)

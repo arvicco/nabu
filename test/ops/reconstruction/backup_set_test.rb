@@ -161,7 +161,7 @@ class ReconstructionBackupSetTest < Minitest::Test
     assert_includes text, "upstream-deleted bytes"
     assert_includes text, "re-sync remainder: 3 wired sources"
     assert_includes text, "restore order:"
-    assert_match(/sync the remainder desk by desk.*restore the attic-only entries \(after each source's first sync\)/,
+    assert_match(/sync the remainder desk by desk.*receive --attics \(after each such source's first sync\)/,
                  text, "a restored attic alone blocks a git source's first clone")
     assert_includes text, "an attic inside a carried tree travels with it"
   end
@@ -198,18 +198,30 @@ class ReconstructionBackupSetTest < Minitest::Test
     refute_includes paths(build), File.join(@canonical, "lects"), "the combined set re-fetches a module"
   end
 
-  def test_a_set_with_nothing_to_resync_and_no_attic_only_entry_restores_by_one_copy
+  # The combined set comes in by the receive command, never a typed rsync:
+  # with nothing to re-sync and no attic-only entry, that is the whole of it.
+  def test_a_set_with_nothing_to_resync_and_no_attic_only_entry_restores_by_one_receive
     @registry = Nabu::SourceRegistry.new([entry("alpha"), entry("huge"), entry("rail"), entry("gamma"),
                                           entry("byhand"), entry("slowhand")])
     text = BackupSet.render(build(threshold: 0))
 
-    assert_includes text, "1. reconstruct check (it finds the export on the mounted drive and checks its copy)  "
-    assert_includes text, "3. rsync -a <the export's folder>/ into the checkout  4. reconstruct check " \
-                          "reconstruction-manifest.yml  5. the rebuild"
-    exported = BackupSet.render(build(threshold: 0), dest: "/Volumes/Drive/nabu-move")
-    assert_includes exported, "3. rsync -a /Volumes/Drive/nabu-move/ into the checkout"
-    refute_match(/\bDEST\b/, exported)
+    assert_includes text, "restore order: 1. clone + bundle install + rake tools:*  2. in the clone, the drive " \
+                          "plugged in: reconstruct receive (it checks the drive, copies the set in, checks the " \
+                          "checkout)  3. the rebuild  4. reconstruct verify --against"
+    refute_includes text, "rsync"
     refute_includes text, "attic"
+  end
+
+  # With a remainder and attic-only entries: the receive, the re-syncs, then
+  # the attics by the same command.
+  def test_a_combined_set_names_the_receive_the_resyncs_and_the_attics_after
+    text = BackupSet.render(build)
+    assert_includes text, "2. in the clone, the drive plugged in: reconstruct receive (it checks the drive, " \
+                          "copies the set in, its attic-only entries aside (an attic inside a carried tree " \
+                          "travels with it), checks the checkout)  " \
+                          "3. enable + sync the remainder desk by desk (the Book's command path)  " \
+                          "4. reconstruct receive --attics (after each such source's first sync)  5. the rebuild"
+    refute_includes text, "rsync"
   end
 
   # The whole library restores by the one receive command.

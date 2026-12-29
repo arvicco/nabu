@@ -1,0 +1,208 @@
+<?xml-stylesheet type="text/xsl" href="edition.xsl" ?><?xml-model href="tei_all.dtd" type="application/xml-dtd"?><TEI xmlns="http://www.tei-c.org/ns/1.0"><script xmlns="http://www.w3.org/1999/xhtml" src="./lib/js/xslt-polyfill.min.js"></script>
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title><title xml:lang="ta">Tirukkuṟaḷ</title> 1093. <term xml:lang="ta">kuṟippu aṟital</term>.</title>
+        <editor role="translator">Hibathullah Abdul Wahab</editor>
+      </titleStmt>
+      <publicationStmt><p/></publicationStmt>
+      <sourceDesc>
+        <msDesc xml:lang="en">
+          <msIdentifier>
+          </msIdentifier>
+           <msContents>
+            <summary><p/>
+            </summary>
+          </msContents>    
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <revisionDesc><change/></revisionDesc>
+  </teiHeader>
+  <text xml:lang="ta" type="edition">
+    <body>
+        <div rend="parallel">
+            <lg xml:id="TK1093">
+<l>nōkkiṉā ṇōkki yiṟaiñciṉā ḷaḵtavaḷ</l>
+<l>yāppiṉu ḷaṭṭiya nīr</l>            
+            </lg>
+            <lg xml:lang="en">
+<l>She looked, and then she bowed ; that was the watering of the young plant of love that was springing up between us.</l>
+            </lg>
+        </div>
+    </body>
+  </text>
+  <text xml:lang="ta" type="edition">
+    <body>
+      <head>Parimēlaḻakar</head>
+      <div rend="parallel">
+        <p xml:id="TK1092-Pari1">
+          (i - ḷ). nōkkiṉāṉum nāṇiṉāṉum aṟintatu.
+          </p>
+        <p xml:lang="en">
+          The meaning ... 
+        </p>
+      </div>
+      <div rend="parallel">
+        <p xml:id="TK1092-Pari2">
+        nōkkiṉaḷ - yāṉ nōkkāvaḷavil tāṉ eṉṉai aṉpōṭu nōkkiṉāḷ; nōkki iṟaiñciṉāḷ - nōkki oṉṟaṉai 
+        uṭkoṇṭu nāṇi iṟaiñciṉāḷ; aktu yappiṉāḷ avaḷ aṭṭiya nīr - akkuṟippu 
+        iruvēmiṭaiyum tōṉṟiya aṉpuppayir vaḷara ataṉkaṇ avaḷ vārtta nīrāyiṟṟu eṉṟavāṟu.   
+        </p>
+        <p xml:lang="en">
+          [The interrogative base form?] His feet.
+        </p>
+      </div>
+      <div rend="parallel">
+        <p xml:id="TK1092-Pari3">
+          aktu eṉṉum cuṭṭuppeyar acceykaikku ētu vāya kuṟippiṉmēl niṉṟatu. yāppiṉāāyataṉai yāppu eṉṟar. ēkatēcavuruvakam.
+        </p>
+        <p xml:lang="en">
+          [The interrogative base form?] His feet.
+        </p>
+      </div>
+    </body>
+  </text>
+  <text xml:lang="ta" type="edition">
+    <body>
+      <head>Maṇakkuṭavar</head>
+      <div rend="parallel">
+        <p xml:id="TK1092-M1">
+          (i - ḷ.) muṟpaṭa nōkkiṉāḷ, nōkkiṉa piṉpu nāṇiṉāḷ ; aktu avaḷ naṭpuppayir vaḷara ataṉ kaṇ vārtta nīr eṉṟavāṟu.
+        </p>
+        <p xml:lang="en">
+          The meaning ... :
+        </p>
+      </div>
+      <div rend="parallel">
+        <p xml:id="TK1092-M2">
+          talaimakaḷ nāṇpōkāmaikkuk kāraṇam kūṟiyavāṟum.
+        </p>
+        <p xml:lang="en">
+          Because it is only 
+        </p>
+      </div>
+    </body>
+  </text>
+    <text xml:lang="ta" type="edition">
+    <body>
+      <head>Parippeṟumāḷ</head>
+      <div rend="parallel">
+        <p xml:id="TK1092-M1">
+          (i - ḷ.) muṟpaṭa nōkkip piṉpu nāṇināḷ; aktu avaḷ naṭpu vaḷara vārtta nīr eṉṟavāṟu.
+        </p>
+        <p xml:lang="en">
+          The meaning ... :
+        </p>
+      </div>
+      <div rend="parallel">
+        <p xml:id="TK1092-M2">
+          naṇ pōkāmaikkuk kāraṇam kūṟiyavāṟāyiṟṟu. pantam eṉpataṉai yāppu eṉṟu kūṟiṉār. pārttavaḷ peyarātu nāṇi niṟṟālum uṭaṉpaṭutalām eṉṟatu.
+        </p>
+        <p xml:lang="en">
+          Because it is only 
+        </p>
+      </div>
+    </body>
+  </text>
+    <text xml:lang="ta" type="edition">
+    <body>
+      <head>Paritiyār</head>
+      <div rend="parallel">
+        <p xml:id="TK1092-M1">
+          (i - ḷ.) nōkkiṉāḷ mukattai yāṉ nōkkat talaikīḻiṭṭatu ; aktu eṉpōla eṉṉil kaṭṭiya kaṭṭil taṇṇīrviṭṭataṟku okkum eṉṟavāṟu.
+        </p>
+        <p xml:lang="en">
+          The meaning ... :
+        </p>
+      </div>
+    </body>
+  </text>
+      <text xml:lang="ta" type="edition">
+    <body>
+      <head>Kāliṅkar</head>
+      <div rend="parallel">
+        <p xml:id="TK1092-M1">
+          (i - ḷ.) neñcame! iṅṅaṉam ciṟanta nōkkiṉai uṭaiyāḷ muṉṉam tāṉ nōkkip piṉṉar yāṉ taṉṉai 
+          nōkkumiṭattu etirnōkku iṉṟi mukam iṟaiñci niṉṟāḷ. maṟṟu aktu yātiṉai okkumō aṉil ōrp 
+          puṟainta iṭattup piṉṉum ataṟku uṟuti peṟuvatāka nīr peytu kūṟu koṇṭāṟpōlat tāṉum 
+          nammiṭattu ōrttaṟ kuṟippuṭaimai vaippuṟuttiṉāḷpōlum eṉṟu makiḻntu tēṟiṉāṉ talaimakaṉ eṉpatu karuttu eṉṟavāṟu.
+        </p>
+        <p xml:lang="en">
+          The meaning ... :
+        </p>
+      </div>
+    </body>
+  </text>
+<standOff corresp="#TK1093" type="wordsplit">
+<interp type="alignment" select="0">8ML18MG21M,49M</interp>
+<entry>
+<form>nōkkiṉāḷ</form>
+<def>she looked at</def>
+<form type="sandhi">nōkkiṉāṇ</form>
+<gramGrp>
+  <gram type="role">singular</gram>
+  <gram type="role">feminine</gram>
+  <gram type="role">perfective aspect</gram>
+</gramGrp>
+</entry>
+<entry>
+<form>nōkki</form>
+<def>looked at</def>
+<form type="sandhi">ṇōkki</form>
+<gramGrp>
+  <gram type="role">absolutive</gram>
+</gramGrp>
+</entry>
+<entry>
+<form><c type="glide">y</c>iṟaiñciṉāḷ</form>
+<def>she inclined[ her head]</def>
+<gramGrp>
+  <gram type="role">feminine singular</gram>
+  <gram type="role">perfective aspect</gram>
+</gramGrp>
+</entry>
+<entry>
+<form>aḵt<c type="elided">u</c></form>
+<def>that</def>
+<form type="sandhi">aḵt</form>
+</entry>
+<entry>
+<form>avaḷ</form>
+<def>that one</def>
+<gramGrp>
+  <gram type="role">singular</gram>
+  <gram type="role">feminine</gram>
+</gramGrp>
+</entry>
+<entry>
+<form>yāppiṉ</form>
+<def>bond</def>
+<gramGrp>
+  <gram type="role">oblique</gram>
+</gramGrp>
+</entry>
+<entry>
+<form>uḷ</form>
+<def>inside</def>
+<gramGrp>
+  <gram type="role">postposition</gram>
+  <gram type="role">noun</gram>
+</gramGrp>
+</entry>
+<entry>
+<form>aṭṭiya</form>
+<def>poured</def>
+<gramGrp>
+  <gram type="role">perfective aspect</gram>
+  <gram type="role">peyareccam</gram>
+</gramGrp>
+</entry>
+<entry>
+<form>nīr</form>
+<def>water</def>
+<gramGrp>
+  <gram type="role">noun</gram>
+</gramGrp>
+</entry>
+</standOff></TEI>

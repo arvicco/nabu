@@ -57,6 +57,20 @@ module Nabu
       raise Error.new("command not found: #{argv.first} (#{e.message})", status: nil, stderr: "")
     end
 
+    # Like run, with +input+ fed to the command's stdin and stdout returned
+    # as raw bytes (binary) — for batch readers such as `git cat-file
+    # --batch`, whose output carries file bodies of any encoding.
+    def self.run_with_input(*argv, input:)
+      raise ArgumentError, "Shell.run_with_input requires a command" if argv.empty?
+
+      stdout, stderr, status = Open3.capture3(forced_env(argv), *argv, stdin_data: input, binmode: true)
+      return stdout if status.success?
+
+      raise failure(argv, status.exitstatus, stderr)
+    rescue Errno::ENOENT => e
+      raise Error.new("command not found: #{argv.first} (#{e.message})", status: nil, stderr: "")
+    end
+
     # Like run, but streams: stdout and stderr are merged and forwarded to the
     # block line by line AS THEY ARRIVE, so long operations (a git clone) can
     # show live progress instead of several minutes of silence. Lines are split

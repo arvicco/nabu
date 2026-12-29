@@ -1197,6 +1197,23 @@ class CLITest < Minitest::Test
     assert_match(/^ {2}grc\s+Ancient Greek — 5 docs$/, out, "a row of one stored code names none")
   end
 
+  # The automatic lemma rows show beside the gold ones, labelled: a language
+  # lemmatized only by machine (Classical Syriac) no longer reads as having
+  # no lemma layer at all.
+  def test_language_list_shows_automatic_lemma_rows_beside_gold
+    held = [Nabu::Query::LanguageInfo::Held.new(code: "grc", documents: 5, lemma_rows: 12, silver_lemma_rows: 40,
+                                                shelves: []),
+            Nabu::Query::LanguageInfo::Held.new(code: "syc", documents: 3, lemma_rows: 0, silver_lemma_rows: 97_046,
+                                                shelves: [])]
+    info = Struct.new(:held).new(held)
+    languages = Struct.new(:names) { def name(code) = names[code] }
+                      .new({ "grc" => "Ancient Greek", "syc" => "Classical Syriac" })
+    out, = capture_io { Nabu::CLI.new.send(:print_language_list, languages, info) }
+
+    assert_match(/^ {2}grc\s+Ancient Greek — 5 docs · 12 lemma rows · 40 automatic lemma rows$/, out)
+    assert_match(/^ {2}syc\s+Classical Syriac — 3 docs · 97,046 automatic lemma rows$/, out)
+  end
+
   # -- P90-5: the registry extension on --list + the info front door --
 
   def test_language_list_carries_the_registry_extension
@@ -4334,7 +4351,7 @@ class CLITest < Minitest::Test
   def test_grant_typed_acknowledgment_records_syncs_and_second_sync_is_silent
     with_grant_sync_env do |config|
       out, _err, status = with_config(config) do
-        with_stdin("granted\n", tty: true) { run_cli(%w[sync starling --parse-only]) }
+        with_stdin("granted\n", tty: true) { run_cli(%w[sync starling]) }
       end
       assert_nil status
       assert_match(/any use, per-base attribution required/, out, "terms shown before the prompt")
@@ -4345,7 +4362,7 @@ class CLITest < Minitest::Test
       # Second sync: NO terms, NO prompt — the ledger record makes it silent
       # even with no TTY to prompt on.
       out2, _err2, status2 = with_config(config) do
-        with_stdin("", tty: false) { run_cli(%w[sync starling --parse-only]) }
+        with_stdin("", tty: false) { run_cli(%w[sync starling]) }
       end
       assert_nil status2
       refute_match(/type `granted`/, out2, "an acknowledged source never re-prompts")
@@ -4358,7 +4375,7 @@ class CLITest < Minitest::Test
   def test_grant_refusal_aborts_with_the_scaffold_and_records_nothing
     with_grant_sync_env do |config|
       _out, err, status = with_config(config) do
-        with_stdin("no thanks\n", tty: true) { run_cli(%w[sync starling --parse-only]) }
+        with_stdin("no thanks\n", tty: true) { run_cli(%w[sync starling]) }
       end
       assert_equal 1, status
       assert_match(/contact the source \(example\.org\)/, err, "the request scaffold pointer")
@@ -4371,7 +4388,7 @@ class CLITest < Minitest::Test
   def test_grant_without_a_tty_aborts_with_the_scaffold
     with_grant_sync_env do |config|
       _out, err, status = with_config(config) do
-        with_stdin("", tty: false) { run_cli(%w[sync starling --parse-only]) }
+        with_stdin("", tty: false) { run_cli(%w[sync starling]) }
       end
       assert_equal 1, status
       assert_match(/Nothing was fetched/, err)
@@ -4385,7 +4402,7 @@ class CLITest < Minitest::Test
   def test_grant_flag_records_and_syncs_without_a_prompt
     with_grant_sync_env do |config|
       out, _err, status = with_config(config) do
-        with_stdin("", tty: false) { run_cli(%w[sync starling --parse-only --grant-acknowledged]) }
+        with_stdin("", tty: false) { run_cli(%w[sync starling --grant-acknowledged]) }
       end
       assert_nil status
       refute_match(/type `granted`/, out, "the flag skips the prompt")
@@ -4415,12 +4432,39 @@ class CLITest < Minitest::Test
   def test_grant_axis_expansion_skips_the_gated_member
     with_grant_axis_env do |config|
       out, _err, status = with_config(config) do
-        with_stdin("", tty: false) { run_cli(%w[sync etym --parse-only]) }
+        with_stdin("", tty: false) { run_cli(%w[sync etym]) }
       end
       assert_nil status
       assert_match(/skipped \(grant required\): starling/, out)
       refute_match(/type `granted`/, out, "an axis batch never prompts")
-      assert_match(/plain\s+parse-only/, out, "the non-gated member syncs")
+      assert_match(/^plain\s/, out, "the non-gated member syncs")
+    end
+  end
+
+  # The grant is the right to FETCH: a parse-only sync (a load of text
+  # already on this box — `runs start load`, a received copy) fetches
+  # nothing, so the gate stays out of its way and records nothing.
+  def test_a_parse_only_sync_of_an_unacknowledged_grant_source_loads_without_the_gate
+    with_grant_sync_env do |config|
+      out, err, status = with_config(config) do
+        with_stdin("", tty: false) { run_cli(%w[sync starling --parse-only]) }
+      end
+      assert_nil status, err
+      refute_match(/fetch requires a GRANT/, out + err)
+      assert_match(/\+2 added/, out, "the held text loads")
+      assert_equal 0, grant_ack_count(config, "starling"), "a load acknowledges nothing"
+    end
+  end
+
+  def test_a_parse_only_axis_expansion_loads_the_unacknowledged_grant_member
+    with_grant_axis_env do |config|
+      out, _err, status = with_config(config) do
+        with_stdin("", tty: false) { run_cli(%w[sync etym --parse-only]) }
+      end
+      assert_nil status
+      refute_match(/skipped \(grant required\)/, out, "a load fetches nothing: no grant skip")
+      assert_match(/starling\s+parse-only/, out)
+      assert_match(/plain\s+parse-only/, out)
     end
   end
 
@@ -7375,6 +7419,23 @@ class CLITest < Minitest::Test
     end
   end
 
+  # A role place (a letter's destination) prints with its role: never as
+  # the place the text was written or found.
+  def test_show_labels_a_role_place_with_its_role
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id]).delete
+      catalog[:document_axes].insert(document_id: doc[:id], place_name: "Jerusalem",
+                                     axis_source: "pgp-geniza-destination")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_match(/^  place \(destination\): Jerusalem$/, out)
+    end
+  end
+
   # P76 U-7: the upstream script_uncertain metadata flag glosses on the
   # show card — flag-only documents get their own honest line.
   def test_show_glosses_the_script_uncertain_flag
@@ -9401,7 +9462,7 @@ class CLITest < Minitest::Test
     with_collation_corpus do |config|
       _out, err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--collate", "--base", "nope"]) }
       assert_equal 1, status
-      assert_match(/no witness matches --base/, err)
+      assert_match(/no witness matches the base/, err)
     end
   end
 
@@ -9757,7 +9818,7 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search arma --license nc --limit 1]) }
       assert_nil status
       assert_match(/no matches/i, out, "no nc passage carries arma — the walk proved it")
-      assert_match(/note: filters thinned the ranked window — completed by a corpus-order walk/, out)
+      assert_match(/note: filters thinned the ranked window — it held every match of the term/, out)
       refute_match(/page may be incomplete/, out, "a whole walk leaves nothing to doubt")
 
       full, _err2, = with_config(config) { run_cli(%w[search arma --lang lat --limit 1]) }
@@ -9821,11 +9882,17 @@ class CLITest < Minitest::Test
     end
   end
 
-  def test_proximity_incomplete_page_under_filters_prints_the_hint
+  # The completed walk (CatalogJoin#walked_page): the window the filter
+  # thinned is read on, and a short page says these are all.
+  def test_proximity_filtered_page_walks_past_the_window
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search arma --near cano --lang grc --limit 1]) }
       assert_nil status
-      assert_match(/page may be incomplete under these filters — raise --limit/, out)
+      assert_match(/^urn:w:grc:1 \[grc\]/, out, "the grc pair beyond the window is reached by the walk")
+      refute_match(/page may be incomplete/, out)
+
+      short, = with_config(config) { run_cli(%w[search arma --near cano --lang grc --limit 5]) }
+      assert_match(/note: these are all: every match was read under the filters/, short)
     end
   end
 
@@ -9839,11 +9906,12 @@ class CLITest < Minitest::Test
     end
   end
 
-  def test_fuzzy_incomplete_page_under_filters_prints_the_hint
+  def test_fuzzy_filtered_page_walks_past_the_window
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search --fuzzy arma --lang grc --limit 1]) }
       assert_nil status
-      assert_match(/page may be incomplete under these filters — raise --limit/, out)
+      assert_match(/^urn:w:grc:1 \[grc\]/, out, "the grc row beyond the window is reached by the walk")
+      refute_match(/page may be incomplete/, out)
     end
   end
 
@@ -9920,6 +9988,22 @@ class CLITest < Minitest::Test
       assert_match(/Sparta, Pleiades 570685 — settlement/, out, "the resolver card headline")
       assert_match(/37\.08, 22\.42/, out, "reprPoint as lat, lon")
       assert_match(/holdings: 2 isicily · 1 edh/, out, "id-matched counts grouped by source")
+    end
+  end
+
+  # The axis lane's documents held through a role place (a letter's sender
+  # place) are named with their role under the axis holdings line.
+  def test_place_card_names_the_documents_held_in_another_role
+    with_place_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc_id = catalog[:documents].where(urn: "urn:t:edh:c").get(:id)
+      catalog[:document_axes].insert(document_id: doc_id, place_ref: "pleiades:570685", axis_source: "oracc-sender")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[place 570685]) }
+      assert_nil status
+      assert_match(/axis holdings \(.*\): 1 edh$/, out)
+      assert_match(/^    of these, placed here in another role: 1 edh \(the sender's place\)$/, out)
     end
   end
 
@@ -10353,6 +10437,25 @@ class CLITest < Minitest::Test
       db.disconnect
       assert_equal [["leme-1604", "en:early", "rule:date-band"], ["leme-1700", "en", nil],
                     ["leme-1755", "en:late", "rule:date-band"]], rows
+    end
+  end
+
+  # The forward half of the audit: a source whose dated documents the
+  # inference would stage but that was never compiled is named, with the
+  # command that compiles it; after infer-dates the line is gone.
+  def test_lect_check_dates_names_sources_whose_inference_never_ran
+    with_lect_dates_cli_env do |config|
+      with_config(config) do
+        out, _err, status = run_cli(%w[lect check-dates])
+        assert_nil status
+        assert_match(/edh\s+1 document datable onto lat:late, never compiled/, out)
+        assert_match(/nabu lect infer-dates --source edh/, out)
+
+        run_cli(%w[lect infer-dates])
+        audit, = run_cli(%w[lect check-dates])
+        refute_match(/never compiled/, audit)
+        assert_match(/check-dates clean/, audit)
+      end
     end
   end
 
@@ -12415,7 +12518,8 @@ class CLITest < Minitest::Test
       File.write(File.join(root, "axes.yml"), "etym:\n  persona: \"The Etymologist.\"\n  desc: \"The etym lane.\"\n")
       sources = File.join(root, "sources.yml")
       File.write(sources, "#{grant_source_yaml('starling', policy: 'manual', axes: 'etym')}" \
-                          "plain:\n  adapter: TestAdapter\n  wired: true\n  sync_policy: manual\n  axes: [etym]\n")
+                          "plain:\n  adapter: QuickstartFetchAdapter\n  wired: true\n  " \
+                          "sync_policy: manual\n  axes: [etym]\n")
       yield Nabu::Config.new(
         canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
         sources_path: sources,
@@ -12428,7 +12532,7 @@ class CLITest < Minitest::Test
     axes_line = axes ? "  axes: [#{axes}]\n" : ""
     <<~YAML
       #{slug}:
-        adapter: TestAdapter
+        adapter: QuickstartFetchAdapter
         wired: true
         sync_policy: #{policy}
       #{axes_line}  grant_required: true

@@ -20,8 +20,8 @@ module Nabu
     #   by its Buckwalter letter (u_A0 = ا … u_Y0 = ي, filed under div1
     #   n="Y" with an alif-maqsura head); eight "…1.xml" files carry the
     #   Supplement Lane-Poole printed after part VIII (pp. 2984–3064:
-    #   uq1 uk1 ul1 um1 un1 uh1 uw1 u_Y1); uq2.xml is a variant copy and
-    #   ua0.xml a duplicate (below). The dictionary is UNFINISHED upstream
+    #   uq1 uk1 ul1 um1 un1 uh1 uw1 u_Y1); uq2.xml is a superseded copy,
+    #   skipped by rule, and ua0.xml a duplicate (below). The dictionary is UNFINISHED upstream
     #   because Lane's was: ي (u_Y0, pp. 2974–2983) is thin, and many of
     #   its roots are one-line "See Supplement" stubs the Supplement never
     #   filled.
@@ -38,9 +38,9 @@ module Nabu
     #
     # Upstream reconciliation (the whole-repo census): 49,473 entryFree
     # elements in the 38 files — 46,146 with @id/@key, 3,327 without.
-    # Loaded: 48,795 = 49,473 − ua0.xml's 678 (640 id + 38 id-less)
-    # collapsed; i.e. 45,506 id entries (44,829 distinct upstream ids +
-    # uq2.xml's 677 re-used ones under its prefix) + 3,289 id-less
+    # Loaded: 48,100 = 49,473 − ua0.xml's 678 (640 id + 38 id-less)
+    # collapsed − uq2.xml's 695 (677 id + 18 id-less) superseded; i.e.
+    # 44,829 id entries (every distinct upstream id once) + 3,271 id-less
     # paragraphs. Nothing else is skipped.
     #
     # == The id design (decided on that census)
@@ -66,12 +66,12 @@ module Nabu
     #       renumbered: all 677 of its keys recur there (326 entries
     #       text-identical, the rest differing by the sense-milestone and
     #       dash corrections uq2 only partly received), and Alpheios's own
-    #       index resolves all 677 ids to the uq1/uk1/u_Y0 words. Rule:
-    #       the index-resolved owners keep the bare id; a VARIANT_FILES
-    #       member's entries are qualified by its file stem
-    #       ("uq2.n42477") and annotated copy: variant + variant_of. Both
-    #       copies load — never silently dropped; the variant is visible
-    #       as such.
+    #       index resolves all 677 ids to the uq1/uk1/u_Y0 words. Of its
+    #       695 entries, 694 share a headword with an entry the owners
+    #       hold; the one left is its id-less root قو, the bare pointer
+    #       "قو: see قوى". Rule: a SUPERSEDED_FILES member is not
+    #       discovered, counted and named in discovery_skips (it once
+    #       loaded under its stem as 677 near-duplicate variants).
     # (3) The id-less entries (3,327): Lane's numbered verb-form paragraphs
     #     (3,056 "2"…"10", 59 quadriliteral "R. Q."/"Q. Q."/"Q." ones), 199
     #     "See Supplement" stubs and 13 others (one text-less: uq2.xml's root
@@ -133,11 +133,16 @@ module Nabu
       # Copy => original, collapsed while whitespace-equivalent (class note 2).
       DUPLICATE_FILES = { "ua0.xml" => "u_0.xml" }.freeze
 
-      # Variant copy => the files owning its re-used ids (class note 2).
-      VARIANT_FILES = { "uq2.xml" => "uq1.xml uk1.xml" }.freeze
+      # Superseded copy => why it is skipped (class note 2).
+      SUPERSEDED_FILES = {
+        "uq2.xml" => "superseded — an earlier copy of the Supplement pages 2984–3006 that uq1.xml and " \
+                     "uk1.xml re-split and renumbered: its 677 ids name their words, 326 of its entries " \
+                     "text-identical and the rest without the later corrections; its one other root, قو, " \
+                     "is the bare pointer \"see قوى\""
+      }.freeze
 
-      # The Supplement (pp. 2984–3064) and its variant copy.
-      SUPPLEMENT_FILES = %w[uq1.xml uk1.xml ul1.xml um1.xml un1.xml uh1.xml uw1.xml u_Y1.xml uq2.xml].freeze
+      # The Supplement (pp. 2984–3064).
+      SUPPLEMENT_FILES = %w[uq1.xml uk1.xml ul1.xml um1.xml un1.xml uh1.xml uw1.xml u_Y1.xml].freeze
 
       # The rejected grains (class note), workdir-relative => why.
       REJECTED_GRAINS = {
@@ -181,7 +186,7 @@ module Nabu
 
         bucket_paths(workdir).each do |path|
           name = File.basename(path)
-          next if collapsed_duplicate?(path)
+          next if collapsed_duplicate?(path) || SUPERSEDED_FILES.key?(name)
 
           yield Nabu::DocumentRef.new(
             source_id: manifest.id, id: "#{manifest.id}:#{name}", path: File.expand_path(path),
@@ -198,6 +203,8 @@ module Nabu
           rel = path.delete_prefix("#{workdir.chomp('/')}/")
           if accepted.include?(File.expand_path(path))
             skipped << duplicate_note(path) if collapsed_duplicate?(path)
+            skipped << "#{File.basename(path)}: #{SUPERSEDED_FILES[File.basename(path)]}" if
+              SUPERSEDED_FILES.key?(File.basename(path))
           elsif (why = rejection(rel))
             skipped << "#{rel}: #{why}"
           else
@@ -241,7 +248,7 @@ module Nabu
       # duplicate) gets its stem prefix; supplement/variant annotations.
       def ref_metadata(path)
         name = File.basename(path)
-        variant_of = VARIANT_FILES[name] || DUPLICATE_FILES[name]
+        variant_of = DUPLICATE_FILES[name]
         annotations = {}
         annotations["section"] = "supplement" if SUPPLEMENT_FILES.include?(name)
         annotations.merge!("copy" => "variant", "variant_of" => variant_of) if variant_of

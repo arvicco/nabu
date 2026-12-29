@@ -74,7 +74,18 @@ class AnnotationDeclarationsTest < Minitest::Test
     "nytud-uralic" => { "ipa" => [:generic, nil, "kɯʃno murtlen ɕəlɯkez."],
                         "cyrillic" => [:passage, nil, "кышно муртлэн сьӧлыкез."],
                         "transliteration" => [:generic, nil, "imeŋən ikeŋən ulləŋn̥ χon woš pitarən"] },
-    "corpus-masoreticum" => { "lemma" => [:passage, nil, "מרחפת"] }
+    "corpus-masoreticum" => { "lemma" => [:passage, nil, "מרחפת"] },
+    # The treebanks' original readings beside `# text`: DIPI's
+    # Leiden-bracketed orig and the Uralic text_orig in the passage's own
+    # language, the Latin transliterations and BOUN's Ottoman script
+    # folded generically, the Nenets pause transcription (two spellings).
+    "ud" => { "orig" => [:passage, nil, "iy[aṃ] dhaṃma-lipī Devānaṃpriyena"],
+              "translit" => [:generic, nil, "tʻitʻoeulni čʻuen šoristʻa"],
+              "transliterated_text" => [:generic, nil, "Zgoyš lerowkʻ ołormowtʻean jerowm"],
+              "text_arabic" => [:generic, nil, "مصاحبه مه نهايت ويرمه دن"],
+              "text_orig" => [:passage, nil, "ви·с'тала тай, бур ола·н"],
+              "p_text" => [:passage, nil, "<p> марядʼ нёʼ сивня мятюдмʼ"],
+              "text_p" => [:passage, nil, nil] }
   }.freeze
 
   # slug => [the adapter as sources.yml configures it, the fixture workdir]
@@ -129,7 +140,8 @@ class AnnotationDeclarationsTest < Minitest::Test
     "hgds" => rig(Nabu::Adapters::Hgds, "hgds"),
     "omagyar" => rig(Nabu::Adapters::Omagyar, "omagyar"),
     "nytud-uralic" => rig(Nabu::Adapters::NytudUralic, "nytud-uralic", "canonical"),
-    "corpus-masoreticum" => rig(Nabu::Adapters::CorpusMasoreticum, "corpus-masoreticum")
+    "corpus-masoreticum" => rig(Nabu::Adapters::CorpusMasoreticum, "corpus-masoreticum"),
+    "ud" => rig(Nabu::Adapters::UniversalDependencies, "ud")
   }.freeze
 
   # Rigs whose fixture bytes live in the gitignored local/fixtures/ — the
@@ -145,6 +157,13 @@ class AnnotationDeclarationsTest < Minitest::Test
     "ecco-tcp" => "the fixture prints carry only header NOTEs; the TCP parser's armed notes are pinned on CME"
   }.freeze
 
+  # Declared keys of a source whose fixture carries its other keys but not
+  # these, each pinned below the adapter instead (the parser test).
+  NO_FIXTURE_KEYS = {
+    "ud" => { "text_p" => "only the Nenets Pear Story spells it so, past the head-20 fixture; " \
+                          "conllu_parser_test pins its verbatim upstream lines" }
+  }.freeze
+
   # The registry and this pin agree key for key, fold for fold, field for
   # field: a new declaration lands with its fixture round-trip, never alone.
   def test_the_registry_is_exactly_the_pinned_tranches
@@ -154,8 +173,10 @@ class AnnotationDeclarationsTest < Minitest::Test
       assert_equal DECLARED.fetch(slug).transform_values { |fold, field, _| [fold, field] },
                    specs.to_h { |spec| [spec.key, [spec.fold, spec.field]] }, slug
     end
-    assert_equal NO_FIXTURE.keys.sort,
-                 DECLARED.select { |_slug, keys| keys.values.any? { |(_, _, specimen)| specimen.nil? } }.keys.sort
+    unpinned = DECLARED.to_h do |slug, keys|
+      [slug, keys.select { |_key, (_, _, specimen)| specimen.nil? }.keys - NO_FIXTURE_KEYS.fetch(slug, {}).keys]
+    end
+    assert_equal NO_FIXTURE.keys.sort, unpinned.reject { |_slug, keys| keys.empty? }.keys.sort
   end
 
   def test_held_and_dropped_keys_stay_out
@@ -209,6 +230,8 @@ class AnnotationDeclarationsTest < Minitest::Test
 
       layers = fixture_layers(slug)
       keys.each do |key, (_fold, _field, specimen)|
+        next if NO_FIXTURE_KEYS.fetch(slug, {}).key?(key)
+
         texts = layers.select { |label, _text| label == key }.map(&:last)
         refute_empty texts, "#{slug} #{key}: the real fixture yields the layer"
         assert texts.any? { |text| text.include?(specimen) },

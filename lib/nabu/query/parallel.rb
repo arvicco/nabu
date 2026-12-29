@@ -202,6 +202,11 @@ module Nabu
       # const: a render cap, not a corpus census
       WHOLE_WORK_WINDOW = 7
 
+      # The document's first citation keys an edition is asked for when none
+      # carries the queried passage (#key_sharer).
+      # const: a statement-size bound (keys probed per edition), not a census
+      KEY_SAMPLE = 50
+
       WHOLE_WORK_NOTE =
         "These two texts are paired as whole works: the exact counterpart of this passage is " \
         "not marked. The other side is opened at the same proportion of the way through, " \
@@ -544,13 +549,30 @@ module Nabu
         !edge.nil? && edge.first.fetch(:urn) == urn
       end
 
-      # A predicate: does an edition row carry the passage +suffix+? nil
-      # when there is no suffix to ask about (an empty document).
+      # The preferences among several editions in one language, in order:
+      # does an edition row carry the passage +suffix+; else does it carry
+      # any of the document's own first citation keys (a sibling cited by
+      # page and line, CAG-TEI beside First1K's divisions, shares none and
+      # yields to one that does). nil when there is no suffix to ask about
+      # (an empty document).
       def carrier(document, suffix)
         suffix ||= first_suffix(document)
         return nil if suffix.nil?
 
-        ->(row) { !@catalog[:passages].where(urn: "#{row.fetch(:urn)}#{suffix}").empty? }
+        [->(row) { !@catalog[:passages].where(urn: "#{row.fetch(:urn)}#{suffix}").empty? },
+         key_sharer(document)]
+      end
+
+      # The predicate "carries one of the document's first citation keys";
+      # the keys are read once, on first use.
+      def key_sharer(document)
+        keys = nil
+        lambda do |row|
+          keys ||= @catalog[:passages].where(document_id: document.fetch(:id)).order(:sequence)
+                                      .limit(KEY_SAMPLE).select_map(:urn)
+                                      .map { |urn| urn.delete_prefix(document.fetch(:urn)) }
+          !@catalog[:passages].where(urn: keys.map { |key| "#{row.fetch(:urn)}#{key}" }).empty?
+        end
       end
 
       def first_suffix(document)

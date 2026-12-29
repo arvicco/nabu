@@ -83,7 +83,7 @@ module Nabu
       SUPPORTED = {
         "crawl" => %w[hours], "load" => %w[hours], "embed" => %w[hours passages bytes],
         "lemma" => %w[hours passages bytes], "reuse" => %w[hours bytes], "maintain" => %w[hours],
-        "sync" => %w[hours]
+        "sync" => %w[hours], "index" => %w[hours]
       }.freeze
       # The measurable wholes a share may name, per kind, and the meter
       # the share bounds.

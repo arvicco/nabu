@@ -89,9 +89,11 @@ module Nabu
       and the receiving command, which needs no path: on the receiving box,
       with the drive plugged in, `reconstruct receive` and `reconstruct
       check` with no argument find the export on the mounted drive. The
-      restore there is one rsync back, proven by `reconstruct check` — for
-      a scoped copy of sources, the one command `reconstruct receive
-      --scope SCOPE`.
+      combined set comes in there by `reconstruct receive` (its attic-only
+      entries by `reconstruct receive --attics`, after their sources'
+      first syncs); a scoped copy of sources by `reconstruct receive
+      --scope SCOPE`; a scoped copy taking the instance by one rsync back,
+      proven by `reconstruct check`.
 
       --whole is the WHOLE-LIBRARY export: every registered tree in
       canonical/ (modules included) whatever its last sync measured, each
@@ -160,7 +162,7 @@ module Nabu
       ).build
       close_sizing_line
       result = result.within(scope) if scope
-      say Nabu::Ops::Reconstruction::BackupSet.render(result, compact: !destination.nil?, dest: destination&.path)
+      say Nabu::Ops::Reconstruction::BackupSet.render(result, compact: !destination.nil?)
       return unless destination
 
       destination.check_space!(options[:sizes] ? result.total_bytes : nil)
@@ -405,6 +407,17 @@ module Nabu
       drive is checked again, and the copy continues — what already
       arrived is not copied twice.
 
+      THE COMBINED SET — the same `reconstruct receive` (no --scope) of a
+      `backupset --export` copy that is not whole: the same steps and
+      refusals as the whole library, for every tree of the set but its
+      attic-only entries (the .attic/ of a tree the set does not carry),
+      and what remains printed: the tools, the re-syncs desk by desk
+      (`bin/nabu reconstruct plan`), then `reconstruct receive --attics`,
+      which takes the attic-only entries alone once each such source has
+      had its first sync (it refuses an attic whose source has no tree
+      here yet: a first fetch wants an empty directory), the rebuild and
+      the verify.
+
       PART OF IT — `reconstruct receive --scope SCOPE`, the receiving
       half of `reconstruct backupset --scope SCOPE --export DIR`. In
       order, stopping with a message at the first failure:
@@ -443,6 +456,8 @@ module Nabu
                    desc: "the part the export took (slugs, desks, crawls/manual/…); none: the whole copy"
     option :dry_run, type: :boolean, default: false, desc: "check and list what would be copied; write nothing"
     option :root, type: :string, desc: "receive into this tree instead of this checkout (a drill's scratch tree)"
+    option :attics, type: :boolean, default: false,
+                    desc: "the combined set's attic-only entries (after each such source's first sync)"
     def receive(dest = nil)
       config = Nabu::Config.load
       registry = Nabu::SourceRegistry.load(config.sources_path)
@@ -458,6 +473,13 @@ module Nabu
       root = File.expand_path(options[:root] || self.class.library_root)
       here = options[:root] ? receiving_config(config, root) : config
       manifest = load_check_record(manifest_path, command: "receive")
+      if options[:attics] && scope
+        raise Thor::Error, "reconstruct receive: --attics takes the attic-only entries of a combined set, " \
+                           "never with --scope"
+      end
+      if scope.nil? && (options[:attics] || !Nabu::Ops::Reconstruction::Receive.whole_record?(manifest))
+        return run_combined_receive(manifest, dest, root)
+      end
       return run_whole_receive(manifest, dest, root) if scope.nil?
 
       run_receive(here, registry, manifest, dest, root, scope)
@@ -493,6 +515,53 @@ module Nabu
         say "3. this checkout against the record"
         progress.watch { receive.check_here! }
         whole_next_steps(root)
+      end
+
+      # The combined set: its trees but the attic-only entries into a
+      # fresh clone (the whole receive's refusals), or — --attics, after
+      # the re-synced sources' first syncs — those entries alone. Then
+      # what remains is printed, never run.
+      def run_combined_receive(manifest, dest, root)
+        dry = options[:dry_run]
+        attics = options[:attics]
+        config = receiving_config(Nabu::Config.load, root)
+        progress = byte_progress
+        receive = Nabu::Ops::Reconstruction::Receive.new(
+          manifest: manifest, drive: dest, root: root, scope: nil, progress: progress,
+          marks: Nabu::Ops::CrawlPositions.new(dir: File.join(config.local_dir, Nabu::Ops::Trickle::DIRNAME)),
+          position: ->(_slug, _dir) {}, running: ->(_slug) {},
+          free: ->(path) { self.class.free_bytes(path) }, combined: attics ? :attics : :set
+        )
+        what = attics ? "the combined set's attic-only entries" : "the combined set, its attic-only entries aside,"
+        say "reconstruct receive#{' (dry run — nothing is written)' if dry}: #{what} from #{dest} into #{root}"
+        say "1. the drive's copy against its record"
+        progress.watch { receive.check_drive! }
+        items = receive.plan
+        say "2. the copy"
+        say Nabu::Ops::Reconstruction::Receive.render_plan(items, dry_run: dry)
+        progress.watch { receive.refuse!(items) }
+        return say("dry run: nothing was copied; run it again without --dry-run") if dry
+
+        copied = progress.watch { receive.copy!(items) }
+        say "copied #{copied} file(s)#{' — already here, nothing to copy' if copied.zero?}"
+        say "3. this checkout against the record"
+        progress.watch { receive.check_here! }
+        combined_next_steps(manifest, dest, root, attics: attics)
+      end
+
+      def combined_next_steps(manifest, dest, root, attics:)
+        record = Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE
+        where = options[:root] ? "in the checkout at #{root}" : "in this checkout"
+        say "4. next — nothing was started; run these #{where}, in order:"
+        unless attics
+          say "  bundle exec rake tools:embed tools:hooks"
+          say "  bin/nabu reconstruct plan     # the ordered card: what re-syncs here, desk by desk (sync each desk)"
+          if Array(manifest["trees"]).any? { |tree| Nabu::Ops::Reconstruction::Manifest.tag(tree)[:kind] == "attics" }
+            say "  bin/nabu reconstruct receive #{dest} --attics   # once each re-synced source has had its first sync"
+          end
+        end
+        say "  bin/nabu rebuild          # hours-class; --dry-run first prints its price and disk need"
+        say "  bin/nabu reconstruct verify --against #{record} --strict"
       end
 
       def whole_next_steps(root)
@@ -837,8 +906,15 @@ module Nabu
                  "`bin/nabu reconstruct receive --scope #{scope}` — #{found}"
         end
 
+        if scope.nil?
+          return "on the receiving box, in a fresh clone's checkout, with this drive plugged in: " \
+                 "`bin/nabu reconstruct receive` — #{found}; it takes the set, its attic-only entries aside, and " \
+                 "names what follows — the re-syncs, then `bin/nabu reconstruct receive --attics` once each " \
+                 "re-synced source has had its first sync"
+        end
+
         record = Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE
-        scoped = scope ? " --scope #{scope}" : ""
+        scoped = " --scope #{scope}"
         "on the receiving box, with this drive plugged in: `bin/nabu reconstruct check#{scoped}` (#{found} and " \
           "checks its copy), then in its checkout `rsync -a #{dest}/ ./` and " \
           "`bin/nabu reconstruct check #{record}#{scoped}`"

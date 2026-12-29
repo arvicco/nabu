@@ -213,4 +213,22 @@ class StageTimingsTest < Minitest::Test
     assert_match(/⚠ perseus-latin fts_rewrite \(7,697 rows\) .*: forecast 919m00s, measured 1m39s — 556x over/,
                  lines[1])
   end
+
+  # The doctor names the newest misses only, newest first, and counts the
+  # older ones: the list never grows with the ledger.
+  def test_the_forecast_lines_name_the_newest_misses_and_count_the_rest
+    timings = Nabu::Store::StageTimings
+    at = Time.utc(2026, 12, 1)
+    count = timings::MISS_LINES + 3
+    count.times do |index|
+      timings.record!(@ledger, kind: "sync", scope: "s#{index}", stage: "fts_rewrite", seconds: 10.0, rows: 100,
+                               at: at + (index * 60), forecast: 100.0)
+    end
+    lines = timings.forecast_lines(@ledger)
+    assert_equal "index forecasts: #{count} recorded, #{count} missed by more than 5x (the newest " \
+                 "#{timings::MISS_LINES}):", lines.first
+    assert_equal timings::MISS_LINES + 2, lines.size
+    assert_match(/⚠ s#{count - 1} /, lines[1], "newest first")
+    assert_equal "  … and 3 older misses", lines.last
+  end
 end

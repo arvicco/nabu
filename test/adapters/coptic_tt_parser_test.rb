@@ -47,6 +47,26 @@ class CopticTtParserTest < Minitest::Test
     Nabu::Adapters::CopticTtParser.new.parse(content, label: member)
   end
 
+  # --- a translation stretch left outside any verse -----------------------
+
+  # The Life of Longinus and Lucius part 2 (chapter 15) wraps 25 tokens in a
+  # translation span between verses 8 and 9 with no verse_n around it; the
+  # whole document was quarantined on it. The stretch is a unit of its own,
+  # cited by the verse it follows (the adapter's collision belt suffixes
+  # the repeat) and marked as no verse of upstream's.
+  UNWRAPPED = File.join(Nabu::TestSupport.fixtures("coptic-tt-unwrapped"), "life.longinus.lucius.02-trimmed.tt")
+
+  def test_a_translation_stretch_outside_any_verse_is_its_own_unit
+    units = parse(UNWRAPPED).units
+    assert_equal %w[15.8 15.8 15.9], units.map(&:citation)
+    stretch = units[1]
+    assert_equal "ⲁϥϫⲓ", stretch.text
+    assert_equal "u1733", stretch.annotations["tokens"].first["id"]
+    assert_equal "...", stretch.annotations["translation"]
+    assert_equal "unwrapped-after-verse", stretch.annotations["addressing"]
+    refute units[0].annotations.key?("addressing"), "the numbered verses carry no mark"
+  end
+
   # --- meta header --------------------------------------------------------
 
   def test_meta_decodes_the_header_attributes_including_html_entities

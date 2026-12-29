@@ -449,6 +449,33 @@ module Query
       refute result.bounded, "one index count gives the exact total past the pool"
     end
 
+    # A term read through the Han character index has no index count: its
+    # exact total checks every posting through the catalogue (millions for
+    # a common character, past a minute on the live library). Past the
+    # pool it is a floor, and the page says why.
+    def test_a_han_term_past_the_pool_is_a_floor_never_a_walk_of_every_posting
+      doc = make_document(urn: "urn:d:han", language: "lzh")
+      make_passage(doc, urn: "urn:d:han:1", text: "王曰叟不遠千里而來", sequence: 0, language: "lzh")
+      make_passage(doc, urn: "urn:d:han:2", text: "孟子見梁惠王", sequence: 1, language: "lzh")
+      make_passage(doc, urn: "urn:d:han:3", text: "王何必曰利", sequence: 2, language: "lzh")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext, cjk_slugs: %w[open])
+      concord = Nabu::Query::Concord.new(catalog: @catalog, fulltext: @fulltext)
+      walked = false
+      concord.instance_variable_get(:@search).define_singleton_method(:counted_walk) do |*args, **opts|
+        walked = true
+        super(*args, **opts)
+      end
+      result = concord.page("王", pool: 1)
+      refute walked, "no walk of every posting for the total"
+      assert result.bounded
+      assert result.uncounted, "the page says the total was not counted"
+      assert_equal 2, result.total, "the matches read: one past the pool"
+      assert(result.notes.any? { |note| note.include?("not counted") }, result.notes.inspect)
+      full = page("王")
+      assert_equal 3, full.total, "within the pool every match is read and the total is exact"
+      refute full.uncounted
+    end
+
     def test_a_pool_cut_under_a_catalog_filter_is_a_bounded_total
       latin_lines
       rebuild!

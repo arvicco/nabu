@@ -355,6 +355,23 @@ module Store
       assert_nil work("tosefta:tosefta-berakhot"), "one holder registers nothing"
     end
 
+    # Past Bava Batra the Vienna witness and Sefaria's Tosefta share no
+    # confirmed numbering: the witness joins the tractate as its WITNESS,
+    # never as the same edition.
+    def test_a_vienna_tractate_past_lieberman_joins_sefarias_tractate_as_its_witness
+      document("sefaria", "urn:nabu:sefaria:tosefta-sanhedrin:en:sefaria-community-translation",
+               language: "eng", title: "Tosefta Sanhedrin")
+      document("digital-mishnah-tosefta", "urn:nabu:digital-mishnah-tosefta:S00040:sanhedrin",
+               language: "hbo", title: "Tosefta Sanhedrin — Vienna",
+               metadata: { "tosefta_witness_of" => "tosefta-sanhedrin" })
+      build
+
+      sanhedrin = holdings("tosefta:tosefta-sanhedrin")
+      assert_equal 2, sanhedrin.size
+      assert_equal "witness", sanhedrin.fetch("urn:nabu:digital-mishnah-tosefta:S00040:sanhedrin")
+      assert_equal "Tosefta Sanhedrin", work("tosefta:tosefta-sanhedrin").fetch(:title)
+    end
+
     # Live titles (catalogue 2026-12-23): the work takes the tractate's name
     # from its Hebrew editions, never the Vienna witness's subtitle.
     def test_a_tosefta_tractate_is_titled_by_the_tractate_not_one_witness_subtitle
@@ -534,6 +551,31 @@ module Store
       assert_equal "declared", @catalog[:work_documents]
         .join(:documents, id: :document_id).where(urn: "urn:nabu:dclp:60896").get(:basis)
       assert_equal 1, summary.declared
+    end
+
+    # A commentary is a work of its own that comments on another: declared
+    # with role commentary, it joins the commented work as its commentary
+    # while staying the edition of its own work (never merging the two).
+    def test_a_declared_commentary_joins_the_commented_work_and_keeps_its_own
+      seed_iliad
+      document("first1k-greek", "urn:cts:greekLit:tlg5026.tlg001.1st1K-grc1", language: "grc",
+                                                                              title: "Scholia in Iliadem")
+      document("cllg-freed", "urn:cts:greekLit:tlg5026.tlg001.cllg-grc1", language: "grc",
+                                                                          title: "Scholia in Iliadem")
+      build(declared: declared(<<~YAML))
+        works:
+          cts:tlg0012.tlg001:
+            - urn: urn:cts:greekLit:tlg5026.tlg001.1st1K-grc1
+              role: commentary
+              evidence: the scholia's own title
+      YAML
+
+      assert_equal "commentary", holdings(ILIAD).fetch("urn:cts:greekLit:tlg5026.tlg001.1st1K-grc1")
+      own = holdings("cts:tlg5026.tlg001")
+      assert_equal "edition", own.fetch("urn:cts:greekLit:tlg5026.tlg001.1st1K-grc1")
+      refute own.key?("urn:cts:greekLit:tlg0012.tlg001.perseus-grc2"), "the two works stay apart"
+      refute holdings(ILIAD).key?("urn:cts:greekLit:tlg5026.tlg001.cllg-grc1"),
+             "only the declared copy comments on the Iliad"
     end
 
     def test_a_declared_holder_the_catalog_lacks_is_counted_missing

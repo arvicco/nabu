@@ -161,6 +161,34 @@ module Query
       views.find { |v| v.language == "lat" && v.word == word } || flunk("lat #{word} view missing")
     end
 
+    # Akkadian citation forms are written with and without mimation:
+    # Wiktionary's Proto-Semitic *kalb- lists 𒌨 (kalbum), ORACC's gold
+    # lemma is kalbu. The reflex counts under the form without the final
+    # m, and says that is the spelling counted.
+    def test_an_akkadian_reflex_with_mimation_counts_under_the_citation_form_without_it
+      @catalog[:dictionary_reflexes].insert(
+        dictionary_entry_id: bog_entry_id, seq: 98, lang_code: "akk", language: "akk",
+        word: "𒌨", roman: "kalbum", word_folded: Nabu::Normalize.search_form("𒌨", language: "akk"),
+        roman_folded: "kalbum"
+      )
+      make_passages(source: @gold, language: "akk", lemma: "kalbu", form: "kal-bu", count: 4)
+      rebuild!
+
+      views = Nabu::Query::ReflexViews.new(catalog: @catalog, fulltext: @fulltext).for_entry(bog_entry_id)
+      kalbum = views.find { |v| v.language == "akk" } || flunk("akk view missing")
+      assert_equal 4, kalbum.attested_count
+      assert_equal "kalbu", kalbum.counted_form
+
+      # And the walk from the attested word reaches the entry that lists it
+      # with mimation: etym kalbu → the root listing 𒌨 (kalbum).
+      reached = Nabu::Query::Etym.new(catalog: @catalog, fulltext: @fulltext, lects: nil).run("kalbu", lang: "akk")
+      assert_includes reached.map(&:urn), BOG_URN
+      everywhere = Nabu::Query::Etym.new(catalog: @catalog, fulltext: @fulltext, lects: nil).run("kalbu")
+      assert_includes everywhere.map(&:urn), BOG_URN
+      latin = Nabu::Query::Etym.new(catalog: @catalog, fulltext: @fulltext, lects: nil).run("kalbu", lang: "lat")
+      refute_includes latin.map(&:urn), BOG_URN, "only Akkadian rows are asked the other spelling"
+    end
+
     def test_equivalence_count_rides_labeled_beside_the_gold_count
       seed_lat_reflex("deus")
       make_passages(source: @gold, language: "lat", lemma: "deus", form: "dei", count: 2)
@@ -217,6 +245,33 @@ module Query
       without_census = chu_bog_view
       assert_equal with_census.attested_count, without_census.attested_count
       assert_equal with_census.silver_count, without_census.silver_count
+    end
+
+    # The census is read for every reflex language at once: one statement
+    # per entry, not one per language (bogъ's 54 languages each took one),
+    # and a word counted in one language never lends its count to another.
+    def test_the_census_is_read_once_for_every_reflex_language
+      make_passages(source: @gold, language: "chu", lemma: "богъ", form: "ба", count: 2)
+      make_passages(source: @gold, language: "ru", lemma: "богъ", form: "богъ", count: 4)
+      rebuild!
+      views = Nabu::Query::ReflexViews.new(catalog: @catalog, fulltext: @fulltext)
+      reads = 0
+      logger = Object.new
+      logger.define_singleton_method(:info) do |sql|
+        return unless sql.include?("`passage_count` FROM `lemma_frequencies`")
+
+        reads += 1
+      end
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |*| nil } }
+      @fulltext.loggers << logger
+      rows = views.for_entry(bog_entry_id)
+      languages = rows.filter_map(&:language).uniq
+      assert_operator languages.size, :>, 2, "the fixture entry states reflexes in several languages"
+      assert_equal 1, reads
+      assert_equal 2, rows.find { |v| v.language == "chu" && v.word == "богъ" }.attested_count
+      refute(rows.any? { |v| v.language != "chu" && v.language != "ru" && v.attested_count })
+    ensure
+      @fulltext.loggers.delete(logger) if logger
     end
   end
 end

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "hsms_folio_split"
+
 module Nabu
   module Adapters
     # Parser for the HSMS transcription format (P77-1) — the hsms family:
@@ -28,7 +30,9 @@ module Nabu
     # annotation verbatim); duplicate ordinals take the house :b2 suffix.
     # Pre-section text — the {HD.} heading in practice — is the honest
     # `head` passage (searchable scribal text, never dropped; the openiti
-    # headers-are-passages precedent). Folio and column milestones ride
+    # headers-are-passages precedent). A section that runs over more than
+    # HsmsFolioSplit::SPLIT_FOLIOS folios — a whole book numbered as one
+    # section — is cited folio by folio instead (HsmsFolioSplit). Folio and column milestones ride
     # annotations ("folios"/"columns", tags verbatim, never interpreted);
     # heading lines are additionally listed in "headings". Unknown brace
     # tags are censused loud in document metadata ("unrecognized_tags")
@@ -94,6 +98,12 @@ module Nabu
         content.include?("?") ? "" : " "
       end
 
+      # +split_folios+: the folios a section may run over before it is cited
+      # folio by folio (HsmsFolioSplit; a test passes a small number).
+      def initialize(split_folios: HsmsFolioSplit::SPLIT_FOLIOS)
+        @split_folios = split_folios
+      end
+
       def parse(path, urn:, language:, fallback_title:, extra_metadata: {})
         reset(path, urn, language)
         File.foreach(path).with_index(1) { |raw, lineno| process_line(raw.chomp, lineno) }
@@ -122,6 +132,7 @@ module Nabu
         @passages = []
         @citations = Hash.new(0)
         @empty_sections = []
+        @sections = 0
         @line_buffer = []
         @line_heading = false
       end
@@ -207,6 +218,9 @@ module Nabu
       def add_line(line, heading:)
         @current ||= open_passage("head", { "kind" => "head" })
         @current[:lines] << line
+        @current[:line_folios] << @folio
+        @current[:line_columns] << @pending_columns
+        @current[:line_headings] << heading
         @current[:folios] << @folio if @folio && @current[:folios].last != @folio
         @current[:columns].concat(@pending_columns)
         @pending_columns = []
@@ -225,7 +239,8 @@ module Nabu
 
       def open_passage(citation, annotations)
         { citation: citation, annotations: annotations,
-          lines: [], folios: [], columns: [], notes: [], headings: [] }
+          lines: [], folios: [], columns: [], notes: [], headings: [],
+          line_folios: [], line_columns: [], line_headings: [] }
       end
 
       def close_passage
@@ -237,7 +252,28 @@ module Nabu
           @empty_sections << passage[:annotations]["hsms"] if passage[:annotations]["hsms"]
           return
         end
-        @passages << build_passage(passage)
+        @sections += 1 if passage[:annotations].key?("hsms")
+        runs = HsmsFolioSplit.runs(passage[:line_folios], limit: @split_folios)
+        return @passages << build_passage(passage) unless runs
+
+        runs.each_with_index do |(folio, lines), index|
+          @passages << build_passage(folio_run(passage, folio, lines, index))
+        end
+      end
+
+      # One folio's run of an over-long section, as a passage hash of its
+      # own: the section's annotations, its lines, columns and headings on
+      # that folio; the section's notes ride its first run.
+      def folio_run(passage, folio, lines, index)
+        run = open_passage(HsmsFolioSplit.citation(passage[:citation], folio), passage[:annotations].dup)
+        lines.each do |line|
+          run[:lines] << passage[:lines][line]
+          run[:columns].concat(passage[:line_columns][line])
+          run[:headings] << passage[:lines][line] if passage[:line_headings][line]
+        end
+        run[:folios] << folio if folio
+        run[:notes].concat(passage[:notes]) if index.zero?
+        run
       end
 
       def build_passage(passage)
@@ -261,7 +297,7 @@ module Nabu
 
       def build_document(fallback_title, extra_metadata)
         metadata = header_metadata
-        metadata["sections"] = @passages.count { |passage| passage.annotations.key?("hsms") }
+        metadata["sections"] = @sections
         metadata["unrecognized_tags"] = @unrecognized.sort.to_h unless @unrecognized.empty?
         metadata["brace_defects"] = @brace_defects unless @brace_defects.empty?
         metadata["empty_sections"] = @empty_sections unless @empty_sections.empty?

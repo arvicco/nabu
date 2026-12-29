@@ -607,20 +607,16 @@ module Nabu
       # under the filters into #undated_count — they sort last.
       def dated_page(variants, filters, limit:, gold_only:, token_filter:, ceiling:)
         languages = filters[:lang] && Nabu::Query::LanguageAliases.variants(filters[:lang])
-        columns = tier_column? ? %i[passage_id tier] : %i[passage_id]
-        postings = ordered_postings(variants, columns: columns, limit: nil, gold_only: gold_only,
-                                              languages: languages, distinct: true)
-        tiers = {}
-        postings.each { |row| tiers[row.fetch(:passage_id)] ||= row[:tier] || Store::Indexer::GOLD_TIER }
+        tiers = posting_tiers(variants, gold_only: gold_only, languages: languages)
         documents = dated_documents(variants, tiers, filters, languages: languages, gold_only: gold_only,
                                                               ceiling: ceiling)
-        ordered = documents_scope.in_date_order(documents)
+        centuries = documents_scope.centuries(documents)
         wanted = tiers.keys.to_set
-        undated = ordered.reject(&:dated?).map(&:document_id)
-        @undated_count = visible_count(documents_scope.passages_in(undated, wanted).keys, filters)
+        undated = documents.reject { |id| centuries.key?(id) }
+        @undated_count = count_undated(documents_scope.passages_in(undated, wanted), tiers, filters)
 
         hits = []
-        ordered.each_slice(DATE_SLICE) do |chunk|
+        documents_scope.date_slices(documents, size: DATE_SLICE, centuries: centuries).each do |chunk|
           break if hits.size >= limit
 
           dates = chunk.to_h { |date| [date.document_id, date] }
@@ -641,11 +637,13 @@ module Nabu
       # covering rollup every attestation is mapped that way, at most
       # +ceiling+ of them (a cut is announced).
       def dated_documents(variants, tiers, filters, languages:, gold_only:, ceiling:)
+        @decided_documents = nil
         sources = (documents_scope.sources(variants, languages: languages, gold_only: gold_only) if tier_column?)
         if sources
           others = tiers.reject { |_, tier| LemmaDocuments::ROLLUP_TIERS.include?(tier) }.keys
-          return documents_scope.documents(sources, filters) | documents_scope.documents_of(others, filters) |
-                 lifted_documents(filters)
+          decided = documents_scope.documents(sources, filters)
+          note_decided_documents(decided, sources, filters)
+          return decided | documents_scope.documents_of(others, filters) | lifted_documents(filters)
         end
 
         ids = tiers.keys
@@ -655,6 +653,70 @@ module Nabu
                              "passage order and stopped — later attestations were not dated"
         end
         documents_scope.documents_of(ids, filters) | lifted_documents(filters)
+      end
+
+      # { passage id => tier } for every attestation of +variants+, in
+      # #ordered_postings' order (tier rank, then passage), a passage under
+      # its best tier. On the postings index each tier's ids come back as
+      # one comma-joined string (no row hash per posting): καί's 850,000
+      # postings took 0.8 s as rows, 0.25 s so (2026-12-28).
+      def posting_tiers(variants, gold_only:, languages:)
+        unless postings_index?
+          columns = tier_column? ? %i[passage_id tier] : %i[passage_id]
+          rows = ordered_postings(variants, columns: columns, limit: nil, gold_only: gold_only,
+                                            languages: languages, distinct: true)
+          return rows.each_with_object({}) do |row, tiers|
+            tiers[row.fetch(:passage_id)] ||= row[:tier] || Store::Indexer::GOLD_TIER
+          end
+        end
+
+        tiers = {}
+        (gold_only ? [Store::Indexer::GOLD_TIER] : TIER_RANK.keys).each do |tier|
+          tier_ids(variants, tier, languages).each { |id| tiers[id] ||= tier }
+        end
+        return tiers if gold_only
+
+        others = variants.flat_map do |variant|
+          postings_base([variant], languages, nil).where(Sequel.~(tier: TIER_RANK.keys)).distinct
+                                                  .select_map(%i[passage_id tier])
+        end
+        others.sort.each { |id, tier| tiers[id] ||= tier }
+        tiers
+      end
+
+      # One tier's distinct attesting passage ids across +variants+, in
+      # passage order.
+      def tier_ids(variants, tier, languages)
+        variants.flat_map do |variant|
+          ids = postings_base([variant], languages, nil).where(tier: tier).distinct.select(:passage_id)
+          @fulltext.from(ids).get(Sequel.function(:group_concat, :passage_id)).to_s.split(",").map!(&:to_i)
+        end.sort!.uniq
+      end
+
+      # The documents whose rollup-tier attestations the date order's
+      # undated count takes as read (#undated_count): every filter is
+      # answered at document grain (#document_grain_only?) and the source
+      # is none where the edition rules can hide a passage of a live
+      # document (CatalogJoin#edition_copy_sources). nil when none is.
+      def note_decided_documents(decided, sources, filters)
+        return unless document_grain_only?(filters)
+
+        copies = @catalog[:sources].where(slug: edition_copy_sources, id: sources).select_map(:id)
+        @decided_documents = decided.to_set - documents_scope.documents(copies, filters)
+      end
+
+      # The visible attestations among +found+ ({ passage id => document
+      # id }, the undated documents' attestations): a rollup-tier one in a
+      # decided document (#note_decided_documents) is counted as read, as
+      # the priced count counts it (#bounded_count); every other one is
+      # judged through the catalog. (The undated passages of `sum`, 209,000,
+      # judged one by one: 0.4 s warm, 2.4 s cold.)
+      def count_undated(found, tiers, filters)
+        decided = @decided_documents || Set.new
+        judged = found.reject do |id, document|
+          LemmaDocuments::ROLLUP_TIERS.include?(tiers[id]) && decided.include?(document)
+        end
+        found.size - judged.size + visible_count(judged.keys, filters)
       end
 
       # The documents of the lifted passages (#arm_layer_screen) under
@@ -999,7 +1061,9 @@ module Nabu
         slug = row[:source_slug]
         spec, = lemma_reading(slug, tier, row.fetch(:language))
         tokens = passage_tokens(row.fetch(:annotations_json), spec)
-        matches = tokens.select { |token| token_passes?(token, filter, slug) }
+        matches = tokens.select do |token|
+          token_passes?(token, filter, slug) && borrowed_gloss_passes?(token, filter, row)
+        end
         return nil if matches.empty?
 
         forms = matches.filter_map { |token| token["form"] }.reject(&:empty?).uniq
@@ -1056,16 +1120,18 @@ module Nabu
           spec, language = lemma_reading(row[:source_slug], result.tier, row.fetch(:language))
           tokens = passage_tokens(row.fetch(:annotations_json), spec)
                    .select { |token| lemma_in?(token, variant_set, language, spec) }
-          result.with(token_gloss: token_gloss(tokens, row[:source_slug], language: row.fetch(:language)))
+          gloss = token_gloss(tokens, row[:source_slug], language: row.fetch(:language), urn: result.urn)
+          result.with(token_gloss: gloss)
         end
       end
 
       # The distinct glosses of +tokens+, "; "-joined; nil when none carries
       # one. A crosswalk source's tokens resolve through the crosswalk
       # (+language+ = the passage language, its fold key).
-      def token_gloss(tokens, slug, language:)
+      def token_gloss(tokens, slug, language:, urn: nil)
         glosses = tokens.filter_map do |token|
-          TokenGlosses.gloss(token, source: slug) || crosswalk.gloss(token, source: slug, language: language)
+          TokenGlosses.gloss(token, source: slug) ||
+            crosswalk.gloss(token, source: slug, language: language, urn: urn)
         end.uniq
         glosses.empty? ? nil : glosses.join("; ")
       end
@@ -1160,7 +1226,8 @@ module Nabu
         return nil if tokens.empty?
 
         matches = tokens.select do |token|
-          token_passes?(token, filter, slug) && lemma_in?(token, variant_set, language, spec)
+          token_passes?(token, filter, slug) && lemma_in?(token, variant_set, language, spec) &&
+            borrowed_gloss_passes?(token, filter, row)
         end
         return nil if matches.empty?
 
@@ -1182,9 +1249,25 @@ module Nabu
         [LemmaKeys.spec_for(slug), language]
       end
 
+      # A crosswalk source's tokens carry no gloss of their own: the gloss
+      # filter reads their borrowed gloss in #borrowed_gloss_passes?, after
+      # the lemma test, so only the anchored lemma's tokens are resolved.
       def token_passes?(token, filter, slug)
         (filter.facets.nil? || MorphFacets.match?(token, filter.facets, source: slug)) &&
-          (filter.gloss.nil? || TokenGlosses.match?(token, filter.gloss, source: slug))
+          (filter.gloss.nil? || TokenGlossCrosswalk.sources.include?(slug) ||
+           TokenGlosses.match?(token, filter.gloss, source: slug))
+      end
+
+      # The gloss filter on a crosswalk source (dss, the Iron Age
+      # inscriptions): the token's borrowed gloss (TokenGlossCrosswalk),
+      # matched like an upstream one. True for every other source (its own
+      # gloss was matched in #token_passes?).
+      def borrowed_gloss_passes?(token, filter, row)
+        slug = row[:source_slug]
+        return true if filter.gloss.nil? || !TokenGlossCrosswalk.sources.include?(slug)
+
+        borrowed = crosswalk.gloss(token, source: slug, language: row.fetch(:language), urn: row[:urn])
+        !borrowed.nil? && filter.gloss.match?(Normalize.nfc(borrowed).downcase)
       end
 
       def passage_tokens(json, spec)
@@ -1212,7 +1295,7 @@ module Nabu
                            .uniq.join("; ")
                   end),
           tier: tier || Store::Indexer::GOLD_TIER,
-          token_gloss: token_gloss(matches, slug, language: row.fetch(:language))
+          token_gloss: token_gloss(matches, slug, language: row.fetch(:language), urn: row[:urn])
         )
       end
 

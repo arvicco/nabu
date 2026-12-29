@@ -331,10 +331,14 @@ sources:
       "Math.": scholarly/mathematics             # 15
       "Geom.": scholarly/mathematics             # 4
       "Astron.": scholarly/astronomy             # 14
-      "Mech.": scholarly                         # 8 — mechanics, the learned-discipline head
-      "Mus.": scholarly                          # 5 — music theory
-      "Alchem.": scholarly                       # 26 — the alchemical corpus
+      "Mech.": scholarly/mechanics               # 8 — mechanics (Hero, Philo of Byzantium)
+      "Mus.": scholarly/music                    # 5 — music theory
+      "Alchem.": scholarly/alchemy               # 26 — the alchemical corpus
       "Tact.": scholarly                         # 6 — the tacticians' military science
+      "Philol.": exegesis                        # 6 — the Alexandrian philologists: their work is
+      #                                            commentary on the classical texts (the head's own
+      #                                            "commentary on scripture and the classics")
+      "Scr. Rerum Nat.": scholarly               # 1 — the writer on natural history (Aelian's kind)
       "Astrol.": divination/astrology            # 14
       "Onir.": divination                        # 2 — dream interpretation (Artemidorus)
       "Gramm.": lexical/grammar                  # 73
@@ -359,8 +363,7 @@ sources:
       #                                            and its teaching (the Second Sophistic's declaimers)
       "Sophista": oratory                        # the unabbreviated Byzantine form
     # -- unmapped by design (counted in `nabu kind census --unmapped cllg-freed`):
-    #    Geogr. 13, Biogr. 11, Perieg. 9, Paradox. 9, Philol. 6, Polyhist. 3,
-    #    Didac. 1, Scr. Rerum Nat. 1.
+    #    Geogr. 13, Biogr. 11, Perieg. 9, Paradox. 9, Polyhist. 3, Didac. 1.
   digiliblt-tei:      # digilibLT's own subject taxonomy (each header's classDecl categories, English
     #                   catDesc, pipe-joined at parse time). Counts = the 19 parsed documents of the
     #                   8132d70 clone (2026-12-13): 12 carry categories; Dositheus' Ars, the Leiden
@@ -1127,7 +1130,7 @@ sources:
       "Sortition oracle": divination/oracle      # 3 — lot oracles (the case fold covers "Sortition Oracle", 2)
       "Oracular response": divination/oracle     # 1
       "Astrological": divination/astrology       # 8
-      "Alchemical": scholarly                    # 8 — alchemical recipes; the class list has no alchemy sub
+      "Alchemical": scholarly/alchemy            # 8 — alchemical recipes
       "Prayer": hymn-prayer/prayer               # 3
       "Prayers": hymn-prayer/prayer              # 1
       "Letter to a god": hymn-prayer/prayer      # 3 — a petition addressed to a god: prayer by function
@@ -1994,7 +1997,7 @@ sources:
     #                   as ruled fallbacks for anything the frozen catalog leaves bare.
     prefix_map:
       # KR1 經部 — the canonical classics and their exegesis
-      "KR1i": scholarly                          # 樂類 18 — music treatises
+      "KR1i": scholarly/music                    # 樂類 18 — music treatises
       "KR1j": lexical                            # 小學類 79 — philology, dictionaries, phonology
       "KR1": scripture                           # 易 170 · 書 59 · 詩 66 · 禮 91 · 春秋 121 ·
       #   孝經 13 · 五經總義 31 · 四書 67 — the classics with their commentary tradition
@@ -5254,7 +5257,7 @@ sources:
       "Gesellschaftswissenschaften": scholarly   # 26
       "Mathematik": scholarly/mathematics        # 23
       "Geographie": scholarly                    # 39
-      "Musik": scholarly                         # 6 — writings about music
+      "Musik": scholarly/music                   # 6 — writings about music
       "Musikwissenschaft": scholarly             # 2
       "(Auto)biographie": historiography         # 22
       "Autobiographie": historiography           # 5
@@ -6831,8 +6834,8 @@ sources:
       "Geography": scholarly                     # 11 — the house Geography fold
       "Religious Poetry": hymn-prayer            # 9 — the Psalms and Odes, Clement's hymn
       "Physics": scholarly                       # 9
-      "Music": scholarly                         # 9 — music theory (the "Mus." fold)
-      "Engineering": scholarly                   # 7 — mechanics (the "Mech." fold)
+      "Music": scholarly/music                   # 9 — music theory (the "Mus." fold)
+      "Engineering": scholarly/mechanics         # 7 — mechanics (the "Mech." fold)
       "Military": scholarly                      # 6 — the tacticians (the "Tact." fold)
       "Religious Wisdom": literary/wisdom        # 4 — Proverbs, Ecclesiastes, Wisdom, Sirach
       "Mythography": literary/narrative/myth     # 4
@@ -6895,6 +6898,15 @@ sources:
     # WITNESS's own rule above; translations take the work's kind. Dry census over the live
     # catalog 2026-12-13: 1,406 of 1,419 documents (the 13 without: works none of the three
     # holds, or whose only witness value is unmapped by design).
+    walk: tlg-concordance
+  first1k-greek:      # the perseus-greek shape: no genre field upstream; each CTS urn carries its TLG
+    # author.work id, so the same walk reads the genre glaux, diorisis or cllg-freed records for
+    # the work (Galen and Hippocrates fold through cllg-freed's Med., Euclid and Archimedes through
+    # Math., the commentators through Phil.). The non-TLG groups (ggm, ogl, the Septuagint
+    # editions) carry no TLG key and make no claim. Dry census over the live catalogue 2026-12-28:
+    # 850 of 1,161 documents (philosophy 185 · scholarly/medicine 173 · theology 101 · oratory 87 ·
+    # scholarly/mathematics 40 · exegesis 40 …); the rest are works none of the three holds
+    # (Libanius 101, the New Testament catenae 33, the scholia sets, the Lives of Homer).
     walk: tlg-concordance
   perseus-latin:      # census 2026-12-13: the 363 CTS works of the 596 live documents. No genre
     # field upstream (no textClass, no keywords; the perseus-latin-treebank precedent): each
@@ -7418,12 +7430,12 @@ sources:
       "Evangelium": scripture                    # the Gospels (an apocryphal one would ride along)
       "Apocalypsis": scripture
       "Cantic": hymn-prayer/hymn                 # Canticum, Cantica (the Song of Songs above)
-      "Musica": scholarly                        # music theory
+      "Musica": scholarly/music                  # music theory
       "Descriptio": scholarly                    # descriptions of Rome, the Holy Land, a house (the
       #                                            house Geography fold)
       "Etymologiae": lexical
       "De musica": scholarly
-      "Micrologus": scholarly                    # Guido's music treatise
+      "Micrologus": scholarly/music              # Guido's music treatise
       "De computo": scholarly/astronomy          # the computus of Easter
       "Computus": scholarly/astronomy
       "De ratione": scholarly                    # "De ratione temporum / planetarum …"

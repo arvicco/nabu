@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "nokogiri"
+require_relative "tei_page_split"
 
 module Nabu
   module Adapters
@@ -100,6 +101,13 @@ module Nabu
       Unit = Data.define(:citation, :text, :annotations)
       private_constant :Unit
 
+      # const: the Migne columns a reading unit may run over before it is
+      # cited column by column (TeiPageSplit) — every unit of 100,000
+      # characters or more runs over 161 columns or more (census of
+      # 2026-12-28: four units, in PL 13 and PL 111); 41 units of 902,801
+      # run over 60.
+      SPLIT_COLUMNS = 100
+
       # The longest editorial pointer the stub rule accepts (the 2026-11-13
       # census: 12 PL stubs, notes of 24-464 characters).
       STUB_NOTE_LIMIT = 500
@@ -114,10 +122,15 @@ module Nabu
       # header metadata, returning extra keys to merge (the adapter's
       # dating envelope) — the parser owns the capture, the adapter the
       # judgment; header keys always win a collision.
+      #
+      # +page_split+: the Migne columns a reading unit may run over before
+      # it is cited column by column (TeiPageSplit — <unit>.c<column> at
+      # each <pb n>, the piece's column its "column" annotation); nil, the
+      # default, never splits.
       def parse(source, urn:, language:, title: nil, canonical_path: nil,
-                license_mapper: nil, metadata_mapper: nil)
+                license_mapper: nil, metadata_mapper: nil, page_split: nil)
         path = resolve_canonical_path(source, canonical_path)
-        extraction = extract(source, path: path)
+        extraction = extract(source, path: path, page_split: page_split)
         raise DocumentSkipped.new("#{path}: #{STUB_REASON}", reason: STUB_REASON) if extraction.stub
 
         units = disambiguate_collisions(extraction.units)
@@ -147,8 +160,9 @@ module Nabu
         BLOCK_ELEMENTS = { "item" => "i", "row" => "r" }.freeze
         private_constant :BLOCK_ELEMENTS
 
-        def initialize(reader:, path:)
-          super
+        def initialize(reader:, path:, page_split: nil)
+          super(reader: reader, path: path)
+          @page_split = TeiPageSplit.rule(page_split)
           @seen_body = false
           @in_body = false
           @drop_depth = nil
@@ -369,7 +383,7 @@ module Nabu
           return if @unit || node.empty_element? # nested unit-openers stay transparent
 
           @unit = { tag: name, depth: node.depth, n: presence(node.attribute("n")),
-                    text: +"", column: @column, notes: [] }
+                    text: +"", column: @column, notes: [], columns: [[@column, 0]] }
         end
 
         def close_unit(node, name)
@@ -386,8 +400,31 @@ module Nabu
           token = VERSE_UNITS.include?(unit[:tag]) ? "l#{frame[:verse] += 1}" : "p#{frame[:prose] += 1}"
           path = div_path
           citation = path.empty? ? token : "#{path}.#{token}"
+          return if emitted_by_column?(unit, frame, citation)
+
           @units << Unit.new(citation: citation, text: unit[:text],
                              annotations: annotations_for(unit, frame))
+        end
+
+        # A unit over more than @page_split Migne columns that hold text, one
+        # unit per column (TeiPageSplit); false when it stays whole.
+        def emitted_by_column?(unit, frame, citation)
+          return false unless @page_split && unit[:columns].size > @page_split.pages
+
+          columns = unit[:columns]
+          kept = columns.each_with_index.filter_map do |(column, start), index|
+            following = columns[index + 1]
+            text = unit[:text][start...(following ? following[1] : unit[:text].length)]
+            [column, text] unless text.strip.empty?
+          end
+          return false unless @page_split.split?(kept.size, unit[:text])
+
+          citations = TeiPageSplit.citations(citation, kept.map(&:first), mark: "c")
+          kept.each_with_index do |(column, text), at|
+            part = unit.merge(column: at.zero? ? unit[:column] : column)
+            @units << Unit.new(citation: citations[at], text: text, annotations: annotations_for(part, frame))
+          end
+          true
         end
 
         # -- body: list items / table rows (the empty-document fallback) -------
@@ -445,6 +482,7 @@ module Nabu
             open = @unit || @block
             open[:column] = column if open && open[:text].strip.empty?
             @column = column
+            @unit[:columns] << [column, @unit[:text].length] if @unit && @page_split
           end
           (@unit || @block)&.[](:text)&.<<(" ")
         end

@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
+require_relative "../lemma_keys"
 require_relative "../normalize"
 require_relative "lemma_form_index"
 require_relative "../store/lemma_rollup"
 require_relative "language_aliases"
 require_relative "lemma_key_scope"
 require_relative "form_tables"
+require_relative "published_form_lemma"
 
 module Nabu
   module Query
@@ -24,11 +26,16 @@ module Nabu
     #   lemma: its attestations per language and grade (gold = verified
     #   annotation, silver = automatic) and the sources behind them. With a
     #   language, a candidate the rollup never attests in that language is
-    #   dropped — the surface-form table is not keyed by language, so its
-    #   passage count is the spelling's count across every language;
+    #   dropped. The surface-form table is keyed by language, so under a
+    #   language the passages spelled are that language's (Result#counted_in);
+    #   a table built before that key counts every language, and the
+    #   lemma's share of the language weighs the rank instead;
     # - the published Sanskrit form–lemma table (nabu-data, precompiled in
     #   db/form-tables.sqlite3 — Query::FormTables), with its part of
-    #   speech, when the lane is fresh and the scope admits Sanskrit.
+    #   speech, when the lane is fresh and the scope admits Sanskrit; and
+    #   the published Greek, Old Norse and Old Irish tables
+    #   (Query::PublishedFormLemma) on the same terms, each under its own
+    #   language.
     #
     # The query folds like `lemma` and `search --lemma` (Normalize.query_forms
     # plus the language's own fold). An ambiguous form lists every lemma
@@ -70,7 +77,12 @@ module Nabu
 
       # +status+ :ok | :not_held (no lemma carries the spelling) |
       # :unindexed (the surface-form table or its form index is absent).
-      Result = Data.define(:status, :form, :language, :candidates, :published, :notes, :seconds) do
+      # +counted_in+: the language the passages spelled are counted in, or
+      # nil when they are every language's (no language named, or a
+      # surface-form table built before its language key).
+      Result = Data.define(:status, :form, :language, :candidates, :published, :notes, :seconds, :counted_in) do
+        def initialize(counted_in: nil, **) = super
+
         def found? = status == :ok
         def lemmas = candidates.map(&:lemma) | published.map(&:lemma)
 
@@ -86,7 +98,7 @@ module Nabu
         # The corpus candidates other than the typed word itself (a word
         # that is a lemma AND, spelled so, a form of others).
         def others
-          folded = Nabu::Normalize.query_forms(form.to_s)
+          folded = Nabu::LemmaKeys.query_variants(form.to_s)
           candidates.reject { |candidate| folded.include?(candidate.key) }
         end
 
@@ -113,16 +125,33 @@ module Nabu
       # A lemma that is a word carries a letter; a lemmatizer's mark for an
       # unknown token ("[!]") does not and is never listed.
       WORD = /\p{L}/
+      # const: a ruled threshold, not a census — under a language, a lemma
+      # with less than this share of its attestations there is a stray of
+      # another language (#drop_noise)
+      STRAY_SHARE = 0.05
+      # The languages of the published tables beside Sanskrit, by name
+      # (the unbuilt-table note).
+      # const: one name per PublishedFormLemma lane, not a census
+      PUBLISHED_NAMES = { "grc" => "Ancient Greek", "non" => "Old Norse", "sga" => "Old Irish" }.freeze
 
       INDEX_HINT = "the lemma index's form lookup is not built on this box — " \
                    "`bundle exec rake index:lemma_form_index` builds it (seconds; the next rebuild builds it too)"
       STALE_NOTE = "the surface-form table is flagged stale, so a count may lag the latest sync — " \
                    "`nabu index maintain` settles it"
 
-      def initialize(catalog:, fulltext:, form_tables: nil)
+      # +published+: the Greek, Old Norse and Old Irish tables
+      # (PublishedFormLemma::Shelf or a stand-in); by default the shelf over
+      # the same file as +form_tables+, when that is the instance's.
+      def initialize(catalog:, fulltext:, form_tables: nil, published: :auto)
         @catalog = catalog
         @fulltext = fulltext
         @form_tables = form_tables
+        @published = if published == :auto
+                       form_tables.is_a?(FormTables::Shelf) &&
+                         PublishedFormLemma::Shelf.new(path: form_tables.path, canonical_dir: form_tables.canonical_dir)
+                     else
+                       published
+                     end
       end
 
       def run(form, language: nil)
@@ -136,6 +165,8 @@ module Nabu
 
         notes << STALE_NOTE unless Store::LemmaForms.usable?(@fulltext)
         candidates = corpus_candidates(form, language)
+        noise = noise_note(language)
+        notes << noise if noise
         status = candidates.empty? && published.empty? ? :not_held : :ok
         result(status, form, language, candidates, published, notes, started)
       end
@@ -144,7 +175,8 @@ module Nabu
 
       def result(status, form, language, candidates, published, notes, started)
         Result.new(status: status, form: form, language: language, candidates: candidates,
-                   published: published, notes: notes, seconds: clock - started)
+                   published: published, notes: notes, seconds: clock - started,
+                   counted_in: (language if language && LemmaFormIndex.per_language?(@fulltext)))
       end
 
       # The folded keys group by their language scope (Query::LemmaKeyScope):
@@ -175,7 +207,15 @@ module Nabu
           Candidate.new(lemma: lemma, key: lemma, passages: passages, attestations: attestations(own),
                         sources: top_sources(own, slugs), share: share)
         end
-        ranked = language ? candidates.sort_by(&:scoped_rank) : candidates.sort_by { |c| [-c.passages, c.key] }
+        ranked = if language && LemmaFormIndex.per_language?(@fulltext)
+                   # The passages are the language's own: no share to weigh.
+                   candidates.sort_by { |c| [c.gold.positive? ? 0 : 1, -c.passages, c.lemma] }
+                 elsif language
+                   candidates.sort_by(&:scoped_rank)
+                 else
+                   candidates.sort_by { |c| [-c.passages, c.key] }
+                 end
+        ranked = drop_noise(ranked)
         ranked.first(MAX_CANDIDATES).map do |candidate|
           scope = kept.find { |entry| entry.first == candidate.key }.last
           languages = (candidate.languages if scope)
@@ -183,10 +223,70 @@ module Nabu
         end
       end
 
+      # The noise rules (#drop_noise), applied only when a lemma some source
+      # verified is listed: then a candidate is set aside, in this order,
+      # when
+      # - :echo — no source verified it and every attestation of it is a
+      #   passage carrying this spelling (a lemmatizer naming the token
+      #   after itself or after a look-alike: ṯuluṯ for tulit);
+      # - :stray — under a language, under STRAY_SHARE of its attestations
+      #   lie in that language (a Finnish tulla attested once in Latin);
+      # - :form — its own spelling is a form of a lemma listed above it in
+      #   more passages than it is attested as a lemma (ferre standing as
+      #   a lemma beside fero, whose infinitive it is); a spelling a few
+      #   misaligned rows hang on a big lemma (et under sum) is no such
+      #   form. One read of the form index per candidate.
+      # What was set aside is named in a note (#run).
+      def drop_noise(ranked)
+        @set_aside = []
+        return ranked unless ranked.any? { |candidate| candidate.gold.positive? }
+
+        kept = []
+        ranked.each do |candidate|
+          reason = noise_reason(candidate, kept)
+          reason ? @set_aside << [candidate, reason] : kept << candidate
+        end
+        kept
+      end
+
+      def noise_reason(candidate, above)
+        attested = candidate.gold + candidate.silver
+        return :echo if candidate.gold.zero? && attested.positive? && attested <= candidate.passages
+        return :stray if candidate.share < STRAY_SHARE
+        return nil if above.empty?
+
+        heads = LemmaFormIndex.lemmas_of(@fulltext, [candidate.key]).to_h
+        head = above.find { |kept| kept.key != candidate.key && heads.fetch(kept.key, 0) > attested }
+        head && [:form, head.key]
+      end
+
+      def noise_note(language)
+        return nil if @set_aside.nil? || @set_aside.empty?
+
+        languages = language && LanguageAliases.variants(language)
+        named = @set_aside.map do |candidate, reason|
+          kind, head = reason
+          attested = candidate.gold + candidate.silver
+          why = case kind
+                when :echo then "automatic, this spelling only"
+                when :stray then "mostly another language, #{FormOf.delimit(attested)} " \
+                                 "#{attested == 1 ? 'attestation' : 'attestations'} here"
+                else "itself a form of #{display_lemma(head, languages: languages)}"
+                end
+          "#{display_lemma(candidate.key)} (#{why})"
+        end
+        "set aside as noise: #{named.join(', ')}"
+      end
+
       # [[lemma, passages, scope-or-nil]] off the form index, per key scope.
+      # The passages are counted in the language named (or the key's script
+      # scope) where the surface-form table is keyed by language.
       def scoped_pairs(form, language)
+        named = language && LanguageAliases.variants(language)
         LemmaKeyScope.keys(form, language: language).group_by { |_, scope| scope }.flat_map do |scope, keys|
-          LemmaFormIndex.lemmas_of(@fulltext, keys.map(&:first)).map { |lemma, passages| [lemma, passages, scope] }
+          languages = named || scope&.to_a
+          LemmaFormIndex.lemmas_of(@fulltext, keys.map(&:first), languages: languages)
+                        .map { |lemma, passages| [lemma, passages, scope] }
         end
       end
 
@@ -247,6 +347,34 @@ module Nabu
       # and the scope admits Sanskrit; a stale or unbuilt lane under an
       # explicit Sanskrit scope is named, never read whole.
       def published_rows(form, language, notes)
+        sanskrit_rows(form, language, notes) + other_published_rows(form, language, notes)
+      end
+
+      # The Greek, Old Norse and Old Irish tables (PublishedFormLemma), each
+      # read under its own language only; an unbuilt or stale one under an
+      # explicit scope is named, never read whole.
+      def other_published_rows(form, language, notes)
+        return [] unless @published
+
+        PublishedFormLemma.lanes_for(language).flat_map do |lane|
+          resolver = @published.resolver(lane)
+          if resolver.nil?
+            state = @published.status(lane)
+            if language && state != :no_source
+              notes << "the published #{PUBLISHED_NAMES.fetch(lane)} form–lemma table is #{state} — " \
+                       "`#{FormTables::BUILD_COMMAND}` builds it"
+            end
+            next []
+          end
+
+          table = PublishedFormLemma::LANES.fetch(lane).name
+          resolver.lookup(form).map do |row|
+            Published.new(table: table, lemma: row.lemma, pos: row.pos, count: row.count)
+          end
+        end
+      end
+
+      def sanskrit_rows(form, language, notes)
         return [] if @form_tables.nil?
         return [] if language && !LanguageAliases.variants(language).include?("san")
 

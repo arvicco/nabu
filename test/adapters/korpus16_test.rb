@@ -55,6 +55,9 @@ module Adapters
       quiet(slice: slice).page_crawl(dir)
     end
 
+    # The lane has no empty verdict: a 200 that is no reading page is not served.
+    def paced_crawl_empty_answer? = false
+
     def paced_crawl_hold!(dir, id)
       FileUtils.mkdir_p(File.join(dir, "books", id))
       File.write(File.join(dir, "books", id, "00001.html"), one_page_book)
@@ -216,7 +219,9 @@ module Adapters
       end
     end
 
-    def test_fetch_ledgers_a_404_and_a_non_reading_page
+    # A 200 that is no reading page (here the site's about page) is no
+    # verdict on the page: recorded not served, asked again at the next sync.
+    def test_fetch_ledgers_a_404_and_records_a_non_reading_page_not_served
       stub_portal
       stub_prayer([1, 2, 3, 5, 7])
       stub_request(:get, page_url(9, "molitev_krscenikov", 4)).to_return(status: 404)
@@ -224,14 +229,14 @@ module Adapters
         .to_return(status: 200, body: File.read(File.join(FIXTURES, "map", "about-Info.html")))
       Dir.mktmpdir do |dir|
         report = quiet(books: ["9"]).fetch(dir)
-        assert_match(/2 page\(s\) ledgered/, report.notes)
+        assert_match(/1 page\(s\) ledgered/, report.notes)
         ledger = JSON.parse(File.read(File.join(dir, Adapter::LEDGER_FILE)))
         assert_equal({ "9" => [4] }, ledger["pages"], "the 404 rides the legacy refused section")
-        assert_equal ["9:6"], ledger["not-reading"], "a 200 that is no reading page is its own class"
+        assert_empty ledger["not-reading"]
+        assert_equal ["9:6"], ledger.fetch(Nabu::PacedCrawl::UNSERVED).keys
         quiet(books: ["9"]).fetch(dir)
         assert_requested :get, page_url(9, "molitev_krscenikov", 4), times: 1
-        assert_requested :get, page_url(9, "molitev_krscenikov", 6), times: 1
-        assert_equal [PRAYER], Adapter.new.discover(dir).map(&:id), "both ledgered pages complete the book"
+        assert_requested :get, page_url(9, "molitev_krscenikov", 6), times: 4 # asked again at the next sync
       end
     end
 

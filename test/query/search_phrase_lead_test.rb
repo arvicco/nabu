@@ -91,6 +91,58 @@ module Query
       assert_includes search.rank_note, "more than 1 passage holds these words as one phrase"
     end
 
+    # The holders are ranked under the index's own filters (language,
+    # source): bm25 over the phrase read every source's holders before the
+    # id list kept the page's ("de bzhin gshegs pa" in one source: 0.60 s
+    # against 0.17 s on the live index).
+    def test_the_holders_are_ranked_under_the_index_side_filters
+      statements = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| statements << message if message.include?("bm25") }
+      end
+      search = searcher
+      page = search.run("in principio erat verbum", source: "open", limit: 5, ubiquity_threshold: 1)
+      assert_equal HOLDERS.sort, page.first(2).map(&:urn).sort
+      ranked = statements.grep(/IN \(/)
+      refute_empty ranked, "the holders were ranked"
+      assert(ranked.all? { |sql| sql.include?("source :") }, "the ranked read carries the source filter")
+    end
+
+    # The precedence rule's reach asks for the ids the phrase selects: the
+    # phrase pass has read them already, and they are not read a third
+    # time (0.36 s of "in the beginning was the word" on the live index).
+    def test_the_rules_reach_reuses_the_holders_the_pass_read
+      search = searcher
+      search.run("in principio erat verbum", limit: 5, ubiquity_threshold: 1)
+      statements = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| statements << message if message.include?("MATCH") }
+      end
+      ids = search.phrase_match_ids(cap: 10)
+      assert_equal 2, ids.size
+      assert_empty statements, "no second read of the phrase"
+      assert_nil search.phrase_match_ids(cap: 1), "past the cap, as a read would say"
+    end
+
+    # Wylie writes the a-chung with an apostrophe ("'di skad bdag gis thos
+    # pa"): a word that carries one is still a plain word, and its phrase
+    # leads as any other.
+    def test_an_apostrophe_inside_the_words_keeps_the_phrase
+      search = searcher
+      search.run("in principio erat verbum'", limit: 5, ubiquity_threshold: 1)
+      assert_equal 2, search.phrase_lead
+    end
+
+    # Tibetan script writes no spaces: the tsheg between syllables is the
+    # word break, as the index reads it. A homage typed in script is a
+    # phrase of its syllables like any other; one syllable is one word.
+    def test_tibetan_syllables_joined_by_the_tsheg_are_the_words_of_a_phrase
+      search = searcher
+      assert_equal ['"ཤེས རབ ཀྱི ཕ རོལ ཏུ ཕྱིན པ"'], search.send(:phrase_variants, ["ཤེས་རབ་ཀྱི་ཕ་རོལ་ཏུ་ཕྱིན་པ།"])
+      assert_empty search.send(:phrase_variants, ["ཤེས་"])
+      assert_equal ['"in principio"'], search.send(:phrase_variants, ["in  principio"])
+    end
+
     def test_one_word_has_no_phrase
       search = searcher
       search.run("erat", limit: 3, ubiquity_threshold: 1)

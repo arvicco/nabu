@@ -139,6 +139,23 @@ module Nabu
         scope_slugs & print_slugs
       end
 
+      # The read a SCOPED lane makes under +scope+, as the lane's run
+      # keywords: { sources:, exclude_sources: }. The guard every scoped
+      # lane takes: a core read of a lane whose sources include print ones
+      # leaves those few out (exclude_sources — `NOT source : (…)` inside
+      # an index MATCH, a NOT IN on the catalogue side) instead of naming
+      # every core source in an OR that grows with the lane (on the
+      # annotations lane 0.18 s against 0.01 s, 2026-12-28). Otherwise
+      # sources is .scoped_sources: nil = as the lane always read, [] = no
+      # source of the lane is in the tier (read nothing).
+      def scoped_read(scope, print_slugs, scope_slugs, axis_slugs)
+        sources = scoped_sources(scope, print_slugs, scope_slugs, axis_slugs)
+        excluded = sources == [] ? [] : scoped_exclusion(scope, print_slugs, scope_slugs, axis_slugs)
+        return { sources: axis_slugs, exclude_sources: excluded } unless excluded.empty?
+
+        { sources: sources, exclude_sources: [] }
+      end
+
       # +scope+ with its rowid ranges taken from +snapshot+ (a
       # Store::TierRuns::Snapshot) for the lanes that bound index reads —
       # or, when the snapshot is not usable, marked unbounded with its

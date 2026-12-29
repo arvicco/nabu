@@ -8,6 +8,7 @@ require_relative "../../place_refs"
 require_relative "../../work_eras"
 require_relative "../../gregory_aland_dates"
 require_relative "../../timeline"
+require_relative "../../ebl_kings"
 
 module Nabu
   module Store
@@ -58,9 +59,8 @@ module Nabu
       #     archive: reign volume → regnal span, stated span, corpus band,
       #     and the archive's findspot).
       #   :place_only — no date reading at all; the source registers for
-      #     the PLACE lane below (ogham P104-1: its "date" is free prose,
-      #     honestly unparsed, but the place hash carries townland/county/
-      #     country + WGS84 "geo" + logainm refs).
+      #     the PLACE lane below (rsti, etrulab, the TITUS findspot pages:
+      #     no date upstream, but a place the lane reads).
       #
       # == The composition class (aggressive-mining law grade 2, ruled 2026-09-26)
       #
@@ -76,8 +76,9 @@ module Nabu
       #     arithmetic stays deliberately out — accession conventions are
       #     judgment, the envelope is upstream's claim); broken/uncertain
       #     years fall through to the period band.
-      # (Ogham's free-prose "date" stays deliberately unparsed — the source
-      # registers :place_only for its coordinates lane, P104-1.)
+      # (Ogham reads :ogham_date — upstream's typed origDate bounds, else the
+      # century prose of the same element; its place hash still feeds the
+      # place lane.)
       module MetadataDates
         # slug => shape (the audit roster; a new metadata-dating source
         # registers here and the health lane-drift check flags it if it
@@ -1005,6 +1006,28 @@ module Nabu
           ].freeze
         }.freeze
 
+        # Third, places attributed by a CLASS the document carries (a ruled
+        # mapping of the class onto its place, never a findspot): the
+        # attributed place of composition, riding the document's own
+        # composition row with the class named in date_raw.
+        # The Quran's suras (quranic-corpus, tanzil): the traditional
+        # Meccan / Medinan class of each sura (metadata revelation_type,
+        # the Tanzil sura metadata — revealed before or after the Hijra of
+        # 622) places it at Mecca or at Medina. Pleiades 29652 (Macoraba,
+        # Mecca); Pleiades 814688 (Iathrippa, Yathrib — Medina's
+        # pre-Islamic name; the record carrying its point and its TM and
+        # Syriaca equivalences, beside the point-less 464208930 al-Madīna).
+        # The class is the tradition's, contested sura by sura (Nöldeke's
+        # chronology); it is stated, not adjudicated.
+        REVELATION_PLACES = {
+          "Meccan" => ["Mecca", "pleiades:29652"].freeze,
+          "Medinan" => ["Medina", "pleiades:814688"].freeze
+        }.freeze
+        CLASS_PLACES = {
+          "quranic-corpus" => { key: "revelation_type", places: REVELATION_PLACES, label: "sura" }.freeze,
+          "tanzil" => { key: "revelation_type", places: REVELATION_PLACES, label: "sura" }.freeze
+        }.freeze
+
         # Keys whose value is a parse-time CONJECTURE reading (the bare
         # town of a ?-marked imprint): it mints as the house's declared-
         # uncertain place claim — the town with the cataloguer's trailing
@@ -1071,8 +1094,16 @@ module Nabu
         # edcs joined with its first adapter: signs are upstream-explicit
         # (negative = BCE throughout the dump), so the swap of its 12
         # reversed pairs ("171 to 138") is safe.
+        # The EpiDoc and papyrus lanes joined after the reversed-bounds census
+        # of 2026-12-26 (29 documents): ashli's one unsigned BC pair ("0045" ..
+        # "0014" for "45 BC … 15/14 BC") negates on the display's BC; the
+        # betamasaheft, iospe, ircyr, irt and papygreek pairs are signed and
+        # only misordered, so they swap. One residue is upstream's own typo:
+        # ircyr C.199 states notAfter="-0299" for "First-third century CE" —
+        # an explicit sign is never re-negated, so it swaps to -299..1.
         REORDER = %w[edr bfm itant croala corpus-corporum corpus-gysseling
-                     corpus-oudnederlands fornsvenska glaux disco edcs].freeze
+                     corpus-oudnederlands fornsvenska glaux disco edcs
+                     ashli betamasaheft-manuscripts iospe ircyr irt papygreek].freeze
 
         BATCH = 2_000
 
@@ -1130,8 +1161,14 @@ module Nabu
 
         # Returns {slug => rows} for every registered source.
         def build(catalog:, canonical_dir: nil)
+          @reversed_refused = Hash.new(0)
           SLUGS.to_h { |slug| [slug, build_source(catalog, slug, canonical_dir: canonical_dir)] }
         end
+
+        # {slug => documents} whose range the last #build refused as reversed
+        # (not_before after not_after once every repair had run): the load
+        # guard's count, carried on the TimelineBuilder Summary.
+        def reversed_refused = (@reversed_refused || {}).to_h
 
         # The per-source seam (P47-r3): drop this source's rows, re-project
         # — SyncRunner calls it post-load so the lane never lags a sync.
@@ -1141,6 +1178,7 @@ module Nabu
           return 0 unless SHAPES.key?(slug)
 
           catalog[:document_axes].where(axis_source: axis_sources(slug)).delete
+          @reversed_refused = Hash.new(0)
           build_source(catalog, slug, canonical_dir: canonical_dir)
         end
 
@@ -1270,8 +1308,18 @@ module Nabu
             not_before, not_after, raw, precision, own_class = fallback
           end
           not_before, not_after = Timeline.normalize_interval(not_before, not_after, raw: raw) if reorder
+          # The load guard: a range still reversed after the repairs never
+          # reaches the axis — its bounds are refused (counted per source), the
+          # display date and any place claim stand.
+          if not_before && not_after && not_before > not_after
+            @reversed_refused[slug] += 1 if @reversed_refused && slug
+            not_before = not_after = nil
+          end
           place, place_ref, lat, lon = if shape == :archive_axes
                                          archive_place(meta, slug)
+                                       elsif (attributed = class_place(meta, slug))
+                                         raw = [raw, attributed.last].compact.join(" · ")
+                                         attributed.first(4)
                                        else
                                          place_claim(meta, key: place_key)
                                        end
@@ -1499,8 +1547,7 @@ module Nabu
           bounds = row && Nabu::GregoryAlandDates.envelope(row.raw)
           return [nil, nil, nil] if bounds.nil?
 
-          raw = "GA #{row.number}: #{row.raw} — Wikipedia, #{row.page.title}, after Aland's Kurzgefasste " \
-                "Liste (CC BY-SA)"
+          raw = "GA #{row.number}: #{row.raw} — #{row.page.credit}"
           [bounds[0], bounds[1], raw, bounds[2], ATTRIBUTED_CLASS]
         end
 
@@ -1514,6 +1561,20 @@ module Nabu
         def archive_place(meta, slug)
           name, ref = Nabu::ArchiveAxes.default&.place(slug, meta["archive"])
           [name, ref, nil, nil]
+        end
+
+        # The CLASS_PLACES claim of one document: [name, ref, lat, lon,
+        # basis] for a class the rule maps (Mecca, basis "Meccan sura" —
+        # the raw names the class, the card prints the place beside it),
+        # nil for a source without the rule or a document without a mapped
+        # class.
+        def class_place(meta, slug)
+          rule = CLASS_PLACES[slug] or return nil
+          klass = meta[rule[:key]].to_s.strip
+          name, ref = rule[:places][klass]
+          return nil if name.nil?
+
+          [name, ref, nil, nil, "#{klass} #{rule[:label]}"]
         end
 
         # A bare integer year → a one-year envelope (okhc). Anything else
@@ -1686,6 +1747,8 @@ module Nabu
           king = date.is_a?(Hash) ? date["king"] : nil
           return nil unless king.is_a?(Hash)
 
+          king = ebl_king(king["orderGlobal"]) || king if king["date"].to_s.strip.empty?
+
           match = KING_REIGN.match(king["date"].to_s.strip) or return nil
 
           from = Integer(match[1], 10)
@@ -1694,6 +1757,11 @@ module Nabu
 
           [-from, -to, "#{king['name']} (#{king['date']})".strip]
         end
+
+        # eBL's own king list by order (Nabu::EblKings): the live API's king
+        # object carries {"orderGlobal"} where the 2023 snapshot named the
+        # king and his reign.
+        def ebl_king(order) = EblKings.find(order)
 
         # An Assyrian eponym date object (the eBL API's "eponym": {"date":
         # "648", "name"}) dates the tablet to the eponym's year of the list,
@@ -1948,9 +2016,8 @@ module Nabu
           [band["not_before"], band["not_after"], band["raw"], "era"]
         end
 
-        # ogham (P104-1): no date lane at all — the "date" is free prose
-        # ("Fifth century…"), honestly unparsed; registration serves the
-        # place hash (townland/county/country + geo + logainm) alone.
+        # No date lane at all: registration serves the source's place
+        # alone (the :place_only shape above).
         def place_only(_meta)
           [nil, nil, nil]
         end

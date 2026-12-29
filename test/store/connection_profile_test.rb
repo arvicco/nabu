@@ -20,6 +20,40 @@ module Store
       db&.disconnect
     end
 
+    # SQLite enforces foreign keys per connection: the pragma rides the
+    # per-connection hook, so a second pooled connection (another thread's
+    # query) enforces them as the first does — by our own hook, not by
+    # the driver's default.
+    def test_every_pooled_connection_enforces_foreign_keys
+      raw = SQLite3::Database.new(":memory:")
+      raw.execute("PRAGMA foreign_keys = OFF")
+      Nabu::Store.with_live_pragmas(foreign_keys: true).call(raw)
+      assert_equal 1, raw.execute("PRAGMA foreign_keys").first.first, "the hook itself sets the pragma"
+
+      Dir.mktmpdir do |dir|
+        db = Nabu::Store.connect(File.join(dir, "pool.sqlite3"))
+        seen = Queue.new
+        hold = Queue.new
+        threads = Array.new(2) do
+          Thread.new do
+            db.synchronize do |conn|
+              seen << [conn.object_id, conn.execute("PRAGMA foreign_keys").first.first]
+              hold.pop
+            end
+          end
+        end
+        pairs = Array.new(2) { seen.pop }
+        2.times { hold << true }
+        threads.each(&:join)
+        assert_equal 2, pairs.map(&:first).uniq.size, "two connections of the pool"
+        assert_equal [1, 1], pairs.map(&:last)
+      ensure
+        db&.disconnect
+      end
+    ensure
+      raw&.close
+    end
+
     def test_fresh_files_are_minted_at_the_new_page_size
       Dir.mktmpdir do |dir|
         path = File.join(dir, "fresh.sqlite3")

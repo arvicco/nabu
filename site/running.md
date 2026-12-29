@@ -259,9 +259,11 @@ one stage band — containment, never overlap, so an inscription dated
 across a stage boundary stays honestly unstaged. Both batch commands
 render a full census under `--dry-run` before anything is written,
 re-runs supersede only their own rows, and a hand ruling is never
-overwritten by a rule. `lect check-dates` audits the reverse
-direction: assignments whose document dates contradict the assigned
-stage's band. The resolved lect is materialized as an ordinary
+overwritten by a rule. `lect check-dates` audits both directions:
+dated documents a source holds that `infer-dates` would stage but was
+never run over (a sync does not run it), named with the command that
+compiles them, and assignments whose document dates contradict the
+assigned stage's band. The resolved lect is materialized as an ordinary
 document facet, so `show` prints it, `search --lect` filters by it,
 and the `language` card's stage ladder counts by it.
 

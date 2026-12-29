@@ -60,7 +60,14 @@ module Nabu
       DEFAULT_PAGE = 100
       # One sign found: +rank+ orders the list (lower first), +weight+ (how
       # many held passages carry the glyph) orders equals.
-      Hit = Data.define(:sign, :glyph, :field, :text, :depth, :rank, :weight)
+      # +code+ is a hieroglyph's Gardiner code (N35), filled for the page
+      # shown: most machines draw no glyph of the extended block, so the
+      # code names the sign beside it.
+      Hit = Data.define(:sign, :glyph, :field, :text, :depth, :rank, :weight, :code) do
+        def initialize(sign:, glyph:, field:, text:, depth:, rank:, weight:, code: nil)
+          super
+        end
+      end
       Script = Data.define(:script, :label, :as, :count, :hits)
       Result = Data.define(:search, :input, :language, :terms, :scripts, :total, :offset, :limit, :note,
                            :order, :sources)
@@ -156,6 +163,7 @@ module Nabu
                 row = { "sign" => hit.sign, "glyph" => glyph, "codepoint" => codepoints(glyph),
                         "field" => FIELD_LABELS.fetch(hit.field, hit.field),
                         "text" => hit.text, "depth" => hit.depth }
+                row["code"] = hit.code if hit.code
                 partial_glyph?(hit.glyph) ? row.merge("glyph_partial" => true) : row
               end }
           end,
@@ -338,6 +346,7 @@ module Nabu
           end
           next if count.zero?
 
+          page = with_codes(page) if script == "hieroglyph"
           order ||= "attestation" if script == "han" && page.any? { |hit| hit.weight.positive? }
           Script.new(script: script, label: label, as: as, count: count, hits: page)
         end
@@ -346,6 +355,17 @@ module Nabu
                    scripts: scripts, total: total, offset: offset, limit: limit,
                    note: total.zero? ? miss_note(search, input, language) : nil,
                    order: order, sources: sources_of(scripts))
+      end
+
+      # Each hieroglyph of the page with its Gardiner code, read from the
+      # index's own name rows (the first code in code order when a sign
+      # carries two).
+      def with_codes(page)
+        glyphs = page.map { |hit| hit.glyph || hit.sign }.uniq
+        codes = index.where(kind: "name", script: "hieroglyph", field: "code", sign: glyphs)
+                     .select_map(%i[sign key]).group_by(&:first)
+                     .transform_values { |rows| rows.map(&:last).min }
+        page.map { |hit| hit.with(code: codes[hit.glyph || hit.sign]) }
       end
 
       # Ranked first; among equals the signs the library's texts carry most

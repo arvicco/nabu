@@ -104,6 +104,15 @@ module Query
       refute_empty search.run("anger"), "without --lang the work's other-language edition is the original"
     end
 
+    # The completed walk: lines that pair with no original are read past,
+    # and a short page says it holds every match.
+    def test_a_short_page_says_these_are_all
+      index!
+      lane = search
+      assert_operator lane.run("anger", lang: "grc").size, :<, 20
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, lane.incomplete_hint
+    end
+
     def test_a_passage_in_the_original_language_is_not_a_translation_hit
       index!
       assert_empty search.run("μῆνιν", lang: "grc")

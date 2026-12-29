@@ -18,7 +18,7 @@ module Nabu
         "`node_passages`. Pass `with` (a collocate) to get the passages holding both lemmas instead — " \
         "the exact count and the first `limit` passages (urn, language, license_class, source, text; " \
         "the full passage is one nabu_show away). `lemma` folds like nabu_search's lemma; `lang` " \
-        "is required; `tier` reads gold (checked by hand) or silver (automatic) lemmas only."
+        "is required; `lemma_tier` reads gold (checked by hand) or silver (automatic) lemmas only."
 
       COLLOCATES_DEFAULT_LIMIT = 10
       # census: 200000, 2026-12-26, tokens — model-context norms (H5/H6, tools.rb)
@@ -30,9 +30,11 @@ module Nabu
           lemma: { type: "string", description: "The dictionary form (λόγος, hostis)." },
           lang: { type: "string", description: "The language code (grc, lat…). Required." },
           with: { type: "string", description: "A collocate: list the passages holding both lemmas." },
+          lemma_tier: { type: "string", enum: Query::Collocates::TIERS,
+                        description: "gold or silver: read one lemma tier only (default: both)." },
           tier: { type: "string", enum: Query::Collocates::TIERS + Query::TierScope::TIERS,
-                  description: "gold or silver: read one lemma tier only (default: both); core, print or " \
-                               "all: the index tier word forms are read in (default core)." },
+                  description: "core, print or all: the index tier word forms are read in (default core); " \
+                               "gold or silver here is the old spelling of lemma_tier, read for one release." },
           window: { type: "integer", minimum: 0,
                     description: "Count a collocate only within this many words either side (lemmas: in " \
                                  "the passage's annotation; word forms: default " \
@@ -101,6 +103,9 @@ module Nabu
       end
 
       def collocates_tier(args)
+        named = lemma_tier_arg(args, Query::Collocates::TIERS)
+        return named if args.key?("lemma_tier")
+
         tier = string_arg(args, "tier")
         return nil if Query::TierScope::TIERS.include?(tier)
         return tier if tier.nil? || Query::Collocates::TIERS.include?(tier)

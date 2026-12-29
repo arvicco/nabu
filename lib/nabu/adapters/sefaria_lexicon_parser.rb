@@ -5,6 +5,7 @@ require "nokogiri"
 require_relative "../bson_reader"
 require_relative "../normalize"
 require_relative "../sefaria_links"
+require_relative "../query/gloss_mend"
 
 module Nabu
   module Adapters
@@ -78,8 +79,11 @@ module Nabu
     class SefariaLexiconParser
       # A cap for the gloss line (a render convenience, not a census).
       GLOSS_MAX = 160
-      # A trailing homograph numeral on a headword, dropped for the fold.
-      HOMOGRAPH = /\s+[IVX]+\.?\z/
+      # A trailing homograph numeral on a headword, dropped for the fold:
+      # Roman ("אַבָּא I", Jastrow) or superscript ("אָב²", Brown-Driver-Briggs,
+      # Jastrow, Krupnik — 3,270 keys that carried the numeral and missed
+      # define).
+      HOMOGRAPH = /(?:\s+[IVX]+\.?|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\z/
       # The trailing sense segment of a dictionary ref ("…, אָב II 1").
       REF_SEGMENT = /\s+\d+\z/
       # chapter:verse, optionally a range ("12:20", "5:17-18", "1:1-2:3").
@@ -106,10 +110,14 @@ module Nabu
       # the Radak root — the shelves whose links already carry their
       # crossrefs leave it off); +flags+: the entry document's boolean
       # fields recorded by name in the "flags" annotation when true
-      # (Krupnik's "biblical").
+      # (Krupnik's "biblical"); +mend_cut_notes+: a gloss cut inside the
+      # entry's leading note is read again from the body by the reader's
+      # own mend (Query::GlossMend) — a meaning or nil, never the cut note
+      # (Brown-Driver-Briggs' root entries).
       def initialize(lexicon:, language:, dictionaries:, own_slug:, entry_language: nil, italic_gloss: false,
-                     listed_refs: false, flags: [])
+                     listed_refs: false, flags: [], mend_cut_notes: false)
         @lexicon = lexicon
+        @mend_cut_notes = mend_cut_notes
         @italic_gloss = italic_gloss
         @listed_refs = listed_refs
         @flags = flags
@@ -148,12 +156,14 @@ module Nabu
         language = @entry_language&.call(document) || @language
         lines = body_lines(document)
         links = fragments(document).flat_map { |fragment| fragment.css("a[data-ref]").to_a }
+        body = display(lines.join("\n"), language)
+        gloss = gloss(document, language)
+        gloss = Nabu::Query::GlossMend.mend(gloss, body) if @mend_cut_notes
         Nabu::DictionaryEntry.new(
           entry_id: rid, key_raw: headword, language: language,
           headword: display(headword, language),
           headword_folded: fold(headword, language),
-          gloss: gloss(document, language),
-          body: display(lines.join("\n"), language),
+          gloss: gloss, body: body,
           citations: citations(links),
           crossrefs: crossrefs(links, language, listed_refs(document)) + listed_crossrefs(document, links, language) +
                      equals_crossrefs(document, language) + strong_crossrefs(document),

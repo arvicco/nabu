@@ -57,6 +57,31 @@ module UI
       JSON.parse(response.body)
     end
 
+    # -- the warm-up -----------------------------------------------------------
+
+    # A server's first answer opened the stores and filled the tool table's
+    # memos on the reader's time; the warm-up does it at start, on each
+    # table, with the calls the first screens make.
+    def test_the_warm_up_calls_each_table_once_with_the_first_screens_calls
+      tools = RecordingTools.new
+      slow = RecordingTools.new
+      app(tools: tools, slow_tools: slow).warm_up!
+      assert_equal Nabu::UI::App::WARM_UP_CALLS.map(&:first), tools.calls.map(&:first)
+      assert_includes tools.calls.map(&:first), "nabu_search"
+      assert_includes tools.calls.map(&:first), "nabu_concord"
+      assert_equal ["nabu_parallels"], slow.calls.map(&:first), "the slow table opens its handles too"
+    end
+
+    # A warm-up that fails is said in one line and never stops the server.
+    def test_a_failing_warm_up_is_reported_and_swallowed
+      failing = Class.new do
+        def call(_name, _arguments) = raise(Nabu::Error, "no catalog")
+      end
+      log = StringIO.new
+      app(tools: failing.new).warm_up!(log: log)
+      assert_match(/warm-up skipped: no catalog/, log.string)
+    end
+
     # -- the pages -------------------------------------------------------------
 
     def test_root_serves_the_page_titled_nabu_server

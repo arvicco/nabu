@@ -22,6 +22,7 @@ class TamilexTest < Minitest::Test
   TVM = "urn:nabu:tamilex:TVM1.8.2"
   KT = "urn:nabu:tamilex:KT1"
   TK = "urn:nabu:tamilex:TK1"
+  TK_REPEATING = "urn:nabu:tamilex:TK1093"
   TOL = "urn:nabu:tamilex:TolC273"
 
   FETCH_REPOS = %w[Kuruntokai Tirukkural].freeze
@@ -68,7 +69,7 @@ class TamilexTest < Minitest::Test
 
   def test_discover_spans_the_repo_subdirs_by_file_stem
     refs = adapter.discover(FIXTURES).to_a
-    assert_equal [KT, TK, TVM, TOL].sort, refs.map(&:id).sort
+    assert_equal [KT, TK, TK_REPEATING, TVM, TOL].sort, refs.map(&:id).sort
     assert_equal "Kuruntokai", refs.find { |ref| ref.id == KT }.metadata["repo"]
     assert(refs.all? { |ref| ref.source_id == "tamilex" })
   end
@@ -124,7 +125,21 @@ class TamilexTest < Minitest::Test
 
   def test_fixture_passage_counts
     counts = adapter.discover(FIXTURES).to_h { |ref| [ref.id, adapter.parse(ref).size] }
-    assert_equal({ KT => 2, TK => 6, TVM => 1, TOL => 19 }, counts)
+    assert_equal({ KT => 2, TK => 6, TK_REPEATING => 10, TVM => 1, TOL => 19 }, counts)
+  end
+
+  # Upstream's TK1093 carries the block id "TK1092-M1" four times and
+  # "TK1092-M2" twice (a copied block): the numbering rule keeps the
+  # edition, each repeat as ".2", ".3" …, stated on the document.
+  def test_a_repeated_block_id_keeps_the_edition_and_numbers_the_repeats
+    document = adapter.parse(adapter.discover(FIXTURES).find { |ref| ref.id == TK_REPEATING })
+    urns = document.map(&:urn)
+    assert_equal 10, urns.uniq.size
+    %w[TK1092-M1.2 TK1092-M1.3 TK1092-M1.4 TK1092-M2.2].each do |kept|
+      assert_includes urns, "#{TK_REPEATING}:#{kept}"
+    end
+    assert_equal(%w[TK1092-M1.2 TK1092-M2.2 TK1092-M1.3 TK1092-M1.4],
+                 document.renumbered_passages.map { |pair| pair["kept_as"].delete_prefix("#{TK_REPEATING}:") })
   end
 
   def test_the_textless_template_is_never_a_document
@@ -168,13 +183,13 @@ class TamilexTest < Minitest::Test
   def test_double_load_is_idempotent
     catalog = store_test_db
     first = load_fixtures(catalog)
-    assert_equal 4, first.added
+    assert_equal 5, first.added
     assert_equal 0, first.errored
     counts = [catalog[:documents].count, catalog[:passages].count]
     revisions = catalog[:documents].select_hash(:urn, :revision)
     load_fixtures(catalog)
     assert_equal counts, [catalog[:documents].count, catalog[:passages].count]
-    assert_equal [4, 28], counts
+    assert_equal [5, 38], counts
     assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
   end
 

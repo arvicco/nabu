@@ -126,4 +126,18 @@ class LicenseAgreeFetchTest < Minitest::Test
     error = assert_raises(Nabu::LicenseAgreeFetch::Error) { fetch.get(URL) }
     assert_match(/transport error/, error.message)
   end
+
+  # -- the robots check ---------------------------------------------------------
+
+  def test_the_post_passes_the_robots_check_and_the_file_is_read_without_the_dance
+    stub_request(:get, "https://portal.example/robots.txt")
+      .to_return(status: 200, body: "User-agent: *\nDisallow: /repository/download/\n")
+    stub_agree_page
+    stub_zip_post
+    assert_raises(Nabu::RobotsGate::Refused) do
+      Nabu::RobotsGate.during(slug: "bdcamoes") { fetch.get(URL) }
+    end
+    assert_requested :get, "https://portal.example/robots.txt", times: 1
+    assert_not_requested :post, URL
+  end
 end

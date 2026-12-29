@@ -627,6 +627,36 @@ module Store
       assert_empty clean.findings.of("quarantined"), "each load's findings are its own, never accumulated"
     end
 
+    # A document whose upstream repeats a passage id (the numbering rule,
+    # Nabu::Document) loads whole, and the run's findings name each
+    # renumbering — never a failure.
+    class RepeatingIdAdapter < TestAdapter
+      def parse(document_ref)
+        document = super
+        return document unless document_ref.id == "urn:nabu:test_adapter:beta"
+
+        first = document.passages.first
+        repeated = Nabu::Document.new(urn: document.urn, language: document.language, title: document.title,
+                                      canonical_path: document.canonical_path, number_duplicate_passages: true)
+        repeated << first << first.with(sequence: first.sequence + 1_000, text: "#{first.text} again")
+      end
+    end
+
+    def test_a_repeated_passage_id_loads_the_document_and_is_named_in_the_findings
+      report = @loader.load_from(RepeatingIdAdapter.new, workdir: FIXTURES)
+
+      assert_equal 0, report.errored
+      document = Nabu::Store::Document.first(urn: "urn:nabu:test_adapter:beta")
+      refute_nil document
+      urns = Nabu::Store::Passage.where(document_id: document.id).select_map(:urn)
+      first = urns.min
+      assert_includes urns, "#{first}.2"
+      renumbered = report.findings.of("renumbered")
+      assert_equal([["urn:nabu:test_adapter:beta",
+                     "upstream repeats passage id #{first}; the repeat is kept as #{first}.2"]],
+                   renumbered.map { |f| [f.subject, f.detail] })
+    end
+
     # -- skipped-by-rule (P11-7 fix 3) ---------------------------------------
 
     def test_document_skipped_is_counted_by_rule_not_quarantined

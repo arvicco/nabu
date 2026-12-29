@@ -16,9 +16,7 @@ require_relative "../lib/nabu/query/language_alias_audit"
 # each is tolerated until the row reaches canonical/nabu-lects, and the
 # guard fails the moment one closes, so the list is kept exact.
 class LanguageAliasGuardTest < Minitest::Test
-  AWAITING = {
-    "ukr" => "uk" # the IOSPE Ukrainian translations (epidoc 639-1 uk minted as ukr); codemap row ukr: uk
-  }.freeze
+  AWAITING = {}.freeze
 
   def test_every_stored_code_of_a_registry_language_is_connected
     config = Nabu::Config.load

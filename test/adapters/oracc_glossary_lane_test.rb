@@ -68,6 +68,15 @@ class OraccGlossaryLaneTest < Minitest::Test
     assert_includes entry.body, "forms:"
   end
 
+  # The glossary's own count of the entry's instances in the project's
+  # corpus (icount): a word attested once in a lexical list reads as one.
+  def test_the_body_states_the_glossarys_attestation_count
+    entries = lane.parse(sux_ref).entries
+    adam = entries.find { |e| e.entry_id == "x000000010" }
+    assert_equal "attestations: 128", adam.body.lines.last.chomp
+    assert_equal "attestations: 1", entries.find { |e| e.entry_id == "x000000020" }.body.lines.last.chomp
+  end
+
   def test_parse_keeps_sumerian_headword_characters_nfc
     hursag = lane.parse(sux_ref).entries.find { |e| e.headword == "hursaŋ" } ||
              flunk("expected the real hursaŋ entry")

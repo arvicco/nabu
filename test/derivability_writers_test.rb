@@ -556,7 +556,13 @@ class DerivabilityWritersTest < Minitest::Test
   # local/saved-sets/<name>.yml (tmp+rename; replaced only by a save under
   # the same name) — the one write gateway of reader-authored data, the
   # note_shelf law kind; never db/.
+  # fetch/git_edit_keeper writes canonical/<slug>/.attic/<rel> (the old
+  # version of an edited file whose edit dropped a document, first copy
+  # wins) and the attic's .attic.json manifest, inside GitFetch's fetch
+  # and its one-time backfill (rake attic:keep_edits, under the fetch
+  # lock) — the git_fetch attic law kind.
   WRITER_ALLOWLIST = %w[
+    nabu/fetch/git_edit_keeper.rb
     nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb nabu/adapters/ebl.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
     nabu/adapters/rhyddiaith.rb nabu/adapters/bardic.rb nabu/adapters/pramana_jaina.rb

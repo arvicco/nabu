@@ -221,5 +221,116 @@ module Query
       refute Nabu::Query::NameForms.askable?("pers:12")
       refute Nabu::Query::NameForms.askable?("ab")
     end
+
+    # With the copies built (Store::SourceWords), the tally counts each
+    # text once: GLAUx's Herodotus filed as a copy of Perseus' leaves its
+    # passages out of the once-count and of the document list; the exact
+    # total stays. Not built, or a source named: nothing is folded.
+    def test_copies_of_a_text_held_elsewhere_fold_in_the_tally
+      refute_predicate @query.run("Κροῖσος"), :folded?
+      copies_built!(@glaux, of: @perseus)
+      result = @query.run("Κροῖσος")
+      assert_predicate result, :folded?
+      assert_equal [8, 4, 2], [result.total, result.once, result.documents_once]
+      refute_includes result.documents.map(&:source), "glaux"
+      refute_predicate @query.run("Κροῖσος", source: "glaux"), :folded?
+    end
+
+    # Where the copies chain — Perseus' Herodotus a copy of GLAUx's (the
+    # work registry's fullest edition), GLAUx's sentences copies of
+    # PROIEL's by the same-sentence link — the documents table still names
+    # the text once, under the edition a reader can cite by its CTS urn,
+    # with that edition's own passages; the treebanks holding the same text
+    # are counted as its other documents, not listed as texts of their own.
+    def test_a_chain_of_copies_is_listed_once_under_the_citable_edition
+      proiel = source("proiel")
+      treebank = document(proiel, "urn:nabu:proiel:hdt")
+      linked = passage(treebank, "ὦ Κροῖσε")
+      passage(treebank, "Κροῖσος ἦν βασιλεύς")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      work = @catalog[:works].insert(key: "cts:tlg0016.tlg001", title: "Historiae", language: "grc",
+                                     identifiers: "[]", names: "", documents: 2)
+      [@herodotus, @lemmatized].each do |doc|
+        @catalog[:work_documents].insert(work_id: work, document_id: doc.id, role: "edition", basis: "cts")
+      end
+      [[@vocative, @glaux, false], [linked, proiel, true]].each do |row, holder, counted|
+        @catalog[:same_sentence_links].insert(passage_id: row.id, source_id: holder.id, language: "grc",
+                                              group_key: "k1", words: 2, gold_lemmas: 0, linked: true,
+                                              counted: counted)
+      end
+      copies_built!(@perseus, of: @glaux)
+      @catalog[:word_copy_runs].insert(lo: @vocative.id, hi: @vocative.id, source_id: @glaux.id,
+                                       primary_source_id: proiel.id, language: "grc", passages: 1, words: 2)
+
+      result = @query.run("Κροῖσος")
+      assert_equal [10, 6], [result.total, result.once], "the exact total stays; the copies leave the once-count"
+      assert_equal 2, result.texts_total, "Herodotus and the private text"
+      first = result.documents.first
+      assert_equal ["urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", 3, 2],
+                   [first.urn, first.passages, first.others],
+                   "the citable edition with its own passages; GLAUx and PROIEL hold the same text"
+      assert_equal ["urn:cts:greekLit:tlg0016.tlg001.perseus-grc2", "urn:x:private"], result.documents.map(&:urn)
+    end
+
+    # A Perseus-family edition with no higher edition of its work held is
+    # counted off the index like any other document; a lower edition with
+    # a higher one beside it is read by urn, and the passage the higher
+    # edition holds at the same citation leaves the count. The card is the
+    # one the rows give.
+    def test_only_an_edition_with_a_higher_one_held_is_read_by_urn
+      latin = Nabu::Store::Source.create(slug: "perseus-latin", name: "perseus-latin",
+                                         adapter_class: "Nabu::Adapters::PerseusLatin", license_class: "attribution")
+      lower = document(latin, "urn:cts:latinLit:phi0448.phi001.perseus-lat1")
+      higher = document(latin, "urn:cts:latinLit:phi0448.phi001.perseus-lat2")
+      alone = document(latin, "urn:cts:latinLit:phi0448.phi002.perseus-lat2")
+      cited = ->(doc, citation, text) { edition_passage(doc, citation, text) }
+      copied = cited.call(lower, "1.1", "Κροῖσος in libro primo")
+      kept = cited.call(lower, "9.1", "Κροῖσος in libro nono")
+      cited.call(higher, "1.1", "Κροῖσος in libro primo")
+      solo = cited.call(alone, "1.1", "Κροῖσος solus")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      Nabu::Store::SourceAggregates.set_counts!(@catalog, @catalog[:sources].select_map(:id).to_h { |id| [id, [1, 1]] })
+      Nabu::Store::SourceAggregates.index_rebuilt!(@catalog)
+
+      quick = Nabu::Query::NameForms.new(catalog: @catalog, fulltext: @fulltext)
+      read = Nabu::Query::NameForms.new(catalog: @catalog, fulltext: @fulltext, indexed_live: false)
+      [nil, "perseus-latin"].each do |slug|
+        assert_equal read.run("Κροῖσος", source: slug, limit: 50), quick.run("Κροῖσος", source: slug, limit: 50)
+      end
+      urns = quick.run("Κροῖσος", source: "perseus-latin", limit: 50).hits.map(&:urn)
+      refute_includes urns, copied.urn, "the higher edition holds the same citation"
+      assert_includes urns, kept.urn
+      ids = [copied.id, kept.id, solo.id]
+      taken, left = quick.send(:indexed_rows, ids, Set.new(ids), nil)
+      assert_equal [solo.id], taken.map { |row| row[:id] }, "the edition with no higher one is not read"
+      assert_equal [copied.id, kept.id], left
+    end
+
+    private
+
+    def edition_passage(document, citation, text)
+      @sequence += 1
+      Nabu::Store::Passage.create(
+        document_id: document.id, urn: "#{document.urn}:#{citation}", sequence: @sequence, language: "grc",
+        text: text, text_normalized: Nabu::Normalize.search_form(text, language: "grc"),
+        annotations_json: "{}", content_sha_raw: "x", revision: 1
+      )
+    end
+
+    # The tables Store::SourceWords writes, filled by hand: every passage
+    # of +copy+'s source a copy of +of+, each source stamped current.
+    def copies_built!(copy, of:)
+      counts = @catalog[:sources].select_map(:id).to_h { |id| [id, [1, 1]] }
+      Nabu::Store::SourceAggregates.set_counts!(@catalog, counts)
+      Nabu::Store::SourceAggregates.index_rebuilt!(@catalog)
+      @catalog[:source_aggregates].select_map(%i[source_id last_index_refresh_at fts_member_count])
+                                  .each do |id, at, members|
+        @catalog[:source_word_stamps].insert(source_id: id, refreshed_at: at.to_s, members: members, high_water: 99)
+      end
+      ids = @catalog[:passages].where(document_id: @catalog[:documents].where(source_id: copy.id).select(:id))
+                               .order(:id).select_map(:id)
+      @catalog[:word_copy_runs].insert(lo: ids.first, hi: ids.last, source_id: copy.id, primary_source_id: of.id,
+                                       language: "grc", passages: ids.size, words: 10)
+    end
   end
 end

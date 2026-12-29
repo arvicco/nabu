@@ -95,12 +95,39 @@ class TierRunsTest < Minitest::Test
     seed
     assert_equal Runs::NOT_BUILT, Runs.snapshot(@catalog).reason
     Runs.rebuild!(catalog: @catalog)
-    @catalog[:tier_runs_stamps].where(key: "code").update(value: "other")
+    @catalog[:tier_runs_stamps].where(key: "format").update(value: "other")
     assert_match(/other code/, Runs.snapshot(@catalog).reason)
     assert_equal :whole, Runs.refresh!(catalog: @catalog).mode, "an unusable build is rebuilt whole"
     @catalog[:tier_runs].where(lo: 6).update(source_id: source("poems"))
     Runs.forget!(@catalog)
     assert_match(/no longer matches the catalogue/, Runs.snapshot(@catalog).reason)
+  end
+
+  # The table depends on the catalogue and on what a row means, never on
+  # the bytes of its builder: a build is stamped with the row format, so an
+  # edit to the builder file leaves it usable.
+  def test_a_build_is_stamped_with_the_row_format_not_the_code
+    seed
+    Runs.rebuild!(catalog: @catalog)
+    stamps = @catalog[:tier_runs_stamps].to_hash(:key, :value)
+    assert_equal Runs::FORMAT, stamps["format"]
+    refute stamps.key?("code"), "no digest of the builder's code"
+    source = File.read(File.expand_path("../../lib/nabu/store/tier_runs.rb", __dir__))
+    refute_match(/File\.read|Digest/, source, "the stamp reads no code file")
+  end
+
+  # A build stamped before the format, by the builder digest of the code
+  # whose rows already mean format 1, stays usable; any other digest does not.
+  def test_a_build_stamped_by_an_earlier_code_digest_of_the_same_rows_stays_usable
+    seed
+    Runs.rebuild!(catalog: @catalog)
+    @catalog[:tier_runs_stamps].where(key: "format").delete
+    @catalog[:tier_runs_stamps].insert(key: "code", value: Runs::FORMAT_ONE_CODES.first)
+    Runs.forget!(@catalog)
+    assert Runs.snapshot(@catalog).usable?
+    @catalog[:tier_runs_stamps].where(key: "code").update(value: "0123456789abcdef")
+    Runs.forget!(@catalog)
+    assert_match(/other code/, Runs.snapshot(@catalog).reason)
   end
 
   def test_the_snapshot_is_read_once_per_handle_until_a_build

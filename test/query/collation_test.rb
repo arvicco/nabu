@@ -341,7 +341,7 @@ module Query
       error = assert_raises(Nabu::Query::Collation::Error) do
         collate("MARK 2.3", registry, base: "nonesuch")
       end
-      assert_match(/no witness matches --base/, error.message)
+      assert_match(/no witness matches the base/, error.message)
     end
 
     # -- --long -------------------------------------------------------------------

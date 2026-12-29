@@ -15,11 +15,13 @@ only the document SET of `lexicon_entry.bson` was trimmed, dump order kept.
   `b362d70b…551761`, 130,495 documents across eleven lexicons) and
   `./dump/sefaria/lexicon.bson` (3,649 bytes, sha256 `1429acb9…ffe4dc4`, the
   eleven lexicon records).
-- **Kept** in `lexicon_entry.bson` (39 documents; the twelve added on
+- **Kept** in `lexicon_entry.bson` (40 documents; the twelve added on
   2026-12-13 for the last three shelves, and the Jastrow B00752, Klein
   A01840 and Krupnik KRU05571 specimens added the same day, were cut from the same
-  held member, the earlier ones byte-identical to it):
+  held member, the earlier ones byte-identical to it; BDB00018 was cut
+  from the held member on 2026-12-28, in its dump position):
   - "BDB Dictionary" BDB00001 א, BDB00002 אָב (a cross-reference only),
+    BDB00018 II. אבה (a root entry that is only its etymological note),
     BDB00201 אָוָה (Piel and Hithpael stems, verse references), BDB00567
     אַלּוּף² (a chapter-level reference), BDB05717 מָצַץ (body pointing that
     is not NFC-stable);

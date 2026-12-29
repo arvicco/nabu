@@ -17,7 +17,10 @@ module Nabu
                             :dictionary_stats, :derge_titles,
                             :aes_titles,
                             :lemma_rollups, :works, :form_tables, :century_words, :century_terms,
-                            :passage_strata, :sign_search, :tier_runs)
+                            :passage_strata, :sign_search, :tier_runs, :lemma_totals,
+                            :findspot_texts, :source_words) do
+        def initialize(source_words: nil, **) = super
+      end
 
       # The builders in run order — each one's wall time is a stage_timings
       # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
@@ -39,12 +42,15 @@ module Nabu
         "derge titles",
         "aes titles",
         "works",
+        "lemma totals",
         "lemma rollups",
         "century words",
         "century terms",
         "passage strata",
         "sign search",
         "tier runs",
+        "findspot texts",
+        "source words",
         "form tables"
       ].freeze
       KIND = "builders"
@@ -104,6 +110,8 @@ module Nabu
         lines = []
         terms = summary.century_terms
         lines << Store::CenturyTermWords.report_line(terms) if terms&.problem
+        words = summary.source_words
+        lines << Store::SourceWords.report_line(words) if words&.problem
         strata = summary.passage_strata
         lines << Store::PassageStrata.report_line(strata) if strata && !strata.unwritten.empty?
         lines
@@ -176,6 +184,10 @@ module Nabu
         aes_titles = AesAedTitles.new(catalog: catalog, canonical_dir: canonical_dir).run
         timer.stage("works")
         works = Store::WorkRegistry.rebuild!(catalog: catalog)
+        # The gold and silver totals per language (Store::LemmaFrequencies
+        # totals), re-summed from the live index's frequency table.
+        timer.stage("lemma totals")
+        lemma_totals = lemma_totals!(config.fulltext_path)
         # P121-2: the lemma attestation rollups LAST — they read the
         # timeline just re-projected (and the live fulltext index), so the
         # `lemma` / `language --curve/--mixing` desks follow every refresh.
@@ -205,12 +217,23 @@ module Nabu
         # passages added since the last build filed onto the runs.
         timer.stage("tier runs")
         tier_runs = Store::TierRuns.refresh!(catalog: catalog)
+        # The distinct findspot texts of the id-less documents
+        # (Store::FindspotTexts): what the place card's unlinked tail reads.
+        timer.stage("findspot texts")
+        findspot_texts = Store::FindspotTexts.refresh!(catalog: catalog)
+        # Each source's words per language and the copy runs the word
+        # commands leave out (Store::SourceWords), off the tier runs just
+        # filed and the live index.
+        timer.stage("source words")
+        source_words = Store::SourceWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
         # The precompiled form tables behind define's Sanskrit and Latin
         # fallbacks (Query::FormTables): f(canonical) only, self-stamped —
         # rebuilt when a canonical file or the shaping code moved, kept
         # otherwise.
         timer.stage("form tables")
         form_tables = Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: canonical_dir)
+                                       .merge(Query::PublishedFormLemma.ensure!(path: config.form_tables_path,
+                                                                                canonical_dir: canonical_dir))
         timer.finish!
         Summary.new(honkoku_ndl: honkoku_ndl, timeline: timeline, facets: facets, kinds: kinds,
                     passage_facets: passage_facets, entities: entities, loans: loans, entry_facets: entry_facets,
@@ -219,7 +242,20 @@ module Nabu
                     aes_titles: aes_titles,
                     lemma_rollups: lemma_rollups, works: works, form_tables: form_tables,
                     century_words: century_words, century_terms: century_terms, passage_strata: passage_strata,
-                    sign_search: sign_search, tier_runs: tier_runs)
+                    sign_search: sign_search, tier_runs: tier_runs, lemma_totals: lemma_totals,
+                    findspot_texts: findspot_texts, source_words: source_words)
+      end
+
+      # The totals of the live index's lemma-frequency table re-derived
+      # (Store::LemmaFrequencies.rebuild_totals!): the row count, or nil
+      # where no index file or no frequency table exists yet.
+      def lemma_totals!(fulltext_path)
+        return nil unless fulltext_path && File.file?(fulltext_path.to_s)
+
+        fulltext = Store.connect_fulltext(fulltext_path.to_s)
+        Store::LemmaFrequencies.rebuild_totals!(fulltext)
+      ensure
+        fulltext&.disconnect
       end
     end
   end

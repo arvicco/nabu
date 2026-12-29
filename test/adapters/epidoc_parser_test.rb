@@ -583,23 +583,24 @@ class EpidocParserTest < Minitest::Test
     assert_equal "#{HH13_ENG_PATH}: no div[@type=\"edition\"] found", error.message
   end
 
-  # Genuinely contradictory P4 citation labels stay quarantined precisely: the
-  # census found 8 such files (e.g. Cato's praefatio div labeled chapter n="1"
-  # colliding with the real chapter 1). String surgery on the Livy fixture
-  # reproduces the shape: a repeated section milestone n collides.
-  def test_p4_duplicate_citation_labels_still_quarantine_with_a_precise_message
+  # A P4 citation label upstream repeats (the census found 8 such files,
+  # e.g. Cato's praefatio div labeled chapter n="1" beside the real chapter
+  # 1; Cicero's letters in English repeat three letter divs) no longer costs
+  # the document: the numbering rule keeps the repeat as ".2", stated on the
+  # document. String surgery on the Livy fixture reproduces the shape: a
+  # repeated section milestone n.
+  def test_p4_duplicate_citation_labels_keep_the_document_under_the_numbering_rule
     xml = File.read(LIVY_PATH).sub('<milestone n="3" unit="section"/>',
                                    '<milestone n="1" unit="section"/>')
 
     with_tempfile(xml) do |path|
-      error = assert_raises(Nabu::ParseError) do
-        parser.parse(path, urn: LIVY_URN, language: "lat")
-      end
+      doc = parser.parse(path, urn: LIVY_URN, language: "lat")
 
-      assert_includes error.message, File.basename(path)
-      assert_match(/no div\[@type=/, error.message)
-      assert_match(/P4 retry/, error.message)
-      assert_match(/duplicate passage urn/, error.message)
+      urns = doc.passages.map(&:urn)
+      assert_equal urns.uniq, urns
+      repeat = doc.renumbered_passages.first
+      assert_includes urns, repeat["kept_as"]
+      assert_equal "#{repeat['id']}.2", repeat["kept_as"]
     end
   end
 

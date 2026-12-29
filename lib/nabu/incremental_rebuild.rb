@@ -425,6 +425,16 @@ module Nabu
         # (above the last build's mark) filed onto the runs.
         progress&.stage("tier runs")
         ledgered_stage(ledger, "tier_runs") { Store::TierRuns.refresh!(catalog: db) }
+        # The distinct findspot texts of the id-less documents: the
+        # replayed documents' texts, re-read whole (about a second).
+        progress&.stage("findspot texts")
+        ledgered_stage(ledger, "findspot_texts") { Store::FindspotTexts.refresh!(catalog: db) }
+        # Each source's words and the copy runs (Store::SourceWords), off
+        # the tier runs just filed.
+        progress&.stage("source words")
+        ledgered_stage(ledger, "source_words") do
+          Store::SourceWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
+        end
       end
       # The links stage rides AFTER the index has settled (heal + stage
       # reconciliation), exactly as in the full rebuild: parallels mines

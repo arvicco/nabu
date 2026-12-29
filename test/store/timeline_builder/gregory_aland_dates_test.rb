@@ -64,6 +64,16 @@ module Store
       assert_nil lectionary[:precision]
     end
 
+    # A number read from the printed Liste names that book in date_raw.
+    def test_a_number_from_the_printed_liste_names_the_book
+      seed("igntp", "urn:nabu:igntp:rom:1243", { "ga" => "1243", "category" => "minuscule" })
+      assert_equal 1, build!("igntp")
+      row = row_for("urn:nabu:igntp:rom:1243")
+      assert_equal [1001, 1100, "attributed"], row.values_at(:not_before, :not_after, :date_class)
+      assert_equal "GA 1243: XI — Aland, Kurzgefasste Liste der griechischen Handschriften des Neuen " \
+                   "Testaments (2nd ed., Berlin 1994)", row[:date_raw]
+    end
+
     def test_a_supplement_and_an_unlisted_number_stay_undated
       seed("igntp", "urn:nabu:igntp:eph:075s", { "ga" => "075S", "supplement_of" => "075" })
       seed("igntp", "urn:nabu:igntp:eph:0326", { "ga" => "0326" })

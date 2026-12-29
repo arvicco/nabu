@@ -1,7 +1,7 @@
 # Nabu fixture manifest (P5-4). Schema documented in
 # test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
 #
-# Five whole real TAMILEX files from four UHH-Tamilex repos (see README.md).
+# Six whole real TAMILEX files from four UHH-Tamilex repos (see README.md).
 # adapter_test stays null: upstream edits these editions almost daily, so a
 # count-pinned re-run against a fresh copy would false-fail on routine
 # editorial work; the drift signal is the byte-diff itself.
@@ -20,6 +20,11 @@ files:
     whole: true
   - path: Tirukkural/TK1.xml
     url: https://raw.githubusercontent.com/UHH-Tamilex/Tirukkural/main/TK1.xml
+    whole: true
+  # Copied 2026-12-28 from the box's canonical/tamilex clone (synced
+  # 2026-12-26): upstream's repeated block ids (the numbering rule).
+  - path: Tirukkural/TK1093.xml
+    url: https://raw.githubusercontent.com/UHH-Tamilex/Tirukkural/main/TK1093.xml
     whole: true
   - path: Tolkappiyam/TolC273.xml
     url: https://raw.githubusercontent.com/UHH-Tamilex/Tolkappiyam/main/TolC273.xml

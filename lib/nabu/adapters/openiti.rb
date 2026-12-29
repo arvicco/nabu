@@ -62,7 +62,10 @@ module Nabu
     # (their section is derivable by sequence). Verse units: text = the
     # hemistich single-space join; hemistichs + verse_number ride
     # annotations. Page breaks falling inside a unit and msNN milestones ride
-    # annotations too. The parser's loud census (image, bare-line, $TAG$,
+    # annotations too. A prose unit over more than
+    # OpenitiMilestoneSplit::SPLIT_MILESTONES milestones — a whole book
+    # wrapped as one paragraph — is cited milestone by milestone instead,
+    # <volume>.<page>.<n>.<ms> (OpenitiMilestoneSplit). The parser's loud census (image, bare-line, $TAG$,
     # orphan-*, empty-unit, "### <token>") surfaces as document metadata
     # "census" when non-empty (the aozora unrecognized_elements pattern).
     # The .yml sidecar's ISSUES line (PRIMARY_VERSION flags) rides verbatim
@@ -220,10 +223,17 @@ module Nabu
         File.expand_path(File.join(workdir, relative))
       end
 
-      def initialize(zip_md5: RELEASE_ZIP_MD5, tsv_md5: RELEASE_TSV_MD5)
+      # +split_milestones+: the milestones a unit may run over before it is
+      # cited milestone by milestone (OpenitiMilestoneSplit; a test passes a
+      # small number). The rule's file loads here, with the reader: the date
+      # builder under store/ requires this file, so a reader command that
+      # boots the core loads it, and never parses a version.
+      def initialize(zip_md5: RELEASE_ZIP_MD5, tsv_md5: RELEASE_TSV_MD5, split_milestones: nil)
         super()
+        require_relative "openiti_milestone_split"
         @zip_md5 = zip_md5
         @tsv_md5 = tsv_md5
+        @split_milestones = split_milestones || OpenitiMilestoneSplit::SPLIT_MILESTONES
       end
 
       # One DocumentRef per in-scope TSV row (status pri, not MSS), sorted by
@@ -534,10 +544,28 @@ module Nabu
         ordinals = Hash.new(0)
         seen = Hash.new(0)
         units.each do |unit|
+          ref = disambiguate(unit_ref(unit, ordinals), seen)
+          pieces = OpenitiMilestoneSplit.pieces(unit, limit: @split_milestones)
+          next append_pieces(document, pieces, "#{urn}:#{ref}", language, seen) if pieces
+
           document << Nabu::Passage.new(
-            urn: "#{urn}:#{disambiguate(unit_ref(unit, ordinals), seen)}",
-            language: language, text: unit.text,
+            urn: "#{urn}:#{ref}", language: language, text: unit.text,
             annotations: unit_annotations(unit), sequence: document.size
+          )
+        end
+      end
+
+      # A unit over the milestone limit, one passage per milestone span,
+      # cited <unit>.<milestone> (OpenitiMilestoneSplit); the closing
+      # milestone and the page breaks of each span ride its annotations.
+      def append_pieces(document, pieces, unit_urn, language, seen)
+        pieces.each do |piece|
+          annotations = {}
+          annotations["page_breaks"] = piece.page_breaks unless piece.page_breaks.empty?
+          annotations["milestones"] = [piece.milestone] if piece.milestone
+          document << Nabu::Passage.new(
+            urn: disambiguate("#{unit_urn}.#{piece.label}", seen), language: language,
+            text: piece.text, annotations: annotations, sequence: document.size
           )
         end
       end

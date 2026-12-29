@@ -72,6 +72,7 @@ module Adapters
         #{URN}fsv-nysvenskkronikor:per-brahes-kronika
         #{URN}fsv-nysvenskkronikor:olaus-petris-kronika-stil-a
         #{URN}fsv-nysvensklagar:giftermals-balk-1734
+        #{URN}vasabrev:konung-gustaf-den-forstes-registratur-del-1
         #{URN}vasabibel-nt:gustaf-vasas-bibel-nya-testamentet
         #{URN}tankebok:stockholms-stads-tankebok-koncept
         #{URN}bellman:bacchi-tempel
@@ -144,6 +145,25 @@ module Adapters
                    document.metadata["edition"])
     end
 
+    # The two OCR editions print their editors' matter inline with no
+    # markup; the sentences the edition's own formulae identify carry an
+    # "editorial" mark (the text stays as stored): the 1861 registry's
+    # running heads, page numbers, dating headings and source and seal
+    # notes; Lindqvist's 1941 introduction (every sentence before the
+    # Förspråk) and his page markers.
+    def test_the_vasa_editors_matter_is_marked
+      registry = parse_urn("#{URN}vasabrev:konung-gustaf-den-forstes-registratur-del-1").to_a
+      marks = registry.to_h { |passage| [passage.text[0, 24], passage.annotations["editorial"]] }
+      assert_equal({ "Qvittobref på uppbörden " => nil, "Efter det i k. Kammar-Ar" => "source-note",
+                     "[ Jak Göstaff ] Erichson" => nil, "Sigillet pä baksidan för" => "source-note",
+                     "Söderköping den 29 Decem" => "date-heading", "1521 ." => "running-head", "9" => "page" },
+                   marks)
+      testament = parse_urn("#{URN}vasabibel-nt:gustaf-vasas-bibel-nya-testamentet").to_a
+      testament_marks = testament.map { |passage| passage.annotations["editorial"] }
+      assert_equal ["introduction", nil, "page"], testament_marks
+      assert_equal ") 2 (", testament.last.text
+    end
+
     def test_nysvenska_is_registered_for_the_structured_shape
       assert_equal :structured, Nabu::Store::TimelineBuilder::MetadataDates::SHAPES["nysvenska"]
     end
@@ -178,7 +198,7 @@ module Adapters
                                           license_class: "attribution")
       first = Nabu::Store::Loader.new(db: catalog, source: source)
                                  .load_from(ADAPTER.new, workdir: FIXTURES, full: true)
-      assert_equal 8, first.added
+      assert_equal 9, first.added
       assert_equal 0, first.errored
       counts = [catalog[:documents].count, catalog[:passages].count]
       Nabu::Store::Loader.new(db: catalog, source: source).load_from(ADAPTER.new, workdir: FIXTURES, full: true)

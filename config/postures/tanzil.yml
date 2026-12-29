@@ -8,11 +8,12 @@ sources:
         (c. 610–632 CE, the period of the revelation — MetadataDates :work_era, composition
         class, precision era). Per-sura grain is declared coarseness: the Meccan / Medinan
         periods and the sura chronologies (Nöldeke, Neuwirth) are a separate, contested call"}
-    places: {posture: pending, note: "candidate: the traditional Meccan / Medinan label each
-        sura carries in metadata revelation_type (from the Tanzil sura metadata) as a ruled
-        place mapping onto Mecca and Medina — a classification of the revelation period, not
-        a findspot or writing place, so the mapping is its own call (the quranic-corpus
-        candidate, the same label); the text file has no place field"}
+    places: {posture: linked, note: "each sura at its attributed place of composition by the
+        traditional Meccan / Medinan class it carries in metadata revelation_type (from the Tanzil
+        sura metadata): Meccan suras at Mecca (Pleiades 29652), Medinan at Medina (Pleiades
+        814688, Iathrippa), on the work-era composition row with the class named in date_raw —
+        the tradition's classification of the revelation period, stated, not adjudicated
+        (MetadataDates CLASS_PLACES); the text file has no place field"}
     script: {posture: implied, note: "Arabic script, fully vocalized, in the Uthmani
         orthography with its Quranic annotation signs (small high letters, the dagger alef,
         pause marks, the small high meem of iqlab) exactly as upstream encodes them — stored

@@ -197,8 +197,10 @@ module Nabu
     module_function
 
     # Open a Sequel database for +url+ (e.g. "sqlite::memory:" or a file path).
-    # SQLite enforces foreign keys per-connection; Sequel's SQLite adapter
-    # turns the pragma on by default, and we assert it explicitly here.
+    # SQLite enforces foreign keys per connection, so the pragma rides the
+    # per-connection hook (with_live_pragmas foreign_keys:) and every
+    # pooled connection enforces them — not only the first, and whatever
+    # the driver's own default.
     # +readonly+ opens the file with SQLITE_OPEN_READONLY (P8-1: the MCP
     # surface must be POSITIVELY unable to write — the engine refuses, not
     # just our code declining to). Readonly connects carry the busy timeout
@@ -210,15 +212,13 @@ module Nabu
     # its ATTACH and temp views with it. +page_size+ is the fresh-file page
     # size (class doc); only Store.connect_catalog passes a non-default one.
     def connect(url, readonly: false, rebuild: false, after_connect: nil, page_size: PAGE_SIZE)
-      opts = { readonly: readonly, timeout: BUSY_TIMEOUT_MS, after_connect: with_live_pragmas(after_connect) }
+      opts = { readonly: readonly, timeout: BUSY_TIMEOUT_MS,
+               after_connect: with_live_pragmas(after_connect, foreign_keys: true) }
       db = Sequel.connect(sqlite_url(url), **opts)
-      if db.database_type == :sqlite
-        db.run("PRAGMA foreign_keys = ON")
-        unless readonly
-          db.run("PRAGMA page_size = #{Integer(page_size)}") # fresh files only (class doc)
-          write_ahead_log!(db)
-          rebuild_pragmas!(db) if rebuild
-        end
+      if (db.database_type == :sqlite) && !readonly
+        db.run("PRAGMA page_size = #{Integer(page_size)}") # fresh files only (class doc)
+        write_ahead_log!(db)
+        rebuild_pragmas!(db) if rebuild
       end
       db
     end
@@ -235,10 +235,13 @@ module Nabu
     # (applied after, on the first connection) simply overrides the cache
     # half. Set on EVERY connection of the pool (Sequel's after_connect),
     # not only the first: a second thread's query opens its own. +hook+ is
-    # the caller's own after_connect, run after.
-    def with_live_pragmas(hook = nil)
+    # the caller's own after_connect, run after. +foreign_keys+ turns on
+    # foreign-key enforcement on each connection (Store.connect; the
+    # full-text index declares no foreign keys and passes none).
+    def with_live_pragmas(hook = nil, foreign_keys: false)
       lambda do |conn|
         if conn.is_a?(SQLite3::Database)
+          conn.execute("PRAGMA foreign_keys = ON") if foreign_keys
           conn.execute("PRAGMA cache_size = #{LIVE_CACHE_KIB}")
           conn.execute("PRAGMA mmap_size = #{LIVE_MMAP_BYTES}")
         end
@@ -716,5 +719,7 @@ require_relative "store/sign_concordances"
 require_relative "store/sign_search"
 require_relative "store/han_keys"
 require_relative "store/tier_runs"
+require_relative "store/findspot_texts"
+require_relative "store/source_words"
 require_relative "store/reflex_roots_indexer"
 require_relative "store/index_maintenance"

@@ -77,11 +77,25 @@ module Nabu
     # == Coarse, declared
     #
     # vasabrev and vasabibel-nt are uncorrected OCR of printed editions:
-    # the editors' matter rides inline and unmarked — the 1861 editors'
-    # headings, regests and seal notes between the letters; Lindqvist's
-    # 1941 introduction (the text's first ~1,100 sentences), his apparatus
-    # lines and the book's back matter. No markup separates them, so no
-    # rule can cut them. The <w> attributes (automatic posset/lemma/lex/
+    # the editors' matter rides inline — no markup separates it. What the
+    # editions' own formulae identify is MARKED (annotation "editorial",
+    # the text kept as stored; census of the two files, 2026-12-28):
+    #   vasabrev      running-head  the year heads "1521 ." and "Gustaf I:s
+    #                               Registr." (594)
+    #                 page          a bare page number (643)
+    #                 date-heading  "<Place> den <day> <Month> ." (204)
+    #                 source-note   the editors' provenance and seal notes,
+    #                               by their opening formula: "Efter en /
+    #                               originalet / det …", "Aftryckt",
+    #                               "Tryckt i", "Äfven tryckt", "Sigillet",
+    #                               "Originalet", "Dateringen" (58)
+    #   vasabibel-nt  introduction  Lindqvist's 1941 introduction: every
+    #                               sentence before the first "Förspråk på
+    #                               thet Nyia Testamentet ." (1,108)
+    #                 page          ") 8 (" page markers and bare numbers (917)
+    # Still unmarked: the 1861 regests (a heading in the editors' Swedish
+    # before each letter, no formula of its own), Lindqvist's apparatus
+    # lines and the back matter. The <w> attributes (automatic posset/lemma/lex/
     # SALDO/dependency annotation from modern-Swedish models) are not
     # ingested: a candidate set is not attestation.
     #
@@ -120,6 +134,22 @@ module Nabu
       }.freeze
 
       PLACES = { "tankebok" => "Stockholm" }.freeze
+
+      # The editors' matter the editions' formulae identify (class note),
+      # part => [[kind, pattern] …], first match wins.
+      EDITORIAL_MARKS = {
+        "vasabrev" => [
+          ["running-head", /\A1[45]\d\d \.\z/], ["running-head", /\AGustaf I\b/],
+          ["page", /\A\d{1,3}\z/],
+          ["date-heading", /\A[A-ZÅÄÖ][\p{L}-]+ den \d{1,2} [A-ZÅÄÖ]\p{L}+ \.\z/],
+          ["source-note", /\AEfter (?:en|eu|on|originalet|»|det|bilag)\b/],
+          ["source-note", /\A(?:Aftryckt |Tryckt i |Äfven tryckt|Sigillet|Originalet|Originalot|Dateringen)/]
+        ],
+        "vasabibel-nt" => [["page", /\A\) \d+ \(\z/], ["page", /\A\d{1,3}\z/]]
+      }.freeze
+
+      # The first sentence after Lindqvist's introduction (class note).
+      INTRODUCTION_ENDS = { "vasabibel-nt" => "Förspråk på thet Nyia Testamentet ." }.freeze
 
       LIFE_YEARS = /\((\d{4})\s*[–-]\s*(\d{4})\)/
 
@@ -164,10 +194,13 @@ module Nabu
           urn: document_ref.id, language: LANGUAGE, title: Normalize.nfc(text.title.strip),
           canonical_path: document_ref.path, metadata: metadata(part, text)
         )
+        introduction = introduction_size(part, text)
         text.sentences.each_with_index do |sentence, sequence|
+          sentence_text = Normalize.nfc(sentence.text)
+          mark = sequence < introduction ? "introduction" : editorial_mark(part, sentence_text)
           document << Nabu::Passage.new(
             urn: "#{document_ref.id}:#{sentence.citation}", language: LANGUAGE,
-            text: Normalize.nfc(sentence.text), annotations: annotations(sentence), sequence: sequence
+            text: sentence_text, annotations: annotations(sentence, mark), sequence: sequence
           )
         end
         raise ParseError, "#{document_ref.path}: #{text.title.inspect} parsed to zero sentences" if document.empty?
@@ -179,8 +212,20 @@ module Nabu
 
       private
 
-      def annotations(sentence)
+      # How many sentences of +text+ precede its introduction's end (0 when
+      # the part has none or the anchor sentence is not there).
+      def introduction_size(part, text)
+        anchor = INTRODUCTION_ENDS[part] or return 0
+        text.sentences.index { |sentence| Normalize.nfc(sentence.text) == anchor } || 0
+      end
+
+      def editorial_mark(part, text)
+        EDITORIAL_MARKS.fetch(part, []).find { |_kind, pattern| text.match?(pattern) }&.first
+      end
+
+      def annotations(sentence, mark = nil)
         annotations = {}
+        annotations["editorial"] = mark if mark
         annotations["sentence_id"] = sentence.id if sentence.id
         annotations["page"] = sentence.page if sentence.page
         marginal = sentence.paragraph_attrs["marginal"].to_s.strip

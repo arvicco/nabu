@@ -2,6 +2,7 @@
 
 require "cgi"
 require_relative "source_read"
+require_relative "../query/gloss_mend"
 
 module Nabu
   module Adapters
@@ -219,10 +220,14 @@ module Nabu
       def build(key, html)
         headword = key.sub(HOMOGRAPH_DIGIT, "")
         headword = key if headword.empty?
+        text = body(html, key)
+        # A gloss still cut inside its leading note is read again from the
+        # article (the reader's own mend, Query::GlossMend), so every
+        # surface printing the stored gloss shows a meaning or nothing.
         Nabu::DictionaryEntry.new(
           entry_id: key, key_raw: key, language: LANGUAGE, headword: headword,
           headword_folded: Normalize.search_form(headword, language: LANGUAGE),
-          gloss: gloss(html), body: body(html, key)
+          gloss: Nabu::Query::GlossMend.mend(gloss(html), text), body: text
         )
       end
 
@@ -241,11 +246,36 @@ module Nabu
       def gloss(html)
         rest = html.sub(HEAD, "").gsub(SUPERSCRIPT, "")
         lines = rest.split(BREAK).map { |chunk| plain(chunk) }
-        first = lines.shift.to_s.sub(/\A[\s:—-]*\([^)]*\)/, "").strip.sub(VARIANT, "")
+        first = close_unclosed_note(lines.shift.to_s.sub(/\A[\s:—-]*\([^)]*\)/, "")).strip.sub(VARIANT, "")
         first = skip_bracket(first).sub(/\A[\s.:—-]+/, "")
         first = lines.first.to_s if first.empty? && lines.first.to_s.match?(SENSE_LABEL)
         candidate = trim(first.sub(SENSE_LABEL, ""))
         candidate.scan(/\p{L}/).size >= GLOSS_MIN_LETTERS ? candidate : nil
+      end
+
+      # A leading "(" note upstream never closes with ")" (24 articles):
+      # closed by a stray "]" (ābandhati "(ā + bandhati, … bandh] to bind
+      # to") the meaning follows that bracket; left open around a closed
+      # "[…]" (āluḷa "(adjective [from ā + luḷ] being in motion") it follows
+      # the last bracket. A note that closes, or has no bracket to end at,
+      # is left as it is.
+      def close_unclosed_note(text)
+        open = text.lstrip
+        return text unless open.start_with?("(")
+
+        depth = 0
+        open.each_char.with_index do |char, index|
+          case char
+          when ")" then return text
+          when "[" then depth += 1
+          when "]"
+            return open[(index + 1)..] if depth.zero?
+
+            depth -= 1
+          end
+        end
+        last = open.rindex("]")
+        last ? open[(last + 1)..] : text
       end
 
       # A leading [etymology] (brackets nest) removed.

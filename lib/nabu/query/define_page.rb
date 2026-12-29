@@ -31,7 +31,7 @@ module Nabu
         @page = {
           senses: page_senses(ids), citations: citations, crossrefs: page_crossrefs(ids),
           facets: page_facets(ids), editions: editions,
-          existing: page_existing(citations.values.flatten, editions)
+          existing: page_existing(citations, editions)
         }
         @etymons.prefetch(ids)
       end
@@ -108,23 +108,24 @@ module Nabu
           likes = slice.map { |work| Sequel.like(:urn, "#{work.gsub(/[%_]/) { |ch| "\\#{ch}" }}.%") }
           rows = @catalog[:documents].where(Sequel.|(*likes)).where(withdrawn: false).select_map(%i[urn language])
           slice.each do |work|
-            out[work] = rows.select { |urn, _| urn.start_with?("#{work}.") }
-                            .sort_by { |urn, language| [language == "eng" ? 1 : 0, urn] }
-                            .map(&:first)
+            out[work] = ordered_editions(rows.select { |urn, _| urn.start_with?("#{work}.") })
           end
         end
         out
       end
 
       # The live passage urns among every candidate the page's citations
-      # could resolve to (#resolve's candidates).
-      def page_existing(rows, editions)
-        candidates = rows.flat_map do |row|
+      # (+citations+, {entry id => rows in order}) could resolve to
+      # (#resolve's candidates, continuations read within each entry).
+      def page_existing(citations, editions)
+        candidates = citations.values.flat_map { |rows| with_previous(rows) }.flat_map do |row|
           work = row[:cts_work]
           next [] if work.nil? || row[:citation].nil?
 
           urns = editions.fetch(work, [])
-          candidate_forms(work, row[:citation]).flat_map { |form| urns.map { |urn| "#{urn}:#{form}" } }
+          candidate_forms(work, row[:citation], previous: row[:previous]).flat_map do |form|
+            urns.map { |urn| "#{urn}:#{form}" }
+          end
         end.uniq
         candidates.each_slice(URNS_PER_READ).with_object(Set.new) do |slice, out|
           @catalog[:passages].where(urn: slice, withdrawn: false).select_map(:urn).each { |urn| out << urn }

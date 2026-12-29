@@ -411,7 +411,7 @@ module Nabu
         return if witnesses.any? { |witness| base_match?(witness, base) }
 
         labels = witnesses.map(&:label).uniq
-        raise Error, "no witness matches --base #{base.inspect} — witnesses here: #{labels.join(', ')}"
+        raise Error, "no witness matches the base #{base.inspect} — witnesses here: #{labels.join(', ')}"
       end
 
       def base_match?(witness, base)

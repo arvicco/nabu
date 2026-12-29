@@ -206,6 +206,34 @@ class LectRulesTest < Minitest::Test
     end
   end
 
+  # The rea rules: a late text carrying a dialect gets goh:late composed
+  # with its dialect, a text with no stage the dialect alone. The dialect
+  # rule yields to the stage rule, so compiling it FIRST (one rule at a time,
+  # out of file order) no longer leaves a dialect-only row on a late text.
+  def test_the_rea_dialect_rule_never_takes_a_late_text_whatever_the_order
+    rules = Nabu::LectRules.load(RULES_PATH)
+    catalog = Nabu::Store.connect("sqlite::memory:")
+    Nabu::Store.migrate!(catalog)
+    rea = catalog[:sources].insert(slug: "rea", name: "ReA", adapter_class: "X", license_class: "attribution")
+    { "urn:t:rea:late" => { "language_stage" => "spätahd.", "dialect" => "alem." },
+      "urn:t:rea:plain" => { "language_stage" => "ahd.", "dialect" => "alem." } }.each do |urn, facets|
+      doc = catalog[:documents].insert(source_id: rea, urn: urn, language: "goh", content_sha256: "x")
+      facets.each { |facet, value| catalog[:document_facets].insert(document_id: doc, facet: facet, value: value) }
+    end
+    journal = Nabu::Store::LectJournal.connect("sqlite::memory:")
+    Nabu::Store::LectJournal.migrate!(journal)
+    %w[goh-rea-dialect goh-rea-stage goh-rea-late-alem].each do |id|
+      rules.apply!(rules.find(id), catalog: catalog, journal: journal)
+    end
+    lects = journal[:lect_assignments].to_h { |row| [row[:urn], row[:lect_id]] }
+    assert_equal({ "urn:t:rea:late" => "goh:late/alem", "urn:t:rea:plain" => "goh/alem" }, lects)
+    census = rules.census(rules.find("goh-rea-dialect"), catalog: catalog)
+    assert_equal({ ["alem.", "goh/alem"] => 1 }, census.matched, "the late text is not the dialect rule's")
+  ensure
+    journal&.disconnect
+    catalog&.disconnect
+  end
+
   # -- the compose kind (P59-2: eBL akk/lit — a register onto a stage) --------
 
   def test_a_compose_rule_refines_onto_stage_rows_in_place
@@ -461,6 +489,101 @@ class LectRulesTest < Minitest::Test
     end
     assert_includes akk_rules.find("madurai-cankam-old-tamil").map.keys, "புறநானூறு"
     assert_includes akk_rules.find("madurai-classics-old-tamil").map.keys, "திருக்குறள்"
+  end
+
+  # The Sefaria Talmud split by shelf: the Babylonian tractates stay on
+  # Middle Aramaic, the Jerusalem Talmud takes Jewish Palestinian Aramaic
+  # (the registry's arc:late note names it as jpa's corpus); the subshelf
+  # rule keeps the Targums only, the Palestinian (Jerusalem) Targum on jpa.
+  # Both rules must run in file order — subshelf first — so the re-cut
+  # subshelf rule hands its old Talmud rows over to the shelf rule.
+  def test_the_sefaria_talmud_rule_splits_bavli_from_yerushalmi
+    talmud = akk_rules.find("sefaria-arc-talmud") || flunk("the shipped rules file must carry sefaria-arc-talmud")
+    assert_equal [%w[sefaria], "arc", "shelf"], [talmud.sources, talmud.code, talmud.facet]
+    assert_equal({ "bavli" => "arc:mid", "bavli-minor" => "arc:mid", "yerushalmi" => "jpa" }, talmud.map)
+    subshelf = akk_rules.find("sefaria-arc-subshelf")
+    assert_equal({ "onkelos" => "arc:mid/jud", "targum-jonathan" => "arc:mid/jud",
+                   "targum-jerusalem" => "jpa", "aramaic-targum" => "arc:mid/jud" }, subshelf.map)
+    ids = akk_rules.rules.map(&:id)
+    assert_operator ids.index("sefaria-arc-subshelf"), :<, ids.index("sefaria-arc-talmud")
+  end
+
+  # Works staged onto Middle Tamil [700, 1600], work by work: the medieval
+  # grammars and lexicon, and the 8th–9th-century Āḻvār hymns. The first
+  # three Āḻvārs' Antātis and Tirumaḻicai's works (on the band's opening
+  # seam), Kāraikkāl Ammaiyār, the epics and the Peruṅkatai stay out.
+  MIDDLE_TAMIL_NEVER = /Mutaṟṟiruvantāti|Iraṇṭān|Mūṉṟān|Tiruccantaviruttam|Nāṉmukaṉ|Aṟputat|
+                        Tiruviraṭṭaimaṇimālai|Tiruvalaṅkāṭṭu|Cilap|Peruṅkatai|Kuṟaḷ|Tolkāppiyam/x
+
+  def test_the_middle_tamil_rules_stage_the_post_700_works
+    { "tamilex-middle-tamil" => ["tamilex", "tam-Latn", "ta:mid~latn", "certain"],
+      "tamilex-alvar-middle-tamil" => ["tamilex", "tam-Latn", "ta:mid~latn", "approximation"],
+      "madurai-middle-tamil" => ["madurai", "tam", "ta:mid", "certain"] }.each do |id, (source, code, target, tier)|
+      rule = akk_rules.find(id) || flunk("the shipped rules file must carry #{id}")
+      assert_equal [[source], code, "work", tier], [rule.sources, rule.code, rule.facet, rule.tier], id
+      assert_equal [target], rule.map.values.uniq, id
+      rule.map.each_key { |work| refute_match MIDDLE_TAMIL_NEVER, work, "#{id} must not stage #{work}" }
+    end
+    assert_includes akk_rules.find("tamilex-middle-tamil").map.keys, "Naṉṉūl Collatikāram"
+    assert_includes akk_rules.find("tamilex-alvar-middle-tamil").map.keys, "Tiruvāymoḻi"
+    assert_includes akk_rules.find("madurai-middle-tamil").map.keys, "நன்னூல்"
+  end
+
+  # The Prakrit kāvya and gāhā editions onto Māhārāṣṭrī, the Jain narrative
+  # and canon-commentary works onto Jain Māhārāṣṭrī — the per-work claim the
+  # registry's pmh note names for prakrit-texts and GRETIL. Svayambhū's
+  # Apabhraṃśa epic, the lexica and the metrical handbook are never mapped.
+  def test_the_prakrit_rules_stage_maharastri_work_by_work
+    targets = %w[pmh~latn pmh/jain~latn]
+    %w[prakrit-texts-maharastri prakrit-texts-maharastri-gaha prakrit-texts-jain-maharastri
+       prakrit-texts-jain-canon gretil-legacy-maharastri].each do |id|
+      rule = akk_rules.find(id) || flunk("the shipped rules file must carry #{id}")
+      assert_equal %w[pra-Latn work], [rule.code, rule.facet], id
+      rule.map.each_value { |lect| assert_includes targets, lect, id }
+      rule.map.each_key { |work| refute_match(/spaucaru|Dēśī|Pāiya|Prākr̥tapaiṅgalam/, work, id) }
+    end
+    assert_equal "pmh~latn", akk_rules.find("prakrit-texts-maharastri").map.fetch("Sattasaī")
+    assert_equal "pmh/jain~latn", akk_rules.find("prakrit-texts-jain-maharastri").map.fetch("Paümacariyaṁ")
+    assert_equal({ "halsatsu" => "pmh~latn", "hadhut_u" => "pmh/jain~latn" },
+                 akk_rules.find("gretil-legacy-maharastri").map)
+  end
+
+  # The dated documents a code's own anchor cannot reach by inference:
+  # Georgian stones inside Old Georgian's band (oge is a sister anchor of
+  # ka, not a stage) and BFM texts composed after Old French's close.
+  def test_the_dates_rules_for_old_georgian_and_middle_french_sit_inside_their_bands
+    { "georgian-old-georgian" => [%w[iip], "kat", "oge"],
+      "bfm-middle-french" => [%w[bfm], "fro", "frm"] }.each do |id, (sources, code, target)|
+      rule = akk_rules.find(id) || flunk("the shipped rules file must carry #{id}")
+      assert_equal ["dates", sources, code, target], [rule.kind, rule.sources, rule.code, rule.target], id
+    end
+    assert_equal registry.lect("oge").band, akk_rules.find("georgian-old-georgian").years
+    assert_equal [1331, 1600], akk_rules.find("bfm-middle-french").years,
+                 "a text dated on the 1330 seam stays Old French"
+  end
+
+  # The Saga Corpus's sagas composed before Old Icelandic's close (1350)
+  # take isl:old work by work; the post-classical sagas and þættir (the
+  # 14th–15th-century Bárðar, Fljótsdæla, Víglundar, Króka-Refs …) and
+  # the mixed þættir collection stay bare isl.
+  def test_the_saga_corpus_rule_stages_the_classical_sagas_onto_old_icelandic
+    rule = akk_rules.find("saga-corpus-old-icelandic") ||
+           flunk("the shipped rules file must carry saga-corpus-old-icelandic")
+    assert_equal [%w[saga-corpus], "isl", "work", "approximation"], [rule.sources, rule.code, rule.facet, rule.tier]
+    assert_equal ["isl:old"], rule.map.values.uniq
+    ["Brennu-Njáls saga", "Egils saga Skalla-Grímssonar", "Laxdæla saga", "Heimskringla"].each do |work|
+      assert_includes rule.map.keys, work
+    end
+    rule.map.each_key do |work|
+      refute_match(/Bárðar|Fljótsdæla|Víglundar|Króka-Refs|Gunnars saga|Jökuls|Íslendinga þættir/, work)
+    end
+  end
+
+  def test_the_memo_rule_puts_the_norwegian_authored_novels_on_dano_norwegian
+    rule = akk_rules.find("memo-norwegian-authors") || flunk("the shipped rules file must carry memo-norwegian-authors")
+    assert_equal [%w[memo], "da", "author_nationality", "approximation"],
+                 [rule.sources, rule.code, rule.facet, rule.tier]
+    assert_equal({ "Norwegian" => "nb:dano" }, rule.map)
   end
 
   private

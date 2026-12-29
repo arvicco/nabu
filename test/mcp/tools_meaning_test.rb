@@ -61,7 +61,7 @@ module MCP
       sarru = heads.find { |hw| hw.fetch("headword") == "šarru" }
       assert_equal({ "headword" => "šarru", "language" => "akk", "tier" => "defined", "gloss" => "king",
                      "urn" => "urn:nabu:dict:oracc-rinap-rinap5-akk:x000002600",
-                     "dictionaries" => ["oracc-rinap-rinap5-akk"] }, sarru)
+                     "dictionaries" => ["oracc-rinap-rinap5-akk"], "written" => %w[LUGAL LUGAL.ME] }, sarru)
       assert_equal 3, answer.fetch("total")
       assert_equal 2, answer.fetch("searched"), "the restricted shelf is out of scope by default"
       assert_equal %w[abbott-smith oracc-rinap-rinap5-akk],

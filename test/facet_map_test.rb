@@ -125,6 +125,16 @@ class FacetMapTest < Minitest::Test
     assert_equal({ "dedr" => "dedr" }, map.entry_fields_for("tamilex-lexicon"))
   end
 
+  # The Prakrit editions carry no facet of their own; the lect rules stage
+  # them work by work, so their work keys project: prakrit-texts' title,
+  # GRETIL's own text id.
+  def test_shipped_config_projects_the_prakrit_work_keys
+    map = Nabu::FacetMap.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "facet_map.yml"))
+    assert_equal({ "title" => "work" }, map.fields_for("prakrit-texts"))
+    assert_equal({ "work" => "work" }, map.fields_for("gretil-legacy"))
+    assert_equal({ "work_title" => "work" }, map.fields_for("saga-corpus"), "the sagas, staged work by work")
+  end
+
   def test_blank_or_empty_entry_fields_are_config_errors
     assert_raises(Nabu::FacetMap::ConfigError) do
       build("sources" => { "edrdg" => { "entry_fields" => { "field" => "" } } })

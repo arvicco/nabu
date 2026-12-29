@@ -587,6 +587,33 @@ class ReconstructTransferCommandTest < Minitest::Test
     refute_match(/recorded the licence grant/, again, "a second receive records nothing twice")
   end
 
+  # A drill into a scratch tree (--root): the enable step of a private
+  # grant-gated source reads the RECEIVING tree's grants — the one the copy
+  # just wrote — never the grants of the checkout the command runs from.
+  def test_a_root_receive_enables_against_the_receiving_trees_grants
+    crawl_on_box_a
+    grant_rail_on_box_a
+    File.write(@config.sources_path, GRANTED_RAIL.sub("  grant_required: true\n",
+                                                      "  grant_required: true\n  availability: blocked\n"))
+    export
+    FileUtils.rm_f(@config.grants_path) # the running checkout holds no grant of its own
+
+    out, err, status = with_stdin_not_a_tty { receive }
+    assert_nil status, err
+    assert granted_on?(@box_b)
+    assert_match(/rail: grant already acknowledged — enabling/, out)
+    refute_match(/fetch requires a GRANT/, out + err.to_s)
+    refute_path_exists @config.grants_path, "nothing is written into the running checkout's instance"
+  end
+
+  def with_stdin_not_a_tty
+    original = $stdin
+    $stdin = StringIO.new("")
+    yield
+  ensure
+    $stdin = original
+  end
+
   # --- the whole library, received in one command ----------------------------
 
   # Box A as a whole library: the crawl tree with an attic inside it, the
@@ -808,13 +835,60 @@ class ReconstructTransferCommandTest < Minitest::Test
     refute_match(/^presence: 2 live sources/, out)
   end
 
-  def test_a_whole_receive_refuses_a_record_of_the_combined_set
-    crawl_on_box_a
-    on_box(@box_a) { run_cli(["reconstruct", "backupset", "--export", @drive, "--no-sizes"]) }
+  # --- the combined set: one command, its attic-only entries after ----------
 
-    _out, err, status = receive_whole
+  # Box A's combined set: the instance, the rail crawl tree and the attic
+  # of a source whose tree is re-synced, not carried.
+  def combined_set_on_box_a
+    crawl_on_box_a
+    File.write(@config.sources_path, "rail:\n  adapter: #{TransferCommandCrawlAdapter.name}\n  wired: true\n" \
+                                     "other:\n  adapter: TestAdapter\n  wired: true\n")
+    FileUtils.mkdir_p(File.join(@box_a, "canonical", "other", ".attic"))
+    File.write(File.join(@box_a, "canonical", "other", ".attic", "gone.xml"), "<gone/>")
+    on_box(@box_a) { run_cli(["reconstruct", "backupset", "--export", @drive, "--no-sizes"]) }
+  end
+
+  def test_the_combined_set_export_names_the_receive_never_a_typed_rsync
+    out, err, status = combined_set_on_box_a
+    assert_nil status, err
+    assert_includes out, "`bin/nabu reconstruct receive`"
+    assert_includes out, "`bin/nabu reconstruct receive --attics`"
+    refute_includes out, "rsync -a", "the combined set is restored by its own command"
+  end
+
+  # The combined set comes in by one command into a fresh clone, its
+  # attic-only entries aside (a restored attic alone would make the
+  # source's directory non-empty, and its first fetch wants an empty one);
+  # after the source's first sync, `--attics` brings them.
+  def test_the_combined_set_is_received_in_one_command_with_its_attics_after
+    combined_set_on_box_a
+    out, err, status = receive_whole
+    assert_nil status, err
+    %w[local canonical/rail].each do |rel|
+      assert_equal Manifest.digest(File.join(@drive, rel)), Manifest.digest(File.join(@box_b, rel)), rel
+    end
+    refute_path_exists File.join(@box_b, "canonical", "other"), "the attic-only entry waits"
+    assert_path_exists File.join(@box_b, "reconstruction-manifest.yml"), "the record lands beside db/"
+    assert_match(/the combined set, its attic-only entries aside, from .* into #{Regexp.escape(@box_b)}/, out)
+    assert_includes out, "bin/nabu reconstruct receive #{@drive} --attics"
+
+    _out, err, status = receive_whole("--attics")
+    assert_equal 1, status, "an attic before its source's first sync is refused"
+    assert_match(/other has no tree here yet — sync it first/, err)
+
+    FileUtils.mkdir_p(File.join(@box_b, "canonical", "other"))
+    File.write(File.join(@box_b, "canonical", "other", "a.txt"), "synced")
+    out, err, status = receive_whole("--attics")
+    assert_nil status, err
+    assert_equal "<gone/>", File.read(File.join(@box_b, "canonical", "other", ".attic", "gone.xml"))
+    assert_includes out, "bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict"
+  end
+
+  def test_attics_is_refused_for_a_whole_copy_and_a_scope
+    whole_library_on_box_a
+    export_whole
+    _out, err, status = receive_whole("--attics")
     assert_equal 1, status
-    assert_match(/the record at .* is the combined set, not the whole library — receive part of it with --scope/, err)
-    refute_path_exists tree(@box_b)
+    assert_match(/--attics takes the attic-only entries of a combined set/, err)
   end
 end

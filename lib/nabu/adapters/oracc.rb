@@ -564,6 +564,33 @@ module Nabu
         document_refs(workdir).each(&block)
       end
 
+      # The base attic overlay, plus the MOVE rule: Oracc addresses carry
+      # the project, so a tablet upstream moves from project A to B leaves
+      # A's copy in the attic under A's address while B's loads live — the
+      # one text twice. An attic tablet whose P- or Q-number another
+      # project holds live with the IDENTICAL text (passage by passage) is
+      # that move: it goes to +on_superseded+, as a live-wins duplicate
+      # does. A different text under the same number is A's own edition
+      # (two projects may edit one tablet — the reason for DEFERS_TO) and
+      # stays a retained document; X-numbers are project-local and never
+      # compared. Census of the held tree, 2026-12-28: 15 attic tablets, no
+      # move among them.
+      def discover_with_attic(workdir, on_superseded: nil, &block)
+        return enum_for(:discover_with_attic, workdir, on_superseded: on_superseded) unless block
+
+        live = Hash.new { |hash, id| hash[id] = [] }
+        super do |ref|
+          if !ref.metadata[RETAINED_KEY]
+            live[ref.id.split(":").last] << ref
+            yield ref
+          elsif moved_copy?(ref, live)
+            on_superseded&.call(ref)
+          else
+            yield ref
+          end
+        end
+      end
+
       # P11-7 discovery census: per in-scope project whose tree is present,
       # count the 0-byte catalog-only skeletons discover skips (skipped-by-rule)
       # and flag any project whose tree exists but yields NO corpusjson at all
@@ -874,6 +901,25 @@ module Nabu
         counts = "#{counts}, #{empty} catalog-only (empty)" if empty.positive?
         deferred = deferred_count(files, deferred_ids(workdir, project))
         deferred.positive? ? "#{counts}, #{deferred} deferred to #{DEFERS_TO[project].join('+')}" : counts
+      end
+
+      # The move rule (#discover_with_attic): +ref+, an attic tablet, has a
+      # live twin in another project whose passages carry the same texts.
+      def moved_copy?(ref, live)
+        id = ref.id.split(":").last
+        return false if id.start_with?("X") || id.end_with?("-en")
+
+        twins = live[id].reject { |twin| twin.metadata["project"] == ref.metadata["project"] }
+        return false if twins.empty?
+
+        texts = passage_texts(ref) or return false
+        twins.any? { |twin| passage_texts(twin) == texts }
+      end
+
+      def passage_texts(ref)
+        parse(ref).passages.map(&:text)
+      rescue Nabu::ParseError, Nabu::DocumentSkipped
+        nil
       end
 
       def document_refs(workdir)

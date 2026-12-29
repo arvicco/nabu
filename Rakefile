@@ -488,6 +488,57 @@ namespace :scrub do
   end
 end
 
+# The census of passages of extreme length (Store::PassageLengths): per
+# source, then the longest by urn. Read-only; CATALOG=path reads another
+# catalogue. One pass over the passages table, about three minutes on the
+# full library.
+namespace :passages do
+  desc "Census of live passages of [threshold] characters or more (default 100,000): per source, longest (read-only)"
+  task :lengths, [:threshold] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    threshold = Integer(args[:threshold] || Nabu::Store::PassageLengths::THRESHOLD)
+    catalog_path = ENV.fetch("CATALOG") { Nabu::Config.load.catalog_path }
+    abort "passages:lengths — no catalog at #{catalog_path}" unless File.file?(catalog_path)
+
+    catalog = Nabu::Store.connect(catalog_path, readonly: true)
+    puts Nabu::Ops::PassageLengthCensus.new(catalog: catalog, threshold: threshold).report
+  rescue ArgumentError => e
+    abort "passages:lengths — #{e.message}"
+  ensure
+    catalog&.disconnect
+  end
+end
+
+# The one-time backfill of the edited-file attic rule (architecture §8,
+# GitFetch::EditKeeper): every edit the source's clone merged since its last
+# commit before SINCE is checked, and the old version of a file whose edit
+# dropped a document goes to the attic. Writes canonical/<slug>/.attic only,
+# under the source's fetch lock; the document returns at the source's next
+# load (`bin/nabu sync <slug> --parse-only`). Idempotent.
+namespace :attic do
+  desc "Keep in the attic the old version of every file an edit emptied of its document since SINCE (a date)"
+  task :keep_edits, %i[slug since] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    slug = args[:slug] or abort 'usage: rake "attic:keep_edits[slug,YYYY-MM-DD]"'
+    since = args[:since] or abort 'usage: rake "attic:keep_edits[slug,YYYY-MM-DD]"'
+    config = Nabu::Config.load
+    entry = Nabu::SourceRegistry.load(config.sources_path)[slug] or abort "attic: unknown source #{slug}"
+    adapter = entry.build_adapter
+    abort "attic: #{slug} declares no edit check (Adapter#edit_keeper)" unless adapter.edit_keeper
+    kept = Nabu::FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) do
+      adapter.keep_vanished_edits!(config.source_workdir(slug), since: since)
+    end
+    puts "attic: #{slug}: kept #{kept.size} edited file(s) whose document vanished since #{since}"
+    kept.each { |rel| puts "  #{rel}" }
+  rescue Nabu::Error => e
+    abort e.message
+  end
+end
+
 # The clarify lane (nabu_clarify's title index) re-derived standalone over
 # the live catalog — a STAGE re-derive (the reconcile_stages! path the
 # incremental rebuild takes), never a full reindex: it reads only names
@@ -803,6 +854,42 @@ namespace :census do
     else
       abort "census:check found #{findings.size} unstamped era-bound literal(s)"
     end
+  end
+
+  desc "Read-only: each held Wikisource source's pages against its own census in canonical/ (short = exit 1)"
+  task :wikisource do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    config = Nabu::Config.load
+    slugs = Nabu::SourceRegistry.load(config.sources_path).each_source.select do |entry|
+      klass = Object.const_get(entry.adapter_class_name)
+      klass.name.include?("Wikisource") ||
+        (klass.const_defined?(:API_URL) && klass::API_URL.to_s.include?("wikisource.org"))
+    rescue NameError
+      false
+    end.map(&:slug)
+    # CANONICAL=/path reads another checkout's canonical/ (a worktree
+    # checking the main checkout's held tree).
+    canonical = ENV.fetch("CANONICAL", config.canonical_dir)
+    registry = Nabu::SourceRegistry.load(config.sources_path)
+    bodies = slugs.filter_map do |slug|
+      klass = Object.const_get(registry[slug].adapter_class_name)
+      [slug, klass::BODY] if klass.const_defined?(:BODY) && klass::BODY.is_a?(Range)
+    end.to_h
+    rows = Nabu::Ops::WikisourceCensusCheck.new(canonical_dir: canonical, slugs: slugs, bodies: bodies).rows
+    rows.each do |row|
+      detail = if row.census
+                 "#{row.held} page file(s); #{row.census}: #{row.census_count} entr(ies), #{row.missing.size} missing"
+               else
+                 "#{row.held} page file(s); no census file; largest #{Nabu::Ops::WikisourceCensusCheck::BATCH}-page " \
+                   "run #{row.largest_batch_bytes} bytes of wikitext"
+               end
+      puts "#{row.verdict.to_s.upcase.ljust(9)} #{row.slug}: #{detail}"
+      row.missing.first(10).each { |title| puts "    missing: #{title}" }
+    end
+    short = rows.select { |row| row.verdict == :short }
+    abort "census:wikisource: #{short.size} source(s) short: #{short.map(&:slug).join(', ')}" unless short.empty?
   end
 end
 
@@ -1834,15 +1921,42 @@ namespace :builders do
          "language mix #{summary.lemma_rollups.mix_rows} docs"
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
+    puts "  lemma totals #{summary.lemma_totals || 'n/a (no lemma-frequency table)'} rows"
     puts "  #{Nabu::Query::FormTables.summary_line(summary.form_tables)}"
     puts "  #{Nabu::Store::CenturyWords.report_line(summary.century_words)}"
     puts "  #{Nabu::Store::CenturyTermWords.report_line(summary.century_terms)}"
+    puts "  #{Nabu::Store::SourceWords.report_line(summary.source_words)}" if summary.source_words
     puts "  #{Nabu::Store::PassageStrata.report_line(summary.passage_strata)}"
     puts "  #{Nabu::Store::SignSearch.report_line(summary.sign_search)}"
+    puts "  #{Nabu::Store::FindspotTexts.report_line(summary.findspot_texts)}"
     failures = Nabu::Ops::BuilderRefresh.failures(summary)
     abort "builders:refresh: #{failures.size} stage(s) did not write — #{failures.join('; ')}" if failures.any?
   ensure
     catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # The gold and silver lemma totals alone (Store::LemmaFrequencies
+  # totals): one row per language and tier, re-summed from the live index's
+  # frequency table, which `vocab`, the language cards and the `list` census
+  # read instead of summing that table at each call. No rebuild, no stamp
+  # moved; a fulltext without the table answers from the sum as before.
+  # Timed into the ledger like a builder stage.
+  desc "Re-sum the gold and silver lemma totals per language from the index's frequency table (no rebuild)"
+  task :lemma_totals do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    rows = Nabu::Ops::BuilderRefresh.lemma_totals!(config.fulltext_path)
+    seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+    abort "builders:lemma_totals: the index carries no lemma-frequency table" if rows.nil?
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "lemma totals",
+                                              seconds: seconds, rows: rows)
+    puts "builders:lemma_totals — #{rows} language and tier rows in #{seconds.round(1)}s"
+  ensure
     ledger&.disconnect
   end
 
@@ -1896,6 +2010,35 @@ namespace :builders do
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "century terms",
                                               seconds: summary.seconds, rows: summary.rows)
     puts Nabu::Store::CenturyTermWords.report_line(summary)
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
+  # Each source's words per language and the copies the word commands
+  # count once, alone (Store::SourceWords): what `freq`, `collocates
+  # --words` and `entity` take a language's exact size and their copies
+  # from. Reads the index's size record by the tier runs' id ranges (run
+  # rake builders:tier_runs first when passages were filed since). Applies
+  # pending migrations first (083 creates the tables). Timed into the
+  # ledger like a builder stage.
+  desc "Count each source's words per language and the copies of one text (freq, collocates --words, entity)"
+  task :source_words do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "source words")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    summary = Nabu::Store::SourceWords.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+    abort Nabu::Store::SourceWords.report_line(summary) if summary.problem
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "source words",
+                                              seconds: summary.seconds, rows: summary.rows)
+    puts Nabu::Store::SourceWords.report_line(summary)
   ensure
     catalog&.disconnect
     ledger&.disconnect
@@ -1999,19 +2142,54 @@ namespace :builders do
     ledger&.disconnect
   end
 
+  # The distinct findspot texts of the id-less documents alone
+  # (Store::FindspotTexts): what `nabu place NAME`'s unlinked tail reads.
+  # Replaces the table in one step, waiting on a locked catalogue. Applies
+  # pending migrations first (082 creates the tables). Timed into the
+  # ledger like a builder stage.
+  desc "Re-derive the findspot texts (the distinct findspots of id-less documents: the place card's unlinked tail)"
+  task :findspot_texts do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    $stdout.sync = true
+    config = Nabu::Config.load
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # the house busy timeout
+    Nabu::Store.migrate!(catalog)
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "findspot texts")
+    puts "  the last build took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
+    builder = Nabu::Store::FindspotTexts
+    summary = builder.rebuild!(catalog: catalog)
+    abort builder.report_line(summary) if summary.nil?
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "findspot texts",
+                                              seconds: summary.seconds, rows: summary.rows)
+    puts builder.report_line(summary)
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
   # The precompiled form tables behind define's Sanskrit and Latin
   # fallbacks (Query::FormTables) alone — no catalog read, no rebuild:
   # each lane is parsed from its canonical file (nabu-data's form-lemma
   # CSV, the LiLa Turtle dump) into db/form-tables.sqlite3. A fresh lane
   # is kept; [force] rebuilds both.
-  desc "Build define's precompiled Sanskrit and Latin form tables from canonical ([force] rebuilds fresh lanes)"
+  desc "Build the precompiled form tables (define's Sanskrit, Latin and Tibetan; the published Greek, " \
+       "Old Norse and Old Irish form–lemma tables) from canonical ([force] rebuilds fresh lanes)"
   task :form_tables, [:mode] do |_task, args|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
     puts "builders:form_tables → #{config.form_tables_path}"
+    force = args[:mode] == "force"
     result = Nabu::Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: config.canonical_dir,
-                                             force: args[:mode] == "force")
+                                             force: force)
+    # The published Greek, Old Norse and Old Irish form–lemma tables
+    # (Query::PublishedFormLemma) ride the same file and the same task.
+    result = result.merge(Nabu::Query::PublishedFormLemma.ensure!(path: config.form_tables_path,
+                                                                  canonical_dir: config.canonical_dir, force: force))
     puts "builders:form_tables done — #{Nabu::Query::FormTables.summary_line(result)}"
   end
 
@@ -2151,6 +2329,30 @@ namespace :builders do
     catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
     rows = Nabu::Store::TimelineBuilder::PassageDates.refresh_source!(catalog: catalog, slug: args[:slug])
     puts "builders:passage_dates #{args[:slug]} — #{rows} passage date rows"
+  ensure
+    catalog&.disconnect
+  end
+
+  # The document-grain twin: one source's catalog-metadata date and place
+  # rows (Store::TimelineBuilder::MetadataDates.refresh_source! — the
+  # post-sync seam), for a repair-rule change over metadata the catalog
+  # already holds. Prints the rows written and any range refused as
+  # reversed.
+  desc "Re-project ONE source's document dates and places from the loaded metadata (TimelineBuilder::MetadataDates)"
+  task :metadata_dates, [:slug] do |_task, args|
+    abort "usage: rake builders:metadata_dates[SLUG]" if args[:slug].to_s.strip.empty?
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    dates = Nabu::Store::TimelineBuilder::MetadataDates
+    rows = Nabu::Store::BuilderWrite.write!(catalog, builder: "timeline") do
+      written = dates.refresh_source!(catalog: catalog, slug: args[:slug], canonical_dir: config.canonical_dir)
+      Nabu::Store::DateCensus.refresh_sources!(catalog: catalog, slugs: [args[:slug]])
+      written
+    end
+    refused = dates.reversed_refused.fetch(args[:slug], 0)
+    puts "builders:metadata_dates #{args[:slug]} — #{rows} axis rows, #{refused} reversed ranges refused"
   ensure
     catalog&.disconnect
   end
@@ -2488,11 +2690,16 @@ namespace :trickle do
     config = Nabu::Config.load
     index = Nabu::Ops::RunRoster.index_reader(fulltext_path: config.fulltext_path, catalog_path: config.catalog_path)
     documents = Nabu::Ops::RunRoster.documents_reader(catalog_path: config.catalog_path)
-    roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
+    registry = Nabu::SourceRegistry.load(config.sources_path)
+    refreshes = Nabu::Ops::RunRoster.refresh_reader(fulltext_path: config.fulltext_path,
+                                                    catalog_path: config.catalog_path, registry: registry)
+    roster = Nabu::Ops::RunRoster.new(registry: registry,
                                       canonical_dir: config.canonical_dir, local_dir: config.local_dir,
                                       ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path), index_state: index,
-                                      documents: documents)
+                                      documents: documents, refreshes: refreshes)
     print Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width)
+    print Nabu::Ops::RunRoster.off_rail_block(roster.off_rail)
+    print Nabu::Ops::RunRoster.refresh_block(roster.refreshes)
   end
 end
 

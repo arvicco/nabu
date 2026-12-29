@@ -21,6 +21,13 @@ module MCP
 
     PROJECT_ROOT = File.expand_path("../..", __dir__)
 
+    # A hang guard, not a speed budget: the child boots the bundle and the
+    # library before it answers (a few seconds on a quiet box, several
+    # times that while the parallel suite and other runs load it). What
+    # the test asserts is the exchange and the clean exit; the guard only
+    # keeps a child that never answers from holding the suite.
+    HANG_GUARD_SECONDS = 180
+
     # Build a real on-disk fixture corpus (catalog + FTS index) under +dir+ and
     # a nabu.yml pointing at it, then hand back the config path the child reads
     # via NABU_CONFIG. Mirrors the query-test rig, but to files, not :memory:.
@@ -64,7 +71,7 @@ module MCP
 
         stdout_lines = []
         status = nil
-        Timeout.timeout(30) do
+        Timeout.timeout(HANG_GUARD_SECONDS) do
           Open3.popen3({ "NABU_CONFIG" => config_path }, "bundle", "exec", "bin/nabu", "mcp",
                        chdir: PROJECT_ROOT) do |stdin, stdout, _stderr, wait_thread|
             # initialize → one response line

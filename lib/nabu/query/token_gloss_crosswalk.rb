@@ -78,15 +78,16 @@ module Nabu
       end
 
       # The crosswalked gloss for +token+ of +source+ (+language+ = its
-      # passage language, the fold key), or nil.
-      def gloss(token, source:, language:)
+      # passage language, the fold key; +urn+ its passage, which decides
+      # whether a rule join may read a homograph — EtcbcLexemeJoin), or nil.
+      def gloss(token, source:, language:, urn: nil)
         row = ROWS[source]
         return nil unless row && token.is_a?(Hash)
 
         lex = token[row.key]
         consonantal = token[row.lemma_key]
         return nil unless lex.is_a?(String) && !lex.empty? && consonantal.is_a?(String)
-        return joined(row, token, consonantal, language) if row.join
+        return joined(row, token, consonantal, language, urn) if row.join
 
         lang = LANGUAGE_BY_NAME.fetch(token[row.lang_key], token["lang"])
         @memo.fetch([row.target, lex, lang]) do |key|
@@ -98,10 +99,12 @@ module Nabu
 
       # A rule-joined row: memoized per (lexeme, part of speech); the rule
       # reads the target passages attesting the consonantal lexeme.
-      def joined(row, token, consonantal, language)
-        @memo.fetch([row.target, token[row.key], token["sp"]]) do |key|
+      def joined(row, token, consonantal, language, urn)
+        homographs = row.join.homographs?(urn)
+        @memo.fetch([row.target, token[row.key], token["sp"], homographs]) do |key|
           folded = Normalize.search_form(consonantal, language: language)
-          @memo[key] = row.join.gloss(token, ->(&block) { read_every_target_batch?(row, consonantal, folded, &block) })
+          batches = ->(&block) { read_every_target_batch?(row, consonantal, folded, &block) }
+          @memo[key] = row.join.gloss(token, batches, homographs: homographs)
         end
       end
 

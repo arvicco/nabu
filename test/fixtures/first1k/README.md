@@ -100,6 +100,8 @@ upstream commit `03776b39f4047c5cff06f5296fae4b2bae4b08fb`):
 | `tlg2959/tlg002/tlg2959.tlg002.opp-ger1.xml` | 28,202 | Bonwetsch's German Methodius, `div[@type="edition"]` (the edition-typed fallback) → language `deu` |
 | `tlg0643/__cts__.xml`, `tlg0643/opp002/__cts__.xml` | 173 / 875 | Anonymus Londinensis metadata |
 | `tlg0643/opp002/tlg0643.opp002.1st1K-lat1.xml` | 6,512 | Diels' Latin epimetrum, `div[@type="commentary"]` — apparatus, skipped at discover and censused |
+| `tlg0643/tlg001/__cts__.xml`, `tlg0643/tlg001/tlg0643.tlg001.1st1K-grc2.xml` | 2,901 / 5,723 | the Iatrica's Greek sigla (copied 2026-12-28 from the held snapshot, upstream commit `7d1ceb0`): a commentary-typed body the work catalogue types `ti:commentary` — Greek apparatus, skipped at discover and censused |
+| `tlg3129/__cts__.xml`, `tlg3129/ogl001/__cts__.xml`, `tlg3129/ogl001/tlg3129.ogl001.1st1K-grc1.xml` | 166 / 669 / 18,917 | Theophylact's notes on Cyril (same snapshot): a commentary-typed body the catalogue types `ti:edition` — the commentary is the work, parsed with the commentary div as the citation root |
 
 ## Edition-coverage sample (`versions/`)
 
@@ -114,3 +116,13 @@ does not load.
   `1st1K-grc2` (Ross, 1964) cites the two works as books `1` and `2`;
   `1st1K-grc1` (Bekker, 1837) as `priora` and `posteriora`. Kept: grc2
   book 1, grc1 book priora, each to its first part and first chapter.
+
+## The page-split sample (`pages/`)
+
+`pages/tlg2371.tlg001.1st1K-grc1.xml` — the *Chronicon Paschale*
+(Dindorf, Bonn 1832), retrieved 2026-12-28 from the canonical snapshot
+at commit 7d1ceb0a. Its refsDecl declares one level, the chapter, and
+chapter 2 runs over 734 of Dindorf's pages (1.4 million characters) in
+the full file; the edition's pages are its `<pb n="…"/>` marks. Kept:
+the header whole, chapter 1 to its first paragraphs on page 3, chapter 2
+over pages 32-35. Outside `greekLit/`, so discovery never meets it.

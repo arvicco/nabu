@@ -72,8 +72,10 @@ module Nabu
       BR_MARK = "\u0002"
       HEADING_MARK = "\u0003"
 
-      HEADING = /\A(={2,6})\s*(.*?)\s*\1\s*\z/
-      HEADING_LINE = /^(={2,6}[^\n]*={2,6})[ \t]*$/
+      # Every MediaWiki heading level, "=Act=" (level 1, sl dramas write
+      # their acts so) to "======x======"; a heading's text is never one.
+      HEADING = /\A(={1,6})\s*(.*?)\s*\1\s*\z/
+      HEADING_LINE = /^(={1,6}[^\n]*={1,6})[ \t]*$/
 
       MEDIA_PREFIX = /\[\[\s*(?:category|kategorija|категорија|категория|file|image|slika|datoteka|
                        датотека|слика|файл|изображение|media)\s*:/xi
@@ -235,7 +237,7 @@ module Nabu
       def mark_verse_containers(body)
         # A <br> inside a heading line is the heading's own layout (sl
         # chapter titles), never a verse break.
-        text = body.gsub(/^(={2,6}.*={2,6})[ \t]*$/) { ::Regexp.last_match(1).gsub(%r{\s*</?br\s*/?>\s*}i, " ") }
+        text = body.gsub(/^(={1,6}.*={1,6})[ \t]*$/) { ::Regexp.last_match(1).gsub(%r{\s*</?br\s*/?>\s*}i, " ") }
         text = text.gsub(/<poem[^>]*>/i, "\n#{VERSE_START}\n").gsub(%r{</poem>}i, "\n#{VERSE_END}\n")
         # A centered line heads what follows; a TRAILING one (a letter's
         # signature, nothing but links/templates/markup after it) is text.

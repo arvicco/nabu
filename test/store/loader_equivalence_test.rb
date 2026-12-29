@@ -93,7 +93,19 @@ module Store
     # Hymn 13 eng2, 2 John eng2) gain a "translator" metadata key; the
     # originals, every passage and every id are unchanged, and both grains
     # still agree byte for byte.
-    FIXTURE_DIGEST = "9dc6a589ec3b3bca0149f76882f7bd93994336b07a30d21d65001f3dd52a478b"
+    # Re-taken again for two parse changes, no loader change: the index
+    # form joins a word an editor's bracket splits (Normalize.join_split_words
+    # — 62 passages of the ud and torot treebanks, Egyptian, Hittite,
+    # Akkadian, Phrygian, Old Occitan and Old East Slavic and Old Church
+    # Slavonic, change text_normalized and text_search only), and the
+    # Tundra Nenets treebank keeps its pause transcriptions (20 passages gain
+    # a "p_text" annotation). A row-by-row dump against the commit before
+    # shows no other difference, and both grains still agree byte for byte.
+    # Re-taken again when the join was narrowed: a round group joins only
+    # when letters follow its closing parenthesis, so a group at a word's
+    # end stays a token of its own (52 of those passages now differ from
+    # before the join, 10 are back as they were; both grains still agree).
+    FIXTURE_DIGEST = "16e4c93cc9563f06f71e6b5ae57b8b2a6357efaf8eaa2d98a6c60238ea6f4471"
     WALK_DIGEST = "1829fe2ffc6de3b33c14cd34a909bad6964d17c3c781f40bde5477685d3ba2cf"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains

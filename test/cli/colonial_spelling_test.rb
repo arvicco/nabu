@@ -74,7 +74,8 @@ class ColonialSpellingCliTest < Minitest::Test
       out, _err, status = run_cli(["search", "oher tzih", "--source", "popolwuj", "--limit", "20"])
       assert_nil status
       assert_match(/^urn:nabu:popolwuj:ximenez:p01 \[quc\]  · open$/, out)
-      assert_match(/^  in standard letters: .*OHER\W*Tzih varal Quiche vbi\.$/, out,
+      # Each matched word carries its own mark, the Parra-letter word too.
+      assert_match(/^  in standard letters: ARE V XE ⟪OHER⟫ ⟪Tzih⟫ varal Quiche vbi\.$/, out,
                    "the hit spells the Parra letters out")
       assert_match(/(?i)are\W*[uv]\W*xe\W*oher\W*tzih/, out)
     end

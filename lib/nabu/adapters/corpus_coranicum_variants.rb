@@ -79,7 +79,8 @@ module Nabu
     # == Text
     #
     # The verse passage = the reader's readings of that verse in file order,
-    # "; "-joined, each reading its words' transliterations single-space
+    # "; "-joined, a reading several items record alike printed once (the
+    # readings annotation keeps every item), each reading its words' transliterations single-space
     # joined (upstream's "…" = the word unchanged, its "|" = alternatives
     # one source gives — both verbatim). The project's DMG-style
     # transliteration (ʾ ʿ ā ī ū ḥ ḫ ḏ ṯ ǧ š ṣ ḍ ṭ ẓ ġ), never rendered into
@@ -276,9 +277,20 @@ module Nabu
           with = (ascribed.fetch(item.id) - [reader]).map { |other| "reader-#{other}" }
           with.empty? ? { "id" => item.id } : { "id" => item.id, "with" => with }
         end
-        text = items.map { |item| item.words.map(&:form).join(" ") }.join("; ")
-        Nabu::Passage.new(urn: "#{doc_urn}:#{sura}.#{verse}", language: LANGUAGE, text: Normalize.nfc(text),
+        Nabu::Passage.new(urn: "#{doc_urn}:#{sura}.#{verse}", language: LANGUAGE,
+                          text: Normalize.nfc(passage_text(items)),
                           annotations: { "tokens" => tokens, "readings" => readings }, sequence: sequence)
+      end
+
+      # The verse's readings "; "-joined, each reading printed once: several
+      # items often record the same reading of the same words (the
+      # database's entries from different sources — "kufuʾan" four times
+      # for Nāfiʿ at 112:4), and every item id still rides the readings
+      # annotation. Two readings are the same when they touch the same
+      # words with the same forms.
+      def passage_text(items)
+        items.uniq { |item| item.words.map { |word| [word.key, word.form] } }
+             .map { |item| item.words.map(&:form).join(" ") }.join("; ")
       end
     end
   end

@@ -55,9 +55,20 @@ module Query
     def test_filters_ride_inside_the_match
       assert(searcher.run("king", source: "bhsa").all? { |r| r.source == "bhsa" })
       assert(searcher.run("king", sources: %w[achemenet]).all? { |r| r.source == "achemenet" })
+      excluded = searcher.run("king", exclude_sources: %w[achemenet])
+      refute_empty excluded
+      refute(excluded.any? { |r| r.source == "achemenet" }, "an excluded source is left out inside the match")
       assert_equal %w[arc], searcher.run("king", source: "bhsa", lang: "arc").map(&:language)
       assert_empty searcher.run("könig", license: "open")
       refute_empty searcher.run("könig", license: "nc")
+    end
+
+    # The completed walk: a page the licence filter leaves short says it
+    # holds every match.
+    def test_a_short_filtered_page_says_these_are_all
+      lane = searcher
+      assert_empty lane.run("könig", license: "open")
+      assert_equal Nabu::Query::CatalogJoin::WALK_COMPLETE_NOTE, lane.incomplete_hint
     end
 
     def test_scope_names_each_source_with_its_words_and_tokens

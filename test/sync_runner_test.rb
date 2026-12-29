@@ -949,6 +949,43 @@ class SyncRunnerTest < Minitest::Test
                  "once projected, the ruled kind reads lit — no standing cost"
   end
 
+  # The class-place twin: a ruled class place (MetadataDates CLASS_PLACES —
+  # the Quran's Meccan / Medinan suras) added for a source whose documents
+  # are unchanged met a no-op load, and its dated rows kept no place. A
+  # source the rule covers whose axis rows carry no place, while a live
+  # document carries the class field, now reads dark and the no-op sync
+  # projects the place.
+  def test_idempotent_resync_projects_a_newly_ruled_class_place
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1], doc_metadata: { "work" => "Quran", "revelation_type" => "Meccan" })
+    runner = make_runner(registry(entry("tanzil", BreakerAdapter, wired: true)))
+    runner.sync("tanzil", parse_only: true)
+    assert_equal ["Mecca"], @db[:document_axes].select_map(:place_name)
+    @db[:document_axes].update(place_name: nil, place_ref: nil) # the rows as built before the rule
+
+    outcome = runner.sync("tanzil", parse_only: true)
+
+    assert_equal 1, outcome.load_report.skipped, "the load itself is still a no-op"
+    assert_equal ["Mecca"], @db[:document_axes].select_map(:place_name)
+    assert_equal 0, counting_metadata_date_refreshes { runner.sync("tanzil", parse_only: true) },
+                 "once projected, the class place reads lit — no standing cost"
+  end
+
+  # A load that changed a source drops its findspot-texts stamp (the place
+  # card then walks that source live); a no-op load keeps it.
+  def test_a_changing_load_drops_the_sources_findspot_texts_stamp
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1], doc_metadata: { "findspot" => "Sparta" })
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker", parse_only: true)
+    Nabu::Store::FindspotTexts.rebuild!(catalog: @db)
+    key = "source:#{@db[:sources].where(slug: 'breaker').get(:id)}"
+    runner.sync("breaker", parse_only: true)
+    refute_empty @db[:findspot_texts_stamps].where(key: key).all, "a no-op load keeps the stamp"
+
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2], doc_metadata: { "findspot" => "Sparta" })
+    runner.sync("breaker", parse_only: true)
+    assert_equal 0, @db[:findspot_texts_stamps].where(key: key).count
+  end
+
   def write_kind_map(sources)
     FileUtils.mkdir_p(File.join(@root, "config"))
     FileUtils.cp(File.expand_path("../config/kind_classes.yml", __dir__), File.join(@root, "config"))
@@ -1670,6 +1707,39 @@ class SyncRunnerTest < Minitest::Test
     BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
     runner.sync("breaker")
     assert_equal %w[breaker], Nabu::Store::PassageStrata.state(db).stale.map(&:last)
+  end
+
+  # Both prepared tables (the sample strata and the century terms) keep a
+  # stamp per source: a sync that changes one source stales that source
+  # alone, never another source the sync did not load.
+  def test_a_changing_sync_of_one_source_leaves_the_other_sources_stamps
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    OkLive.reset!
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true), entry("ok-live", OkLive, wired: true)))
+    runner.sync("breaker")
+    runner.sync("ok-live")
+    db = Nabu::Store::Source.db
+    db[:documents].select_map(:id).each do |id|
+      db[:document_axes].insert(document_id: id, not_before: 100, not_after: 150, precision: "x", axis_source: "hgv")
+    end
+    # The index refreshes of the build lie a day back, so a later refresh
+    # of any source reads as a move even inside the test's one second.
+    db[:source_aggregates].update(last_index_refresh_at: Time.now - 86_400)
+    Nabu::Store::PassageStrata.rebuild!(catalog: db)
+    Nabu::Store::CenturyWords.rebuild!(catalog: db, fulltext_path: config.fulltext_path)
+    built = Nabu::Store::CenturyTermWords.rebuild!(catalog: db, fulltext_path: config.fulltext_path, floor: 1,
+                                                   sample_step: 1)
+    assert_nil built.problem
+    assert_empty Nabu::Store::PassageStrata.state(db).stale
+    assert_empty Nabu::Store::CenturyTermWords.stale_sources(db)
+
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
+    runner.sync("breaker")
+    runner.sync("ok-live") # a re-sync that changes nothing
+
+    assert_equal %w[breaker], Nabu::Store::PassageStrata.state(db).stale.map(&:last)
+    breaker = db[:sources].where(slug: "breaker").get(:id)
+    assert_equal [breaker], Nabu::Store::CenturyTermWords.stale_sources(db).keys
   end
 
   # alignment_refs = f(catalog, config/alignments.yml): wiring a held
@@ -2594,6 +2664,17 @@ class SyncRunnerTest < Minitest::Test
     assert_kind_of Nabu::SyncRunner::Outcome, results["ok-live"], "the batch runs the others"
   end
 
+  # A parse-only sweep fetches nothing, so the fetch-grant gate does not skip
+  # the unacknowledged source: its held text is loaded.
+  def test_sync_all_parse_only_loads_an_unacknowledged_grant_source
+    LiveEnabled.reset!
+    reg = registry(entry("granted-src", LiveEnabled, wired: true, sync_policy: "auto", grant_required: true))
+
+    results = make_runner(reg).sync_all(parse_only: true)
+    assert_kind_of Nabu::SyncRunner::Outcome, results["granted-src"]
+    assert_equal 0, LiveEnabled.fetches, "a parse-only sweep fetches nothing"
+  end
+
   def test_sync_all_runs_a_grant_source_once_acknowledged
     LiveEnabled.reset!
     Nabu::GrantGate.new(ledger: @ledger).record!(slug: "granted-src", terms: "t", how: "flag")
@@ -2652,6 +2733,36 @@ class SyncRunnerTest < Minitest::Test
     outcome = make_runner(credentialed_registry).sync("cred-src", parse_only: true)
     refute outcome.aborted?
     assert_equal 0, CredentialedSource.fetches
+  end
+
+  # --- the robots check at the fetch seam --------------------------------
+
+  # A source whose fetch records the robots gate open around it.
+  class RobotsSeenSource < CountingSource
+    def self.slug = "robots-src"
+
+    class << self
+      attr_accessor :gate
+    end
+
+    def fetch(workdir, **)
+      self.class.gate = Nabu::RobotsGate.current
+      super
+    end
+  end
+
+  def test_the_fetch_runs_inside_a_robots_gate_carrying_the_rows_ruling
+    ruling = Nabu::RobotsGate::Ruling.new(reason: "a test ruling", date: "2027-01-02")
+    reg = registry(Nabu::SourceRegistry::Entry.new(
+                     slug: "robots-src", adapter_class_name: RobotsSeenSource.name, wired: true,
+                     sync_policy: "manual", kind: "source", robots_ruling: ruling
+                   ))
+    RobotsSeenSource.reset!
+    RobotsSeenSource.gate = nil
+    make_runner(reg).sync("robots-src")
+    assert_equal "robots-src", RobotsSeenSource.gate&.slug
+    assert_equal ruling, RobotsSeenSource.gate.ruling
+    assert_nil Nabu::RobotsGate.current, "the gate closes with the fetch"
   end
 
   # --- reference edges (P19-4) ---------------------------------------------

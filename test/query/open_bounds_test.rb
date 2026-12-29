@@ -62,6 +62,17 @@ module Query
       assert_equal 0, left_out(from: -500, to: -300, sources: %w[none])
     end
 
+    # --place resolves as the page resolves it: an identity reaches the
+    # documents carrying its reference whatever their place is called.
+    def test_a_place_is_read_through_its_identities_as_the_page_reads_it
+      tello = doc("urn:tello", [[nil, 325]])
+      @catalog[:document_axes].insert(document_id: tello.id, place_name: "Tello", place_ref: "tm:2810",
+                                      precision: "x", axis_source: "t")
+      doc("urn:elsewhere", [[nil, 325]])
+      assert_equal 1, left_out(from: -500, to: -300, place: "tm:2810")
+      assert_equal 1, left_out(from: -500, to: -300, place: "Tello"), "the name lane still answers"
+    end
+
     def test_under_date_basis_the_primary_row_is_read_silver_included
       doc("urn:est", [[nil, 325, "silver"]])
       doc("urn:upstream", [[nil, 325, "composition"]])

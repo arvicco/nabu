@@ -124,7 +124,10 @@ module Nabu
       WORKS = :works
       HOLDINGS = :work_documents
       TOKENS = :work_identity_tokens
-      ROLES = %w[edition witness translation excerpt].freeze
+      # commentary: a work of its own declared to comment on the work it
+      # joins (Michael of Ephesus on the Nicomachean Ethics) — it joins as a
+      # JOINING kind, so its own work and the commented one never merge.
+      ROLES = %w[edition witness translation excerpt commentary].freeze
       CONFIG_PATH = File.expand_path("../../../config/works.yml", __dir__)
 
       # Sources whose every document is a translation (84000 translates the
@@ -289,7 +292,7 @@ module Nabu
 
         # Token kinds that join a work without unioning it: a composite's
         # witness and a Syriaca parent work's part.
-        JOINING_KINDS = %w[witness part].freeze
+        JOINING_KINDS = %w[witness part commentary].freeze
 
         def initialize(catalog, declared)
           @catalog = catalog
@@ -298,6 +301,7 @@ module Nabu
           @parts = Set.new
           @part_titles = {}
           @declared_roles = {}
+          @commentaries = Set.new
           @declared_missing = []
           @source_ids = catalog[:sources].select_hash(:slug, :id)
         end
@@ -383,6 +387,17 @@ module Nabu
           tosefta_urns = Sequel.lit("documents.urn GLOB ?", SEFARIA_TOSEFTA_GLOB)
           rows = live(%w[sefaria]).where(tosefta_urns).select_map(%i[id urn])
           insert(rows.filter_map { |id, urn| tosefta(urn.split(":")[3])&.then { [id, _1, "same"] } })
+          tosefta_witnesses
+        end
+
+        # A Vienna tractate past Bava Batra names the Sefaria tractate it
+        # witnesses ("tosefta_witness_of"): it joins that work as a witness,
+        # never as the same numbering.
+        def tosefta_witnesses
+          rows = live(%w[digital-mishnah-tosefta]).select_map(%i[id metadata_json])
+          insert(rows.filter_map do |id, json|
+            tosefta(parse(json)["tosefta_witness_of"])&.then { [id, _1, "witness"] }
+          end)
         end
 
         def tosefta(work)
@@ -538,6 +553,11 @@ module Nabu
             id = ids[holder.urn]
             next @declared_missing << holder.urn if id.nil?
 
+            if holder.role == "commentary"
+              @commentaries << [id, holder.key]
+              next rows << [id, holder.key, "commentary"]
+            end
+
             @declared_roles[id] = holder.role
             rows << [id, holder.key, "same"]
           end
@@ -666,7 +686,10 @@ module Nabu
 
         def role(id, doc, component, language)
           return @declared_roles[id] if @declared_roles.key?(id)
+
           if component.witnesses.key?(id)
+            return "commentary" if @commentaries.include?([id, component.witnesses[id]])
+
             return @parts.include?([id, component.witnesses[id]]) ? "excerpt" : "witness"
           end
           return "excerpt" if @excerpts.include?(id)

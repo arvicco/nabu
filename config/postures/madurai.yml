@@ -6,9 +6,10 @@ sources:
         பிரபந்தம் - …, புராணம், காப்பியம், இலக்கணம் …); one ruling"}
     # lect: machine-postured — the madurai-cankam-old-tamil and
     # madurai-classics-old-tamil rules in config/lect_facet_rules.yml stage
-    # the bare Caṅkam editions onto ta:old by their works-list titles; every
-    # other e-text (commentary editions, the devotional and later works)
-    # stays tam → ta, the bare anchor.
+    # the bare Caṅkam editions onto ta:old by their works-list titles, and
+    # the madurai-middle-tamil rule the two bare Naṉṉūl editions onto
+    # ta:mid; every other e-text (commentary editions, the devotional and
+    # later works) stays tam → ta, the bare anchor.
     dating: {posture: undatable, note: "the works list carries no date column and the
         e-texts no composition date; the footers' first-put-up / revised dates date the
         e-text, never the work — they ride metadata pm_footer verbatim"}

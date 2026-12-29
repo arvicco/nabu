@@ -32,3 +32,15 @@ files:
     url: https://raw.githubusercontent.com/arvicco/nabu-data/main/xct/verb-lemma/datapackage.json
     whole: true
     trim: none
+  - path: grc/form-lemma/form-lemma.csv
+    url: https://raw.githubusercontent.com/arvicco/nabu-data/main/grc/form-lemma/form-lemma.csv
+    whole: false
+    trim: header + 22 of 671,940 rows — γάρ (lines 75244–75245), δέ (84165–84166), εἰμί (122521), καί (151092–151094), λόγος/λόγου (209113–209114), οὐ (248436–248438), τοῦ under ὁ (381058–381062), ἐν (537458–537459), ἔλεγε (597651), ὁ (635637); recipe in README.md
+  - path: non/form-lemma/form-lemma.csv
+    url: https://raw.githubusercontent.com/arvicco/nabu-data/main/non/form-lemma/form-lemma.csv
+    whole: false
+    trim: header + 5 of 310,842 rows — konungr at the dipl level (lines 113, 1324, 1325, 4391) and ok (1560); recipe in README.md
+  - path: sga/form-lemma/form-lemma.csv
+    url: https://raw.githubusercontent.com/arvicco/nabu-data/main/sga/form-lemma/form-lemma.csv
+    whole: false
+    trim: header + 3 of 13,007 rows — the copula is (lines 35, 563, 693); recipe in README.md

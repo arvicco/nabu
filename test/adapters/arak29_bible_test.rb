@@ -294,7 +294,9 @@ class Arak29BibleTest < Minitest::Test
       assert File.file?(File.join(dir, "book", "tGen_1.htm"))
       ledger = JSON.parse(File.read(File.join(dir, ".arak29-bible-crawl.json")))
       assert_equal %w[t3Kings_1.htm tFootnotes_Tob.htm tTob_1.htm], ledger["denied"].sort
-      assert_equal ["tFootnotes_3Kings.htm"], ledger["no-text"], "a 200 that is no note page"
+      assert_empty ledger["no-text"], "a 200 that is no note page is no verdict"
+      assert_equal 200, ledger.dig(Nabu::PacedCrawl::UNSERVED, "tFootnotes_3Kings.htm", "http_status"),
+                   "a 200 that is no note page: recorded not served, asked again at the next sync"
       assert_empty ledger["server-error"]
       assert_equal 503, ledger.dig(Nabu::PacedCrawl::UNSERVED, "tPhilem_1.htm", "http_status"),
                    "a persistent 5xx: recorded not served, asked again at the next sync"

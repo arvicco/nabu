@@ -29,6 +29,7 @@ class OpenitiMarkdownParserTest < Minitest::Test
   JUMAL = File.join(FIXTURES, "0646IbnNamawarKhunaji.JumalFiMantiq.JK010719-ara1")
   HAFIZ = File.join(FIXTURES, "0792Hafiz.Muntasab.PDL00074-per1")
   IBN_SINA = File.join(FIXTURES, "0428IbnSina.RisalaJudiya.AOCP202502141162-per1")
+  HASHIYA = File.join(FIXTURES, "1204SulaymanJamal.Hashiya.JK007041-ara1")
   ALL = [HADITH, DIWAN, ZIYADAT, JUMAL, HAFIZ, IBN_SINA].freeze
 
   def parser
@@ -323,6 +324,53 @@ class OpenitiMarkdownParserTest < Minitest::Test
     assert_equal "alpha beta gamma", unit.text
     assert_equal ["ms01"], unit.milestones
     assert_equal [2, 159], [unit.volume, unit.page]
+  end
+
+  # Where each milestone and page break falls in the unit's text (character
+  # offsets): the edition's own division inside a unit that runs over a
+  # whole book (the Hashiya of Sulaymān al-Jamal, one unit of 7.4 million
+  # characters), which the adapter cites milestone by milestone.
+  def test_milestone_and_page_break_offsets_mark_their_place_in_the_text
+    unit = parser.body(HASHIYA).units.find { |u| u.milestones.any? }
+    assert_equal %w[ms0001 ms0002 ms0003], unit.milestones
+    assert_equal 3, unit.milestone_offsets.size
+    first = unit.milestone_offsets.first
+    assert unit.text[0...first].end_with?("وكثيرا من "), "ms0001 closes after 'وكثيرا من'"
+    assert unit.text[first..].start_with?("تقرير أستاذنا"), "… and the next span opens on 'تقرير'"
+    assert_equal unit.page_breaks.size, unit.page_break_offsets.size
+    assert unit.text[unit.page_break_offsets.first..].start_with?("الشمس الحفناوي"),
+           "PageV01P002 falls before 'الشمس'"
+    assert_equal unit.milestone_offsets.sort, unit.milestone_offsets
+  end
+
+  def test_offsets_of_markers_at_line_edges_and_on_bare_lines
+    input = <<~MARKDOWN
+      ######OpenITI#
+      #META#Header#End#
+      # alpha ms01
+      ~~ms02 beta PageV01P001
+      ~~gamma
+      ms03
+    MARKDOWN
+    unit = parser.body(StringIO.new(input)).units[0]
+    assert_equal "alpha beta gamma", unit.text
+    assert_equal %w[ms01 ms02 ms03], unit.milestones
+    assert_equal [5, 6, 16], unit.milestone_offsets, "line-end, line-start, and a bare line after the unit"
+    assert_equal [10], unit.page_break_offsets
+    assert_same unit.text, unit.content, "prose: the content is the text"
+  end
+
+  def test_a_verse_units_content_keeps_its_hemistich_fields
+    input = <<~MARKDOWN
+      ######OpenITI#
+      #META#Header#End#
+      # % alpha % beta ms1 gamma % 1
+    MARKDOWN
+    unit = parser.body(StringIO.new(input)).units[0]
+    assert_equal :verse, unit.kind
+    assert_equal "alpha beta gamma", unit.text
+    assert_equal "% alpha % beta gamma % 1", unit.content
+    assert_equal "% alpha % beta ", unit.content[0...unit.milestone_offsets.first]
   end
 
   # --- OCR image references --------------------------------------------------

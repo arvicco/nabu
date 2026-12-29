@@ -31,8 +31,16 @@ module Nabu
       # stays a sample (a read bound, the ranked page's HOLDER_CAP scale)
       PHRASE_RANK_CAP = 5_000
       # A plain word query: letters, marks, digits and spaces only (no FTS
-      # syntax — quotes, stars, operators keep the reader's own request).
-      PLAIN = /\A[\p{L}\p{M}\p{N}\s]+\z/
+      # syntax — quotes, stars, operators keep the reader's own request),
+      # the apostrophe inside a word among the letters: Wylie writes the
+      # a-chung with it ("'di skad bdag gis thos pa"), and a phrase keeps it
+      # as the index reads it.
+      PLAIN = /\A[\p{L}\p{M}\p{N}\s'’་༌།]+\z/
+      # What parts the words: white space, and in Tibetan script the tsheg
+      # between syllables (with its non-breaking twin and the shad that
+      # closes a clause) — the script writes no spaces, and the index reads
+      # each syllable as a word.
+      BREAK = /[\s་༌།]+/
 
       # The number of leading hits of the last #run that hold the query as
       # one phrase (0 when none does); nil when no phrase pass led the page
@@ -47,12 +55,14 @@ module Nabu
       private
 
       # The folded variants as FTS phrases, or [] when the query is not two
-      # or more plain words in every fold.
+      # or more plain words in every fold (Tibetan syllables parted by the tsheg count as words).
       def phrase_variants(variants)
-        return [] unless variants.all? { |variant| variant.match?(PLAIN) && variant.split.size >= 2 }
+        return [] unless variants.all? { |variant| variant.match?(PLAIN) && phrase_words(variant).size >= 2 }
 
-        variants.map { |variant| %("#{variant.split.join(' ')}") }.uniq
+        variants.map { |variant| %("#{phrase_words(variant).join(' ')}") }.uniq
       end
+
+      def phrase_words(variant) = variant.split(BREAK).reject(&:empty?)
 
       # The ranked holders of the phrase under +filters+ ([] when none),
       # or nil when the pass does not lead the page; sets the clause the
@@ -69,6 +79,7 @@ module Nabu
           end
 
           held = visible_ids(ids, filters)
+          @phrase_ids = { phrases: phrases, read: ids.size, held: held }
           if held.empty?
             @phrase_clause = "no passage holds these words as one phrase"
             next []
@@ -115,16 +126,33 @@ module Nabu
       # among them) in the index's bm25 order for +phrases+, as catalog
       # rows. Only the holders are scored: the phrase's rows outside the
       # tier (on the live library 816 of the 825 holders of "in the
-      # beginning was the word" are printed books) are never ranked.
+      # beginning was the word" are printed books) are never ranked. The
+      # MATCH carries the index's own filters (language, source) as well,
+      # so the phrase is not read in sources the page leaves out ("de bzhin
+      # gshegs pa" in one source: 0.60 s without them, 0.17 s with).
       def ranked_holders(phrases, ids, filters, count)
+        match = match_expression(phrases)
+        index_match = index_match_filter(filters)
+        match = "(#{match}) AND #{index_match}" if index_match
         order = @fulltext[Store::Indexer::TABLE]
-                .where(Sequel.lit("passages_fts MATCH ?", match_expression(phrases)))
+                .where(Sequel.lit("passages_fts MATCH ?", match))
                 .where(Sequel.lit("+rowid IN ?", ids))
                 .order(Sequel.lit(Search::RANK_SQL))
                 .limit(count)
                 .select_map(Sequel.lit("rowid"))
         rows = catalog_rows(order, **catalog_side_filters(filters)).to_h { |row| [row.fetch(:passage_id), row] }
         order.filter_map { |id| rows[id] }
+      end
+
+      # The holders the last phrase pass read, as #phrase_match_ids gives
+      # them for +variants+ under +cap+ — or :unread when the pass read
+      # another MATCH or none (the precedence rule's reach asks for the
+      # very ids the pass has: not read a third time).
+      def phrase_ids_read(variants, cap)
+        read = @phrase_ids
+        return :unread unless read && read.fetch(:phrases) == variants
+
+        read.fetch(:read) > cap ? nil : read.fetch(:held)
       end
 
       # +ids+ that pass the catalog-side filters (the tier, license, dates…).

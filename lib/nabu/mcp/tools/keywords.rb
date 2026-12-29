@@ -34,8 +34,10 @@ module Nabu
           against: { type: "integer", description: "B's century, signed." },
           against_lang: { type: "string", description: "B's language code (default: A's)." },
           against_source: { type: "string", description: "B's source slug." },
+          lemma_tier: { type: "string", enum: Query::Keywords::GRADES,
+                        description: "Read one lemma tier only (default: gold and silver)." },
           tier: { type: "string", enum: Query::Keywords::GRADES,
-                  description: "Read one lemma tier only (default: gold and silver)." },
+                  description: "The old spelling of lemma_tier, read for one release." },
           min: { type: "integer", minimum: 1, description: "Fewest attestations in A (default 5)." },
           min_ratio: { type: "number", description: "Lowest log ratio kept (default 1: twice as frequent)." },
           all_words: { type: "boolean", description: "Keep closed-class words (default false)." },
@@ -66,9 +68,9 @@ module Nabu
 
         target, reference = keyword_sides(args)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
-        grade = string_arg(args, "tier")
-        if grade && !Query::Keywords::GRADES.include?(grade)
-          raise InvalidArguments, "tier is one of #{Query::Keywords::GRADES.join(', ')}"
+        grade = lemma_tier_arg(args, Query::Keywords::GRADES)
+        if (old = string_arg(args, "tier")) && !Query::Keywords::GRADES.include?(old)
+          raise InvalidArguments, "lemma_tier is one of #{Query::Keywords::GRADES.join(', ')}"
         end
 
         all_words = args["all_words"] == true

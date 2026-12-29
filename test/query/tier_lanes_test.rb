@@ -65,6 +65,25 @@ class TierLanesTest < Minitest::Test
     assert_equal [], Nabu::Query::TierScope.scoped_exclusion(printed, print, %w[poems books], nil)
   end
 
+  # The guard on every scoped lane: a core read of a lane whose scope
+  # holds a print source leaves the few print sources out (NOT) rather
+  # than naming every core source in an OR, which grows with the lane and
+  # slowed the annotations lane eighteenfold. Never both, and nothing to
+  # read when no source of the lane is in the tier.
+  def test_a_scoped_lanes_core_read_leaves_its_print_sources_out
+    print = %w[books]
+    core = Nabu::Query::TierScope.resolve(tier: "core", print_slugs: print)
+    printed = Nabu::Query::TierScope.resolve(tier: "print", print_slugs: print)
+    read = ->(scope, slugs, axis = nil) { Nabu::Query::TierScope.scoped_read(scope, print, slugs, axis) }
+    assert_equal({ sources: nil, exclude_sources: %w[books] }, read.call(core, %w[poems books hymns]))
+    assert_equal({ sources: nil, exclude_sources: [] }, read.call(core, %w[poems hymns]), "all core: as always")
+    assert_equal({ sources: %w[books], exclude_sources: [] }, read.call(printed, %w[poems books hymns]),
+                 "the print read names its few sources")
+    assert_equal({ sources: %w[poems], exclude_sources: [] }, read.call(core, %w[poems books], %w[poems books]),
+                 "an --axis already lists its sources")
+    assert_equal({ sources: [], exclude_sources: [] }, read.call(core, %w[books]), "no source in the tier")
+  end
+
   def test_count_reads_one_tier_and_all_is_their_sum
     Nabu::Store::TierRuns.rebuild!(catalog: @catalog)
     assert_equal 3, count("core")

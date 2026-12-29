@@ -503,14 +503,153 @@ module Nabu
     # (strip \p{Mn} → NFC) → the language's extra rules from LANGUAGE_FOLDS.
     # The pristine text is never touched; this is a derived, per-passage
     # search column.
+    # The generic fold (downcase, then the mark strip) is read through the
+    # per-character table below (.generic_fold) for every language without a
+    # script neutralization; a neutralized language folds the whole string
+    # as before (its digraphs and inherent vowels read across characters).
     def self.search_form(text, language:)
       subtag = primary_subtag(language)
-      src = nfc(text).downcase
       neutralizer = SCRIPT_NEUTRALIZATIONS[subtag]
-      src = neutralizer.call(src).first if neutralizer
-      folded = fold_diacritics(src)
+      folded = if neutralizer
+                 fold_diacritics(neutralizer.call(nfc(text).downcase).first)
+               else
+                 generic_fold(nfc(text))
+               end
       extra = LANGUAGE_FOLDS[subtag]
       extra ? extra.call(folded) : folded
+    end
+
+    # == The per-character fold table (the generic fold, memoized)
+    #
+    # fold_diacritics(src.downcase) normalizes the whole text three times
+    # (NFC, NFD, NFC again) whatever it holds: an ASCII line pays for
+    # Unicode tables it never needs, and a chronicle filed as one passage
+    # of a million characters spends most of a second on it. The fold is
+    # a function of each character, so it is looked up once per distinct
+    # character (.generic_piece, kept for the process) and written over
+    # the text — by substitution for a short text, by one delete and one
+    # transliteration over the distinct characters for a long one (the
+    # query side's Query::FoldMap does the same for its snippets).
+    #
+    # Byte-identical to the whole-string fold, by construction: downcase
+    # is per character; the mark strip commutes with the canonical
+    # reordering of the marks it keeps; so the concatenation of the
+    # per-character folds is canonically equivalent to the whole-string
+    # fold, and equal to it whenever it is already NFC. That is checked: a
+    # text whose pieces would compose across a character boundary (a mark
+    # stripped from between two letters that then join) takes the
+    # whole-string fold. test/normalize_fold_table_test.rb pins the identity.
+    #
+    # const: the byte size from which the long-text path is taken (a code
+    # tuning, not a corpus census)
+    TRANSLATE_FROM = 8_192
+    # The characters the generic fold may change: ASCII capitals and every
+    # non-ASCII character.
+    FOLDABLE = /[A-Z]|[^\x00-\x7F]/
+    @generic_pieces = {}
+
+    # fold_diacritics(src.downcase) for an NFC string +src+, read through
+    # the per-character table.
+    def self.generic_fold(src)
+      return src.downcase if src.ascii_only?
+
+      folded = src.bytesize < TRANSLATE_FROM ? substituted_fold(src) : translated_fold(src)
+      folded.unicode_normalized?(:nfc) ? folded : fold_diacritics(src.downcase)
+    end
+
+    # One character's generic fold, computed once per process.
+    def self.generic_piece(char)
+      @generic_pieces[char] ||= fold_diacritics(char.downcase)
+    end
+
+    def self.substituted_fold(src) = src.gsub(FOLDABLE) { |char| generic_piece(char) }
+
+    # The long text: each distinct character folded once; when every one
+    # folds to one character or none, one delete and one tr write the fold.
+    def self.translated_fold(src)
+      pieces = src.unpack("U*").uniq.to_h do |code|
+        char = code.chr(Encoding::UTF_8)
+        [char, generic_piece(char)]
+      end
+      return substituted_fold(src) unless pieces.each_value.all? { |piece| piece.length <= 1 }
+
+      dropped = pieces.select { |_, piece| piece.empty? }.keys
+      changed = pieces.reject { |char, piece| piece.empty? || piece == char }
+      folded = dropped.empty? ? src.dup : src.delete(tr_set(dropped))
+      changed.empty? ? folded : folded.tr(tr_set(changed.keys), tr_set(changed.values))
+    end
+
+    # +chars+ as a tr/delete set: each character literal (^ - \ escaped).
+    def self.tr_set(chars) = chars.map { |char| "^-\\".include?(char) ? "\\#{char}" : char }.join
+    private_class_method :substituted_fold, :translated_fold, :tr_set
+
+    # == Words split by a line stroke or an editor's bracket (the index form)
+    #
+    # A stored text may write a mark INSIDE a word: an inscription's line
+    # division (ὑπογραμ/ματεύς, ἀπόμ|ετρα — Attic Inscriptions Online), an
+    # editor's supplement or expansion (βρα/τειϲ δατ[α]ϲ on the Oscan
+    # stones of CEIPoM; "[Caesar L]ucius" in a papyrus translation). The
+    # index's tokenizer reads letters, marks and digits only, so such a
+    # word became two tokens and a plain search for it missed the passage.
+    # The passage's index form (Passage#text_normalized) deletes every run
+    # of these marks that stands between two letters; a mark with a space
+    # or a digit on either side keeps separating ("Dis Manibus / sacrum",
+    # "194/5"). The pristine text keeps every mark; the snippet reads the
+    # word across them (Query::StoredSnippet::SPLIT_MARK).
+    #
+    # The stroke is a reading mark in some transcriptions, and there only
+    # the brackets join: cuneiform transliteration writes alternative
+    # readings with it (ki/di, AL/IL — the achemenet tablets), and the
+    # Tibetan and Devanagari transcodes write the shad and the danda as /
+    # and |. Elsewhere a stroke between letters is joined, an editor's
+    # alternative included (LatinNow's deo/ea indexes as one token).
+    #
+    # A ROUND group joins only when letters follow its closing parenthesis
+    # (pratha(ma)meva, ka(tha)m, (r)c.n): held Sanskrit also glues an
+    # alternative reading to a word's end in parentheses (caiva(vyasam),
+    # nti(tti)), and joining it would lose both words the index found
+    # before. An opening parenthesis whose group closes at a word's end (or
+    # never closes) is kept, so the word and its group stay two tokens.
+    # Square, angle and curly brackets and the stroke join as above.
+    SPLIT_WORD_MARKS = %r{(?<=[\p{L}\p{M}])[/|()\[\]⟨⟩{}]+(?=\p{L})}
+    SPLIT_WORD_BRACKETS = /(?<=[\p{L}\p{M}])[()\[\]⟨⟩{}]+(?=\p{L})/
+    # census: 2026-12-28 — the languages whose stored or transcoded text
+    # writes / or | as a reading mark, not a line division.
+    STROKE_READING_LANGUAGES = %w[akk sux san xct bod otb].freeze
+    # census: 2026-12-28 — the sources whose stored text is an ASCII
+    # transcription that writes LETTERS with these marks, joined nowhere:
+    # ccmh (the Corpus Cyrillicum Medii Aevi's txt texts, where "(" "&" "@"
+    # stand for Cyrillic letters — my(ix&, (ot&, (jesv@).
+    SPLIT_WORD_LETTER_SOURCES = %w[ccmh].freeze
+
+    # +folded+ (a search form) with the split marks inside words deleted;
+    # +urn+ names the passage, whose source may write letters with them.
+    def self.join_split_words(folded, language:, urn: nil)
+      return folded if SPLIT_WORD_LETTER_SOURCES.include?(urn_source(urn))
+
+      marks = STROKE_READING_LANGUAGES.include?(primary_subtag(language)) ? SPLIT_WORD_BRACKETS : SPLIT_WORD_MARKS
+      return folded unless folded.match?(marks)
+
+      folded.gsub(marks) do |run|
+        start = Regexp.last_match.begin(0)
+        run.each_char.with_index.map do |char, offset|
+          char == "(" && !round_group_inside_word?(folded, start + offset) ? char : ""
+        end.join
+      end
+    end
+
+    # Letters after the closing parenthesis of the round group opened at
+    # +open+ in +folded+ (other split marks between them skipped).
+    def self.round_group_inside_word?(folded, open)
+      close = folded.index(")", open + 1)
+      !close.nil? && folded.match?(%r{\G[/|()\[\]⟨⟩{}]*\p{L}}, close + 1)
+    end
+    private_class_method :round_group_inside_word?
+
+    # The passage's index form: the search form with split words joined —
+    # what Passage.new stores as text_normalized for the passage +urn+.
+    def self.passage_form(text, language:, urn: nil)
+      join_split_words(search_form(text, language: language), language: language, urn: urn)
     end
 
     # Query-side folding (P4-2's Search): queries carry NO language, so one

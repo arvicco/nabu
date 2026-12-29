@@ -32,6 +32,8 @@ class DerivabilityManifestTest < Minitest::Test
         century_term_list century_term_sources century_term_words
         century_words passage_strata passage_strata_cells passage_strata_documents passage_strata_stamps
         sign_search sign_search_stamps sign_list_entries han_keys tier_runs tier_runs_stamps
+        findspot_texts findspot_texts_stamps
+        source_words source_word_stamps word_copy_runs
         document_facets documents enrichments entry_facet_values entry_facets hiero_postings kind_stats language_curve
         language_mix language_names language_records lect_stats lemma_denominators lemma_rollup passage_facet_values
         passage_entities passage_entity_names passage_facets passage_loans passages person_index person_index_names

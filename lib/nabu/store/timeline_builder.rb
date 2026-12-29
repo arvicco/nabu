@@ -81,7 +81,7 @@ module Nabu
                             :iip_undated, :iip_invalid, :cdli_undated, :cdli_invalid,
                             :rundata_undated, :openiti_undated, :nikh_entries,
                             :tlg_concordance, :phi_concordance, :openmgh_charters, :ud_sentences, :itkc_authors,
-                            :litopys_annals, :passage_dates, :work_dates) do
+                            :litopys_annals, :passage_dates, :work_dates, :metadata_reversed_refused) do
         def initialize(coptic: 0, coptic_invalid: 0, edh: 0, edh_undated: 0, edh_invalid: 0,
                        damaskini: 0, corph: 0, corph_undated: 0,
                        riig: 0, riig_undated: 0, riig_invalid: 0,
@@ -99,7 +99,7 @@ module Nabu
                        openmgh_charters: {},
                        ud_sentences: { documents: 0, runs: 0, undated: 0 }, itkc_authors: {},
                        litopys_annals: { annals: 0, carried: 0, unkeyed: 0, invalid: 0 },
-                       passage_dates: {}, work_dates: {}, **)
+                       passage_dates: {}, work_dates: {}, metadata_reversed_refused: {}, **)
           super
         end
 
@@ -194,7 +194,7 @@ module Nabu
         Summary.new(hgv: hgv[:rows], goo300k: goo, imp: imp, ud_sentences: ud, litopys_annals: litopys,
                     metadata_dates: metadata, nikh_entries: nikh, tlg_concordance: tlg, phi_concordance: phi,
                     openmgh_charters: charters, itkc_authors: itkc, passage_dates: passage_dates,
-                    work_dates: work_dates,
+                    work_dates: work_dates, metadata_reversed_refused: MetadataDates.reversed_refused,
                     oracc: oracc[:documents], torot: torot[:documents],
                     coptic: coptic[:documents], edh: edh[:documents],
                     damaskini: damaskini[:documents], corph: corph[:documents],

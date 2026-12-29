@@ -138,6 +138,21 @@ module Query
       assert_raises(Nabu::Error) { Nabu::Query::DefineRanking.new(data) }
     end
 
+    # Open dictionaries before non-commercial ones where the rule names no
+    # standard for the language: the CLI and the assistant's tool share it.
+    def test_an_open_dictionary_leads_a_non_commercial_one_the_rule_does_not_order
+      nc = row(1, "aaa-nc-lexicon", "kuningaz", language: "xyz").merge(license_class: "nc")
+      open = row(2, "zzz-open-lexicon", "kuningaz", language: "xyz").merge(license_class: "attribution")
+      assert_equal %w[zzz-open-lexicon aaa-nc-lexicon],
+                   ranking.rank([nc, open], term: "kuningaz").map(&:dictionary_slug)
+    end
+
+    def test_the_declared_standard_still_leads_whatever_its_licence
+      mw = row(1, "mw", "dharma", language: "san").merge(license_class: "nc")
+      open = row(2, "wiktionary-sa", "dharma", language: "san").merge(license_class: "attribution")
+      assert_equal %w[mw wiktionary-sa], ranking.rank([open, mw], term: "dharma").map(&:dictionary_slug)
+    end
+
     def test_a_names_only_dictionary_follows_the_common_nouns
       rows = [row(1, "lsj", "Μῆνις", gloss: "Menis"), row(2, "wiktionary-grc", "μῆνις", gloss: "wrath")]
       assert_equal %w[wiktionary-grc lsj], ranking.rank(rows, term: "μῆνις").map(&:dictionary_slug)

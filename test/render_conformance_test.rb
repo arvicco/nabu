@@ -21,36 +21,43 @@ class RenderConformanceTest < Minitest::Test
     # (--license, not --lang: P42-3 moved plain-search --lang into the MATCH,
     # where it cannot starve; license stays catalog-side and still must announce.)
     # Plain search no longer stops at an exhausted inner window: a page the
-    # filters thinned is completed by a corpus-order walk of the term's
-    # matches, so an empty page is the truth and the render says how it was
-    # reached (a walk cut by its ceiling names --scan: test/query/search_test).
-    "search: a filter-emptied page explains the walk that completed it" =>
+    # filters thinned is read from a window that held every match, or past
+    # it completed by a corpus-order walk of the term's matches, so an
+    # empty page is the truth and the render says how it was reached (a
+    # walk cut by its ceiling names --scan: test/query/search_test).
+    "search: a filter-emptied page explains how every match was read" =>
       [%w[search arma --license nc --limit 1],
-       /filters thinned the ranked window — completed by a corpus-order walk/],
-    "search --near: the same announcement" =>
-      [%w[search arma --near cano --lang grc --limit 1], /page may be incomplete under these filters/],
+       /filters thinned the ranked window — it held every match of the term/],
+    # Every other lane follows the completed-walk rule (CatalogJoin#walked_page):
+    # the window the filters thinned is read on, so the row beyond it is
+    # found; a short page says these are all (or where the read stopped).
+    "search --near: a filter-thinned window is completed, never a false empty" =>
+      [%w[search arma --near cano --lang grc --limit 1], /urn:w:grc:1 \[grc\]/],
     # The lemma path walks the lemma's attestations the same way: the nc row
     # behind the exhausted window is reached, never hidden behind a hint (a
     # ceiling-cut walk names --scan: test/query/lemma_search_test).
     "search --lemma: a filter-thinned window is completed, never a false empty" =>
       [%w[search --lemma λέγω --license nc --limit 1], /urn:w:nc:1 \[grc\]  λέγω → εἶπας/],
-    "search --fuzzy: the same announcement" =>
-      [%w[search --fuzzy arma --lang grc --limit 1], /page may be incomplete under these filters/],
+    "search --fuzzy: a filter-thinned window is completed, never a false empty" =>
+      [%w[search --fuzzy arma --lang grc --limit 1], /urn:w:grc:1 \[grc\]/],
     "search --fuzzy: every render names its documentary scope" =>
       [%w[search --fuzzy zzzz], /fuzzy index covers:/],
-    "search --translations: the same announcement" =>
-      [%w[search --translations arma --license nc --limit 1], /page may be incomplete under these filters/],
+    "search --translations: a filter-thinned window is completed, never a false empty" =>
+      [%w[search --translations arma --license nc --limit 1], /urn:w:sga:1 \[sga\]/],
     "search --translations: every render names the lane's scope" =>
       [%w[search --translations zzzz], /translations index covers: coptic-scriptorium 10 · corph 1/],
-    "search --annotations: the same announcement" =>
-      [%w[search --annotations arma --license nc --limit 1], /page may be incomplete under these filters/],
+    "search --annotations: a filter-thinned window is completed, never a false empty" =>
+      [%w[search --annotations arma --license nc --limit 1], /urn:w:k16:1 \[sl\]/],
     "search --annotations: every render names the lane's scope" =>
       # the rig's coptic-scriptorium/corph rows (seeded for the translations
       # lane) are declared annotation sources too: covered, zero layers
       [%w[search --annotations zzzz],
        /annotations index covers: cantus 10 · coptic-scriptorium 0 · corph 0 · korpus16 1/],
-    "search --gloss-lines: the same announcement" =>
-      [%w[search --gloss-lines arma --license nc --limit 1], /page may be incomplete under these filters/],
+    "search --gloss-lines: a filter-thinned window is completed, never a false empty" =>
+      [%w[search --gloss-lines arma --license nc --limit 1], /urn:w:hit:1 \[hit\]/],
+    "search --translations: a short filtered page says these are all" =>
+      [%w[search --translations arma --license nc --limit 5],
+       /note: these are all: every match was read under the filters/],
     "search --gloss-lines: every render names the lane's scope" =>
       [%w[search --gloss-lines zzzz],
        Regexp.new("gloss-lines index covers: achemenet 0 · aes 0 · bhsa 10 · bialek-annals 0 · " \

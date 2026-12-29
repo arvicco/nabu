@@ -62,9 +62,11 @@ module Nabu
     # (the manuscript's lacunae). So each of those 33 tractates carries the
     # Lieberman segment in "tosefta_work" and joins that work in the
     # registry (Store::WorkRegistry, "tosefta:<segment>"). The 28 tractates
-    # past Bava Batra name no work: the only held version is the Vilna
-    # edition's partial English, whose numbering the held data cannot
-    # confirm against Vienna's — declared coarse, never joined on a guess.
+    # past Bava Batra name the Sefaria tractate they witness in
+    # "tosefta_witness_of" (WITNESS_OF) and join it as a witness: the only
+    # held version is the Vilna edition's partial English, whose numbering
+    # the held data cannot confirm against Vienna's, so a shared numbering
+    # is never claimed.
     #
     # == Upstream's delivery grains (tosefta/, censused 2026-12-21 at the
     # clone's commit 39389be)
@@ -172,13 +174,38 @@ module Nabu
         ]]
       ].freeze
 
-      Tractate = Data.define(:order, :number, :order_name, :seder, :title, :slug, :work)
+      # Past Bava Batra (no Lieberman volume): the Sefaria Tosefta tractate
+      # each witnesses — the segment its urns carry (tosefta-sanhedrin …,
+      # the Vilna-based edition). The witness joins that work as a WITNESS,
+      # never as the same numbering: the held translation is partial and in
+      # places numbered otherwise (live census 2026-12-28 — every held
+      # reference exists in Vienna for Sanhedrin, Shevuot, Eduyot, Horayot,
+      # Bekhorot, Niddah, Yadayim and Kelim Bava Metsia; not for Avodah
+      # Zarah, Makkot, Parah, Zavim, Kelim Bava Qamma and Bava Batra). Five
+      # tractates (Temurah, Meilah, Makhshirin, Tevul Yom, Uqtsin) have no
+      # Sefaria text held: their segment is Sefaria's own slug for the
+      # tractate, so a later load joins.
+      WITNESS_OF = {
+        "sanhedrin" => "tosefta-sanhedrin", "makkot" => "tosefta-makkot", "shevuot" => "tosefta-shevuot",
+        "eduyot" => "tosefta-eduyot", "avodah-zarah" => "tosefta-avodah-zarah", "horayot" => "tosefta-horayot",
+        "zevahim" => "tosefta-zevachim", "hullin" => "tosefta-chullin", "menahot" => "tosefta-menachot",
+        "bekhorot" => "tosefta-bekhorot", "arakhin" => "tosefta-arakhin", "temurah" => "tosefta-temurah",
+        "meilah" => "tosefta-meilah", "keritot" => "tosefta-keritot",
+        "kelim-bava-qamma" => "tosefta-kelim-kamma", "kelim-bava-metsia" => "tosefta-kelim-metzia",
+        "kelim-bava-batra" => "tosefta-kelim-batra", "ohalot" => "tosefta-oholot", "negaim" => "tosefta-negaim",
+        "parah" => "tosefta-parah", "niddah" => "tosefta-niddah", "miqvaot" => "tosefta-mikvaot",
+        "toharot" => "tosefta-tahorot", "makhshirin" => "tosefta-makhshirin", "zavim" => "tosefta-zavim",
+        "yadayim" => "tosefta-yadayim", "tevul-yom" => "tosefta-tevul-yom", "uqtsin" => "tosefta-oktzin"
+      }.freeze
+
+      Tractate = Data.define(:order, :number, :order_name, :seder, :title, :slug, :work, :witness_of)
 
       # [order, tractate] => Tractate.
       TRACTATES = ORDERS.each_with_index.flat_map do |(order_name, seder, tractates), order_index|
         tractates.each_with_index.map do |(title, slug, work), index|
           tractate = Tractate.new(order: order_index + 1, number: index + 1, order_name: order_name, seder: seder,
-                                  title: title, slug: slug, work: work)
+                                  title: title, slug: slug, work: work,
+                                  witness_of: work ? nil : WITNESS_OF.fetch(slug))
           [[tractate.order, tractate.number], tractate]
         end
       end.to_h.freeze
@@ -362,6 +389,7 @@ module Nabu
           "order_name" => tractate.order_name,
           "dm_ref" => "#{tractate.order}.#{tractate.number}",
           "tosefta_work" => tractate.work,
+          "tosefta_witness_of" => tractate.witness_of,
           "licence" => licence&.statement,
           "licence_note" => licence ? nil : DigitalMishnah::UNLICENSED_NOTE,
           "licence_link" => licence&.link,

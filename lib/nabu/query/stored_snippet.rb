@@ -3,6 +3,7 @@
 require_relative "../normalize"
 require_relative "match_mark"
 require_relative "fold_map"
+require_relative "colonial_spelling"
 
 module Nabu
   module Query
@@ -186,9 +187,18 @@ module Nabu
       # passage language's own fold, then every fold of the query
       # (Normalize.query_forms) — Greek capitals filed under another
       # language lower-case to a final σ only the Greek fold writes.
+      # A passage held in Parra's colonial Mayan letters is also searched
+      # for the word's Parra spellings (ColonialSpelling.parra_spellings):
+      # the search read "tzih" as ꜩih there, so the snippet marks Ꜩih.
+      # A word typed with a line stroke (Φρον/τείνου) is also looked for
+      # joined, as the search read it (Normalize.join_split_words).
       def folded_needles(stem, language)
-        [Nabu::Normalize.search_form(stem, language: language),
-         *Nabu::Normalize.query_forms(stem)].uniq.reject(&:empty?)
+        parra = ColonialSpelling::PARRA_LANGUAGES.include?(Nabu::Normalize.primary_subtag(language))
+        needles = [Nabu::Normalize.search_form(stem, language: language),
+                   *Nabu::Normalize.query_forms(stem),
+                   *(ColonialSpelling.parra_spellings(stem.downcase) if parra)]
+        needles.flat_map { |needle| [needle, Nabu::Normalize.join_split_words(needle, language: language)] }
+               .uniq.reject(&:empty?)
       end
 
       def folded_spans(chars, folded, map, needles)

@@ -4,14 +4,19 @@ sources:
         index files them by language only (Prakrit / Hindi / Marathi / Malayalam); the
         works (canonical Āgamas, a gāthā anthology, a satire, epics, an autobiography,
         a Gītā commentary) would need a ruled per-work table"}
-    lect: {posture: identity, note: "per-file tags from the adapter's LANGUAGES table:
-        the Āgamas on pka (the canon's Ardhamāgadhī); Hāla, Haribhadra and Svayambhū's
-        Apabhraṃśa on the collective pra, declared coarse (no Māhārāṣṭrī/Apabhraṃśa
-        node); the Mānas, Dohāvalī and Mirigāvatī on awa; Kavitāvalī, Haridās and the
-        Ardhakathānaka on bra; the Jñāneśvarī on mar-Latn, staged onto Old Marathi
-        (mr:old~latn) by date-band inference off its work era (Śaka 1212 = 1290 CE, the
-        standard dating from its colophon; config/work_eras.yml). The Maṇipravāḷam Jyotsnikā quarantines until the registry carries
-        Malayalam (candidate: the ml anchor + mal alias)"}
+    # lect: machine-postured — per-file tags from the adapter's LANGUAGES
+    # table: the Āgamas on pka (the canon's Ardhamāgadhī); Hāla,
+    # Haribhadra and Svayambhū on the collective pra, of which the
+    # gretil-legacy-maharastri rule in config/lect_facet_rules.yml stages
+    # Hāla's Sattasaī onto pmh~latn and Haribhadra's Dhuttakkhāṇa onto
+    # pmh/jain~latn by GRETIL's own text id (the work facet), Svayambhū's
+    # Apabhraṃśa Paumacariu staying on pra (no Apabhraṃśa node); the
+    # Mānas, Dohāvalī and Mirigāvatī on awa; Kavitāvalī, Haridās and the
+    # Ardhakathānaka on bra; the Jñāneśvarī on mar-Latn, staged onto Old
+    # Marathi (mr:old~latn) by date-band inference off its work era (Śaka
+    # 1212 = 1290 CE; config/work_eras.yml). The Maṇipravāḷam Jyotsnikā
+    # quarantines until the registry carries Malayalam (candidate: the ml
+    # anchor + mal alias).
     dating: {posture: dated, note: "the ruled per-work era table (config/work_eras.yml,
         key work): attributed composition eras for all 21 admitted works, class
         composition; the headers' edition years are print years and mint nothing"}

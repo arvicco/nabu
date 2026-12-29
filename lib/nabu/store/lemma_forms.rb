@@ -19,13 +19,18 @@ module Nabu
     #
     # == Shape
     #
-    # One row per (lemma_folded, form_folded), carrying the number of
-    # passage_lemmas rows (one per passage per folded lemma) whose
-    # surface_forms hold that form. A form is folded by ITS row's language
-    # (Normalize.search_form) — exactly how the reader folded it before, and
-    # how the FTS index folded the text the form is then matched against.
-    # Tiers and languages are NOT keys: the near expansion unions both
-    # (Query::Proximity#lemma_surface_forms says why). The count
+    # One row per (lemma_folded, form_folded, language), carrying the
+    # number of passage_lemmas rows (one per passage per folded lemma) of
+    # that language whose surface_forms hold that form. A form is folded by
+    # ITS row's language (Normalize.search_form) — exactly how the reader
+    # folded it before, and how the FTS index folded the text the form is
+    # then matched against. The language is a key so a reader can count a
+    # spelling in one language (Query::FormOf: tulit under fero in Latin,
+    # not in every language); tiers are NOT keys, and the near expansion
+    # unions every language (Query::Proximity#lemma_surface_forms says
+    # why). A table built before the language key (#language_keyed? false)
+    # keeps its two-column key: every write collapses the language for it,
+    # so the sync slice's deltas keep it exact until its rebuild. The count
     # makes the table exactly maintainable (a form leaves when its last
     # attesting row does) and orders a clipped expansion by attestation.
     # The natural key is the primary key, WITHOUT ROWID: the table is its
@@ -86,9 +91,16 @@ module Nabu
         fulltext.create_table(TABLE, without_rowid: true) do
           String :lemma_folded, null: false
           String :form_folded, null: false
+          String :language, null: false
           Integer :passage_count, null: false
-          primary_key %i[lemma_folded form_folded]
+          primary_key %i[lemma_folded form_folded language]
         end
+      end
+
+      # Whether the table carries the language key (one built before it
+      # does not, until its rebuild).
+      def language_keyed?(fulltext)
+        available?(fulltext) && fulltext[TABLE].columns.include?(:language)
       end
 
       # -- wholesale -----------------------------------------------------------
@@ -141,8 +153,8 @@ module Nabu
 
       # -- incremental ---------------------------------------------------------
 
-      # The contribution of +ids+' lemma rows: { [lemma_folded, form_folded]
-      # => rows }, read through the passage_id B-tree in slices.
+      # The contribution of +ids+' lemma rows: { [lemma_folded, form_folded,
+      # language] => rows }, read through the passage_id B-tree in slices.
       def snapshot(fulltext, ids:)
         tally = Hash.new(0)
         memo = {}
@@ -164,8 +176,10 @@ module Nabu
       end
 
       def upsert(fulltext, key, delta)
-        folded, form = key
-        scope = fulltext[TABLE].where(lemma_folded: folded, form_folded: form)
+        folded, form, language = key
+        where = { lemma_folded: folded, form_folded: form }
+        where[:language] = language if language_keyed?(fulltext)
+        scope = fulltext[TABLE].where(where)
         current = scope.get(:passage_count)
         total = (current || 0) + delta
         if total <= 0
@@ -173,7 +187,7 @@ module Nabu
         elsif current
           scope.update(passage_count: total)
         else
-          fulltext[TABLE].insert(lemma_folded: folded, form_folded: form, passage_count: total)
+          fulltext[TABLE].insert(where.merge(passage_count: total))
         end
       end
 
@@ -182,21 +196,27 @@ module Nabu
       def add_counts!(fulltext, tally)
         return if tally.empty?
 
-        rows = tally.map { |(folded, form), n| [folded, form, n] }
+        keys = language_keyed?(fulltext) ? %i[lemma_folded form_folded language] : %i[lemma_folded form_folded]
+        rows = Hash.new(0)
+        tally.each { |key, n| rows[key.first(keys.size)] += n }
         dataset = fulltext[TABLE].insert_conflict(
-          target: %i[lemma_folded form_folded],
+          target: keys,
           update: { passage_count: Sequel[:passage_count] + Sequel[:excluded][:passage_count] }
         )
         fulltext.transaction do
-          rows.each_slice(BATCH_SIZE) { |slice| dataset.import(%i[lemma_folded form_folded passage_count], slice) }
+          rows.map { |key, n| key + [n] }.each_slice(BATCH_SIZE) do |slice|
+            dataset.import(keys + [:passage_count], slice)
+          end
         end
       end
 
       # Tally one passage_lemmas row (a Hash with lemma_folded, language,
-      # surface_forms): each distinct folded form counts once.
+      # surface_forms): each distinct folded form counts once, under the
+      # row's language.
       def add_row!(tally, row, memo = nil)
-        folded_forms(row.fetch(:surface_forms), row.fetch(:language), memo).each do |form|
-          tally[[row.fetch(:lemma_folded), form]] += 1
+        language = row.fetch(:language)
+        folded_forms(row.fetch(:surface_forms), language, memo).each do |form|
+          tally[[row.fetch(:lemma_folded), form, language.to_s]] += 1
         end
       end
 

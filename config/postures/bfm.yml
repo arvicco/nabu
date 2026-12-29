@@ -1,7 +1,10 @@
 sources:
   bfm:
     kind: {posture: unclassified}
-    lect: {posture: identity, note: fro IS Old French}
+    # lect: machine-postured — every text carries fro, Old French; the
+    # bfm-middle-french rule in config/lect_facet_rules.yml puts the texts
+    # the BFM dates after 1330 (Old French's close in the registry) on frm,
+    # Middle French.
     dating: {posture: dated}
     places: {posture: unplaced}
     script: {posture: implied}

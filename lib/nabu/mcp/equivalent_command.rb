@@ -127,7 +127,8 @@ module Nabu
         },
         "nabu_collocates" => {
           command: "collocates", positional: "lemma",
-          options: [option("lang"), option("with"), option("tier"), option("window"), option("left"), option("right"),
+          options: [option("lang"), option("with"), option("tier"), option("lemma_tier", "--tier"), option("window"),
+                    option("left"), option("right"),
                     option("words", kind: :flag), option("measure"), option("source"), option("from"), option("to"),
                     option("century"), option("exact", kind: :flag), option("seed"), option("min"),
                     option("limit", tool_default: Tools::COLLOCATES_DEFAULT_LIMIT, cli_default: COLLOCATES_CLI_LIMIT,
@@ -136,7 +137,8 @@ module Nabu
         "nabu_keywords" => {
           command: "keywords", positional: nil,
           options: [option("lang"), option("century"), option("source"), option("against"), option("against_lang"),
-                    option("against_source"), option("tier"), option("min"), option("min_ratio"),
+                    option("against_source"), option("tier"), option("lemma_tier", "--tier"), option("min"),
+                    option("min_ratio"),
                     option("all_words", kind: :flag), option("of", kind: :repeat),
                     option("against_of", kind: :repeat), option("measure"),
                     option("limit", tool_default: Tools::KEYWORDS_DEFAULT_LIMIT, cli_default: KEYWORDS_CLI_LIMIT,
@@ -145,7 +147,7 @@ module Nabu
         "nabu_freq" => {
           command: "freq", positional: "urn",
           options: [option("lang"), option("source"), option("lemma", kind: :flag), option("from"), option("to"),
-                    option("century"), option("tier"), option("seed"),
+                    option("century"), option("tier"), option("lemma_tier", "--tier"), option("seed"),
                     option("limit", tool_default: Tools::FREQ_DEFAULT_LIMIT, cli_default: FREQ_CLI_LIMIT,
                                     max: Tools::FREQ_MAX_LIMIT)]
         },

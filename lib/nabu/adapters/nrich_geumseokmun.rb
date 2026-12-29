@@ -170,7 +170,11 @@ module Nabu
     # - date — the page's 연대: every year it states outside parentheses
     #   (the reign-year glosses in parentheses are skipped), BCE when it
     #   says 기원전, centuries (세기) as their span, the envelope of all of
-    #   them ("545~550년", "552년…, 732년 추정"); a text naming no year falls
+    #   them ("545~550년", "552년…, 732년 추정"); a text naming no year
+    #   outside its parentheses is dated by the years and centuries its
+    #   parentheses state ("웅진기(熊津期 : 475~538)", "고려 초(10세기)" —
+    #   three- or four-digit years only, so a reign year never counts); a
+    #   text naming none at all falls
     #   back to its era (시대) as the dynasty's conventional span (ERA_BANDS;
     #   raw says "era: <name>"). The Bronze/Iron-age and undated records
     #   stay undated.
@@ -328,6 +332,23 @@ module Nabu
 
         bare = text
         bare = bare.gsub(/\([^()]*\)/, "(") while bare.match?(/\([^()]*\)/) # nested glosses, innermost first
+        stated_years(bare) || glossed_years(text)
+      end
+
+      # A text naming no year outside its parentheses, dated by the years
+      # its innermost parentheses state — the period's own gloss
+      # ("웅진기(熊津期 : 475~538)", "고려 초(10세기)"; six live records,
+      # 2026-12-28). Only years of three or four digits and centuries count
+      # here: a bare one- or two-digit number in a gloss is a reign year
+      # ("(인조 7)"), never a year of the era.
+      def self.glossed_years(text)
+        bounds = text.scan(/\(([^()]*)\)/).flatten.filter_map { |gloss| stated_years(gloss, min_year: 100) }
+        bounds.empty? ? nil : bounds.flatten.minmax
+      end
+
+      # The years and centuries +text+ states, as [min, max], or nil.
+      def self.stated_years(text, min_year: 1)
+        bare = text
         found = []
         bare.scan(/(기원전\s*)?(\d{1,2})\s*세기/) do |bce, century|
           c = century.to_i
@@ -336,7 +357,7 @@ module Nabu
         bare = bare.gsub(/\d{1,2}\s*세기/, "")
         bare.scan(/(기원전\s*)?(\d{1,4})(?=\s*(?:년|\(|~|∼|$))/) do |bce, year|
           y = year.to_i
-          next if y.zero? || y > 2000
+          next if y < min_year || y > 2000
 
           found << (bce ? -y : y)
         end

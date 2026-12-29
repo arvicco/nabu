@@ -49,9 +49,16 @@ class First1kGreekTest < Minitest::Test
   ISAIAH_ENG_URN = "urn:cts:greekLit:tlg0527.tlg048.1st1K-eng1"
   ISAIAH_APPENDIX_URN = "urn:cts:greekLit:tlg0527.tlg048.1st1K-eng1b"
 
-  # All six original-language editions the fixture tree carries (flag-off).
+  # A Greek commentary whose body upstream types commentary while its own
+  # __cts__.xml lists it as ti:edition: the commentary IS the work
+  # (Theophylact's notes on Cyril, as Michael of Ephesus on the Ethics). The
+  # Galen sigla beside it are typed ti:commentary: apparatus, skipped.
+  THEOPHYLACT_URN = "urn:cts:greekLit:tlg3129.ogl001.1st1K-grc1"
+  SIGLA_GRC_URN = "urn:cts:greekLit:tlg0643.tlg001.1st1K-grc2"
+
+  # All seven original-language editions the fixture tree carries (flag-off).
   GRC_URNS = [NICOMACHUS_URN, ANUBION_URN, SEIKILOS_URN, METHODIUS_URN,
-              PARADOX_GRC_URN, LXX_GENESIS_URN].freeze
+              PARADOX_GRC_URN, LXX_GENESIS_URN, THEOPHYLACT_URN].freeze
 
   # --- AdapterConformance hooks -------------------------------------------
 
@@ -89,7 +96,7 @@ class First1kGreekTest < Minitest::Test
 
   # --- discover -----------------------------------------------------------
 
-  def test_discover_finds_exactly_the_six_original_editions_across_slug_families
+  def test_discover_finds_exactly_the_seven_original_editions_across_slug_families
     refs = Nabu::Adapters::First1kGreek.new.discover(GREEK_WORKDIR).to_a
     assert_equal GRC_URNS.sort, refs.map(&:id).sort
   end
@@ -129,6 +136,21 @@ class First1kGreekTest < Minitest::Test
   # The LXX witness (P11-5): tlg0527 cites chapter.verse — the passage urn
   # tails ARE verse refs ("1.1"), which is what the alignment hub's cts-verse
   # extractor rides on. Pin the shape and the famous opening words.
+  def test_a_commentary_bodied_greek_edition_parses_as_the_work
+    adapter = Nabu::Adapters::First1kGreek.new
+    ref = adapter.discover(GREEK_WORKDIR).find { |candidate| candidate.id == THEOPHYLACT_URN }
+    document = adapter.parse(ref)
+    refute_empty document.passages
+    assert_equal "grc", document.language
+  end
+
+  def test_a_greek_file_upstream_types_commentary_is_skipped_by_rule
+    adapter = Nabu::Adapters::First1kGreek.new
+    refute_includes adapter.discover(GREEK_WORKDIR).map(&:id), SIGLA_GRC_URN
+    skips = adapter.discovery_skips(GREEK_WORKDIR)
+    assert(skips.notes.any? { |note| note.include?("tlg0643.tlg001.1st1K-grc2") }, skips.notes.inspect)
+  end
+
   def test_parse_round_trips_lxx_genesis_at_verse_grain
     adapter = Nabu::Adapters::First1kGreek.new
     ref = adapter.discover(GREEK_WORKDIR).find { |r| r.id == LXX_GENESIS_URN }
@@ -297,7 +319,7 @@ class First1kGreekTranslationsTest < Minitest::Test
 
   def test_commentary_bodied_editions_are_censused_skips
     skips = adapter.discovery_skips(GREEK_WORKDIR)
-    assert_equal 2, skips.skipped_by_rule
+    assert_equal 3, skips.skipped_by_rule
     assert(skips.notes.any? { |note| note.include?("tlg0643.opp002.1st1K-lat1") })
     assert(skips.notes.any? { |note| note.include?("tlg0527.tlg048.1st1K-eng1b") })
   end
@@ -320,8 +342,12 @@ class First1kGreekTranslationsTest < Minitest::Test
     assert_includes document.first.text, "The vision which Isaiah the son of Amoz saw"
   end
 
-  def test_flag_off_censuses_nothing
-    assert_equal 0, Nabu::Adapters::First1kGreek.new.discovery_skips(GREEK_WORKDIR).skipped_by_rule
+  # Flag off, only the Greek apparatus (Galen's sigla) is censused: the
+  # translation-tag files are never candidates.
+  def test_flag_off_censuses_only_the_greek_apparatus
+    skips = Nabu::Adapters::First1kGreek.new.discovery_skips(GREEK_WORKDIR)
+    assert_equal 1, skips.skipped_by_rule
+    assert_match(/tlg0643\.tlg001\.1st1K-grc2/, skips.notes.join)
   end
 
   def test_parse_yields_a_latin_translation_sibling

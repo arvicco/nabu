@@ -53,7 +53,9 @@ module Nabu
     # the source's FetchLock for its whole life, so a fetching sync of the
     # same source fails fast instead of doubling the request rate against
     # upstream's robots rule, while --parse-only never takes that lock). A
-    # carded run that ends having added payloads writes a QUEUED load card
+    # carded run that ends while its source's unloaded backlog stands (the
+    # disk holds more than is loaded, whatever this run added) writes a
+    # QUEUED load card
     # for the source; once the runner is done and the FetchLock released,
     # the detached child of an APPROVED crawl (the owner's, or one under a
     # written approval) loads it itself when nothing else writes
@@ -118,9 +120,13 @@ module Nabu
       CARD_HEARTBEAT = 120
       TRANSIENT_HTTP = /\bHTTP 5\d\d\b/
       RATE_LIMITED = /\bHTTP 429\b/
-      TRANSIENT_TRANSPORT = Regexp.new(
-        "transport error for .*(?:#{['timeout', 'timed out', 'execution expired', 'reset', 'refused', 'broken pipe',
-                                     'end of file', 'EOFError', 'Failed to open TCP connection'].join('|')})", Regexp::IGNORECASE
+      # The one wait the runner takes OUTSIDE the shared dropped-wire rule
+      # (Nabu::DroppedWire, which reads every timeout, reset, broken pipe
+      # and early end): a connection that could not be opened at all — the
+      # box offline or asleep, or upstream restarting — is waited out here
+      # too, where the shared rule never asks again.
+      UNOPENED_TRANSPORT = Regexp.new(
+        "transport error for .*(?:#{['refused', 'Failed to open TCP connection'].join('|')})", Regexp::IGNORECASE
       )
 
       # const: the RECOVERY LADDER (seconds) — the longer waits an APPROVED
@@ -147,7 +153,7 @@ module Nabu
         message = error.message
         return false if message.match?(RATE_LIMITED)
 
-        message.match?(TRANSIENT_HTTP) || message.match?(TRANSIENT_TRANSPORT) || Nabu::PacedCrawl.dropped_wire?(error)
+        message.match?(TRANSIENT_HTTP) || Nabu::PacedCrawl.dropped_wire?(error) || message.match?(UNOPENED_TRANSPORT)
       end
 
       # One source's state files under local/trickle/.
@@ -220,7 +226,11 @@ module Nabu
                             },
                             pricer: load_pricer(config, slug), seed: PacedCrawl.census_seed(adapter, workdir, progress))
         %w[TERM INT].each { |signal| trap(signal) { runner.request_stop! } }
-        hold = ->(&run) { FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug, &run) }
+        hold = lambda do |&run|
+          FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) do
+            RobotsGate.during(slug: slug, ruling: entry.robots_ruling, say: progress) { run.call }
+          end
+        end
         crawl_then_load(runner, hold: hold,
                                 follow_up: ->(summary) { follow_up(config, cards, entry, approved, summary) })
       rescue FetchLock::AlreadyHeld, Refused => e
