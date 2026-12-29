@@ -4966,13 +4966,13 @@ sources:
     name: Papyri.info — Duke Databank of Documentary Papyri + Digital Corpus of Literary
       Papyri
     license_class: attribution
-    documents: 72465
-    documents_display: '72,465'
-    passages: 1131217
-    passages_display: '1,131,217'
+    documents: 72466
+    documents_display: '72,466'
+    passages: 1131256
+    passages_display: '1,131,256'
     entries: 0
     entries_display: '0'
-    holdings: 72,465 documents / 1,131,217 passages
+    holdings: 72,466 documents / 1,131,256 passages
     tier: core
     canonical_display: 6.4 GB
   papyri-wl:
@@ -9521,11 +9521,11 @@ shelves:
     - papyri-ddbdp
     - papygreek
     - pathyris-topography
-    documents: 73105
-    documents_display: '73,105'
-    passages: 1136145
-    passages_display: '1,136,145'
-    size_display: 73,105 / 1,136,145
+    documents: 73106
+    documents_display: '73,106'
+    passages: 1136184
+    passages_display: '1,136,184'
+    size_display: 73,106 / 1,136,184
   latin-inscriptions:
     sources:
     - edh
@@ -10179,14 +10179,14 @@ desks:
     sync_display: 17 h 2 min
   epigraphy:
     sources: 67
-    documents: 1089547
-    documents_display: '1,089,547'
-    passages: 4613364
-    passages_display: '4,613,364'
+    documents: 1089548
+    documents_display: '1,089,548'
+    passages: 4613403
+    passages_display: '4,613,403'
     entries: 88662
     entries_display: '88,662'
     canonical_display: 14 GB
-    sync_display: 4 h 10 min
+    sync_display: 4 h 11 min
   slavic:
     sources: 53
     documents: 16786

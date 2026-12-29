@@ -125,7 +125,7 @@ A source wears every desk it serves — these 74 answer this desk. Holdings are 
 | `ogham` | OG(H)AM — Ogham in 3D v2.0 (DIAS / Maynooth) | inscriptions | nc | 873 docs / 1,053 passages |
 | `open-etruscan` | OpenEtruscan — Etruscan Machine Learning Corpus (Zenodo 20075836) | inscriptions | attribution | 8,047 docs / 8,047 passages |
 | `papygreek` | PapyGreek Treebanks | texts | attribution | 558 docs / 4,554 passages |
-| `papyri-ddbdp` | Papyri.info | papyri | attribution | 72,465 docs / 1,131,217 passages |
+| `papyri-ddbdp` | Papyri.info | papyri | attribution | 72,466 docs / 1,131,256 passages |
 | `papyri-wl` | Papyri-Wörterlisten | dictionary | attribution | 38,606 entries |
 | `paramara` | Paramāra epigraphy | texts | attribution | 114 docs / 2,373 passages |
 | `pathyris-topography` | Pathyris Topography Database | texts | attribution | 82 docs / 374 passages |
@@ -155,7 +155,7 @@ A source wears every desk it serves — these 74 answer this desk. Holdings are 
 | `wiktionary-xpg` | Wiktionary Phrygian | dictionary | attribution | 117 entries |
 | `wiktionary-xpu` | Wiktionary Punic | dictionary | attribution | 119 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `lat` 770,568 · `grc` 141,817 · `mul` 46,936 · `xna` 36,758 · `eng` 34,915 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,753 · `xcl` 7,159 · `ett` 6,717 … and 123 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `lat` 770,568 · `grc` 141,818 · `mul` 46,936 · `xna` 36,758 · `eng` 34,915 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,753 · `xcl` 7,159 · `ett` 6,717 … and 123 more (`nabu axis epigraphy` lists all).
 
 ## Terminal setup
 
