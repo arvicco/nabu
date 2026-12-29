@@ -8,6 +8,7 @@ require_relative "../source_registry"
 require_relative "builder"
 require_relative "csv_writer"
 require_relative "rollup_slice"
+require_relative "published_copies"
 require_relative "../store/reflex_descent"
 
 module Nabu
@@ -106,8 +107,12 @@ module Nabu
         never a claimed false).
       NOTES
 
-      def initialize(registry: nil)
+      # +fulltext+: the fulltext connection the restored copies are read
+      # from (PublishedCopies); nil opens the configured index, and only
+      # when a copy is restored.
+      def initialize(registry: nil, fulltext: nil)
         @registry = registry
+        @fulltext = fulltext
       end
 
       def build(catalog:, out_dir:)
@@ -116,7 +121,11 @@ module Nabu
         state = { excluded: Hash.new(0), excluded_by_source: Hash.new(0), slugs: Hash.new(0),
                   attestation: Hash.new(0), by_language: {}, minter: IdMinter.new, sha: Digest::SHA256.new }
         RollupSlice.require_count_once!(catalog, "mul/reflex-chains")
-        index = attestation_index(catalog)
+        restoration = PublishedCopies.restoration(
+          catalog: catalog, fulltext: -> { @fulltext ||= PublishedCopies.configured_fulltext }
+        )
+        state[:restored] = restoration.occurrences_by_language
+        index = attestation_index(catalog, restoration)
         stream = RollupSlice::Stream.new { |&emit| each_published(catalog, index, state, &emit) }
         count = CsvWriter.write(path: File.join(out_dir, FILENAME), columns: COLUMNS, rows: stream)
         BuildResult.new(
@@ -138,22 +147,35 @@ module Nabu
       # "language\x1flemma" -> [publishable gold occurrences, screened gold
       # occurrences], restricted to the languages the crosswalk carries —
       # the count-once column, so a sentence held in several sources
-      # attests once (Store::SameSentenceLinks).
-      def attestation_index(catalog)
+      # attests once (Store::SameSentenceLinks), plus the openly licensed
+      # copies the published ranking restores (PublishedCopies).
+      def attestation_index(catalog, restoration)
         languages = catalog[:dictionary_reflexes].exclude(language: nil).distinct.select_map(:language)
         rollup = :lemma_rollup
         # A layer's cell (RollupSlice.with_layer) screens by its own licence.
         joined = catalog[rollup].join(:sources, id: Sequel[rollup][:source_id])
         dataset, license_class, = RollupSlice.with_layer(catalog, joined, rollup)
-        dataset
-          .where(Sequel[rollup][:grade] => GOLD_GRADE, Sequel[rollup][:language] => languages)
-          .group(Sequel[rollup][:language], Sequel[rollup][:lemma], license_class)
-          .select(Sequel[rollup][:language], Sequel[rollup][:lemma], license_class.as(:license_class),
-                  Sequel.function(:sum, Sequel[rollup][:occurrences_once]).as(:occurrences))
-          .each_with_object({}) do |row, index|
-            counts = (index[[row[:language], row[:lemma]].join(KEY_SEPARATOR)] ||= [0, 0])
-            counts[RollupSlice.publishable?(row[:license_class]) ? 0 : 1] += row[:occurrences]
-          end
+        index = dataset
+                .where(Sequel[rollup][:grade] => GOLD_GRADE, Sequel[rollup][:language] => languages)
+                .group(Sequel[rollup][:language], Sequel[rollup][:lemma], license_class)
+                .select(Sequel[rollup][:language], Sequel[rollup][:lemma], license_class.as(:license_class),
+                        Sequel.function(:sum, Sequel[rollup][:occurrences_once]).as(:occurrences))
+                .each_with_object({}) do |row, out|
+          counts = (out[[row[:language], row[:lemma]].join(KEY_SEPARATOR)] ||= [0, 0])
+          counts[RollupSlice.publishable?(row[:license_class]) ? 0 : 1] += row[:occurrences]
+        end
+        restore(index, restoration)
+        index
+      end
+
+      # A restored cell adds to the publishable side of its (language,
+      # lemma); a screened cell restores nothing.
+      def restore(index, restoration)
+        restoration.cells.each do |(language, lemma, *, license_class), (occurrences, _documents)|
+          next unless RollupSlice.publishable?(license_class)
+
+          (index[[language, lemma].join(KEY_SEPARATOR)] ||= [0, 0])[0] += occurrences
+        end
       end
 
       # Live entries' reflexes ordered (dictionary slug, entry id, seq) —
@@ -251,7 +273,8 @@ module Nabu
           "excluded_rows" => RollupSlice.sorted_census(state[:excluded]),
           "excluded_rows_by_source" => RollupSlice.sorted_census(state[:excluded_by_source]),
           "attestation" => attestation_census(state[:attestation]),
-          "attestation_by_language" => RollupSlice.sorted_census(state[:by_language]) }
+          "attestation_by_language" => RollupSlice.sorted_census(state[:by_language]),
+          "same_sentence_occurrences_restored" => RollupSlice.sorted_census(state[:restored]) }
       end
 
       def attestation_census(counts)
@@ -273,9 +296,12 @@ module Nabu
       end
 
       def recipe(digest)
-        "reflex-chains v1: project dictionary_reflexes of live entries at (dictionary, entry, seq) grain, " \
+        # v2 was the count-once recipe, shipped under the label v1; v3 adds
+        # the openly licensed copies the published ranking restores.
+        "reflex-chains v3: project dictionary_reflexes of live entries at (dictionary, entry, seq) grain, " \
           "license classes #{RollupSlice::PUBLISHABLE_LICENSE_CLASSES.join('+')} only, ordered (dictionary, " \
-          "entry id, seq); Attested = sum of lemma_rollup grade gold count-once occurrences from " \
+          "entry id, seq); Attested = sum of lemma_rollup grade gold count-once occurrences (a shared " \
+          "sentence counted under its highest-ranked copy in a publishable source) from " \
           "#{RollupSlice::PUBLISHABLE_LICENSE_CLASSES.join('+')} sources whose folded lemma equals the " \
           "reflex word_folded, else roman_folded, under the same catalog language code (stored-key " \
           "equality only); published-slice sha256=#{digest}"

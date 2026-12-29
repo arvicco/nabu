@@ -8,6 +8,7 @@ require_relative "../source_registry"
 require_relative "builder"
 require_relative "csv_writer"
 require_relative "rollup_slice"
+require_relative "published_copies"
 
 module Nabu
   module DataBuild
@@ -37,6 +38,9 @@ module Nabu
     # contributes under its primary copy only, so the table never counts a
     # copied treebank sentence twice; nabu.eval censuses what the rule took
     # out per language, and the README states it (RollupSlice::COUNT_ONCE_NOTE).
+    # Where the primary copy sits in a source this table screens out, the
+    # highest-ranked publishable copy counts instead (PublishedCopies), from
+    # its own annotation; nabu.eval carries what that restored per language.
     #
     # == License screening
     #
@@ -68,17 +72,22 @@ module Nabu
         "Classical Chinese, Old Norse, Coptic and dozens more. Teaching tools get real core " \
         "vocabularies; historical linguists get the rise and fall of words at century grain."
 
-      def initialize(registry: nil)
+      # +fulltext+: the fulltext connection the restored copies are read
+      # from (PublishedCopies); nil opens the configured index, and only
+      # when a copy is restored.
+      def initialize(registry: nil, fulltext: nil)
         @registry = registry
+        @fulltext = fulltext
       end
 
       def build(catalog:, out_dir:)
         raise Error, "mul/lemma-frequencies needs the catalog open — lemma_rollup lives there" if catalog.nil?
 
         RollupSlice.require_count_once!(catalog, "mul/lemma-frequencies")
+        restoration = PublishedCopies.restoration(catalog: catalog, fulltext: -> { @fulltext || open_fulltext })
         state = { excluded: Hash.new(0), excluded_occurrences: Hash.new(0), slugs: {},
-                  by_language: Hash.new(0), not_counted: Hash.new(0), minter: IdMinter.new,
-                  sha: Digest::SHA256.new }
+                  by_language: Hash.new(0), not_counted: Hash.new(0), restored: Hash.new(0),
+                  restoration: restoration, minter: IdMinter.new, sha: Digest::SHA256.new }
         stream = RollupSlice::Stream.new { |&emit| each_published(catalog, state, &emit) }
         count = CsvWriter.write(path: File.join(out_dir, FILENAME), columns: COLUMNS, rows: stream)
         BuildResult.new(
@@ -97,21 +106,55 @@ module Nabu
         @registry || Nabu::SourceRegistry.load(Nabu::Config.load.sources_path)
       end
 
+      def open_fulltext = (@fulltext = PublishedCopies.configured_fulltext)
+
       # Published counts are the count-once columns (a copy of a sentence
-      # another source holds as the primary is left out); a row the rule
-      # empties is not published, and what the rule took out is censused.
+      # another source holds as the primary is left out) plus the copies
+      # the published ranking restores (PublishedCopies); a row left empty
+      # is not published, and what the rule took out is censused.
       def each_published(catalog, state)
-        grouped(catalog, state).each do |row|
-          state[:not_counted][row[:language]] += row[:all_occurrences] - row[:occurrences]
+        dataset = grouped(catalog, state)
+        restored = folded_cells(state)
+        dataset.each do |row|
+          gained = restored.delete(row.values_at(:language, :lemma, :century, :basis, :slug, :license_class))
+          state[:not_counted][row[:language]] += row[:all_occurrences] - row[:occurrences] - (gained&.first || 0)
           unless RollupSlice.publishable?(row[:license_class])
             state[:excluded][row[:license_class]] += 1
             state[:excluded_occurrences][row[:license_class]] += row[:occurrences]
             next
           end
+          restore(state, row, gained) if gained
           next if row[:occurrences].zero?
 
           yield publish(state, row)
         end
+        unmatched!(restored)
+      end
+
+      # The restored cells under the published language code.
+      def folded_cells(state)
+        state[:restoration].cells.each_with_object({}) do |((language, *rest), counts), out|
+          key = [state[:folds].fetch(language, language), *rest]
+          out[key] = (out[key] || [0, 0]).zip(counts).map(&:sum)
+        end
+      end
+
+      def restore(state, row, gained)
+        occurrences, documents = gained
+        row[:occurrences] += occurrences
+        row[:documents] += documents
+        state[:restored][row[:language]] += occurrences
+      end
+
+      # Every restored copy's cell is a rollup row (the rollup counts every
+      # copy); one that is not means the rollup and the index disagree.
+      def unmatched!(restored)
+        stray = restored.keys.select { |key| RollupSlice.publishable?(key[5]) }
+        return if stray.empty?
+
+        raise Error, "mul/lemma-frequencies: #{stray.size} restored cell(s) have no lemma_rollup row " \
+                     "(first: #{stray.first.inspect}) — the rollup predates the index; re-derive the " \
+                     "rollups (rake builders:refresh) and build again"
       end
 
       # Gold rows, silver-estimate datings folded undated, regrouped on the
@@ -168,7 +211,9 @@ module Nabu
           "excluded_occurrences" => RollupSlice.sorted_census(state[:excluded_occurrences]),
           "published_occurrences_by_language" => RollupSlice.sorted_census(state[:by_language]),
           "same_sentence_occurrences_not_counted" =>
-            RollupSlice.sorted_census(state[:not_counted].reject { |_, count| count.zero? }) }
+            RollupSlice.sorted_census(state[:not_counted].reject { |_, count| count.zero? }),
+          "same_sentence_occurrences_restored" => RollupSlice.sorted_census(state[:restored]),
+          "same_sentence_copies_restored" => state[:restoration].passages }
       end
 
       def resource(count)
@@ -181,7 +226,9 @@ module Nabu
         "lemma-frequencies v3: project lemma_rollup grade gold at (lemma, language, century, basis, " \
           "source) grain, the language as the lect registry code (spellings of one language summed), " \
           "from the count-once columns (a sentence held in more than one source counts " \
-          "under its primary copy only; rows left empty unpublished), silver-estimate datings folded " \
+          "under its highest-ranked copy in a source this table may publish, publishable sources ranked " \
+          "above screened ones in the declared precedence; rows left empty unpublished), silver-estimate " \
+          "datings folded " \
           "undated, license classes " \
           "#{RollupSlice::PUBLISHABLE_LICENSE_CLASSES.join('+')} only, ordered (language, lemma, " \
           "century, basis, source); published-slice sha256=#{digest}"

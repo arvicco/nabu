@@ -122,9 +122,14 @@ module Nabu
         the highest-ranked source in Nabu's declared precedence (origin
         treebank over republication over collector) contributes. Identical
         sentences of two manuscripts, or a formula recurring in two
-        different texts, stay separate attestations. A copy whose primary is in a source
-        this table screens out contributes nothing either. nabu.eval
-        carries the attestations the rule took out, per language.
+        different texts, stay separate attestations. For this table the
+        counted copy is the highest-ranked copy it may publish: where the
+        top copy sits in a source the table screens out (a non-commercial
+        treebank), the highest-ranked openly licensed copy counts instead,
+        from its own source's annotation, so a screened corpus never removes
+        a freely licensed sentence from the table and never adds to it.
+        nabu.eval carries the attestations the rule took out and those it
+        restored from openly licensed copies, per language.
       NOTE
 
       # The gold rows' count-once columns, or an actionable refusal when the
