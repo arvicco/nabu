@@ -78,6 +78,11 @@ module Nabu
       ZERO_STANDIN = 0.5
       # const: the index rows read to choose a lemma's shown spelling — a display choice
       SPELLING_SAMPLE = 200
+      # const: the index rows read for the spellings of one whole list — a read bound: a list
+      # of a thousand rows read 200,000 index rows cold (5 s where the budget is 3)
+      SPELLING_READS = 20_000
+      # const: the fewest index rows read for one spelling, however long the list
+      SPELLING_FLOOR = 20
       # const: the grades a reading counts by default — the rollup holds no other
       GRADES = %w[gold silver].freeze
 
@@ -167,6 +172,15 @@ module Nabu
       # A one-letter lemma: a letter, a numeral, a one-letter preposition —
       # closed class by its form.
       def self.one_letter?(key) = key.scan(/[\p{L}\p{N}]/).size == 1
+
+      # The index rows read to choose one row's spelling in a list of
+      # +shown+ rows: the full sample for a page, fewer per row as the list
+      # grows, so the whole list stays inside SPELLING_READS.
+      def self.spelling_sample(shown)
+        return SPELLING_SAMPLE if shown.zero?
+
+        (SPELLING_READS / shown).clamp(SPELLING_FLOOR, SPELLING_SAMPLE)
+      end
 
       private
 
@@ -337,9 +351,10 @@ module Nabu
         return rows unless @fulltext&.table_exists?(Store::Indexer::LEMMA_TABLE)
 
         languages = LanguageAliases.variants(side.language)
+        sample = self.class.spelling_sample(rows.size)
         rows.map do |row|
           raw = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: row.key, language: languages)
-                                                      .limit(SPELLING_SAMPLE).select_map(:lemma_raw)
+                                                      .limit(sample).select_map(:lemma_raw)
                                                       .tally.max_by { |spelling, count| [count, spelling] }&.first
           raw ? row.with(lemma: Nabu::Normalize.nfc(raw)) : row
         end
