@@ -213,6 +213,7 @@ surfaces:
     probes:
       - [language, grc, --long]
       - [language, lat, --curve]
+      - [language, oko]   # the documents holding Old Korean inside Literary Chinese books
   place:
     probes:
       - [place, Segesta]

@@ -96,6 +96,54 @@ module Query
       assert_equal 0, info.held.find { |entry| entry.code == "lzh" }.passages_inside
     end
 
+    # The listing reaches the passages by their language index, never by
+    # walking every passage of the sources concerned (on the live library
+    # the join to documents and sources planned the walk: 0.5 s warm,
+    # seconds cold, for 82 passages).
+    # The live library's own statistics for the tables the listing reads
+    # (its sqlite_stat1, 2026-12-30): with them the planner prefers the
+    # walk from the source's slug, as it did live.
+    LIVE_STATISTICS = {
+      %w[passages passages_language_index] => "167056923 334",
+      %w[passages passages_id_document_index] => "167056923 1 1",
+      %w[passages passages_document_id_sequence_index] => "167056923 1 1",
+      %w[passages passages_urn_index] => "167056923 1",
+      %w[sources sources_slug_index] => "825 1",
+      %w[documents documents_urn_index] => "4063702 1",
+      %w[documents documents_source_id_index] => "4063702 501"
+    }.freeze
+
+    def live_statistics!
+      @catalog.run("ANALYZE")
+      @catalog.run("DELETE FROM sqlite_stat1")
+      LIVE_STATISTICS.each do |(table, index), stat|
+        @catalog[:sqlite_stat1].insert(tbl: table, idx: index, stat: stat)
+      end
+      @catalog.run("ANALYZE sqlite_schema")
+    end
+
+    def test_the_listing_reads_passages_by_their_language
+      live_statistics!
+      statements = []
+      logger = Object.new
+      logger.define_singleton_method(:info) do |message|
+        return unless message.include?("SELECT")
+
+        statements << message[/SELECT .*/m]
+      end
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |_message| nil } }
+      @catalog.loggers << logger
+      info.passages_inside("oko")
+      @catalog.loggers.delete(logger)
+      reads = statements.compact.grep(/FROM `passages`/)
+      refute_empty reads
+      reads.each do |sql|
+        plan = @catalog.fetch("EXPLAIN QUERY PLAN #{sql}").map { |row| row[:detail] }
+        passages = plan.grep(/\b(SCAN|SEARCH) passages\b/)
+        assert(passages.all? { |detail| detail.include?("passages_language_index") }, plan.inspect)
+      end
+    end
+
     def test_the_card_record_carries_the_listing
       languages = Nabu::Languages.new(catalog: @catalog)
       card = Nabu::Query::LanguageCard.new(languages: languages, info: info).card("oko")

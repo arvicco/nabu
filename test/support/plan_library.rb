@@ -31,8 +31,40 @@ module PlanLibrary
     "suttacentral" => ["Nabu::Adapters::Suttacentral", "suttacentral", { "translations" => true }],
     "lexica" => ["Nabu::Adapters::Lexica", "lexica", {}],
     "pleiades" => ["Nabu::Adapters::Pleiades", "pleiades", {}],
-    "dprr" => ["Nabu::Adapters::Dprr", "dprr", {}]
+    "dprr" => ["Nabu::Adapters::Dprr", "dprr", {}],
+    # Old Korean songs inside a Literary Chinese book: the one language
+    # the library holds only inside documents of another language, so the
+    # language card's listing of such documents is planned as on the live
+    # library (`language oko`).
+    "cbeta" => ["PlanLibrary::HyangchalStandIn", "hyangchal", {}]
   }.freeze
+
+  # The CBETA Samguk yusa trim (test/fixtures/hyangchal) read under the
+  # real document's urn, its two songs restaged as Old Korean by the
+  # hyangchal posture — the CBETA reader's parse, minus the canon layout
+  # its discovery walks.
+  class HyangchalStandIn < Nabu::Adapter
+    URN = "urn:nabu:cbeta:T49n2039"
+    FILE = "T49n2039-xu.xml"
+    MANIFEST = Nabu::SourceManifest.new(id: "cbeta", name: "CBETA (plan library stand-in)", license: "CC BY-NC-SA 4.0",
+                                        license_class: "nc", upstream_url: "https://github.com/cbeta-org/xml-p5",
+                                        parser_family: "cbeta-tei")
+
+    def self.manifest = MANIFEST
+
+    def discover(workdir, &block)
+      return enum_for(:discover, workdir) unless block
+
+      block.call(Nabu::DocumentRef.new(source_id: "cbeta", id: URN, path: File.join(workdir, FILE),
+                                       metadata: { "canon" => "T" }))
+    end
+
+    def parse(ref)
+      songs = Nabu::Adapters::Hyangchal.songs_for(URN).select { |song| %w[處容歌 薯童謠].include?(song.name) }
+      document = Nabu::Adapters::CbetaTeiParser.new.parse(ref.path, urn: ref.id, canon: "T")
+      Nabu::Adapters::Hyangchal.restage(document, songs: songs)
+    end
+  end
 
   # The Pleiades gazetteer is read from the synced gzip dump; the fixture
   # holds its JSON, gzipped into the library's own canonical folder.
