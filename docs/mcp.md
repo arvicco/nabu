@@ -355,6 +355,19 @@ composition sets; any other arg is refused naming the clash):
   — the citing passages, each with its `tokens` ({form, lemma, ids}; lemma
   omitted when it is the form). Composes with sense_gloss/limit. An unbuilt
   sense index is a note naming `rake builders:refresh`.
+- `tokens` (bump 2026-12-30) — `search --tokens PATTERN` (`Query::TokenSearch`):
+  a word, or up to six adjacent words of one sentence, in the CQP bracket
+  notation over the stored token annotation — conditions on `word`,
+  `lemma`, `pos` (UPOS), `tag` (the treebank's own) and the morphology
+  features, joined with `&`, `|`, `!` (docs/token-query.md has the
+  grammar and the keys each treebank family stores). Needs `lang` or
+  `source`. Each match carries `urn`, `language`, `license_class`,
+  `source`, `document`, a `snippet` with the matched words marked ⟪so⟫ and
+  `words` ({form, lemma, pos, tag, morph}, empty fields left out), and a
+  present-only `lemma_tier` on automatic annotation; `count: true` answers
+  `{count, passages, complete, note}`; `scan: true` lifts the walk's
+  ceiling. An unknown attribute or feature name is refused naming the known
+  ones. Composes with lang/source/license/limit/count/scan.
 
 `betacode: true` (contract bump 2026-10-22, the CLI's `search --betacode`)
 reads `query`, `lemma` and `near` as TLG Beta Code and transliterates them
@@ -1705,6 +1718,9 @@ and `fold`, with `loans`, `fold` and `sense` on nabu_concord; nabu_show's `roots
 `by_date` browse values with the `loans` and `tier` keys; nabu_status's
 `tier`; and nabu_language's `curve` and `mixing` keys (all additive, the
 CLI's options of the same names).
+The 2026-12-30 bump added nabu_search's `tokens` lane key (additive — the
+CLI's `search --tokens`, the token query in CQP brackets, with its own
+`{matches, note}` page and `{count, passages, complete, note}` total).
 Live MCP servers serve the old schema until restarted.
 
 The option-by-option table is generated from the two option lists —

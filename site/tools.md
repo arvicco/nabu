@@ -359,6 +359,19 @@ urn:nabu:bhsa:1chr:1.43 [hbo]  מלך → מְּלָכִ֗ים, מָלְכוּ֙
 1 hit (exact lemma match; text is pristine)
 ```
 
+The annotated texts can also be asked word by word, in the bracket
+notation of CQP and Sketch Engine: `search --tokens` takes one bracket per
+word, the words adjacent in one sentence, each bracket naming the word,
+its lemma, its part of speech (Universal Dependencies' NOUN, VERB, ADP …;
+the PROIEL and AGDT tags are read in the same names) or its morphology.
+`search --tokens '[pos="ADP"] [case="dat" & number="pl"]' --lang got`
+gives every preposition followed by a dative plural in the Gothic Bible —
+*faura liugnapraufetum*, *bi akranam*, *af þaurnum* — one line per match,
+the matched words marked and each word's lemma, part of speech and
+morphology beneath. `--count` totals the matches. The keys each treebank
+family stores, and so what each condition can find, are tabled in
+[the token query](https://github.com/arvicco/nabu/blob/main/docs/token-query.md).
+
 **Attestation profiles** (`nabu lemma FORM --language CODE`, October
 2026) answer the diachronic question from precompiled rollups,
 instantly: first and last attested century — each with the date's

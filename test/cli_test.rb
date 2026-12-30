@@ -7633,6 +7633,47 @@ class CLITest < Minitest::Test
     end
   end
 
+  GOTHIC_TREEBANK = { "gothic-proiel" => "got_proiel-ud-test-head50.conllu" }.freeze
+
+  # The token query on the UD Gothic fixture: a preposition followed by a
+  # dative plural, one KWIC line per match with the matched words marked
+  # and their analyses; the total; the usage errors in a sentence.
+  def test_search_tokens_lists_matches_and_counts_them
+    with_treebank_corpus(GOTHIC_TREEBANK) do |config|
+      pattern = '[pos="ADP"] [case="dat" & number="pl"]'
+      out, _err, status = with_config(config) do
+        run_cli(["search", "--tokens", pattern, "--lang", "got", "--limit", "2"])
+      end
+      assert_nil status
+      lines = out.lines.grep(/urn:nabu:ud:/)
+      assert_equal 2, lines.size
+      assert_match(/⟪faura liugnapraufetum⟫.*urn:nabu:ud:\S+:46931 \[got\]/, lines.first)
+      assert_match(/liugnapraufetum: liugnapraufetus NOUN \S*case=dat/, out, "each matched word's analysis")
+      assert_match(/^2 lines \(token pattern/, out)
+
+      count, = with_config(config) do
+        run_cli(["search", "--tokens", '[case="dat" & number="pl"]', "--lang", "got", "--count"])
+      end
+      assert_match(/\A15 matches in 10 passages \(every annotated passage of the scope read\)/, count)
+      json, = with_config(config) { run_cli(["search", "--tokens", pattern, "--lang", "got", "--json"]) }
+      first = JSON.parse(json).fetch("matches").first
+      assert_includes first.fetch("snippet"), "⟪faura liugnapraufetum⟫"
+      assert_equal(%w[ADP NOUN], first.fetch("words").map { |word| word.fetch("pos") })
+
+      _out, err, status = with_config(config) { run_cli(["search", "--tokens", '[case="dat"]']) }
+      assert_equal 1, status
+      assert_match(/needs --lang or --source/, err)
+      _out, err, status = with_config(config) { run_cli(["search", "--tokens", '[kase="dat"]', "--lang", "got"]) }
+      assert_equal 1, status
+      assert_match(/unknown attribute "kase".*\bcase\b/, err)
+      _out, err, status = with_config(config) do
+        run_cli(["search", "--tokens", '[case="dat"]', "--lang", "got", "--from", "300"])
+      end
+      assert_equal 1, status
+      assert_match(/not --from/, err)
+    end
+  end
+
   # Fold both sides at the CLI seam: the unaccented spelling still hits.
   def test_search_lemma_unaccented_query_matches
     with_treebank_corpus do |config|
@@ -11850,12 +11891,13 @@ class CLITest < Minitest::Test
   # PROIEL), for the --lemma path: the lemma index only has rows when
   # annotations carry token lemmas, which TestAdapter's plaintext corpus never
   # does. Same parse-only sync pipeline as with_indexed_corpus.
-  def with_treebank_corpus
+  def with_treebank_corpus(treebanks = { "greek-proiel" => "grc_proiel-ud-test-head50.conllu" })
     Dir.mktmpdir("nabu-cli-lemma") do |root|
-      treebank = File.join(root, "canonical", "ud", "greek-proiel")
-      FileUtils.mkdir_p(treebank)
-      FileUtils.cp(File.expand_path("fixtures/ud/greek-proiel/grc_proiel-ud-test-head50.conllu", __dir__),
-                   treebank)
+      treebanks.each do |name, file|
+        treebank = File.join(root, "canonical", "ud", name)
+        FileUtils.mkdir_p(treebank)
+        FileUtils.cp(File.expand_path("fixtures/ud/#{name}/#{file}", __dir__), treebank)
+      end
       sources = File.join(root, "sources.yml")
       File.write(sources, "ud:\n  adapter: Nabu::Adapters::UniversalDependencies\n  " \
                           "wired: true\n  sync_policy: auto\n")

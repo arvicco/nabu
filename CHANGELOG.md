@@ -195,6 +195,19 @@ licence), and every screen prints the equivalent `nabu` command.
   `--translations` (also searches translations held as sibling editions
   and returns the original passage), `--signset`, and `--save NAME` with
   `nabu rerun NAME` for saved result sets.
+- **The token query.** `search --tokens PATTERN --lang L` (or `--source`)
+  asks the annotated texts word by word in the bracket notation of CQP and
+  Sketch Engine: `--tokens '[pos="ADP"] [case="dat" & number="pl"]' --lang
+  got` lists every preposition followed by a dative plural in the Gothic
+  Bible, one line per match with the matched words marked and their lemma,
+  part of speech and morphology. Conditions on the word, the lemma, the
+  Universal Dependencies part of speech (PROIEL and AGDT tags read in the
+  same names), the treebank's own tag and the `--morph` features; up to six
+  adjacent words of one sentence; `--count` totals matches and passages.
+  The same query is the assistant's `tokens` argument and the Search
+  screen's *a word pattern*; docs/token-query.md tables the keys each
+  treebank family stores. The help no longer says that `--morph` needs
+  `--lemma`.
 - `--lemma` and `--near` combine with `--from`, `--to`, `--century`,
   `--date-basis`, `--place`, `--kind`, `--lect` and `--facet`;
   `--lemma … --sort date` orders hits by date.

@@ -72,6 +72,7 @@ module Nabu
             similar_to: "A passage urn: its same-language semantic neighbours instead of a text search.",
             lemma: "Dictionary form: every attestation over the lemma index; not with query.",
             morph: "Morphology with lemma (or alone with lang/source): \"case=dat,number=pl\".",
+            tokens: "With lang/source: words in CQP brackets, '[pos=\"ADP\"] [case=\"dat\"]'.",
             gloss: "With lemma: attestations whose token gloss holds this word; alone: words glossed so.",
             near: "Keep hits where this term is within `window` words of query or lemma.",
             window: "With near: words between the terms (0 = adjacent).",
