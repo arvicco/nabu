@@ -91,11 +91,12 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 84 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 85 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | Arkiv for Dansk Litteratur | texts | open | 161 docs / 520,701 passages |
+| `antwerp-deeds` | The Little Hands of Antwerp | texts | attribution | not yet synchronized |
 | `aspr` | ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009) | texts | attribution | 349 docs / 30,550 passages |
 | `blbooks` | British Library Digitised Books c.1510–c.1900 | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 2,497 docs / 230,206 passages |
 | `bokselskap` | Bokselskap — digital editions of Norwegian literature (Det norske språk- og litteraturselskap) | texts | research_private | 460 docs / 659,851 passages |

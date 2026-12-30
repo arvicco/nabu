@@ -1,0 +1,26 @@
+antwerp-deeds:
+  adapter: Nabu::Adapters::AntwerpDeeds
+  adopted: "2026-12-30"
+  # germanic: the Germanic desk's Middle Dutch — the Brabant charter record after 1300,
+  # where the Gysseling corpus stops.
+  axes: [germanic]
+  wired: false  # EXPECT (dry parse of the full transcriptions.zip, 2026-12-30): 469 documents
+                # (deeds 0001–0470 less the blank page 0468) / 470 passages (one per text
+                # region; deed 0450 has two), 120,228 tokens; 471 skipped by rule (470 deeds-txt
+                # exports + the blank page), 0 unrecognized, 0 errored. Eyeball nabu show
+                # urn:nabu:antwerp-deeds:0005_01_02_1341-01, 5 random passages, probe
+                # nabu search "gaf om gode den goedshuise", then flip.
+  # The Little Hands of Antwerp (Kestemont, Burgers, Caers, Croenen, De Paermentier, Deploige,
+  # Fink, Raven, Sleiderink, Vandyck, Vlachou Efstathiou, Vogeler, Waeytens; Zenodo 23840544,
+  # DOI 10.5281/zenodo.23840544, v1.0.1, 2026-10-31): 470 Middle Dutch deeds of the aldermen
+  # of Antwerp, 1300–1357, transcribed in Transkribus with the project's model (CER 2.62%);
+  # diplomatic, abbreviation marks kept; the deposit does not say which deeds were corrected
+  # by hand, and the damaged deeds of upstream's exclusion list read as raw machine output.
+  # One md5-pinned download: the record's transcriptions.zip (2.6 MB), stored verbatim and
+  # read in-process. Document = deed (upstream's file stem: number, day, month, year);
+  # passage = text region, its lines joined. Licence: the record's license field "cc-by-4.0"
+  # (Creative Commons Attribution 4.0 International; the images, not fetched, are Public
+  # Domain Mark) → attribution.
+  sync_policy: manual   # a versioned Zenodo deposit — a new version is a new pin
+  tier: core
+  tier_reason: "record: the aldermen's deeds of Antwerp, 1300–1357"

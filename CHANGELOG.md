@@ -17,7 +17,7 @@ below is true of the tree on that date.
   Places, People, Languages, Holdings, Statistics, Sign by sign,
   Vocabulary, Saved sets).
 - **The assistant (MCP) server** serves 24 tools (14 at 1.9.0).
-- **The registry** holds 822 rows (414 at 1.9.0): 398 sources and 10
+- **The registry** holds 823 rows (414 at 1.9.0): 399 sources and 10
   feature modules were added.
 - **The index tiers.** The printed books of 1500–1800 form the print
   tier; everything else is the core. Searches read the core by default
@@ -373,9 +373,9 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Sources added
 
-398 sources, counted under the first desk each serves: etymology and
+399 sources, counted under the first desk each serves: etymology and
 dictionaries 80 (many of them Wiktionary shelves of ancient and
-reconstructed languages), Classical 38, Germanic 33, Celtic 27,
+reconstructed languages), Classical 38, Germanic 34, Celtic 27,
 Romance 27, Indic 23, Epigraphy 21, Biblical 18, Baltic 13, Hebrew 11,
 Slavic 11, Uralic 11 (a new desk), Iranian 10, Arabic 9, Southeast
 Asia 8, Americas 6, Hittite 6, Italic 6, Japonic 6, Egyptian 5,
@@ -394,7 +394,8 @@ manuscripts linked to the Leningrad text; Levy's dictionaries of
 rabbinic Hebrew and Targum Aramaic, with Krauss's loanwords; Universal
 Dependencies for Ainu; Lupáč's Old Czech New Testament of 1440; the rune
 poems; the Raetic and Lepontic character pages; the medieval works of
-Catalan Wikisource; the Tamil Lexicon of the University of Madras
+Catalan Wikisource; the Middle Dutch deeds of the aldermen of Antwerp,
+1300–1357; the Tamil Lexicon of the University of Madras
 (1924–1936), from a copy of the Digital South Asia Library's text that
 keeps one entry per spelling (107,450 entries; homographs beyond the one
 kept are absent), its Tamil headwords also reached by the Lexicon's own

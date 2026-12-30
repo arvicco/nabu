@@ -7934,6 +7934,10 @@ sources:
     metadata: genre
     map:
       "capitulare": legal/law    # a royal decree in chapters: the Frankish kings' legislation
+  antwerp-deeds:      # every document is a deed of the aldermen of Antwerp — sales, rents,
+    #                   annuities and gifts (470 deeds, 1300–1357); the bare head, the
+    #                   koenigsfelden charter precedent
+    source_kind: legal
   iforal:             # every document is a foral — a royal charter setting a town's law, dues and
     #                   bounds — or a later confirmation or notarial copy of one (census 2026-12-25,
     #                   67 charters); the bare head, the koenigsfelden charter precedent

@@ -1,0 +1,17 @@
+sources:
+  antwerp-deeds:
+    # kind: machine-postured — kind_map.yml's source_kind legal (every document is an
+    # aldermen's deed: sales, rents, annuities, gifts).
+    lect: {posture: identity, note: "dum — Middle Dutch, the registry anchor; every deed falls
+        1300–1357, inside its band; the record names the deeds vernacular, and they are Brabantine
+        Middle Dutch throughout"}
+    dating: {posture: dated, note: "469 of 469: the day, month and year of upstream's file name
+        (NNNN_DD_MM_YYYY-NN), in the modern year — deed 0005 dates itself to the eve of Candlemas
+        1340 (Easter style) and is filed 1 February 1341; four deeds are filed XX_XX (the year
+        alone). :structured lane, no class — the deed's own date; date_iso where the day is known"}
+    places: {posture: named, note: "Antwerp on every deed — the record names the corpus as the
+        aldermen's deeds of Antwerp, and the issuing formula names the aldermen 'scepenen in
+        Antwerpen' (446 of 470 transcriptions spell the town out; the rest abbreviate it or are
+        damaged); orig_place, the place of issue"}
+    script: {posture: implied, note: "Latin script, diplomatic: the scribes' abbreviation marks
+        kept as written (en̄, scepenē, Antwʼpen, ꝓ), line ends and hyphens as on the parchment"}
