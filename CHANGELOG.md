@@ -191,13 +191,15 @@ licence), and every screen prints the equivalent `nabu` command.
   print tier), the matches are no longer ranked first: ranking counted
   every holder of "of", 2.1 s of a 2.9 s answer, now 0.7 s. The answer
   and its notes are unchanged.
-- **A lemma's verified spellings come first.** The lemma page's
-  spellings (`nabu_lemma`'s `forms`, the server's Lemma screen) list
-  the forms verified annotation attests first, marked `gold`, then
-  those only a lemmatizer proposed: with the Latin machine lemmas
-  indexed, fero's forty most attested spellings were led by forms of
-  ferveo, ferio and ferreus, and its participle (lata) had fallen below
-  the cut.
+- **A lemma's paradigm comes first among its spellings.** The lemma
+  page's spellings (`nabu_lemma`'s `forms`, the server's Lemma screen)
+  open with each stem verified annotation attests (a spelling's first
+  three letters) and its commonest spelling, then every verified
+  spelling by its verified passages (`gold_passages`), then those only
+  a lemmatizer proposed; `forms_gold` and `forms_stems` count them. With
+  the Latin machine lemmas indexed, fero's forty most attested
+  spellings were thirty-nine of fer- (some of them ferveo's, ferio's
+  and ferreus's) and lata; they now open ferre, tulit, lata.
 - **The earliest attestations of the commonest lemmas answer inside the
   card budget.** `lemma sum --lang lat --earliest 5` (and `search
   --lemma … --sort date`) reads from the early end: the lemma card's

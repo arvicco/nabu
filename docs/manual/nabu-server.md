@@ -595,10 +595,15 @@ looked up on the Dictionary screen has a *Lemma* link to the same page.
   is hidden from them.
 - **Spellings** lists the forms the lemma index holds under the lemma,
   as the index folds them (accents and case set aside), with the
-  passages that carry each; each opens in the Concordance. The forms
-  verified annotation attests come first, then those only a lemmatizer
-  proposed, whose errors (a form of another verb filed under this one)
-  can outnumber the lemma's rarer true forms.
+  passages that carry each; each opens in the Concordance. First comes
+  each stem verified annotation attests (a spelling's first three
+  letters: fer-, tul- and lat- for fero) with its commonest spelling,
+  so a suppletive stem stands on the first page however many endings
+  the commonest stem has; then every verified spelling by its verified
+  passages; then those only a lemmatizer proposed, whose errors (a
+  form of another verb filed under this one) can outnumber the lemma's
+  rarer true forms. The line above the list says how many spellings
+  there are, how many are shown and how many are verified.
 - **In the dictionaries** names every dictionary that holds the word,
   once each, with its headword, first gloss, the number of its entries
   under the word, the language and the licence; each opens the word in
