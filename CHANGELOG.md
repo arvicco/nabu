@@ -191,6 +191,13 @@ licence), and every screen prints the equivalent `nabu` command.
   print tier), the matches are no longer ranked first: ranking counted
   every holder of "of", 2.1 s of a 2.9 s answer, now 0.7 s. The answer
   and its notes are unchanged.
+- **Common words with few matches rank in a fraction of the time.** A
+  search of plain words, one of them very common, with up to 5,000
+  matches is ranked by computing the index's own relevance score for
+  those matches, with the common words' counts taken in parallel: `search
+  "Of Mans First Disobedience" --tier print` in 1.5 s (3.0 s), "the
+  quality of mercy is not strained" in 1.7 s of ranking where it took
+  5.9 s. The order is the index's, score for score.
 
 ### Searching
 

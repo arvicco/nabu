@@ -1854,6 +1854,37 @@ module Query
       refute_empty ranked, "a match the filters keep is ranked as before"
     end
 
+    # A query of common words with few matches is ranked outside the
+    # index (Query::Bm25Replay): "Of Mans First Disobedience" in the print
+    # tier spent 2.1 s in bm25 counting the holders of "of". The page is
+    # the page the index's rank gives.
+    def test_a_query_of_common_words_is_ranked_outside_the_index_with_the_same_page
+      seed_window_exhausting_corpus
+      plain = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      replayed = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      replayed.bm25_replay = Nabu::Query::Bm25Replay.new(catalog: @catalog, fulltext: @fulltext, floor: 0)
+      ranked = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| ranked << message if message.include?("bm25") }
+      end
+
+      cases = [["arma", { limit: 3 }], ["arma cano", { limit: 20 }], ["arma", { license: "nc", limit: 1 }]]
+      cases.each do |query, options|
+        ranked.clear
+        expected = plain.run(query, **options).map(&:urn)
+        refute_empty ranked, "the plain searcher ranks in the index"
+        ranked.clear
+        assert_equal expected, replayed.run(query, **options).map(&:urn), "#{query} #{options}"
+        assert_empty ranked, "the replay reads no bm25"
+      end
+
+      # Latin's fold variants are ORed in the MATCH (virumque | uirumque):
+      # not plain words, so the index ranks it.
+      ranked.clear
+      assert_equal plain.run("arma virumque", limit: 2).map(&:urn), replayed.run("arma virumque", limit: 2).map(&:urn)
+      refute_empty ranked
+    end
+
     def test_exhausted_inner_window_with_a_cut_walk_reports_the_bound
       seed_window_exhausting_corpus
 

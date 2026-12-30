@@ -18,6 +18,7 @@ require_relative "tibetan_romanization"
 require_relative "lect_filter"
 require_relative "stored_snippet"
 require_relative "term_frequency"
+require_relative "bm25_replay"
 require_relative "language_aliases"
 require_relative "consonant_exact"
 
@@ -317,6 +318,10 @@ module Nabu
       # The whole-window bound (WHOLE_WINDOW), settable: a fixture corpus
       # is far under it, so the filtered walk's own tests lower it.
       attr_writer :whole_window_cap
+
+      # A Query::Bm25Replay of the caller's (the tests' seam: a floor of 0
+      # scores every plain query here).
+      attr_writer :bm25_replay
 
       def whole_window_cap = @whole_window_cap || WHOLE_WINDOW
 
@@ -2208,6 +2213,11 @@ module Nabu
       # user expression — the user's own syntax stays intact inside its
       # parentheses, on the literal-fallback retry too.
       def fts_hits(match, inner_limit:, offset: 0, urn: nil, ranked: true, index_match: nil)
+        if ranked && urn.nil? && index_match.nil? && rowid_is_passage_id? &&
+           (ids = bm25_replay.ranked_ids(match, limit: inner_limit, offset: offset))
+          return ids.map { |id| { passage_id: id } }
+        end
+
         match = "(#{match}) AND #{index_match}" if index_match
         dataset = @fulltext[Store::Indexer::TABLE]
                   .where(Sequel.lit("passages_fts MATCH ?", match))
@@ -2218,6 +2228,13 @@ module Nabu
           .limit(inner_limit)
           .offset(offset)
           .all
+      end
+
+      # The index's bm25 order computed here for a query of common words
+      # and few matches (Query::Bm25Replay — the same order; nil leaves the
+      # rank to the index). One per searcher, sharing its word counts.
+      def bm25_replay
+        @bm25_replay ||= Bm25Replay.new(catalog: @catalog, fulltext: @fulltext, term_frequency: @term_frequency)
       end
 
       # -- the CJK bigram lane (P93-3) ------------------------------
