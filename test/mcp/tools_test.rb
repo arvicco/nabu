@@ -506,6 +506,7 @@ module MCP
       assert_equal "λέγω", hits.first.fetch("lemma")
       assert_equal "εἶπας", hits.first.fetch("surface_forms")
       assert_equal "open", hits.first.fetch("license_class")
+      refute hits.first.key?("passage_license_class"), "the passage's class is named only where it differs"
       assert_equal "σὺ δὲ ⟪εἶπας⟫.", hits.first.fetch("snippet"), "the token carrying the lemma, bracketed"
     end
 
@@ -525,6 +526,8 @@ module MCP
 
       hits = payload(call("nabu_search", { "lemma" => "appamāda" })).fetch("matches")
       assert_equal([%w[urn:d:sc:1 nc]], hits.map { |hit| hit.values_at("urn", "license_class") })
+      assert_equal "open", hits.first["passage_license_class"],
+                   "a layer row stricter than its passage names the passage's own class beside its own"
       open_only = payload(call("nabu_search", { "lemma" => "appamāda", "license" => "open" }))
       assert_empty open_only.fetch("matches", [])
       assert_empty payload(call("nabu_search", { "lemma" => "pamāda" })).fetch("matches", []),

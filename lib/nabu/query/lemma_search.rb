@@ -70,10 +70,15 @@ module Nabu
       # — upstream's own word meaning in context, beside the dictionary gloss;
       # `date` the hit's document date (LemmaDocuments::DocumentDate) on a
       # date-ordered page (`sort: :date`), nil otherwise.
+      # `license_class` is the lemma ROW's class (a layer's lemma is the
+      # stricter of its layer's and its passage's); `passage_license_class`
+      # the passage's own class, set only where the two differ, so a
+      # renderer names the passage's class beside the row's.
       Result = Data.define(:urn, :language, :lemma, :surface_forms, :text,
-                           :document_title, :license_class, :gloss, :morph, :tier, :token_gloss, :date) do
+                           :document_title, :license_class, :gloss, :morph, :tier, :token_gloss, :date,
+                           :passage_license_class) do
         def initialize(gloss: nil, morph: nil, tier: Store::Indexer::GOLD_TIER, token_gloss: nil, date: nil,
-                       **rest)
+                       passage_license_class: nil, **rest)
           super
         end
       end
@@ -1343,6 +1348,8 @@ module Nabu
       end
 
       def build_result(row, hit)
+        license_class = hit_class(row, hit)
+        own = row.fetch(:license_class)
         Result.new(
           urn: row.fetch(:urn),
           language: row.fetch(:language),
@@ -1353,7 +1360,8 @@ module Nabu
           # The ROW's licence (LemmaLayers): a layer's lemma on this passage
           # is the stricter of the two classes; a lifted passage is shown for
           # its layer's lemma, so it is a hit of the class asked.
-          license_class: hit_class(row, hit),
+          license_class: license_class,
+          passage_license_class: (own unless own == license_class),
           tier: hit[:tier] || Store::Indexer::GOLD_TIER
         )
       end
