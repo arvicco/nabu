@@ -177,5 +177,46 @@ module Query
       end
       assert_equal({ "sem-pro-lex" => "sem:pro" }, @labels.shelf_lects(%w[sem-pro-lex grc-lex]))
     end
+
+    # The placement rule's documents are read once for a page of many
+    # dated documents — one set-wise read, never one per row — and a
+    # document dated over six centuries is labelled as placed nowhere.
+    def test_a_page_of_dates_reads_the_placement_set_once
+      source = Nabu::Store::Source.create(slug: "p", name: "P", adapter_class: "T", license_class: "open")
+      ids = Array.new(40) do |i|
+        doc = document(source, "urn:p:#{i}", "grc")
+        @catalog[:document_axes].insert(document_id: doc.id, not_before: i.even? ? 350 : 1,
+                                        not_after: i.even? ? 360 : 600, date_class: "artifact", axis_source: "t")
+        doc.id
+      end
+      placement = Nabu::Store::CenturyPlacement
+      reads = []
+      placement.singleton_class.alias_method(:counted_unplaced_ids, :unplaced_ids)
+      placement.define_singleton_method(:unplaced_ids) do |*args, **kw|
+        reads << args.first
+        counted_unplaced_ids(*args, **kw)
+      end
+      labels = Nabu::Query::RecordLabels.new(catalog: @catalog, lects: LabelRegistry.lects)
+      facts = labels.documents(ids.first(20))
+      labels.documents(ids.last(20))
+      assert_equal 1, reads.size
+      assert_equal "4th c. CE", facts.fetch(ids[0]).fetch(:date).fetch(:century)
+      assert_equal "not placed in a century", facts.fetch(ids[1]).fetch(:date).fetch(:century)
+    ensure
+      placement.singleton_class.alias_method(:unplaced_ids, :counted_unplaced_ids)
+      placement.singleton_class.remove_method(:counted_unplaced_ids)
+    end
+
+    # The placement rule lives outside the files the prepared strata and
+    # the link stamps are stamped with: editing it never sends `export
+    # passages --stratum` to its slow path or stales the links.
+    def test_the_placement_rule_stays_out_of_the_stamped_code
+      root = File.expand_path("../../lib/nabu", __dir__)
+      stamped = Nabu::Store::PassageStrata::CODE_FILES + %w[query/date_basis.rb]
+      stamped.each do |file|
+        refute_match(/CenturyPlacement|LineCentury|century_placement|line_century/,
+                     File.read(File.join(root, file)), "#{file} is stamped code")
+      end
+    end
   end
 end

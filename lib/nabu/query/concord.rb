@@ -4,6 +4,7 @@ require "json"
 require_relative "../normalize"
 require_relative "../display"
 require_relative "date_basis"
+require_relative "line_century"
 require_relative "search"
 require_relative "lemma_search"
 require_relative "license_mix"
@@ -468,7 +469,7 @@ module Nabu
       end
 
       # The matches read, counted by language, by the century of the
-      # document's primary date (Query::DateBasis.placed_century: the
+      # document's primary date (Query::LineCentury.of: the
       # line's own century, or Store::CenturyPlacement::UNPLACED for a
       # document the count by century places in none; nil = undated) and
       # by source — one metadata read for the pool (#metadata).
@@ -481,7 +482,7 @@ module Nabu
         hits.each do |hit|
           slug, from, to, document_id = meta[hit.urn]
           language[hit.language] += 1
-          century[DateBasis.placed_century(from, to, document_id: document_id, unplaced: unplaced)] += 1
+          century[LineCentury.of(from, to, document_id: document_id, unplaced: unplaced)] += 1
           source[slug] += 1
         end
         { over: hits.size, language: language, century: century, source: source }

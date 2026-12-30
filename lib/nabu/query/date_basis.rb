@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require_relative "../errors"
-require_relative "../store/century_placement"
 
 module Nabu
   module Query
@@ -141,24 +140,6 @@ module Nabu
                                      rows.min_by { |row| [rank(row), row[:not_before] || row[:not_after], row[:id]] }
                                    end
       end
-
-      # The century a line of a document is shown in — #century, unless the
-      # placement rule counts the document in no century (it is one of
-      # +unplaced+, the ids Store::CenturyPlacement.unplaced_ids gives, or
-      # the row is too wide): then Store::CenturyPlacement::UNPLACED, so a
-      # line never puts in a century a document the count by century
-      # places in none. nil when neither bound is held.
-      def placed_century(not_before, not_after, document_id:, unplaced:)
-        return nil if not_before.nil? && not_after.nil?
-        if unplaced.include?(document_id) || Store::CenturyPlacement.too_wide?(not_before, not_after)
-          return Store::CenturyPlacement::UNPLACED
-        end
-
-        century(not_before, not_after)
-      end
-
-      # The label of a #placed_century (nil stays nil: undated).
-      def placed_label(index) = index && Store::CenturyPlacement.label(index)
 
       # The signed century index (Nabu::Timeline's: 1st c. CE = 1, 1st c.
       # BCE = -1) of the midpoint of one row's bounds, taken on the

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "date_basis"
+require_relative "line_century"
 require_relative "../timeline"
 require_relative "../place_roles"
 require_relative "../languages"
@@ -298,7 +299,7 @@ module Nabu
       # a silver estimate, then the earliest, then the row id); its century
       # is that row's midpoint (DateBasis.century), or "not placed in a
       # century" for a document the count by century places in none
-      # (DateBasis.placed_century, Store::CenturyPlacement) — not the lemma card's
+      # (LineCentury.of, Store::CenturyPlacement) — not the lemma card's
       # envelope, which reads the whole timeline. The signed bounds ride
       # beside the span (not_before/not_after, negative = BCE, each present
       # when held) for a reader that computes with the years; and when the
@@ -325,9 +326,8 @@ module Nabu
           klass = row[:date_class] || DateBasis::ARTIFACT
           date = { span: Timeline.format_span(row[:not_before], row[:not_after]), basis: klass,
                    basis_label: DateBasis.label(klass),
-                   century: DateBasis.placed_label(DateBasis.placed_century(row[:not_before], row[:not_after],
-                                                                            document_id: id,
-                                                                            unplaced: unplaced_ids)) }
+                   century: LineCentury.label(LineCentury.of(row[:not_before], row[:not_after],
+                                                             document_id: id, unplaced: unplaced_ids)) }
           date[:not_before] = row[:not_before] if row[:not_before]
           date[:not_after] = row[:not_after] if row[:not_after]
           date[:edition] = editions[id] if editions[id]
