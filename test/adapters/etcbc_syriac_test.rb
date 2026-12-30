@@ -134,6 +134,47 @@ module Adapters
       %w[vs vt ps gn nu].each { |key| assert verb.key?(key), "the verb carries #{key}" }
     end
 
+    # -- the lemma key ---------------------------------------------------------
+
+    # Upstream gives each word's lexeme only in the ETCBC transcription
+    # (lex ">LH" for ܐܠܗܐ); the token's "lemma" is the same lexeme in
+    # Syriac script, its "=" homograph mark dropped, and the default lemma
+    # spec reads it (no per-source key registration).
+    def test_each_token_carries_its_lexeme_in_syriac_script_as_its_lemma
+      conj, verb = passage_at("#{URN}jonah", "#{URN}jonah:1.1").annotations["tokens"].first(2)
+      assert_equal "ܘ", conj["lemma"]
+      assert_equal "ܗܘܝ", verb["lemma"], "lex HWJ: the bare stem, not the form ܗܘܐ"
+      assert_equal "W", conj["lex"], "the upstream lexeme stays verbatim beside it"
+      assert_same Nabu::LemmaKeys::DEFAULT, Nabu::LemmaKeys.spec_for("etcbc-syriac")
+    end
+
+    def test_the_lexeme_reading_strips_the_homograph_mark_and_never_guesses
+      assert_equal "ܐܠܗ", Nabu::Adapters::EtcbcSyriac.syriac_lexeme(">LH")
+      assert_equal "ܥܪܕ", Nabu::Adapters::EtcbcSyriac.syriac_lexeme("<RD="), "the homograph mark is not the word"
+      assert_nil Nabu::Adapters::EtcbcSyriac.syriac_lexeme(">L?"), "a letter outside the table mints no key"
+      assert_nil Nabu::Adapters::EtcbcSyriac.syriac_lexeme("")
+    end
+
+    # The transcription table is upstream's own: every word of the fixture
+    # (tf/0.92 slices) spelled in the transcription (g_cons) reads, through
+    # the table, as upstream's Syriac spelling of the same word (the token's
+    # form, g_cons_utf8) — every letter of the 22 the lexemes use.
+    def test_the_syriac_transcription_table_reproduces_upstreams_own_spelling
+      adapter = Nabu::Adapters::EtcbcSyriac.new
+      tokens = adapter.discover(FIXTURES).flat_map do |ref|
+        adapter.parse(ref).passages.flat_map { |passage| passage.annotations.fetch("tokens") }
+      end
+      # A suffix the text does not write (lex J "me", ls sffx, no g_cons)
+      # has a lexeme and no spelling: 19 of the fixture's 4,107 words.
+      tokens = tokens.select { |token| token["g_cons"] }
+      assert_operator tokens.size, :>, 4000
+      letters = tokens.flat_map { |token| token["g_cons"].to_s.chars }.uniq
+      assert_equal Nabu::Adapters::EtcbcSyriac::ETCBC_SYRIAC.keys.sort, letters.sort
+      tokens.each do |token|
+        assert_equal token["form"], Nabu::Adapters::EtcbcSyriac.syriac_spelling(token["g_cons"]), token["g_cons"]
+      end
+    end
+
     # -- idempotency ----------------------------------------------------------
 
     def test_double_load_is_idempotent
@@ -172,6 +213,10 @@ module Adapters
       assert_operator search.count("ܐܠܗ"), :>, 0
       assert_includes search.run("ܐܠܗ", limit: 50).flat_map { |hit| hit.surface_forms.split(", ") }, "ܐܠܗܐ"
       assert_equal 0, search.count(">LH"), "the transcription is not the key"
+      Nabu::Store::LemmaForms.rebuild!(fulltext)
+      Nabu::Query::LemmaFormIndex.ensure!(fulltext)
+      form_of = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext).run("ܐܠܗܐ")
+      assert_includes form_of.others.map(&:lemma), "ܐܠܗ", "the emphatic form answers with its lexeme"
     ensure
       fulltext&.disconnect
     end

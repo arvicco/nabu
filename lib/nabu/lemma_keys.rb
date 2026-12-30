@@ -40,17 +40,6 @@ module Nabu
   #   the number is stripped (a homograph index, the dss rule), and the
   #   numeral placeholder "@num@" mints no key.
   #
-  # - etcbc-syriac: "lex" — the ETCBC lexeme of every word of the ETCBC
-  #   Syriac Corpus (407,319 words), given ONLY in the ETCBC transcription
-  #   (">LH" for ܐܠܗܐ): the key is the same lexeme in Syriac script
-  #   (ETCBC_SYRIAC, upstream's own letter correspondence — g_cons beside
-  #   g_cons_utf8), the "=" homograph mark stripped (the bhsa coarseness).
-  #   ETCBC's lexeme is the bare consonantal stem: ܐܠܗ, not the emphatic
-  #   ܐܠܗܐ a dictionary heads (a lemma search for ܐܠܗܐ answers with the
-  #   form-of line naming ܐܠܗ). The suffix pronouns are lexemes of their
-  #   own (ls "sffx": H, HWN, K …) and collide with no free word's lexeme
-  #   (censused over tf/0.92, 2026-12-30), so they keep their keys.
-  #
   # NOT here (measured 2026-10-11 against the live catalog): peshitta and
   # cuc carry no lexeme layer at all — peshitta's "etcbc" is the surface
   # word's transliteration, cuc tokens carry signs only — so neither has a
@@ -60,22 +49,12 @@ module Nabu
   # equivalence-tier discipline. Everything else keeps the default.
   module LemmaKeys
     # +skip+ (nil, or a predicate over the token): a token it accepts mints
-    # no key at all. +script+ (nil, or a callable over the cleaned value):
-    # the lexeme in the script readers type, for a source that gives it in
-    # a transcription only.
-    Spec = Data.define(:keys, :reject, :strip, :skip, :script) do
-      def initialize(keys:, reject: nil, strip: nil, skip: nil, script: nil)
+    # no key at all.
+    Spec = Data.define(:keys, :reject, :strip, :skip) do
+      def initialize(keys:, reject: nil, strip: nil, skip: nil)
         super
       end
     end
-
-    # The ETCBC Syriac transcription, letter for letter, as upstream spells
-    # each word both ways (g_cons, g_cons_utf8; tf/0.92).
-    ETCBC_SYRIAC = {
-      ">" => "ܐ", "B" => "ܒ", "G" => "ܓ", "D" => "ܕ", "H" => "ܗ", "W" => "ܘ", "Z" => "ܙ", "X" => "ܚ",
-      "V" => "ܛ", "J" => "ܝ", "K" => "ܟ", "L" => "ܠ", "M" => "ܡ", "N" => "ܢ", "S" => "ܣ", "<" => "ܥ",
-      "P" => "ܦ", "Y" => "ܨ", "Q" => "ܩ", "R" => "ܪ", "C" => "ܫ", "T" => "ܬ"
-    }.freeze
 
     DEFAULT = Spec.new(keys: %w[lemma].freeze)
 
@@ -88,7 +67,6 @@ module Nabu
       "bhsa" => Spec.new(keys: %w[lex_utf8].freeze),
       "bomm" => Spec.new(keys: %w[lemma].freeze, reject: "@", strip: /\d+\z/),
       "dss" => Spec.new(keys: %w[lex lex_utf8_etcbc].freeze, reject: "#", strip: /_\d+\z/),
-      "etcbc-syriac" => Spec.new(keys: %w[lex].freeze, strip: /=+\z/, script: ->(lex) { etcbc_syriac(lex) }),
       "etcbc-syrnt" => Spec.new(keys: %w[lexeme].freeze),
       "extrabiblical" => Spec.new(keys: %w[lex_utf8].freeze,
                                   skip: ->(token) { token["sp"] == "prps" && BOUND_PRONOUNS.include?(token["lex"]) })
@@ -113,16 +91,8 @@ module Nabu
         # Only a cleaning spec trims; the default keeps the lemma verbatim
         # (byte-identical rows for every pre-registry source).
         value = value.strip.sub(spec.strip, "") if spec.strip
-        value = spec.script.call(value) if spec.script && !value.empty?
-        value.nil? || value.empty? ? nil : value
+        value.empty? ? nil : value
       end
-    end
-
-    # +transcribed+ (an ETCBC Syriac transcription) in Syriac script; nil
-    # when it holds a letter outside the table (no guessed key).
-    def etcbc_syriac(transcribed)
-      letters = transcribed.to_s.chars.map { |char| ETCBC_SYRIAC[char] }
-      letters.include?(nil) ? nil : letters.join
     end
 
     # The cheap substring probe the indexer runs before a JSON parse.
