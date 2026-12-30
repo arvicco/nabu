@@ -187,8 +187,13 @@ module Nabu
         unplaced ||= CenturyPlacement.unplaced_ids(catalog)
         axes = Sequel[:document_axes]
         spoken = catalog[:passages].where(document_id: axes[:document_id], withdrawn: false).exists
-        nowhere = Sequel.|(CenturyPlacement.too_wide_expr(axes), CenturyPlacement.unplaced_condition(axes, unplaced))
-        dated_dataset(catalog).where(nowhere).where(spoken).empty?
+        nowhere = dated_dataset(catalog).where(spoken)
+        # Two reads, each on an index of document_axes: the named
+        # documents by their ids, the too-wide rows by their years.
+        return false if !unplaced.empty? && !nowhere.where(axes[:document_id] => unplaced.to_a).empty?
+
+        wide = CenturyPlacement.too_wide_search(catalog[:document_axes], axes)
+        wide.nil? || nowhere.where(wide).empty?
       end
 
       # ATTACH cannot run inside a transaction, so it brackets the replace.
