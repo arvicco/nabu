@@ -98,6 +98,32 @@ module Nabu
                  Sequel.expr(last - first + 1 - crossing) > WIDEST)
       end
 
+      # #too_wide_expr in a form the (not_before, not_after) index of
+      # document_axes can answer: for each century a held not_before falls
+      # in (the span read off the index's own MIN and MAX), the rows that
+      # start in it and end past the century after it — one index range
+      # per century, so asking whether any row is too wide reads the
+      # index, never the table. ANDed with #too_wide_expr, so the rows are
+      # exactly the ones it names. nil when no row has a start year.
+      # +table+: the document_axes dataset the span is read from.
+      def too_wide_search(table, axes = Sequel[:document_axes])
+        low = table.min(:not_before)
+        high = table.max(:not_before)
+        return nil if low.nil?
+
+        first = Nabu::Timeline.century_index(low.zero? ? 1 : low)
+        last = Nabu::Timeline.century_index(high.zero? ? -1 : high)
+        ranges = (first..last).reject(&:zero?).map do |index|
+          from, to = Nabu::Timeline.century_bounds(index)
+          beyond = Nabu::Timeline.century_bounds(index == -1 ? 1 : index + 1).last
+          Sequel.&(Sequel.expr(axes[:not_before]) >= from, Sequel.expr(axes[:not_before]) <= to,
+                   Sequel.expr(axes[:not_after]) > beyond)
+        end
+        return nil if ranges.empty?
+
+        Sequel.&(Sequel.|(*ranges), too_wide_expr(axes))
+      end
+
       # The signed century index of a year, in SQL (Store::CenturyWords.century_expr).
       def century_sql(year)
         magnitude = ((Sequel.function(:abs, year) - 1) / 100) + 1

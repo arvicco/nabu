@@ -80,6 +80,27 @@ module Store
       sql.each { |nb, na, wide| assert_equal Placement.too_wide?(nb, na), wide == 1, [nb, na].inspect }
     end
 
+    # The index-shaped form names exactly the rows the rule does, across
+    # the era, at century edges and with a year 0 held; and its plan
+    # reads the years' index, never the table whole.
+    def test_the_index_search_names_exactly_the_too_wide_rows
+      id = document("urn:x")
+      bounds = [[-300, -101], [-30, 14], [-200, 200], [1, 600], [201, 500], [nil, 600], [1, nil], [-100, 100],
+                [-201, -1], [-201, 1], [-101, 100], [-101, 101], [100, 201], [100, 300], [101, 300], [0, 900],
+                [-1, 0], [-2500, -2301], [-2500, -2300], [1901, 2000], [1801, 2026], [500, 100]]
+      bounds.each do |nb, na|
+        @catalog[:document_axes].insert(document_id: id, not_before: nb, not_after: na, precision: "x",
+                                        axis_source: "hgv")
+      end
+      search = Placement.too_wide_search(@catalog[:document_axes])
+      expected = bounds.select { |nb, na| Placement.too_wide?(nb, na) }.sort_by(&:to_s)
+      found = @catalog[:document_axes].where(search).select_map(%i[not_before not_after]).sort_by(&:to_s)
+      assert_equal expected, found
+      plan = @catalog[:document_axes].where(search).select(1).explain(query_plan: true)
+      refute_match(/SCAN document_axes/, plan)
+      assert_nil Placement.too_wide_search(@catalog[:document_axes].where(id: -1))
+    end
+
     def test_the_canon_names_its_fragments_testimonia_and_doubtful_works
       canon
       assert_equal %w[tlg0001.tlg099 tlg0085.tlg011 tlg0087.tlg036 tlg1337.tlg001].to_set,
