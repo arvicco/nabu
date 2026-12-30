@@ -256,6 +256,12 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Dictionaries, lemmas and corpus statistics
 
+- **Lemma search over the ETCBC Syriac Corpus.** Its lexemes (every
+  word of the Peshitta books, Ephrem, Pseudo-Methodius and the rest)
+  are lemma rows in Syriac script: `search --lemma ܐܠܗ --source
+  etcbc-syriac`. The ETCBC lexeme is the bare stem, so the emphatic
+  ܐܠܗܐ is a form of it, and `search --lemma ܐܠܗܐ` says so. Reaches the
+  library at the source's next index refresh.
 - **Attestations per sense.** `define WORD --senses` lists, under each
   sense of a dictionary entry, the passages its own citations attest in
   the held texts, oldest first, with a coverage line (LSJ and Lewis &
