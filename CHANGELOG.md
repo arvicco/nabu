@@ -191,6 +191,13 @@ licence), and every screen prints the equivalent `nabu` command.
   print tier), the matches are no longer ranked first: ranking counted
   every holder of "of", 2.1 s of a 2.9 s answer, now 0.7 s. The answer
   and its notes are unchanged.
+- **A lemma's verified spellings come first.** The lemma page's
+  spellings (`nabu_lemma`'s `forms`, the server's Lemma screen) list
+  the forms verified annotation attests first, marked `gold`, then
+  those only a lemmatizer proposed: with the Latin machine lemmas
+  indexed, fero's forty most attested spellings were led by forms of
+  ferveo, ferio and ferreus, and its participle (lata) had fallen below
+  the cut.
 - **Common words with few matches rank in a fraction of the time.** A
   search of plain words, one of them very common, with up to 5,000
   matches is ranked by computing the index's own relevance score for

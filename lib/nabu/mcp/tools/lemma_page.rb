@@ -29,9 +29,16 @@ module Nabu
       # const: engine knob — read-ahead over the asked count
       LEMMA_EARLIEST_SLACK = 5
 
+      # const: verified (gold) rows read for the spellings they attest — bounds the read for the commonest lemmas
+      LEMMA_FORMS_GOLD_READ = 5_000
+
       LEMMA_FORMS_NOTE = "the spellings the lemma index holds under this lemma, as the index folds them " \
                          "(accents and case set aside), with the passages that carry each, every language " \
                          "and every source counted"
+
+      LEMMA_FORMS_GOLD_NOTE = "; those verified annotation attests come first, marked gold (read from up to " \
+                              "#{LEMMA_FORMS_GOLD_READ.to_s.gsub(/\B(?=(\d{3})+\z)/, ',')} of the " \
+                              "lemma's verified passages), then those only a lemmatizer proposed".freeze
 
       private
 
@@ -80,8 +87,14 @@ module Nabu
 
       # The lemma's spellings off the surface-form table (Store::LemmaForms:
       # one range of its primary key per folded lemma key), most attested
-      # first. A table absent or flagged stale says nothing rather than a
-      # wrong count.
+      # first — those verified annotation attests before those only a
+      # lemmatizer proposed. The table counts every tier together, and the
+      # lemmatizer's errors can outnumber a lemma's rarer true forms: with
+      # the Latin machine lemmas in, fero's forty most attested spellings
+      # were led by ferveo's, ferio's and ferreus's (feruet, feriunt,
+      # ferreum) while its participle (lata, latum) fell below the cut.
+      # A table absent or flagged stale says nothing rather than a wrong
+      # count.
       def lemma_page_forms(fulltext, result)
         return {} unless Store::LemmaForms.usable?(fulltext)
 
@@ -91,8 +104,28 @@ module Nabu
                                                  .order(Sequel.desc(:n), :form_folded).all
         return {} if rows.empty?
 
-        { forms: rows.first(LEMMA_FORMS_SHOWN).map { |row| { form: row[:form_folded], passages: row[:n] } },
-          forms_total: rows.size, forms_note: LEMMA_FORMS_NOTE }
+        gold = lemma_page_gold_forms(fulltext, keys)
+        gold = nil if gold && gold.empty?
+        ranked = gold ? rows.partition { |row| gold.include?(row[:form_folded]) }.flatten(1) : rows
+        forms = ranked.first(LEMMA_FORMS_SHOWN).map do |row|
+          { form: row[:form_folded], passages: row[:n], gold: (true if gold&.include?(row[:form_folded])) }.compact
+        end
+        { forms: forms, forms_total: rows.size,
+          forms_note: gold ? LEMMA_FORMS_NOTE + LEMMA_FORMS_GOLD_NOTE : LEMMA_FORMS_NOTE }
+      end
+
+      # The folded spellings the lemma's verified (gold) index rows carry —
+      # at most LEMMA_FORMS_GOLD_READ of them, in passage order — folded as
+      # the surface-form table folds them; nil on an index without tiers.
+      def lemma_page_gold_forms(fulltext, keys)
+        table = fulltext[Store::Indexer::LEMMA_TABLE]
+        return nil unless table.columns.include?(:tier)
+
+        memo = {}
+        table.where(lemma_folded: keys, tier: Store::Indexer::GOLD_TIER).limit(LEMMA_FORMS_GOLD_READ)
+             .select(:surface_forms, :language).each_with_object(Set.new) do |row, forms|
+          forms.merge(Store::LemmaForms.folded_forms(row[:surface_forms], row[:language].to_s, memo))
+        end
       end
 
       # A typed form that is no lemma: the lemma(s) it is a form of, most
