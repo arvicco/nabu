@@ -156,6 +156,40 @@ module Query
       assert(result.buckets.all? { |bucket| bucket.words.nil? && bucket.per_million.nil? })
     end
 
+    # Both sides of the rate follow one placement rule: a papyrus dated
+    # over six centuries adds neither its words nor its denominator to the
+    # first century, and its row of its own carries both. Every matching
+    # word is counted once, in a century or in that row.
+    def test_a_document_placed_in_no_century_leaves_both_sides_of_the_rate
+      corpus
+      seed("urn:wide", ["στρατηγὸς στρατηγὸς ἐκεῖ"], 1, 600)
+      index!
+      result = run_century(query: "στρατηγ*", lang: "grc")
+      assert_equal :given, result.rate
+      assert_equal(["2nd c. BCE", "6th c. CE"], result.buckets.map(&:label))
+      assert_equal [3, 7], [result.buckets.first.words, result.buckets.first.denominator]
+      assert_equal [1, 8], [result.buckets.last.words, result.buckets.last.denominator]
+      unplaced = result.unplaced
+      assert_equal ["not placed in a century", 1, 2, 3],
+                   [unplaced.label, unplaced.documents, unplaced.words, unplaced.denominator]
+      assert_equal 6, result.words
+      assert_equal 3, result.total_documents
+    end
+
+    # Word counts made under the earlier rule (every range in its earliest
+    # century) would divide by another count: no rate, said plainly, until
+    # the words are counted again.
+    def test_words_counted_under_the_earlier_rule_give_no_rate
+      corpus
+      seed("urn:wide", ["στρατηγὸς ἐκεῖ"], 1, 600)
+      index!
+      @catalog[:century_words].where(century: 0).update(century: 1)
+      result = run_century(query: "στρατηγ*", lang: "grc")
+      assert_equal :earlier, result.rate
+      assert(result.rows.all? { |bucket| bucket.per_million.nil? })
+      assert_equal 1, result.unplaced.documents
+    end
+
     def test_a_place_filter_carries_no_rate
       corpus
       index!

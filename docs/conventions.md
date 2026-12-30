@@ -778,7 +778,15 @@ Consequences that hold everywhere dates are handled:
   model (parse, century index/label/bounds, span formatting) in one place;
   it raises on a literal year 0 (the malformed-source / astronomical-source
   tripwire). A ranged document buckets in its *earliest* century, and the CLI
-  says so ("bucketed by earliest year; N span multiple centuries").
+  says so ("a range counts in its earliest century; N span two centuries").
+  In the counts by century of `vocab --by-century` and the concordance
+  (`Store::CenturyPlacement`) a range over two centuries counts in *no*
+  century, and so do the works the TLG canon titles as fragments or
+  testimonia or marks spurious or doubtful (their only date is the
+  author's era) and the documents `config/century_placement.yml` names:
+  they close the table in a row of their own, "not placed in a century",
+  and stay in the total. Nothing is redated; the holdings census
+  (`list --by-date`) and the place cards keep the earliest-century rule.
 - **Precision is width; doubt is a tier.** The stored precision word
   (`exact`/`range`/`year`/`period`) describes the interval's width and
   carries no doubt; a genuine doubt word (HGV `low`) maps to the house

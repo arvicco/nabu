@@ -1,0 +1,38 @@
+# config/century_placement.yml — documents whose upstream date does not
+# date their text, so a count by century places them in no century
+# (Nabu::Store::CenturyPlacement; consumers: `vocab --by-century`, the
+# concordance's count by century, and the words per century they divide
+# by).
+#
+# The general rules live in code and need no row here: a range over two
+# centuries is not placed, and neither are the works the TLG canon titles
+# as fragments or testimonia or marks as spurious or doubtful. A row here
+# is for one document the rules cannot see — typically an object carrying
+# two texts of different ages under one date.
+#
+# A row never redates anything: the document keeps its upstream date
+# everywhere else (search windows, the record, the timeline). It only
+# stops counting in the century that date names, and counts in the row
+# "not placed in a century" instead.
+#
+#   urn:     the document urn, as `nabu show` prints it
+#   reason:  what the date belongs to, and why it is not the text's
+#   source:  the edition, record or handbook the reason rests on
+documents:
+  urn:nabu:edcs:31900114:
+    reason: >-
+      The dating 101–200 is that of the erased Latin dedication to the Genius
+      of the emperor (litterae erasae); the Greek epitaph of a deaconess cut
+      on the same stone is dated by an indiction, a reckoning first used in
+      287 CE.
+    source: >-
+      EDCS-31900114 (Corinth VIII.3, 66), its own text and dating fields;
+      R. S. Bagnall and K. A. Worp, Chronological Systems of Byzantine Egypt,
+      2nd ed. (Leiden 2004), ch. 3, for the first indictions.
+  urn:nabu:edh:hd059902:
+    reason: >-
+      The same stone as EDCS-31900114: the dating 101–200 belongs to the
+      erased Latin dedication, not to the Greek epitaph with its indiction.
+    source: >-
+      EDH HD059902, its own text and origDate; Bagnall and Worp,
+      Chronological Systems of Byzantine Egypt, ch. 3.

@@ -138,7 +138,10 @@ module Query
       end
       result = run_century
       assert_equal 1, result.total_documents
-      assert_equal ["9th c. CE"], result.buckets.map(&:label) # envelope's earliest year
+      # The envelope covers three centuries (851–1110): counted once, in
+      # no century (Store::CenturyPlacement), never in the 9th.
+      assert_empty result.buckets
+      assert_equal 1, result.unplaced.documents
     end
 
     # A document is counted, not its date rows: two rows in one century
@@ -162,6 +165,58 @@ module Query
       seed("urn:a", "x", -113, -113)
       result = run_century
       assert_equal 1, result.total_documents # only the dated one
+      assert_nil result.unplaced
+    end
+
+    # -- the documents counted in no century (Store::CenturyPlacement) -----
+
+    # SB XXX 17451's HGV dating "I - VI" (1–600) no longer puts the papyrus
+    # among the first-century documents: it is counted, in a row of its
+    # own, and in the total.
+    def test_a_range_over_two_centuries_is_counted_in_no_century
+      seed("urn:a", "ἰνδικτίωνος", 350, 360)
+      seed("urn:wide", "ἰνδικτίωνος", 1, 600)
+      seed("urn:two", "ἰνδικτίωνος", 301, 500) # two centuries: its earliest
+      result = run_century(query: "ἰνδικτίωνος")
+      assert_equal([["4th c. CE", 2]], result.buckets.map { |b| [b.label, b.documents] })
+      assert_equal ["not placed in a century", 1], [result.unplaced.label, result.unplaced.documents]
+      assert_equal 3, result.total_documents
+      assert_equal 1, result.multi_century # 301–500; the unplaced range is not a span of a placed row
+    end
+
+    # A narrow row places the document; its wide row adds nothing.
+    def test_a_document_with_a_narrow_row_is_placed_by_it
+      seed("urn:a", "x", 1, 600)
+      doc = @catalog[:documents].where(urn: "urn:a").get(:id)
+      @catalog[:document_axes].insert(document_id: doc, not_before: 350, not_after: 360, axis_source: "hgv")
+      result = run_century
+      assert_equal(["4th c. CE"], result.buckets.map(&:label))
+      assert_nil result.unplaced
+    end
+
+    # A fragment collection the TLG canon titles "Fragmenta" carries only
+    # its author's era; neither it nor another edition of the same work is
+    # counted in that era.
+    def test_a_fragment_collection_counts_in_no_century
+      canon = Nabu::Store::Source.create(slug: "cllg-freed", name: "C", adapter_class: "T", license_class: "open")
+      seed("urn:cts:greekLit:tlg1337.tlg001.cllg-grc1", "ἰνδικτίωνος", -100, 100)
+      fragments = @catalog[:documents].where(urn: "urn:cts:greekLit:tlg1337.tlg001.cllg-grc1")
+      fragments.update(source_id: canon.id,
+                       metadata_json: JSON.generate("tlg" => "tlg1337.tlg001", "work_title" => "Fragmenta Graeca"))
+      seed("urn:nabu:glaux:1337-001", "ἰνδικτίωνος", -100, 100)
+      seed("urn:a", "ἰνδικτίωνος", 350, 360)
+      result = run_century(query: "ἰνδικτίωνος")
+      assert_equal ["4th c. CE"], result.buckets.map(&:label)
+      assert_equal 2, result.unplaced.documents
+    end
+
+    # A document the table names (config/century_placement.yml): the
+    # Corinth stone whose dating is that of the erased Latin dedication.
+    def test_a_document_the_table_names_counts_in_no_century
+      seed("urn:nabu:edcs:31900114", "ἰνδικτιῶνος", 101, 200)
+      result = run_century
+      assert_empty result.buckets
+      assert_equal 1, result.unplaced.documents
     end
   end
 end
