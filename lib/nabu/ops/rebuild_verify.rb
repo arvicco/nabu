@@ -50,8 +50,10 @@ module Nabu
     #              crawl, one synced (or first loaded) after the rebuild
     #              ended, a weak identity, and — once code moved since the
     #              rebuild's commit — a stamp proven the rebuild's own
-    #              (Ops::StampDiff#prove) are NOTES with their reason, not
-    #              failures (#stamps_verdict)
+    #              (Ops::StampDiff#prove), and a builders or index sentinel
+    #              whose stored digest the rebuild commit's code mints
+    #              (Ops::StampDiff#base_digests) are NOTES with their
+    #              reason, not failures (#stamps_verdict)
     #   fold       the text_normalized storage classes on a sample of
     #              rowid windows: "" / the one-byte lower sentinel / a
     #              stored fold — a fresh build stores no full fold equal to
@@ -105,6 +107,16 @@ module Nabu
       # The SQLite release whose integrity pragmas began calling virtual
       # tables' integrity methods (FTS5's included) — see #fts5_coverage.
       FTS5_PRAGMA_SINCE = Gem::Version.new("3.44.0")
+      # The stamps check's two sentinels (#sentinel_lines): the dirty line,
+      # the note's words, and the stored digest's reader.
+      SENTINELS = {
+        builders: { dirty: "the corpus builders read dirty (builder code changed since the stamp)",
+                    what: "the corpus builders' code", next: "re-runs them",
+                    stored: ->(db) { Store::DerivationStamp.builders_digest(db) } },
+        index: { dirty: "the fulltext index reads dirty (index code changed since the stamp)",
+                 what: "the fulltext index's code", next: "re-derives it",
+                 stored: ->(db) { Store::DerivationStamp.index_digest(db) } }
+      }.freeze
 
       def initialize(catalog:, fulltext:, ledger:, db_dir:, local_dir:, cjk_slugs: [], fuzzy_slugs: [],
                      stamps_plan: nil, stamp_proof: nil, quick: false, full_integrity: false, sample: 8, seed: 1,
@@ -530,9 +542,10 @@ module Nabu
         synced, drifted = drifted.partition { |verdict| synced_since?(verdict, later, proofs, replayed) }
         moved, drifted = drifted.partition { |verdict| code_only?(verdict) && proven?(proofs, verdict.slug) }
         lines = drifted.map { |verdict| drift_line(verdict, proofs) }
-        lines.unshift("the corpus builders read dirty (builder code changed since the stamp)") if plan.builders_dirty
-        lines.unshift("the fulltext index reads dirty (index code changed since the stamp)") if plan.index_dirty
+        sentinel_notes, sentinel_fails = sentinel_lines(plan, run)
+        lines.unshift(*sentinel_fails)
         failed = !lines.empty?
+        lines.concat(sentinel_notes)
         lines << code_moved_note(moved, run) if moved.any?
         lines.concat(weak.map { |verdict| weak_note(verdict.slug) })
         lines.concat(trickled.map { |verdict| trickle_note(verdict.slug) })
@@ -582,6 +595,56 @@ module Nabu
         @stamp_proof.prove(base: base, slugs: candidates)
       rescue Nabu::Error => e
         candidates.to_h { |slug| [slug, StampDiff::Proof.new(slug: slug, proven: false, detail: e.message)] }
+      end
+
+      # The two sentinels — the corpus builders' digest and the fulltext
+      # index core's — read dirty by design once their code moved since the
+      # rebuild's commit. [notes, failures]: a dirty sentinel is a NOTE when
+      # the running code is not the rebuild's commit and that commit's own
+      # code mints exactly the stored digest (Ops::StampDiff#base_digests);
+      # otherwise it FAILS, naming why when a proof was sought.
+      def sentinel_lines(plan, run)
+        dirty = SENTINELS.keys.select { |name| name == :builders ? plan.builders_dirty : plan.index_dirty }
+        return [[], []] if dirty.empty?
+
+        base = run&.git_sha.to_s
+        unless @stamp_proof && !base.empty? && !same_commit?(base, @stamp_proof.head)
+          return [[], dirty.reverse.map { |name| SENTINELS.dig(name, :dirty) }]
+        end
+
+        digests = base_sentinel_digests(base)
+        notes = []
+        fails = []
+        dirty.each do |name|
+          spec = SENTINELS.fetch(name)
+          why = sentinel_unproven(digests, name, spec[:stored].call(@catalog))
+          if why.nil?
+            notes << "NOTE #{spec[:what]} moved since the rebuild's commit #{base[0, 10]}: the next incremental " \
+                     "#{spec[:next]} (the stored digest proven the rebuild's own)"
+          else
+            fails.unshift("#{spec[:dirty]} — not provably the rebuild's digest: #{why}")
+          end
+        end
+        [notes, fails]
+      end
+
+      # The base's SentinelDigests, or the probe's error message.
+      def base_sentinel_digests(base)
+        @stamp_proof.base_digests(base: base)
+      rescue Nabu::Error => e
+        e.message
+      end
+
+      # nil when +digests+ proves +stored+ the base's own; else why not.
+      def sentinel_unproven(digests, name, stored)
+        return digests if digests.is_a?(String)
+        return "no stored digest" if stored.nil?
+
+        minted = digests.public_send(name)
+        return "the rebuild commit's code mints no such digest" if minted.nil?
+        return nil if minted == stored
+
+        "the rebuild commit's code mints #{minted[0, 12]}, the stored digest is #{stored[0, 12]}"
       end
 
       # A recorded sha may be abbreviated; either side's prefix matches.

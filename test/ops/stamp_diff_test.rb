@@ -159,6 +159,22 @@ module Ops
       assert_equal repo[:index], instrument.head
     end
 
+    # `rake rebuild:verify`'s use for the two sentinels: the builders and
+    # index-core digests the base commit's own code mints, read-only.
+    def test_base_digests_are_the_base_codes_own_sentinel_digests
+      before = @catalog[:derivation_stamps].order(:slug).all
+      formula = instrument.base_digests(base: repo[:formula])
+      index = instrument.base_digests(base: repo[:index])
+
+      assert_equal Nabu::DerivationFingerprint.builders_digest, formula.builders, "no builder file differs"
+      assert_equal Nabu::DerivationFingerprint.index_core_digest, formula.index
+      assert_equal formula.builders, index.builders
+      refute_equal formula.index, index.index, "the index base edits indexer.rb"
+      assert_match(/\A\h{64}\z/, index.index)
+      assert_equal before, @catalog[:derivation_stamps].order(:slug).all
+      assert_equal 0, @ledger[:rebuild_runs].count
+    end
+
     private
 
     def repo = self.class.repo

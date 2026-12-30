@@ -128,6 +128,24 @@ module Nabu
         end
       end
 
+      # The two sentinel digests +base+'s own code mints: +builders+ (the
+      # corpus builders' code and config data) and +index+ (the
+      # fulltext-index core), each nil when the base code predates it.
+      SentinelDigests = Data.define(:builders, :index)
+
+      # READ-ONLY (`rake rebuild:verify`'s builders and index lines): the
+      # sentinel digests the base commit's DerivationFingerprint computes
+      # over the base tree — the same extract and probe #prove uses, with
+      # no source. Equal to a stored sentinel, it proves the sentinel the
+      # base's own. Nothing is written.
+      def base_digests(base:)
+        sha = resolve_base(base, nil)
+        probed = Dir.mktmpdir("nabu-stamp-proof") do |tmp|
+          probe(extract(sha, File.join(tmp, "base")), { "sources" => {} })
+        end
+        SentinelDigests.new(builders: probed["builders"], index: probed["index"])
+      end
+
       # The commit the running checkout's HEAD names.
       def head = Shell.run("git", "-C", @repo_dir, "rev-parse", "HEAD").strip
 
