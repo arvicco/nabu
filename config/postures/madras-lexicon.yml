@@ -1,0 +1,17 @@
+sources:
+  madras-lexicon:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Tamil Lexicon is the University of Madras's general
+        dictionary of the language"}
+    lect: {posture: identity, note: "ta (Tamil script), the bare anchor: the Lexicon covers
+        Tamil from the Caṅkam anthologies to the colloquial of the 1920s in one wordlist and
+        marks no period per entry (its quotations name the work, never a stage), so neither
+        ta:old nor ta:mid is the honest claim; the regional labels (Tinn., Madr., Pond., Tj.)
+        ride the usage facet, not the lect"}
+    dating: {posture: undatable, note: "a dictionary shelf — the Lexicon dates no word; its
+        quotations name works (பாரத., குறள்) with no year, and the volumes' 1924–1936 date the
+        dictionary, not its words"}
+    places: {posture: unplaced, note: "the place labels (Tinn., Madr., Pond., Tj., Loc.) are
+        usage marks of a word, never a document place; they ride the usage facet"}
+    script: {posture: implied, note: "Tamil script headwords and Tamil definitions, with the
+        Lexicon's own transliteration kept as the romanization annotation"}
