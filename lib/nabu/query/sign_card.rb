@@ -87,10 +87,13 @@ module Nabu
       # +overlay+ (P77-8): the Nabu::EdubbaOverlay read seam, or nil when
       # the module is unsynced — the card degrades to no didactic section
       # (the hiero-card mold).
-      def initialize(sign_list:, readings: nil, fulltext: nil, catalog: nil, overlay: nil)
+      # +counting+: options for the corpus panel's counts
+      # (TermFrequency#exact_frequencies: workers:, share_floor:, shares:).
+      def initialize(sign_list:, readings: nil, fulltext: nil, catalog: nil, overlay: nil, counting: {})
         @list = sign_list
         @readings = readings
         @fulltext = fulltext
+        @counting = counting
         @catalog = catalog
         @overlay = overlay
         @tokenizer = Nabu::AtfTokenizer.new(dialect: :catf)
@@ -396,11 +399,27 @@ module Nabu
         return {} unless @fulltext
 
         probe = TermFrequency.new(fulltext: @fulltext)
-        record.values.reject(&:deprecated).each_with_object({}) do |value, out|
-          spellings = [value.value, ascii_unfold(value.value)].uniq
-          count = spellings.sum { |spelling| probe.candidate_ceiling([spelling]) || 0 }
-          out[value.value] = count if count.positive?
+        values = record.values.reject(&:deprecated).map do |value|
+          [value.value, [value.value, ascii_unfold(value.value)].uniq]
         end
+        counts = word_counts(probe, values.flat_map(&:last))
+        values.each_with_object({}) do |(value, spellings), out|
+          count = spellings.sum do |spelling|
+            counts.fetch(spelling) { probe.candidate_ceiling([spelling]) } || 0
+          end
+          out[value] = count if count.positive?
+        end
+      end
+
+      # The spellings' holders, read at once (TermFrequency#exact_frequencies:
+      # the common ones counted in forked shares of the index — d, an and
+      # der were 2.2 s of the card of 𒀭 read one after another). A
+      # spelling of several words keeps the per-spelling read: {} for it.
+      def word_counts(probe, spellings)
+        words = spellings.uniq.reject { |spelling| spelling.empty? || spelling.match?(/\s/) }
+        return {} if words.empty?
+
+        probe.exact_frequencies(words, **@counting) || {}
       end
 
       # The reverse C-ATF fold for index probing (š→sz, subscripts→digits,
