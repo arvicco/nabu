@@ -1,6 +1,7 @@
 middle-dutch-witnesses:
   adapter: Nabu::Adapters::MiddleDutchWitnesses
   adopted: "2026-12-30"
+  text_quality: edited   # diplomatic transcriptions by the editors (Moors, Voorneveld), letter for letter, with expansions marked
   # germanic: the Germanic desk's Middle Dutch — the first witness-by-witness Middle Dutch
   # literature held (manuscripts and prints of three texts, c. 1290 to the censored prints).
   axes: [germanic]

@@ -1,6 +1,7 @@
 antwerp-deeds:
   adapter: Nabu::Adapters::AntwerpDeeds
   adopted: "2026-12-30"
+  text_quality: raw-ocr   # handwritten-text recognition (Transkribus, the project's model, 2.62% character error); which deeds were corrected by hand is not stated
   # germanic: the Germanic desk's Middle Dutch — the Brabant charter record after 1300,
   # where the Gysseling corpus stops.
   axes: [germanic]

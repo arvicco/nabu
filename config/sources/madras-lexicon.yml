@@ -1,6 +1,7 @@
 madras-lexicon:
   adapter: Nabu::Adapters::MadrasLexicon
   adopted: "2026-12-30"
+  text_quality: transcribed   # the printed Lexicon (1924-1936) keyed for the Digital South Asia Library; this copy keeps one entry per spelling
   axes: [indic]
   wired: false  # first real sync pending: one GitFetch clone of the default branch (25.6 MB pack,
                 # 107,450 entry files under docs/); dry parse of 00ad68c4 (2026-12-30):

@@ -1,6 +1,7 @@
 wiktionary-xsc-pro:   # 02-sources row 1009
   adapter: Nabu::Adapters::WiktionaryXscPro
   adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, iranian]
   wired: false   # until the first sync is verified.

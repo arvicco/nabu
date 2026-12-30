@@ -1,6 +1,7 @@
 wiktionary-poz-pnp-pro:   # 02-sources row 1014
   adapter: Nabu::Adapters::WiktionaryPozPnpPro
   adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, pacific]
   wired: false   # until the first sync is verified.
