@@ -24,6 +24,21 @@ module MCP
       end
     end
 
+    # A lemmatizer's spellings (silver) can outnumber the verified ones —
+    # its errors among them (feruet is ferveo's, ferit ferio's). The
+    # spellings verified annotation attests come first, marked gold, then
+    # the others, each group by its passages.
+    def test_the_verified_spellings_come_before_the_lemmatizers
+      with_corpus(seeder: :seed_tiers, tiers: { "auto" => "silver" }) do |tools|
+        body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
+        forms = body.fetch("forms")
+        assert_equal(%w[tulit latum feruet ferit], forms.map { |row| row.fetch("form") })
+        assert_equal([true, true, nil, nil], forms.map { |row| row["gold"] })
+        assert_equal [3, 1, 4, 3], forms.map { |row| row.fetch("passages") }, "every tier counted"
+        assert_match(/verified annotation/, body.fetch("forms_note"))
+      end
+    end
+
     def test_the_dictionaries_holding_it_are_named_and_held_out_shelves_left_out
       with_corpus do |tools|
         body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
@@ -125,16 +140,16 @@ module MCP
 
     def payload(result) = JSON.parse(result[:content].fetch(0).fetch(:text))
 
-    def with_corpus
+    def with_corpus(seeder: :seed, tiers: {})
       Dir.mktmpdir("nabu-lemma-page") do |root|
         catalog_path = File.join(root, "catalog.sqlite3")
         fulltext_path = File.join(root, "fulltext.sqlite3")
         catalog = Nabu::Store.connect(catalog_path)
         Nabu::Store.migrate!(catalog)
         Nabu::Store.setup!(catalog)
-        seed(catalog)
+        send(seeder, catalog)
         fulltext = Nabu::Store.connect_fulltext(fulltext_path)
-        Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext)
+        Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, lemma_tiers: tiers)
         Nabu::Query::LemmaFormIndex.ensure!(fulltext)
         Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: fulltext_path)
         yield Nabu::MCP::Tools.new(catalog: catalog, fulltext: fulltext, lects: LabelRegistry.lects), catalog
@@ -164,6 +179,20 @@ module MCP
       secret = Nabu::Store::Dictionary.create(source_id: closed.id, slug: "secret-lexicon", title: "Secret",
                                               language: "lat")
       entry(secret, "fero", "hidden")
+    end
+
+    # fero verified (gold) as tulit in three passages and latum in one, and
+    # proposed by a lemmatizer (silver) for feruet in four, ferit in three
+    # and tulit in one.
+    def seed_tiers(catalog)
+      open = Nabu::Store::Source.create(slug: "proiel", name: "PROIEL", adapter_class: "X", license_class: "open")
+      auto = Nabu::Store::Source.create(slug: "auto", name: "Auto", adapter_class: "X", license_class: "open")
+      verified = document(open, "urn:t:verified", catalog: catalog, from: 50, to: 90)
+      [%w[fero tulit], %w[fero tulit], %w[fero latum]].each_with_index { |pair, i| passage(verified, i + 1, [pair]) }
+      proposed = document(auto, "urn:a:proposed", catalog: catalog, from: 900, to: 950)
+      pairs = ([%w[fero feruet]] * 4) + ([%w[fero ferit]] * 3)
+      pairs.each_with_index { |pair, i| passage(proposed, i + 1, [pair]) }
+      passage(proposed, 8, [%w[fero tulit]])
     end
 
     def document(source, urn, catalog:, from:, to:)
