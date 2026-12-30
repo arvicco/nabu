@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "nokogiri"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -73,7 +74,7 @@ module Nabu
       FORMATTING = /[\r\n\t]/
 
       def parse(path, splits: {})
-        html = Nokogiri::HTML(File.binread(path), nil, "UTF-8")
+        html = Nokogiri::HTML(SourceRead.utf8_file(path, label: "kabc-bj page"), nil, "UTF-8")
         body = html.at_css("div.xsl_body")
         raise Nabu::ParseError, "#{path}: no text block (div.xsl_body) on the page" unless body
 

@@ -127,8 +127,8 @@ module Nabu
       end
 
       def head_lines(path)
-        File.open(path, "rb") { |file| file.read(4096) }.to_s.force_encoding(Encoding::UTF_8).scrub
-            .split("\n").first(3).map { |line| line.delete("\r") }
+        SourceRead.binary_file(path) { |file| file.read(4096) }.to_s.force_encoding(Encoding::UTF_8).scrub
+                  .split("\n").first(3).map { |line| line.delete("\r") }
       end
 
       # Seam for tests (the house local-git pattern).
