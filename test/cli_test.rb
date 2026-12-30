@@ -1175,7 +1175,7 @@ class CLITest < Minitest::Test
       with_config(config) do
         out, _err, status = run_cli(%w[language --list])
         assert_nil status
-        assert_match(/^held languages \(\d+ with corpus documents, gold lemmas, or a shelf\):/, out)
+        assert_match(/^held languages \(\d+ with corpus documents or passages, gold lemmas, or a shelf\):/, out)
         assert_match(/^ {2}sla-pro\s+Proto-Slavic — .*Wiktionary — Proto-Slavic/, out)
         refute_match(/^ {2}zle-ort/, out, "the etymology tail never floods the list")
         assert_match(/etymology tail: ~800 more codes.*nabu language CODE/, out)

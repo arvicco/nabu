@@ -53,6 +53,10 @@ module Nabu
     # future hyangchal text with a variant form would need `oko` in the fold.
     module Hyangchal
       LANGUAGE = "oko"
+      # The document metadata key naming the parts written in another
+      # language than the document ({ language => { kind, names } }): the
+      # language card lists them (Query::LanguageInfo#passages_inside).
+      INNER_PARTS = "inner_parts"
 
       # One song: its name and the first and last passage citation holding it.
       # +shared_line+: the first passage also holds prose before the song.
@@ -121,7 +125,8 @@ module Nabu
         rebuilt = Nabu::Document.new(
           urn: document.urn, language: document.language, title: document.title,
           canonical_path: document.canonical_path, license_override: document.license_override,
-          metadata: document.metadata.merge("hyangchal_songs" => songs.map(&:name))
+          metadata: document.metadata.merge(INNER_PARTS => { LANGUAGE => { "kind" => "song",
+                                                                           "names" => songs.map(&:name) } })
         )
         passages.each_with_index { |passage, index| rebuilt << restaged(passage, staged[index]) }
         rebuilt

@@ -21,6 +21,9 @@ module Nabu
     # - what the library HOLDS (LanguageInfo#relevance: documents,
     #   passages, gold lemma rows, the dictionaries on its shelf, the
     #   etymology edges), and the research desks whose sources hold it;
+    # - what it holds INSIDE documents of another language: each document
+    #   with its passages in the code and the parts it names (LanguageInfo
+    #   #passages_inside — the hyangga inside Literary Chinese books);
     # - the STAGE LADDER: every registered stage with its band and the
     #   documents filed under it, the registers beside them, and the
     #   documents filed under the bare code (unstaged).
@@ -45,7 +48,7 @@ module Nabu
       Reading = Data.define(:source, :lect, :name)
       Card = Data.define(:code, :name, :family, :family_hint, :descent, :context, :context_family, :extras,
                          :witnesses, :readings, :relevance, :dictionary_pointer, :stages, :registers,
-                         :unstaged, :axes)
+                         :unstaged, :axes, :inside)
 
       def initialize(languages:, info:, lects: nil, dossiers: nil, registry: nil)
         @languages = languages
@@ -70,8 +73,9 @@ module Nabu
         extras = @languages.extra_notes(code)
         extras = overlay.extras.merge(extras) if overlay
         stages = @lects&.stages_of(code) || []
+        inside = @info ? @info.passages_inside(code) : []
         return nil unless name || context || (relevance && !relevance.empty?) || extras.any? || stages.any? ||
-                          record || overlay || readings.any?
+                          record || overlay || readings.any? || inside.any?
 
         rungs, registers, unstaged = ladder(code)
         Card.new(
@@ -84,7 +88,8 @@ module Nabu
           relevance: relevance,
           dictionary_pointer: relevance && relevance.shelves.empty? ? @info.dictionary_pointer(code) : nil,
           stages: rungs, registers: registers, unstaged: unstaged,
-          axes: self.class.axes(code, @info, @registry)
+          axes: self.class.axes(code, @info, @registry),
+          inside: inside
         )
       end
 

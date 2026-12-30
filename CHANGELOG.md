@@ -471,6 +471,13 @@ archive (built, not yet loaded; one page, held for private research).
 A Kyunyŏ-jŏn song is one passage, a Samguk yusa song its print lines,
 each named in the `hyangchal` annotation; the prose around them stays
 Literary Chinese, and so does the language of their documents.
+`search … --lang oko` finds the songs (the filter reads the passage's
+own language; `--lang lzh` keeps to the prose). `nabu language oko`
+names the documents that hold them — the Samguk yusa with its fourteen
+songs, the Kyunyŏ-jŏn with its eleven — under "inside documents of
+another language", and `nabu language --list` now lists a language
+held only that way; the assistant's `language` tool carries the same
+rows (`holdings.inside`, `passages_inside`).
 
 ### Running a library
 
