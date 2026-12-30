@@ -80,6 +80,10 @@ module Nabu
       # search's token pass grain)
       TOKEN_SLICE = 500
 
+      # const: engine knob — the walk's first catalog probe (#walk), so a
+      # page found in the scope's first sentences pays for a few dozen
+      FIRST_PROBE = 32
+
       # const: engine knob — the passages a walk reads before it stops and
       # says so; sized so a walk over a large language ends in seconds
       WALK_CEILING = 50_000
@@ -97,6 +101,10 @@ module Nabu
       # nil, or the sentence saying the last walk stopped at its ceiling.
       attr_reader :incomplete_hint
 
+      # The candidate passages the last #run read before its page was full
+      # (or the scope ended, or the ceiling cut it).
+      attr_reader :passages_read
+
       def initialize(catalog:, fulltext:, token_slice: TOKEN_SLICE)
         @catalog = catalog
         @fulltext = fulltext
@@ -112,7 +120,8 @@ module Nabu
         hits = []
         return hits if limit <= 0
 
-        walk(pattern, lang: lang, source: source, license: license, ceiling: ceiling, exclude: exclude) do |hit|
+        @passages_read, = walk(pattern, lang: lang, source: source, license: license, ceiling: ceiling,
+                                        exclude: exclude) do |hit|
           hits << hit
           :stop if hits.size >= limit
         end
@@ -148,28 +157,49 @@ module Nabu
 
       # Walk the candidates, yielding each hit; the block answers :stop to
       # end the walk. Returns [passages read, whole scope read?].
-      def walk(pattern, lang:, source:, license:, ceiling:, exclude:)
-        folds = TokenPattern::Folds.new
-        read = 0
-        candidate_slices(pattern, lang: lang, source: source) do |ids|
-          ids = ids.first(ceiling - read) if ceiling
-          rows = annotated_rows(ids, lang: lang, source: source, license: license)
-          tiers = passage_tiers(ids)
-          ids.each_with_index do |id, index|
-            row = rows[id]
-            next unless row && !exclude.include?(row[:license_class])
-
-            stopped = passage_matches(row, pattern, folds, tier: tiers[id]).any? { |hit| yield(hit) == :stop }
-            return [read + index + 1, false] if stopped
+      #
+      # The catalog is probed FIRST_PROBE passages first, each probe four
+      # times the last up to TOKEN_SLICE: a probe costs about a millisecond
+      # a passage (the visibility rules' edition checks), so a page found in
+      # the scope's first sentences reads a few dozen of them, not 500.
+      def walk(pattern, lang:, source:, license:, ceiling:, exclude:, &)
+        @walk = { folds: TokenPattern::Folds.new, read: 0, probe: [FIRST_PROBE, @token_slice].min,
+                  pending: [], filters: { lang: lang, source: source, license: license }, pattern: pattern,
+                  ceiling: ceiling, exclude: exclude }
+        candidate_slices(pattern, lang: lang, source: source) do |slice|
+          @walk[:pending].concat(slice)
+          while @walk[:pending].size >= @walk[:probe]
+            outcome = walk_probe(@walk[:pending].shift(@walk[:probe]), &)
+            return outcome if outcome
           end
-          read += ids.size
-          next unless ceiling && read >= ceiling
-
-          @incomplete_hint = "the walk read the first #{read} #{read == 1 ? 'passage' : 'passages'} of the scope " \
-                             "in passage order and stopped — later passages were not read (--scan reads them all)"
-          return [read, false]
         end
-        [read, true]
+        outcome = walk_probe(@walk[:pending], &) unless @walk[:pending].empty?
+        outcome || [@walk[:read], true]
+      end
+
+      # Read one probe of candidate ids; [read, false] when the walk ends
+      # here (the page is full, or the ceiling is reached), else nil.
+      def walk_probe(ids)
+        state = @walk
+        read = state[:read]
+        ceiling = state[:ceiling]
+        ids = ids.first(ceiling - read) if ceiling
+        rows = annotated_rows(ids, **state[:filters])
+        tiers = passage_tiers(ids)
+        ids.each_with_index do |id, index|
+          row = rows[id]
+          next unless row && !state[:exclude].include?(row[:license_class])
+
+          hits = passage_matches(row, state[:pattern], state[:folds], tier: tiers[id])
+          return [read + index + 1, false] if hits.any? { |hit| yield(hit) == :stop }
+        end
+        state[:read] = read += ids.size
+        state[:probe] = [state[:probe] * 4, @token_slice].min
+        return nil unless ceiling && read >= ceiling
+
+        @incomplete_hint = "the walk read the first #{read} #{read == 1 ? 'passage' : 'passages'} of the scope " \
+                           "in passage order and stopped — later passages were not read (--scan reads them all)"
+        [read, false]
       end
 
       # The candidate passage ids, a slice at a time, in passage order: the
@@ -194,7 +224,7 @@ module Nabu
         end
 
         @read_by = :scope
-        return source_slices(source, &) if source
+        return source_slices(source, lang, &) if source
 
         last = 0
         loop do
@@ -269,12 +299,19 @@ module Nabu
 
       # One source's passage ids, document by document (each read on the
       # passages' document index), yielded TOKEN_SLICE at a time.
-      def source_slices(source)
+      # With +lang+, only that language's passages are candidates: a source
+      # holding other languages first (PROIEL's Greek, Gothic and Old Church
+      # Slavonic before its Latin) is never read through them to reach the
+      # asked one.
+      def source_slices(source, lang)
         documents = @catalog[:documents].join(:sources, id: :source_id).where(Sequel[:sources][:slug] => source)
                                         .order(Sequel[:documents][:id]).select_map(Sequel[:documents][:id])
+        languages = (LanguageAliases.variants(lang) if lang)
         pending = []
         documents.each do |document|
-          pending.concat(@catalog[:passages].where(document_id: document).order(:id).select_map(:id))
+          passages = @catalog[:passages].where(document_id: document)
+          passages = passages.where(language: languages) if languages
+          pending.concat(passages.order(:id).select_map(:id))
           yield pending.shift(@token_slice) while pending.size >= @token_slice
         end
         yield pending unless pending.empty?

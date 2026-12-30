@@ -248,6 +248,36 @@ module Query
       end
     end
 
+    # A page reads only the passages it needs. A source holding a Gothic
+    # document before a Latin one, asked for Latin: the walk once read the
+    # Gothic passages in slices and dropped them one by one (the live
+    # PROIEL source holds Greek, Gothic and more before its Latin, a 3 s
+    # page); now the source's passages are read in the asked language
+    # only, and the page stops at its first hit.
+    def test_a_full_page_reads_only_the_passages_it_needs
+      mixed = Nabu::Store::Source.create(slug: "mixed", name: "mixed", adapter_class: "TestAdapter",
+                                         license_class: "open")
+      [["got", GOTHIC, Nabu::Adapters::ConlluParser.new, "ud/gothic-proiel/got_proiel-ud-test-head50.conllu"],
+       ["lat", CICERO, Nabu::Adapters::ProielParser.new,
+        "proiel/cic-off-head15.xml"]].each do |language, urn, parser, path|
+        mixed_urn = "urn:nabu:mixed:#{urn.split(':').last}"
+        parsed = parser.parse(fixture(path), urn: mixed_urn, language: language, title: "mixed")
+        document = Nabu::Store::Document.create(source_id: mixed.id, urn: mixed_urn, title: "mixed",
+                                                language: language, content_sha256: "x", revision: 1)
+        parsed.passages.each do |passage|
+          Nabu::Store::Passage.create(document_id: document.id, urn: passage.urn, sequence: passage.sequence,
+                                      language: language, text: passage.text, text_normalized: passage.text_normalized,
+                                      annotations_json: JSON.generate(passage.annotations), content_sha_raw: "x",
+                                      revision: 1)
+        end
+      end
+      query = searcher(token_slice: 10)
+      hits = query.run('[pos="PRON" & case="acc"]', source: "mixed", lang: "lat", limit: 1)
+
+      assert_equal %w[te], matched(hits)
+      assert_equal 1, query.passages_read, "the first Latin sentence holds the hit; nothing else is read"
+    end
+
     # -- the citation ---------------------------------------------------------
 
     # A hit names its reference as the treebank stores it: PROIEL's
