@@ -728,6 +728,14 @@ class DerivationFingerprintTest < Minitest::Test
     refute_equal before, carved.send(:shared_core_digest)
   end
 
+  # The text-quality label and the tier list are read at render time and
+  # in a search's source filter; no parser, loader, indexer or model
+  # names them, so no derived row can depend on them.
+  def test_the_render_time_label_and_the_tier_list_are_out_of_the_core
+    %w[text_quality.rb tier_list.rb].each { |rel| assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel }
+    assert_empty core_code_naming(/\b(TextQuality|TierList)\b|require_relative\s+["'][^"']*(text_quality|tier_list)/)
+  end
+
   def with_changed_index_file(basename)
     singleton = Nabu::DerivationFingerprint.singleton_class
     original = Nabu::DerivationFingerprint.method(:index_file_digest)

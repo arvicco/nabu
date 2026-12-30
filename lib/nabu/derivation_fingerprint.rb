@@ -262,6 +262,14 @@ module Nabu
     # a reason written down — dirty every source in the library (the
     # December 2026 specimen: one builder-side entry priced the next
     # incremental as a full replay).
+    #
+    # The text-quality label (text_quality.rb) and the tier list
+    # (tier_list.rb) are reader-side: the label is read from the registry
+    # at render time and in a search's source filter, the tier list by the
+    # search lanes; no parser, loader, indexer or model names either
+    # (derivation_fingerprint_test pins it). The registry's text_quality
+    # key never enters a stamp (it is not a derivation-shaping flag of
+    # #config_json), so a label changes no stamp and no row.
     EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
       store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
@@ -286,6 +294,7 @@ module Nabu
       normalize.rb
       hani.rb jpn.rb xct.rb
       derivation_fingerprint.rb
+      text_quality.rb tier_list.rb
     ]).freeze
 
     # Config DATA read at parse time (input 5's second half): project-root-
