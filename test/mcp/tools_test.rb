@@ -706,6 +706,7 @@ module MCP
       hit = answer.fetch("matches").first
       assert_equal "urn:d:tb:1", hit.fetch("urn")
       assert_equal "⟪τοῖς λόγοις⟫", hit.fetch("snippet")
+      refute hit.key?("ref"), "no reference stored, none invented"
       assert_equal(%w[ὁ λόγος], hit.fetch("words").map { |word| word.fetch("lemma") })
       assert_equal "NOUN", hit.fetch("words").last.fetch("pos")
       total = payload(call("nabu_search", { "tokens" => '[pos="NOUN"]', "lang" => "grc", "count" => true }))

@@ -65,8 +65,12 @@ module Nabu
       # matched Word values; +tier+ the passage's lemma tier ("gold" or
       # "silver" — automatic annotation is labelled, never mistaken for
       # verified).
+      # +ref+ the passage's reference as the treebank stores it (TokenView#ref
+      # of the matched words, "first–last" when they differ; else a
+      # passage-level "citation" annotation), nil when nothing stored names
+      # one.
       Hit = Data.define(:urn, :language, :license_class, :document_title, :credit, :source, :text,
-                        :left, :match, :right, :words, :tier)
+                        :left, :match, :right, :words, :tier, :ref)
 
       # A total: +matches+ and the distinct +passages+ holding them, the
       # passages +read+, and whether the walk read the whole scope.
@@ -79,6 +83,9 @@ module Nabu
       # const: engine knob — the passages a walk reads before it stops and
       # says so; sized so a walk over a large language ends in seconds
       WALK_CEILING = 50_000
+
+      # const: engine knob — anchored ids kept to a source per catalog probe
+      SOURCE_PROBE = 5_000
 
       # const: display — characters of context kept on each side of a match
       CONTEXT_CHARS = 60
@@ -169,11 +176,20 @@ module Nabu
       # source's document by document (the narrower read when a language
       # is given too; the catalog then keeps that language's), else the
       # language's.
+      #
+      # The anchor is the RAREST plain lemma of the pattern (the fewest
+      # passages in the index), and under --source the lemma's passages are
+      # first kept to that source's documents — so the walk's ceiling is
+      # spent on passages of the scope, never on a common lemma's
+      # attestations elsewhere (`[lemma="ἐν"] [lemma="ἀρχή"] --source
+      # proiel` once read 50,000 Greek passages of other sources first and
+      # answered no matches). A lemma the index lists nowhere is walked for
+      # instead: the index cannot answer it, so the bounded walk does.
       def candidate_slices(pattern, lang:, source:, &)
-        anchor = pattern.anchor_lemma
-        if anchor && lemma_index?
+        anchor = (rarest_anchor(pattern.anchor_lemmas, lang) if lemma_index?)
+        if anchor
           @read_by = :lemma
-          return anchored_ids(anchor, lang).each_slice(@token_slice, &)
+          return anchored_slices(anchor, lang, source, &)
         end
 
         @read_by = :scope
@@ -193,12 +209,40 @@ module Nabu
         !@fulltext.nil? && @fulltext.table_exists?(Store::Indexer::LEMMA_TABLE)
       end
 
-      # Every passage the lemma index lists for +lemma+ (in +lang+'s
-      # stored codes), in passage order — one read of the postings index.
-      def anchored_ids(lemma, lang)
-        dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: LemmaKeys.query_variants(lemma))
-        dataset = dataset.where(language: LanguageAliases.variants(lang)) if lang
-        dataset.distinct.select_map(:passage_id).sort
+      # The lemma of +lemmas+ with the fewest passages in the index (in
+      # +lang+), or nil when there is none or the index lists none of them.
+      def rarest_anchor(lemmas, lang)
+        counted = lemmas.uniq.map { |lemma| [lemma, anchor_rows(lemma, lang).select(:passage_id).distinct.count] }
+        lemma, count = counted.min_by { |_, size| size }
+        lemma if count&.positive?
+      end
+
+      # The lemma index rows of +lemma+ (in +lang+'s stored codes): its
+      # folded keys, and the same keys with a homograph number after them
+      # (PROIEL's volo#1, εἰμί#1 — the range "key#" up to "key$").
+      def anchor_rows(lemma, lang)
+        variants = LemmaKeys.query_variants(lemma)
+        numbered = variants.reject { |key| key.include?("#") }.map do |key|
+          Sequel.&(Sequel[:lemma_folded] >= "#{key}#", Sequel[:lemma_folded] < "#{key}$")
+        end
+        dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(Sequel.|({ lemma_folded: variants }, *numbered))
+        lang ? dataset.where(language: LanguageAliases.variants(lang)) : dataset
+      end
+
+      # The anchor's passages in passage order, kept to +source+'s
+      # documents when one is named, TOKEN_SLICE at a time.
+      def anchored_slices(lemma, lang, source, &)
+        ids = anchor_rows(lemma, lang).distinct.select_map(:passage_id).sort
+        return ids.each_slice(@token_slice, &) unless source
+
+        documents = @catalog[:documents].join(:sources, id: :source_id).where(Sequel[:sources][:slug] => source)
+                                        .select_map(Sequel[:documents][:id])
+        pending = []
+        ids.each_slice(SOURCE_PROBE) do |probe|
+          pending.concat(@catalog[:passages].where(id: probe, document_id: documents).order(:id).select_map(:id))
+          yield pending.shift(@token_slice) while pending.size >= @token_slice
+        end
+        yield pending unless pending.empty?
       end
 
       # The next slice of one language's passage ids after +after+ (the
@@ -248,7 +292,7 @@ module Nabu
       # next word. The words are the passage's own (one sentence), so a
       # match never runs across a sentence boundary.
       def passage_matches(row, pattern, folds, tier:)
-        words = passage_words(row)
+        words, citation = passage_words(row)
         size = pattern.size
         return [] if words.size < size
 
@@ -257,31 +301,42 @@ module Nabu
             position.match?(words[start + offset], folds)
           end
 
-          build_hit(row, words, start, size, tier: tier)
+          build_hit(row, words, start, size, tier: tier, citation: citation)
         end
       end
 
+      # [the passage's words (TokenView), its passage-level citation or nil].
       def passage_words(row)
         json = row[:annotations_json]
-        return [] if json.nil? || !json.include?("\"tokens\"")
+        return [[], nil] if json.nil? || !json.include?("\"tokens\"")
 
-        tokens = JSON.parse(json)["tokens"]
-        return [] unless tokens.is_a?(Array)
+        annotations = JSON.parse(json)
+        tokens = annotations["tokens"]
+        return [[], nil] unless tokens.is_a?(Array)
 
         slug = row[:source_slug]
         spec = LemmaKeys.spec_for(slug)
-        tokens.select { |token| TokenView.word?(token) }
-              .map { |token| TokenView.new(token, source: slug, language: row[:language], spec: spec) }
+        words = tokens.select { |token| TokenView.word?(token) }
+                      .map { |token| TokenView.new(token, source: slug, language: row[:language], spec: spec) }
+        citation = annotations["citation"]
+        [words, citation.is_a?(String) && !citation.strip.empty? ? citation : nil]
       rescue JSON::ParserError
-        []
+        [[], nil]
       end
 
-      def build_hit(row, words, start, size, tier:)
+      def build_hit(row, words, start, size, tier:, citation:)
         left, match, right = cut(row[:text].to_s, words, start, size)
+        matched = words[start, size]
         Hit.new(urn: row[:urn], language: row[:language], license_class: row[:license_class],
                 document_title: row[:document_title], credit: row[:credit], source: row[:source_slug],
                 text: row[:text], left: left, match: match, right: right,
-                words: words[start, size].map { |view| word(view) }, tier: tier || Store::Indexer::GOLD_TIER)
+                words: matched.map { |view| word(view) }, tier: tier || Store::Indexer::GOLD_TIER,
+                ref: hit_ref(matched) || citation)
+      end
+
+      def hit_ref(views)
+        refs = views.filter_map(&:ref).uniq
+        refs.size > 1 ? "#{refs.first}–#{refs.last}" : refs.first
       end
 
       def word(view)

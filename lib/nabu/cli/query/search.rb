@@ -2734,10 +2734,15 @@ module Nabu
           keyword = display_snippet(Nabu::Query::MatchMark.wrap(hit.match), hit.language)
           tier = hit.tier == "gold" ? "" : " [#{hit.tier}]"
           say "#{Nabu::Display.rjust(clip_left(left), TOKEN_KWIC_WIDTH)}#{keyword}" \
-              "#{Nabu::Display.ljust(clip_right(right), TOKEN_KWIC_WIDTH)}  #{hit.urn} [#{hit.language}]#{tier}"
+              "#{Nabu::Display.ljust(clip_right(right), TOKEN_KWIC_WIDTH)}  #{"#{hit.ref}  " if hit.ref}" \
+              "#{hit.urn} [#{hit.language}]#{tier}"
           say "    #{hit.words.map { |word| token_word_line(word, hit.language) }.join('; ')}"
         end
-        return say("no matches") if hits.empty?
+        if hits.empty?
+          say "no matches"
+          say "note: #{incomplete}" if incomplete
+          return
+        end
 
         silver = hits.count { |hit| hit.tier == "silver" }
         read = read_by == :lemma ? "the passages the lemma index lists" : "the scope's annotated passages"

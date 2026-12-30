@@ -167,6 +167,73 @@ module Query
       assert_empty searcher.run('[lemma="tu"]', lang: "lat", exclude: %w[attribution])
     end
 
+    # -- a common lemma in a narrow scope (the live fault of 2026-12-30) -----
+
+    # The same Herodotus treebank (UD Ancient Greek PROIEL) held twice: a
+    # large source first in passage order, the asked one after it. A
+    # pattern whose first plain lemma is the common ὁ / ἐν once read that
+    # lemma's passages across EVERY source, spent the walk's ceiling on the
+    # first source and answered "no matches" for the second.
+    HERODOTUS = "ud/greek-proiel/grc_proiel-ud-test-head50.conllu"
+
+    def load_herodotus_twice
+      load_fixture("first", "open", "grc", "urn:nabu:first:hdt", Nabu::Adapters::ConlluParser.new,
+                   fixture(HERODOTUS))
+      load_fixture("second", "open", "grc", "urn:nabu:second:hdt", Nabu::Adapters::ConlluParser.new,
+                   fixture(HERODOTUS))
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    end
+
+    # 64491: τὸν Κυψέλου; 64495: ἐν τῷ ἄστεϊ (ἐν ὁ ἄστυ).
+    def test_a_common_lemma_answers_in_a_narrow_source_under_the_ceiling
+      load_herodotus_twice
+
+      hits = searcher.run('[lemma="ὁ"] [lemma="Κύψελος"]', source: "second", lang: "grc", ceiling: 3)
+      assert_equal ["τὸν Κυψέλου"], matched(hits), "the rarer lemma reads the index"
+      hits = searcher.run('[lemma="ἐν"] [lemma="ὁ"]', source: "second", lang: "grc", ceiling: 3, limit: 1)
+      assert_equal ["ἐν τῷ"], matched(hits), "the walk reads the asked source's passages only"
+      assert_equal "urn:nabu:second:hdt:64495", hits.first.urn
+    end
+
+    # Every lemma the analysis line prints can be asked: ἐν, καί, ὁ, Latin
+    # in, Gothic in.
+    def test_common_lemmas_are_found
+      load_herodotus_twice
+      { "ἐν" => "grc", "καί" => "grc", "ὁ" => "grc", "in" => "lat" }.each do |lemma, lang|
+        refute_empty searcher.run("[lemma=\"#{lemma}\"]", lang: lang, limit: 1), "#{lemma} (#{lang})"
+      end
+      refute_empty run_query('[lemma="in"] [pos="NOUN"]', limit: 1), "Gothic in"
+    end
+
+    # The index anchors on the rarest plain lemma; a lemma it lists nowhere
+    # is walked for, never answered from an empty index read.
+    def test_the_rarest_lemma_anchors_and_an_unlisted_one_is_walked
+      query = searcher
+      assert_equal ["þamma razna"], matched(query.run('[lemma="sa"] [lemma="razn"]', lang: "got", limit: 1))
+      assert_equal :lemma, query.read_by
+      assert_empty query.run('[lemma="nosuchword"] [pos="NOUN"]', lang: "got")
+      assert_equal :scope, query.read_by
+    end
+
+    # PROIEL writes a homograph number on the lemma (volo#1): the bare
+    # lemma asks it, and so does the lemma as printed.
+    def test_a_homograph_number_on_the_lemma
+      hits = run_query('[lemma="volo"]', lang: "lat", limit: 1)
+      assert_equal(["volo#1"], hits.map { |hit| hit.words.first.lemma })
+      refute_empty run_query('[lemma="volo#1"]', lang: "lat", limit: 1)
+      assert_empty run_query('[lemma="volo#2"]', lang: "lat", limit: 1)
+    end
+
+    # -- the citation ---------------------------------------------------------
+
+    # A hit names its reference as the treebank stores it: PROIEL's
+    # citation-part on the matched word ("1.1" in Cicero), UD's Ref= in
+    # MISC (MATT_7.13 in the Gothic Bible).
+    def test_a_hit_names_its_reference
+      assert_equal "MATT_7.13", run_query('[word="aggwu"]').first.ref
+      assert_equal "1.1", run_query('[lemma="tu"]', lang: "lat", limit: 1).first.ref
+    end
+
     # -- the total ----------------------------------------------------------
 
     def test_the_count_reads_the_whole_scope

@@ -109,7 +109,8 @@ module Nabu
                                  "features (case, number…), joined with & | ! and parentheses; = or !=; [] " \
                                  "any word; a value with . * + ? [ ] ( ) | is a regular expression over the " \
                                  "whole value. E.g. '[pos=\"ADP\"] [case=\"dat\" & number=\"pl\"]'. Each " \
-                                 "match carries the snippet with the matched words marked ⟪so⟫ and `words` " \
+                                 "match carries the snippet with the matched words marked ⟪so⟫, `ref` (the " \
+                                 "treebank's own reference, JOHN 1.1, where it stores one) and `words` " \
                                  "[{form, lemma, pos, tag, morph}]; count: true totals matches and passages; " \
                                  "scan: true lifts the walk's ceiling. An unknown name is refused naming the " \
                                  "known ones. Composes with lang, source, license, limit, count, scan only." },
@@ -1254,16 +1255,18 @@ module Nabu
       def token_page_payload(hits, limit:, incomplete:)
         matches = hits.map do |hit|
           payload = { urn: hit.urn, language: hit.language, license_class: hit.license_class,
-                      source: hit.source, document: hit.document_title,
+                      source: hit.source, document: hit.document_title, ref: hit.ref,
                       snippet: "#{hit.left}#{Query::MatchMark.wrap(hit.match)}#{hit.right}",
                       words: hit.words.map { |word| word.to_h.reject { |_, value| value.nil? || value == "" } } }
+          payload.delete(:ref) unless hit.ref
           payload[:credit] = hit.credit if hit.credit
           hit.tier == "gold" ? payload : payload.merge(lemma_tier: hit.tier)
         end
         note = if hits.empty?
                  "no matches"
                elsif hits.size >= limit
-                 "#{hits.size} matches in passage order, the page full — count: true totals the scope"
+                 "#{hits.size} #{hits.size == 1 ? 'match' : 'matches'} in passage order, the page full — " \
+                   "count: true totals the scope"
                else
                  "#{hits.size} #{hits.size == 1 ? 'match' : 'matches'} in passage order"
                end
