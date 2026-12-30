@@ -1,0 +1,17 @@
+wiktionary-iir-nur-pro:   # 02-sources row 1008
+  adapter: Nabu::Adapters::WiktionaryIirNurPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 67 entries / 754 reflex rows (60 etymon + 694
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # iir-nur-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Nuristani entries (lang_code iir-nur-pro, stored iir-nur-pro): a
+  # Proto-Nuristani reconstruction shelf: reconstructed headwords with descendant trees into the
+  # Nuristani languages (Kamkata-viri, Ashkun, Waigali, Prasun) and their dialects. Beside it: the
+  # Proto-Indo-Iranian extract of wiktionary-recon and the Proto-Iranian shelf (wiktionary-ira-pro).
+  # The WiktionaryKaikki mold on the wiktextract route (the split of the shared dump, no request of
+  # its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

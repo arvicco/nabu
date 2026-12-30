@@ -1,0 +1,17 @@
+wiktionary-iro-nor-pro:   # 02-sources row 1022
+  adapter: Nabu::Adapters::WiktionaryIroNorPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, americas]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 65 entries / 480 reflex rows (34 etymon + 446
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # iro-nor-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-North Iroquoian entries (lang_code iro-nor-pro, stored iro-nor-pro):
+  # a Proto-North Iroquoian reconstruction shelf: reconstructed headwords with descendant trees into
+  # Mohawk, Oneida, Onondaga, Cayuga, Seneca, Tuscarora, Nottoway, Wyandot and Laurentian. Beside
+  # it: the indigenous-Americas shelves of the americas desk. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

@@ -1,0 +1,17 @@
+wiktionary-poz-mic-pro:   # 02-sources row 1010
+  adapter: Nabu::Adapters::WiktionaryPozMicPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, pacific]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 97 entries / 797 reflex rows (15 etymon + 782
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # poz-mic-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Micronesian entries (lang_code poz-mic-pro, stored poz-mic-pro): a
+  # Proto-Micronesian reconstruction shelf: reconstructed headwords with descendant trees into the
+  # Chuukic languages, Pohnpeian, Mokilese, Kosraean, Marshallese and Gilbertese. Beside it: the
+  # Proto-Oceanic shelf (wiktionary-poz-oce-pro) and the Proto-Oceanic lexicon (tlopo). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

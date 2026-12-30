@@ -1,0 +1,16 @@
+wiktionary-tbq-kuk-pro:   # 02-sources row 1021
+  adapter: Nabu::Adapters::WiktionaryTbqKukPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 9 entries / 45 reflex rows (7 etymon + 38 descendant),
+                 # 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the tbq-kuk-pro split
+                 # of the 2026-10-30 extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Kuki-Chin entries (lang_code tbq-kuk-pro, stored tbq-kuk-pro): a
+  # Proto-Kuki-Chin reconstruction shelf: reconstructed headwords with descendant trees into Mizo,
+  # Lai, Falam, Khumi, Mara and the other Kuki-Chin languages. Beside it: the Proto-Sino-Tibetan
+  # shelf (wiktionary-sit-pro). The WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

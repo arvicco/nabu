@@ -1,0 +1,18 @@
+wiktionary-dra-sdo-pro:   # 02-sources row 1026
+  adapter: Nabu::Adapters::WiktionaryDraSdoPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, indic]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 100 entries / 1,056 reflex rows (4 etymon + 1,052
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # dra-sdo-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-South Dravidian I entries (lang_code dra-sdo-pro, stored
+  # dra-sdo-pro): a Proto-South Dravidian I reconstruction shelf: reconstructed headwords with
+  # descendant trees into Tamil, Malayalam, Kannada, Tulu, Kodava, Toda and Kota, with the
+  # South-Central cognates (Telugu, Gondi, Kuvi) beside them. Beside it: the Proto-Dravidian shelf
+  # (wiktionary-dra-pro) and the Tamil, Malayalam and Kannada shelves (wiktionary-ta, wiktionary-ml,
+  # wiktionary-kn). The WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual
