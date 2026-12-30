@@ -394,7 +394,11 @@ manuscripts linked to the Leningrad text; Levy's dictionaries of
 rabbinic Hebrew and Targum Aramaic, with Krauss's loanwords; Universal
 Dependencies for Ainu; Lupáč's Old Czech New Testament of 1440; the rune
 poems; the Raetic and Lepontic character pages; the medieval works of
-Catalan Wikisource.
+Catalan Wikisource; the Tamil Lexicon of the University of Madras
+(1924–1936), from a copy of the Digital South Asia Library's text that
+keeps one entry per spelling (107,450 entries; homographs beyond the one
+kept are absent), its Tamil headwords also reached by the Lexicon's own
+transliteration (`define kōṇ`).
 
 The Cherokee New Testament of 1860 in Sequoyah's syllabary (`cherokee-nt`,
 27 books, 7,957 verses from getBible) is ready to load: the first

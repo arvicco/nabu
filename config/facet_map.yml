@@ -910,6 +910,16 @@ sources:
     entry_fields:
       dedr: dedr              # the Dravidian Etymological Dictionary number(s) the lemma id names
       #                         (āl[DEDR382] → 382; DEDR3887/4207 → both): 2,127 entries
+  madras-lexicon:             # census 2026-12-30 over the copy's 107,450 entry files (dry parse, not yet live)
+    entry_fields:
+      romanization: { facet: romanization, keys: romanization }  # the Lexicon's own transliteration
+      #                         (kōṇ, tāṅku, kuṭi-makaṉ): a word typed in Latin letters reaches the Tamil headword
+      pos: word_class         # the grammar line's part of speech, named: noun · verb · adverb · adjective ·
+      #                         particle · interjection · pronoun · conjunction … (740 lines carry none)
+      labels: usage           # the Lexicon's regional and register labels verbatim: Loc. · Colloq. · Mus. ·
+      #                         Pond. · Mod. · Gram. · Tinn. · Jaina · Tj. · Chr. · Madr. · Astron. …
+      loan_source: loan_source  # the donor language an etymology names: Sanskrit (unlabelled in the
+      #                         Lexicon) · Urdu · Telugu · Arabic · English · Hindustani · Prakrit · Persian …
   edrdg:                  # JMdict sense labels, deduped per entry (JMdict_e 2026-07-19 build)
     entry_fields:
       field: domain           # <field> 34,235 tags as the DTD expands them: computing 10,750 ·
