@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: africa
   origin: generated
-  sources: "africa-pd bu-ajami old-nubian-ud wiktionary-ber-pro wiktionary-bnt-pro wiktionary-bnt-sab-pro wiktionary-onw"
+  sources: "africa-pd bu-ajami old-nubian-ud wiktionary-alv-yrd-pro wiktionary-ber-pro wiktionary-bnt-ngu-pro wiktionary-bnt-pro wiktionary-bnt-sab-pro wiktionary-onw"
 ---
 
 # The Africanist — the `africa` desk
@@ -26,7 +26,9 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `africa-pd` | PD African-languages reference shelf — Griffith, Steere, Taylor, Büttner, Velten, Schön, Robinson, Hanoteau, Koelle (archive.org scans, uncorrected OCR) | open |
 | `bu-ajami` | African Ajami Library — NEH Ajami collection (Boston University): Hausa, Mandinka, Fula and Wolof manuscripts in romanized transcription | nc |
 | `old-nubian-ud` | Old Nubian UD Treebank (Innokentii Smirnov) | nc |
+| `wiktionary-alv-yrd-pro` | Wiktionary Proto-Yoruboid — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ber-pro` | Wiktionary Proto-Berber — kaikki.org machine-readable extract | attribution |
+| `wiktionary-bnt-ngu-pro` | Wiktionary Proto-Nguni — kaikki.org machine-readable extract | attribution |
 | `wiktionary-bnt-pro` | Wiktionary Proto-Bantu — kaikki.org machine-readable extract | attribution |
 | `wiktionary-bnt-sab-pro` | Wiktionary Proto-Sabaki — kaikki.org machine-readable extract | attribution |
 | `wiktionary-onw` | Wiktionary Old Nubian — kaikki.org machine-readable extract | attribution |
