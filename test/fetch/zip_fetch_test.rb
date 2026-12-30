@@ -703,4 +703,73 @@ class ZipFetchExtraCertsTest < Minitest::Test
     assert_includes subjects, "/C=US/O=ISRG/CN=Root YR",
                     "the verified path must run through the Root YR link the server fails to send"
   end
+
+  # kabc.dongguk.edu sends its leaf (CN=*.dongguk.edu) and nothing else; the
+  # issuer "GlobalSign RSA OV SSL CA 2018" is not in the system store, so the
+  # robots read died with "unable to get local issuer certificate" before any
+  # content request. Fixture: the leaf as served 2026-12-30.
+  def test_dongguk_leaf_only_chain_closes_through_the_vendored_globalsign_intermediate
+    fixtures = File.expand_path("../fixtures/certs", __dir__)
+    leaf = OpenSSL::X509::Certificate.new(File.read(File.join(fixtures, "kabc-dongguk-leaf.pem")))
+    store = Nabu::ZipFetch.extra_cert_store
+    store.time = leaf.not_before + 60
+    assert store.verify(leaf, []),
+           "the served leaf alone must verify against the extra store (#{store.error_string})"
+    assert_equal "/OU=GlobalSign Root CA - R3/O=GlobalSign/CN=GlobalSign", store.chain.last.subject.to_s,
+                 "the path must end at the system's GlobalSign R3 root"
+  end
+
+  # Why add_file is safe for an intermediate: OpenSSL only ends a path at a
+  # self-signed certificate unless X509_V_FLAG_PARTIAL_CHAIN is set, so a
+  # vendored intermediate is chain material, never an anchor. A store
+  # holding ONLY the vendored PEMs must therefore verify none of them.
+  def test_vendored_certs_are_never_trust_anchors
+    pems = Dir.glob(File.join(Nabu::ZipFetch::EXTRA_CERTS_DIR, "*.pem"))
+    bare = OpenSSL::X509::Store.new
+    pems.each { |pem| bare.add_file(pem) } # all loaded first: one may chain through another
+    pems.each do |pem| # rubocop:disable Style/CombinableLoops
+      cert = OpenSSL::X509::Certificate.new(File.read(pem))
+      refute_equal cert.subject.to_s, cert.issuer.to_s,
+                   "#{File.basename(pem)} is self-signed — a root, not an intermediate"
+      refute bare.verify(cert), "#{File.basename(pem)} verified with no system roots — it would act as an anchor"
+    end
+  end
+
+  # An intermediate that lapses breaks its hosts' fetches on the day; the
+  # suite turns red a month ahead so it is replaced (from the CA's own
+  # address, recorded in config/certs/README.md) before that.
+  EXPIRY_MARGIN = 30 * 24 * 60 * 60
+
+  def test_vendored_certs_are_not_within_a_month_of_expiry
+    Dir.glob(File.join(Nabu::ZipFetch::EXTRA_CERTS_DIR, "*.pem")).each do |pem|
+      cert = OpenSSL::X509::Certificate.new(File.read(pem))
+      assert cert.not_after > Time.now + EXPIRY_MARGIN,
+             "#{File.basename(pem)} expires #{cert.not_after.utc.to_date} — replace it (config/certs/README.md)"
+    end
+  end
+
+  # Every vendored PEM carries a README row whose fingerprint is its own.
+  def test_every_vendored_cert_has_a_readme_row_with_its_fingerprint
+    readme = File.read(File.join(Nabu::ZipFetch::EXTRA_CERTS_DIR, "README.md"))
+    Dir.glob(File.join(Nabu::ZipFetch::EXTRA_CERTS_DIR, "*.pem")).each do |pem|
+      cert = OpenSSL::X509::Certificate.new(File.read(pem))
+      fingerprint = OpenSSL::Digest::SHA256.hexdigest(cert.to_der).upcase.scan(/../).join(":")
+      row = readme.lines.find { |line| line.include?("`#{File.basename(pem)}`") }
+      refute_nil row, "#{File.basename(pem)} has no row in config/certs/README.md"
+      assert_includes row, fingerprint, "#{File.basename(pem)}'s README row carries the wrong fingerprint"
+    end
+  end
+
+  # Verification is never switched off anywhere in the library.
+  def test_no_code_path_disables_peer_verification
+    roots = %w[lib bin].map { |dir| File.expand_path("../../#{dir}", __dir__) }
+    files = roots.flat_map { |root| Dir.glob(File.join(root, "**", "*")) }.select { |path| File.file?(path) }
+    offenders = files.select { |path| File.read(path).match?(/VERIFY_NONE|verify:\s*false|verify_mode\s*=/) }
+    assert_empty offenders, "peer verification must stay VERIFY_PEER"
+    ssl = Nabu::ZipFetch.default_http.ssl
+    assert_predicate ssl, :verify?
+    # verify_mode unset + verify: true resolves to VERIFY_PEER in Faraday's
+    # Net::HTTP adapter; an explicit mode must be that same value.
+    assert_includes [nil, OpenSSL::SSL::VERIFY_PEER], ssl.verify_mode
+  end
 end
