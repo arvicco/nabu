@@ -137,10 +137,17 @@ them under the lines (*Also in the passage, outside this window*).
 
 Two choices beside the box change what is asked and what is shown:
 
-- *the words* or *every form of a lemma*: a lemma finds every inflected
-  form in the annotated texts (`pietas` finds *pietatis*, *pietate*); a
-  form that is no lemma (`tulit`) names the lemmas it is a form of, each
-  a link (`nabu search --lemma`).
+- *the words*, *every form of a lemma* or *a word pattern*: a lemma finds
+  every inflected form in the annotated texts (`pietas` finds *pietatis*,
+  *pietate*); a form that is no lemma (`tulit`) names the lemmas it is a
+  form of, each a link (`nabu search --lemma`). A word pattern asks the
+  annotated texts word by word, one bracket per word —
+  `[pos="ADP"] [case="dat" & number="pl"]` is a preposition followed by a
+  dative plural — and needs a language or a source; each hit marks the
+  matched words and lists their lemma, part of speech and morphology, and
+  *how many* counts the matches (`nabu search --tokens`; the notation is in
+  [docs/token-query.md](../token-query.md)). It reads the language and the
+  source only: the other filters are named on the page as not applied.
 - *the passages*, *how many* or *how many, by century*: *how many* counts
   every match under the filters, never a sample (`nabu search --count`);
   *by century* gives, for the words typed, the dated documents that hold

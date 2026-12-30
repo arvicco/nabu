@@ -90,7 +90,7 @@ module Nabu
       # kind route the Kinds of text screen (Holdings).
       ENDPOINTS = {
         "search" => ["nabu_search",
-                     %w[query lemma lang source tier from to century place kind limit offset total count
+                     %w[query lemma tokens lang source tier from to century place kind limit offset total count
                         exact word gold_only loans within fold sign charset signset max_foreign min_chars
                         radical strokes char_component gloss_lines]],
         "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context roots]],
@@ -232,8 +232,9 @@ module Nabu
         return error(400, "#{name} does not take #{stranger.sort.join(', ')} here") unless stranger.empty?
 
         defaults = ENDPOINT_DEFAULTS.fetch(name, {})
-        # A count is its own total: the page's default total does not ride beside it.
-        defaults = defaults.except("total") if arguments["count"] == true
+        # A count is its own total: the page's default total does not ride beside it;
+        # a token query's page answers "count" for its total instead.
+        defaults = defaults.except("total") if arguments["count"] == true || arguments.key?("tokens")
         arguments = defaults.merge(arguments)
         json(200, envelope(run_tool(tool, arguments)))
       rescue MCP::Tools::InvalidArguments => e

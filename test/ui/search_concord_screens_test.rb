@@ -119,7 +119,7 @@ module UI
 
       assert_equal(["", "print", "all"], screen.fetch("choices").fetch("tier").map { |o| o.fetch("value") })
       assert_equal "all", selected(screen, "tier")
-      assert_equal(["", "lemma"], screen.fetch("choices").fetch("mode").map { |o| o.fetch("value") })
+      assert_equal(["", "lemma", "tokens"], screen.fetch("choices").fetch("mode").map { |o| o.fetch("value") })
       assert_equal(["", "count", "century"], screen.fetch("choices").fetch("show").map { |o| o.fetch("value") })
       assert_includes screen.fetch("fields"), "century"
       assert_includes screen.fetch("fields"), "kind"
@@ -182,6 +182,51 @@ module UI
       assert_includes century, "2 dated documents hold the words"
       lemma = link(out.fetch("lemma by century"), "pietas →").fetch("href")
       assert_equal "#lemma?w=pietas&lang=lat", lemma, "a lemma's centuries are the Lemma screen's"
+    end
+
+    # The UD Gothic fixture treebank, parsed by its own parser, beside the
+    # seeded library: the word pattern's ground.
+    def seed_gothic
+      ud = source("ud", "open")
+      urn = "urn:nabu:ud:got-proiel"
+      parsed = Nabu::Adapters::ConlluParser.new.parse(
+        File.expand_path("../fixtures/ud/gothic-proiel/got_proiel-ud-test-head50.conllu", __dir__),
+        urn: urn, language: "got"
+      )
+      doc = Nabu::Store::Document.create(source_id: ud.id, urn: urn, title: "Gothic Bible", language: "got",
+                                         content_sha256: "x", revision: 1)
+      parsed.passages.each do |passage|
+        Nabu::Store::Passage.create(document_id: doc.id, urn: passage.urn, sequence: passage.sequence,
+                                    language: "got", text: passage.text, text_normalized: passage.text_normalized,
+                                    annotations_json: JSON.generate(passage.annotations), content_sha_raw: "x",
+                                    revision: 1)
+      end
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    end
+
+    # A word pattern (the command line's search --tokens) takes the language
+    # and the source; each match shows the matched words marked and their
+    # analyses; how many counts the matches; without a scope the page asks
+    # for one and calls nothing.
+    def test_search_takes_a_word_pattern
+      seed_gothic
+      pattern = '[pos="ADP"] [case="dat" & number="pl"]'
+      out = drawn(
+        "page" => ["search?q=#{URI.encode_www_form_component(pattern)}&mode=tokens&lang=got&century=4",
+                   { "search" => { "tokens" => pattern, "lang" => "got", "limit" => 20 } }],
+        "count" => ["search?q=#{URI.encode_www_form_component(pattern)}&mode=tokens&lang=got&show=count",
+                    { "search" => { "tokens" => pattern, "lang" => "got", "count" => true } }],
+        "no scope" => ["search?q=#{URI.encode_www_form_component(pattern)}&mode=tokens", {}]
+      )
+
+      page = out.fetch("page")
+      assert_equal "tokens", selected(page, "mode")
+      assert_includes page.fetch("text"), "faura liugnapraufetum"
+      assert_includes page.fetch("text"), "liugnapraufetum: liugnapraufetus NOUN"
+      assert_includes page.fetch("text"), "not applied: century"
+      assert_includes page.fetch("text"), "nabu search --tokens"
+      assert_includes out.fetch("count").fetch("text"), " matches"
+      assert_includes out.fetch("no scope").fetch("text"), "give a language"
     end
 
     # A click on a hit's language, date, kind or place keeps only the hits

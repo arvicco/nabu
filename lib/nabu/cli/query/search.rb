@@ -150,9 +150,33 @@ module Nabu
       decoded into the same names — Hebrew/Aramaic add state, stem and
       conjugation (e.g. --morph stem=piel,conjugation=wayq). Ambiguous
       analyses match when any reading fits. Each hit shows the matching
-      surface form(s) and the decoded morph evidence. --morph REQUIRES --lemma (bare morphology search
-      is out of scope); ORACC carries no inflectional morphology, so
+      surface form(s) and the decoded morph evidence. Without --lemma, --morph
+      with --lang or --source lists every passage holding a word of that
+      morphology, whatever its lemma (`search --morph case=dat,number=pl --lang
+      got`); ORACC carries no inflectional morphology, so
       inflectional facets never match it (honest absence). See conventions §6.1.
+
+      TOKEN QUERY (--tokens PATTERN, with --lang or --source): words, or a
+      short run of adjacent words, in the bracket notation of CQP and Sketch
+      Engine — one bracket per word, inside one sentence:
+        --tokens '[pos="ADP"] [case="dat" & number="pl"]' --lang got
+      A bracket's conditions name word (or form), lemma, pos (a Universal
+      Dependencies part of speech: NOUN, VERB, ADJ, DET, PRON, ADP …), tag
+      (the treebank's own tag, verbatim) or a --morph feature (case, number,
+      gender, person, tense, mood, voice …), joined with & | ! and
+      parentheses; = or !=; [] is any word; up to
+      #{Nabu::Query::TokenPattern::MAX_POSITIONS} brackets. Plain values fold as
+      search does (accents and case optional); a value with . * + ? [ ] ( ) |
+      is a regular expression over the whole value as stored (%c after the
+      quote ignores case). PROIEL/TOROT and AGDT tags are read as UPOS (Pd is
+      PRON or DET). An unknown name is answered with the names known. Each
+      line is one match, the matched words marked, then each word's lemma,
+      part of speech and morphology. A bracket with a plain lemma reads only
+      that lemma's passages; any other pattern walks the scope's passages in
+      order, at most #{Nabu::Query::TokenSearch::WALK_CEILING} of them (said
+      when it stops; --scan reads every one). --count totals matches and
+      passages. Composes with --license, --limit and --json. The keys each
+      treebank family stores: docs/token-query.md.
 
       TOKEN GLOSSES (--gloss WORD): sources that store upstream's own word
       meaning on each token (bhsa, achemenet, ceipom: English; aes, tlhdig:
@@ -374,6 +398,9 @@ module Nabu
         nabu search --lemma λέγω --lang grc        # every attestation in the Greek
                                                    #   treebank: λέγουσι, εἶπας, εἰπεῖν…
         nabu search --lemma tu --lang lat          # te, tibi, tu across PROIEL Cicero
+        nabu search --tokens '[pos="ADP"] [case="dat" & number="pl"]' --lang got
+                                                   # a preposition and a dative plural:
+                                                   #   faura liugnapraufetum, bi akranam
         nabu search --lemma λόγος --morph case=dat,number=pl
                                                    # only the dative-plural λόγοις
         nabu search --lemma דבר --gloss word       # BHSA דבר as "word", not "speak"
@@ -492,6 +519,10 @@ module Nabu
     option :morph, type: :string, banner: "FACETS",
                    desc: "Morphology facets (with --lemma), e.g. case=dat,number=pl; alone with --lang or " \
                          "--source: every passage holding such a token, whatever its lemma"
+    option :tokens, type: :string, banner: "PATTERN",
+                    desc: "Token query in the bracket notation, one bracket per adjacent word: " \
+                          "'[pos=\"ADP\"] [case=\"dat\" & number=\"pl\"]' (word, lemma, pos, tag and the " \
+                          "--morph features); needs --lang or --source; replaces the text query"
     option :gloss, type: :string, banner: "WORD",
                    desc: "Token-gloss filter (with --lemma): keep attestations whose upstream gloss " \
                          "contains WORD (bhsa/aes/achemenet/tlhdig/ceipom); alone (no query): every word " \
@@ -676,6 +707,8 @@ module Nabu
         end
         query = betacode_input(query) if options[:betacode]
         display_mode
+        return token_search(query) if options[:tokens]
+
         date_basis_filter
         count_conflicts!(query) if options[:count]
         return gloss_search(options[:gloss]) if options[:gloss] && !options[:lemma] && query.empty?
@@ -859,7 +892,7 @@ module Nabu
     # their own, not a text search over the index tiers — the flag beside
     # them is refused in a sentence rather than silently ignored. Every
     # other lane reads the tier asked (architecture §5, "Index tiers").
-    TIER_LANES = %i[charset signset withdrawn sign radical strokes char_component].freeze
+    TIER_LANES = %i[charset signset withdrawn sign radical strokes char_component tokens].freeze
 
     no_commands do
       # The index tier plain text search reads (Query::TierScope): --tier,
@@ -912,7 +945,12 @@ module Nabu
     # Text search, --count, --scan, --near, --lemma, --sign and the browse
     # take it (Query::LanguageStage).
     STAGELESS_LANES = %i[similar translations annotations gloss_lines fuzzy charset signset withdrawn
-                         radical strokes char_component].freeze
+                         radical strokes char_component tokens].freeze
+    # const: the options the token lane takes beside --tokens (and the
+    # presentation switches) — code, not corpus
+    TOKEN_LANE_OPTIONS = %w[tokens lang source license limit count scan display json].freeze
+    # const: display — context cells kept on each side of a token match
+    TOKEN_KWIC_WIDTH = 40
 
     no_commands do
       def staged_lane_refused!
@@ -2645,6 +2683,95 @@ module Nabu
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+
+      # search --tokens PATTERN --lang L (or --source S): the token query
+      # (Query::TokenSearch — the assistant's search walks the same code).
+      # One KWIC line per match, the matched words marked, then each
+      # matched word's lemma, part of speech and morphology; --count
+      # totals the scope; --scan lifts the walk's ceiling.
+      def token_search(query)
+        unless query.empty?
+          raise Thor::Error, "search: --tokens is the query (a bracket pattern) — give no text query beside it"
+        end
+
+        extra = options.keys.map(&:to_s) - TOKEN_LANE_OPTIONS
+        extra.reject! { |key| options[key] == self.class.commands["search"].options[key.to_sym]&.default }
+        unless extra.empty?
+          raise Thor::Error, "search: --tokens composes with --lang, --source, --license, --limit, --count " \
+                             "and --scan — not #{extra.map { |key| "--#{key.tr('_', '-')}" }.join(', ')}"
+        end
+        unless options[:lang] || options[:source]
+          raise Thor::Error, "search: --tokens needs --lang or --source (the walk reads one language's or one " \
+                             "source's annotated passages)"
+        end
+
+        validate_license!(options[:license])
+        config = Nabu::Config.load
+        catalog = open_catalog(config)
+        fulltext = open_fulltext(config)
+        raise Thor::Error, "no index — run nabu sync or nabu rebuild" unless catalog && fulltext
+
+        validate_source!(catalog, options[:source])
+        searcher = Nabu::Query::TokenSearch.new(catalog: catalog, fulltext: fulltext)
+        scope = { lang: options[:lang], source: options[:source], license: options[:license],
+                  ceiling: options[:scan] ? nil : Nabu::Query::TokenSearch::WALK_CEILING }
+        return print_token_total(searcher.count(options[:tokens], **scope)) if options[:count]
+
+        hits = searcher.run(options[:tokens], limit: options[:limit].to_i, **scope)
+        print_token_hits(hits, read_by: searcher.read_by, incomplete: searcher.incomplete_hint)
+      rescue Nabu::Error => e
+        raise Thor::Error, "search: #{e.message}"
+      ensure
+        catalog&.disconnect
+        fulltext&.disconnect
+      end
+
+      def print_token_hits(hits, read_by:, incomplete:)
+        hits.each do |hit|
+          left = display_text(hit.left, hit.language)
+          right = display_text(hit.right, hit.language)
+          keyword = display_snippet(Nabu::Query::MatchMark.wrap(hit.match), hit.language)
+          tier = hit.tier == "gold" ? "" : " [#{hit.tier}]"
+          say "#{Nabu::Display.rjust(clip_left(left), TOKEN_KWIC_WIDTH)}#{keyword}" \
+              "#{Nabu::Display.ljust(clip_right(right), TOKEN_KWIC_WIDTH)}  #{hit.urn} [#{hit.language}]#{tier}"
+          say "    #{hit.words.map { |word| token_word_line(word, hit.language) }.join('; ')}"
+        end
+        return say("no matches") if hits.empty?
+
+        silver = hits.count { |hit| hit.tier == "silver" }
+        read = read_by == :lemma ? "the passages the lemma index lists" : "the scope's annotated passages"
+        footer = "#{hits.size} #{hits.size == 1 ? 'line' : 'lines'} (token pattern; #{read} in passage order; " \
+                 "the matched words marked, text as stored; --count totals the scope)"
+        footer += " — #{silver} silver (automatic annotation)" if silver.positive?
+        say footer
+        say "note: #{incomplete}" if incomplete
+        print_display_footer
+      end
+
+      # One matched word's analysis: form: lemma POS morphology.
+      def token_word_line(word, language)
+        parts = [word.lemma, word.pos || word.tag, (word.morph unless word.morph.to_s.empty?)].compact
+        "#{display_text(word.form, language)}: #{parts.join(' ')}"
+      end
+
+      def clip_left(text)
+        text.length > TOKEN_KWIC_WIDTH ? "…#{text[-(TOKEN_KWIC_WIDTH - 1)..]}" : text
+      end
+
+      def clip_right(text)
+        text.length > TOKEN_KWIC_WIDTH ? "#{text[0, TOKEN_KWIC_WIDTH - 1]}…" : text
+      end
+
+      def print_token_total(total)
+        noun = total.matches == 1 ? "match" : "matches"
+        passages = "#{commas(total.passages)} #{total.passages == 1 ? 'passage' : 'passages'}"
+        if total.complete
+          say "#{commas(total.matches)} #{noun} in #{passages} (every annotated passage of the scope read)"
+        else
+          say "at least #{commas(total.matches)} #{noun} in #{passages} — the walk read the first " \
+              "#{commas(total.read)} passages of the scope and stopped (--scan reads every one)"
+        end
       end
 
       def print_morph_walk_results(results, incomplete:)

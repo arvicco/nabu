@@ -682,6 +682,43 @@ module MCP
       assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_search", { "morph" => "case=dat" }) }
     end
 
+    # The token query: the command line's `search --tokens … --lang …`, one
+    # code path — the matched words marked in the snippet, their analyses in
+    # `words`, the total with count; a pattern with an unknown name, no
+    # scope or an argument of another lane is refused in a sentence.
+    def test_search_tokens_walks_the_annotation_word_by_word
+      doc = make_document(urn: "urn:d:tb", title: "Treebank")
+      make_passage(doc, urn: "urn:d:tb:1", text: "τοῖς λόγοις", sequence: 0, tokens: [
+                     { "lemma" => "ὁ", "form" => "τοῖς", "upos" => "DET", "feats" => "Case=Dat|Number=Plur" },
+                     { "lemma" => "λόγος", "form" => "λόγοις", "upos" => "NOUN", "feats" => "Case=Dat|Number=Plur" }
+                   ])
+      make_passage(doc, urn: "urn:d:tb:2", text: "ὁ λόγος", sequence: 1, tokens: [
+                     { "lemma" => "ὁ", "form" => "ὁ", "upos" => "DET", "feats" => "Case=Nom|Number=Sing" },
+                     { "lemma" => "λόγος", "form" => "λόγος", "upos" => "NOUN", "feats" => "Case=Nom|Number=Sing" }
+                   ])
+      rebuild!
+
+      answer = payload(call("nabu_search", { "tokens" => '[pos="DET"] [case="dat"]', "lang" => "grc" }))
+      assert_equal 1, answer.fetch("matches").size
+      hit = answer.fetch("matches").first
+      assert_equal "urn:d:tb:1", hit.fetch("urn")
+      assert_equal "⟪τοῖς λόγοις⟫", hit.fetch("snippet")
+      assert_equal(%w[ὁ λόγος], hit.fetch("words").map { |word| word.fetch("lemma") })
+      assert_equal "NOUN", hit.fetch("words").last.fetch("pos")
+      total = payload(call("nabu_search", { "tokens" => '[pos="NOUN"]', "lang" => "grc", "count" => true }))
+      assert_equal [2, 2, true], total.values_at("count", "passages", "complete")
+
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_search", { "tokens" => '[kase="dat"]', "lang" => "grc" })
+      end
+      assert_match(/unknown attribute "kase".*\bcase\b/, error.message)
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_search", { "tokens" => '[pos="DET"]' }) }
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_search", { "tokens" => '[pos="DET"]', "lang" => "grc", "near" => "λόγος" })
+      end
+      assert_match(/not near/, error.message)
+    end
+
     def test_search_malformed_morph_is_invalid_arguments
       doc = make_document(urn: "urn:d:tb", title: "Treebank")
       make_passage(doc, urn: "urn:d:tb:1", text: "x", sequence: 0, lemmas: [%w[λέγω εἶπας]])

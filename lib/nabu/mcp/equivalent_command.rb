@@ -89,7 +89,8 @@ module Nabu
         "nabu_search" => {
           command: "search", positional: "query",
           options: [
-            option("similar_to", "--similar"), option("lemma"), option("morph"), option("gloss"), option("near"),
+            option("similar_to", "--similar"), option("lemma"), option("morph"), option("tokens"), option("gloss"),
+            option("near"),
             option("window", tool_default: SEARCH_CLI_WINDOW, cli_default: SEARCH_CLI_WINDOW),
             option("lang"), option("license"), option("source"), option("axis"), option("tier"), option("quality"),
             option("min_quality"), option("from"),
