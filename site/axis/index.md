@@ -41,7 +41,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 Each field's desk, the languages it holds most of, its main holdings,
 and one command to try first (read from the live catalogue on
-29 December 2026; a desk whose shelves are not synchronized on the
+30 December 2026; a desk whose shelves are not synchronized on the
 machine that publishes this site shows a dash).
 
 | Desk | Languages | Main holdings | Try |
@@ -63,7 +63,7 @@ machine that publishes this site shows a dash).
 | [Assyriologist]({{ '/axis/cuneiform/' | relative_url }}) | `sux`, `akk`, `qpn` | ORACC · CDLI · eBL Fragmentarium | `nabu show --random --source oracc` |
 | [Egyptologist]({{ '/axis/egyptian/' | relative_url }}) | `egy`, `cop`, `ger` | AES · Coptic Scriptorium corpora · Elephantine | `nabu search ⲛⲟⲩⲧⲉ --lang cop --loans grc` |
 | [Iranologist]({{ '/axis/iranian/' | relative_url }}) | `sux`, `akk`, `fas` | ORACC · CDLI · Ganjoor | `nabu search mazda --lang ave` |
-| [Indologist]({{ '/axis/indic/' | relative_url }}) | `san`, `pli`, `pan` | MITRA-parallel · Project Madurai · Digital Corpus of Sanskrit | `nabu define amsa` |
+| [Indologist]({{ '/axis/indic/' | relative_url }}) | `san`, `pli`, `ta` | MITRA-parallel · Project Madurai · Digital Corpus of Sanskrit | `nabu define amsa` |
 | [Buddhologist]({{ '/axis/buddhist/' | relative_url }}) | `pli`, `xct`, `san` | CBETA · MITRA-parallel · rKTs Kanjur e-texts | `nabu search dharma --axis buddhist` |
 | [Tibetologist]({{ '/axis/tibetan/' | relative_url }}) | `bod`, `xct`, `san` | MITRA-parallel · rKTs Kanjur e-texts · Digital Derge Tengyur | `nabu list --axis tibetan` |
 | [Koreanist]({{ '/axis/korean/' | relative_url }}) | `lzh`, `ko`, `jpn` | Open Korean Historical Corpus · 승정원일기 · 조선왕조실록 원문 | `nabu list --axis korean` |
@@ -72,7 +72,7 @@ machine that publishes this site shows a dash).
 | [Japanologist]({{ '/axis/japonic/' | relative_url }}) | `jpn`, `zho`, `lzh` | NDL 次世代デジタルライブラリー · Aozora Bunko 青空文庫 · EDRDG | `nabu char 天` |
 | [Turkologist]({{ '/axis/turkic/' | relative_url }}) | `oui`, `ota`, `tut` | Wilkens · Wiktionary Ottoman Turkish · OttomanOCR-search | `nabu list --axis turkic` |
 | [Mongolist]({{ '/axis/mongolic/' | relative_url }}) | `mnc`, `tut`, `cmg` | PD Manchu–Mongolic–Oirat reference shelf · Pentaglot Dictionary of Buddhist Terms · Street's Text of the Secret History of the Mongols | `nabu list --axis mongolic` |
-| [Americanist]({{ '/axis/americas/' | relative_url }}) | `nci`, `sai`, `myn` | LANGAS · Guaman Poma, Nueva corónica y buen gobierno · Wiktionary Classical Nahuatl | `nabu list --axis americas` |
+| [Americanist]({{ '/axis/americas/' | relative_url }}) | `nci`, `sai`, `myn` | LANGAS · The Cherokee New Testament · Guaman Poma, Nueva corónica y buen gobierno | `nabu list --axis americas` |
 | [Africanist]({{ '/axis/africa/' | relative_url }}) | `bnt-pro`, `onw`, `ber-pro` | PD African-languages reference shelf · African Ajami Library · Wiktionary Proto-Bantu | `nabu list --axis africa` |
 | [Balticist]({{ '/axis/baltic/' | relative_url }}) | `sme`, `et`, `rus` | ERAB · SKVR · GiellaLT dictionaries | `nabu list --axis baltic` |
 | [Uralicist]({{ '/axis/uralic/' | relative_url }}) | `sme`, `et`, `rus` | ERAB · SKVR · GiellaLT corpora | `nabu list --axis uralic` |
