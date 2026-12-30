@@ -611,6 +611,9 @@ module Nabu
       # date. The attesting passages of undated documents are counted
       # under the filters into #undated_count — they sort last.
       def dated_page(variants, filters, limit:, gold_only:, token_filter:, ceiling:)
+        early = early_dated_page(variants, filters, limit: limit, gold_only: gold_only, token_filter: token_filter)
+        return early if early
+
         languages = filters[:lang] && Nabu::Query::LanguageAliases.variants(filters[:lang])
         tiers = posting_tiers(variants, gold_only: gold_only, languages: languages)
         documents = dated_documents(variants, tiers, filters, languages: languages, gold_only: gold_only,
@@ -1401,3 +1404,5 @@ module Nabu
     end
   end
 end
+
+require_relative "lemma_search_early"

@@ -394,6 +394,89 @@ module Query
       refute found.key?(b2.id)
     end
 
+    # -- the early end ------------------------------------------------------
+
+    # The whole read, for comparison: the early end refused.
+    def whole_searcher
+      search = searcher
+      search.define_singleton_method(:early_end?) { |*| false }
+      search
+    end
+
+    def answer(search, **)
+      hits = search.run("λέγω", sort: :date, **)
+      [hits.map { |hit| [hit.urn, hit.tier, hit.date] }, search.undated_count]
+    end
+
+    # An equivalence-tier attestation (a word glossed by λέγω, which the
+    # rollup does not count) in an early document of its own source.
+    def seed_equivalence
+      gloss = source("ceipom")
+      doc = document(gloss, "urn:c:gloss")
+      date(doc, -620, -580)
+      Nabu::Store::Passage.create(document_id: doc.id, urn: "urn:c:gloss:1", sequence: 1, language: "grc",
+                                  text: "x", text_normalized: "x", content_sha_raw: "x", revision: 1,
+                                  annotations_json: JSON.generate({ "tokens" => [{ "form" => "x",
+                                                                                   "latin_equivalent" => "λέγω" }] }))
+    end
+
+    def reseed(**tiers)
+      @fulltext&.disconnect
+      fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: fulltext,
+                                    lemma_tiers: { "silvery" => "silver" }.merge(tiers))
+      fulltext.disconnect
+      Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path)
+      @fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+    end
+
+    # Read from the early end, the page and the undated count are the
+    # whole read's, under every limit, the gold-only view and a source.
+    def test_the_early_end_answers_as_the_whole_read
+      seed
+      seed_equivalence
+      reseed("ceipom" => "equivalence")
+      [{}, { limit: 1 }, { limit: 2 }, { limit: 3 }, { gold_only: true }, { source: "proiel" }].each do |options|
+        assert_equal answer(whole_searcher, **options), answer(searcher, **options), options.inspect
+      end
+      early = searcher
+      early.define_singleton_method(:posting_tiers) { |*| raise "the whole read answered" }
+      assert_equal answer(whole_searcher, limit: 3), answer(early, limit: 3), "read from the early end"
+      assert_equal "urn:c:gloss:1", early.run("λέγω", sort: :date, limit: 1).first&.urn,
+                   "the gloss of the 7th c. BCE comes first"
+    end
+
+    # The early end reads the sources holding the earliest attestations
+    # and stops: a source whose attestations all stand later is never
+    # read, its documents never dated, and the lemma's postings are never
+    # read whole — the read does not grow with the lemma.
+    def test_the_early_end_never_reads_the_late_sources
+      seed
+      late = source("late-bulk")
+      20.times do |i|
+        doc = document(late, "urn:l:#{i}")
+        date(doc, 1500, 1520)
+        passage(doc, 1, "λέγειν", [%w[λέγω λέγειν]])
+      end
+      reseed
+      asked = []
+      scope = Nabu::Query::LemmaDocuments
+      scope.alias_method(:spied_documents, :documents)
+      scope.define_method(:documents) do |source_ids, filters|
+        asked.concat(source_ids)
+        spied_documents(source_ids, filters)
+      end
+      search = searcher
+      search.define_singleton_method(:posting_tiers) { |*| raise "the lemma's postings read whole" }
+      hits = search.run("λέγω", sort: :date, limit: 2)
+      assert_equal %w[urn:t:old:1 urn:t:old:2], hits.map(&:urn)
+      refute_includes asked, late.id, "the late source's documents were read"
+      assert_equal 1, search.undated_count
+    ensure
+      scope.alias_method(:documents, :spied_documents)
+      scope.remove_method(:spied_documents)
+    end
+
     # The undated count of the date order counts what search shows: a
     # retired edition's passage whose successor holds the same citation
     # is no hit, so it is not counted either, though its document passes.

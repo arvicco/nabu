@@ -199,10 +199,13 @@ licence), and every screen prints the equivalent `nabu` command.
   ferveo, ferio and ferreus, and its participle (lata) had fallen below
   the cut.
 - **The earliest attestations of the commonest lemmas answer inside the
-  card budget.** `lemma sum --lang lat --earliest 5` dates the
-  documents one century at a time from their earliest bound instead of
-  dating all 367,000 first: 1.7 s where it took 2.2–2.7 s, with the
-  same answer.
+  card budget.** `lemma sum --lang lat --earliest 5` (and `search
+  --lemma … --sort date`) reads from the early end: the lemma card's
+  tables name the centuries and sources holding the lemma, oldest
+  first, and only those sources' documents are dated and probed until
+  the page is full; the undated count is the card's own, with the
+  passages a reader may not see judged one by one. 0.75 s where it took
+  2.2–2.7 s, with the same answer.
 - **A chapter is not a context for collocates.** `nabu collocates`
   (`nabu_collocates`, the Statistics screen) leaves out a passage of
   more than 80 lemmas, and says how many of those it read: with the
