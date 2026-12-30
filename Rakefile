@@ -2754,8 +2754,10 @@ namespace :mcp do
     require_relative "lib/nabu/cli"
     require_relative "lib/nabu/mcp/tools"
     require_relative "lib/nabu/mcp/parity"
+    require_relative "lib/nabu/ui/screen_parity"
     parity = Nabu::MCP::Parity.load
-    table = parity.markdown(reader_commands: Nabu::ReaderCommands::NAMES)
+    screens = Nabu::UI::ScreenParity.load
+    table = "#{parity.markdown(reader_commands: Nabu::ReaderCommands::NAMES)}\n#{screens.markdown}"
     if (out = ENV.fetch("OUT", nil))
       File.write(out, table)
       puts "mcp:parity — wrote #{out}"
@@ -2766,7 +2768,10 @@ namespace :mcp do
     unless closed.empty?
       warn "mcp:parity — declared gaps now closed (drop them from config/mcp_parity.yml): #{closed.join('; ')}"
     end
-    missing = parity.undeclared.map { |cell| "#{cell.tool} #{cell.side} #{cell.name}" }
+    closed = screens.stale
+    warn "mcp:parity — screens: declarations that no longer hold: #{closed.join('; ')}" unless closed.empty?
+    missing = parity.undeclared.map { |cell| "#{cell.tool} #{cell.side} #{cell.name}" } +
+              screens.unscreened + screens.undeclared + screens.uncalled_routes
     abort "mcp:parity — undeclared gaps: #{missing.join('; ')}" unless missing.empty?
   end
 end

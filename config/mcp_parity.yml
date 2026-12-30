@@ -17,6 +17,27 @@
 #                   command lacks (tool:), with the reason. A gap missing
 #                   here fails test/mcp/parity_test.rb.
 #   no_tool         reader commands no tool answers, with the reason.
+#
+# The screens' column (Nabu::UI::ScreenParity, test/ui/screen_parity_test.rb)
+# holds the pages of `nabu server` level with the reader commands:
+#
+#   screens         reader command → the screen answering it (screen), the
+#                   server routes that screen calls (routes), the command's
+#                   options the screen offers (offers: each must be carried
+#                   by one of the routes — the tool argument of the same
+#                   name, its pairs: alias, or the entry's own aliases:
+#                   option → argument; answered_by: option → the route whose
+#                   answer is the option), and every other option with the
+#                   reason no screen offers it (gaps:); or none: the reason
+#                   no screen answers the command. The options under
+#                   every_command (printing, running) are not compared.
+#   screen_reasons  shared reasons a gaps: entry may name by its key.
+#   screen_routes   routes a screen calls that answer no reader command,
+#                   with what they answer.
+#
+# The test fails on a reader command or option with neither a screen nor a
+# reason, on a declaration that no longer holds, and on a route of the
+# server no screen calls.
 ---
 pairs:
   nabu_search: {command: search, positional: [query], aliases: {similar_to: similar, facets: facet}}
@@ -149,3 +170,286 @@ no_tool:
   tree: the command line's own command tree
   version: the program's version
   rerun: runs a saved query again from the reader's own saved list on this machine, a command-line convenience
+
+screen_reasons:
+  no_control: the route carries it, but the screen has no control for it yet
+  route_lacks: the tool takes it, but neither the route nor the screen offers it yet
+  tool_lacks: the assistant tool lacks it (its gap above), and the screens call the tools
+  writes: it writes (a batch run, an export or a migration), and the pages only read
+  batch_tuning: it tunes a batch run, which writes; the pages only read
+  operator: an operator's view of the sources (disabled ones, adoption order), not a question of the texts
+
+screens:
+  align:
+    screen: "Witnesses (#align)"
+    routes: [align]
+    offers: [work, base, renderings]
+    gaps:
+      witness: no_control
+      collate: route_lacks
+      orthography: route_lacks
+  axis:
+    none: the research desks are an orientation page of the command line; the Holdings screen groups the sources under the same headings
+  char:
+    screen: "Signs (#sign), and a letter's descent on Descent (#descent)"
+    routes: [char]
+    offers: [as, offset, descent]
+    gaps:
+      limit: the Signs screen pages a reading list at the tool's own page size, moving by offset
+  cite:
+    screen: "Read (#read): the citation of the passage or document, with a copy button"
+    routes: [show]
+    offers: []
+    gaps:
+      format: the Read screen gives the plain citation the show tool returns; BibTeX and CSL-JSON are the command line's
+  clarify:
+    screen: "the box at the top of every page (#go)"
+    routes: [route]
+    offers: []
+    gaps:
+      limit: the box opens the reading it chose and lists the others as links; it has no page size
+  cognates:
+    screen: "Witnesses (#align), its cognates section"
+    routes: [cognates]
+    offers: [work]
+    gaps:
+      langs: no_control
+      all: no_control
+      lect: route_lacks
+      batch: writes
+  collocates:
+    screen: "Statistics (#stats), the Collocates panel"
+    routes: [collocates]
+    offers: [lang, tier, min, limit, with, window, words, measure, source, from, to, century]
+    gaps:
+      left: no_control
+      right: no_control
+      exact: no_control
+      seed: no_control
+  concord:
+    screen: "Concordance (#concord)"
+    routes: [concord]
+    offers: [lemma, lang, source, tier, from, to, century, place, kind, sort, limit, offset]
+    gaps:
+      license: route_lacks
+      axis: route_lacks
+      date_basis: route_lacks
+      type: tool_lacks
+      facet: route_lacks
+      lect: route_lacks
+      script: route_lacks
+      loans: no_control
+      fold: no_control
+      width: no_control
+      sense: no_control
+      sample: route_lacks
+      seed: route_lacks
+      format: the screen saves its lines as a tab-separated file built in the browser; csv and jsonl are the command line's
+      out: the screen saves its lines as a file built in the browser (the server writes nothing)
+  define:
+    screen: "Dictionary (#define)"
+    routes: [define]
+    offers: [lang]
+    gaps:
+      limit: the Dictionary screen groups every matching entry, so it asks for no page size
+      lect: route_lacks
+      facet: route_lacks
+      dictionary: route_lacks
+      root: route_lacks
+      scheme: route_lacks
+      meaning: route_lacks
+      senses: route_lacks
+  entity:
+    screen: "People (#entity)"
+    routes: [entity]
+    offers: [source, also, limit]
+    gaps:
+      type: tool_lacks
+  etym:
+    screen: "Descent (#descent)"
+    routes: [etym]
+    offers: [lang, limit, entry, expand]
+    gaps:
+      descent: the Descent screen always draws the line of descent, as the tool does; the command prints it when asked
+  freq:
+    screen: "Statistics (#stats), the Frequency list panel"
+    routes: [freq]
+    offers: [lang, source, lemma, from, to, century, tier, seed, limit]
+  help:
+    none: the command line's own help; every screen carries its own words
+  info:
+    none: the program's own paths and versions, an operator's view; the pages show the running version in their footer
+  keywords:
+    screen: "Statistics (#stats), the Keywords panel"
+    routes: [keywords]
+    offers: [lang, century, source, against, against_lang, against_source, tier, min, min_ratio, all_words, limit, of,
+             against_of, measure]
+  kind:
+    screen: "Holdings: Kinds of text (#kinds)"
+    routes: [kind]
+    offers: [class]
+    gaps:
+      unmapped: the worklist of upstream values awaiting a fold rule serves the library's curators; the screen gives the census and a class's sources
+      uncovered: the worklist of open-vocabulary values no rule covers serves the library's curators; the screen gives the census and a class's sources
+      limit: sizes the curators' worklists only (unmapped, uncovered)
+  language:
+    screen: "Languages (#languages) and a language's card (#language)"
+    routes: [language]
+    offers: [list]
+    gaps:
+      curve: no_control
+      mixing: no_control
+      export_dossiers: writes
+      dry_run: writes
+  lemma:
+    screen: "Lemma (#lemma)"
+    routes: [lemma]
+    offers: [lang, earliest]
+  links:
+    screen: "Read (#read), a passage's connections"
+    routes: [links]
+    offers: []
+  list:
+    screen: "Holdings (#holdings), a source's card (#source) and an author's works on People (#entity)"
+    routes: [list, works]
+    offers: [documents, works, sources, limit, author, offset]
+    gaps:
+      entries: no_control
+      collections: no_control
+      authors: no_control
+      by_date: no_control
+      loans: no_control
+      prefix: no_control
+      lang: no_control
+      license: no_control
+      withdrawn: no_control
+      from: no_control
+      to: no_control
+      century: no_control
+      tier: no_control
+      axis: tool_lacks
+      all: operator
+      disabled: operator
+      by_adopted: operator
+      export_source_dossiers: writes
+      dry_run: writes
+  parallels:
+    screen: "Read (#read), a passage's connections"
+    routes: [parallels]
+    offers: [limit]
+    gaps:
+      lang: no_control
+      license: route_lacks
+      explain: route_lacks
+      lect: route_lacks
+      batch: writes
+      min_score: batch_tuning
+      per_anchor: batch_tuning
+      profile: batch_tuning
+      gram_size: batch_tuning
+      chunk_size: batch_tuning
+      restart: batch_tuning
+      engine: batch_tuning
+      workers: batch_tuning
+  person:
+    screen: "People (#entity), the person records of the name"
+    routes: [person]
+    offers: []
+  place:
+    screen: "Places (#place)"
+    routes: [place]
+    offers: []
+  rerun:
+    screen: "Saved sets (#sets)"
+    routes: [sets, set_rerun]
+    answered_by: {list: sets, cite: sets}
+    offers: [list, cite]
+    gaps:
+      show: the screen shows the comparison; "Open on its screen" draws today's answer on the set's own screen
+  search:
+    screen: "Search (#search)"
+    routes: [search]
+    offers: [lemma, lang, source, tier, from, to, century, place, kind, count, limit]
+    gaps:
+      exact: no_control
+      word: no_control
+      gold_only: no_control
+      loans: no_control
+      within: no_control
+      fold: no_control
+      sign: no_control
+      charset: no_control
+      signset: no_control
+      max_foreign: no_control
+      min_chars: no_control
+      radical: no_control
+      strokes: no_control
+      char_component: no_control
+      gloss_lines: no_control
+      similar: route_lacks
+      morph: route_lacks
+      gloss: route_lacks
+      near: route_lacks
+      window: route_lacks
+      license: route_lacks
+      axis: route_lacks
+      date_basis: route_lacks
+      script: route_lacks
+      scan: route_lacks
+      facet: route_lacks
+      meter: route_lacks
+      meter_pattern: route_lacks
+      fuzzy: route_lacks
+      translations: route_lacks
+      annotations: route_lacks
+      sort: route_lacks
+      by_work: route_lacks
+      lect: route_lacks
+      betacode: route_lacks
+      words: route_lacks
+      withdrawn: tool_lacks
+      type: tool_lacks
+      province: tool_lacks
+      material: tool_lacks
+  sense:
+    screen: "Vocabulary (#vocab), the Word senses tab"
+    routes: [sense]
+    aliases: {gloss: sense_gloss}
+    offers: [gloss, source, limit]
+  show:
+    screen: "Read (#read)"
+    routes: [show]
+    offers: [parallel, context]
+    gaps:
+      roots: no_control
+      max_passages: no_control
+      senses: route_lacks
+      segmented: route_lacks
+      random: tool_lacks
+      source: tool_lacks
+      lang: tool_lacks
+      count: tool_lacks
+      tokens: tool_lacks
+      entities: tool_lacks
+  signs:
+    screen: "Sign by sign (#signs)"
+    routes: [signs]
+    offers: [lang, dialect]
+  tree:
+    none: the command line's own command tree; the pages' menu lists the screens
+  version:
+    none: the program's version, which every page shows in its footer (from /api/about, no reader route)
+  vocab:
+    screen: "Vocabulary (#vocab), the A text's words and By century tabs; a word by century on Search and Statistics"
+    routes: [vocab, dated, century]
+    offers: [by_century, lang, license, from, to, century, place, tier]
+    gaps:
+      limit: no_control
+      chars: route_lacks
+      coverage: route_lacks
+
+screen_routes:
+  status: a source's status line on its Holdings card — nabu status SOURCE, an operator's command
+  formulas: the Vocabulary screen's Formulas tab — nabu formulas SCOPE, which mines a slice and is no reader command
+  notes: the Vocabulary screen's Your notes tab — nabu note --list (nabu note writes notes, so it is no reader command)
+  set_save: saving a result set from Search, Concordance or Lemma — the --save option of search, concord and lemma, run by the server

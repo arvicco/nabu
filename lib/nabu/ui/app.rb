@@ -29,7 +29,7 @@ module Nabu
     #   /api/links, /api/list, /api/works, /api/place, /api/entity,
     #   /api/language, /api/status, /api/route, /api/collocates,
     #   /api/keywords, /api/freq, /api/century, /api/signs, /api/sense,
-    #   /api/person, /api/kind — a
+    #   /api/person, /api/kind, /api/dated — a
     #   JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
@@ -84,7 +84,10 @@ module Nabu
       # route a source's status line on its Holdings card; outside checks
       # reach both tools over HTTP too. The concordance route also carries the Search
       # screen's count by century (by_century: the command line's
-      # `vocab --by-century`).
+      # `vocab --by-century`); the dated route the Vocabulary screen's By
+      # century tab, the vocabulary tool's own table by century. The
+      # person route draws the person records on the People screen, the
+      # kind route the Kinds of text screen (Holdings).
       ENDPOINTS = {
         "search" => ["nabu_search",
                      %w[query lemma lang source tier from to century place kind limit offset total count
@@ -118,6 +121,7 @@ module Nabu
                                            min_ratio all_words of against_of measure limit]],
         "freq" => ["nabu_freq", %w[urn lang source lemma from to century lemma_tier tier seed limit]],
         "century" => ["nabu_concord", %w[query lang tier from to century place]],
+        "dated" => ["nabu_vocab", %w[query lang license from to century place tier]],
         "signs" => ["nabu_signs", %w[urn text lang dialect max_lines]],
         "sense" => ["nabu_search", %w[sense sense_gloss source limit]]
       }.freeze
@@ -130,9 +134,11 @@ module Nabu
       # otherwise — a search page carries its exact total; the works route
       # is the list tool's works browse; the century route is the
       # concordance tool's table by century (the `vocab --by-century`
-      # table), with its first lines.
+      # table), with its first lines; the dated route is the vocabulary
+      # tool's by_century — `vocab --by-century` itself: the dated library,
+      # or a word across it, under a licence class too.
       ENDPOINT_DEFAULTS = { "search" => { "total" => true }, "works" => { "browse" => "works" },
-                            "century" => { "by_century" => true } }.freeze
+                            "century" => { "by_century" => true }, "dated" => { "by_century" => true } }.freeze
 
       SECURITY_HEADERS = {
         "Content-Security-Policy" => "default-src 'self'; base-uri 'none'; form-action 'self'; " \

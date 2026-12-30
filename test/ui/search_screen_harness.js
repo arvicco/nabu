@@ -1,5 +1,6 @@
 // Runs lib/nabu/ui/public/app.js under a minimal stand-in for the browser's
-// document and draws the Search, Concordance, source and People screens
+// document and draws the Search, Concordance, source, People, Kinds of
+// text and Vocabulary screens
 // for each scenario (an address after "#"), answering the page's calls
 // from REAL tool answers the test prepared per route (a list: one per
 // call, in order), and reports what each screen asked and drew: its
@@ -74,7 +75,7 @@ const tail = /\}\)\(\);\s*$/;
 if (!tail.test(source)) throw new Error("app.js no longer ends with its closing })();");
 (0, eval)(source.replace(tail,
   "globalThis.nabuScreens = { search: searchScreen, concord: concordScreen, source: sourceScreen, " +
-  "entity: entityScreen };\n})();\n"));
+  "entity: entityScreen, kinds: kindsScreen, vocab: vocabScreen };\n})();\n"));
 
 function report(node) {
   const links = [];
