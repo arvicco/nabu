@@ -125,20 +125,47 @@ module Nabu
       # connection: a word's matches are the rows holding it, so the
       # shares sum to its holders. An index in memory, or one worker,
       # reads every word from the vocabulary here.
-      def exact_frequencies(terms, workers: WORKERS, share_floor: SHARE_FLOOR, shares: SHARES_PER_WORKER)
+      def exact_frequencies(terms, **)
+        start_frequencies(terms, **)&.finish
+      end
+
+      # #exact_frequencies begun: the forked shares are started and run
+      # while the caller works; #finish waits for them and answers as
+      # #exact_frequencies, #abandon stops them. nil when the vocabulary
+      # cannot be consulted.
+      def start_frequencies(terms, workers: WORKERS, share_floor: SHARE_FLOOR, shares: SHARES_PER_WORKER)
         terms = terms.uniq
         path = forkable_file(workers)
+        large = path ? @fulltext.synchronize { large_words(terms, share_floor) } : []
+        Pending.new(self, terms, start_shares(large, path, workers * shares, workers))
+      rescue Sequel::DatabaseError
+        nil
+      end
+
+      # Started counts (#start_frequencies).
+      class Pending
+        def initialize(probe, terms, shares)
+          @probe = probe
+          @terms = terms
+          @shares = shares
+        end
+
+        def finish = @probe.send(:finish_frequencies, @terms, @shares)
+
+        def abandon = @shares&.abandon
+      end
+
+      private
+
+      def finish_frequencies(terms, shares)
+        counted = finish_shares(shares)
         @fulltext.synchronize do
           @fulltext.run(CREATE_VOCAB)
-          large = path ? large_words(terms, share_floor) : []
-          counted = shared_counts(large, path, workers * shares, workers)
           terms.to_h { |term| [term, counted.fetch(term) { document_frequency(term) }] }
         end
       rescue Sequel::DatabaseError
         nil
       end
-
-      private
 
       # The index file a forked worker can open, or nil (one worker, an
       # index in memory).
@@ -169,12 +196,12 @@ module Nabu
       # each count is kept as exact. {} when there are none, or when a
       # worker could not be started or failed — the vocabulary then
       # answers here.
-      def shared_counts(words, path, ranges, workers)
-        return {} if words.empty?
+      def start_shares(words, path, ranges, workers)
+        return nil if words.empty?
 
         tasks = words.flat_map { |word| row_ranges(ranges).map { |low, high| [word, low, high] } }
         dealt = tasks.each_with_index.group_by { |_task, i| i % workers }.values.map { |pairs| pairs.map(&:first) }
-        pending = ForkMap.start(dealt) do |share|
+        ForkMap.start(dealt) do |share|
           db = Store.connect_fulltext(path, readonly: true)
           begin
             share.map { |word, low, high| [word, range_count(db, word, low, high)] }
@@ -182,6 +209,13 @@ module Nabu
             db.disconnect
           end
         end
+      rescue SystemCallError
+        nil
+      end
+
+      def finish_shares(pending)
+        return {} unless pending
+
         counts = Hash.new(0)
         pending.finish.each { |pairs| pairs.each { |word, n| counts[word] += n } }
         counts.each { |word, n| (@frequencies ||= {})[word] = [n, true] }
