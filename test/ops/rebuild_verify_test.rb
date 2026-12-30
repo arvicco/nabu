@@ -478,10 +478,16 @@ module Ops
     class ProofDouble
       attr_reader :calls, :head
 
-      def initialize(head:, proven: [])
+      def initialize(head:, proven: [], digests: nil)
         @head = head
         @proven = proven
+        @digests = digests
         @calls = []
+      end
+
+      def base_digests(base:)
+        @calls << [:digests, base]
+        @digests or raise Nabu::Error, "the probe failed on base: no tree"
       end
 
       def prove(base:, slugs:)
@@ -574,6 +580,80 @@ module Ops
 
     # A source FIRST loaded after the rebuild carries no stamp: the
     # rebuild never replayed it (no rebuild runs row in its window).
+    # The builders and index sentinels read dirty by the same logic once
+    # code moved since the rebuild's commit: a NOTE when the rebuild
+    # commit's own code mints exactly the stored digest
+    # (Ops::StampDiff#base_digests), a FAIL naming why otherwise, and on
+    # the rebuild's own commit a FAIL as before.
+    STORED = { builders: "b" * 64, index: "1" * 64 }.freeze
+    SENTINEL_NOTES = {
+      builders: "NOTE the corpus builders' code moved since the rebuild's commit deadbeef00: the next " \
+                "incremental re-runs them (the stored digest proven the rebuild's own)",
+      index: "NOTE the fulltext index's code moved since the rebuild's commit deadbeef00: the next " \
+             "incremental re-derives it (the stored digest proven the rebuild's own)"
+    }.freeze
+    SENTINEL_DIRTY = {
+      builders: "the corpus builders read dirty (builder code changed since the stamp)",
+      index: "the fulltext index reads dirty (index code changed since the stamp)"
+    }.freeze
+
+    def sentinel_plan(sentinel)
+      Plan.new(refusal: nil, verdicts: [Verdict.new(slug: "texts", state: :clean, reason: nil)],
+               builders_dirty: sentinel == :builders, index_dirty: sentinel == :index)
+    end
+
+    def sentinels!
+      census!
+      full_run!
+      Nabu::Store::DerivationStamp.stamp_builders!(@db, digest: STORED[:builders], migration_level: 1)
+      Nabu::Store::DerivationStamp.stamp_index!(@db, digest: STORED[:index], migration_level: 1)
+    end
+
+    def base_digests(**over)
+      Nabu::Ops::StampDiff::SentinelDigests.new(**STORED, **over)
+    end
+
+    %i[builders index].each do |sentinel|
+      define_method("test_#{sentinel}_dirty_by_code_moved_since_the_rebuilds_commit_is_a_proven_note") do
+        sentinels!
+        @plan = sentinel_plan(sentinel)
+        proof = ProofDouble.new(head: "0af6805ffb", digests: base_digests)
+        stamps = check(verify(stamp_proof: proof), "stamps")
+
+        assert_equal :pass, stamps.status, stamps.lines.inspect
+        assert_equal [[:digests, "deadbeef00"]], proof.calls
+        assert_equal [SENTINEL_NOTES.fetch(sentinel)], stamps.lines
+        assert_equal "1 clean, 0 dirty, 0 weak identity, 0 without canonical", stamps.detail.sub(/ \(\d.*\)\z/, "")
+      end
+
+      define_method("test_#{sentinel}_dirty_the_rebuilds_code_does_not_reproduce_fails") do
+        sentinels!
+        @plan = sentinel_plan(sentinel)
+        foreign = base_digests(sentinel => "a" * 64)
+        stamps = check(verify(stamp_proof: ProofDouble.new(head: "0af6805ffb", digests: foreign)), "stamps")
+
+        assert_equal :fail, stamps.status
+        assert_equal ["#{SENTINEL_DIRTY.fetch(sentinel)} — not provably the rebuild's digest: the rebuild " \
+                      "commit's code mints aaaaaaaaaaaa, the stored digest is #{STORED.fetch(sentinel)[0, 12]}"],
+                     stamps.lines
+        broken = check(verify(stamp_proof: ProofDouble.new(head: "0af6805ffb")), "stamps")
+        assert_equal :fail, broken.status
+        assert_equal ["#{SENTINEL_DIRTY.fetch(sentinel)} — not provably the rebuild's digest: the probe failed " \
+                      "on base: no tree"], broken.lines
+      end
+
+      define_method("test_#{sentinel}_dirty_on_the_rebuilds_own_commit_fails_as_before") do
+        sentinels!
+        @plan = sentinel_plan(sentinel)
+        proof = ProofDouble.new(head: "deadbeef00", digests: base_digests)
+        stamps = check(verify(stamp_proof: proof), "stamps")
+
+        assert_equal :fail, stamps.status
+        assert_empty proof.calls, "no proof is sought on the rebuild's own code"
+        assert_equal [SENTINEL_DIRTY.fetch(sentinel)], stamps.lines
+      end
+    end
+
     def test_an_unstamped_source_first_synced_after_the_rebuild_is_a_note
       census!
       full_run!

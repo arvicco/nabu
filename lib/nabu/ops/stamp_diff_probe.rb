@@ -8,7 +8,7 @@
 #   ruby stamp_diff_probe.rb TREE < input.json > output.json
 #
 # Input:  {"sources": {slug => {"canonical_identity": String, "languages": [..] | null}}}
-# Output: {"lib_dir": .., "index": <index_core_digest>,
+# Output: {"lib_dir": .., "index": <index_core_digest>, "builders": <builders_digest> | null,
 #          "sources": {slug => {"parser_digest", "fold_digest", "migration_level",
 #                               "config_json", "combined"} | {"error": String}}}
 #
@@ -52,5 +52,6 @@ rescue Nabu::Error, NameError, KeyError, SystemCallError => e
   [slug, { "error" => "#{e.class}: #{e.message}" }]
 end
 
+builders = fingerprint_class.builders_digest if fingerprint_class.respond_to?(:builders_digest)
 $stdout.write(JSON.generate("lib_dir" => fingerprint_class::LIB_DIR, "index" => fingerprint_class.index_core_digest,
-                            "sources" => sources))
+                            "builders" => builders, "sources" => sources))

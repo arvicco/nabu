@@ -1293,9 +1293,16 @@ owner-fired. Three commands, in order, each with what to expect:
    <sha> — the next incremental replays them`, naming the first twelve,
    and the summary reads `N dirty by code moved since the rebuild`. The
    same proof completes a later sync's excuse when code drift sits behind
-   its canonical move. An unproven stamp FAILs, naming why; on the
-   rebuild's own commit no proof is sought. Any other drift reason, or a
-   canonical drift with neither explanation, still FAILs.
+   its canonical move. The two sentinels read the same way: the corpus
+   builders' digest or the fulltext index core's, dirty because their code
+   moved since that commit, is a NOTE (`the corpus builders' code moved
+   since the rebuild's commit <sha>: the next incremental re-runs them`;
+   for the index, `… re-derives it`) when that commit's code, extracted
+   and probed alike, mints exactly the stored digest; otherwise the dirty
+   line FAILs, naming both digests or why no proof ran. An unproven stamp
+   FAILs, naming why; on the rebuild's own commit no proof is sought, for
+   stamps or sentinels. Any other drift reason, or a canonical drift with
+   neither explanation, still FAILs.
    The heavy checks announce their cost before they start (`integrity`:
    `PRAGMA quick_check` reads every page of every db file, and on SQLite
    ≥ 3.44 also runs every FTS5 table's own integrity check inside the
