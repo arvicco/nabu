@@ -270,7 +270,12 @@ module Nabu
     # (derivation_fingerprint_test pins it). The registry's text_quality
     # key never enters a stamp (it is not a derivation-shaping flag of
     # #config_json), so a label changes no stamp and no row.
-    EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion] + BUILDER_DIRS).freeze
+    #
+    # The reader's screens (ui/, `nabu server`) are out on mcp/'s footing:
+    # they read the catalogue through the assistant tools and write only
+    # the saved-set shelf under local/ through its gateway, never a db/
+    # row; no core file names Nabu::UI or requires a ui/ path (pinned).
+    EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion ui] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
       store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
       index_watcher.rb index_preflight.rb process_probe.rb store/index_cost_classes.rb
