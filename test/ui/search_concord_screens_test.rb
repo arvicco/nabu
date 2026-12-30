@@ -156,6 +156,9 @@ module UI
       assert_includes labelled.fetch("text"), "raw-ocr"
       kept = out.fetch("kept")
       assert_equal "edited", selected(kept, "quality")
+      # The real routes answer the choice (a refused argument is no answer).
+      assert answer("search", { "query" => "arma", "quality" => "edited", "limit" => 20 }).fetch("ok")
+      assert answer("concord", { "query" => "arma", "quality" => "edited", "limit" => 25 }).fetch("ok")
       refute_includes kept.fetch("text"), "arma virumque cano"
       assert_equal "edited", selected(out.fetch("lines"), "quality")
     end

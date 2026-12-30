@@ -239,6 +239,15 @@ module UI
       assert_equal ["lemma", "pietas", "--lang", "lat", "--save", "y"], @runs[1]
     end
 
+    # A search kept to the better texts saves with its Text choice.
+    def test_a_search_kept_by_text_quality_saves_with_it
+      d = desk(run: runner("saved\n"))
+      d.call("set_save", { "name" => "q", "screen" => "search",
+                           "args" => { "query" => "arma", "quality" => "edited", "limit" => 20 } })
+
+      assert_equal ["search", "arma", "--quality", "edited", "--limit", "20", "--save", "q"], @runs.first
+    end
+
     def test_a_word_that_starts_with_a_dash_is_never_read_as_an_option
       d = desk(run: runner("saved\n"))
       d.call("set_save", { "name" => "dash", "screen" => "search", "args" => { "query" => "--db=/tmp/x" } })

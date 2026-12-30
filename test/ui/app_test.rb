@@ -292,6 +292,19 @@ module UI
       assert_equal [["nabu_search", args]], tools.calls
     end
 
+    # The Text choice of Search and Concordance travels as the tools'
+    # `quality`; the routes carry it (a refused argument would answer 400).
+    def test_search_and_concordance_carry_the_text_quality_choice
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      search = { "query" => "arma", "quality" => "edited,transcribed", "limit" => 20 }
+      concord = { "query" => "arma", "quality" => "edited", "limit" => 25 }
+
+      assert_equal 200, server.call(post("/api/search", search)).status
+      assert_equal 200, server.call(post("/api/concord", concord)).status
+      assert_equal [["nabu_search", search.merge("total" => true)], ["nabu_concord", concord]], tools.calls
+    end
+
     # Bad input is answered with an error key and a 200 or 4xx, never a
     # 5xx: a refused argument, and a fault inside a tool.
     def test_bad_input_carries_an_error_and_no_server_failure

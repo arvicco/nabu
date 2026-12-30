@@ -178,6 +178,7 @@ screen_reasons:
   writes: it writes (a batch run, an export or a migration), and the pages only read
   batch_tuning: it tunes a batch run, which writes; the pages only read
   operator: an operator's view of the sources (disabled ones, adoption order), not a question of the texts
+  min_ladder: the Text choice sends the same cuts as a list of qualities (edited; edited or hand-transcribed; no uncorrected OCR, the ladder down to a model's reading), so a floor on the ladder needs no control of its own
 
 screens:
   align:
@@ -229,8 +230,9 @@ screens:
   concord:
     screen: "Concordance (#concord)"
     routes: [concord]
-    offers: [lemma, lang, source, tier, from, to, century, place, kind, sort, limit, offset]
+    offers: [lemma, lang, source, tier, quality, from, to, century, place, kind, sort, limit, offset]
     gaps:
+      min_quality: min_ladder
       license: route_lacks
       axis: route_lacks
       date_basis: route_lacks
@@ -369,8 +371,9 @@ screens:
   search:
     screen: "Search (#search)"
     routes: [search]
-    offers: [lemma, lang, source, tier, from, to, century, place, kind, count, limit]
+    offers: [lemma, tokens, lang, source, tier, quality, from, to, century, place, kind, count, limit]
     gaps:
+      min_quality: min_ladder
       exact: no_control
       word: no_control
       gold_only: no_control
