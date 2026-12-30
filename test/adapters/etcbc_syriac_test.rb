@@ -154,6 +154,28 @@ module Adapters
       assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
     end
 
+    # -- the lemma index -------------------------------------------------------
+
+    # Every word's ETCBC lexeme becomes a lemma row in Syriac script
+    # (LemmaKeys "etcbc-syriac"): God, lex >LH, is searchable as ܐܠܗ, and
+    # its emphatic surface ܐܠܗܐ is the form the hit names.
+    def test_the_lexemes_are_lemma_rows_in_syriac_script
+      catalog = store_test_db
+      source = Nabu::Store::Source.create(
+        slug: "etcbc-syriac", name: "ETCBC Syriac Corpus",
+        adapter_class: "Nabu::Adapters::EtcbcSyriac", license_class: "nc"
+      )
+      Nabu::Store::Loader.new(db: catalog, source: source).load_from(conformance_adapter, workdir: FIXTURES, full: true)
+      fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+      Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext)
+      search = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+      assert_operator search.count("ܐܠܗ"), :>, 0
+      assert_includes search.run("ܐܠܗ", limit: 50).flat_map { |hit| hit.surface_forms.split(", ") }, "ܐܠܗܐ"
+      assert_equal 0, search.count(">LH"), "the transcription is not the key"
+    ensure
+      fulltext&.disconnect
+    end
+
     private
 
     def parse_urn(urn)

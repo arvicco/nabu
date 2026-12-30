@@ -56,6 +56,39 @@ class LemmaKeysTest < Minitest::Test
     assert_equal %w[אב], Nabu::LemmaKeys.lemmas({ "lemma" => "אב" }, Nabu::LemmaKeys::DEFAULT)
   end
 
+  # -- the etcbc-syriac keys ---------------------------------------------------
+
+  # The ETCBC Syriac Corpus gives each word's lexeme only in the ETCBC
+  # transcription (lex ">LH" for ܐܠܗܐ, Exodus 2:25); the key is the same
+  # lexeme in Syriac script, its "=" homograph mark dropped.
+  def test_etcbc_syriac_reads_lex_in_syriac_script
+    spec = Nabu::LemmaKeys.spec_for("etcbc-syriac")
+    assert_equal %w[ܐܠܗ], Nabu::LemmaKeys.lemmas({ "form" => "ܐܠܗܐ", "lex" => ">LH", "g_lex" => ">LH" }, spec)
+    assert_equal %w[ܗܘܝ], Nabu::LemmaKeys.lemmas({ "form" => "ܗܘܐ", "lex" => "HWJ" }, spec)
+    assert_equal %w[ܥܪܕ], Nabu::LemmaKeys.lemmas({ "lex" => "<RD=" }, spec), "the homograph mark is not the word"
+    assert_empty Nabu::LemmaKeys.lemmas({ "lemma" => "ܐܠܗܐ" }, spec), "a registered source reads only its key"
+  end
+
+  # The transcription table is upstream's own: every word of the fixture
+  # (tf/0.92 slices) spelled in the transcription (g_cons) reads, through
+  # the table, as upstream's Syriac spelling of the same word (the token's
+  # form, g_cons_utf8) — every letter of the 22 the lexemes use.
+  def test_the_syriac_transcription_table_reproduces_upstreams_own_spelling
+    adapter = Nabu::Adapters::EtcbcSyriac.new
+    tokens = adapter.discover(Nabu::TestSupport.fixtures("etcbc-syriac")).flat_map do |ref|
+      adapter.parse(ref).passages.flat_map { |passage| passage.annotations.fetch("tokens") }
+    end
+    # A suffix the text does not write (lex J "me", ls sffx, no g_cons)
+    # has a lexeme and no spelling: 19 of the fixture's 4,107 words.
+    tokens = tokens.select { |token| token["g_cons"] }
+    assert_operator tokens.size, :>, 4000
+    letters = tokens.flat_map { |token| token["g_cons"].to_s.chars }.uniq
+    assert_equal Nabu::LemmaKeys::ETCBC_SYRIAC.keys.sort, letters.sort
+    tokens.each do |token|
+      assert_equal token["form"], Nabu::LemmaKeys.etcbc_syriac(token["g_cons"]), token["g_cons"]
+    end
+  end
+
   # -- the query side ----------------------------------------------------------
 
   def test_query_variants_lead_with_the_typed_forms_generic_fold
