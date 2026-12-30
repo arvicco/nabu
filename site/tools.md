@@ -1015,6 +1015,25 @@ $ bin/nabu search love --count --tier all
 $ bin/nabu concord quidditas --tier print
 ```
 
+**Text quality.** Every source states how its text came to be: `edited`
+(an edition, a curated database or an annotated corpus), `transcribed`
+(keyed by hand from the print or the manuscript), `corrected-ocr`,
+`machine-read` (read from the scans by a language model), `raw-ocr` (OCR
+or handwriting recognition as the engine read it) or
+`machine-translated`. A search hit or concordance line from a source
+whose text is not edited carries its label; `nabu show`, `nabu status
+SOURCE` and `nabu list SOURCE` state every source's. `--quality
+edited,transcribed` keeps only the sources of those qualities and
+`--min-quality transcribed` those at that rung or better, on search and
+the concordance alike; the assistant's tools take `quality` and
+`min_quality`, and Nabu Server's Search and Concordance screens offer the
+same choice.
+
+```
+$ bin/nabu search "materia medica" --lang lat --quality edited,transcribed
+$ bin/nabu concord virtus --min-quality corrected-ocr
+```
+
 Your own material — scanned grammars, offprints, notes against any
 passage — and the commands that keep the collection itself in order
 (enabling and syncing shelves, health checks, rebuilds, backups, moving

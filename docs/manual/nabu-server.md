@@ -124,8 +124,14 @@ the common era is negative, `-300`), by one century (`5` the 5th century,
 `-2` the 2nd century BCE), by place, by kind of text (`letter`,
 `funerary`, `literary/narrative/epic`) and by the part of the library
 (*Part*: the core library, the default; the printed books of 1500–1800
-alone; or everything held). Each hit shows its work, date, source and
-licence, and opens in Read. Every word you give must be in the passage;
+alone; or everything held), and by the quality of the text (*Text*: any
+text, the default; edited only; edited or hand-transcribed; or everything
+but uncorrected OCR). Each hit shows its work, date, source and
+licence, and opens in Read; a hit whose text is not edited also shows
+its text quality (`transcribed`, `corrected-ocr`, `machine-read`,
+`raw-ocr` or `machine-translated`) beside the licence. The count by
+century reads every text whatever its quality, and says so when a
+*Text* choice was made. Every word you give must be in the passage;
 when some of them stand further on than the lines shown, the hit names
 them under the lines (*Also in the passage, outside this window*).
 

@@ -22,6 +22,10 @@ below is true of the tree on that date.
 - **The index tiers.** The printed books of 1500–1800 form the print
   tier; everything else is the core. Searches read the core by default
   and take `--tier core|print|all`.
+- **Text quality.** Every source states how its text came to be —
+  edited, transcribed, corrected-ocr, machine-read, raw-ocr or
+  machine-translated; a hit whose text is not edited says so, and
+  `search`/`concord` take `--quality` and `--min-quality`.
 
 ### The local web front end
 
@@ -48,7 +52,9 @@ source, opens the screen that answers it and links the other readings
 Every card carries a label strip (language and lect, date, kind, place,
 licence), and every screen prints the equivalent `nabu` command.
 - **Nabu Server: Search and Concordance.** Both screens offer the part of
-  the library (core, the printed books of 1500–1800, or everything), a
+  the library (core, the printed books of 1500–1800, or everything), the
+  text kept by quality (any, edited only, edited or hand-transcribed, no
+  uncorrected OCR — a result not edited carries its label), a
   century, a place and a kind of text; Search adds every form of a lemma
   and shows the passages, how many (`search --count`) or how many by
   century with the rate per million words (`vocab --by-century`); the
@@ -169,6 +175,21 @@ licence), and every screen prints the equivalent `nabu` command.
   lanes, the term-less browse, `concord` and `vocab --by-century` read the
   core by default and take `--tier core|print|all`; totals for `all` name
   both parts.
+- **Edited text, transcription or raw OCR: the label and the filter.**
+  Every source in the registry states its text quality: `edited` (an
+  edition, a curated database, an annotated corpus), `transcribed` (keyed
+  by hand from the print or manuscript), `corrected-ocr`, `machine-read`
+  (read from the scans by a language model), `raw-ocr` (OCR or
+  handwriting recognition as the engine read it) or `machine-translated`.
+  A search or concordance hit from a source not edited carries its label
+  (`· raw-ocr` on the hit line, `[raw-ocr]` on a concordance line);
+  `show`, `status SOURCE` and `list SOURCE` state every source's label,
+  and the `list` census marks the rows not edited. `search` and `concord`
+  take `--quality edited,transcribed` and `--min-quality QUALITY` (the
+  ladder edited > transcribed > corrected-ocr > machine-read > raw-ocr >
+  machine-translated) on the plain text, lemma, near, scan, count and
+  browse lanes; the other lanes refuse them in a sentence. Nothing is
+  re-indexed: the label is read from the registry as the page is drawn.
 - New options on `nabu search`: `--count`, `--scan` (also with `--lemma`),
   `--by-work`, `--gloss`, `--loans CODE`, `--date-basis attributed`,
   `--translations` (also searches translations held as sibling editions
@@ -343,6 +364,9 @@ licence), and every screen prints the equivalent `nabu` command.
   `nabu_vocab` (a text's vocabulary and the dated library by century),
   `nabu_person` (the person card) and `nabu_kind` (the kinds of document
   held).
+- `nabu_search` and `nabu_concord` take `quality` and `min_quality`; a hit
+  or line whose text is not edited carries `text_quality`, and
+  `nabu_show` states every record's.
 - `nabu_search` gains `scan`, `count`, `offset`, `total` and `tier`, and
   the command line's `exact`, `word`, `gold_only`, `loans` and `within`
   (`nabu_concord` takes `loans` too) and its searches by cuneiform sign

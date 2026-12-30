@@ -143,8 +143,9 @@ module Nabu
                                   "machine-translated — the CLI's --quality. A hit not edited carries " \
                                   "`text_quality`. Text, lemma, near, scan and count lanes." },
           min_quality: { type: "string", enum: TextQuality::VALUES,
-                         description: "Keep the sources at this quality or better, on the ladder of " \
-                                      "`quality`'s list as written — the CLI's --min-quality." },
+                         description: "Keep the sources at this quality or better, on the ladder edited > " \
+                                      "transcribed > corrected-ocr > machine-read > raw-ocr > " \
+                                      "machine-translated — the CLI's --min-quality." },
           axis: { type: "string",
                   description: "Scope hits to the member sources of a research axis (config/axes.yml — " \
                                "the library's desks, e.g. classical, slavic, epigraphy) or a functional " \
