@@ -4248,6 +4248,16 @@ volumes of Brinton's Library of Aboriginal American Literature
 Kaqchikels, Yucatec Maya chronicles and the Güegüence, each with his
 English. Public domain.
 
+**Cherokee in Sequoyah's syllabary.** **`cherokee-nt`** — the Cherokee
+New Testament as the American Bible Society printed it whole in 1860,
+in the syllabary Sequoyah completed in 1821: the translation begun by
+Samuel A. Worcester and Elias Boudinot (Matthew was printed in 1829) and
+carried on with Stephen Foreman, all 27 books in 7,957 verses of King
+James numbering, in the syllabary alone as printed, the words the
+translators supplied in square brackets. The library's first Cherokee
+text and its first syllabary; the electronic text of
+CherokeeNewTestament.org through getBible. Public domain.
+
 **Punic after Carthage.** **`neopunic-jongeling`** — the Neo-Punic
 inscriptions of North Africa and the western Mediterranean, 2nd century
 BCE to 3rd century CE, in K. Jongeling's transliteration with a
@@ -4329,6 +4339,24 @@ manuscripts and Nicholas Trevet's Latin commentary in two Lisbon volumes.
 **`ciham-fabliaux`** — pages of five Old French fabliau manuscripts of
 the 13th and 14th centuries. All but `pmh` keyed by hand; CC BY 4.0.
 
+**Middle Dutch, deed by deed and witness by witness.**
+**`antwerp-deeds`** — 470 deeds of the aldermen of Antwerp, 1300–1357:
+sales of land and rents, annuities, gifts to the city's hospitals and
+churches, in Brabantine Middle Dutch and each dated to the day, carrying
+the Brabant charter record past 1300, where the Corpus Gysseling ends.
+Read in Transkribus by Kestemont, Burgers, Caers and colleagues for a
+study of the city's scribal hands, diplomatically, the abbreviation
+marks kept; which deeds were corrected by hand is not stated. CC BY 4.0.
+**`middle-dutch-witnesses`** — every surviving manuscript and early print
+of two Middle Dutch texts, transcribed letter for letter: the *Dietsche
+Catoen* (the Distichs of Cato in Dutch verse, nineteen witnesses from
+about 1290 to the censored prints of later centuries) and *Karel ende
+Elegast* (fourteen), with five passages of Jacob van Maerlant's
+*Rijmbijbel* in fifteen manuscripts. Each verse stands expanded and as
+written, with its folio, under the editors' verse number, so one
+citation names the same verse in every witness. Edited by Sofie Moors
+and Nicky Voorneveld. CC BY-SA.
+
 **Mon-Khmer, reconstructed.** **`shorto-mkcd`** — H. L. Shorto's
 Mon-Khmer Comparative Dictionary (Pacific Linguistics, 2006): 2,627
 Proto-Mon-Khmer roots with their meanings and their descendants in Old,
@@ -4354,7 +4382,29 @@ short English gloss, its number in Burrow and Emeneau's Dravidian
 Etymological Dictionary and the forms the editions attest, and twenty
 worked articles, mostly by Eva Wilden, with senses, translated
 quotations, the meanings of the nikaṇṭu lexicons and the commentators'
-glosses. CC BY 4.0.
+glosses. CC BY 4.0. **`madras-lexicon`** — the *Tamil Lexicon* of the
+University of Madras (six volumes and a supplement, 1924–1936), the
+standard large dictionary of Tamil, covering the language from the
+Caṅkam anthologies to the speech of the 1920s: 107,450 headwords, each
+with its transliteration, grammar, etymology (the Sanskrit, Urdu,
+Telugu, Arabic and English loans; the Telugu, Kannada and Malayalam
+cognates) and numbered senses in English and Tamil with quotations from
+the literature. The Digital South Asia Library's text (University of
+Chicago) in Pitchaimuthu M's copy, which keeps one entry per spelling,
+so of several printed words spelt alike only one is here. CC BY-NC-ND
+2.0, held unaltered.
+
+**Korean Buddhist writing and the songs of Kyunyŏ.** **`kabc-bj`** — the
+Korean Buddhist collected works (*Han'guk Pulgyo chŏnsŏ* 韓國佛敎全書,
+Dongguk University), the Korean Buddhist writing of Silla to late Chosŏn,
+almost all in Literary Chinese. Held so far: the *Kyunyŏ-jŏn* 均如傳
+(Hyŏngnyŏn Chŏng, 1075), the life of the Hwaŏm master Kyunyŏ (923–973)
+in ten parts, which preserves his eleven songs on Samantabhadra's vows in
+hyangchal — Korean written in Chinese characters; with the fourteen of
+the *Samguk yusa* they are nearly all of Old Korean as connected text —
+and Ch'oe Haenggwi's Chinese verse renderings of the songs (967). The
+Dongguk edition with its apparatus, keyed by hand; held for private
+research.
 
 **The Korean rhyme book of 1448.** **`dongguk-jeongun`** — the *Dongguk
 jeongun* 東國正韻, compiled at King Sejong's order by Sin Sukju and his
@@ -4423,3 +4473,33 @@ Tibetan script (`wiktionary-xzh`); the Andes: Classical Quechua
 (`wiktionary-qwc`). Old Javanese and Tangut are the largest; most of the
 epigraphic languages count a few dozen words. Community dictionaries;
 CC BY-SA and GFDL.
+
+**Twenty-nine more reconstruction shelves.** English Wiktionary's
+reconstructed vocabularies of the branches below the great families,
+each headword with its descendant tree into the attested languages.
+Indo-European: Proto-Anatolian (`wiktionary-ine-ana-pro`, into Hittite,
+Luwian, Lycian, Lydian and Carian), Proto-Indo-Aryan
+(`wiktionary-inc-pro`), Proto-Nuristani (`wiktionary-iir-nur-pro`), and
+the Scythian branch of Iranian — Proto-Scythian, Proto-Sarmatian,
+Proto-Saka-Wakhi and Proto-Saka (`wiktionary-xsc-pro`,
+`wiktionary-xsc-sar-pro`, `wiktionary-xsc-skw-pro`,
+`wiktionary-xsc-sak-pro`). Uralic: Proto-Mordvinic, Proto-Mari,
+Proto-Mansi and Proto-Selkup (`wiktionary-urj-mdv-pro`,
+`wiktionary-chm-pro`, `wiktionary-mns-pro`, `wiktionary-sel-pro`).
+Austronesian: Proto-Atayalic and Proto-Rukai of Taiwan
+(`wiktionary-map-ata-pro`, `wiktionary-dru-pro`), Proto-Philippine
+(`wiktionary-phi-pro`), Proto-Malayo-Sumbawan and Proto-Malayo-Chamic
+(`wiktionary-poz-msa-pro`, `wiktionary-poz-mcm-pro`), Proto-Chamic
+(`wiktionary-cmc-pro`), Proto-Central-Eastern and Proto-Eastern
+Malayo-Polynesian (`wiktionary-poz-cet-pro`, `wiktionary-pqe-pro`),
+Proto-Micronesian (`wiktionary-poz-mic-pro`), and Proto-Nuclear and
+Proto-Eastern Polynesian (`wiktionary-poz-pnp-pro`,
+`wiktionary-poz-pep-pro`). Asia: Proto-South Dravidian I
+(`wiktionary-dra-sdo-pro`), Proto-Bahnaric (`wiktionary-mkh-ban-pro`),
+Proto-Kuki-Chin (`wiktionary-tbq-kuk-pro`) and Proto-Hmong-Mien
+(`wiktionary-hmx-pro`). Africa: Proto-Nguni and Proto-Yoruboid
+(`wiktionary-bnt-ngu-pro`, `wiktionary-alv-yrd-pro`). North America:
+Proto-North Iroquoian (`wiktionary-iro-nor-pro`). Most count a few dozen
+headwords; Proto-Nguni, Proto-Yoruboid, Proto-South Dravidian I and
+Proto-Philippine about a hundred each. Community dictionaries; CC BY-SA
+and GFDL.

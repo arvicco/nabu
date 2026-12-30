@@ -7,7 +7,7 @@ site's News; this file starts with the changes since 1.9.0
 
 ## Unreleased
 
-Changes merged since 1.9.0 (2026-11-25), as of 2026-12-29. Every count
+Changes merged since 1.9.0 (2026-11-25), as of 2026-12-30. Every count
 below is true of the tree on that date.
 
 ### At a glance
@@ -18,7 +18,7 @@ below is true of the tree on that date.
   sign, Vocabulary, Saved sets), and the Kinds of text reached from
   Holdings.
 - **The assistant (MCP) server** serves 24 tools (14 at 1.9.0).
-- **The registry** holds 824 rows (414 at 1.9.0): 400 sources and 10
+- **The registry** holds 856 rows (414 at 1.9.0): 432 sources and 10
   feature modules were added.
 - **The index tiers.** The printed books of 1500–1800 form the print
   tier; everything else is the core. Searches read the core by default
@@ -426,14 +426,14 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Sources added
 
-400 sources, counted under the first desk each serves: etymology and
-dictionaries 80 (many of them Wiktionary shelves of ancient and
+432 sources, counted under the first desk each serves: etymology and
+dictionaries 109 (many of them Wiktionary shelves of ancient and
 reconstructed languages), Classical 38, Germanic 35, Celtic 27,
-Romance 27, Indic 23, Epigraphy 21, Biblical 18, Baltic 13, Hebrew 11,
+Romance 27, Indic 24, Epigraphy 21, Biblical 18, Baltic 13, Hebrew 11,
 Slavic 11, Uralic 11 (a new desk), Iranian 10, Arabic 9, Southeast
-Asia 8, Americas 6, Hittite 6, Italic 6, Japonic 6, Egyptian 5,
+Asia 8, Americas 7, Hittite 6, Italic 6, Japonic 6, Egyptian 5,
 Ethiopic 5, Turkic 5, Mongolic 4, Tibetan 4, Syriac 3, Buddhist 2,
-Cuneiform 2, Africa 1, Korean 1, Sinitic 1; one more is a grant-gated
+Cuneiform 2, Korean 2, Africa 1, Sinitic 1; one more is a grant-gated
 research source outside the public desks. Among them: the
 Epigraphik-Datenbank Clauss/Slaby; the Quran with the Corpus
 Coranicum's manuscripts and variant readings; Lane's Arabic–English
@@ -456,13 +456,12 @@ kept are absent), its Tamil headwords also reached by the Lexicon's own
 transliteration (`define kōṇ`).
 
 The Cherokee New Testament of 1860 in Sequoyah's syllabary (`cherokee-nt`,
-27 books, 7,957 verses from getBible) is ready to load: the first
-Cherokee text and the first syllabary in the library. A syllabary word
-is found whichever case it is typed in (the old Cherokee letters, which
-Unicode now treats as capitals, or the small letters).
+27 books, 7,957 verses from getBible) is the first Cherokee text and
+the first syllabary in the library. A syllabary word is found whichever
+case it is typed in (the old Cherokee letters, which Unicode now treats
+as capitals, or the small letters).
 
-Configured after that count (2026-12-30), loaded at their first sync:
-twenty-nine more Wiktionary reconstruction shelves from the held
+Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage
 minted for it — Proto-Indo-Aryan, Proto-Anatolian, Proto-Nuristani,
 Proto-Scythian, Proto-Saka, Proto-Saka-Wakhi and Proto-Sarmatian;
@@ -475,14 +474,13 @@ Proto-Bahnaric, Proto-Kuki-Chin and Proto-Hmong-Mien; Proto-Nguni and
 Proto-Yoruboid; Proto-North Iroquoian. `nabu define WORD --dictionary
 wiktionary-<code>` reads each one.
 
-Old Korean, added 2026-12-30 and not counted above. The hyangga — the
-songs of Silla and early Koryŏ written in hyangchal, Chinese characters
-used for Korean — are now staged as Old Korean (`oko`) where the library
+Old Korean. The hyangga — the songs of Silla and early Koryŏ written in
+hyangchal, Chinese characters used for Korean — are now staged as Old Korean (`oko`) where the library
 holds them inside Literary Chinese books: the fourteen songs of the
 Samguk yusa in the CBETA source take effect at that source's next parse;
 the eleven songs of the Kyunyŏ-jŏn (1075) arrive with a new source,
 `kabc-bj`, the Korean Buddhist collected works from Dongguk University's
-archive (built, not yet loaded; one page, held for private research).
+archive (one page, held for private research).
 A Kyunyŏ-jŏn song is one passage, a Samguk yusa song its print lines,
 each named in the `hyangchal` annotation; the prose around them stays
 Literary Chinese, and so does the language of their documents.
