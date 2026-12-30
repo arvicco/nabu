@@ -119,6 +119,9 @@ module Nabu
       count_pairs(entry, source).each { |label, value| lines << detail_line(label, group_thousands(value)) }
       lines << detail_line("license", license_class(entry, source))
       lines << detail_line("tier", "#{entry.tier} — #{SourceRegistry::TIER_LABELS.fetch(entry.tier)}") if entry.source?
+      if entry.text_quality
+        lines << detail_line("text", "#{entry.text_quality} — #{TextQuality.label(entry.text_quality)}")
+      end
       lines << detail_line("last sync", last_run_detail(slug, ledger))
       lines << detail_line("status", run_status_word(slug, ledger))
       lines.join("\n")

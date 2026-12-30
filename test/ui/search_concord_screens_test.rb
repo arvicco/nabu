@@ -126,6 +126,40 @@ module UI
       assert_includes screen.fetch("text"), "arma virumque cano"
     end
 
+    # The text-quality control on both screens, sent as the tools'
+    # `quality`, and the label chip on a result whose text is not edited.
+    def test_the_quality_control_and_the_label_chip
+      Dir.mktmpdir do |dir|
+        path = File.join(dir, "sources.yml")
+        File.write(path, <<~YAML)
+          oracc:
+            adapter: TestAdapter
+            text_quality: edited
+          perseus-latin:
+            adapter: TestAdapter
+            text_quality: raw-ocr
+        YAML
+        tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, lects: LabelRegistry.lects,
+                                     registry: Nabu::SourceRegistry.load(path))
+        @app = Nabu::UI::App.new(tools: tools, port: 8790)
+      end
+      out = drawn(
+        "labelled" => ["search?q=arma", { "search" => { "query" => "arma", "limit" => 20 } }],
+        "kept" => ["search?q=arma&quality=edited", { "search" => { "query" => "arma", "quality" => "edited",
+                                                                   "limit" => 20 } }],
+        "lines" => ["concord?q=arma&quality=edited", { "concord" => { "query" => "arma", "limit" => 25,
+                                                                      "quality" => "edited" } }]
+      )
+      labelled = out.fetch("labelled")
+      assert_equal(["", "edited", "edited,transcribed", "edited,transcribed,corrected-ocr,machine-read"],
+                   labelled.fetch("choices").fetch("quality").map { |o| o.fetch("value") })
+      assert_includes labelled.fetch("text"), "raw-ocr"
+      kept = out.fetch("kept")
+      assert_equal "edited", selected(kept, "quality")
+      refute_includes kept.fetch("text"), "arma virumque cano"
+      assert_equal "edited", selected(out.fetch("lines"), "quality")
+    end
+
     def test_search_counts_and_counts_by_century
       out = drawn(
         "count" => ["search?q=arma&show=count",

@@ -177,7 +177,8 @@ module Nabu
         lang, lect = stage_language(lang, lect)
         filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
                                    from: from, to: to, place: place, facets: facets, lect: lect, script: script,
-                                   within: within, date_basis: date_basis).merge(tier_filters)
+                                   within: within, date_basis: date_basis)
+                  .merge(tier_filters, @tier_scope&.quality_filters || {})
         near_variants = folded_variants(near)
         anchor = lemma ? lemma_surface_forms(lemma) : folded_variants(query)
         return [] if near_variants.empty? || anchor.empty?

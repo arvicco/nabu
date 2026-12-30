@@ -467,7 +467,7 @@ module Nabu
       # DocumentFilters#resolved_filters plus the index tier's source
       # filter (#tier_scope note).
       def resolved_filters(**)
-        super.merge(index_tier_filters)
+        super.merge(index_tier_filters, @tier_scope&.quality_filters || {})
       end
 
       # The bounded index tier's segments, or nil (the scope narrows

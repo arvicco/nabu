@@ -10,14 +10,53 @@ module Nabu
       # the library has no print tier. +bounded+: the lanes that read the
       # full-text index's rowid space take the tier table's ranges
       # (TierScope.bounded); plain text search keeps its catalogue filter.
+      #
+      # The scope carries the reader's text-quality restriction
+      # (`quality` / `min_quality`, #quality_restriction); a library with
+      # no print tier and no restriction asked reads with no scope at all.
       def lane_tier_scope(args, source, catalog, bounded: true)
         registry = resolve(@registry)
         print_slugs = registry.respond_to?(:tier_slugs) ? registry.tier_slugs("print") : []
-        return nil if print_slugs.empty?
+        quality = quality_restriction(args)
+        return nil if print_slugs.empty? && quality.empty?
+        return Query::TierScope.build("all", []).with(quality: quality) if print_slugs.empty?
 
         scope = Query::TierScope.resolve(tier: args["tier"], print_slugs: print_slugs, source: source,
-                                         source_tier: source && registry[source]&.tier)
+                                         source_tier: source && registry[source]&.tier, quality: quality)
         bounded ? Query::TierScope.bounded(scope, Store::TierRuns.snapshot(catalog), print_slugs) : scope
+      end
+
+      # The catalogue filter for the reader's `quality` / `min_quality`
+      # (Nabu::TextQuality.filter over the registry's labels); {} when
+      # neither is given. An unknown value is an argument error.
+      def quality_restriction(args)
+        wanted = TextQuality.wanted(quality: string_arg(args, "quality"), min: string_arg(args, "min_quality"))
+        return {} if wanted.nil?
+
+        TextQuality.filter(wanted, source_text_qualities)
+      rescue Nabu::Error => e
+        raise InvalidArguments, e.message
+      end
+
+      # { source slug => text-quality label } from the registry; {} when
+      # the server holds none.
+      def source_text_qualities
+        registry = resolve(@registry)
+        registry.respond_to?(:text_qualities) ? registry.text_qualities : {}
+      end
+
+      # A record's text-quality field ({ text_quality: label }, every
+      # label including edited — nabu_show states it as a card does);
+      # {} when the source has none.
+      def quality_field(slug)
+        quality = source_text_qualities[slug.to_s]
+        quality ? { text_quality: quality } : {}
+      end
+
+      # Does the library hold a print tier (the tier record's subject)?
+      def print_tier?
+        registry = resolve(@registry)
+        registry.respond_to?(:tier_slugs) && registry.tier_slugs("print").any?
       end
 
       # The other tier's scope, bounded like +scope+ (for a lane's probe).
@@ -40,7 +79,8 @@ module Nabu
         return nil unless snapshot.usable?
 
         %w[core print].to_h do |tier|
-          [tier, yield(Query::TierScope.bounded(Query::TierScope.build(tier, print_slugs), snapshot, print_slugs))]
+          part = Query::TierScope.build(tier, print_slugs).with(quality: scope.quality)
+          [tier, yield(Query::TierScope.bounded(part, snapshot, print_slugs))]
         end
       end
 
@@ -68,7 +108,7 @@ module Nabu
       # short page with no named source — the pointer when +probe+ (called
       # with the other tier's scope) finds a match there.
       def lane_tier_record(scope, catalog, short:, source:, note: nil, &probe)
-        return nil unless scope
+        return nil unless scope && print_tier?
 
         pointer = nil
         if short && source.nil? && probe && (other = other_tier_scope(scope, catalog)) && probe.call(other)

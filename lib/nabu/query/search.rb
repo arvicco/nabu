@@ -883,7 +883,7 @@ module Nabu
                                    meter: meter, meter_pattern: meter_pattern,
                                    script: script_code(script), within: within_spec(within),
                                    date_basis: Nabu::Query::DateBasis.parse(date_basis),
-                                   **lect_filter(lect), **(@tier_scope&.filters || {}))
+                                   **lect_filter(lect), **scope_filters)
                   .order(Sequel[:passages][:id])
                   .select(*catalog_columns)
         dataset = dataset.where(Sequel[:documents][:id] => place_document_set(place)) if place
@@ -1182,7 +1182,15 @@ module Nabu
           facets: facets, source: source, sources: sources, loans: loans,
           meter: meter, meter_pattern: meter_pattern,
           script: script_code(script), within: within_spec(within),
-          date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect), @tier_scope&.filters || {})
+          date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect), scope_filters)
+      end
+
+      # The tier's catalogue filter and the reader's text-quality
+      # restriction riding with it (TierScope::Scope#quality).
+      def scope_filters
+        return {} unless @tier_scope
+
+        @tier_scope.filters.merge(@tier_scope.quality_filters)
       end
 
       # The Buckwalter shelves: their search form is the Arabic the stored
@@ -1629,7 +1637,7 @@ module Nabu
 
       def filters_active?(filters)
         %i[lang license from to place source loans meter meter_pattern lect_pairs lect_target
-           script within date_basis exclude_sources only_sources].any? { |key| filters[key] } ||
+           script within date_basis exclude_sources only_sources exclude_quality].any? { |key| filters[key] } ||
           (filters[:facets] || {}).any? || Array(filters[:sources]).any?
       end
 

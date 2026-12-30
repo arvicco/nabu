@@ -137,6 +137,14 @@ module Nabu
                                "source reads its own tier. Every lane: text, lemma, near, scan, count, " \
                                "fuzzy, translations, annotations, gloss, similar_to; the note names the " \
                                "tier read." },
+          quality: { type: "string",
+                     description: "Keep the sources whose text quality is one of these, comma-joined: " \
+                                  "edited, transcribed, corrected-ocr, machine-read, raw-ocr, " \
+                                  "machine-translated — the CLI's --quality. A hit not edited carries " \
+                                  "`text_quality`. Text, lemma, near, scan and count lanes." },
+          min_quality: { type: "string", enum: TextQuality::VALUES,
+                         description: "Keep the sources at this quality or better, on the ladder of " \
+                                      "`quality`'s list as written — the CLI's --min-quality." },
           axis: { type: "string",
                   description: "Scope hits to the member sources of a research axis (config/axes.yml — " \
                                "the library's desks, e.g. classical, slavic, epigraphy) or a functional " \

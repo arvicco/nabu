@@ -167,12 +167,13 @@ module Nabu
       def catalog_rows(passage_ids, lang:, license:, from: nil, to: nil, place: nil, facets: nil, source: nil,
                        sources: nil, loans: nil, meter: nil, meter_pattern: nil, lect_pairs: nil,
                        lect_target: nil, script: nil, within: nil, date_basis: nil, exclude_sources: nil,
-                       only_sources: nil)
+                       only_sources: nil, exclude_quality: nil)
         visible_passages(lang: lang, license: license, from: from, to: to, place: place,
                          facets: facets, source: source, sources: sources, loans: loans,
                          meter: meter, meter_pattern: meter_pattern, lect_pairs: lect_pairs,
                          lect_target: lect_target, script: script, within: within,
-                         date_basis: date_basis, exclude_sources: exclude_sources, only_sources: only_sources)
+                         date_basis: date_basis, exclude_sources: exclude_sources, only_sources: only_sources,
+                         exclude_quality: exclude_quality)
           .where(Sequel[:passages][:id] => passage_ids)
           .select(*catalog_columns).all
       end
@@ -218,7 +219,7 @@ module Nabu
       def visible_passages(lang:, license:, from: nil, to: nil, place: nil, facets: nil, source: nil,
                            sources: nil, loans: nil, meter: nil, meter_pattern: nil, lect_pairs: nil,
                            lect_target: nil, script: nil, within: nil, date_basis: nil,
-                           exclude_sources: nil, only_sources: nil)
+                           exclude_sources: nil, only_sources: nil, exclude_quality: nil)
         dataset = @catalog[:passages]
                   .join(:documents, id: Sequel[:passages][:document_id])
                   .join(:sources, id: Sequel[:documents][:source_id])
@@ -233,6 +234,10 @@ module Nabu
         # `source :` conjunct reads the print tier's whole posting lists).
         dataset = dataset.exclude(Sequel[:sources][:slug] => exclude_sources) if exclude_sources&.any?
         dataset = dataset.where(Sequel[:sources][:slug] => only_sources) if only_sources
+        # The reader's text-quality restriction (Nabu::TextQuality): the
+        # labelled sources whose label was not asked for, left out the same
+        # keyed way.
+        dataset = dataset.exclude(Sequel[:sources][:slug] => exclude_quality) if exclude_quality&.any?
         dataset = dataset.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(license_expr => license) if license
         dataset = timeline_conjuncts(dataset, from: from, to: to, place: place, date_basis: date_basis)
@@ -454,7 +459,7 @@ module Nabu
       # full filter would drop too.
       def visible_documents(license: nil, from: nil, to: nil, place: nil, facets: nil, source: nil, sources: nil,
                             lect_target: nil, script: nil, within: nil, date_basis: nil, exclude_sources: nil,
-                            only_sources: nil, **_passage_grain)
+                            only_sources: nil, exclude_quality: nil, **_passage_grain)
         dataset = @catalog[:documents]
                   .join(:sources, id: Sequel[:documents][:source_id])
                   .where(Sequel[:documents][:withdrawn] => false)
@@ -464,6 +469,7 @@ module Nabu
         # visible_passages applies.
         dataset = dataset.exclude(Sequel[:sources][:slug] => exclude_sources) if exclude_sources&.any?
         dataset = dataset.where(Sequel[:sources][:slug] => only_sources) if only_sources
+        dataset = dataset.exclude(Sequel[:sources][:slug] => exclude_quality) if exclude_quality&.any?
         dataset = dataset.where(license_expr => license) if license
         dataset = timeline_conjuncts(dataset, from: from, to: to, place: place, date_basis: date_basis)
         dataset = dataset.where(script_exists(script)) if script
