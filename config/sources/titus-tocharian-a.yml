@@ -1,6 +1,7 @@
 titus-tocharian-a:   # P114-1a, 02-sources row 224
   adapter: Nabu::Adapters::TitusTocharianA
   adopted: "2026-10-07"
+  text_quality: edited   # TITUS electronic edition of Tocharian A manuscripts
   axes: [etym, buddhist]  # the Berlin THT corpus is Buddhist literature (the
                           # Maitreyasamiti-Nāṭaka, Puṇyavanta-Jātaka, the
                           # Sanskrit-Tocharian bilinguals …) and its forms feed

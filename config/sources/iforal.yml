@@ -1,6 +1,7 @@
 iforal:   # 02-sources row 751
   adapter: Nabu::Adapters::Iforal
   adopted: "2026-12-25"
+  text_quality: transcribed   # forais transcribed line by line by iForal specialists, aligned to page images as HTR ground truth
   # romance: Latin and Old Portuguese royal charters (the Latin-to-vernacular continuum).
   axes: [romance]
   wired: true   # first sync verified 2026-12-25: 67 documents / 8,009 passages

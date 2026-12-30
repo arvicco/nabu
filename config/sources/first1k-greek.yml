@@ -1,6 +1,7 @@
 first1k-greek:
   adapter: Nabu::Adapters::First1kGreek
   adopted: "2026-07-03"
+  text_quality: edited   # First1KGreek TEI editions of Greek works from printed editions, encoded and corrected by the project
   embed_index: true   # P93-4: the semantic-vector literary core
   axes: [classical]
   siblings: cts  # P34-0: the dotted-version form (the -eng<n> editions, P9-1)

@@ -6,6 +6,7 @@
 slouniki-nasovic:   # P117, 02-sources row 253
   adapter: Nabu::Adapters::SlounikiNasovic
   adopted: "2026-10-11"
+  text_quality: transcribed   # 1870 dictionary keyed by Slouniki volunteers, headwords verbatim
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11: 35,159 entries.
   sync_policy: manual

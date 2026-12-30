@@ -1,6 +1,7 @@
 barhebraeus:   # 02-sources row 790
   adapter: Nabu::Adapters::Barhebraeus
   adopted: "2026-12-26"
+  text_quality: raw-ocr   # Bedjan's 1890 print read by Kraken OCR, declared uncorrected machine reading
   axes: [syriac]
   wired: true  # flip after the first real sync is verified
                  # EXPECT 599 docs (one per page file; the reader's own count

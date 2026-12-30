@@ -1,6 +1,7 @@
 pathyris-topography:
   adapter: Nabu::Adapters::PathyrisTopography
   adopted: "2026-12-13"
+  text_quality: edited   # scholarly records with original text, translation and Trismegistos links
   # epigraphy: documentary papyri and tablets at the record grain, the
   # papyri-ddbdp neighbourhood (joins by Trismegistos text number);
   # egyptian: the Demotic half of a bilingual Ptolemaic town's records.

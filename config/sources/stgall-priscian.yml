@@ -1,6 +1,7 @@
 stgall-priscian:
   adapter: Nabu::Adapters::StgallPriscian
   adopted: "2026-10-14"
+  text_quality: edited   # Hofman, Moran and Bauer's digital edition of the St Gall Priscian glosses
   axes: [celtic]
   wired: true    # first sync verified 2026-10-14: 239 documents / 13,395 passages
                  # (sga 3,524 · lat 9,871), 0 errors, 4s — the expected counts

@@ -1,6 +1,7 @@
 llct1:   # P164, 02-sources row 394
   adapter: Nabu::Adapters::Llct1
   adopted: "2026-11-08"
+  text_quality: edited   # Lombard charters corpus with every word hand-annotated (lemma, morphology, syntax)
   axes: [romance]
   wired: true    # FIRST SYNC VERIFIED 2026-11-08, exact: 519 docs / 9,227 passages / 0 errored; staged 519 lat:med
                  # file, sha256-pinned; Zenodo throttles one connection to ~17 kB/s —

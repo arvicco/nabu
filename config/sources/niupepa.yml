@@ -1,6 +1,7 @@
 niupepa:   # P183, 02-sources row 427
   adapter: Nabu::Adapters::Niupepa
   adopted: "2026-11-21"
+  text_quality: raw-ocr   # NZ Digital Library searchable text layer: uncorrected machine OCR of Maori newspapers
   axes: [pacific]
   wired: true    # first two paced slices verified 2026-11-21: census 34 series / 1,818 issues
                  # (+ 22 series commentaries skipped by rule), 134 issues held / 1,313 page

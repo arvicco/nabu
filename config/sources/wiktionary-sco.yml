@@ -1,6 +1,7 @@
 wiktionary-sco:   # P154, 02-sources row 350
   adapter: Nabu::Adapters::WiktionarySco
   adopted: "2026-11-02"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 6,042 entries

@@ -1,6 +1,7 @@
 betamasaheft-manuscripts:   # 02-sources row 593
   adapter: Nabu::Adapters::BetamasaheftManuscripts
   adopted: "2026-12-20"
+  text_quality: edited   # Beta maṣāḥǝft TEI catalogue records with cataloguers' quotations and transcriptions
   axes: [ethiopic]
   wired: true   # until the first real sync is verified
   # Beta maṣāḥǝft Manuscripts (Hiob-Ludolf-Zentrum, Univ. Hamburg): one TEI

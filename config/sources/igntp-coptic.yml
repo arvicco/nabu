@@ -1,6 +1,7 @@
 igntp-coptic:   # 02-sources row 794
   adapter: Nabu::Adapters::IgntpCoptic
   adopted: "2026-12-26"
+  text_quality: edited   # Coptic manuscript transcriptions made for the Editio Critica Maior by scholarly projects
   axes: [biblical]
   wired: true   # first sync pending: 46 GETs — record 1042's zip (1,440,101 B) and 45 single
                  # TEI files of records 1271–1273 (about 2.5 MB), a minute or two. Expect 202

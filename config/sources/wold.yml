@@ -1,6 +1,7 @@
 wold:
   adapter: Nabu::Adapters::Wold
   adopted: "2026-07-26"
+  text_quality: edited   # World Loanword Database (Haspelmath, Tadmor eds.), CLDF
   axes: [etym]
   # soft edge, not requires: (architecture §5): parameters cite
   # Concepticon ids the cldf-spine module can resolve; the donor

@@ -1,6 +1,7 @@
 ig-cyprus:
   adapter: Nabu::Adapters::IgCyprus
   adopted: "2026-10-18"
+  text_quality: edited   # Inscriptiones Graecae digital edition (BBAW) of the Cypriot inscriptions with translations
   axes: [epigraphy, classical]
   siblings: ["-de", "-transcription"]  # literal tails — record stems are digits with an
                                        # optional -<digits|roman> suffix, never these

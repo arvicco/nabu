@@ -1,6 +1,7 @@
 baxter-sagart:
   adapter: Nabu::Adapters::BaxterSagart
   adopted: "2026-07-19"
+  text_quality: edited   # Baxter and Sagart's Old Chinese reconstruction tables, compiled by the authors
   group: signs  # P68-4: the sign-restore sweep (nabu enable signs && nabu sync signs)
   axes: [sinitic]
   wired: true   # flipped 2026-07-20 (owner order, post-P34 gate: P32+P33 sources on)

@@ -2,6 +2,7 @@
 ctilc:
   adapter: Nabu::Adapters::Ctilc
   adopted: "2026-08-19"
+  text_quality: transcribed   # IEC corpus texts of printed Catalan works; capture method not stated
   axes: [romance]
   wired: true   # flipped 2026-08-21 (owner: "wire everything on"; first sync owner-round-verified)
   # New works enter the public domain each January (Llei 21/2014 rolling

@@ -20,6 +20,7 @@
 ref:
   adapter: Nabu::Adapters::Ref
   adopted: "2026-08-19"
+  text_quality: edited   # Referenzkorpus Frühneuhochdeutsch: diplomatic transcriptions with morphological annotation, Bochum reference corpus
   axes: [germanic]
   wired: true   # flipped 2026-08-21 (owner: "wire everything on"; first sync owner-round-verified)
                  # owner-fired. Checklist §6: bin/nabu sync ref — expect 190

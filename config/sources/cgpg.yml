@@ -1,6 +1,7 @@
 cgpg:   # P153, 02-sources row 320
   adapter: Nabu::Adapters::Cgpg
   adopted: "2026-11-02"
+  text_quality: raw-ocr   # Migne PG Greek read by machine from the 19th-c. print, declared uncorrected OCR; analysis automatic
   axes: [classical]
   wired: true   # first sync 2026-11-02 exactly on census (33 docs / 18,701 passages, 0 errored); pg153:p37 eyeballed; FTS συμβασιλεύων green
                  # bin/nabu sync cgpg (one 103 MB Zenodo GET, sha256-pinned;

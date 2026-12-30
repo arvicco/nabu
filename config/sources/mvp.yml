@@ -1,6 +1,7 @@
 mvp:
   adapter: Nabu::Adapters::Mvp
   adopted: "2026-07-28"
+  text_quality: edited   # DILA / Dharma Drum TEI P5 digital edition of the Mahavyutpatti
   # Dual-tagged like sdbh (domain + language desk): the 9th-c. glossary IS
   # the Tibetan translators' instrument AND a Buddhist-studies reference.
   # NOT indic — mw itself rides [indic] alone; MVP's Sanskrit side serves

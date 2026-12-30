@@ -1,6 +1,7 @@
 wiktionary-ml:   # 02-sources row 287
   adapter: Nabu::Adapters::WiktionaryMl
   adopted: "2026-10-21"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 11,505 entries (the lane census exactly)

@@ -1,6 +1,7 @@
 papyri-ddbdp:
   adapter: Nabu::Adapters::Papyri
   adopted: "2026-07-04"
+  text_quality: edited   # DDbDP/papyri.info EpiDoc editions with translations
   axes: [epigraphy]
   wired: true   # P5-1 minting fix + owner sign-off 2026-07-04: 61,347 docs / 920,766 passages; 9,354 quarantines audited honest (text-less stubs)
   # idp.data updates continuously (born-digital editing platform), but a

@@ -1,6 +1,7 @@
 stepbible-tagnt:
   adapter: Nabu::Adapters::StepbibleTagnt
   adopted: "2026-11-18"
+  text_quality: edited   # Tyndale House tagged amalgamated Greek NT with edition attestation and morphology
   axes: [biblical]
   wired: true    # first sync verified 2026-11-18: +27 docs / 7,958 passages / 0 errored,
                  # exactly the dry-parse census (142,095 word tokens; the two TAGNT

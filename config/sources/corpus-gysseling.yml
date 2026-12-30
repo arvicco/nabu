@@ -1,6 +1,7 @@
 corpus-gysseling:
   adapter: Nabu::Adapters::CorpusGysseling
   adopted: "2026-08-27"
+  text_quality: edited   # INT's scholarly corpus of 13th-c. Middle Dutch originals read line by line
   axes: [germanic]
   wired: true    # P84-7 (owner-fired sync 2026-08-27): synced 2,226 docs /
                    # 207,793 passages, 2 honest quarantines (0032a, 0644TEST —

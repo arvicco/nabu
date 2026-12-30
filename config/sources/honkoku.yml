@@ -1,6 +1,7 @@
 honkoku:   # P108-5
   adapter: Nabu::Adapters::Honkoku
   adopted: "2026-09-29"
+  text_quality: transcribed   # Minna de Honkoku crowd transcriptions of premodern Japanese manuscripts, ~1.5 errors per 100 chars
   cjk_index: true   # the CJK bigram substring lane (owner ruling)
   axes: [japonic]
   wired: true    # first sync 2026-09-29: 6,092 docs / 129,458 passages; 6,749

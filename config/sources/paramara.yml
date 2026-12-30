@@ -1,6 +1,7 @@
 paramara:   # P153, 02-sources row 327
   adapter: Nabu::Adapters::Paramara
   adopted: "2026-11-02"
+  text_quality: edited   # Siddham network texts after Trivedi's CII edition with restorations and notes
   axes: [indic, epigraphy]
   wired: true   # first sync 2026-11-02 exactly on census (114 docs / 2,373 passages, 0 errored, 39 rule skips); pmr203 eyeballed; FTS vyomakeśo green
                  # Zenodo community listing (7 pages of 25) + 115 text files

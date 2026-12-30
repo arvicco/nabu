@@ -1,6 +1,7 @@
 liv:
   adapter: Nabu::Adapters::Liv
   adopted: "2026-07-14"
+  text_quality: edited   # LIV-LOD scholarly etymological database of PIE verbs (CIRCSE/LiLa)
   axes: [etym]
   wired: true    # P18-6: awaiting the owner-fired first sync (657 KB GET →
                    # owner sign-off 2026-07-14: synced 305 etymons / 385 lat edges (post blank-node fix), eyeballed, flipped.

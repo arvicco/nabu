@@ -1,6 +1,7 @@
 ticha:   # P117-5, 02-sources row 254
   adapter: Nabu::Adapters::Ticha
   adopted: "2026-10-11"
+  text_quality: edited   # Ticha project's TEI transcriptions of colonial Zapotec texts
   axes: [americas]
   wired: true    # First sync verified 2026-10-11: 93 docs / 1,103 passages / 4 rule-skips.
   sync_policy: manual

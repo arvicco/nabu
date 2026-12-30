@@ -1,6 +1,7 @@
 blbooks:   # 02-sources row 398
   adapter: Nabu::Adapters::Blbooks
   adopted: "2026-11-08"
+  text_quality: raw-ocr   # British Library digitised books: raw uncorrected Microsoft-era OCR, long s read as f, per-page confidence
   axes: [germanic]   # the English print line (the eebo-tcp precedent); 2,470 of the
                      # 2,497 cone books are English
   wired: true   # FIRST SYNC VERIFIED 2026-11-08, exact: 2,497 docs / 230,206 passages, 1 skipped by rule, searchable

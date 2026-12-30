@@ -1,6 +1,7 @@
 tlhdig:
   adapter: Nabu::Adapters::Tlhdig
   adopted: "2026-07-19"
+  text_quality: edited   # TLHdig Hittite transliteration corpus (Mainz); some annotation automatic
   axes: [epigraphy, hittite, cuneiform]
   wired: true   # flipped 2026-07-19 (owner: rebuild verified, all P31 sources on for release)
                    # §6: bin/nabu sync tlhdig — one 74.4 MB GET, ~385 MB

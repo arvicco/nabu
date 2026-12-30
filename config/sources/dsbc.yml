@@ -1,6 +1,7 @@
 dsbc:   # 02-sources row 493
   adapter: Nabu::Adapters::Dsbc
   adopted: "2026-12-11"
+  text_quality: transcribed   # Sanskrit Buddhist texts keyed in romanized transliteration by the Nagarjuna Institute from 20th-century printed editions
   # indic + buddhist: the Sanskrit Buddhist canon as a canon — sūtra,
   # śāstra, tantra, stotra, avadāna and vinaya — beside gretil's Buddhist
   # slice (the gretil precedent: language desk + domain desk).

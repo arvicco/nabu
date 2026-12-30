@@ -1,6 +1,7 @@
 statutes-realm:   # P160-7, 02-sources row 388
   adapter: Nabu::Adapters::StatutesRealm
   adopted: "2026-11-05"
+  text_quality: transcribed   # British History Online's double-rekeyed text of the Record Commission print
   axes: [germanic]
   wired: true    # first sync verified 2026-11-06: 661 docs (656 acts + 5 vol. 7
                  # private-acts schedules) / 8,053 passages, 0 errored; skipped by

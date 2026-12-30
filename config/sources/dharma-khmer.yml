@@ -1,6 +1,7 @@
 dharma-khmer:   # P92-1, the SEA desk anchor
   adapter: Nabu::Adapters::DharmaKhmer
   adopted: "2026-09-01"
+  text_quality: edited   # DHARMA's digitized Corpus des inscriptions khmères editions
   axes: [sea, epigraphy]
   wired: true    # first sync verified 2026-09-02: 1,219 docs / 50,165 passages, 34 honest quarantines
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,

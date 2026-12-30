@@ -1,6 +1,7 @@
 altaica-shm:   # P107-7
   adapter: Nabu::Adapters::AltaicaShm
   adopted: "2026-09-28"
+  text_quality: edited   # John C. Street's romanized Middle Mongol edition of the Secret History, his own numbering
   kind: source
   axes: [mongolic]
   wired: true   # first sync verified 2026-09-28 (1 doc / 3,523 Street lines)

@@ -1,6 +1,7 @@
 syriac-htr-gt:   # 02-sources row 431
   adapter: Nabu::Adapters::SyriacHtrGt
   adopted: "2026-11-22"
+  text_quality: transcribed   # hand transcriptions of two Syriac NT manuscripts made as HTR ground truth
   axes: [biblical, syriac]
   wired: true
                  # (two md5-pinned page.zip downloads, 1.1 MB + 2.5 MB; the image

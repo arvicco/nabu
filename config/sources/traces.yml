@@ -1,6 +1,7 @@
 traces:   # P46-2, 02-sources row 127
   adapter: Nabu::Adapters::Traces
   adopted: "2026-07-26"
+  text_quality: edited   # TraCES project's morphologically analysed Ge'ez corpus (TEI)
   axes: [ethiopic]
   wired: true    # flipped 2026-07-26 (owner ruling "flip all wired"; first sync verified on the live box)
   # TraCES TEI-Ling export (ERC Advanced Grant 338756, Hamburg): 15 files /

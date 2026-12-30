@@ -1,6 +1,7 @@
 turkic-pd:   # 02-sources row 456
   adapter: Nabu::Adapters::TurkicPd
   adopted: "2026-11-27"
+  text_quality: raw-ocr   # Internet Archive uncorrected OCR of four printed volumes, declared as such
   axes: [turkic]
   wired: true    # first sync verified 2026-11-27, exact: 4 docs / 2,069 passages, 0 errored
   sync_policy: manual

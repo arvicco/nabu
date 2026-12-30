@@ -1,6 +1,7 @@
 ecg:   # 02-sources row 615
   adapter: Nabu::Adapters::Ecg
   adopted: "2026-12-23"
+  text_quality: edited   # Epigraphic Corpus of Georgia: EpiDoc edition of inscriptions by Ilia State University with translations
   axes: [epigraphy]
   translations: true  # the -ka Georgian and -en English translation siblings
   wired: true   # first sync verified 2026-12-23

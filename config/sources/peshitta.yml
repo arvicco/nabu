@@ -1,6 +1,7 @@
 peshitta:
   adapter: Nabu::Adapters::Peshitta
   adopted: "2026-07-19"
+  text_quality: raw-ocr   # ETCBC text is syrocr OCR of the Leiden Peshitta edition; no correction stated
   axes: [biblical, syriac]
   wired: true   # flipped 2026-07-19 (owner: rebuild verified, all P31 sources on for release)
                    # bin/nabu sync peshitta — sparse GitFetch cone tf/0.2 +

@@ -1,6 +1,7 @@
 bfm:   # P45-4
   adapter: Nabu::Adapters::Bfm
   adopted: "2026-07-25"
+  text_quality: edited   # Base de français médiéval: TEI corpus of edited medieval French texts (ENS Lyon)
   axes: [romance]
   wired: true    # Owner flip 2026-07-25 ("wire all the sources"; first
                    # sync same day — owner eyeballed; the 219-file NAKALA

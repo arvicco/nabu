@@ -1,6 +1,7 @@
 dharma-mdt:   # P118-4, 02-sources row 259
   adapter: Nabu::Adapters::DharmaMdt
   adopted: "2026-10-11"
+  text_quality: edited   # DHARMA metadata records tied to the project's editions
   axes: [indic]
   wired: true    # first sync verified 2026-10-11: 734 metadata-row docs, 0 quarantined
                  # verified 2026-10-11: 734 metadata docs, 94 placeholder rows skipped)

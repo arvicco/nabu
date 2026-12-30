@@ -1,6 +1,7 @@
 sks:   # 02-sources row 484
   adapter: Nabu::Adapters::Sks
   adopted: "2026-12-08"
+  text_quality: edited   # Søren Kierkegaards Skrifter critical edition, TEI by the Royal Danish Library
   # germanic: Kierkegaard's Danish of the 1830s–1850s — the Golden Age
   # beside the Archive of Danish Literature on the Germanic desk's Danish line.
   axes: [germanic]

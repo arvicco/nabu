@@ -1,6 +1,7 @@
 old-tibetan:
   adapter: Nabu::Adapters::OldTibetan
   adopted: "2026-07-28"
+  text_quality: edited   # Old Tibetan annals/chronicle with gold segmentation and hand-annotated dependencies
   axes: [tibetan]
   siblings: ["-en"]  # the elephantine/damaskini mold — text stems are
                      # otannals/otchronicle, so the literal -en tail is

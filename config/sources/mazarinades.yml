@@ -1,6 +1,7 @@
 mazarinades:   # P160, 02-sources row 389
   adapter: Nabu::Adapters::Mazarinades
   adopted: "2026-11-05"
+  text_quality: raw-ocr   # Kraken OCR of period type; only first pages hand-corrected, a few full transcriptions (mixed)
   axes: [romance]
   wired: true    # first sync verified 2026-11-06, exactly as censused at 84f319b9: 3,080
   #               discovered = 3,067 docs / 40,883 page passages + 13 quarantined (malformed

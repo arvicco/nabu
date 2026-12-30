@@ -1,6 +1,7 @@
 bibyeonsa:
   adapter: Nabu::Adapters::Bibyeonsa
   adopted: "2026-08-18"
+  text_quality: edited   # NIKH's database edition of the Bibyeonsa register, structured XML from the institute
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [korean]   # P78-3: the goryeosa family — the state council's daily register
   wired: true     # P78-3 first sync owner-verified (273 docs / 93,528 passages); flipped 2026-08-19 (owner: 'wire everything on')

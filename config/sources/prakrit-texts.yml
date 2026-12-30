@@ -1,6 +1,7 @@
 prakrit-texts:   # P118-3
   adapter: Nabu::Adapters::PrakritTexts
   adopted: "2026-10-11"
+  text_quality: edited   # Prakrit Digital Texts Project TEI editions (Ollett)
   axes: [indic]
   wired: true    # first sync verified 2026-10-11: 22 docs / 27,124 passages, 1 honest quarantine (malformed upstream)
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,

@@ -6,6 +6,7 @@
 open-etruscan:
   adapter: Nabu::Adapters::OpenEtruscan
   adopted: "2026-07-18"
+  text_quality: edited   # scholarly Etruscan corpus mostly from Larth; ~29% CIE extractions (OCR-failed rows skipped)
   axes: [epigraphy, italic]
   siblings: ["-en"]  # P34-0 (was P29-0/P30 frozen): literal tail — no upstream id ends in -en
   wired: true # flipped 2026-07-18 (owner order: all pre-P30 sources on, riding the P30 PR)

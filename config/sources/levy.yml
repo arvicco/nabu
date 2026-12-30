@@ -1,6 +1,7 @@
 levy:   # 02-sources row 981
   adapter: Nabu::Adapters::Levy
   adopted: "2026-12-28"
+  text_quality: machine-read   # Itkin's digital edition read from page images by a language model, not fully proofread
   axes: [hebrew]
   wired: true
                  # EXPECT 2 dictionary docs → levy-talmudim 19,503 entries

@@ -1,6 +1,7 @@
 socinian-letters:   # P160, 02-sources row 390
   adapter: Nabu::Adapters::SocinianLetters
   adopted: "2026-11-05"
+  text_quality: edited   # scholarly digital edition of Socinian correspondence with editors' commentary
   axes: [romance]
   wired: true    # first sync verified 2026-11-06, exactly as censused at 5d91807:
                  # 1,869 docs / 18,067 passages, 0 errored; 348 metadata-only

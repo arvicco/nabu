@@ -1,6 +1,7 @@
 wenhai:   # P156, 02-sources row 378
   adapter: Nabu::Adapters::Wenhai
   adopted: "2026-11-04"
+  text_quality: edited   # Beaudouin's Digital Wenhai built from West's transcription, checked against the facsimile
   axes: [sinitic]   # the Wenhai is a rhyme dictionary on the Chinese model (fanqie spelling,
                     # tone-rhyme order) — the Sinologist's phonology instruments (Baxter-Sagart,
                     # the Qieyun database) are its comparanda; no Tangut desk exists

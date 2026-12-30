@@ -1,6 +1,7 @@
 wiktionary-la:
   adapter: Nabu::Adapters::WiktionaryLa
   adopted: "2026-12-13"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [classical]
   wired: true    # first sync verified 2026-12-13. until the first sync is verified.

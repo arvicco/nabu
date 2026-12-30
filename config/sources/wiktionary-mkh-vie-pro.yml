@@ -1,6 +1,7 @@
 wiktionary-mkh-vie-pro:   # 02-sources row 782
   adapter: Nabu::Adapters::WiktionaryMkhViePro
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, sea]
   wired: true   # until the first sync is verified.

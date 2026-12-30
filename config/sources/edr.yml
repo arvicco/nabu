@@ -1,6 +1,7 @@
 edr:   # P46-4
   adapter: Nabu::Adapters::Edr
   adopted: "2026-07-26"
+  text_quality: edited   # Epigraphic Database Roma: curated EpiDoc records of the inscriptions of ancient Italy
   # P47 D47-g (owner ruling 2026-07-28): 596K passages of damaged Latin
   # inscriptions — the fragment desk's biggest constituency by far.
   fuzzy_index: true

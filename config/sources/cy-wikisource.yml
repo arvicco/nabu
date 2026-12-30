@@ -1,6 +1,7 @@
 cy-wikisource:   # P140, 02-sources row 298
   adapter: Nabu::Adapters::CyWikisource
   adopted: "2026-10-21"
+  text_quality: transcribed   # Welsh Wikisource transcriptions from scans of printed books; proofread status not recorded
   axes: [celtic]
   wired: true    # first sync verified 2026-10-21: 321 docs / 40,126 passages, 0 quarantined (the lane census exactly)
   sync_policy: manual

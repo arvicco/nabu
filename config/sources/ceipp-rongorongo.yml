@@ -1,6 +1,7 @@
 ceipp-rongorongo:   # 02-sources row 428
   adapter: Nabu::Adapters::CeippRongorongo
   adopted: "2026-11-21"
+  text_quality: edited   # scholarly encoding of the rongorongo inscriptions as sign codes
   axes: [epigraphy, pacific]   # epigraphy for the artifact grain; pacific joined
   #                              2026-11-21 when the desk was minted with niupepa
   wired: true    # first sync verified 2026-11-21: +25 docs / 314 passages / 0 errored —

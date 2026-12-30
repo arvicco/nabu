@@ -1,6 +1,7 @@
 atmo:   # P107-4
   adapter: Nabu::Adapters::Atmo
   adopted: "2026-09-28"
+  text_quality: edited   # Lund project's line-by-line TEI transcripts of Eastern Turki manuscripts
   kind: source
   axes: [turkic]
   wired: true   # first sync verified 2026-09-28 (15 published transcripts / 4,934 lines; commented-out index entries censused)

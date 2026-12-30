@@ -1,6 +1,7 @@
 cbeta:
   adapter: Nabu::Adapters::Cbeta
   adopted: "2026-07-20"
+  text_quality: edited   # CBETA curated digital edition of the Chinese Buddhist canon
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [buddhist, sinitic]
   wired: true   # flipped 2026-07-20 (owner order, post-P34 gate: P32+P33 sources on)

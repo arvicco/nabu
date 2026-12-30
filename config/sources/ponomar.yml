@@ -1,6 +1,7 @@
 ponomar:   # 02-sources row 380
   adapter: Nabu::Adapters::Ponomar
   adopted: "2026-11-04"
+  text_quality: transcribed   # Ponomar project's typed Church Slavonic service texts from the printed books
   axes: [slavic]
   wired: true    # first sync verified 2026-11-04: 246 docs / 246 passages, 101 skipped
                  # by rule, 0 errored — exactly the adapter census (347 files = 246 + 101).

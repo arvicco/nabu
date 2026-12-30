@@ -1,6 +1,7 @@
 liv4ever:
   adapter: Nabu::Adapters::Liv4ever
   adopted: "2026-12-23"
+  text_quality: edited   # Livonian parallel corpus compiled by Univ. Tartu and the Livonian Institute
   axes: [baltic, uralic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: manual

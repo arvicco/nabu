@@ -1,6 +1,7 @@
 ogham:
   adapter: Nabu::Adapters::Ogham
   adopted: "2026-07-17"
+  text_quality: edited   # OG(H)AM digital corpus of ogham inscriptions with transliteration layers
   axes: [epigraphy, celtic]
   wired: true    # flipped 2026-07-18 (owner sign-off: 834 docs live; empty-layer quarantine noise = open hotfix; class stays nc pending registry #14)
                    # git clone; CLAUDE.md checklist §6 — bin/nabu sync

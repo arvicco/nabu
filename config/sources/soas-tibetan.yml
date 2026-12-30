@@ -1,6 +1,7 @@
 soas-tibetan:
   adapter: Nabu::Adapters::SoasTibetan
   adopted: "2026-07-28"
+  text_quality: edited   # SOAS annotated corpus with hand-corrected gold segmentation and POS tags
   axes: [tibetan]
   wired: true   # flipped 2026-07-28 (owner ruling "flip them all wired"; first sync verified live: 4 / 991 (exact))
                    # sha-pinned; CLAUDE.md checklist §6: bin/nabu enable

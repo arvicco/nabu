@@ -1,6 +1,7 @@
 shkz:   # P107-3b
   adapter: Nabu::Adapters::Shkz
   adopted: "2026-09-28"
+  text_quality: edited   # Shamsian and Berti's aligned scholarly dataset of the ŠKZ inscription (transliteration and transcription)
   kind: source
   axes: [iranian]
   wired: true   # first sync verified 2026-09-28 (3 version docs / 153 aligned lines)

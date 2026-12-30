@@ -1,6 +1,7 @@
 saenkoromance:
   adapter: Nabu::Adapters::Saenkoromance
   adopted: "2026-11-13"
+  text_quality: edited   # Saenko's annotated Swadesh wordlists, lexibank CLDF scholarly dataset
   axes: [etym, romance]
   wired: true    # first sync 2026-11-13: +465 sets / 5,092 reflexes.
                  # Expected: 465 entries / 5,092 reflex rows (174

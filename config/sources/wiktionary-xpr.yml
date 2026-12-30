@@ -1,6 +1,7 @@
 wiktionary-xpr:   # 02-sources row 721
   adapter: Nabu::Adapters::WiktionaryXpr
   adopted: "2026-12-24"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [iranian]
   wired: true   # first sync verified 2026-12-24: 59 entries

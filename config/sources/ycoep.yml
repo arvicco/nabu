@@ -1,6 +1,7 @@
 ycoep:   # 02-sources row 470
   adapter: Nabu::Adapters::Ycoep
   adopted: "2026-11-29"
+  text_quality: edited   # York-Helsinki Parsed Corpus of Old English Poetry, hand-parsed
   axes: [germanic]
   wired: true    # first sync 2026-11-29: 14 documents / 6,333 passages, 0 errored — exactly the dry parse.
                  # bin/nabu sync ycoep — ONE LLDS GET, 539,616 B (sha256

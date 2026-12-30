@@ -1,6 +1,7 @@
 tamilex-lexicon:
   adapter: Nabu::Adapters::TamilexLexicon
   adopted: "2026-12-26"
+  text_quality: edited   # TAMILEX scholarly lexicon articles by Wilden et al.
   axes: [indic]
   wired: true   # first sync verified 2026-12-26: sparse GitFetch of main
                 # (/lemmaindex.csv + /*/*.xml, about 1 MB of blobs);

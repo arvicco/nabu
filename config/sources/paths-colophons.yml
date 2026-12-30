@@ -1,6 +1,7 @@
 paths-colophons:   # 02-sources row 479
   adapter: Nabu::Adapters::PathsColophons
   adopted: "2026-11-30"
+  text_quality: edited   # PAThs scholarly diplomatic transcriptions of Coptic colophons
   # egyptian: Coptic manuscript colophons (Sahidic and Bohairic, with Greek
   # ones), the donors, copyists and monasteries of the Coptic book.
   axes: [egyptian]

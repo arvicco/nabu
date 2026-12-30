@@ -1,6 +1,7 @@
 hittite-glossed:   # P109-3
   adapter: Nabu::Adapters::HittiteGlossed
   adopted: "2026-09-29"
+  text_quality: edited   # glossed Hittite texts with transliteration, morphological glosses and German translation by scholars
   axes: [hittite]
   wired: true    # first sync 2026-09-29: 7,099 texts / 72,507 passages,
                    # sha pin verified; IBoT 1.30+ card eyeballed (8 lines,

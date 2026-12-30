@@ -1,6 +1,7 @@
 inel-selkup:   # 02-sources row 681
   adapter: Nabu::Adapters::InelSelkup
   adopted: "2026-12-23"
+  text_quality: edited   # INEL corpus: Selkup texts glossed morpheme by morpheme and translated by hand
   axes: [uralic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: frozen   # an immutable repository version; a new release = a re-pin

@@ -1,6 +1,7 @@
 stationers-register:   # P160, 02-sources row 386
   adapter: Nabu::Adapters::StationersRegister
   adopted: "2026-11-05"
+  text_quality: edited   # Arber's transcription corrected against the Registers, enriched with structured editorial data
   axes: [germanic]
   wired: true    # first sync verified 2026-11-06, exactly as censused at 562db001:
                  # 10,453 docs / 26,047 passages, 0 errored, 60 files skipped by

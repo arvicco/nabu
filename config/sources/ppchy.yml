@@ -1,6 +1,7 @@
 ppchy:   # P152, 02-sources row 318
   adapter: Nabu::Adapters::Ppchy
   adopted: "2026-11-02"
+  text_quality: edited   # Penn Parsed Corpus of Historical Yiddish, hand-parsed
   axes: [germanic]
   wired: true   # first sync 2026-11-02 exactly on census (63 docs / 17,861 passages, 1 rule skip); the 1478 Regensburg letter + a court-testimony ?-URN eyeballed; FTS probe green
                  # bin/nabu sync ppchy (a sparse git clone ≈ 5 MB of data/ +

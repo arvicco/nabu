@@ -1,6 +1,7 @@
 africa-pd:   # P124-1, 02-sources row 271
   adapter: Nabu::Adapters::AfricaPd
   adopted: "2026-10-13"
+  text_quality: raw-ocr   # archive.org scans of ten volumes, the archive's uncorrected OCR declared as such
   axes: [africa]
   wired: true    # first sync verified 2026-10-13: 10 docs / 3,536 passages,
                  # 0 errors — exactly the lane census; the Griffith 1913

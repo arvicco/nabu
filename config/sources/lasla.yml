@@ -1,6 +1,7 @@
 lasla:
   adapter: Nabu::Adapters::Lasla
   adopted: "2026-10-21"
+  text_quality: edited   # LASLA's own normalized edition after critical editions, hand-verified lemmatization
   axes: [classical]
   wired: true    # first sync verified 2026-10-21: 242 docs / 95,974 passages, 0 quarantined (the lane census exactly)
                  # 95,974 passages (full-corpus census 2026-10-21)

@@ -1,6 +1,7 @@
 cremma-medieval:   # 02-sources row 727
   adapter: Nabu::Adapters::CremmaMedieval
   adopted: "2026-12-24"
+  text_quality: transcribed   # hand-keyed graphemic page transcriptions of French manuscripts, made as HTR training data
   # romance: Old and Middle French literature, 13th–15th c.
   axes: [romance]
   wired: true   # first sync verified 2026-12-24: 14 documents / 22,843 passages

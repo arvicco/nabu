@@ -1,6 +1,7 @@
 corpus-corporum:
   adapter: Nabu::Adapters::CorpusCorporum
   adopted: "2026-08-19"
+  text_quality: raw-ocr   # Migne PL digitized by OCR from the print, upstream warns of OCR mistakes; correction not stated
   embed_index: true   # P93-4: the semantic-vector literary core
   axes: [classical, romance]  # the croala/digiliblt precedent: the continuum's Latin side
   wired: true   # flipped 2026-08-21 (owner: "wire everything on"; first sync owner-round-verified)

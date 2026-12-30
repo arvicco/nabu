@@ -1,6 +1,7 @@
 ottoman-ocr:   # 02-sources row 459
   adapter: Nabu::Adapters::OttomanOcr
   adopted: "2026-11-28"
+  text_quality: raw-ocr   # uncorrected OCR of 19th-20th c. Ottoman printings by Enes Yilandiloglu
   axes: [turkic, arabic]
   wired: true    # FIRST SYNC LANDED 2026-11-28 exactly as expected (59 / 7,470). EXPECTED FIRST SYNC (dry parse of the pinned clone, 2026-11-28):
                  # bin/nabu sync ottoman-ocr — a sparse clone of data/*.js, the

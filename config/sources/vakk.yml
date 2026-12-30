@@ -1,6 +1,7 @@
 vakk:
   adapter: Nabu::Adapters::Vakk
   adopted: "2026-10-21"
+  text_quality: edited   # University of Tartu Corpus of Old Written Estonian, original spelling, annotated
   axes: [baltic, uralic]
   wired: true    # crawl COMPLETED 2026-10-28 (3,052/3,052 texts held,
                  # ledger empty); first full parse the same day exactly on

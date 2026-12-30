@@ -1,6 +1,7 @@
 dpd:   # P154, 02-sources row 367
   adapter: Nabu::Adapters::Dpd
   adopted: "2026-11-02"
+  text_quality: edited   # Digital Pali Dictionary: born-digital dictionary compiled and maintained by its editors
   axes: [indic, buddhist]
   wired: true   # first sync verified 2026-11-03: 1 dictionary doc / 89,763 entries
   # The Digital Pāḷi Dictionary (Bodhirasa Bhikkhu), the dpd-db release's

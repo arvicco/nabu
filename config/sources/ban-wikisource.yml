@@ -1,6 +1,7 @@
 ban-wikisource:   # P120-2, 02-sources row 262
   adapter: Nabu::Adapters::BanWikisource
   adopted: "2026-10-12"
+  text_quality: transcribed   # Balinese Wikisource lontar transcribed leaf by leaf from photographs; per-page proofread status kept
   axes: [sea]
   wired: true    # first sync verified 2026-10-12: 1,252 docs / 21,491 passages, 0 quarantined (the lane census exactly); gaguritan eyeballed with lontar provenance
   sync_policy: manual

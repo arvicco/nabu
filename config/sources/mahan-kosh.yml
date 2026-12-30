@@ -1,6 +1,7 @@
 mahan-kosh:   # P154, 02-sources row 344
   adapter: Nabu::Adapters::MahanKosh
   adopted: "2026-11-02"
+  text_quality: transcribed   # 1930 Gurmukhi text keyed in a legacy Gurmukhi font, repackaged as JSON by Sikhi.io
   axes: [indic]
   wired: true   # first sync verified 2026-11-03: 1 dictionary doc / 64,218 entries
   # Bhai Kahan Singh Nabha's Gurushabad Ratnakar Mahan Kosh (1930), the

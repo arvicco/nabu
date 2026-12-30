@@ -1,6 +1,7 @@
 ducange:
   adapter: Nabu::Adapters::Ducange
   adopted: "2026-12-13"
+  text_quality: edited   # Ecole nationale des chartes TEI edition of Favre's 1883-1887 Du Cange, structured dictionary database
   axes: [classical, romance]  # the openmgh/corpus-corporum precedent: the continuum's Latin side
   wired: true    # first sync verified 2026-12-13. EXPECT 25 dictionary docs (24 letter files A–Z less J/U → shelf
                  # ducange, 90,388 lat entries; glossaire.tei → shelf ducange-fr,

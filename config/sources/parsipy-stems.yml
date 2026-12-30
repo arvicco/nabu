@@ -1,6 +1,7 @@
 parsipy-stems:
   adapter: Nabu::Adapters::ParsipyStems
   adopted: "2026-12-24"
+  text_quality: edited   # stem-spelling table machine-derived by ParsiPy from the scholarly Parsig Database
   axes: [iranian]
   wired: true   # first sync verified 2026-12-24: 9,717 entries (3,515 + 6,202)
   sync_policy: manual   # pinned to the v0.1 commit

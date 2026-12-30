@@ -1,6 +1,7 @@
 csel:
   adapter: Nabu::Adapters::Csel
   adopted: "2026-12-13"
+  text_quality: raw-ocr   # OGL's machine-corrected OCR of the CSEL prints in EpiDoc; no human correction stated
   axes: [classical]
   siblings: cts  # the dotted-version form — pairs each work with its perseus-latin / perseus-greek editions
   wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of the whole data/ tree through the adapter, clone of

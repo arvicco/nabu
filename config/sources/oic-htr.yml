@@ -1,6 +1,7 @@
 oic-htr:   # 02-sources row 503
   adapter: Nabu::Adapters::OicHtr
   adopted: "2026-12-11"
+  text_quality: raw-ocr   # OICEN-HTR machine transcription of Old Norse-Icelandic manuscripts, no post-correction
   # germanic: the manuscript layer of Old Icelandic/Norse — 373 parchment
   # codices and fragments 1150–1450 beside menota's diplomatic editions and
   # saga-corpus's normalized texts.

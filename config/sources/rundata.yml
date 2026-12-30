@@ -1,6 +1,7 @@
 rundata:
   adapter: Nabu::Adapters::Rundata
   adopted: "2026-07-22"
+  text_quality: edited   # Samnordisk runtextdatabas: scholarly transliterations and normalizations of runic inscriptions
   axes: [germanic, epigraphy]
   siblings: ["-(fvn|rsv|eng|swe)"]  # P40-6: the closed lane-tail set — signum slugs never end in these
   translations: true  # the -eng/-swe translation lanes (fvn/rsv normalisations are layers, always minted)

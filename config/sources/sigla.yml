@@ -1,6 +1,7 @@
 sigla:   # P142, 02-sources row 303
   adapter: Nabu::Adapters::Sigla
   adopted: "2026-10-22"
+  text_quality: edited   # SigLA palaeographical database of Linear A (Salgarella, Castellan)
   axes: [epigraphy, classical]
   wired: true   # awaiting the first real sync (one GET of database.js, ~2.5 MB)
   sync_policy: manual

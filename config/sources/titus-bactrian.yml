@@ -1,6 +1,7 @@
 titus-bactrian:   # 02-sources row 229
   adapter: Nabu::Adapters::TitusBactrian
   adopted: "2026-10-10"
+  text_quality: edited   # TITUS electronic edition of Bactrian documents in the edition's transcription
   axes: [etym, iranian]  # the Eastern Middle Iranian stage of the iranian desk (beside the
                          # Avestan anchor and the Pahlavi books); etym because the Bactrian
                          # forms feed the comparative shelves.

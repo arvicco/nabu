@@ -9,6 +9,7 @@
 rem:
   adapter: Nabu::Adapters::Rem
   adopted: "2026-07-22"
+  text_quality: edited   # Referenzkorpus Mittelhochdeutsch: diplomatic manuscript transcriptions, manually annotated
   axes: [germanic]
   wired: true    # P40: first sync verified 2026-07-22 (360 docs / 290,242 passages; 46 quarantined — gate-eyeball triage), owner-flipped
   tier: core

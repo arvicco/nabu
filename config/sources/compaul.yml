@@ -1,6 +1,7 @@
 compaul:   # 02-sources row 793
   adapter: Nabu::Adapters::Compaul
   adopted: "2026-12-26"
+  text_quality: edited   # ERC COMPAUL project's transcriptions of the Old Latin witnesses of the Pauline letters
   axes: [biblical]
   wired: true   # first sync pending: four GETs (Romans.zip 633,935 B, 1Corinthians.zip
                  # 565,483 B, 2Corinthians.zip 405,077 B, Galatians.zip 281,139 B), seconds.

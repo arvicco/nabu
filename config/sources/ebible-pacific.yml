@@ -1,6 +1,7 @@
 ebible-pacific:   # P154, 02-sources row 336
   adapter: Nabu::Adapters::EbiblePacific
   adopted: "2026-11-02"
+  text_quality: transcribed   # typed-in texts of printed Chamorro (1908) and Pohnpeian (1922) Bible translations, as distributed by eBible
   axes: [biblical, pacific]   # pacific joined 2026-11-21 when the desk was minted
                               # with niupepa — the mission Bibles are the desk's
                               # own persona line

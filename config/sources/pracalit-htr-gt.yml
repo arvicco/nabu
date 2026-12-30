@@ -1,6 +1,7 @@
 pracalit-htr-gt:
   adapter: Nabu::Adapters::PracalitHtrGt
   adopted: "2026-12-27"
+  text_quality: transcribed   # Newar manuscript keyed by hand line by line as HTR ground truth
   # indic: the Himalayan shelf beside DACON, whose Vetāla text (IAST) is
   # very likely the same manuscript.
   axes: [indic]

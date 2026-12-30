@@ -1,6 +1,7 @@
 itkc:
   adapter: Nabu::Adapters::Itkc
   adopted: "2026-08-18"
+  text_quality: edited   # ITKC Korean Classics DB: hanmun works in the institute's punctuated editions
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [korean]
   wired: true     # P78-7 first sync owner-verified (473 docs / 13,185 passages); flipped 2026-08-19 (owner: 'wire everything on')

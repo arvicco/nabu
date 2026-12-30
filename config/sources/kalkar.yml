@@ -1,6 +1,7 @@
 kalkar:
   adapter: Nabu::Adapters::Kalkar
   adopted: "2026-12-13"
+  text_quality: raw-ocr   # Silvennoinen's uncorrected tesseract OCR of the Bergen facsimile, damaged headwords kept
   axes: [germanic]
   wired: true    # first sync verified 2026-12-13. git clone (~35 MB with history). EXPECT 1 dictionary doc →
                  # 45,204 da entries (45,245 records, 41 skipped by rule for no

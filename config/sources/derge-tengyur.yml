@@ -1,6 +1,7 @@
 derge-tengyur:
   adapter: Nabu::Adapters::DergeTengyur
   adopted: "2026-07-28"
+  text_quality: transcribed   # Esukhia's page-and-line transcription of the Derge Tengyur woodblocks
   axes: [tibetan, buddhist]  # P48-1: the canon's commentarial half — same desks
   wired: true   # flipped 2026-07-28 (owner ruling "flip them all wired"; first sync verified live: 3,362 / 897,142)
                  # ~617 MB text / 213 volumes, expect ~3,400+ Toh documents —

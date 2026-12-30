@@ -1,6 +1,7 @@
 erzya-nt-1821:
   adapter: Nabu::Adapters::ErzyaNt1821
   adopted: "2026-12-23"
+  text_quality: transcribed   # 1821-1827 Erzya New Testament keyed by hand from the print by Rimma Averyanova
   axes: [uralic, biblical]
   wired: true   # first sync verified 2026-12-23
                  # emerald/myv_new-testament_1821-1827 cone (~8 MB). EXPECT 28 docs

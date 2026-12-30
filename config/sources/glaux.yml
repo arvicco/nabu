@@ -1,6 +1,7 @@
 glaux:
   adapter: Nabu::Adapters::Glaux
   adopted: "2026-07-24"
+  text_quality: edited   # GLAUx: Greek texts from scholarly editions; annotation mostly automatic, part hand treebanked
   embed_index: true   # P93-4: the semantic-vector literary core
   axes: [classical]
   wired: true    # Owner flip 2026-07-25. First-sync proof 2026-07-24 (the

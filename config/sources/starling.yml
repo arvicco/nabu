@@ -1,6 +1,7 @@
 starling:
   adapter: Nabu::Adapters::Starling
   adopted: "2026-07-15"
+  text_quality: corrected-ocr   # mixed: OCR'd Vasmer (largest) and Pokorny corrected by Lubotsky, beside compiled PIE/Germanic databases
   axes: [etym]
   wired: true    # flipped 2026-07-16 (owner sign-off: synced, piet 3,291 landed incl. 574-b, eyeballed)
                    # 6.2 MB IE.exe zip → five shelves: 2,222 pokorny roots +

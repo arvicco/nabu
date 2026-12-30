@@ -1,6 +1,7 @@
 mcvf-ppchf:
   adapter: Nabu::Adapters::McvfPpchf
   adopted: "2026-12-24"
+  text_quality: edited   # hand-parsed medieval French treebanks with hand-corrected tags
   axes: [romance]
   wired: true   # flipped 2026-12-24 after the verified first sync (a sparse
                 # git clone of the two current corpus directories +

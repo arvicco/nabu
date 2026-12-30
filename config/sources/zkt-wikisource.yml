@@ -1,6 +1,7 @@
 zkt-wikisource:   # 02-sources row 787
   adapter: Nabu::Adapters::ZktWikisource
   adopted: "2026-12-26"
+  text_quality: transcribed   # Khitan inscriptions hand-keyed by Wikisource contributors
   axes: [mongolic]
   wired: true  # flip after the first real sync is verified
   sync_policy: manual

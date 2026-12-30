@@ -1,6 +1,7 @@
 edcs:   # 02-sources row 458
   adapter: Nabu::Adapters::Edcs
   adopted: "2026-11-28"
+  text_quality: edited   # Epigraphik-Datenbank Clauss-Slaby: curated index of Latin inscriptions (SDAM cleaned scrape)
   axes: [epigraphy]
   # The edh/edr epigraphy precedent: damaged Latin inscriptions are the
   # trigram fragment desk's designed constituency, and silver lemmas land

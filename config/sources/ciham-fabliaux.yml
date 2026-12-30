@@ -1,6 +1,7 @@
 ciham-fabliaux:   # 02-sources row 748
   adapter: Nabu::Adapters::CihamFabliaux
   adopted: "2026-12-25"
+  text_quality: transcribed   # hand-keyed graphemic transcriptions of fabliau manuscript pages (CREMMA guidelines)
   axes: [romance]
   wired: true   # first sync verified 2026-12-25: 5 documents / 2,070 passages
   # EXPECT (dry parse of the full tree at master, commit 8df34b4, 2026-12-25): 5 documents

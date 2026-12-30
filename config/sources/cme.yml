@@ -2,6 +2,7 @@
 cme:
   adapter: Nabu::Adapters::Cme
   adopted: "2026-08-23"
+  text_quality: edited   # Corpus of Middle English Prose and Verse: keyed edition texts normalized by the MED editors
   axes: [germanic]
   wired: true    # flipped 2026-08-26 (owner: "wire everything on"; first sync
                    # owner-fired 2026-08-24 — 297 docs / 1,355,279 passages,

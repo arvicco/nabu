@@ -1,6 +1,7 @@
 northperulex:   # 02-sources row 620
   adapter: Nabu::Adapters::Northperulex
   adopted: "2026-12-23"
+  text_quality: edited   # scholarly basic-vocabulary cognate-set database for languages of northern Peru
   axes: [americas, etym]
   wired: true   # first sync 2026-12-23: +3,660 entries / 4,833 reflex rows /
                  # 2 skipped by rule (raw/, analysis/) / 0 errored; probe

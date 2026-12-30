@@ -1,6 +1,7 @@
 prilit:   # P95-1
   adapter: Nabu::Adapters::Prilit
   adopted: "2026-09-03"
+  text_quality: edited   # PriLit scholarly TEI corpus of older Slovenian prose (ZRC SAZU/JSI)
   axes: [slavic]
   wired: true    # P95 gate: first sync owner-verified 2026-09-04 (43 docs /
                  # 8,526 passages, 0 quarantined after the schema-dir discover

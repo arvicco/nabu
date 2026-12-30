@@ -1,6 +1,7 @@
 old-serbian-diac:   # 02-sources row 604
   adapter: Nabu::Adapters::OldSerbianDiac
   adopted: "2026-12-21"
+  text_quality: edited   # UD treebank edited and annotated by hand by Vladimir Polomac
   axes: [slavic]
   wired: true   # first sync verified 2026-12-21: 8 documents / 142 passages
   sync_policy: manual   # a published Zenodo record (2026-03-29); a new version is a new file URL

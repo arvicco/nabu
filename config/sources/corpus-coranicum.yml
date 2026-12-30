@@ -1,6 +1,7 @@
 corpus-coranicum:   # 02-sources row 444
   adapter: Nabu::Adapters::CorpusCoranicum
   adopted: "2026-11-27"
+  text_quality: edited   # Cairo 1924 Qur'an text as the reference text of the BBAW Corpus Coranicum project
   axes: [arabic]
   wired: true    # first sync verified 2026-11-27: 114 documents / 6,236 passages, 3,125 files of other grains skipped by rule, 0 errored — exact on the dry parse
   sync_policy: manual   # the repository is one frozen commit (57cb2b7, 2024-12-20), pinned

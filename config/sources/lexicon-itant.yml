@@ -1,6 +1,7 @@
 lexicon-itant:   # 02-sources row 315
   adapter: Nabu::Adapters::LexiconItant
   adopted: "2026-10-29"
+  text_quality: edited   # DigItAnt project's scholarly dictionary of the languages of ancient Italy
   axes: [italic]
   wired: true    # first sync 2026-10-29 on census (809 entries / 16
                    # lexicons / 6 skipped-by-rule = the 1,301 lime:entry

@@ -1,6 +1,7 @@
 or-wikisource:
   adapter: Nabu::Adapters::OrWikisource
   adopted: "2026-12-28"
+  text_quality: transcribed   # texts keyed by hand by Odia Wikisource volunteers
   # indic: the first Odia text held.
   axes: [indic]
   wired: false   # flip after the first real sync is verified

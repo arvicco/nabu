@@ -1,6 +1,7 @@
 bl-syriac-manuscripts:   # 02-sources row 610
   adapter: Nabu::Adapters::BlSyriacManuscripts
   adopted: "2026-12-23"
+  text_quality: edited   # Syriaca.org's Digital Wright: catalogue records with Wright's Syriac quotations re-keyed
   axes: [syriac]
   wired: true   # first sync verified 2026-12-23
   sync_policy: manual   # an edition project, edited in batches; re-sync on a phase's word

@@ -1,6 +1,7 @@
 shorto-mkcd:
   adapter: Nabu::Adapters::ShortoMkcd
   adopted: "2026-12-25"
+  text_quality: edited   # Mon-Khmer Comparative Dictionary completed by its editors (Sidwell, Cooper, Bauer)
   axes: [sea, etym]
   wired: true   # first sync verified 2026-12-25: 3,001 entries
   # H. L. Shorto, A Mon-Khmer Comparative Dictionary, ed. Paul Sidwell with

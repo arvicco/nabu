@@ -2,6 +2,7 @@
 seal:
   adapter: Nabu::Adapters::Seal
   adopted: "2026-08-30"
+  text_quality: edited   # SEAL scholarly online transliterations of Akkadian literature with translations
   axes: [cuneiform]
   wired: true   # first real sync verified 2026-08-31: 408 docs / 14,953 passages / 3 broken-markup quarantines
   sync_policy: manual

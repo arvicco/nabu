@@ -1,6 +1,7 @@
 ginza:
   adapter: Nabu::Adapters::Ginza
   adopted: "2026-12-27"
+  text_quality: edited   # Burtea's critical edition of the Left Ginza (BBAW 2025) with German translation
   # hebrew: the Aramaic desk — the first edited Classical Mandaic text held.
   axes: [hebrew]
   siblings: ["-de"]  # the German translation beside the Mandaic text, the same Petermann

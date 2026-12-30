@@ -1,6 +1,7 @@
 nytud-uralic:   # 02-sources row 676
   adapter: Nabu::Adapters::NytudUralic
   adopted: "2026-12-23"
+  text_quality: edited   # collectors' folk texts re-transcribed with IPA and translations in a scholarly database
   # uralic: the Uralic desk.
   axes: [uralic]
   wired: true   # first sync verified 2026-12-23

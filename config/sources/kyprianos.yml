@@ -1,6 +1,7 @@
 kyprianos:   # 02-sources row 476
   adapter: Nabu::Adapters::Kyprianos
   adopted: "2026-11-29"
+  text_quality: edited   # Coptic magical texts edited line by line with translations, editors and bibliography (scholarly database)
   # egyptian: the Coptic magical papyri (cop, its dialects) with Demotic and
   # Greek companions; epigraphy: ritual objects at the artifact grain —
   # papyri, ostraca, lead and silver lamellae, incantation bowls — with

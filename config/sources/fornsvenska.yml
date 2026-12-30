@@ -1,6 +1,7 @@
 fornsvenska:
   adapter: Nabu::Adapters::Fornsvenska
   adopted: "2026-08-13"
+  text_quality: transcribed   # Sprakbanken's Old Swedish text bank: texts keyed from printed editions, sentence-annotated
   axes: [germanic]
   wired: true    # P77 first sync owner-verified (155 docs), flipped 2026-08-18 (owner: "wire on all recent sources")
   sync_policy: manual

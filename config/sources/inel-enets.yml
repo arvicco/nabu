@@ -1,6 +1,7 @@
 inel-enets:   # 02-sources row 679
   adapter: Nabu::Adapters::InelEnets
   adopted: "2026-12-23"
+  text_quality: edited   # INEL corpus: field recordings transcribed, glossed and translated by hand by the project
   axes: [uralic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: frozen   # an immutable repository version; a new release = a re-pin

@@ -1,6 +1,7 @@
 divinum-officium:   # 02-sources row 384
   adapter: Nabu::Adapters::DivinumOfficium
   adopted: "2026-11-04"
+  text_quality: transcribed   # Breviary text typed in by L. Kiss from the 1888 Ratisbon edition, collated with later printings, corrected by the project
   axes: [romance]   # the Latin continuum's ecclesiastical register (the croala/corpus-corporum
                     # precedent); no liturgy desk exists
   wired: true    # first sync verified 2026-11-04: 4,003 docs / 26,381 passages, 1,023

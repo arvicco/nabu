@@ -1,6 +1,7 @@
 meloniromance:   # 02-sources row 304
   adapter: Nabu::Adapters::Meloniromance
   adopted: "2026-10-22"
+  text_quality: edited   # expert cognate sets in lexibank CLDF edition (List)
   axes: [etym, romance]
   wired: true    # first sync verified 2026-10-22: 5,419 entries / 15,931 reflex rows, raw/data.tsv skipped by rule
   sync_policy: manual

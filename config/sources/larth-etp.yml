@@ -1,6 +1,7 @@
 larth-etp:
   adapter: Nabu::Adapters::LarthEtp
   adopted: "2026-07-18"
+  text_quality: edited   # Etruscan glossary compiled by the Larth project in the ETP/Wallace scholarly lineage
   axes: [italic]
   wired: true # flipped 2026-07-18 (owner order: all pre-P30 sources on, riding the P30 PR)
                    # (checklist §6: bin/nabu sync larth-etp — one 164,566 B

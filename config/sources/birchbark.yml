@@ -1,6 +1,7 @@
 birchbark:   # 02-sources row 500
   adapter: Nabu::Adapters::Birchbark
   adopted: "2026-12-11"
+  text_quality: edited   # gramoty.ru edition of the Zaliznyak school with editors' brackets
   # slavic: the birchbark letters of Novgorod and the other old Russian
   # towns, 11th–15th c. — the vernacular East Slavic line beside the UD
   # Birchbark treebank and TOROT.

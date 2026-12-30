@@ -1,6 +1,7 @@
 matenagirk:
   adapter: Nabu::Adapters::Matenagirk
   adopted: "2026-12-13"
+  text_quality: raw-ocr   # OCR of printed edition with automatic lemmas, minimal manual proofreading stated
   # classical: the nearest literary lane for late-antique letters — no
   # Caucasus/Armenian desk exists yet (the arak29-bible / armepic note).
   axes: [classical]

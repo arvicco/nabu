@@ -1,6 +1,7 @@
 sdbh:
   adapter: Nabu::Adapters::Sdbh
   adopted: "2026-07-18"
+  text_quality: edited   # Semantic Dictionary of Biblical Hebrew (de Blois, UBS), born-digital editorial lexicon
   axes: [biblical, hebrew]
   wired: true # flipped 2026-07-19 (owner sign-off: Hebrew shelf synced, flip ordered)
                    # GET (FileFetch, sha256-pinned), 7,932 entries / 260,813

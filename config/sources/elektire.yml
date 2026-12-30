@@ -1,6 +1,7 @@
 elektire:   # P117-2, 02-sources row 247
   adapter: Nabu::Adapters::Elektire
   adopted: "2026-10-11"
+  text_quality: transcribed   # Croatian literature e-books (Bulaja/CARNET), text keyed from printed editions not named in the asset
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11: 205 docs / 375,300 passages.
   sync_policy: manual

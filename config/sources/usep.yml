@@ -1,6 +1,7 @@
 usep:   # 02-sources row 465
   adapter: Nabu::Adapters::Usep
   adopted: "2026-11-29"
+  text_quality: edited   # USEP EpiDoc corpus of epigraphy (Brown University)
   axes: [epigraphy, classical]
   siblings: ["-en"]  # record ids end in accession digits/letters (or -mdn) — never -en
   translations: true  # the -en translation siblings (1,561 records)

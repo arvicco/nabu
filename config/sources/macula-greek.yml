@@ -1,6 +1,7 @@
 macula-greek:   # 02-sources row 423
   adapter: Nabu::Adapters::MaculaGreek
   adopted: "2026-11-18"
+  text_quality: edited   # MACULA word-level annotation edition of the SBL Greek New Testament
   axes: [biblical]
   wired: true    # first sync verified 2026-11-18: +27 docs / 7,939 passages / 0 errored,
                  # sha256 exactly the pin, 0 skipped; search probed ("Ἀρχὴ τοῦ εὐαγγελίου

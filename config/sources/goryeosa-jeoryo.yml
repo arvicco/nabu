@@ -1,6 +1,7 @@
 goryeosa-jeoryo:
   adapter: Nabu::Adapters::GoryeosaJeoryo
   adopted: "2026-08-18"
+  text_quality: edited   # National Institute of Korean History's edition of the Goryeosa jeoryo
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [korean]   # P78-3: the goryeosa family — the chronological digest sibling
   wired: true     # P78-3 first sync owner-verified (36 docs / 11,226 passages; the junk-named .jpg salvage-skipped, P78-r4); flipped 2026-08-19 (owner: 'wire everything on')

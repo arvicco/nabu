@@ -1,6 +1,7 @@
 dharma-javanese-texts:   # P92-4
   adapter: Nabu::Adapters::DharmaJavaneseTexts
   adopted: "2026-09-01"
+  text_quality: edited   # DHARMA critical editions and diplomatic transcriptions of Javanese texts
   axes: [sea]
   wired: true    # first sync verified 2026-09-02: 88 docs / 46,108 passages, 7 quarantined
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,

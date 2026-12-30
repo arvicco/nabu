@@ -1,6 +1,7 @@
 robbeetstriangulation:
   adapter: Nabu::Adapters::Robbeetstriangulation
   adopted: "2026-11-27"
+  text_quality: edited   # scholarly cognate-set database (Robbeets et al. 2021), CLDF
   axes: [etym, turkic, mongolic, japonic, korean]
   wired: true    # first sync verified 2026-11-27, exact: 3,173 cognate sets, 2 skipped by rule
                  # EXPECTED FIRST SYNC (full-scale dry parse 2026-11-27 of

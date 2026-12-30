@@ -1,6 +1,7 @@
 field-hexapla:   # 02-sources row 934
   adapter: Nabu::Adapters::FieldHexapla
   adopted: "2026-12-28"
+  text_quality: machine-read   # Field's Hexapla transcribed from scans by a language model; working transcription not fully proofread
   axes: [biblical]
   wired: true
                  # bin/nabu enable field-hexapla, then bin/nabu sync

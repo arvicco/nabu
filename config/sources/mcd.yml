@@ -1,6 +1,7 @@
 mcd:
   adapter: Nabu::Adapters::Mcd
   adopted: "2026-11-13"
+  text_quality: edited   # lexibank CLDF edition of Wang's Proto-Micronesian cognate sets
   axes: [etym]
   wired: true    # first sync 2026-11-13: +1,707 sets / 16,592 reflexes.
                  # Expected: 1,707 entries / 16,592 reflex rows (61

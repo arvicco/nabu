@@ -1,6 +1,7 @@
 proiel:
   adapter: Nabu::Adapters::Proiel
   adopted: "2026-07-04"
+  text_quality: edited   # PROIEL gold dependency treebanks of early Bible translations, morphologically annotated to the token
   embed_index: true   # P93-4: the semantic-vector literary core
   quickstart: true   # the starter shelf (P44-r3c) — a fresh box's default enabled set
   axes: [classical, slavic, germanic]

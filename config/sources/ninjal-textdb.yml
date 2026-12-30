@@ -1,6 +1,7 @@
 ninjal-textdb:   # P156, 02-sources row 379
   adapter: Nabu::Adapters::NinjalTextdb
   adopted: "2026-11-04"
+  text_quality: edited   # NINJAL research transcriptions of Kirishitan materials
   axes: [japonic]
   wired: true    # first sync verified 2026-11-04: 3 docs / 22,105 passages + 32,878
                  # nippo-jisho entries, 0 errored — exactly the lane census (20 datasets

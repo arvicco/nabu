@@ -1,6 +1,7 @@
 tanzil:   # 02-sources row 461
   adapter: Nabu::Adapters::Tanzil
   adopted: "2026-11-28"
+  text_quality: edited   # Tanzil verified Quran text, held byte-verbatim
   axes: [arabic]
   wired: true    # first sync 2026-11-28: 114 documents / 6,236 passages, exact
   sync_policy: manual   # Uthmani version 1.1; a changed text is a reviewable event, never a cadence

@@ -1,6 +1,7 @@
 edl:
   adapter: Nabu::Adapters::Edl
   adopted: "2026-07-14"
+  text_quality: edited   # LiLa linked-data skeleton of de Vaan's etymological dictionary: lemmas and relations curated by the project
   axes: [etym]
   wired: true    # P18-6: same gate (3.9 MB GET → 2,860 staged etymons /
                    # owner sign-off 2026-07-14: synced 2,860 entries / 2,653 edges, eyeballed, flipped.

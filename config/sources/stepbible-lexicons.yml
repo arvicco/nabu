@@ -1,6 +1,7 @@
 stepbible-lexicons:
   adapter: Nabu::Adapters::StepbibleLexicons
   adopted: "2026-12-20"
+  text_quality: edited   # Tyndale House STEPBible brief lexicons, born-digital editorial reference work
   axes: [biblical, hebrew, classical]
   wired: true   # flips after the first real sync is verified: expect 2 dictionaries
                  # (tbesh, tbesg), one entry per H/G row — the dry parse gives the

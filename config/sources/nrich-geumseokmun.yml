@@ -1,6 +1,7 @@
 nrich-geumseokmun:   # 02-sources row 495
   adapter: Nabu::Adapters::NrichGeumseokmun
   adopted: "2026-12-11"
+  text_quality: edited   # NRICH database of inscription readings by scholars with translations
   cjk_index: true   # the CJK bigram substring lane: the readings are Literary Chinese
   # korean: the peninsula's inscriptions from Lelang and the Three Kingdoms to
   # the colonial period; epigraphy: the documentary corpus at the object grain

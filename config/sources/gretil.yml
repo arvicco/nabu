@@ -1,6 +1,7 @@
 gretil:
   adapter: Nabu::Adapters::Gretil
   adopted: "2026-07-08"
+  text_quality: transcribed   # GRETIL texts keyed from named printed editions
   axes: [indic, buddhist]
   wired: true    # OWNER SIGN-OFF 2026-07-08: first real sync fired and eyeballed
                    # ("Enable GRETIL pls, it's synced"). 773 docs / 696,158 passages

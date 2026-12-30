@@ -1,6 +1,7 @@
 perseus-farsilit:   # P95-4
   adapter: Nabu::Adapters::PerseusFarsilit
   adopted: "2026-09-03"
+  text_quality: edited   # Perseus TEI edition of the Divan of Hafez with aligned English
   axes: [iranian]
   translations: true   # the aligned English rides as a parallel doc (ger1 stays out — eng-only house rule)
   wired: true    # P95 gate: first sync owner-verified 2026-09-04 (2 docs /

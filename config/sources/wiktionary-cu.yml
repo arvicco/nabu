@@ -1,6 +1,7 @@
 wiktionary-cu:
   adapter: Nabu::Adapters::WiktionaryCu
   adopted: "2026-07-11"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [slavic]
   wired: true    # OWNER SIGN-OFF 2026-07-11: synced, 4,615 entries; define

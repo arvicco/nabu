@@ -1,6 +1,7 @@
 corpus-thomisticum:   # 02-sources row 728
   adapter: Nabu::Adapters::CorpusThomisticum
   adopted: "2026-12-25"
+  text_quality: edited   # Alarcón's edition of Aquinas from Busa's texts after the Leonine and Parma editions
   axes: [classical, romance]   # the continuum's Latin side, beside corpus-corporum (the croala precedent)
   wired: true   # first sync verified 2026-12-25: 226 documents / 79,967 passages (43 skipped by rule)
                  # apart) in two slices of about 16–20 minutes each (SLICE 320), about

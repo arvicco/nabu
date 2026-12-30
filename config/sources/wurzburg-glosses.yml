@@ -1,6 +1,7 @@
 wurzburg-glosses:
   adapter: Nabu::Adapters::WurzburgGlosses
   adopted: "2026-12-13"
+  text_quality: edited   # digital edition of the Würzburg glosses with editors' footnotes and translation
   axes: [celtic]
   wired: true    # first sync verified 2026-12-13. EXPECT at first sync (dry parse of the full v1.0 file, 2026-12-13):
                  # 133 documents / 3,648 passages (sga 3,511 · lat 137), 0 errors;

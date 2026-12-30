@@ -1,6 +1,7 @@
 manx-texts:   # 02-sources row 498
   adapter: Nabu::Adapters::ManxTexts
   adopted: "2026-12-11"
+  text_quality: transcribed   # Manx texts transcribed by hand chiefly by Rob Teare and others, with editors' spellings
   # celtic: classical Manx Gaelic — the first Manx held, beside Irish and
   # Scottish Gaelic on the Goidelic line.
   axes: [celtic]

@@ -1,6 +1,7 @@
 senie:
   adapter: Nabu::Adapters::Senie
   adopted: "2026-10-21"
+  text_quality: edited   # scholarly line-by-line transcription corpus of early Latvian texts, language-tagged per run
   axes: [baltic, slavic]   # the Balto-Slavic lineage dual-tag (the baltic desk ruling)
   wired: true    # first sync verified 2026-10-21: 183 docs / 48,995 passages, 0 quarantined (the lane census exactly)
   sync_policy: manual

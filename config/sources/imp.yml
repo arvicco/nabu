@@ -1,6 +1,7 @@
 imp:
   adapter: Nabu::Adapters::Imp
   adopted: "2026-07-11"
+  text_quality: corrected-ocr   # IMP digital library of historical Slovene: hand-corrected transcriptions (README), facsimile-linked
   axes: [slavic]
   wired: true    # OWNER SIGN-OFF 2026-07-11: synced, 658 docs / 404,897 passages
                    # (silver annotation, text-only), eyeballed.

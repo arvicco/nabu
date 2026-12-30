@@ -1,6 +1,7 @@
 bokselskap:   # 02-sources row 489
   adapter: Nabu::Adapters::Bokselskap
   adopted: "2026-12-10"
+  text_quality: transcribed   # mixed: bokselskap.no's own proofread transcriptions beside critical editions of NSL and others
   # germanic: Norwegian literature from the medieval law and ballads to the
   # 20th century — the Germanic desk's Norwegian line beside menota's Old
   # Norwegian and memo's Dano-Norwegian novels.

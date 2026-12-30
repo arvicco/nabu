@@ -1,6 +1,7 @@
 georges:
   adapter: Nabu::Adapters::Georges
   adopted: "2026-12-13"
+  text_quality: transcribed   # Zeno.org digitization of Georges' 1913 dictionary in Poliorcetes JSON; digitization method not stated
   axes: [classical]
   wired: true    # first sync verified 2026-12-13. EXPECT 4 dictionary docs (georges_teil1–4.json) → 54,831 lat
                  # entries (13,707 + 13,707 + 13,707 + 13,710), 0 errored,

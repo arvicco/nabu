@@ -1,6 +1,7 @@
 viet-wikisource:
   adapter: Nabu::Adapters::VietWikisource
   adopted: "2026-08-18"
+  text_quality: transcribed   # Wikisource texts; the main work's index states only partial (50%) proofreading
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [sinitic]  # P78-5: the Vietnamese classical shelf — deliberately NO
                    # vietnamese axis (P47-s4 survey ruling: a shelf, not a desk)

@@ -1,6 +1,7 @@
 lexica:
   adapter: Nabu::Adapters::Lexica
   adopted: "2026-07-09"
+  text_quality: edited   # Perseus TEI editions of LSJ and Lewis & Short with resolved citations
   quickstart: true   # the starter shelf (P44-r3c) — a fresh box's default enabled set
   axes: [classical]
   wired: true    # OWNER SIGN-OFF 2026-07-10 ("flip all sources enabled" after

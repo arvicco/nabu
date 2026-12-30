@@ -1,6 +1,7 @@
 bdcamoes:
   adapter: Nabu::Adapters::BdCamoes
   adopted: "2026-08-19"
+  text_quality: transcribed   # works of the Camões IP digital library as plain text of print editions; capture method not stated
   axes: [romance]
   wired: true   # flipped 2026-08-21 (owner: "wire everything on"; first sync owner-round-verified)
   # BDCamões Part I (PORTULAN CLARIN): 127 Portuguese literary works,

@@ -1,6 +1,7 @@
 hgds:
   adapter: Nabu::Adapters::Hgds
   adopted: "2026-12-23"
+  text_quality: edited   # HGDS project's diplomatic transcriptions of Old Hungarian codices from editions, annotated corpus
   axes: [uralic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: manual

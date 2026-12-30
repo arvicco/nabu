@@ -1,6 +1,7 @@
 cntr:   # 02-sources row 429
   adapter: Nabu::Adapters::Cntr
   adopted: "2026-11-21"
+  text_quality: edited   # CNTR's scholarly transcriptions of early Greek NT manuscripts with corrections and restorations
   axes: [biblical]
   wired: true    # first sync verified 2026-11-21: +189 documents / 42,228 passages /
                  # 11 skipped by rule (5 critical texts + 2 class READMEs + 4 root

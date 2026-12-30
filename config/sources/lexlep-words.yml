@@ -1,6 +1,7 @@
 lexlep-words:
   adapter: Nabu::Adapters::LexlepWords
   adopted: "2026-07-18"
+  text_quality: edited   # Lexicon Leponticum etymological lexicon with editors' analysis and commentary
   # P35-0: absent from the D35 draft — mirrors lexlep (two grains of one wiki share their desks)
   axes: [epigraphy, celtic, italic]
   wired: true # flipped 2026-07-18 (owner order: all pre-P30 sources on, riding the P30 PR)

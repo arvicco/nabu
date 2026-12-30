@@ -1,6 +1,7 @@
 corpus-oudnederlands:
   adapter: Nabu::Adapters::CorpusOudnederlands
   adopted: "2026-08-27"
+  text_quality: edited   # INT's Old Dutch corpus with gold-standard lemma and POS
   axes: [germanic]
   wired: true    # P84-7 (owner-fired sync 2026-08-27): synced 89 docs / 5,745
                    # passages, 1 honest quarantine (lex.sal.xml — duplicate

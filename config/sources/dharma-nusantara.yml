@@ -1,6 +1,7 @@
 dharma-nusantara:   # P92-2
   adapter: Nabu::Adapters::DharmaNusantara
   adopted: "2026-09-01"
+  text_quality: edited   # DHARMA project's editions of Nusantara inscriptions
   axes: [sea, epigraphy]
   wired: true    # first sync verified 2026-09-02: 291 docs / 5,893 passages, 19 quarantined (16 lang-less upstream)
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,

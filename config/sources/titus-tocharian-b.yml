@@ -1,6 +1,7 @@
 titus-tocharian-b:   # 02-sources row 224 (the B half)
   adapter: Nabu::Adapters::TitusTocharianB
   adopted: "2026-10-12"
+  text_quality: edited   # TITUS electronic edition with named data entry and editors
   axes: [etym, buddhist]  # the titus-tocharian-a axes: the West Tocharian
                           # manuscripts are Buddhist literature and feed the
                           # comparative shelves.

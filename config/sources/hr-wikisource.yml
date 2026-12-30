@@ -1,6 +1,7 @@
 hr-wikisource:   # P116-2, 02-sources row 234
   adapter: Nabu::Adapters::HrWikisource
   adopted: "2026-10-10"
+  text_quality: transcribed   # Croatian Wikisource transcriptions of premodern Croatian texts from their editions
   axes: [slavic]
   wired: true    # First sync verified 2026-10-10: 1,390 docs / 132,052 passages / 11 skips.
   sync_policy: manual

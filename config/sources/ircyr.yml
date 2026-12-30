@@ -1,6 +1,7 @@
 ircyr:   # 02-sources row 463
   adapter: Nabu::Adapters::Ircyr
   adopted: "2026-11-29"
+  text_quality: edited   # Inscriptions of Roman Cyrenaica EpiDoc edition with Reynolds' translations
   axes: [epigraphy, classical]
   siblings: ["-en", "-it", "-de", "-fr", "-ar"]  # record ids are <series>.<n>[a-z]* — never these tails
   translations: true  # the -en/-it/-de/-fr/-ar translation siblings (English on 2,355 records)

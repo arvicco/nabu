@@ -1,6 +1,7 @@
 skjaervo-khotanese:   # P107-3a
   adapter: Nabu::Adapters::SkjaervoKhotanese
   adopted: "2026-09-28"
+  text_quality: edited   # Skjærvø's catalogue edition of Khotanese manuscripts, revised online edition
   kind: source
   axes: [iranian]
   wired: true   # first sync verified 2026-09-28 (2,357 docs / 14,574 lines; damage-isolated)

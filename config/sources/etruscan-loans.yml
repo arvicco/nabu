@@ -1,6 +1,7 @@
 etruscan-loans:   # 02-sources row 307
   adapter: Nabu::Adapters::EtruscanLoans
   adopted: "2026-10-22"
+  text_quality: edited   # curated loan edges from English Wiktionary's Etruscan etymology categories, a born-digital reference work
   axes: [italic, etym]
   wired: true    # first sync verified 2026-10-22: 199 entries, 69 loan-flagged
                    # eyeball `nabu etym persona` for the 𐌘𐌄𐌓𐌔𐌖 edge, then flip)

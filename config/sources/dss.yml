@@ -1,6 +1,7 @@
 dss:
   adapter: Nabu::Adapters::Dss
   adopted: "2026-07-18"
+  text_quality: edited   # Abegg's scholarly transcriptions and morphological tagging of the scrolls, Text-Fabric edition with text-critical marks
   embed_index: true   # P93-4: the semantic-vector literary core
   axes: [biblical, hebrew]
   wired: true # flipped 2026-07-19 (owner sign-off: Hebrew shelf synced, flip ordered)

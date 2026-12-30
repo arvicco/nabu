@@ -1,6 +1,7 @@
 tipitaka-lk:   # 02-sources row 308
   adapter: Nabu::Adapters::TipitakaLk
   adopted: "2026-10-22"
+  text_quality: transcribed   # Buddha Jayanthi Tripitaka text proofread by tipitaka.lk volunteers; original digitisation method not stated
   axes: [indic, buddhist]
   siblings: ["-si"]   # census claim: no upstream filename ends in -si (285 files, 2026-10-22)
   wired: true    # first sync 2026-10-23 @ 4fe56eb: 563 docs EXACTLY on the census

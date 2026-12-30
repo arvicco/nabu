@@ -1,6 +1,7 @@
 obimd:   # 02-sources row 294
   adapter: Nabu::Adapters::Obimd
   adopted: "2026-10-21"
+  text_quality: edited   # scholarly dataset of oracle-bone inscriptions transcribed glyph by glyph from rubbings
   axes: [sinitic]
   wired: true    # first sync verified 2026-10-21: 10,077 docs / 21,941 passages — the dataset card's own figures exactly
                  # sync obimd — three revision-pinned HF files, ~42 MB —

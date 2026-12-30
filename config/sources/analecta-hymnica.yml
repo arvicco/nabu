@@ -1,6 +1,7 @@
 analecta-hymnica:   # 02-sources row 385
   adapter: Nabu::Adapters::AnalectaHymnica
   adopted: "2026-11-04"
+  text_quality: raw-ocr   # archive.org scans of the volumes, uncorrected machine OCR declared; sigla and numbers garbled
   axes: [classical, romance]   # the Latin-continuum precedent (openmgh, corpus-corporum)
   wired: true    # first sync verified 2026-11-04: 55 docs / 17,211 passages, 0 errored —
                  # exactly the census, after the walk's resume healed one item lost to a

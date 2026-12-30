@@ -1,6 +1,7 @@
 menotec:
   adapter: Nabu::Adapters::Menotec
   adopted: "2026-07-22"
+  text_quality: edited   # Old Norwegian treebanks with gold morphological and syntactic annotation
   axes: [germanic]
   wired: true    # P40: first sync verified 2026-07-22 (7 treebanks / 20,308 sentences), owner-flipped
   # P40-2: Menotec (Old Norwegian treebanks + the Poetic Edda / Codex Regius),

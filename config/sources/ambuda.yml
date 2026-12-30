@@ -1,6 +1,7 @@
 ambuda:   # 02-sources row 496
   adapter: Nabu::Adapters::Ambuda
   adopted: "2026-12-11"
+  text_quality: transcribed   # Sanskrit texts typed or proofread by volunteers from printed editions; mixed, 16 texts unproofed OCR
   # indic: Sanskrit texts in Devanāgarī — the Upaniṣads, the stotra
   # literature, Vedānta manuals, kāvya, Bhāsa's plays and the two epics.
   axes: [indic]

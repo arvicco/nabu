@@ -1,6 +1,7 @@
 krauss-lehnwoerter:   # 02-sources row 982
   adapter: Nabu::Adapters::KraussLehnwoerter
   adopted: "2026-12-28"
+  text_quality: machine-read   # Itkin's digital edition read from printed pages by a language model, not fully proofread
   axes: [hebrew]
   wired: true
                  # EXPECT 1 dictionary doc → 6,329 heb entries, 11,697

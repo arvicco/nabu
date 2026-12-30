@@ -1,6 +1,7 @@
 mqdq:   # 02-sources row 481
   adapter: Nabu::Adapters::Mqdq
   adopted: "2026-11-30"
+  text_quality: edited   # each work transcribed from a named critical edition by the MQDQ project
   # classical: Latin poetry from the archaic hymns to the 7th century —
   # the Republican, Augustan and imperial poets and the late-antique ones.
   axes: [classical]

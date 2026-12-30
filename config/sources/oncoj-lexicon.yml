@@ -1,6 +1,7 @@
 oncoj-lexicon:
   adapter: Nabu::Adapters::OncojLexicon
   adopted: "2026-07-19"
+  text_quality: edited   # ONCOJ dictionary database
   axes: [japonic]
   wired: true   # flipped 2026-07-20 (owner order, post-P34 gate: P32+P33 sources on)
                    # sparse GitFetch (lexicon.xml + README, 3.4 MB, same

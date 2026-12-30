@@ -1,6 +1,7 @@
 corpus-oudfries:
   adapter: Nabu::Adapters::CorpusOudfries
   adopted: "2026-10-27"
+  text_quality: edited   # INT's compiled and annotated Old Frisian corpus
   axes: [germanic]
   wired: true    # first sync 2026-10-27: 177 docs / 14,136 passages EXACTLY on
                    # the census (README.txt the 1 skipped-by-rule; 0 errored),

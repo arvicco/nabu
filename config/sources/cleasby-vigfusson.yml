@@ -1,6 +1,7 @@
 cleasby-vigfusson:   # P153, 02-sources row 322
   adapter: Nabu::Adapters::CleasbyVigfusson
   adopted: "2026-11-02"
+  text_quality: transcribed   # Silvennoinen's JSON edition of the 1874 print; capture of the text not stated
   axes: [germanic]
   wired: true   # first sync 2026-11-02 exactly on census (35,207 entries, 0 errored, 1 rule skip); define abbadis green
                  # (git clone, ~12 MB). EXPECT 1 dictionary doc → 35,207 non entries,

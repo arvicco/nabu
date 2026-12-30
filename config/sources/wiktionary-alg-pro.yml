@@ -1,6 +1,7 @@
 wiktionary-alg-pro:   # 02-sources row 764
   adapter: Nabu::Adapters::WiktionaryAlgPro
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, americas]
   wired: true   # until the first sync is verified.

@@ -1,6 +1,7 @@
 cantigas:   # P55-1, 02-sources row 144
   adapter: Nabu::Adapters::Cantigas
   adopted: "2026-07-31"
+  text_quality: edited   # Littera critical edition of the Galician-Portuguese secular lyric
   kind: source
   axes: [romance]   # the desk's first vernacular VERSE shelf (Galician-Portuguese lyric)
   wired: true    # first sync owner-verified 2026-07-31 (1,676 docs / 34,058 passages)
