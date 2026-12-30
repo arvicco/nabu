@@ -198,6 +198,11 @@ licence), and every screen prints the equivalent `nabu` command.
   indexed, fero's forty most attested spellings were led by forms of
   ferveo, ferio and ferreus, and its participle (lata) had fallen below
   the cut.
+- **The earliest attestations of the commonest lemmas answer inside the
+  card budget.** `lemma sum --lang lat --earliest 5` dates the
+  documents one century at a time from their earliest bound instead of
+  dating all 367,000 first: 1.7 s where it took 2.2–2.7 s, with the
+  same answer.
 - **Common words with few matches rank in a fraction of the time.** A
   search of plain words, one of them very common, with up to 5,000
   matches is ranked by computing the index's own relevance score for
