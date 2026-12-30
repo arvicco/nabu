@@ -396,7 +396,11 @@ and class of the document's primary dated row (`Query::DateBasis`: the row
 `nabu show` renders — document grain, a bound held, composition (a work's
 cited date, `config/work_dates.yml`, before the author-era rows) before
 artifact before attributed before edition before a silver estimate, then the
-earliest) and the century of that row's midpoint, with the signed years
+earliest) and the century of that row's midpoint — "not placed in a
+century" for a document the count by century places in none (a range over
+two centuries, a fragment collection or doubtful work dated only by its
+author's era, a document `config/century_placement.yml` names) — with the
+signed years
 `not_before`/`not_after` beside the span and, when the primary row is not a
 print's, the edition's print year as `edition` — read for the whole page
 at once (two indexed reads), never per hit; an undated document's hit carries
@@ -562,8 +566,10 @@ Contract additions (2026-12-26, all additive — no existing key changed):
 - **Counts** — every non-empty payload carries `counts`: `over` (the
   matches read, at most 2,000), `complete` (whether they are every match),
   `language` and `source` (`[{language|source, passages}]`, most first)
-  and `century` (`[{century, passages}]` in time order, the century of the
-  document's primary date; `null` = undated, last).
+  and `century` (`[{century, passages}]` in time order, the century each
+  line carries — of the document's primary date, or "not placed in a
+  century" as in the `by_century` block, after the centuries; `null` =
+  undated, last).
 - **By century, per million words** — `by_century: true` (a text query;
   composes with `lang`, `license`, `from`/`to`/`century` and `place`, and
   refuses the other filters by name) adds a present-only `by_century`
