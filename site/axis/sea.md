@@ -44,7 +44,7 @@ nabu search WORD --axis sea   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these 27 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 34 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -64,14 +64,21 @@ A source wears every desk it serves — these 27 answer this desk. Holdings are 
 | `su-wikisource` | Sundanese Wikisource | texts | attribution | 78 docs / 8,351 passages |
 | `th-wikisource` | Thai Wikisource | texts | attribution | 92 docs / 11,006 passages |
 | `wiktionary-aav-pro` | Wiktionary Proto-Austroasiatic | dictionary | attribution | 206 entries |
+| `wiktionary-cmc-pro` | Wiktionary Proto-Chamic | dictionary | attribution | not yet synchronized |
+| `wiktionary-hmx-pro` | Wiktionary Proto-Hmong-Mien | dictionary | attribution | not yet synchronized |
 | `wiktionary-kaw` | Wiktionary Old Javanese | dictionary | attribution | 2,348 entries |
 | `wiktionary-map-pro` | Wiktionary Proto-Austronesian | dictionary | attribution | 363 entries |
+| `wiktionary-mkh-ban-pro` | Wiktionary Proto-Bahnaric | dictionary | attribution | not yet synchronized |
 | `wiktionary-mkh-vie-pro` | Wiktionary Proto-Vietic | dictionary | attribution | 149 entries |
 | `wiktionary-obr` | Wiktionary Old Burmese | dictionary | attribution | 11 entries |
 | `wiktionary-okz` | Wiktionary Old Khmer | dictionary | attribution | 510 entries |
 | `wiktionary-omx` | Wiktionary Old Mon | dictionary | attribution | 16 entries |
 | `wiktionary-osn` | Wiktionary Old Sundanese | dictionary | attribution | 191 entries |
+| `wiktionary-phi-pro` | Wiktionary Proto-Philippine | dictionary | attribution | not yet synchronized |
+| `wiktionary-poz-cet-pro` | Wiktionary Proto-Central-Eastern Malayo-Polynesian | dictionary | attribution | not yet synchronized |
+| `wiktionary-poz-mcm-pro` | Wiktionary Proto-Malayo-Chamic | dictionary | attribution | not yet synchronized |
 | `wiktionary-poz-mly-pro` | Wiktionary Proto-Malayic | dictionary | attribution | 298 entries |
+| `wiktionary-poz-msa-pro` | Wiktionary Proto-Malayo-Sumbawan | dictionary | attribution | not yet synchronized |
 | `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian | dictionary | attribution | 741 entries |
 | `wiktionary-pyx` | Wiktionary Pyu | dictionary | attribution | 17 entries |
 | `wiktionary-tai-pro` | Wiktionary Proto-Tai | dictionary | attribution | 163 entries |

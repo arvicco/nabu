@@ -58,7 +58,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 61 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 64 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -78,6 +78,7 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `gretil-lemmas` | GRETIL lemmatized | feature module | nc | lemma layer — automatic lemmas on the GRETIL Sanskrit texts |
 | `gu-wikisource` | Gujarati Wikisource | texts | attribution | 207 docs / 1,462 passages |
 | `kannada-texts` | Kannada Digital Texts Project | texts | attribution | 20 docs / 19,616 passages |
+| `madras-lexicon` | Tamil Lexicon of the University of Madras | dictionary | nc | not yet synchronized |
 | `madurai` | Project Madurai | texts | attribution | 755 docs / 1,214,683 passages |
 | `mahan-kosh` | Mahan Kosh (Bhai Kahan Singh Nabha, 1930) — the Gurmukhi text, Sikhi.io JSON packaging | dictionary | attribution | 64,218 entries |
 | `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | texts | nc | 16,172 docs / 3,381,310 passages |
@@ -111,7 +112,9 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `vedaweb` | VedaWeb — the Rigveda with the University of Zurich morphological annotation (Cologne Center for eHumanities) | texts | attribution | 1,028 docs / 10,552 passages |
 | `vedic-prose-corpus` | Vedic Prose Corpus — Hellwig, Sellmer and Amano, with automatic lemmas | texts | nc | 115 docs / 411,325 passages |
 | `wiktionary-dra-pro` | Wiktionary Proto-Dravidian | dictionary | attribution | 389 entries |
+| `wiktionary-dra-sdo-pro` | Wiktionary Proto-South Dravidian I | dictionary | attribution | not yet synchronized |
 | `wiktionary-dv` | Wiktionary Dhivehi | dictionary | attribution | 2,047 entries |
+| `wiktionary-inc-pro` | Wiktionary Proto-Indo-Aryan | dictionary | attribution | not yet synchronized |
 | `wiktionary-kn` | Wiktionary Kannada | dictionary | attribution | 2,741 entries |
 | `wiktionary-ml` | Wiktionary Malayalam | dictionary | attribution | 11,505 entries |
 | `wiktionary-new` | Wiktionary Newar | dictionary | attribution | 434 entries |

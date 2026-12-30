@@ -56,7 +56,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these eleven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twelve answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -66,6 +66,7 @@ A source wears every desk it serves — these eleven answer this desk. Holdings 
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | tablets | attribution | 25,287 docs / 433,762 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `wiktionary-hit` | Wiktionary Hittite | dictionary | attribution | 481 entries |
+| `wiktionary-ine-ana-pro` | Wiktionary Proto-Anatolian | dictionary | attribution | not yet synchronized |
 | `wiktionary-xcr` | Wiktionary Carian | dictionary | attribution | 57 entries |
 | `wiktionary-xht` | Wiktionary Hattic | dictionary | attribution | 6 entries |
 | `wiktionary-xlc` | Wiktionary Lycian | dictionary | attribution | 47 entries |

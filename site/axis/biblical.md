@@ -62,7 +62,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 52 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -74,6 +74,7 @@ A source wears every desk it serves — these 52 answer this desk. Holdings are 
 | `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | texts | nc | 39 docs / 23,213 passages |
 | `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | texts | attribution | 456 docs / 215,662 passages |
 | `bridging` | ETCBC bridging | crosswalk module | attribution | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
+| `cherokee-nt` | The Cherokee New Testament | texts | open | not yet synchronized |
 | `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | texts | attribution | 189 docs / 42,228 passages |
 | `compaul` | COMPAUL — the Old Latin witnesses of Romans, 1–2 Corinthians and Galatians | texts | attribution | 112 docs / 19,208 passages |
 | `coptic-scriptorium` | Coptic Scriptorium corpora | texts | nc | 503 docs / 74,829 passages |

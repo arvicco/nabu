@@ -57,7 +57,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these twenty-two answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-three answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -70,6 +70,7 @@ A source wears every desk it serves — these twenty-two answer this desk. Holdi
 | `dsbc` | Digital Sanskrit Buddhist Canon | texts | nc | 427 docs / 162,308 passages |
 | `e84000` | 84000 | texts | nc | 388 docs / 124,223 passages / 56,794 entries |
 | `gretil` | GRETIL — Göttingen Register of Electronic Texts in Indian Languages (TEI corpus) | texts | nc | 784 docs / 750,343 passages |
+| `kabc-bj` | Korean Buddhist collected works 韓國佛敎全書 | texts | research_private | not yet synchronized |
 | `late-han-transcriptions` | Baley, Chinese Transcription of Buddhist Terms in the Late Hàn Dynasty | dictionary | attribution | 644 entries |
 | `lotsawa-house` | Lotsawa House — Tibetan Buddhist texts and translations | texts | nc | 6,388 docs / 413,067 passages |
 | `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | texts | nc | 16,172 docs / 3,381,310 passages |

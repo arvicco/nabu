@@ -32,7 +32,7 @@ nabu search WORD --axis pacific   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these seven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twelve answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -40,9 +40,14 @@ A source wears every desk it serves — these seven answer this desk. Holdings a
 | `ebible-pacific` | eBible.org Pacific Bibles | texts | open | 100 docs / 48,762 passages |
 | `niupepa` | Niupepa — Māori Newspapers 1842–1932 (New Zealand Digital Library, University of Waikato) | texts | research_private | 1,465 docs / 14,816 passages |
 | `wiktionary-map-pro` | Wiktionary Proto-Austronesian | dictionary | attribution | 363 entries |
+| `wiktionary-poz-cet-pro` | Wiktionary Proto-Central-Eastern Malayo-Polynesian | dictionary | attribution | not yet synchronized |
+| `wiktionary-poz-mic-pro` | Wiktionary Proto-Micronesian | dictionary | attribution | not yet synchronized |
 | `wiktionary-poz-oce-pro` | Wiktionary Proto-Oceanic | dictionary | attribution | 275 entries |
+| `wiktionary-poz-pep-pro` | Wiktionary Proto-Eastern Polynesian | dictionary | attribution | not yet synchronized |
+| `wiktionary-poz-pnp-pro` | Wiktionary Proto-Nuclear Polynesian | dictionary | attribution | not yet synchronized |
 | `wiktionary-poz-pol-pro` | Wiktionary Proto-Polynesian | dictionary | attribution | 191 entries |
 | `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian | dictionary | attribution | 741 entries |
+| `wiktionary-pqe-pro` | Wiktionary Proto-Eastern Malayo-Polynesian | dictionary | attribution | not yet synchronized |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `mri` 1,465 · `poz-pro` 741 · `map-pro` 363 · `poz-oce-pro` 275 · `poz-pol-pro` 191 · `haw` 66 · `pon` 28 · `rap` 25 · `cha` 6.
 

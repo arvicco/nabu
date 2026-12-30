@@ -38,7 +38,7 @@ nabu search WORD --axis korean   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these fifteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -48,6 +48,7 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 | `goryeosa-jeoryo` | 고려사절요 원문 | texts | attribution | 36 docs / 11,226 passages |
 | `itkc` | 한국고전번역원 고전원문·고전총간 | texts | attribution | 758 docs / 27,371 passages |
 | `itkc-catalog` | ITKC 한국고전종합DB 서지 catalog | feature module | nc | Korean classics catalogue — author lifespans and print years |
+| `kabc-bj` | Korean Buddhist collected works 韓國佛敎全書 | texts | research_private | not yet synchronized |
 | `ko-wikisource-mk` | Middle Korean hangul prints | texts | attribution | 1 docs / 159 passages |
 | `nrich-geumseokmun` | 한국금석문 | texts | attribution | 12,479 docs / 248,490 passages |
 | `okhc` | Open Korean Historical Corpus | texts | nc | 1,198,779 docs / 3,542,662 passages |

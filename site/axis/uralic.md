@@ -36,7 +36,7 @@ nabu search WORD --axis uralic   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these 56 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 60 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -64,6 +64,7 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 | `vks` | VKS — Vanhan kirjasuomen korpus, the Corpus of Old Literary Finnish (Kotus, via Kielipankki Korp) | texts | attribution | 134 docs / 73,404 passages |
 | `vnsk` | VNSK — Varhaisnykysuomen korpus, the Corpus of Early Modern Finnish (Kotus, via Kielipankki Korp) | texts | attribution | 783 docs / 376,079 passages |
 | `westoldturkic` | West Old Turkic — Turkic loanwords in Hungarian (Róna-Tas & Berta 2011, CLDF) | dictionary | attribution | 480 entries |
+| `wiktionary-chm-pro` | Wiktionary Proto-Mari | dictionary | attribution | not yet synchronized |
 | `wiktionary-et` | Wiktionary Estonian | dictionary | attribution | 13,549 entries |
 | `wiktionary-hu` | Wiktionary Hungarian | dictionary | attribution | 41,759 entries |
 | `wiktionary-izh` | Wiktionary Ingrian | dictionary | attribution | 9,187 entries |
@@ -76,11 +77,13 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 | `wiktionary-mhr` | Wiktionary Eastern Mari | dictionary | attribution | 1,409 entries |
 | `wiktionary-mns-cen` | Wiktionary Central Mansi | dictionary | attribution | 278 entries |
 | `wiktionary-mns-nor` | Wiktionary Northern Mansi | dictionary | attribution | 1,153 entries |
+| `wiktionary-mns-pro` | Wiktionary Proto-Mansi | dictionary | attribution | not yet synchronized |
 | `wiktionary-mrj` | Wiktionary Western Mari | dictionary | attribution | 189 entries |
 | `wiktionary-myv` | Wiktionary Erzya | dictionary | attribution | 1,071 entries |
 | `wiktionary-nio` | Wiktionary Nganasan | dictionary | attribution | 103 entries |
 | `wiktionary-olo` | Wiktionary Livvi | dictionary | attribution | 615 entries |
 | `wiktionary-se` | Wiktionary Northern Sami | dictionary | attribution | 5,884 entries |
+| `wiktionary-sel-pro` | Wiktionary Proto-Selkup | dictionary | attribution | not yet synchronized |
 | `wiktionary-sjd` | Wiktionary Kildin Sami | dictionary | attribution | 1,549 entries |
 | `wiktionary-sje` | Wiktionary Pite Sami | dictionary | attribution | 531 entries |
 | `wiktionary-sju` | Wiktionary Ume Sami | dictionary | attribution | 191 entries |
@@ -91,6 +94,7 @@ A source wears every desk it serves — these 56 answer this desk. Holdings are 
 | `wiktionary-sms` | Wiktionary Skolt Sami | dictionary | attribution | 635 entries |
 | `wiktionary-udm` | Wiktionary Udmurt | dictionary | attribution | 1,421 entries |
 | `wiktionary-urj-fin-pro` | Wiktionary Proto-Finnic | dictionary | attribution | 3,188 entries |
+| `wiktionary-urj-mdv-pro` | Wiktionary Proto-Mordvinic | dictionary | attribution | not yet synchronized |
 | `wiktionary-urj-pro` | Wiktionary Proto-Uralic | dictionary | attribution | 672 entries |
 | `wiktionary-vep` | Wiktionary Veps | dictionary | attribution | 2,228 entries |
 | `wiktionary-vot` | Wiktionary Votic | dictionary | attribution | 3,588 entries |
