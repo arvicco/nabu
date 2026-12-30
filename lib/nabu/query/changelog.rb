@@ -8,7 +8,7 @@ require_relative "../store/run_findings"
 module Nabu
   module Query
     # `nabu changelog`: what the history ledger recorded of a source's
-    # syncs — the counts on each runs row and, under them, the run's
+    # syncs and rebuild replays — the counts on each runs row and, under them, the run's
     # findings (ledger run_findings: quarantined files with their error,
     # withdrawn documents with their reason, collisions, stages held or
     # deferred). Read from the LEDGER only: it is permanent (local/), so a
@@ -20,12 +20,16 @@ module Nabu
     # of day ever reaches the reader.
     class Changelog
       SYNC = "sync"
+      # A rebuild's replay of a source: listed beside the syncs as a
+      # re-reading, not a change, with what it set aside under it.
+      REPLAY = "rebuild"
       SUCCEEDED = "succeeded"
       # const: how far back from the newest batch row its siblings may have
       # started (a whole `sync --all` runs in one process; a pid the system
       # hands out again days later is another batch)
       BATCH_WINDOW_SECONDS = 48 * 3600
-      COLUMNS = %i[id source_slug status started_at finished_at added updated withdrawn_count errored notes].freeze
+      COLUMNS = %i[id source_slug kind status started_at finished_at added updated withdrawn_count errored
+                   notes].freeze
 
       FAILED = "failed"
       # const: the run-card kinds whose runs sync a source (a load runs its
@@ -50,13 +54,16 @@ module Nabu
 
       def runs? = !@ledger.nil? && @ledger.table_exists?(:runs)
 
-      # The successful syncs of +slug+, newest first.
+      # The successful syncs of +slug+ and the rebuild replays of it, newest
+      # first (#replay? tells them apart).
       def succeeded(slug)
         return [] unless runs?
 
-        sync_runs.where(source_slug: slug, status: SUCCEEDED).exclude(finished_at: nil)
-                 .order(Sequel.desc(:finished_at), Sequel.desc(:id)).select(*COLUMNS).all
+        listed_runs.where(source_slug: slug, status: SUCCEEDED).exclude(finished_at: nil)
+                   .order(Sequel.desc(:finished_at), Sequel.desc(:id)).select(*COLUMNS).all
       end
+
+      def replay?(row) = row[:kind] == REPLAY
 
       # The newest sync row of +slug+, whatever its status.
       def latest(slug)
@@ -65,11 +72,11 @@ module Nabu
         sync_runs.where(source_slug: slug).order(Sequel.desc(:id)).select(*COLUMNS).first
       end
 
-      # One sync row by id (nil when absent or not a sync).
+      # One sync or replay row by id (nil when absent or neither).
       def run(id)
         return nil unless runs?
 
-        sync_runs.where(id: Integer(id)).select(*COLUMNS).first
+        listed_runs.where(id: Integer(id)).select(*COLUMNS).first
       end
 
       # The newest batch: every sync row sharing the pid of the newest sync
@@ -90,9 +97,13 @@ module Nabu
 
       def findings(row) = Store::RunFindings.for_run(@ledger, row[:id])
 
-      # The counts line of one run row.
+      # The counts line of one run row. A replay loads the whole source
+      # into a fresh catalogue, so its "added" is what it re-read.
       def counts_line(row)
-        "#{date(row[:finished_at] || row[:started_at])}  +#{row[:added].to_i} added  " \
+        day = date(row[:finished_at] || row[:started_at])
+        return "#{day}  rebuild replay: #{row[:added].to_i} re-read, #{row[:errored].to_i} quarantined" if replay?(row)
+
+        "#{day}  +#{row[:added].to_i} added  " \
           "~#{row[:updated].to_i} revised  -#{row[:withdrawn_count].to_i} withdrawn"
       end
 
@@ -108,6 +119,11 @@ module Nabu
       def finding_lines(row, indent:)
         list = findings(row)
         return ["#{indent}#{failure_detail(row)}"] if list.empty? && row[:status] == FAILED
+        # A run whose row counts quarantines it did not name (a replay
+        # before replays kept their findings, a sync before findings were).
+        if list.empty? && row[:errored].to_i.positive?
+          return ["#{indent}#{row[:errored].to_i} quarantined; this run did not record their names"]
+        end
         return ["#{indent}no findings recorded"] if list.empty?
 
         Store::RunFindings.lines(list, indent: indent)
@@ -133,6 +149,8 @@ module Nabu
       private
 
       def sync_runs = @ledger[:runs].where(kind: SYNC)
+
+      def listed_runs = @ledger[:runs].where(kind: [SYNC, REPLAY])
 
       # The log of the newest load/sync card of the row's source whose run
       # spans the row's start; nil when none (or its log is gone).

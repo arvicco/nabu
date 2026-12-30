@@ -965,7 +965,8 @@ library_states(id, state_id, recorded_at, trigger)
    -- axes, links, the fulltext index) is deliberately outside the id: it
    -- names the text a urn resolves to. `nabu changelog SOURCE` lists the
    -- runs rows of that source's successful syncs (added/revised/withdrawn)
-   -- with the newest sync's findings under it (run_findings below)
+   -- and its rebuild replays (re-read/quarantined, labelled "rebuild
+   -- replay") with the newest row's findings under it (run_findings below)
 run_findings(id, run_id, kind[quarantined|collided|held|deferred|withdrawn],
              subject, detail, omitted)
    -- ledger 018: what a SYNC found, by name, beside its runs row — each
@@ -977,8 +978,11 @@ run_findings(id, run_id, kind[quarantined|collided|held|deferred|withdrawn],
    -- per run and kind (Store::RunFindings::CAP), details cut at 300
    -- characters; the rest is one tally row (subject NULL, omitted = N)
    -- read as "… and N more". Writing a run's kind again replaces it,
-   -- never doubles it. Rebuild replays record none. The catalogue's
-   -- provenance journal holds the same quarantines, but it is derived and
+   -- never doubles it. Rebuild replays record theirs as a sync does (they
+   -- recorded none before 2026-12-30; `rake rebuild:replay_findings`
+   -- names the latest rebuild's quarantines from its catalogue's journal,
+   -- written only where the journal holds the row's exact count). The
+   -- catalogue's provenance journal holds the same quarantines, but it is derived and
    -- resets at every rebuild; this is the durable copy, and the only one
    -- `nabu changelog` reads (`--last N`, `--run ID`, and `--batch`: the
    -- newest batch — the sync rows sharing one process id, started within

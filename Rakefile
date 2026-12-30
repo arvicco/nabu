@@ -211,6 +211,29 @@ namespace :rebuild do
     fulltext&.disconnect
     ledger&.disconnect
   end
+
+  desc "Name in the ledger what the latest rebuild's replays quarantined, read from its catalogue's journal " \
+       "(for replays recorded before replays kept their findings; exact counts only; DRY_RUN=1 writes nothing)"
+  task :replay_findings do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/replay_findings"
+
+    config = Nabu::Config.load
+    abort "rebuild:replay_findings — no catalog at #{config.catalog_path}" unless File.file?(config.catalog_path)
+    abort "rebuild:replay_findings — no ledger at #{config.history_path}" unless File.file?(config.history_path)
+    catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+    ledger = Nabu::Store.connect(config.history_path)
+    dry_run = ENV["DRY_RUN"] == "1"
+    report = Nabu::Ops::ReplayFindings.new(ledger: ledger, catalog: catalog).backfill!(dry_run: dry_run)
+    verb = dry_run ? "would name" : "named"
+    report.recorded.each { |slug, count| puts "#{slug}: #{verb} #{count} quarantined" }
+    puts "rebuild:replay_findings — #{verb} the quarantines of #{report.recorded.size} replay(s); " \
+         "#{report.skipped.size} replay(s) left alone (their catalogue's journal does not hold their count)"
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
 end
 
 # The text_normalized diet's reclaim pass (Nabu::Store::TextNormalizedDiet
