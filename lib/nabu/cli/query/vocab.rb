@@ -39,8 +39,13 @@ module Nabu
       With a text QUERY it becomes "plot this word across centuries": how many
       dated documents attest the term in each century. Composes with --lang,
       --license, --from/--to/--century, and --place; counts are per DOCUMENT and
-      bucketed by EARLIEST year (a ranged papyrus lands in its first century), so
-      the footer names how many span more than one century. Most of the corpus is
+      bucketed by EARLIEST year (a papyrus dated 301–500 lands in the 4th century),
+      so the footer names how many span two centuries. A range over two
+      centuries ("I - VI") is counted in no century: it gets a row of its own,
+      "not placed in a century", with the fragment collections, testimonia and
+      doubtful works the TLG canon dates only by their author's era, and the few
+      documents config/century_placement.yml names (a stone whose date is that of
+      an erased earlier text). They stay in the total. Most of the corpus is
       undated (papyri via HGV, Slovene goo300k/IMP carry dates); undated
       documents are simply absent here, never an error. Under --lang, a
       reference work about the language written in another (a grammar,
@@ -293,8 +298,8 @@ module Nabu
         language = options[:lang] && Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
                                                               .language_name(options[:lang])
         print_century(result, language_name: language)
-        say_lane_tier(tier, registry, short: result.buckets.empty?) do |other|
-          Nabu::Query::Century.new(catalog: catalog, fulltext: fulltext).run(**century, tier: other).buckets.any?
+        say_lane_tier(tier, registry, short: result.rows.empty?) do |other|
+          Nabu::Query::Century.new(catalog: catalog, fulltext: fulltext).run(**century, tier: other).rows.any?
         end
         say_window_left_out(license: options[:license], place: options[:place])
       ensure
@@ -309,22 +314,32 @@ module Nabu
             else
               "dated corpus by century"
             end)
-        if result.buckets.empty?
+        rows = result.rows
+        if rows.empty?
           say "  no dated documents match"
           return century_bare_word_hint(result)
         end
 
-        width = result.buckets.map { |bucket| bucket.label.length }.max
-        documents = result.buckets.map { |bucket| century_documents(bucket.documents) }
+        width = rows.map { |bucket| bucket.label.length }.max
+        documents = rows.map { |bucket| century_documents(bucket.documents) }
         doc_width = documents.map(&:length).max
-        result.buckets.zip(documents).each do |bucket, docs|
+        rows.zip(documents).each do |bucket, docs|
           say "  #{bucket.label.ljust(width)}  #{docs}#{century_rate(bucket, doc_width - docs.length)}".rstrip
         end
-        multi = result.multi_century.positive? ? "; #{commafy(result.multi_century)} span multiple centuries" : ""
-        say "  #{commafy(result.total_documents)} dated documents (bucketed by earliest year#{multi})"
+        multi = result.multi_century.positive? ? "; #{commafy(result.multi_century)} span two centuries" : ""
+        say "  #{commafy(result.total_documents)} dated documents (a range counts in its earliest century#{multi})"
+        print_century_unplaced(result.unplaced)
         print_century_reference_works(result.reference_works)
         print_century_year_zero(result.year_zero)
         print_century_rate_basis(result, language_name)
+      end
+
+      # What the "not placed in a century" row holds (Store::CenturyPlacement).
+      def print_century_unplaced(unplaced)
+        return unless unplaced
+
+        say "  not placed in a century: a range over two centuries, a fragment collection, testimonia or " \
+            "doubtful work dated only by its author's era, or a document whose date is another text's"
       end
 
       # The modern reference works about the language left out
@@ -363,12 +378,16 @@ module Nabu
           say "  per million = #{century_counted(result.terms)} ÷ every word of the dated " \
               "#{century_language_scope(language_name)} of the same century#{century_license_scope} × 1,000,000; " \
               "words as the full-text index counts them, a repeat counted each time"
-          if result.buckets.any? { |bucket| bucket.per_million.nil? }
+          if result.rows.any? { |bucket| bucket.per_million.nil? }
             say "  — = no rate: the date window cuts that century, or it holds no counted words"
           end
         when :unbuilt
           say "  per million: not shown — the word counts per century are not built in this library yet; " \
               "they come with the next refresh of its derived tables"
+        when :earlier
+          say "  per million: not shown — the word counts per century were made under the earlier dating rule " \
+              "(every range in its earliest century); they are counted again with the next refresh of the " \
+              "library's derived tables"
         when :phrase
           say "  per million: given for one word or one prefix (στρατηγ* counts every word beginning " \
               "with στρατηγ), not for a phrase or several words"

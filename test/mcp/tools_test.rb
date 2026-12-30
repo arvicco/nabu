@@ -2730,6 +2730,25 @@ module MCP
       refute plain.key?("by_century"), "asked for only"
     end
 
+    # A document dated over six centuries is counted in `not_placed`, never
+    # among the centuries; total_documents holds it.
+    def test_concord_by_century_keeps_the_documents_placed_in_no_century_apart
+      dated = make_document(urn: "urn:d:ind")
+      make_passage(dated, urn: "urn:d:ind:1", text: "ἰνδικτίωνος τρίτης", sequence: 0)
+      @catalog[:document_axes].insert(document_id: dated.id, not_before: 350, not_after: 360, axis_source: "hgv")
+      wide = make_document(urn: "urn:d:wide")
+      make_passage(wide, urn: "urn:d:wide:1", text: "ἰνδικτίωνος", sequence: 0)
+      @catalog[:document_axes].insert(document_id: wide.id, not_before: 1, not_after: 600, axis_source: "hgv")
+      rebuild!
+
+      block = payload(call("nabu_concord", { "query" => "ἰνδικτ*", "by_century" => true })).fetch("by_century")
+      assert_equal [{ "century" => "4th c. CE", "documents" => 1 }], block.fetch("centuries")
+      placed = block.fetch("not_placed")
+      assert_equal ["not placed in a century", 1], placed.values_at("row", "documents")
+      assert_match(/a range over two centuries/, placed.fetch("why"))
+      assert_equal 2, block.fetch("total_documents")
+    end
+
     def test_concord_by_century_says_why_a_rate_is_absent
       doc = make_document(urn: "urn:d:strat")
       make_passage(doc, urn: "urn:d:strat:1", text: "ὁ στρατηγὸς", sequence: 0)

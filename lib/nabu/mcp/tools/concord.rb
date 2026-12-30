@@ -42,6 +42,8 @@ module Nabu
 
       BY_CENTURY_RATE_NOTES = {
         unbuilt: "no rate per million: the word counts per century are not built in this library yet",
+        earlier: "no rate per million: the word counts per century were made under the earlier dating rule " \
+                 "(every range in its earliest century) and are counted again with the next refresh",
         phrase: "no rate per million: it is given for one word or one prefix (word*), not a phrase",
         place: "no rate per million under a place filter: the words are not counted by place"
       }.freeze
@@ -404,16 +406,27 @@ module Nabu
 
       def by_century_payload(result)
         rated = result.rate == :given
-        centuries = result.buckets.map do |bucket|
-          row = { century: bucket.label, documents: bucket.documents }
-          next row unless rated
+        row = lambda do |bucket, key|
+          cell = { key => bucket.label, documents: bucket.documents }
+          next cell unless rated
 
-          row.merge(words: bucket.words, century_words: bucket.denominator,
-                    per_million: bucket.per_million&.round(1))
+          cell.merge(words: bucket.words, century_words: bucket.denominator,
+                     per_million: bucket.per_million&.round(1))
         end
-        block = { centuries: centuries, total_documents: result.total_documents,
+        block = { centuries: result.buckets.map { |bucket| row.call(bucket, :century) },
+                  total_documents: result.total_documents,
                   multi_century: result.multi_century,
-                  dated: "a document counts in the century of its earliest year; undated documents are absent" }
+                  dated: "a document counts in the century of its earliest year, a range of two centuries " \
+                         "in the first; undated documents are absent" }
+        # not_placed: present when dated documents are counted in no
+        # century (Store::CenturyPlacement) — kept out of `centuries`,
+        # counted in total_documents.
+        if (unplaced = result.unplaced)
+          block[:not_placed] = row.call(unplaced, :row).merge(
+            why: "a range over two centuries; a fragment collection, testimonia or doubtful work dated only " \
+                 "by its author's era; or a document whose date is another text's"
+          )
+        end
         # reference_works_left_out: present when a language was given and
         # modern grammars, dictionaries or word lists about it, written in
         # another language, were left out (Query::ReferenceWorks).

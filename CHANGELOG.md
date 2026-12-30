@@ -106,6 +106,27 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Reader faults mended
 
+- **A widely dated text is no longer counted early.** The counts by
+  century (`vocab --by-century`, the concordance's `by_century`, the
+  server's *By century* table) placed a document dated to a range in
+  its earliest century, so a mummy label dated "I – VI" counted among
+  first-century documents and fragment collections carrying only their
+  author's era — Aeschylus' fragments, whose edition quotes Athenagoras;
+  Polybius' fragments; the Greek fragments of Jubilees — put the
+  vocabulary of their later quoting authors centuries before it existed
+  (Χριστιαν* in Greek showed rows before the common era). Now a range
+  over two centuries is counted in no century; so are the works the TLG
+  canon titles as fragments or testimonia or marks spurious or doubtful
+  (with every edition of the same work), and the documents
+  `config/century_placement.yml` names with the source of each ruling (a
+  Corinthian stone whose date is that of an erased Latin dedication, not
+  of the Christian epitaph cut over it). They close the table in a row
+  of their own, "not placed in a century", with their words and rate,
+  and stay in the total; no date is changed and every search finds what
+  it found before. The words per century the rate divides by follow the
+  same rule (`rake builders:century_words`, then `rake
+  builders:century_terms`); until they are counted again the rate is
+  withheld with a line saying why.
 - **Restored text is shown as restored.** An editor's restorations print
   in Leiden brackets wherever a passage is read — `show`, search hits,
   concordance lines and the assistant tools: letters supplied where the

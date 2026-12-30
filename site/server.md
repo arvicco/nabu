@@ -504,7 +504,12 @@ top of the screen; each table carries the numbers the command prints.
 - **By century.** How many dated documents hold a word in each century
   and, for one word or one prefix (στρατηγ*), the words counted and their
   rate per million words of that century in the same language; a link
-  opens the lines in the Concordance.
+  opens the lines in the Concordance. A document counts in the century
+  of its earliest date. One dated over more than two centuries, a
+  fragment collection or doubtful work dated only by its author's era,
+  or a document whose date belongs to another text on the same stone is
+  counted in no century: the last row, *not placed in a century*, holds
+  them, words and rate included, and the total counts them.
 
 An index not built yet in your library is said in a plain line, never
 an empty table. A text's own vocabulary profile against the library

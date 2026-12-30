@@ -539,14 +539,21 @@ Contract additions (2026-12-26, all additive — no existing key changed):
   block, the reading of `vocab --by-century` (`Query::Century`): every
   dated document that attests the query, not only the lines read —
   `centuries` (`[{century, documents}]` in time order; a document counts
-  in the century of its earliest year), `total_documents`,
-  `multi_century`. For one word or one prefix (`στρατηγ*`) each century
+  in the century of its earliest year, a range of two centuries in the
+  first), `total_documents`, `multi_century`, and — present only when
+  some are — `not_placed` (`{row, documents, why}`, with the rate's
+  fields when rated): the dated documents counted in no century, kept
+  out of `centuries` and counted in `total_documents` (a range over two
+  centuries; a fragment collection, testimonia or doubtful work the TLG
+  canon dates only by its author's era; a document
+  `config/century_placement.yml` names). For one word or one prefix (`στρατηγ*`) each century
   also carries `words` (the matching words, a repeat counted each time),
   `century_words` (every word of the dated documents of that century in
   the same language and licence, the precompiled `century_words`) and
   `per_million` (`null` where a date window cuts the century), with the
   basis under `per_million`; otherwise a `note` says why there is no
-  rate (counts not built yet, a phrase, a place filter).
+  rate (counts not built yet or made under the earlier dating rule, a
+  phrase, a place filter).
 - **Consonants and senses** — `fold` and `loans` as on nabu_search.
   `sense` (an id or a sense name, as `nabu sense` takes it) replaces the
   query: the lines whose token cites that dictionary sense (the DCS gold
@@ -1292,8 +1299,8 @@ the query, and — for one word or one prefix (`στρατηγ*`) — the matchi
 words and their rate per million words of the same century and language;
 `lang`, `license`, `from`/`to`/`century`, `place` and `tier` (core,
 print, all) narrow it. The block is the one `nabu_concord` gives beside
-its lines (`centuries`, `total_documents`, `multi_century`, the rate's
-basis). The record carries the equivalent `command` (`nabu vocab URN`,
+its lines (`centuries`, `total_documents`, `multi_century`, `not_placed`,
+the rate's basis). The record carries the equivalent `command` (`nabu vocab URN`,
 `nabu vocab --by-century QUERY --lang grc`).
 
 ### `nabu_person`

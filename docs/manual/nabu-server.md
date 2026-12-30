@@ -824,8 +824,14 @@ has not built yet is said in one plain line.
   dated documents hold a word in each century, and — for one word or one
   prefix (`στρατηγ*`) — the words counted and their rate per million
   words of the dated documents of that century in the same language. A
-  link opens the lines in the Concordance. The command shown is
-  `nabu vocab --by-century` with the same word and filters.
+  link opens the lines in the Concordance. A document counts in the
+  century of its earliest date; one dated over more than two centuries
+  (a papyrus "I – VI"), a fragment collection, testimonia or doubtful
+  work dated only by its author's era, or a document whose date is that
+  of another text on the same object is counted in no century: the last
+  row, *not placed in a century*, holds them, and the total counts them.
+  The command shown is `nabu vocab --by-century` with the same word and
+  filters.
 
 A text's vocabulary profile against the whole library (`bin/nabu vocab
 URN`: its distinctive words and its hapax legomena) is on the Vocabulary
