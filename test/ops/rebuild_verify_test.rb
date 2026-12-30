@@ -510,6 +510,10 @@ module Ops
                                text_normalized: '{"text" => "μηνιν"}')
       doc << Nabu::Passage.new(urn: "u:bad:2", sequence: 1, language: "grc", text: "{restored} word",
                                text_normalized: "{restored} word")
+      # Real raw-OCR text (e-rara 8328808, passage 76): passes the opener
+      # prefilter, is no inspect shape.
+      ocr = "#<J \" 't. Justitia it Junar»\nCAPUT IX.\nDe acquisitione dominii in bona vacanti*\n"
+      doc << Nabu::Passage.new(urn: "u:bad:3", sequence: 2, language: "la", text: ocr, text_normalized: ocr)
       load(@other, [document("u:o", 1), doc])
       census!
       full_run!
