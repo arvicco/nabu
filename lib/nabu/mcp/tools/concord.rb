@@ -353,8 +353,13 @@ module Nabu
       # count, most first; centuries in time order, the undated (nil) last.
       def concord_counts(page)
         counts = page.counts or return nil
-        centuries = counts[:century].sort_by { |index, _n| [index.nil? ? 1 : 0, index || 0] }.map do |index, n|
-          { century: index && Nabu::Timeline.century_label(index), passages: n }
+        # centuries in time order, then the lines of documents placed in no
+        # century (Store::CenturyPlacement::UNPLACED), then the undated
+        last = Store::CenturyPlacement::UNPLACED
+        rank = { nil => 2, last => 1 }
+        order = ->(index) { [rank.fetch(index, 0), index || 0] }
+        centuries = counts[:century].sort_by { |index, _n| order.call(index) }.map do |index, n|
+          { century: Query::DateBasis.placed_label(index), passages: n }
         end
         { over: counts[:over], complete: page.complete, language: concord_by_count(counts[:language], :language),
           century: centuries, source: concord_by_count(counts[:source], :source) }

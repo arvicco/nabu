@@ -296,7 +296,9 @@ module Nabu
       # and a sort: "date" page prints: document grain, a bound held,
       # composition before artifact before attributed before edition before
       # a silver estimate, then the earliest, then the row id); its century
-      # is that row's midpoint (DateBasis.century) — not the lemma card's
+      # is that row's midpoint (DateBasis.century), or "not placed in a
+      # century" for a document the count by century places in none
+      # (DateBasis.placed_century, Store::CenturyPlacement) — not the lemma card's
       # envelope, which reads the whole timeline. The signed bounds ride
       # beside the span (not_before/not_after, negative = BCE, each present
       # when held) for a reader that computes with the years; and when the
@@ -310,6 +312,9 @@ module Nabu
       # (`by_work` true) and the print year rides as `edition`. A
       # translation is never dated by its work. `basis_label` is what a
       # reader is shown for the class (DateBasis.label).
+      # The documents the count by century places in none, read once.
+      def unplaced_ids = @unplaced_ids ||= Store::CenturyPlacement.unplaced_ids(@catalog)
+
       def dates(document_ids)
         primary = DateBasis.primary_rows(@catalog, document_ids)
         printed = document_ids.reject { |id| primary[id] && primary[id][:date_class] != DateBasis::EDITION }
@@ -320,7 +325,9 @@ module Nabu
           klass = row[:date_class] || DateBasis::ARTIFACT
           date = { span: Timeline.format_span(row[:not_before], row[:not_after]), basis: klass,
                    basis_label: DateBasis.label(klass),
-                   century: Timeline.century_label(DateBasis.century(row[:not_before], row[:not_after])) }
+                   century: DateBasis.placed_label(DateBasis.placed_century(row[:not_before], row[:not_after],
+                                                                            document_id: id,
+                                                                            unplaced: unplaced_ids)) }
           date[:not_before] = row[:not_before] if row[:not_before]
           date[:not_after] = row[:not_after] if row[:not_after]
           date[:edition] = editions[id] if editions[id]
