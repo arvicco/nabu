@@ -736,6 +736,13 @@ class DerivationFingerprintTest < Minitest::Test
     assert_empty core_code_naming(/\b(TextQuality|TierList)\b|require_relative\s+["'][^"']*(text_quality|tier_list)/)
   end
 
+  # The reader's screens (`nabu server`) read the catalogue through the
+  # assistant tools (mcp/, out on the same footing) and write no row.
+  def test_the_screens_are_out_of_the_core
+    assert_includes Nabu::DerivationFingerprint::EXCLUDED_DIRS, "ui"
+    assert_empty core_code_naming(%r{\bUI::|require_relative\s+["'][^"']*\bui/})
+  end
+
   def with_changed_index_file(basename)
     singleton = Nabu::DerivationFingerprint.singleton_class
     original = Nabu::DerivationFingerprint.method(:index_file_digest)
