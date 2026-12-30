@@ -1319,7 +1319,8 @@ module Nabu
                  cjk_merged_hits(cjk, variants, inner_limit: inner_limit, urn: urn,
                                                 index_match: index_match)
                elsif ranked
-                 (words_ranked_hits(variants, inner_limit: inner_limit, index_match: index_match) unless urn) ||
+                 (unseen_matches(variants, filters, index_match: index_match, limit: inner_limit) unless urn) ||
+                   (words_ranked_hits(variants, inner_limit: inner_limit, index_match: index_match) unless urn) ||
                    fts_hits_with_literal_fallback(variants, inner_limit: inner_limit, urn: urn,
                                                             ranked: true, index_match: index_match)
                else
@@ -1408,6 +1409,33 @@ module Nabu
         return [] if ids.empty?
 
         ranked_over(variants, ids, inner_limit).map { |id| { passage_id: id } }
+      end
+
+      # The ranked window when no match is seen: the query's matches, at
+      # most WHOLE_WINDOW of them, read in corpus order and every one left
+      # out by the catalog-side +filters+ — the window's first +limit+
+      # (as many as the ranked window would hold; none of them is shown,
+      # so their order is nobody's). nil when a match is seen, when there
+      # are more, or with no catalog-side filter: the window is ranked.
+      # bm25 counts the holders of every word of its MATCH: "of" (16
+      # million holders on the live index, 2026-12-30) was 2.1 s of the
+      # 2.9 s answer to "Of Mans First Disobedience" in the core library,
+      # whose 1,281 matches are all in the printed books.
+      def unseen_matches(variants, filters, index_match:, limit:)
+        return nil unless filters_active?(filters)
+
+        ids = match_ids(variants, index_match, limit: WHOLE_WINDOW + 1)
+        return nil if ids.size > WHOLE_WINDOW || seen_any?(ids, filters)
+
+        ids.first(limit).map { |id| { passage_id: id } }
+      end
+
+      # Does the catalog keep any of +ids+ under +filters+ (#visible_head's
+      # reading, ID_SLICE at a time)?
+      def seen_any?(ids, filters)
+        ids.each_slice(ID_SLICE).any? do |slice|
+          !id_probe(slice, **filters).get(Sequel[:passages][:id]).nil?
+        end
       end
 
       # +ids+ in the index's bm25 order for +variants+ alone, at most
