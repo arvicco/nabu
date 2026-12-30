@@ -768,6 +768,21 @@ class DerivationFingerprintTest < Minitest::Test
     assert_empty core_code_naming(/\bRunRecorder\b/).grep(%r{\Astore/(loader|dictionary_loader|indexer)})
   end
 
+  # The wiktextract family's code list decides only which split files the
+  # hub's fetch writes; a shelf parses its own split file, which its
+  # canonical identity covers. Held in wiktextract.rb, the list sat in
+  # every shelf's parser closure, so each new shelf dirtied all its
+  # siblings. Outside adapters/, no closure reaches it.
+  def test_the_wiktextract_family_list_is_in_no_shelf_closure
+    rel = "fetch/wiktextract_family.rb"
+    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel
+    files = computer.parser_files(entry(adapter: "Nabu::Adapters::WiktionaryLa"))
+    assert_includes files, adapter_path("wiktextract.rb")
+    refute(files.any? { |file| file.end_with?("/#{rel}") })
+    refute_match(/^\s*FAMILY_CODES\s*=\s*%w/, File.read(adapter_path("wiktextract.rb")))
+    assert_same Nabu::WiktextractFamily::CODES, Nabu::Adapters::Wiktextract::FAMILY_CODES
+  end
+
   def with_changed_index_file(basename)
     singleton = Nabu::DerivationFingerprint.singleton_class
     original = Nabu::DerivationFingerprint.method(:index_file_digest)

@@ -290,6 +290,13 @@ module Nabu
     # rebuild and sync drivers call it, no loader does. Its findings table
     # (store/run_findings.rb) stays IN: both loaders run its collector
     # while they load.
+    #
+    # The wiktextract family's code list (fetch/wiktextract_family.rb) is
+    # fetch-side: it decides only which split files the hub's fetch
+    # writes, and each shelf parses its own split file, which the shelf's
+    # canonical identity covers. Out of the core, and outside adapters/
+    # so no shelf's closure reaches it: a code added for a new shelf
+    # dirties no held shelf (pinned in derivation_fingerprint_test).
     EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion ui] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
       store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
@@ -317,6 +324,7 @@ module Nabu
       text_quality.rb tier_list.rb
       inspected_text.rb store/inspected_text_scan.rb
       store/run_recorder.rb
+      fetch/wiktextract_family.rb
     ]).freeze
 
     # Config DATA read at parse time (input 5's second half): project-root-
