@@ -87,17 +87,19 @@ module Nabu
       # `vocab --by-century`); the dated route the Vocabulary screen's By
       # century tab, the vocabulary tool's own table by century. The
       # person route draws the person records on the People screen, the
-      # kind route the Kinds of text screen (Holdings).
+      # kind route the Kinds of text screen (Holdings). The search and
+      # concordance routes carry the screens' Text choice (quality: the
+      # sources' text-quality labels, comma-joined).
       ENDPOINTS = {
         "search" => ["nabu_search",
-                     %w[query lemma tokens lang source tier from to century place kind limit offset total count
+                     %w[query lemma tokens lang source tier quality from to century place kind limit offset total count
                         exact word gold_only loans within fold sign charset signset max_foreign min_chars
                         radical strokes char_component gloss_lines]],
         "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context roots]],
         "define" => ["nabu_define", %w[lemma lang limit]],
         "char" => ["nabu_char", %w[query as limit offset tone descent]],
         "concord" => ["nabu_concord",
-                      %w[query lemma lang source tier from to century place kind sort limit offset by_century
+                      %w[query lemma lang source tier quality from to century place kind sort limit offset by_century
                          loans fold sense width]],
         "etym" => ["nabu_etym", %w[lemma lang limit expand entry]],
         "lemma" => ["nabu_lemma", %w[lemma language earliest]],

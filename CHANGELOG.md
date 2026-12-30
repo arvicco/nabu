@@ -12,10 +12,11 @@ below is true of the tree on that date.
 
 ### At a glance
 
-- **Nabu Server**, new: a local web front end with 16 screens (Search,
-  Read, Dictionary, Signs, Concordance, Descent, Lemma, Witnesses,
-  Places, People, Languages, Holdings, Statistics, Sign by sign,
-  Vocabulary, Saved sets).
+- **Nabu Server**, new: a local web front end with 16 screens in its
+  menu (Search, Read, Dictionary, Signs, Concordance, Descent, Lemma,
+  Witnesses, Places, People, Languages, Holdings, Statistics, Sign by
+  sign, Vocabulary, Saved sets), and the Kinds of text reached from
+  Holdings.
 - **The assistant (MCP) server** serves 24 tools (14 at 1.9.0).
 - **The registry** holds 824 rows (414 at 1.9.0): 400 sources and 10
   feature modules were added.

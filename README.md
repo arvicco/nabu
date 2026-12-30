@@ -222,15 +222,19 @@ The screens:
   place or destination, counted with their role), with a link into Search
   kept to the place.
 - **People** — every passage naming someone, counted exactly across the
-  name's forms (Κροῖσος finds Κροίσου), with the documents naming them most
-  and the people of that name in the held person records, with their life
-  dates.
+  name's forms (Κροῖσος finds Κροίσου), with the documents naming them most,
+  and the person records of that name (`nabu person`): each record's
+  names, years, dynasty and own fields, the texts it cites (a held one
+  opening in Read) and the catalogue's values naming the person.
 - **Languages** — the held languages, filtered as you type, and each
   language's card: family, line of descent, note, holdings, dictionaries
   and its stages with their dates and documents; every language label
   opens it.
 - **Holdings** — every source under the map's headings with its counts and
-  licence, and each source's card with its documents, each opening in Read.
+  licence, and each source's card with its documents, each opening in Read;
+  from it, the Kinds of text (`nabu kind census`): every class with its
+  documents and sources, a class opening its sources and a search of its
+  texts.
 - **Statistics** — four counts as tables: a lemma's collocates (in the
   same passage, or as word forms within a window, by logDice,
   log-likelihood or mutual information), each opening the passages that
@@ -243,8 +247,10 @@ The screens:
   the cuneiform corpora by its address, read token by token through the
   Oracc Sign List: each sign drawn, named (opening its card on Signs) and
   marked certain, ambiguous (every candidate listed), broken or unknown.
-- **Vocabulary** — four answers in tabs, each list saved as a file: a
+- **Vocabulary** — five answers in tabs, each list saved as a file: a
   text's most distinctive lemmas and those it uses once (`nabu vocab`),
+  the dated library century by century, or a word across it
+  (`nabu vocab --by-century`),
   the passages annotated with a word sense (`nabu sense`), the word runs
   a tradition repeats in a source or a work (`nabu formulas`, up to
   300,000 passages on the page), and your own notes (`nabu note --list`).

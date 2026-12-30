@@ -63,8 +63,8 @@ module Nabu
       # const: the screens a set is saved from, their tools and the
       # arguments of a page's request the command line takes.
       SAVE_SCREENS = {
-        "search" => ["nabu_search", %w[query lemma lang source tier from to century place limit count]],
-        "concord" => ["nabu_concord", %w[query lemma lang source tier from to century sort limit offset]],
+        "search" => ["nabu_search", %w[query lemma lang source tier quality from to century place limit count]],
+        "concord" => ["nabu_concord", %w[query lemma lang source tier quality from to century sort limit offset]],
         "lemma" => ["nabu_lemma", %w[lemma language earliest]]
       }.freeze
 
