@@ -1063,6 +1063,11 @@ end
 
 # (Nabu::Ops::WatchListCheck): any still-watched row whose checked date is
 # over a week old fails the task, named; boards without the section skip.
+# And the watch-sweep probe (Nabu::Ops::WatchSweepCheck): the watch list's
+# newest checked date older than the open phase's adoption date (the
+# loop-state phase's plan header, "ADOPTED <date>") fails, naming each
+# watched row checked before the adoption; a closed phase, no plan doc or
+# no watch list skips, said in one line.
 # And the phase-register freshness probe (Nabu::Ops::PhaseRegisterCheck):
 # the register's newest `## P<N>` row must reach the highest phase merged
 # on the local main branch (git log, offline); no register file skips.
@@ -1103,11 +1108,12 @@ end
 # ladder of a language with held text, fails, named; the other missing
 # stages print one NOTE line. No registry on the box skips.
 namespace :boards do
-  desc "Gate check: register 'Next number' headers vs minted numbers + GH watch-list staleness " \
+  desc "Gate check: register 'Next number' headers vs minted numbers + GH watch-list staleness and sweep " \
        "+ phase-register freshness vs merged phases + incident-row status tokens (stale = exit 1)"
   task :check do
     require_relative "lib/nabu/ops/board_check"
     require_relative "lib/nabu/ops/watch_list_check"
+    require_relative "lib/nabu/ops/watch_sweep_check"
     require_relative "lib/nabu/ops/phase_register_check"
     require_relative "lib/nabu/ops/acquisition_check"
     require_relative "lib/nabu/ops/acquisition_shape_check"
@@ -1128,6 +1134,11 @@ namespace :boards do
 
     watch = Nabu::Ops::WatchListCheck.new(boards_dir: dir).run
     watch.findings.each { |finding| puts "STALE  watch list #{finding}" }
+
+    # The watch list is swept when a phase opens: its newest checked date
+    # may be no older than the open phase's adoption date.
+    sweep = Nabu::Ops::WatchSweepCheck.new(boards_dir: dir).run
+    sweep.findings.each { |finding| puts "STALE  watch sweep #{finding}" }
 
     phases = Nabu::Ops::PhaseRegisterCheck.new(
       register_path: File.join(dir, Nabu::Ops::PhaseRegisterCheck::FILE), repo: __dir__
@@ -1246,6 +1257,7 @@ namespace :boards do
     failures = []
     failures << "#{report.findings.size} stale register header(s)" unless report.clean?
     failures << "#{watch.findings.size} stale GH watch row(s)" unless watch.clean?
+    failures << "GH watch list not swept since the phase's adoption" unless sweep.clean?
     failures << "phase register behind the merged phases" unless phases.clean?
     failures << "#{incidents.findings.size} status-less incident row(s)" unless incidents.clean?
     failures << "#{decisions.findings.size} parked ruled decision row(s)" unless decisions.clean?
@@ -1267,6 +1279,12 @@ namespace :boards do
     else
       puts "boards:check — #{watch.rows} GH watch row(s) checked within " \
            "#{Nabu::Ops::WatchListCheck::MAX_AGE_DAYS} days"
+    end
+    if sweep.skipped
+      puts "boards:check — watch sweep probe skipped (#{sweep.reason})"
+    else
+      puts "boards:check — GH watch list swept since P#{sweep.phase}'s adoption " \
+           "(newest checked #{sweep.newest.iso8601}, adopted #{sweep.adopted.iso8601})"
     end
     if phases.skipped
       puts "boards:check — no #{Nabu::Ops::PhaseRegisterCheck::FILE} on the boards; phase-register probe skipped"
