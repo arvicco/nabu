@@ -261,6 +261,7 @@ module Nabu
       # `nabu vocab --by-century WORD` with the filters it composes with
       # (the arguments the tool accepts beside by_century), never the
       # concordance's lines.
+      # const: the vocab command's filter arguments — code, not a corpus census
       CENTURY_TABLE_ARGS = %w[query lang license from to century place tier].freeze
 
       def self.century_table?(tool, arguments)

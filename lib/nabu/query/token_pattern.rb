@@ -63,6 +63,7 @@ module Nabu
       MAX_POSITIONS = 6
 
       # The word attributes (the feature names follow).
+      # const: the notation's attribute names — code, not a corpus census
       WORD_ATTRIBUTES = %w[word lemma pos tag].freeze
       ATTRIBUTE_ALIASES = { "form" => "word" }.freeze
 

@@ -67,9 +67,11 @@ module Nabu
       # of a book) with their +part_kind+ ("song").
       Inside = Data.define(:source, :urn, :title, :language, :passages, :part_kind, :parts)
       # Documents listed per source on the card, those holding most first.
+      # const: a render ceiling of the card — a UX bound, not a corpus claim
       INSIDE_PER_SOURCE = 20
       # A language with more live passages than this lists no documents
       # inside others on its card (the walk is bounded by the language).
+      # const: a statement-size bound on the walk, not a census
       INSIDE_SCAN_CEILING = 200_000
 
       def initialize(catalog:, fulltext: nil)
