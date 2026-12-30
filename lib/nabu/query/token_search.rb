@@ -136,6 +136,7 @@ module Nabu
       private
 
       def prepare(text, lang:, source:)
+        @anchor_ids = nil
         @incomplete_hint = nil
         @read_by = nil
         raise Nabu::Error, "a token pattern needs a language or a source to walk (--lang or --source)" unless
@@ -212,27 +213,40 @@ module Nabu
       # The lemma of +lemmas+ with the fewest passages in the index (in
       # +lang+), or nil when there is none or the index lists none of them.
       def rarest_anchor(lemmas, lang)
-        counted = lemmas.uniq.map { |lemma| [lemma, anchor_rows(lemma, lang).select(:passage_id).distinct.count] }
-        lemma, count = counted.min_by { |_, size| size }
-        lemma if count&.positive?
+        lemma, ids = lemmas.uniq.map { |name| [name, anchor_ids(name, lang)] }.min_by { |_, found| found.size }
+        lemma if ids && !ids.empty?
       end
 
-      # The lemma index rows of +lemma+ (in +lang+'s stored codes): its
-      # folded keys, and the same keys with a homograph number after them
-      # (PROIEL's volo#1, εἰμί#1 — the range "key#" up to "key$").
-      def anchor_rows(lemma, lang)
-        variants = LemmaKeys.query_variants(lemma)
-        numbered = variants.reject { |key| key.include?("#") }.map do |key|
-          Sequel.&(Sequel[:lemma_folded] >= "#{key}#", Sequel[:lemma_folded] < "#{key}$")
+      # The passages the lemma index lists for +lemma+ (in +lang+'s stored
+      # codes), sorted, read once per run: its folded keys, and the same
+      # keys with a homograph number after them (PROIEL's volo#1, εἰμί#1 —
+      # the range "key#" up to "key$"). Each is its own read on the
+      # postings index (lemma_folded first): OR-ed together under the
+      # language test, the planner took the language index instead and
+      # scanned a language's every row. The numbered range is read without
+      # the language test (its rows are few) and kept to the language here.
+      def anchor_ids(lemma, lang)
+        @anchor_ids ||= {}
+        @anchor_ids[[lemma, lang]] ||= begin
+          table = @fulltext[Store::Indexer::LEMMA_TABLE]
+          languages = (LanguageAliases.variants(lang) if lang)
+          variants = LemmaKeys.query_variants(lemma)
+          exact = table.where(lemma_folded: variants)
+          exact = exact.where(language: languages) if languages
+          ids = exact.distinct.select_map(:passage_id)
+          variants.reject { |key| key.include?("#") }.each do |key|
+            table.where(Sequel[:lemma_folded] >= "#{key}#").where(Sequel[:lemma_folded] < "#{key}$")
+                 .select_map(%i[passage_id language])
+                 .each { |id, language| ids << id if languages.nil? || languages.include?(language) }
+          end
+          ids.uniq.sort
         end
-        dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(Sequel.|({ lemma_folded: variants }, *numbered))
-        lang ? dataset.where(language: LanguageAliases.variants(lang)) : dataset
       end
 
       # The anchor's passages in passage order, kept to +source+'s
       # documents when one is named, TOKEN_SLICE at a time.
       def anchored_slices(lemma, lang, source, &)
-        ids = anchor_rows(lemma, lang).distinct.select_map(:passage_id).sort
+        ids = anchor_ids(lemma, lang)
         return ids.each_slice(@token_slice, &) unless source
 
         documents = @catalog[:documents].join(:sources, id: :source_id).where(Sequel[:sources][:slug] => source)
