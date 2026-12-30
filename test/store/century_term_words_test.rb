@@ -132,6 +132,33 @@ module Store
       assert_equal 99, answers.first.buckets.first.words
     end
 
+    # The commonest terms are answered from the table under the default
+    # tier too (the command line's core tier leaves the printed books
+    # out): the rows name their source, so the tier's sources are read
+    # and the others left out — the question-time answer, with no count
+    # at question time (a tampered row shows).
+    def test_a_narrowing_tier_is_answered_from_the_table
+      corpus
+      index!
+      build!
+      tiers = %w[core print all].to_h do |tier|
+        [tier, Nabu::Query::TierScope.resolve(tier: tier, print_slugs: ["q"])]
+      end
+      run = lambda do |query, lang, tier|
+        century = Nabu::Query::Century.new(catalog: @catalog, fulltext: @fulltext)
+        century.run(query: query, lang: lang, tier: tiers.fetch(tier))
+      end
+      ahead = QUERIES.product(tiers.keys).map { |(query, lang), tier| run.call(query, lang, tier) }
+      @catalog[Nabu::Store::CenturyTermWords::TERMS_TABLE].delete
+      asked = QUERIES.product(tiers.keys).map { |(query, lang), tier| run.call(query, lang, tier) }
+      assert_equal asked, ahead
+      build!
+      table = @catalog[Nabu::Store::CenturyTermWords::TABLE]
+      table.where(term: "και", same_language: 1, century: -2).update(words: 99)
+      assert_equal 99, run.call("καὶ", "grc", "core").buckets.first.words
+      assert_equal(["1st c. CE"], run.call("καὶ", "grc", "print").buckets.map(&:label))
+    end
+
     # A sync that changes nothing re-derives the same century words and
     # leaves the index alone: still current. One that moves a source's
     # index stales the table, and the question-time count answers.

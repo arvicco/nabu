@@ -145,8 +145,10 @@ module Nabu
       # +tier+ (Query::TierScope::Scope, nil = the whole library): the
       # dated documents counted, and the words the rate divides by, are
       # the tier's — a document's tier is its source's. The terms counted
-      # ahead (Store::CenturyTermWords) are read whole, so under a tier
-      # that narrows anything the word is counted at question time.
+      # ahead (Store::CenturyTermWords) keep their rows per source, so
+      # under a tier that narrows the tier's sources are read from the
+      # table and the others left out (#sources_ahead); a table without
+      # its source column is not read under a tier.
       #
       # +lang+ is folded through the reader's alias table
       # (Query::LanguageAliases), as search folds it: every read below
@@ -164,7 +166,7 @@ module Nabu
 
         terms = word_terms(term)
         rate = rate_status(terms, place: place)
-        if rate == :given && from.nil? && to.nil? && @tier_sources.nil?
+        if rate == :given && from.nil? && to.nil?
           ahead = counted_ahead(term, terms, lang: lang, license: license)
           return left_out(ahead) if ahead
         end
@@ -255,7 +257,7 @@ module Nabu
         return nil unless terms.one? && !terms.first.end_with?("*")
         return nil unless Store::CenturyTermWords.listed(@catalog, terms.first)
         return nil unless counts.same_tokens?(terms)
-        return sources_ahead(query, terms, lang: lang, license: license) unless @references.empty?
+        return sources_ahead(query, terms, lang: lang, license: license) unless @references.empty? && @tier_sources.nil?
 
         unless ahead_answers?(lang)
           by_source = sources_ahead(query, terms, lang: lang, license: license)
@@ -298,17 +300,20 @@ module Nabu
       # their sums are the question-time answer. Nil (counted otherwise)
       # when the moved sources cannot be read apart: a document of no
       # language among them, or an index without its source column.
+      # Under a tier that narrows, the sources outside it are neither read
+      # from the table nor counted now.
       def sources_ahead(query, terms, lang:, license:)
         return nil unless Store::CenturyTermWords.per_source?(@catalog, terms.first)
 
         moved = Store::CenturyTermWords.stale_sources(@catalog) or return nil
-        ids = moved.keys | reference_sources
+        outside = outside_tier
+        ids = (moved.keys | reference_sources) - outside
         languages = lang || moved_holdings(ids) or return nil
         slugs = @catalog[:sources].where(id: ids).select_map(:slug)
         words = counts.document_words_within(terms, sources: slugs, languages: languages,
                                                     same_language: !lang.nil?) or return nil
         buckets, (total, spanning) = Store::CenturyTermWords.read(@catalog, terms.first, lang: lang, license: license,
-                                                                                         except_sources: ids)
+                                                                                         except_sources: ids | outside)
         rows = without_references(moved_rows(words.keys, languages, license: license))
         live = build_result(rows, query, words: words_by_century(rows, words))
         merged = buckets.transform_values { |documents, n| [documents.to_i, n.to_i] }
@@ -416,6 +421,16 @@ module Nabu
         ds.select(axes[:document_id].as(:document_id),
                   axes[:not_before].as(:not_before),
                   axes[:not_after].as(:not_after)).all
+      end
+
+      # The ids of the sources a narrowing tier leaves out ([] without one).
+      def outside_tier
+        mode, ids = @tier_sources
+        case mode
+        when :exclude then ids
+        when :only then @catalog[:sources].exclude(id: ids).select_map(:id)
+        else []
+        end
       end
 
       # [:exclude | :only, source ids] for a tier that narrows, else nil.
