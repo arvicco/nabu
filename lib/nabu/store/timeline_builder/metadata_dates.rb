@@ -111,6 +111,9 @@ module Nabu
           #                                    are medieval; the imprint rides "imprint" — no place)
           "pmh" => :structured, # the volume's title-page year, class "edition" (the laws and
           #                       charters are 7th–13th-century; the imprint rides "imprint")
+          "antwerp-deeds" => :structured, # each deed's day, month and year from upstream's file name
+          #                                 (new style; the year alone where the day is XX);
+          #                                 orig_place Antwerp, the aldermen's town
           "aozora" => :structured, # the index's 初出 first publication (class composition),
           #                          else the 底本 first-edition year (class edition)
           "arak29-bible" => :structured, # the edition year the index heading states (1895, class
