@@ -67,6 +67,9 @@ module Nabu
       # const: the token-record keys the parser families write — code, not a corpus census
       TAG_KEYS = %w[xpos part_of_speech postag pos].freeze
 
+      # PROIEL's homograph number at a lemma's end (volo#1).
+      HOMOGRAPH = /#\d+\z/
+
       # A CoNLL-U range line ("14-15") or empty node ("8.1").
       NON_WORD_ID = /\A\d+[-.]\d+\z/
 
@@ -105,9 +108,27 @@ module Nabu
         @lemmas ||= LemmaKeys.lemmas(@token, @spec)
       end
 
-      # Each lemma's index key (LemmaKeys.fold), as the lemma index stores it.
+      # Each lemma's index key (LemmaKeys.fold), as the lemma index stores
+      # it — and, for a lemma written with a homograph number (PROIEL's
+      # volo#1, εἰμί#1), the key without it, so the bare lemma asks it too.
       def folded_lemmas
-        @folded_lemmas ||= lemmas.map { |lemma| LemmaKeys.fold(lemma, language: @language) }
+        @folded_lemmas ||= lemmas.flat_map do |lemma|
+          [lemma, lemma.sub(HOMOGRAPH, "")].uniq.map { |form| LemmaKeys.fold(form, language: @language) }
+        end.uniq
+      end
+
+      # The word's reference as its treebank stores it: PROIEL/TOROT's
+      # citation_part ("MATT 6.5", "1.1"), else a CoNLL-U MISC Ref=
+      # ("MATT_7.13"); nil when the token carries none.
+      def ref
+        part = @token["citation_part"]
+        return part if part.is_a?(String) && !part.strip.empty?
+
+        @token["misc"].to_s.split("|").each do |pair|
+          key, value = pair.split("=", 2)
+          return value if key == "Ref" && value && !value.empty?
+        end
+        nil
       end
 
       # The UPOS alternatives (class note); [] when the family carries none.

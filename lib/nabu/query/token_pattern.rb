@@ -174,22 +174,24 @@ module Nabu
       Pattern = Data.define(:text, :positions) do
         def size = positions.size
 
-        # A lemma every match must carry: the first plain lemma="…" of a
-        # bracket's top-level conjunction (nil when there is none). The
-        # walk then reads only the passages the lemma index lists.
-        def anchor_lemma
-          positions.each do |position|
+        # The lemmas every match must carry: each plain lemma="…" of a
+        # bracket's top-level conjunction, in pattern order. The walk reads
+        # only the passages the lemma index lists for the rarest of them
+        # (Query::TokenSearch).
+        def anchor_lemmas
+          positions.flat_map do |position|
             node = position.node
             conditions = case node
                          when Condition then [node]
                          when All then node.parts.grep(Condition)
                          else []
                          end
-            found = conditions.find(&:literal_lemma?)
-            return found.value if found
+            conditions.select(&:literal_lemma?).map(&:value)
           end
-          nil
         end
+
+        # The first of #anchor_lemmas, nil when there is none.
+        def anchor_lemma = anchor_lemmas.first
       end
 
       module_function

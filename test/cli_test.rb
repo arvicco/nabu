@@ -7647,7 +7647,8 @@ class CLITest < Minitest::Test
       assert_nil status
       lines = out.lines.grep(/urn:nabu:ud:/)
       assert_equal 2, lines.size
-      assert_match(/⟪faura liugnapraufetum⟫.*urn:nabu:ud:\S+:46931 \[got\]/, lines.first)
+      assert_match(/⟪faura liugnapraufetum⟫.*  MATT_7\.15  urn:nabu:ud:\S+:46931 \[got\]/, lines.first,
+                   "the line names the treebank's reference")
       assert_match(/liugnapraufetum: liugnapraufetus NOUN \S*case=dat/, out, "each matched word's analysis")
       assert_match(/^2 lines \(token pattern/, out)
 
@@ -7658,6 +7659,7 @@ class CLITest < Minitest::Test
       json, = with_config(config) { run_cli(["search", "--tokens", pattern, "--lang", "got", "--json"]) }
       first = JSON.parse(json).fetch("matches").first
       assert_includes first.fetch("snippet"), "⟪faura liugnapraufetum⟫"
+      assert_equal "MATT_7.15", first.fetch("ref")
       assert_equal(%w[ADP NOUN], first.fetch("words").map { |word| word.fetch("pos") })
 
       _out, err, status = with_config(config) { run_cli(["search", "--tokens", '[case="dat"]']) }

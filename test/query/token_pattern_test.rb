@@ -111,6 +111,8 @@ module Query
       assert_nil PATTERN.parse('[lemma="s.*"]').anchor_lemma, "a pattern anchors nothing"
       assert_nil PATTERN.parse('[lemma!="sa"]').anchor_lemma
       assert_nil PATTERN.parse('[case="dat"]').anchor_lemma
+      assert_equal %w[ἐν ἀρχή], PATTERN.parse('[lemma="ἐν"] [lemma="ἀρχή" & case="dat"]').anchor_lemmas,
+                   "every plain lemma is a candidate; the search anchors on the rarest"
     end
   end
 end

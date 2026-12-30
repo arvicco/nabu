@@ -215,8 +215,14 @@ licence), and every screen prints the equivalent `nabu` command.
   adjacent words of one sentence; `--count` totals matches and passages.
   The same query is the assistant's `tokens` argument and the Search
   screen's *a word pattern*; docs/token-query.md tables the keys each
-  treebank family stores. The help no longer says that `--morph` needs
-  `--lemma`.
+  treebank family stores. Each line names the treebank's own reference
+  (`JOHN 1.1`, `MATT_7.15`; `ref` in JSON) before the address. A common
+  lemma in a bracket (`[lemma="ἐν"] [lemma="ἀρχή"] --source proiel`) is
+  found: the walk anchors on the pattern's rarest lemma and keeps it to
+  the named source, where it read 50,000 passages of other sources and
+  answered "no matches"; an empty page now says when the walk stopped;
+  `lemma="εἰμί"` finds PROIEL's numbered `εἰμί#1`. The help no longer says
+  that `--morph` needs `--lemma`.
 - `--lemma` and `--near` combine with `--from`, `--to`, `--century`,
   `--date-basis`, `--place`, `--kind`, `--lect` and `--facet`;
   `--lemma … --sort date` orders hits by date.

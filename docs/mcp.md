@@ -366,8 +366,10 @@ composition sets; any other arg is refused naming the clash):
   features, joined with `&`, `|`, `!` (docs/token-query.md has the
   grammar and the keys each treebank family stores). Needs `lang` or
   `source`. Each match carries `urn`, `language`, `license_class`,
-  `source`, `document`, a `snippet` with the matched words marked ⟪so⟫ and
-  `words` ({form, lemma, pos, tag, morph}, empty fields left out), and a
+  `source`, `document`, a `snippet` with the matched words marked ⟪so⟫,
+  a present-only `ref` (the treebank's own reference: `JOHN 1.1`,
+  `MATT_7.15`) and `words` ({form, lemma, pos, tag, morph}, empty fields
+  left out), and a
   present-only `lemma_tier` on automatic annotation; `count: true` answers
   `{count, passages, complete, note}`; `scan: true` lifts the walk's
   ceiling. An unknown attribute or feature name is refused naming the known

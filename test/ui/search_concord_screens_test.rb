@@ -225,7 +225,7 @@ module UI
       page = out.fetch("page")
       assert_equal "tokens", selected(page, "mode")
       assert_includes page.fetch("text"), "faura liugnapraufetum"
-      assert_includes page.fetch("text"), "liugnapraufetum: liugnapraufetus NOUN"
+      assert_includes page.fetch("text"), "MATT_7.15 — faura: faura ADP; liugnapraufetum: liugnapraufetus NOUN"
       assert_includes page.fetch("text"), "not applied: century"
       assert_includes page.fetch("text"), "nabu search --tokens"
       assert_includes out.fetch("count").fetch("text"), " matches"
