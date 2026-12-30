@@ -27,3 +27,11 @@ files:
       snapshot the regression test verifies.
     whole: true
     trim: none (verbatim served certificate)
+  - path: kabc-dongguk-leaf.pem
+    refetchable: false
+    reason: >-
+      s_client capture (openssl s_client -connect kabc.dongguk.edu:443
+      -showcerts, 2026-12-30), not a GET-able URL; the server sends this
+      leaf alone, and the test pins it with a fixed verification time.
+    whole: true
+    trim: none (verbatim served certificate)

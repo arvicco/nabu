@@ -570,6 +570,11 @@ rows (`holdings.inside`, `passages_inside`).
 - Fetchers retry 502/503/504 and dropped connections; a paced read
   survives one item its upstream cannot serve; a fetch keeps the last
   good copy when an upstream archive arrives empty.
+- A host that sends its certificate without the intermediate that issued
+  it (kabc.dongguk.edu) is reached by a public intermediate kept in
+  `config/certs/`, fetched from the certificate authority's own address
+  and checked against the system roots; verification stays on. The suite
+  turns red 30 days before a kept intermediate expires.
 
 ### Install and packaging
 

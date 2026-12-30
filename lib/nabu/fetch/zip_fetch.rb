@@ -143,6 +143,15 @@ module Nabu
       @default_http ||= Faraday.new(ssl: { verify: true, cert_store: extra_cert_store })
     end
 
+    # add_file puts the vendored intermediates into the trusted store, which
+    # is safe because OpenSSL ends a verification path only at a
+    # self-signed certificate unless X509_V_FLAG_PARTIAL_CHAIN is set (never
+    # set here): an intermediate is chain material, and the path still has
+    # to reach a system root. Passing them per connection instead is not
+    # open to us — Net::HTTP's extra_chain_cert is the CLIENT's own chain,
+    # sent to the server, and plays no part in verifying the server.
+    # Suite-checked: each PEM verifies against the system roots and verifies
+    # nothing in a store without them (ZipFetchExtraCertsTest).
     def self.extra_cert_store
       store = OpenSSL::X509::Store.new
       store.set_default_paths
