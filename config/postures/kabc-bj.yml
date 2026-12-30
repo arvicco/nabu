@@ -1,0 +1,20 @@
+sources:
+  kabc-bj:
+    # kind machine-postured — the kabc-bj fold in kind_map.yml over metadata genre.
+    lect:
+      posture: codemap
+      note: "the texts are Literary Chinese: lzh → zho/lit through the codemap. The hyangchal
+        posture (Nabu::Adapters::Hyangchal) stages the passages written in hyangchal as bare
+        oko (Old Korean, the registry anchor, identity): the Kyunyŏ-jŏn's eleven songs. The
+        document keeps lzh; a language filter at document grain does not see the songs'
+        own language (declared coarseness)"
+    dating: {posture: dated, note: "each text's composition date from its own prefaces, class
+        composition (the Kyunyŏ-jŏn: 1075, the after-preface's 咸雍十一年正月). The songs
+        are Kyunyŏ's own (923–973) and older than the book; they ride the book's date
+        (declared coarseness). :structured"}
+    places: {posture: unplaced, note: "the page claims no place of composition; the places
+        the biography names (Hwangju, the Kwibŏp-sa) are narrative, not metadata"}
+    script: {posture: implied, note: "Han script throughout: Literary Chinese, and Old Korean
+        in hyangchal (Chinese characters used for Korean), the only script Old Korean is
+        attested in. Characters outside Unicode are described by their parts as the page
+        writes them ((火+蔑))"}

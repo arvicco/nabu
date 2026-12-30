@@ -501,6 +501,9 @@ module Nabu
           "jv-wikisource" => :edition_year_text, # P140: the scan Index Year= (else the file
           #                                         name's year) — the print (date_class edition)
           "ko-wikisource-mk" => :structured,
+          "kabc-bj" => :structured, # each text's composition date from its own prefaces (the
+          #                           Kyunyŏ-jŏn: 1075, the after-preface's 咸雍十一年), class
+          #                           composition — no place
           "kannada-texts" => :structured, # P118-3: the repo README's work dates
           #                                 (941, 953, ca. 1042), composition class
           "kdsp" => :structured,
