@@ -38,7 +38,10 @@ module Nabu
     #   fulltext   held vs searchable: nothing flagged behind, membership
     #              equal to the live count per source, the indexer's own
     #              indexed count (the rebuild's fts+lemma stage row) equal
-    #              to the held total, and the cjk/trigram lane coverage
+    #              to the held total — or, once sources were loaded after
+    #              the rebuild, covering the sources untouched since with
+    #              every passage gained since searchable
+    #              (#indexer_verdict) — and the cjk/trigram lane coverage
     #              (Store::LaneCoverage: flags vs built scope vs rows)
     #   stamps     every derivation stamp current — the incremental
     #              planner's verdict sweep (`rebuild --incremental
@@ -365,16 +368,73 @@ module Nabu
         searchable = rows.sum { |row| row.fts_member_count.to_i }
         lines = membership_gaps(rows)
         indexed = indexed_by_rebuild(run)
-        lines << "the indexer indexed #{commas(indexed)} passages but the catalog holds #{commas(held)}" if
-          indexed && indexed != held
+        indexer, indexer_lines = indexer_verdict(run, rows, indexed, held, searchable)
+        lines.concat(indexer_lines)
         findings = Store::LaneCoverage.findings(catalog: @catalog, fulltext: @fulltext, cjk_slugs: @cjk_slugs,
                                                 fuzzy_slugs: @fuzzy_slugs)
         lines.concat(findings.map { |finding| "#{finding.lane} lane: #{finding.message}" })
         lanes = findings.empty? ? "all built with rows" : "#{findings.size} finding(s)"
         detail = "held #{commas(held)}, searchable #{commas(searchable)} (delta #{commas(held - searchable)}); " \
-                 "indexer #{indexed ? commas(indexed) : 'count unrecorded'}; lanes: cjk #{@cjk_slugs.size} flagged, " \
+                 "#{indexer}; lanes: cjk #{@cjk_slugs.size} flagged, " \
                  "trigram #{@fuzzy_slugs.size} flagged — #{lanes}"
         Check.new(name: "fulltext", status: lines.empty? ? :pass : :fail, detail: detail, lines: capped(lines))
+      end
+
+      # [detail fragment, failure lines] for the rebuild indexer's own
+      # count. That count is a figure AT the rebuild (its fts+lemma stage
+      # row); nothing later re-records a library total. The ledger's sync
+      # index slices log rows TOUCHED (an fts_rewrite row is written +
+      # deleted), never a net change, so the change since cannot be
+      # summed from them. Instead:
+      #   - no load since the rebuild (no runs row started after it
+      #     completed): the indexer's count must equal the held total —
+      #     an indexer that indexed fewer or more passages fails;
+      #   - loads since (ordinary syncs, each indexing its own slice): the
+      #     sources NOT loaded since still hold what they held at the
+      #     rebuild, so their held total must fit inside the indexer's
+      #     count (a shortfall on them fails), and every passage the
+      #     catalog gained since (held − indexed) must be searchable
+      #     (searchable − indexed equal to it) — else a FAIL naming both.
+      # The per-source membership lines name the source that fell behind.
+      def indexer_verdict(run, rows, indexed, held, searchable)
+        return ["indexer count unrecorded", []] if indexed.nil?
+
+        loaded = later_loads(run)
+        if loaded.empty?
+          lines = []
+          lines << "the indexer indexed #{commas(indexed)} passages but the catalog holds #{commas(held)}" if
+            indexed != held
+          return ["indexer #{commas(indexed)}", lines]
+        end
+
+        lines = []
+        slugs = @catalog[:sources].select_hash(:id, :slug)
+        untouched = rows.reject { |row| loaded.include?(slugs[row.source_id]) }.sum(&:passages_count)
+        if untouched > indexed
+          lines << "the indexer indexed #{commas(indexed)} passages but the sources untouched since the rebuild " \
+                   "alone hold #{commas(untouched)}"
+        end
+        gained = held - indexed
+        found = searchable - indexed
+        over = "over #{loaded.size} source(s) loaded after it"
+        unless gained == found
+          lines << "since the rebuild (indexer #{commas(indexed)}) the catalog gained #{commas(gained)} passages " \
+                   "#{over}, but searchable gained #{commas(found)}"
+        end
+        verdict = lines.empty? ? "all searchable" : "NOT all searchable"
+        ["indexer #{commas(indexed)} at the rebuild, #{gained.negative? ? '-' : '+'}#{commas(gained.abs)} " \
+         "since #{over} — #{verdict}", lines]
+      end
+
+      # Slugs with a ledger runs row (any kind: a sync, an incremental
+      # rebuild's replay) started after +run+ completed — the sources whose
+      # catalog rows may have moved since the indexer counted. Local wall
+      # time bounds (#quarantined's note).
+      def later_loads(run)
+        return Set.new if run&.completed_at.nil? || @ledger.nil? || !@ledger.table_exists?(:runs)
+
+        after = run.completed_at.getlocal
+        @ledger[:runs].where { started_at > after }.select_map(:source_slug).to_set
       end
 
       # One line per source flagged behind or whose membership differs

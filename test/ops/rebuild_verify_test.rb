@@ -385,6 +385,63 @@ module Ops
                             finished_at: (at + 60).getlocal, status: status)
     end
 
+    # The rebuild's indexer count is a figure AT the rebuild; ordinary
+    # syncs after it load and index their own passages. The check then
+    # accounts for them: the sources untouched since must fit inside the
+    # rebuild's figure, and everything gained since must be searchable.
+    def later_source!(slug, passages, members:, at: T0 + 7_200)
+      source = make_source(slug)
+      load(source, [document("#{slug}:d", passages)])
+      Nabu::Store::SourceAggregates.index_refreshed!(@db, slug: slug, members: members) if members
+      synced!(slug, at: at)
+    end
+
+    def test_fulltext_passes_after_a_later_sync_whose_passages_are_all_searchable
+      census!
+      full_run!
+      later_source!("fresh", 3, members: 3)
+
+      fulltext = check(verify, "fulltext")
+      assert_equal :pass, fulltext.status, fulltext.lines.inspect
+      assert fulltext.detail.start_with?("held 8, searchable 8 (delta 0); indexer 5 at the rebuild, +3 since " \
+                                         "over 1 source(s) loaded after it — all searchable; lanes"),
+             fulltext.detail
+    end
+
+    def test_fulltext_fails_after_a_later_sync_whose_passages_are_not_searchable
+      census!
+      full_run!
+      later_source!("fresh", 3, members: 1)
+
+      fulltext = check(verify, "fulltext")
+      assert_equal :fail, fulltext.status
+      assert_includes fulltext.lines, "fresh: held 3, searchable 1"
+      assert_includes fulltext.lines, "since the rebuild (indexer 5) the catalog gained 3 passages over 1 " \
+                                      "source(s) loaded after it, but searchable gained 1"
+    end
+
+    def test_fulltext_still_fails_an_indexer_shortfall_on_the_sources_untouched_since
+      census!
+      full_run!
+      @ledger[:stage_timings].where(stage: "fts_lemma").update(rows: 4)
+      later_source!("fresh", 3, members: 3)
+
+      fulltext = check(verify, "fulltext")
+      assert_equal :fail, fulltext.status
+      assert_includes fulltext.lines, "the indexer indexed 4 passages but the sources untouched since the " \
+                                      "rebuild alone hold 5"
+    end
+
+    def test_a_load_inside_the_rebuilds_window_does_not_excuse_an_indexer_mismatch
+      census!
+      full_run!
+      later_source!("fresh", 3, members: 3, at: T0 + 600)
+
+      fulltext = check(verify, "fulltext")
+      assert_equal :fail, fulltext.status
+      assert_includes fulltext.lines, "the indexer indexed 5 passages but the catalog holds 8"
+    end
+
     def test_canonical_drift_from_a_sync_after_the_rebuild_is_a_note_not_a_failure
       census!
       full_run!
