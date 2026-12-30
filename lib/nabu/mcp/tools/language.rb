@@ -142,7 +142,14 @@ module Nabu
         { documents: held.documents, passages: held.passages, lemma_rows: held.lemma_rows,
           automatic_lemma_rows: held.silver_lemma_rows,
           dictionaries: held.shelves.map(&:to_h), etymology_edges: held.reflex_edges,
-          sources: held.sources.map { |slug, documents| { source: slug, documents: documents } } }
+          sources: held.sources.map { |slug, documents| { source: slug, documents: documents } },
+          inside: card.inside.map { |row| language_inside_row(row) } }
+      end
+
+      # One document holding passages in the code inside another language.
+      def language_inside_row(row)
+        { source: row.source, urn: row.urn, title: row.title, language: row.language, passages: row.passages,
+          part_kind: row.part_kind, parts: row.parts.empty? ? nil : row.parts }.compact
       end
 
       def language_list_payload(catalog, info, languages)
@@ -153,6 +160,7 @@ module Nabu
                  ([entry.code] + entry.stored).lazy.filter_map { |code| languages.name(code) }.first
           row = { code: entry.code, name: name, documents: entry.documents, lemma_rows: entry.lemma_rows,
                   dictionaries: entry.shelves.size, automatic_lemma_rows: entry.silver_lemma_rows }
+          row[:passages_inside] = entry.passages_inside if entry.passages_inside.positive?
           row[:stored_as] = entry.stored unless entry.stored == [entry.code]
           row.merge(labels.names(entry.code).slice(:family, :branch)).compact
         end

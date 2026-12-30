@@ -61,7 +61,7 @@ class HyangchalTest < Minitest::Test
     assert_includes shared.text, "善化公主主隱"
     assert_equal true, shared.annotations["hyangchal_shared_line"]
     refute passage(document, "0979b24").annotations.key?("hyangchal_shared_line")
-    assert_equal %w[處容歌 薯童謠], document.metadata["hyangchal_songs"]
+    assert_equal({ "oko" => { "kind" => "song", "names" => %w[處容歌 薯童謠] } }, document.metadata["inner_parts"])
   end
 
   # oko has no fold of its own; every restaged line must keep the search

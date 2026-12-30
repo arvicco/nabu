@@ -1275,13 +1275,17 @@ when the code has none of its own), accreted `extras` and per-source
 `witnesses`, `readings` (a collection that reads this code as another
 lect), `holdings` (documents, passages, gold lemma rows, the
 `dictionaries` on its shelf with their entries, etymology edges, documents
-per source), `axes` (the research desks whose dedicated sources hold it),
+per source, and `inside`: each document holding passages in the code
+while written in another language — `{source, urn, title, language,
+passages, part_kind, parts}`, the parts being what its reader named, such
+as the hyangga songs inside a Literary Chinese book), `axes` (the research desks whose dedicated sources hold it),
 and the stage ladder: `stages`, each `{id, tag, name, band, circa,
 reconstructed, documents}` — an empty rung listed with 0 — `registers`
 beside them and `unstaged`, the documents under the bare code. A code the
 library knows nothing of answers a note. `list: true` instead lists every
-held language (corpus documents, gold lemma rows or a dictionary): `code`,
-`name`, `documents`, `lemma_rows`, `dictionaries` (a count), `stored_as`
+held language (corpus documents or passages, gold lemma rows or a dictionary): `code`,
+`name`, `documents`, `lemma_rows`, `dictionaries` (a count), `passages_inside`
+(passages held only inside documents of another language), `stored_as`
 when the row sums several stored codes, and the `family`/`branch` the
 pages colour by. Counts only. The record carries the equivalent `command`
 (`nabu language CODE`, `nabu language --list`).
