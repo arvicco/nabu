@@ -594,7 +594,10 @@ century_words(century, document_language, language, license_class, source_id,
    -- command's own bucket — the earliest year of each upstream
    -- document-grain date row, an edition's print year only when nothing
    -- else dates the text, silver never — read from the one dataset both
-   -- use (CenturyWords.dated_dataset). language is the passage's code,
+   -- use (CenturyWords.dated_dataset); century 0 holds the documents
+   -- Store::CenturyPlacement places in no century (a range over two
+   -- centuries, a work dated only by its author's era, a document
+   -- config/century_placement.yml names), the command's "not placed" row. language is the passage's code,
    -- document_language the document's (--lang keeps rows where both are
    -- the code, as the numerator does). Re-derived wholesale behind the
    -- lemma rollups in both rebuild flavours and every builder refresh

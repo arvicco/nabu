@@ -34,9 +34,11 @@ module Nabu
     # off the covering passage → document index, its language off the
     # language index, no passage row read. The dated documents and their
     # centuries are Query::Century's (Store::CenturyWords.dated_dataset —
-    # the earliest upstream year of each document-grain date row); a
-    # document counts once per century its rows name and once in the
-    # totals, and spans when one of its rows does. Scope 0 counts every
+    # the earliest upstream year of each document-grain date row, placed
+    # by Store::CenturyPlacement — a document it places nowhere under
+    # century 0, the command's "not placed" row); a document counts once
+    # per century its rows name and once in the totals, and spans when
+    # one of its placed rows does. Scope 0 counts every
     # passage of a document (the command without --lang); scope 1 only
     # its passages in the document's own language (with --lang, which
     # reads documents of that language).
@@ -460,11 +462,17 @@ module Nabu
         year = Sequel.function(:coalesce, axes[:not_before], axes[:not_after])
         dated = CenturyWords.dated_dataset(catalog).exclude(year => nil).exclude(year => 0)
         dated = dated.exclude(Sequel[:documents][:source_id] => excluded) unless excluded.empty?
+        unplaced = CenturyPlacement.unplaced_ids(catalog)
         catalog[CENTURIES_TABLE].import(%i[document_id century],
-                                        dated.select(axes[:document_id], CenturyWords.century_expr(year)).distinct)
+                                        dated.select(axes[:document_id],
+                                                     CenturyPlacement.century_key(axes, year, unplaced)).distinct)
+        CenturyWords.unplace!(catalog, CENTURIES_TABLE)
+        # A placed row spans two centuries; a row placed nowhere spans none.
         spans = Sequel.case([[Sequel.&(Sequel.~(axes[:not_before] => nil), Sequel.~(axes[:not_after] => nil),
                                        Sequel.~(CenturyWords.century_expr(axes[:not_before]) =>
-                                                CenturyWords.century_expr(axes[:not_after]))), 1]], 0)
+                                                CenturyWords.century_expr(axes[:not_after])),
+                                       Sequel.~(CenturyPlacement.too_wide_expr(axes)),
+                                       Sequel.~(CenturyPlacement.unplaced_condition(axes, unplaced))), 1]], 0)
         catalog[DOCS_TABLE].import(
           %i[document_id language license_class spanning source_id],
           dated.group(axes[:document_id])

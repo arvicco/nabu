@@ -143,7 +143,10 @@ module Nabu
     # source words (store/source_words.rb) join on the century-terms
     # footing: a whole-table projection of the index's size record, the
     # tier runs and the copies' identities, re-derived in both rebuild
-    # flavours and every builder pass.
+    # flavours and every builder pass. The century placement rule
+    # (store/century_placement.rb, with its table
+    # config/century_placement.yml) is read by the century words and the
+    # century terms alone among the builders, and at question time.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
@@ -152,7 +155,7 @@ module Nabu
       store/sentence_identity.rb store/work_registry.rb store/century_words.rb store/passage_strata.rb
       store/century_term_words.rb store/sign_search.rb store/sign_lists.rb store/han_keys.rb store/tier_runs.rb
       store/findspot_texts.rb
-      store/source_words.rb
+      store/source_words.rb store/century_placement.rb
       store/sign_search_descent.rb letter_descent.rb
       store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb work_dates.rb
     ].freeze
@@ -327,6 +330,7 @@ module Nabu
     BUILDER_CONFIG_READERS = {
       "ArchiveAxes" => %w[config/archive_axes.yml],
       "ArtifactScripts" => %w[config/artifact_scripts.yml],
+      "CenturyPlacement" => %w[config/century_placement.yml],
       "EblKings" => %w[config/ebl_kings.yml],
       "EntityIndex" => %w[config/entity_index.yml],
       "FacetMap" => %w[config/facet_map.yml],

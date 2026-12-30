@@ -26,8 +26,14 @@ module Nabu
     # only — deterministic, no fake midpoint, no double-counting — which the
     # fable review flagged as a systematic earlier-shift for HGV's numerous
     # precision="low" century-ranges. Honesty over hiding it: +multi_century+
-    # counts the documents whose range spans more than one century, so the CLI
-    # prints "bucketed by earliest year; N span multiple centuries".
+    # counts the placed documents whose range spans two centuries, so the
+    # CLI prints "N span two centuries".
+    #
+    # A range over two centuries, a work dated only by its author's era (the
+    # TLG canon's fragments, testimonia, spurious and doubtful works) and a
+    # document config/century_placement.yml names are counted in NO century
+    # (Store::CenturyPlacement): +unplaced+ is their row, kept apart from
+    # the centuries and counted in the totals, so no document is lost.
     #
     # == Words and the rate per million
     #
@@ -83,15 +89,30 @@ module Nabu
       # +year_zero+: the documents left out because a date row names year 0,
       # which the timeline does not have (Nabu::Timeline: signed historical
       # years, 1 BCE = -1, 1 CE = +1) — bad upstream data, counted.
+      # +unplaced+: the row of the documents counted in no century
+      # (Store::CenturyPlacement), a Bucket keyed UNPLACED, or nil when
+      # there are none.
       Result = Data.define(:buckets, :total_documents, :multi_century, :query, :rate, :terms, :reference_works,
-                           :year_zero) do
+                           :year_zero, :unplaced) do
         def initialize(buckets:, total_documents:, multi_century:, query:, rate: nil, terms: [], reference_works: 0,
-                       year_zero: 0)
+                       year_zero: 0, unplaced: nil)
           super
         end
 
-        def words = buckets.sum { |bucket| bucket.words.to_i }
+        def words = rows.sum { |bucket| bucket.words.to_i }
+
+        # The centuries, then the row of the documents placed in none.
+        def rows = unplaced ? buckets + [unplaced] : buckets
       end
+
+      UNPLACED = Store::CenturyPlacement::UNPLACED
+
+      # The dated rows placed: +pairs+ the (document, century key) pairs —
+      # a document counts once per century its rows name, and under
+      # UNPLACED when the rule places it nowhere or every row of it is too
+      # wide; +documents+ every dated document; +spanning+ those a placed
+      # row spans two centuries of; +zero+ those a row of year 0 names.
+      Placements = Data.define(:pairs, :documents, :spanning, :zero)
 
       # Passage-id slices for the IN lookup (SQLite bound-variable ceiling), the
       # vocab/parallels precedent.
@@ -133,6 +154,7 @@ module Nabu
       # the TCP libraries), the tables keyed by the stored code included.
       def run(query: nil, lang: nil, license: nil, from: nil, to: nil, place: nil, tier: nil)
         @references = ReferenceWorks.ids(@catalog, lang)
+        @unplaced = Store::CenturyPlacement.unplaced_ids(@catalog)
         lang &&= LanguageAliases.variants(lang)
         @left_out = Set.new
         @tier_sources = tier_sources(tier)
@@ -256,11 +278,12 @@ module Nabu
       def ahead_result(query, terms, buckets, (total, spanning), lang:, license:, whole: nil)
         whole ||= denominators(lang: lang, license: license)
         ordered = buckets.sort.map do |index, (documents, words)|
-          Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: documents.to_i,
+          Bucket.new(index: index, label: Store::CenturyPlacement.label(index), documents: documents.to_i,
                      words: words.to_i, denominator: whole[index]&.to_i)
         end
-        Result.new(buckets: ordered, total_documents: total, multi_century: spanning, query: query,
-                   rate: :given, terms: terms)
+        unplaced, placed = ordered.partition { |bucket| bucket.index == UNPLACED }
+        Result.new(buckets: placed, total_documents: total, multi_century: spanning, query: query,
+                   rate: :given, terms: terms, unplaced: unplaced.first)
       end
 
       # A question while sources moved since the build, or over a language
@@ -289,7 +312,7 @@ module Nabu
         rows = without_references(moved_rows(words.keys, languages, license: license))
         live = build_result(rows, query, words: words_by_century(rows, words))
         merged = buckets.transform_values { |documents, n| [documents.to_i, n.to_i] }
-        live.buckets.each do |bucket|
+        live.rows.each do |bucket|
           documents, n = merged.fetch(bucket.index, [0, 0])
           merged[bucket.index] = [documents + bucket.documents, n + bucket.words]
         end
@@ -331,7 +354,7 @@ module Nabu
         rows = moved_rows(words.keys, moved, license: license)
         live = build_result(rows, query, words: words_by_century(rows, words))
         merged = buckets.transform_values { |documents, n| [documents.to_i, n.to_i] }
-        live.buckets.each do |bucket|
+        live.rows.each do |bucket|
           documents, n = merged.fetch(bucket.index, [0, 0])
           merged[bucket.index] = [documents + bucket.documents, n + bucket.words]
         end
@@ -482,6 +505,10 @@ module Nabu
         return :phrase if terms.nil?
         return :place if place
         return :unbuilt if @fulltext.nil? || !Store::CenturyWords.built?(@catalog)
+        # Words counted under the earlier rule (a range in its earliest
+        # century) would divide this count by another: no rate, and no
+        # term read ahead (counted under the same earlier rule).
+        return :earlier unless Store::CenturyWords.placed?(@catalog, @unplaced)
 
         :given
       end
@@ -526,15 +553,36 @@ module Nabu
       # century one of its dated rows names (two rows in one century count
       # once — the denominator's rule).
       def words_by_century(rows, counts)
-        pairs = rows.filter_map do |row|
-          year = row.fetch(:not_before) || row.fetch(:not_after)
-          next if year.nil? || year.zero?
-
-          [row.fetch(:document_id), Nabu::Timeline.century_index(year)]
-        end
-        pairs.uniq.each_with_object(Hash.new(0)) do |(document_id, century), words|
+        placements(rows).pairs.each_with_object(Hash.new(0)) do |(document_id, century), words|
           words[century] += counts.fetch(document_id, 0)
         end
+      end
+
+      # The dated rows placed (Store::CenturyPlacement; Placements).
+      def placements(rows)
+        pairs = Set.new
+        documents = Set.new
+        spanning = Set.new
+        zero = Set.new
+        wide = Set.new
+        rows.each do |row|
+          nb = row.fetch(:not_before)
+          na = row.fetch(:not_after)
+          year = nb || na
+          next if year.nil?
+
+          id = row.fetch(:document_id)
+          next zero << id if nb&.zero? || na&.zero?
+
+          documents << id
+          next wide << id if @unplaced.include?(id) || Store::CenturyPlacement.too_wide?(nb, na)
+
+          pairs << [id, Nabu::Timeline.century_index(year)]
+          spanning << id if nb && na && Nabu::Timeline.century_index(nb) != Nabu::Timeline.century_index(na)
+        end
+        placed = pairs.to_set(&:first)
+        wide.each { |id| pairs << [id, UNPLACED] unless placed.include?(id) }
+        Placements.new(pairs: pairs, documents: documents, spanning: spanning, zero: zero)
       end
 
       # { century index => words } of the precompiled denominator, in the
@@ -551,6 +599,8 @@ module Nabu
       # covers what the window kept.
       def whole_century?(index, window)
         from, to = window
+        return from.nil? && to.nil? if index == UNPLACED
+
         first = index.positive? ? ((index - 1) * 100) + 1 : index * 100
         last = index.positive? ? index * 100 : ((index + 1) * 100) - 1
         (from.nil? || from <= first) && (to.nil? || last <= to)
@@ -560,32 +610,16 @@ module Nabu
       # in one century are one document there) and once in the total; it
       # spans centuries when any of its rows does.
       def build_result(rows, query, words: nil, denominators: nil, window: [nil, nil])
-        pairs = Set.new
-        documents = Set.new
-        spanning = Set.new
-        zero = Set.new
-        rows.each do |row|
-          nb = row.fetch(:not_before)
-          na = row.fetch(:not_after)
-          year = nb || na
-          next if year.nil?
-          next zero << row.fetch(:document_id) if nb&.zero? || na&.zero?
-
-          id = row.fetch(:document_id)
-          pairs << [id, Nabu::Timeline.century_index(year)]
-          documents << id
-          spanning << id if nb && na && Nabu::Timeline.century_index(nb) != Nabu::Timeline.century_index(na)
-        end
-        buckets = pairs.each_with_object(Hash.new(0)) { |(_, index), counts| counts[index] += 1 }
-        total = documents.size
-        multi = spanning.size
+        placed = placements(rows)
+        buckets = placed.pairs.each_with_object(Hash.new(0)) { |(_, index), counts| counts[index] += 1 }
         ordered = buckets.sort_by { |index, _| index }.map do |index, n|
           denominator = denominators && whole_century?(index, window) ? denominators[index]&.to_i : nil
-          Bucket.new(index: index, label: Nabu::Timeline.century_label(index), documents: n,
+          Bucket.new(index: index, label: Store::CenturyPlacement.label(index), documents: n,
                      words: words&.fetch(index, 0), denominator: denominator)
         end
-        Result.new(buckets: ordered, total_documents: total, multi_century: multi, query: query,
-                   year_zero: (zero - documents).size)
+        unplaced, centuries = ordered.partition { |bucket| bucket.index == UNPLACED }
+        Result.new(buckets: centuries, total_documents: placed.documents.size, multi_century: placed.spanning.size,
+                   query: query, year_zero: (placed.zero - placed.documents).size, unplaced: unplaced.first)
       end
     end
   end

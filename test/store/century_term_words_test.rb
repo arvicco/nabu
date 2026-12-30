@@ -101,6 +101,27 @@ module Store
       assert_equal [4, 2], [kai.total_documents, kai.multi_century]
     end
 
+    # The documents placed in no century (Store::CenturyPlacement) are
+    # counted ahead under century 0, the question-time "not placed" row:
+    # a range over two centuries and a stone the table names.
+    def test_the_counted_ahead_answer_places_as_the_question_time_answer
+      corpus
+      seed("urn:wide", ["καὶ ἐκεῖ καὶ"], 1, 600)
+      seed("urn:nabu:edcs:31900114", ["καὶ λίθος"], 101, 200, source: @other)
+      seed("urn:both", ["καὶ ὧδε"], 1, 600)
+      @catalog[:document_axes].insert(document_id: @catalog[:documents].where(urn: "urn:both").get(:id),
+                                      not_before: 350, not_after: 360, precision: "x", axis_source: "hgv")
+      index!
+      build!
+      ahead = answers
+      assert_equal asked, ahead
+      kai = ahead.first
+      assert_equal [2, 3], [kai.unplaced.documents, kai.unplaced.words]
+      by_label = kai.buckets.to_h { |bucket| [bucket.label, bucket.documents] }
+      assert_equal 2, by_label["1st c. CE"] # urn:d and urn:e, not the papyrus of 1–600
+      assert_equal 1, by_label["4th c. CE"]
+    end
+
     # The table is what answers while it is current (a tampered row shows).
     def test_the_table_answers_while_current
       corpus
