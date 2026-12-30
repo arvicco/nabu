@@ -385,7 +385,7 @@ no `date`. A `sort: "date"` page keeps its own `date`, whose century is the
 lemma card's (the envelope over all the document's dated rows); the two
 differ only for a document dated by several rows.
 
-**Text quality.** A hit whose source's text is not edited carries
+**Text quality** (contract bump 2026-12-30). A hit whose source's text is not edited carries
 `text_quality` — `transcribed`, `corrected-ocr`, `machine-read`, `raw-ocr`
 or `machine-translated` (the source's `text_quality:` in the registry,
 architecture §5, "Text quality"); an edited hit carries none. `quality`
