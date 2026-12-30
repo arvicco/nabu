@@ -167,7 +167,9 @@ licence), and every screen prints the equivalent `nabu` command.
   passages a run (a larger change is left to the rebuild, with a line
   saying so). The fourteen hyangga of the Samguk yusa, now Old Korean,
   are found by `search 東京明期月良 --lang oko` and left out under
-  `--lang lzh`.
+  `--lang lzh`. `index refresh SLUG --document URN` re-derives the
+  named documents' rows in every index, for a row an index missed
+  before this change.
 - **Restored text is shown as restored.** An editor's restorations print
   in Leiden brackets wherever a passage is read — `show`, search hits,
   concordance lines and the assistant tools: letters supplied where the

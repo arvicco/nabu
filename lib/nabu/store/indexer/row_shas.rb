@@ -199,6 +199,38 @@ module Nabu
         SidecarDiff.new(delta: delta, doomed: diff.recorded_changed + diff.landed_ids.size, landed: diff.landed_ids)
       end
 
+      # == The document grain — `index refresh SLUG --document URN`
+      #
+      # An exact delta over the named documents' passages, whatever the
+      # sidecar says: every live passage upserted, every withdrawn one
+      # (or every passage of a withdrawn document) removed. The repair for
+      # a lane that missed a change the main index already holds — the
+      # sidecar records the current sha, so neither a re-load nor the
+      # sidecar diff would name those rows again (MEASURED 2026-12-30: the
+      # cjk bigram lane, written before it took the delta grain, kept 71
+      # restaged Samguk yusa lines under their old language). Cost: the
+      # documents' own passages, read through the (document_id) index.
+      # Raises Nabu::Error for an unknown urn or another source's document.
+      def document_delta(catalog, source_id, document_urns)
+        urns = document_urns.uniq
+        docs = catalog[:documents].where(urn: urns).select_hash(:urn, %i[id source_id withdrawn])
+        missing = urns - docs.keys
+        raise Nabu::Error, "no document #{missing.first} in the catalog" unless missing.empty?
+
+        foreign = docs.find { |_urn, (_id, owner, _withdrawn)| owner != source_id }
+        raise Nabu::Error, "#{foreign.first} is not a document of this source" if foreign
+
+        withdrawn_docs = docs.values.select(&:last).to_set(&:first)
+        sets = { upserted_ids: [], removed_ids: [], upserted_urns: [], removed_urns: [] }
+        catalog[:passages].where(document_id: docs.values.map(&:first)).order(:id)
+                          .select_map(%i[id urn withdrawn document_id]).each do |id, urn, withdrawn, document_id|
+          side = withdrawn || withdrawn_docs.include?(document_id) ? :removed : :upserted
+          sets[:"#{side}_ids"] << id
+          sets[:"#{side}_urns"] << urn
+        end
+        IndexDelta.exact(**sets)
+      end
+
       # Which of the [id, urn] pairs the index still holds (rowid lookups —
       # the slice_behind? read, batched).
       def indexed_unseen(fulltext, pairs)

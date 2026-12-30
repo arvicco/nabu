@@ -829,6 +829,16 @@ read only beside the rows that run wrote (the `fts_append` /
 (the older whole-slice grain — oracc's 32 minutes of September) prints
 as "not priced" at zero and never refuses the sync.
 
+The CJK bigram lane (`db/fulltext-cjk.sqlite3`, the substring search of
+the Chinese, Japanese and Korean shelves) takes a sync's changed rows
+too, up to 10,000 a run; a larger change waits for the next rebuild,
+with a `cjk bigram lane: … left to the next rebuild` line. A change the
+main index already holds but the lane missed (a lane row written before
+it took a sync's delta) is invisible to both the re-load and the
+sidecar diff: `bin/nabu index refresh SLUG --document URN` (repeatable,
+one source) re-derives exactly those documents' rows in every lane, at
+the cost of their own passages.
+
 | Command | What / when | Notes |
 |---|---|---|
 | `bin/nabu runs` / `bin/nabu runs show ID` / `--json` | Every run card, live first, then the queued ones, then the 20 most recent ended ones (`--all`: every one): state, kind, scope, pid, start and age (live) or duration and exit status (ended), who started it, the card id. A live trickle with no card (started by older code) gets its own line. `show ID` (an id or a unique prefix) prints one card in full: timestamps, heartbeat, the price announced at start, log path, result line. Reach for it before starting anything long, and whenever a run's fate is in question. | Read-only and quasi-instant: the cards plus a pid probe each. A card still `running` whose process is gone reads `died`; one whose declared heartbeat has gone silent for 5 intervals reads `stalled`; one past 2× its announced price reads `overrun`. `runs close-stale` is the separate ledger remedy (§11). |

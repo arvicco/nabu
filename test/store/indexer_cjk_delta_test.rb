@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require "digest"
 
 module Store
   # The cjk bigram lane at the DELTA grain: a sync whose load delta names
@@ -37,10 +38,13 @@ module Store
       @fulltext&.disconnect
     end
 
+    # Distinct in its first 8 bytes (the sidecar grain), stored as text.
+    def sha(seed) = Digest::SHA256.hexdigest(seed)
+
     def passage(urn, text, sequence, language: "lzh")
       Nabu::Store::Passage.create(document_id: @doc.id, urn: urn, sequence: sequence, language: language,
                                   text: text, text_normalized: Nabu::Normalize.search_form(text, language: "lzh"),
-                                  content_sha_raw: urn, revision: 1, withdrawn: false)
+                                  content_sha_raw: sha(urn), revision: 1, withdrawn: false)
     end
 
     # The catalog side of a re-load that moved only the passage's language
@@ -48,7 +52,7 @@ module Store
     # so the loader files it as an upsert).
     def restage!(passage, language)
       @catalog[:passages].where(id: passage.id)
-                         .update(language: language, content_sha_raw: "#{passage.urn}:#{language}")
+                         .update(language: language, content_sha_raw: sha("#{passage.urn}:#{language}"))
       Nabu::Store::IndexDelta.new.tap { |delta| delta.upsert(passage.id, passage.urn) }
     end
 
@@ -132,6 +136,43 @@ module Store
       refresh!(delta: restage!(@song, "oko"), cjk_append: false)
 
       assert_equal [@song.id], under("lzh"), "the incremental rebuild's own lane refresh owns the lane"
+    end
+
+    # -- the document grain: re-deriving named documents' rows --------------
+    # A catalog already restaged before the lane learned the delta grain:
+    # a re-load finds nothing to change, and the sidecar diff agrees (the
+    # main index holds the current sha). Indexer.document_delta names the
+    # rows outright, so one refresh re-derives exactly those documents.
+
+    def test_a_document_delta_repairs_a_lane_the_catalog_already_moved_past
+      @catalog[:passages].where(id: @song.id).update(language: "oko", content_sha_raw: sha("moved"))
+      # The main index caught up while the lane did not (the refresh as it
+      # ran before the delta grain — the inline lane write switched off).
+      refresh!(diff: true, cjk_append: false)
+      assert_equal [@song.id], under("lzh")
+      refresh!(diff: true) # a plain `index refresh`: the sidecar holds the current sha…
+      assert_equal [@song.id], under("lzh"), "…so the diff finds nothing to re-derive"
+
+      delta = Indexer.document_delta(@catalog, @src.id, ["urn:s"])
+      assert_equal [@song.id, @prose.id].sort, delta.upserted_ids.to_a.sort
+      refresh!(delta: delta)
+
+      assert_equal [@song.id], under("oko")
+      assert_empty under("lzh")
+      assert_equal [@prose.id], lane_match('"六龍"')
+    end
+
+    def test_a_document_delta_removes_withdrawn_rows_and_refuses_strangers
+      @catalog[:passages].where(id: @prose.id).update(withdrawn: true)
+      delta = Indexer.document_delta(@catalog, @src.id, ["urn:s"])
+      assert_equal [@song.id], delta.upserted_ids.to_a
+      assert_equal [@prose.id], delta.removed_ids.to_a
+
+      error = assert_raises(Nabu::Error) { Indexer.document_delta(@catalog, @src.id, ["urn:nope"]) }
+      assert_includes error.message, "urn:nope"
+      other = Nabu::Store::Source.create(slug: "o", name: "o", adapter_class: "TestAdapter", license_class: "open")
+      error = assert_raises(Nabu::Error) { Indexer.document_delta(@catalog, other.id, ["urn:s"]) }
+      assert_includes error.message, "not a document of this source"
     end
 
     def test_a_source_outside_the_built_scope_is_hands_off

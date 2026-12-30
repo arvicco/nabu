@@ -277,12 +277,19 @@ module Nabu
     # the source's live passage count. An unknown slug is a
     # ValidationError; an index-inert grain (no passages, no dictionary
     # entries) has no slice to refresh.
-    def index_entry(slug, progress: nil, whole_slice: false)
+    # +documents+ (document urns of this source): the document grain —
+    # an exact delta over their passages (Store::Indexer.document_delta),
+    # re-derived in every lane whatever the sidecar says.
+    def index_entry(slug, progress: nil, whole_slice: false, documents: nil)
       entry, adapter = indexable_entry(slug)
       # The standalone refresh writes the same window a sync's index slice
       # does, so it queues behind any concurrent writer the same way.
       catalog_write_window(slug, progress) do
-        indexed = reindex!(entry, adapter, progress, diff: !whole_slice, reflexes_changed: lane_reflexes?(entry))
+        delta = if documents&.any?
+                  Store::Indexer.document_delta(@db, @db[:sources].where(slug: slug).get(:id), documents)
+                end
+        indexed = reindex!(entry, adapter, progress, delta: delta, diff: !whole_slice && delta.nil?,
+                                                     reflexes_changed: lane_reflexes?(entry))
         refresh_lemma_rollups(entry, adapter, nil, indexed)
         indexed
       end

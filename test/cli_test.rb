@@ -6879,6 +6879,36 @@ class CLITest < Minitest::Test
     end
   end
 
+  # --document re-derives the named documents' rows in every lane (an
+  # exact delta over their passages), whatever the sidecar says: the
+  # repair for a lane written before it learned a change the main index
+  # already holds. One source only, never with --whole-slice.
+  def test_index_refresh_re_derives_named_documents
+    with_deferred_wave do |config|
+      out, err, status = with_config(config) do
+        run_cli(%w[index refresh pap --document urn:nabu:pap:a --deadline 30])
+      end
+      assert_nil status, err
+      assert_match(%r{index delta: pap — 1 changed / 0 removed rows}, err)
+      assert_match(/fts write path: pap — rewrite \(1 written, 1 deleted/, err)
+      assert_match(/index refresh: pap — indexed 2 passages/, out)
+
+      _out, err, status = with_config(config) { run_cli(%w[index refresh pap --document urn:nabu:lit:a]) }
+      assert_equal 1, status
+      assert_match(/index refresh: urn:nabu:lit:a is not a document of this source/, err)
+
+      _out, err, status = with_config(config) { run_cli(%w[index refresh pap lit --document urn:nabu:pap:a]) }
+      assert_equal 1, status
+      assert_match(/--document names the documents of ONE source/, err)
+
+      _out, err, status = with_config(config) do
+        run_cli(%w[index refresh pap --whole-slice --document urn:nabu:pap:a])
+      end
+      assert_equal 1, status
+      assert_match(/--document and --whole-slice/, err)
+    end
+  end
+
   def test_index_refresh_refuses_an_unknown_slug_naming_the_valid_set
     with_deferred_wave do |config|
       _out, err, status = with_config(config) { run_cli(%w[index refresh nope]) }

@@ -48,13 +48,18 @@ module Nabu
       # refresh` runs unless told --whole-slice).
       FtsForecast = Data.define(:shadows, :writes)
 
-      def fts_forecasts(catalog:, fulltext:, slugs:, rewrite_ceiling: REWRITE_CEILING, ledger: nil, diff: false)
+      # +documents+ (one member only): the document grain's exact delta
+      # (document_delta — `index refresh SLUG --document URN`).
+      def fts_forecasts(catalog:, fulltext:, slugs:, rewrite_ceiling: REWRITE_CEILING, ledger: nil, diff: false,
+                        documents: nil)
         none = FtsForecast.new(shadows: [], writes: {})
         return none unless incremental_ready?(fulltext) && fts_contentless?(fulltext)
 
         source_ids = catalog[:sources].where(slug: slugs.uniq).to_hash(:slug, :id)
         members = slugs.uniq.select { |slug| source_ids[slug] }
-        counts = members.to_h { |slug| [slug, forecast_counts(catalog, fulltext, slug, source_ids[slug], diff: diff)] }
+        counts = members.to_h do |slug|
+          [slug, forecast_counts(catalog, fulltext, slug, source_ids[slug], diff: diff, documents: documents)]
+        end
         ids_of = ->(group) { group.map { |slug| source_ids[slug] } }
         path_of = lambda do |group|
           fts_write_path(catalog, fulltext, member_ids: ids_of.call(group),
@@ -161,10 +166,11 @@ module Nabu
       # A member's [written, deleted] as its refresh would count them — the
       # whole slice by query on the rewrite grain; the exact heal diff when
       # a pending marker makes the run a heal; the sidecar diff on the
-      # +diff+ grain.
-      def forecast_counts(catalog, fulltext, slug, source_id, diff: false)
-        plan = (slice_plan(catalog, fulltext, slug: slug, source_id: source_id, diff: diff) if
-          diff || slice_pending?(fulltext, slug))
+      # +diff+ grain; the named documents' exact delta on the document grain.
+      def forecast_counts(catalog, fulltext, slug, source_id, diff: false, documents: nil)
+        delta = (document_delta(catalog, source_id, documents) if documents&.any?)
+        plan = (slice_plan(catalog, fulltext, slug: slug, source_id: source_id, diff: diff, delta: delta) if
+          delta || diff || slice_pending?(fulltext, slug))
         fts_write_counts(catalog, fulltext, source_id, plan: plan)
       end
 
