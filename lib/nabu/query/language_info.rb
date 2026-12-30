@@ -320,8 +320,15 @@ module Nabu
         pairs = passage_only_pairs.keys.select { |pair| variants.include?(pair.first) }
         return [] if pairs.empty? || language_passages(variants) > INSIDE_SCAN_CEILING
 
-        pairs.group_by(&:last).flat_map do |slug, languages|
-          inside_documents(slug, languages.map(&:first))
+        counts = inside_counts(variants)
+        return [] if counts.empty?
+
+        slugs = pairs.map(&:last).uniq
+        documents = inside_documents(counts.keys, slugs, variants).group_by { |row| row.fetch(:slug) }
+        slugs.flat_map do |slug|
+          Array(documents[slug]).map { |row| inside_row(slug, row.merge(counts.fetch(row.fetch(:id)))) }
+                                .sort_by { |row| [-row.passages, row.urn] }
+                                .first(INSIDE_PER_SOURCE)
         end
       end
 
@@ -329,21 +336,29 @@ module Nabu
         @catalog[:source_stats_languages].where(language: codes).sum(:passages).to_i
       end
 
-      def inside_documents(slug, languages)
-        passages = Sequel[:passages]
-        documents = Sequel[:documents]
+      # { document id => { passages:, inner: } } of the live passages in
+      # +languages+ — one read driven by the passages' language index
+      # (joined to documents and sources the planner would walk every
+      # passage of the source instead: 0.5 s warm on CBETA, seconds cold).
+      def inside_counts(languages)
         @catalog[:passages]
-          .join(:documents, id: passages[:document_id])
+          .where(language: languages, withdrawn: false)
+          .group(:document_id)
+          .select(:document_id, Sequel.function(:min, :language).as(:inner), Sequel.function(:count).*.as(:passages))
+          .to_h { |row| [row.fetch(:document_id), { passages: row.fetch(:passages).to_i, inner: row.fetch(:inner) }] }
+      end
+
+      # The live documents among +ids+ of the sources +slugs+ whose own
+      # language is not one of +languages+, by primary key.
+      def inside_documents(ids, slugs, languages)
+        documents = Sequel[:documents]
+        @catalog[:documents]
           .join(:sources, id: documents[:source_id])
-          .where(passages[:language] => languages, passages[:withdrawn] => false, documents[:withdrawn] => false,
-                 Sequel[:sources][:slug] => slug)
+          .where(documents[:id] => ids, documents[:withdrawn] => false, Sequel[:sources][:slug] => slugs)
           .exclude(documents[:language] => languages)
-          .group(documents[:id])
-          .select(documents[:urn], documents[:title], documents[:language], documents[:metadata_json],
-                  Sequel.function(:min, passages[:language]).as(:inner), Sequel.function(:count).*.as(:passages))
-          .order(Sequel.desc(:passages), documents[:urn])
-          .limit(INSIDE_PER_SOURCE)
-          .map { |row| inside_row(slug, row) }
+          .select(documents[:id], documents[:urn], documents[:title], documents[:language], documents[:metadata_json],
+                  Sequel[:sources][:slug].as(:slug))
+          .all
       end
 
       def inside_row(slug, row)
