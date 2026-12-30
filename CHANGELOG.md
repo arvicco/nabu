@@ -522,6 +522,20 @@ rows (`holdings.inside`, `passages_inside`).
 
 ### Running a library
 
+- **A rebuild projects the machine-made lemmas itself.** `nabu rebuild`
+  ends by projecting every language on the local-lemmas shelf (today
+  Latin, Classical Syriac and Classical Tibetan) into the index it has
+  just built, one stage per language, through the pass `nabu
+  lemma-enrich LANG --index-only` runs. Nothing is left to run by hand
+  after a rebuild: lemma search finds the Peshitta and the Kangyur again,
+  and Latin keeps its silver counts. Each stage is priced in the plan the
+  rebuild prints before it starts (from its last rebuild, else from the
+  last `--index-only` run of that language) and in `--dry-run`, narrated
+  in the run log, and recorded for the next plan; a projection that fails
+  fails the run. `rebuild --incremental` projects a language again only
+  where the run dropped its rows (the index re-derived whole, or a
+  replayed source carrying that language) and says the others are kept.
+  An absent or empty shelf costs one line.
 - **A rebuild's replay is in the changelog.** `nabu changelog SOURCE`
   lists each replay of the source by a rebuild ("rebuild replay: 9079
   re-read, 27 quarantined") beside its syncs, with what it quarantined

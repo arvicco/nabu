@@ -535,7 +535,8 @@ language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- ATTACH — one grouped INSERT-SELECT, no per-row Ruby. Built
    -- wholesale behind the index in both rebuild flavors and last in
    -- `builders:refresh`, per source after every sync, lemma rows again
-   -- after `lemma-enrich --index-only`; read by `nabu lemma` and
+   -- after `lemma-enrich --index-only` and after the rebuild's own
+   -- silver projection stages; read by `nabu lemma` and
    -- `nabu language --curve/--mixing`, which answer an absent or unbuilt
    -- rollup with the refresh hint, never a scan. occurrences_once /
    -- documents_once (migration 057) leave out the passages the
@@ -4053,9 +4054,20 @@ own urns are the fine grain, a checkpoint state file written at every
 shard flush the coarse one). The derived product is — uniquely among the
 shelves — FULLTEXT-side: `Store::SilverLemmaIndexer` projects shards into
 `passage_lemmas` as tier-`silver` rows (the P26-0 tier machinery
-unchanged) only on the owner's word — `lemma-enrich --index`/`--index-only`
-(owner-ruled 2026-08-29: a full rebuild announces the shelf and never
-replays it; source refreshes maintain an already-armed index). The
+unchanged): `lemma-enrich --index`/`--index-only` at once, and `nabu
+rebuild` by itself (owner ruling 2026-12-30, superseding the 2026-08-29
+one that left the projection to a hand-run command). The indexer still
+only announces the shelf; the rebuild COMMAND then projects every lane
+the shelf holds as the run's last stages, after the lemma rollups,
+through the very pass `--index-only` runs (`CLI#lemma_index_only` — it
+counts the frequencies, totals and surface forms up and re-derives the
+rollup for the lane's sources), each stage priced, logged, ledgered and
+fatal on failure (`Ops::SilverLemmaStages`). The incremental flavour
+projects a lane again only where the run dropped its rows (a whole-index
+re-derivation, or a replayed source whose slice refresh rebuilt its
+rows without silver); source syncs maintain an already-armed index. The
+projection lives in the command layer so the indexer and the rebuild
+core keep their digests. The
 projection is insert-if-absent at passage
 grain: a urn with ANY existing lemma rows is skipped whole — the
 never-overwrite-gold guarantee, the idempotency proof, and the ordering
