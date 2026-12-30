@@ -743,6 +743,17 @@ class DerivationFingerprintTest < Minitest::Test
     assert_empty core_code_naming(%r{\bUI::|require_relative\s+["'][^"']*\bui/})
   end
 
+  # The inspected-text detector and its catalogue scan are checks over
+  # rows already derived (the conformance invariant, the verify pass, the
+  # scrub tool); no core code calls them (store.rb's manifest only
+  # requires the scan).
+  def test_the_inspected_text_detector_is_out_of_the_core
+    %w[inspected_text.rb store/inspected_text_scan.rb].each do |rel|
+      assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel
+    end
+    assert_empty core_code_naming(/\bInspectedText(Scan)?\b/)
+  end
+
   def with_changed_index_file(basename)
     singleton = Nabu::DerivationFingerprint.singleton_class
     original = Nabu::DerivationFingerprint.method(:index_file_digest)

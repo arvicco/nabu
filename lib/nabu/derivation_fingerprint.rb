@@ -275,6 +275,13 @@ module Nabu
     # they read the catalogue through the assistant tools and write only
     # the saved-set shelf under local/ through its gateway, never a db/
     # row; no core file names Nabu::UI or requires a ui/ path (pinned).
+    #
+    # The inspected-text detector (inspected_text.rb) and its catalogue
+    # scan (store/inspected_text_scan.rb) check rows already derived — the
+    # adapter conformance invariant, the rebuild verify pass, the scrub
+    # tool; no parser, loader or indexer calls them, so a sharper pattern
+    # changes what a check reports, never a row (pinned: no core code
+    # names either constant).
     EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion ui] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
       store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
@@ -300,6 +307,7 @@ module Nabu
       hani.rb jpn.rb xct.rb
       derivation_fingerprint.rb
       text_quality.rb tier_list.rb
+      inspected_text.rb store/inspected_text_scan.rb
     ]).freeze
 
     # Config DATA read at parse time (input 5's second half): project-root-
