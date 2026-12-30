@@ -86,6 +86,27 @@ module Query
       assert_in_delta log_dice(theos.together * 2.0, 10, 6), theos.log_dice, 1e-9
     end
 
+    # A passage the length of a chapter holds every frequent word, so
+    # beside a common node the function words outrank its true company
+    # (res in Latin, once the machine lemmas of whole chapters were in:
+    # quod, ipse, sed above publicus). A passage carrying more lemmas than
+    # the cap is left out of "together" and of the node's own count, and
+    # the answer says how many of those read it left out.
+    def test_a_chapter_sized_passage_is_left_out_of_the_count
+      4.times { passage("λόγος", "θεός") }
+      6.times { passage("λόγος", "καί", "δέ", "ὁ", "εἰμί") }
+      10.times { passage("καί", "δέ", "ὁ", "εἰμί") }
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      result = Nabu::Query::Collocates.new(catalog: @catalog, fulltext: @fulltext, long_passage: 4)
+                                      .run("λόγος", language: "grc", min: 1)
+      assert_equal [10, 10, 6], [result.node_passages, result.read_passages, result.left_out]
+      assert_equal %w[θεός], result.rows.map(&:lemma), "the long passages' company is not counted"
+      assert_in_delta log_dice(4, 4, 4), result.rows.first.log_dice, 1e-9, "f_x counts the short passages"
+      at_cap = Nabu::Query::Collocates.new(catalog: @catalog, fulltext: @fulltext, long_passage: 5)
+                                      .run("λόγος", language: "grc", min: 1)
+      assert_equal %w[δέ εἰμί θεός καί ὁ], at_cap.rows.map(&:lemma).sort, "a passage at the cap is kept"
+    end
+
     def test_states_without_an_index_or_an_attestation
       assert_equal :no_index,
                    Nabu::Query::Collocates.new(catalog: @catalog, fulltext: nil).run("λόγος", language: "grc").status

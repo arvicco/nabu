@@ -16,7 +16,7 @@ class CorpusStatisticsCommandTest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[collocates λόγος --lang grc --min 1]) }
       assert_nil status
       assert_match(/^collocates of λόγος in (?:.+ \(grc\)|grc) — gold \+ silver lemmas, ranked by logDice$/, out)
-      assert_match(/together = in the same passage .* not a window of words/, out)
+      assert_match(/together = in the same passage .* not a window of words; a passage of more than 80 lemmas/, out)
       assert_match(/λόγος stands in 10 passages; all of them read/, out)
       assert_match(/lemma\s+together\s+its passages\s+logDice/, out)
       expected = format("%.2f", 14 + Math.log2(2.0 * 6 / (10 + 6)))
