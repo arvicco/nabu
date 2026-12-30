@@ -203,6 +203,44 @@ module Query
       db&.disconnect
     end
 
+    # The corpus panel: the holders of each value's spellings, as the
+    # index's vocabulary counts them. The common spellings are counted in
+    # forked shares of the index (TermFrequency#exact_frequencies — the
+    # card of 𒀭 read d, an and der for 2.2 s one after another); the
+    # panel is the same either way.
+    def test_the_corpus_panel_counts_the_same_in_forked_shares
+      db = store_test_db
+      source = Nabu::Store::Source.create(slug: "open", name: "Open", adapter_class: "TestAdapter",
+                                          license_class: "open")
+      doc = Nabu::Store::Document.create(source_id: source.id, urn: "urn:d:1", title: "Doc", language: "sux",
+                                         content_sha256: "x", revision: 1)
+      ["ses lugal", "sis ses", "szesz ses", "sis"].each_with_index do |text, i|
+        Nabu::Store::Passage.create(document_id: doc.id, urn: "urn:d:1:#{i}", sequence: i, language: "sux",
+                                    text: text, text_normalized: text, content_sha_raw: "x", revision: 1)
+      end
+      Dir.mktmpdir("nabu-sign-corpus") do |dir|
+        path = File.join(dir, "fulltext.sqlite3")
+        writer = Nabu::Store.connect_fulltext(path)
+        Nabu::Store::Indexer.rebuild!(catalog: db, fulltext: writer)
+        writer.disconnect
+        fulltext = Nabu::Store.connect_fulltext(path, readonly: true)
+        begin
+          panel = lambda do |counting|
+            Nabu::Query::SignCard.new(sign_list: SIGN_LIST, fulltext: fulltext, counting: counting)
+                                 .run("𒋀").card.corpus
+          end
+          one = panel.call({ workers: 1 })
+          assert_equal({ "ses" => 3, "sis" => 2, "šeš" => 1 }, one,
+                       "šeš is held as its ASCII spelling szesz; values with no holder are left out")
+          assert_equal one, panel.call({ workers: 3, share_floor: 0, shares: 2 })
+        ensure
+          fulltext.disconnect
+        end
+      end
+    ensure
+      db&.disconnect
+    end
+
     def test_no_catalog_means_an_absent_senses_section
       assert_empty card_for("ŠEŠ").card.senses
     end

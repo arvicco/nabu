@@ -179,6 +179,12 @@ licence), and every screen prints the equivalent `nabu` command.
 - **A concordance by sense counts like every concordance.** Its last line
   reads "N lines of M matching passages citing the sense", the words of
   the other concordance footers.
+- **A common sign's card answers in about half the time.** The corpus
+  line of a cuneiform sign card (`nabu char 𒀭`, the sign tool, the Signs
+  screen) counts its commonest spellings — d, an and der, 22 million
+  holders between them — in forked shares of the index instead of one
+  after another: 1.4 s on the command line where it took 3.0 s, with the
+  same counts.
 
 ### Searching
 

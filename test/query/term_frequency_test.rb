@@ -190,6 +190,61 @@ module Query
       assert_equal 3, probe.candidate_ceiling(["'aurora nox"], cap: 5), "the apostrophe is no letter to the index"
     end
 
+    # -- the exact counts of many words at once -------------------------------
+
+    # The sign card counts every spelled value of a sign: on the live
+    # index d, an and der (10, 8 and 4 million holders) took 2.2 s read
+    # one after another from the vocabulary. A word with more holders than
+    # the share floor is counted in forked shares of the index's rows,
+    # each share's matches on its own connection; the answer is the
+    # vocabulary's, word for word. A word the index reads otherwise than
+    # it is typed (a capital) keeps the vocabulary's reading: no holder.
+    def test_exact_frequencies_counted_in_forked_shares_are_the_vocabulary_counts
+      Dir.mktmpdir("nabu-vocab") do |dir|
+        path = File.join(dir, "fulltext.sqlite3")
+        writer = Nabu::Store.connect_fulltext(path)
+        seed_corpus(fulltext: writer)
+        writer.disconnect
+
+        readonly = Nabu::Store.connect_fulltext(path, readonly: true)
+        begin
+          words = ["aurora", "rara", "nox", "Aurora", "absens", ""]
+          one = probe(fulltext: readonly).exact_frequencies(words, workers: 1)
+          asked = []
+          readonly.loggers << Logger.new(StringIO.new).tap do |logger|
+            logger.formatter = proc do |_, _, _, message|
+              asked << message[/term` = '([^']*)'/, 1] if message.include?("passages_fts_vocab` WHERE")
+            end
+          end
+          many = probe(fulltext: readonly).exact_frequencies(words, workers: 3, share_floor: 1, shares: 2)
+          refute_includes asked, "aurora", "a word past the floor is counted in the shares, not the vocabulary"
+          refute_includes asked, "nox"
+          assert_includes asked, "rara", "a word at the floor is read from the vocabulary"
+          assert_equal({ "aurora" => 4, "rara" => 1, "nox" => 3, "Aurora" => 0, "absens" => 0, "" => 0 }, one)
+          assert_equal one, many, "the forked shares give the vocabulary's counts"
+          assert_equal words, many.keys, "in the order asked"
+        ensure
+          readonly.disconnect
+        end
+      end
+    end
+
+    # An index in memory cannot be opened again by a forked worker: the
+    # words are read from the vocabulary in this process.
+    def test_exact_frequencies_of_an_index_in_memory_read_the_vocabulary
+      seed_corpus
+      reads = vocabulary_reads
+      assert_equal({ "aurora" => 4, "nox" => 3 }, probe.exact_frequencies(%w[aurora nox], share_floor: 1))
+      assert_equal 2, reads.size
+    end
+
+    def test_exact_frequencies_are_nil_when_the_fts_table_is_absent
+      bare = Nabu::Store.connect_fulltext("sqlite::memory:")
+      assert_nil probe(fulltext: bare).exact_frequencies(["aurora"])
+    ensure
+      bare&.disconnect
+    end
+
     # -- feature detection --------------------------------------------------
 
     # A fulltext db with no passages_fts at all (nothing was ever indexed):

@@ -163,6 +163,12 @@ module PlanLibrary
     sources_path = File.join(root, "sources.yml")
     File.write(sources_path, YAML.dump(yaml))
     FileUtils.ln_s(Nabu::TestSupport.fixtures("nabu-lects"), File.join(canonical, "nabu-lects"))
+    # The sign list, laid out as the module holds it, so the cuneiform
+    # sign card is read too.
+    osl = File.join(canonical, Nabu::SignList::SLUG)
+    FileUtils.mkdir_p(File.join(osl, File.dirname(Nabu::SignList::ASL_FILE)))
+    FileUtils.ln_s(File.join(Nabu::TestSupport.fixtures("osl"), "osl.asl"), File.join(osl, Nabu::SignList::ASL_FILE))
+    FileUtils.ln_s(File.join(Nabu::TestSupport.fixtures("osl"), "00etc"), File.join(osl, "00etc"))
     # The project definition is the repository's own (read, never
     # written): alignments, axes, postures, lect rules.
     project = File.join(Nabu::Config::PROJECT_ROOT, "config")
