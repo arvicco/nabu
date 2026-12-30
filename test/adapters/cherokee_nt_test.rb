@@ -171,13 +171,13 @@ module Adapters
       assert_equal "scripture", kind_map.dig("sources", "cherokee-nt", "source_kind")
     end
 
-    def test_registry_row_resolves_the_adapter_unwired_on_a_manual_policy
+    def test_registry_row_resolves_the_adapter_wired_on_a_manual_policy
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["cherokee-nt"]
       refute_nil entry, "cherokee-nt must be registered in config/sources/"
       assert_equal ADAPTER, entry.adapter_class
       assert_equal "manual", entry.sync_policy
-      refute entry.wired, "wired only after the first real sync"
+      assert entry.wired, "wired after the verified first sync of 2026-12-30"
     end
 
     # --- idempotency ------------------------------------------------------------------

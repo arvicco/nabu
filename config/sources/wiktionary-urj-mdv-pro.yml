@@ -4,7 +4,7 @@ wiktionary-urj-mdv-pro:   # 02-sources row 1003
   text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-30: 81 entries
                  # EXPECT 1 dictionary doc → 81 entries / 245 reflex rows (83 etymon + 162
                  # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
                  # urj-mdv-pro split of the 2026-10-30 extraction). Upstream advertises no

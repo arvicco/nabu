@@ -4,7 +4,7 @@ wiktionary-ine-ana-pro:   # 02-sources row 1004
   text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, hittite]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-30: 31 entries
                  # EXPECT 1 dictionary doc → 31 entries / 112 reflex rows (31 etymon + 81
                  # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
                  # ine-ana-pro split of the 2026-10-30 extraction). Upstream advertises no

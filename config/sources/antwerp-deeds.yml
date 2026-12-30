@@ -5,7 +5,8 @@ antwerp-deeds:
   # germanic: the Germanic desk's Middle Dutch — the Brabant charter record after 1300,
   # where the Gysseling corpus stops.
   axes: [germanic]
-  wired: false  # EXPECT (dry parse of the full transcriptions.zip, 2026-12-30): 469 documents
+  wired: true   # first sync verified 2026-12-30: 469 documents / 470 passages, 471 skipped by rule
+                # EXPECT (dry parse of the full transcriptions.zip, 2026-12-30): 469 documents
                 # (deeds 0001–0470 less the blank page 0468) / 470 passages (one per text
                 # region; deed 0450 has two), 120,228 tokens; 471 skipped by rule (470 deeds-txt
                 # exports + the blank page), 0 unrecognized, 0 errored. Eyeball nabu show

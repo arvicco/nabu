@@ -5,7 +5,8 @@ middle-dutch-witnesses:
   # germanic: the Germanic desk's Middle Dutch — the first witness-by-witness Middle Dutch
   # literature held (manuscripts and prints of three texts, c. 1290 to the censored prints).
   axes: [germanic]
-  wired: false  # EXPECT (dry parse of the full controlcorpus-v1.zip, 2026-12-30): 48 documents
+  wired: true   # first sync verified 2026-12-30: 48 documents / 28,643 passages, 477 skipped by rule
+                # EXPECT (dry parse of the full controlcorpus-v1.zip, 2026-12-30): 48 documents
                 # (19 Dietsche Catoen, 14 Karel ende Elegast, 15 Rijmbijbel witnesses) / 28,643
                 # passages (one per verse; 21 verses written twice keep both copies); 477
                 # members skipped by rule, 0 unrecognized, 0 errored; 38 witnesses dum, 10 nl.
