@@ -13,6 +13,7 @@ require_relative "../catalog_write_lock"
 require_relative "../fetch_lock"
 require_relative "run_admission"
 require_relative "db_snapshot"
+require_relative "silver_lemma_stages"
 
 module Nabu
   module Ops
@@ -103,12 +104,24 @@ module Nabu
       # load), :sync (a first estimate for a source never rebuilt — its
       # heaviest sync load row) or nil (unpriced). +rows+: the basis row's
       # work size, when it recorded one.
+      # A silver-lemma projection stage (Ops::SilverLemmaStages) is a
+      # corpus stage the command runs after the rebuild proper; its
+      # +basis+ is :standalone when a `lemma-enrich --index-only` run
+      # prices it (no rebuild has projected that language yet).
       Stage = Data.define(:scope, :stage, :seconds, :finished_at, :corpus, :basis, :rows) do
         def initialize(scope:, stage:, seconds:, finished_at:, corpus:, basis: seconds && :rebuild, rows: nil) = super
-        def label = corpus ? RebuildProfile::CORPUS_STAGE_LABELS.fetch(stage.to_sym, stage) : "load #{scope}"
+
+        def label
+          return "load #{scope}" unless corpus
+
+          silver = SilverLemmaStages.language_of(stage)
+          silver ? SilverLemmaStages.label(silver) : RebuildProfile::CORPUS_STAGE_LABELS.fetch(stage.to_sym, stage)
+        end
+
         def priced? = !seconds.nil?
         def estimated? = basis == :sync
         def full_sync? = basis == :full_sync
+        def standalone? = basis == :standalone
       end
 
       LastRun = Data.define(:started_at, :seconds)
@@ -118,6 +131,7 @@ module Nabu
         def unpriced = stages.reject(&:priced?)
         def estimated = stages.select(&:estimated?)
         def from_full_sync = stages.select(&:full_sync?)
+        def from_standalone = stages.select(&:standalone?)
         def total = priced.sum(&:seconds)
 
         # { slug => Eta::Estimate } for every priced source load — the
@@ -194,10 +208,14 @@ module Nabu
       # lock or process pattern names (side-store runs) come from them.
       # +record_path+: a carried transfer record, read only when the box has
       # no database to replace (the fresh-box estimate, Fresh).
+      # +silver_languages+: the local-lemmas shelf's lanes, each projected
+      # as a stage at the run's end (Ops::SilverLemmaStages).
       def initialize(db_dir:, catalog_path:, fulltext_path:, canonical_dir:, slugs:, ledger: nil, trickle_dir: nil,
                      free_bytes: method(:df_free_bytes), holders: RebuildPreflight.method(:lsof_holders),
                      ps_output: -> { GitHooks.ps_output }, own_pids: [Process.pid, Process.ppid],
-                     live_runs: -> { [] }, record_path: nil, cwd_of: GitHooks.method(:process_cwd))
+                     live_runs: -> { [] }, record_path: nil, cwd_of: GitHooks.method(:process_cwd),
+                     silver_languages: [])
+        @silver_languages = silver_languages
         @cwd_of = cwd_of
         @record_path = record_path
         @live_runs = live_runs
@@ -223,7 +241,20 @@ module Nabu
       def forecast
         loads = @slugs.map { |slug| stage_row(slug, "load", corpus: false) }
         corpus = RebuildProfile::CORPUS_STAGE_LABELS.keys.map { |stage| stage_row("corpus", stage.to_s, corpus: true) }
-        Forecast.new(stages: loads + corpus, last_full: last_full)
+        silver = @silver_languages.map { |language| silver_row(language) }
+        Forecast.new(stages: loads + corpus + silver, last_full: last_full)
+      end
+
+      # A silver projection stage: its latest rebuild row, else the latest
+      # standalone `lemma-enrich --index-only` run of that language (a
+      # labelled estimate), else unpriced.
+      def silver_row(language)
+        name = SilverLemmaStages.stage(language)
+        rebuild = Store::StageTimings.last(@ledger, kind: "rebuild", scope: "corpus", stage: name)
+        row = rebuild || SilverLemmaStages.standalone_row(@ledger, language)
+        Stage.new(scope: "corpus", stage: name, seconds: row && row[:seconds].to_f,
+                  finished_at: row && row[:finished_at], corpus: true, rows: row && row[:rows],
+                  basis: row && (rebuild ? :rebuild : :standalone))
       end
 
       def stage_row(scope, stage, corpus:)
@@ -571,6 +602,9 @@ module Nabu
             notes << "#{forecast.from_full_sync.size} priced from a later full sync load (it loaded at least what " \
                      "the last rebuild did)"
           end
+          if forecast.from_standalone.any?
+            notes << "#{forecast.from_standalone.size} priced from a lemma-enrich --index-only run (an estimate)"
+          end
           notes << "#{forecast.unpriced.size} UNPRICED (no ledger row: first run, no estimate)" if
             forecast.unpriced.any?
           head += " — #{notes.join(', ')}" if notes.any?
@@ -587,6 +621,8 @@ module Nabu
         def stage_line(stage)
           price = if stage.estimated? then "~#{fmt(stage.seconds)} (sync row)"
                   elsif stage.full_sync? then "~#{fmt(stage.seconds)} (full sync load #{day(stage.finished_at)})"
+                  elsif stage.standalone?
+                    "~#{fmt(stage.seconds)} (lemma-enrich --index-only #{day(stage.finished_at)})"
                   elsif stage.priced? then "~#{fmt(stage.seconds)}"
                   else "unpriced"
                   end

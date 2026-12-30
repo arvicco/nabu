@@ -88,12 +88,18 @@ treebanked slice. After it, the whole Latin shelf answers:
    checkpoints continuously: interrupt it at hour three and you lose
    at most half a minute of work; re-fire the same command and it
    continues where it stopped.
-4. **Nothing becomes searchable until you say so.** Projecting the
-   shelf into the live search index is a deliberate, separate step —
-   `--index` after a campaign, or `--index-only` any time. A rebuild
-   announces that the shelf exists and names the command; it never
-   projects it silently. What the machine wrote and what the library
-   serves stay under explicit control.
+4. **The rebuild projects the shelf itself.** After a campaign,
+   `--index` (or `--index-only` any time) projects the shelf into the
+   live search index at once. `nabu rebuild` drops the index and builds
+   it afresh, and then projects every language on the shelf as the last
+   stages of the run — the same pass as `--index-only`, one stage per
+   language, each priced in the plan the rebuild prints before it
+   starts, narrated in its log, and fatal to the run if it fails.
+   Nothing is left to run by hand after a rebuild. An incremental
+   rebuild keeps the index, so it projects a language again only where
+   the run dropped its rows (the whole index re-derived, or a replayed
+   source carrying that language). Silver rows stay labelled as silver
+   wherever they are shown.
 
 ## Honest limits
 
@@ -157,5 +163,6 @@ bin/nabu lemma-enrich xct --index-only      # project the lane into search
 
 The shelf lives under `local/shelves/local-lemmas/` beside the owner's
 other permanent material, written only through its sanctioned gateway.
-Rebuilds never drop it; re-projection after a rebuild is one
-`--index-only` away.
+Rebuilds never drop it, and every rebuild projects it again by itself
+(measured on the full library: Latin about 43 minutes, Classical Tibetan
+about 12, Classical Syriac about 2).

@@ -1230,6 +1230,34 @@ owner-fired. Three commands, in order, each with what to expect:
    clarify, translations, token-gloss, annotations, gloss-lines and
    meaning lanes). The same lines name the incremental rebuild's whole
    index re-derive; a sync's first build of the index stays one line.
+   **The silver lemmas are the run's last stages.** The indexer only
+   announces the local-lemmas shelf (`silver lemmas: shelf present, NOT
+   projected …`); the line right after it says the rebuild projects the
+   shelf itself (`note silver lemmas: this rebuild projects the shelf
+   itself once the index and the lemma rollups are built — lat, syc,
+   xct`). After the lemma rollups and every other stage, each language
+   on the shelf is a stage of its own (`stage silver lemmas lat —
+   projecting the local-lemmas shelf into the index`), run through the
+   pass `nabu lemma-enrich LANG --index-only` runs: the shelf
+   fingerprinted, the projection cache folded when the shelf moved, the
+   rows inserted (the first language into the bare table, its indexes
+   rebuilt after), the lemma frequencies, totals and surface forms
+   counted up, and the lemma rollup re-derived for the sources the lane
+   names — its lines (`indexed N passages (M silver rows) …`, `lemma
+   rollup re-derived …`) in the log and on the terminal. The preflight
+   prices each one (`silver lemmas lat ~43m`) from its last rebuild,
+   else from the last `--index-only` run of that language (labelled);
+   its wall time is recorded for the next plan. A projection that fails
+   fails the run: the log's last line says the rebuild did not
+   complete, and the ledger's run row reads incomplete with the error.
+   No shelf, or a shelf with no lane, costs one line (`silver lemmas: no
+   local-lemmas shelf with any lane at … — nothing to project`). Nothing
+   needs to be run by hand afterwards. `rebuild --incremental` keeps the
+   index, so it projects a language again only when the run dropped its
+   rows — the index re-derived whole (no silver row of the language
+   left) or a replayed source carrying that language (its index slice is
+   rebuilt without silver) — and prints `silver lemmas lat: kept …` for
+   the others; its dry run says which rule applies.
    - `verdict: BLOCKED` refuses before the drop and names the blocker: a
      writer (the catalog write window's holder, a fetch lock — a sync or
      trickle runner — or a sync/rebuild/index process with its pid) or a
