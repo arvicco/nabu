@@ -469,6 +469,13 @@ module Nabu
                   desc: "Which part of the library the search reads, on every lane: core (the default — " \
                         "everything outside the printed books of 1500–1800), print (those books alone) or all; " \
                         "--source reads its own source's tier"
+    option :quality, type: :string, banner: "edited,transcribed",
+                     desc: "Keep the sources whose text quality is one of these: edited, transcribed, " \
+                           "corrected-ocr, machine-read, raw-ocr, machine-translated (`nabu sources` shows each " \
+                           "source's); plain text, lemma, near, scan, count and browse lanes"
+    option :min_quality, type: :string, banner: "QUALITY",
+                         desc: "Keep the sources at this text quality or better, on the ladder edited > " \
+                               "transcribed > corrected-ocr > machine-read > raw-ocr > machine-translated"
     option :limit, type: :numeric, default: 20, desc: "Maximum number of hits"
     option :lemma, type: :string, banner: "FORM",
                    desc: "Exact-lemma search over the gold treebanks (replaces the text query)"
@@ -648,6 +655,7 @@ module Nabu
       def search_page(query)
         query = query.to_s.strip
         tier_lane_refused!(query) if options[:tier]
+        quality_lanes_refused! if quality_asked?
         staged_lane_refused! if Nabu::Query::LanguageStage.staged?(options[:lang])
         held_language_input
         by_work_conflicts!(query) if options[:by_work]
@@ -823,6 +831,7 @@ module Nabu
                                       tier_label: (searcher.tier_scope.label if registry.tier_slugs("print").any?))
         say "note: #{searcher.consonant_note}" if searcher.consonant_note
         print_tier_pointer(searcher, registry, short: results.size < limit)
+        say_quality_kept
         print_display_footer
       rescue Nabu::Error => e
         # A malformed filter arg (--script shape) or a query-layer refusal —
@@ -848,7 +857,22 @@ module Nabu
       def search_tier_scope(registry)
         source = options[:source]
         Nabu::Query::TierScope.resolve(tier: options[:tier], print_slugs: registry.tier_slugs("print"),
-                                       source: source, source_tier: source && registry[source]&.tier)
+                                       source: source, source_tier: source && registry[source]&.tier,
+                                       quality: reader_quality_filter(
+                                         registry, command: (current_command_chain.last || :search).to_s
+                                       ))
+      end
+
+      # The lanes --quality does not reach (TextQuality): every TIER_LANES
+      # walk, the morphology walk without a lemma, and the lanes that read
+      # an index of their own (similar, fuzzy, translations, annotations,
+      # the gloss lines, the gloss alone).
+      def quality_lanes_refused!
+        lanes = TIER_LANES + %i[similar fuzzy translations annotations gloss_lines]
+        lane = lanes.find { |key| options[key] }
+        lane ||= :morph if options[:morph] && !options[:lemma]
+        lane ||= :gloss if options[:gloss] && !options[:lemma]
+        quality_lane_refused!("search", lane.to_s.tr("_", "-")) if lane
       end
 
       def tier_lane_refused!(_query)
@@ -1632,7 +1656,8 @@ module Nabu
       def hit_label_lines(catalog, results)
         return {} if catalog.nil? || results.empty?
 
-        labels = Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default)
+        labels = Nabu::Query::RecordLabels.new(catalog: catalog, lects: Nabu::Lects.load_default,
+                                               qualities: source_text_qualities)
         facts = labels.passages(results.map(&:urn))
         results.to_h do |result|
           fact = facts.fetch(result.urn, {})

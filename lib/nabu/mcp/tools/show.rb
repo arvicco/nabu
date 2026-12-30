@@ -185,7 +185,7 @@ module Nabu
       def passage_payload(result)
         {
           type: "passage", urn: result.urn, language: result.language,
-          license_class: result.license_class, source: result.source_slug,
+          license_class: result.license_class, source: result.source_slug, **quality_field(result.source_slug),
           document_urn: result.document_urn, document_title: result.document_title,
           text: result.text, sequence: result.sequence, revision: result.revision,
           withdrawn: result.withdrawn,
@@ -456,7 +456,7 @@ module Nabu
       def header(result)
         {
           urn: result.urn, title: result.title, language: result.language,
-          license_class: result.license_class, source: result.source_slug,
+          license_class: result.license_class, source: result.source_slug, **quality_field(result.source_slug),
           revision: result.revision, withdrawn: result.withdrawn,
           retired_upstream: result.retired_upstream
         }.merge(credit_field(result)).merge(findspot_field(result)).merge(timeline_field(result))

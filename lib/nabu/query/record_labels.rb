@@ -5,6 +5,7 @@ require_relative "../timeline"
 require_relative "../place_roles"
 require_relative "../languages"
 require_relative "../lects"
+require_relative "../text_quality"
 
 module Nabu
   module Query
@@ -53,9 +54,13 @@ module Nabu
       # const: the classes that date a work across its editions.
       WORK_CLASSES = [DateBasis::COMPOSITION, DateBasis::LIFETIME].freeze
 
-      def initialize(catalog:, lects: nil, branching_family_size: BRANCHING_FAMILY_SIZE)
+      # +qualities+: { source slug => text-quality label } (the registry's,
+      # TierList#text_qualities, handed in — this layer reads no registry
+      # of its own); nil leaves the quality fact out.
+      def initialize(catalog:, lects: nil, branching_family_size: BRANCHING_FAMILY_SIZE, qualities: nil)
         @catalog = catalog
         @lects = lects
+        @qualities = qualities
         @branching_family_size = branching_family_size
         @languages = Languages.new(catalog: catalog)
         @names = {}
@@ -145,8 +150,23 @@ module Nabu
         dates(document_ids).each { |id, date| facts[id][:date] = date }
         facets(document_ids).each { |id, row| facts[id].merge!(row) }
         places(document_ids).each { |id, place| facts[id][:place] = place }
+        text_qualities(document_ids).each { |id, quality| facts[id][:text_quality] = quality }
         facts.default_proc = nil
         facts
+      end
+
+      # { document id => its source's text-quality label } — every label
+      # but edited (Nabu::TextQuality.tag: ordinary text carries none);
+      # {} without +qualities+. One keyed read.
+      def text_qualities(document_ids)
+        return {} if @qualities.nil? || @qualities.values.none? { |value| TextQuality.tag(value) }
+
+        @catalog[:documents].join(:sources, id: :source_id).where(Sequel[:documents][:id] => document_ids)
+                            .select_map([Sequel[:documents][:id], Sequel[:sources][:slug]])
+                            .each_with_object({}) do |(id, slug), held|
+          tag = TextQuality.tag(@qualities[slug])
+          held[id] = tag if tag
+        end
       end
 
       # { dictionary slug => the shelf's own lect } for the shelves in
@@ -186,6 +206,7 @@ module Nabu
         parts << facts[:kind] if facts[:kind]
         parts << facts[:place] if facts[:place]
         parts << license_class if license_class
+        parts << facts[:text_quality] if facts[:text_quality]
         parts.compact.reject { |part| part.to_s.empty? }.join(" · ")
       end
 

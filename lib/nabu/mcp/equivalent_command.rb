@@ -91,7 +91,8 @@ module Nabu
           options: [
             option("similar_to", "--similar"), option("lemma"), option("morph"), option("gloss"), option("near"),
             option("window", tool_default: SEARCH_CLI_WINDOW, cli_default: SEARCH_CLI_WINDOW),
-            option("lang"), option("license"), option("source"), option("axis"), option("tier"), option("from"),
+            option("lang"), option("license"), option("source"), option("axis"), option("tier"), option("quality"),
+            option("min_quality"), option("from"),
             option("to"), option("century"), option("date_basis"), option("place"), option("script"), option("kind"),
             option("facets", "--facet", kind: :facets), option("meter"), option("meter_pattern"),
             option("lect"), option("sort"),
@@ -125,7 +126,8 @@ module Nabu
           command: "concord", positional: "query",
           options: [
             option("lemma"), option("lang"), option("license"), option("source"), option("axis"), option("tier"),
-            option("from"), option("to"), option("century"), option("date_basis"), option("place"), option("script"),
+            option("quality"), option("min_quality"), option("from"), option("to"), option("century"),
+            option("date_basis"), option("place"), option("script"),
             option("kind"), option("facets", "--facet", kind: :facets), option("lect"), option("sort"),
             option("loans"), option("fold", kind: :flag), option("sense"), option("sample"), option("seed"),
             option("offset"),

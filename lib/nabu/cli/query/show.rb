@@ -538,7 +538,8 @@ module Nabu
         say "  document: #{passage.document_urn}#{" — #{passage.document_title}" if passage.document_title}"
         say "  author: #{passage.author}" if passage.author
         say "  translator: #{passage.translator}" if passage.translator
-        say "  source: #{passage.source_slug}   license: #{passage.license_class}   " \
+        say "  source: #{passage.source_slug}#{show_quality(passage.source_slug)}   " \
+            "license: #{passage.license_class}   " \
             "sequence: #{passage.sequence}   revision: #{passage.revision}"
         print_credit(passage)
         print_upstream(passage)
@@ -610,7 +611,8 @@ module Nabu
             "#{withdrawn_tag(document.withdrawn, reason: document.withdrawn_reason,
                                                  at: document.withdrawn_at)}#{retired_tag(document)}"
         print_author(document.facets)
-        say "  source: #{document.source_slug}   license: #{document.license_class}   revision: #{document.revision}"
+        say "  source: #{document.source_slug}#{show_quality(document.source_slug)}   " \
+            "license: #{document.license_class}   revision: #{document.revision}"
         print_credit(document)
         print_upstream(document)
         print_timeline(document.timeline)
@@ -637,7 +639,8 @@ module Nabu
         title = range.title ? " — #{range.title}" : ""
         lang = range.language ? " [#{range.language}]" : ""
         say "#{range.urn}#{title}#{lang}#{withdrawn_tag(range.withdrawn)}#{retired_tag(range)}"
-        say "  source: #{range.source_slug}   license: #{range.license_class}   revision: #{range.revision}"
+        say "  source: #{range.source_slug}#{show_quality(range.source_slug)}   " \
+            "license: #{range.license_class}   revision: #{range.revision}"
         print_credit(range)
         print_upstream(range)
         print_timeline(range.timeline)

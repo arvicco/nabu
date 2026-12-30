@@ -53,7 +53,8 @@ module Nabu
         return nil unless snapshot.usable?
 
         %w[core print].to_h do |tier|
-          [tier, yield(Nabu::Query::TierScope.bounded(Nabu::Query::TierScope.build(tier, print), snapshot, print))]
+          part = Nabu::Query::TierScope.build(tier, print).with(quality: scope.quality)
+          [tier, yield(Nabu::Query::TierScope.bounded(part, snapshot, print))]
         end
       end
 
@@ -75,6 +76,52 @@ module Nabu
       # core source.
       def scoped_lane_read(scope, registry, scope_slugs, axis_slugs)
         Nabu::Query::TierScope.scoped_read(scope, registry.tier_slugs("print"), scope_slugs, axis_slugs)
+      end
+
+      # The reader's --quality / --min-quality as the catalogue filter the
+      # tier scope carries (Nabu::TextQuality.filter; {} when neither is
+      # given). An unknown value is refused naming the set.
+      def reader_quality_filter(registry, command: "search")
+        registry.quality_filter(quality: options[:quality], min: options[:min_quality])
+      rescue Nabu::Error => e
+        raise Thor::Error, "#{command}: --quality: #{e.message}"
+      end
+
+      # The footer line naming the text qualities kept, when asked.
+      def say_quality_kept
+        wanted = Nabu::TextQuality.wanted(quality: options[:quality], min: options[:min_quality]) or return
+
+        say "text quality: #{wanted.empty? ? 'none (the asked qualities leave nothing)' : wanted.join(', ')}"
+      end
+
+      # Was a quality restriction asked for?
+      def quality_asked?
+        !Nabu::TextQuality.blank?(options[:quality]) || !Nabu::TextQuality.blank?(options[:min_quality])
+      end
+
+      # Refuse --quality beside a lane that does not read it (+lane+: the
+      # flag's name) — a sentence, never a silent drop.
+      def quality_lane_refused!(command, lane)
+        return unless quality_asked?
+
+        raise Thor::Error, "#{command}: --quality and --min-quality restrict the plain text, lemma, near, " \
+                           "scan, count and browse lanes; --#{lane} reads a lane of its own — drop them"
+      end
+
+      # The show header's text-quality field ("   text: raw-ocr"), every
+      # label including edited (a card states it); "" when none.
+      def show_quality(slug)
+        quality = source_text_qualities[slug.to_s]
+        quality ? "   text: #{quality}" : ""
+      end
+
+      # { source slug => text-quality label } from the registry, for the
+      # labels a hit carries (Query::RecordLabels); {} when the registry
+      # cannot be read.
+      def source_text_qualities
+        Nabu::TierList.load(Nabu::Config.load.sources_path).text_qualities
+      rescue Nabu::Error, SystemCallError
+        {}
       end
     end
   end

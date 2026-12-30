@@ -32,7 +32,8 @@ module Nabu
 
       # The document filters nabu_concord shares with nabu_search — the
       # same argument schema, the same resolution helpers and refusals.
-      CONCORD_FILTER_ARGS = %i[source axis tier from to century date_basis place script kind facets lect loans].freeze
+      CONCORD_FILTER_ARGS = %i[source axis tier quality min_quality from to century date_basis place script kind facets
+                               lect loans].freeze
 
       # The filters the per-century view composes with (Query::Century).
       BY_CENTURY_FILTERS = %w[lang license from to century place].freeze
