@@ -399,8 +399,9 @@ the undated attestations last, for screen readers and for print; a line
 under it says what a century is (the midpoint of the document's date)
 and how much of the language's text is dated at all. Then come the
 lemma's spellings with the passages that carry each (each opening in the
-Concordance; those verified annotation attests first, then those only a
-lemmatizer proposed), the dictionaries that hold it, each with its headword,
+Concordance; each verified stem's commonest spelling first, so fero
+shows ferre, tulit and lata before the other endings of fer-, then the
+verified spellings, then those only a lemmatizer proposed), the dictionaries that hold it, each with its headword,
 gloss and licence and opening in the Dictionary, and its earliest
 attestations: the ten oldest passages by the date of their document,
 each with that date and its kind (composition, the object's own date, edition…),
