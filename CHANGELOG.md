@@ -595,6 +595,10 @@ rows (`holdings.inside`, `passages_inside`).
   in one line; a dictionary parse that would withdraw a large share of
   entries stops and waits. `nabu index refresh --whole-slice` keeps the
   old whole-slice refresh.
+- `rake rebuild:verify` no longer fails stamps that read dirty only
+  because code moved since the rebuild's commit: each is proven the
+  rebuild's own (that commit's code reproduces it) and counted in one
+  note, as are sources first loaded after the rebuild.
 - `nabu lemma-enrich syc` (Classical Syriac lemmas from SEDRA) and
   `nabu lemma-enrich xct` (Classical Tibetan lemmas from ACTib), each
   with `--index-only`.

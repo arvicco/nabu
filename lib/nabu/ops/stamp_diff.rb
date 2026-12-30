@@ -101,6 +101,36 @@ module Nabu
         @repo_dir = repo_dir
       end
 
+      # +proven+: the stored stamp is the base's own; +detail+ says why not.
+      Proof = Data.define(:slug, :proven, :detail)
+
+      # READ-ONLY (`rake rebuild:verify`'s stamps check): for each of
+      # +slugs+, whether its STORED stamp is +base+'s own — the base commit's
+      # DerivationFingerprint, over the base tree, reproduces the stored
+      # fingerprint over the canonical identity the STAMP records (so a
+      # canonical move since stamping, a later sync's, hides nothing). A
+      # proven stamp that reads dirty now was minted right and moved only
+      # because code it depends on moved since the base. { slug => Proof };
+      # nothing is written, no memo, no ledger row.
+      def prove(base:, slugs:)
+        with_handles(true) do |db, _ledger|
+          sha = resolve_base(base, nil)
+          stamps = slugs.to_h { |slug| [slug, Store::DerivationStamp.fetch(db, slug)] }
+          input = { "sources" => stamps.compact.to_h do |slug, stamp|
+            [slug, { "canonical_identity" => stamp[:canonical_identity],
+                     "languages" => Store::DerivationStamp.derived_languages(db, slug)&.to_a }]
+          end }
+          probed = if input["sources"].empty? then {}
+                   else Dir.mktmpdir("nabu-stamp-proof") { |tmp| probe(extract(sha, File.join(tmp, "base")), input) }
+                           .fetch("sources")
+                   end
+          slugs.to_h { |slug| [slug, proof(slug, stamps[slug], probed[slug])] }
+        end
+      end
+
+      # The commit the running checkout's HEAD names.
+      def head = Shell.run("git", "-C", @repo_dir, "rev-parse", "HEAD").strip
+
       def run(base: nil, dry_run: false, out: $stdout)
         with_handles(dry_run) do |db, ledger|
           StampRebless.new(config: @config, registry: @registry).refuse_schema_drift!(db)
@@ -183,6 +213,17 @@ module Nabu
         return dirty.call("index code moved since the base (the index gate)") unless index_gate
 
         Verdict.new(slug: slug, state: :rebless, detail: nil)
+      end
+
+      def proof(slug, stamp, old)
+        fail = ->(detail) { Proof.new(slug: slug, proven: false, detail: detail) }
+        return fail.call("no stamp") if stamp.nil?
+        return fail.call("the base code cannot fingerprint it: #{old['error']}") if old.nil? || old["error"]
+        unless old["combined"] == stamp[:fingerprint]
+          return fail.call("the stored stamp is not the base's (minted by other code, flags or config data)")
+        end
+
+        Proof.new(slug: slug, proven: true, detail: nil)
       end
 
       def moved_components(new, now)

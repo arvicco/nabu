@@ -470,6 +470,127 @@ module Ops
       assert_equal ["wellcome: canonical + parser"], stamps.lines
     end
 
+    # Code moved since the rebuild's commit (full_run!'s "deadbeef00"):
+    # a stamp the rebuild's own code reproduces (Ops::StampDiff#prove) reads
+    # dirty only because that code moved — a NOTE. The double stands in
+    # for StampDiff: +head+ the running commit, +proven+ the slugs whose
+    # stored stamp the base code reproduces.
+    class ProofDouble
+      attr_reader :calls, :head
+
+      def initialize(head:, proven: [])
+        @head = head
+        @proven = proven
+        @calls = []
+      end
+
+      def prove(base:, slugs:)
+        @calls << [base, slugs]
+        slugs.to_h do |slug|
+          ok = @proven.include?(slug)
+          [slug, Nabu::Ops::StampDiff::Proof.new(slug: slug, proven: ok,
+                                                 detail: ok ? nil : "the stored stamp is not the base's")]
+        end
+      end
+    end
+
+    def code_plan(*dirty)
+      Plan.new(refusal: nil, verdicts: [Verdict.new(slug: "texts", state: :clean, reason: nil)] +
+                                       dirty.map do |slug, reasons|
+                                         Verdict.new(slug: slug, state: :dirty, reasons: reasons)
+                                       end,
+               builders_dirty: false, index_dirty: false)
+    end
+
+    def test_a_provable_stamp_dirty_by_code_moved_since_the_rebuilds_commit_is_a_note
+      census!
+      full_run!
+      @plan = code_plan(["wik-a", [:parser]], ["wik-b", ["fold(grc.rb)"]])
+      proof = ProofDouble.new(head: "0af6805ffb", proven: %w[wik-a wik-b])
+      stamps = check(verify(stamp_proof: proof), "stamps")
+
+      assert_equal :pass, stamps.status, stamps.lines.inspect
+      assert_equal [["deadbeef00", %w[wik-a wik-b]]], proof.calls
+      assert_equal "1 clean, 0 dirty, 2 dirty by code moved since the rebuild, 0 weak identity, 0 without canonical",
+                   stamps.detail.sub(/ \(\d.*\)\z/, "")
+      assert_equal ["NOTE 2 source(s): code they depend on moved since the rebuild's commit deadbeef00 — the next " \
+                    "incremental replays them (each stamp proven the rebuild's own): wik-a, wik-b"], stamps.lines
+    end
+
+    def test_the_code_moved_note_caps_its_slug_list
+      census!
+      full_run!
+      slugs = (1..15).map { |i| format("wik-%02d", i) }
+      @plan = code_plan(*slugs.map { |slug| [slug, [:parser]] })
+      stamps = check(verify(stamp_proof: ProofDouble.new(head: "0af6805ffb", proven: slugs)), "stamps")
+
+      assert_equal :pass, stamps.status
+      assert stamps.lines.first.end_with?("#{slugs.first(V::NOTE_SLUG_CAP).join(', ')} … and " \
+                                          "#{15 - V::NOTE_SLUG_CAP} more"), stamps.lines.first
+    end
+
+    def test_an_unprovable_stamp_dirty_by_code_still_fails
+      census!
+      full_run!
+      @plan = code_plan(["wik-a", [:parser]], ["wik-b", [:parser]])
+      stamps = check(verify(stamp_proof: ProofDouble.new(head: "0af6805ffb", proven: %w[wik-a])), "stamps")
+
+      assert_equal :fail, stamps.status
+      assert_equal "1 clean, 1 dirty, 1 dirty by code moved since the rebuild, 0 weak identity, 0 without canonical",
+                   stamps.detail.sub(/ \(\d.*\)\z/, "")
+      assert_includes stamps.lines,
+                      "wik-b: parser — not provably the rebuild's stamp: the stored stamp is not the base's"
+    end
+
+    def test_on_the_rebuilds_own_commit_code_drift_fails_as_before
+      census!
+      full_run!
+      @plan = code_plan(["wik-a", [:parser]])
+      proof = ProofDouble.new(head: "deadbeef00", proven: %w[wik-a])
+      stamps = check(verify(stamp_proof: proof), "stamps")
+
+      assert_equal :fail, stamps.status
+      assert_empty proof.calls, "no proof is sought on the rebuild's own code"
+      assert_equal ["wik-a: parser"], stamps.lines
+    end
+
+    # A later sync moved the canonical tree AND code moved since the
+    # rebuild's commit: both halves explained — the sync row for the
+    # canonical, the proof for the code.
+    def test_canonical_moved_by_a_later_sync_behind_provable_code_drift_is_a_note
+      census!
+      full_run!
+      id = synced!("pleiades", at: T0 + 7_200)
+      @plan = code_plan(["pleiades", %i[canonical parser]], ["stray", %i[canonical parser]])
+      stamps = check(verify(stamp_proof: ProofDouble.new(head: "0af6805ffb", proven: %w[pleiades stray])), "stamps")
+
+      assert_equal :fail, stamps.status, "stray's canonical move has no sync to explain it"
+      assert_equal ["stray: canonical + parser",
+                    "NOTE pleiades: canonical moved — synced after the rebuild ended (sync run ##{id} started " \
+                    "2026-11-20, succeeded); syncs do not stamp, the next rebuild stamps it; code it depends on " \
+                    "also moved since the rebuild's commit (its stamp proven the rebuild's own)"], stamps.lines
+      assert_match(/\A1 clean, 1 dirty, 1 synced after the rebuild, /, stamps.detail)
+    end
+
+    # A source FIRST loaded after the rebuild carries no stamp: the
+    # rebuild never replayed it (no rebuild runs row in its window).
+    def test_an_unstamped_source_first_synced_after_the_rebuild_is_a_note
+      census!
+      full_run!
+      id = synced!("fresh", at: T0 + 7_200)
+      synced!("dropped", at: T0 + 7_300)
+      quarantined!("dropped", 0) # the rebuild replayed it: its missing stamp is the rebuild's fault
+      @plan = code_plan(["fresh", [:unstamped]], ["dropped", [:unstamped]])
+      stamps = check(verify, "stamps")
+
+      assert_equal :fail, stamps.status
+      assert_equal ["dropped: unstamped",
+                    "NOTE fresh: first loaded after the rebuild ended (sync run ##{id} started 2026-11-20, " \
+                    "succeeded) — the rebuild never replayed it; syncs do not stamp, the next rebuild stamps it"],
+                   stamps.lines
+      assert_match(/\A1 clean, 1 dirty, 1 synced after the rebuild, /, stamps.detail)
+    end
+
     def test_a_stored_fold_equal_to_lower_text_fails_the_fold_sample
       load(@texts, [document("u:a", 2, text: "Wrath"), document("u:b", 2)])
       census!

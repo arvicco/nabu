@@ -140,6 +140,25 @@ module Ops
       assert_equal repo[:formula], instrument.run(dry_run: true, out: StringIO.new).base
     end
 
+    # `rake rebuild:verify`'s use: read-only, per slug, whether the STORED
+    # stamp is the base commit's own — over the canonical identity the
+    # stamp records, so a canonical move since stamping hides nothing.
+    def test_prove_names_the_stamps_the_base_minted_and_writes_nothing
+      before = @catalog[:derivation_stamps].order(:slug).all
+      proofs = instrument.prove(base: repo[:formula], slugs: [CODE_MOVED, CANONICAL_MOVED, FOREIGN_STAMP, "nowhere"])
+
+      assert proofs.fetch(CODE_MOVED).proven, proofs.fetch(CODE_MOVED).detail
+      assert proofs.fetch(CANONICAL_MOVED).proven, "the stamp's own canonical identity reproduces it"
+      refute proofs.fetch(FOREIGN_STAMP).proven
+      assert_match(/not the base's/, proofs.fetch(FOREIGN_STAMP).detail)
+      refute proofs.fetch("nowhere").proven
+      assert_match(/no stamp/, proofs.fetch("nowhere").detail)
+      assert_equal before, @catalog[:derivation_stamps].order(:slug).all
+      assert_equal 0, @ledger[:rebuild_runs].count
+      refute File.exist?(File.join(@config.db_dir, Nabu::CanonicalIdentityCache::FILENAME)), "no memo written"
+      assert_equal repo[:index], instrument.head
+    end
+
     private
 
     def repo = self.class.repo
