@@ -5,7 +5,8 @@ kabc-bj:
   cjk_index: true   # the CJK bigram substring lane, like the other Han-script shelves
   axes: [korean, buddhist, sinitic]   # Korean Buddhist writing outside the Chinese canon;
                                       # the hyangga are Old Korean
-  wired: false   # PENDING FIRST SYNC: one GET of the content page (about 148 KB).
+  wired: true   # first sync verified 2026-12-30: 1 document / 37 passages
+                 # one GET of the content page (about 148 KB).
                  # EXPECT 1 document / 37 passages, 0 errored, 0 skipped: 26 in
                  # Literary Chinese, 11 songs in Old Korean (oko). Eyeball
                  # `nabu show urn:nabu:kabc-bj:H0060:010T` (the first song, 心未筆留 …),

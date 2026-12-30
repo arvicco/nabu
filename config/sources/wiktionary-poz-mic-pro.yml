@@ -4,7 +4,7 @@ wiktionary-poz-mic-pro:   # 02-sources row 1010
   text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, pacific]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-30: 97 entries
                  # EXPECT 1 dictionary doc → 97 entries / 797 reflex rows (15 etymon + 782
                  # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
                  # poz-mic-pro split of the 2026-10-30 extraction). Upstream advertises no

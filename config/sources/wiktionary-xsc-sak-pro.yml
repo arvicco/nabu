@@ -4,7 +4,7 @@ wiktionary-xsc-sak-pro:   # 02-sources row 1023
   text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, iranian]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-30: 8 entries
                  # EXPECT 1 dictionary doc → 8 entries / 46 reflex rows (19 etymon + 27 descendant),
                  # 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the xsc-sak-pro split
                  # of the 2026-10-30 extraction). Upstream advertises no per-language page (below

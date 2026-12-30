@@ -29,11 +29,11 @@ class WiktionarySelProTest < Minitest::Test
     assert(descendants.any? { |r| r.lang_code == "sel-nor" && r.word == "ті̄мы" })
   end
 
-  def test_the_registry_row_is_registered_on_the_wiktextract_module
+  def test_the_registry_row_is_wired_on_the_wiktextract_module
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wiktionary-sel-pro"]
     assert_equal Nabu::Adapters::WiktionarySelPro, entry.adapter_class
-    refute entry.wired, "wired after the first sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-12-30"
     assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "sel-pro"
   end
 

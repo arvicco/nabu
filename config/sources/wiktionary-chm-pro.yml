@@ -4,7 +4,7 @@ wiktionary-chm-pro:   # 02-sources row 1005
   text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-30: 99 entries
                  # EXPECT 1 dictionary doc → 99 entries / 298 reflex rows (95 etymon + 203
                  # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
                  # chm-pro split of the 2026-10-30 extraction). Upstream advertises no per-language

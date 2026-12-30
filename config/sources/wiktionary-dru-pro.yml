@@ -4,7 +4,7 @@ wiktionary-dru-pro:   # 02-sources row 1011
   text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-30: 86 entries
                  # EXPECT 1 dictionary doc → 86 entries / 98 reflex rows (0 etymon + 98 descendant),
                  # 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the dru-pro split of
                  # the 2026-10-30 extraction). Upstream advertises no per-language page (below
