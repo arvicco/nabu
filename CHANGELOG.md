@@ -395,6 +395,18 @@ Proto-Bahnaric, Proto-Kuki-Chin and Proto-Hmong-Mien; Proto-Nguni and
 Proto-Yoruboid; Proto-North Iroquoian. `nabu define WORD --dictionary
 wiktionary-<code>` reads each one.
 
+Old Korean, added 2026-12-30 and not counted above. The hyangga — the
+songs of Silla and early Koryŏ written in hyangchal, Chinese characters
+used for Korean — are now staged as Old Korean (`oko`) where the library
+holds them inside Literary Chinese books: the fourteen songs of the
+Samguk yusa in the CBETA source take effect at that source's next parse;
+the eleven songs of the Kyunyŏ-jŏn (1075) arrive with a new source,
+`kabc-bj`, the Korean Buddhist collected works from Dongguk University's
+archive (built, not yet loaded; one page, held for private research).
+A Kyunyŏ-jŏn song is one passage, a Samguk yusa song its print lines,
+each named in the `hyangchal` annotation; the prose around them stays
+Literary Chinese, and so does the language of their documents.
+
 ### Running a library
 
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,

@@ -1,0 +1,20 @@
+kabc-bj:
+  adapter: Nabu::Adapters::KabcBj
+  adopted: "2026-12-30"
+  cjk_index: true   # the CJK bigram substring lane, like the other Han-script shelves
+  axes: [korean, buddhist, sinitic]   # Korean Buddhist writing outside the Chinese canon;
+                                      # the hyangga are Old Korean
+  wired: false   # PENDING FIRST SYNC: one GET of the content page (about 148 KB).
+                 # EXPECT 1 document / 37 passages, 0 errored, 0 skipped: 26 in
+                 # Literary Chinese, 11 songs in Old Korean (oko). Eyeball
+                 # `nabu show urn:nabu:kabc-bj:H0060:010T` (the first song, 心未筆留 …),
+                 # probe `nabu search 慕呂白乎隱佛體前衣`, then flip.
+  # The Korean Buddhist collected works 韓國佛敎全書 (Han'guk Pulgyo chŏnsŏ) as
+  # the Dongguk University Buddhist archive serves them (kabc.dongguk.edu,
+  # list ABC_BJ). First text: the Kyunyŏ-jŏn 均如傳 (1075), the life of the
+  # Hwaŏm master Kyunyŏ with his eleven songs in hyangchal (Old Korean). One
+  # content page per fascicle; the document is the text, a passage per
+  # division of the page (its heading number, 010T = the first song).
+  # Footer "Copyright© Dongguk Univ. All Rights Reserved", no licence →
+  # research_private, credited.
+  sync_policy: manual

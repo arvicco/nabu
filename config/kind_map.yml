@@ -8221,3 +8221,8 @@ sources:
   corpus-masoreticum:
     source_kind: scholarly/commentary   # every note is the Masoretes' apparatus on the Bible text — counts,
     #                                     spellings, accents, lists of verses — never the text itself
+  kabc-bj:            # each text's genre, set by the adapter (TEXTS, metadata genre); one text so far
+    metadata: genre
+    map:
+      "life": hagiography/vita                 # 1 — the Kyunyŏ-jŏn: the life of the Hwaŏm master
+      #                                          Kyunyŏ, his birth omens, miracles and death
