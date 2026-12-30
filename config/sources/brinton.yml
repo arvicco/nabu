@@ -1,6 +1,7 @@
 brinton:
   adapter: Nabu::Adapters::Brinton
   adopted: "2026-12-25"
+  text_quality: transcribed   # keyed by Project Gutenberg's volunteer proofreaders
   # americas: the first Kaqchikel and Yucatec Maya texts and the first
   # Nahuatl hymns, songs and play held.
   axes: [americas]

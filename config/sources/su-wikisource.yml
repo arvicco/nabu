@@ -1,6 +1,7 @@
 su-wikisource:   # P140, 02-sources row 300
   adapter: Nabu::Adapters::SuWikisource
   adopted: "2026-10-21"
+  text_quality: transcribed   # Sundanese Wikisource transcriptions from scans of pre-1900 prints; proofreading status not stated
   axes: [sea]
   wired: true    # first sync verified 2026-10-21: 78 docs / 8,351 passages (the lane census exactly)
   sync_policy: manual

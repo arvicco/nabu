@@ -1,6 +1,7 @@
 slavistics-pd:   # 02-sources row 250
   adapter: Nabu::Adapters::SlavisticsPd
   adopted: "2026-10-11"
+  text_quality: raw-ocr   # Internet Archive uncorrected OCR of printed volumes, declared with a per-volume quality figure
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11: 21/23 docs / 5,833 passages (2 items on archive.org mirror retries — they land on a later sync).
   sync_policy: manual

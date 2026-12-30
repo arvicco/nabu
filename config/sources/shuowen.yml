@@ -1,6 +1,7 @@
 shuowen:   # 02-sources row 293
   adapter: Nabu::Adapters::Shuowen
   adopted: "2026-10-21"
+  text_quality: edited   # shuowen.org structured data repository of the Shuowen (Duan Yucai recension)
   group: signs  # the sign-restore sweep (nabu enable signs && nabu sync signs)
   axes: [sinitic]
   wired: true    # first sync verified 2026-10-21: 11,081 entries, 0 errored, 1 skip-by-rule (the lane census exactly)

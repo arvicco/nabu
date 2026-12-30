@@ -1,6 +1,7 @@
 classical-tibetan:
   adapter: Nabu::Adapters::ClassicalTibetan
   adopted: "2026-12-24"
+  text_quality: edited   # annotated Classical Tibetan corpus, POS by hand (SOAS) with project translations
   axes: [tibetan]
   siblings: ["-en"]  # the old-tibetan mold — text ids are bu_ston/marpa/
                      # mdzangs_blun/mila/taranatha, none ending in -en;

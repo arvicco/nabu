@@ -1,6 +1,7 @@
 ennius:
   adapter: Nabu::Adapters::Ennius
   adopted: "2026-12-13"
+  text_quality: edited   # CIRCSE corpus of Ennius fragments with hand-assigned lemmas and POS linked to LiLa
   axes: [classical]
   wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of all six conllu_documents files through the adapter,
                  # CIRCSE/QuintusEnniusOperaOmnia master 1ad7f23b of 2026-07-02, read

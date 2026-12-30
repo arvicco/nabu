@@ -1,6 +1,7 @@
 zhangrgyalrong:
   adapter: Nabu::Adapters::Zhangrgyalrong
   adopted: "2026-11-23"
+  text_quality: edited   # scholarly cognate-set study (Zhang, Jacques, Lai 2019), lexibank CLDF
   axes: [etym, sinitic]
   wired: true
                  # Expected (full-scale dry parse 2026-11-23): 122 entries /

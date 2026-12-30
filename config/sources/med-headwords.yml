@@ -1,6 +1,7 @@
 med-headwords:   # 02-sources row 439
   adapter: Nabu::Adapters::MedHeadwords
   adopted: "2026-11-26"
+  text_quality: edited   # Middle English Dictionary's own editors' entry list
   axes: [germanic]
   wired: true    # first sync verified 2026-11-26: 1 dictionary document, 57,094 entries, 0 errored, 0 skipped — exact on the whole-file census
   sync_policy: manual

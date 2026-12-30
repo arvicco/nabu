@@ -1,6 +1,7 @@
 dharma-tamil:   # P118-1
   adapter: Nabu::Adapters::DharmaTamil
   adopted: "2026-10-11"
+  text_quality: edited   # DHARMA Tamil-country EpiDoc editions; the OCR'd SII volumes are excluded from the fetch
   axes: [indic, epigraphy]
   wired: true    # first sync verified 2026-10-11: 1,267 docs / 17,993 passages, 32 honest quarantines (the lane census exactly)
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,

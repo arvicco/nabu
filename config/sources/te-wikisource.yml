@@ -1,6 +1,7 @@
 te-wikisource:   # P140, 02-sources row 297
   adapter: Nabu::Adapters::TeWikisource
   adopted: "2026-10-21"
+  text_quality: transcribed   # Telugu Wikisource transcriptions from scans of 1891-1930 prints; proofreading status not stated
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 453 docs / 208,794 passages, 112 skips-by-rule (the lane census exactly)
   sync_policy: manual

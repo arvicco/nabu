@@ -1,6 +1,7 @@
 pramana-jaina:
   adapter: Nabu::Adapters::PramanaJaina
   adopted: "2026-12-27"
+  text_quality: transcribed   # Muni Diparatnasagara's keyed text of the Agamas, via Pramana
   # indic: the Śvetāmbara canon in Ardhamāgadhī and Jain Māhārāṣṭrī.
   axes: [indic]
   wired: true

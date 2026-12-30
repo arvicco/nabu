@@ -1,6 +1,7 @@
 babelstone-ids:
   adapter: Nabu::Adapters::BabelstoneIds
   adopted: "2026-07-20"
+  text_quality: edited   # Andrew West's compiled Ideographic Description Sequences database
   group: signs  # P68-4: the sign-restore sweep (nabu enable signs && nabu sync signs)
   axes: [sinitic]
   wired: true    # P38: owner-flipped 2026-07-21 with aozora

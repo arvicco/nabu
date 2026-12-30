@@ -1,6 +1,7 @@
 ipchg:   # 02-sources row 474
   adapter: Nabu::Adapters::Ipchg
   adopted: "2026-11-29"
+  text_quality: edited   # parsed historical corpus with hand-corrected syntactic trees
   axes: [germanic]
   wired: true    # first sync 2026-11-29: 145 documents / 59,229 passages, 0 errored,
                  # 57 skipped by rule, 0 unrecognized — exactly the dry parse.

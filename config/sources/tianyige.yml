@@ -1,6 +1,7 @@
 tianyige:   # P154, 02-sources row 338
   adapter: Nabu::Adapters::Tianyige
   adopted: "2026-11-02"
+  text_quality: machine-read   # uncorrected transcription by vision-language models (Snider 2026), not proofread
   axes: [sinitic]
   cjk_index: true   # the CJK bigram substring lane (the kanripo / okhc shelves)
   wired: true   # first sync verified 2026-11-03: 312 docs / 38,711 passages, 1,750 blank pages rule-skipped in parse

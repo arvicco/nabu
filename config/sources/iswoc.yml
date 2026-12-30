@@ -1,6 +1,7 @@
 iswoc:
   adapter: Nabu::Adapters::Iswoc
   adopted: "2026-07-10"
+  text_quality: edited   # ISWOC treebank with gold dependency annotation
   quickstart: true   # the starter shelf (P44-r3c) — a fresh box's default enabled set
   axes: [germanic]
   wired: true    # OWNER SIGN-OFF 2026-07-11 ("merged, flip"): synced, 5 OE texts /

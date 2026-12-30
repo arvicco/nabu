@@ -1,6 +1,7 @@
 ciham-liber:   # 02-sources row 747
   adapter: Nabu::Adapters::CihamLiber
   adopted: "2026-12-25"
+  text_quality: transcribed   # hand-keyed graphemic line transcriptions of four Liber manuscripts
   axes: [classical, romance]   # Bersuire's French Livy and Trevet's Latin commentary on it
   wired: true   # first sync verified 2026-12-25: 4 documents / 3,788 passages
   # EXPECT (dry parse of the full tree at main, commit c4d4d3e, 2026-12-25): 4 documents

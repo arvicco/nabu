@@ -1,6 +1,7 @@
 arak29-bible:   # 02-sources row 490
   adapter: Nabu::Adapters::Arak29Bible
   adopted: "2026-12-11"
+  text_quality: transcribed   # the site transcribes the 1895 Constantinople print, with an added word-by-word analysis
   # biblical: the whole Classical Armenian Bible, Old and New Testament with
   # the deuterocanon — the Armenian column beside the Greek, Latin, Syriac,
   # Coptic and Slavonic witnesses. No Caucasus/Armenian desk exists yet.

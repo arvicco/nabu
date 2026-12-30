@@ -1,6 +1,7 @@
 koenigsfelden:   # 02-sources row 733
   adapter: Nabu::Adapters::Koenigsfelden
   adopted: "2026-12-25"
+  text_quality: edited   # charters keyed by hand in Transkribus, character-true, for the University of Zurich scholarly edition
   # romance: the Latin charters (the Latin-to-vernacular continuum);
   # germanic: the Middle High and Early New High German charters and copies.
   axes: [romance, germanic]

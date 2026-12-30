@@ -1,6 +1,7 @@
 delpher-newspapers:   # P173, 02-sources row 408
   adapter: Nabu::Adapters::DelpherNewspapers
   adopted: "2026-11-13"
+  text_quality: raw-ocr   # Delpher newspaper issues as OCR text per page, uncorrected
   axes: [germanic]
   wired: true   # flipped 2026-11-13: 16xx cone live-probed — 8,559 docs / 68,690 passages, 0 quarantined (the packaging gaps ride missing_articles), search + credit line verified
   sync_policy: manual   # one-time period zips (Last-Modified 2017; the 1877–79 zip 2020)

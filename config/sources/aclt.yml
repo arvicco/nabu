@@ -1,6 +1,7 @@
 aclt:   # P110-2
   adapter: Nabu::Adapters::Aclt
   adopted: "2026-09-30"
+  text_quality: edited   # Yakubovich's annotated edition of the Hieroglyphic Luwian inscriptions with full morphological analysis
   axes: [hittite]
   wired: true    # first sync verified 2026-09-30: 266 docs / 2,682 clause
                    # passages, 1 tombstone skip-by-rule — exactly at census;

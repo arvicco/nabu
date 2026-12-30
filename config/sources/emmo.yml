@@ -1,6 +1,7 @@
 emmo:   # P155, 02-sources row 368
   adapter: Nabu::Adapters::Emmo
   adopted: "2026-11-03"
+  text_quality: transcribed   # Folger EMMO word-by-word transcriptions of early modern English manuscripts in TEI
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 100 docs / 196 passages, 2 rule skips
                  # emmo.folger.edu/zip/emmo.zip; seconds). EXPECT 100 docs / 196

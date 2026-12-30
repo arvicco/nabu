@@ -1,6 +1,7 @@
 rsti:
   adapter: Nabu::Adapters::Rsti
   adopted: "2026-07-31"
+  text_quality: edited   # OCHRE scholarly database of Ugaritic texts with text editions
   axes: [cuneiform]
   wired: true    # first sync owner-verified 2026-07-31 (5,075 docs / 740 edition passages)
                    # is verified. OWNER QUEUE (P55-2): bin/nabu sync rsti —

@@ -1,6 +1,7 @@
 dharma-deccan:   # P118-2
   adapter: Nabu::Adapters::DharmaDeccan
   adopted: "2026-10-11"
+  text_quality: edited   # DHARMA project's romanized EpiDoc editions of South Asian inscriptions
   axes: [indic, epigraphy]
   wired: true    # first sync verified 2026-10-11: 1,694 docs / 27,929 passages, 29 honest quarantines (the lane census exactly)
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,

@@ -1,6 +1,7 @@
 bardic:
   adapter: Nabu::Adapters::Bardic
   adopted: "2026-12-26"
+  text_quality: edited   # Bardic Poetry Database (DIAS/TCD) with the TCD project's edited texts
   # celtic: Classical Irish bardic verse as a corpus with its catalogue.
   axes: [celtic]
   wired: true    # the paced read ended 2026-12-26 (1,965 of the index's 1,965 pages held, none

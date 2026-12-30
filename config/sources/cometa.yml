@@ -1,6 +1,7 @@
 cometa:
   adapter: Nabu::Adapters::Cometa
   adopted: "2026-12-13"
+  text_quality: corrected-ocr   # HTR (Transkribus model) of the manuscript pages, then corrected by hand by the editor
   # romance: the Romance desk's Old Occitan literature — romance, verse
   # chronicle, hagiography, grammar and poetics, law and medicine.
   axes: [romance]

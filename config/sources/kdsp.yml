@@ -1,6 +1,7 @@
 kdsp:   # 02-sources row 242
   adapter: Nabu::Adapters::Kdsp
   adopted: "2026-10-11"
+  text_quality: transcribed   # mixed aggregate: Wikivir proofread transcriptions (145), ELTeC corrected OCR (96), dLib (21)
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11: 262 docs / 290,394 passages.
   sync_policy: manual

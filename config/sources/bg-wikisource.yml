@@ -1,6 +1,7 @@
 bg-wikisource:   # P116-2, 02-sources row 237
   adapter: Nabu::Adapters::BgWikisource
   adopted: "2026-10-10"
+  text_quality: transcribed   # Bulgarian Wikisource transcriptions of premodern works from printed editions
   axes: [slavic]
   wired: true    # First sync verified 2026-10-10: 26 docs / 220 passages / 3 declared skips.
   sync_policy: manual

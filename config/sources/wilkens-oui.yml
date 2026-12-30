@@ -1,6 +1,7 @@
 wilkens-oui:   # 02-sources row 302
   adapter: Nabu::Adapters::WilkensOui
   adopted: "2026-10-22"
+  text_quality: edited   # Wilkens's born-digital dictionary, segmented from the publisher's PDF text layer
   axes: [turkic]
   wired: true   # first sync pending: bin/nabu enable wilkens-oui && bin/nabu sync
                  # wilkens-oui (one ~10 MB PDF GET, sha-pinned; parse ~45 s

@@ -1,6 +1,7 @@
 clark-hall:
   adapter: Nabu::Adapters::ClarkHall
   adopted: "2026-12-13"
+  text_quality: transcribed   # Project Gutenberg edition of the 1916 dictionary
   axes: [germanic]
   wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc → 36,700 ang entries (36,680 articles +
                  # 20 addenda articles printed in place), 0 errored, 0 rule skips;

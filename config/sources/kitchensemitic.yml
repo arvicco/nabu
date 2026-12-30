@@ -1,6 +1,7 @@
 kitchensemitic:
   adapter: Nabu::Adapters::Kitchensemitic
   adopted: "2026-11-23"
+  text_quality: edited   # Kitchen et al. Semitic basic-vocabulary dataset with expert cognate sets, lexibank CLDF
   axes: [etym]
   wired: true
                  # Expected (full-scale dry parse 2026-11-23): 665 entries /

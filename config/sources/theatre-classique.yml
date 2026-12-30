@@ -1,6 +1,7 @@
 theatre-classique:   # 02-sources row 312
   adapter: Nabu::Adapters::TheatreClassique
   adopted: "2026-10-28"
+  text_quality: transcribed   # Paul Fièvre's per-play transcriptions of printed editions linked to Gallica; method not stated
   axes: [romance]
   wired: true    # first sync 2026-10-28 exactly on census (1,939 docs /
                    # 1,601,085 passages / 1 quarantine — the declared

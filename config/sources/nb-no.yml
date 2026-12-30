@@ -1,6 +1,7 @@
 nb-no:   # P165
   adapter: Nabu::Adapters::NbNo
   adopted: "2026-11-08"
+  text_quality: raw-ocr   # National Library of Norway's uncorrected machine OCR of scanned books
   axes: [germanic, romance]
   wired: true   # FIRST SYNC VERIFIED 2026-11-09, exact: first slice 2 docs / 611 passages, the partial item correctly held, searchable
   sync_policy: manual

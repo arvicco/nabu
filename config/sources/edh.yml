@@ -1,6 +1,7 @@
 edh:
   adapter: Nabu::Adapters::Edh
   adopted: "2026-07-13"
+  text_quality: edited   # Epigraphic Database Heidelberg: curated EpiDoc database of Latin inscriptions with apparatus
   axes: [epigraphy]
   # soft edge, not requires: (architecture §5): place.pleiades ids
   # resolve through the pleiades module, which the core chain already

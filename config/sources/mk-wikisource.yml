@@ -1,6 +1,7 @@
 mk-wikisource:   # P116-2, 02-sources row 236
   adapter: Nabu::Adapters::MkWikisource
   adopted: "2026-10-10"
+  text_quality: transcribed   # volunteer transcriptions on Macedonian Wikisource, mostly modernized orthography
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11 (post the batch-length fix): 836 docs / 31,114 passages.
   sync_policy: manual

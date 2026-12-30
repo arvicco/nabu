@@ -1,6 +1,7 @@
 glossga:
   adapter: Nabu::Adapters::Glossga
   adopted: "2026-12-21"
+  text_quality: edited   # Glossarium Graeco-Arabicum: scholar-compiled lexical database of Greek-Arabic word pairs
   # arabic + classical: the Greek-into-Arabic translation movement word by
   # word — the Arabic renderings of Aristotle, Galen, Hippocrates, Euclid,
   # Ptolemy, Plotinus and Proclus beside the held Greek texts and Arabic

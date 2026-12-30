@@ -1,6 +1,7 @@
 farpahc:   # 02-sources row 483
   adapter: Nabu::Adapters::Farpahc
   adopted: "2026-12-08"
+  text_quality: edited   # Faroese Parsed Historical Corpus: hand-corrected parse trees over the Bible texts
   axes: [germanic]
   wired: true    # first sync verified 2026-12-08: 3 documents / 3,713 passages, 0 errored, 27 skipped by rule — the dry parse exactly
   # FarPaHC — the Faroese Parsed Historical Corpus 0.1 (Ingason, Rögnvaldsson,

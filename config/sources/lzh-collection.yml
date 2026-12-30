@@ -1,6 +1,7 @@
 lzh-collection:   # 02-sources row 316
   adapter: Nabu::Adapters::LzhCollection
   adopted: "2026-10-29"
+  text_quality: transcribed   # contributed plain-text Classical Chinese; digitisation method not stated upstream
   axes: [sinitic]
   wired: true    # first sync 2026-10-29 on census (20 docs / 42,303
                    # passages / 10 kanripo-held files skipped by rule);

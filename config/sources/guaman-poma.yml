@@ -1,6 +1,7 @@
 guaman-poma:   # P117-5, 02-sources row 255
   adapter: Nabu::Adapters::GuamanPoma
   adopted: "2026-10-11"
+  text_quality: edited   # Royal Library digital edition: Urioste's transcription corrected against the facsimile by Adorno and Boserup
   axes: [americas]
   wired: true    # First sync verified 2026-10-11: 1,189 docs / 5,911 passages.
   sync_policy: manual

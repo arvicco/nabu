@@ -1,6 +1,7 @@
 mtaac:
   adapter: Nabu::Adapters::Mtaac
   adopted: "2026-12-20"
+  text_quality: edited   # CDLI transliterations with hand annotation (MTAAC, ETCSRI)
   axes: [cuneiform]
   wired: true    # first sync verified 2026-12-20. EXPECT (dry parse of the whole tree at
                  # commit 66e0643e, 2026-12-20): 977 documents (371 hand-annotated + 606

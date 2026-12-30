@@ -1,6 +1,7 @@
 etcbc-syriac:   # P153, 02-sources row 329
   adapter: Nabu::Adapters::EtcbcSyriac
   adopted: "2026-11-02"
+  text_quality: edited   # ETCBC Syriac corpus: Peshitta text with full scholarly morphological parsing
   axes: [biblical, syriac]
   wired: true   # first sync 2026-11-02 exactly on census (31 docs / 18,132 passages, 0 errored); 1 Kings 1.1 eyeballed
                  # bin/nabu enable etcbc-syriac, then bin/nabu sync etcbc-syriac

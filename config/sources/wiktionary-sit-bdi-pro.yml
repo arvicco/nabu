@@ -1,6 +1,7 @@
 wiktionary-sit-bdi-pro:   # 02-sources row 772
   adapter: Nabu::Adapters::WiktionarySitBdiPro
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, tibetan]
   wired: true    # first sync verified 2026-12-26

@@ -1,6 +1,7 @@
 nysvenska:   # 02-sources row 485
   adapter: Nabu::Adapters::Nysvenska
   adopted: "2026-12-08"
+  text_quality: transcribed   # Sprakbanken texts of print editions; Vasa letters and Vasa NT uncorrected OCR (mixed)
   # germanic: Swedish from the Reformation to the late 18th century — the
   # Swedish line's next rung after fornsvenska.
   axes: [germanic]

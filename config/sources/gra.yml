@@ -1,6 +1,7 @@
 gra:   # 02-sources row 508
   adapter: Nabu::Adapters::Gra
   adopted: "2026-12-12"
+  text_quality: transcribed   # Cologne Digital Sanskrit Lexicon digitization of Grassmann by The Sanskrit Library and T. Malten
   axes: [indic]
   wired: true    # first sync verified 2026-12-12
                  # EXPECT 1 dictionary doc → 12,783 san entries (12,785

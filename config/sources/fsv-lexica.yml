@@ -1,6 +1,7 @@
 fsv-lexica:   # P154, 02-sources row 342
   adapter: Nabu::Adapters::FsvLexica
   adopted: "2026-11-02"
+  text_quality: transcribed   # Sprakbanken's three Old Swedish dictionaries, keyed by hand at the University of Gothenburg
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 3 dictionary docs / 51,811 entries
   # Språkbanken's three Old Swedish dictionaries (Söderwall 1884–1918,

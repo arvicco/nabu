@@ -1,6 +1,7 @@
 cllg-sc:   # 02-sources row 403
   adapter: Nabu::Adapters::CllgSc
   adopted: "2026-11-12"
+  text_quality: edited   # Sources chrétiennes critical editions as an open TEI corpus (Inria CLLG)
   axes: [classical]
   siblings: cts
   wired: true    # flipped 2026-11-12: first sync verified EXACT on the census —

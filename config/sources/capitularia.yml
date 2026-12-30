@@ -1,6 +1,7 @@
 capitularia:   # 02-sources row 750
   adapter: Nabu::Adapters::Capitularia
   adopted: "2026-12-25"
+  text_quality: edited   # Capitularia digital edition with the project's manuscript transcriptions
   axes: [classical, romance]   # medieval Latin: the continuum's Latin side (the openmgh precedent)
   wired: true   # first sync verified 2026-12-25: 414 documents / 18,645 passages
   # EXPECT (dry parse of the tree at master, 2026-12-25): 414 documents /

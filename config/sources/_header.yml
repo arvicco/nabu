@@ -92,6 +92,18 @@
 #                                        #   Default false: a bounded spread (a
 #                                        #   site archive, a script corpus) is
 #                                        #   its desks' own subject matter.
+#     text_quality: edited               # REQUIRED on every row holding text a
+#                                        #   reader reads (corpora, dictionaries,
+#                                        #   the local-library shelf; modules and
+#                                        #   the notes/dossier shelves carry none):
+#                                        #   how the words came to be — edited |
+#                                        #   transcribed | corrected-ocr |
+#                                        #   machine-read | raw-ocr |
+#                                        #   machine-translated (architecture §5,
+#                                        #   "Text quality"). A mixed source takes
+#                                        #   its dominant class and its comment says
+#                                        #   so. Read at render time (hit labels,
+#                                        #   --quality), never stored in the db.
 #     grant_required: true               # P42-r1: the right to FETCH is a
 #                                        #   permission NOT conveyed by a
 #                                        #   public license — so `sync <slug>`
@@ -122,5 +134,6 @@
 #
 # <slug>:
 #   adapter: Nabu::Adapters::SomeAdapter
+#   text_quality: edited   # how the text came to be, and the evidence
 #   wired: false
 #   sync_policy: manual   # auto | manual | frozen (omit on kind: shelf rows)

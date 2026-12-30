@@ -1,6 +1,7 @@
 mongolic-pd:   # P164, 02-sources row 395
   adapter: Nabu::Adapters::MongolicPd
   adopted: "2026-11-08"
+  text_quality: raw-ocr   # Internet Archive scans with uncorrected hOCR; vertical native scripts garbled
   axes: [mongolic]
   wired: true    # FIRST SYNC VERIFIED 2026-11-08, exact: 15 docs / 7,358 passages, 0 errored
   sync_policy: manual

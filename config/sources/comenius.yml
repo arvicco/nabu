@@ -1,6 +1,7 @@
 comenius:   # P153, 02-sources row 326
   adapter: Nabu::Adapters::Comenius
   adopted: "2026-11-02"
+  text_quality: edited   # critical edition (Prague 1978) encoded in TEI by the Czech Academy of Sciences
   axes: [slavic]
   wired: true   # first sync 2026-11-02 exactly on census (12 docs / 1,384 passages, 0 errored); pres-bozi eyeballed; FTS green
                  # LINDAT bitstreams (≈2.8 MB total), one per item, each

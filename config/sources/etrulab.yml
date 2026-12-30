@@ -1,6 +1,7 @@
 etrulab:   # 02-sources row 698
   adapter: Nabu::Adapters::Etrulab
   adopted: "2026-12-24"
+  text_quality: corrected-ocr   # model-read from printed plates, every transcription checked letter by letter against the print by hand; EpiDoc
   axes: [epigraphy, classical]
   wired: true   # first sync verified 2026-12-24: 425 documents / 721 passages.
                  # One 1.4 MB Zenodo download (sha256-pinned); 313 of the 425

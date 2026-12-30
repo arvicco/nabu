@@ -1,6 +1,7 @@
 gallicorpora-manuscripts:   # 02-sources row 752
   adapter: Nabu::Adapters::GallicorporaManuscripts
   adopted: "2026-12-25"
+  text_quality: transcribed   # hand-keyed graphemic transcriptions of 15th-c. French manuscripts (CREMMALAB norms) as HTR ground truth
   axes: [romance]
   wired: true   # first sync verified 2026-12-25: 11 documents / 5,937 passages
   # EXPECT (dry parse of the full tree at main 707a106f, 2026-12-25): 11 documents

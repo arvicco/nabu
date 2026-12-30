@@ -1,6 +1,7 @@
 wiktionary-mul:   # 02-sources row 950
   adapter: Nabu::Adapters::WiktionaryMul
   adopted: "2026-12-27"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [epigraphy]   # the sign entries of every writing system: the ucd row's desk
   wired: true   # EXPECT 1 dictionary doc → 46,936 entries (the character records

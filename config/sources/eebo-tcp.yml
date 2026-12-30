@@ -2,6 +2,7 @@
 eebo-tcp:
   adapter: Nabu::Adapters::EeboTcp
   adopted: "2026-08-26"
+  text_quality: transcribed   # Text Creation Partnership double-keyed hand transcriptions of EEBO page images, not OCR
   axes: [germanic]   # the cme precedent; NOTE for the owner: with cme + aspr +
                      # iswoc + eng-web + eebo-tcp the English line is now five
                      # sources riding `germanic` — whether an `english` desk/axis

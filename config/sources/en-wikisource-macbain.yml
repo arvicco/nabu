@@ -1,6 +1,7 @@
 en-wikisource-macbain:
   adapter: Nabu::Adapters::EnWikisourceMacbain
   adopted: "2026-12-24"
+  text_quality: raw-ocr   # mixed Wikisource pages: 249 of 392 body pages not proofread (OCR layer), 143 proofread/validated; all read
   axes: [celtic]
   wired: true   # first sync verified 2026-12-24: 2,828 entries (351 pages skipped by rule)
   sync_policy: manual

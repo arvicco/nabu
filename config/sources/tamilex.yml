@@ -1,6 +1,7 @@
 tamilex:   # P121-3, 02-sources row 266
   adapter: Nabu::Adapters::Tamilex
   adopted: "2026-10-12"
+  text_quality: edited   # TAMILEX critical TEI editions of classical Tamil (Hamburg)
   axes: [indic]
   wired: true    # first real sync 2026-10-12: 7,830 docs / 14,972 passages /
                  # 262,093 gold wordsplit lemma rows from 7,849 root XML

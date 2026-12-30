@@ -1,6 +1,7 @@
 omoro-soshi:   # 02-sources row 788
   adapter: Nabu::Adapters::OmoroSoshi
   adopted: "2026-12-26"
+  text_quality: transcribed   # Omoro Soshi hand-keyed wikitext on Multilingual Wikisource
   axes: [japonic]
   wired: true  # flip after the first real sync is verified
   sync_policy: manual

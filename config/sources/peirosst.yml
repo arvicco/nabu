@@ -1,6 +1,7 @@
 peirosst:
   adapter: Nabu::Adapters::Peirosst
   adopted: "2026-11-23"
+  text_quality: edited   # lexibank CLDF edition of Peiros's Sino-Tibetan wordlists
   axes: [etym, sinitic]
   wired: true
                  # Expected (full-scale dry parse 2026-11-23): 1,806 entries /

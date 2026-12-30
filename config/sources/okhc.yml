@@ -1,6 +1,7 @@
 okhc:   # P91-1, 02-sources row 189
   adapter: Nabu::Adapters::Okhc
   adopted: "2026-09-01"
+  text_quality: edited   # OKHC compilation of institutional archive databases (ITKC, Kyujanggak, AKS) of edited texts
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [korean]
   wired: true    # first sync + recovery re-parse verified 2026-09-01: 1,198,779 docs / 3,542,662 passages

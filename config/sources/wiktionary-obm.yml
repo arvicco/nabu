@@ -1,6 +1,7 @@
 wiktionary-obm:   # 02-sources row 806
   adapter: Nabu::Adapters::WiktionaryObm
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [epigraphy]
   wired: true   # first sync verified 2026-12-26

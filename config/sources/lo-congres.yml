@@ -1,6 +1,7 @@
 lo-congres:
   adapter: Nabu::Adapters::LoCongres
   adopted: "2026-08-19"
+  text_quality: edited   # Congres permanent's curated French-Occitan sentence pairs, born-digital
   axes: [romance]
   siblings: ["-fr"]  # P34-0: literal tail — dialect slugs are hyphen-free, none ends in -fr
   translations: true # French coverage is 100% (censused) — -fr siblings ride the same parse

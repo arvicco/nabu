@@ -1,6 +1,7 @@
 damaskini:
   adapter: Nabu::Adapters::Damaskini
   adopted: "2026-07-16"
+  text_quality: edited   # diplomatic transcriptions of damaskini manuscripts with aligned translations
   axes: [slavic]
   siblings: ["-en"]  # P34-0 (was P23-1 frozen): literal tail — doc ids are hyphen-rich, none ends in -en
   wired: true    # flipped 2026-07-16 (owner sign-off: synced, 46 docs incl. -en siblings, eyeballed)

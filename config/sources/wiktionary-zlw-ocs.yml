@@ -1,6 +1,7 @@
 wiktionary-zlw-ocs:   # 02-sources row 527
   adapter: Nabu::Adapters::WiktionaryZlwOcs
   adopted: "2026-12-12"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [slavic]
   wired: true    # first sync verified 2026-12-12: the zlw-ocs split of the wiktextract dump.

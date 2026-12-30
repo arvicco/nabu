@@ -1,6 +1,7 @@
 hebrew-lexicon:
   adapter: Nabu::Adapters::HebrewLexicon
   adopted: "2026-07-18"
+  text_quality: edited   # Open Scriptures Hebrew lexicon: augmented Strong's and BDB outline curated by the project
   axes: [biblical, hebrew]
   wired: true # flipped 2026-07-19 (owner sign-off: Hebrew shelf synced, flip ordered)
                    # checklist §6: bin/nabu sync hebrew-lexicon — plain

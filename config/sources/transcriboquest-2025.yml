@@ -1,6 +1,7 @@
 transcriboquest-2025:
   adapter: Nabu::Adapters::Transcriboquest2025
   adopted: "2026-12-25"
+  text_quality: transcribed   # hand-keyed graphemic ALTO transcriptions for HTR training; one Irish page uncorrected machine reading
   # romance: Old/Middle French and Old Castilian; celtic: the Irish Amra;
   # germanic: Old Swedish and Bavarian Early New High German.
   axes: [romance, celtic, germanic]

@@ -1,6 +1,7 @@
 castilian-htr:
   adapter: Nabu::Adapters::CastilianHtr
   adopted: "2026-12-25"
+  text_quality: transcribed   # manuscripts transcribed by hand by Gille Levenson (allographetic), as HTR ground truth
   # romance: Old Castilian manuscripts and an incunable, 14th-15th c.
   axes: [romance]
   wired: true   # first sync verified 2026-12-25: 31 documents / 29,075 passages

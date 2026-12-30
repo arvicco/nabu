@@ -1,6 +1,7 @@
 rkts-kanjur:   # 02-sources row 494
   adapter: Nabu::Adapters::RktsKanjur
   adopted: "2026-12-11"
+  text_quality: transcribed   # Lhasa and Lithang Kanjur block prints keyed in full by Adarsha, published in EWTS by rKTs
   axes: [tibetan, buddhist]  # two more Kanjur witnesses beside the held Derge
   wired: true
   sync_policy: manual

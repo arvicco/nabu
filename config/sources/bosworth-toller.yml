@@ -1,6 +1,7 @@
 bosworth-toller:
   adapter: Nabu::Adapters::BosworthToller
   adopted: "2026-07-11"
+  text_quality: edited   # Bosworth-Toller online dictionary database maintained by its editor (Charles University), XML dump
   axes: [germanic]
   wired: true    # OWNER SIGN-OFF 2026-07-11: synced, 62,815 entries; define
                    # aethele/thaet folding + lemma-gloss bridge eyeballed.

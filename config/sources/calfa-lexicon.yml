@@ -1,6 +1,7 @@
 calfa-lexicon:   # P139, 02-sources row 279
   adapter: Nabu::Adapters::CalfaLexicon
   adopted: "2026-10-21"
+  text_quality: corrected-ocr   # printed dictionaries digitized and proofread by Calfa; Ačaṙean shelf a machine-processed working document
   axes: [etym]   # Ačaṙean's etymological dictionary is the etym desk's; no Caucasus desk exists yet
   wired: true    # first sync verified 2026-10-21: 86,067 entries over 5 files, 0 errored, 1 skip-by-rule (the lane census exactly)
                  # expect 5 docs → 86,067 entries (calfa-en 42,235 · calfa-fr 32,506 ·

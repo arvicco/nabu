@@ -1,6 +1,7 @@
 oracc:
   adapter: Nabu::Adapters::Oracc
   adopted: "2026-07-09"
+  text_quality: edited   # ORACC scholarly lemmatized and glossed cuneiform editions
   axes: [cuneiform, iranian]  # P44-r2: the `ario` project (Achaemenid Royal Inscriptions
                               # online) carries the peo (Old Persian) column of the royal
                               # trilinguals — whole-source, only that lane is Iranian.

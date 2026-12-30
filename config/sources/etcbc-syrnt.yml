@@ -1,6 +1,7 @@
 etcbc-syrnt:   # 02-sources row 430
   adapter: Nabu::Adapters::EtcbcSyrnt
   adopted: "2026-11-22"
+  text_quality: edited   # ETCBC Syriac New Testament with word-level lexeme, root and morphology by the project
   axes: [biblical, syriac]
   wired: true
                  # (sparse GitFetch cone tf/0.1 + docs/about.md, 43 feature

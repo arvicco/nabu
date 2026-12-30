@@ -1,6 +1,7 @@
 obi-burmese:   # P92-3
   adapter: Nabu::Adapters::ObiBurmese
   adopted: "2026-09-01"
+  text_quality: edited   # structured scholarly corpus of Old Burmese inscriptions with transliteration
   axes: [sea, epigraphy]
   wired: true    # first sync verified 2026-09-02: 1,121 docs / 25,238 passages, 0 quarantined
   sync_policy: manual

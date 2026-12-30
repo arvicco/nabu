@@ -1,6 +1,7 @@
 hab-edoc:   # 02-sources row 442
   adapter: Nabu::Adapters::HabEdoc
   adopted: "2026-11-27"
+  text_quality: edited   # HAB Wolfenbuettel digital editions: TEI transcriptions keyed by hand by the editors
   axes: [germanic, romance]
   wired: true    # verified 2026-11-27: 1,050 documents / 37,229 passages, 319 skipped by rule, 0 errored
                  # (the first sync held 472 / 4,972; the per-edition review added 578 the same day)

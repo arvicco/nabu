@@ -1,6 +1,7 @@
 wiktionary-br:   # P154, 02-sources row 353
   adapter: Nabu::Adapters::WiktionaryBr
   adopted: "2026-11-02"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic]
   wired: true   # first sync verified 2026-11-03: 2,336 entries

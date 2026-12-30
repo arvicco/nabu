@@ -1,6 +1,7 @@
 pl-wikisource:   # P116-3, 02-sources row 238
   adapter: Nabu::Adapters::PlWikisource
   adopted: "2026-10-10"
+  text_quality: transcribed   # Wikisource transcriptions of 19th-20th c. scholarly editions; Bruckner from proofread scan
   axes: [slavic]
   wired: true    # First sync verified 2026-10-10: 1,228 docs / 15,823 passages + the Brueckner shelf (5,711 entries).
   sync_policy: manual

@@ -2,6 +2,7 @@
 openmgh:
   adapter: Nabu::Adapters::Openmgh
   adopted: "2026-07-25"
+  text_quality: edited   # MGH critical editions in TEI
   axes: [classical, romance]
   wired: true    # Owner flip 2026-07-25 ("wire all the sources"; D45-d
                    # first wave synced same day: 57/57 SS rer. Germ. volumes,

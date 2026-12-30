@@ -1,6 +1,7 @@
 gallicorpora-incunabula:   # 02-sources row 753
   adapter: Nabu::Adapters::GallicorporaIncunabula
   adopted: "2026-12-25"
+  text_quality: transcribed   # hand-keyed graphemic transcriptions of French incunabula as HTR ground truth
   axes: [romance]
   wired: true   # first sync verified 2026-12-25: 13 documents / 7,607 passages
   # EXPECT (dry parse of the full tree at main 6e050f91, 2026-12-25): 13 documents

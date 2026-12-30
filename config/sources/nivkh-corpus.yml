@@ -1,6 +1,7 @@
 nivkh-corpus:   # 02-sources row 618
   adapter: Nabu::Adapters::NivkhCorpus
   adopted: "2026-12-23"
+  text_quality: edited   # glossed Nivkh texts, translated and UD-tagged by Moscow State University
   axes: [etym]
   wired: true   # first sync 2026-12-23: +34 documents / 1,940 passages /
                  # 2 skipped by rule (karaim/, khwarshi/) / 0 errored (11,019

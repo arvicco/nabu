@@ -1,6 +1,7 @@
 kaufman-pmed:   # 02-sources row 501
   adapter: Nabu::Adapters::KaufmanPmed
   adopted: "2026-12-11"
+  text_quality: edited   # Kaufman's Proto-Mayan etymological dataset in lexibank CLDF edition
   axes: [americas, etym]
   wired: true
                  # 3,034 entries / 37,810 reflex rows; 44 listed sets with a

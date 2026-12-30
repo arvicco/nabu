@@ -1,6 +1,7 @@
 bu-ajami:   # P124-1, 02-sources row 270
   adapter: Nabu::Adapters::BuAjami
   adopted: "2026-10-13"
+  text_quality: edited   # editors' typed romanized transcriptions of Ajami manuscripts (Boston University project)
   axes: [africa]
   wired: true    # first sync verified 2026-10-13: 80 docs / 705 passages,
                  # 0 errors — exactly the lane census (ha/mnk/fuf/wo ×20 each,

@@ -1,6 +1,7 @@
 titus-osco-umbrian:   # P90-2, 02-sources row 188
   adapter: Nabu::Adapters::TitusOscoUmbrian
   adopted: "2026-08-31"
+  text_quality: edited   # TITUS electronic edition of the Iguvine Tables and Sabellic inscriptions
   axes: [etym, italic]  # the Sabellic branch of the Italic desk — the Iguvine
                         # Tables complete (the only complete digital edition)
                         # plus the Oscan/minor-dialect inscriptions; the forms

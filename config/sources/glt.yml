@@ -1,6 +1,7 @@
 glt:   # 02-sources row 381
   adapter: Nabu::Adapters::Glt
   adopted: "2026-11-04"
+  text_quality: edited   # Greek Orthodox Archdiocese online edition of the liturgical books, compiled and maintained by an editor
   axes: [classical]
   wired: true    # first sync verified 2026-11-04: 725 docs / 186,442 line passages, the
                  # 2 catalog pages skipped by rule, 0 errored, 0 upstream 404s — every page

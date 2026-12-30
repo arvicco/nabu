@@ -1,6 +1,7 @@
 digiliblt-tei:
   adapter: Nabu::Adapters::DigilibltTei
   adopted: "2026-12-13"
+  text_quality: edited   # DigilibLT TEI texts of the same edited library
   axes: [classical, romance]   # the digiliblt dual tag: late-antique Latin, the classical
                                # desk's 2nd–7th c. band and the romance desk's ancestor shelf
   siblings: cts

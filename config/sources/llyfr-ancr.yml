@@ -1,6 +1,7 @@
 llyfr-ancr:
   adapter: Nabu::Adapters::LlyfrAncr
   adopted: "2026-12-24"
+  text_quality: edited   # Rhyddiaith Gymraeg transcription with hand-corrected POS tags (Marburg)
   # celtic: the first Middle Welsh manuscript prose held.
   axes: [celtic]
   wired: true   # first sync verified 2026-12-24: 16 documents / 4,276 passages,

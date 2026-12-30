@@ -1,6 +1,7 @@
 alim:   # 02-sources row 712
   adapter: Nabu::Adapters::Alim
   adopted: "2026-12-24"
+  text_quality: edited   # Latin of medieval Italy keyed from printed editions within a scholarly project (Siena/UAN)
   axes: [romance]   # the Latin of medieval Italy, beside llct1's Tuscan charters
   wired: true   # first sync verified 2026-12-24: 7,405 documents / 343,592 passages (30 skipped by rule, 4 quarantined)
   sync_policy: manual

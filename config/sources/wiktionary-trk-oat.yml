@@ -1,6 +1,7 @@
 wiktionary-trk-oat:   # 02-sources row 449
   adapter: Nabu::Adapters::WiktionaryTrkOat
   adopted: "2026-11-27"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [turkic]
   wired: true    # first sync verified 2026-11-27, exact: 607 entries

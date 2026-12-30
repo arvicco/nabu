@@ -1,6 +1,7 @@
 ecco-tcp:   # 02-sources row 371
   adapter: Nabu::Adapters::EccoTcp
   adopted: "2026-11-03"
+  text_quality: transcribed   # Text Creation Partnership hand-keyed transcriptions of 18th-century English books from page images
   axes: [germanic]   # the eebo-tcp precedent (the English line rides germanic)
   classes: [released, unedited]  # both of upstream's P4 zips; the class rides each
                      # document's metadata (tcp_class) — narrowing is an edit here

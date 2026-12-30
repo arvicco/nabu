@@ -1,6 +1,7 @@
 vuk-danicic:   # P117-2, 02-sources row 248
   adapter: Nabu::Adapters::VukDanicic
   adopted: "2026-10-11"
+  text_quality: transcribed   # Unbound Bible digital text of the 1847/1868 Bible converted to USFM; keying provenance not stated
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11: 66 docs / 31,102 passages.
   sync_policy: manual

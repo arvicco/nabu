@@ -1,6 +1,7 @@
 dfhg:
   adapter: Nabu::Adapters::Dfhg
   adopted: "2026-12-13"
+  text_quality: edited   # Digital FHG: Leipzig's digital edition of Müller's fragments in EpiDoc
   # classical: the lost Greek historians, Hecataeus to the Byzantines, in
   # Müller's Fragmenta Historicorum Graecorum with his Latin translations.
   axes: [classical]

@@ -1,6 +1,7 @@
 dillmann:   # P46-2, 02-sources row 126
   adapter: Nabu::Adapters::Dillmann
   adopted: "2026-07-26"
+  text_quality: edited   # TraCES TEI digitization of Dillmann's lexicon as a structured database
   axes: [ethiopic]
   wired: true    # flipped 2026-07-26 (owner ruling "flip all wired"; first sync verified on the live box)
   # The Gǝʿǝz dictionary shelf: Dillmann, Lexicon linguae aethiopicae (1865)

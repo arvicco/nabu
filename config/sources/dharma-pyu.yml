@@ -1,6 +1,7 @@
 dharma-pyu:   # P92-2
   adapter: Nabu::Adapters::DharmaPyu
   adopted: "2026-09-01"
+  text_quality: edited   # Corpus of Pyu Inscriptions: DHARMA romanized editions
   axes: [sea, epigraphy]
   wired: true    # first sync verified 2026-09-02: 145 docs / 629 passages, 17 text-less stubs
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,

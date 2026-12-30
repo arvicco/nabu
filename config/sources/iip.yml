@@ -1,6 +1,7 @@
 iip:
   adapter: Nabu::Adapters::Iip
   adopted: "2026-07-18"
+  text_quality: edited   # Inscriptions of Israel/Palestine: curated EpiDoc database
   axes: [epigraphy, hebrew]
   # soft edge, not requires: (architecture §5): place.pleiades ids
   # resolve through the pleiades module, which the core chain already

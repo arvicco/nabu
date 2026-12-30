@@ -1,6 +1,7 @@
 bhsa:
   adapter: Nabu::Adapters::Bhsa
   adopted: "2026-07-18"
+  text_quality: edited   # ETCBC's BHSA syntax database of the Hebrew Bible
   requires: [bridging]   # P77-r4 (survey-confirmed): the ONE parse-time
                    # cross-source canonical read in the tree — load_bridging
                    # reads canonical/bridging/.../osm.tf; a late-arriving

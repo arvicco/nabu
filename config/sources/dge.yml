@@ -1,6 +1,7 @@
 dge:
   adapter: Nabu::Adapters::Dge
   adopted: "2026-12-13"
+  text_quality: edited   # Diccionario Griego-Español, born-digital CSIC dictionary maintained by its editors
   axes: [classical]
   wired: true    # first sync verified 2026-12-13. EXPECT 8 dictionary docs (xdge1.xml … xdge8.xml) → 64,373 grc
                  # entries (= upstream's own tools/xdge_stats.xlsx, one row per

@@ -1,6 +1,7 @@
 titus-khotanese:   # 02-sources row 228
   adapter: Nabu::Adapters::TitusKhotanese
   adopted: "2026-10-10"
+  text_quality: edited   # TITUS electronic edition of Bailey's and Emmerick's Khotanese texts
   axes: [etym, iranian, buddhist]  # the Eastern Middle Iranian (Saka) stage of the iranian
                          # desk, beside the Skjærvø/IEDC Khotanese shelves; etym because the
                          # Khotanese forms feed the comparative shelves; buddhist (owner ruling

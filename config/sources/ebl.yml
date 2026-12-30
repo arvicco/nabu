@@ -1,6 +1,7 @@
 ebl:
   adapter: Nabu::Adapters::Ebl
   adopted: "2026-07-19"
+  text_quality: edited   # eBL Fragmentarium: scholarly transliterations of cuneiform fragments by the LMU project, eBL-ATF
   axes: [cuneiform]
   wired: true   # flipped 2026-07-19 (owner: rebuild verified, all P31 sources on for release)
                    # (checklist §6: bin/nabu sync ebl — one 73.9 MB GET,

@@ -1,6 +1,7 @@
 siddham:   # P118-4, 02-sources row 258
   adapter: Nabu::Adapters::Siddham
   adopted: "2026-10-11"
+  text_quality: edited   # Siddham scholarly database of Indic inscriptions
   axes: [indic, epigraphy]
   wired: true    # first sync verified 2026-10-11: 427 docs / 6,334 passages, 0 quarantined; GE-era dates live (417-418 CE eyeballed)
                  # verified 2026-10-11: sha pin holds, 427 docs / 6,334 line passages)

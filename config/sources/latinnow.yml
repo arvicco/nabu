@@ -1,6 +1,7 @@
 latinnow:
   adapter: Nabu::Adapters::Latinnow
   adopted: "2026-12-13"
+  text_quality: edited   # LatinNow project's released database of inscribed objects (scholarly epigraphic texts)
   axes: [epigraphy]
   # The edh/edr/edcs epigraphy precedent: damaged Latin inscriptions are the
   # trigram fragment desk's designed constituency, and silver lemmas land

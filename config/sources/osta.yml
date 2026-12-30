@@ -2,6 +2,7 @@
 osta:
   adapter: Nabu::Adapters::Osta
   adopted: "2026-08-13"
+  text_quality: edited   # HSMS semi-paleographic scholarly transcriptions of Old Spanish manuscripts
   axes: [romance]
   siblings: ["-vrt"]   # P77-2: the verticalized lemma lane rides as -vrt
                          # sibling documents of the same works (two

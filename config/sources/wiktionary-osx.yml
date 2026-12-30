@@ -1,6 +1,7 @@
 wiktionary-osx:   # 02-sources row 524
   adapter: Nabu::Adapters::WiktionaryOsx
   adopted: "2026-12-12"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true    # first sync verified 2026-12-12: the osx split of the wiktextract dump.

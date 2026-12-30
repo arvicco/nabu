@@ -1,6 +1,7 @@
 ojw:   # P92-5
   adapter: Nabu::Adapters::Ojw
   adopted: "2026-09-01"
+  text_quality: edited   # Old Javanese Wordnet extracted from the digitized Zoetmulder dictionary (scholarly)
   axes: [sea]
   wired: true    # first sync verified 2026-09-02: 3,632 dictionary entries
   sync_policy: manual

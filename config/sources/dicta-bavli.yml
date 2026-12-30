@@ -1,6 +1,7 @@
 dicta-bavli:   # 02-sources row 420
   adapter: Nabu::Adapters::DictaBavli
   adopted: "2026-11-16"
+  text_quality: edited   # Vilna Bavli vocalized by Dicta's Nakdan then reviewed and corrected by professional vocalizers
   axes: [hebrew]
   wired: true   # first sync verified 2026-11-16: +37 docs / 78,782 passages, 0 errored (Meila duplicate + 2 .docx skipped by rule); Berakhot 2a shown + search probed with credit
                  # bin/nabu sync dicta-bavli (one ~10 MB git clone, 38 tractate dirs) —

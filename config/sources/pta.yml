@@ -1,6 +1,7 @@
 pta:   # P154, 02-sources row 341
   adapter: Nabu::Adapters::Pta
   adopted: "2026-11-03"
+  text_quality: edited   # mixed: critical editions, retro-digitised critical texts and PG prints corrected to editorial standards; dominant edited
   axes: [classical]
   siblings: cts
   wired: true   # first sync verified 2026-11-03: 113 docs / 8,778 passages, 423 rule skips

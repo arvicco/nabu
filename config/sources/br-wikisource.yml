@@ -1,6 +1,7 @@
 br-wikisource:   # P140, 02-sources row 301
   adapter: Nabu::Adapters::BrWikisource
   adopted: "2026-10-21"
+  text_quality: transcribed   # Breton Wikisource transcriptions from scans of printed books; proofread status not recorded
   axes: [celtic]
   wired: true    # first sync verified 2026-10-22: 3,155 docs / 137,115 passages, 100 skips-by-rule (the lane's ~3,150 estimate held)
   sync_policy: manual

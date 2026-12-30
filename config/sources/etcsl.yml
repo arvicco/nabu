@@ -1,6 +1,7 @@
 etcsl:
   adapter: Nabu::Adapters::Etcsl
   adopted: "2026-07-19"
+  text_quality: edited   # Oxford ETCSL composite editions of Sumerian literature, hand-lemmatized, with translations
   axes: [cuneiform]
   siblings: ["-en"]  # P34-0 (was P31-5 frozen): literal tail on the composition number
   wired: true   # flipped 2026-07-19 (owner: rebuild verified, all P31 sources on for release)

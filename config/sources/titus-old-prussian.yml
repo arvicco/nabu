@@ -1,6 +1,7 @@
 titus-old-prussian:   # 02-sources row 402
   adapter: Nabu::Adapters::TitusOldPrussian
   adopted: "2026-11-12"
+  text_quality: edited   # TITUS diplomatic electronic edition of the Old Prussian texts
   axes: [etym, baltic, slavic]  # the West Baltic member of the baltic desk (the Balto-Slavic
                                 # lineage dual-tag, the senie ruling); etym because the
                                 # Elbing/Grunau vocabularies and catechism forms feed the

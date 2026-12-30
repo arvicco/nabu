@@ -1,6 +1,7 @@
 shabados:   # P122-3, 02-sources row 269
   adapter: Nabu::Adapters::Shabados
   adopted: "2026-10-12"
+  text_quality: transcribed   # volunteer-proofread digital Gurbani after printed sources, with a public correction log
   axes: [indic]
   wired: true    # first sync verified 2026-10-13: 127 docs / 141,264 line
                  # passages, 0 quarantined — exactly the lane census; SGGS

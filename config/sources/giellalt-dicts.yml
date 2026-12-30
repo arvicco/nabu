@@ -1,6 +1,7 @@
 giellalt-dicts:
   adapter: Nabu::Adapters::GiellaltDicts
   adopted: "2026-12-23"
+  text_quality: edited   # bilingual dictionaries compiled and maintained by GiellaLT lexicographers at UiT
   axes: [baltic, uralic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: manual

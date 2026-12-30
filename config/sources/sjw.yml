@@ -1,6 +1,7 @@
 sjw:
   adapter: Nabu::Adapters::Sjw
   adopted: "2026-08-18"
+  text_quality: edited   # Seungjeongwon ilgi in the National Institute of Korean History's digital edition
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [korean]
   wired: true     # P78-2 first sync owner-verified (297 docs / 1,896,858 passages; re-synced 2026-08-19 with the ETA lane narrating); flipped 2026-08-19 (owner: 'wire everything on')

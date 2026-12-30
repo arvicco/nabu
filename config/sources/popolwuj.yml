@@ -1,6 +1,7 @@
 popolwuj:
   adapter: Nabu::Adapters::Popolwuj
   adopted: "2026-12-25"
+  text_quality: edited   # Multepal project's diplomatic edition of Ximenez's copy
   # americas: the first K'iche' text and the first Maya literary text held.
   axes: [americas]
   siblings: ["-es"]  # Ximénez's Spanish column beside the K'iche' text, the same paragraph keys

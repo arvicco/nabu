@@ -1,6 +1,7 @@
 wiktionary-onw:   # 02-sources row 822
   adapter: Nabu::Adapters::WiktionaryOnw
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [africa]
   wired: true   # first sync verified 2026-12-26

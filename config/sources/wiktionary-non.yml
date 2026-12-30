@@ -1,6 +1,7 @@
 wiktionary-non:   # P154, 02-sources row 346
   adapter: Nabu::Adapters::WiktionaryNon
   adopted: "2026-11-02"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 11,403 entries

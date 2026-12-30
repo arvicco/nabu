@@ -1,6 +1,7 @@
 classical-modern:   # P88-A2, 02-sources row 184
   adapter: Nabu::Adapters::ClassicalModern
   adopted: "2026-08-29"
+  text_quality: transcribed   # web-sourced classical Chinese texts in simplified script with web-crawled human modern translations
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [sinitic]
   wired: true   # first real sync verified + owner sign-off 2026-08-30: 14,608 docs / 1,944,934 passages

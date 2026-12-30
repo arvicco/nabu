@@ -1,6 +1,7 @@
 kokubunken:   # P108-4
   adapter: Nabu::Adapters::Kokubunken
   adopted: "2026-09-29"
+  text_quality: edited   # NIJL transcription of the Kokinshu and Man'yoshu manuscripts with kun-reading layer
   cjk_index: true   # the CJK bigram substring lane (owner ruling)
   axes: [japonic]
   wired: true    # first sync 2026-09-29: 3 docs / 1,723 passages (kokin 1,230 ·

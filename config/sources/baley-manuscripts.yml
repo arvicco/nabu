@@ -1,6 +1,7 @@
 baley-manuscripts:   # P153, 02-sources row 334
   adapter: Nabu::Adapters::BaleyManuscripts
   adopted: "2026-11-02"
+  text_quality: edited   # Baley et al.'s scholarly graph-level transcriptions of bamboo-slip manuscripts (Zenodo)
   axes: [sinitic]
   cjk_index: true   # the CJK bigram substring lane (the okhc/kanripo shelves)
   wired: true   # first sync 2026-11-02 exactly on census (19 docs / 4,626 passages, 0 errored, 13 rule skips); aisong eyeballed

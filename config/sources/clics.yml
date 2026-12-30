@@ -1,6 +1,7 @@
 clics:
   adapter: Nabu::Adapters::Clics
   adopted: "2026-07-26"
+  text_quality: edited   # CLICS colexification database compiled by scholars from CLDF wordlists
   axes: [etym]
   # soft edge, not requires: (architecture §5): nodes cite Concepticon
   # ids the cldf-spine module can resolve (Nabu::CldfSpine, a read seam);

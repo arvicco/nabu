@@ -1,6 +1,7 @@
 pwg:   # 02-sources row 505
   adapter: Nabu::Adapters::Pwg
   adopted: "2026-12-12"
+  text_quality: edited   # Cologne CDSL digitisation (Sanskrit Library, Malten): marked-up XML with project corrections (<chg>) and tagged citations
   axes: [indic]
   wired: true    # first sync verified 2026-12-12
                  # EXPECT 1 dictionary doc → 123,366 san entries, 0 errored,

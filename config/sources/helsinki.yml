@@ -1,6 +1,7 @@
 helsinki:   # 02-sources row 590
   adapter: Nabu::Adapters::Helsinki
   adopted: "2026-12-20"
+  text_quality: edited   # Helsinki Corpus of English texts: scholarly coded samples from editions
   axes: [germanic]
   wired: true   # bin/nabu sync helsinki — ONE LLDS GET, 9,771,565 B (sha256 pinned in
                  # the adapter). EXPECT (whole-file dry parse through the adapter,

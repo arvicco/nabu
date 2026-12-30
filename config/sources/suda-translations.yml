@@ -1,6 +1,7 @@
 suda-translations:   # P154, 02-sources row 339
   adapter: Nabu::Adapters::SudaTranslations
   adopted: "2026-11-02"
+  text_quality: edited   # Suda On Line: collaborative peer-vetted human English translation with notes
   axes: [classical]
   wired: true   # first sync verified 2026-11-03: 27 docs / 31,341 passages, 28 rule skips
   sync_policy: manual

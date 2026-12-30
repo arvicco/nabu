@@ -1,6 +1,7 @@
 cao:
   adapter: Nabu::Adapters::Cao
   adopted: "2026-12-27"
+  text_quality: edited   # project's diplomatic transcriptions of Occitan chansonniers, column by column
   # romance: the Romance desk's Old Occitan — the troubadour lyric in its manuscripts.
   axes: [romance]
   wired: true  # EXPECT 25 documents (the 25 diplomatic editions the index links: 21 chansonnier

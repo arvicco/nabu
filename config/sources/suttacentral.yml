@@ -1,6 +1,7 @@
 suttacentral:
   adapter: Nabu::Adapters::Suttacentral
   adopted: "2026-07-18"
+  text_quality: edited   # SuttaCentral's Mahāsaṅgīti Pali edition with curated segment-aligned translations
   cjk_index: true   # P93-3: the CJK bigram substring lane
   # P35-0 vs the D35 draft: +sinitic — the P32-1 lzh Agamas ride this same row (whole-source tagging)
   axes: [indic, buddhist, sinitic]

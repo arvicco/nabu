@@ -1,6 +1,7 @@
 sl-wikisource:   # P116-2, 02-sources row 235
   adapter: Nabu::Adapters::SlWikisource
   adopted: "2026-10-10"
+  text_quality: corrected-ocr   # Wikivir texts mostly from the Hladnik project's human-corrected transcription of dLib-scanned prints
   axes: [slavic]
   wired: true    # First sync verified 2026-10-10: 1,539 docs / 145,035 passages / 134 skips.
   sync_policy: manual

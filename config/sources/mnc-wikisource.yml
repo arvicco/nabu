@@ -1,6 +1,7 @@
 mnc-wikisource:   # P164, 02-sources row 397
   adapter: Nabu::Adapters::MncWikisource
   adopted: "2026-11-08"
+  text_quality: transcribed   # Manchu texts transcribed by volunteers on Multilingual Wikisource
   axes: [mongolic]
   wired: true    # FIRST SYNC VERIFIED 2026-11-08, exact: 21 docs / 1,359 passages / 28 rule skips, 0 errored
   sync_policy: manual

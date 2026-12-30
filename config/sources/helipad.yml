@@ -1,6 +1,7 @@
 helipad:
   adapter: Nabu::Adapters::Helipad
   adopted: "2026-07-22"
+  text_quality: edited   # HeliPaD: syntactically parsed Heliand with lemma and morphology, scholarly corpus
   axes: [germanic]
   wired: true    # P40: first sync verified 2026-07-22 (1 doc / 3,549 passages — the fixture-predicted count exactly), owner-flipped
                    # bin/nabu sync helipad, expect 1 document / 3,549 passages, eyeball

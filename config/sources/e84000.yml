@@ -1,6 +1,7 @@
 e84000:   # P48-2, 02-sources row 132
   adapter: Nabu::Adapters::E84000
   adopted: "2026-07-28"
+  text_quality: edited   # 84000's English translations made by named teams under the project's editorial process, with glossaries
   # AXES NOTE (single-minter discipline): the row ALSO belongs to the
   # `tibetan` axis minted by P48-1 (derge-kangyur); the axis entry is
   # P48-1's to create, so this list gains `tibetan` at the phase-48 merge,

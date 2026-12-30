@@ -1,6 +1,7 @@
 vcp:   # 02-sources row 510
   adapter: Nabu::Adapters::Vcp
   adopted: "2026-12-12"
+  text_quality: edited   # Cologne CDSL digitisation (Sanskrit Library, Malten), marked-up XML
   axes: [indic]
   wired: true    # first sync verified 2026-12-12
                  # EXPECT 1 dictionary doc → 50,135 san entries, 0 errored,

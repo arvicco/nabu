@@ -1,6 +1,7 @@
 gams-zrcalo:   # 02-sources row 244
   adapter: Nabu::Adapters::GamsZrcalo
   adopted: "2026-10-11"
+  text_quality: edited   # GAMS digital edition (University of Graz) of the Croatian Glagolitic Zrcalo
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11: 1 doc / 199 passages.
   sync_policy: manual

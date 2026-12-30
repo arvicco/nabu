@@ -1,6 +1,7 @@
 josephus-latin:   # 02-sources row 422
   adapter: Nabu::Adapters::JosephusLatin
   adopted: "2026-11-17"
+  text_quality: edited   # Latin Josephus project's corrected XML: manuscript transcriptions and CSEL editions via digilibLT
   axes: [classical, romance]  # late-antique Latin: the digiliblt precedent (the classical
                               # desk's late band AND the romance desk's ancestor shelf)
   wired: true    # first sync 2026-11-17 exactly on the build census: 35 docs /

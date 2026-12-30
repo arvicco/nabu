@@ -1,6 +1,7 @@
 ainu-ud:
   adapter: Nabu::Adapters::AinuUd
   adopted: "2026-12-28"
+  text_quality: edited   # UD treebank of Chiri Yukie's kamuy yukar texts; annotated corpus
   # japonic: the desk that scouted it (the Ainu Wiktionary shelf rides here too) —
   # the library's first Ainu texts.
   axes: [japonic]

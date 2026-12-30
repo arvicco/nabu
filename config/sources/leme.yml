@@ -1,6 +1,7 @@
 leme:   # P160, 02-sources row 392
   adapter: Nabu::Adapters::Leme
   adopted: "2026-11-05"
+  text_quality: edited   # LEME database edited by Ian Lancashire: works transcribed from base editions, tagged by editors
   axes: [germanic]
   wired: true    # first sync verified 2026-11-06, exactly as censused: 311 dictionary
                  # docs / 943,211 entries, 1 quarantined (1807/131265, upstream

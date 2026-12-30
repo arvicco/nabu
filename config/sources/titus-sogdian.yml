@@ -1,6 +1,7 @@
 titus-sogdian:   # 02-sources row 227
   adapter: Nabu::Adapters::TitusSogdian
   adopted: "2026-10-10"
+  text_quality: edited   # Sims-Williams's Sogdian corpus data entry, TITUS version by Gippert
   axes: [etym, iranian]  # the Eastern Middle Iranian stage of the iranian desk (Sogdian, the
                          # Silk Road lingua franca, beside the Avestan anchor and the Pahlavi
                          # books); etym because the Sogdian forms feed the comparative shelves.

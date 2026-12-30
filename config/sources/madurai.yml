@@ -1,6 +1,7 @@
 madurai:   # P122-3, 02-sources row 268
   adapter: Nabu::Adapters::Madurai
   adopted: "2026-10-12"
+  text_quality: transcribed   # Project Madurai e-texts mostly hand-keyed by volunteers; some OCR then proofread (mixed)
   axes: [indic]
   wired: true    # first sync verified 2026-10-13: 755 docs / 1,214,683 line
                  # passages, 0 quarantined, fetch 23m42s — exactly the lane

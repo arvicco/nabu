@@ -1,6 +1,7 @@
 wellcome:   # P165, 02-sources row 401
   adapter: Nabu::Adapters::Wellcome
   adopted: "2026-11-08"
+  text_quality: raw-ocr   # Wellcome's own uncorrected machine OCR of printed volumes, long s read as f
   axes: [classical, romance, germanic]  # the era-1 cone is Latin-led (13,262 of 31,883
                                         # volumes — the noscemus classical+romance hat), then
                                         # English 8,511 · French 4,413 · German 2,046 · Italian

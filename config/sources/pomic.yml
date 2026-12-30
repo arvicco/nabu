@@ -1,6 +1,7 @@
 pomic:
   adapter: Nabu::Adapters::Pomic
   adopted: "2026-12-13"
+  text_quality: edited   # Parsed Old and Middle Irish Corpus, hand-parsed with editor's translation
   axes: [celtic]
   wired: true    # first sync verified 2026-12-13. EXPECT at first sync (dry parse of the 14 files, 2026-12-13): 14 documents /
                  # 2,578 passages (sga 1,598 · mga 618 · lat 362; 2,512 with a translation),

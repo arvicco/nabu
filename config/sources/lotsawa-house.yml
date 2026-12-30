@@ -1,6 +1,7 @@
 lotsawa-house:   # 02-sources row 295
   adapter: Nabu::Adapters::LotsawaHouse
   adopted: "2026-10-21"
+  text_quality: edited   # curated online library of Tibetan source texts with named translators' translations
   axes: [tibetan, buddhist]
   multilingual: true   # the Tibetan pages + translations in eight languages
   translations: true   # the translation pages ride (false = the bo pages only)

@@ -1,6 +1,7 @@
 ja-wikisource:   # P109-1
   adapter: Nabu::Adapters::JaWikisource
   adopted: "2026-09-29"
+  text_quality: transcribed   # Japanese Wikisource volunteer transcriptions of premodern texts (ns-0 pages)
   axes: [japonic]
   wired: true    # first sync 2026-09-29: 530 docs / 52,408 passages;
                    # P111-2 shell expansion verified 2026-09-30: 838

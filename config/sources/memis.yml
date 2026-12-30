@@ -1,6 +1,7 @@
 memis:   # 02-sources row 305
   adapter: Nabu::Adapters::Memis
   adopted: "2026-10-22"
+  text_quality: edited   # inscriptions transcribed in situ, translated and described by Gregor Pobezin (ZRC SAZU)
   axes: [epigraphy, romance]
   wired: true    # first sync verified 2026-10-22: 51 documents / 473 line passages, the front-matter div skipped by rule
   sync_policy: manual

@@ -1,6 +1,7 @@
 titus-old-church-slavonic:   # 02-sources row 711
   adapter: Nabu::Adapters::TitusOldChurchSlavonic
   adopted: "2026-12-24"
+  text_quality: edited   # Schaeken's diplomatic editions on TITUS
   axes: [slavic]  # two of the oldest Glagolitic witnesses, beside the held canonical OCS codices
   # Grant-gated PRIVATE research material, the titus-avestan posture verbatim
   # (the fetch right is not conveyed by a clone):

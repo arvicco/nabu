@@ -1,6 +1,7 @@
 goryeosa:
   adapter: Nabu::Adapters::Goryeosa
   adopted: "2026-08-18"
+  text_quality: edited   # National Institute of Korean History's edition of the Goryeosa, hanmun text
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [korean]   # P78-3: the goryeosa family — the pre-Joseon dynastic history
   wired: true     # P78-3 first sync owner-verified (138 docs / 31,207 passages); flipped 2026-08-19 (owner: 'wire everything on')

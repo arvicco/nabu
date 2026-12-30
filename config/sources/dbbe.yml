@@ -1,6 +1,7 @@
 dbbe:   # 02-sources row 441
   adapter: Nabu::Adapters::Dbbe
   adopted: "2026-11-27"
+  text_quality: edited   # DBBE database of Byzantine book epigrams: occurrences as in manuscripts and editors' normalized types
   axes: [classical]
   siblings: ["-tr[0-9]+"]  # the translation tail — occurrence-<id> / type-<id> never end in -tr<digits>
   translations: true  # the type translations (CC0 in the same file) ride as -tr<id> siblings

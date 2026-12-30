@@ -1,6 +1,7 @@
 inel-nganasan:   # 02-sources row 680
   adapter: Nabu::Adapters::InelNganasan
   adopted: "2026-12-23"
+  text_quality: edited   # INEL corpus: Nganasan spoken texts transcribed, glossed and translated by the project
   axes: [uralic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: frozen   # an immutable repository version; a new release = a re-pin

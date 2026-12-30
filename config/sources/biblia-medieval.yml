@@ -1,6 +1,7 @@
 biblia-medieval:
   adapter: Nabu::Adapters::BibliaMedieval
   adopted: "2026-12-13"
+  text_quality: edited   # project's palaeographic transcriptions of medieval Castilian Bible manuscripts
   axes: [romance, biblical]
   wired: true    # first sync verified 2026-12-13. first sync pending: bin/nabu enable biblia-medieval, then
                  # bin/nabu sync biblia-medieval (fourteen GETs, 37.4 MB).

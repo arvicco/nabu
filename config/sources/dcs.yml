@@ -1,6 +1,7 @@
 dcs:
   adapter: Nabu::Adapters::Dcs
   adopted: "2026-07-18"
+  text_quality: edited   # Digital Corpus of Sanskrit with human-verified sandhi splitting, lemmas and morphology
   axes: [indic]
   wired: true    # flipped 2026-07-18 (owner sign-off: synced, MW joins eyeballed)
                    # GitFetch of github.com/OliverHellwig/sanskrit scoped to

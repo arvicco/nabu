@@ -1,6 +1,7 @@
 zh-wikisource:   # P109-1
   adapter: Nabu::Adapters::ZhWikisource
   adopted: "2026-09-29"
+  text_quality: transcribed   # Chinese Wikisource transcriptions; no page states its base edition
   cjk_index: true
   axes: [sinitic]
   wired: true    # first sync 2026-09-29: 1,238 docs, 0 quarantined

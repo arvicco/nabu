@@ -1,6 +1,7 @@
 sblgnt:
   adapter: Nabu::Adapters::Sblgnt
   adopted: "2026-07-09"
+  text_quality: edited   # SBL Greek New Testament, critically edited text with apparatus
   embed_index: true   # P93-4: the semantic-vector literary core
   quickstart: true   # the starter shelf (P44-r3c) — a fresh box's default enabled set
   axes: [biblical]

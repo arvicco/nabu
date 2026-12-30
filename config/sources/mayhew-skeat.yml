@@ -1,6 +1,7 @@
 mayhew-skeat:
   adapter: Nabu::Adapters::MayhewSkeat
   adopted: "2026-12-13"
+  text_quality: transcribed   # Project Gutenberg edition of the printed dictionary
   axes: [germanic]
   wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc → 11,249 enm entries (11,167 articles +
                  # 82 addenda articles printed in place), 0 errored, 0 rule skips;

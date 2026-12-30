@@ -1,6 +1,7 @@
 runesdb:   # P153, 02-sources row 325
   adapter: Nabu::Adapters::Runesdb
   adopted: "2026-11-02"
+  text_quality: edited   # Göttingen runic database: the project's editorial transcriptions per find, TEI
   axes: [germanic, epigraphy]
   wired: true   # first sync 2026-11-02 exactly on census (613 docs / 1,611 passages, 0 errored, 110 rule skips); Aarhus stone 1100 eyeballed; FTS þigsla green
                  # 9.8 MB zip off Zenodo (runes_tei.zip, record 21788307),

@@ -1,6 +1,7 @@
 eltec-srp:   # P117-2, 02-sources row 246
   adapter: Nabu::Adapters::EltecSrp
   adopted: "2026-10-11"
+  text_quality: corrected-ocr   # ELTeC Serbian novels from first editions, OCR corrected by JeRTeH and partner libraries
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11: 96 docs / 150,794 passages / 4 rule-skips.
   sync_policy: manual

@@ -1,6 +1,7 @@
 mdz-protestant:   # 02-sources row 243
   adapter: Nabu::Adapters::MdzProtestant
   adopted: "2026-10-11"
+  text_quality: raw-ocr   # MDZ uncorrected machine OCR of 16th-c. prints, page by page
   axes: [slavic]
   wired: true    # Both crawl passes verified 2026-10-11: 6 docs complete / 1,54x page passages.
   sync_policy: manual

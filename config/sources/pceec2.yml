@@ -1,6 +1,7 @@
 pceec2:   # 02-sources row 475
   adapter: Nabu::Adapters::Pceec2
   adopted: "2026-11-29"
+  text_quality: edited   # Parsed Corpus of Early English Correspondence from edited letter collections
   axes: [germanic]
   wired: true    # first sync 2026-11-29: 4,969 documents / 105,382 passages, 0 errored,
                  # 102 skipped by rule, 0 unrecognized — exactly the dry parse.

@@ -1,6 +1,7 @@
 calfa-inscriptions:   # 02-sources row 491
   adapter: Nabu::Adapters::CalfaInscriptions
   adopted: "2026-12-11"
+  text_quality: machine-read   # notices extracted by a vision-language model; machine-read unless a correction was reviewed
   axes: [epigraphy]   # no Caucasus/Armenian desk exists yet (the armepic precedent)
   wired: true
   sync_policy: manual   # corrections arrive continuously upstream; the fetch is pinned to one commit, a re-pin is the owner's call

@@ -1,6 +1,7 @@
 mam:   # 02-sources row 592
   adapter: Nabu::Adapters::Mam
   adopted: "2026-12-20"
+  text_quality: edited   # Miqra according to the Masorah: Kadish's Aleppo-based digital edition of the Hebrew Bible
   axes: [biblical, hebrew]
   wired: true   # first sync pending. EXPECT 39 docs / 23,211 passages, 0 errored,
                  # 0 skipped (upstream MAPM.xml's own 39 books / 929 chapters /

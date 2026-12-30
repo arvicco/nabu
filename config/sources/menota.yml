@@ -1,6 +1,7 @@
 menota:
   adapter: Nabu::Adapters::Menota
   adopted: "2026-08-23"
+  text_quality: edited   # Menota network's multi-level scholarly manuscript transcriptions (TEI)
   axes: [germanic]
   wired: true    # flipped 2026-08-26 (owner: "wire everything on"; first sync
                  # owner-fired 2026-08-24, 91/91 after the P82-r1 recovery

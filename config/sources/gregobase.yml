@@ -1,6 +1,7 @@
 gregobase:   # 02-sources row 382
   adapter: Nabu::Adapters::Gregobase
   adopted: "2026-11-04"
+  text_quality: transcribed   # community GABC transcriptions of chant from printed chant books and manuscripts
   axes: [romance]   # the Latin continuum's liturgical side (the corpus-corporum precedent)
   wired: true    # first sync verified 2026-11-04: 18,422 docs / 20,810 passages, 340
                  # skipped by rule (332 pre-skips + 8 notation-only), 0 errored — exactly the

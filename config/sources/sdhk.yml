@@ -1,6 +1,7 @@
 sdhk:   # 02-sources row 486
   adapter: Nabu::Adapters::Sdhk
   adopted: "2026-12-08"
+  text_quality: edited   # National Archives' register of Swedish medieval charters, published by Språkbanken Text
   # germanic: the Swedish, German and Norwegian charters; romance: the Latin
   # ones (two thirds of the set), the llct1 charter precedent.
   axes: [germanic, romance]

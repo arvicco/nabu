@@ -1,6 +1,7 @@
 iedc:   # P107-2
   adapter: Nabu::Adapters::Iedc
   adopted: "2026-09-28"
+  text_quality: edited   # scholarly corpus with folio transcriptions and catalogue records, editorial grades
   kind: source
   axes: [iranian]
   wired: true   # first sync verified 2026-09-28 (1,316 docs / 5,493 passages; 155 timeline rows)

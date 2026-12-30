@@ -1,6 +1,7 @@
 sedra:   # 02-sources row 432
   adapter: Nabu::Adapters::Sedra
   adopted: "2026-11-22"
+  text_quality: edited   # Sedra Syriac lexical database edited by Kiraz and Bennett
   axes: [syriac]
   wired: true
                  # zip, the numbered release 5.0, sha256-pinned). EXPECT 1 doc →

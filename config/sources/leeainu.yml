@@ -1,6 +1,7 @@
 leeainu:   # 02-sources row 619
   adapter: Nabu::Adapters::Leeainu
   adopted: "2026-12-23"
+  text_quality: edited   # Ainu dialect cognate-set wordlists compiled by scholars (Hattori; Lee and Hasegawa)
   axes: [etym]
   wired: true   # first sync 2026-12-23: +349 entries / 3,769 reflex rows
                  # (1,205 on ain-sak) / 1 skipped by rule (raw/) / 0 errored;

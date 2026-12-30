@@ -1,6 +1,7 @@
 monlam-lexicon:   # P88-A3, 02-sources row 183
   adapter: Nabu::Adapters::MonlamLexicon
   adopted: "2026-08-29"
+  text_quality: edited   # Monlam IT's published machine-readable Tibetan headword lists (curated dictionary)
   axes: [tibetan]
   wired: true   # first real sync verified + owner sign-off 2026-08-30: 449,829 entries
   # The Monlam headword lists (MonlamIT/Tibetan-Lexicon, Apache-2.0

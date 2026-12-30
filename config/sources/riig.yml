@@ -1,6 +1,7 @@
 riig:
   adapter: Nabu::Adapters::Riig
   adopted: "2026-07-17"
+  text_quality: edited   # RIIG: epigraphic corpus of record of Gaulish inscriptions with apparatus
   axes: [epigraphy, celtic]
   siblings: ["-fr"]  # P34-0 (was P25-1/P30 frozen): literal tail — no upstream id ends in -fr
   wired: true    # flipped 2026-07-18 (owner sign-off: 477 docs live; sibling-peek quarantine noise = open hotfix)

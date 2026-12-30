@@ -1,6 +1,7 @@
 vedaweb:
   adapter: Nabu::Adapters::Vedaweb
   adopted: "2026-10-21"
+  text_quality: edited   # Lubotsky's Rigveda text with hand-made grammatical annotation (Zurich, Cologne)
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 1,028 docs / 10,552 passages, 0 quarantined; staged san:ved live
                  # 10,552 passages / 164,758 gold tokens (full-parse census 2026-10-21)

@@ -1,6 +1,7 @@
 lnb-newspapers:   # 02-sources row 609
   adapter: Nabu::Adapters::LnbNewspapers
   adopted: "2026-12-23"
+  text_quality: raw-ocr   # uncorrected OCR of Baltic German newspapers, much of it Fraktur
   # germanic: the German written language of the Baltic provinces and of
   # interwar Latvia — the Germanic desk's German line beside the Deutsches
   # Textarchiv's prints and Delpher's Dutch newspapers. Not baltic: that

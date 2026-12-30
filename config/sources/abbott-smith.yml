@@ -1,6 +1,7 @@
 abbott-smith:
   adapter: Nabu::Adapters::AbbottSmith
   adopted: "2026-12-13"
+  text_quality: transcribed   # volunteer TEI markup of the 1922 lexicon made from the archive.org scan (Translatable Exegetical Tools)
   axes: [classical, biblical]
   wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of the full abbott-smith.tei.xml, 2026-12-13):
                  # 1 dictionary doc → 5,896 grc entries, 0 errored; 257 Appendix A

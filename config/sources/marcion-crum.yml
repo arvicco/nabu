@@ -1,6 +1,7 @@
 marcion-crum:
   adapter: Nabu::Adapters::MarcionCrum
   adopted: "2026-12-24"
+  text_quality: transcribed   # Crum's Coptic Dictionary keyed whole by Milan Konvicka for Marcion
   axes: [egyptian]
   wired: true   # first sync verified 2026-12-24: 11,537 entries
                 # doc → 11,537 cop entries (3,357 articles + 8,180 derivatives),

@@ -1,6 +1,7 @@
 perseus-latin-treebank:
   adapter: Nabu::Adapters::PerseusLatinTreebank
   adopted: "2026-12-13"
+  text_quality: edited   # Perseus Latin Dependency Treebank, hand-annotated
   axes: [classical]
   wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of all 12 v2.1/Latin/texts files through the adapter,
                  # PerseusDL/treebank_data master of 2024-06-19, read 2026-12-13): 12 documents /

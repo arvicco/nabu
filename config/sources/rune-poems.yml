@@ -1,6 +1,7 @@
 rune-poems:
   adapter: Nabu::Adapters::RunePoems
   adopted: "2026-12-28"
+  text_quality: transcribed   # Dickins' 1915 edition as transcribed on English Wikisource
   axes: [germanic, epigraphy]
   wired: true
   # The Norwegian and Icelandic Rune Poems (Bruce Dickins, Runic and

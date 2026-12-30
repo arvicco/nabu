@@ -1,6 +1,7 @@
 neopunic-jongeling:   # 02-sources row 742xx
   adapter: Nabu::Adapters::NeopunicJongeling
   adopted: "2026-12-25"
+  text_quality: edited   # Jongeling's scholarly transcription of Neo-Punic inscriptions (Handbook 2008)
   # epigraphy: inscriptions at the object grain — votive stelae, epitaphs,
   # building and dedication texts, each with its site.
   axes: [epigraphy]

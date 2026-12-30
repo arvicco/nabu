@@ -1,6 +1,7 @@
 corpus-masoreticum:   # 02-sources row 984
   adapter: Nabu::Adapters::CorpusMasoreticum
   adopted: "2026-12-28"
+  text_quality: edited   # Masoretic notes transcribed by hand by the Heidelberg project; German AI draft translation as side layer
   axes: [biblical, hebrew]
   wired: true
                  # EXPECT 18 docs (one per manuscript; the record's "18 Hebrew

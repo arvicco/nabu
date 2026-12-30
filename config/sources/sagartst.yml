@@ -1,6 +1,7 @@
 sagartst:
   adapter: Nabu::Adapters::Sagartst
   adopted: "2026-11-13"
+  text_quality: edited   # Sino-Tibetan Database of Lexical Cognates (Sagart et al.), lexibank CLDF
   axes: [etym, sinitic]
   wired: true    # first sync 2026-11-13: +5,120 sets / 12,179 reflexes.
                  # Expected: 5,120 entries / 12,179 reflex rows (540

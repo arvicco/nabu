@@ -1,6 +1,7 @@
 goo300k:
   adapter: Nabu::Adapters::Goo300k
   adopted: "2026-07-11"
+  text_quality: edited   # goo300k gold reference corpus of early modern Slovenian with hand-verified lemmas and morphology
   axes: [slavic]
   wired: true    # OWNER SIGN-OFF 2026-07-11: synced, 89 docs / 8,397 passages,
                    # gold Early Modern Slovenian eyeballed.

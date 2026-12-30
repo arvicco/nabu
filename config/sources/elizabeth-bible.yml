@@ -1,6 +1,7 @@
 elizabeth-bible:   # P152, 02-sources row 317
   adapter: Nabu::Adapters::ElizabethBible
   adopted: "2026-11-02"
+  text_quality: transcribed   # electronic text (rusbible.ru) of the 1757 Elizabeth Bible typed in modernized civil-script spelling
   axes: [slavic, biblical]
   wired: true   # first sync 2026-11-02 exactly on census (76 docs / 36,000 passages, 0 errored); Gen 1.1 / Ps 22.1 (Greek numbering) / John 1.1 eyeballed; FTS probe green
                  # then bin/nabu sync elizabeth-bible (one 23.7 MB JSON GET).

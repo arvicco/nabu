@@ -1,6 +1,7 @@
 csd:
   adapter: Nabu::Adapters::Csd
   adopted: "2026-11-13"
+  text_quality: edited   # Comparative Siouan Dictionary in its lexibank CLDF edition, with editors' comments
   axes: [etym]
   wired: true    # first sync 2026-11-13: +1,193 sets / 17,902 reflexes.
                  # Expected: 1,193 entries / 17,902 reflex rows; 11 set

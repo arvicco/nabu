@@ -1,6 +1,7 @@
 early-irish-glossaries:
   adapter: Nabu::Adapters::EarlyIrishGlossaries
   adopted: "2026-12-13"
+  text_quality: edited   # Early Irish Glossaries Database (Cambridge): scholarly transcriptions of all eighteen manuscript versions
   axes: [celtic]
   wired: true    # first sync verified 2026-12-13. EXPECT at first sync (dry parse of the full archive, 2026-12-13):
                  # 18 documents / 9,825 passages (sga 9,822 · lat 3; 73,617 tokens, 9,818 headword lemmas), 0 errors;

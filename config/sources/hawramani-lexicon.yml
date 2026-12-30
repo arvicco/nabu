@@ -1,6 +1,7 @@
 hawramani-lexicon:
   adapter: Nabu::Adapters::HawramaniLexicon
   adopted: "2026-12-13"
+  text_quality: edited   # entry-segmented compilation of classical Arabic dictionaries by Ikram Hawramani; digitization route not stated
   # arabic: the classical Arabic lexicographical tradition entry by entry —
   # Kitāb al-ʿAin to the Tāj al-ʿArūs — beside lane-lexicon and
   # wiktionary-ar on the dictionary shelf.

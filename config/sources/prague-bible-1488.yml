@@ -1,6 +1,7 @@
 prague-bible-1488:   # P116-1
   adapter: Nabu::Adapters::PragueBible1488
   adopted: "2026-10-10"
+  text_quality: corrected-ocr   # HTR Winter School ground truth of the 1488 Prague Bible, corrected by Anna Michalcova
   axes: [slavic]
   wired: true    # First sync verified 2026-10-10: 31 docs / 2,939 GT lines.
   sync_policy: manual

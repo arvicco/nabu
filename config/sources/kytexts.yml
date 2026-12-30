@@ -1,6 +1,7 @@
 kytexts:   # 02-sources row 617
   adapter: Nabu::Adapters::Kytexts
   adopted: "2026-12-23"
+  text_quality: edited   # glossed Kolyma Yukaghir narratives edited by Iku Nagasaki
   axes: [etym]
   wired: true   # first sync 2026-12-23: +35 documents / 2,849 passages /
                  # 1 skipped by rule (KYT_all_sf.txt, the SFM rendering) /

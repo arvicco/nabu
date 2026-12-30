@@ -1,6 +1,7 @@
 wiktionary-xcr:   # 02-sources row 802
   adapter: Nabu::Adapters::WiktionaryXcr
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [hittite]
   wired: true   # first sync verified 2026-12-26

@@ -1,6 +1,7 @@
 ociana:
   adapter: Nabu::Adapters::Ociana
   adopted: "2026-10-18"
+  text_quality: edited   # OCIANA scholarly corpus: transliterations, translations, earlier readings, commentary
   axes: [epigraphy, arabic]   # no semitic/arabian axis exists — the Arabic desk is the
   #                             nearest home for Old Arabian epigraphy (dual-tagged)
   wired: true   # first sync verified 2026-10-18: 36,794 docs/passages exactly as censused, 0 quarantined; JaS 1/2 eyeballed with variety staging

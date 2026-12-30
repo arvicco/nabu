@@ -1,6 +1,7 @@
 skvr:
   adapter: Nabu::Adapters::Skvr
   adopted: "2026-12-23"
+  text_quality: edited   # Finnish Literature Society's edition of Finnic oral poetry (SKVR XML)
   # Finnic oral poetry, recorded 1564–1939: Karelian, Livvi, Ludian,
   # Ingrian, Votic and Finnish runosongs. Rides the Baltic–Finnic desk
   # beside vks and vakk until the Uralic desk is minted.

@@ -1,6 +1,7 @@
 typikon-bible:   # P153, 02-sources row 330
   adapter: Nabu::Adapters::TypikonBible
   adopted: "2026-11-02"
+  text_quality: transcribed   # the project's own transcription of the printed Bibles, typeset from scans
   axes: [biblical, romance, slavic]
   wired: true   # first sync 2026-11-02 exactly on census (79 docs / 36,312 passages); widened sync
                 # verified 2026-11-04: 229 docs / 105,698 passages (cs-eliz 77/36,961 + ka-mcxeta

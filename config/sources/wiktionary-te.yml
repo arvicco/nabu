@@ -1,6 +1,7 @@
 wiktionary-te:   # 02-sources row 286
   adapter: Nabu::Adapters::WiktionaryTe
   adopted: "2026-10-21"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 23,325 entries (the lane census exactly)

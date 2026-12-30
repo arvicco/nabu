@@ -1,6 +1,7 @@
 jv-wikisource:   # P140, 02-sources row 299
   adapter: Nabu::Adapters::JvWikisource
   adopted: "2026-10-21"
+  text_quality: transcribed   # Javanese Wikisource transcriptions: ~1,600 of ~2,000 scan pages proofread or validated, some not proofread
   axes: [sea]
   wired: true    # first sync verified 2026-10-21: 36 docs / 2,855 passages (the lane census exactly)
   sync_policy: manual

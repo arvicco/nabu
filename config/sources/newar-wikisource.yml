@@ -1,6 +1,7 @@
 newar-wikisource:
   adapter: Nabu::Adapters::NewarWikisource
   adopted: "2026-12-27"
+  text_quality: transcribed   # manuscripts typed by hand by Wikisource volunteers; only proofread pages held
   # indic: the Himalayan shelf beside DACON — Newar manuscripts of the
   # Kathmandu valley, and the Sanskrit texts copied among them.
   axes: [indic]

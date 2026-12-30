@@ -1,6 +1,7 @@
 tr-wikisource:   # 02-sources row 453
   adapter: Nabu::Adapters::TrWikisource
   adopted: "2026-11-27"
+  text_quality: transcribed   # Turkish Wikisource pages of the Orkhon inscriptions; no base edition named
   axes: [turkic]
   wired: true    # first sync verified 2026-11-27, exact: 3 docs / 214 passages, 1 skipped by rule, 0 errored
   sync_policy: manual

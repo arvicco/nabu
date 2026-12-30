@@ -1,6 +1,7 @@
 ocp:
   adapter: Nabu::Adapters::Ocp
   adopted: "2026-12-20"
+  text_quality: edited   # Online Critical Pseudepigrapha editions with apparatus; one draft diplomatic transcription
   # biblical: the Old Testament pseudepigrapha; the Ge'ez 1 Enoch and the
   # Syriac versions serve the ethiopic and syriac desks through it.
   axes: [biblical]
