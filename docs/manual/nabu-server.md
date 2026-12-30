@@ -811,7 +811,9 @@ has not built yet is said in one plain line.
   the lemmas found with it more often than their own frequency would
   lead you to expect, ranked by logDice, with the passages they share
   and their own passages. *Together* means in the same passage (a verse,
-  a sentence, a section as the source cuts it). Each collocate opens the
+  a sentence, a section as the source cuts it); a passage of more than
+  80 lemmas (a chapter or a page) is left out, since it holds every
+  frequent word of the language. Each collocate opens the
   passages holding both lemmas, each with its labels and licence and
   opening in Read. *Word forms* — or a window, a source, a date or a
   century, which only word forms take — counts the words of the text

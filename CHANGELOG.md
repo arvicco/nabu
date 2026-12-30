@@ -203,6 +203,11 @@ licence), and every screen prints the equivalent `nabu` command.
   documents one century at a time from their earliest bound instead of
   dating all 367,000 first: 1.7 s where it took 2.2–2.7 s, with the
   same answer.
+- **A chapter is not a context for collocates.** `nabu collocates`
+  (`nabu_collocates`, the Statistics screen) leaves out a passage of
+  more than 80 lemmas, and says how many of those it read: with the
+  Latin machine lemmas of whole chapters indexed, res stood with quod,
+  ipse and sed and publicus fell to row 105; it now ranks first.
 - **Common words with few matches rank in a fraction of the time.** A
   search of plain words, one of them very common, with up to 5,000
   matches is ranked by computing the index's own relevance score for

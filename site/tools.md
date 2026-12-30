@@ -861,7 +861,9 @@ peaks in the second century CE.
 --lang CODE` ranks the lemmas found together with a lemma by logDice
 (Rychlý 2008), each with the passages they share and its own passages;
 together means the same passage, not a window of words, and the answer
-says so. A lemma in more than 10,000 passages is read through an evenly
+says so; a passage of more than 80 lemmas (a chapter or a page, as some
+sources cut their text) is left out, since it holds every frequent word
+of the language. A lemma in more than 10,000 passages is read through an evenly
 spread sample, and the answer says that too. `--with LEMMA` opens the
 passages holding both. `nabu keywords` sets one subcorpus against
 another — a language narrowed by century and source, against another

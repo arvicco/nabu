@@ -499,7 +499,8 @@ top of the screen; each table carries the numbers the command prints.
 
 - **Collocates.** The lemmas found with a lemma more often than their
   own frequency would lead you to expect, ranked by logDice: together
-  means in the same passage. Each collocate opens the passages that hold
+  means in the same passage, a passage of more than 80 lemmas (a chapter,
+  a page) left out. Each collocate opens the passages that hold
   both, each passage with its labels and opening in Read. Tick *Word
   forms*, or give a window, a source or dates, to count the words of the
   text standing within a few words of it instead, scored by logDice,

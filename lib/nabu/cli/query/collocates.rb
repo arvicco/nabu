@@ -28,7 +28,12 @@ module Nabu
       in it: two lemmas are together when one passage (a verse, a sentence
       or a section, as the source cuts its text) carries both. That is
       wider than the window of five words either side that most corpus
-      tools use, so function words rank high; --min raises the floor.
+      tools use, so function words rank high; --min raises the floor. A
+      passage carrying more than #{Nabu::Query::Collocates::LONG_PASSAGE} lemmas (a chapter or a page, as some
+      sources cut their text) holds every frequent word of the language,
+      so it is left out of "together" and of the lemma's own count; the
+      collocate's count stays its passages in the whole language. The
+      answer says how many of the passages read were left out.
 
       Each row gives the passages read that hold both ("together"), the
       collocate's own passages in the language, and the score. Every lemma
@@ -157,7 +162,8 @@ module Nabu
               "lemma annotation, punctuation not counted), once per passage"
         else
           say "  together = in the same passage (a verse, sentence or section as the source cuts it), " \
-              "not a window of words"
+              "not a window of words; a passage of more than #{result.long_passage} lemmas (a chapter, a page) " \
+              "is left out#{collocates_left_out_note(result)}"
         end
         say "  #{result.node} stands in #{commafy(result.node_passages)} passages#{collocates_sample_note(result)}"
         if result.rows.empty?
@@ -172,6 +178,12 @@ module Nabu
             "--lang #{result.language} --with #{quote.call(result.rows.first.lemma)}"
         say "  #{pluralize(result.rows.size, 'collocate')} shown (together in #{pluralize(result.min, 'passage')} " \
             "or more) · #{result.seconds.round(1)}s"
+      end
+
+      def collocates_left_out_note(result)
+        return "" if result.left_out.zero?
+
+        " — #{commafy(result.left_out)} of the passages read"
       end
 
       def collocates_sample_note(result)

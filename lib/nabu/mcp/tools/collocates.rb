@@ -65,7 +65,9 @@ module Nabu
       }.freeze
 
       COLLOCATES_TOGETHER = "in the same passage (a verse, sentence or section as the source cuts it), " \
-                            "not a window of words"
+                            "not a window of words; a passage of more than " \
+                            "#{Query::Collocates::LONG_PASSAGE} lemmas (a chapter, a page) is left out of the " \
+                            "count and of the lemma's own passages".freeze
 
       COLLOCATES_STATE_NOTES = {
         no_index: LEMMA_REBUILDING_NOTE,
@@ -127,7 +129,8 @@ module Nabu
 
         json(type: "collocates", **head, status: result.status.to_s, tiers: result.tiers, unit: "lemmas",
              node_passages: result.node_passages, read_passages: result.read_passages, sampled: result.sampled?,
-             min: result.min, together: collocate_together(result), measure: "logDice (Rychlý 2008)",
+             left_out: result.left_out, min: result.min, together: collocate_together(result),
+             measure: "logDice (Rychlý 2008)",
              rows: result.rows.map do |row|
                { lemma: row.lemma, together: row.together, passages: row.frequency, log_dice: row.log_dice.round(2) }
              end)
