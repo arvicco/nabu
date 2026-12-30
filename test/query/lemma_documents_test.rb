@@ -309,6 +309,74 @@ module Query
       assert_equal [@old.id, @classic.id], slices.first.map(&:document_id)
     end
 
+    # Documents whose date rows take every shape the rollup's envelope
+    # rule distinguishes: an upstream row beside a silver estimate, a
+    # silver estimate alone, a print edition's year beside a text date
+    # and alone, a row with one bound, a row whose bounds are reversed,
+    # an envelope whose earliest bound is centuries before its midpoint,
+    # a row with no bound at all, the BCE/CE seam.
+    def envelope_documents
+      shapes = {
+        "upstream-and-silver" => [[-200, -150, "artifact", "test"], [600, 700, "silver", "silver-dates"]],
+        "silver-alone" => [[300, 400, "silver", "silver-dates"]],
+        "edition-and-text" => [[1890, 1890, "edition", "test"], [50, 99, "composition", "test"]],
+        "edition-alone" => [[1890, 1890, "edition", "test"]],
+        "one-bound" => [[nil, -1, "artifact", "test"]],
+        "after-only" => [[1, nil, "artifact", "test"]],
+        "reversed" => [[900, 100, "artifact", "test"]],
+        "wide" => [[-500, 1500, "artifact", "test"]],
+        "unbounded-row" => [[nil, nil, "artifact", "test"]],
+        "seam" => [[-1, 1, "artifact", "test"]]
+      }
+      shapes.map do |name, rows|
+        doc = document(@gold, "urn:t:#{name}")
+        rows.each do |not_before, not_after, klass, axis|
+          @catalog[:document_axes].insert(document_id: doc.id, not_before: not_before, not_after: not_after,
+                                          date_class: klass, axis_source: axis)
+        end
+        doc.id
+      end
+    end
+
+    # The streamed order dates documents a century at a time from a cheap
+    # lower bound (#century_floors) instead of dating them all first; the
+    # order it gives is the one the rollup's centuries give, whatever the
+    # date rows' shape, and so is its split between dated and undated.
+    def test_the_floored_date_order_is_the_rollups_order_on_every_envelope
+      seed
+      ids = envelope_documents + [@undated, @late, @classic, @old].map(&:id)
+      whole = scope.date_slices(ids, size: 3, centuries: scope.centuries(ids)).to_a.flatten
+      assert_equal whole, scope.date_slices(ids, size: 3).to_a.flatten
+      floors = scope.century_floors(ids)
+      assert_equal scope.centuries(ids).keys.sort, floors.keys.sort, "dated by the floors as by the rollup"
+      scope.centuries(ids).each { |id, century| assert_operator floors.fetch(id), :<=, century, "document #{id}" }
+    end
+
+    # The earliest slice is served without dating the documents that
+    # cannot reach it: a document whose earliest bound is late is never
+    # dated for a reader who wants the oldest few.
+    def test_the_earliest_slice_dates_only_the_documents_that_can_precede_it
+      seed
+      late = Array.new(5) do |i|
+        doc = document(@gold, "urn:t:medieval#{i}")
+        date(doc, 1100, 1150)
+        doc.id
+      end
+      asked = []
+      rollup = Nabu::Store::LemmaRollup.singleton_class
+      rollup.alias_method(:spied_document_dates, :document_dates)
+      rollup.define_method(:document_dates) do |catalog, documents: nil|
+        asked.concat(Array(documents))
+        spied_document_dates(catalog, documents: documents)
+      end
+      first = scope.date_slices(late + [@old.id, @classic.id], size: 1).first
+      assert_equal [@old.id], first.map(&:document_id)
+      assert_empty asked & late, "the 12th-century documents were dated for the oldest one"
+    ensure
+      rollup.alias_method(:document_dates, :spied_document_dates)
+      rollup.remove_method(:spied_document_dates)
+    end
+
     # A document's passage ids need not be one run: a document loaded
     # beside another can interleave with it. The map from passage to
     # document holds either way.

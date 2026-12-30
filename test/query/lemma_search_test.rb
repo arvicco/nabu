@@ -730,6 +730,26 @@ module Query
       assert_equal postings, search("dico", limit: 20).map(&:tier)
     end
 
+    # The date order's tier map finds a tier outside the three known ones
+    # wherever it sorts among them — below, between, above — and keeps a
+    # passage under its best tier.
+    def test_the_date_orders_tier_map_finds_unknown_tiers_at_every_rank
+      seed_postings_corpus
+      rows = @fulltext[:passage_lemmas].where(tier: "silver").order(:passage_id).all
+      %w[aaa fff hhh zzz].zip(rows).each do |tier, row|
+        @fulltext[:passage_lemmas].insert(row.merge(tier: tier))
+        @fulltext[:passage_lemmas].where(tier: "silver", passage_id: row[:passage_id]).delete
+      end
+      gold = @fulltext[:passage_lemmas].where(tier: "gold").order(:passage_id).first
+      @fulltext[:passage_lemmas].insert(gold.merge(tier: "zzz"))
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      tiers = query.send(:posting_tiers, %w[dico], gold_only: false, languages: nil)
+
+      assert_equal(%w[aaa fff hhh zzz], rows.map { |row| tiers.fetch(row[:passage_id]) })
+      assert_equal "gold", tiers.fetch(gold[:passage_id]), "a passage keeps its best tier"
+      assert_equal 12, tiers.size
+    end
+
     # The read the packet exists for: every lemma-range statement runs on
     # the postings index without a sort, and the candidate read (passage
     # id + tier) never touches the table.

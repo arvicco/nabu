@@ -615,13 +615,13 @@ module Nabu
         tiers = posting_tiers(variants, gold_only: gold_only, languages: languages)
         documents = dated_documents(variants, tiers, filters, languages: languages, gold_only: gold_only,
                                                               ceiling: ceiling)
-        centuries = documents_scope.centuries(documents)
+        floors = documents_scope.century_floors(documents)
         wanted = tiers.keys.to_set
-        undated = documents.reject { |id| centuries.key?(id) }
+        undated = documents.reject { |id| floors.key?(id) }
         @undated_count = count_undated(documents_scope.passages_in(undated, wanted), tiers, filters)
 
         hits = []
-        documents_scope.date_slices(documents, size: DATE_SLICE, centuries: centuries).each do |chunk|
+        documents_scope.date_slices(documents, size: DATE_SLICE, floors: floors).each do |chunk|
           break if hits.size >= limit
 
           dates = chunk.to_h { |date| [date.document_id, date] }
@@ -682,11 +682,23 @@ module Nabu
         return tiers if gold_only
 
         others = variants.flat_map do |variant|
-          postings_base([variant], languages, nil).where(Sequel.~(tier: TIER_RANK.keys)).distinct
-                                                  .select_map(%i[passage_id tier])
+          other_tier_ranges.flat_map do |range|
+            postings_base([variant], languages, nil).where(range).distinct.select_map(%i[passage_id tier])
+          end
         end
         others.sort.each { |id, tier| tiers[id] ||= tier }
         tiers
+      end
+
+      # The tiers outside TIER_RANK as ranges of the postings index's
+      # second column, one condition each — below the first ranked tier,
+      # between two, above the last. A `NOT IN` walked every posting of the
+      # lemma (`sum`'s 977,000 in Latin: 0.08 s, to find none); a range is
+      # one index seek. NULL is in none of them, as in no `NOT IN`.
+      def other_tier_ranges
+        known = TIER_RANK.keys.sort
+        tier = Sequel[:tier]
+        [tier < known.first, *known.each_cons(2).map { |low, high| (tier > low) & (tier < high) }, tier > known.last]
       end
 
       # One tier's distinct attesting passage ids across +variants+, in
@@ -940,16 +952,37 @@ module Nabu
       end
 
       # The index rows (one per passage) for the walked page's ids.
+      #
+      # On the postings index the page's ids are probed under each tier
+      # (each ranked one by itself — a list of tiers drew the planner back
+      # onto the walk — then the ranges between them), so every probe is a
+      # seek on (lemma, tier, passage). A bare passage-id list beside the
+      # lemma let the planner walk the lemma's whole range for them: 30 ms
+      # a page for `sum`'s 977,000 Latin postings, thirteen pages for one
+      # `lemma sum --earliest 5` (2026-12-30). The rows come back in the
+      # order that walk gave them — passage, then lemma key and tier — so a
+      # passage holding the lemma under two tiers keeps the row it showed.
       def page_hits(variants, ids, gold_only:)
         return {} if ids.empty?
 
         columns = %i[passage_id lemma_raw surface_forms]
         columns << :tier if tier_column?
         columns << Store::LemmaLayers::COLUMN if layer_column?
-        lemma_dataset(variants, gold_only: gold_only, lang: nil)
-          .where(passage_id: ids).order(order_key).select(*columns).all
-          .uniq { |row| row.fetch(:passage_id) }
-          .to_h { |row| [row.fetch(:passage_id), row] }
+        dataset = lemma_dataset(variants, gold_only: gold_only, lang: nil).where(passage_id: ids)
+        rows = if tier_column? && postings_index?
+                 page_rows_by_tier(dataset, columns)
+               else
+                 dataset.order(order_key).select(*columns).all
+               end
+        rows.uniq { |row| row.fetch(:passage_id) }.to_h { |row| [row.fetch(:passage_id), row] }
+      end
+
+      def page_rows_by_tier(dataset, columns)
+        selected = dataset.select(*columns, :lemma_folded)
+        tiers = TIER_RANK.keys.map { |tier| { tier: tier } } + other_tier_ranges
+        rows = tiers.flat_map { |tier| selected.where(tier).all }
+        rows.sort_by { |row| [row.fetch(:passage_id), row.fetch(:lemma_folded), row.fetch(:tier)] }
+            .each { |row| row.delete(:lemma_folded) }
       end
 
       def lemma_dataset(variants, gold_only:, lang:)
