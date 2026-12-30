@@ -1,0 +1,18 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# One file: a verbatim-member trim of the record's controlcorpus-v1.zip
+# (members copied raw, central directory rebuilt) — fetched for URL-liveness
+# only, never byte-compared. adapter_test is null: the trim's counts are pinned.
+source: middle-dutch-witnesses
+adapter_test:
+retrieved: 2026-12-30
+files:
+  - path: controlcorpus-v1.zip
+    url: https://zenodo.org/api/records/15064631/files/SofieMoors/controlcorpus-v1.zip/content
+    whole: false
+    trim: >-
+      13 of 676 members copied raw — seven witness files (Elegast A, F, V; Catoen Br, M, d1;
+      Rijmbijbel O), one specimen each of plain_txt, rich_txt, tmp, charDecl and the HTML
+      preview, and the README; directory entries dropped, central directory rebuilt (README.md
+      has the recipe)

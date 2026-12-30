@@ -7938,6 +7938,13 @@ sources:
     #                   annuities and gifts (470 deeds, 1300–1357); the bare head, the
     #                   koenigsfelden charter precedent
     source_kind: legal
+  middle-dutch-witnesses:   # the corpus's three works (metadata "work"); every witness carries one
+    metadata: work
+    map:
+      "Dietsche Catoen": literary/wisdom       # the Disticha Catonis in Middle Dutch verse: moral precepts
+      "Karel ende Elegast": literary/narrative # the Charlemagne romance — Karel rides out to steal
+      "Rijmbijbel (Scolastica)": historiography # Maerlant's verse biblical history after Comestor's
+      #                                           Historia scholastica, Creation to the fall of Jerusalem
   iforal:             # every document is a foral — a royal charter setting a town's law, dues and
     #                   bounds — or a later confirmation or notarial copy of one (census 2026-12-25,
     #                   67 charters); the bare head, the koenigsfelden charter precedent

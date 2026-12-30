@@ -91,7 +91,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 85 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 86 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -139,6 +139,7 @@ A source wears every desk it serves — these 85 answer this desk. Holdings are 
 | `menota` | Menota — the Medieval Nordic Text Archive (clarino.uib.no) | texts | attribution | 91 docs / 229,501 passages |
 | `menotec` | Menotec — Old Norwegian treebanks + the Poetic Edda (Codex Regius), PROIEL scheme | texts | nc | 7 docs / 20,308 passages |
 | `mhdbdb` | MHDBDB — Mittelhochdeutsche Begriffsdatenbank (Salzburg), TEI-XML repository v1.1.0 | texts | nc | 658 docs / 1,500,502 passages |
+| `middle-dutch-witnesses` | Witnessing Middle Dutch Textual Traditions | texts | attribution | not yet synchronized |
 | `nb-no` | Nasjonalbiblioteket | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 9 docs / 3,940 passages |
 | `nysvenska` | Early Modern Swedish | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 59 docs / 222,049 passages |
 | `oedt` | Old English Dependency Treebank | texts | attribution | 9 docs / 2,813 passages |

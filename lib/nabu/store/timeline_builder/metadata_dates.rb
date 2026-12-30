@@ -570,6 +570,10 @@ module Nabu
           "menota" => :structured,
           "meroitic-griffith" => :place_only, # Griffith's site for each inscription, verbatim;
           #                                     upstream carries no date
+          "middle-dutch-witnesses" => :structured, # each witness's origDate: typed notBefore/notAfter
+          #                                          when both are filled, else the wording's years
+          #                                          (no class — the copying or printing date);
+          #                                          orig_place the editors' origin (41 of 48 dated)
           "mhdbdb" => :structured, # the project's own composition dates (the header's
           #                          "Entstanden …" note, else its working table's "Datum
           #                          von/bis"), else the edition's imprint year (class edition);
