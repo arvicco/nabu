@@ -224,6 +224,30 @@ module Query
       assert_empty run_query('[lemma="volo#2"]', lang: "lat", limit: 1)
     end
 
+    # The plan probe: every lemma-index read of the walk goes through the
+    # postings index (lemma_folded first), never the language index — the
+    # homograph range OR-ed beside the key list once sent the planner down
+    # the language index, a scan of a language's every row (1.7 s per read
+    # on Ancient Greek, three reads a query).
+    def test_every_lemma_index_read_uses_the_postings_index
+      statements = []
+      logger = Object.new
+      logger.define_singleton_method(:info) { |msg| statements << msg }
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |_| nil } }
+      @fulltext.loggers << logger
+      searcher.run('[lemma="sa"] [lemma="razn"]', lang: "got", source: "ud")
+      searcher.run('[lemma="volo"]', lang: "lat")
+      @fulltext.loggers.delete(logger)
+
+      reads = statements.filter_map { |line| line[/SELECT .* FROM `passage_lemmas` WHERE .*lemma_folded.*/] }
+      refute_empty reads
+      reads.each do |sql|
+        plan = @fulltext["EXPLAIN QUERY PLAN #{sql}"].map { |row| row[:detail] }.join(" | ")
+        assert_match(/passage_lemmas_postings_index/, plan, sql)
+        refute_match(/language_index/, plan, sql)
+      end
+    end
+
     # -- the citation ---------------------------------------------------------
 
     # A hit names its reference as the treebank stores it: PROIEL's
