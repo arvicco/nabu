@@ -18,4 +18,6 @@ kabc-bj:
   # division of the page (its heading number, 010T = the first song).
   # Footer "Copyright© Dongguk Univ. All Rights Reserved", no licence →
   # research_private, credited.
+  tier: core
+  tier_reason: "older work: Korean Buddhist writings from Silla to Chosŏn in a modern keyed edition; the text held is of 1075"
   sync_policy: manual
