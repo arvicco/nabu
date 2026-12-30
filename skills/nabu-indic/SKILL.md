@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madurai mahan-kosh mitra-parallel mw nabu-data newar-wikisource osbct pali-canon-lemmas paramara polyglotta-tlb pracalit-htr-gt prakrit-lexicons prakrit-texts pramana-jaina pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex tamilex-lexicon te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-new wiktionary-oty wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madras-lexicon madurai mahan-kosh mitra-parallel mw nabu-data newar-wikisource osbct pali-canon-lemmas paramara polyglotta-tlb pracalit-htr-gt prakrit-lexicons prakrit-texts pramana-jaina pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex tamilex-lexicon te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dra-sdo-pro wiktionary-dv wiktionary-inc-pro wiktionary-kn wiktionary-ml wiktionary-new wiktionary-oty wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -39,6 +39,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `gretil-lemmas` | GRETIL lemmatized — Oliver Hellwig's automatic lemmas on the held GRETIL texts (module) | nc |
 | `gu-wikisource` | Gujarati Wikisource — the bhakti cone (Narsinh Mehta · Mirabai · Dayaram · Akho · Premanand; Bruhat Kavyadohan) | attribution |
 | `kannada-texts` | Kannada Digital Texts Project — Old and Middle Kannada classics in TEI (A. Ollett) | attribution |
+| `madras-lexicon` | Tamil Lexicon of the University of Madras (1924–1936), from a copy of the Digital South Asia Library's text | nc |
 | `madurai` | Project Madurai — classical Tamil e-texts | attribution |
 | `mahan-kosh` | Mahan Kosh (Bhai Kahan Singh Nabha, 1930) — the Gurmukhi text, Sikhi.io JSON packaging | attribution |
 | `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | nc |
@@ -71,7 +72,9 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `vedaweb` | VedaWeb — the Rigveda with the University of Zurich morphological annotation (Cologne Center for eHumanities) | attribution |
 | `vedic-prose-corpus` | Vedic Prose Corpus — Hellwig, Sellmer and Amano, with automatic lemmas | nc |
 | `wiktionary-dra-pro` | Wiktionary Proto-Dravidian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-dra-sdo-pro` | Wiktionary Proto-South Dravidian I — kaikki.org machine-readable extract | attribution |
 | `wiktionary-dv` | Wiktionary Dhivehi — kaikki.org machine-readable extract | attribution |
+| `wiktionary-inc-pro` | Wiktionary Proto-Indo-Aryan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kn` | Wiktionary Kannada — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ml` | Wiktionary Malayalam — kaikki.org machine-readable extract | attribution |
 | `wiktionary-new` | Wiktionary Newar — kaikki.org machine-readable extract | attribution |

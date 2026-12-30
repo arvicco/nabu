@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: uralic
   origin: generated
-  sources: "agricola digar-corpora erab erzya-nt-1821 giellalt-corpus giellalt-dicts hgds inel-enets inel-kamas inel-nenets inel-nganasan inel-selkup liv4ever mordvin-folk-poetry nytud-uralic omagyar paasonen-mw skvr ud uralex vakk vks vnsk westoldturkic wiktionary-et wiktionary-hu wiktionary-izh wiktionary-kca-pro wiktionary-koi wiktionary-kpv wiktionary-krl wiktionary-lud wiktionary-mdf wiktionary-mhr wiktionary-mns-cen wiktionary-mns-nor wiktionary-mrj wiktionary-myv wiktionary-nio wiktionary-olo wiktionary-se wiktionary-sjd wiktionary-sje wiktionary-sju wiktionary-sma wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-pro wiktionary-vep wiktionary-vot wiktionary-vro wiktionary-yrk-tun"
+  sources: "agricola digar-corpora erab erzya-nt-1821 giellalt-corpus giellalt-dicts hgds inel-enets inel-kamas inel-nenets inel-nganasan inel-selkup liv4ever mordvin-folk-poetry nytud-uralic omagyar paasonen-mw skvr ud uralex vakk vks vnsk westoldturkic wiktionary-chm-pro wiktionary-et wiktionary-hu wiktionary-izh wiktionary-kca-pro wiktionary-koi wiktionary-kpv wiktionary-krl wiktionary-lud wiktionary-mdf wiktionary-mhr wiktionary-mns-cen wiktionary-mns-nor wiktionary-mns-pro wiktionary-mrj wiktionary-myv wiktionary-nio wiktionary-olo wiktionary-se wiktionary-sel-pro wiktionary-sjd wiktionary-sje wiktionary-sju wiktionary-sma wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-mdv-pro wiktionary-urj-pro wiktionary-vep wiktionary-vot wiktionary-vro wiktionary-yrk-tun"
 ---
 
 # The Uralicist — the `uralic` desk
@@ -47,6 +47,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `vks` | VKS — Vanhan kirjasuomen korpus, the Corpus of Old Literary Finnish (Kotus, via Kielipankki Korp) | attribution |
 | `vnsk` | VNSK — Varhaisnykysuomen korpus, the Corpus of Early Modern Finnish (Kotus, via Kielipankki Korp) | attribution |
 | `westoldturkic` | West Old Turkic — Turkic loanwords in Hungarian (Róna-Tas & Berta 2011, CLDF) | attribution |
+| `wiktionary-chm-pro` | Wiktionary Proto-Mari — kaikki.org machine-readable extract | attribution |
 | `wiktionary-et` | Wiktionary Estonian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hu` | Wiktionary Hungarian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-izh` | Wiktionary Ingrian — kaikki.org machine-readable extract | attribution |
@@ -59,11 +60,13 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-mhr` | Wiktionary Eastern Mari — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mns-cen` | Wiktionary Central Mansi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mns-nor` | Wiktionary Northern Mansi — kaikki.org machine-readable extract | attribution |
+| `wiktionary-mns-pro` | Wiktionary Proto-Mansi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-mrj` | Wiktionary Western Mari — kaikki.org machine-readable extract | attribution |
 | `wiktionary-myv` | Wiktionary Erzya — kaikki.org machine-readable extract | attribution |
 | `wiktionary-nio` | Wiktionary Nganasan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-olo` | Wiktionary Livvi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-se` | Wiktionary Northern Sami — kaikki.org machine-readable extract | attribution |
+| `wiktionary-sel-pro` | Wiktionary Proto-Selkup — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sjd` | Wiktionary Kildin Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sje` | Wiktionary Pite Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sju` | Wiktionary Ume Sami — kaikki.org machine-readable extract | attribution |
@@ -74,6 +77,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-sms` | Wiktionary Skolt Sami — kaikki.org machine-readable extract | attribution |
 | `wiktionary-udm` | Wiktionary Udmurt — kaikki.org machine-readable extract | attribution |
 | `wiktionary-urj-fin-pro` | Wiktionary Proto-Finnic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-urj-mdv-pro` | Wiktionary Proto-Mordvinic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-urj-pro` | Wiktionary Proto-Uralic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-vep` | Wiktionary Veps — kaikki.org machine-readable extract | attribution |
 | `wiktionary-vot` | Wiktionary Votic — kaikki.org machine-readable extract | attribution |

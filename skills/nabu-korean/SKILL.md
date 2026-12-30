@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: korean
   origin: generated
-  sources: "bibyeonsa dongguk-jeongun goryeosa goryeosa-jeoryo itkc itkc-catalog ko-wikisource-mk nrich-geumseokmun okhc robbeetstriangulation sillok sjw wiktionary-ko wiktionary-okm"
+  sources: "bibyeonsa dongguk-jeongun goryeosa goryeosa-jeoryo itkc itkc-catalog kabc-bj ko-wikisource-mk nrich-geumseokmun okhc robbeetstriangulation sillok sjw wiktionary-ko wiktionary-okm"
 ---
 
 # The Koreanist — the `korean` desk
@@ -29,6 +29,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `goryeosa-jeoryo` | 고려사절요 원문 — Essentials of Goryeo History (NIKH) | attribution |
 | `itkc` | 한국고전번역원 고전원문·고전총간 — ITKC classical originals (open datasets) | attribution |
 | `itkc-catalog` | ITKC 한국고전종합DB 서지 catalog — author-era instrument (OpenAPI MO/GO/KP 서지) | nc |
+| `kabc-bj` | Korean Buddhist collected works 韓國佛敎全書 (Dongguk University Buddhist archive) | research_private |
 | `ko-wikisource-mk` | Middle Korean hangul prints — Korean Wikisource | attribution |
 | `nrich-geumseokmun` | 한국금석문 — Korean inscriptions (National Research Institute of Cultural Heritage) | attribution |
 | `okhc` | Open Korean Historical Corpus (historical slice) | nc |
