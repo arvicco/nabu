@@ -3707,6 +3707,8 @@ sources:
     source_kind: scripture   # P154: the eBible Pacific Bibles — every document a Bible book
   elizabeth-bible:
     source_kind: scripture   # P152: the Elizabeth Bible, the whole source is the Bible
+  cherokee-nt:
+    source_kind: scripture   # the Cherokee New Testament of 1860: every document a Bible book
   arak29-bible:
     source_kind: scripture   # the Classical Armenian Bible: every document a Bible book
   biblia-medieval:

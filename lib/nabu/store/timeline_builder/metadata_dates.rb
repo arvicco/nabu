@@ -197,6 +197,8 @@ module Nabu
           "cgpg" => :structured, # P153: upstream's per-volume Dates label as a century envelope
           #                        (class composition); Pre-Nicaean volumes an open-start
           #                        envelope (not_after 325, Nicaea)
+          "cherokee-nt" => :structured, # the edition year its translation title states (1860,
+          #                               class edition) — no place claim
           "classical-modern" => :work_era, # the work's attributed era (config/work_eras.yml,
           #                                  keyed on metadata "book"), composition class
           "classical-tibetan" => :structured, # the README annotator's note per text ("Composed

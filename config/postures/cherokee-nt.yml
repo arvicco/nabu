@@ -1,0 +1,19 @@
+sources:
+  cherokee-nt:
+    # kind: machine-postured — kind_map.yml source_kind scripture (the
+    # whole-source Bible precedent: elizabeth-bible/ebible-pacific).
+    lect: {posture: identity, note: "chr — the registry's Cherokee anchor (Southern Iroquoian,
+        under iro), its one rung: the written record begins with the syllabary and the field
+        names no earlier stage. No dialect node is claimed (the registry carries none)"}
+    dating: {posture: dated, note: "the edition year the translation title states — 1860,
+        date_class edition (MetadataDates :structured), the American Bible Society print the
+        electronic text transcribes; the earlier separate printings of single books (Matthew
+        1829 onward) are not in the asset, so no per-book date is claimed
+        (distribution_version_date 2021-04-12 is the SWORD module's)"}
+    places: {posture: unplaced, note: "the asset names the publisher (the American Bible
+        Society) but no imprint place — nothing to mine"}
+    script: {posture: qualified, note: "the Cherokee syllabary (ISO 15924 Cher) as printed,
+        uncased: every letter in U+13A0–U+13F4 (Unicode 8's capitals), none from the
+        Supplement's small letters; metadata script Cher on every document. The registry's
+        scripts table has no cher row yet, so the byte check (ScriptCheck) classifies the
+        text nil until that row and its mirror land"}

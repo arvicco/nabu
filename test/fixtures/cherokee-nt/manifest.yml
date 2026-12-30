@@ -1,0 +1,25 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# adapter_test is null: che1860.json is a documented TRIM of the 4.8 MB
+# whole-translation file — the adapter test's per-book counts would
+# false-fail against a fresh full copy.
+source: cherokee-nt
+adapter_test: null
+retrieved: "2026-12-30"
+files:
+  - path: che1860.json
+    url: https://api.getbible.net/v2/che1860.json
+    whole: false
+    trim: >-
+      the whole-translation envelope with 3 of 27 books at book boundaries
+      (Matthew and John cut to chapter 1; 3 John whole), re-serialized with
+      the serializer that reproduces upstream byte for byte
+  - path: rejected-grains/64.json
+    url: https://api.getbible.net/v2/che1860/64.json
+    whole: true
+    trim: none
+  - path: rejected-grains/64/1.json
+    url: https://api.getbible.net/v2/che1860/64/1.json
+    whole: true
+    trim: none
