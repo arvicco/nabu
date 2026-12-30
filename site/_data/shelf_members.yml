@@ -211,7 +211,7 @@ chinese:
   - obimd
   - tianyige
   - viet-wikisource
-korean: [sillok, sjw, goryeosa, goryeosa-jeoryo, bibyeonsa, itkc, okhc, ko-wikisource-mk, nrich-geumseokmun]
+korean: [sillok, sjw, goryeosa, goryeosa-jeoryo, bibyeonsa, itkc, okhc, ko-wikisource-mk, nrich-geumseokmun, kabc-bj]
 tibetan:
   - derge-kangyur
   - derge-tengyur
@@ -242,6 +242,8 @@ southeast-asia:
   - ms-wikisource
   - th-wikisource
 germanic:
+  - antwerp-deeds
+  - middle-dutch-witnesses
   - oedt
   - koenigsfelden
   - menotec
@@ -286,6 +288,6 @@ germanic:
   - lnb-newspapers
   - rune-poems
 africa: [africa-pd, bu-ajami, old-nubian-ud]
-americas: [ticha, guaman-poma, langas, popolwuj, brinton]
+americas: [ticha, guaman-poma, langas, popolwuj, brinton, cherokee-nt]
 pacific: [niupepa, ceipp-rongorongo]
 isolates: [kytexts, nivkh-corpus, ainu-ud]

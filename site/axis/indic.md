@@ -9,7 +9,7 @@ description: >-
 
 The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-Williams, the Vedic UD treebank, and SuttaCentral's canon.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 29 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 30 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -60,7 +60,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 64 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 30 December 2026)</span> |
 |---|---|---|---|---|
 | `ambuda` | Ambuda — the online Sanskrit library (TEI export) | texts | attribution | 342 docs / 111,972 passages |
 | `ap90` | Apte | dictionary | nc | 34,882 entries |
@@ -78,7 +78,7 @@ A source wears every desk it serves — these 64 answer this desk. Holdings are 
 | `gretil-lemmas` | GRETIL lemmatized | feature module | nc | lemma layer — automatic lemmas on the GRETIL Sanskrit texts |
 | `gu-wikisource` | Gujarati Wikisource | texts | attribution | 207 docs / 1,462 passages |
 | `kannada-texts` | Kannada Digital Texts Project | texts | attribution | 20 docs / 19,616 passages |
-| `madras-lexicon` | Tamil Lexicon of the University of Madras | dictionary | nc | not yet synchronized |
+| `madras-lexicon` | Tamil Lexicon of the University of Madras | dictionary | nc | 107,450 entries |
 | `madurai` | Project Madurai | texts | attribution | 755 docs / 1,214,683 passages |
 | `mahan-kosh` | Mahan Kosh (Bhai Kahan Singh Nabha, 1930) — the Gurmukhi text, Sikhi.io JSON packaging | dictionary | attribution | 64,218 entries |
 | `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | texts | nc | 16,172 docs / 3,381,310 passages |
@@ -103,7 +103,7 @@ A source wears every desk it serves — these 64 answer this desk. Holdings are 
 | `sii-clean` | South Indian Inscriptions | texts | attribution | 18,857 docs / 318,813 passages |
 | `skd` | Rādhākāntadeva | dictionary | nc | 42,531 entries |
 | `suttacentral` | SuttaCentral — bilara-data segmented canon (Pali Tipiṭaka + Chinese Āgamas + aligned English) | texts | open | 12,410 docs / 700,072 passages |
-| `tamilex` | TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg) | texts | nc | 7,982 docs / 15,808 passages |
+| `tamilex` | TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg) | texts | nc | 7,984 docs / 15,828 passages |
 | `tamilex-lexicon` | TAMILEX lexicon — the dictionary in progress of the classical Tamil corpus | dictionary | attribution | 3,250 entries |
 | `te-wikisource` | Telugu Wikisource | texts | attribution | 453 docs / 208,794 passages |
 | `tipitaka-lk` | tipitaka.lk — Buddha Jayanthi Tripiṭaka and aṭṭhakathā, Pāli and Sinhala (Path Nirvana) | texts | research_private | 563 docs / 456,965 passages |
@@ -112,9 +112,9 @@ A source wears every desk it serves — these 64 answer this desk. Holdings are 
 | `vedaweb` | VedaWeb — the Rigveda with the University of Zurich morphological annotation (Cologne Center for eHumanities) | texts | attribution | 1,028 docs / 10,552 passages |
 | `vedic-prose-corpus` | Vedic Prose Corpus — Hellwig, Sellmer and Amano, with automatic lemmas | texts | nc | 115 docs / 411,325 passages |
 | `wiktionary-dra-pro` | Wiktionary Proto-Dravidian | dictionary | attribution | 389 entries |
-| `wiktionary-dra-sdo-pro` | Wiktionary Proto-South Dravidian I | dictionary | attribution | not yet synchronized |
+| `wiktionary-dra-sdo-pro` | Wiktionary Proto-South Dravidian I | dictionary | attribution | 100 entries |
 | `wiktionary-dv` | Wiktionary Dhivehi | dictionary | attribution | 2,047 entries |
-| `wiktionary-inc-pro` | Wiktionary Proto-Indo-Aryan | dictionary | attribution | not yet synchronized |
+| `wiktionary-inc-pro` | Wiktionary Proto-Indo-Aryan | dictionary | attribution | 5 entries |
 | `wiktionary-kn` | Wiktionary Kannada | dictionary | attribution | 2,741 entries |
 | `wiktionary-ml` | Wiktionary Malayalam | dictionary | attribution | 11,505 entries |
 | `wiktionary-new` | Wiktionary Newar | dictionary | attribution | 434 entries |
@@ -127,9 +127,9 @@ A source wears every desk it serves — these 64 answer this desk. Holdings are 
 | `wiktionary-ta` | Wiktionary Tamil | dictionary | attribution | 13,855 entries |
 | `wiktionary-te` | Wiktionary Telugu | dictionary | attribution | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `san` 982,846 · `pli` 123,912 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,985 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 · `xct` 5,986 … and 39 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 30 December 2026)</span>: `san` 982,846 · `pli` 123,912 · `ta` 107,450 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,987 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 … and 42 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 30 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 
 ## Terminal setup
 

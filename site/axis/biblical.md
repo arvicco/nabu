@@ -9,7 +9,7 @@ description: >-
 
 The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Greek NT, Vulgate and WEB, Peshitta and the Syriac corpus, Coptic Scriptorium, the Targums, and the OSHB-BHSA bridging module. The hebrew and syriac language desks coexist with this hat by design.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 29 December 2026)</span>: Sefaria (`sefaria`) · Biblia Medieval (`biblia-medieval`) · Digital Syriac Corpus (`syriac-corpus`) · IGNTP (`igntp`) · typikon.info Bible layer (`typikon-bible`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 30 December 2026)</span>: Sefaria (`sefaria`) · Biblia Medieval (`biblia-medieval`) · Digital Syriac Corpus (`syriac-corpus`) · IGNTP (`igntp`) · typikon.info Bible layer (`typikon-bible`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -64,7 +64,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 30 December 2026)</span> |
 |---|---|---|---|---|
 | `abbott-smith` | Abbott-Smith, A Manual Greek Lexicon of the New Testament | dictionary | open | 5,896 entries |
 | `arak29-bible` | Classical Armenian Bible | texts | nc | 75 docs / 35,347 passages |
@@ -74,7 +74,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | texts | nc | 39 docs / 23,213 passages |
 | `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | texts | attribution | 456 docs / 215,662 passages |
 | `bridging` | ETCBC bridging | crosswalk module | attribution | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
-| `cherokee-nt` | The Cherokee New Testament | texts | open | not yet synchronized |
+| `cherokee-nt` | The Cherokee New Testament | texts | open | 27 docs / 7,957 passages |
 | `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | texts | attribution | 189 docs / 42,228 passages |
 | `compaul` | COMPAUL — the Old Latin witnesses of Romans, 1–2 Corinthians and Galatians | texts | attribution | 112 docs / 19,208 passages |
 | `coptic-scriptorium` | Coptic Scriptorium corpora | texts | nc | 503 docs / 74,829 passages |
@@ -120,9 +120,9 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `vulgate` | Biblia Sacra Vulgata Clementina | texts | open | 73 docs / 35,809 passages |
 | `wulfila` | Project Wulfila | texts | nc | 21 docs / 4,340 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `hbo` 56,169 · `grc` 18,018 · `gez` 3,999 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 764 · `osp` 456 · `lat` 222 · `chu` 153 … and 14 more (`nabu axis biblical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 30 December 2026)</span>: `hbo` 56,169 · `grc` 18,018 · `gez` 3,999 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 764 · `osp` 456 · `lat` 222 · `chu` 153 … and 15 more (`nabu axis biblical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 … and 35 more (`nabu axis biblical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 30 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 … and 35 more (`nabu axis biblical` lists all).
 
 ## Terminal setup
 
