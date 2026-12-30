@@ -185,6 +185,12 @@ licence), and every screen prints the equivalent `nabu` command.
   holders between them — in forked shares of the index instead of one
   after another: 1.4 s on the command line where it took 3.0 s, with the
   same counts.
+- **A phrase held only in the printed books answers at once.** When no
+  match of a search is in the tier or under the filters asked for
+  (`search "Of Mans First Disobedience"`: 1,281 matches, all in the
+  print tier), the matches are no longer ranked first: ranking counted
+  every holder of "of", 2.1 s of a 2.9 s answer, now 0.7 s. The answer
+  and its notes are unchanged.
 
 ### Searching
 

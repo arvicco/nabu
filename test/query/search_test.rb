@@ -1826,6 +1826,34 @@ module Query
       assert_nil query.incomplete_hint, "every match was read: the empty page is the truth"
     end
 
+    # A match set the catalog-side filters leave wholly unseen needs no
+    # rank: bm25 counts the holders of every word of the query, and on the
+    # live index "of" (16 million holders) was 2.1 s of the 2.9 s answer
+    # to "Of Mans First Disobedience" in the core library, whose 1,281
+    # matches are all in the printed books. The page, the notes and the
+    # walk are what the ranked window gave; only the rank is not read.
+    def test_a_match_set_the_filters_leave_unseen_is_not_ranked
+      seed_window_exhausting_corpus
+      ranked = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| ranked << message if message.include?("bm25") }
+      end
+
+      query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      assert_empty query.run("arma", license: "attribution", limit: 1, walk_ceiling: 3)
+      assert_equal Nabu::Query::Search::WHOLE_WINDOW_NOTE, query.rank_note
+      assert_nil query.incomplete_hint
+
+      query.whole_window_cap = 0 # the window of ten: exhausted, the walk completes it
+      assert_empty query.run("arma", license: "attribution", limit: 1)
+      assert_equal Nabu::Query::Search::WALK_NOTE, query.rank_note
+      assert_nil query.incomplete_hint
+      assert_empty ranked, "no match is seen: nothing to rank"
+
+      assert_equal %w[urn:d:grc:1], query.run("arma", license: "nc", limit: 1).map(&:urn)
+      refute_empty ranked, "a match the filters keep is ranked as before"
+    end
+
     def test_exhausted_inner_window_with_a_cut_walk_reports_the_bound
       seed_window_exhausting_corpus
 
