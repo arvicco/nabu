@@ -617,6 +617,51 @@ exhaustion: a change that alters only documents the sample misses passes.
 Use it for uniform no-op refactors; for anything that targets a subset of
 documents, run the incremental.
 
+### Derivation stamps read all-dirty after a fingerprint-bookkeeping change (by code diff)
+
+When the code that moved since the last full rebuild is the fingerprint's own
+bookkeeping — a file carved out of the shared core, a list moved out of an
+adapter — every stamp reads dirty though nothing a source's rows depend on
+changed. The exact instrument compares code, not samples, and parses nothing:
+
+```sh
+DRY_RUN=1 bundle exec rake stamps:rebless_by_diff            # the verdict table; writes nothing
+bundle exec rake stamps:rebless_by_diff                      # rewrite the proven stamps
+bundle exec rake "stamps:rebless_by_diff[<commit>]"          # name the base yourself
+```
+
+The BASE is the commit the last full rebuild ran: by default the code
+revision its ledger row recorded (`nabu verify` prints it as "code …"). The
+base tree (lib/, db/migrate/, config/) is taken from git objects with
+`git archive`, never from the working tree. A source's stamp is rewritten only
+when all three hold:
+
+1. **The stored stamp is the base's.** The base commit's own fingerprint code,
+   run over the base tree and today's canonical bytes, reproduces the stored
+   stamp exactly, which proves the canonical bytes, registry flags, config data,
+   fold tables and schema are as they were at stamping. Canonical and migration
+   drift are also checked directly first.
+2. **Only the formula moved.** The running fingerprint code gives the same
+   fingerprint over the base tree as over the working tree: every file it counts
+   for the source is byte-identical at the base and now.
+3. **The index gate.** The running formula's fulltext-index digest is the same
+   over both trees. This is conservative: while index code has moved since the
+   base, no source is reblessed (the index sentinel re-derives the index whole
+   anyway).
+
+Everything else stays dirty, and the source's line names why: unstamped, weak
+identity, canonical or migration moved, a stamp the base did not mint, the code
+components that moved (parser, fold, config), or the index gate. The written stamp is exactly
+what the running code computes, the stamp an incremental would mint. The dry
+run reads the identity memos and never writes them. The real run refuses while
+any other library writer runs (the rebuild preflight's writer census, or a
+live unfinished rebuild), holds the catalog write window for the write, and
+records itself in the history ledger as a `rebuild_runs` row of mode
+`stamp-diff`. No attestation is asked: the proof is mechanical, and a source
+it cannot prove keeps its stamp. Cost: one canonical-identity sweep (the
+incremental's own, served by its memos) plus two short probe processes over
+the extracted base tree.
+
 ---
 
 ## 7. Notifications (optional, owner-configured)
@@ -727,6 +772,7 @@ On this box run them as `bundle exec rake …` (§2).
 | `rake boards:desk` | The owner's open actions, read live at the moment of the run: the mailbox's drafts (count, then subject, recipients and age each — JMAP, read-only, `Nabu::Ops::MailDrafts`); open pull requests on this repository and its sisters (`gh pr list`; a head branch that is a local branch of the sibling checkout is marked "made in this checkout"); the run requests (one line per asked card — name, title, estimate, limit, the answer to type — one per answered or running card, then the count ended since the last gate; read through `Nabu::Ops::RunApprovals`); the open decision items by number and title, headed "N open item(s) + M run request(s) asked"; each backup copy's age from the ledger. Every line carries its read time (UTC) and its source. | Network (mailbox, GitHub); read-only. A surface that cannot be read prints one "not readable — reason" line; no value is ever remembered or cached. Always exit 0 (a report, never a gate). Token: `email.download_token`, as `mail:fetch`; never printed. No boards = announced skip; `BOARDS_DIR` overrides. Design: `Nabu::Ops::DeskReport`. |
 | `rake "bless[<attestation>]"` (alias: `stamps:rebless`) | Rewrite EVERY source's derivation stamp to assert current code — WITHOUT re-deriving. Escape hatch for fingerprint-formula or output-identical code changes, so a multi-hour rebuild isn't triggered by bookkeeping. | **Owner-only, dangerous.** Valid ONLY when the catalog's derived rows already match what current code would produce: right after a verified full rebuild, or after individually re-syncing every source whose output actually changed. Misuse = stamps that lie = silent under-derivation. The attestation argument (`i-verified-current-full-rebuild`) is the claim you must be able to make truthfully; the task refuses anything else. |
 | `rake "stamps:rebless_by_proof[<attestation>,<sample>]"` | Rebless only the DIRTY sources whose code-only drift current code PROVES harmless: a deterministic stratified sample (default 20 per source) re-parsed without writing and byte-compared against the catalog; divergent sources stay dirty, named with the first diverging urn. For no-op refactors (pure moves) that dirty every stamp. | **Owner-only.** Attestation `i-verified-canonical-unchanged-since-stamping`: the proof covers code, not data, and a sample can miss a change aimed at a few documents. Never fetches. See §6 "Derivation stamps read all-dirty after a no-op refactor". |
+| `rake "stamps:rebless_by_diff[<base>]"` (`DRY_RUN=1` prints only) | Rebless only the sources whose drift is the fingerprint formula alone, proven exactly: the base commit's own code reproduces the stored stamp, and the running formula finds every file the source depends on (and the index code) byte-identical at the base and now. Parses nothing; the rest stay dirty, named with their blame. | Base defaults to the last completed full rebuild's recorded code revision. Base trees come from git objects, never the working tree. The real run refuses beside any other library writer and records a `stamp-diff` run in the history ledger. See §6 "… (by code diff)". |
 
 ### 8c. What is running — `nabu runs`
 

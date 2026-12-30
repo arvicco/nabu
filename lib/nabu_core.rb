@@ -395,6 +395,9 @@ require_relative "nabu/ops/site_placeholders"
 require_relative "nabu/ops/llms_txt"
 require_relative "nabu/ops/stamp_rebless"
 require_relative "nabu/ops/stamp_proof"
+# The by-diff sibling; its probe (ops/stamp_diff_probe.rb) is a standalone
+# script run in a process of its own, never required here.
+require_relative "nabu/ops/stamp_diff"
 require_relative "nabu/ops/inspect_text_scrub"
 require_relative "nabu/ops/passage_length_census"
 require_relative "nabu/ops/git_hooks"
