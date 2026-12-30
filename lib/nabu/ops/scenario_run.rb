@@ -34,13 +34,16 @@ module Nabu
     #   matches:            a regex or list; each must match in the scope
     #   first_line_matches: a regex the first non-blank line must match
     #   first_hits: N       scope = the first N hits (an address line —
-    #                       one starting "urn:" — with the lines under it)
+    #                       one starting "urn:", or a KWIC line closed by
+    #                       its address and [language], as search --tokens
+    #                       prints — with the lines under it)
     #   first_entries: N    scope = the first N entries with the lines under
     #                       them; header and overview lines are skipped. An
     #                       entry opens on a line its command's own output
     #                       grammar marks (ENTRY_HEADS): a hit opening with
     #                       its address (search, parallels), a KWIC line
-    #                       closed by its address and [language] (concord),
+    #                       closed by its address, [language] and any tags
+    #                       (concord, search --tokens),
     #                       or a dictionary entry's header (define, show)
     #   first_lines: N      scope = the first N non-blank lines
     #   address:            an address or list; each must open an entry in
@@ -168,9 +171,14 @@ module Nabu
       # the capture is the entry's address. A copy listed under a hit
       # ("    = also 1: urn:…"), a resolved citation ("  Il. 5.34 → urn:…")
       # and an overview line open none.
+      # A KWIC line (concord, search --tokens) closes on its address and
+      # [language], then any tags after them: a lemma row's tier
+      # ([silver]), a source's text quality ([transcribed], [raw-ocr];
+      # none for edited text) and the sense lane's "  (lemma)".
+      KWIC_HEAD = /\s(urn:\S+) \[[^\]\s]+\](?: \[[^\]\s]+\])*(?: {2}\([^()]*\))?\s*\z/
       ENTRY_HEADS = [
         /\A(urn:\S+)/,                                          # search, parallels: the address opens the hit
-        /\s(urn:\S+) \[[^\]\s]+\]\s*\z/,                        # concord: the KWIC line ends "urn [lang]"
+        KWIC_HEAD,                                              # concord, search --tokens: "urn [lang] [tags]"
         /\A\S.* — .*\](?: \(withdrawn\))? {2}(urn:\S+)\s*\z/ # define, show: "head [lang] — title [licence]  urn"
       ].freeze
 
@@ -765,7 +773,7 @@ module Nabu
       def scope_of(output, check)
         lines = output.lines.map(&:chomp)
         if (hits = check["first_hits"])
-          scoped_hits(lines, Integer(hits)) { |line| line.match?(HIT_LINE) }
+          scoped_hits(lines, Integer(hits)) { |line| line.match?(HIT_LINE) || line.match?(KWIC_HEAD) }
         elsif (entries = check["first_entries"])
           scoped_hits(lines, Integer(entries)) { |line| entry_address(line) }
         elsif (count = check["first_lines"])

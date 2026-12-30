@@ -493,6 +493,72 @@ class ScenarioRunTest < Minitest::Test
     end
   end
 
+  # A concordance line may close with tags after "urn [lang]": a source's
+  # text quality ([transcribed], [raw-ocr]; none for edited text), a
+  # lemma row's tier ([silver]) and the sense lane's "  (lemma)".
+  KWIC_TAGGED = "#{' ' * 40}王　どうだ？                                urn:nabu:aozora:001126:140 [jpn] [transcribed]\n" \
+                "#{' ' * 34}…其所之王曰善                            urn:nabu:x:2 [lzh] [raw-ocr]\n" \
+                "#{' ' * 38}大王何必曰利                              urn:nabu:x:3 [lzh]\n" \
+                "#{' ' * 38}先王之道                                  urn:nabu:x:4 [lzh] [silver] [raw-ocr]\n" \
+                "#{' ' * 38}王者                                      urn:nabu:x:5 [lzh]  (王)\n" \
+                "5 lines of at least 2,001 matching passages (KWIC; keyword in pristine text; corpus order)\n".freeze
+
+  def test_first_entries_reads_concordance_lines_closed_by_their_tags
+    scenario = { "id" => 301, "commands" => ["concord 王 --limit 10"],
+                 "expect" => [{ "first_entries" => 5, "matches" => ["王", 'urn:\S+'],
+                                "address" => %w[urn:nabu:aozora:001126:140 urn:nabu:x:2 urn:nabu:x:3
+                                                urn:nabu:x:4 urn:nabu:x:5] }] }
+    run_set([scenario], { "concord 王 --limit 10" => [KWIC_TAGGED, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 301), Nabu::Ops::ScenarioRun.render(report).join("\n")
+    end
+    columns = { "id" => 3, "commands" => ["concord 王"], "expect" => [{ "column_matches" => "王" }] }
+    aligned = KWIC_TAGGED.lines.values_at(0, 2, 3).join
+    run_set([columns], { "concord 王" => [aligned, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 3), "a tagged line is an entry line of the keyword column"
+    end
+  end
+
+  # The token query prints a KWIC line closed by "urn [lang]" (and a
+  # [silver] tier), with the matched words' analysis indented under it.
+  TOKEN_HITS = "…stwa jah hauhjaina attan izwarana þana ⟪in himinam⟫.  urn:nabu:proiel:gothic-nt:46819 [got]\n    " \
+               "in: in ADP; himinam: himins NOUN number=plur|gender=masc|case=dat\n" \
+               "… ei wairþaiþ sunjus attins izwaris þis ⟪in himinam⟫, unte…  " \
+               "urn:nabu:proiel:gothic-nt:46867 [got] [silver]\n    " \
+               "in: in ADP; himinam: himins NOUN number=plur|gender=masc|case=dat\n" \
+               "2 lines (token pattern; the scope's annotated passages in passage order)\n"
+
+  def test_first_hits_reads_token_query_lines_with_their_analysis
+    command = "search --tokens x --lang got --limit 2"
+    first = { "id" => 9, "commands" => [command],
+              "expect" => [{ "first_hits" => 1, "must_include" => "46819", "matches" => "case=dat",
+                             "must_not_include" => "nothing" }] }
+    run_set([first], { command => [TOKEN_HITS, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 9), Nabu::Ops::ScenarioRun.render(report).join("\n")
+    end
+    second = { "id" => 9, "commands" => [command], "expect" => [{ "first_hits" => 1, "must_include" => "46867" }] }
+    run_set([second], { command => [TOKEN_HITS, 1.0] }) do |report, _|
+      assert_equal "wrong", verdict(report, 9), "the second line is outside the first hit"
+    end
+    both = { "id" => 9, "commands" => [command],
+             "expect" => [{ "first_entries" => 2, "address" => %w[urn:nabu:proiel:gothic-nt:46867] }] }
+    run_set([both], { command => [TOKEN_HITS, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 9)
+    end
+  end
+
+  # A search hit's address line may close with its labels, the text
+  # quality last ("  · Latin · open · raw-ocr").
+  def test_first_hits_reads_search_hits_closed_by_their_labels
+    output = "urn:nabu:x:1 [lat]  · Latin · 1450 · open · raw-ocr\n  in principio erat verbum\n" \
+             "urn:nabu:x:2 [lat]  · Latin · open · transcribed\n  et verbum erat apud deum\n2 hits (ranked)\n"
+    scenario = { "id" => 8, "commands" => ["search verbum"],
+                 "expect" => [{ "first_hits" => 2, "address" => %w[urn:nabu:x:1 urn:nabu:x:2],
+                                "matches" => "apud" }] }
+    run_set([scenario], { "search verbum" => [output, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 8), Nabu::Ops::ScenarioRun.render(report).join("\n")
+    end
+  end
+
   def test_an_unknown_expect_key_is_unverified_and_named
     scenario = { "id" => 7, "commands" => ["parallels x"], "expect" => [{ "must_includ" => "x" }] }
     run_set([scenario], { "parallels x" => ["x", 1.0] }) do |report, _|
