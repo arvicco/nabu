@@ -754,6 +754,20 @@ class DerivationFingerprintTest < Minitest::Test
     assert_empty core_code_naming(/\bInspectedText(Scan)?\b/)
   end
 
+  # The run recorder writes the history ledger (db/history.sqlite3), never
+  # a catalogue row; the load it wraps is the caller's block, and no
+  # loader calls it. The store/rebuild_runs.rb and sync_runner.rb footing.
+  # Its findings table (store/run_findings.rb) stays IN: the loaders run
+  # its collector while they load.
+  def test_the_run_recorder_is_out_of_the_core_and_its_collector_in
+    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/run_recorder.rb"
+    refute_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/run_findings.rb"
+    code = File.read(File.join(Nabu::DerivationFingerprint::LIB_DIR, "store/run_recorder.rb"))
+               .lines.grep_v(/\A\s*#/).join
+    refute_match(/\b(Loader|DictionaryLoader|Indexer|Document|Passage|Source|Store\.connect)\b/, code)
+    assert_empty core_code_naming(/\bRunRecorder\b/).grep(%r{\Astore/(loader|dictionary_loader|indexer)})
+  end
+
   def with_changed_index_file(basename)
     singleton = Nabu::DerivationFingerprint.singleton_class
     original = Nabu::DerivationFingerprint.method(:index_file_digest)
