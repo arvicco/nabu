@@ -4454,7 +4454,10 @@ one `ExportCLI` command, against the contract stated in `lib/nabu/export.rb`
   a variant quotes its base, so it draws on both.
 - `passage_sample` (P145, `export passages --stratum ...`) — a stratified,
   seeded passage sample: cells by language / century (the exported
-  envelope's midpoint) / script (ScriptCheck over the held bytes) /
+  envelope's midpoint — a sampling cell, so a document the count by
+  century places in no century, `Store::CenturyPlacement`, still falls
+  in its midpoint's cell; placing it nowhere here would need the strata
+  rebuilt with that rule) / script (ScriptCheck over the held bytes) /
   source, NULL its own cell; EQUAL allocation by default (`--per-cell`,
   100 — a proportional draw only reproduces the library's skew) or
   `--proportional TOTAL` (largest remainder); bottom-k under

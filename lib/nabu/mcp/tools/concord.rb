@@ -359,7 +359,7 @@ module Nabu
         rank = { nil => 2, last => 1 }
         order = ->(index) { [rank.fetch(index, 0), index || 0] }
         centuries = counts[:century].sort_by { |index, _n| order.call(index) }.map do |index, n|
-          { century: Query::DateBasis.placed_label(index), passages: n }
+          { century: Query::LineCentury.label(index), passages: n }
         end
         { over: counts[:over], complete: page.complete, language: concord_by_count(counts[:language], :language),
           century: centuries, source: concord_by_count(counts[:source], :source) }

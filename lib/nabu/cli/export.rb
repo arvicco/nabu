@@ -102,7 +102,11 @@ module Nabu
 
         language  the passage's language
         century   signed century of the document envelope's midpoint
-                  (-1 = 1st c. BCE; undated is its own cell)
+                  (-1 = 1st c. BCE; undated is its own cell) — a sampling
+                  cell, not the count by century: a document vocab
+                  --by-century places in no century (a range over two
+                  centuries, a fragment collection dated by its author)
+                  still falls in its midpoint's cell here
         script    the dominant script of the held text (ISO 15924, latn…)
         source    the source slug
 
