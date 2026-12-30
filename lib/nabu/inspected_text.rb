@@ -15,7 +15,14 @@ module Nabu
     # `#<struct …`, `#<data …`) at the start of a passage. Anchored and
     # key-shaped on purpose: editorial braces/brackets (`{restored}`,
     # `<damaged>`) and an upstream `#` are real text, never matched.
-    PATTERN = /\A\s*\[?\{\s*(?:"(?:[^"\\]|\\.)*"|:\w+)\s*=>|\A\s*#<(?:[A-Z][\w:]*|struct |data )/
+    #
+    # An object inspect is a constant path followed by what Ruby actually
+    # prints after it: `>` (`#<Foo>`), `:` (`#<Foo:0x…`, `#<Set: {…}>`,
+    # `#<RuntimeError: msg>`), or a space and an ivar or `name=` field
+    # (`#<Foo @a=1>`, `#<Nabu::Passage urn=…>`). A bare capital after `#<`
+    # is not enough — raw OCR of print opens passages with `#<J " 't.`.
+    OBJECT = /#<(?:struct |data |[A-Z]\w*(?:::[A-Z]\w*)*(?:[>:]| (?:@\w|\w+=)))/
+    PATTERN = /\A\s*\[?\{\s*(?:"(?:[^"\\]|\\.)*"|:\w+)\s*=>|\A\s*#{OBJECT.source}/
 
     # The characters a PATTERN match can open with once leading whitespace
     # is trimmed — the cheap catalog-side prefilter (Store::InspectedTextScan)
