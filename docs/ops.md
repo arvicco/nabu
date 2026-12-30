@@ -1280,9 +1280,22 @@ owner-fired. Three commands, in order, each with what to expect:
    load at the source's next sync); and a source whose ONLY drift is
    `canonical` with a sync run started after the rebuild completed (a
    crawl's own load, any sync), counted as `synced after the rebuild` and
-   naming the run (syncs do not stamp; the next rebuild stamps it). Any
-   other drift reason, or a canonical drift with neither explanation,
-   still FAILs.
+   naming the run (syncs do not stamp; the next rebuild stamps it) — the
+   same count takes a source FIRST loaded after the rebuild (no stamp, a
+   later sync, and no rebuild runs row for it in the rebuild's window).
+   Once code has moved since the rebuild's commit (the `run` line's
+   `code <sha>`, the checkout's HEAD another), a stamp dirty on code
+   (parser, fold, config, migration) is a NOTE when it is PROVEN the
+   rebuild's own — that commit's code, extracted from git and run over
+   the canonical identity the stamp records, reproduces it (the
+   `stamps:rebless_by_diff` machinery, read-only): one line counts them,
+   `N source(s): code they depend on moved since the rebuild's commit
+   <sha> — the next incremental replays them`, naming the first twelve,
+   and the summary reads `N dirty by code moved since the rebuild`. The
+   same proof completes a later sync's excuse when code drift sits behind
+   its canonical move. An unproven stamp FAILs, naming why; on the
+   rebuild's own commit no proof is sought. Any other drift reason, or a
+   canonical drift with neither explanation, still FAILs.
    The heavy checks announce their cost before they start (`integrity`:
    `PRAGMA quick_check` reads every page of every db file, and on SQLite
    ≥ 3.44 also runs every FTS5 table's own integrity check inside the

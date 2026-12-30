@@ -198,9 +198,13 @@ namespace :rebuild do
     fulltext = (Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true) if File.file?(config.fulltext_path))
     ledger = (Nabu::Store.connect(config.history_path, readonly: true) if File.file?(config.history_path))
     stamps_plan = -> { Nabu::IncrementalRebuild.new(config: config, registry: registry).plan }
+    # Read-only proof that a stamp dirty by code moved since the rebuild's
+    # commit is that commit's own (the stamps:rebless_by_diff machinery).
+    stamp_proof = Nabu::Ops::StampDiff.new(config: config, registry: registry, catalog: catalog, ledger: ledger)
     report = Nabu::Ops::RebuildVerify.new(
       catalog: catalog, fulltext: fulltext, ledger: ledger, db_dir: config.db_dir, local_dir: config.local_dir,
       cjk_slugs: registry.cjk_slugs, fuzzy_slugs: registry.fuzzy_slugs, stamps_plan: stamps_plan,
+      stamp_proof: stamp_proof,
       trickle_dir: File.join(config.local_dir, Nabu::Ops::Trickle::DIRNAME),
       quick: ENV["QUICK"] == "1", full_integrity: ENV["FULL_INTEGRITY"] == "1",
       sample: Integer(ENV.fetch("SAMPLE", "8"), 10), seed: Integer(ENV.fetch("SEED", "1"), 10)
