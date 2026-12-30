@@ -32,14 +32,16 @@ nabu search WORD --axis africa   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these seven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these nine answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `africa-pd` | PD African-languages reference shelf | texts | open | 10 docs / 3,536 passages |
 | `bu-ajami` | African Ajami Library | texts | nc | 80 docs / 705 passages |
 | `old-nubian-ud` | Old Nubian UD Treebank | texts | nc | 1 docs / 124 passages |
+| `wiktionary-alv-yrd-pro` | Wiktionary Proto-Yoruboid | dictionary | attribution | not yet synchronized |
 | `wiktionary-ber-pro` | Wiktionary Proto-Berber | dictionary | attribution | 221 entries |
+| `wiktionary-bnt-ngu-pro` | Wiktionary Proto-Nguni | dictionary | attribution | not yet synchronized |
 | `wiktionary-bnt-pro` | Wiktionary Proto-Bantu | dictionary | attribution | 663 entries |
 | `wiktionary-bnt-sab-pro` | Wiktionary Proto-Sabaki | dictionary | attribution | 207 entries |
 | `wiktionary-onw` | Wiktionary Old Nubian | dictionary | attribution | 247 entries |

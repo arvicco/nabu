@@ -32,11 +32,12 @@ nabu search WORD --axis americas   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
 | `brinton` | Brinton's Library of Aboriginal American Literature | texts | open | 110 docs / 2,067 passages |
+| `cherokee-nt` | The Cherokee New Testament | texts | open | not yet synchronized |
 | `guaman-poma` | Guaman Poma, Nueva corónica y buen gobierno | texts | open | 1,189 docs / 5,911 passages |
 | `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary | dictionary | attribution | 3,034 entries |
 | `langas` | LANGAS — Lenguas generales de América del Sur: colonial Quechua, Guaraní and Tupi (CNRS) | texts | nc | 116 docs / 43,413 passages |
@@ -48,6 +49,7 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `wiktionary-arn` | Wiktionary Mapudungun | dictionary | attribution | 912 entries |
 | `wiktionary-ath-pro` | Wiktionary Proto-Athabaskan | dictionary | attribution | 308 entries |
 | `wiktionary-hai` | Wiktionary Haida | dictionary | attribution | 204 entries |
+| `wiktionary-iro-nor-pro` | Wiktionary Proto-North Iroquoian | dictionary | attribution | not yet synchronized |
 | `wiktionary-nai-mus-pro` | Wiktionary Proto-Muskogean | dictionary | attribution | 204 entries |
 | `wiktionary-nci` | Wiktionary Classical Nahuatl | dictionary | attribution | 4,697 entries |
 | `wiktionary-omq-mxt-pro` | Wiktionary Proto-Mixtec | dictionary | attribution | 245 entries |

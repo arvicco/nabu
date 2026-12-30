@@ -69,7 +69,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-three answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -92,6 +92,10 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 | `wiktionary-sog` | Wiktionary Sogdian | dictionary | attribution | 35 entries |
 | `wiktionary-xbc` | Wiktionary Bactrian | dictionary | attribution | 168 entries |
 | `wiktionary-xpr` | Wiktionary Parthian | dictionary | attribution | 59 entries |
+| `wiktionary-xsc-pro` | Wiktionary Proto-Scythian | dictionary | attribution | not yet synchronized |
+| `wiktionary-xsc-sak-pro` | Wiktionary Proto-Saka | dictionary | attribution | not yet synchronized |
+| `wiktionary-xsc-sar-pro` | Wiktionary Proto-Sarmatian | dictionary | attribution | not yet synchronized |
+| `wiktionary-xsc-skw-pro` | Wiktionary Proto-Saka-Wakhi | dictionary | attribution | not yet synchronized |
 
 Private research materials are not listed.
 

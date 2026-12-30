@@ -62,7 +62,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 112 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 141 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -101,9 +101,11 @@ A source wears every desk it serves — these 112 answer this desk. Holdings are
 | `wiktionary-aav-pro` | Wiktionary Proto-Austroasiatic | dictionary | attribution | 206 entries |
 | `wiktionary-ain` | Wiktionary Ainu | dictionary | attribution | 2,078 entries |
 | `wiktionary-alg-pro` | Wiktionary Proto-Algonquian | dictionary | attribution | 309 entries |
+| `wiktionary-alv-yrd-pro` | Wiktionary Proto-Yoruboid | dictionary | attribution | not yet synchronized |
 | `wiktionary-arn` | Wiktionary Mapudungun | dictionary | attribution | 912 entries |
 | `wiktionary-ath-pro` | Wiktionary Proto-Athabaskan | dictionary | attribution | 308 entries |
 | `wiktionary-ber-pro` | Wiktionary Proto-Berber | dictionary | attribution | 221 entries |
+| `wiktionary-bnt-ngu-pro` | Wiktionary Proto-Nguni | dictionary | attribution | not yet synchronized |
 | `wiktionary-bnt-pro` | Wiktionary Proto-Bantu | dictionary | attribution | 663 entries |
 | `wiktionary-bnt-sab-pro` | Wiktionary Proto-Sabaki | dictionary | attribution | 207 entries |
 | `wiktionary-bsk` | Wiktionary Burushaski | dictionary | attribution | 353 entries |
@@ -112,16 +114,25 @@ A source wears every desk it serves — these 112 answer this desk. Holdings are
 | `wiktionary-ccs-pro` | Wiktionary Proto-Kartvelian | dictionary | attribution | 258 entries |
 | `wiktionary-cel-bry-pro` | Wiktionary Proto-Brythonic | dictionary | attribution | 741 entries |
 | `wiktionary-cel-pro` | Wiktionary Proto-Celtic | dictionary | attribution | 1,613 entries |
+| `wiktionary-chm-pro` | Wiktionary Proto-Mari | dictionary | attribution | not yet synchronized |
 | `wiktionary-ckt` | Wiktionary Chukchi | dictionary | attribution | 142 entries |
+| `wiktionary-cmc-pro` | Wiktionary Proto-Chamic | dictionary | attribution | not yet synchronized |
 | `wiktionary-dra-pro` | Wiktionary Proto-Dravidian | dictionary | attribution | 389 entries |
+| `wiktionary-dra-sdo-pro` | Wiktionary Proto-South Dravidian I | dictionary | attribution | not yet synchronized |
+| `wiktionary-dru-pro` | Wiktionary Proto-Rukai | dictionary | attribution | not yet synchronized |
 | `wiktionary-eu` | Wiktionary Basque | dictionary | attribution | 18,747 entries |
 | `wiktionary-euq-pro` | Wiktionary Proto-Basque | dictionary | attribution | 230 entries |
 | `wiktionary-gmq-pro` | Wiktionary Proto-Norse | dictionary | attribution | 397 entries |
 | `wiktionary-grk-pro` | Wiktionary Proto-Hellenic | dictionary | attribution | 253 entries |
 | `wiktionary-hai` | Wiktionary Haida | dictionary | attribution | 204 entries |
+| `wiktionary-hmx-pro` | Wiktionary Proto-Hmong-Mien | dictionary | attribution | not yet synchronized |
 | `wiktionary-hu` | Wiktionary Hungarian | dictionary | attribution | 41,759 entries |
+| `wiktionary-iir-nur-pro` | Wiktionary Proto-Nuristani | dictionary | attribution | not yet synchronized |
+| `wiktionary-inc-pro` | Wiktionary Proto-Indo-Aryan | dictionary | attribution | not yet synchronized |
+| `wiktionary-ine-ana-pro` | Wiktionary Proto-Anatolian | dictionary | attribution | not yet synchronized |
 | `wiktionary-ine-toc-pro` | Wiktionary Proto-Tocharian | dictionary | attribution | 141 entries |
 | `wiktionary-ira-pro` | Wiktionary Proto-Iranian | dictionary | attribution | 415 entries |
+| `wiktionary-iro-nor-pro` | Wiktionary Proto-North Iroquoian | dictionary | attribution | not yet synchronized |
 | `wiktionary-itl` | Wiktionary Itelmen | dictionary | attribution | 267 entries |
 | `wiktionary-jpx-pro` | Wiktionary Proto-Japonic | dictionary | attribution | 470 entries |
 | `wiktionary-jpx-ryu-pro` | Wiktionary Proto-Ryukyuan | dictionary | attribution | 483 entries |
@@ -129,25 +140,37 @@ A source wears every desk it serves — these 112 answer this desk. Holdings are
 | `wiktionary-ket` | Wiktionary Ket — kaikki.org machine-readable extract | dictionary | attribution | 993 entries |
 | `wiktionary-koi` | Wiktionary Komi-Permyak | dictionary | attribution | 345 entries |
 | `wiktionary-kpv` | Wiktionary Komi-Zyrian | dictionary | attribution | 1,162 entries |
+| `wiktionary-map-ata-pro` | Wiktionary Proto-Atayalic | dictionary | attribution | not yet synchronized |
 | `wiktionary-map-pro` | Wiktionary Proto-Austronesian | dictionary | attribution | 363 entries |
 | `wiktionary-mdf` | Wiktionary Moksha | dictionary | attribution | 2,566 entries |
 | `wiktionary-mhr` | Wiktionary Eastern Mari | dictionary | attribution | 1,409 entries |
+| `wiktionary-mkh-ban-pro` | Wiktionary Proto-Bahnaric | dictionary | attribution | not yet synchronized |
 | `wiktionary-mkh-vie-pro` | Wiktionary Proto-Vietic | dictionary | attribution | 149 entries |
 | `wiktionary-mns-cen` | Wiktionary Central Mansi | dictionary | attribution | 278 entries |
 | `wiktionary-mns-nor` | Wiktionary Northern Mansi | dictionary | attribution | 1,153 entries |
+| `wiktionary-mns-pro` | Wiktionary Proto-Mansi | dictionary | attribution | not yet synchronized |
 | `wiktionary-mrj` | Wiktionary Western Mari | dictionary | attribution | 189 entries |
 | `wiktionary-myv` | Wiktionary Erzya | dictionary | attribution | 1,071 entries |
 | `wiktionary-nai-mus-pro` | Wiktionary Proto-Muskogean | dictionary | attribution | 204 entries |
 | `wiktionary-nio` | Wiktionary Nganasan | dictionary | attribution | 103 entries |
 | `wiktionary-niv` | Wiktionary Nivkh | dictionary | attribution | 727 entries |
 | `wiktionary-omq-mxt-pro` | Wiktionary Proto-Mixtec | dictionary | attribution | 245 entries |
+| `wiktionary-phi-pro` | Wiktionary Proto-Philippine | dictionary | attribution | not yet synchronized |
+| `wiktionary-poz-cet-pro` | Wiktionary Proto-Central-Eastern Malayo-Polynesian | dictionary | attribution | not yet synchronized |
+| `wiktionary-poz-mcm-pro` | Wiktionary Proto-Malayo-Chamic | dictionary | attribution | not yet synchronized |
+| `wiktionary-poz-mic-pro` | Wiktionary Proto-Micronesian | dictionary | attribution | not yet synchronized |
 | `wiktionary-poz-mly-pro` | Wiktionary Proto-Malayic | dictionary | attribution | 298 entries |
+| `wiktionary-poz-msa-pro` | Wiktionary Proto-Malayo-Sumbawan | dictionary | attribution | not yet synchronized |
 | `wiktionary-poz-oce-pro` | Wiktionary Proto-Oceanic | dictionary | attribution | 275 entries |
+| `wiktionary-poz-pep-pro` | Wiktionary Proto-Eastern Polynesian | dictionary | attribution | not yet synchronized |
+| `wiktionary-poz-pnp-pro` | Wiktionary Proto-Nuclear Polynesian | dictionary | attribution | not yet synchronized |
 | `wiktionary-poz-pol-pro` | Wiktionary Proto-Polynesian | dictionary | attribution | 191 entries |
 | `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian | dictionary | attribution | 741 entries |
+| `wiktionary-pqe-pro` | Wiktionary Proto-Eastern Malayo-Polynesian | dictionary | attribution | not yet synchronized |
 | `wiktionary-qfa-yen-pro` | Wiktionary Proto-Yeniseian | dictionary | attribution | 184 entries |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese | dictionary | attribution | 376,415 entries |
 | `wiktionary-se` | Wiktionary Northern Sami | dictionary | attribution | 5,884 entries |
+| `wiktionary-sel-pro` | Wiktionary Proto-Selkup | dictionary | attribution | not yet synchronized |
 | `wiktionary-sem-pro` | Wiktionary Proto-Semitic | dictionary | attribution | 279 entries |
 | `wiktionary-sit-bdi-pro` | Wiktionary Proto-Bodish | dictionary | attribution | 236 entries |
 | `wiktionary-sit-nas-pro` | Wiktionary Proto-Naish | dictionary | attribution | 378 entries |
@@ -163,15 +186,21 @@ A source wears every desk it serves — these 112 answer this desk. Holdings are
 | `wiktionary-sqj-pro` | Wiktionary Proto-Albanian | dictionary | attribution | 214 entries |
 | `wiktionary-syd-pro` | Wiktionary Proto-Samoyedic | dictionary | attribution | 673 entries |
 | `wiktionary-tai-pro` | Wiktionary Proto-Tai | dictionary | attribution | 163 entries |
+| `wiktionary-tbq-kuk-pro` | Wiktionary Proto-Kuki-Chin | dictionary | attribution | not yet synchronized |
 | `wiktionary-trk-pro` | Wiktionary Proto-Turkic | dictionary | attribution | 1,151 entries |
 | `wiktionary-tup-gua-pro` | Wiktionary Proto-Tupi-Guarani | dictionary | attribution | 191 entries |
 | `wiktionary-tuw-pro` | Wiktionary Proto-Tungusic | dictionary | attribution | 326 entries |
 | `wiktionary-udm` | Wiktionary Udmurt | dictionary | attribution | 1,421 entries |
 | `wiktionary-urj-fin-pro` | Wiktionary Proto-Finnic | dictionary | attribution | 3,188 entries |
+| `wiktionary-urj-mdv-pro` | Wiktionary Proto-Mordvinic | dictionary | attribution | not yet synchronized |
 | `wiktionary-urj-prm-pro` | Wiktionary Proto-Permic | dictionary | attribution | 488 entries |
 | `wiktionary-urj-pro` | Wiktionary Proto-Uralic | dictionary | attribution | 672 entries |
 | `wiktionary-xgn-pro` | Wiktionary Proto-Mongolic | dictionary | attribution | 129 entries |
 | `wiktionary-xpm` | Wiktionary Pumpokol | dictionary | attribution | 141 entries |
+| `wiktionary-xsc-pro` | Wiktionary Proto-Scythian | dictionary | attribution | not yet synchronized |
+| `wiktionary-xsc-sak-pro` | Wiktionary Proto-Saka | dictionary | attribution | not yet synchronized |
+| `wiktionary-xsc-sar-pro` | Wiktionary Proto-Sarmatian | dictionary | attribution | not yet synchronized |
+| `wiktionary-xsc-skw-pro` | Wiktionary Proto-Saka-Wakhi | dictionary | attribution | not yet synchronized |
 | `wiktionary-ykg` | Wiktionary Northern Yukaghir | dictionary | attribution | 2,839 entries |
 | `wiktionary-yrk-tun` | Wiktionary Tundra Nenets | dictionary | attribution | 520 entries |
 | `wiktionary-yux` | Wiktionary Southern Yukaghir | dictionary | attribution | 289 entries |

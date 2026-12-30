@@ -67,7 +67,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 38 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 39 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
 |---|---|---|---|---|
@@ -80,6 +80,7 @@ A source wears every desk it serves — these 38 answer this desk. Holdings are 
 | `classical-modern` | Classical-Modern — Classical↔Modern Chinese parallel corpus (NiuTrans) | texts | attribution | 14,608 docs / 1,944,934 passages |
 | `dongguk-jeongun` | Dongguk jeongun 東國正韻 | dictionary | attribution | 16,386 entries |
 | `hdic` | HDIC — Hanzi Dictionaries in Early Japan (Heian lexicography) | dictionary | attribution | 96,414 entries |
+| `kabc-bj` | Korean Buddhist collected works 韓國佛敎全書 | texts | research_private | not yet synchronized |
 | `kanripo` | Kanripo — Kanseki Repository 漢籍リポジトリ (waves 1–3: KR1 classics, KR2 histories, KR3 masters, KR4 belles-lettres, KR5 Daoist canon) | texts | attribution | 5,126 docs / 4,572,314 passages |
 | `kr-gaiji` | KR-Gaiji — Kanseki Repository not-yet-encoded characters (gaiji resolution map) | feature module | attribution | rare-glyph map for the Kanripo texts |
 | `late-han-transcriptions` | Baley, Chinese Transcription of Buddhist Terms in the Late Hàn Dynasty | dictionary | attribution | 644 entries |
