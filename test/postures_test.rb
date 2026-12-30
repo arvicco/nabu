@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 510, lect.size,
+    assert_equal 511, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -771,7 +771,8 @@ class PosturesTest < Minitest::Test
                  "ainu-ud ADDED — identity ain (the first Ainu texts) and corpus-masoreticum ADDED — " \
                  "identity hbo (the Masorah notes): 515→517; " \
                  "ainu-ud RETIRED (machine-postured by its ainu-ud-dialect rule): 517→516; " \
-                 "or-wikisource ADDED — dates (Middle Odia by the date band): 516→517"
+                 "or-wikisource ADDED — dates (Middle Odia by the date band): 516→517; " \
+                 "cherokee-nt ADDED — identity chr (the 1860 New Testament in the syllabary): 510→511"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1151,6 +1152,8 @@ class PosturesTest < Minitest::Test
     # bfm and saga-corpus leave identity (the memo-norwegian-authors,
     # prakrit-texts-*, gretil-legacy-maharastri, bfm-middle-french and
     # saga-corpus-old-icelandic rules): 340→335.
-    assert_equal({ "dates" => 81, "codemap" => 93, "identity" => 335, "pending" => 1 }, by_posture)
+    # cherokee-nt joins identity (chr, the registry's Cherokee anchor):
+    # 335→336.
+    assert_equal({ "dates" => 81, "codemap" => 93, "identity" => 336, "pending" => 1 }, by_posture)
   end
 end

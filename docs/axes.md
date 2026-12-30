@@ -123,7 +123,7 @@ The reconstruction shelves: the kaikki proto-extracts, IE-CoR cognacy, LIV, the 
 
 The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Greek NT, Vulgate and WEB, Peshitta and the Syriac corpus, Coptic Scriptorium, the Targums, and the OSHB-BHSA bridging module. The hebrew and syriac language desks coexist with this hat by design.
 
-**Members** (52): `abbott-smith`, `arak29-bible`, `bdb-aramaic`, `bdb-full`, `betamasaheft-works`, `bhsa`, `biblia-medieval`, `bridging`, `cntr`, `compaul`, `coptic-scriptorium`, `corpus-masoreticum`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `erzya-nt-1821`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `field-hexapla`, `hebrew-lexicon`, `hexapla`, `igntp`, `igntp-coptic`, `levita-animadversions`, `macula-greek`, `mam`, `ntvmr`, `ocp`, `opengnt`, `oshb`, `peshitta`, `rp-byzantine`, `sblgnt`, `sdbh`, `sefaria`, `sefer-hashorashim`, `sheneset`, `stepbible-lexicons`, `stepbible-tagnt`, `stepbible-tahot`, `syriac-corpus`, `syriac-htr-gt`, `theot`, `tischendorf`, `typikon-bible`, `ud`, `vulgate`, `wulfila`
+**Members** (53): `abbott-smith`, `arak29-bible`, `bdb-aramaic`, `bdb-full`, `betamasaheft-works`, `bhsa`, `biblia-medieval`, `bridging`, `cherokee-nt`, `cntr`, `compaul`, `coptic-scriptorium`, `corpus-masoreticum`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `erzya-nt-1821`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `field-hexapla`, `hebrew-lexicon`, `hexapla`, `igntp`, `igntp-coptic`, `levita-animadversions`, `macula-greek`, `mam`, `ntvmr`, `ocp`, `opengnt`, `oshb`, `peshitta`, `rp-byzantine`, `sblgnt`, `sdbh`, `sefaria`, `sefer-hashorashim`, `sheneset`, `stepbible-lexicons`, `stepbible-tagnt`, `stepbible-tahot`, `syriac-corpus`, `syriac-htr-gt`, `theot`, `tischendorf`, `typikon-bible`, `ud`, `vulgate`, `wulfila`
 
 ### hebrew
 
@@ -267,7 +267,7 @@ The Mongolic-Tungusic lane, opening on Street's romanized Secret History via Mon
 
 The indigenous-Americas lane, colonial-era first: Ticha's Valley Zapotec TEI (Córdova's 1578 Arte, Agüero's 1666 Miscelaneo, the testaments and their period Spanish translations), the Royal Danish Library's Guaman Poma Nueva corónica (Spanish with Quechua and Aymara passages), and the UD Tupinambá and Old Guaraní treebanks of the Jesuit grammars and catechisms — the modern UD treebanks of American languages deliberately out.
 
-**Members** (18): `brinton`, `guaman-poma`, `kaufman-pmed`, `langas`, `northperulex`, `popolwuj`, `ticha`, `ud`, `wiktionary-alg-pro`, `wiktionary-arn`, `wiktionary-ath-pro`, `wiktionary-hai`, `wiktionary-nai-mus-pro`, `wiktionary-nci`, `wiktionary-omq-mxt-pro`, `wiktionary-qwc`, `wiktionary-tpw`, `wiktionary-tup-gua-pro`
+**Members** (19): `brinton`, `cherokee-nt`, `guaman-poma`, `kaufman-pmed`, `langas`, `northperulex`, `popolwuj`, `ticha`, `ud`, `wiktionary-alg-pro`, `wiktionary-arn`, `wiktionary-ath-pro`, `wiktionary-hai`, `wiktionary-nai-mus-pro`, `wiktionary-nci`, `wiktionary-omq-mxt-pro`, `wiktionary-qwc`, `wiktionary-tpw`, `wiktionary-tup-gua-pro`
 
 ### africa
 

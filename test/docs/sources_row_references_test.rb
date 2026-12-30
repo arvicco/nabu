@@ -32,6 +32,7 @@ class SourcesRowReferencesTest < Minitest::Test
     "calfa-inscriptions" => "Corpus Inscriptionum Armenicarum",
     "calfa-lexicon" => "Calfa",
     "ceipp-rongorongo" => "CEIPP rongorongo corpus",
+    "cherokee-nt" => "The Cherokee New Testament",
     "ciham-fabliaux" => "CIHAM-HTR Fabliaux",
     "ciham-liber" => "CIHAM-HTR Liber",
     "cllg-freed" => "CLLG Freed Corpus",

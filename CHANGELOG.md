@@ -356,6 +356,12 @@ Dependencies for Ainu; Lupáč's Old Czech New Testament of 1440; the rune
 poems; the Raetic and Lepontic character pages; the medieval works of
 Catalan Wikisource.
 
+The Cherokee New Testament of 1860 in Sequoyah's syllabary (`cherokee-nt`,
+27 books, 7,957 verses from getBible) is ready to load: the first
+Cherokee text and the first syllabary in the library. A syllabary word
+is found whichever case it is typed in (the old Cherokee letters, which
+Unicode now treats as capitals, or the small letters).
+
 ### Running a library
 
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
