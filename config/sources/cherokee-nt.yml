@@ -1,6 +1,7 @@
 cherokee-nt:   # 02-sources row 987
   adapter: Nabu::Adapters::CherokeeNt
   adopted: "2026-12-30"
+  text_quality: transcribed   # the 1860 printing keyed by hand for the CherokeeNewTestament.org electronic edition
   # americas: the first Cherokee text and the first syllabary held.
   axes: [americas, biblical]
   wired: false   # first sync pending: bin/nabu enable cherokee-nt, then bin/nabu sync cherokee-nt

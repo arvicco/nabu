@@ -1,6 +1,7 @@
 wiktionary-iir-nur-pro:   # 02-sources row 1008
   adapter: Nabu::Adapters::WiktionaryIirNurPro
   adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym]
   wired: false   # until the first sync is verified.

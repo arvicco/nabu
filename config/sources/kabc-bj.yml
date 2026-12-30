@@ -1,6 +1,7 @@
 kabc-bj:
   adapter: Nabu::Adapters::KabcBj
   adopted: "2026-12-30"
+  text_quality: edited   # the Dongguk University edition of the Korean Buddhist collected works, keyed by hand with its apparatus
   cjk_index: true   # the CJK bigram substring lane, like the other Han-script shelves
   axes: [korean, buddhist, sinitic]   # Korean Buddhist writing outside the Chinese canon;
                                       # the hyangga are Old Korean

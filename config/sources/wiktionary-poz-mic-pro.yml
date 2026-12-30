@@ -1,6 +1,7 @@
 wiktionary-poz-mic-pro:   # 02-sources row 1010
   adapter: Nabu::Adapters::WiktionaryPozMicPro
   adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, pacific]
   wired: false   # until the first sync is verified.
