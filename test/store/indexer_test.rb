@@ -2440,11 +2440,14 @@ module Store
         Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: fresh, **options)
         assert_equal fts_rowids(fresh), fts_rowids(@fulltext),
                      "passages_fts must hold the identical rowid set at the delta grain"
-        # The cjk lane is REBUILD-CADENCE (2026-11-11 ruling): the delta
-        # deliberately leaves it as the pre-delta build made it — stale
-        # until the next rebuild, never rewritten inline.
-        assert_equal [passage_id_of("urn:d:s:3")], cjk_rowids(@fulltext),
-                     "the cjk lane keeps the pre-delta build's rows at the delta grain"
+        # The cjk lane writes a delta within its budget exactly
+        # (CJK_DELTA_ROW_BUDGET note): the withdrawn row leaves, the added
+        # and revised rows land — row-identical to the rebuild. (The
+        # whole-slice refresh keeps the rebuild cadence:
+        # test_cjk_refresh_never_touches_the_lane.)
+        assert_equal cjk_rowids(fresh), cjk_rowids(@fulltext),
+                     "the cjk lane is row-identical to a from-scratch rebuild at the delta grain"
+        assert_equal [passage_id_of("urn:d:s:2"), passage_id_of("urn:d:s:4")], cjk_rowids(@fulltext).sort
         %i[passage_lemmas passages_trigram passages_trigram_scope lemma_frequencies lemma_frequency_totals
            passage_chars reflex_roots reflex_root_stats].each do |table|
           assert_equal table_rows(fresh, table), table_rows(@fulltext, table),

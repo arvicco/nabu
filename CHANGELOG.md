@@ -157,6 +157,17 @@ licence), and every screen prints the equivalent `nabu` command.
   places a document both nowhere and in its first century. In
   `nabu server` the row closes the tables by century on the Statistics,
   Vocabulary and Search screens alike.
+  withheld with a line saying why.
+- **A re-read passage is found by its substrings at once.** In the
+  Chinese, Japanese and Korean shelves a search for part of a run of
+  characters reads the bigram index, which a sync left as the last
+  rebuild built it: a passage whose text or language a re-read changed
+  answered there under its old form until the next rebuild. A sync now
+  rewrites those rows in the bigram index too, up to 10,000 changed
+  passages a run (a larger change is left to the rebuild, with a line
+  saying so). The fourteen hyangga of the Samguk yusa, now Old Korean,
+  are found by `search 東京明期月良 --lang oko` and left out under
+  `--lang lzh`.
 - **Restored text is shown as restored.** An editor's restorations print
   in Leiden brackets wherever a passage is read — `show`, search hits,
   concordance lines and the assistant tools: letters supplied where the

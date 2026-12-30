@@ -212,6 +212,56 @@ module Nabu
         end
       end
 
+      # == The cjk lane at the delta grain
+      #
+      # The rebuild cadence above kept every sync's change out of the lane
+      # until the next rebuild — a revised passage's text, and a passage
+      # whose LANGUAGE alone moved (the lane's language column is minted
+      # from the passage's language at write time, so a restaged passage
+      # went on answering under its old language: MEASURED 2026-12-30, the
+      # 71 hyangchal lines of the Samguk yusa, moved lzh → oko by a
+      # parse-only sync, found under --lang lzh and missed under --lang oko
+      # by every mid-run substring). The stalls the cadence was ruled
+      # against were WHOLE-SLICE rewrites (2 × 3.77M statements); a load
+      # delta of a few thousand rows deletes and re-inserts exactly its own
+      # rowids — tombstones proportional to the churn, under the same merge
+      # governor as the main table. So a sync whose delta fits
+      # CJK_DELTA_ROW_BUDGET writes its rows here, for a source in the
+      # lane's built scope and still flagged; a larger delta, the
+      # whole-slice grain and a heal keep the rebuild cadence (announced
+      # when a delta is left behind). The incremental rebuild switches the
+      # inline write off (+cjk_append+ false): its own lane refresh owns it.
+      CJK_DELTA_ROW_BUDGET = 10_000
+
+      # :write when the run writes its delta into the lane, :over when the
+      # delta is left to the next rebuild, nil when the lane is not this
+      # run's business (no delta, unflagged, absent from the built scope —
+      # the arrival append's case — or no lane at all).
+      def cjk_delta_decision(fulltext, slug, cjk_slugs, delta, budget:)
+        return nil if delta.nil? || !Array(cjk_slugs).include?(slug)
+        return nil unless fulltext.table_exists?(CJK_TABLE) && fulltext.table_exists?(CJK_SCOPE_TABLE)
+        return nil if fulltext[CJK_SCOPE_TABLE].where(slug: slug).empty?
+
+        delta.size > budget ? :over : :write
+      end
+
+      def cjk_delta_over_line(slug, rows, budget)
+        "cjk bigram lane: #{slug} — #{Nabu::Eta.commas(rows)} changed rows over the " \
+          "#{Nabu::Eta.commas(budget)}-row inline budget — left to the next rebuild"
+      end
+
+      # The delta write: the changed rowids out (runless or never-indexed
+      # rows delete nothing), the upserted live rows back in with their
+      # CURRENT language and text. Returns the lane rows written.
+      def refresh_cjk_delta(catalog, fulltext, slug, delta, progress: nil, ledger: nil)
+        delete_fts_rows_by_rowid(fulltext, CJK_TABLE, delta.changed_ids, progress: progress, ledger: ledger)
+        ids_scoped(cjk_passages(catalog, [slug]), delta.upserted_ids).each_slice(BATCH_SIZE).sum do |batch|
+          landed = batch.filter_map { |row| cjk_row(row) }
+          fulltext[CJK_TABLE].multi_insert(landed)
+          landed.size
+        end
+      end
+
       # The rebuild-time CJK insert loop, governed and TICKED per full
       # batch (P105-5d — the 2026-11-11 stall ran the lane's writes over
       # millions of rows without a line of output). Returns the number of
