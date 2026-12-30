@@ -1,0 +1,18 @@
+wiktionary-inc-pro:   # 02-sources row 1001
+  adapter: Nabu::Adapters::WiktionaryIncPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, indic]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 5 entries / 90 reflex rows (6 etymon + 84 descendant),
+                 # 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the inc-pro split of
+                 # the 2026-10-30 extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Indo-Aryan entries (lang_code inc-pro, stored inc-pro): a
+  # Proto-Indo-Aryan reconstruction shelf: reconstructed headwords with descendant trees into Vedic
+  # and Classical Sanskrit, the Prakrits and Pali and the modern Indo-Aryan languages, with the
+  # Indo-Aryan words of the Mitanni treaties in Hittite. Beside it: the Sanskrit and Prakrit shelves
+  # (wiktionary-sa, wiktionary-pra) and the Proto-Indo-Iranian extract of wiktionary-recon. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

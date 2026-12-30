@@ -1,0 +1,17 @@
+wiktionary-poz-pnp-pro:   # 02-sources row 1014
+  adapter: Nabu::Adapters::WiktionaryPozPnpPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, pacific]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 7 entries / 67 reflex rows (14 etymon + 53 descendant),
+                 # 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the poz-pnp-pro split
+                 # of the 2026-10-30 extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Nuclear Polynesian entries (lang_code poz-pnp-pro, stored
+  # poz-pnp-pro): a Proto-Nuclear Polynesian reconstruction shelf: reconstructed headwords with
+  # descendant trees into the Samoic languages and Eastern Polynesian (Hawaiian, Māori, Tahitian,
+  # Rapa Nui). Beside it: the Proto-Polynesian shelf (wiktionary-poz-pol-pro). The WiktionaryKaikki
+  # mold on the wiktextract route (the split of the shared dump, no request of its own); CC BY-SA +
+  # GFDL → attribution.
+  sync_policy: manual

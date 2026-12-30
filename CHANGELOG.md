@@ -362,6 +362,20 @@ Cherokee text and the first syllabary in the library. A syllabary word
 is found whichever case it is typed in (the old Cherokee letters, which
 Unicode now treats as capitals, or the small letters).
 
+Configured after that count (2026-12-30), loaded at their first sync:
+twenty-nine more Wiktionary reconstruction shelves from the held
+Wiktionary extraction, 1,503 entries in all, each on the registry stage
+minted for it — Proto-Indo-Aryan, Proto-Anatolian, Proto-Nuristani,
+Proto-Scythian, Proto-Saka, Proto-Saka-Wakhi and Proto-Sarmatian;
+Proto-Mordvinic, Proto-Mari, Proto-Mansi and Proto-Selkup; Proto-South
+Dravidian I; Proto-Philippine, Proto-Rukai, Proto-Atayalic,
+Proto-Chamic, Proto-Malayo-Chamic, Proto-Malayo-Sumbawan,
+Proto-Central-Eastern and Proto-Eastern Malayo-Polynesian,
+Proto-Micronesian, Proto-Nuclear and Proto-Eastern Polynesian;
+Proto-Bahnaric, Proto-Kuki-Chin and Proto-Hmong-Mien; Proto-Nguni and
+Proto-Yoruboid; Proto-North Iroquoian. `nabu define WORD --dictionary
+wiktionary-<code>` reads each one.
+
 ### Running a library
 
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,

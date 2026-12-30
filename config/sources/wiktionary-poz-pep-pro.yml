@@ -1,0 +1,17 @@
+wiktionary-poz-pep-pro:   # 02-sources row 1015
+  adapter: Nabu::Adapters::WiktionaryPozPepPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, pacific]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 3 entries / 28 reflex rows (12 etymon + 16 descendant),
+                 # 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the poz-pep-pro split
+                 # of the 2026-10-30 extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Eastern Polynesian entries (lang_code poz-pep-pro, stored
+  # poz-pep-pro): a Proto-Eastern Polynesian reconstruction shelf: reconstructed headwords with
+  # descendant trees into Hawaiian, Māori, Tahitian, Rapa Nui, Marquesan, Mangarevan and Rarotongan.
+  # Beside it: the Proto-Polynesian shelf (wiktionary-poz-pol-pro). The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

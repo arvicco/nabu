@@ -1,0 +1,17 @@
+wiktionary-xsc-sar-pro:   # 02-sources row 1012
+  adapter: Nabu::Adapters::WiktionaryXscSarPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, iranian]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 19 entries / 98 reflex rows (36 etymon + 62
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # xsc-sar-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Sarmatian entries (lang_code xsc-sar-pro, stored xsc-sar-pro): a
+  # Proto-Sarmatian reconstruction shelf: reconstructed headwords with descendant trees into Alanic
+  # and Ossetian (Iron, Digor), with the Sarmatian words and names in Greek, Latin, Armenian and
+  # Slavic. Beside it: the Proto-Scythian shelf (wiktionary-xsc-pro) and the Ossetian extract of
+  # wiktionary-recon. The WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

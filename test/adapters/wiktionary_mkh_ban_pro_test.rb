@@ -1,0 +1,45 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+# Wiktionary-Proto-Bahnaric: the lang_code "mkh-ban-pro"
+# split of kaikki's wiktextract extraction on the shared WiktionaryKaikki base.
+# Trimmed-real fixture: 2 raw-dump records (ɟɨt · plaj), selected by rule
+# (README). Stored code mkh-ban-pro.
+class WiktionaryMkhBanProTest < Minitest::Test
+  include KaikkiShelfChecks
+
+  def kaikki_adapter_class = Nabu::Adapters::WiktionaryMkhBanPro
+  def kaikki_slug = "wiktionary-mkh-ban-pro"
+  def kaikki_filename = "kaikki.org-dictionary-ProtoBahnaric.jsonl"
+  def kaikki_url = "https://kaikki.org/dictionary/Proto-Bahnaric/"
+  def kaikki_language = "mkh-ban-pro"
+  def kaikki_entry_count = 2
+
+  def test_a_known_entry_reads_with_its_gloss_and_etymon
+    entry = kaikki_document.entries.find { |e| e.entry_id == "plaj:noun" }
+    assert_equal "fruit", entry.gloss
+    etymons = entry.reflexes.select(&:etymon?)
+    assert(etymons.any? { |r| r.lang_code == "mkh-pro" && r.relation == "inherited" })
+  end
+
+  def test_a_descendant_tree_mints_its_reflex
+    entry = kaikki_document.entries.find { |e| e.entry_id == "ɟɨt:num" }
+    descendants = entry.reflexes.reject(&:etymon?)
+    assert(descendants.any? { |r| r.lang_code == "bdq" && r.word == "jĭt" })
+  end
+
+  def test_the_registry_row_is_registered_on_the_wiktextract_module
+    registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
+    entry = registry["wiktionary-mkh-ban-pro"]
+    assert_equal Nabu::Adapters::WiktionaryMkhBanPro, entry.adapter_class
+    refute entry.wired, "wired after the first sync is verified"
+    assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "mkh-ban-pro"
+  end
+
+  def test_the_stored_code_reaches_its_reconstructed_stage
+    lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+    assert_equal "mkh-ban:pro", lects.resolve("mkh-ban-pro"), "the universal codemap row"
+    assert lects.reconstructed?("mkh-ban:pro")
+  end
+end

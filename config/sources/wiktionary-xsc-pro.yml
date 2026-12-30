@@ -1,0 +1,18 @@
+wiktionary-xsc-pro:   # 02-sources row 1009
+  adapter: Nabu::Adapters::WiktionaryXscPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, iranian]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 62 entries / 497 reflex rows (75 etymon + 422
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # xsc-pro split of the 2026-10-30 extraction). Upstream advertises no per-language
+                 # page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Scythian entries (lang_code xsc-pro, stored xsc-pro): a
+  # Proto-Scythian reconstruction shelf: reconstructed headwords with descendant trees into
+  # Sarmatian, Alanic and Ossetian, Saka (Khotanese, Tumshuqese) and Wakhi, with the Scythian names
+  # in Ancient Greek. Beside it: the Proto-Iranian shelf (wiktionary-ira-pro), the Khotanese shelf
+  # (wiktionary-kho) and the Ossetian extract of wiktionary-recon. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

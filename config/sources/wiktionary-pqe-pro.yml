@@ -1,0 +1,17 @@
+wiktionary-pqe-pro:   # 02-sources row 1027
+  adapter: Nabu::Adapters::WiktionaryPqePro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, pacific]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 19 entries / 211 reflex rows (0 etymon + 211
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # pqe-pro split of the 2026-10-30 extraction). Upstream advertises no per-language
+                 # page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Eastern Malayo-Polynesian entries (lang_code pqe-pro, stored
+  # pqe-pro): a Proto-Eastern Malayo-Polynesian reconstruction shelf: reconstructed headwords with
+  # descendant trees into South Halmahera–West New Guinea and Oceanic (Fijian, Rotuman, Micronesian,
+  # Polynesian). Beside it: the Proto-Oceanic shelf (wiktionary-poz-oce-pro) and the Proto-Oceanic
+  # lexicon (tlopo). The WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

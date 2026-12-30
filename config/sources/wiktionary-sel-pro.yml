@@ -1,0 +1,16 @@
+wiktionary-sel-pro:   # 02-sources row 1002
+  adapter: Nabu::Adapters::WiktionarySelPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, uralic]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 20 entries / 110 reflex rows (35 etymon + 75
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # sel-pro split of the 2026-10-30 extraction). Upstream advertises no per-language
+                 # page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Selkup entries (lang_code sel-pro, stored sel-pro): a Proto-Selkup
+  # reconstruction shelf: reconstructed headwords with descendant trees into the Selkup dialects
+  # (Northern, Narym, Tym, Ket, Upper Ob). Beside it: the Selkup texts of inel-selkup and the
+  # Proto-Samoyedic shelf (wiktionary-syd-pro). The WiktionaryKaikki mold on the wiktextract route
+  # (the split of the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

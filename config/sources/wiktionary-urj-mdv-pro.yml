@@ -1,0 +1,16 @@
+wiktionary-urj-mdv-pro:   # 02-sources row 1003
+  adapter: Nabu::Adapters::WiktionaryUrjMdvPro
+  adopted: "2026-12-30"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, uralic]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 81 entries / 245 reflex rows (83 etymon + 162
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # urj-mdv-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Mordvinic entries (lang_code urj-mdv-pro, stored urj-mdv-pro): a
+  # Proto-Mordvinic reconstruction shelf: reconstructed headwords with descendant trees into Erzya
+  # and Moksha. Beside it: the Erzya and Moksha shelves (wiktionary-myv, wiktionary-mdf) and the
+  # Proto-Uralic shelf (wiktionary-urj-pro). The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual
