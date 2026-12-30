@@ -489,6 +489,13 @@ rows (`holdings.inside`, `passages_inside`).
 
 ### Running a library
 
+- **A rebuild's replay is in the changelog.** `nabu changelog SOURCE`
+  lists each replay of the source by a rebuild ("rebuild replay: 9079
+  re-read, 27 quarantined") beside its syncs, with what it quarantined
+  named under it; a replay that kept no names says how many it set
+  aside. `rake rebuild:replay_findings` names, from the catalogue's own
+  journal, what the latest rebuild's replays quarantined before replays
+  kept their findings (`DRY_RUN=1` writes nothing).
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
   `start`, `stop`, `price KIND SCOPE`, `roster`, `others`, `reconcile`)
   with a card per run under `local/runs/`; `runs start sync SLUG` for a
