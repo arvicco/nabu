@@ -7535,7 +7535,25 @@ class CLITest < Minitest::Test
       assert_nil status
       assert_match(/2nd c\. BCE\s+1 document/, out)
       assert_match(/6th c\. CE\s+1 document/, out)
-      assert_match(/3 dated documents \(bucketed by earliest year; 2 span multiple centuries\)/, out)
+      assert_match(/3 dated documents \(a range counts in its earliest century; 2 span two centuries\)/, out)
+      refute_match(/not placed/, out)
+    end
+  end
+
+  # A papyrus dated over six centuries closes the table in a row of its
+  # own, counted in the total, never in its first century.
+  def test_vocab_by_century_gives_the_documents_placed_in_no_century_their_own_row
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      src = catalog[:sources].first(slug: "p")[:id]
+      seed_dated_passage(catalog, src, "urn:nabu:ddbdp:wide", "στρατηγος μακρος", 1, 600, "Oxyrhynchus")
+      catalog.disconnect
+      out, _err, status = with_config(config) { run_cli(%w[vocab --by-century]) }
+      assert_nil status
+      refute_match(/1st c\. CE/, out)
+      assert_match(/6th c\. CE\s+1 document\n\s+not placed in a century\s+1 document\n/, out)
+      assert_match(/4 dated documents/, out)
+      assert_match(/not placed in a century: a range over two centuries/, out)
     end
   end
 
