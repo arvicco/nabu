@@ -1795,6 +1795,12 @@ module Nabu
           # row ({span, basis, century}; an undated document's hit carries
           # span nil).
           lemma_hit = lemma_hit.merge(date: date_payload(result.date)) if result.date
+          # passage_license_class: present only where the lemma row's class
+          # (license_class) is stricter than its passage's own — a lemma
+          # layer of another licence laid on the text (Store::LemmaLayers).
+          if result.respond_to?(:passage_license_class) && result.passage_license_class
+            lemma_hit = lemma_hit.merge(passage_license_class: result.passage_license_class)
+          end
           result.morph ? lemma_hit.merge(morph: result.morph) : lemma_hit
         else
           # reading: present only on a hit held in Parra's colonial Mayan

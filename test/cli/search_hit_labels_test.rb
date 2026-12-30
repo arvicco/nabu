@@ -38,6 +38,7 @@ class SearchHitLabelsCliTest < Minitest::Test
       seed(catalog)
       fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
       Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, alignments: nil)
+      plant_layer(catalog, fulltext)
       fulltext.disconnect
       catalog.disconnect
       stub_singleton(Nabu::Config, :load, config) do
@@ -69,6 +70,31 @@ class SearchHitLabelsCliTest < Minitest::Test
                               text: "belija addi", text_normalized: "belija addi",
                               content_sha_raw: "z", revision: 1, withdrawn: false, annotations_json: "{}")
     seed_masorah(catalog)
+    seed_pali(catalog)
+  end
+
+  # An open Pāli text lemmatized twice: the first verse by its own source
+  # (an open lemma row), the second by a non-commercial lemma layer (the
+  # lemmatized Pāli canon on the open SuttaCentral text), whose row is nc.
+  def seed_pali(catalog)
+    sc = catalog[:sources].insert(slug: "sc", name: "sc", adapter_class: "X", license_class: "open")
+    catalog[:sources].insert(slug: "layer-nc", name: "layer", adapter_class: "X", license_class: "nc")
+    dhp = catalog[:documents].insert(source_id: sc, urn: "urn:nabu:sc:dhp", title: "Dhammapada", language: "pli",
+                                     content_sha256: "p", revision: 1, withdrawn: false)
+    own = JSON.generate("tokens" => [{ "lemma" => "appamāda", "form" => "appamādo" }])
+    catalog[:passages].insert(document_id: dhp, urn: "urn:nabu:sc:dhp:21.2", sequence: 1, language: "pli",
+                              text: "appamādo", text_normalized: "appamado",
+                              content_sha_raw: "p", revision: 1, withdrawn: false, annotations_json: own)
+    catalog[:passages].insert(document_id: dhp, urn: "urn:nabu:sc:dhp:21.1", sequence: 0, language: "pli",
+                              text: "Appamādo amatapadaṁ,", text_normalized: "appamado amatapadam,",
+                              content_sha_raw: "p", revision: 1, withdrawn: false, annotations_json: "{}")
+  end
+
+  def plant_layer(catalog, fulltext)
+    layer = Struct.new(:id).new(catalog[:sources].where(slug: "layer-nc").get(:id))
+    passage = catalog[:passages].where(urn: "urn:nabu:sc:dhp:21.1").first
+    LemmaLayerRows.plant(fulltext, Struct.new(:id, :language).new(passage[:id], "pli"),
+                         lemma: "appamāda", form: "Appamādo", layer: layer, tier: "gold")
   end
 
   # A Masorah note and the verse it stands beside (shapes from the live
@@ -126,6 +152,20 @@ class SearchHitLabelsCliTest < Minitest::Test
       out = run_cli(%w[search belija])
       line = out.lines.find { |text| text.start_with?("urn:nabu:oracc:letter:1 ") }.chomp
       assert_match(/\A\S+ \[akk\]  · Old Babylonian Akkadian · .+ \(artifact\) · letter · Sippar · open\z/, line)
+    end
+  end
+
+  # A lemma hit's line carries the same label parts, its licence class
+  # being the lemma row's; a layer row stricter than its passage names
+  # the passage's own class beside it.
+  def test_a_lemma_hit_line_carries_the_labels_and_the_rows_licence
+    with_library do
+      out = run_cli(%w[search --lemma appamāda])
+      own = out.lines.find { |text| text.start_with?("urn:nabu:sc:dhp:21.2 ") }.chomp
+      assert_match(/\A\S+ \[pli\]  appamāda → appamādo  · (.+ · )?open\z/, own)
+      layered = out.lines.find { |text| text.start_with?("urn:nabu:sc:dhp:21.1 ") }.chomp
+      assert_match(/\A\S+ \[pli\]  appamāda → Appamādo  · (.+ · )?nc \(the lemma row's; the passage is open\)\z/,
+                   layered)
     end
   end
 end

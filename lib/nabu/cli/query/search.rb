@@ -2616,7 +2616,7 @@ module Nabu
         sort = options[:sort] ? { sort: :date } : {}
         results = searcher.run(lemma, limit: options[:limit].to_i, **filters, **walk, **sort)
         print_lemma_results(results, query: lemma, axis: axis_names, incomplete: searcher.incomplete_hint,
-                                     place_note: searcher.place_note,
+                                     place_note: searcher.place_note, catalog: catalog,
                                      undated: (searcher.undated_count if options[:sort]))
         print_lemma_form_of_hint(lemma, catalog: catalog, fulltext: fulltext) if results.empty?
         say_lane_tier(searcher.tier_scope, registry, note: searcher.tier_note,
@@ -2677,7 +2677,7 @@ module Nabu
         end
 
         results = searcher.morph_scan(morph, limit: options[:limit].to_i, **scope)
-        print_morph_walk_results(results, incomplete: searcher.incomplete_hint)
+        print_morph_walk_results(results, incomplete: searcher.incomplete_hint, catalog: catalog)
       rescue Nabu::Query::MorphFacets::Error, Nabu::Error => e
         raise Thor::Error, "search: #{e.message}"
       ensure
@@ -2774,11 +2774,12 @@ module Nabu
         end
       end
 
-      def print_morph_walk_results(results, incomplete:)
+      def print_morph_walk_results(results, incomplete:, catalog: nil)
+        labels = lemma_label_lines(catalog, results)
         results.each do |result|
           tier = result.tier == "gold" ? "" : " [#{result.tier}]"
           say "#{result.urn}#{" [#{result.language}]" if result.language}#{tier}  " \
-              "#{result.surface_forms}#{"  {#{result.morph}}" if result.morph}"
+              "#{result.surface_forms}#{"  {#{result.morph}}" if result.morph}#{labels[result.urn]}"
           say "  #{display_snippet(Nabu::Query::LemmaSnippet.render(result.text, result.surface_forms),
                                    result.language)}"
         end
@@ -2914,7 +2915,8 @@ module Nabu
             "nabu search --lemma #{candidates.first.lemma}#{" --lang #{options[:lang]}" if options[:lang]}"
       end
 
-      def print_lemma_results(results, query: nil, axis: nil, incomplete: nil, place_note: nil, undated: nil)
+      def print_lemma_results(results, query: nil, axis: nil, incomplete: nil, place_note: nil, undated: nil,
+                              catalog: nil)
         if results.empty?
           say "no matches"
           say "note: #{place_note}" if place_note
@@ -2923,6 +2925,7 @@ module Nabu
           return print_script_miss_hints(query)
         end
 
+        labels = lemma_label_lines(catalog, results)
         results.each do |result|
           forms = result.surface_forms.empty? ? "(no surface form)" : result.surface_forms
           gloss = result.gloss ? "  (#{result.gloss})" : ""
@@ -2930,7 +2933,7 @@ module Nabu
           morph = result.morph ? "  {#{result.morph}}" : ""
           tier = result.tier == "gold" ? "" : " [#{result.tier}]"
           say "#{result.urn}#{" [#{result.language}]" if result.language}#{tier}#{lemma_hit_date(result.date)}  " \
-              "#{result.lemma} → #{forms}#{gloss}#{token_gloss}#{morph}"
+              "#{result.lemma} → #{forms}#{gloss}#{token_gloss}#{morph}#{labels[result.urn]}"
           say "  #{display_snippet(Nabu::Query::LemmaSnippet.render(result.text, result.surface_forms),
                                    result.language)}"
         end
@@ -2940,6 +2943,20 @@ module Nabu
         say "sorted by date, oldest first (each document in the century `nabu lemma` gives it, then by its dated row)"
         print_undated_line(undated)
         print_silver_caution(results)
+      end
+
+      # urn => "  · " + the hit's label line (#hit_label_lines), the licence
+      # class being the lemma row's; a row stricter than its passage (a
+      # non-commercial lemma layer on an open text) names the passage's own
+      # class beside it. {} without a catalog handle.
+      def lemma_label_lines(catalog, results)
+        shown = results.map do |result|
+          passage = result.respond_to?(:passage_license_class) && result.passage_license_class
+          next result unless passage
+
+          result.with(license_class: "#{result.license_class} (the lemma row's; the passage is #{passage})")
+        end
+        hit_label_lines(catalog, shown).transform_values { |line| line.empty? ? "" : "  · #{line}" }
       end
 
       # A date-ordered hit's date: the document's dated row and its basis,

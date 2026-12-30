@@ -141,6 +141,10 @@ Give **exactly one** of:
   keeps only attestations whose token gloss contains it — `lemma` "דבר" +
   `gloss` "word" separates BHSA's consonantal homograph from "speak".
   `gloss` WITHOUT `lemma` (and no `query`) is the gloss lane — see below.
+  A lemma hit's `license_class` is the lemma row's: a lemma layer laid on
+  another source's text (the lemmatized Pāli canon, non-commercial, on the
+  open SuttaCentral text) is the stricter of the two, and such a hit
+  carries a present-only `passage_license_class` naming the passage's own.
   With `lemma`, an optional `sort: "date"` serves the page oldest first
   instead of in passage order: each document sits in the century the lemma
   card (`nabu lemma`) gives it — the midpoint of its dated envelope — then

@@ -165,6 +165,14 @@ licence), and every screen prints the equivalent `nabu` command.
 - **The sign tool shows the signs.** `nabu_signs` and the `/api/signs`
   route give each line its signs as glyphs (`glyphs`: 𒉌 𒉡 𒀭 for
   i₃-nu an), as `nabu signs` prints them, beside the codepoints.
+- **A lemma hit names its licence class.** `search --lemma` (and a
+  morphology walk) prints on each hit's line the labels a plain hit
+  carries — language, date, kind, place, licence class. The class is
+  the lemma row's: where a lemma layer of a stricter licence is laid on
+  an open text (the lemmatized Pāli canon on SuttaCentral), the line
+  reads `nc (the lemma row's; the passage is open)`, and the assistant's
+  and the server's hit carry `passage_license_class` beside
+  `license_class`.
 - **A concordance by sense counts like every concordance.** Its last line
   reads "N lines of M matching passages citing the sense", the words of
   the other concordance footers.

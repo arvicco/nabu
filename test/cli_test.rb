@@ -9951,7 +9951,7 @@ class CLITest < Minitest::Test
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search --lemma λέγω --license nc --limit 1]) }
       assert_nil status
-      assert_match(/^urn:w:nc:1 \[grc\]  λέγω → εἶπας$/, out,
+      assert_match(/^urn:w:nc:1 \[grc\]  λέγω → εἶπας  · nc$/, out,
                    "the nc attestation beyond the window is reached by the filtered walk")
       refute_match(/page may be incomplete/, out)
     end

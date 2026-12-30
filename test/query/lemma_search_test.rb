@@ -1062,7 +1062,10 @@ module Query
       assert_equal %w[urn:sc:dhp21:1 urn:sc:dhp21:2], full.map(&:urn).sort
       assert_equal "nc", full.find { |hit| hit.urn == "urn:sc:dhp21:1" }.license_class,
                    "the row's licence is the layer's, not the passage's"
+      assert_equal "open", full.find { |hit| hit.urn == "urn:sc:dhp21:1" }.passage_license_class,
+                   "the passage's own class rides beside the stricter row's"
       assert_equal "open", full.find { |hit| hit.urn == "urn:sc:dhp21:2" }.license_class
+      assert_nil full.find { |hit| hit.urn == "urn:sc:dhp21:2" }.passage_license_class, "named only where it differs"
       assert_equal %w[urn:sc:dhp21:2], search("appamāda", license: "open").map(&:urn),
                    "the open view keeps the passage's own open row and never the nc layer's"
       assert_equal %w[urn:sc:dhp21:2], search("appamāda", license: "open", gold_only: true).map(&:urn)
