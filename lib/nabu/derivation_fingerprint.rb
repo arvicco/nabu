@@ -282,6 +282,14 @@ module Nabu
     # tool; no parser, loader or indexer calls them, so a sharper pattern
     # changes what a check reports, never a row (pinned: no core code
     # names either constant).
+    #
+    # The run recorder (store/run_recorder.rb) is out on the footing of
+    # store/rebuild_runs.rb and sync_runner.rb: it writes run rows and
+    # their findings to the history ledger (db/history.sqlite3), never a
+    # catalogue row, and the load it wraps is the caller's block — the
+    # rebuild and sync drivers call it, no loader does. Its findings table
+    # (store/run_findings.rb) stays IN: both loaders run its collector
+    # while they load.
     EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion ui] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
       store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
@@ -308,6 +316,7 @@ module Nabu
       derivation_fingerprint.rb
       text_quality.rb tier_list.rb
       inspected_text.rb store/inspected_text_scan.rb
+      store/run_recorder.rb
     ]).freeze
 
     # Config DATA read at parse time (input 5's second half): project-root-
