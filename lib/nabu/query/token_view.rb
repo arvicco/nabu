@@ -64,6 +64,7 @@ module Nabu
 
       # The keys that hold a family's own part-of-speech tag, in the order
       # #tag reads them.
+      # const: the token-record keys the parser families write — code, not a corpus census
       TAG_KEYS = %w[xpos part_of_speech postag pos].freeze
 
       # A CoNLL-U range line ("14-15") or empty node ("8.1").
