@@ -1692,8 +1692,13 @@ The option-by-option table is generated from the two option lists —
 each tool's input schema against the Thor options of its command — by
 `rake mcp:parity` (Markdown on stdout, `OUT=FILE` to write it), with the
 reason for every gap held in `config/mcp_parity.yml`;
-`test/mcp/parity_test.rb` fails on a gap with no reason. The table below
-is the capability-level history.
+`test/mcp/parity_test.rb` fails on a gap with no reason. The same task
+prints the screens' column after it: for every reader command, the
+`nabu server` screen and routes that answer it, the options the screen
+offers and the reason for each it does not (`screens:` in the same file;
+`test/ui/screen_parity_test.rb` fails on a command or option with
+neither, on a stale declaration and on a route no screen calls). The
+table below is the capability-level history.
 
 | Capability | CLI surface | MCP tool | Status |
 | --- | --- | --- | --- |

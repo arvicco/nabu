@@ -430,11 +430,15 @@ the names an edition marks, every form a lemmatized text gives the name
 (Κροῖσος finds Κροίσου and Κροίσῳ), and the listed forms elsewhere.
 Another script or language is another name: add it under *Also as*
 (Κροῖσος, also *croesus*). The card says what it covers and what it
-cannot, lists the people of that name the held person records know,
-with their life dates where the records give them, the documents naming
-the person most and the first passages, each opening in Read, each source
-opening its card. Where the name is an author's, the works the library
-holds by that author follow, each with its number of copies.
+cannot, the documents naming the person most and the first passages,
+each opening in Read, each source opening its card. Beside it come the
+person records of that name in the held prosopographies (`nabu person`:
+CBDB, EDH, DPRR, PNA, Syriaca.org and the others) — each record's
+authority, names, years, dynasty and own fields, and the texts it cites,
+a held one opening in Read — then the catalogue's values naming the
+person (a ruler, an author, a recipient), each with its sources. Where
+the name is an author's, the works the library holds by that author
+follow, each with its number of copies.
 
 ![The People screen on Κροῖσος: the command that gives the same answer in a terminal, the passages and documents counted, those marked by an edition, found by lemma and by the listed forms, the forms, what the card covers and cannot, the documents naming him most — Herodotus' Histories in several editions, then Xenophon's Cyropaedia — and the first passages, each with its language, licence, source and how it was found]({{ '/assets/img/server/people.png' | relative_url }})
 
@@ -467,7 +471,10 @@ its card), its dates, licence and dictionaries, a line saying when the
 library last read it and what the last check of its upstream found, and
 its documents fifty at a time, each opening in Read. A source held for private research is
 counted and named, never opened. On Read, the passage's source opens its
-card.
+card. *The kinds of text the library holds* opens the census of the kind
+axis (`nabu kind census`): every class of text — letter, funerary,
+legal, literary — with its documents and sources, the largest first; a
+class opens the sources holding it, and a search of its texts.
 
 ![The Holdings screen on the SBL Greek New Testament: the command that gives the same answer in a terminal, the card with its description, its 27 documents and their passages, its passages by language, its dates and its licence, CC BY 4.0, then its 27 documents, the books from 1 Corinthians to Titus, each with its language and licence and opening in Read]({{ '/assets/img/server/holdings.png' | relative_url }})
 
@@ -501,7 +508,8 @@ top of the screen; each table carries the numbers the command prints.
 
 An index not built yet in your library is said in a plain line, never
 an empty table. A text's own vocabulary profile against the library
-(`nabu vocab URN`) stays at the command line.
+(`nabu vocab URN`) and the dated library by century are on the
+Vocabulary screen.
 
 ![The Statistics screen on the collocates of Latin hostis: the four panel links, the form with its language, word forms, window, measure, source, dates, tier and floor, the command that gives the same answer in a terminal, the count of 6,375 passages, what together means, and the table of fifteen collocates — miles, castra, proelium, exercitus, acies … — with the passages they share, their own passages and their logDice]({{ '/assets/img/server/statistics.png' | relative_url }})
 
@@ -528,7 +536,7 @@ offered *sign by sign* beside the search.
 ![The Sign by sign screen on a CDLI tablet: the command that gives the same answer in a terminal, the tablet's address and licence, then its lines — 1(gesz2) 4(disz) 1/2(disz) gurusz u4 1(disz)-sze3 and the next ones — each token a small card with its cuneiform sign, the value, the sign's name as a link and its status, the determinative marked]({{ '/assets/img/server/sign-by-sign.png' | relative_url }})
 ### Vocabulary
 
-Four answers in four tabs, each list saved as a file with one button:
+Five answers in five tabs, each list saved as a file with one button:
 
 - **A text's words** — the address of a document, a passage or a range
   of one (`bin/nabu vocab`): how many of its words carry a lemma, its
@@ -538,6 +546,12 @@ Four answers in four tabs, each list saved as a file with one button:
   it uses only once. A text whose words carry no lemma says so and names
   the languages that have them; a text lemmatized by a lemma layer
   counts by passage, and says so.
+- **By century** — the dated library century by century
+  (`bin/nabu vocab --by-century`): with the box empty, how many dated
+  documents each century holds; with a word or a prefix (`στρατηγ*`),
+  how many of them hold it, with the rate per million words for one word
+  or one prefix. It narrows by language, licence class, years, century,
+  place and part of the library.
 - **Word senses** — the passages whose words are annotated with a
   numbered word sense, as the Digital Corpus of Sanskrit's are
   (`bin/nabu sense`): by the sense's number or its name (finger), or a

@@ -160,7 +160,8 @@ module UI
     end
 
     def test_the_tabs_mark_the_one_shown
-      assert_equal(["#vocab?mode=text", "#vocab?mode=sense", "#vocab?mode=formulas", "#vocab?mode=notes"],
+      assert_equal(["#vocab?mode=text", "#vocab?mode=century", "#vocab?mode=sense", "#vocab?mode=formulas",
+                    "#vocab?mode=notes"],
                    hrefs(drawn.fetch("tabs")))
     end
 

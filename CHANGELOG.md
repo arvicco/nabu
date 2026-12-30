@@ -80,6 +80,25 @@ licence), and every screen prints the equivalent `nabu` command.
   command prints, the server running it with `--save`. The server's
   start line now reads "Reads the library; writes only the result sets
   you save."
+- **Nabu Server: every reader command has its screen, or a reason.**
+  The Vocabulary screen gains a By century tab, `vocab --by-century`
+  itself: the dated library century by century with the box empty, or a
+  word across it, under a language, a licence class, years, a century, a
+  place and the part of the library (the `/api/dated` route). The People
+  screen draws the person records of the name (`nabu person`): each
+  record's authority, names, years, dynasty and own fields, the texts it
+  cites with the held ones opening in Read, and the catalogue's values
+  naming the person. Holdings opens *the kinds of text the library holds*
+  (`#kinds`, `nabu kind census`): every class with its documents and
+  sources, a class opening its sources and a search of its texts. Under
+  *how many, by century* on Search and the By century panel of
+  Statistics, the command shown is now `nabu vocab --by-century` with the
+  same word and filters, no longer `nabu concord … --limit 1`. The suite
+  holds the screens level with the commands: `config/mcp_parity.yml`
+  names each reader command's screen and routes, every option a screen
+  offers and the reason for each it does not, and fails on a command or
+  option with neither, on a declaration that no longer holds and on a
+  route no screen calls (`rake mcp:parity` prints the table).
 - **The sense desk's command.** The line under a word-sense answer, on
   the page and for an assistant, is now `nabu sense TERM` (with
   `--gloss`, `--source`, `--limit`), not a word search with a note.
