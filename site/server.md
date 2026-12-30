@@ -126,7 +126,11 @@ the small arrow beside the language and the place opens its card.
 
 ![The Search screen: a phrase search for "arma virumque cano" in the Perseus Latin texts, the choices of the words or a lemma and of the passages or a count beside the box, the filters by language, source, years, century, place, kind and part of the library under it, the command that gives the same answer in a terminal, then the four matches, the words found highlighted — the Aeneid's first line leading, then Quintilian (in Latin and in English) and Seneca quoting it — each with its language, date, kind of text, licence and source, and the count above them naming the part of the library searched]({{ '/assets/img/server/search.png' | relative_url }})
 
-![The Search screen counting by century: Latin pietas, 2,365 dated documents holding it, then the table from the 6th century BCE to the 21st century CE — documents, matching words and the rate per million words for each century, with a bar beside each — and the line saying how the rate is counted]({{ '/assets/img/server/search-by-century.png' | relative_url }})
+![The Search screen with the Text choice set to edited or hand-transcribed: kyrie eleison in Latin, the command nabu search 'kyrie eleison' --lang lat --quality edited,transcribed under the form, then the hits — Dominicus Tinus' account of a Venetian election from the ALIM archive, an edited text with no quality label, then the Kyrie chants of GregoBase, each carrying the label transcribed beside its licence]({{ '/assets/img/server/search-quality.png' | relative_url }})
+
+![The Search screen asking a word pattern: [pos="ADP"] [case="dat" & number="pl"] in Gothic, the choice set to a word pattern, the command nabu search --tokens with the pattern and --lang got, then the matches in passage order from the Gothic Bible — in himinam, "in the heavens", marked in its line — each with its reference (MATT 5.16, MATT 5.45, MATT 5.48, MATT 6.1) and the lemma, part of speech and morphology of each matched word]({{ '/assets/img/server/search-pattern.png' | relative_url }})
+
+![The Search screen counting by century: Latin pietas with the choice how many, by century, the command that gives the same table in a terminal, nabu vocab pietas --by-century --lang lat, under the form, 2,368 dated documents holding it, then the table from the 3rd century BCE to the 21st century CE — documents, matching words and the rate per million words for each century, with a bar beside each — and the line saying how the rate is counted]({{ '/assets/img/server/search-by-century.png' | relative_url }})
 
 ### Read
 
@@ -306,7 +310,7 @@ cannot be shown in its line is listed apart with a link to read it
 whole, never drawn as a line, and a sentence says how many matches the
 page leaves out because their licence keeps them to private research.
 
-![The Concordance screen: every form of the Latin lemma pietas in the 1st century CE, the filters by language, source, years, century, place, kind, part of the library and order under the form, the command that gives the same answer in a terminal, the 452 matches counted by language, century and source, then the lines in corpus order — pietatis, pietate, pietas in the Appendix Vergiliana and Curtius — the keyword in a column of its own and each line's labels beneath it]({{ '/assets/img/server/concordance.png' | relative_url }})
+![The Concordance screen: Latin eleison in the 20th century with the Text choice set to edited or hand-transcribed, the filters by language, source, years, century, place, kind, part of the library, quality of the text and order under the form, the command nabu concord eleison --lang lat --quality edited,transcribed --century 20, the 103 matches counted by language, century and source — gregobase, openmgh, cantus — then the lines, the keyword in a column of its own and each line's labels beneath it, the GregoBase chants carrying the label transcribed]({{ '/assets/img/server/concordance.png' | relative_url }})
 
 ### Descent
 
@@ -443,7 +447,9 @@ person (a ruler, an author, a recipient), each with its sources. Where
 the name is an author's, the works the library holds by that author
 follow, each with its number of copies.
 
-![The People screen on Κροῖσος: the command that gives the same answer in a terminal, the passages and documents counted, those marked by an edition, found by lemma and by the listed forms, the forms, what the card covers and cannot, the documents naming him most — Herodotus' Histories in several editions, then Xenophon's Cyropaedia — and the first passages, each with its language, licence, source and how it was found]({{ '/assets/img/server/people.png' | relative_url }})
+![The People screen on Κροῖσος: the command that gives the same answer in a terminal, the passages and documents counted, those marked by an edition, found by lemma and by the listed forms, the forms, what the card covers and cannot, the documents naming him most — Herodotus' Histories, then Xenophon's Cyropaedia, a Lexicon and Diodorus' Bibliotheca historica — and the first passages, each with its language, licence, source and how it was found]({{ '/assets/img/server/people.png' | relative_url }})
+
+![The foot of the People card on Plato: the person records of Plato — プラトン · Plato from the Aozora Bunko authors, 427–347 BCE, and Plato in Syriaca.org — then the catalogue's values naming him, Plato [author] in perseus-greek, glaux, diorisis and three sources more, Plato Comicus and Plato. in EEBO-TCP, each with its documents, and the first twenty of the 48 works by Plato held, from Alcibiades 1 to Lovers, each with its number of copies]({{ '/assets/img/server/people-records.png' | relative_url }})
 
 ### Languages
 
@@ -480,6 +486,10 @@ legal, literary — with its documents and sources, the largest first; a
 class opens the sources holding it, and a search of its texts.
 
 ![The Holdings screen on the SBL Greek New Testament: the command that gives the same answer in a terminal, the card with its description, its 27 documents and their passages, its passages by language, its dates and its licence, CC BY 4.0, then its 27 documents, the books from 1 Corinthians to Titus, each with its language and licence and opening in Read]({{ '/assets/img/server/holdings.png' | relative_url }})
+
+![The kinds of text the library holds, opened from Holdings: the command nabu kind census, the documents that carry a kind and those in sources that carry nothing genre-shaped, then every class the largest first — literary, administrative, historiography, funerary, ritual, mark, legal … — each with its documents, its sources and a link to search its texts]({{ '/assets/img/server/kinds.png' | relative_url }})
+
+![One kind opened: letter, the command nabu kind census --class letter, 54,788 documents in 74 sources with the link to search its texts, then the sources holding letters, the largest first — cdli, papyri-ddbdp, oracc, pceec2, pgp-geniza, ibsen-skrifter … — each with its documents and opening its card]({{ '/assets/img/server/kind-class.png' | relative_url }})
 
 ### Statistics
 
@@ -525,7 +535,7 @@ Vocabulary screen.
 
 ![The Frequency list panel: the commonest lemmas of Ancient Greek, ὁ, καί, δέ, εἰμί, αὐτός … each with its count and its rate per million, after the line saying what is counted]({{ '/assets/img/server/frequency.png' | relative_url }})
 
-![The By century panel on στρατηγ* in Ancient Greek: 5,994 dated documents, a link to the lines in the Concordance, and the table century by century from the 8th century BCE, each with its documents, the words counted and their rate per million]({{ '/assets/img/server/by-century.png' | relative_url }})
+![The By century panel on στρατηγ* in Ancient Greek: the command nabu vocab 'στρατηγ*' --by-century --lang grc, 5,999 dated documents and a link to the lines in the Concordance, the table century by century from the 6th century BCE to the 21st century CE, each with its documents, the words counted and their rate per million, closed by the row not placed in a century — 539 documents, 2,411 words — and the notes saying how a document is placed and why some are placed in none]({{ '/assets/img/server/by-century.png' | relative_url }})
 
 ### Sign by sign
 
@@ -574,6 +584,10 @@ Five answers in five tabs, each list saved as a file with one button:
   first, each opening what it is written on.
 
 ![The Vocabulary screen on Caesar's Gallic War: the command that gives the same answer in a terminal, the counts of its words with a lemma, its distinct lemmas and those it uses once, then the table of the most distinctive lemmas — the Aedui, the Helvetii, Caesar, Gallia, Ariovistus — each with its count in the text and in the library]({{ '/assets/img/server/vocabulary.png' | relative_url }})
+
+![The By century tab on the Vocabulary screen: στρατηγ* in Ancient Greek, the filters by language, licence class, years, century, place and part of the library, the command nabu vocab 'στρατηγ*' --by-century --lang grc, 5,999 dated documents holding it, and the table from the 6th century BCE to the 21st century CE with the documents, the words and the rate per million words of each century, a bar beside each]({{ '/assets/img/server/vocab-by-century.png' | relative_url }})
+
+![The same tab with the box empty: the dated library itself, the command nabu vocab --by-century, 3,043,017 dated documents in the core library, and the table of dated documents century by century from the 35th century BCE, a bar beside each]({{ '/assets/img/server/vocab-dated.png' | relative_url }})
 
 ![The Formulas tab on Homer: urn:cts:greekLit:tlg0012 in Greek, 27,800 passages read, and the table of the word runs repeated most — ὡς ἔφατ', οἱ δ', τὸν δ' αὖτε προσέειπε, τὸν δ' ἀπαμειβόμενος προσέφη — each with how often it occurs and its first places in the Iliad and the Odyssey]({{ '/assets/img/server/formulas.png' | relative_url }})
 
