@@ -7,7 +7,12 @@ sources:
         rides metadata translated_from: pli and per-line PTS cRef annotations (P126).
         P140: the ten historical canons (A C D F G L M P S U) are lzh like T — incl.
         G's 49 民國-seat Republican-era works, written in the classical register (the
-        coarseness is declared: no per-file register claim exists upstream)"}
+        coarseness is declared: no per-file register claim exists upstream). The hyangchal
+        posture (Nabu::Adapters::Hyangchal): the fourteen hyangga inside the Samguk yusa
+        (T49n2039) are Korean written in Chinese characters — their 71 print lines claim
+        bare oko (Old Korean, registry anchor, identity; script Han, the only script Old
+        Korean is attested in), annotated with the song's name; the Sŏdong yo's first
+        line also holds the narrative's opening words (annotated hyangchal_shared_line)"}
     dating: {posture: dated, note: "P104-1 (the aggressive-mining law's attributed-era grade, owner-ruled 2026-09-26): the header byline's dynasty seat
         (3,163 of 3,707 headers censused 2026-09-26) bands via period_bands.yml through
         MetadataDates :dynasty_band — precision `era`, an attributed translation-era claim,

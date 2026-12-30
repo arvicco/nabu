@@ -1,0 +1,14 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml.
+#
+# A documented TRIM of the CBETA Samguk yusa file (the held canonical tree
+# at xml-p5 commit dbdea41, "CBETA 2026.R2"), so adapter_test stays null:
+# the hyangchal test asserts the two kept sections only.
+source: hyangchal
+adapter_test:
+retrieved: 2026-12-30
+files:
+  - path: T49n2039-xu.xml
+    url: https://raw.githubusercontent.com/cbeta-org/xml-p5/dbdea41071e1e260ad84b72faefd4587333cf76d/T/T49/T49n2039.xml
+    whole: false
+    trim: teiHeader + the two body sections 處容郎 望海寺 (lb 0976b25..0976c29) and 武王 (lb 0979b17..0979c16) with juan 2's marks + the apparatus entries their anchors keep — 908 KB -> 45 KB; recipe in README.md
