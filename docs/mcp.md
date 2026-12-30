@@ -385,6 +385,18 @@ no `date`. A `sort: "date"` page keeps its own `date`, whose century is the
 lemma card's (the envelope over all the document's dated rows); the two
 differ only for a document dated by several rows.
 
+**Text quality.** A hit whose source's text is not edited carries
+`text_quality` — `transcribed`, `corrected-ocr`, `machine-read`, `raw-ocr`
+or `machine-translated` (the source's `text_quality:` in the registry,
+architecture §5, "Text quality"); an edited hit carries none. `quality`
+(comma-joined values) keeps the sources of those qualities and
+`min_quality` the sources at that rung or better on the ladder edited >
+transcribed > corrected-ocr > machine-read > raw-ocr > machine-translated
+— the command line's `--quality` and `--min-quality`, on the text, lemma,
+near, scan and count lanes (the other lanes refuse them). `nabu_concord`
+takes the same two and labels its rows alike; `nabu_show` states every
+record's `text_quality`, edited included.
+
 ### `nabu_show`
 
 Read the corpus by urn — the pristine edition text behind a search hit:

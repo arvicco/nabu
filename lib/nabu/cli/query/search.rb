@@ -423,6 +423,16 @@ module Nabu
       character filters and --morph without --lemma are not text searches
       over the index and refuse --tier.
 
+      TEXT QUALITY: every source states how its text came to be — edited,
+      transcribed, corrected-ocr, machine-read, raw-ocr or
+      machine-translated (`nabu status SOURCE` names it). A hit from a
+      source not edited ends its label line with it (· raw-ocr).
+      --quality edited,transcribed keeps those qualities; --min-quality
+      QUALITY keeps that rung and better (edited > transcribed >
+      corrected-ocr > machine-read > raw-ocr > machine-translated). Both
+      reach plain text search, --count, --scan, --near, --lemma and the
+      browse; the other lanes refuse them.
+
       FILTERED PAGES: the page is drawn from the best-ranked matches (or, for
       a very common term, a corpus-wide sample). When the filters
       (--place, --from/--to, --type, --license, …) leave that draw short, the

@@ -109,8 +109,11 @@ Words, a phrase in double quotes, or the start of a word with `*`, across
 every text held. Accents are optional (μηνιν finds μῆνιν). Narrow by
 language, source, years or one century, place, kind of text and the part
 of the library (the core, the default; the printed books of 1500–1800;
-or everything held); each hit names its work, date, source and licence,
-and opens in Read. Every word given must be in the passage; a hit names
+or everything held), and the quality of the text (any text; edited only;
+edited or hand-transcribed; everything but uncorrected OCR); each hit
+names its work, date, source and licence, a hit whose text is not edited
+its text quality too (`raw-ocr`, `transcribed` and the like), and opens
+in Read. Every word given must be in the passage; a hit names
 the words that stand beyond the lines it shows.
 
 Beside the box, choose *the words* or *every form of a lemma* (pietas
@@ -290,7 +293,7 @@ source above the lines; order them by the word before or after; page
 through them; save the shown lines as a file with each line's address,
 date, source and licence. The filters are the Search screen's, for a
 word and a lemma alike — language, source, years, century, place, kind
-of text and part of the library — and a click on a line's language,
+of text, part of the library and quality of the text — and a click on a line's language,
 date, kind or place label narrows the lines to it.
 
 The **Language** box (here and on Search) takes a language code such as

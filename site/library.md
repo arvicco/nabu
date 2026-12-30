@@ -130,6 +130,24 @@ The print tier's sources:
 | {{ row.name }} (`{{ slug }}`) | {{ row.documents_display }} | {{ row.passages_display }} |
 {% endfor %}
 
+## Text quality
+
+Every source also states how its text came to be. **Edited** text was
+established by an editor or a project: an edition, a curated database,
+an annotated corpus. **Transcribed** text was keyed by hand from the
+print or the manuscript. **Corrected OCR** is machine-read print or
+handwriting that its publisher corrected; **raw OCR** is the engine's
+reading as it came, with its misreadings (the long s read as f, ornament
+read as letters); **machine-read** text was read from the scans by a
+language model; **machine-translated** text is a machine's translation.
+A source holding more than one kind is labelled by the kind that makes
+up most of it. A search result whose text is not edited carries its
+label, and every search and concordance can keep only the qualities
+asked for (`--quality edited,transcribed`, or `--min-quality
+transcribed` for that rung and better). The mass-digitised print
+collections of the print tier are mostly raw OCR; the core is mostly
+edited and transcribed text.
+
 ## Classical Greek literature
 
 The Perseus Digital Library's canonical-greekLit collection: Homer, Hesiod,

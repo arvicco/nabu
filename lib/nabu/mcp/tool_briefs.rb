@@ -51,6 +51,8 @@ module Nabu
       FACETS = "{facet: pattern}, all must hold (e.g. {\"genre\": \"hymn%\"})."
       LECT = "Lect id; matches it and every lect under it (lat matches lat:med)."
       LOANS = "Words borrowed from this code (grc, hbo, arc, lat, egy)."
+      QUALITY = "Text quality kept, e.g. \"edited,transcribed\" (no raw-ocr, machine-read)."
+      MIN_QUALITY = "Keep this text quality or better."
       RESTRICTED = "Also serve private/restricted texts; only when the requester will honour the restriction."
       LEMMA_TIER = "gold or silver; `tier` gold/silver is its old name, read for one release."
 
@@ -101,6 +103,7 @@ module Nabu
             count: "Return the exact total under the filters instead of a page.",
             by_work: "One hit per passage held; copies listed in also_held_in.",
             tier: "Every lane reads core by default; print = the printed books of 1500–1800; all = both.",
+            quality: QUALITY, min_quality: MIN_QUALITY,
             sort: "With lemma: \"date\" serves the oldest attestations first.",
             limit: "Hits returned.",
             offset: "Hits to skip first (the next page).",
@@ -146,6 +149,7 @@ module Nabu
             fold: "Fold Ugaritic consonant marks.",
             sense: "One word sense (id or name) instead of query.",
             tier: "Lines and total from core by default; print = the printed books of 1500–1800; all = both.",
+            quality: QUALITY, min_quality: MIN_QUALITY,
             sort: "left1/left2/right1/right2 (word before/after the keyword), date or source.",
             sample: "Draw this many rows at random.",
             seed: "The sample's seed.",
