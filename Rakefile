@@ -478,6 +478,30 @@ namespace :stamps do
       abort e.message
     end
   end
+
+  # The EXACT sibling (Nabu::Ops::StampDiff): for fingerprint-bookkeeping
+  # changes since the last full rebuild. A stamp is rewritten only when the
+  # base commit's own code reproduces the stored stamp AND the running
+  # formula finds every file the source depends on byte-identical at the
+  # base and now (and the index code too); everything else stays dirty,
+  # named. Parses nothing. Base: the argument, else the code revision the
+  # last completed full rebuild recorded. DRY_RUN=1 prints the verdicts and
+  # writes nothing; the real run refuses beside any other library writer.
+  desc "Rebless stamps whose only drift is the fingerprint formula, proven against the base commit (DRY_RUN=1)"
+  task :rebless_by_diff, [:base] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    $stdout.sync = true
+    config = Nabu::Config.load
+    registry = Nabu::SourceRegistry.load(config.sources_path)
+    begin
+      Nabu::Ops::StampDiff.new(config: config, registry: registry)
+                          .run(base: args[:base], dry_run: ENV["DRY_RUN"] == "1")
+    rescue Nabu::Error => e
+      abort e.message
+    end
+  end
 end
 
 # The inspected-object text instrument (Nabu::Ops::InspectTextScrub): live

@@ -503,6 +503,17 @@ rows (`holdings.inside`, `passages_inside`).
   aside. `rake rebuild:replay_findings` names, from the catalogue's own
   journal, what the latest rebuild's replays quarantined before replays
   kept their findings (`DRY_RUN=1` writes nothing).
+- **An incremental rebuild is no longer priced as a full one after a
+  bookkeeping change.** The derivation fingerprint no longer counts its
+  own file, the reader-side and check code (the text-quality label, the
+  tier list, the `nabu server` screens, the inspected-text detector, the
+  run recorder), or the Wiktionary family's code list in what every
+  source depends on. `rake stamps:rebless_by_diff` rewrites the stamps
+  whose only drift is such a change. Per source, it proves that the stored
+  stamp is the last full rebuild's own and that every file the source
+  depends on is byte-identical since that commit. It parses nothing and
+  names every source it leaves dirty. `DRY_RUN=1` prints the table and
+  writes nothing.
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
   `start`, `stop`, `price KIND SCOPE`, `roster`, `others`, `reconcile`)
   with a card per run under `local/runs/`; `runs start sync SLUG` for a

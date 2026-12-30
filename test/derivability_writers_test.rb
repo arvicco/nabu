@@ -142,6 +142,10 @@ class DerivabilityWritersTest < Minitest::Test
   # db/git_identities.json (tmp+rename): the census-keyed memo of embedded
   # git repos' identity tokens — the same DERIVED law kind (a miss pays the
   # full git call).
+  # ops/stamp_diff (`rake stamps:rebless_by_diff`) writes only inside its
+  # own Dir.mktmpdir: the base trees `git archive` extracts and the running
+  # formula file copied into one of them, removed with the directory — no
+  # persistent file. Its stamps go through Store::DerivationStamp.
   # same way — the burman_concordance law kind. The P116-3 Slavic
   # wikisource family base (slavic_wikisource) writes page envelopes
   # (tmp+rename) + its .<slug>-fetch.json pin into canonical/<slug>/
@@ -643,7 +647,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/ops/skill_pack.rb nabu/ops/outreach_probe.rb nabu/ops/proof_cadence.rb
     nabu/ops/drill.rb nabu/ops/trickle.rb nabu/ops/run_cards.rb nabu/ops/run_approvals.rb
     nabu/ops/run_request_migration.rb nabu/ops/settings_line.rb
-    nabu/ops/crawl_positions.rb
+    nabu/ops/crawl_positions.rb nabu/ops/stamp_diff.rb
     nabu/data_build/runner.rb nabu/data_build/sources_bib.rb
     nabu/data_build/places_lpf_builder.rb nabu/data_build/readme_index.rb
     nabu/fixture_sentinel.rb nabu/local_migration.rb
@@ -737,9 +741,11 @@ class DerivabilityWritersTest < Minitest::Test
   # names one crawl source's card files for a scoped copy.
   # cli/query/cite (the changelog command) only reads: under a failed
   # sync it names the error class and the log of the card that ran it.
+  # ops/stamp_diff only reads: the live cards join the rebuild preflight's
+  # writer census its real run refuses beside.
   RUN_CARD_WRITERS = %w[nabu/cli/admin.rb nabu/ops/long_runs.rb nabu/ops/trickle.rb].freeze
   RUN_CARD_READERS = %w[nabu/cli/query/cite.rb nabu/cli/runs.rb nabu/cli/sync.rb nabu/ops/run_approvals.rb
-                        nabu/ops/run_request_migration.rb nabu/ops/run_roster.rb].freeze
+                        nabu/ops/run_request_migration.rb nabu/ops/run_roster.rb nabu/ops/stamp_diff.rb].freeze
   RUN_CARD_TRANSFER = %w[nabu/ops/reconstruction/carry.rb].freeze
 
   def test_run_cards_write_only_through_their_gateway
