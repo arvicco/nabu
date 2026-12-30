@@ -707,6 +707,27 @@ class DerivationFingerprintTest < Minitest::Test
     end
   end
 
+  # -- reader-side and bookkeeping files out of the core -------------------
+
+  # The fingerprint computes stamps and derives no row. A membership edit
+  # (a file carved out or let back in) moves the shared-core digest by
+  # itself — the token list changes — so the file need not digest itself;
+  # while it did, every edit to its lists (a builder file named, a reason
+  # written) dirtied every source's stamp.
+  def test_the_fingerprint_does_not_digest_itself
+    assert computer.send(:excluded?, File.join(Nabu::DerivationFingerprint::LIB_DIR, "derivation_fingerprint.rb"))
+  end
+
+  def test_a_membership_edit_moves_the_shared_core_digest_by_itself
+    before = computer.send(:shared_core_digest)
+    carved = Nabu::DerivationFingerprint.new(config: config)
+    original = carved.method(:excluded?)
+    carved.define_singleton_method(:excluded?) do |file|
+      file.end_with?("/store/loader.rb") || original.call(file)
+    end
+    refute_equal before, carved.send(:shared_core_digest)
+  end
+
   def with_changed_index_file(basename)
     singleton = Nabu::DerivationFingerprint.singleton_class
     original = Nabu::DerivationFingerprint.method(:index_file_digest)
@@ -785,6 +806,15 @@ class DerivationFingerprintTest < Minitest::Test
     Nabu::SourceRegistry::Entry.new(
       slug: slug, adapter_class_name: adapter, wired: true, sync_policy: "manual", **flags
     )
+  end
+
+  # The shared-core files (relative to lib/nabu/) whose CODE lines match
+  # +pattern+.
+  def core_code_naming(pattern)
+    lib = Nabu::DerivationFingerprint::LIB_DIR
+    core = Dir[File.join(lib, "**", "*.rb")].reject { |file| computer.send(:excluded?, file) }
+    naming = core.select { |file| File.read(file).lines.grep_v(/\A\s*#/).join.match?(pattern) }
+    naming.map { |file| file.delete_prefix("#{lib}/") }
   end
 
   def identity(dir, materialized: [])

@@ -253,6 +253,15 @@ module Nabu
     # whether a fetch asks again) brings canonical bytes, which the
     # canonical identity covers; it shapes no parsed row
     # (derivation_fingerprint_test pins that no core file names the rule).
+    #
+    # This file itself is out: it computes stamps and derives no row. Every
+    # edit to its lists that changes what is digested (a file carved out, a
+    # file let back in) changes the token list and so moves the digest by
+    # itself, and a formula change moves the stamps it computes; digesting
+    # its own bytes on top only made every list edit — a builder file named,
+    # a reason written down — dirty every source in the library (the
+    # December 2026 specimen: one builder-side entry priced the next
+    # incremental as a full replay).
     EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
       store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
@@ -276,6 +285,7 @@ module Nabu
       data_build.rb export.rb
       normalize.rb
       hani.rb jpn.rb xct.rb
+      derivation_fingerprint.rb
     ]).freeze
 
     # Config DATA read at parse time (input 5's second half): project-root-
