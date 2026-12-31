@@ -222,6 +222,17 @@ licence), and every screen prints the equivalent `nabu` command.
   "Of Mans First Disobedience" --tier print` in 1.5 s (3.0 s), "the
   quality of mercy is not strained" in 1.7 s of ranking where it took
   5.9 s. The order is the index's, score for score.
+- **A text held twice answers a search once.** The Classical Tibetan
+  treebank re-holds four SOAS Tibetan texts at sentence grain, and seven
+  texts of the parsed Old and Middle French corpus stand on the same
+  print edition as the BFM's (Roland, Marie de France's lais, Clari,
+  Aucassin et Nicolette, the Agnes and Eustace lives, Commynes): both
+  holdings answered every search. Now, on the command line and for the
+  assistant, a document its own record declares the same edition as
+  another gives way on a page where that one has hits, with a note
+  naming it and the `--source` that lists it ("Rollant" in Old French:
+  17 hits left out). A record that names a different edition (Yvain,
+  Alexis, the Quinze joies) is a second witness, and both stay.
 
 ### Searching
 

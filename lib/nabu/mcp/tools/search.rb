@@ -601,6 +601,10 @@ module Nabu
         # rule on a lane that reads no catalogue)
         admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
         results = results.select(&admit) if admit
+        # A document declared the same text as one answering on the page
+        # gives way to it (Query::DeclaredTwins; the CLI's plain path).
+        twins = (Query::DeclaredTwins.fold(catalog, results) if plain)
+        results = twins.results if twins
         ordered = precedence && (rank_note.nil? || searcher.phrase_lead)
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
                                                          fulltext: fulltext, limit: offset + limit,
@@ -624,6 +628,7 @@ module Nabu
                                       meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
                                       place_note: place_note, groups: groups, precedence: moved,
                                       date_note: date_note, form_of: form_of, left_out: left_out,
+                                      twin_note: twins && Query::DeclaredTwins.note(twins.folds),
                                       tier: tier_record(tier_scope, searcher, short: results.size < limit,
                                                                               source: source, catalog: catalog,
                                                                               probe: lane_probe(mode, term, near,
@@ -1641,7 +1646,7 @@ module Nabu
 
       def render_search(results, limit:, catalog:, incomplete: nil, rank_note: nil, meter_note: nil,
                         word_grain: nil, word_grain_note: nil, place_note: nil, groups: nil, precedence: false,
-                        date_note: nil, form_of: nil, left_out: nil, tier: nil)
+                        date_note: nil, form_of: nil, left_out: nil, tier: nil, twin_note: nil)
         # P54-4, present-only keys (additive to the frozen shape): word_grain
         # marks a page the Tibetan word-grain filter actually thinned
         # (filtered-out hits are simply absent); word_grain_note mirrors the
@@ -1690,6 +1695,7 @@ module Nabu
         note = "#{note} — #{date_note}" if date_note
         note = "#{note} — #{incomplete}" if incomplete
         note = "#{note} — #{Query::Precedence::SEARCH_NOTE}" if precedence
+        note = "#{note} — #{twin_note}" if twin_note
         note = "#{note} — #{BY_WORK_NOTE}" if groups
         tier_clauses.each { |clause| note = "#{note} — #{clause}" }
         folded = groups.to_a.to_h { |group| [group.hit.urn, group.others.map(&:urn)] }

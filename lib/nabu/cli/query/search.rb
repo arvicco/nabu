@@ -27,6 +27,13 @@ module Nabu
       applied to --exact/--word or a page too common to rank. --by-work then
       folds copies of one passage held in several sources onto one line.
 
+      A TEXT HELD TWICE answers once: a document whose own record says it
+      is the same edition as another held document (Classical Tibetan's
+      four SOAS texts, the MCVF texts whose print edition is the BFM's)
+      leaves the page where that document has hits, and a note names it
+      and the --source that lists it. A record that names a different
+      edition is a second witness and stays.
+
       EXACT (--exact): glyph-literal match — the query must appear in the
       passage's stored text exactly as typed (NFC-normalized, but nothing
       else: no diacritic strip, no case fold, no reform fold). Use it to tell a
@@ -863,6 +870,10 @@ module Nabu
           results = Nabu::Query::Precedence.page_order(results, query: query, lang: options[:lang], catalog: catalog,
                                                                 copies: copies, searcher: searcher)
         end
+        # A document declared the same text as one answering on the page
+        # gives way to it (Query::DeclaredTwins).
+        twins = Nabu::Query::DeclaredTwins.fold(catalog, results)
+        results = twins.results
         groups = by_work_groups(catalog, copies, results, limit) if options[:by_work]
         results = groups ? groups.map(&:hit) : results.first(limit)
         results = searcher.with_snippets(results) if deferred
@@ -872,7 +883,8 @@ module Nabu
                                       meter_note: searcher.meter_note, words_note: searcher.words_note,
                                       place_note: searcher.place_note, groups: groups,
                                       precedence: results.first&.urn != ranked.first&.urn, catalog: catalog,
-                                      tier_label: (searcher.tier_scope.label if registry.tier_slugs("print").any?))
+                                      tier_label: (searcher.tier_scope.label if registry.tier_slugs("print").any?),
+                                      twin_note: Nabu::Query::DeclaredTwins.note(twins.folds))
         say "note: #{searcher.consonant_note}" if searcher.consonant_note
         print_tier_pointer(searcher, registry, short: results.size < limit)
         say_quality_kept
@@ -1640,7 +1652,7 @@ module Nabu
                                exact: false, word: false, proximity: false, rank_note: nil,
                                browse: false, from: nil, to: nil, place: nil, within: nil,
                                meter_note: nil, words_note: nil, place_note: nil, groups: nil, precedence: false,
-                               catalog: nil, tier_label: nil)
+                               catalog: nil, tier_label: nil, twin_note: nil)
         if results.empty?
           say tier_label ? "no matches in #{tier_label}" : "no matches"
           # Empty-under-filter honesty (P35): --exact/--word suppressed the folded
@@ -1695,6 +1707,7 @@ module Nabu
         say "note: #{place_note}" if place_note
         say "note: #{incomplete}" if incomplete
         say "note: #{Nabu::Query::Precedence::SEARCH_NOTE}" if precedence
+        say "note: #{twin_note}" if twin_note
         say "searched #{tier_label}" if tier_label
         print_by_work_note(groups) if groups
         print_search_credits(results)
