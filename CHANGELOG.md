@@ -507,6 +507,9 @@ licence), and every screen prints the equivalent `nabu` command.
   the open hits behind them, on the text, scan, proximity, lemma,
   fragment, translation, annotation and gloss-line lanes (an Old English
   `cyning` asked for 20 hits had answered 5).
+- `etym` and `nabu_etym` read the list of languages the crosswalk covers
+  only on a total miss: a word the dictionary shelf answers no longer
+  walks every reflex row first (seconds on a first read).
 - The server's search route takes the exact and whole-word filters:
   it asked for a total beside them, which the tool refuses, so every
   such query failed.

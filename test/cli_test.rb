@@ -941,6 +941,21 @@ class CLITest < Minitest::Test
   # entries in the define house format (print_define_entry — zero renderer
   # divergence) under an honest header. The folded headword carries the
   # dictionary's verbatim trailing comma (сига́ть,) — the fold must reach it.
+  # The list of languages the crosswalk covers is printed only on a total
+  # miss, and reading it walks every reflex row: a fallback the dictionary
+  # shelf answers must not read it (the card's cold first read cost seconds).
+  def test_etym_fallback_answered_by_the_shelf_does_not_list_the_crosswalk_languages
+    original = Nabu::Query::Etym.instance_method(:crosswalk_shelves)
+    Nabu::Query::Etym.define_method(:crosswalk_shelves) { raise "the crosswalk's languages were read" }
+    with_starling_shelf do |config|
+      out, _err, status = with_config(config) { run_cli(%w[etym сигать]) }
+      assert_nil status
+      assert_match(/the dictionary shelf holds:/, out)
+    end
+  ensure
+    Nabu::Query::Etym.define_method(:crosswalk_shelves, original)
+  end
+
   def test_etym_falls_back_to_the_dictionary_shelf_on_a_crosswalk_miss
     with_starling_shelf do |config|
       out, _err, status = with_config(config) { run_cli(%w[etym сигать]) }
