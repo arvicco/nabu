@@ -73,6 +73,7 @@ module Nabu
       # digest per code file, each lane only the files that shape its rows.
       VERSION = "v2"
 
+      # const: a file list by design, not a census of the library.
       # The code whose change re-shapes every lane's rows (digested into
       # each lane's identity): the build and row layout (form_table_rows.rb,
       # never this file — the lookups, hints and build driver here shape no
