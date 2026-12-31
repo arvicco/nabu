@@ -332,6 +332,11 @@ licence), and every screen prints the equivalent `nabu` command.
   word of its own language only: `etym ཆོས` no longer offers the Kiranti
   chös- "hot" and the Nocte chŏs "fat". Typed in Latin letters, every
   spelling is asked as before.
+- **A joined lemma is no longer offered as a word's lemma.** The
+  Referenzkorpus Altdeutsch annotates some tokens with several lemmas
+  joined by ¦; `lemma est --lang lat` listed "edere¦esse" and
+  "wesan¦sin" among the lemmas est is a form of. They are now set aside
+  and named in the "set aside as noise" line.
 - `nabu define` gains `--root ROOT` (Buckwalter, DMG or Arabic script),
   `--dictionary SLUG`, `--meaning WORD --lang L`, dictionary aliases
   ("L&S", "Monier-Williams"; "BDB" means the full lexicon), entries

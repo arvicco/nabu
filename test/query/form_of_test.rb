@@ -89,6 +89,21 @@ module Query
       end
     end
 
+    # The Referenzkorpus Altdeutsch annotates some tokens with several
+    # lemmas joined by ¦ ("edere¦esse" for a Latin est): that is no lemma
+    # a reader can look up, so it is not offered as one; the answer names
+    # it among what it set aside.
+    def test_a_joined_lemma_is_not_offered_as_a_candidate
+      with_corpus do |catalog, fulltext|
+        result = form_of(catalog, fulltext).run("est", language: "lat")
+        assert_equal %w[sum], result.candidates.map(&:lemma)
+        note = result.notes.find { |line| line.start_with?("set aside") }
+        refute_nil note
+        assert_match(/edere¦esse \(several lemmas joined, 1 passage\)/, note)
+        assert_equal %w[sum], form_of(catalog, fulltext).run("est").candidates.map(&:lemma)
+      end
+    end
+
     def test_without_a_language_the_lemmas_are_grouped_by_language
       with_corpus do |catalog, fulltext|
         groups = form_of(catalog, fulltext).run("tulit").by_language
@@ -270,6 +285,9 @@ module Query
       passage(document(silver, "urn:s:xct", language: "xct"), 1, [%w[ཆོས ཆོས]], language: "xct")
       passage(document(silver, "urn:s:xct2", language: "xct"), 1, [%w[ཅོས ཆོས]], language: "xct")
       passage(document(gold, "urn:t:goh", language: "goh"), 1, [%w[kiosan chos]], language: "goh")
+      # ReA's joined lemma: one token annotated with two lemmas at once.
+      (1..2).each { |n| passage(document(gold, "urn:t:sum#{n}"), 1, [%w[sum est]]) }
+      passage(document(gold, "urn:t:rea"), 1, [%w[edere¦esse est]])
     end
 
     def document(source, urn, language: "lat")
