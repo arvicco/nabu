@@ -318,6 +318,14 @@ licence), and every screen prints the equivalent `nabu` command.
   the held texts, oldest first, with a coverage line (LSJ and Lewis &
   Short attach citations to senses; on a sample, 87% of LSJ's citations
   and 63% of Lewis & Short's resolve).
+- **Josephus and Gellius citations no longer open the wrong passage.**
+  LSJ cites Josephus by Whiston's chapter and section ("J. AJ 8.13.2")
+  while the held editions number Niese's sections through the book, so
+  such a citation now stays unresolved instead of opening section 2 of
+  book 8. Lewis & Short's "Gell. 7, 17, 10" opens chapter 7.17, not
+  7.10, where the Latin edition lacks the section. No citation whose
+  section number is below its chapter's is read as a section counted
+  through the book.
 - `nabu define` gains `--root ROOT` (Buckwalter, DMG or Arabic script),
   `--dictionary SLUG`, `--meaning WORD --lang L`, dictionary aliases
   ("L&S", "Monier-Williams"; "BDB" means the full lexicon), entries
