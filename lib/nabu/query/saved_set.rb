@@ -80,8 +80,18 @@ module Nabu
       # The command as a reader types it: +flags+ is a list of argv pieces
       # per option (["--limit", "5"], ["--gold-only"]).
       def command_line(command, arguments, flags)
-        ["nabu", command, *Array(arguments).map { |arg| quote(arg) },
-         *flags.map { |piece| piece.map { |arg| quote(arg) }.join(" ") }].join(" ")
+        ["nabu", *argv(command, arguments, flags).map { |arg| quote(arg) }].join(" ")
+      end
+
+      # The command's argv: the arguments, then the options — or, when an
+      # argument starts with "-" (a query typed after "--"), the options,
+      # "--", then the arguments, so the argument is not read as an option.
+      def argv(command, arguments, flags)
+        arguments = Array(arguments).map(&:to_s)
+        options = flags.flatten.map(&:to_s)
+        return [command, *arguments, *options] unless arguments.any? { |arg| arg.start_with?("-") }
+
+        [command, *options, "--", *arguments]
       end
 
       def quote(arg)

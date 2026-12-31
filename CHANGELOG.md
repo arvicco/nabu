@@ -247,7 +247,8 @@ licence), and every screen prints the equivalent `nabu` command.
   `--by-work`, `--gloss`, `--loans CODE`, `--date-basis attributed`,
   `--translations` (also searches translations held as sibling editions
   and returns the original passage), `--signset`, and `--save NAME` with
-  `nabu rerun NAME` for saved result sets.
+  `nabu rerun NAME` for saved result sets (a query that starts with "-",
+  typed after `--`, is rerun and cited after `--` too).
 - **The token query.** `search --tokens PATTERN --lang L` (or `--source`)
   asks the annotated texts word by word in the bracket notation of CQP and
   Sketch Engine: `--tokens '[pos="ADP"] [case="dat" & number="pl"]' --lang
