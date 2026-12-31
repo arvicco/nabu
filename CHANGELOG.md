@@ -136,7 +136,9 @@ licence), and every screen prints the equivalent `nabu` command.
   withheld with a line saying why. The concordance's lines and its tally
   of the lines read follow the same rule: a line of such a document shows
   "not placed in a century" instead of a century, so one answer never
-  places a document both nowhere and in its first century.
+  places a document both nowhere and in its first century. In
+  `nabu server` the row closes the tables by century on the Statistics,
+  Vocabulary and Search screens alike.
 - **Restored text is shown as restored.** An editor's restorations print
   in Leiden brackets wherever a passage is read — `show`, search hits,
   concordance lines and the assistant tools: letters supplied where the

@@ -153,7 +153,9 @@ Two choices beside the box change what is asked and what is shown:
   *by century* gives, for the words typed, the dated documents that hold
   them century by century and — for one word or a prefix — the matching
   words and their rate per million words of that century, with a bar for
-  each (`nabu vocab --by-century`, the command shown under the table). It
+  each (`nabu vocab --by-century`, the command shown under the table).
+  Documents counted in no century close the table in a row of their own,
+  *not placed in a century*, with a line saying why. It
   takes the language, years, century, place and part of the library; a
   lemma's centuries are on the Lemma screen, which the page links to.
 
@@ -908,7 +910,10 @@ that saves it as a tab-separated file, built in the page.
   (`oxyrhynch%`) and the part of the library narrow it. A document counts
   in the century of its earliest year; undated documents are not
   counted, and the screen says how many dated documents span more than
-  one century. A word opens its lines in the Concordance.
+  one century. Documents counted in no century close the table in a row
+  of their own, *not placed in a century*, with a line saying why, and
+  the saved table carries that row too. A word opens its lines in the
+  Concordance.
 - **Word senses** (`bin/nabu sense TERM`). The passages whose words are
   annotated with a numbered word sense — the Digital Corpus of
   Sanskrit's words cite the senses of its sense list. Type a sense's

@@ -365,6 +365,28 @@ module UI
       assert_includes klass.fetch("links").map { |l| l.fetch("href") }, "#source?slug=oracc"
     end
 
+    # A document dated across more than two centuries is counted in none:
+    # both tables by century close on its row, as the Statistics screen's
+    # does, and say why.
+    def test_the_tables_by_century_draw_the_row_not_placed
+      perseus = Nabu::Store::Source.first(slug: "perseus-latin")
+      wide = document(perseus, "urn:nabu:perseus-latin:wide", "lat", "arma per saecula")
+      @catalog[:document_axes].insert(document_id: wide.id, not_before: -100, not_after: 300,
+                                      date_class: "composition", axis_source: "test")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      out = drawn("search" => ["search?q=arma&show=century&lang=lat",
+                               { "concord" => { "query" => "arma", "lang" => "lat", "by_century" => true,
+                                                "limit" => 1 } }],
+                  "vocab" => ["vocab?mode=century&q=arma&lang=lat",
+                              { "dated" => { "lang" => "lat", "query" => "arma" } }])
+
+      %w[search vocab].each do |screen|
+        text = out.fetch(screen).fetch("text")
+        assert_includes text, "not placed in a century", "#{screen}: the row of documents counted in no century"
+        assert_includes text, "Not placed in a century: a range over two centuries", "#{screen}: and why"
+      end
+    end
+
     # The Vocabulary screen's By century tab: `nabu vocab --by-century`
     # through the dated route, the dated library with no word, a word
     # across it with one; the command shown is the vocabulary command's.
