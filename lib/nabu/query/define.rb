@@ -1252,8 +1252,10 @@ module Nabu
                  else
                    shelf.resolver(LIGRE_LANGUAGE).tap do |table|
                      state = table ? :fresh : shelf.status(LIGRE_LANGUAGE)
-                     @hints << FormTables.unbuilt_skip_hint(LIGRE_LANGUAGE, state) unless %i[fresh
-                                                                                             no_source].include?(state)
+                     unless %i[fresh no_source].include?(state)
+                       @hints << FormTables.unbuilt_skip_hint(LIGRE_LANGUAGE, state,
+                                                              moved: shelf.moved(LIGRE_LANGUAGE))
+                     end
                    end
                  end
       end
@@ -1278,7 +1280,7 @@ module Nabu
         return table if table
 
         loaded = shelf.fallback(lane)
-        @hints << FormTables.fallback_hint(lane, shelf.status(lane)) if loaded
+        @hints << FormTables.fallback_hint(lane, shelf.status(lane), moved: shelf.moved(lane)) if loaded
         loaded
       end
 

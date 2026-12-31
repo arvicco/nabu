@@ -337,6 +337,14 @@ licence), and every screen prints the equivalent `nabu` command.
   joined by ¦; `lemma est --lang lat` listed "edere¦esse" and
   "wesan¦sin" among the lemmas est is a form of. They are now set aside
   and named in the "set aside as noise" line.
+- **`define`'s form tables go stale less often, and say why.** Each
+  precompiled form table (Sanskrit, Latin, Tibetan verbs, Greek) now
+  goes stale only when the code that shapes its own rows changes — the
+  fold rules, the table's build, or its own resolver — not when the
+  lookup code beside it does, nor another table's resolver. A stale
+  table's note names what moved ("is stale (normalize.rb moved since
+  it was built)"). Tables built before this change read as stale once;
+  `bundle exec rake builders:form_tables` rebuilds them (about 25 s).
 - `nabu define` gains `--root ROOT` (Buckwalter, DMG or Arabic script),
   `--dictionary SLUG`, `--meaning WORD --lang L`, dictionary aliases
   ("L&S", "Monier-Williams"; "BDB" means the full lexicon), entries

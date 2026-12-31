@@ -4369,11 +4369,17 @@ word in Latin letters, about 0.4 s a parse) — are also precompiled
 is one indexed read instead of a whole-file parse. The file
 is derived (f(canonical) only — no catalog read, no migration) and
 self-stamped: each lane's meta row records the derivation version, a
-digest of the shaping code (the builder, the three resolvers, `normalize.rb`)
-and the source file's size and modification time, and a reader serves a
-lane only while that identity matches the live one. An absent or stale
-lane falls back to the whole-file resolver and the card says so in one
-line (`note: … bundle exec rake builders:form_tables builds it`). Builds
+named digest of each code file that shapes that lane's rows (the build
+and row layout in `query/form_table_rows.rb`, `normalize.rb` with the
+script modules it requires, and the lane's own resolver — not the
+reader's lookups and hints in `query/form_tables.rb`, so a merge
+touching only those stales nothing) and the source file's size and
+modification time, and a reader serves a lane only while that identity
+matches the live one. An absent or stale lane falls back to the
+whole-file resolver and the card says so in one line, naming for a
+stale lane what moved (`note: the Latin form table (LiLa) is stale
+(normalize.rb moved since it was built) — … bundle exec rake
+builders:form_tables builds it`). Builds
 run where their inputs move: the close of both rebuild flavors
 (`Ops::RebuildEntry.form_tables!`), `builders:refresh` (stage "form
 tables"), `rake builders:form_tables[force]` alone, and the post-sync hook

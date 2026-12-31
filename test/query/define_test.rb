@@ -1159,6 +1159,23 @@ module Query
       end
     end
 
+    # A stale table says which file moved since it was built, so the
+    # reader knows whether a merge or a sync made it so.
+    def test_a_stale_table_names_what_moved
+      make_lat_entry("eclipsans")
+      with_form_table_shelf(built: true) do |shelf|
+        Nabu::Query::FormTables.with_db(shelf.path) do |db|
+          db[Nabu::Query::FormTables::META].each do |row|
+            db[Nabu::Query::FormTables::META].where(lane: row[:lane])
+                                             .update(identity: row[:identity].sub(/(?<=lila\.rb=)\h+/, "0" * 12))
+          end
+        end
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("eclypsans")
+        assert_equal ["eclypsans → eclipsans"], lookup.entries.map(&:via_lila)
+        assert_includes lookup.hints, Nabu::Query::FormTables.fallback_hint("lat", :stale, moved: ["lila.rb"])
+      end
+    end
+
     # A miss names the fallback it paid for, too.
     def test_a_miss_through_an_unbuilt_table_carries_the_hint
       with_form_table_shelf(built: false) do |shelf|
