@@ -558,6 +558,15 @@ rows (`holdings.inside`, `passages_inside`).
   where the run dropped its rows (the index re-derived whole, or a
   replayed source carrying that language) and says the others are kept.
   An absent or empty shelf costs one line.
+- **A rebuild refused for disk says when readers are the cause.** When
+  `nabu server` or `nabu mcp` processes hold the old catalog and
+  full-text files open, so that deleting them would free too little, the
+  refusal names each process (pid, command, how much it holds), says how
+  much space is available once they stop, and gives the one command that
+  frees it: `nabu rebuild --stop-readers`, which stops the library's own
+  readers and then rebuilds. At a terminal a plain `nabu rebuild` asks
+  once and takes one key. Any other process holding the files is only
+  named, with `kill PID` as the remedy.
 - **A rebuild's replay is in the changelog.** `nabu changelog SOURCE`
   lists each replay of the source by a rebuild ("rebuild replay: 9079
   re-read, 27 quarantined") beside its syncs, with what it quarantined

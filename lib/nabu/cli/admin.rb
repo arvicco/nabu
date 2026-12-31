@@ -4,6 +4,7 @@
 # backup, mcp. Carved out of lib/nabu/cli.rb, the registry that loads it.
 require "English"
 require_relative "../ops/rebuild_preflight"
+require_relative "../ops/reader_stop"
 require_relative "../ops/rebuild_census"
 require_relative "../ops/fulltext_narration"
 require_relative "../ops/trickle"
@@ -23,6 +24,14 @@ module Nabu
       attr_writer :rebuild_preflight_seams
 
       def rebuild_preflight_seams = @rebuild_preflight_seams || {}
+
+      # Ops::ReaderStop collaborators (+kill:+ / +alive:+ / +sleeper:+ /
+      # +wait:+) for the rebuild's stop of the library's own readers, and
+      # the one-key question (+ask:+, a callable taking the question).
+      # Empty in production; the suite fakes the signal and the probe.
+      attr_writer :reader_stop_seams
+
+      def reader_stop_seams = @reader_stop_seams || {}
     end
 
     # The full rebuild's quiet tick (IndexWatcher +quiet_every+): a named
@@ -83,6 +92,10 @@ module Nabu
     option :deadline, type: :numeric, banner: "MINUTES",
                       desc: "Arm the index watcher's kill at MINUTES (default: heartbeats only — " \
                             "a rebuild is never killed on a backward-looking estimate)"
+    option :stop_readers, type: :boolean, default: false,
+                          desc: "When the library's own reader servers (nabu server, nabu mcp) pin the " \
+                                "files the rebuild drops and the disk is short for that alone, stop them " \
+                                "first without asking (at a terminal the rebuild otherwise asks once)"
     def rebuild
       config = Nabu::Config.load
       parse_workers = rebuild_parse_workers(config)
@@ -115,6 +128,7 @@ module Nabu
         Nabu::Ops::RebuildPreflight.render(preflight).each { |line| say line }
         say silver_plan_line(config, silver)
       else
+        preflight = stop_pinning_readers(preflight) { rebuild_preflight(config, plan, silver: silver) }
         run_full_rebuild(config, rebuilder, preflight, silver)
       end
     rescue Nabu::CatalogBusyError => e
@@ -600,6 +614,31 @@ module Nabu
                                         **self.class.rebuild_preflight_seams).report
       ensure
         ledger&.disconnect
+      end
+
+      # The library's own reader servers pinning the files the drop would
+      # free, when their exit alone clears the run (Report#readers_to_stop):
+      # stopped on --stop-readers, or on a "y" to one question at a
+      # terminal; then the preflight is read again (the block) and that
+      # reading governs. With no flag and no terminal nothing is stopped —
+      # the refusal names the readers and the command. A foreign holder is
+      # never stopped (the preflight offers only the library's readers).
+      def stop_pinning_readers(preflight)
+        readers = preflight.readers_to_stop
+        return preflight if readers.empty?
+
+        seams = self.class.reader_stop_seams
+        names = readers.map(&:label).join(" and ")
+        unless options[:stop_readers]
+          ask = seams.fetch(:ask) { Nabu::Ops::ReaderStop.method(:ask_one_key) }
+          return preflight unless ask.call("The disk is short only because #{names} pin the files the " \
+                                           "rebuild drops. Stop them now and rebuild?")
+        end
+        result = Nabu::Ops::ReaderStop.stop!(readers.map(&:pid), **seams.except(:ask))
+        result.stopped.each { |pid| say "stopped pid #{pid} — restart it after the rebuild" }
+        result.survivors.each { |pid| say "pid #{pid} did not exit within #{Nabu::Ops::ReaderStop::WAIT}s", :yellow }
+        result.refused.each { |pid| say "pid #{pid} could not be signalled (another user's process)", :yellow }
+        yield
       end
 
       # The real full run: its own flushed log first (Ops::RunLog — the

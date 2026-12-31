@@ -97,6 +97,14 @@ module Nabu
       WRITER_COMMAND = %r{(?:\A|[\s/])nabu\s+(?:sync|rebuild|index\s+(?:refresh|maintain))\b}
       DRY_RUN = /--dry-run\b/
 
+      # The library's own reader servers: the commands that hold the
+      # catalog and the fulltext files open for as long as they run, and
+      # that a rebuild may stop (Ops::ReaderStop) — never anything else.
+      READER_COMMAND = %r{(?:\A|[\s/])nabu\s+(?:server|mcp)\b}
+      # The command `nabu rebuild` names when stopping the library's own
+      # readers is what frees the disk.
+      STOP_READERS = "nabu rebuild --stop-readers"
+
       # +corpus+: a corpus stage (scope "corpus") vs a source's load — kept
       # as its own member so a source slugged "corpus" cannot pass for one.
       # +basis+: :rebuild (the stage's own rebuild row), :full_sync (a sync
@@ -160,6 +168,23 @@ module Nabu
         def need = build_bytes * DISK_HEADROOM
         def short? = !available.nil? && build_bytes > available
         def tight? = !available.nil? && !short? && need > available
+
+        # What is available at the drop once the processes +pids+ have
+        # exited: a dropped file stays pinned while any OTHER holder keeps it.
+        def available_without(pids)
+          return nil if free_bytes.nil?
+
+          still = files.select { |path, _| pinned.any? { |pid, _, held| held == path && !pids.include?(pid) } }
+          free_bytes + drop_bytes - still.sum { |_, bytes| bytes }
+        end
+      end
+
+      # A process pinning dropped files, by pid: its command line (the
+      # process table's, else lsof's short name), the bytes of the dropped
+      # files it holds, and whether it is one of the library's own reader
+      # servers (READER_COMMAND) — the only kind the rebuild may stop.
+      Holder = Data.define(:pid, :command, :bytes, :own_reader) do
+        def label = "pid #{pid} (`#{command}`, holds #{RebuildPreflight.human(bytes)})"
       end
 
       # A build with nothing to replace, estimated: +bytes+, and +basis+ —
@@ -184,18 +209,50 @@ module Nabu
       # The process table's writer commands by overlap-table class.
       PROCESS_CLASSES = { "sync" => :catalog_writer, "rebuild" => :rebuild, "index" => :index_writer }.freeze
 
-      Report = Data.define(:forecast, :disk, :writers) do
+      # +holders+: the processes pinning dropped files (Holder), probed
+      # only when the run needs the freed bytes.
+      Report = Data.define(:forecast, :disk, :writers, :holders) do
+        def initialize(forecast:, disk:, writers:, holders: []) = super
+
         def blockers
           lines = writers.select(&:blocking).map { |writer| "#{writer.kind}: #{writer.detail}" }
           if disk.short?
             basis = disk.fresh ? "estimated: #{disk.fresh.basis}" : "what it replaces"
             lines << "disk: the fresh build needs ≈ #{RebuildPreflight.human(disk.build_bytes)} (#{basis}) " \
-                     "but only #{RebuildPreflight.human(disk.available)} is available at the drop"
+                     "but only #{RebuildPreflight.human(disk.available)} is available at the drop#{pinning_remedy}"
           end
           lines
         end
 
         def blocked? = !blockers.empty?
+
+        # The library's own readers whose exit alone clears the run: the
+        # disk is short, nothing else blocks, and with them stopped the
+        # build fits. Empty otherwise — the rebuild then offers nothing.
+        def readers_to_stop
+          return [] unless disk.short? && writers.none?(&:blocking)
+
+          readers = holders.select(&:own_reader)
+          return [] if readers.empty?
+
+          disk.available_without(readers.map(&:pid)).to_i >= disk.build_bytes ? readers : []
+        end
+
+        private
+
+        # The cause and the remedy, when processes pin dropped files: who
+        # holds them, what is available once they stop, and the one command
+        # that frees it — the rebuild's own stop for the library's readers,
+        # a plain kill when any other process is among them.
+        def pinning_remedy
+          return "" if holders.empty?
+
+          after = disk.available_without(holders.map(&:pid))
+          command = readers_to_stop.any? ? STOP_READERS : "kill #{holders.map(&:pid).join(' ')}"
+          " — #{RebuildPreflight.human(disk.pinned_bytes)} of the dropped files stay pinned by " \
+            "#{holders.map(&:label).join(' and ')}; with them stopped " \
+            "#{RebuildPreflight.human(after)} is available at the drop: run `#{command}`"
+        end
       end
 
       def self.human(bytes) = DbSnapshot.human(bytes.to_i)
@@ -233,7 +290,8 @@ module Nabu
       end
 
       def report
-        Report.new(forecast: forecast, disk: disk, writers: writers)
+        disk = self.disk
+        Report.new(forecast: forecast, disk: disk, writers: writers, holders: holders(disk))
       end
 
       # -- the price ------------------------------------------------------------
@@ -398,6 +456,38 @@ module Nabu
         YAML.safe_load_file(@record_path)
       rescue Psych::Exception
         nil
+      end
+
+      # The processes pinning +disk+'s dropped files, one Holder per pid,
+      # each named by its process-table command line (lsof's short name
+      # when the table lacks it). This run's own process is never one to
+      # stop: it lets go of its handles at the drop.
+      def holders(disk)
+        return [] if disk.pinned.empty?
+
+        table = process_table
+        sizes = disk.files.to_h
+        disk.pinned.group_by(&:first).map do |pid, rows|
+          command = table.fetch(pid, rows.first[1].to_s)
+          Holder.new(pid: pid, command: command_words(command),
+                     bytes: rows.map(&:last).uniq.sum { |path| sizes.fetch(path, 0) },
+                     own_reader: command.match?(READER_COMMAND) && !@own_pids.include?(pid))
+        end
+      end
+
+      def process_table
+        @ps_output.call.to_s.each_line.to_h do |line|
+          pid, command = line.strip.split(/\s+/, 2)
+          [pid.to_i, command.to_s]
+        end
+      end
+
+      # The words a reader knows a command by: from `nabu` on for the
+      # library's own commands (`nabu server --port 8790`), else the whole
+      # command line, cut at 60 characters.
+      def command_words(command)
+        words = command[%r{(?<=\A|[\s/])nabu\s+\S.*\z}] || command
+        words.length > 60 ? "#{words[0, 59]}…" : words
       end
 
       # Available bytes on the volume holding +dir+ (`df -k`, asked of its

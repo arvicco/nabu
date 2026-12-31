@@ -1386,6 +1386,32 @@ process still holds open (a `nabu mcp` reader) frees nothing until it lets
 go — when the run depends on those bytes the preflight probes the holders
 and names them. Only a shortfall before the margin refuses.
 
+**Readers pinning the old files.** The usual holders are the library's
+own reader servers, `nabu server` and `nabu mcp`, which keep the catalog
+and the fulltext files open for as long as they run. When they are why
+the disk is short, the refusal says so in its verdict and gives the one
+command that frees it (one line, wrapped here):
+
+```
+verdict: BLOCKED — disk: the fresh build needs ≈ 297.5 GB (what it replaces) but only
+163.8 GB is available at the drop — 136.9 GB of the dropped files stay pinned by
+pid 4683 (`nabu mcp`, holds 136.9 GB) and pid 23722 (`nabu server --port 8790`,
+holds 136.9 GB); with them stopped 300.7 GB is available at the drop:
+run `nabu rebuild --stop-readers`
+```
+
+`bin/nabu rebuild --stop-readers` sends each of those readers one TERM,
+waits up to 20 seconds for it to exit, reads the preflight again and
+runs on that reading. At a terminal, a plain `bin/nabu rebuild` asks
+the same question once and takes a single key (`y` stops them; any other
+key refuses as before); a piped or scheduled run never asks. Only
+processes whose command line is `nabu server` or `nabu mcp` are ever
+stopped, and only when stopping them alone clears the run (no writer
+blocks it, and no other process still pins the files). Any other holder
+is named with a plain `kill PID…` as the remedy and is never signalled
+by the rebuild. Restart the readers after the rebuild; until then they
+would serve the deleted files.
+
 **The optional safety net.** `bundle exec rake "db:snapshot[/path/to/empty/dir]"`
 before step 2 keeps a VACUUM INTO copy of the derived dbs (it costs their
 size on the target volume); `bundle exec rake "db:restore[/path/to/that/dir]"` puts it
