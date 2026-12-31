@@ -1853,7 +1853,7 @@ namespace :tools do
   # Lives beside ToolBootstrap rather than in it: lib/nabu/ops/ sits
   # outside the derivation fingerprint's shared core, so the hook pack
   # never dirties a stamp.
-  desc "Install the git hook pack (pre-commit + commit-msg symlinks); idempotent"
+  desc "Install the git hook pack (pre-commit, pre-merge-commit, commit-msg, pre-push symlinks); idempotent"
   task :hooks do
     require_relative "lib/nabu/ops/git_hooks"
     Nabu::Ops::GitHooks::Installer.new(root: __dir__).install!

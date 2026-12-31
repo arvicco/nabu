@@ -29,6 +29,10 @@ module Nabu
     #                   (MachineTraces), and any staged path under db/
     #                   outside the migration folders — derived data, never
     #                   tracked. Each refusal names file and line.
+    #   pre-push    (g) every commit being pushed carries +0000 on both
+    #                   its author and committer dates (a cherry-pick,
+    #                   rebase or merge conclusion runs no commit hook) —
+    #                   refused with the one rebase that mends the range;
     #   commit-msg  (c) AI-attribution footers, internal workflow ids,
     #                   time-of-day narrative, traces of the machine and
     #                   local-offset timestamps in the message (the
@@ -51,7 +55,7 @@ module Nabu
       # git does NOT fire pre-commit for a `git merge`, so without it a
       # merge bypasses the marker scan, the rebuild hold and the
       # timezone guard (caught live on the first post-guard lane pick).
-      HOOKS = %w[pre-commit pre-merge-commit commit-msg].freeze
+      HOOKS = %w[pre-commit pre-merge-commit commit-msg pre-push].freeze
       SCRIPT_DIR = File.join("script", "git-hooks")
 
       OVERRIDE = "override deliberately: git commit --no-verify"
@@ -340,6 +344,107 @@ module Nabu
             Fix: TZ=UTC git commit …   (or `export TZ=UTC` for the session).
             #{OVERRIDE}
         MSG
+      end
+
+      # -- (g) the push guard ---------------------------------------------------
+      #
+      # A cherry-pick, a rebase or a merge concluded by git itself stamps the
+      # committer date in the local zone, and no commit hook runs on it: the
+      # pre-commit timezone guard never sees those commits. The push is the
+      # last gate before public history, so pre-push reads both dates of
+      # every commit being pushed and refuses any offset but +0000.
+
+      ZERO_SHA = /\A0+\z/
+      PUSH_OVERRIDE = "override deliberately: git push --no-verify"
+      # Author dates survive a plain rebase with their offset; the exec
+      # step re-stamps each rewritten commit's author instant at +0000.
+      AMEND_UTC = 'git commit -q --amend --no-edit --date="$(git log -1 --format=%at) +0000"'
+
+      PushedCommit = Data.define(:sha, :author_offset, :committer_offset, :parents) do
+        def merge? = parents > 1
+      end
+
+      # The git rev-list arguments naming the commits each pushed ref adds,
+      # from pre-push's stdin ("<local ref> <local sha> <remote ref> <remote
+      # sha>" per line). A deletion pushes nothing; a new branch, or a
+      # remote tip this clone does not hold, is bounded by everything the
+      # remote's tracking refs already carry. +known+ answers whether a sha
+      # exists locally.
+      def push_ranges(stdin, remote:, known:)
+        stdin.each_line.filter_map do |line|
+          _local_ref, local_sha, _remote_ref, remote_sha = line.split
+          next if local_sha.nil? || local_sha.match?(ZERO_SHA)
+
+          if remote_sha.nil? || remote_sha.match?(ZERO_SHA) || !known.call(remote_sha)
+            [local_sha, "--not", "--remotes=#{remote}"]
+          else
+            ["#{remote_sha}..#{local_sha}"]
+          end
+        end
+      end
+
+      # Commits whose author or committer offset is not +0000, from
+      # `git log --format='%H %ad %cd <parent count>' --date=raw` lines
+      # (newest first, as git log prints them).
+      def push_offenders(log)
+        log.each_line.filter_map do |line|
+          sha, _at, author, _ct, committer, parents = line.split
+          next unless sha && committer
+          next if author == "+0000" && committer == "+0000"
+
+          PushedCommit.new(sha: sha, author_offset: author, committer_offset: committer, parents: parents.to_i)
+        end
+      end
+
+      # The refusal text with the one command that mends the range: a UTC
+      # rebase from the oldest offender's parent (or the root) that keeps
+      # every author instant and re-stamps both zones as +0000. +root+
+      # answers whether a sha has no parent.
+      def push_refusal(offenders, root:)
+        oldest = offenders.last.sha
+        base = root.call(oldest) ? "--root" : "#{oldest}^"
+        lines = ["pre-push: REFUSED — #{offenders.size} commit(s) being pushed carry a local time-zone offset:"]
+        offenders.first(20).each do |commit|
+          zones = []
+          zones << "author #{commit.author_offset}" unless commit.author_offset == "+0000"
+          zones << "committer #{commit.committer_offset}" unless commit.committer_offset == "+0000"
+          lines << "  #{commit.sha[0, 12]} #{zones.join(', ')}"
+        end
+        lines << "  +#{offenders.size - 20} more" if offenders.size > 20
+        lines << "  Why: commit dates are public history; a cherry-pick, rebase or merge stamps"
+        lines << "  the local zone and no commit hook runs on it. Mend the range in one command"
+        lines << "  (keeps every author instant, re-stamps both dates at +0000), then push again:"
+        lines << "    TZ=UTC git rebase --no-ff --rebase-merges --exec '#{AMEND_UTC}' #{base}"
+        lines << "  #{PUSH_OVERRIDE}"
+        lines.join("\n")
+      end
+
+      def pre_push(remote, stdin, err: $stderr, git: method(:git))
+        known = lambda do |sha|
+          git.call("rev-parse", "--verify", "--quiet", "#{sha}^{commit}")
+          true
+        rescue RuntimeError
+          false
+        end
+        offenders = push_ranges(stdin, remote: remote, known: known).flat_map do |range|
+          push_offenders(git.call("log", "--format=%H %ad %cd %p", "--date=raw", *range).then do |log|
+            log.each_line.map { |line| count_parents(line) }.join
+          end)
+        end
+        return 0 if offenders.empty?
+
+        offenders = offenders.uniq(&:sha)
+        err.puts push_refusal(offenders, root: lambda { |sha|
+          git.call("rev-list", "--parents", "-n", "1", sha).split.size == 1
+        })
+        1
+      end
+
+      # "%H %ad %cd %p" with raw dates → the same line with the parent
+      # list replaced by its count.
+      def count_parents(line)
+        fields = line.split
+        "#{(fields[0, 5] + [fields.size - 5]).join(' ')}\n"
       end
 
       # -- the hook entry points (exit codes) ---------------------------------

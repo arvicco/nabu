@@ -576,6 +576,13 @@ rows (`holdings.inside`, `passages_inside`).
   depends on is byte-identical since that commit. It parses nothing and
   names every source it leaves dirty. `DRY_RUN=1` prints the table and
   writes nothing.
+- **A push carrying a local time-zone offset is refused.** The git hook
+  pack (`rake tools:hooks`) gains a pre-push check: every commit being
+  pushed must carry `+0000` on its author and committer dates. A
+  cherry-pick, a rebase or a merge that git concludes itself stamps the
+  local zone and runs no commit hook; the refusal names each commit and
+  prints the one rebase that mends the range (it keeps every author
+  instant). Re-run `rake tools:hooks` to link the new hook.
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
   `start`, `stop`, `price KIND SCOPE`, `roster`, `others`, `reconcile`)
   with a card per run under `local/runs/`; `runs start sync SLUG` for a

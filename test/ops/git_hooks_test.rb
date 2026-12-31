@@ -244,6 +244,43 @@ module Ops
       assert_nil H.timezone_offense(0)
     end
 
+    # -- (g) the push guard: every pushed commit's two dates read +0000 ----------
+
+    ZERO = "0" * 40
+
+    def test_push_offenders_name_each_commit_whose_author_or_committer_offset_is_local
+      log = "#{'a' * 40} 1798699603 +0000 1798699603 +0000 1\n" \
+            "#{'b' * 40} 1798699603 +0100 1798699603 +0000 1\n" \
+            "#{'c' * 40} 1798699603 +0000 1798699603 -0530 2\n"
+      offenders = H.push_offenders(log)
+      assert_equal(%w[b c], offenders.map { |row| row.sha[0] })
+      assert_equal "+0100", offenders.first.author_offset
+      assert_equal "-0530", offenders.last.committer_offset
+      assert offenders.last.merge?
+    end
+
+    def test_the_push_refusal_prints_the_one_mending_command_from_the_oldest_offenders_parent
+      offenders = H.push_offenders("#{'b' * 40} 1798699603 +0100 1798699603 +0100 1\n" \
+                                   "#{'c' * 40} 1798699603 +0100 1798699603 +0000 1\n")
+      refusal = H.push_refusal(offenders, root: ->(_sha) { false })
+      assert_match(/pre-push: REFUSED/, refusal)
+      assert_match(/cccccccccccc author \+0100/, refusal)
+      assert_match(/TZ=UTC git rebase --no-ff --rebase-merges --exec .* #{'c' * 40}\^$/, refusal)
+      assert_match(/--no-verify/, refusal)
+      assert_match(/--root$/, H.push_refusal(offenders, root: ->(_sha) { true }).lines.grep(/git rebase/).first.chomp)
+    end
+
+    def test_push_ranges_skip_deletions_and_bound_new_branches_by_the_remote
+      lines = "refs/heads/a #{'1' * 40} refs/heads/a #{'2' * 40}\n" \
+              "refs/heads/b #{'3' * 40} refs/heads/b #{ZERO}\n" \
+              "(delete) #{ZERO} refs/heads/c #{'4' * 40}\n"
+      known = ->(sha) { sha != "5" * 40 }
+      assert_equal [["#{'2' * 40}..#{'1' * 40}"], ["3" * 40, "--not", "--remotes=origin"]],
+                   H.push_ranges(lines, remote: "origin", known: known)
+      unknown = "refs/heads/a #{'1' * 40} refs/heads/a #{'5' * 40}\n"
+      assert_equal [["1" * 40, "--not", "--remotes=origin"]], H.push_ranges(unknown, remote: "origin", known: known)
+    end
+
     # -- (e) the author-identity guard -------------------------------------------
 
     def test_a_private_author_email_is_refused_with_the_fix_line
@@ -344,13 +381,13 @@ module Ops
         out = StringIO.new
         states = H::Installer.new(root: repo, out: out).install!
         assert_equal({ "pre-commit" => :installed, "pre-merge-commit" => :installed,
-                       "commit-msg" => :installed }, states)
+                       "commit-msg" => :installed, "pre-push" => :installed }, states)
         link = File.join(repo, ".git", "hooks", "pre-commit")
         assert File.symlink?(link)
         assert_equal File.join(File.realpath(repo), H::SCRIPT_DIR, "pre-commit"), File.realpath(link)
 
         again = H::Installer.new(root: repo, out: out).install!
-        assert_equal(%i[present present present], again.values)
+        assert_equal(%i[present present present present], again.values)
         assert(H::Installer.new(root: repo, out: out).status.values.all? { |s| s.start_with?("installed") })
       end
     end
@@ -471,6 +508,47 @@ module Ops
         ok, out = git!(repo, "commit", "-q", "--no-edit")
         assert ok, out
       end
+    end
+
+    # A cherry-pick, rebase or merge conclusion stamps the local zone with no
+    # commit hook in the way; the push is the last gate before public
+    # history. The printed mend is run verbatim and the push then passes.
+    def test_the_installed_pre_push_refuses_a_local_offset_and_its_printed_mend_clears_it
+      with_repo do |repo|
+        remote = File.join(File.dirname(repo), "remote.git")
+        git!(File.dirname(repo), "init", "-q", "--bare", remote)
+        git!(repo, "remote", "add", "origin", remote)
+        H::Installer.new(root: repo, out: StringIO.new).install!
+        File.write(File.join(repo, "a.md"), "one\n")
+        git!(repo, "add", "a.md")
+        assert git!(repo, "commit", "-q", "-m", "Seed").first
+        ok, out = git!(repo, "push", "-q", "origin", "main")
+        assert ok, "a UTC history pushes: #{out}"
+
+        File.write(File.join(repo, "b.md"), "two\n")
+        git!(repo, "add", "b.md")
+        assert git!(repo, "commit", "-q", "--no-verify", "-m", "Add b", zone: "Europe/Vienna").first
+        File.write(File.join(repo, "c.md"), "three\n")
+        git!(repo, "add", "c.md")
+        assert git!(repo, "commit", "-q", "-m", "Add c").first
+        ok, out = git!(repo, "push", "-q", "origin", "main")
+        refute ok, "a pushed commit carrying a local offset must refuse the push"
+        assert_match(/pre-push: REFUSED/, out)
+        mend = out.lines.map(&:strip).find { |line| line.start_with?("TZ=UTC git rebase") }
+        refute_nil mend, out
+
+        _, mend_out, status = Open3.capture3({ "TZ" => "UTC", "GIT_CONFIG_PARAMETERS" => git_params },
+                                             "sh", "-c", mend.delete_prefix("TZ=UTC "), chdir: repo)
+        assert status.success?, mend_out
+        _, dates = git!(repo, "log", "--format=%ad %cd", "--date=raw")
+        assert(dates.split.each_slice(2).none? { |_epoch, zone| zone != "+0000" }, dates)
+        ok, out = git!(repo, "push", "-q", "origin", "main")
+        assert ok, "the mended history pushes: #{out}"
+      end
+    end
+
+    def git_params
+      "'user.name=t' 'user.email=1+t@users.noreply.github.com' 'commit.gpgsign=false'"
     end
 
     def test_a_live_rebuild_of_this_checkout_is_detected_from_the_process_table

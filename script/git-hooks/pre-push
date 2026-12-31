@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Nabu pre-push hook (installed by `rake tools:hooks` as a symlink to this
+# tracked file): every commit being pushed must carry +0000 on its author
+# and committer dates — a cherry-pick, rebase or merge conclusion stamps
+# the local zone and runs no commit hook. Logic and rationale:
+# lib/nabu/ops/git_hooks.rb.
+require File.expand_path("../../lib/nabu/ops/git_hooks", __dir__)
+
+exit Nabu::Ops::GitHooks.pre_push(ARGV[0], $stdin.read)
