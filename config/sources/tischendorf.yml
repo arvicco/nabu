@@ -1,6 +1,7 @@
 tischendorf:   # 02-sources row 614
   adapter: Nabu::Adapters::Tischendorf
   adopted: "2026-12-23"
+  text_quality: edited   # Tischendorf's critical NT edition, keyed at Yale with parsings and lemmas
   axes: [biblical]
   wired: true   # first sync verified 2026-12-23
   sync_policy: manual   # the release repository has been dormant since version 2.8 (2019)

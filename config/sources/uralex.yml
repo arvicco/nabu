@@ -1,6 +1,7 @@
 uralex:
   adapter: Nabu::Adapters::Uralex
   adopted: "2026-11-13"
+  text_quality: edited   # UraLex 2.0 scholarly basic-vocabulary dataset, lexibank CLDF
   axes: [etym, uralic]
   wired: true    # first sync 2026-11-13: +3,792 sets / 9,614 reflexes.
                  # Expected: 3,792 entries / 9,614 reflex rows (2,180

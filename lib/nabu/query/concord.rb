@@ -4,6 +4,7 @@ require "json"
 require_relative "../normalize"
 require_relative "../display"
 require_relative "date_basis"
+require_relative "line_century"
 require_relative "search"
 require_relative "lemma_search"
 require_relative "license_mix"
@@ -468,17 +469,20 @@ module Nabu
       end
 
       # The matches read, counted by language, by the century of the
-      # document's primary date (Query::DateBasis.century; nil = undated)
-      # and by source — one metadata read for the pool (#metadata).
+      # document's primary date (Query::LineCentury.of: the
+      # line's own century, or Store::CenturyPlacement::UNPLACED for a
+      # document the count by century places in none; nil = undated) and
+      # by source — one metadata read for the pool (#metadata).
       def tally(hits)
         meta = metadata(hits.map(&:urn))
+        unplaced = Store::CenturyPlacement.unplaced_ids(@catalog)
         language = Hash.new(0)
         century = Hash.new(0)
         source = Hash.new(0)
         hits.each do |hit|
-          slug, from, to = meta[hit.urn]
+          slug, from, to, document_id = meta[hit.urn]
           language[hit.language] += 1
-          century[DateBasis.century(from, to)] += 1
+          century[LineCentury.of(from, to, document_id: document_id, unplaced: unplaced)] += 1
           source[slug] += 1
         end
         { over: hits.size, language: language, century: century, source: source }
@@ -674,7 +678,7 @@ module Nabu
         end
       end
 
-      # {urn => [source slug, date_from, date_to]} — one catalog read per
+      # {urn => [source slug, date_from, date_to, document_id]} — one catalog read per
       # slice of urns, plus the documents' primary dated rows.
       def metadata(urns)
         return {} if urns.empty?
@@ -688,7 +692,9 @@ module Nabu
             .all
         end
         dates = primary_dates(rows.map { |row| row[:document_id] }.uniq)
-        rows.to_h { |row| [row[:urn], [row[:slug], *dates.fetch(row[:document_id], [nil, nil])]] }
+        rows.to_h do |row|
+          [row[:urn], [row[:slug], *dates.fetch(row[:document_id], [nil, nil]), row[:document_id]]]
+        end
       end
 
       # {document_id => [not_before, not_after]} of each document's PRIMARY

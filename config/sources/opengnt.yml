@@ -1,6 +1,7 @@
 opengnt:   # 02-sources row 424
   adapter: Nabu::Adapters::Opengnt
   adopted: "2026-11-18"
+  text_quality: edited   # OpenGNT scholarly Greek NT text with morphological annotation
   axes: [biblical]
   wired: true    # first sync verified 2026-11-18: +27 docs / 7,941 passages / 0 errored,
                  # exactly the dry-parse census (138,013 tokens; the zip's AppleDouble the

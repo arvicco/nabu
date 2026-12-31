@@ -1,6 +1,7 @@
 cdli:
   adapter: Nabu::Adapters::Cdli
   adopted: "2026-07-19"
+  text_quality: edited   # CDLI catalogue with scholars' ATF transliterations
   axes: [cuneiform, iranian]  # P44-r2: the catalog carries Old Persian (peo) — the
                               # Achaemenid trilinguals (ATF_LANGUAGES/CATALOG_LANGUAGES
                               # "Persian" => peo); whole-source, only that lane is Iranian.

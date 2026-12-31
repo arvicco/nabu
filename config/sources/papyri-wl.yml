@@ -1,6 +1,7 @@
 papyri-wl:
   adapter: Nabu::Adapters::PapyriWl
   adopted: "2026-12-25"
+  text_quality: edited   # Papyri-Woerterlisten compiled by Hagedorn and Maresch from edition indexes
   axes: [epigraphy, classical]  # the papygreek precedent: documentary Greek of Egypt
   wired: true   # first sync verified 2026-12-25: 10 dictionary documents / 38,606 entries
   # The Papyri-Wörterlisten of Dieter Hagedorn and Klaus Maresch (Cologne,

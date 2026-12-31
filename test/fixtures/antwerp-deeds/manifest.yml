@@ -1,0 +1,17 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# One file: a verbatim-member trim of the record's transcriptions.zip
+# (members copied raw, central directory rebuilt) — fetched for URL-liveness
+# only, never byte-compared. adapter_test is null: the trim's counts are pinned.
+source: antwerp-deeds
+adapter_test:
+retrieved: 2026-12-30
+files:
+  - path: transcriptions.zip
+    url: https://zenodo.org/api/records/23840544/files/transcriptions.zip/content
+    whole: false
+    trim: >-
+      5 of 940 members copied raw — deed pages 0001, 0005, 0450 (two regions, damaged) and the
+      blank page 0468, plus the deeds-txt export of 0005; central directory rebuilt (README.md
+      has the recipe)

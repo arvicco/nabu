@@ -1,6 +1,7 @@
 qieyun-restored:   # P88-A2, 02-sources row 182
   adapter: Nabu::Adapters::QieyunRestored
   adopted: "2026-08-29"
+  text_quality: edited   # Fujita's scholarly restoration of the Qieyun, extracted from the thesis table by nk2028 as a dataset
   axes: [sinitic]
   wired: true   # first real sync verified + owner sign-off 2026-08-30: 11,158 entries
   # 切韻 itself (Lu Fayan, 601) — the PARENT of the held guangyun shelf —

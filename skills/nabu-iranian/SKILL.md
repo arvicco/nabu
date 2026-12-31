@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: iranian
   origin: generated
-  sources: "bartholomae cab-corpus cab-manuscripts cdli ganjoor iedc openampd oracc parsipy-stems perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-kho wiktionary-peo wiktionary-sog wiktionary-xbc wiktionary-xpr"
+  sources: "bartholomae cab-corpus cab-manuscripts cdli ganjoor iedc openampd oracc parsipy-stems perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-kho wiktionary-peo wiktionary-sog wiktionary-xbc wiktionary-xpr wiktionary-xsc-pro wiktionary-xsc-sak-pro wiktionary-xsc-sar-pro wiktionary-xsc-skw-pro"
 ---
 
 # The Iranologist — the `iranian` desk
@@ -42,6 +42,10 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-sog` | Wiktionary Sogdian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-xbc` | Wiktionary Bactrian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-xpr` | Wiktionary Parthian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xsc-pro` | Wiktionary Proto-Scythian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xsc-sak-pro` | Wiktionary Proto-Saka — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xsc-sar-pro` | Wiktionary Proto-Sarmatian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-xsc-skw-pro` | Wiktionary Proto-Saka-Wakhi — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

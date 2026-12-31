@@ -1,6 +1,7 @@
 dta:   # P94-1
   adapter: Nabu::Adapters::Dta
   adopted: "2026-09-03"
+  text_quality: transcribed   # Deutsches Textarchiv: TEI transcriptions of German prints, mostly hand-keyed under DTA guidelines; some partner/Wikisource texts
   axes: [germanic]
   wired: true    # P94 gate: first sync owner-verified 2026-09-03 (5,478 docs /
                  # 729,090 passages, 3 quarantined — announced, within tolerance;

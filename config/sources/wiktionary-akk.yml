@@ -1,6 +1,7 @@
 wiktionary-akk:
   adapter: Nabu::Adapters::WiktionaryAkk
   adopted: "2026-09-13"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   group: signs  # the wiktionary-sux precedent — the cuneiform card's sense lane
   axes: [cuneiform]

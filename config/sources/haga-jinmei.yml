@@ -1,6 +1,7 @@
 haga-jinmei:   # P153, 02-sources row 333
   adapter: Nabu::Adapters::HagaJinmei
   adopted: "2026-11-02"
+  text_quality: transcribed   # NIHU dataset converted from a vendor-delivered workbook of the 1914 dictionary; not fully collated with the print
   axes: [japonic]
   wired: true   # first sync 2026-11-02 exactly on census (54,558 entries, 0 errored)
                  # bin/nabu sync haga-jinmei (one 2.4 MB Zenodo zip, sha256-pinned;

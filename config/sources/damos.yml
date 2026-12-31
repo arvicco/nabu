@@ -1,6 +1,7 @@
 damos:   # 02-sources row 275
   adapter: Nabu::Adapters::Damos
   adopted: "2026-10-18"
+  text_quality: edited   # DAMOS database of Mycenaean texts in standard edition transliteration
   axes: [epigraphy, classical]
   wired: true   # crawl complete 2026-10-18: 5,890 docs / 14,421 passages, 42 empty-ledgered (census closes at 5,932); KN B 822 eyeballed
   sync_policy: manual

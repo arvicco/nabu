@@ -1,6 +1,7 @@
 oncoj:
   adapter: Nabu::Adapters::Oncoj
   adopted: "2026-07-19"
+  text_quality: edited   # Oxford-NINJAL Corpus of Old Japanese, lemmatized and parsed
   axes: [japonic]
   wired: true   # flipped 2026-07-20 (owner order, post-P34 gate: P32+P33 sources on)
                    # GitFetch of github.com/ONCOJ/data pinned to the

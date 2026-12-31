@@ -1,6 +1,7 @@
 tibetan-verbs:
   adapter: Nabu::Adapters::TibetanVerbs
   adopted: "2026-07-28"
+  text_quality: edited   # Tibetan Verbs Database compiled from lexicographic sources, scholarly dataset
   axes: [tibetan]
   wired: true   # flipped 2026-07-28 (owner ruling "flip them all wired"; first sync verified live: 2,491 entries (exact))
                    # bin/nabu sync tibetan-verbs (a ~150 KB git clone),

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr compaul coptic-scriptorium corpus-masoreticum dss dtucph-sp ebible-pacific elizabeth-bible eng-web erzya-nt-1821 etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical field-hexapla hebrew-lexicon hexapla igntp igntp-coptic levita-animadversions macula-greek mam ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
+  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cherokee-nt cntr compaul coptic-scriptorium corpus-masoreticum dss dtucph-sp ebible-pacific elizabeth-bible eng-web erzya-nt-1821 etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical field-hexapla hebrew-lexicon hexapla igntp igntp-coptic levita-animadversions macula-greek mam ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -31,6 +31,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | nc |
 | `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | attribution |
 | `bridging` | ETCBC bridging — OSHB↔BHSA word-level crosswalk (Text-Fabric tf/2021 module) | attribution |
+| `cherokee-nt` | The Cherokee New Testament (1860) in Sequoyah's syllabary, via getBible | open |
 | `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | attribution |
 | `compaul` | COMPAUL — the Old Latin witnesses of Romans, 1–2 Corinthians and Galatians | attribution |
 | `coptic-scriptorium` | Coptic Scriptorium corpora (release v6.3.1) | nc |

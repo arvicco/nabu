@@ -1,6 +1,7 @@
 adl:   # 02-sources row 482
   adapter: Nabu::Adapters::Adl
   adopted: "2026-12-07"
+  text_quality: transcribed   # Danish literature library volumes transcribed from standard printed editions
   # germanic: Danish literature from Holberg's and Wessel's age to the early
   # 20th century — the modern end of the Germanic desk's Danish line.
   axes: [germanic]

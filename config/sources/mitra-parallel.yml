@@ -1,6 +1,7 @@
 mitra-parallel:   # 02-sources row 616
   adapter: Nabu::Adapters::MitraParallel
   adopted: "2026-12-23"
+  text_quality: edited   # Dharmamitra parallel corpus of canonical Sanskrit/Tibetan/Chinese texts; alignment by machine
   cjk_index: true   # the Chinese side: the CJK bigram substring lane (the cbeta precedent)
   # buddhist: the three canons side by side; tibetan/sinitic/indic: each
   # side lands on its desk (xct in Wylie, lzh Taishō, san IAST).

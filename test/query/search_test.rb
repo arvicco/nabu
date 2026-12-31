@@ -1826,6 +1826,65 @@ module Query
       assert_nil query.incomplete_hint, "every match was read: the empty page is the truth"
     end
 
+    # A match set the catalog-side filters leave wholly unseen needs no
+    # rank: bm25 counts the holders of every word of the query, and on the
+    # live index "of" (16 million holders) was 2.1 s of the 2.9 s answer
+    # to "Of Mans First Disobedience" in the core library, whose 1,281
+    # matches are all in the printed books. The page, the notes and the
+    # walk are what the ranked window gave; only the rank is not read.
+    def test_a_match_set_the_filters_leave_unseen_is_not_ranked
+      seed_window_exhausting_corpus
+      ranked = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| ranked << message if message.include?("bm25") }
+      end
+
+      query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      assert_empty query.run("arma", license: "attribution", limit: 1, walk_ceiling: 3)
+      assert_equal Nabu::Query::Search::WHOLE_WINDOW_NOTE, query.rank_note
+      assert_nil query.incomplete_hint
+
+      query.whole_window_cap = 0 # the window of ten: exhausted, the walk completes it
+      assert_empty query.run("arma", license: "attribution", limit: 1)
+      assert_equal Nabu::Query::Search::WALK_NOTE, query.rank_note
+      assert_nil query.incomplete_hint
+      assert_empty ranked, "no match is seen: nothing to rank"
+
+      assert_equal %w[urn:d:grc:1], query.run("arma", license: "nc", limit: 1).map(&:urn)
+      refute_empty ranked, "a match the filters keep is ranked as before"
+    end
+
+    # A query of common words with few matches is ranked outside the
+    # index (Query::Bm25Replay): "Of Mans First Disobedience" in the print
+    # tier spent 2.1 s in bm25 counting the holders of "of". The page is
+    # the page the index's rank gives.
+    def test_a_query_of_common_words_is_ranked_outside_the_index_with_the_same_page
+      seed_window_exhausting_corpus
+      plain = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      replayed = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      replayed.bm25_replay = Nabu::Query::Bm25Replay.new(catalog: @catalog, fulltext: @fulltext, floor: 0)
+      ranked = []
+      @fulltext.loggers << Logger.new(StringIO.new).tap do |logger|
+        logger.formatter = proc { |_, _, _, message| ranked << message if message.include?("bm25") }
+      end
+
+      cases = [["arma", { limit: 3 }], ["arma cano", { limit: 20 }], ["arma", { license: "nc", limit: 1 }]]
+      cases.each do |query, options|
+        ranked.clear
+        expected = plain.run(query, **options).map(&:urn)
+        refute_empty ranked, "the plain searcher ranks in the index"
+        ranked.clear
+        assert_equal expected, replayed.run(query, **options).map(&:urn), "#{query} #{options}"
+        assert_empty ranked, "the replay reads no bm25"
+      end
+
+      # Latin's fold variants are ORed in the MATCH (virumque | uirumque):
+      # not plain words, so the index ranks it.
+      ranked.clear
+      assert_equal plain.run("arma virumque", limit: 2).map(&:urn), replayed.run("arma virumque", limit: 2).map(&:urn)
+      refute_empty ranked
+    end
+
     def test_exhausted_inner_window_with_a_cut_walk_reports_the_bound
       seed_window_exhausting_corpus
 

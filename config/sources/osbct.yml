@@ -1,6 +1,7 @@
 osbct:   # P154, 02-sources row 337
   adapter: Nabu::Adapters::Osbct
   adopted: "2026-11-02"
+  text_quality: edited   # Sixth Council Pali edition converted to Unicode with its footnote apparatus
   axes: [indic, buddhist]
   wired: true   # first sync verified 2026-11-03: 118 docs / 89,512 passages, 4 rule skips
   sync_policy: frozen   # an immutable Zenodo version; a new release = an owner re-pin

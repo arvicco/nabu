@@ -1,6 +1,7 @@
 drat:   # 02-sources row 480
   adapter: Nabu::Adapters::Drat
   adopted: "2026-11-30"
+  text_quality: edited   # catalogue records only (editions and recipes) compiled by the project; no text
   # egyptian: Egyptian ritual and alchemical recipes from the Middle Kingdom
   # to the Fatimids — Hieratic, Demotic, Greek and Coptic — catalogued at
   # the recipe grain (metadata only).

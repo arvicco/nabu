@@ -1,6 +1,7 @@
 openiti:
   adapter: Nabu::Adapters::Openiti
   adopted: "2026-07-22"
+  text_quality: transcribed   # mostly texts keyed from print editions by digital libraries; some flagged uncorrected OCR (mixed)
   axes: [arabic]
   wired: true    # P41: first sync owner-fired + verified 2026-07-22/23 —
                    # 9,079 documents / 34,631,499 passages loaded (27 malformed

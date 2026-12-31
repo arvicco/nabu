@@ -309,6 +309,74 @@ module Query
       assert_equal [@old.id, @classic.id], slices.first.map(&:document_id)
     end
 
+    # Documents whose date rows take every shape the rollup's envelope
+    # rule distinguishes: an upstream row beside a silver estimate, a
+    # silver estimate alone, a print edition's year beside a text date
+    # and alone, a row with one bound, a row whose bounds are reversed,
+    # an envelope whose earliest bound is centuries before its midpoint,
+    # a row with no bound at all, the BCE/CE seam.
+    def envelope_documents
+      shapes = {
+        "upstream-and-silver" => [[-200, -150, "artifact", "test"], [600, 700, "silver", "silver-dates"]],
+        "silver-alone" => [[300, 400, "silver", "silver-dates"]],
+        "edition-and-text" => [[1890, 1890, "edition", "test"], [50, 99, "composition", "test"]],
+        "edition-alone" => [[1890, 1890, "edition", "test"]],
+        "one-bound" => [[nil, -1, "artifact", "test"]],
+        "after-only" => [[1, nil, "artifact", "test"]],
+        "reversed" => [[900, 100, "artifact", "test"]],
+        "wide" => [[-500, 1500, "artifact", "test"]],
+        "unbounded-row" => [[nil, nil, "artifact", "test"]],
+        "seam" => [[-1, 1, "artifact", "test"]]
+      }
+      shapes.map do |name, rows|
+        doc = document(@gold, "urn:t:#{name}")
+        rows.each do |not_before, not_after, klass, axis|
+          @catalog[:document_axes].insert(document_id: doc.id, not_before: not_before, not_after: not_after,
+                                          date_class: klass, axis_source: axis)
+        end
+        doc.id
+      end
+    end
+
+    # The streamed order dates documents a century at a time from a cheap
+    # lower bound (#century_floors) instead of dating them all first; the
+    # order it gives is the one the rollup's centuries give, whatever the
+    # date rows' shape, and so is its split between dated and undated.
+    def test_the_floored_date_order_is_the_rollups_order_on_every_envelope
+      seed
+      ids = envelope_documents + [@undated, @late, @classic, @old].map(&:id)
+      whole = scope.date_slices(ids, size: 3, centuries: scope.centuries(ids)).to_a.flatten
+      assert_equal whole, scope.date_slices(ids, size: 3).to_a.flatten
+      floors = scope.century_floors(ids)
+      assert_equal scope.centuries(ids).keys.sort, floors.keys.sort, "dated by the floors as by the rollup"
+      scope.centuries(ids).each { |id, century| assert_operator floors.fetch(id), :<=, century, "document #{id}" }
+    end
+
+    # The earliest slice is served without dating the documents that
+    # cannot reach it: a document whose earliest bound is late is never
+    # dated for a reader who wants the oldest few.
+    def test_the_earliest_slice_dates_only_the_documents_that_can_precede_it
+      seed
+      late = Array.new(5) do |i|
+        doc = document(@gold, "urn:t:medieval#{i}")
+        date(doc, 1100, 1150)
+        doc.id
+      end
+      asked = []
+      rollup = Nabu::Store::LemmaRollup.singleton_class
+      rollup.alias_method(:spied_document_dates, :document_dates)
+      rollup.define_method(:document_dates) do |catalog, documents: nil|
+        asked.concat(Array(documents))
+        spied_document_dates(catalog, documents: documents)
+      end
+      first = scope.date_slices(late + [@old.id, @classic.id], size: 1).first
+      assert_equal [@old.id], first.map(&:document_id)
+      assert_empty asked & late, "the 12th-century documents were dated for the oldest one"
+    ensure
+      rollup.alias_method(:document_dates, :spied_document_dates)
+      rollup.remove_method(:spied_document_dates)
+    end
+
     # A document's passage ids need not be one run: a document loaded
     # beside another can interleave with it. The map from passage to
     # document holds either way.
@@ -324,6 +392,89 @@ module Query
       found = scope.passages_in([first.id, second.id], wanted)
       assert_equal({ a1.id => first.id, b1.id => second.id, a2.id => first.id }, found)
       refute found.key?(b2.id)
+    end
+
+    # -- the early end ------------------------------------------------------
+
+    # The whole read, for comparison: the early end refused.
+    def whole_searcher
+      search = searcher
+      search.define_singleton_method(:early_end?) { |*| false }
+      search
+    end
+
+    def answer(search, **)
+      hits = search.run("λέγω", sort: :date, **)
+      [hits.map { |hit| [hit.urn, hit.tier, hit.date] }, search.undated_count]
+    end
+
+    # An equivalence-tier attestation (a word glossed by λέγω, which the
+    # rollup does not count) in an early document of its own source.
+    def seed_equivalence
+      gloss = source("ceipom")
+      doc = document(gloss, "urn:c:gloss")
+      date(doc, -620, -580)
+      Nabu::Store::Passage.create(document_id: doc.id, urn: "urn:c:gloss:1", sequence: 1, language: "grc",
+                                  text: "x", text_normalized: "x", content_sha_raw: "x", revision: 1,
+                                  annotations_json: JSON.generate({ "tokens" => [{ "form" => "x",
+                                                                                   "latin_equivalent" => "λέγω" }] }))
+    end
+
+    def reseed(**tiers)
+      @fulltext&.disconnect
+      fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: fulltext,
+                                    lemma_tiers: { "silvery" => "silver" }.merge(tiers))
+      fulltext.disconnect
+      Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path)
+      @fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+    end
+
+    # Read from the early end, the page and the undated count are the
+    # whole read's, under every limit, the gold-only view and a source.
+    def test_the_early_end_answers_as_the_whole_read
+      seed
+      seed_equivalence
+      reseed("ceipom" => "equivalence")
+      [{}, { limit: 1 }, { limit: 2 }, { limit: 3 }, { gold_only: true }, { source: "proiel" }].each do |options|
+        assert_equal answer(whole_searcher, **options), answer(searcher, **options), options.inspect
+      end
+      early = searcher
+      early.define_singleton_method(:posting_tiers) { |*| raise "the whole read answered" }
+      assert_equal answer(whole_searcher, limit: 3), answer(early, limit: 3), "read from the early end"
+      assert_equal "urn:c:gloss:1", early.run("λέγω", sort: :date, limit: 1).first&.urn,
+                   "the gloss of the 7th c. BCE comes first"
+    end
+
+    # The early end reads the sources holding the earliest attestations
+    # and stops: a source whose attestations all stand later is never
+    # read, its documents never dated, and the lemma's postings are never
+    # read whole — the read does not grow with the lemma.
+    def test_the_early_end_never_reads_the_late_sources
+      seed
+      late = source("late-bulk")
+      20.times do |i|
+        doc = document(late, "urn:l:#{i}")
+        date(doc, 1500, 1520)
+        passage(doc, 1, "λέγειν", [%w[λέγω λέγειν]])
+      end
+      reseed
+      asked = []
+      scope = Nabu::Query::LemmaDocuments
+      scope.alias_method(:spied_documents, :documents)
+      scope.define_method(:documents) do |source_ids, filters|
+        asked.concat(source_ids)
+        spied_documents(source_ids, filters)
+      end
+      search = searcher
+      search.define_singleton_method(:posting_tiers) { |*| raise "the lemma's postings read whole" }
+      hits = search.run("λέγω", sort: :date, limit: 2)
+      assert_equal %w[urn:t:old:1 urn:t:old:2], hits.map(&:urn)
+      refute_includes asked, late.id, "the late source's documents were read"
+      assert_equal 1, search.undated_count
+    ensure
+      scope.alias_method(:documents, :spied_documents)
+      scope.remove_method(:spied_documents)
     end
 
     # The undated count of the date order counts what search shows: a

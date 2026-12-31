@@ -1,6 +1,7 @@
 ud:
   adapter: Nabu::Adapters::UniversalDependencies
   adopted: "2026-07-04"
+  text_quality: edited   # Universal Dependencies gold-standard treebanks
   cjk_index: true   # P93-3: the CJK bigram substring lane
   # P35-0 vs the D35 draft: +celtic (two sga treebanks) +sinitic (two lzh treebanks) — TREEBANKS-verified
   # P43-1: +cuneiform (akk RIAO/PISANDUB) +egyptian (cop Bohairic, egy PC)

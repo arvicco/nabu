@@ -1,6 +1,7 @@
 bartholomae:
   adapter: Nabu::Adapters::Bartholomae
   adopted: "2026-12-13"
+  text_quality: edited   # Corpus Avesticum Berolinense's edition of the 1904 dictionary as structured data, draft English glosses
   axes: [iranian]
   wired: true    # first sync verified 2026-12-13. until the first sync is verified.
                  # EXPECT 1 dictionary doc → 7,959 entries (ave 7,654, peo

@@ -157,23 +157,62 @@ module Nabu
       # note): the dated ones first, oldest first, then the undated ones.
       def in_date_order(document_ids) = date_slices(document_ids).flat_map(&:itself)
 
+      # The lowest century each dated one of +document_ids+ can fall in
+      # ({ document_id => century }; an undated document has no key) — a
+      # floor read without the envelope rule's arithmetic, so a date order
+      # need not date every document before it serves the oldest few.
+      #
+      # The floor is the century of the least bound among the document's
+      # dated document-grain rows (each row's lesser bound, one bound
+      # standing for both when the other is absent). Two facts make it
+      # exact for its use (pinned by test over every row shape):
+      # - its keys are #centuries' keys. The envelope (LemmaRollup
+      #   .document_dates) leaves a dated row out only when another dated
+      #   row stays — a silver estimate or an unlabelled row only beside an
+      #   upstream dated row, a print edition's year only beside a dated
+      #   text row, which is upstream itself — so a document dates exactly
+      #   when it has a dated document-grain row;
+      # - it is never above the century: the envelope's two ends are bounds
+      #   of those rows, so neither is below the least bound, and the
+      #   midpoint and its century only rise with them.
+      # On the live library (2026-12-30) the floors of `sum`'s 367,000
+      # Latin documents read in about a third of the time of their
+      # centuries.
+      def century_floors(document_ids)
+        least = Sequel.function(:min, Sequel.function(:min, Sequel.function(:coalesce, :not_before, :not_after),
+                                                      Sequel.function(:coalesce, :not_after, :not_before)))
+        dated = Sequel.|(Sequel.~(not_before: nil), Sequel.~(not_after: nil))
+        century = Hash.new { |memo, year| memo[year] = century_of_year(year) }
+        document_ids.each_slice(DOCUMENT_SLICE).with_object({}) do |slice, floors|
+          @catalog[:document_axes].where(passage_seq_from: nil, document_id: slice).where(dated)
+                                  .group(:document_id).select_hash(:document_id, least.as(:least))
+                                  .each { |id, year| floors[id] = century[year] }
+        end
+      end
+
       # The date order of +document_ids+ (#in_date_order) as slices of
       # +size+ DocumentDate values, read as they are taken: a century's
       # primary dated rows are read only when the order reaches it, so a
       # reader that wants the earliest few documents of a lemma held in
-      # 200,000 does not date-sort them all. +centuries+ is #centuries'
-      # map when the caller has read it already.
-      def date_slices(document_ids, size: DOCUMENT_SLICE, centuries: nil)
-        return to_enum(:date_slices, document_ids, size: size, centuries: centuries) unless block_given?
+      # 200,000 does not date-sort them all. Nor does it date them all:
+      # documents are dated a floor at a time (#century_floors), oldest
+      # floor first, and a century is served once no document left undated
+      # can fall in it. +floors+ is #century_floors' map when the caller has
+      # read it already; +centuries+ (#centuries' map) dates them all
+      # instead — the same order.
+      def date_slices(document_ids, size: DOCUMENT_SLICE, centuries: nil, floors: nil)
+        return to_enum(:date_slices, document_ids, size: size, centuries: centuries, floors: floors) unless block_given?
 
-        centuries ||= centuries(document_ids)
-        dated, undated = document_ids.partition { |id| centuries.key?(id) }
         buffer = []
-        dated.group_by { |id| centuries.fetch(id) }.sort_by(&:first).each do |century, ids|
+        floors ||= century_floors(document_ids) unless centuries
+        lost = []
+        groups = centuries ? century_groups(document_ids, centuries) : floored_groups(floors, lost)
+        groups.each do |century, ids|
           buffer.concat(dated_in_order(ids, century))
           yield buffer.shift(size) while buffer.size >= size
         end
-        undated.sort.each_slice(size) do |ids|
+        dated = centuries || floors
+        (document_ids.reject { |id| dated.key?(id) } + lost).sort.each_slice(size) do |ids|
           buffer.concat(undated_dates(ids))
           yield buffer.shift(size) while buffer.size >= size
         end
@@ -181,6 +220,41 @@ module Nabu
       end
 
       private
+
+      # [century, document ids] pairs, oldest century first, from a whole
+      # century map.
+      def century_groups(document_ids, centuries)
+        document_ids.select { |id| centuries.key?(id) }.group_by { |id| centuries.fetch(id) }.sort_by(&:first)
+      end
+
+      # [century, document ids] pairs, oldest century first, dating the
+      # documents one floor at a time (#date_slices). A floored document
+      # the envelope does not date (none, by #century_floors' note) joins
+      # +lost+, served with the undated.
+      def floored_groups(floors, lost)
+        return to_enum(:floored_groups, floors, lost) unless block_given?
+
+        by_floor = Hash.new { |hash, key| hash[key] = [] }
+        floors.each { |id, floor| by_floor[floor] << id }
+        pending = Hash.new { |hash, key| hash[key] = [] }
+        by_floor.keys.sort.each do |floor|
+          while (oldest = pending.keys.min) && oldest < floor
+            yield oldest, pending.delete(oldest)
+          end
+          ids = by_floor.fetch(floor)
+          dated = centuries(ids)
+          ids.each { |id| dated.key?(id) ? pending[dated.fetch(id)] << id : lost << id }
+        end
+        pending.keys.sort.each { |century| yield century, pending.fetch(century) }
+      end
+
+      # A year's century as the rollup counts it (LemmaRollup: astronomical
+      # year, then the signed century index; a single year is its own
+      # midpoint).
+      def century_of_year(year)
+        mid = year.negative? ? year + 1 : year
+        mid.positive? ? (mid + 99) / 100 : -((100 - mid) / 100)
+      end
 
       # One century's documents in the order within it (class note).
       def dated_in_order(ids, century)

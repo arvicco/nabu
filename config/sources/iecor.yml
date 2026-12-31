@@ -1,6 +1,7 @@
 iecor:
   adapter: Nabu::Adapters::Iecor
   adopted: "2026-07-14"
+  text_quality: edited   # IE-CoR expert-curated Indo-European cognacy dataset (lexibank CLDF)
   axes: [etym]
   # soft edge, not requires: (architecture §5): the family-glottocode
   # table was verified against cldf-spine's Glottolog dump and lives in

@@ -50,8 +50,20 @@ module Nabu
         Report.new(skipped: false, rows: rows.size, findings: rows.filter_map { |row| judge(row) })
       end
 
-      Row = Data.define(:file, :id, :thread, :checked, :state)
-      private_constant :Row
+      # One watch row: its board file, id, thread, checked date (nil when
+      # unreadable) and state; #retired? when its state opens CLOSED or
+      # DORMANT.
+      Row = Data.define(:file, :id, :thread, :checked, :state) do
+        def retired? = state.match?(RETIRED)
+      end
+
+      # Every watch row of the boards ([] with no boards or no section) —
+      # read by WatchSweepCheck too.
+      def rows
+        return [] unless File.directory?(@dir)
+
+        watch_sections.flat_map { |rel, lines| lines.filter_map { |line| parse(rel, line) } }
+      end
 
       private
 

@@ -1,0 +1,23 @@
+sources:
+  middle-dutch-witnesses:
+    # kind: machine-postured — kind_map.yml metadata work (the corpus's three work titles).
+    lect: {posture: dates, note: "per witness by its own date: dum (Middle Dutch) for every
+        witness whose date opens in 1500 or earlier — the registry band's ceiling, the dbnl
+        convention (38 of 48, the Oudenaarde Catoen of c. 1290 to the Delft and Antwerp
+        incunables); nl for the three dated after 1500 (Catoen R 1502–1524, Elegast D c. 1530,
+        Elegast E 1550–1596), staged into nl:early by the registry band, and for the seven
+        undated Catoen prints (d1–d6, G: the Verdussen and Stroobant editions, each opening with
+        a censor's approbation), which stay bare nl. dum carries no stages"}
+    dating: {posture: dated, note: "41 of 48: each witness's origDate — typed notBefore/notAfter
+        when both are filled, else the years of the wording ('1380-1400', 'ca. 1478', 'Around
+        1400', 'After 1350 or 1400-1450' → the envelope of the alternatives; '1493-' and 'after
+        07/1496' one-sided). The copying or printing date of the witness, no class. The seven
+        later Catoen prints state no year"}
+    places: {posture: named, note: "the witness's origPlace as the editors give it (a town:
+        Delft, Antwerp, 's-Hertogenbosch, Waterduinen; or a region: Brabant, East Flanders,
+        South-Limburg), uncertainty marks kept ('Brabant(?)', 'Bruges(?)/Flanders'); the holding
+        library rides shelfmark, never a place. 40 of 48 carry one; the undated prints and
+        Scolastica O carry none"}
+    script: {posture: implied, note: "Latin script; the reading text expands the abbreviations
+        (the editors' <expan>), the diplomatic line keeps them as the MVN character declaration
+        maps them (combining bar, ʼ, ꝫ, ꝑ, ꝛ)"}

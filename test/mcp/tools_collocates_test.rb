@@ -75,6 +75,8 @@ module MCP
       assert_equal ["θεός", 7, 7], theos.values_at("lemma", "together", "passages")
       assert_in_delta 14 + Math.log2(2.0 * 7 / 17), theos.fetch("log_dice"), 0.01
       assert_match(/same passage/, body.fetch("together"))
+      assert_match(/more than 80 lemmas .* is left out/, body.fetch("together"))
+      assert_equal 0, body.fetch("left_out"), "no passage of the corpus is that long"
       assert_equal "nabu collocates λόγος --lang grc --min 1 --limit 10", body.fetch("command")
     end
 

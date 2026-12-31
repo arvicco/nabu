@@ -1,6 +1,7 @@
 westoldturkic:   # P108-7
   adapter: Nabu::Adapters::Westoldturkic
   adopted: "2026-09-29"
+  text_quality: edited   # Róna-Tas and Berta's dictionary as a scholarly CLDF dataset
   axes: [turkic, etym, uralic]
   wired: true    # first sync 2026-09-29: 480 WOT etyma, 1,275 reflex rows;
                    # the ács card eyeballed (loan step marked, year 1222)

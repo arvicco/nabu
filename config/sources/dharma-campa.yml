@@ -1,6 +1,7 @@
 dharma-campa:   # P92-2
   adapter: Nabu::Adapters::DharmaCampa
   adopted: "2026-09-01"
+  text_quality: edited   # DHARMA project's EpiDoc editions of the Campā inscriptions
   axes: [sea, epigraphy]
   wired: true    # first sync verified 2026-09-02: 121 docs / 2,728 passages, 0 quarantined
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,

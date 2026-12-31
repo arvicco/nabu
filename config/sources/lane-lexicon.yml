@@ -1,6 +1,7 @@
 lane-lexicon:   # 02-sources row 440
   adapter: Nabu::Adapters::LaneLexicon
   adopted: "2026-11-26"
+  text_quality: edited   # Perseus Digital Library TEI edition of Lane's Lexicon with Alpheios corrections
   axes: [arabic]
   wired: true    # first sync verified 2026-11-26: 37 documents, 48,795 entries, 0 errored, 8 files skipped by rule, 0 unrecognized — exact on the dry-parse census
   sync_policy: manual

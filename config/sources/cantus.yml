@@ -1,6 +1,7 @@
 cantus:   # 02-sources row 383
   adapter: Nabu::Adapters::Cantus
   adopted: "2026-11-04"
+  text_quality: edited   # Cantus database: curated chant records with the scribe's text and a standardized spelling
   kind: source
   axes: [romance]   # the Latin-to-vernacular continuum desk (croala/corpus-corporum precedent)
   wired: true    # first sync verified 2026-11-04: 156,519 docs (one passage each) +

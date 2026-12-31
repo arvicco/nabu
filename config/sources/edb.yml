@@ -1,6 +1,7 @@
 edb:   # 02-sources row 462
   adapter: Nabu::Adapters::Edb
   adopted: "2026-11-29"
+  text_quality: edited   # Epigraphic Database Bari: curated epigraphic database of Christian inscriptions of Rome from ICUR
   axes: [epigraphy]
   # The edh/edr/edcs epigraphy precedent: damaged Latin inscriptions are the
   # trigram fragment desk's designed constituency, and silver lemmas land

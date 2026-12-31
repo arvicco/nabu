@@ -1,6 +1,7 @@
 gpc:   # P97-3
   adapter: Nabu::Adapters::Gpc
   adopted: "2026-09-11"
+  text_quality: edited   # Geiriadur Prifysgol Cymru: historical dictionary compiled by the Centre's editors, born-digital entries
   axes: [celtic]
   wired: true    # first drop-sync 2026-09-11: 89,386 entries loaded, 5 id-less rows skipped
   sync_policy: manual

@@ -1,6 +1,7 @@
 perseus-latin:
   adapter: Nabu::Adapters::PerseusLatin
   adopted: "2026-07-07"
+  text_quality: edited   # Perseus Digital Library TEI editions of Latin texts
   embed_index: true   # P93-4: the semantic-vector literary core
   axes: [classical]
   siblings: cts  # P34-0: the dotted-version form (same mechanism as perseus-greek)

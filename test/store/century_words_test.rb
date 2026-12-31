@@ -107,6 +107,32 @@ module Store
       assert_equal [-3, -1, 2, 4], @catalog[:century_words].select_order_map(:century).uniq
     end
 
+    # The command's placement (Store::CenturyPlacement): a document whose
+    # every row covers more than two centuries, or one the table names,
+    # counts its words under century 0 (the "not placed" row) and in no
+    # century; a narrow row places a document whatever its wide rows say.
+    # A table counted under the earlier rule (no century 0 row while such
+    # a document is held) is told apart.
+    def test_documents_placed_in_no_century_count_their_words_under_zero
+      wide = document("urn:wide")
+      passage(wide, 1, "α β γ")
+      date(wide, 1, 600)
+      stone = document("urn:nabu:edcs:31900114")
+      passage(stone, 1, "δ ε")
+      date(stone, 101, 200)
+      both = document("urn:both")
+      passage(both, 1, "ζ")
+      date(both, 1, 600)
+      date(both, 350, 360)
+      build!
+      assert_equal 5, words(0)
+      assert_equal 1, words(4)
+      assert_equal [0, 4], @catalog[:century_words].select_order_map(:century).uniq
+      assert Nabu::Store::CenturyWords.placed?(@catalog)
+      @catalog[:century_words].where(century: 0).update(century: 1) # as the earlier rule counted
+      refute Nabu::Store::CenturyWords.placed?(@catalog)
+    end
+
     # Silver estimates never date a document here; an edition's print year
     # only when nothing else dates the text; withdrawn passages and
     # undated documents add no words.

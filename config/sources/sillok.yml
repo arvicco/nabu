@@ -1,6 +1,7 @@
 sillok:
   adapter: Nabu::Adapters::Sillok
   adopted: "2026-08-18"
+  text_quality: edited   # Veritable Records in the National Institute of Korean History's digital edition
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [korean]   # P78-1: MINTS the korean axis — the hanmun state record's anchor
   wired: true     # P78-1 first sync owner-verified (743 docs / 414,321 passages, both datasets); flipped 2026-08-19 (owner: 'wire everything on')

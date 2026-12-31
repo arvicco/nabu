@@ -1,6 +1,7 @@
 mordvin-folk-poetry:
   adapter: Nabu::Adapters::MordvinFolkPoetry
   adopted: "2026-12-23"
+  text_quality: raw-ocr   # mixed: EMERALD-FELT OCR text, mostly uncorrected; some 51 songs proofread
   axes: [uralic]
   wired: true   # first sync verified 2026-12-23
                  # emerald/fieldwork-and-early-literary-texts cone (8 files, 7.6 MB).

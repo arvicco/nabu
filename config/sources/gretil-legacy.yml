@@ -1,6 +1,7 @@
 gretil-legacy:   # 02-sources row 292
   adapter: Nabu::Adapters::GretilLegacy
   adopted: "2026-10-21"
+  text_quality: transcribed   # legacy GRETIL Prakrit and other texts keyed by named scholars from printed editions
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 21 docs / 81,251 passages, 1 honest quarantine + 214 skips-by-rule (the lane census exactly)
                  # (jyotsniu — Malayalam, no registry node), 214 files skipped by rule

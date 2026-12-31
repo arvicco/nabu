@@ -136,12 +136,20 @@ module MCP
       concord = build("nabu_concord", { "query" => "arma", "limit" => 25, "offset" => 25 })
       assert_equal "nabu concord arma --offset 25 --limit 25", concord.command
       assert_nil concord.note
-      by_century = build("nabu_concord", { "query" => "στρατηγ*", "by_century" => true })
-      assert_equal "nabu concord 'στρατηγ*' --limit 10", by_century.command
-      assert_match(/table by century, with words per million/, by_century.note)
       etym = build("nabu_etym", { "lemma" => "father", "lang" => "en", "expand" => "n3", "entry" => "urn:e" })
       assert_equal "nabu etym father --lang en --limit 3 --entry urn:e --expand n3", etym.command
       assert_nil etym.note
+    end
+
+    # "How many, by century" is the vocabulary command's table, with the
+    # filters it composes with — never the concordance's first line.
+    def test_the_table_by_century_is_the_vocabulary_command
+      by_century = build("nabu_concord", { "query" => "στρατηγ*", "by_century" => true })
+      assert_equal "nabu vocab 'στρατηγ*' --by-century", by_century.command
+      assert_match(/prints the lines themselves with its concordance command/, by_century.note)
+      filtered = build("nabu_concord", { "query" => "arma", "by_century" => true, "limit" => 1, "lang" => "lat",
+                                         "century" => -1, "place" => "Rome", "tier" => "all" })
+      assert_equal "nabu vocab arma --by-century --lang lat --century=-1 --place Rome --tier all", filtered.command
     end
 
     def test_notes_carry_no_switches_and_no_addresses

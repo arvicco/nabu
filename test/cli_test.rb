@@ -1175,7 +1175,7 @@ class CLITest < Minitest::Test
       with_config(config) do
         out, _err, status = run_cli(%w[language --list])
         assert_nil status
-        assert_match(/^held languages \(\d+ with corpus documents, gold lemmas, or a shelf\):/, out)
+        assert_match(/^held languages \(\d+ with corpus documents or passages, gold lemmas, or a shelf\):/, out)
         assert_match(/^ {2}sla-pro\s+Proto-Slavic — .*Wiktionary — Proto-Slavic/, out)
         refute_match(/^ {2}zle-ort/, out, "the etymology tail never floods the list")
         assert_match(/etymology tail: ~800 more codes.*nabu language CODE/, out)
@@ -7535,7 +7535,25 @@ class CLITest < Minitest::Test
       assert_nil status
       assert_match(/2nd c\. BCE\s+1 document/, out)
       assert_match(/6th c\. CE\s+1 document/, out)
-      assert_match(/3 dated documents \(bucketed by earliest year; 2 span multiple centuries\)/, out)
+      assert_match(/3 dated documents \(a range counts in its earliest century; 2 span two centuries\)/, out)
+      refute_match(/not placed/, out)
+    end
+  end
+
+  # A papyrus dated over six centuries closes the table in a row of its
+  # own, counted in the total, never in its first century.
+  def test_vocab_by_century_gives_the_documents_placed_in_no_century_their_own_row
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      src = catalog[:sources].first(slug: "p")[:id]
+      seed_dated_passage(catalog, src, "urn:nabu:ddbdp:wide", "στρατηγος μακρος", 1, 600, "Oxyrhynchus")
+      catalog.disconnect
+      out, _err, status = with_config(config) { run_cli(%w[vocab --by-century]) }
+      assert_nil status
+      refute_match(/1st c\. CE/, out)
+      assert_match(/6th c\. CE\s+1 document\n\s+not placed in a century\s+1 document\n/, out)
+      assert_match(/4 dated documents/, out)
+      assert_match(/not placed in a century: a range over two centuries/, out)
     end
   end
 
@@ -7612,6 +7630,49 @@ class CLITest < Minitest::Test
       _out, err, status = with_config(config) { run_cli(%w[search λόγος --morph case=dat]) }
       assert_equal 1, status
       assert_match(/--morph goes with --lemma/, err)
+    end
+  end
+
+  GOTHIC_TREEBANK = { "gothic-proiel" => "got_proiel-ud-test-head50.conllu" }.freeze
+
+  # The token query on the UD Gothic fixture: a preposition followed by a
+  # dative plural, one KWIC line per match with the matched words marked
+  # and their analyses; the total; the usage errors in a sentence.
+  def test_search_tokens_lists_matches_and_counts_them
+    with_treebank_corpus(GOTHIC_TREEBANK) do |config|
+      pattern = '[pos="ADP"] [case="dat" & number="pl"]'
+      out, _err, status = with_config(config) do
+        run_cli(["search", "--tokens", pattern, "--lang", "got", "--limit", "2"])
+      end
+      assert_nil status
+      lines = out.lines.grep(/urn:nabu:ud:/)
+      assert_equal 2, lines.size
+      assert_match(/⟪faura liugnapraufetum⟫.*  MATT_7\.15  urn:nabu:ud:\S+:46931 \[got\]/, lines.first,
+                   "the line names the treebank's reference")
+      assert_match(/liugnapraufetum: liugnapraufetus NOUN \S*case=dat/, out, "each matched word's analysis")
+      assert_match(/^2 lines \(token pattern/, out)
+
+      count, = with_config(config) do
+        run_cli(["search", "--tokens", '[case="dat" & number="pl"]', "--lang", "got", "--count"])
+      end
+      assert_match(/\A15 matches in 10 passages \(every annotated passage of the scope read\)/, count)
+      json, = with_config(config) { run_cli(["search", "--tokens", pattern, "--lang", "got", "--json"]) }
+      first = JSON.parse(json).fetch("matches").first
+      assert_includes first.fetch("snippet"), "⟪faura liugnapraufetum⟫"
+      assert_equal "MATT_7.15", first.fetch("ref")
+      assert_equal(%w[ADP NOUN], first.fetch("words").map { |word| word.fetch("pos") })
+
+      _out, err, status = with_config(config) { run_cli(["search", "--tokens", '[case="dat"]']) }
+      assert_equal 1, status
+      assert_match(/needs --lang or --source/, err)
+      _out, err, status = with_config(config) { run_cli(["search", "--tokens", '[kase="dat"]', "--lang", "got"]) }
+      assert_equal 1, status
+      assert_match(/unknown attribute "kase".*\bcase\b/, err)
+      _out, err, status = with_config(config) do
+        run_cli(["search", "--tokens", '[case="dat"]', "--lang", "got", "--from", "300"])
+      end
+      assert_equal 1, status
+      assert_match(/not --from/, err)
     end
   end
 
@@ -9892,7 +9953,7 @@ class CLITest < Minitest::Test
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search --lemma λέγω --license nc --limit 1]) }
       assert_nil status
-      assert_match(/^urn:w:nc:1 \[grc\]  λέγω → εἶπας$/, out,
+      assert_match(/^urn:w:nc:1 \[grc\]  λέγω → εἶπας  · nc$/, out,
                    "the nc attestation beyond the window is reached by the filtered walk")
       refute_match(/page may be incomplete/, out)
     end
@@ -11832,12 +11893,13 @@ class CLITest < Minitest::Test
   # PROIEL), for the --lemma path: the lemma index only has rows when
   # annotations carry token lemmas, which TestAdapter's plaintext corpus never
   # does. Same parse-only sync pipeline as with_indexed_corpus.
-  def with_treebank_corpus
+  def with_treebank_corpus(treebanks = { "greek-proiel" => "grc_proiel-ud-test-head50.conllu" })
     Dir.mktmpdir("nabu-cli-lemma") do |root|
-      treebank = File.join(root, "canonical", "ud", "greek-proiel")
-      FileUtils.mkdir_p(treebank)
-      FileUtils.cp(File.expand_path("fixtures/ud/greek-proiel/grc_proiel-ud-test-head50.conllu", __dir__),
-                   treebank)
+      treebanks.each do |name, file|
+        treebank = File.join(root, "canonical", "ud", name)
+        FileUtils.mkdir_p(treebank)
+        FileUtils.cp(File.expand_path("fixtures/ud/#{name}/#{file}", __dir__), treebank)
+      end
       sources = File.join(root, "sources.yml")
       File.write(sources, "ud:\n  adapter: Nabu::Adapters::UniversalDependencies\n  " \
                           "wired: true\n  sync_policy: auto\n")

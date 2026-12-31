@@ -1,6 +1,7 @@
 korpus16:   # P160-6, 02-sources row 387
   adapter: Nabu::Adapters::Korpus16
   adopted: "2026-11-05"
+  text_quality: transcribed   # Slovene Reformation prints in double-keyed transcription reviewed against the prints
   axes: [slavic]
   wired: true    # first sync verified 2026-11-06: 45 docs / 12,902 page passages,
                  # 0 errored, 3 front-matter pages skipped by rule (the ~4 h paced crawl)

@@ -1,0 +1,19 @@
+wiktionary-poz-cet-pro:   # 02-sources row 1025
+  adapter: Nabu::Adapters::WiktionaryPozCetPro
+  adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, sea, pacific]
+  wired: true   # first sync verified 2026-12-30: 18 entries
+                 # EXPECT 1 dictionary doc → 18 entries / 155 reflex rows (0 etymon + 155
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # poz-cet-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Central-Eastern Malayo-Polynesian entries (lang_code poz-cet-pro,
+  # stored poz-cet-pro): a Proto-Central-Eastern Malayo-Polynesian reconstruction shelf:
+  # reconstructed headwords with descendant trees into Central Malayo-Polynesian (Tetum, Bima, Leti,
+  # Yamdena) and Eastern Malayo-Polynesian (South Halmahera–West New Guinea and Oceanic). Beside it:
+  # the Proto-Malayo-Polynesian shelf (wiktionary-poz-pro) and the Proto-Oceanic shelf
+  # (wiktionary-poz-oce-pro). The WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -266,6 +266,21 @@ module UI
       assert_equal 400, server.call(post("/api/person", { "include_restricted" => true })).status
     end
 
+    # The dated route is the vocabulary tool's table by century (`nabu
+    # vocab --by-century`): it asks for the table itself and passes the
+    # filters that table composes with, a licence class among them.
+    def test_the_dated_route_asks_the_vocabulary_tool_for_its_table
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      server.call(post("/api/dated", {}))
+      server.call(post("/api/dated", { "query" => "arma", "lang" => "lat", "license" => "open", "tier" => "all" }))
+
+      assert_equal [["nabu_vocab", { "by_century" => true }],
+                    ["nabu_vocab", { "by_century" => true, "query" => "arma", "lang" => "lat", "license" => "open",
+                                     "tier" => "all" }]], tools.calls
+      assert_equal 400, server.call(post("/api/dated", { "urn" => "urn:x" })).status
+    end
+
     # The search screen's controls: the words or a lemma, the part of the
     # library, a century, a kind of text, a place, and a plain count.
     def test_search_takes_the_screens_controls
@@ -275,6 +290,19 @@ module UI
                "place" => "Sippar", "count" => true }
       assert_equal 200, server.call(post("/api/search", args)).status
       assert_equal [["nabu_search", args]], tools.calls
+    end
+
+    # The Text choice of Search and Concordance travels as the tools'
+    # `quality`; the routes carry it (a refused argument would answer 400).
+    def test_search_and_concordance_carry_the_text_quality_choice
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      search = { "query" => "arma", "quality" => "edited,transcribed", "limit" => 20 }
+      concord = { "query" => "arma", "quality" => "edited", "limit" => 25 }
+
+      assert_equal 200, server.call(post("/api/search", search)).status
+      assert_equal 200, server.call(post("/api/concord", concord)).status
+      assert_equal [["nabu_search", search.merge("total" => true)], ["nabu_concord", concord]], tools.calls
     end
 
     # Bad input is answered with an error key and a 200 or 4xx, never a

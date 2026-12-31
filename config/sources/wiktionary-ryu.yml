@@ -1,6 +1,7 @@
 wiktionary-ryu:   # 02-sources row 786
   adapter: Nabu::Adapters::WiktionaryRyu
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [japonic]
   wired: true  # flip after the first real sync is verified

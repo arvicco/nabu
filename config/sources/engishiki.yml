@@ -1,6 +1,7 @@
 engishiki:   # 02-sources row 710
   adapter: Nabu::Adapters::Engishiki
   adopted: "2026-12-24"
+  text_quality: edited   # National Museum of Japanese History critical TEI text from the manuscripts with apparatus and translations
   cjk_index: true   # the CJK bigram substring lane: kanbun and modern Japanese
   axes: [japonic]
   siblings: ["-ja", "-en"]  # book ids are v<digits>, so the literal tails are

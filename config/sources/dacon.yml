@@ -1,6 +1,7 @@
 dacon:   # P88-A4, 02-sources row 181
   adapter: Nabu::Adapters::Dacon
   adopted: "2026-08-29"
+  text_quality: edited   # DACON annotated corpus of Classical Newar texts (O'Neill and Meelen)
   # The Sanskrit-cosmopolis lane: DACON's texts are Newar reworkings of
   # Sanskrit-tradition works (Vetālapañcaviṃśati, Maṇicūḍāvadāna) + the
   # Gopālarājavaṃśāvalī chronicle — the indic desk's Himalayan shelf.

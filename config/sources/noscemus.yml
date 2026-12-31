@@ -1,6 +1,7 @@
 noscemus:   # P160, 02-sources row 391
   adapter: Nabu::Adapters::Noscemus
   adopted: "2026-11-05"
+  text_quality: raw-ocr   # uncorrected Transkribus HTR of early modern Latin science prints
   axes: [classical, romance]  # the croala/corpus-corporum precedent: the Latin continuum's early-modern side
   wired: true    # first sync verified 2026-11-06, exactly as censused: 1,038 docs /
                  # 555,797 region passages, 0 errored, 12 skipped by rule (empty

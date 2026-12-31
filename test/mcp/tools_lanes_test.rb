@@ -43,8 +43,10 @@ module MCP
       # exact/word/gold_only/loans/within and the shape lanes sign/charset/signset/max_foreign/min_chars/
       # radical/strokes/char_component/gloss_lines and fold: the filter bump (2026-12-29), the CLI's flags
       # of the same names.
-      assert_equal %i[query similar_to lemma morph gloss near window lang license source tier axis from to century
-                      date_basis
+      # quality/min_quality: the text-quality bump (2026-12-30), the CLI's --quality/--min-quality.
+      # tokens: the token-query bump (2026-12-30), the CLI's --tokens.
+      assert_equal %i[query similar_to lemma morph tokens gloss near window lang license source tier quality
+                      min_quality axis from to century date_basis
                       place script kind facets meter meter_pattern words exact word gold_only loans within fold
                       sign charset signset max_foreign min_chars radical strokes char_component gloss_lines lect fuzzy
                       translations annotations

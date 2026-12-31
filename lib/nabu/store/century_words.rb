@@ -2,6 +2,7 @@
 
 require_relative "indexer"
 require_relative "silver_dates"
+require_relative "century_placement"
 require_relative "../query/date_basis"
 
 module Nabu
@@ -33,7 +34,11 @@ module Nabu
     # only when no other upstream row dates the text; silver estimates
     # never. A document whose rows fall in two centuries counts in both,
     # as it does in the command's document column; two rows in one
-    # century count once.
+    # century count once. A document the placement rule counts in no
+    # century (CenturyPlacement: a range over two centuries, a work dated
+    # only by its author, a document config/century_placement.yml names)
+    # is counted under century UNPLACED (0, no century's index), so the
+    # command's "not placed" row has its words too.
     #
     # == Placement and cost
     #
@@ -146,16 +151,49 @@ module Nabu
           Integer :century, null: false
           primary_key %i[document_id century]
         end
-        year = Sequel.function(:coalesce, Sequel[:document_axes][:not_before], Sequel[:document_axes][:not_after])
+        axes = Sequel[:document_axes]
+        year = Sequel.function(:coalesce, axes[:not_before], axes[:not_after])
         dated = dated_dataset(catalog)
         dated = dated.where(Sequel[:documents][:source_id] => source_id) if source_id
+        unplaced = CenturyPlacement.unplaced_ids(catalog)
         pairs = dated.exclude(year => nil).exclude(year => 0)
-                     .select(Sequel[:document_axes][:document_id], century_expr(year).as(:century))
+                     .select(axes[:document_id], CenturyPlacement.century_key(axes, year, unplaced).as(:century))
                      .distinct
         catalog[DATES_TABLE].import(%i[document_id century], pairs)
+        unplace!(catalog, DATES_TABLE)
         yield
       ensure
         catalog.drop_table?(DATES_TABLE)
+      end
+
+      # A document a placed row counts in a century is not also counted in
+      # the UNPLACED row its too-wide rows name (CenturyPlacement): its
+      # UNPLACED pairs are dropped from +table+ (a (document_id, century)
+      # table).
+      def unplace!(catalog, table)
+        placed = catalog[table].exclude(century: CenturyPlacement::UNPLACED).select(:document_id)
+        catalog[table].where(century: CenturyPlacement::UNPLACED, document_id: placed).delete
+      end
+
+      # The words were counted under the placement rule (CenturyPlacement):
+      # the table holds the UNPLACED row, or no dated document with a live
+      # passage is one the rule places nowhere (so the earlier rule counted
+      # the same). False for a table counted under the earlier rule, which
+      # put every range in its earliest century. +unplaced+: the ids
+      # CenturyPlacement.unplaced_ids gives, when already read.
+      def placed?(catalog, unplaced = nil)
+        return true if catalog[TABLE].where(century: CenturyPlacement::UNPLACED).limit(1).any?
+
+        unplaced ||= CenturyPlacement.unplaced_ids(catalog)
+        axes = Sequel[:document_axes]
+        spoken = catalog[:passages].where(document_id: axes[:document_id], withdrawn: false).exists
+        nowhere = dated_dataset(catalog).where(spoken)
+        # Two reads, each on an index of document_axes: the named
+        # documents by their ids, the too-wide rows by their years.
+        return false if !unplaced.empty? && !nowhere.where(axes[:document_id] => unplaced.to_a).empty?
+
+        wide = CenturyPlacement.too_wide_search(catalog[:document_axes], axes)
+        wide.nil? || nowhere.where(wide).empty?
       end
 
       # ATTACH cannot run inside a transaction, so it brackets the replace.

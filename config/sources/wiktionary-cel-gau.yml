@@ -1,6 +1,7 @@
 wiktionary-cel-gau:   # 02-sources row 834
   adapter: Nabu::Adapters::WiktionaryCelGau
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic]
   wired: true   # first sync verified 2026-12-26

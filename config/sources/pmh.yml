@@ -1,6 +1,7 @@
 pmh:   # 02-sources row 838
   adapter: Nabu::Adapters::Pmh
   adopted: "2026-12-26"
+  text_quality: raw-ocr   # archive.org uncorrected OCR of a Google scan of the PMH edition
   # romance: Portuguese laws, town charters and customaries (the Latin-to-vernacular
   # continuum, the iforal precedent).
   axes: [romance]

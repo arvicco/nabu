@@ -1,6 +1,7 @@
 bhsd:   # 02-sources row 504
   adapter: Nabu::Adapters::Bhsd
   adopted: "2026-12-12"
+  text_quality: transcribed   # Cologne Digital Sanskrit Lexicon digitization of Edgerton's dictionary; keyed, method not stated
   # indic + buddhist: the dictionary of the Buddhist Sanskrit literature
   # (Mahāvastu, Lalitavistara, Divyāvadāna, Saddharmapuṇḍarīka …) beside
   # MW on the Sanskrit desk, and the Buddhist desk's first Sanskrit lexicon.

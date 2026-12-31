@@ -1,6 +1,7 @@
 late-han-transcriptions:
   adapter: Nabu::Adapters::LateHanTranscriptions
   adopted: "2026-12-24"
+  text_quality: edited   # Julien Baley's scholarly list of Late Han Buddhist transcriptions with reconstructions
   axes: [buddhist, sinitic]
   wired: true   # first sync verified 2026-12-24: 409 entries
   sync_policy: manual   # one versioned Zenodo record (v1.7)

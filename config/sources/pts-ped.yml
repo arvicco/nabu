@@ -1,6 +1,7 @@
 pts-ped:
   adapter: Nabu::Adapters::PtsPed
   adopted: "2026-12-13"
+  text_quality: transcribed   # PED corrected reprint text, digitised and proofread by Buddhadust; digitisation method (keying vs OCR) not stated
   axes: [indic, buddhist]
   wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc (PTSPED-2021) → 15,654 pli entries, 0 errored, 51 rows
                  # skipped by rule (3 front matter + 48 hyphenless converter twins) = the file's

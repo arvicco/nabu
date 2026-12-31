@@ -1,6 +1,7 @@
 ko-wikisource-mk:
   adapter: Nabu::Adapters::KoWikisourceMk
   adopted: "2026-08-18"
+  text_quality: transcribed   # Korean Wikisource contributors' transcription of the 1447 print in archaic orthography
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [korean]   # P78-4: the korean axis's vernacular leg — the first hangul print
   wired: true     # P78-4 first sync owner-verified (1 work doc / 159 passages, okm 125); flipped 2026-08-19 (owner: 'wire everything on')

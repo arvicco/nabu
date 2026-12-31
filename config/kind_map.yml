@@ -3707,6 +3707,8 @@ sources:
     source_kind: scripture   # P154: the eBible Pacific Bibles — every document a Bible book
   elizabeth-bible:
     source_kind: scripture   # P152: the Elizabeth Bible, the whole source is the Bible
+  cherokee-nt:
+    source_kind: scripture   # the Cherokee New Testament of 1860: every document a Bible book
   arak29-bible:
     source_kind: scripture   # the Classical Armenian Bible: every document a Bible book
   biblia-medieval:
@@ -7932,6 +7934,17 @@ sources:
     metadata: genre
     map:
       "capitulare": legal/law    # a royal decree in chapters: the Frankish kings' legislation
+  antwerp-deeds:      # every document is a deed of the aldermen of Antwerp — sales, rents,
+    #                   annuities and gifts (470 deeds, 1300–1357); the bare head, the
+    #                   koenigsfelden charter precedent
+    source_kind: legal
+  middle-dutch-witnesses:   # the corpus's three works (metadata "work"); every witness carries one
+    metadata: work
+    map:
+      "Dietsche Catoen": literary/wisdom       # the Disticha Catonis in Middle Dutch verse: moral precepts
+      "Karel ende Elegast": literary/narrative # the Charlemagne romance — Karel rides out to steal
+      "Rijmbijbel (Scolastica)": historiography # Maerlant's verse biblical history after Comestor's
+      #                                           Historia scholastica, Creation to the fall of Jerusalem
   iforal:             # every document is a foral — a royal charter setting a town's law, dues and
     #                   bounds — or a later confirmation or notarial copy of one (census 2026-12-25,
     #                   67 charters); the bare head, the koenigsfelden charter precedent
@@ -8219,3 +8232,8 @@ sources:
   corpus-masoreticum:
     source_kind: scholarly/commentary   # every note is the Masoretes' apparatus on the Bible text — counts,
     #                                     spellings, accents, lists of verses — never the text itself
+  kabc-bj:            # each text's genre, set by the adapter (TEXTS, metadata genre); one text so far
+    metadata: genre
+    map:
+      "life": hagiography/vita                 # 1 — the Kyunyŏ-jŏn: the life of the Hwaŏm master
+      #                                          Kyunyŏ, his birth omens, miracles and death

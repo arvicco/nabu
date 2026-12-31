@@ -1,6 +1,7 @@
 fr-wikisource-catholicon:
   adapter: Nabu::Adapters::FrWikisourceCatholicon
   adopted: "2026-12-24"
+  text_quality: raw-ocr   # mixed Wikisource pages: 149 of 225 body pages not proofread (OCR layer), 76 proofread/validated; all read
   axes: [celtic]
   wired: true   # first sync verified 2026-12-24: 1,665 entries (197 pages skipped by rule)
   sync_policy: manual

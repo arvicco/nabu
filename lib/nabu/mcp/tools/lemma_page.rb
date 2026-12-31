@@ -5,6 +5,7 @@ require_relative "../../query/lemma_form_index"
 require_relative "../../query/lemma_key_scope"
 require_relative "../../query/lemma_search"
 require_relative "../../query/lemma_snippet"
+require_relative "../../query/lemma_spellings"
 require_relative "../../query/record_labels"
 require_relative "../../store/lemma_forms"
 
@@ -29,9 +30,17 @@ module Nabu
       # const: engine knob — read-ahead over the asked count
       LEMMA_EARLIEST_SLACK = 5
 
+      # const: verified (gold) rows read for the spellings they attest — bounds the read for the commonest lemmas
+      LEMMA_FORMS_GOLD_READ = 5_000
+
       LEMMA_FORMS_NOTE = "the spellings the lemma index holds under this lemma, as the index folds them " \
                          "(accents and case set aside), with the passages that carry each, every language " \
                          "and every source counted"
+
+      LEMMA_FORMS_GOLD_NOTE = "; first each stem (the spelling's first " \
+                              "#{Query::LemmaSpellings::STEM} letters) that verified annotation attests, with its " \
+                              "commonest spelling, then every verified spelling by its verified passages " \
+                              "(gold_passages), then those only a lemmatizer proposed".freeze
 
       private
 
@@ -79,9 +88,14 @@ module Nabu
       end
 
       # The lemma's spellings off the surface-form table (Store::LemmaForms:
-      # one range of its primary key per folded lemma key), most attested
-      # first. A table absent or flagged stale says nothing rather than a
-      # wrong count.
+      # one range of its primary key per folded lemma key), in the order
+      # Query::LemmaSpellings gives them: each verified stem's commonest
+      # spelling, then the verified spellings, then the lemmatizer's. The
+      # table counts every tier together, and the lemmatizer's errors can
+      # outnumber a lemma's rarer true forms; and one stem's endings
+      # outnumber the others' (fero's forty commonest spellings were
+      # thirty-nine of fer- and lata). A table absent or flagged stale says
+      # nothing rather than a wrong count.
       def lemma_page_forms(fulltext, result)
         return {} unless Store::LemmaForms.usable?(fulltext)
 
@@ -91,8 +105,61 @@ module Nabu
                                                  .order(Sequel.desc(:n), :form_folded).all
         return {} if rows.empty?
 
-        { forms: rows.first(LEMMA_FORMS_SHOWN).map { |row| { form: row[:form_folded], passages: row[:n] } },
-          forms_total: rows.size, forms_note: LEMMA_FORMS_NOTE }
+        gold, read, total = lemma_page_gold_forms(fulltext, keys)
+        spellings = Query::LemmaSpellings.order(rows.map { |row| [row[:form_folded], row[:n]] }, gold || {},
+                                                read: read.to_i)
+        forms = spellings.first(LEMMA_FORMS_SHOWN).map do |spelling|
+          { form: spelling.form, passages: spelling.passages, gold_passages: spelling.gold }.compact
+        end
+        fields = { forms: forms, forms_total: rows.size, forms_note: LEMMA_FORMS_NOTE }
+        return fields if gold.nil? || gold.empty?
+
+        verified = spellings.count(&:gold)
+        stems = spellings.count(&:lead)
+        fields.merge(forms_gold: verified, forms_stems: stems,
+                     forms_note: LEMMA_FORMS_NOTE + LEMMA_FORMS_GOLD_NOTE + lemma_page_gold_read(read, total) +
+                                 "; #{Query::FormOf.delimit(verified)} of the #{Query::FormOf.delimit(rows.size)} " \
+                                 "verified, in #{stems} leading #{stems == 1 ? 'stem' : 'stems'}")
+      end
+
+      def lemma_page_gold_read(read, total)
+        return "" if read >= total
+
+        "; verified passages counted in an evenly spread #{Query::FormOf.delimit(read)} of the lemma's " \
+          "#{Query::FormOf.delimit(total)}"
+      end
+
+      # [{ folded spelling => verified passages }, passages read, verified
+      # passages in all] off the lemma's verified (gold) index rows —
+      # every one up to LEMMA_FORMS_GOLD_READ, past it an evenly spread
+      # sample (every k-th in passage order, so every source is drawn
+      # from) — folded as the surface-form table folds them; nil on an
+      # index without tiers.
+      def lemma_page_gold_forms(fulltext, keys)
+        table = fulltext[Store::Indexer::LEMMA_TABLE]
+        return nil unless table.columns.include?(:tier)
+
+        gold = table.where(lemma_folded: keys, tier: Store::Indexer::GOLD_TIER)
+        ids = gold.select_map(:passage_id).uniq.sort
+        sample = if ids.size <= LEMMA_FORMS_GOLD_READ
+                   ids
+                 else
+                   Array.new(LEMMA_FORMS_GOLD_READ) { |i| ids[i * ids.size / LEMMA_FORMS_GOLD_READ] }
+                 end
+        [lemma_page_gold_counts(gold, sample), sample.size, ids.size]
+      end
+
+      # { folded spelling => passages among +ids+ carrying it }.
+      def lemma_page_gold_counts(gold, ids)
+        memo = {}
+        ids.each_slice(1_000).with_object(Hash.new(0)) do |slice, counts|
+          by_passage = Hash.new { |hash, key| hash[key] = Set.new }
+          gold.where(passage_id: slice).select(:passage_id, :surface_forms, :language).each do |row|
+            by_passage[row[:passage_id]].merge(Store::LemmaForms.folded_forms(row[:surface_forms],
+                                                                              row[:language].to_s, memo))
+          end
+          by_passage.each_value { |forms| forms.each { |form| counts[form] += 1 } }
+        end
       end
 
       # A typed form that is no lemma: the lemma(s) it is a form of, most

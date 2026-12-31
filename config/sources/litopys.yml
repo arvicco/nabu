@@ -1,6 +1,7 @@
 litopys:   # P117, 02-sources row 252
   adapter: Nabu::Adapters::Litopys
   adopted: "2026-10-11"
+  text_quality: transcribed   # Izbornyk volunteer-keyed texts of public-domain print editions
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11: 41 docs / 964 passages + 3 glossaries / 923 entries.
   sync_policy: manual

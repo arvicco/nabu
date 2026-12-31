@@ -1,6 +1,7 @@
 salom:
   adapter: Nabu::Adapters::Salom
   adopted: "2026-08-19"
+  text_quality: edited   # born-digital Ladino newspaper prose compiled as a corpus by Col·lectivaT; no OCR or transcription involved
   axes: [romance]
   wired: true   # flipped 2026-08-21 (owner: "wire everything on"; first sync owner-round-verified)
                    # ~1 MB; then eyeball urn:nabu:salom:articles-2022:1 and 5 random

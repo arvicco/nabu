@@ -1,6 +1,7 @@
 archiv-slav-phil:   # 02-sources row 251
   adapter: Nabu::Adapters::ArchivSlavPhil
   adopted: "2026-10-11"
+  text_quality: raw-ocr   # archive.org scan run of the journal, the scans' uncorrected OCR declared
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11: 33 docs / 22,348 passages.
   sync_policy: manual

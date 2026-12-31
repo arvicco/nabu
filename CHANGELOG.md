@@ -7,21 +7,26 @@ site's News; this file starts with the changes since 1.9.0
 
 ## Unreleased
 
-Changes merged since 1.9.0 (2026-11-25), as of 2026-12-29. Every count
+Changes merged since 1.9.0 (2026-11-25), as of 2026-12-30. Every count
 below is true of the tree on that date.
 
 ### At a glance
 
-- **Nabu Server**, new: a local web front end with 16 screens (Search,
-  Read, Dictionary, Signs, Concordance, Descent, Lemma, Witnesses,
-  Places, People, Languages, Holdings, Statistics, Sign by sign,
-  Vocabulary, Saved sets).
+- **Nabu Server**, new: a local web front end with 16 screens in its
+  menu (Search, Read, Dictionary, Signs, Concordance, Descent, Lemma,
+  Witnesses, Places, People, Languages, Holdings, Statistics, Sign by
+  sign, Vocabulary, Saved sets), and the Kinds of text reached from
+  Holdings.
 - **The assistant (MCP) server** serves 24 tools (14 at 1.9.0).
-- **The registry** holds 822 rows (414 at 1.9.0): 398 sources and 10
+- **The registry** holds 856 rows (414 at 1.9.0): 432 sources and 10
   feature modules were added.
 - **The index tiers.** The printed books of 1500–1800 form the print
   tier; everything else is the core. Searches read the core by default
   and take `--tier core|print|all`.
+- **Text quality.** Every source states how its text came to be —
+  edited, transcribed, corrected-ocr, machine-read, raw-ocr or
+  machine-translated; a hit whose text is not edited says so, and
+  `search`/`concord` take `--quality` and `--min-quality`.
 
 ### The local web front end
 
@@ -48,7 +53,9 @@ source, opens the screen that answers it and links the other readings
 Every card carries a label strip (language and lect, date, kind, place,
 licence), and every screen prints the equivalent `nabu` command.
 - **Nabu Server: Search and Concordance.** Both screens offer the part of
-  the library (core, the printed books of 1500–1800, or everything), a
+  the library (core, the printed books of 1500–1800, or everything), the
+  text kept by quality (any, edited only, edited or hand-transcribed, no
+  uncorrected OCR — a result not edited carries its label), a
   century, a place and a kind of text; Search adds every form of a lemma
   and shows the passages, how many (`search --count`) or how many by
   century with the rate per million words (`vocab --by-century`); the
@@ -80,6 +87,25 @@ licence), and every screen prints the equivalent `nabu` command.
   command prints, the server running it with `--save`. The server's
   start line now reads "Reads the library; writes only the result sets
   you save."
+- **Nabu Server: every reader command has its screen, or a reason.**
+  The Vocabulary screen gains a By century tab, `vocab --by-century`
+  itself: the dated library century by century with the box empty, or a
+  word across it, under a language, a licence class, years, a century, a
+  place and the part of the library (the `/api/dated` route). The People
+  screen draws the person records of the name (`nabu person`): each
+  record's authority, names, years, dynasty and own fields, the texts it
+  cites with the held ones opening in Read, and the catalogue's values
+  naming the person. Holdings opens *the kinds of text the library holds*
+  (`#kinds`, `nabu kind census`): every class with its documents and
+  sources, a class opening its sources and a search of its texts. Under
+  *how many, by century* on Search and the By century panel of
+  Statistics, the command shown is now `nabu vocab --by-century` with the
+  same word and filters, no longer `nabu concord … --limit 1`. The suite
+  holds the screens level with the commands: `config/mcp_parity.yml`
+  names each reader command's screen and routes, every option a screen
+  offers and the reason for each it does not, and fails on a command or
+  option with neither, on a declaration that no longer holds and on a
+  route no screen calls (`rake mcp:parity` prints the table).
 - **The sense desk's command.** The line under a word-sense answer, on
   the page and for an assistant, is now `nabu sense TERM` (with
   `--gloss`, `--source`, `--limit`), not a word search with a note.
@@ -87,6 +113,30 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Reader faults mended
 
+- **A widely dated text is no longer counted early.** The counts by
+  century (`vocab --by-century`, the concordance's `by_century`, the
+  server's *By century* table) placed a document dated to a range in
+  its earliest century, so a mummy label dated "I – VI" counted among
+  first-century documents and fragment collections carrying only their
+  author's era — Aeschylus' fragments, whose edition quotes Athenagoras;
+  Polybius' fragments; the Greek fragments of Jubilees — put the
+  vocabulary of their later quoting authors centuries before it existed
+  (Χριστιαν* in Greek showed rows before the common era). Now a range
+  over two centuries is counted in no century; so are the works the TLG
+  canon titles as fragments or testimonia or marks spurious or doubtful
+  (with every edition of the same work), and the documents
+  `config/century_placement.yml` names with the source of each ruling (a
+  Corinthian stone whose date is that of an erased Latin dedication, not
+  of the Christian epitaph cut over it). They close the table in a row
+  of their own, "not placed in a century", with their words and rate,
+  and stay in the total; no date is changed and every search finds what
+  it found before. The words per century the rate divides by follow the
+  same rule (`rake builders:century_words`, then `rake
+  builders:century_terms`); until they are counted again the rate is
+  withheld with a line saying why. The concordance's lines and its tally
+  of the lines read follow the same rule: a line of such a document shows
+  "not placed in a century" instead of a century, so one answer never
+  places a document both nowhere and in its first century.
 - **Restored text is shown as restored.** An editor's restorations print
   in Leiden brackets wherever a passage is read — `show`, search hits,
   concordance lines and the assistant tools: letters supplied where the
@@ -118,9 +168,58 @@ licence), and every screen prints the equivalent `nabu` command.
 - **The sign tool shows the signs.** `nabu_signs` and the `/api/signs`
   route give each line its signs as glyphs (`glyphs`: 𒉌 𒉡 𒀭 for
   i₃-nu an), as `nabu signs` prints them, beside the codepoints.
+- **A lemma hit names its licence class.** `search --lemma` (and a
+  morphology walk) prints on each hit's line the labels a plain hit
+  carries — language, date, kind, place, licence class. The class is
+  the lemma row's: where a lemma layer of a stricter licence is laid on
+  an open text (the lemmatized Pāli canon on SuttaCentral), the line
+  reads `nc (the lemma row's; the passage is open)`, and the assistant's
+  and the server's hit carry `passage_license_class` beside
+  `license_class`.
 - **A concordance by sense counts like every concordance.** Its last line
   reads "N lines of M matching passages citing the sense", the words of
   the other concordance footers.
+- **A common sign's card answers in about half the time.** The corpus
+  line of a cuneiform sign card (`nabu char 𒀭`, the sign tool, the Signs
+  screen) counts its commonest spellings — d, an and der, 22 million
+  holders between them — in forked shares of the index instead of one
+  after another: 1.4 s on the command line where it took 3.0 s, with the
+  same counts.
+- **A phrase held only in the printed books answers at once.** When no
+  match of a search is in the tier or under the filters asked for
+  (`search "Of Mans First Disobedience"`: 1,281 matches, all in the
+  print tier), the matches are no longer ranked first: ranking counted
+  every holder of "of", 2.1 s of a 2.9 s answer, now 0.7 s. The answer
+  and its notes are unchanged.
+- **A lemma's paradigm comes first among its spellings.** The lemma
+  page's spellings (`nabu_lemma`'s `forms`, the server's Lemma screen)
+  open with each stem verified annotation attests (a spelling's first
+  three letters) and its commonest spelling, then every verified
+  spelling by its verified passages (`gold_passages`), then those only
+  a lemmatizer proposed; `forms_gold` and `forms_stems` count them. With
+  the Latin machine lemmas indexed, fero's forty most attested
+  spellings were thirty-nine of fer- (some of them ferveo's, ferio's
+  and ferreus's) and lata; they now open ferre, tulit, lata.
+- **The earliest attestations of the commonest lemmas answer inside the
+  card budget.** `lemma sum --lang lat --earliest 5` (and `search
+  --lemma … --sort date`) reads from the early end: the lemma card's
+  tables name the centuries and sources holding the lemma, oldest
+  first, and only those sources' documents are dated and probed until
+  the page is full; the undated count is the card's own, with the
+  passages a reader may not see judged one by one. 0.75 s where it took
+  2.2–2.7 s, with the same answer.
+- **A chapter is not a context for collocates.** `nabu collocates`
+  (`nabu_collocates`, the Statistics screen) leaves out a passage of
+  more than 80 lemmas, and says how many of those it read: with the
+  Latin machine lemmas of whole chapters indexed, res stood with quod,
+  ipse and sed and publicus fell to row 105; it now ranks first.
+- **Common words with few matches rank in a fraction of the time.** A
+  search of plain words, one of them very common, with up to 5,000
+  matches is ranked by computing the index's own relevance score for
+  those matches, with the common words' counts taken in parallel: `search
+  "Of Mans First Disobedience" --tier print` in 1.5 s (3.0 s), "the
+  quality of mercy is not strained" in 1.7 s of ranking where it took
+  5.9 s. The order is the index's, score for score.
 
 ### Searching
 
@@ -129,11 +228,45 @@ licence), and every screen prints the equivalent `nabu` command.
   lanes, the term-less browse, `concord` and `vocab --by-century` read the
   core by default and take `--tier core|print|all`; totals for `all` name
   both parts.
+- **Edited text, transcription or raw OCR: the label and the filter.**
+  Every source in the registry states its text quality: `edited` (an
+  edition, a curated database, an annotated corpus), `transcribed` (keyed
+  by hand from the print or manuscript), `corrected-ocr`, `machine-read`
+  (read from the scans by a language model), `raw-ocr` (OCR or
+  handwriting recognition as the engine read it) or `machine-translated`.
+  A search or concordance hit from a source not edited carries its label
+  (`· raw-ocr` on the hit line, `[raw-ocr]` on a concordance line);
+  `show`, `status SOURCE` and `list SOURCE` state every source's label,
+  and the `list` census marks the rows not edited. `search` and `concord`
+  take `--quality edited,transcribed` and `--min-quality QUALITY` (the
+  ladder edited > transcribed > corrected-ocr > machine-read > raw-ocr >
+  machine-translated) on the plain text, lemma, near, scan, count and
+  browse lanes; the other lanes refuse them in a sentence. Nothing is
+  re-indexed: the label is read from the registry as the page is drawn.
 - New options on `nabu search`: `--count`, `--scan` (also with `--lemma`),
   `--by-work`, `--gloss`, `--loans CODE`, `--date-basis attributed`,
   `--translations` (also searches translations held as sibling editions
   and returns the original passage), `--signset`, and `--save NAME` with
   `nabu rerun NAME` for saved result sets.
+- **The token query.** `search --tokens PATTERN --lang L` (or `--source`)
+  asks the annotated texts word by word in the bracket notation of CQP and
+  Sketch Engine: `--tokens '[pos="ADP"] [case="dat" & number="pl"]' --lang
+  got` lists every preposition followed by a dative plural in the Gothic
+  Bible, one line per match with the matched words marked and their lemma,
+  part of speech and morphology. Conditions on the word, the lemma, the
+  Universal Dependencies part of speech (PROIEL and AGDT tags read in the
+  same names), the treebank's own tag and the `--morph` features; up to six
+  adjacent words of one sentence; `--count` totals matches and passages.
+  The same query is the assistant's `tokens` argument and the Search
+  screen's *a word pattern*; docs/token-query.md tables the keys each
+  treebank family stores. Each line names the treebank's own reference
+  (`JOHN 1.1`, `MATT_7.15`; `ref` in JSON) before the address. A common
+  lemma in a bracket (`[lemma="ἐν"] [lemma="ἀρχή"] --source proiel`) is
+  found: the walk anchors on the pattern's rarest lemma and keeps it to
+  the named source, where it read 50,000 passages of other sources and
+  answered "no matches"; an empty page now says when the walk stopped;
+  `lemma="εἰμί"` finds PROIEL's numbered `εἰμί#1`. The help no longer says
+  that `--morph` needs `--lemma`.
 - `--lemma` and `--near` combine with `--from`, `--to`, `--century`,
   `--date-basis`, `--place`, `--kind`, `--lect` and `--facet`;
   `--lemma … --sort date` orders hits by date.
@@ -173,6 +306,13 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Dictionaries, lemmas and corpus statistics
 
+- **Lemma search over the ETCBC Syriac Corpus.** Its lexemes (every
+  word of the Peshitta books, Ephrem, Pseudo-Methodius and the rest)
+  are lemma rows in Syriac script: `search --lemma ܐܠܗ --source
+  etcbc-syriac`. The ETCBC lexeme is the bare stem, so the emphatic
+  ܐܠܗܐ is a form of it, and `search --lemma ܐܠܗܐ` says so. Each word
+  carries the key as its lemma from the parse, so it reaches the
+  library at the source's next re-parse.
 - **Attestations per sense.** `define WORD --senses` lists, under each
   sense of a dictionary entry, the passages its own citations attest in
   the held texts, oldest first, with a coverage line (LSJ and Lewis &
@@ -303,6 +443,9 @@ licence), and every screen prints the equivalent `nabu` command.
   `nabu_vocab` (a text's vocabulary and the dated library by century),
   `nabu_person` (the person card) and `nabu_kind` (the kinds of document
   held).
+- `nabu_search` and `nabu_concord` take `quality` and `min_quality`; a hit
+  or line whose text is not edited carries `text_quality`, and
+  `nabu_show` states every record's.
 - `nabu_search` gains `scan`, `count`, `offset`, `total` and `tier`, and
   the command line's `exact`, `word`, `gold_only`, `loans` and `within`
   (`nabu_concord` takes `loans` too) and its searches by cuneiform sign
@@ -333,14 +476,14 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Sources added
 
-398 sources, counted under the first desk each serves: etymology and
-dictionaries 80 (many of them Wiktionary shelves of ancient and
-reconstructed languages), Classical 38, Germanic 33, Celtic 27,
-Romance 27, Indic 23, Epigraphy 21, Biblical 18, Baltic 13, Hebrew 11,
+432 sources, counted under the first desk each serves: etymology and
+dictionaries 109 (many of them Wiktionary shelves of ancient and
+reconstructed languages), Classical 38, Germanic 35, Celtic 27,
+Romance 27, Indic 24, Epigraphy 21, Biblical 18, Baltic 13, Hebrew 11,
 Slavic 11, Uralic 11 (a new desk), Iranian 10, Arabic 9, Southeast
-Asia 8, Americas 6, Hittite 6, Italic 6, Japonic 6, Egyptian 5,
+Asia 8, Americas 7, Hittite 6, Italic 6, Japonic 6, Egyptian 5,
 Ethiopic 5, Turkic 5, Mongolic 4, Tibetan 4, Syriac 3, Buddhist 2,
-Cuneiform 2, Africa 1, Korean 1, Sinitic 1; one more is a grant-gated
+Cuneiform 2, Korean 2, Africa 1, Sinitic 1; one more is a grant-gated
 research source outside the public desks. Among them: the
 Epigraphik-Datenbank Clauss/Slaby; the Quran with the Corpus
 Coranicum's manuscripts and variant readings; Lane's Arabic–English
@@ -354,10 +497,85 @@ manuscripts linked to the Leningrad text; Levy's dictionaries of
 rabbinic Hebrew and Targum Aramaic, with Krauss's loanwords; Universal
 Dependencies for Ainu; Lupáč's Old Czech New Testament of 1440; the rune
 poems; the Raetic and Lepontic character pages; the medieval works of
-Catalan Wikisource.
+Catalan Wikisource; the Middle Dutch deeds of the aldermen of Antwerp,
+1300–1357; every manuscript and print of the Dietsche Catoen and Karel
+ende Elegast, verse by verse, with samples of Maerlant's Rijmbijbel; the Tamil Lexicon of the University of Madras
+(1924–1936), from a copy of the Digital South Asia Library's text that
+keeps one entry per spelling (107,450 entries; homographs beyond the one
+kept are absent), its Tamil headwords also reached by the Lexicon's own
+transliteration (`define kōṇ`).
+
+The Cherokee New Testament of 1860 in Sequoyah's syllabary (`cherokee-nt`,
+27 books, 7,957 verses from getBible) is the first Cherokee text and
+the first syllabary in the library. A syllabary word is found whichever
+case it is typed in (the old Cherokee letters, which Unicode now treats
+as capitals, or the small letters).
+
+Twenty-nine more Wiktionary reconstruction shelves come from the held
+Wiktionary extraction, 1,503 entries in all, each on the registry stage
+minted for it — Proto-Indo-Aryan, Proto-Anatolian, Proto-Nuristani,
+Proto-Scythian, Proto-Saka, Proto-Saka-Wakhi and Proto-Sarmatian;
+Proto-Mordvinic, Proto-Mari, Proto-Mansi and Proto-Selkup; Proto-South
+Dravidian I; Proto-Philippine, Proto-Rukai, Proto-Atayalic,
+Proto-Chamic, Proto-Malayo-Chamic, Proto-Malayo-Sumbawan,
+Proto-Central-Eastern and Proto-Eastern Malayo-Polynesian,
+Proto-Micronesian, Proto-Nuclear and Proto-Eastern Polynesian;
+Proto-Bahnaric, Proto-Kuki-Chin and Proto-Hmong-Mien; Proto-Nguni and
+Proto-Yoruboid; Proto-North Iroquoian. `nabu define WORD --dictionary
+wiktionary-<code>` reads each one.
+
+Old Korean. The hyangga — the songs of Silla and early Koryŏ written in
+hyangchal, Chinese characters used for Korean — are now staged as Old Korean (`oko`) where the library
+holds them inside Literary Chinese books: the fourteen songs of the
+Samguk yusa in the CBETA source take effect at that source's next parse;
+the eleven songs of the Kyunyŏ-jŏn (1075) arrive with a new source,
+`kabc-bj`, the Korean Buddhist collected works from Dongguk University's
+archive (one page, held for private research).
+A Kyunyŏ-jŏn song is one passage, a Samguk yusa song its print lines,
+each named in the `hyangchal` annotation; the prose around them stays
+Literary Chinese, and so does the language of their documents.
+`search … --lang oko` finds the songs (the filter reads the passage's
+own language; `--lang lzh` keeps to the prose). `nabu language oko`
+names the documents that hold them — the Samguk yusa with its fourteen
+songs, the Kyunyŏ-jŏn with its eleven — under "inside documents of
+another language", and `nabu language --list` now lists a language
+held only that way; the assistant's `language` tool carries the same
+rows (`holdings.inside`, `passages_inside`).
 
 ### Running a library
 
+- **A rebuild projects the machine-made lemmas itself.** `nabu rebuild`
+  ends by projecting every language on the local-lemmas shelf (today
+  Latin, Classical Syriac and Classical Tibetan) into the index it has
+  just built, one stage per language, through the pass `nabu
+  lemma-enrich LANG --index-only` runs. Nothing is left to run by hand
+  after a rebuild: lemma search finds the Peshitta and the Kangyur again,
+  and Latin keeps its silver counts. Each stage is priced in the plan the
+  rebuild prints before it starts (from its last rebuild, else from the
+  last `--index-only` run of that language) and in `--dry-run`, narrated
+  in the run log, and recorded for the next plan; a projection that fails
+  fails the run. `rebuild --incremental` projects a language again only
+  where the run dropped its rows (the index re-derived whole, or a
+  replayed source carrying that language) and says the others are kept.
+  An absent or empty shelf costs one line.
+- **A rebuild's replay is in the changelog.** `nabu changelog SOURCE`
+  lists each replay of the source by a rebuild ("rebuild replay: 9079
+  re-read, 27 quarantined") beside its syncs, with what it quarantined
+  named under it; a replay that kept no names says how many it set
+  aside. `rake rebuild:replay_findings` names, from the catalogue's own
+  journal, what the latest rebuild's replays quarantined before replays
+  kept their findings (`DRY_RUN=1` writes nothing).
+- **An incremental rebuild is no longer priced as a full one after a
+  bookkeeping change.** The derivation fingerprint no longer counts its
+  own file, the reader-side and check code (the text-quality label, the
+  tier list, the `nabu server` screens, the inspected-text detector, the
+  run recorder), or the Wiktionary family's code list in what every
+  source depends on. `rake stamps:rebless_by_diff` rewrites the stamps
+  whose only drift is such a change. Per source, it proves that the stored
+  stamp is the last full rebuild's own and that every file the source
+  depends on is byte-identical since that commit. It parses nothing and
+  names every source it leaves dirty. `DRY_RUN=1` prints the table and
+  writes nothing.
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
   `start`, `stop`, `price KIND SCOPE`, `roster`, `others`, `reconcile`)
   with a card per run under `local/runs/`; `runs start sync SLUG` for a
@@ -377,6 +595,10 @@ Catalan Wikisource.
   in one line; a dictionary parse that would withdraw a large share of
   entries stops and waits. `nabu index refresh --whole-slice` keeps the
   old whole-slice refresh.
+- `rake rebuild:verify` no longer fails stamps that read dirty only
+  because code moved since the rebuild's commit: each is proven the
+  rebuild's own (that commit's code reproduces it) and counted in one
+  note, as are sources first loaded after the rebuild.
 - `nabu lemma-enrich syc` (Classical Syriac lemmas from SEDRA) and
   `nabu lemma-enrich xct` (Classical Tibetan lemmas from ACTib), each
   with `--index-only`.
@@ -414,6 +636,11 @@ Catalan Wikisource.
 - Fetchers retry 502/503/504 and dropped connections; a paced read
   survives one item its upstream cannot serve; a fetch keeps the last
   good copy when an upstream archive arrives empty.
+- A host that sends its certificate without the intermediate that issued
+  it (kabc.dongguk.edu) is reached by a public intermediate kept in
+  `config/certs/`, fetched from the certificate authority's own address
+  and checked against the system roots; verification stays on. The suite
+  turns red 30 days before a kept intermediate expires.
 
 ### Install and packaging
 

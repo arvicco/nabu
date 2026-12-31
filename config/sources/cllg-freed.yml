@@ -1,6 +1,7 @@
 cllg-freed:   # 02-sources row 404
   adapter: Nabu::Adapters::CllgFreed
   adopted: "2026-11-12"
+  text_quality: edited   # TLG texts keyed from printed critical editions, converted to open TEI by Inria
   axes: [classical]
   siblings: cts
   wired: true    # flipped 2026-11-12: first sync verified — 6,290 docs / 1,258,099

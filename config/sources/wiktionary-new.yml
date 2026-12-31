@@ -1,6 +1,7 @@
 wiktionary-new:   # 02-sources row 821
   adapter: Nabu::Adapters::WiktionaryNew
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
   wired: true   # first sync verified 2026-12-26

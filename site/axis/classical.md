@@ -72,7 +72,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 73 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 30 December 2026)</span> |
 |---|---|---|---|---|
 | `abbott-smith` | Abbott-Smith, A Manual Greek Lexicon of the New Testament | dictionary | open | 5,896 entries |
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | inscriptions | attribution | 4,002 docs / 67,429 passages |
@@ -83,7 +83,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `capitularia` | Capitularia — the edition of the Frankish capitularies (Cologne): the Boretius–Krause text and the manuscript transcriptions | texts | nc | 414 docs / 18,645 passages |
 | `cgpg` | CGPG — Calfa/GREgORI Patrologia Graeca (OCR, lemmatized) | texts | attribution | 232 docs / 18,701 passages |
 | `ciham-liber` | CIHAM-HTR Liber | texts | attribution | 4 docs / 3,788 passages |
-| `cllg-freed` | CLLG Freed Corpus | texts | attribution | 6,290 docs / 1,258,099 passages |
+| `cllg-freed` | CLLG Freed Corpus | texts | attribution | 6,290 docs / 1,279,087 passages |
 | `cllg-sc` | CLLG Sources Chrétiennes | texts | attribution | 366 docs / 94,713 passages |
 | `comma` | CoMMA — HTR of medieval Latin and Old French manuscripts (declared sample) | texts | attribution | 200 docs / 97,216 passages |
 | `corpus-corporum` | Corpus Córporum | texts | nc | 5,263 docs / 902,955 passages |
@@ -133,7 +133,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `pdlrefwk` | Perseus reference works | dictionary | attribution | 70,080 entries |
 | `pedecerto` | Pedecerto — Digital Latin Metre (Udine/Ca' Foscari): hexameter + verse scansions | feature module | nc | Latin metrical scansion annotated onto held verse |
 | `perseus-greek` | Perseus Digital Library | texts | attribution | 1,561 docs / 416,026 passages |
-| `perseus-latin` | Perseus Digital Library | texts | attribution | 664 docs / 507,378 passages |
+| `perseus-latin` | Perseus Digital Library | texts | attribution | 673 docs / 512,506 passages |
 | `perseus-latin-treebank` | Latin Dependency Treebank 2.1 | texts | attribution | 12 docs / 4,935 passages |
 | `proiel` | PROIEL Treebank | treebank | nc | 12 docs / 51,621 passages |
 | `pta` | Patristic Text Archive | texts | attribution | 113 docs / 8,778 passages |
@@ -148,9 +148,9 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `wiktionary-grk-pro` | Wiktionary Proto-Hellenic | dictionary | attribution | 253 entries |
 | `wiktionary-la` | Wiktionary Latin | dictionary | attribution | 54,642 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `grc` 569,119 · `lat` 390,070 · `eng` 56,436 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `rus` 946 … and 37 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 30 December 2026)</span>: `grc` 569,119 · `lat` 390,072 · `eng` 56,443 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `rus` 946 … and 37 more (`nabu axis classical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 30 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
 
 ## Terminal setup
 

@@ -1,6 +1,7 @@
 comma:   # 02-sources row 502
   adapter: Nabu::Adapters::Comma
   adopted: "2026-12-11"
+  text_quality: raw-ocr   # HTR of 23,000+ manuscripts with CATMuS models, given exactly as recognized, uncorrected
   axes: [classical, romance]   # the Latin-continuum precedent (openmgh, corpus-corporum) + Old French
   wired: true
   sync_policy: manual   # a pinned revision; widening the scope (config/comma/selection.yml) is a re-sync

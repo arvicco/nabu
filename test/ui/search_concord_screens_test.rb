@@ -119,11 +119,48 @@ module UI
 
       assert_equal(["", "print", "all"], screen.fetch("choices").fetch("tier").map { |o| o.fetch("value") })
       assert_equal "all", selected(screen, "tier")
-      assert_equal(["", "lemma"], screen.fetch("choices").fetch("mode").map { |o| o.fetch("value") })
+      assert_equal(["", "lemma", "tokens"], screen.fetch("choices").fetch("mode").map { |o| o.fetch("value") })
       assert_equal(["", "count", "century"], screen.fetch("choices").fetch("show").map { |o| o.fetch("value") })
       assert_includes screen.fetch("fields"), "century"
       assert_includes screen.fetch("fields"), "kind"
       assert_includes screen.fetch("text"), "arma virumque cano"
+    end
+
+    # The text-quality control on both screens, sent as the tools'
+    # `quality`, and the label chip on a result whose text is not edited.
+    def test_the_quality_control_and_the_label_chip
+      Dir.mktmpdir do |dir|
+        path = File.join(dir, "sources.yml")
+        File.write(path, <<~YAML)
+          oracc:
+            adapter: TestAdapter
+            text_quality: edited
+          perseus-latin:
+            adapter: TestAdapter
+            text_quality: raw-ocr
+        YAML
+        tools = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: @fulltext, lects: LabelRegistry.lects,
+                                     registry: Nabu::SourceRegistry.load(path))
+        @app = Nabu::UI::App.new(tools: tools, port: 8790)
+      end
+      out = drawn(
+        "labelled" => ["search?q=arma", { "search" => { "query" => "arma", "limit" => 20 } }],
+        "kept" => ["search?q=arma&quality=edited", { "search" => { "query" => "arma", "quality" => "edited",
+                                                                   "limit" => 20 } }],
+        "lines" => ["concord?q=arma&quality=edited", { "concord" => { "query" => "arma", "limit" => 25,
+                                                                      "quality" => "edited" } }]
+      )
+      labelled = out.fetch("labelled")
+      assert_equal(["", "edited", "edited,transcribed", "edited,transcribed,corrected-ocr,machine-read"],
+                   labelled.fetch("choices").fetch("quality").map { |o| o.fetch("value") })
+      assert_includes labelled.fetch("text"), "raw-ocr"
+      kept = out.fetch("kept")
+      assert_equal "edited", selected(kept, "quality")
+      # The real routes answer the choice (a refused argument is no answer).
+      assert answer("search", { "query" => "arma", "quality" => "edited", "limit" => 20 }).fetch("ok")
+      assert answer("concord", { "query" => "arma", "quality" => "edited", "limit" => 25 }).fetch("ok")
+      refute_includes kept.fetch("text"), "arma virumque cano"
+      assert_equal "edited", selected(out.fetch("lines"), "quality")
     end
 
     def test_search_counts_and_counts_by_century
@@ -148,6 +185,51 @@ module UI
       assert_includes century, "2 dated documents hold the words"
       lemma = link(out.fetch("lemma by century"), "pietas →").fetch("href")
       assert_equal "#lemma?w=pietas&lang=lat", lemma, "a lemma's centuries are the Lemma screen's"
+    end
+
+    # The UD Gothic fixture treebank, parsed by its own parser, beside the
+    # seeded library: the word pattern's ground.
+    def seed_gothic
+      ud = source("ud", "open")
+      urn = "urn:nabu:ud:got-proiel"
+      parsed = Nabu::Adapters::ConlluParser.new.parse(
+        File.expand_path("../fixtures/ud/gothic-proiel/got_proiel-ud-test-head50.conllu", __dir__),
+        urn: urn, language: "got"
+      )
+      doc = Nabu::Store::Document.create(source_id: ud.id, urn: urn, title: "Gothic Bible", language: "got",
+                                         content_sha256: "x", revision: 1)
+      parsed.passages.each do |passage|
+        Nabu::Store::Passage.create(document_id: doc.id, urn: passage.urn, sequence: passage.sequence,
+                                    language: "got", text: passage.text, text_normalized: passage.text_normalized,
+                                    annotations_json: JSON.generate(passage.annotations), content_sha_raw: "x",
+                                    revision: 1)
+      end
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    end
+
+    # A word pattern (the command line's search --tokens) takes the language
+    # and the source; each match shows the matched words marked and their
+    # analyses; how many counts the matches; without a scope the page asks
+    # for one and calls nothing.
+    def test_search_takes_a_word_pattern
+      seed_gothic
+      pattern = '[pos="ADP"] [case="dat" & number="pl"]'
+      out = drawn(
+        "page" => ["search?q=#{URI.encode_www_form_component(pattern)}&mode=tokens&lang=got&century=4",
+                   { "search" => { "tokens" => pattern, "lang" => "got", "limit" => 20 } }],
+        "count" => ["search?q=#{URI.encode_www_form_component(pattern)}&mode=tokens&lang=got&show=count",
+                    { "search" => { "tokens" => pattern, "lang" => "got", "count" => true } }],
+        "no scope" => ["search?q=#{URI.encode_www_form_component(pattern)}&mode=tokens", {}]
+      )
+
+      page = out.fetch("page")
+      assert_equal "tokens", selected(page, "mode")
+      assert_includes page.fetch("text"), "faura liugnapraufetum"
+      assert_includes page.fetch("text"), "MATT_7.15 — faura: faura ADP; liugnapraufetum: liugnapraufetus NOUN"
+      assert_includes page.fetch("text"), "not applied: century"
+      assert_includes page.fetch("text"), "nabu search --tokens"
+      assert_includes out.fetch("count").fetch("text"), " matches"
+      assert_includes out.fetch("no scope").fetch("text"), "give a language"
     end
 
     # A click on a hit's language, date, kind or place keeps only the hits
@@ -218,12 +300,88 @@ module UI
       @catalog[:document_facets].insert(document_id: aeneid, facet: "author", value: "Vergil")
       Nabu::Store::WorkRegistry.rebuild!(catalog: @catalog,
                                          declared: Nabu::Store::WorkRegistry::Declared.new(holders: []))
-      calls = { "entity" => { "name" => "Vergil", "limit" => 30 }, "works" => { "author" => "Vergil", "limit" => 20 } }
+      calls = { "entity" => { "name" => "Vergil", "limit" => 30 }, "person" => { "name" => "Vergil", "limit" => 10 },
+                "works" => { "author" => "Vergil", "limit" => 20 } }
       screen = drawn("person" => ["entity?name=Vergil", calls]).fetch("person")
 
       assert_includes screen.fetch("text"), "Works by Vergil held"
       read = screen.fetch("links").find { |l| l.fetch("href").to_s.start_with?("#read?") } or flunk "no Read link"
       assert_equal AENEID, params(read.fetch("href")).fetch("urn"), "a work held once opens in Read"
+    end
+
+    # The People screen draws the person records of the name (the person
+    # route, `nabu person NAME`): the authority's card with its fields and
+    # the texts it cites, a held one opening in Read; and the catalogue's
+    # values naming it, each source a link to its card.
+    def test_the_people_screen_draws_the_person_records_of_the_name
+      @catalog[:document_facets].insert(document_id: @catalog[:documents].where(urn: LETTER).get(:id),
+                                        facet: "ruler", value: "Esarhaddon")
+      texts = [Nabu::Store::PersonIndex::Text.new(publication: "SAA 16 1", urn: LETTER),
+               Nabu::Store::PersonIndex::Text.new(publication: "ABL 1239", urn: nil)]
+      person = Nabu::Store::PersonIndex::Person.new(
+        authority: "pna", person_id: "Aššur-ahu-iddina_1", name: "Esarhaddon", name_han: nil, birth_year: nil,
+        death_year: nil, index_year: nil, dynasty: nil, dynasty_han: nil, female: false,
+        name_keys: [Nabu::Pleiades.name_key("Esarhaddon")], texts: texts,
+        attributes: { "profession" => "king of Assyria" }
+      )
+      Nabu::Store::PersonIndex.derive!(@catalog, authority: "pna", persons: [person])
+      calls = { "entity" => { "name" => "Esarhaddon", "limit" => 30 },
+                "person" => { "name" => "Esarhaddon", "limit" => 10 },
+                "works" => { "author" => "Esarhaddon", "limit" => 20 } }
+      screen = drawn("records" => ["entity?name=Esarhaddon", calls]).fetch("records")
+      text = screen.fetch("text")
+
+      assert_includes text, "Person records of Esarhaddon"
+      assert_includes text, "pna:Aššur-ahu-iddina_1"
+      assert_includes text, "profession: king of Assyria"
+      assert_includes text, "Texts it cites: 2, 1 held"
+      assert_includes text, "ABL 1239"
+      assert_equal LETTER, params(link(screen, "letter").fetch("href")).fetch("urn"), "a held text opens in Read"
+      assert_includes text, "In the catalogue"
+      assert_includes screen.fetch("links").map { |l| l.fetch("href") }, "#source?slug=oracc"
+      refute_includes text, "People of this name in the held person records", "the records stand in for the short list"
+    end
+
+    # The Kinds of text screen (the kind route, `nabu kind census`): every
+    # class with its documents and sources, each opening its sources and a
+    # search of its texts; a class's sources open their cards.
+    def test_the_kinds_screen_draws_the_census_and_a_class
+      oracc = @catalog[:sources].where(slug: "oracc").get(:id)
+      perseus = @catalog[:sources].where(slug: "perseus-latin").get(:id)
+      @catalog[:kind_stats].insert(source_id: oracc, head: "letter", documents: 1)
+      @catalog[:kind_stats].insert(source_id: perseus, head: "literary/narrative", documents: 2)
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      out = drawn("census" => ["kinds", { "kind" => {} }],
+                  "class" => ["kinds?class=letter", { "kind" => { "class" => "letter" } }])
+      census = out.fetch("census")
+      hrefs = census.fetch("links").map { |l| l.fetch("href") }
+
+      assert_includes census.fetch("text"), "Kinds of text"
+      assert_includes hrefs, "#kinds?class=letter"
+      assert_includes hrefs, "#search?kind=letter"
+      klass = out.fetch("class")
+
+      assert_includes klass.fetch("text"), "Kind: letter"
+      assert_includes klass.fetch("links").map { |l| l.fetch("href") }, "#source?slug=oracc"
+    end
+
+    # The Vocabulary screen's By century tab: `nabu vocab --by-century`
+    # through the dated route, the dated library with no word, a word
+    # across it with one; the command shown is the vocabulary command's.
+    def test_the_vocabulary_screen_counts_by_century
+      out = drawn("dated" => ["vocab?mode=century&go=1", { "dated" => {} }],
+                  "word" => ["vocab?mode=century&q=arma&lang=lat&license=attribution",
+                             { "dated" => { "lang" => "lat", "license" => "attribution", "query" => "arma" } }],
+                  "empty" => ["vocab?mode=century", {}])
+
+      assert_includes out.fetch("dated").fetch("text"), "Dated documents, by century"
+      assert_includes out.fetch("dated").fetch("text"), "nabu vocab --by-century"
+      word = out.fetch("word").fetch("text")
+
+      assert_includes word, "Documents holding arma, by century"
+      assert_includes word, "nabu vocab arma --by-century --lang lat --license attribution"
+      assert_includes out.fetch("word").fetch("fields"), "license"
+      assert_includes out.fetch("empty").fetch("text"), "Press Count with the box empty"
     end
   end
 end

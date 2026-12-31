@@ -1,6 +1,7 @@
 ren:
   adapter: Nabu::Adapters::Ren
   adopted: "2026-07-26"
+  text_quality: edited   # Referenzkorpus Mittelniederdeutsch: diplomatic transcriptions, 161 annotated plus 74 transcribed-only texts
   axes: [germanic]
   wired: true    # flipped 2026-07-26 (owner ruling "flip all wired"; first sync verified on the live box)
                  # P46-5: adapter + fixtures landed 2026-07-26; first sync was

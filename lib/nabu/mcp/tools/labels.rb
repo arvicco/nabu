@@ -12,7 +12,7 @@ module Nabu
       private
 
       def record_labels(catalog)
-        Query::RecordLabels.new(catalog: catalog, lects: lects_seam)
+        Query::RecordLabels.new(catalog: catalog, lects: lects_seam, qualities: source_text_qualities)
       end
 
       # A hit's label fields from its document's facts (+facts+, one
@@ -28,6 +28,9 @@ module Nabu
         fields.merge!(labels.names(language, lect: facts[:lect]))
         fields[:kind] = facts[:kind] if facts[:kind]
         fields[:place] = facts[:place] if facts[:place]
+        # The source's text-quality label, every label but edited
+        # (Nabu::TextQuality.tag): absent on edited text.
+        fields[:text_quality] = facts[:text_quality] if facts[:text_quality]
         fields
       end
 

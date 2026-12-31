@@ -1,0 +1,18 @@
+wiktionary-xsc-sak-pro:   # 02-sources row 1023
+  adapter: Nabu::Adapters::WiktionaryXscSakPro
+  adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, iranian]
+  wired: true   # first sync verified 2026-12-30: 8 entries
+                 # EXPECT 1 dictionary doc → 8 entries / 46 reflex rows (19 etymon + 27 descendant),
+                 # 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the xsc-sak-pro split
+                 # of the 2026-10-30 extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's Proto-Saka entries (lang_code xsc-sak-pro, stored xsc-sak-pro): a
+  # Proto-Saka reconstruction shelf: reconstructed headwords with descendant trees into Khotanese
+  # and Tumshuqese, with the Saka loans into Tocharian. Beside it: the Khotanese shelf
+  # (wiktionary-kho) and the Tocharian B extract of wiktionary-recon. The WiktionaryKaikki mold on
+  # the wiktextract route (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

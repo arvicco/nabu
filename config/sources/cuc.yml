@@ -1,6 +1,7 @@
 cuc:
   adapter: Nabu::Adapters::Cuc
   adopted: "2026-07-19"
+  text_quality: edited   # Copenhagen Ugaritic Corpus: annotated scholarly corpus by KTU number
   axes: [cuneiform]
   wired: true   # flipped 2026-07-19 at the tf/0.2.8 pin; re-pinned to tf/0.4.0 2026-12-13
                    # in place (every held urn is stable). Re-sync: bin/nabu sync cuc — the

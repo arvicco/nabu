@@ -1,6 +1,7 @@
 sr-wikisource:   # P116-2, 02-sources row 233
   adapter: Nabu::Adapters::SrWikisource
   adopted: "2026-10-10"
+  text_quality: transcribed   # Serbian Wikisource transcriptions of oral-tradition texts, each naming its print edition
   axes: [slavic]
   wired: true    # First sync verified 2026-10-11 (post the batch-length fix): 4,607 docs / 581,423 verse-line passages.
   sync_policy: manual

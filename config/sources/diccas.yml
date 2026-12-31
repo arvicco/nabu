@@ -1,6 +1,7 @@
 diccas:   # P95-4
   adapter: Nabu::Adapters::Diccas
   adopted: "2026-09-03"
+  text_quality: edited   # DiCCAS TEI corpus of excerpts from classical Arabic sources with project translations
   axes: [arabic]
   wired: true    # P95 gate: first sync owner-verified 2026-09-04 (10 docs /
                  # 879 passages, 0 quarantined), owner-flipped

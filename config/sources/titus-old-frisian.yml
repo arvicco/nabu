@@ -1,6 +1,7 @@
 titus-old-frisian:   # 02-sources row 407
   adapter: Nabu::Adapters::TitusOldFrisian
   adopted: "2026-11-12"
+  text_quality: edited   # TITUS electronic editions after the critical editions
   axes: [etym, germanic]  # the North Sea Germanic member of the germanic desk; etym
                           # because the law texts' vocabulary feeds the comparative shelves.
   # Grant-gated PRIVATE research material, the titus-avestan posture verbatim

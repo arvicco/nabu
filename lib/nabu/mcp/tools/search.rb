@@ -43,6 +43,8 @@ module Nabu
         "editors' notes), hits being the passages with the matched `layer` (the CLI's " \
         "--annotations); `sense` — the word-sense desk (a DCS WordSem id or sense name → the " \
         "passages whose tokens cite it, each with its citing tokens; the CLI's `nabu sense`). " \
+        "`tokens` (with lang or source) is the token query: words, or a short run of adjacent words, " \
+        "in CQP brackets over the treebanks' annotation ([pos=\"ADP\"] [case=\"dat\" & number=\"pl\"]). " \
         "`betacode: true` reads query/lemma/near as TLG Beta Code (mh=nin → μῆνιν). " \
         "A filtered page is never a false empty: when filters thin the ranked draw, the page is " \
         "completed by walking the matches through them (the note says if that walk was bounded; " \
@@ -99,6 +101,19 @@ module Nabu
                                 "definite, verbform) are decoded to the same names (Hebrew/Aramaic add " \
                                 "state, stem, conjugation: e.g. \"stem=piel,conjugation=wayq\"); " \
                                 "ORACC has no inflectional morphology so these facets never match it." },
+          tokens: { type: "string",
+                    description: "Token query (the CLI's search --tokens), WITH lang or source: a word, or up " \
+                                 "to #{Query::TokenPattern::MAX_POSITIONS} adjacent words of one sentence, in " \
+                                 "the CQP bracket notation — one bracket per word, conditions on word, lemma, " \
+                                 "pos (UPOS: NOUN, VERB, ADP…), tag (the treebank's own) and the morph " \
+                                 "features (case, number…), joined with & | ! and parentheses; = or !=; [] " \
+                                 "any word; a value with . * + ? [ ] ( ) | is a regular expression over the " \
+                                 "whole value. E.g. '[pos=\"ADP\"] [case=\"dat\" & number=\"pl\"]'. Each " \
+                                 "match carries the snippet with the matched words marked ⟪so⟫, `ref` (the " \
+                                 "treebank's own reference, JOHN 1.1, where it stores one) and `words` " \
+                                 "[{form, lemma, pos, tag, morph}]; count: true totals matches and passages; " \
+                                 "scan: true lifts the walk's ceiling. An unknown name is refused naming the " \
+                                 "known ones. Composes with lang, source, license, limit, count, scan only." },
           gloss: { type: "string",
                    description: "Token-gloss filter WITH lemma: keep attestations whose upstream " \
                                 "token gloss contains this word (whole word, case-insensitive) — " \
@@ -137,6 +152,15 @@ module Nabu
                                "source reads its own tier. Every lane: text, lemma, near, scan, count, " \
                                "fuzzy, translations, annotations, gloss, similar_to; the note names the " \
                                "tier read." },
+          quality: { type: "string",
+                     description: "Keep the sources whose text quality is one of these, comma-joined: " \
+                                  "edited, transcribed, corrected-ocr, machine-read, raw-ocr, " \
+                                  "machine-translated — the CLI's --quality. A hit not edited carries " \
+                                  "`text_quality`. Text, lemma, near, scan and count lanes." },
+          min_quality: { type: "string", enum: TextQuality::VALUES,
+                         description: "Keep the sources at this quality or better, on the ladder edited > " \
+                                      "transcribed > corrected-ocr > machine-read > raw-ocr > " \
+                                      "machine-translated — the CLI's --min-quality." },
           axis: { type: "string",
                   description: "Scope hits to the member sources of a research axis (config/axes.yml — " \
                                "the library's desks, e.g. classical, slavic, epigraphy) or a functional " \
@@ -405,8 +429,12 @@ module Nabu
         "gloss" => ->(args) { !args["gloss"].nil? && args["lemma"].nil? },
         "charset" => ->(args) { !args["charset"].nil? }, "signset" => ->(args) { !args["signset"].nil? },
         "the character filters" => ->(args) { %w[radical strokes char_component].any? { |key| !args[key].nil? } },
-        "gloss_lines" => ->(args) { args["gloss_lines"] == true }
+        "gloss_lines" => ->(args) { args["gloss_lines"] == true },
+        "tokens" => ->(args) { !args["tokens"].nil? }
       }.freeze
+
+      # const: the arguments the token lane takes (the CLI's --tokens lane)
+      TOKEN_ARGS = %w[tokens lang source license limit count scan include_restricted].freeze
 
       private
 
@@ -488,6 +516,7 @@ module Nabu
         refuse_staged_lane!(args)
         return similar_neighbors(args) if args["similar_to"]
         return sense_search(args) unless args["sense"].nil?
+        return token_search(args) unless args["tokens"].nil?
 
         shape = shape_lane(args)
         return shape_search(shape, args) if shape
@@ -1181,6 +1210,70 @@ module Nabu
         raise InvalidArguments, e.message
       end
 
+      # The token query (Query::TokenSearch): the command line's `search
+      # --tokens … --lang …`, one code path. Each match is a hit with the
+      # matched words marked in its snippet and their analyses in `words`.
+      def token_search(args)
+        others = args.keys.reject { |key| TOKEN_ARGS.include?(key) || args[key].nil? || args[key] == false }
+        unless others.empty?
+          raise InvalidArguments, "tokens composes with lang, source, license, limit, count and scan only — " \
+                                  "not #{others.join(', ')}"
+        end
+        pattern = string_arg(args, "tokens")
+        catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
+        source, = search_scope(args, catalog)
+        unless args["lang"] || source
+          raise InvalidArguments, "tokens needs lang or source: the walk reads one language's or one source's " \
+                                  "annotated passages"
+        end
+
+        fulltext = search_index(:lemma) or return note(LEMMA_REBUILDING_NOTE)
+        exclude = args["include_restricted"] == true ? [] : EXCLUDED_LICENSE_CLASSES
+        searcher = Query::TokenSearch.new(catalog: catalog, fulltext: fulltext)
+        scope = { lang: args["lang"], source: source, license: license_arg(args), exclude: exclude,
+                  ceiling: args["scan"] == true ? nil : Query::TokenSearch::WALK_CEILING }
+        return json(token_total_payload(searcher.count(pattern, **scope))) if args["count"] == true
+
+        limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
+        hits = searcher.run(pattern, limit: limit, **scope)
+        json(token_page_payload(hits, limit: limit, incomplete: searcher.incomplete_hint))
+      rescue Nabu::Error => e
+        raise InvalidArguments, e.message
+      end
+
+      def token_total_payload(total)
+        read = if total.complete
+                 "every annotated passage of the scope read"
+               else
+                 "the walk read the first #{total.read} passages and stopped (scan: true reads every one)"
+               end
+        { count: total.matches, passages: total.passages, complete: total.complete,
+          note: "#{'at least ' unless total.complete}#{total.matches} matches in #{total.passages} passages " \
+                "— #{read}" }
+      end
+
+      def token_page_payload(hits, limit:, incomplete:)
+        matches = hits.map do |hit|
+          payload = { urn: hit.urn, language: hit.language, license_class: hit.license_class,
+                      source: hit.source, document: hit.document_title, ref: hit.ref,
+                      snippet: "#{hit.left}#{Query::MatchMark.wrap(hit.match)}#{hit.right}",
+                      words: hit.words.map { |word| word.to_h.reject { |_, value| value.nil? || value == "" } } }
+          payload.delete(:ref) unless hit.ref
+          payload[:credit] = hit.credit if hit.credit
+          hit.tier == "gold" ? payload : payload.merge(lemma_tier: hit.tier)
+        end
+        note = if hits.empty?
+                 "no matches"
+               elsif hits.size >= limit
+                 "#{hits.size} #{hits.size == 1 ? 'match' : 'matches'} in passage order, the page full — " \
+                   "count: true totals the scope"
+               else
+                 "#{hits.size} #{hits.size == 1 ? 'match' : 'matches'} in passage order"
+               end
+        note = "#{note} — #{incomplete}" if incomplete
+        { matches: matches, note: note }
+      end
+
       # The morph facet string beside a lemma (morph with neither lemma nor
       # query is #morph_walk_search; beside a text query it is refused). nil
       # when absent. Malformed facets raise via the query layer (rescued in #search).
@@ -1705,6 +1798,12 @@ module Nabu
           # row ({span, basis, century}; an undated document's hit carries
           # span nil).
           lemma_hit = lemma_hit.merge(date: date_payload(result.date)) if result.date
+          # passage_license_class: present only where the lemma row's class
+          # (license_class) is stricter than its passage's own — a lemma
+          # layer of another licence laid on the text (Store::LemmaLayers).
+          if result.respond_to?(:passage_license_class) && result.passage_license_class
+            lemma_hit = lemma_hit.merge(passage_license_class: result.passage_license_class)
+          end
           result.morph ? lemma_hit.merge(morph: result.morph) : lemma_hit
         else
           # reading: present only on a hit held in Parra's colonial Mayan

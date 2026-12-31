@@ -1,6 +1,7 @@
 zhongyuan:   # P88-R3, 02-sources row 186; the row-99 un-park (zho:oman + owner GO 2026-08-29)
   adapter: Nabu::Adapters::Zhongyuan
   adopted: "2026-08-29"
+  text_quality: edited   # nk2028 dataset of the Zhongyuan yinyun with reconstructions and editorial notes
   axes: [sinitic]
   wired: true   # first real sync verified + owner sign-off 2026-08-30: 5,877 entries
   # 中原音韻 (1324) — the arch-source of Old Mandarin phonology

@@ -1,6 +1,7 @@
 aio:   # P154, 02-sources row 335
   adapter: Nabu::Adapters::Aio
   adopted: "2026-11-02"
+  text_quality: edited   # Attic Inscriptions Online: edited English translations and AIO's own EpiDoc Greek edition
   axes: [classical, epigraphy]
   wired: true    # first sync verified 2026-11-04 (resumable crawl, 3 attempts —
                  # upstream TCP drops mid-crawl twice, resumed at the file grain):

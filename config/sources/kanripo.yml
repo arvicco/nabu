@@ -1,6 +1,7 @@
 kanripo:
   adapter: Nabu::Adapters::Kanripo
   adopted: "2026-07-20"
+  text_quality: transcribed   # Kanripo classical Chinese texts transcribed against named base print editions with pagination
   cjk_index: true   # P93-3: the CJK bigram substring lane
   axes: [sinitic]
   # Declared edition branches, acquired objects-only beside master

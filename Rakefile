@@ -198,9 +198,13 @@ namespace :rebuild do
     fulltext = (Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true) if File.file?(config.fulltext_path))
     ledger = (Nabu::Store.connect(config.history_path, readonly: true) if File.file?(config.history_path))
     stamps_plan = -> { Nabu::IncrementalRebuild.new(config: config, registry: registry).plan }
+    # Read-only proof that a stamp dirty by code moved since the rebuild's
+    # commit is that commit's own (the stamps:rebless_by_diff machinery).
+    stamp_proof = Nabu::Ops::StampDiff.new(config: config, registry: registry, catalog: catalog, ledger: ledger)
     report = Nabu::Ops::RebuildVerify.new(
       catalog: catalog, fulltext: fulltext, ledger: ledger, db_dir: config.db_dir, local_dir: config.local_dir,
       cjk_slugs: registry.cjk_slugs, fuzzy_slugs: registry.fuzzy_slugs, stamps_plan: stamps_plan,
+      stamp_proof: stamp_proof,
       trickle_dir: File.join(config.local_dir, Nabu::Ops::Trickle::DIRNAME),
       quick: ENV["QUICK"] == "1", full_integrity: ENV["FULL_INTEGRITY"] == "1",
       sample: Integer(ENV.fetch("SAMPLE", "8"), 10), seed: Integer(ENV.fetch("SEED", "1"), 10)
@@ -209,6 +213,29 @@ namespace :rebuild do
   ensure
     catalog&.disconnect
     fulltext&.disconnect
+    ledger&.disconnect
+  end
+
+  desc "Name in the ledger what the latest rebuild's replays quarantined, read from its catalogue's journal " \
+       "(for replays recorded before replays kept their findings; exact counts only; DRY_RUN=1 writes nothing)"
+  task :replay_findings do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/replay_findings"
+
+    config = Nabu::Config.load
+    abort "rebuild:replay_findings — no catalog at #{config.catalog_path}" unless File.file?(config.catalog_path)
+    abort "rebuild:replay_findings — no ledger at #{config.history_path}" unless File.file?(config.history_path)
+    catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+    ledger = Nabu::Store.connect(config.history_path)
+    dry_run = ENV["DRY_RUN"] == "1"
+    report = Nabu::Ops::ReplayFindings.new(ledger: ledger, catalog: catalog).backfill!(dry_run: dry_run)
+    verb = dry_run ? "would name" : "named"
+    report.recorded.each { |slug, count| puts "#{slug}: #{verb} #{count} quarantined" }
+    puts "rebuild:replay_findings — #{verb} the quarantines of #{report.recorded.size} replay(s); " \
+         "#{report.skipped.size} replay(s) left alone (their catalogue's journal does not hold their count)"
+  ensure
+    catalog&.disconnect
     ledger&.disconnect
   end
 end
@@ -451,6 +478,30 @@ namespace :stamps do
     begin
       Nabu::Ops::StampProof.new(config: config, registry: registry)
                            .run(attestation: args[:attestation], sample: args[:sample])
+    rescue Nabu::Error => e
+      abort e.message
+    end
+  end
+
+  # The EXACT sibling (Nabu::Ops::StampDiff): for fingerprint-bookkeeping
+  # changes since the last full rebuild. A stamp is rewritten only when the
+  # base commit's own code reproduces the stored stamp AND the running
+  # formula finds every file the source depends on byte-identical at the
+  # base and now (and the index code too); everything else stays dirty,
+  # named. Parses nothing. Base: the argument, else the code revision the
+  # last completed full rebuild recorded. DRY_RUN=1 prints the verdicts and
+  # writes nothing; the real run refuses beside any other library writer.
+  desc "Rebless stamps whose only drift is the fingerprint formula, proven against the base commit (DRY_RUN=1)"
+  task :rebless_by_diff, [:base] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    $stdout.sync = true
+    config = Nabu::Config.load
+    registry = Nabu::SourceRegistry.load(config.sources_path)
+    begin
+      Nabu::Ops::StampDiff.new(config: config, registry: registry)
+                          .run(base: args[:base], dry_run: ENV["DRY_RUN"] == "1")
     rescue Nabu::Error => e
       abort e.message
     end
@@ -1063,6 +1114,11 @@ end
 
 # (Nabu::Ops::WatchListCheck): any still-watched row whose checked date is
 # over a week old fails the task, named; boards without the section skip.
+# And the watch-sweep probe (Nabu::Ops::WatchSweepCheck): the watch list's
+# newest checked date older than the open phase's adoption date (the
+# loop-state phase's plan header, "ADOPTED <date>") fails, naming each
+# watched row checked before the adoption; a closed phase, no plan doc or
+# no watch list skips, said in one line.
 # And the phase-register freshness probe (Nabu::Ops::PhaseRegisterCheck):
 # the register's newest `## P<N>` row must reach the highest phase merged
 # on the local main branch (git log, offline); no register file skips.
@@ -1103,11 +1159,12 @@ end
 # ladder of a language with held text, fails, named; the other missing
 # stages print one NOTE line. No registry on the box skips.
 namespace :boards do
-  desc "Gate check: register 'Next number' headers vs minted numbers + GH watch-list staleness " \
+  desc "Gate check: register 'Next number' headers vs minted numbers + GH watch-list staleness and sweep " \
        "+ phase-register freshness vs merged phases + incident-row status tokens (stale = exit 1)"
   task :check do
     require_relative "lib/nabu/ops/board_check"
     require_relative "lib/nabu/ops/watch_list_check"
+    require_relative "lib/nabu/ops/watch_sweep_check"
     require_relative "lib/nabu/ops/phase_register_check"
     require_relative "lib/nabu/ops/acquisition_check"
     require_relative "lib/nabu/ops/acquisition_shape_check"
@@ -1128,6 +1185,11 @@ namespace :boards do
 
     watch = Nabu::Ops::WatchListCheck.new(boards_dir: dir).run
     watch.findings.each { |finding| puts "STALE  watch list #{finding}" }
+
+    # The watch list is swept when a phase opens: its newest checked date
+    # may be no older than the open phase's adoption date.
+    sweep = Nabu::Ops::WatchSweepCheck.new(boards_dir: dir).run
+    sweep.findings.each { |finding| puts "STALE  watch sweep #{finding}" }
 
     phases = Nabu::Ops::PhaseRegisterCheck.new(
       register_path: File.join(dir, Nabu::Ops::PhaseRegisterCheck::FILE), repo: __dir__
@@ -1246,6 +1308,7 @@ namespace :boards do
     failures = []
     failures << "#{report.findings.size} stale register header(s)" unless report.clean?
     failures << "#{watch.findings.size} stale GH watch row(s)" unless watch.clean?
+    failures << "GH watch list not swept since the phase's adoption" unless sweep.clean?
     failures << "phase register behind the merged phases" unless phases.clean?
     failures << "#{incidents.findings.size} status-less incident row(s)" unless incidents.clean?
     failures << "#{decisions.findings.size} parked ruled decision row(s)" unless decisions.clean?
@@ -1267,6 +1330,12 @@ namespace :boards do
     else
       puts "boards:check — #{watch.rows} GH watch row(s) checked within " \
            "#{Nabu::Ops::WatchListCheck::MAX_AGE_DAYS} days"
+    end
+    if sweep.skipped
+      puts "boards:check — watch sweep probe skipped (#{sweep.reason})"
+    else
+      puts "boards:check — GH watch list swept since P#{sweep.phase}'s adoption " \
+           "(newest checked #{sweep.newest.iso8601}, adopted #{sweep.adopted.iso8601})"
     end
     if phases.skipped
       puts "boards:check — no #{Nabu::Ops::PhaseRegisterCheck::FILE} on the boards; phase-register probe skipped"
@@ -2754,8 +2823,10 @@ namespace :mcp do
     require_relative "lib/nabu/cli"
     require_relative "lib/nabu/mcp/tools"
     require_relative "lib/nabu/mcp/parity"
+    require_relative "lib/nabu/ui/screen_parity"
     parity = Nabu::MCP::Parity.load
-    table = parity.markdown(reader_commands: Nabu::ReaderCommands::NAMES)
+    screens = Nabu::UI::ScreenParity.load
+    table = "#{parity.markdown(reader_commands: Nabu::ReaderCommands::NAMES)}\n#{screens.markdown}"
     if (out = ENV.fetch("OUT", nil))
       File.write(out, table)
       puts "mcp:parity — wrote #{out}"
@@ -2766,7 +2837,10 @@ namespace :mcp do
     unless closed.empty?
       warn "mcp:parity — declared gaps now closed (drop them from config/mcp_parity.yml): #{closed.join('; ')}"
     end
-    missing = parity.undeclared.map { |cell| "#{cell.tool} #{cell.side} #{cell.name}" }
+    closed = screens.stale
+    warn "mcp:parity — screens: declarations that no longer hold: #{closed.join('; ')}" unless closed.empty?
+    missing = parity.undeclared.map { |cell| "#{cell.tool} #{cell.side} #{cell.name}" } +
+              screens.unscreened + screens.undeclared + screens.uncalled_routes
     abort "mcp:parity — undeclared gaps: #{missing.join('; ')}" unless missing.empty?
   end
 end

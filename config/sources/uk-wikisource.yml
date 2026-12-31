@@ -1,6 +1,7 @@
 uk-wikisource:   # P116-3, 02-sources row 241
   adapter: Nabu::Adapters::UkWikisource
   adopted: "2026-10-10"
+  text_quality: transcribed   # Ukrainian Wikisource transcriptions of chronicles keyed from named editions
   axes: [slavic]
   wired: true    # First sync verified 2026-10-10: 7 chronicles / 541 passages / 10 skips.
   sync_policy: manual

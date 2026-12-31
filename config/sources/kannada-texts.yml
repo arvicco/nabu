@@ -1,6 +1,7 @@
 kannada-texts:   # P118-3
   adapter: Nabu::Adapters::KannadaTexts
   adopted: "2026-10-11"
+  text_quality: edited   # Kannada Digital Texts Project TEI editions, text entry and correction under Andrew Ollett
   axes: [indic]
   wired: true    # first sync verified 2026-10-11: 16 docs / 16,151 passages, 0 quarantined
   sync_policy: auto   # promoted 2026-10-13: actively-edited upstream,

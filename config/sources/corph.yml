@@ -1,6 +1,7 @@
 corph:
   adapter: Nabu::Adapters::Corph
   adopted: "2026-07-17"
+  text_quality: edited   # CorPH: deeply annotated Early Irish texts of the Chronologicon Hibernicum project
   axes: [celtic]
   wired: true    # flipped 2026-07-18 (owner sign-off: synced 76 docs / 17,942 gold sga passages, eyeballed)
   # CorPH / Corpus PalaeoHibernicum (ERC ChronHib, Maynooth) — 78 Early Irish

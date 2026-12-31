@@ -1,6 +1,7 @@
 prakrit-lexicons:
   adapter: Nabu::Adapters::PrakritLexicons
   adopted: "2026-12-24"
+  text_quality: transcribed   # two printed Prakrit lexica keyed by Andrew Ollett
   axes: [indic]
   wired: true   # first sync verified 2026-12-24: 5,932 entries (5,085 + 847)
   sync_policy: manual

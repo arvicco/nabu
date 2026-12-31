@@ -1,6 +1,7 @@
 vulgate:
   adapter: Nabu::Adapters::Vulgate
   adopted: "2026-07-09"
+  text_quality: transcribed   # Clementine Vulgate digital text from the open-bibles collection; digitisation provenance not stated
   embed_index: true   # P93-4: the semantic-vector literary core
   axes: [classical, biblical]
   wired: true    # OWNER SIGN-OFF 2026-07-10: synced, 73 books / 35,809 verses

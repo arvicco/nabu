@@ -1,6 +1,7 @@
 croala:
   adapter: Nabu::Adapters::Croala
   adopted: "2026-07-24"
+  text_quality: edited   # CroALa TEI edition of Croatian Latin authors (University of Zagreb)
   embed_index: true   # P93-4: the semantic-vector literary core
   axes: [classical, romance]  # D45-a (owner 2026-07-25): the continuum's Latin side
   wired: true    # Owner flip 2026-07-25 (first sync 2026-07-24: 570 docs /

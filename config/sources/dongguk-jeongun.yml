@@ -1,6 +1,7 @@
 dongguk-jeongun:
   adapter: Nabu::Adapters::DonggukJeongun
   adopted: "2026-12-26"
+  text_quality: transcribed   # volunteer transcription on Korean Wikisource of the printed rhyme book, via kabbala/rimedict
   axes: [korean, sinitic]   # Middle Korean readings of Chinese characters, in a rhyme
                             # book on the Chinese model (rhymes, initials, four tones)
   wired: true    # first sync verified 2026-12-26: one 129,473 B GET of the

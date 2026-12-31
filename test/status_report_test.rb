@@ -689,6 +689,28 @@ class StatusReportTest < Minitest::Test
     assert_match(/axes:\s+classical, romance/, out, "the desks the row serves, in registry order")
   end
 
+  # The text-quality label (architecture §5, "Text quality") in words on
+  # the source card; a row without one prints no line.
+  def test_render_source_detail_names_the_text_quality
+    registry = Dir.mktmpdir do |dir|
+      File.write(File.join(dir, "sources.yml"), <<~YAML)
+        fake-src:
+          adapter: StatusReportTest::FakeAdapter
+          text_quality: raw-ocr
+        bare-src:
+          adapter: StatusReportTest::FakeAdapter
+      YAML
+      break Nabu::SourceRegistry.load(File.join(dir, "sources.yml"))
+    end
+
+    out = Nabu::StatusReport.render_source(registry: registry, db: store_test_db, ledger: ledger_test_db,
+                                           slug: "fake-src")
+    assert_match(/text:\s+raw-ocr — OCR or handwriting recognition, uncorrected/, out)
+    bare = Nabu::StatusReport.render_source(registry: registry, db: store_test_db, ledger: ledger_test_db,
+                                            slug: "bare-src")
+    refute_match(/^\s*text:/, bare)
+  end
+
   def test_render_source_omits_the_axes_line_when_the_registry_has_no_axes
     db = store_test_db
     ledger = ledger_test_db

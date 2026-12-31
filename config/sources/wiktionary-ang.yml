@@ -1,6 +1,7 @@
 wiktionary-ang:   # 02-sources row 521
   adapter: Nabu::Adapters::WiktionaryAng
   adopted: "2026-12-12"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true    # first sync verified 2026-12-12: the ang split of the wiktextract dump.

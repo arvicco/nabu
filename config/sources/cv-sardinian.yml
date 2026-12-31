@@ -1,6 +1,7 @@
 cv-sardinian:
   adapter: Nabu::Adapters::CvSardinian
   adopted: "2026-08-19"
+  text_quality: edited   # born-digital modern sentences contributed and reviewed by Common Voice volunteers; no print source
   axes: [romance]
   wired: true   # flipped 2026-08-21 (owner: "wire everything on"; first sync owner-round-verified)
                    # ~260 kB; then eyeball urn:nabu:cv-sardinian:sentence-collector:1

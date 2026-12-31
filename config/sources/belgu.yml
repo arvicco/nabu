@@ -1,6 +1,7 @@
 belgu:   # 02-sources row 492
   adapter: Nabu::Adapters::Belgu
   adopted: "2026-12-11"
+  text_quality: edited   # runic texts and transcriptions of each published edition set side by side, credited to their editors
   axes: [turkic]
   wired: true
   sync_policy: manual   # a pinned, tagged release; a new snapshot is an adapter edit

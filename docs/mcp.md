@@ -141,6 +141,10 @@ Give **exactly one** of:
   keeps only attestations whose token gloss contains it — `lemma` "דבר" +
   `gloss` "word" separates BHSA's consonantal homograph from "speak".
   `gloss` WITHOUT `lemma` (and no `query`) is the gloss lane — see below.
+  A lemma hit's `license_class` is the lemma row's: a lemma layer laid on
+  another source's text (the lemmatized Pāli canon, non-commercial, on the
+  open SuttaCentral text) is the stricter of the two, and such a hit
+  carries a present-only `passage_license_class` naming the passage's own.
   With `lemma`, an optional `sort: "date"` serves the page oldest first
   instead of in passage order: each document sits in the century the lemma
   card (`nabu lemma`) gives it — the midpoint of its dated envelope — then
@@ -355,6 +359,21 @@ composition sets; any other arg is refused naming the clash):
   — the citing passages, each with its `tokens` ({form, lemma, ids}; lemma
   omitted when it is the form). Composes with sense_gloss/limit. An unbuilt
   sense index is a note naming `rake builders:refresh`.
+- `tokens` (bump 2026-12-30) — `search --tokens PATTERN` (`Query::TokenSearch`):
+  a word, or up to six adjacent words of one sentence, in the CQP bracket
+  notation over the stored token annotation — conditions on `word`,
+  `lemma`, `pos` (UPOS), `tag` (the treebank's own) and the morphology
+  features, joined with `&`, `|`, `!` (docs/token-query.md has the
+  grammar and the keys each treebank family stores). Needs `lang` or
+  `source`. Each match carries `urn`, `language`, `license_class`,
+  `source`, `document`, a `snippet` with the matched words marked ⟪so⟫,
+  a present-only `ref` (the treebank's own reference: `JOHN 1.1`,
+  `MATT_7.15`) and `words` ({form, lemma, pos, tag, morph}, empty fields
+  left out), and a
+  present-only `lemma_tier` on automatic annotation; `count: true` answers
+  `{count, passages, complete, note}`; `scan: true` lifts the walk's
+  ceiling. An unknown attribute or feature name is refused naming the known
+  ones. Composes with lang/source/license/limit/count/scan.
 
 `betacode: true` (contract bump 2026-10-22, the CLI's `search --betacode`)
 reads `query`, `lemma` and `near` as TLG Beta Code and transliterates them
@@ -377,13 +396,29 @@ and class of the document's primary dated row (`Query::DateBasis`: the row
 `nabu show` renders — document grain, a bound held, composition (a work's
 cited date, `config/work_dates.yml`, before the author-era rows) before
 artifact before attributed before edition before a silver estimate, then the
-earliest) and the century of that row's midpoint, with the signed years
+earliest) and the century of that row's midpoint — "not placed in a
+century" for a document the count by century places in none (a range over
+two centuries, a fragment collection or doubtful work dated only by its
+author's era, a document `config/century_placement.yml` names) — with the
+signed years
 `not_before`/`not_after` beside the span and, when the primary row is not a
 print's, the edition's print year as `edition` — read for the whole page
 at once (two indexed reads), never per hit; an undated document's hit carries
 no `date`. A `sort: "date"` page keeps its own `date`, whose century is the
 lemma card's (the envelope over all the document's dated rows); the two
 differ only for a document dated by several rows.
+
+**Text quality** (contract bump 2026-12-30). A hit whose source's text is not edited carries
+`text_quality` — `transcribed`, `corrected-ocr`, `machine-read`, `raw-ocr`
+or `machine-translated` (the source's `text_quality:` in the registry,
+architecture §5, "Text quality"); an edited hit carries none. `quality`
+(comma-joined values) keeps the sources of those qualities and
+`min_quality` the sources at that rung or better on the ladder edited >
+transcribed > corrected-ocr > machine-read > raw-ocr > machine-translated
+— the command line's `--quality` and `--min-quality`, on the text, lemma,
+near, scan and count lanes (the other lanes refuse them). `nabu_concord`
+takes the same two and labels its rows alike; `nabu_show` states every
+record's `text_quality`, edited included.
 
 ### `nabu_show`
 
@@ -531,22 +566,31 @@ Contract additions (2026-12-26, all additive — no existing key changed):
 - **Counts** — every non-empty payload carries `counts`: `over` (the
   matches read, at most 2,000), `complete` (whether they are every match),
   `language` and `source` (`[{language|source, passages}]`, most first)
-  and `century` (`[{century, passages}]` in time order, the century of the
-  document's primary date; `null` = undated, last).
+  and `century` (`[{century, passages}]` in time order, the century each
+  line carries — of the document's primary date, or "not placed in a
+  century" as in the `by_century` block, after the centuries; `null` =
+  undated, last).
 - **By century, per million words** — `by_century: true` (a text query;
   composes with `lang`, `license`, `from`/`to`/`century` and `place`, and
   refuses the other filters by name) adds a present-only `by_century`
   block, the reading of `vocab --by-century` (`Query::Century`): every
   dated document that attests the query, not only the lines read —
   `centuries` (`[{century, documents}]` in time order; a document counts
-  in the century of its earliest year), `total_documents`,
-  `multi_century`. For one word or one prefix (`στρατηγ*`) each century
+  in the century of its earliest year, a range of two centuries in the
+  first), `total_documents`, `multi_century`, and — present only when
+  some are — `not_placed` (`{row, documents, why}`, with the rate's
+  fields when rated): the dated documents counted in no century, kept
+  out of `centuries` and counted in `total_documents` (a range over two
+  centuries; a fragment collection, testimonia or doubtful work the TLG
+  canon dates only by its author's era; a document
+  `config/century_placement.yml` names). For one word or one prefix (`στρατηγ*`) each century
   also carries `words` (the matching words, a repeat counted each time),
   `century_words` (every word of the dated documents of that century in
   the same language and licence, the precompiled `century_words`) and
   `per_million` (`null` where a date window cuts the century), with the
   basis under `per_million`; otherwise a `note` says why there is no
-  rate (counts not built yet, a phrase, a place filter).
+  rate (counts not built yet or made under the earlier dating rule, a
+  phrase, a place filter).
 - **Consonants and senses** — `fold` and `loans` as on nabu_search.
   `sense` (an id or a sense name, as `nabu sense` takes it) replaces the
   query: the lines whose token cites that dictionary sense (the DCS gold
@@ -1243,13 +1287,17 @@ when the code has none of its own), accreted `extras` and per-source
 `witnesses`, `readings` (a collection that reads this code as another
 lect), `holdings` (documents, passages, gold lemma rows, the
 `dictionaries` on its shelf with their entries, etymology edges, documents
-per source), `axes` (the research desks whose dedicated sources hold it),
+per source, and `inside`: each document holding passages in the code
+while written in another language — `{source, urn, title, language,
+passages, part_kind, parts}`, the parts being what its reader named, such
+as the hyangga songs inside a Literary Chinese book), `axes` (the research desks whose dedicated sources hold it),
 and the stage ladder: `stages`, each `{id, tag, name, band, circa,
 reconstructed, documents}` — an empty rung listed with 0 — `registers`
 beside them and `unstaged`, the documents under the bare code. A code the
 library knows nothing of answers a note. `list: true` instead lists every
-held language (corpus documents, gold lemma rows or a dictionary): `code`,
-`name`, `documents`, `lemma_rows`, `dictionaries` (a count), `stored_as`
+held language (corpus documents or passages, gold lemma rows or a dictionary): `code`,
+`name`, `documents`, `lemma_rows`, `dictionaries` (a count), `passages_inside`
+(passages held only inside documents of another language), `stored_as`
 when the row sums several stored codes, and the `family`/`branch` the
 pages colour by. Counts only. The record carries the equivalent `command`
 (`nabu language CODE`, `nabu language --list`).
@@ -1292,8 +1340,8 @@ the query, and — for one word or one prefix (`στρατηγ*`) — the matchi
 words and their rate per million words of the same century and language;
 `lang`, `license`, `from`/`to`/`century`, `place` and `tier` (core,
 print, all) narrow it. The block is the one `nabu_concord` gives beside
-its lines (`centuries`, `total_documents`, `multi_century`, the rate's
-basis). The record carries the equivalent `command` (`nabu vocab URN`,
+its lines (`centuries`, `total_documents`, `multi_century`, `not_placed`,
+the rate's basis). The record carries the equivalent `command` (`nabu vocab URN`,
 `nabu vocab --by-century QUERY --lang grc`).
 
 ### `nabu_person`
@@ -1686,14 +1734,22 @@ and `fold`, with `loans`, `fold` and `sense` on nabu_concord; nabu_show's `roots
 `by_date` browse values with the `loans` and `tier` keys; nabu_status's
 `tier`; and nabu_language's `curve` and `mixing` keys (all additive, the
 CLI's options of the same names).
+The 2026-12-30 bump added nabu_search's `tokens` lane key (additive — the
+CLI's `search --tokens`, the token query in CQP brackets, with its own
+`{matches, note}` page and `{count, passages, complete, note}` total).
 Live MCP servers serve the old schema until restarted.
 
 The option-by-option table is generated from the two option lists —
 each tool's input schema against the Thor options of its command — by
 `rake mcp:parity` (Markdown on stdout, `OUT=FILE` to write it), with the
 reason for every gap held in `config/mcp_parity.yml`;
-`test/mcp/parity_test.rb` fails on a gap with no reason. The table below
-is the capability-level history.
+`test/mcp/parity_test.rb` fails on a gap with no reason. The same task
+prints the screens' column after it: for every reader command, the
+`nabu server` screen and routes that answer it, the options the screen
+offers and the reason for each it does not (`screens:` in the same file;
+`test/ui/screen_parity_test.rb` fails on a command or option with
+neither, on a stale declaration and on a route no screen calls). The
+table below is the capability-level history.
 
 | Capability | CLI surface | MCP tool | Status |
 | --- | --- | --- | --- |

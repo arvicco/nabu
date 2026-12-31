@@ -1,6 +1,7 @@
 ganjoor:   # P153, 02-sources row 324
   adapter: Nabu::Adapters::Ganjoor
   adopted: "2026-11-02"
+  text_quality: transcribed   # Persian poetry digitized and proofread by the Ganjoor project from printed divans
   axes: [iranian]
   wired: true   # first sync 2026-11-02 exactly on census (126,165 docs / 1,453,355 passages, 0 errored, 14,332 rule skips); hafez:2130 eyeballed, dated+placed
                  # (unpacks a 344 MB ganjoor.s3db) + the 112 KB poets list.

@@ -1,6 +1,7 @@
 polyglotta-tlb:   # 02-sources row 755
   adapter: Nabu::Adapters::PolyglottaTlb
   adopted: "2026-12-25"
+  text_quality: edited   # Bibliotheca Polyglotta's scholarly aligned Sanskrit/Tibetan/Chinese versions
   axes: [buddhist, indic, tibetan, sinitic]
   siblings: ["-[a-z]{3}[0-9]+"]  # stems are v<vid> (digits only), so the version tail
                                  # (-san1, -xct2, -lzh7, -oui1 …) is the only "-" run:

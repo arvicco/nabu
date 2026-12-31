@@ -1,6 +1,7 @@
 memo:   # 02-sources row 487
   adapter: Nabu::Adapters::Memo
   adopted: "2026-12-08"
+  text_quality: corrected-ocr   # post-corrected OCR of Royal Danish Library scans of first editions
   # germanic: late-19th-century Danish prose — the Germanic desk's Danish
   # line beside adl, the Modern Breakthrough's whole novel output.
   axes: [germanic]

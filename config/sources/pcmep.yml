@@ -1,6 +1,7 @@
 pcmep:   # 02-sources row 438
   adapter: Nabu::Adapters::Pcmep
   adopted: "2026-11-25"
+  text_quality: edited   # hand-parsed Middle English poetry corpus
   axes: [germanic]
   wired: true    # first sync 2026-11-28: 56 documents / 21,621 passages,
                  # 0 errored (the release ships 56 of the site's 57 texts).

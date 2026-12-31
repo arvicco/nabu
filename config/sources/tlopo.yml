@@ -1,6 +1,7 @@
 tlopo:
   adapter: Nabu::Adapters::Tlopo
   adopted: "2026-11-13"
+  text_quality: edited   # lexibank CLDF dataset of the Lexicon of Proto Oceanic, built from OCR'd volumes into a curated database
   axes: [etym]
   wired: true    # first sync 2026-11-13: +2,821 sets / 38,139 reflexes
                  # (318 MB Zenodo zip, ~10 MB of it CLDF, the rest the

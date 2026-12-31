@@ -1,6 +1,7 @@
 perseus-anglit:   # P95-4
   adapter: Nabu::Adapters::PerseusAnglit
   adopted: "2026-09-03"
+  text_quality: edited   # Perseus TEI edition of Beowulf (Klaeber 1922) with aligned translation
   axes: [germanic]
   translations: true   # the point of the repo: Beowulf's aligned English rides as a parallel doc
   wired: true    # P95 gate: first sync owner-verified 2026-09-04 (2 docs /

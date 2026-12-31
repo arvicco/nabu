@@ -1,6 +1,7 @@
 kw-wikisource:
   adapter: Nabu::Adapters::KwWikisource
   adopted: "2026-12-23"
+  text_quality: transcribed   # 19th-c. scholarly editions and later transcriptions hand-keyed by Wikisource contributors
   axes: [celtic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: manual

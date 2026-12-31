@@ -1,6 +1,7 @@
 digital-mishnah-tosefta:   # 02-sources row 603
   adapter: Nabu::Adapters::DigitalMishnahTosefta
   adopted: "2026-12-21"
+  text_quality: edited   # Digital Mishnah Project's word-by-word transcription of the Vienna Tosefta codex
   requires: [digital-mishnah]   # a parse-time read of the digital-mishnah clone (the
                    # corpus-coranicum sibling shape): the repository is cloned ONCE, by
                    # digital-mishnah; this source reads tosefta/ in that tree and its own

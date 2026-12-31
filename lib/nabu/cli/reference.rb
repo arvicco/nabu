@@ -1229,7 +1229,8 @@ module Nabu
         extras = overlay.extras.merge(extras) if overlay
         fallback = languages.family_fallback(code)
         relevance = info&.relevance(code, lects: lects)
-        held = relevance && !relevance.empty?
+        inside = info ? info.passages_inside(code) : []
+        held = (relevance && !relevance.empty?) || inside.any?
         stages = lects&.stages_of(code) || []
         # P67-2: a registered lect anchor is never an unknown code —
         # the registry names it and its descent line renders even with zero
@@ -1254,6 +1255,7 @@ module Nabu
         print_language_witnesses(code, languages)
         print_language_notes(notes)
         print_language_relevance(code, relevance, info) if relevance
+        print_language_inside(inside)
         print_language_dictionary_group(code, info, lects) if info
         print_language_axes(code, info, registry)
         print_language_stage_ladder(code, stages, lects, info)
@@ -1441,6 +1443,24 @@ module Nabu
         print_language_long(code, rel) if options[:long]
       end
 
+      # The documents holding passages in the code while written in another
+      # language (LanguageInfo#passages_inside): one line each, with the
+      # parts the reader named (the songs of a book).
+      def print_language_inside(rows)
+        return if rows.empty?
+
+        say "  inside documents of another language:"
+        rows.each do |row|
+          line = "#{row.title || row.urn} (#{row.urn}, #{row.source}, in #{row.language}) — " \
+                 "#{plural(row.passages, 'passage')}"
+          unless row.parts.empty?
+            kind = row.part_kind ? " #{row.part_kind}#{'s' unless row.parts.size == 1}" : ""
+            line += "; #{row.parts.size}#{kind}: #{row.parts.join(' · ')}"
+          end
+          say_wrapped(line, indent: 4)
+        end
+      end
+
       # P106-3 (owner ruling, generalization 2): the dictionary GROUP — every shelf whose lect
       # resolution lands at or under this code's node, off the
       # dictionary_stats census. Renders only when the group is WIDER than
@@ -1484,7 +1504,7 @@ module Nabu
         raise Thor::Error, "no corpus — run nabu sync or nabu rebuild" unless info
 
         held = info.held
-        say "held languages (#{held.size} with corpus documents, gold lemmas, or a shelf):"
+        say "held languages (#{held.size} with corpus documents or passages, gold lemmas, or a shelf):"
         width = held.map { |entry| entry.code.length }.max || 0
         held.each do |entry|
           say "  #{entry.code.ljust(width)}  #{held_name(entry, languages, lects)}#{held_stored(entry)} — " \
@@ -1532,6 +1552,9 @@ module Nabu
         bits << "#{commas(entry.documents)} docs" if entry.documents.positive?
         bits << "#{commas(entry.lemma_rows)} lemma rows" if entry.lemma_rows.positive?
         bits << "#{commas(entry.silver_lemma_rows)} automatic lemma rows" if entry.silver_lemma_rows.positive?
+        if entry.passages_inside.positive?
+          bits << "#{commas(entry.passages_inside)} passages inside documents of another language"
+        end
         (bits + entry.shelves).join(" · ")
       end
     end

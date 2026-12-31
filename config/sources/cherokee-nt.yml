@@ -1,0 +1,21 @@
+cherokee-nt:   # 02-sources row 987
+  adapter: Nabu::Adapters::CherokeeNt
+  adopted: "2026-12-30"
+  text_quality: transcribed   # the 1860 printing keyed by hand for the CherokeeNewTestament.org electronic edition
+  # americas: the first Cherokee text and the first syllabary held.
+  axes: [americas, biblical]
+  wired: true   # first sync verified 2026-12-30: 27 documents / 7,957 passages
+                 # (one 4.8 MB JSON GET). EXPECT 27 docs / 7,957 passages, 0 errored, 0 skipped
+                 # (census 2026-12-30, Last-Modified 2026-12-11): Matthew 1,071 · Luke 1,151 ·
+                 # Acts 1,007 · John 879; eyeball nabu show urn:nabu:cherokee-nt:john:1.1 and 5
+                 # random verses, probe nabu search "ᏗᏓᎴᏂᏍᎬ", then flip.
+  sync_policy: manual
+  # The Cherokee New Testament (American Bible Society, 1860) in Sequoyah's
+  # syllabary — getBible's che1860 (api.getbible.net/v2/che1860.json; the
+  # CherokeeNewTestament.org electronic edition as CrossWire SWORD module
+  # 2.0), one whole-translation JSON file → the getbible-json family (one
+  # document per book, verse passages). The syllabary text alone (the
+  # module's transliteration is not in the file). distribution_license
+  # "Public Domain" → open.
+  tier: core
+  tier_reason: "older work: the first Cherokee scripture in the syllabary, the 1860 print"

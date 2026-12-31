@@ -1,6 +1,7 @@
 linear-a-accounting:
   adapter: Nabu::Adapters::LinearAAccounting
   adopted: "2026-12-24"
+  text_quality: edited   # Gabriele Goi's accounting edition of Linear A documents (preview v0.3)
   axes: [epigraphy, classical]
   wired: true   # first sync verified 2026-12-24: 1,418 documents / 2,376 passages
                  # (1,418 summaries + 958 claims), 6 rejected grains skipped by rule.

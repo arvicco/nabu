@@ -1,6 +1,7 @@
 erab:
   adapter: Nabu::Adapters::Erab
   adopted: "2026-12-23"
+  text_quality: transcribed   # Estonian runosong database: archive manuscript texts typed into the database in original orthography
   # Estonian runosongs (regilaul), written down in the 19th–20th centuries.
   # Rides the Baltic–Finnic desk beside vakk until the Uralic desk is
   # minted.

@@ -1,6 +1,7 @@
 theot:   # 02-sources row 499
   adapter: Nabu::Adapters::Theot
   adopted: "2026-12-11"
+  text_quality: transcribed   # draft transcriptions of Ethiopic manuscripts by teams of students and scholars
   # ethiopic + biblical: the Gǝʿǝz Old Testament as its manuscripts carry
   # it — the biblical desk's Ethiopic witnesses beside betamasaheft-works'
   # edited texts.

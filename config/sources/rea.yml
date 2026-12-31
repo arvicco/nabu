@@ -1,6 +1,7 @@
 rea:   # 02-sources row 467
   adapter: Nabu::Adapters::Rea
   adopted: "2026-11-29"
+  text_quality: edited   # Referenzkorpus Altdeutsch: annotated corpus of Old High German and Old Saxon texts
   axes: [germanic]
   siblings: ["-lat"]  # the four Latin source texts; text ids are corpus names / ANNIS document
   #                     names / sigla — none ends in -lat (the Latin divisions' own "_lat" is

@@ -1,6 +1,7 @@
 bomm:
   adapter: Nabu::Adapters::Bomm
   adopted: "2026-12-27"
+  text_quality: edited   # scholarly edition, segmented and lemmatised by hand against the DOM
   # romance: the Romance desk's Old Occitan — the first hand-lemmatised Old Occitan text held.
   axes: [romance]
   wired: true  # EXPECT 8 documents (the eight registers, urn:nabu:bomm:cc155 … cc539) / 2,298

@@ -1,6 +1,7 @@
 corpus-coranicum-manuscripts:   # 02-sources row 446
   adapter: Nabu::Adapters::CorpusCoranicumManuscripts
   adopted: "2026-11-27"
+  text_quality: edited   # Corpus Coranicum project's word-by-word rasm transcriptions of early manuscripts
   requires: [corpus-coranicum]   # a parse-time read of the corpus-coranicum
                    # clone (CorpusCoranicumClone — the bhsa → bridging shape):
                    # the TEI repository is cloned ONCE, by corpus-coranicum;

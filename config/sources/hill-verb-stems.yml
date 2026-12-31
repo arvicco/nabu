@@ -1,6 +1,7 @@
 hill-verb-stems:
   adapter: Nabu::Adapters::HillVerbStems
   adopted: "2026-12-24"
+  text_quality: edited   # Nathan Hill's scholarly lexicon of Tibetan verb stems
   axes: [tibetan]
   wired: true   # first sync verified 2026-12-24: 1,910 entries
   sync_policy: manual   # pinned to the v1.0 commit; upstream dormant since 2021

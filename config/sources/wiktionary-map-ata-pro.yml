@@ -1,0 +1,18 @@
+wiktionary-map-ata-pro:   # 02-sources row 1017
+  adapter: Nabu::Adapters::WiktionaryMapAtaPro
+  adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: true   # first sync verified 2026-12-30: 73 entries
+                 # EXPECT 1 dictionary doc → 73 entries / 107 reflex rows (0 etymon + 107
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # map-ata-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Atayalic entries (lang_code map-ata-pro, stored map-ata-pro): a
+  # Proto-Atayalic reconstruction shelf: reconstructed headwords with descendant trees into Atayal
+  # and Seediq (Taroko) of northern Taiwan. Beside it: the Proto-Austronesian shelf
+  # (wiktionary-map-pro) and the Austronesian Comparative Dictionary (acd). The WiktionaryKaikki
+  # mold on the wiktextract route (the split of the shared dump, no request of its own); CC BY-SA +
+  # GFDL → attribution.
+  sync_policy: manual

@@ -1,6 +1,7 @@
 lupac-nt-1440:
   adapter: Nabu::Adapters::LupacNt1440
   adopted: "2026-12-28"
+  text_quality: corrected-ocr   # HTR of an Old Czech NT manuscript corrected by hand to final ground truth
   axes: [slavic]
   wired: true
   sync_policy: manual

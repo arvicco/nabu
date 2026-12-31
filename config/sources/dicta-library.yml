@@ -1,6 +1,7 @@
 dicta-library:   # 02-sources row 421
   adapter: Nabu::Adapters::DictaLibrary
   adopted: "2026-11-16"
+  text_quality: raw-ocr   # rabbinic printed books read by Dicta's AI OCR engine, page by page, uncorrected with stated errors
   axes: [hebrew]
   wired: true   # first sync verified 2026-11-16: +1,204 books / 193,335 page passages, 0 errored (chidusheiharadad skipped by rule); index refresh run (54m39s), search probed with credit
                  # bin/nabu sync dicta-library — the manifest repo clone, then 1,205

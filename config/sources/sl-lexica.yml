@@ -1,6 +1,7 @@
 sl-lexica:
   adapter: Nabu::Adapters::SlLexica
   adopted: "2026-07-16"
+  text_quality: edited   # ZRC SAZU dictionary databases (Pleteršnik, Svetokriški, 16th-c. wordstock) via CLARIN.SI
   axes: [slavic]
   wired: true    # flipped 2026-07-16 (owner sign-off: synced, 139,405 entries across 3 dictionaries, eyeballed)
                    # GETs, ~7 MB total → 103,185 + 8,461 + 27,759 = 139,405

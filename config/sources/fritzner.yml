@@ -1,6 +1,7 @@
 fritzner:
   adapter: Nabu::Adapters::Fritzner
   adopted: "2026-12-13"
+  text_quality: raw-ocr   # Silvennoinen's machine-readable Fritzner; provenance unstated, print line-joins suggest OCR/text layer, no correction stated
   axes: [germanic]
   wired: true    # first sync verified 2026-12-13. git clone (~7 MB). EXPECT 1 dictionary doc → 42,021 non
                  # entries (42,022 lines, 1 skipped by rule: the page header

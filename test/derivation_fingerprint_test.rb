@@ -707,6 +707,82 @@ class DerivationFingerprintTest < Minitest::Test
     end
   end
 
+  # -- reader-side and bookkeeping files out of the core -------------------
+
+  # The fingerprint computes stamps and derives no row. A membership edit
+  # (a file carved out or let back in) moves the shared-core digest by
+  # itself — the token list changes — so the file need not digest itself;
+  # while it did, every edit to its lists (a builder file named, a reason
+  # written) dirtied every source's stamp.
+  def test_the_fingerprint_does_not_digest_itself
+    assert computer.send(:excluded?, File.join(Nabu::DerivationFingerprint::LIB_DIR, "derivation_fingerprint.rb"))
+  end
+
+  def test_a_membership_edit_moves_the_shared_core_digest_by_itself
+    before = computer.send(:shared_core_digest)
+    carved = Nabu::DerivationFingerprint.new(config: config)
+    original = carved.method(:excluded?)
+    carved.define_singleton_method(:excluded?) do |file|
+      file.end_with?("/store/loader.rb") || original.call(file)
+    end
+    refute_equal before, carved.send(:shared_core_digest)
+  end
+
+  # The text-quality label and the tier list are read at render time and
+  # in a search's source filter; no parser, loader, indexer or model
+  # names them, so no derived row can depend on them.
+  def test_the_render_time_label_and_the_tier_list_are_out_of_the_core
+    %w[text_quality.rb tier_list.rb].each { |rel| assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel }
+    assert_empty core_code_naming(/\b(TextQuality|TierList)\b|require_relative\s+["'][^"']*(text_quality|tier_list)/)
+  end
+
+  # The reader's screens (`nabu server`) read the catalogue through the
+  # assistant tools (mcp/, out on the same footing) and write no row.
+  def test_the_screens_are_out_of_the_core
+    assert_includes Nabu::DerivationFingerprint::EXCLUDED_DIRS, "ui"
+    assert_empty core_code_naming(%r{\bUI::|require_relative\s+["'][^"']*\bui/})
+  end
+
+  # The inspected-text detector and its catalogue scan are checks over
+  # rows already derived (the conformance invariant, the verify pass, the
+  # scrub tool); no core code calls them (store.rb's manifest only
+  # requires the scan).
+  def test_the_inspected_text_detector_is_out_of_the_core
+    %w[inspected_text.rb store/inspected_text_scan.rb].each do |rel|
+      assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel
+    end
+    assert_empty core_code_naming(/\bInspectedText(Scan)?\b/)
+  end
+
+  # The run recorder writes the history ledger (db/history.sqlite3), never
+  # a catalogue row; the load it wraps is the caller's block, and no
+  # loader calls it. The store/rebuild_runs.rb and sync_runner.rb footing.
+  # Its findings table (store/run_findings.rb) stays IN: the loaders run
+  # its collector while they load.
+  def test_the_run_recorder_is_out_of_the_core_and_its_collector_in
+    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/run_recorder.rb"
+    refute_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/run_findings.rb"
+    code = File.read(File.join(Nabu::DerivationFingerprint::LIB_DIR, "store/run_recorder.rb"))
+               .lines.grep_v(/\A\s*#/).join
+    refute_match(/\b(Loader|DictionaryLoader|Indexer|Document|Passage|Source|Store\.connect)\b/, code)
+    assert_empty core_code_naming(/\bRunRecorder\b/).grep(%r{\Astore/(loader|dictionary_loader|indexer)})
+  end
+
+  # The wiktextract family's code list decides only which split files the
+  # hub's fetch writes; a shelf parses its own split file, which its
+  # canonical identity covers. Held in wiktextract.rb, the list sat in
+  # every shelf's parser closure, so each new shelf dirtied all its
+  # siblings. Outside adapters/, no closure reaches it.
+  def test_the_wiktextract_family_list_is_in_no_shelf_closure
+    rel = "fetch/wiktextract_family.rb"
+    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel
+    files = computer.parser_files(entry(adapter: "Nabu::Adapters::WiktionaryLa"))
+    assert_includes files, adapter_path("wiktextract.rb")
+    refute(files.any? { |file| file.end_with?("/#{rel}") })
+    refute_match(/^\s*FAMILY_CODES\s*=\s*%w/, File.read(adapter_path("wiktextract.rb")))
+    assert_same Nabu::WiktextractFamily::CODES, Nabu::Adapters::Wiktextract::FAMILY_CODES
+  end
+
   def with_changed_index_file(basename)
     singleton = Nabu::DerivationFingerprint.singleton_class
     original = Nabu::DerivationFingerprint.method(:index_file_digest)
@@ -785,6 +861,15 @@ class DerivationFingerprintTest < Minitest::Test
     Nabu::SourceRegistry::Entry.new(
       slug: slug, adapter_class_name: adapter, wired: true, sync_policy: "manual", **flags
     )
+  end
+
+  # The shared-core files (relative to lib/nabu/) whose CODE lines match
+  # +pattern+.
+  def core_code_naming(pattern)
+    lib = Nabu::DerivationFingerprint::LIB_DIR
+    core = Dir[File.join(lib, "**", "*.rb")].reject { |file| computer.send(:excluded?, file) }
+    naming = core.select { |file| File.read(file).lines.grep_v(/\A\s*#/).join.match?(pattern) }
+    naming.map { |file| file.delete_prefix("#{lib}/") }
   end
 
   def identity(dir, materialized: [])

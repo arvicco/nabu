@@ -1,6 +1,7 @@
 wiktionary-smi-pro:   # 02-sources row 532
   adapter: Nabu::Adapters::WiktionarySmiPro
   adopted: "2026-12-12"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
   wired: true    # first sync verified 2026-12-12: the smi-pro split of the wiktextract dump.

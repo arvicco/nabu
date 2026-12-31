@@ -1,6 +1,7 @@
 my-wikisource:
   adapter: Nabu::Adapters::MyWikisource
   adopted: "2026-12-25"
+  text_quality: transcribed   # texts keyed directly on Burmese Wikisource pages by volunteers
   axes: [sea]
   wired: true   # first sync verified 2026-12-25: 324 documents / 5,456 passages (202 skipped by rule)
   sync_policy: manual

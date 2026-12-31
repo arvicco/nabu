@@ -1,6 +1,7 @@
 giellalt-corpus:   # 02-sources row 673
   adapter: Nabu::Adapters::GiellaltCorpus
   adopted: "2026-12-23"
+  text_quality: edited   # GiellaLT corpora: mostly born-digital published texts (admin, news, laws, bible); a minority converted via OCR
   axes: [uralic]
   wired: true      # flipped 2026-12-24 after the verified first sync
   sync_policy: manual   # maintained repositories; re-synced on a phase's word

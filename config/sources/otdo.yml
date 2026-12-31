@@ -1,6 +1,7 @@
 otdo:   # P48-5, 02-sources row 133
   adapter: Nabu::Adapters::Otdo
   adopted: "2026-07-28"
+  text_quality: edited   # OTDO critically edited Old Tibetan texts (ILCAA)
   # tibetan: the axis's founding shelf (the tag rides here; the axis mint is
   # P48-1's — the stanza in config/axes.yml is a packet placeholder).
   axes: [tibetan]

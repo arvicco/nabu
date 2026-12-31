@@ -1,6 +1,7 @@
 quranic-corpus:   # 02-sources row 445
   adapter: Nabu::Adapters::QuranicCorpus
   adopted: "2026-11-27"
+  text_quality: edited   # Quranic Arabic Corpus (Leeds): scholarly word-by-word morphological annotation
   axes: [arabic]
   wired: true    # first sync verified 2026-11-27: 114 documents / 6,236 passages, 0 skipped, 0 errored — exact on the whole-file census
   # The Quranic Arabic Corpus morphology, version 0.4 (Kais Dukes, University

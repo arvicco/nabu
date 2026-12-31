@@ -1,6 +1,7 @@
 pnm:
   adapter: Nabu::Adapters::Pnm
   adopted: "2026-11-29"
+  text_quality: edited   # scholarly database of names and titles with lexicon and Ranke numbers
   axes: [egyptian]
   wired: true    # first sync 2026-11-29: 18,666 documents / 60,478 passages, 0 errored,
                  # 14 skipped by rule — exactly the dry parse.

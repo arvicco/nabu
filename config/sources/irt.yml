@@ -1,6 +1,7 @@
 irt:   # 02-sources row 464
   adapter: Nabu::Adapters::Irt
   adopted: "2026-11-29"
+  text_quality: edited   # Inscriptions of Roman Tripolitania EpiDoc edition with translations
   axes: [epigraphy, classical]
   siblings: ["-en", "-it", "-de", "-fr", "-ar"]  # record ids are irt<digits>[a-z]* — never these tails
   translations: true  # the -en/-it/-fr/-de/-ar translation siblings (English on 1,582 records)

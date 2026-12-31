@@ -43,8 +43,17 @@ module Nabu
       # +ranges+ (a Ranges, nil = not bounded: the tier `all`, or no usable
       # tier table) and +unbounded+ (why a core or print read could not be
       # bounded, nil when it was or did not need to be).
-      Scope = Data.define(:tier, :filters, :ranges, :unbounded) do
-        def initialize(ranges: nil, unbounded: nil, **) = super
+      #
+      # +quality+ is the reader's text-quality restriction riding beside the
+      # tier (Nabu::TextQuality.filter: { exclude_quality: [slugs] }, {}
+      # when none): kept apart from +filters+ so it never makes a scope
+      # "narrowing" nor drops inside a bounded stretch, and merged into
+      # every catalogue read of the lanes that honour it (#quality_filters).
+      Scope = Data.define(:tier, :filters, :ranges, :unbounded, :quality) do
+        def initialize(ranges: nil, unbounded: nil, quality: {}, **) = super
+
+        # The quality restriction as catalogue filters ({} when none).
+        def quality_filters = quality || {}
 
         # What a reader is told was searched.
         def label = TierScope::LABELS.fetch(tier)
@@ -52,10 +61,11 @@ module Nabu
         # The other tier's scope, for the one bounded probe a short page
         # makes; nil under `all` (nothing outside it).
         def other(print_slugs)
-          case tier
-          when "core" then TierScope.build("print", print_slugs)
-          when "print" then TierScope.build("core", print_slugs)
-          end
+          across = case tier
+                   when "core" then TierScope.build("print", print_slugs)
+                   when "print" then TierScope.build("core", print_slugs)
+                   end
+          across&.with(quality: quality)
         end
 
         # Does the scope narrow anything (a core or print read)?
@@ -92,13 +102,15 @@ module Nabu
       # The scope for +tier+ (nil = the default), or the named source's own
       # tier when +source+ is given (+source_tier+: that source's declared
       # tier). An unknown tier raises Nabu::Error naming the set.
-      def resolve(tier:, print_slugs:, source: nil, source_tier: nil)
-        return Scope.new(tier: source_tier || DEFAULT, filters: {}) if source
+      # +quality+: the text-quality restriction the scope carries
+      # (Scope#quality).
+      def resolve(tier:, print_slugs:, source: nil, source_tier: nil, quality: {})
+        return Scope.new(tier: source_tier || DEFAULT, filters: {}, quality: quality) if source
 
         tier = (tier || DEFAULT).to_s
         raise Nabu::Error, "tier must be one of #{TIERS.join(', ')}, got #{tier.inspect}" unless TIERS.include?(tier)
 
-        build(tier, print_slugs)
+        build(tier, print_slugs).with(quality: quality)
       end
 
       def build(tier, print_slugs)

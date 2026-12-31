@@ -1,6 +1,7 @@
 armepic:   # P156, 02-sources row 377
   adapter: Nabu::Adapters::Armepic
   adopted: "2026-11-04"
+  text_quality: edited   # ArmEpiC digital edition: diplomatic transcriptions of Armenian inscriptions, lemmatized and translated
   axes: [epigraphy]   # no Caucasus/Armenian desk exists yet
   wired: true    # first sync verified 2026-11-04: 50 docs / 374 passages / 12 authority
                  # lists skipped by rule, 0 errored — exactly the deposit census (v7).

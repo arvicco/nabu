@@ -1,6 +1,7 @@
 cremma-medii-aevi:   # 02-sources row 754
   adapter: Nabu::Adapters::CremmaMediiAevi
   adopted: "2026-12-25"
+  text_quality: transcribed   # sample manuscript pages keyed by hand graphemically, HTR training data
   axes: [classical, romance]   # Latin manuscripts: the continuum's Latin side (the htromance-latin precedent)
   wired: true   # first sync verified 2026-12-25: 21 documents / 6,811 passages
   # EXPECT (dry parse of the full tree at main 29252596, 2026-12-25): 21 documents

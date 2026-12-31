@@ -1,6 +1,7 @@
 inel-kamas:   # 02-sources row 677
   adapter: Nabu::Adapters::InelKamas
   adopted: "2026-12-23"
+  text_quality: edited   # INEL corpus: Donner's texts and recordings transcribed, glossed and translated by the project
   axes: [uralic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: frozen   # an immutable repository version; a new release = a re-pin

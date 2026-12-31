@@ -1,6 +1,7 @@
 ca-wikisource:
   adapter: Nabu::Adapters::CaWikisource
   adopted: "2026-12-27"
+  text_quality: transcribed   # Catalan Wikisource medieval works keyed by hand from 19th-century editions
   axes: [romance]
   wired: true
   sync_policy: manual

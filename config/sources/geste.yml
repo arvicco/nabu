@@ -1,6 +1,7 @@
 geste:
   adapter: Nabu::Adapters::Geste
   adopted: "2026-12-21"
+  text_quality: edited   # Geste corpus (ENC): digitized editions and fresh manuscript transcriptions, lemmatized and annotated
   axes: [romance]
   wired: true   # first sync verified 2026-12-21: 33 documents / 40,993 passages
   sync_policy: manual

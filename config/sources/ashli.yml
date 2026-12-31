@@ -1,6 +1,7 @@
 ashli:   # 02-sources row 466
   adapter: Nabu::Adapters::Ashli
   adopted: "2026-11-29"
+  text_quality: edited   # curated epigraphic database of inscriptions with Cooley's translations and notes
   axes: [epigraphy, classical]
   siblings: ["-en"]  # record ids are an_<accession> — never -en
   translations: true  # the -en translation siblings (461 records)

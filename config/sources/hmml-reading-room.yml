@@ -1,6 +1,7 @@
 hmml-reading-room:   # P154, 02-sources row 340
   adapter: Nabu::Adapters::HmmlReadingRoom
   adopted: "2026-11-02"
+  text_quality: edited   # HMML catalogue records of Syriac and Ethiopic manuscripts compiled by cataloguers; no text
   axes: [syriac, ethiopic]
   wired: true   # first sync verified 2026-11-03: 18,892 docs / 11,196 passages, 245,098 outside the slice
   sync_policy: manual

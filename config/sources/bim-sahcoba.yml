@@ -1,6 +1,7 @@
 bim-sahcoba:
   adapter: Nabu::Adapters::BimSahcoba
   adopted: "2026-10-21"
+  text_quality: edited   # corpus of Archaic and Old Basque texts from editions; standardization and lemma/POS machine-assigned
   axes: [romance]
   wired: true    # first sync verified 2026-10-21: 15 docs / 19,361 passages, 0 quarantined (the lane census exactly)
   sync_policy: manual

@@ -1,6 +1,7 @@
 gu-wikisource:   # P120-3, 02-sources row 263
   adapter: Nabu::Adapters::GuWikisource
   adopted: "2026-10-12"
+  text_quality: raw-ocr   # Gujarati Wikisource scan pages: 379 of 434 at not-proofread level, 55 proofread
   axes: [indic]
   wired: true    # first sync verified 2026-10-12: 207 docs / 1,462 passages, 0 quarantined (the lane census exactly)
   sync_policy: manual

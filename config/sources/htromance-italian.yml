@@ -1,6 +1,7 @@
 htromance-italian:   # 02-sources row 737
   adapter: Nabu::Adapters::HtromanceItalian
   adopted: "2026-12-25"
+  text_quality: transcribed   # Italian and Venetian manuscripts keyed by hand as HTR ground truth
   axes: [romance]
   wired: true   # first sync verified 2026-12-25: 11 documents / 2,956 passages
   # EXPECT (dry parse of the full tree at main, 2026-12-25): 11 documents

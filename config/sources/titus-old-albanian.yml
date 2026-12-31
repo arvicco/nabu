@@ -1,6 +1,7 @@
 titus-old-albanian:   # 02-sources row 406
   adapter: Nabu::Adapters::TitusOldAlbanian
   adopted: "2026-11-12"
+  text_quality: edited   # TITUS electronic editions with named data entry (Hock, de Vaan, Demiraj)
   axes: [etym]  # Albanian is its own branch and no desk holds it; etym because the
                 # early Gheg/Tosk forms (Buzuku, Bogdani, the Blanchus dictionary)
                 # feed the comparative shelves.

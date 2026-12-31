@@ -1,6 +1,7 @@
 e-rara:   # 02-sources row 460
   adapter: Nabu::Adapters::ERara
   adopted: "2026-11-29"
+  text_quality: raw-ocr   # e-rara's own uncorrected OCR of early-modern prints, long s and ligatures as read; machine-ocr on every document
   axes: [classical, romance]  # the noscemus precedent: the early-modern Latin of the Swiss and
                               # German presses (26,244 Latin-only rows of the list), with Greek
                               # editions beside it (1,084 rows name grc)

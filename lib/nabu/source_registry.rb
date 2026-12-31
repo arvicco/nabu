@@ -5,6 +5,7 @@ require "date"
 
 require_relative "credentials"
 require_relative "robots_gate"
+require_relative "text_quality"
 require_relative "adapters/load"
 
 module Nabu
@@ -314,7 +315,7 @@ module Nabu
                         :classes, :edition_refs, :siblings, :sibling_namespaces, :axes,
                         :grant_required, :grant, :availability, :quickstart, :multilingual,
                         :group, :requires, :adopted, :credentials, :index_policy,
-                        :tier, :tier_reason, :robots_ruling) do
+                        :tier, :tier_reason, :robots_ruling, :text_quality) do
       def initialize(slug:, adapter_class_name:, wired:, sync_policy:, kind: DEFAULT_KIND,
                      translations: false, license_watch: nil, fuzzy_index: false, cjk_index: false,
                      embed_index: false,
@@ -324,7 +325,7 @@ module Nabu
                      quickstart: DEFAULT_QUICKSTART, multilingual: DEFAULT_MULTILINGUAL,
                      group: nil, requires: [], adopted: nil, credentials: nil,
                      index_policy: DEFAULT_INDEX_POLICY, tier: DEFAULT_TIER, tier_reason: nil,
-                     robots_ruling: nil)
+                     robots_ruling: nil, text_quality: nil)
         super
       end
 
@@ -559,6 +560,7 @@ module Nabu
         credentials: credentials!(slug, config),
         index_policy: index_policy!(slug, config),
         robots_ruling: robots_ruling!(slug, config),
+        text_quality: text_quality!(slug, config),
         **tier!(slug, config)
       )
     end
@@ -646,6 +648,21 @@ module Nabu
             "got #{value.inspect}"
     end
     private_class_method :availability!
+
+    # The source's text-quality label (Nabu::TextQuality), nil when the
+    # row declares none — a test registry, a module, a notes shelf; the
+    # shipped tree declares it on every text-bearing row
+    # (test/source_text_quality_test.rb).
+    def self.text_quality!(slug, config)
+      value = config["text_quality"]
+      return nil if value.nil?
+      return value if TextQuality::VALUES.include?(value)
+
+      raise ValidationError,
+            "source #{slug.inspect}: text_quality must be one of #{TextQuality::VALUES.join(', ')}, " \
+            "got #{value.inspect}"
+    end
+    private_class_method :text_quality!
 
     def self.index_policy!(slug, config)
       value = config.fetch("index_policy", DEFAULT_INDEX_POLICY)
@@ -1137,6 +1154,12 @@ module Nabu
       @entries.each_value
               .reject { |entry| entry.lemma_tier == DEFAULT_LEMMA_TIER }
               .to_h { |entry| [entry.slug, entry.lemma_tier] }
+    end
+
+    # { slug => text_quality } for every row (nil = no label;
+    # Nabu::TextQuality).
+    def text_qualities
+      @entries.each_value.to_h { |entry| [entry.slug, entry.text_quality] }
     end
 
     # Slugs in +tier+ (TIERS), registration order.

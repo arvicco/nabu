@@ -506,6 +506,7 @@ module MCP
       assert_equal "λέγω", hits.first.fetch("lemma")
       assert_equal "εἶπας", hits.first.fetch("surface_forms")
       assert_equal "open", hits.first.fetch("license_class")
+      refute hits.first.key?("passage_license_class"), "the passage's class is named only where it differs"
       assert_equal "σὺ δὲ ⟪εἶπας⟫.", hits.first.fetch("snippet"), "the token carrying the lemma, bracketed"
     end
 
@@ -525,6 +526,8 @@ module MCP
 
       hits = payload(call("nabu_search", { "lemma" => "appamāda" })).fetch("matches")
       assert_equal([%w[urn:d:sc:1 nc]], hits.map { |hit| hit.values_at("urn", "license_class") })
+      assert_equal "open", hits.first["passage_license_class"],
+                   "a layer row stricter than its passage names the passage's own class beside its own"
       open_only = payload(call("nabu_search", { "lemma" => "appamāda", "license" => "open" }))
       assert_empty open_only.fetch("matches", [])
       assert_empty payload(call("nabu_search", { "lemma" => "pamāda" })).fetch("matches", []),
@@ -680,6 +683,44 @@ module MCP
       count = call("nabu_search", { "morph" => "case=dat", "lang" => "grc", "count" => true })
       assert_match(/\b1\b/, count[:content].first[:text])
       assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_search", { "morph" => "case=dat" }) }
+    end
+
+    # The token query: the command line's `search --tokens … --lang …`, one
+    # code path — the matched words marked in the snippet, their analyses in
+    # `words`, the total with count; a pattern with an unknown name, no
+    # scope or an argument of another lane is refused in a sentence.
+    def test_search_tokens_walks_the_annotation_word_by_word
+      doc = make_document(urn: "urn:d:tb", title: "Treebank")
+      make_passage(doc, urn: "urn:d:tb:1", text: "τοῖς λόγοις", sequence: 0, tokens: [
+                     { "lemma" => "ὁ", "form" => "τοῖς", "upos" => "DET", "feats" => "Case=Dat|Number=Plur" },
+                     { "lemma" => "λόγος", "form" => "λόγοις", "upos" => "NOUN", "feats" => "Case=Dat|Number=Plur" }
+                   ])
+      make_passage(doc, urn: "urn:d:tb:2", text: "ὁ λόγος", sequence: 1, tokens: [
+                     { "lemma" => "ὁ", "form" => "ὁ", "upos" => "DET", "feats" => "Case=Nom|Number=Sing" },
+                     { "lemma" => "λόγος", "form" => "λόγος", "upos" => "NOUN", "feats" => "Case=Nom|Number=Sing" }
+                   ])
+      rebuild!
+
+      answer = payload(call("nabu_search", { "tokens" => '[pos="DET"] [case="dat"]', "lang" => "grc" }))
+      assert_equal 1, answer.fetch("matches").size
+      hit = answer.fetch("matches").first
+      assert_equal "urn:d:tb:1", hit.fetch("urn")
+      assert_equal "⟪τοῖς λόγοις⟫", hit.fetch("snippet")
+      refute hit.key?("ref"), "no reference stored, none invented"
+      assert_equal(%w[ὁ λόγος], hit.fetch("words").map { |word| word.fetch("lemma") })
+      assert_equal "NOUN", hit.fetch("words").last.fetch("pos")
+      total = payload(call("nabu_search", { "tokens" => '[pos="NOUN"]', "lang" => "grc", "count" => true }))
+      assert_equal [2, 2, true], total.values_at("count", "passages", "complete")
+
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_search", { "tokens" => '[kase="dat"]', "lang" => "grc" })
+      end
+      assert_match(/unknown attribute "kase".*\bcase\b/, error.message)
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_search", { "tokens" => '[pos="DET"]' }) }
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_search", { "tokens" => '[pos="DET"]', "lang" => "grc", "near" => "λόγος" })
+      end
+      assert_match(/not near/, error.message)
     end
 
     def test_search_malformed_morph_is_invalid_arguments
@@ -2728,6 +2769,66 @@ module MCP
       assert_match(/matching words \(στρατηγ\*; a repeat counted each time\) ÷ every word/, block.fetch("per_million"))
       plain = payload(call("nabu_concord", { "query" => "στρατηγ*" }))
       refute plain.key?("by_century"), "asked for only"
+    end
+
+    # A document dated over six centuries is counted in `not_placed`, never
+    # among the centuries; total_documents holds it.
+    def test_concord_by_century_keeps_the_documents_placed_in_no_century_apart
+      dated = make_document(urn: "urn:d:ind")
+      make_passage(dated, urn: "urn:d:ind:1", text: "ἰνδικτίωνος τρίτης", sequence: 0)
+      @catalog[:document_axes].insert(document_id: dated.id, not_before: 350, not_after: 360, axis_source: "hgv")
+      wide = make_document(urn: "urn:d:wide")
+      make_passage(wide, urn: "urn:d:wide:1", text: "ἰνδικτίωνος", sequence: 0)
+      @catalog[:document_axes].insert(document_id: wide.id, not_before: 1, not_after: 600, axis_source: "hgv")
+      rebuild!
+
+      block = payload(call("nabu_concord", { "query" => "ἰνδικτ*", "by_century" => true })).fetch("by_century")
+      assert_equal [{ "century" => "4th c. CE", "documents" => 1 }], block.fetch("centuries")
+      placed = block.fetch("not_placed")
+      assert_equal ["not placed in a century", 1], placed.values_at("row", "documents")
+      assert_match(/a range over two centuries/, placed.fetch("why"))
+      assert_equal 2, block.fetch("total_documents")
+    end
+
+    # The concordance's whole answer follows one placement rule: its
+    # by_century table is the command's (Query::Century), and the lines it
+    # reads — their tally by century and each line's own century — never
+    # put in a century a document that table places in none: a papyrus
+    # dated 1–600, and a work the TLG canon marks doubtful ("[Sp.?]").
+    def test_concord_places_its_lines_and_its_tally_as_its_by_century_table
+      canon = Nabu::Store::Source.create(slug: "cllg-freed", name: "C", adapter_class: "T", license_class: "open")
+      herodian = make_document(source: canon, urn: "urn:cts:greekLit:tlg0087.tlg036.cllg-grc1")
+      herodian.update(metadata_json: JSON.generate(
+        "tlg" => "tlg0087.tlg036", "work_title" => "Partitiones",
+        "description" => "Aelius Herodianus et Pseudo-Herodianus Gramm., Rhet. (c. A.D. 2), Partitiones " \
+                         "(+ Ἐπιμερισμοί) [Sp.?] (e codd. Paris. 2543 % 2570) (0087: 036)"
+      ))
+      make_passage(herodian, urn: "urn:cts:greekLit:tlg0087.tlg036.cllg-grc1:50", text: "ἴνδικτος", sequence: 0)
+      @catalog[:document_axes].insert(document_id: herodian.id, not_before: 101, not_after: 200,
+                                      axis_source: "cllg-freed", date_class: "composition")
+      wide = make_document(urn: "urn:nabu:ddbdp:sb:30:17451")
+      make_passage(wide, urn: "urn:nabu:ddbdp:sb:30:17451:1", text: "ἰνδικτίωνος", sequence: 0)
+      @catalog[:document_axes].insert(document_id: wide.id, not_before: 1, not_after: 600, axis_source: "hgv")
+      dated = make_document(urn: "urn:nabu:ddbdp:p:1")
+      make_passage(dated, urn: "urn:nabu:ddbdp:p:1:1", text: "ἰνδικτίωνος τρίτης", sequence: 0)
+      @catalog[:document_axes].insert(document_id: dated.id, not_before: 350, not_after: 360, axis_source: "hgv")
+      rebuild!
+
+      body = payload(call("nabu_concord", { "query" => "ἰνδικτ*", "lang" => "grc", "by_century" => true }))
+      block = body.fetch("by_century")
+      command = Nabu::Query::Century.new(catalog: @catalog, fulltext: @fulltext).run(query: "ἰνδικτ*", lang: "grc")
+      assert_equal(command.buckets.map { |b| { "century" => b.label, "documents" => b.documents } },
+                   block.fetch("centuries"))
+      assert_equal [command.unplaced.label, command.unplaced.documents],
+                   block.fetch("not_placed").values_at("row", "documents")
+      assert_equal [{ "century" => "4th c. CE", "passages" => 1 },
+                    { "century" => "not placed in a century", "passages" => 2 }],
+                   body.fetch("counts").fetch("century")
+      lines = body.fetch("rows").to_h { |row| [row.fetch("urn"), row.fetch("date").fetch("century")] }
+      assert_equal({ "urn:cts:greekLit:tlg0087.tlg036.cllg-grc1:50" => "not placed in a century",
+                     "urn:nabu:ddbdp:sb:30:17451:1" => "not placed in a century",
+                     "urn:nabu:ddbdp:p:1:1" => "4th c. CE" }, lines)
+      refute_match(/"century":"(1st|2nd) c\. CE"/, JSON.generate(body))
     end
 
     def test_concord_by_century_says_why_a_rate_is_absent

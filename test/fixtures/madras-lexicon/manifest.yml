@@ -1,0 +1,55 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The clone's layout sits one level down in TamilLexiconDictionary/ (the
+# copier's README.md is at the repository root). Every file is whole and
+# byte-verbatim; the trim is the choice of ten of the 107,450 entry files,
+# so adapter_test is null.
+source: madras-lexicon
+adapter_test:
+retrieved: 2026-12-30
+files:
+  - path: TamilLexiconDictionary/README.md
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/README.md
+    whole: true
+    trim: none (the copier's README — a rejected grain)
+  - path: TamilLexiconDictionary/docs/ஆறு
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%86%E0%AE%B1%E0%AF%81
+    whole: true
+    trim: none
+  - path: TamilLexiconDictionary/docs/இடி-தல்
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%87%E0%AE%9F%E0%AE%BF-%E0%AE%A4%E0%AE%B2%E0%AF%8D
+    whole: true
+    trim: none
+  - path: TamilLexiconDictionary/docs/கலால்
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%95%E0%AE%B2%E0%AE%BE%E0%AE%B2%E0%AF%8D
+    whole: true
+    trim: none
+  - path: TamilLexiconDictionary/docs/காதலோன்
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%95%E0%AE%BE%E0%AE%A4%E0%AE%B2%E0%AF%8B%E0%AE%A9%E0%AF%8D
+    whole: true
+    trim: none
+  - path: TamilLexiconDictionary/docs/குடிமகன்
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AE%BF%E0%AE%AE%E0%AE%95%E0%AE%A9%E0%AF%8D
+    whole: true
+    trim: none
+  - path: TamilLexiconDictionary/docs/கோண்
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%95%E0%AF%8B%E0%AE%A3%E0%AF%8D
+    whole: true
+    trim: none
+  - path: TamilLexiconDictionary/docs/தாங்கு-தல்
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%A4%E0%AE%BE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%81-%E0%AE%A4%E0%AE%B2%E0%AF%8D
+    whole: true
+    trim: none
+  - path: TamilLexiconDictionary/docs/தீவகம்1
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%A4%E0%AF%80%E0%AE%B5%E0%AE%95%E0%AE%AE%E0%AF%8D1
+    whole: true
+    trim: none
+  - path: TamilLexiconDictionary/docs/மஞ்சிகம்
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%AE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%95%E0%AE%AE%E0%AF%8D
+    whole: true
+    trim: none
+  - path: TamilLexiconDictionary/docs/ரஜஸ்
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%B0%E0%AE%9C%E0%AE%B8%E0%AF%8D
+    whole: true
+    trim: none

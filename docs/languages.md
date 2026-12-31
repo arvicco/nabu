@@ -55,6 +55,21 @@ layer" below).
 `nabu ingest --shelf language CODE` scaffolds a new dossier;
 `nabu language --list` prints the held languages.
 
+**A passage can be in another language than its document.** The code is
+the passage's (rule 2 below), and a document's own code is only the
+language most of it is in: the hyangga, Old Korean songs written in
+Chinese characters, sit inside Literary Chinese books (the Samguk yusa in
+CBETA, the Kyunyŏ-jŏn in `kabc-bj`) as `oko` passages of `lzh`
+documents. `search … --lang oko` reads the passage's code (the index's
+language column) and finds them; `--lang lzh` leaves them out, because
+they are not Literary Chinese; with no filter they are found as before.
+`nabu language oko` counts the passages and names, under "inside
+documents of another language", each document holding them with its
+count and the parts its reader named (14 songs of the Samguk yusa, 11 of
+the Kyunyŏ-jŏn); `nabu language --list` lists such a language with its
+passages. The lect filter (`--lect`) and the stage ladder still read the
+document's code.
+
 ## The system, in five rules
 
 1. **Codes are BCP-47-shaped**: a primary language subtag (ISO 639: `grc`,

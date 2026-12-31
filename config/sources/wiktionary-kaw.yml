@@ -1,6 +1,7 @@
 wiktionary-kaw:   # 02-sources row 819
   adapter: Nabu::Adapters::WiktionaryKaw
   adopted: "2026-12-26"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [sea]
   wired: true   # first sync verified 2026-12-26

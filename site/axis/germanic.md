@@ -91,11 +91,12 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 84 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 86 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 30 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | Arkiv for Dansk Litteratur | texts | open | 161 docs / 520,701 passages |
+| `antwerp-deeds` | The Little Hands of Antwerp | texts | attribution | 469 docs / 470 passages |
 | `aspr` | ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009) | texts | attribution | 349 docs / 30,550 passages |
 | `blbooks` | British Library Digitised Books c.1510–c.1900 | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 2,497 docs / 230,206 passages |
 | `bokselskap` | Bokselskap — digital editions of Norwegian literature (Det norske språk- og litteraturselskap) | texts | research_private | 460 docs / 659,851 passages |
@@ -112,7 +113,7 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 | `doec` | DOEC — Dictionary of Old English Corpus in Electronic Form (2000) | texts | research_private | 3,037 docs / 202,251 passages |
 | `dta` | Deutsches Textarchiv | texts | attribution | 5,478 docs / 729,090 passages |
 | `ecco-tcp` | ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 3,101 docs / 2,698,257 passages |
-| `eebo-tcp` | EEBO-TCP — Early English Books Online, Text Creation Partnership (Phases I–II) | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 60,325 docs / 25,065,921 passages |
+| `eebo-tcp` | EEBO-TCP — Early English Books Online, Text Creation Partnership (Phases I–II) | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 60,325 docs / 25,073,338 passages |
 | `emmo` | EMMO — Early Modern Manuscripts Online (Folger Shakespeare Library) | texts | attribution | 100 docs / 196 passages |
 | `evans-tcp` | Evans-TCP — Early American Imprints, Text Creation Partnership | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 5,012 docs / 1,724,184 passages |
 | `farpahc` | FarPaHC — Faroese Parsed Historical Corpus 0.1 | texts | attribution | 3 docs / 3,713 passages |
@@ -138,6 +139,7 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 | `menota` | Menota — the Medieval Nordic Text Archive (clarino.uib.no) | texts | attribution | 91 docs / 229,501 passages |
 | `menotec` | Menotec — Old Norwegian treebanks + the Poetic Edda (Codex Regius), PROIEL scheme | texts | nc | 7 docs / 20,308 passages |
 | `mhdbdb` | MHDBDB — Mittelhochdeutsche Begriffsdatenbank (Salzburg), TEI-XML repository v1.1.0 | texts | nc | 658 docs / 1,500,502 passages |
+| `middle-dutch-witnesses` | Witnessing Middle Dutch Textual Traditions | texts | attribution | 48 docs / 28,643 passages |
 | `nb-no` | Nasjonalbiblioteket | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 9 docs / 3,940 passages |
 | `nysvenska` | Early Modern Swedish | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 59 docs / 222,049 passages |
 | `oedt` | Old English Dependency Treebank | texts | attribution | 9 docs / 2,813 passages |
@@ -182,9 +184,9 @@ A source wears every desk it serves — these 84 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `en` 605,341 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 60 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 30 December 2026)</span>: `en` 605,342 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 30 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 
 ## Terminal setup
 

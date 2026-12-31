@@ -195,6 +195,45 @@ class CiteCommandTest < Minitest::Test
     end
   end
 
+  # A rebuild's replay of the source stands in the list as what it is —
+  # not a change, a re-reading — with what it set aside under it.
+  def replay_row(config, at:, errored:)
+    ledger(config) do |db|
+      db[:runs].insert(source_slug: "corpus", kind: "rebuild", status: "succeeded", started_at: at,
+                       loaded_at: at + 60, finished_at: at + 120, added: 2, updated: 0, withdrawn_count: 0,
+                       errored: errored)
+    end
+  end
+
+  def test_changelog_lists_a_rebuild_replay_with_what_it_set_aside
+    synced do |config|
+      id = replay_row(config, at: Time.now + 3600, errored: 1)
+      record_findings(config, id, ["quarantined", "urn:x:a", "malformed XML at line 532"])
+      out, err, status = run_cli(%w[changelog corpus])
+      assert_nil status, err
+      lines = out.lines.map(&:rstrip)
+      assert_equal "corpus — 1 recorded sync, 1 rebuild replay (newest first; dates only)", lines[0]
+      assert_match(/\A  \d{4}-\d\d-\d\d  rebuild replay: 2 re-read, 1 quarantined\z/, lines[1])
+      assert_equal ["    quarantined 1:", "      urn:x:a — malformed XML at line 532"], lines[2..3]
+      assert_match(/\A  \d{4}-\d\d-\d\d  \+2 added  ~0 revised  -0 withdrawn\z/, lines[4])
+
+      out, = run_cli(["changelog", "--run", id.to_s])
+      assert_equal "corpus — rebuild replay #{id} (succeeded; dates only)", out.lines.first.rstrip
+      assert_includes out, "urn:x:a — malformed XML at line 532"
+    end
+  end
+
+  # A replay recorded before replays kept their findings says how many it
+  # set aside and that their names were not kept — never "no findings".
+  def test_changelog_says_when_a_replay_kept_no_names
+    synced do |config|
+      replay_row(config, at: Time.now + 3600, errored: 27)
+      out, = run_cli(%w[changelog corpus])
+      lines = out.lines.map(&:rstrip)
+      assert_equal "    27 quarantined; this run did not record their names", lines[2]
+    end
+  end
+
   def test_changelog_names_a_newest_attempt_that_failed
     synced do |config|
       ledger(config) do |db|

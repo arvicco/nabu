@@ -1,6 +1,7 @@
 th-wikisource:   # P120-3, 02-sources row 265
   adapter: Nabu::Adapters::ThWikisource
   adopted: "2026-10-12"
+  text_quality: transcribed   # Thai Wikisource transcriptions from scans of the first prints; proofreading status not stated
   axes: [sea]
   wired: true    # first sync verified 2026-10-12: 92 docs / 11,006 passages, 0 quarantined; 1914 chronicle part eyeballed
   sync_policy: manual

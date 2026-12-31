@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: americas
   origin: generated
-  sources: "brinton guaman-poma kaufman-pmed langas northperulex popolwuj ticha ud wiktionary-alg-pro wiktionary-arn wiktionary-ath-pro wiktionary-hai wiktionary-nai-mus-pro wiktionary-nci wiktionary-omq-mxt-pro wiktionary-qwc wiktionary-tpw wiktionary-tup-gua-pro"
+  sources: "brinton cherokee-nt guaman-poma kaufman-pmed langas northperulex popolwuj ticha ud wiktionary-alg-pro wiktionary-arn wiktionary-ath-pro wiktionary-hai wiktionary-iro-nor-pro wiktionary-nai-mus-pro wiktionary-nci wiktionary-omq-mxt-pro wiktionary-qwc wiktionary-tpw wiktionary-tup-gua-pro"
 ---
 
 # The Americanist — the `americas` desk
@@ -24,6 +24,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | Source | Upstream | License class |
 | --- | --- | --- |
 | `brinton` | Brinton's Library of Aboriginal American Literature — Nahuatl, Kaqchikel and Yucatec Maya texts | open |
+| `cherokee-nt` | The Cherokee New Testament (1860) in Sequoyah's syllabary, via getBible | open |
 | `guaman-poma` | Guaman Poma, Nueva corónica y buen gobierno (Royal Danish Library digital edition) | open |
 | `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary (Kaufman with Justeson 2003; lexibank/kaufmanpmed CLDF) | attribution |
 | `langas` | LANGAS — Lenguas generales de América del Sur: colonial Quechua, Guaraní and Tupi (CNRS) | nc |
@@ -35,6 +36,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-arn` | Wiktionary Mapudungun — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ath-pro` | Wiktionary Proto-Athabaskan — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hai` | Wiktionary Haida — kaikki.org machine-readable extract | attribution |
+| `wiktionary-iro-nor-pro` | Wiktionary Proto-North Iroquoian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-nai-mus-pro` | Wiktionary Proto-Muskogean — kaikki.org machine-readable extract | attribution |
 | `wiktionary-nci` | Wiktionary Classical Nahuatl — kaikki.org machine-readable extract | attribution |
 | `wiktionary-omq-mxt-pro` | Wiktionary Proto-Mixtec — kaikki.org machine-readable extract | attribution |

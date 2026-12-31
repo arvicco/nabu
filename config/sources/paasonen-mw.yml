@@ -1,6 +1,7 @@
 paasonen-mw:
   adapter: Nabu::Adapters::PaasonenMw
   adopted: "2026-12-23"
+  text_quality: edited   # EMERALD electronic version of the edited Finno-Ugrian Society dictionary
   axes: [uralic]
   wired: true   # first sync verified 2026-12-23
                  # cone (~30 MB). EXPECT 2 dictionary docs → paasonen-mw-myv 24,235

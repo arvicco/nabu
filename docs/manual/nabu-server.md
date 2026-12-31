@@ -124,25 +124,38 @@ the common era is negative, `-300`), by one century (`5` the 5th century,
 `-2` the 2nd century BCE), by place, by kind of text (`letter`,
 `funerary`, `literary/narrative/epic`) and by the part of the library
 (*Part*: the core library, the default; the printed books of 1500–1800
-alone; or everything held). Each hit shows its work, date, source and
-licence, and opens in Read. Every word you give must be in the passage;
+alone; or everything held), and by the quality of the text (*Text*: any
+text, the default; edited only; edited or hand-transcribed; or everything
+but uncorrected OCR). Each hit shows its work, date, source and
+licence, and opens in Read; a hit whose text is not edited also shows
+its text quality (`transcribed`, `corrected-ocr`, `machine-read`,
+`raw-ocr` or `machine-translated`) beside the licence. The count by
+century reads every text whatever its quality, and says so when a
+*Text* choice was made. Every word you give must be in the passage;
 when some of them stand further on than the lines shown, the hit names
 them under the lines (*Also in the passage, outside this window*).
 
 Two choices beside the box change what is asked and what is shown:
 
-- *the words* or *every form of a lemma*: a lemma finds every inflected
-  form in the annotated texts (`pietas` finds *pietatis*, *pietate*); a
-  form that is no lemma (`tulit`) names the lemmas it is a form of, each
-  a link (`nabu search --lemma`).
+- *the words*, *every form of a lemma* or *a word pattern*: a lemma finds
+  every inflected form in the annotated texts (`pietas` finds *pietatis*,
+  *pietate*); a form that is no lemma (`tulit`) names the lemmas it is a
+  form of, each a link (`nabu search --lemma`). A word pattern asks the
+  annotated texts word by word, one bracket per word —
+  `[pos="ADP"] [case="dat" & number="pl"]` is a preposition followed by a
+  dative plural — and needs a language or a source; each hit marks the
+  matched words and lists their lemma, part of speech and morphology, and
+  *how many* counts the matches (`nabu search --tokens`; the notation is in
+  [docs/token-query.md](../token-query.md)). It reads the language and the
+  source only: the other filters are named on the page as not applied.
 - *the passages*, *how many* or *how many, by century*: *how many* counts
   every match under the filters, never a sample (`nabu search --count`);
   *by century* gives, for the words typed, the dated documents that hold
   them century by century and — for one word or a prefix — the matching
   words and their rate per million words of that century, with a bar for
-  each (`nabu vocab --by-century`). It takes the language, years, century,
-  place and part of the library; a lemma's centuries are on the Lemma
-  screen, which the page links to.
+  each (`nabu vocab --by-century`, the command shown under the table). It
+  takes the language, years, century, place and part of the library; a
+  lemma's centuries are on the Lemma screen, which the page links to.
 
 **A click on a label narrows.** On every hit, and on every Concordance
 line, the language, date, kind and place labels are links: a click keeps
@@ -582,7 +595,15 @@ looked up on the Dictionary screen has a *Lemma* link to the same page.
   is hidden from them.
 - **Spellings** lists the forms the lemma index holds under the lemma,
   as the index folds them (accents and case set aside), with the
-  passages that carry each; each opens in the Concordance.
+  passages that carry each; each opens in the Concordance. First comes
+  each stem verified annotation attests (a spelling's first three
+  letters: fer-, tul- and lat- for fero) with its commonest spelling,
+  so a suppletive stem stands on the first page however many endings
+  the commonest stem has; then every verified spelling by its verified
+  passages; then those only a lemmatizer proposed, whose errors (a
+  form of another verb filed under this one) can outnumber the lemma's
+  rarer true forms. The line above the list says how many spellings
+  there are, how many are shown and how many are verified.
 - **In the dictionaries** names every dictionary that holds the word,
   once each, with its headword, first gloss, the number of its entries
   under the word, the language and the licence; each opens the word in
@@ -706,12 +727,21 @@ text gives the name (Κροίσου, Κροίσῳ), and the listed forms as who
 words elsewhere. The card says what that covers and what it cannot — a
 form no lemmatized text attests, the name in another script, a namesake.
 Add other forms or other-language names under *Also as*, separated by
-commas (`croesus`); narrow to one source under *Source*. The card lists
-the people of exactly that name in the held person records (the ones
-`bin/nabu person NAME` shows) whose records give a year, with their life
-dates — Plato, 427–347 BCE — then the documents naming the person most
-and the first thirty passages, each
+commas (`croesus`); narrow to one source under *Source*. The card gives
+the documents naming the person most and the first thirty passages, each
 with its labels and a link into Read, each source opening its card.
+Beside it, *Person records of NAME* draws the records of exactly that
+name in the held prosopographies (`bin/nabu person NAME`: CBDB, EDH's
+persons, DPRR, PNA, Syriaca.org and the other person indexes), the first
+ten homonyms with the total said: each record's authority and id, its
+names, life or index years, dynasty and the authority's own fields, and
+the texts it cites with how many are held — a held one opening in Read.
+*In the catalogue* then lists the values of the documents' own records
+that name the person (a ruler, an author, a recipient…), each with the
+sources cataloguing it and their documents — catalogue strings, not
+persons. Should the person records not answer, the card falls back on
+its own short list of the people of that name whose records give a year,
+with their life dates (Plato, 427–347 BCE).
 Where the name is an author's, the card ends with *Works by NAME held*
 (`bin/nabu list --works --author NAME`): each work with the number of
 copies the library holds, a work held once opening in Read.
@@ -765,6 +795,16 @@ found, with that check's date), then its documents fifty at a time with *Earlier
 documents* and *Later documents*, each opening in Read. On Read, the
 passage's source under *Where it came from* opens this card.
 
+*The kinds of text the library holds* (`#kinds`, `bin/nabu kind census`)
+opens the census of the kind axis: every class of text (letter, funerary,
+legal, literary/narrative…), the largest first, with its documents and
+the sources holding it, beside the documents no class covers (a source
+that cannot tell, a value awaiting a rule, an open vocabulary). A class
+opens its sources, each with its documents (`bin/nabu kind census
+--class CLASS`), and *search its texts* opens Search kept to that kind.
+The curators' worklists of upstream values awaiting a rule (`--unmapped`,
+`--uncovered`) stay at the command line.
+
 ### Statistics
 
 Four counts over the library, one panel at a time, chosen by the links
@@ -776,7 +816,9 @@ has not built yet is said in one plain line.
   the lemmas found with it more often than their own frequency would
   lead you to expect, ranked by logDice, with the passages they share
   and their own passages. *Together* means in the same passage (a verse,
-  a sentence, a section as the source cuts it). Each collocate opens the
+  a sentence, a section as the source cuts it); a passage of more than
+  80 lemmas (a chapter or a page) is left out, since it holds every
+  frequent word of the language. Each collocate opens the
   passages holding both lemmas, each with its labels and licence and
   opening in Read. *Word forms* — or a window, a source, a date or a
   century, which only word forms take — counts the words of the text
@@ -805,13 +847,18 @@ has not built yet is said in one plain line.
   dated documents hold a word in each century, and — for one word or one
   prefix (`στρατηγ*`) — the words counted and their rate per million
   words of the dated documents of that century in the same language. A
-  link opens the lines in the Concordance. The command shown is the
-  concordance command whose tool gives the table, with a line saying
-  that the command line prints the table from `vocab --by-century`.
+  link opens the lines in the Concordance. A document counts in the
+  century of its earliest date; one dated over more than two centuries
+  (a papyrus "I – VI"), a fragment collection, testimonia or doubtful
+  work dated only by its author's era, or a document whose date is that
+  of another text on the same object is counted in no century: the last
+  row, *not placed in a century*, holds them, and the total counts them.
+  The command shown is `nabu vocab --by-century` with the same word and
+  filters.
 
 A text's vocabulary profile against the whole library (`bin/nabu vocab
-URN`: its distinctive words and its hapax legomena) has no panel yet; it
-stays at the command line.
+URN`: its distinctive words and its hapax legomena) is on the Vocabulary
+screen, and so is the dated library itself by century, with no word.
 
 ### Sign by sign
 
@@ -834,7 +881,7 @@ is searched, and *sign by sign* is offered beside the search. Install a
 font with the cuneiform signs (see *Fonts for signs*) to see the glyphs.
 ### Vocabulary
 
-Four answers of the command line in four tabs. Each list has a button
+Five answers of the command line in five tabs. Each list has a button
 that saves it as a tab-separated file, built in the page.
 
 - **A text's words** (`bin/nabu vocab URN`). Type the address of a
@@ -851,6 +898,17 @@ that saves it as a tab-separated file, built in the page.
   lemmas, not each word) and compared with the same layer across the
   library, as the screen says. A text held under a restricted licence is
   named, not profiled.
+- **By century** (`bin/nabu vocab --by-century [WORD]`). The dated
+  library century by century. Press **Count** with the box empty for the
+  shape of the dated holdings — how many dated documents each century
+  holds; type a word or a prefix (`στρατηγ*`) for how many of them hold
+  it, and for one word or one prefix the matching words and their rate
+  per million words of the century. *Language*, *Licence class*
+  (`open`, `attribution`), *From*, *To*, *Century*, *Place*
+  (`oxyrhynch%`) and the part of the library narrow it. A document counts
+  in the century of its earliest year; undated documents are not
+  counted, and the screen says how many dated documents span more than
+  one century. A word opens its lines in the Concordance.
 - **Word senses** (`bin/nabu sense TERM`). The passages whose words are
   annotated with a numbered word sense — the Digital Corpus of
   Sanskrit's words cite the senses of its sense list. Type a sense's
@@ -953,8 +1011,15 @@ command, and the command shown is the nearest that gives the same texts:
 | A page of a long Han reading list | lists every character at once |
 | A Descent node opened (*+N more*) or *Draw from this entry* | prints the line of descent as text, from every entry that names the word |
 | The first cognate sets of a long list (Witnesses) | prints every verse and root found, up to 200 at once |
-| *How many, by century* on Search | gives the table from `nabu vocab --by-century`; the command shown prints the concordance's lines |
-| The table by century (Statistics) | `concord` prints the lines; `vocab --by-century` prints the table |
+| *How many, by century* on Search, the table by century (Statistics) | the command shown is `nabu vocab --by-century`, which prints the table; the concordance command prints the lines |
+
+**Every command has its screen, or a reason.** The suite holds the
+screens level with the reader commands: `config/mcp_parity.yml` names,
+for every reader command, the screen that answers it and the server
+routes it calls, every option the screen offers, and the reason for each
+option it does not offer (`bin/rake mcp:parity` prints the table). A new
+command or option without a screen fails the suite until it gets one or
+a stated reason.
 
 ## Stop it
 

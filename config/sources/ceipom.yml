@@ -1,6 +1,7 @@
 ceipom:
   adapter: Nabu::Adapters::Ceipom
   adopted: "2026-07-18"
+  text_quality: edited   # CEIPoM scholarly corpus of Italic inscriptions with dependency annotation
   axes: [epigraphy, italic]
   wired: true # flipped 2026-07-18 (owner order: all pre-P30 sources on, riding the P30 PR)
                    # checklist §6): bin/nabu sync ceipom — five FileFetch

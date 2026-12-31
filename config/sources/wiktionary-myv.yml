@@ -1,6 +1,7 @@
 wiktionary-myv:   # 02-sources row 661
   adapter: Nabu::Adapters::WiktionaryMyv
   adopted: "2026-12-23"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
   wired: true   # first sync verified 2026-12-23

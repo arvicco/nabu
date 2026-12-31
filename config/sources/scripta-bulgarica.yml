@@ -1,6 +1,7 @@
 scripta-bulgarica:   # P107-8
   adapter: Nabu::Adapters::ScriptaBulgarica
   adopted: "2026-09-28"
+  text_quality: transcribed   # texts keyed from named printed editions, each citing its source edition
   kind: source
   axes: [slavic]
   wired: true    # first sync verified 2026-09-28 (124 docs / 4,491 passages; 1 upstream empty stub quarantined)

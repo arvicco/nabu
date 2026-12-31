@@ -132,6 +132,11 @@ module Nabu
                   desc: "Which part of the library the lines and the total come from: core (the default — " \
                         "everything outside the printed books of 1500–1800), print (those books alone) or all; " \
                         "--source reads its own source's tier"
+    option :quality, type: :string, banner: "edited,transcribed",
+                     desc: "Keep the sources whose text quality is one of these: edited, transcribed, " \
+                           "corrected-ocr, machine-read, raw-ocr, machine-translated (as search --quality)"
+    option :min_quality, type: :string, banner: "QUALITY",
+                         desc: "Keep the sources at this text quality or better (as search --min-quality)"
     option :axis, type: :string, banner: "NAME[,NAME...]",
                   desc: "Restrict to the members of one or more research axes (config/axes.yml)"
     option :from, type: :numeric, banner: "YEAR",
@@ -220,6 +225,7 @@ module Nabu
         say_lane_tier(concordance.tier_scope, registry, note: concordance.tier_note, short: short) do |other|
           concord_other_tier?(catalog, fulltext, registry, other, query, lemma)
         end
+        say_quality_kept
         print_display_footer
       end
       say_window_left_out(**filters.except(:from, :to, :lect, :loans, :script),
@@ -418,8 +424,11 @@ module Nabu
       # +suffix+: a text per row put at its end (the sense lane's lemma).
       def print_concord_rows(rows, suffix: [])
         width = options[:width].to_i
+        qualities = rows.empty? ? {} : source_text_qualities
         rows.each_with_index do |row, index|
           tier = row.tier && row.tier != "gold" ? " [#{row.tier}]" : ""
+          quality = Nabu::TextQuality.tag(qualities[row.source])
+          tier += " [#{quality}]" if quality
           left, keyword, right = concord_display_pieces(row, width)
           say "#{left}#{keyword}#{right}  #{row.urn}#{" [#{row.language}]" if row.language}#{tier}#{suffix[index]}"
         end

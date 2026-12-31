@@ -29,7 +29,7 @@ module Nabu
     #   /api/links, /api/list, /api/works, /api/place, /api/entity,
     #   /api/language, /api/status, /api/route, /api/collocates,
     #   /api/keywords, /api/freq, /api/century, /api/signs, /api/sense,
-    #   /api/person, /api/kind — a
+    #   /api/person, /api/kind, /api/dated — a
     #   JSON object
     #   of arguments → the tool's answer, wrapped (#envelope). Only the
     #   arguments in ENDPOINTS pass; anything else is a 400 naming it, so
@@ -84,17 +84,22 @@ module Nabu
       # route a source's status line on its Holdings card; outside checks
       # reach both tools over HTTP too. The concordance route also carries the Search
       # screen's count by century (by_century: the command line's
-      # `vocab --by-century`).
+      # `vocab --by-century`); the dated route the Vocabulary screen's By
+      # century tab, the vocabulary tool's own table by century. The
+      # person route draws the person records on the People screen, the
+      # kind route the Kinds of text screen (Holdings). The search and
+      # concordance routes carry the screens' Text choice (quality: the
+      # sources' text-quality labels, comma-joined).
       ENDPOINTS = {
         "search" => ["nabu_search",
-                     %w[query lemma lang source tier from to century place kind limit offset total count
+                     %w[query lemma tokens lang source tier quality from to century place kind limit offset total count
                         exact word gold_only loans within fold sign charset signset max_foreign min_chars
                         radical strokes char_component gloss_lines]],
         "show" => ["nabu_show", %w[urn parallel parallel_lang max_passages context roots]],
         "define" => ["nabu_define", %w[lemma lang limit]],
         "char" => ["nabu_char", %w[query as limit offset tone descent]],
         "concord" => ["nabu_concord",
-                      %w[query lemma lang source tier from to century place kind sort limit offset by_century
+                      %w[query lemma lang source tier quality from to century place kind sort limit offset by_century
                          loans fold sense width]],
         "etym" => ["nabu_etym", %w[lemma lang limit expand entry]],
         "lemma" => ["nabu_lemma", %w[lemma language earliest]],
@@ -118,6 +123,7 @@ module Nabu
                                            min_ratio all_words of against_of measure limit]],
         "freq" => ["nabu_freq", %w[urn lang source lemma from to century lemma_tier tier seed limit]],
         "century" => ["nabu_concord", %w[query lang tier from to century place]],
+        "dated" => ["nabu_vocab", %w[query lang license from to century place tier]],
         "signs" => ["nabu_signs", %w[urn text lang dialect max_lines]],
         "sense" => ["nabu_search", %w[sense sense_gloss source limit]]
       }.freeze
@@ -130,9 +136,11 @@ module Nabu
       # otherwise — a search page carries its exact total; the works route
       # is the list tool's works browse; the century route is the
       # concordance tool's table by century (the `vocab --by-century`
-      # table), with its first lines.
+      # table), with its first lines; the dated route is the vocabulary
+      # tool's by_century — `vocab --by-century` itself: the dated library,
+      # or a word across it, under a licence class too.
       ENDPOINT_DEFAULTS = { "search" => { "total" => true }, "works" => { "browse" => "works" },
-                            "century" => { "by_century" => true } }.freeze
+                            "century" => { "by_century" => true }, "dated" => { "by_century" => true } }.freeze
 
       SECURITY_HEADERS = {
         "Content-Security-Policy" => "default-src 'self'; base-uri 'none'; form-action 'self'; " \
@@ -226,8 +234,9 @@ module Nabu
         return error(400, "#{name} does not take #{stranger.sort.join(', ')} here") unless stranger.empty?
 
         defaults = ENDPOINT_DEFAULTS.fetch(name, {})
-        # A count is its own total: the page's default total does not ride beside it.
-        defaults = defaults.except("total") if arguments["count"] == true
+        # A count is its own total: the page's default total does not ride beside it;
+        # a token query's page answers "count" for its total instead.
+        defaults = defaults.except("total") if arguments["count"] == true || arguments.key?("tokens")
         arguments = defaults.merge(arguments)
         json(200, envelope(run_tool(tool, arguments)))
       rescue MCP::Tools::InvalidArguments => e

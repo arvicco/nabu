@@ -2,6 +2,7 @@
 formulae-open:   # P164, 02-sources row 393
   adapter: Nabu::Adapters::FormulaeOpen
   adopted: "2026-11-08"
+  text_quality: corrected-ocr   # charter texts from 19th/early 20th c. printed editions, their OCR corrected by hand
   axes: [classical, romance]  # the openmgh/corpus-corporum precedent: the continuum's Latin side
   siblings: cts   # lat001/lat002 are the printed edition's a/b pieces of one charter number
   wired: true    # FIRST SYNC VERIFIED 2026-11-08, exact on the census: 5,164 docs / 5,281 passages, 0 errored,

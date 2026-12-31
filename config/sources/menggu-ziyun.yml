@@ -1,6 +1,7 @@
 menggu-ziyun:   # P88-A2, 02-sources row 185; unblocked by nabu-lects v1.4.0 (zho:oman)
   adapter: Nabu::Adapters::MengguZiyun
   adopted: "2026-08-29"
+  text_quality: edited   # nk2028 digitization of Shen Zhongwei's collated edition with editorial revisions
   axes: [sinitic]
   wired: true   # first real sync verified + owner sign-off 2026-08-30: 9,446 entries
   # 蒙古字韻 (1308) — the 'Phags-pa rhyme book, the primary phonological

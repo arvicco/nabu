@@ -1,6 +1,7 @@
 hexapla:   # P153, 02-sources row 331
   adapter: Nabu::Adapters::Hexapla
   adopted: "2026-11-02"
+  text_quality: edited   # Goettingen Academy Hexapla Database: scholarly edition of the columns with manuscript attestation
   axes: [biblical, hebrew]
   wired: true   # first sync 2026-11-02 exactly on census (19 docs / 16,302 passages, 0 errored, 2 rule skips); Aquila 2 Sam 1.1 eyeballed
                  # bin/nabu enable hexapla, then bin/nabu sync hexapla (sparse

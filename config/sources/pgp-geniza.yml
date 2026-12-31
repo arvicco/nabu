@@ -1,6 +1,7 @@
 pgp-geniza:   # 02-sources row 419
   adapter: Nabu::Adapters::PgpGeniza
   adopted: "2026-11-16"
+  text_quality: edited   # PGP digital editions descending from scholars' transcriptions, corrected by PGP
   # epigraphy: documentary letters, court records and accounts at the
   # artifact (shelfmark) grain; hebrew: Hebrew-script Judaeo-Arabic,
   # Hebrew and Aramaic documents; arabic: the Arabic-script state and

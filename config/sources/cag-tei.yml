@@ -1,6 +1,7 @@
 cag-tei:
   adapter: Nabu::Adapters::CagTei
   adopted: "2026-12-25"
+  text_quality: corrected-ocr   # text read from page images by machine and checked against them by the editors (declared corrected-ocr)
   # classical: the Greek commentators on Aristotle, Aspasius to Sophonias.
   axes: [classical]
   wired: true   # first sync verified 2026-12-25: 59 documents / 474,127 passages

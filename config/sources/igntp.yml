@@ -1,6 +1,7 @@
 igntp:   # 02-sources row 599
   adapter: Nabu::Adapters::Igntp
   adopted: "2026-12-20"
+  text_quality: edited   # IGNTP manuscript transcriptions for the Editio Critica Maior, double-keyed, reconciled and proofread
   axes: [biblical]
   wired: true    # first sync verified 2026-12-20 (Ephesians): +163 documents / 22,820
                  # passages / 1 skipped by rule (the ECM base text) / 0 unrecognized /

@@ -1,6 +1,7 @@
 e-ndp:
   adapter: Nabu::Adapters::ENdp
   adopted: "2026-12-25"
+  text_quality: edited   # register pages transcribed by hand in two rounds by historians and palaeographers of the e-NDP project, abbreviations expanded
   # romance: the Latin chapter registers of Paris (the Latin-to-vernacular
   # continuum; a little French in formulae and notes).
   axes: [romance]

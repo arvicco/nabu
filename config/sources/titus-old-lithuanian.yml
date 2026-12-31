@@ -1,6 +1,7 @@
 titus-old-lithuanian:   # 02-sources row 405
   adapter: Nabu::Adapters::TitusOldLithuanian
   adopted: "2026-11-12"
+  text_quality: edited   # TITUS electronic editions of Old Lithuanian texts
   axes: [etym, baltic, slavic]  # the East Baltic member of the baltic desk (the Balto-Slavic
                                 # lineage dual-tag, the senie ruling); etym because the
                                 # Old Lithuanian forms feed the comparative shelves.

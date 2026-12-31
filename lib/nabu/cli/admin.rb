@@ -10,6 +10,7 @@ require_relative "../ops/trickle"
 require_relative "../ops/run_log"
 require_relative "../ops/run_approvals"
 require_relative "../ops/run_cards"
+require_relative "../ops/silver_lemma_stages"
 
 module Nabu
   class CLI < Thor
@@ -101,16 +102,20 @@ module Nabu
       rebuilder = Nabu::Ops::RebuildEntry.rebuilder(config: config, registry: registry,
                                                     full_links: options[:full_links], parse_workers: parse_workers)
       plan = rebuilder.plan
+      # The local-lemmas shelf's lanes: each projected as a stage at the
+      # run's end (rebuild_silver_lemmas), priced in the preflight.
+      silver = Nabu::Ops::SilverLemmaStages.languages(config)
       # The full rebuild's preflight (Ops::RebuildPreflight): the priced
       # stage plan, the drop-first disk arithmetic and the writers — read
       # and announced BEFORE anything is dropped; a blocker refuses here.
-      preflight = rebuild_preflight(config, plan)
+      preflight = rebuild_preflight(config, plan, silver: silver)
       if options[:dry_run]
         # --profile implies nothing extra on a dry run: there is no run to time.
         print_plan(plan)
         Nabu::Ops::RebuildPreflight.render(preflight).each { |line| say line }
+        say silver_plan_line(config, silver)
       else
-        run_full_rebuild(config, rebuilder, preflight)
+        run_full_rebuild(config, rebuilder, preflight, silver)
       end
     rescue Nabu::CatalogBusyError => e
       raise Thor::Error, e.message
@@ -579,7 +584,7 @@ module Nabu
     no_commands do
       # The full rebuild's preflight report over the plan's replayable
       # sources, the ledger read through a short read-only-in-effect handle.
-      def rebuild_preflight(config, plan)
+      def rebuild_preflight(config, plan, silver: [])
         ledger = open_ledger(config)
         slugs = plan.items.select { |_, action| action == :replay }.map(&:first)
         Nabu::Ops::RebuildPreflight.new(db_dir: config.db_dir, catalog_path: config.catalog_path,
@@ -591,6 +596,7 @@ module Nabu
                                         # fresh-box estimate when no db exists).
                                         record_path: File.join(File.dirname(config.db_dir),
                                                                Nabu::Ops::RebuildPreflight::RECORD_FILE),
+                                        silver_languages: silver,
                                         **self.class.rebuild_preflight_seams).report
       ensure
         ledger&.disconnect
@@ -602,7 +608,7 @@ module Nabu
       # refusing BEFORE the drop, then the supervised run with every stage
       # and watcher line teed into the log. A run that does not complete
       # says so as the log's last line; the restart path is a clean re-run.
-      def run_full_rebuild(config, rebuilder, preflight)
+      def run_full_rebuild(config, rebuilder, preflight, silver = [])
         log = Nabu::Ops::RunLog.open(kind: "rebuild")
         outcome = nil
         say "rebuild log → #{log.path}  (follow it with: tail -f #{log.path})"
@@ -623,12 +629,20 @@ module Nabu
         result = supervised_index_write(config, label: "rebuild", estimate: estimate, arm_kill: false,
                                                 log: log, quiet_every: REBUILD_QUIET_TICK) do
           reporter = beating(log.tee(progress_reporter), card)
-          rebuilder.run(progress: priced_loads(narrated_fulltext(reporter, config), preflight.forecast.load_etas))
+          announcing = announce_silver_next(narrated_fulltext(reporter, config), silver)
+          run = rebuilder.run(progress: priced_loads(announcing, preflight.forecast.load_etas))
+          # The rebuild's last stages: the shelf's lanes projected into the
+          # index it just built (after the lemma rollups, which each
+          # projection re-derives for its own sources).
+          rebuild_silver_lemmas(config, silver, reporter: reporter, log: log, kind: "rebuild",
+                                                etas: silver_etas(preflight.forecast))
+          run
         end
         finish_progress
         log.close_stage
+        projected = silver.empty? ? "" : ", silver lemmas projected (#{silver.join(', ')})"
         outcome = "rebuild COMPLETED — #{result.outcomes.size} source(s) replayed, #{result.skips.size} skipped, " \
-                  "indexed #{result.indexed} passages; next: bundle exec rake rebuild:verify"
+                  "indexed #{result.indexed} passages#{projected}; next: bundle exec rake rebuild:verify"
         log.line(outcome)
         print_result(result)
         print_profile(result.profile) if options[:profile]
@@ -645,6 +659,80 @@ module Nabu
           end
           log.close
         end
+      end
+
+      # The indexer announces the shelf mid-run and projects nothing; the
+      # line right after it says this command projects it next. +silver+
+      # empty: the reporter unchanged.
+      def announce_silver_next(reporter, silver)
+        return reporter if silver.empty?
+
+        reporter.with(on_stage: lambda { |label, eta|
+          reporter.on_stage&.call(label, eta)
+          reporter.note(Nabu::Ops::SilverLemmaStages.next_line(silver)) if label.start_with?("silver lemmas: shelf")
+        })
+      end
+
+      # The preflight's price of each projection stage, by language, as
+      # the estimate its stage line announces.
+      def silver_etas(forecast)
+        forecast.stages.each_with_object({}) do |stage, etas|
+          language = stage.corpus && Nabu::Ops::SilverLemmaStages.language_of(stage.stage)
+          next unless language && stage.priced?
+
+          etas[language] = Nabu::Eta::Estimate.new(seconds: stage.seconds, basis_seconds: stage.seconds,
+                                                   basis_rows: stage.rows)
+        end
+      end
+
+      # The dry run's one line on the shelf.
+      def silver_plan_line(config, silver)
+        return Nabu::Ops::SilverLemmaStages.nothing_line(config) if silver.empty?
+
+        "silver lemmas: the run ends by projecting the local-lemmas shelf — #{silver.join(', ')} " \
+          "(one stage each, priced above; the pass of `lemma-enrich LANG --index-only`)"
+      end
+
+      # Project every lane in +languages+ through lemma_index_only — the
+      # pass `lemma-enrich LANG --index-only` runs — each a stage of the
+      # run: announced with its price, its progress on +reporter+ (and so
+      # in the run log), its lines in the log and on the terminal, its
+      # wall time recorded under +kind+ (Ops::SilverLemmaStages). A failed
+      # projection fails the run: the ledger's run row reads incomplete
+      # with the error, and the error propagates. No lane: one line.
+      def rebuild_silver_lemmas(config, languages, reporter:, kind:, log: nil, etas: {})
+        out = lambda do |line|
+          log&.line(line)
+          say line
+        end
+        return out.call(Nabu::Ops::SilverLemmaStages.nothing_line(config)) if languages.empty?
+
+        shelf = Nabu::Ops::SilverLemmaStages.shelf(config)
+        ledger = Nabu::Store::Ledger.open!(config.history_path)
+        Nabu::Ops::SilverLemmaStages.plan!(ledger, languages)
+        languages.each do |language|
+          project_silver_lane(config, shelf, language, ledger: ledger, reporter: reporter, out: out, kind: kind,
+                                                       eta: etas[language])
+        end
+      ensure
+        ledger&.disconnect
+      end
+
+      def project_silver_lane(config, shelf, language, ledger:, reporter:, out:, kind:, eta: nil)
+        reporter.stage("#{Nabu::Ops::SilverLemmaStages.label(language)} — projecting the local-lemmas shelf " \
+                       "into the index", eta: eta)
+        started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        result = lemma_index_only(config, shelf, language, progress: reporter, out: out)
+        Nabu::Ops::SilverLemmaStages.record!(ledger, kind: kind, language: language,
+                                                     seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started,
+                                                     rows: result.passages_indexed)
+        done = true
+      rescue Nabu::Error => e
+        raise Thor::Error, "rebuild: the silver-lemma projection of #{language} failed — #{e.message}"
+      ensure
+        # Whatever stopped the pass (an error, an interrupt), the run row
+        # must not read complete.
+        Nabu::Ops::SilverLemmaStages.fail!(ledger, $ERROR_INFO || Nabu::Error.new("interrupted")) unless done
       end
 
       # The run-card gateway over this instance's local/runs/.
@@ -940,7 +1028,7 @@ module Nabu
         if options[:dry_run]
           plan = incremental.plan(progress: progress_reporter)
           finish_progress
-          return print_incremental_plan(plan)
+          return print_incremental_plan(plan, config)
         end
 
         explain_command(:rebuild_incremental)
@@ -950,7 +1038,10 @@ module Nabu
         result = supervised_index_write(config, label: "rebuild --incremental",
                                                 estimate: watcher_estimate(config, kind: "rebuild"),
                                                 arm_kill: false) do
-          incremental.run(progress: beating(progress_reporter, card))
+          reporter = beating(progress_reporter, card)
+          run = incremental.run(progress: reporter)
+          incremental_silver_lemmas(config, run, reporter)
+          run
         end
         finish_progress
         print_incremental_result(result)
@@ -961,6 +1052,33 @@ module Nabu
         raise Thor::Error, e.message
       ensure
         finish_rebuild_card(card, outcome)
+      end
+
+      # The incremental run keeps the index, so a lane keeps its silver
+      # rows unless the run dropped them (Ops::SilverLemmaStages#owed: a
+      # whole-index re-derivation, or a replayed source carrying the
+      # lane's language) — those lanes are projected again as the run's
+      # last stages; the others are said to be kept.
+      def incremental_silver_lemmas(config, run, reporter)
+        languages = Nabu::Ops::SilverLemmaStages.languages(config)
+        return rebuild_silver_lemmas(config, [], reporter: reporter, kind: "incremental") if languages.empty?
+
+        owed = silver_owed(config, languages, run.outcomes.map(&:slug))
+        (languages - owed.map(&:language)).each do |language|
+          say "#{Nabu::Ops::SilverLemmaStages.label(language)}: kept — the run dropped none of its rows"
+        end
+        owed.each { |item| say "#{Nabu::Ops::SilverLemmaStages.label(item.language)}: projected again — #{item.reason}" }
+        rebuild_silver_lemmas(config, owed.map(&:language), reporter: reporter, kind: "incremental") if owed.any?
+      end
+
+      def silver_owed(config, languages, replayed)
+        catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+        fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+        Nabu::Ops::SilverLemmaStages.owed(catalog: catalog, fulltext: fulltext, languages: languages,
+                                          replayed: replayed)
+      ensure
+        catalog&.disconnect
+        fulltext&.disconnect
       end
 
       # Both rebuild flavors close with define's precompiled form tables
@@ -974,13 +1092,14 @@ module Nabu
 
       # --dry-run --incremental: the owner's planning view — one clean/dirty
       # verdict per source, nothing touched.
-      def print_incremental_plan(plan)
+      def print_incremental_plan(plan, config)
         say "Dry run — nothing will change."
         raise Thor::Error, "cannot rebuild incrementally: #{plan.refusal}" if plan.refusal
 
         say "Incremental rebuild against #{plan.db_path}:"
         say "  BUILDERS dirty — timeline/facets re-run (builder code changed)" if plan.builders_dirty
         say "  INDEX dirty — full fulltext re-derivation (index code changed)" if plan.index_dirty
+        say "  #{incremental_silver_plan_line(config, plan.index_dirty)}"
         plan.verdicts.each do |verdict|
           case verdict.state
           in :clean then say "  clean   #{verdict.slug} (stamp #{verdict.stamp_short})"
@@ -988,6 +1107,18 @@ module Nabu
           in :skip then say "  skip    #{verdict.slug} (no canonical data)"
           end
         end
+      end
+
+      # The incremental dry run's one line on the shelf.
+      def incremental_silver_plan_line(config, index_dirty)
+        languages = Nabu::Ops::SilverLemmaStages.languages(config)
+        return Nabu::Ops::SilverLemmaStages.nothing_line(config) if languages.empty?
+        if index_dirty
+          return "silver lemmas: #{languages.join(', ')} projected again at the end (the index is re-derived whole)"
+        end
+
+        "silver lemmas: #{languages.join(', ')} — a lane is projected again at the end only where the run " \
+          "drops its rows (a replayed source carrying its language)"
       end
 
       def print_incremental_result(result)

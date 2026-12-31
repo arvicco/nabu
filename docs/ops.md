@@ -617,6 +617,51 @@ exhaustion: a change that alters only documents the sample misses passes.
 Use it for uniform no-op refactors; for anything that targets a subset of
 documents, run the incremental.
 
+### Derivation stamps read all-dirty after a fingerprint-bookkeeping change (by code diff)
+
+When the code that moved since the last full rebuild is the fingerprint's own
+bookkeeping — a file carved out of the shared core, a list moved out of an
+adapter — every stamp reads dirty though nothing a source's rows depend on
+changed. The exact instrument compares code, not samples, and parses nothing:
+
+```sh
+DRY_RUN=1 bundle exec rake stamps:rebless_by_diff            # the verdict table; writes nothing
+bundle exec rake stamps:rebless_by_diff                      # rewrite the proven stamps
+bundle exec rake "stamps:rebless_by_diff[<commit>]"          # name the base yourself
+```
+
+The BASE is the commit the last full rebuild ran: by default the code
+revision its ledger row recorded (`nabu verify` prints it as "code …"). The
+base tree (lib/, db/migrate/, config/) is taken from git objects with
+`git archive`, never from the working tree. A source's stamp is rewritten only
+when all three hold:
+
+1. **The stored stamp is the base's.** The base commit's own fingerprint code,
+   run over the base tree and today's canonical bytes, reproduces the stored
+   stamp exactly, which proves the canonical bytes, registry flags, config data,
+   fold tables and schema are as they were at stamping. Canonical and migration
+   drift are also checked directly first.
+2. **Only the formula moved.** The running fingerprint code gives the same
+   fingerprint over the base tree as over the working tree: every file it counts
+   for the source is byte-identical at the base and now.
+3. **The index gate.** The running formula's fulltext-index digest is the same
+   over both trees. This is conservative: while index code has moved since the
+   base, no source is reblessed (the index sentinel re-derives the index whole
+   anyway).
+
+Everything else stays dirty, and the source's line names why: unstamped, weak
+identity, canonical or migration moved, a stamp the base did not mint, the code
+components that moved (parser, fold, config), or the index gate. The written stamp is exactly
+what the running code computes, the stamp an incremental would mint. The dry
+run reads the identity memos and never writes them. The real run refuses while
+any other library writer runs (the rebuild preflight's writer census, or a
+live unfinished rebuild), holds the catalog write window for the write, and
+records itself in the history ledger as a `rebuild_runs` row of mode
+`stamp-diff`. No attestation is asked: the proof is mechanical, and a source
+it cannot prove keeps its stamp. Cost: one canonical-identity sweep (the
+incremental's own, served by its memos) plus two short probe processes over
+the extracted base tree.
+
 ---
 
 ## 7. Notifications (optional, owner-configured)
@@ -723,10 +768,11 @@ On this box run them as `bundle exec rake …` (§2).
 | `rake "mail:draft_attach[DRAFT_ID,PATH]"` / `rake "mail:draft_attach[DRAFT_ID,PATH,anywhere]"` | Attaches one local file to a saved draft (a message in the mailbox whose JMAP role is `drafts`). JMAP cannot edit a message in place, so: the session, one request with `Mailbox/query` + `Email/get` of the draft, the file's blob upload, then ONE `Email/set` that creates the draft's copy (header fields, recipients, keywords, mailbox, thread references, every body part reusing its blob) with the file as an attachment part AND destroys the original — never two copies side by side — with an `Email/get` of the copy in the same request. Prints `DRAFT_ID → NEW_ID`, then the recipients, subject and attachment list (name · type · bytes) as read back from the server. | Network; changes the mailbox but NEVER sends (no submission method or capability is ever named; a test inspects every request). Refused before any change: a message outside the `drafts`-role mailbox, an unknown id, a file of the same name already attached, a PATH outside `.docs/artifacts/` unless the third argument is `anywhere` (symlinks resolved first), a missing, empty or over-20-MB file. Token: `email.drafts_token` in `local/config/settings.yml`, else `email.download_token`; it needs Fastmail's Email scope with write access (not read-only) — submission stays off; a read-only or forbidden token is named plainly with the scope to grant. If the server refuses the copy but removes the original anyway, the original is re-imported from its own raw blob; if the original will not go, the copy is taken out again. Exit 1 on any refusal. Responses are spec-shaped fixtures (`test/fixtures/jmap_drafts`). Design: `Nabu::Ops::MailDraftAttach`. |
 | `rake builders:kinds` | The kind axis alone: after a change to `config/kind_map.yml` or `config/kind_classes.yml`, re-projects every document's kind and the kind statistics from the live catalogue, without the whole builder pass. | About a minute on the full library (2.9 million documents). Applies pending migrations first. No source is re-parsed and no stamp moves. |
 | `rake lects:ladders` / `rake "lects:ladders[PATH]"` | The ladder audit: every language the lect registry holds (each non-family anchor, with its descent chain of `parent:` anchors), read against the historic stages an outside list names for it — Glottolog 5.4's tree (a pinned extract, `config/glottolog/languoids.csv`, CC BY 4.0; a languoid is a stage when its name carries a period word or a date), ISO 639-3's historical class as corroboration only, and the declared table `config/lect_ladders.yml` (stages neither list carries, each with its basis; `not_stages:` for regional names that read like periods; `same_as:` for stages the registry mints under another name). Prints the missing stages grouped by Glottolog family — FAIL on the ladder of a language with held text (any catalog code resolving to its anchor), note otherwise — and the registry languages the extract cannot place. `PATH` also writes the report to a file. | Read-only, seconds. `LECTS`, `CATALOG`, `ISO_TABLE` override the paths; no catalog = held text unknown, no failures. `rake "lects:ladders_pin[languoid.csv]"` re-pins the extract from a downloaded full table (README beside the extract). Design: `Nabu::Ops::LectLadders`. |
-| `rake boards:check` | The gate's board probes over the local, gitignored boards (`.docs/`): register numbering, watch-list staleness, phase-register freshness, incident and decision rows, acquisition duties, source readiness, rule liveness, lect ladders (a missing historic stage on a held language's ladder), proof cadence, backup age, run requests (a stale or hand-edited register, a request asked past its gate, an older-shape record); notes for embed staleness and ladder stages missing on languages without held text. | Stale = exit 1. No boards (a public clone, a worktree) = announced skip; `BOARDS_DIR` overrides. |
+| `rake boards:check` | The gate's board probes over the local, gitignored boards (`.docs/`): register numbering, watch-list staleness, the watch list swept since the open phase's adoption (its newest checked date no older than the adoption date in the phase's plan header; the stale rows named), phase-register freshness, incident and decision rows, acquisition duties, source readiness, rule liveness, lect ladders (a missing historic stage on a held language's ladder), proof cadence, backup age, run requests (a stale or hand-edited register, a request asked past its gate, an older-shape record); notes for embed staleness and ladder stages missing on languages without held text. | Stale = exit 1. No boards (a public clone, a worktree) = announced skip; `BOARDS_DIR` overrides. |
 | `rake boards:desk` | The owner's open actions, read live at the moment of the run: the mailbox's drafts (count, then subject, recipients and age each — JMAP, read-only, `Nabu::Ops::MailDrafts`); open pull requests on this repository and its sisters (`gh pr list`; a head branch that is a local branch of the sibling checkout is marked "made in this checkout"); the run requests (one line per asked card — name, title, estimate, limit, the answer to type — one per answered or running card, then the count ended since the last gate; read through `Nabu::Ops::RunApprovals`); the open decision items by number and title, headed "N open item(s) + M run request(s) asked"; each backup copy's age from the ledger. Every line carries its read time (UTC) and its source. | Network (mailbox, GitHub); read-only. A surface that cannot be read prints one "not readable — reason" line; no value is ever remembered or cached. Always exit 0 (a report, never a gate). Token: `email.download_token`, as `mail:fetch`; never printed. No boards = announced skip; `BOARDS_DIR` overrides. Design: `Nabu::Ops::DeskReport`. |
 | `rake "bless[<attestation>]"` (alias: `stamps:rebless`) | Rewrite EVERY source's derivation stamp to assert current code — WITHOUT re-deriving. Escape hatch for fingerprint-formula or output-identical code changes, so a multi-hour rebuild isn't triggered by bookkeeping. | **Owner-only, dangerous.** Valid ONLY when the catalog's derived rows already match what current code would produce: right after a verified full rebuild, or after individually re-syncing every source whose output actually changed. Misuse = stamps that lie = silent under-derivation. The attestation argument (`i-verified-current-full-rebuild`) is the claim you must be able to make truthfully; the task refuses anything else. |
 | `rake "stamps:rebless_by_proof[<attestation>,<sample>]"` | Rebless only the DIRTY sources whose code-only drift current code PROVES harmless: a deterministic stratified sample (default 20 per source) re-parsed without writing and byte-compared against the catalog; divergent sources stay dirty, named with the first diverging urn. For no-op refactors (pure moves) that dirty every stamp. | **Owner-only.** Attestation `i-verified-canonical-unchanged-since-stamping`: the proof covers code, not data, and a sample can miss a change aimed at a few documents. Never fetches. See §6 "Derivation stamps read all-dirty after a no-op refactor". |
+| `rake "stamps:rebless_by_diff[<base>]"` (`DRY_RUN=1` prints only) | Rebless only the sources whose drift is the fingerprint formula alone, proven exactly: the base commit's own code reproduces the stored stamp, and the running formula finds every file the source depends on (and the index code) byte-identical at the base and now. Parses nothing; the rest stay dirty, named with their blame. | Base defaults to the last completed full rebuild's recorded code revision. Base trees come from git objects, never the working tree. The real run refuses beside any other library writer and records a `stamp-diff` run in the history ledger. See §6 "… (by code diff)". |
 
 ### 8c. What is running — `nabu runs`
 
@@ -1184,6 +1230,34 @@ owner-fired. Three commands, in order, each with what to expect:
    clarify, translations, token-gloss, annotations, gloss-lines and
    meaning lanes). The same lines name the incremental rebuild's whole
    index re-derive; a sync's first build of the index stays one line.
+   **The silver lemmas are the run's last stages.** The indexer only
+   announces the local-lemmas shelf (`silver lemmas: shelf present, NOT
+   projected …`); the line right after it says the rebuild projects the
+   shelf itself (`note silver lemmas: this rebuild projects the shelf
+   itself once the index and the lemma rollups are built — lat, syc,
+   xct`). After the lemma rollups and every other stage, each language
+   on the shelf is a stage of its own (`stage silver lemmas lat —
+   projecting the local-lemmas shelf into the index`), run through the
+   pass `nabu lemma-enrich LANG --index-only` runs: the shelf
+   fingerprinted, the projection cache folded when the shelf moved, the
+   rows inserted (the first language into the bare table, its indexes
+   rebuilt after), the lemma frequencies, totals and surface forms
+   counted up, and the lemma rollup re-derived for the sources the lane
+   names — its lines (`indexed N passages (M silver rows) …`, `lemma
+   rollup re-derived …`) in the log and on the terminal. The preflight
+   prices each one (`silver lemmas lat ~43m`) from its last rebuild,
+   else from the last `--index-only` run of that language (labelled);
+   its wall time is recorded for the next plan. A projection that fails
+   fails the run: the log's last line says the rebuild did not
+   complete, and the ledger's run row reads incomplete with the error.
+   No shelf, or a shelf with no lane, costs one line (`silver lemmas: no
+   local-lemmas shelf with any lane at … — nothing to project`). Nothing
+   needs to be run by hand afterwards. `rebuild --incremental` keeps the
+   index, so it projects a language again only when the run dropped its
+   rows — the index re-derived whole (no silver row of the language
+   left) or a replayed source carrying that language (its index slice is
+   rebuilt without silver) — and prints `silver lemmas lat: kept …` for
+   the others; its dry run says which rule applies.
    - `verdict: BLOCKED` refuses before the drop and names the blocker: a
      writer (the catalog write window's holder, a fetch lock — a sync or
      trickle runner — or a sync/rebuild/index process with its pid) or a
@@ -1206,9 +1280,29 @@ owner-fired. Three commands, in order, each with what to expect:
    load at the source's next sync); and a source whose ONLY drift is
    `canonical` with a sync run started after the rebuild completed (a
    crawl's own load, any sync), counted as `synced after the rebuild` and
-   naming the run (syncs do not stamp; the next rebuild stamps it). Any
-   other drift reason, or a canonical drift with neither explanation,
-   still FAILs.
+   naming the run (syncs do not stamp; the next rebuild stamps it) — the
+   same count takes a source FIRST loaded after the rebuild (no stamp, a
+   later sync, and no rebuild runs row for it in the rebuild's window).
+   Once code has moved since the rebuild's commit (the `run` line's
+   `code <sha>`, the checkout's HEAD another), a stamp dirty on code
+   (parser, fold, config, migration) is a NOTE when it is PROVEN the
+   rebuild's own — that commit's code, extracted from git and run over
+   the canonical identity the stamp records, reproduces it (the
+   `stamps:rebless_by_diff` machinery, read-only): one line counts them,
+   `N source(s): code they depend on moved since the rebuild's commit
+   <sha> — the next incremental replays them`, naming the first twelve,
+   and the summary reads `N dirty by code moved since the rebuild`. The
+   same proof completes a later sync's excuse when code drift sits behind
+   its canonical move. The two sentinels read the same way: the corpus
+   builders' digest or the fulltext index core's, dirty because their code
+   moved since that commit, is a NOTE (`the corpus builders' code moved
+   since the rebuild's commit <sha>: the next incremental re-runs them`;
+   for the index, `… re-derives it`) when that commit's code, extracted
+   and probed alike, mints exactly the stored digest; otherwise the dirty
+   line FAILs, naming both digests or why no proof ran. An unproven stamp
+   FAILs, naming why; on the rebuild's own commit no proof is sought, for
+   stamps or sentinels. Any other drift reason, or a canonical drift with
+   neither explanation, still FAILs.
    The heavy checks announce their cost before they start (`integrity`:
    `PRAGMA quick_check` reads every page of every db file, and on SQLite
    ≥ 3.44 also runs every FTS5 table's own integrity check inside the

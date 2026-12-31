@@ -15,7 +15,7 @@ traditional-script corpus — and the character instruments meet on the
 `nabu char` card, a Han character answered across its structure, sound
 and attestation.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 29 December 2026)</span>: CBETA (`cbeta`) · Kanripo (`kanripo`) · MITRA-parallel (`mitra-parallel`) · Classical-Modern (`classical-modern`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 30 December 2026)</span>: CBETA (`cbeta`) · Kanripo (`kanripo`) · MITRA-parallel (`mitra-parallel`) · Classical-Modern (`classical-modern`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -67,9 +67,9 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 38 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 39 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 29 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 30 December 2026)</span> |
 |---|---|---|---|---|
 | `babelstone-ids` | BabelStone IDS — Ideographic Description Sequences for CJK Ideographs (Andrew West) | dictionary | open | 97,680 entries |
 | `baley-manuscripts` | Baley excavated-manuscript alignments | texts | attribution | 19 docs / 4,626 passages |
@@ -80,6 +80,7 @@ A source wears every desk it serves — these 38 answer this desk. Holdings are 
 | `classical-modern` | Classical-Modern — Classical↔Modern Chinese parallel corpus (NiuTrans) | texts | attribution | 14,608 docs / 1,944,934 passages |
 | `dongguk-jeongun` | Dongguk jeongun 東國正韻 | dictionary | attribution | 16,386 entries |
 | `hdic` | HDIC — Hanzi Dictionaries in Early Japan (Heian lexicography) | dictionary | attribution | 96,414 entries |
+| `kabc-bj` | Korean Buddhist collected works 韓國佛敎全書 | texts | research_private | 1 docs / 37 passages |
 | `kanripo` | Kanripo — Kanseki Repository 漢籍リポジトリ (waves 1–3: KR1 classics, KR2 histories, KR3 masters, KR4 belles-lettres, KR5 Daoist canon) | texts | attribution | 5,126 docs / 4,572,314 passages |
 | `kr-gaiji` | KR-Gaiji — Kanseki Repository not-yet-encoded characters (gaiji resolution map) | feature module | attribution | rare-glyph map for the Kanripo texts |
 | `late-han-transcriptions` | Baley, Chinese Transcription of Buddhist Terms in the Late Hàn Dynasty | dictionary | attribution | 644 entries |
@@ -110,9 +111,9 @@ A source wears every desk it serves — these 38 answer this desk. Holdings are 
 | `zhangrgyalrong` | Zhang, Jacques & Lai 2019 A study of cognates between Gyalrong and Old Chinese | dictionary | nc | 122 entries |
 | `zhongyuan` | zhongyuan-data | dictionary | open | 5,877 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 December 2026)</span>: `zho` 543,722 · `lzh` 99,884 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,608 · `okm` 16,386 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 … and 13 more (`nabu axis sinitic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 30 December 2026)</span>: `zho` 543,722 · `lzh` 99,885 · `ltc` 58,680 · `vi` 52,107 · `och` 38,234 · `jpn` 32,608 · `okm` 16,386 · `cmn` 7,387 · `pli` 7,289 · `sit` 7,048 … and 13 more (`nabu axis sinitic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 29 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 53 more (`nabu axis sinitic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 30 December 2026): `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 53 more (`nabu axis sinitic` lists all).
 
 ## Terminal setup
 

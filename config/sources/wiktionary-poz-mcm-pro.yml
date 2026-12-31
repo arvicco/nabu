@@ -1,0 +1,17 @@
+wiktionary-poz-mcm-pro:   # 02-sources row 1024
+  adapter: Nabu::Adapters::WiktionaryPozMcmPro
+  adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, sea]
+  wired: true   # first sync verified 2026-12-30: 18 entries
+                 # EXPECT 1 dictionary doc → 18 entries / 124 reflex rows (1 etymon + 123
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # poz-mcm-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Malayo-Chamic entries (lang_code poz-mcm-pro, stored poz-mcm-pro): a
+  # Proto-Malayo-Chamic reconstruction shelf: reconstructed headwords with descendant trees into
+  # Malayic (Malay, Indonesian, Iban, Minangkabau, Banjarese) and Chamic. Beside it: the
+  # Proto-Malayic shelf (wiktionary-poz-mly-pro). The WiktionaryKaikki mold on the wiktextract route
+  # (the split of the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -1,6 +1,7 @@
 isicily:
   adapter: Nabu::Adapters::Isicily
   adopted: "2026-07-18"
+  text_quality: edited   # I.Sicily curated EpiDoc corpus of Sicilian inscriptions
   axes: [epigraphy, italic]
   siblings: ["-en", "-it", "-translit"]  # P34-0: record ids are isic<digits> — trivially tail-free
   translations: true  # P34-0: the -en/-it prose translation siblings (1,184/389 non-empty divs)

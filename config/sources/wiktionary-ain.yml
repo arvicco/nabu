@@ -1,6 +1,7 @@
 wiktionary-ain:   # 02-sources row 636
   adapter: Nabu::Adapters::WiktionaryAin
   adopted: "2026-12-23"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, japonic]
   wired: true   # first sync verified 2026-12-23

@@ -1,6 +1,7 @@
 meroitic-griffith:   # 02-sources row 709
   adapter: Nabu::Adapters::MeroiticGriffith
   adopted: "2026-12-24"
+  text_quality: machine-read   # Griffith's type and hand copies read from page images by a language model, never proofread
   # egyptian: the Meroitic of the Kushite kingdom beside its Egyptian and
   # Coptic neighbours; epigraphy: inscriptions at the object grain — altars,
   # stelae, temple walls, graffiti and ostraca, each with Griffith's site.

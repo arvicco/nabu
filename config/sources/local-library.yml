@@ -1,6 +1,7 @@
 local-library:
   adapter: Nabu::Adapters::LocalLibrary
   adopted: "2026-07-14"
+  text_quality: raw-ocr   # mixed owner PDFs/scans: page text from embedded text layers (mutool), quality uncontrolled
   kind: shelf   # P39-0: a memory shelf — local fetch, no network, up=local (no sync_policy)
   axes: [local]
   wired: true    # P19-4: wired by DEFAULT — the P19-1 argument verbatim:

@@ -1,6 +1,7 @@
 makhzan:   # 02-sources row 457
   adapter: Nabu::Adapters::Makhzan
   adopted: "2026-11-27"
+  text_quality: transcribed   # OpenITI line-by-line manuscript transcriptions made and vetted as HTR ground truth
   axes: [turkic, arabic]
   wired: true    # first sync verified 2026-11-27, exact: 30 docs / 3,762 passages, 178 skipped by rule. EXPECTED FIRST SYNC (dry parse of the real text members, 2026-11-27):
                  # bin/nabu sync makhzan — the record API, the metadata TSV

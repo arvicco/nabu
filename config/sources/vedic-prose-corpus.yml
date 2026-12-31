@@ -1,6 +1,7 @@
 vedic-prose-corpus:
   adapter: Nabu::Adapters::VedicProseCorpus
   adopted: "2026-12-25"
+  text_quality: edited   # scholarly Vedic prose corpus (GRETIL-based text, automatic lemmas); English -mt siblings are machine translations
   axes: [indic]
   siblings: ["-en", "-en-[a-z]+"]  # text slugs are apgs/pb/kauss-darila/gautdhs-parisista-2 …,
                                    # none ending in -en or -en-<word>; show --parallel pairs

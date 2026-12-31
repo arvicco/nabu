@@ -1,6 +1,7 @@
 tla-hf:
   adapter: Nabu::Adapters::TlaHf
   adopted: "2026-07-18"
+  text_quality: edited   # Thesaurus Linguae Aegyptiae extracts, fully lemmatized and glossed by the project
   axes: [egyptian]
   siblings: ["-de"]  # P34-0 (was P28-2 frozen): literal tail — no dataset slug ends in -de
   wired: true # flipped 2026-07-18 (owner order: all pre-P30 sources on, riding the P30 PR)

@@ -256,10 +256,17 @@ class AdapterConformanceMetaTest < Minitest::Test
   def test_inspected_object_shapes_are_matched_and_real_text_is_not
     shape = AdapterConformance::INSPECTED_OBJECT_TEXT
     ['{"a"=>1}', '{"a" => 1}', '  {"a"=>1}', '[{"a"=>1}]', "{:a=>1}", "#<Nokogiri::XML::Element:0x1>",
-     "#<struct Foo a=1>", "#<data Foo a=1>"].each { |text| assert_match shape, text }
+     "#<struct Foo a=1>", "#<data Foo a=1>", '#<Nabu::Passage urn="u:1" text="x">',
+     "#<Foo:0x000000012345 @a=1>", "#<Set: {1, 2}>", "#<Foo>", "#<RuntimeError: boom>",
+     "#<Foo @a=1>"].each { |text| assert_match shape, text }
     ["μῆνιν ἄειδε θεὰ", "{restored} text", "<damaged> line", "# a heading", "#<sic", "a => b",
-     'he said {"so"}'].each { |text| refute_match shape, text }
+     'he said {"so"}', E_RARA_OCR_OPENER].each { |text| refute_match shape, text }
   end
+
+  # Real raw-OCR passage text (e-rara 8328808, passage 76, a printed Latin
+  # law book): its `#<J "` opening is print noise, not an object — a
+  # capital after `#<` is no inspect shape unless what follows is one.
+  E_RARA_OCR_OPENER = "#<J \" 't. Justitia it Junar»\nCAPUT IX.\nDe acquisitione dominii in bona vacanti*\n"
 
   def test_duplicate_discover_ids_fail_the_single_pass_assertion
     assert_fails_conformance DuplicateDiscoverAdapter,

@@ -1,6 +1,7 @@
 derge-kangyur:
   adapter: Nabu::Adapters::DergeKangyur
   adopted: "2026-07-28"
+  text_quality: transcribed   # Esukhia's faithful transcription of the Derge woodblocks, proofread against independent transcriptions
   axes: [tibetan, buddhist]  # P48-1: mints the tibetan desk; the buddhist axis
                              # gains its fourth canon leg (Pali/Sanskrit/Chinese
                              # → now the Tibetan Kangyur+Tengyur)

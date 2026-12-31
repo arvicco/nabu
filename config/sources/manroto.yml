@@ -1,6 +1,7 @@
 manroto:
   adapter: Nabu::Adapters::Manroto
   adopted: "2026-12-13"
+  text_quality: transcribed   # Manchu Studies Group's romanized keyed transliteration of the Old Manchu Archive
   axes: [mongolic]   # the Mongolic-Tungusic lane: the Manchu archive the desk's note awaited
   wired: false   # flip after the first real sync is verified
                  # bin/nabu enable manroto && bin/nabu sync manroto (one 2.8 MB

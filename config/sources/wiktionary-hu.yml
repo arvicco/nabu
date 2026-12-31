@@ -1,6 +1,7 @@
 wiktionary-hu:   # 02-sources row 647
   adapter: Nabu::Adapters::WiktionaryHu
   adopted: "2026-12-23"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
   wired: true   # first sync verified 2026-12-23 (78,895 entries, form-of records loaded)

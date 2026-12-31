@@ -1,6 +1,7 @@
 ptg:   # P156, 02-sources row 376
   adapter: Nabu::Adapters::Ptg
   adopted: "2026-11-04"
+  text_quality: edited   # DILA digital edition: data input by named scholars, XML by Wiles, edited by Bingenheimer
   # Dual-tagged like mvp (language desk + domain): the Mongolic-Tungusic
   # desk's first Manchu and Classical Mongolian dictionary shelves AND a
   # Buddhist-terminology reference.

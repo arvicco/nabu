@@ -111,6 +111,9 @@ module Nabu
           #                                    are medieval; the imprint rides "imprint" — no place)
           "pmh" => :structured, # the volume's title-page year, class "edition" (the laws and
           #                       charters are 7th–13th-century; the imprint rides "imprint")
+          "antwerp-deeds" => :structured, # each deed's day, month and year from upstream's file name
+          #                                 (new style; the year alone where the day is XX);
+          #                                 orig_place Antwerp, the aldermen's town
           "aozora" => :structured, # the index's 初出 first publication (class composition),
           #                          else the 底本 first-edition year (class edition)
           "arak29-bible" => :structured, # the edition year the index heading states (1895, class
@@ -197,6 +200,8 @@ module Nabu
           "cgpg" => :structured, # P153: upstream's per-volume Dates label as a century envelope
           #                        (class composition); Pre-Nicaean volumes an open-start
           #                        envelope (not_after 325, Nicaea)
+          "cherokee-nt" => :structured, # the edition year its translation title states (1860,
+          #                               class edition) — no place claim
           "classical-modern" => :work_era, # the work's attributed era (config/work_eras.yml,
           #                                  keyed on metadata "book"), composition class
           "classical-tibetan" => :structured, # the README annotator's note per text ("Composed
@@ -499,6 +504,9 @@ module Nabu
           "jv-wikisource" => :edition_year_text, # P140: the scan Index Year= (else the file
           #                                         name's year) — the print (date_class edition)
           "ko-wikisource-mk" => :structured,
+          "kabc-bj" => :structured, # each text's composition date from its own prefaces (the
+          #                           Kyunyŏ-jŏn: 1075, the after-preface's 咸雍十一年), class
+          #                           composition — no place
           "kannada-texts" => :structured, # P118-3: the repo README's work dates
           #                                 (941, 953, ca. 1042), composition class
           "kdsp" => :structured,
@@ -562,6 +570,10 @@ module Nabu
           "menota" => :structured,
           "meroitic-griffith" => :place_only, # Griffith's site for each inscription, verbatim;
           #                                     upstream carries no date
+          "middle-dutch-witnesses" => :structured, # each witness's origDate: typed notBefore/notAfter
+          #                                          when both are filled, else the wording's years
+          #                                          (no class — the copying or printing date);
+          #                                          orig_place the editors' origin (41 of 48 dated)
           "mhdbdb" => :structured, # the project's own composition dates (the header's
           #                          "Entstanden …" note, else its working table's "Datum
           #                          von/bis"), else the edition's imprint year (class edition);

@@ -1,6 +1,7 @@
 elephantine:   # P47-1, 02-sources row 131
   adapter: Nabu::Adapters::Elephantine
   adopted: "2026-07-26"
+  text_quality: edited   # Berlin ERC database: TEI editions of papyri and ostraca with translations and structured dating
   # P47 D47-g (owner ruling 2026-07-28): documentary ostraca/papyri with
   # damage-riddled editions — exactly the fragment desk's constituency.
   fuzzy_index: true

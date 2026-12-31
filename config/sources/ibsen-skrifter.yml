@@ -1,6 +1,7 @@
 ibsen-skrifter:   # 02-sources row 488
   adapter: Nabu::Adapters::IbsenSkrifter
   adopted: "2026-12-10"
+  text_quality: edited   # Henrik Ibsens skrifter: University of Oslo scholarly edition's established texts
   # germanic: the Dano-Norwegian written language of 19th-century Norway —
   # the Germanic desk's Norwegian line, beside Kierkegaard and the Danish
   # Golden Age on the Danish one.

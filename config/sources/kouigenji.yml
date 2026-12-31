@@ -1,6 +1,7 @@
 kouigenji:   # P108-3
   adapter: Nabu::Adapters::Kouigenji
   adopted: "2026-09-29"
+  text_quality: edited   # Digital Genji project's TEI of Ikeda Kikan's 1942 critical edition, page-line cited
   cjk_index: true   # the CJK bigram substring lane (owner ruling)
   axes: [japonic]
   wired: true    # first sync 2026-09-29: 54/54 maki, 25,065 passages, 795 waka — the

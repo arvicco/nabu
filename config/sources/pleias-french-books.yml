@@ -1,6 +1,7 @@
 pleias-french-books:   # P173-A, 02-sources row 409
   adapter: Nabu::Adapters::PleiasFrenchBooks
   adopted: "2026-11-13"
+  text_quality: raw-ocr   # Gallica OCR of French printed books via PleIAs, uncorrected
   axes: [romance]   # French print to 1699 (census 2026-11-13: 166 books closing
                     # before 1600, 6,306 opening 1600 or later, 5 straddling)
   wired: true   # flipped 2026-11-13 (slice 1 probed); cone COMPLETE same day — 6,477 docs / 1,107,938 passages, census-exact; later slices' index rides the scheduled rebuild

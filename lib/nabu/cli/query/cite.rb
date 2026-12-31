@@ -73,10 +73,11 @@ module Nabu
     long_desc <<~HELP, wrap: false
       List the syncs the history ledger recorded for SOURCE, newest first:
       the date, then how many documents/passages each sync added, revised
-      and withdrawn. Only successful syncs are listed; a rebuild's replay
-      re-adds the whole source into a fresh catalog and is not a change,
-      so replays are left out. A sync that changed nothing is listed with
-      zero counts. When the newest attempt did not succeed (a fetch that
+      and withdrawn. Only successful syncs are listed. A rebuild's replay
+      re-reads the whole source into a fresh catalog and is not a change:
+      it is listed as "rebuild replay" with how many it re-read and how
+      many it quarantined, and its findings stand under it like a sync's.
+      A sync that changed nothing is listed with zero counts. When the newest attempt did not succeed (a fetch that
       failed, a breaker that aborted), a line above the list says so with
       its reason.
 
@@ -136,9 +137,8 @@ module Nabu
         raise Thor::Error, "no recorded syncs for #{slug}" if runs.empty?
 
         shown = runs.first([options[:limit].to_i, 1].max)
-        noun = runs.size == 1 ? "sync" : "syncs"
         more = shown.size < runs.size ? ", showing #{shown.size}" : ""
-        say "#{slug} — #{runs.size} recorded #{noun} (newest first; dates only#{more})"
+        say "#{slug} — #{changelog_tally(log, runs)} (newest first; dates only#{more})"
         latest = log.latest(slug)
         say "  latest attempt: #{log.failure_line(latest)}" if latest && latest[:status] != "succeeded"
         with_findings = [options[:last].to_i, 0].max
@@ -148,12 +148,24 @@ module Nabu
         end
       end
 
+      # "3 recorded syncs, 1 rebuild replay" — the replays named only when
+      # there are some.
+      def changelog_tally(log, runs)
+        replays = runs.count { |run| log.replay?(run) }
+        syncs = runs.size - replays
+        tally = "#{syncs} recorded #{syncs == 1 ? 'sync' : 'syncs'}"
+        return tally if replays.zero?
+
+        "#{tally}, #{replays} rebuild #{replays == 1 ? 'replay' : 'replays'}"
+      end
+
       def changelog_run(log, slug, id)
         run = log.run(id)
         raise Thor::Error, "no recorded sync with id #{id}" if run.nil?
         raise Thor::Error, "sync #{id} is of #{run[:source_slug]}, not #{slug}" if slug && run[:source_slug] != slug
 
-        say "#{run[:source_slug]} — sync #{run[:id]} (#{run[:status]}; dates only)"
+        noun = log.replay?(run) ? "rebuild replay" : "sync"
+        say "#{run[:source_slug]} — #{noun} #{run[:id]} (#{run[:status]}; dates only)"
         say "  #{run[:status] == 'succeeded' ? log.counts_line(run) : log.failure_line(run)}"
         log.finding_lines(run, indent: "    ").each { |line| say line }
       end

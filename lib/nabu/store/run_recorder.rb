@@ -210,11 +210,13 @@ module Nabu
 
       private
 
-      # A sync's per-document findings beside its row (ledger 018). Only
-      # syncs: a rebuild replay re-derives the whole corpus and its
-      # quarantines are the standing ones the syncs already named.
+      # A load's per-document findings beside its row (ledger 018), a
+      # rebuild replay's as a sync's: a replay re-reads the whole source
+      # with the code of its day, so what it sets aside is not always what
+      # the last sync named, and the catalogue's journal that also names
+      # it is dropped at the next rebuild.
       def record_findings(run, result)
-        return unless @kind == "sync" && result.is_a?(LoadReport)
+        return unless result.is_a?(LoadReport)
 
         RunFindings.record!(Run.db, run_id: run.id, findings: result.findings)
       end

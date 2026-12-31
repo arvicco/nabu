@@ -1,6 +1,7 @@
 syriac-verbs:   # 02-sources row 789
   adapter: Nabu::Adapters::SyriacVerbs
   adopted: "2026-12-26"
+  text_quality: edited   # Sims-Williams and Karim's scholarly paradigm dataset of Syriac verbs
   axes: [syriac]
   wired: true  # flip after the first real sync is verified
                  # EXPECT 1 dictionary doc → 467 syc entries (one per verb

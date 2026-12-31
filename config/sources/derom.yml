@@ -6,6 +6,7 @@
 derom:   # P56-4, 02-sources row 146
   adapter: Nabu::Adapters::Derom
   adopted: "2026-08-02"
+  text_quality: edited   # DÉRom etymological dictionary articles (ATILF/Saarland), scholarly reconstruction
   kind: source
   axes: [romance, etym]   # the Latin→Romance etymological bridge — the romance desk's proto shelf
   wired: true    # first sync owner-verified 2026-08-02 (513 docs -> 233 entries; define lakt-e / etym cheval eyeballed)

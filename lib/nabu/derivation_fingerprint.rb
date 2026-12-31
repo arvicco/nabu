@@ -143,7 +143,10 @@ module Nabu
     # source words (store/source_words.rb) join on the century-terms
     # footing: a whole-table projection of the index's size record, the
     # tier runs and the copies' identities, re-derived in both rebuild
-    # flavours and every builder pass.
+    # flavours and every builder pass. The century placement rule
+    # (store/century_placement.rb, with its table
+    # config/century_placement.yml) is read by the century words and the
+    # century terms alone among the builders, and at question time.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
@@ -152,7 +155,7 @@ module Nabu
       store/sentence_identity.rb store/work_registry.rb store/century_words.rb store/passage_strata.rb
       store/century_term_words.rb store/sign_search.rb store/sign_lists.rb store/han_keys.rb store/tier_runs.rb
       store/findspot_texts.rb
-      store/source_words.rb
+      store/source_words.rb store/century_placement.rb
       store/sign_search_descent.rb letter_descent.rb
       store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb work_dates.rb
     ].freeze
@@ -250,7 +253,51 @@ module Nabu
     # whether a fetch asks again) brings canonical bytes, which the
     # canonical identity covers; it shapes no parsed row
     # (derivation_fingerprint_test pins that no core file names the rule).
-    EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion] + BUILDER_DIRS).freeze
+    #
+    # This file itself is out: it computes stamps and derives no row. Every
+    # edit to its lists that changes what is digested (a file carved out, a
+    # file let back in) changes the token list and so moves the digest by
+    # itself, and a formula change moves the stamps it computes; digesting
+    # its own bytes on top only made every list edit — a builder file named,
+    # a reason written down — dirty every source in the library (the
+    # December 2026 specimen: one builder-side entry priced the next
+    # incremental as a full replay).
+    #
+    # The text-quality label (text_quality.rb) and the tier list
+    # (tier_list.rb) are reader-side: the label is read from the registry
+    # at render time and in a search's source filter, the tier list by the
+    # search lanes; no parser, loader, indexer or model names either
+    # (derivation_fingerprint_test pins it). The registry's text_quality
+    # key never enters a stamp (it is not a derivation-shaping flag of
+    # #config_json), so a label changes no stamp and no row.
+    #
+    # The reader's screens (ui/, `nabu server`) are out on mcp/'s footing:
+    # they read the catalogue through the assistant tools and write only
+    # the saved-set shelf under local/ through its gateway, never a db/
+    # row; no core file names Nabu::UI or requires a ui/ path (pinned).
+    #
+    # The inspected-text detector (inspected_text.rb) and its catalogue
+    # scan (store/inspected_text_scan.rb) check rows already derived — the
+    # adapter conformance invariant, the rebuild verify pass, the scrub
+    # tool; no parser, loader or indexer calls them, so a sharper pattern
+    # changes what a check reports, never a row (pinned: no core code
+    # names either constant).
+    #
+    # The run recorder (store/run_recorder.rb) is out on the footing of
+    # store/rebuild_runs.rb and sync_runner.rb: it writes run rows and
+    # their findings to the history ledger (db/history.sqlite3), never a
+    # catalogue row, and the load it wraps is the caller's block — the
+    # rebuild and sync drivers call it, no loader does. Its findings table
+    # (store/run_findings.rb) stays IN: both loaders run its collector
+    # while they load.
+    #
+    # The wiktextract family's code list (fetch/wiktextract_family.rb) is
+    # fetch-side: it decides only which split files the hub's fetch
+    # writes, and each shelf parses its own split file, which the shelf's
+    # canonical identity covers. Out of the core, and outside adapters/
+    # so no shelf's closure reaches it: a code added for a new shelf
+    # dirties no held shelf (pinned in derivation_fingerprint_test).
+    EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion ui] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
       store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
       index_watcher.rb index_preflight.rb process_probe.rb store/index_cost_classes.rb
@@ -273,6 +320,11 @@ module Nabu
       data_build.rb export.rb
       normalize.rb
       hani.rb jpn.rb xct.rb
+      derivation_fingerprint.rb
+      text_quality.rb tier_list.rb
+      inspected_text.rb store/inspected_text_scan.rb
+      store/run_recorder.rb
+      fetch/wiktextract_family.rb
     ]).freeze
 
     # Config DATA read at parse time (input 5's second half): project-root-
@@ -327,6 +379,7 @@ module Nabu
     BUILDER_CONFIG_READERS = {
       "ArchiveAxes" => %w[config/archive_axes.yml],
       "ArtifactScripts" => %w[config/artifact_scripts.yml],
+      "CenturyPlacement" => %w[config/century_placement.yml],
       "EblKings" => %w[config/ebl_kings.yml],
       "EntityIndex" => %w[config/entity_index.yml],
       "FacetMap" => %w[config/facet_map.yml],

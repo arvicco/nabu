@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "cbeta_tei_parser"
+require_relative "hyangchal"
 
 module Nabu
   module Adapters
@@ -212,12 +213,17 @@ module Nabu
         )
       end
 
+      # The hyangchal posture (Hyangchal): the fourteen hyangga of the
+      # Samguk yusa (T49n2039) are written in hyangchal — Korean in Chinese
+      # characters — and their print lines are restaged as Old Korean (oko);
+      # every other document passes through unchanged.
       def parse(document_ref)
-        CbetaTeiParser.new.parse(
+        document = CbetaTeiParser.new.parse(
           document_ref.path,
           urn: document_ref.id,
           canon: document_ref.metadata["canon"]
         )
+        Hyangchal.restage(document)
       end
 
       # Clone or non-destructively pull the sparse cone (attic +

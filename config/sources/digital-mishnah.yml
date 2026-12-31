@@ -1,6 +1,7 @@
 digital-mishnah:   # 02-sources row 600
   adapter: Nabu::Adapters::DigitalMishnah
   adopted: "2026-12-20"
+  text_quality: edited   # Digital Mishnah Project's diplomatic TEI transcriptions of the witnesses
   axes: [hebrew]
   wired: true    # first sync verified 2026-12-20
                  # bin/nabu sync digital-mishnah (one ~130 MB git clone of umd-mith/mishnah-data) —

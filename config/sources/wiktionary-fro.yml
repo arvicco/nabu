@@ -1,6 +1,7 @@
 wiktionary-fro:   # P154, 02-sources row 348
   adapter: Nabu::Adapters::WiktionaryFro
   adopted: "2026-11-02"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [romance]
   wired: true   # first sync verified 2026-11-03: 9,280 entries

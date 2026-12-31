@@ -1,0 +1,21 @@
+madras-lexicon:
+  adapter: Nabu::Adapters::MadrasLexicon
+  adopted: "2026-12-30"
+  text_quality: transcribed   # the printed Lexicon (1924-1936) keyed for the Digital South Asia Library; this copy keeps one entry per spelling
+  axes: [indic]
+  wired: true   # first sync verified 2026-12-30: 107,450 entries, 1 skipped by rule
+                # one GitFetch clone of the default branch (25.6 MB pack,
+                # 107,450 entry files under docs/); dry parse of 00ad68c4 (2026-12-30):
+                # 107,450 entries, 1 skipped by rule (README.md). Eyeball `nabu define கோண்`,
+                # `nabu define தாங்கு` and `nabu define kōṇ`, then flip.
+  # The Tamil Lexicon of the University of Madras (1924–1936) as the Digital
+  # South Asia Library's database renders it, from a third person's GitHub copy
+  # (github.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary, "Copyleft
+  # by Pitchaimuthu M"), one markdown file per headword. Licence on the DSAL
+  # page: "This work is licensed under a Creative Commons License." (CC BY-NC-ND
+  # 2.0) → nc; held unaltered (the clone is never edited, entries keep the
+  # copy's lines). The copy keeps ONE entry per spelling: printed homographs
+  # beyond the one it kept are absent (at least 6,326 by its own cross-
+  # references). Credit the Lexicon (University of Madras) and the Digital
+  # South Asia Library. Upstream last changed 2022-02-13 → manual.
+  sync_policy: manual

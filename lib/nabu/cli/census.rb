@@ -359,7 +359,8 @@ module Nabu
         elsif view.disabled
           print_disabled_census(view, rows)
         else
-          print_census(rows, options[:long] ? query.descriptions : nil, print_slugs: registry.tier_slugs("print"))
+          print_census(rows, options[:long] ? query.descriptions : nil, print_slugs: registry.tier_slugs("print"),
+                                                                        qualities: registry.text_qualities)
         end
         # The hidden side here is CENSUS rows the view dropped (catalog-backed,
         # so orphan slugs the registry no longer carries still count).
@@ -565,7 +566,7 @@ module Nabu
         end
       end
 
-      def print_census(rows, descriptions = nil, print_slugs: [])
+      def print_census(rows, descriptions = nil, print_slugs: [], qualities: {})
         return say("nothing held yet — run nabu sync") if rows.empty?
 
         width = rows.map { |row| row.slug.length }.max
@@ -574,6 +575,10 @@ module Nabu
           # The index tier (architecture §5): a print source says so; the
           # core is the unmarked default (zero fields suppressed).
           fragments << "tier=print" if print_slugs.include?(row.slug)
+          # The text-quality label (architecture §5, Text quality): every
+          # label but edited, the unmarked default.
+          quality = Nabu::TextQuality.tag(qualities[row.slug])
+          fragments << "text=#{quality}" if quality
           say "#{row.slug.ljust(width)}  #{fragments.join('  ')}"
           description = descriptions && descriptions[row.slug]
           say "#{' ' * (width + 2)}#{truncate_line(description)}" if description
@@ -982,6 +987,8 @@ module Nabu
         say "  adapter #{card.adapter_class}#{registry_fragment(entry)}#{enablement_fragment(enabled, card.slug)}"
         credit = card.license_text.to_s.strip
         say "  license #{card.license_classes.join(',')}#{" · #{truncate_line(credit)}" unless credit.empty?}"
+        quality = entry&.text_quality
+        say "  text #{quality} — #{Nabu::TextQuality.label(quality)}" if quality
         say "  #{card_counts(card)}"
         say "  langs #{card.languages.map { |code, n| "#{code}=#{n}" }.join(' ')}" unless card.languages.empty?
         say "  records #{card.record_kinds.map { |kind, n| "#{kind}=#{n}" }.join(' ')}" \

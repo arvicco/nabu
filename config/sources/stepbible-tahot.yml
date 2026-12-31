@@ -1,6 +1,7 @@
 stepbible-tahot:
   adapter: Nabu::Adapters::StepbibleTahot
   adopted: "2026-12-20"
+  text_quality: edited   # Tyndale House tagged edition of the WLC Hebrew Bible, corrected towards the manuscript
   axes: [biblical, hebrew]
   wired: true   # flips after the first real sync is verified: expect 39 docs /
                  # about 23,213 passages on the Hebrew verse grid (OSHB's count)

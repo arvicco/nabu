@@ -1,6 +1,7 @@
 bdrc-transcriptions:   # P153, 02-sources row 332
   adapter: Nabu::Adapters::BdrcTranscriptions
   adopted: "2026-11-02"
+  text_quality: transcribed   # ACIP, Palri Parkhang and Berkeley hand transcriptions of Tibetan prints and manuscripts, page-aligned
   axes: [tibetan, buddhist]
   wired: true   # first sync 2026-11-02 exactly on census (1,160 docs / 99,571 passages, 0 errored); VE1ALS00002N eyeballed
                  # then bin/nabu sync bdrc-transcriptions — a PACED rows-API crawl

@@ -1,6 +1,7 @@
 dio-epidoc:   # 02-sources row 443
   adapter: Nabu::Adapters::DioEpidoc
   adopted: "2026-11-27"
+  text_quality: edited   # Die Deutschen Inschriften: academy edition volumes in EpiDoc
   axes: [epigraphy, germanic]
   wired: true    # first sync verified 2026-11-27: 978 documents / 2,699 passages, 0 skipped, 0 errored —
                  # exact on the dumps page's own article counts (DI 7: 73, DI 77: 448, DI 102: 457)

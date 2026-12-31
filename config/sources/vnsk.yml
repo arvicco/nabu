@@ -1,6 +1,7 @@
 vnsk:
   adapter: Nabu::Adapters::Vnsk
   adopted: "2026-12-23"
+  text_quality: edited   # Institute for the Languages of Finland's Corpus of Early Modern Finnish
   # baltic: the desk that holds Finnish today (vks, vakk, digar-corpora);
   # the Uralic desk takes it when that axis is minted.
   axes: [baltic, uralic]

@@ -1,6 +1,7 @@
 scat:
   adapter: Nabu::Adapters::Scat
   adopted: "2026-10-20"
+  text_quality: edited   # diplomatic Cyrillic transcriptions with normalized spelling per word, annotated corpus
   axes: [slavic]
   wired: true    # first sync verified 2026-10-20: 24 docs / 2,446 passages, 0 errored;
                  # 5 TXM furniture files skipped by rule; 24 = the release catalog's 24

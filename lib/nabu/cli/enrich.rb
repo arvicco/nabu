@@ -5,6 +5,7 @@
 require "English"
 require_relative "../ops/embed_timings"
 require_relative "../ops/long_runs"
+require_relative "../ops/silver_lemma_stages"
 
 module Nabu
   class CLI < Thor
@@ -16,12 +17,13 @@ module Nabu
       on the local-lemmas shelf (local/shelves/local-lemmas/<language>/,
       through the Nabu::LemmaShelf gateway — model output costs hours of
       compute, so the derivability law homes it in a shelf, never db/).
-      The shelf projects into passage_lemmas as tier-silver rows ONLY on
-      the owner's word (owner-ruled 2026-08-29): --index after a campaign, or
-      --index-only any time. A full rebuild never projects it (it announces
-      the shelf and names this command); routine source syncs maintain
-      already-projected slices but never arm a clean index. Gold rows are
-      never touched: a passage with ANY existing lemma coverage is skipped.
+      The shelf projects into passage_lemmas as tier-silver rows: --index
+      after a campaign, or --index-only any time. `nabu rebuild` projects
+      every lane the shelf holds by itself, as the last stages of the run,
+      through the same pass as --index-only — nothing is left to run by
+      hand after a rebuild. Routine source syncs maintain already-projected
+      slices. Gold rows are never touched: a passage with ANY existing
+      lemma coverage is skipped.
 
       RESUMABLE: the campaign checkpoints at every shard flush — re-fire
       the same command after any interruption and it continues where the
@@ -66,7 +68,8 @@ module Nabu
         nabu lemma-enrich lat                  the campaign (hours; resumable)
         nabu lemma-enrich lat --limit 100      bounded smoke run
         nabu lemma-enrich lat --index          campaign, then project the shelf
-        nabu lemma-enrich lat --index-only     project the shelf, run nothing
+        nabu lemma-enrich lat --index-only     project the shelf, run nothing (a
+                                               rebuild does this by itself)
         nabu lemma-enrich lat --spot-check 250 the P79-4 gold protocol: sample
                                                gold-annotated passages, score
                                                folded-lemma accuracy per source
@@ -85,7 +88,7 @@ module Nabu
                               "(default #{Nabu::LemmaEnrich::DEFAULT_SHARD})"
     option :index, type: :boolean, default: false,
                    desc: "After the run, project the shelf into passage_lemmas (tier silver) now " \
-                         "instead of waiting for the next rebuild/sync"
+                         "instead of waiting for the next rebuild"
     option :index_only, type: :boolean, default: false,
                         desc: "Only project the existing shelf into passage_lemmas; run no model"
     option :spot_check, type: :numeric, banner: "N",
@@ -104,7 +107,7 @@ module Nabu
       admit_long_command!(config, kind: "lemma", scope: language, label: "lemma-enrich") if writes
       if options[:index_only]
         card = Nabu::Ops::LongRuns::CommandCard.open(kind: "lemma", scope: language, local_dir: config.local_dir)
-        lemma_index_only(config, shelf, language)
+        timed_lemma_index_only(config, shelf, language)
         return card.done!("lemma-enrich #{language} --index-only: the shelf projected into passage_lemmas")
       end
 
@@ -150,7 +153,7 @@ module Nabu
         catalog.disconnect
         fulltext.disconnect
       end
-      lemma_index_only(config, shelf, language) if options[:index]
+      timed_lemma_index_only(config, shelf, language) if options[:index]
       card.done!("#{line}#{' — then the shelf projected' if options[:index]}")
     rescue Nabu::Error => e
       raise Thor::Error, e.message
@@ -368,10 +371,30 @@ module Nabu
                                       canonical_dir: config.canonical_dir)
       end
 
+      # A standalone projection, its wall time recorded in the ledger
+      # (kind "lemma", scope LANGUAGE, stage "index_only" —
+      # Ops::SilverLemmaStages): the run card's price for the next one and
+      # the rebuild preflight's first estimate for a lane no rebuild has
+      # projected yet.
+      def timed_lemma_index_only(config, shelf, language)
+        started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        result = lemma_index_only(config, shelf, language)
+        seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+        ledger = Nabu::Store::Ledger.open!(config.history_path)
+        Nabu::Ops::SilverLemmaStages.record_standalone!(ledger, language: language, seconds: seconds,
+                                                                rows: result.passages_indexed)
+        result
+      ensure
+        ledger&.disconnect
+      end
+
       # Project the shelf into passage_lemmas now (tier silver,
-      # insert-if-absent, frequencies delta'd) — the same pass every
-      # rebuild/sync runs, fired standalone so a finished campaign is
-      # searchable without waiting for one.
+      # insert-if-absent, frequencies delta'd) — the pass `nabu rebuild`
+      # runs for every lane at its end (CLI#rebuild_silver_lemmas), fired
+      # standalone so a finished campaign is searchable without waiting
+      # for one. +progress+ and +out+ default to this command's terminal;
+      # the rebuild hands in its own reporter and its run log. Returns the
+      # projection's result.
       #
       # When the shelf holds lanes beside LANGUAGE's, the pass is scoped
       # to that lane alone: its own projection cache file, and the lemma
@@ -380,7 +403,7 @@ module Nabu
       # lane never re-folds the multi-GB Latin shelf nor re-derives the
       # whole rollup (~14 min). A shelf holding only LANGUAGE's lane takes
       # the whole-shelf path, unchanged.
-      def lemma_index_only(config, shelf, language)
+      def lemma_index_only(config, shelf, language, progress: progress_reporter, out: ->(line) { say line })
         raise Thor::Error, "no local-lemmas shelf at #{shelf.dir} — run a campaign first" \
           if shelf.languages.empty?
         raise Thor::Error, "the local-lemmas shelf holds no #{language} lane — run a campaign first" \
@@ -398,48 +421,49 @@ module Nabu
           # anywhere — the post-rebuild case) gets the bare-table window:
           # indexes drop, the bulk lands, each index rebuilds sorted.
           cache = Nabu::Store::SilverLemmaCache.new(path: lemma_cache_path(config, scoped ? language : nil))
-          progress_reporter.stage("silver lemmas: fingerprinting the shelf")
+          progress.stage("silver lemmas: fingerprinting the shelf")
           fingerprint = shelf.fingerprint
-          cache.build!(shelf: shelf, progress: progress_reporter) unless cache.valid_for?(fingerprint)
+          cache.build!(shelf: shelf, progress: progress) unless cache.valid_for?(fingerprint)
           armed = Nabu::Store::Indexer.silver_armed?(fulltext)
           apply = lambda do
             Nabu::Store::SilverLemmaIndexer.apply_cached!(
               catalog: catalog, fulltext: fulltext, cache: cache,
               dictionary_filter_slugs: registry.lemma_filter_slugs,
-              update_frequencies: true, progress: progress_reporter
+              update_frequencies: true, progress: progress
             )
           end
-          progress_reporter.stage("silver lemmas: projecting the cache into passage_lemmas" \
-                                  "#{' (bare-table window — indexes cycle)' unless armed}")
+          progress.stage("silver lemmas: projecting the cache into passage_lemmas" \
+                         "#{' (bare-table window — indexes cycle)' unless armed}")
           result = if armed
                      apply.call
                    else
                      Nabu::Store::Indexer.cycle_lemma_indexes(fulltext) { apply.call }
                    end
           finish_progress
-          say "indexed #{commas(result.passages_indexed)} passages " \
-              "(#{commas(result.rows_inserted)} silver rows) — skipped: " \
-              "#{commas(result.skipped_covered)} already covered, " \
-              "#{commas(result.skipped_missing)} missing/withdrawn, " \
-              "#{commas(result.skipped_mismatch)} language-drifted, " \
-              "#{commas(result.skipped_licence)} licensed with no source to name; " \
-              "#{commas(result.filtered_lemmas)} lemmas dictionary-filtered"
-          say_old_lemma_shape(language) if result.skipped_licence.positive? &&
-                                           !Nabu::Store::LemmaLayers.column?(fulltext)
+          out.call("indexed #{commas(result.passages_indexed)} passages " \
+                   "(#{commas(result.rows_inserted)} silver rows) — skipped: " \
+                   "#{commas(result.skipped_covered)} already covered, " \
+                   "#{commas(result.skipped_missing)} missing/withdrawn, " \
+                   "#{commas(result.skipped_mismatch)} language-drifted, " \
+                   "#{commas(result.skipped_licence)} licensed with no source to name; " \
+                   "#{commas(result.filtered_lemmas)} lemmas dictionary-filtered")
+          say_old_lemma_shape(language, out) if result.skipped_licence.positive? &&
+                                                !Nabu::Store::LemmaLayers.column?(fulltext)
         ensure
           catalog.disconnect
           fulltext.disconnect
         end
-        scoped ? refresh_lane_rollups(config, shelf, language) : refresh_lemma_rollup(config)
+        scoped ? refresh_lane_rollups(config, shelf, language, out) : refresh_lemma_rollup(config, out)
+        result
       end
 
       # A lemma table built before the asserting-source column cannot name
       # a licensed lane's rows, so the projection refused them; nothing
       # already in the table was touched (insert-if-absent).
-      def say_old_lemma_shape(language)
-        say "  the lemma table predates the asserting-source column (the next full rebuild adds it): " \
-            "licensed records were not projected; the rows already projected are kept as they are — " \
-            "re-run `nabu lemma-enrich #{language} --index-only` after the full rebuild"
+      def say_old_lemma_shape(language, out)
+        out.call("  the lemma table predates the asserting-source column (the next full rebuild adds it): " \
+                 "licensed records were not projected; the rows already projected are kept as they are — " \
+                 "re-run `nabu lemma-enrich #{language} --index-only` after the full rebuild")
       end
 
       # The scoped projection's cache: its own file per lane beside the
@@ -452,10 +476,10 @@ module Nabu
       # P121-2: the projection just moved silver passage_lemmas rows, so
       # the lemma attestation rollup re-derives in the same breath — the
       # `lemma` desk never serves a pre-projection silver curve.
-      def refresh_lemma_rollup(config)
+      def refresh_lemma_rollup(config, out)
         catalog = Nabu::Store.connect(config.catalog_path)
         rows = Nabu::Store::LemmaRollup.refresh_lemmas!(catalog: catalog, fulltext_path: config.fulltext_path)
-        say "lemma rollup re-derived: #{commas(rows)} rows"
+        out.call("lemma rollup re-derived: #{commas(rows)} rows")
       ensure
         catalog&.disconnect
       end
@@ -463,7 +487,7 @@ module Nabu
       # A lane-scoped projection moved rows only in the passages of the
       # sources its records name: re-derive those sources' rollups (the
       # sync seam) instead of the whole table.
-      def refresh_lane_rollups(config, shelf, language)
+      def refresh_lane_rollups(config, shelf, language, out)
         slugs = Set.new
         shelf.each_record(language: language) { |record| slugs << record.source }
         catalog = Nabu::Store.connect(config.catalog_path)
@@ -471,7 +495,8 @@ module Nabu
           Nabu::Store::LemmaRollup.refresh_source!(catalog: catalog, fulltext_path: config.fulltext_path,
                                                    slug: slug).lemma_rows
         end
-        say "lemma rollup re-derived for #{slugs.size} source(s) (#{slugs.sort.join(', ')}): #{commas(rows)} lemma rows"
+        out.call("lemma rollup re-derived for #{slugs.size} source(s) (#{slugs.sort.join(', ')}): " \
+                 "#{commas(rows)} lemma rows")
       ensure
         catalog&.disconnect
       end

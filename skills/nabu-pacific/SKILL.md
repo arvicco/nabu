@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: pacific
   origin: generated
-  sources: "ceipp-rongorongo ebible-pacific niupepa wiktionary-map-pro wiktionary-poz-oce-pro wiktionary-poz-pol-pro wiktionary-poz-pro"
+  sources: "ceipp-rongorongo ebible-pacific niupepa wiktionary-map-pro wiktionary-poz-cet-pro wiktionary-poz-mic-pro wiktionary-poz-oce-pro wiktionary-poz-pep-pro wiktionary-poz-pnp-pro wiktionary-poz-pol-pro wiktionary-poz-pro wiktionary-pqe-pro"
 ---
 
 # The Pacific philologist — the `pacific` desk
@@ -27,9 +27,14 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ebible-pacific` | eBible.org Pacific Bibles — Hawaiian 1868, Chamorro (ABS 1908), Pohnpeian (old alphabet) | open |
 | `niupepa` | Niupepa — Māori Newspapers 1842–1932 (New Zealand Digital Library, University of Waikato) | research_private |
 | `wiktionary-map-pro` | Wiktionary Proto-Austronesian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-poz-cet-pro` | Wiktionary Proto-Central-Eastern Malayo-Polynesian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-poz-mic-pro` | Wiktionary Proto-Micronesian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-poz-oce-pro` | Wiktionary Proto-Oceanic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-poz-pep-pro` | Wiktionary Proto-Eastern Polynesian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-poz-pnp-pro` | Wiktionary Proto-Nuclear Polynesian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-poz-pol-pro` | Wiktionary Proto-Polynesian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-pqe-pro` | Wiktionary Proto-Eastern Malayo-Polynesian — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

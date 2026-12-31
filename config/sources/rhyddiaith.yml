@@ -1,6 +1,7 @@
 rhyddiaith:
   adapter: Nabu::Adapters::Rhyddiaith
   adopted: "2026-12-25"
+  text_quality: edited   # Cardiff project's diplomatic transcriptions of Middle Welsh prose manuscripts, keyed by hand
   # celtic: the Middle Welsh prose manuscripts, line by line.
   axes: [celtic]
   wired: true    # first sync verified 2026-12-26: 56 manuscripts, 342,538 passages, after

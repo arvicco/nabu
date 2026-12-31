@@ -1,6 +1,7 @@
 shiratori-shm:   # P164, 02-sources row 396
   adapter: Nabu::Adapters::ShiratoriShm
   adopted: "2026-11-08"
+  text_quality: raw-ocr   # NDL machine OCR full text of the 1943 print, never proofread (unreadable glyphs marked)
   axes: [mongolic]
   wired: true    # FIRST SYNC VERIFIED 2026-11-08, exact: 1 doc / 632 passages, 0 errored
   sync_policy: manual

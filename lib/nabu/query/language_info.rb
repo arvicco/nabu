@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "json"
 require_relative "../store/indexer"
 require_relative "lect_filter"
 require_relative "language_aliases"
@@ -49,11 +50,29 @@ module Nabu
       end
       # +stored+: the stored codes the row sums (#held folds them), largest
       # first.
-      Held = Data.define(:code, :documents, :lemma_rows, :shelves, :stored, :silver_lemma_rows) do
-        def initialize(stored: nil, silver_lemma_rows: 0, **rest)
-          super(**rest, stored: stored || [rest.fetch(:code)], silver_lemma_rows: silver_lemma_rows)
+      # +passages_inside+: live passages in the code held inside documents
+      # of another language (#passage_only_pairs), for a language the
+      # library holds only that way (the hyangga: Old Korean songs inside
+      # Literary Chinese books).
+      Held = Data.define(:code, :documents, :lemma_rows, :shelves, :stored, :silver_lemma_rows,
+                         :passages_inside) do
+        def initialize(stored: nil, silver_lemma_rows: 0, passages_inside: 0, **rest)
+          super(**rest, stored: stored || [rest.fetch(:code)], silver_lemma_rows: silver_lemma_rows,
+                        passages_inside: passages_inside)
         end
       end
+      # One document holding passages in a language other than its own:
+      # +passages+ how many, +parts+ the named parts the reader recorded
+      # for that language (document metadata "inner_parts", e.g. the songs
+      # of a book) with their +part_kind+ ("song").
+      Inside = Data.define(:source, :urn, :title, :language, :passages, :part_kind, :parts)
+      # Documents listed per source on the card, those holding most first.
+      # const: a render ceiling of the card — a UX bound, not a corpus claim
+      INSIDE_PER_SOURCE = 20
+      # A language with more live passages than this lists no documents
+      # inside others on its card (the walk is bounded by the language).
+      # const: a statement-size bound on the walk, not a census
+      INSIDE_SCAN_CEILING = 200_000
 
       def initialize(catalog:, fulltext: nil)
         @catalog = catalog
@@ -104,16 +123,20 @@ module Nabu
           group = group.sort_by { |entry| [-entry.documents, -entry.lemma_rows, entry.code] }
           Held.new(code: code, documents: group.sum(&:documents), lemma_rows: group.sum(&:lemma_rows),
                    silver_lemma_rows: group.sum(&:silver_lemma_rows),
+                   passages_inside: group.sum(&:passages_inside),
                    shelves: group.flat_map(&:shelves), stored: group.map(&:code))
         end
       end
 
       # #held per STORED code, unfolded.
       def stored_held
-        codes = Hash.new { |hash, key| hash[key] = { documents: 0, lemma_rows: 0, silver_lemma_rows: 0, shelves: [] } }
+        codes = Hash.new do |hash, key|
+          hash[key] = { documents: 0, lemma_rows: 0, silver_lemma_rows: 0, shelves: [], passages_inside: 0 }
+        end
         held_document_counts.each do |language, count|
           codes[language][:documents] = count
         end
+        passage_only_pairs.each { |(language, _slug), passages| codes[language][:passages_inside] += passages }
         if lemma_index?
           # P45-r3: the write-time freq shelf when it exists (the P42
           # doctrine — probes at read time), the live aggregate only on a
@@ -134,7 +157,8 @@ module Nabu
         shelf_rows.each { |shelf| codes[shelf[:language]][:shelves] << shelf[:title] }
         codes.sort.map do |code, held|
           Held.new(code: code, documents: held[:documents], lemma_rows: held[:lemma_rows],
-                   silver_lemma_rows: held[:silver_lemma_rows], shelves: held[:shelves])
+                   silver_lemma_rows: held[:silver_lemma_rows], shelves: held[:shelves],
+                   passages_inside: held[:passages_inside])
         end
       end
 
@@ -280,6 +304,73 @@ module Nabu
           .select(Sequel[:source_stats_languages][:language].as(:language), Sequel[:sources][:slug].as(:slug),
                   Sequel[:source_stats_languages][:passages].as(:passages))
           .to_h { |row| [[row.fetch(:language), row.fetch(:slug)], row.fetch(:passages).to_i] }
+      end
+
+      # The documents holding passages in +code+ while written in another
+      # language — the listing behind the card's "inside documents of another
+      # language" line. Read only for the (language, source) pairs the stats
+      # say are held at the passage grain alone (#passage_only_pairs); per
+      # source the INSIDE_PER_SOURCE documents with most such passages, by
+      # the passages' language index. The walk costs the language's live
+      # passages, so a language holding more than INSIDE_SCAN_CEILING of
+      # them (stats) answers [] — its card keeps its counts. [] on a
+      # pre-019 catalog.
+      def passages_inside(code)
+        variants = LanguageAliases.variants(code.to_s)
+        pairs = passage_only_pairs.keys.select { |pair| variants.include?(pair.first) }
+        return [] if pairs.empty? || language_passages(variants) > INSIDE_SCAN_CEILING
+
+        counts = inside_counts(variants)
+        return [] if counts.empty?
+
+        slugs = pairs.map(&:last).uniq
+        documents = inside_documents(counts.keys, slugs, variants).group_by { |row| row.fetch(:slug) }
+        slugs.flat_map do |slug|
+          Array(documents[slug]).map { |row| inside_row(slug, row.merge(counts.fetch(row.fetch(:id)))) }
+                                .sort_by { |row| [-row.passages, row.urn] }
+                                .first(INSIDE_PER_SOURCE)
+        end
+      end
+
+      def language_passages(codes)
+        @catalog[:source_stats_languages].where(language: codes).sum(:passages).to_i
+      end
+
+      # { document id => { passages:, inner: } } of the live passages in
+      # +languages+ — one read driven by the passages' language index
+      # (joined to documents and sources the planner would walk every
+      # passage of the source instead: 0.5 s warm on CBETA, seconds cold).
+      def inside_counts(languages)
+        @catalog[:passages]
+          .where(language: languages, withdrawn: false)
+          .group(:document_id)
+          .select(:document_id, Sequel.function(:min, :language).as(:inner), Sequel.function(:count).*.as(:passages))
+          .to_h { |row| [row.fetch(:document_id), { passages: row.fetch(:passages).to_i, inner: row.fetch(:inner) }] }
+      end
+
+      # The live documents among +ids+ of the sources +slugs+ whose own
+      # language is not one of +languages+, by primary key.
+      def inside_documents(ids, slugs, languages)
+        documents = Sequel[:documents]
+        @catalog[:documents]
+          .join(:sources, id: documents[:source_id])
+          .where(documents[:id] => ids, documents[:withdrawn] => false, Sequel[:sources][:slug] => slugs)
+          .exclude(documents[:language] => languages)
+          .select(documents[:id], documents[:urn], documents[:title], documents[:language], documents[:metadata_json],
+                  Sequel[:sources][:slug].as(:slug))
+          .all
+      end
+
+      def inside_row(slug, row)
+        parts = begin
+          JSON.parse(row.fetch(:metadata_json) || "{}").dig("inner_parts", row.fetch(:inner))
+        rescue JSON::ParserError
+          nil
+        end
+        parts = nil unless parts.is_a?(Hash)
+        Inside.new(source: slug, urn: row.fetch(:urn), title: row.fetch(:title), language: row.fetch(:language),
+                   passages: row.fetch(:passages).to_i, part_kind: parts&.fetch("kind", nil),
+                   parts: Array(parts&.fetch("names", nil)))
       end
 
       # P58-6: has a lect-facet materialization ever run on this catalog?

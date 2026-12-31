@@ -359,6 +359,19 @@ urn:nabu:bhsa:1chr:1.43 [hbo]  מלך → מְּלָכִ֗ים, מָלְכוּ֙
 1 hit (exact lemma match; text is pristine)
 ```
 
+The annotated texts can also be asked word by word, in the bracket
+notation of CQP and Sketch Engine: `search --tokens` takes one bracket per
+word, the words adjacent in one sentence, each bracket naming the word,
+its lemma, its part of speech (Universal Dependencies' NOUN, VERB, ADP …;
+the PROIEL and AGDT tags are read in the same names) or its morphology.
+`search --tokens '[pos="ADP"] [case="dat" & number="pl"]' --lang got`
+gives every preposition followed by a dative plural in the Gothic Bible —
+*faura liugnapraufetum*, *bi akranam*, *af þaurnum* — one line per match,
+the matched words marked and each word's lemma, part of speech and
+morphology beneath. `--count` totals the matches. The keys each treebank
+family stores, and so what each condition can find, are tabled in
+[the token query](https://github.com/arvicco/nabu/blob/main/docs/token-query.md).
+
 **Attestation profiles** (`nabu lemma FORM --language CODE`, October
 2026) answer the diachronic question from precompiled rollups,
 instantly: first and last attested century — each with the date's
@@ -848,7 +861,9 @@ peaks in the second century CE.
 --lang CODE` ranks the lemmas found together with a lemma by logDice
 (Rychlý 2008), each with the passages they share and its own passages;
 together means the same passage, not a window of words, and the answer
-says so. A lemma in more than 10,000 passages is read through an evenly
+says so; a passage of more than 80 lemmas (a chapter or a page, as some
+sources cut their text) is left out, since it holds every frequent word
+of the language. A lemma in more than 10,000 passages is read through an evenly
 spread sample, and the answer says that too. `--with LEMMA` opens the
 passages holding both. `nabu keywords` sets one subcorpus against
 another — a language narrowed by century and source, against another
@@ -1013,6 +1028,25 @@ $ bin/nabu search "arma virumque cano"
 $ bin/nabu search "Of Mans First Disobedience" --tier print
 $ bin/nabu search love --count --tier all
 $ bin/nabu concord quidditas --tier print
+```
+
+**Text quality.** Every source states how its text came to be: `edited`
+(an edition, a curated database or an annotated corpus), `transcribed`
+(keyed by hand from the print or the manuscript), `corrected-ocr`,
+`machine-read` (read from the scans by a language model), `raw-ocr` (OCR
+or handwriting recognition as the engine read it) or
+`machine-translated`. A search hit or concordance line from a source
+whose text is not edited carries its label; `nabu show`, `nabu status
+SOURCE` and `nabu list SOURCE` state every source's. `--quality
+edited,transcribed` keeps only the sources of those qualities and
+`--min-quality transcribed` those at that rung or better, on search and
+the concordance alike; the assistant's tools take `quality` and
+`min_quality`, and Nabu Server's Search and Concordance screens offer the
+same choice.
+
+```
+$ bin/nabu search "materia medica" --lang lat --quality edited,transcribed
+$ bin/nabu concord virtus --min-quality corrected-ocr
 ```
 
 Your own material — scanned grammars, offprints, notes against any

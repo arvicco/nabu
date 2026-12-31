@@ -1,0 +1,18 @@
+wiktionary-phi-pro:   # 02-sources row 1006
+  adapter: Nabu::Adapters::WiktionaryPhiPro
+  adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, sea]
+  wired: true   # first sync verified 2026-12-30: 100 entries
+                 # EXPECT 1 dictionary doc → 100 entries / 1,482 reflex rows (17 etymon + 1,465
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # phi-pro split of the 2026-10-30 extraction). Upstream advertises no per-language
+                 # page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Philippine entries (lang_code phi-pro, stored phi-pro): a
+  # Proto-Philippine reconstruction shelf: reconstructed headwords with descendant trees into the
+  # languages of the Philippines (Tagalog, Cebuano, Ilocano, Bikol, Hiligaynon, Kapampangan, Waray
+  # and others). Beside it: the Austronesian Comparative Dictionary (acd) and the
+  # Proto-Malayo-Polynesian shelf (wiktionary-poz-pro). The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

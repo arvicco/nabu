@@ -1,6 +1,7 @@
 arukh:   # 02-sources row 791
   adapter: Nabu::Adapters::Arukh
   adopted: "2026-12-26"
+  text_quality: corrected-ocr   # Hebrew read from scans with the OCR as draft and a print as second witness; English layer LLM-translated
   axes: [hebrew]
   wired: true  # flip after the first real sync is verified
                  # EXPECT 1 dictionary doc → 8,373 heb entries (one per headword

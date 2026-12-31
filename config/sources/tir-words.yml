@@ -1,6 +1,7 @@
 tir-words:
   adapter: Nabu::Adapters::TirWords
   adopted: "2026-12-26"
+  text_quality: edited   # TIR editors' lexicon of Raetic
   axes: [epigraphy, italic]
   wired: true  # first sync verified 2026-12-26: 165 entries
                # (154 Word + 11 Morpheme pages; the "unknown" hub page

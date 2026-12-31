@@ -1,6 +1,7 @@
 mw:
   adapter: Nabu::Adapters::Mw
   adopted: "2026-07-13"
+  text_quality: edited   # Cologne Digital Sanskrit Lexicon XML of Monier-Williams, actively corrected by the project
   axes: [indic]
   # soft edge, not requires: (architecture §5): held-work citations
   # (MwSigla) name urn:nabu:gretil:* documents — they resolve when gretil

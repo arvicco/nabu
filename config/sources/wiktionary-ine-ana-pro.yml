@@ -1,0 +1,18 @@
+wiktionary-ine-ana-pro:   # 02-sources row 1004
+  adapter: Nabu::Adapters::WiktionaryIneAnaPro
+  adopted: "2026-12-30"
+  text_quality: edited   # Wiktionary entries: a born-digital dictionary kept by its editors
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, hittite]
+  wired: true   # first sync verified 2026-12-30: 31 entries
+                 # EXPECT 1 dictionary doc → 31 entries / 112 reflex rows (31 etymon + 81
+                 # descendant), 0 glossless, 0 headwordless skips (dry parse 2026-12-30 of the
+                 # ine-ana-pro split of the 2026-10-30 extraction). Upstream advertises no
+                 # per-language page (below kaikki's listing threshold).
+  # English Wiktionary's Proto-Anatolian entries (lang_code ine-ana-pro, stored ine-ana-pro): a
+  # Proto-Anatolian reconstruction shelf: reconstructed headwords with descendant trees into
+  # Hittite, Palaic, Cuneiform and Hieroglyphic Luwian, Lycian, Lydian and Carian. Beside it: the
+  # Hittite and Luwian shelves (wiktionary-hit, wiktionary-xlu) and the Proto-Indo-European extract
+  # of wiktionary-recon. The WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

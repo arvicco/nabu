@@ -1,6 +1,7 @@
 titus-manichaica:   # 02-sources row 226
   adapter: Nabu::Adapters::TitusManichaica
   adopted: "2026-10-10"
+  text_quality: edited   # TITUS edition: Gippert's data entry corrected by MacKenzie, interlinear transcription
   axes: [etym, iranian]  # the Manichaean Middle Iranian literature (Middle Persian,
                          # Parthian, Sogdian) beside the Pahlavi books on the iranian desk;
                          # etym because the forms feed the comparative shelves.

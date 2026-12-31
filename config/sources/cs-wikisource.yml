@@ -1,6 +1,7 @@
 cs-wikisource:   # P116-3, 02-sources row 239
   adapter: Nabu::Adapters::CsWikisource
   adopted: "2026-10-10"
+  text_quality: transcribed   # Czech Wikisource transcriptions of named print editions
   axes: [slavic]
   wired: true    # First sync verified 2026-10-10: 330 docs / 4,748 passages / 6 skips.
   sync_policy: manual

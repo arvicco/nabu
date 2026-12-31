@@ -1,6 +1,7 @@
 titus-pahlavi:
   adapter: Nabu::Adapters::TitusPahlavi
   adopted: "2026-10-07"
+  text_quality: edited   # TITUS electronic editions crediting their data-entry editors
   axes: [etym, iranian]  # the Middle Iranian stage of the iranian desk (Zoroastrian Middle
                          # Persian, beside the Avestan anchor); etym because the Pahlavi forms
                          # and the Zand's Avestan-to-Pahlavi glossing feed the comparative shelves.

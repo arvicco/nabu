@@ -1,6 +1,7 @@
 old-nubian-ud:
   adapter: Nabu::Adapters::OldNubianUd
   adopted: "2026-10-14"
+  text_quality: edited   # hand-built UD treebank of Old Nubian with edition's lacunae marks
   axes: [africa]
   wired: true    # first sync 2026-10-14: 1 document / 124 passages — the expected
                  # counts exactly, eyeballed (lacunae verbatim, translations riding)

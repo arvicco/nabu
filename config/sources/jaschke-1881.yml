@@ -1,6 +1,7 @@
 jaschke-1881:   # P150-A, 02-sources row 314
   adapter: Nabu::Adapters::Jaschke1881
   adopted: "2026-10-29"
+  text_quality: raw-ocr   # no text held: page-image records of the IA scan only; the archive's OCR is rejected as unusable
   axes: [tibetan]
   wired: true    # first sync 2026-10-29 on census (696 docs / 6 binding
                    # leaves skipped / 706 images reconciled); p1 + leaf3

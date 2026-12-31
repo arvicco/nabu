@@ -1,6 +1,7 @@
 iospe:   # 02-sources row 970
   adapter: Nabu::Adapters::Iospe
   adopted: "2026-12-28"
+  text_quality: edited   # IOSPE3 EpiDoc edition of Black Sea inscriptions with translations
   axes: [epigraphy, classical]
   siblings: ["-en", "-ru", "-uk"]  # record ids are <vol>.<n>[a-z] (2.1.1.15) — never these tails
   translations: true  # the -en/-ru/-uk translation siblings (English on 913 records, Russian 933)

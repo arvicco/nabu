@@ -1,6 +1,7 @@
 ben-yehuda:   # 02-sources row 426
   adapter: Nabu::Adapters::BenYehuda
   adopted: "2026-11-18"
+  text_quality: transcribed   # Project Ben-Yehuda volunteer-transcribed Hebrew literature
   axes: [hebrew]
   wired: true    # first sync verified 2026-11-18, EXACTLY the dump census at the pin:
                  # +6,043 docs / 171,359 passages / 0 errored, 20,412 out-of-band

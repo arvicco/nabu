@@ -1,6 +1,7 @@
 oedt:
   adapter: Nabu::Adapters::Oedt
   adopted: "2026-12-25"
+  text_quality: edited   # treebank with hand-checked lemmas, POS and syntax plus translations
   axes: [germanic]
   wired: true   # first sync verified 2026-12-25: 9 documents / 2,813 passages
                 # (2,807 sentences less identical repeats), 54,448 gold-lemma tokens.

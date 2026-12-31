@@ -1,6 +1,7 @@
 grand-tour:   # P155, 02-sources row 369
   adapter: Nabu::Adapters::GrandTour
   adopted: "2026-11-03"
+  text_quality: corrected-ocr   # Transkribus HTR of travel manuscripts, checked by hand line by line
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 4 docs / 515 passages, 29 rule skips
                  # zip (1.6 MB) read by HTTP Range: 32 files kept, the shipped .git/

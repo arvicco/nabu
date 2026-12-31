@@ -55,7 +55,12 @@ fillers, circa strings with nothing firmer behind them. An interval is
 always a real range — no fake midpoints. Documents whose range spans
 several centuries are bucketed by their **earliest** bound below
 ({{ site.data.dates.multi_century_display }} such documents — the
-announced bias, not a hidden one).
+announced bias, not a hidden one). The counts of a word by century
+(`nabu vocab --by-century`, the concordance and the server's *By
+century* table) are stricter: a range over two centuries, and a
+fragment collection or doubtful work dated only by its author's era,
+count there in no century but in a row of their own, *not placed in a
+century*.
 
 ### The centuries
 

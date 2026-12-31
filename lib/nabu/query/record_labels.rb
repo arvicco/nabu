@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 require_relative "date_basis"
+require_relative "line_century"
 require_relative "../timeline"
 require_relative "../place_roles"
 require_relative "../languages"
 require_relative "../lects"
+require_relative "../text_quality"
 
 module Nabu
   module Query
@@ -53,9 +55,13 @@ module Nabu
       # const: the classes that date a work across its editions.
       WORK_CLASSES = [DateBasis::COMPOSITION, DateBasis::LIFETIME].freeze
 
-      def initialize(catalog:, lects: nil, branching_family_size: BRANCHING_FAMILY_SIZE)
+      # +qualities+: { source slug => text-quality label } (the registry's,
+      # TierList#text_qualities, handed in — this layer reads no registry
+      # of its own); nil leaves the quality fact out.
+      def initialize(catalog:, lects: nil, branching_family_size: BRANCHING_FAMILY_SIZE, qualities: nil)
         @catalog = catalog
         @lects = lects
+        @qualities = qualities
         @branching_family_size = branching_family_size
         @languages = Languages.new(catalog: catalog)
         @names = {}
@@ -145,8 +151,23 @@ module Nabu
         dates(document_ids).each { |id, date| facts[id][:date] = date }
         facets(document_ids).each { |id, row| facts[id].merge!(row) }
         places(document_ids).each { |id, place| facts[id][:place] = place }
+        text_qualities(document_ids).each { |id, quality| facts[id][:text_quality] = quality }
         facts.default_proc = nil
         facts
+      end
+
+      # { document id => its source's text-quality label } — every label
+      # but edited (Nabu::TextQuality.tag: ordinary text carries none);
+      # {} without +qualities+. One keyed read.
+      def text_qualities(document_ids)
+        return {} if @qualities.nil? || @qualities.values.none? { |value| TextQuality.tag(value) }
+
+        @catalog[:documents].join(:sources, id: :source_id).where(Sequel[:documents][:id] => document_ids)
+                            .select_map([Sequel[:documents][:id], Sequel[:sources][:slug]])
+                            .each_with_object({}) do |(id, slug), held|
+          tag = TextQuality.tag(@qualities[slug])
+          held[id] = tag if tag
+        end
       end
 
       # { dictionary slug => the shelf's own lect } for the shelves in
@@ -186,6 +207,7 @@ module Nabu
         parts << facts[:kind] if facts[:kind]
         parts << facts[:place] if facts[:place]
         parts << license_class if license_class
+        parts << facts[:text_quality] if facts[:text_quality]
         parts.compact.reject { |part| part.to_s.empty? }.join(" · ")
       end
 
@@ -275,7 +297,9 @@ module Nabu
       # and a sort: "date" page prints: document grain, a bound held,
       # composition before artifact before attributed before edition before
       # a silver estimate, then the earliest, then the row id); its century
-      # is that row's midpoint (DateBasis.century) — not the lemma card's
+      # is that row's midpoint (DateBasis.century), or "not placed in a
+      # century" for a document the count by century places in none
+      # (LineCentury.of, Store::CenturyPlacement) — not the lemma card's
       # envelope, which reads the whole timeline. The signed bounds ride
       # beside the span (not_before/not_after, negative = BCE, each present
       # when held) for a reader that computes with the years; and when the
@@ -289,6 +313,9 @@ module Nabu
       # (`by_work` true) and the print year rides as `edition`. A
       # translation is never dated by its work. `basis_label` is what a
       # reader is shown for the class (DateBasis.label).
+      # The documents the count by century places in none, read once.
+      def unplaced_ids = @unplaced_ids ||= Store::CenturyPlacement.unplaced_ids(@catalog)
+
       def dates(document_ids)
         primary = DateBasis.primary_rows(@catalog, document_ids)
         printed = document_ids.reject { |id| primary[id] && primary[id][:date_class] != DateBasis::EDITION }
@@ -299,7 +326,8 @@ module Nabu
           klass = row[:date_class] || DateBasis::ARTIFACT
           date = { span: Timeline.format_span(row[:not_before], row[:not_after]), basis: klass,
                    basis_label: DateBasis.label(klass),
-                   century: Timeline.century_label(DateBasis.century(row[:not_before], row[:not_after])) }
+                   century: LineCentury.label(LineCentury.of(row[:not_before], row[:not_after],
+                                                             document_id: id, unplaced: unplaced_ids)) }
           date[:not_before] = row[:not_before] if row[:not_before]
           date[:not_after] = row[:not_after] if row[:not_after]
           date[:edition] = editions[id] if editions[id]

@@ -1,6 +1,7 @@
 skd:   # 02-sources row 509
   adapter: Nabu::Adapters::Skd
   adopted: "2026-12-12"
+  text_quality: edited   # Cologne CDSL digitisation (Sanskrit Library, Malten) of the 1886 edition, marked-up XML
   axes: [indic]
   wired: true    # first sync verified 2026-12-12
                  # EXPECT 1 dictionary doc → 42,531 san entries, 0 errored,

@@ -1,6 +1,7 @@
 pvl-collation:   # 02-sources row 605
   adapter: Nabu::Adapters::PvlCollation
   adopted: "2026-12-21"
+  text_quality: edited   # Birnbaum's interlinear collation of Ostrowski's edition; diplomatic manuscript transcriptions under editorial control
   axes: [slavic]
   wired: true   # first sync verified 2026-12-21: 13 documents / 76,923 passages
   sync_policy: manual   # the repository is frozen (last push 2017-12-11); the fetch pins commit 9da3132

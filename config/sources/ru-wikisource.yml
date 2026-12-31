@@ -1,6 +1,7 @@
 ru-wikisource:   # P116-3, 02-sources row 240
   adapter: Nabu::Adapters::RuWikisource
   adopted: "2026-10-10"
+  text_quality: transcribed   # Russian Wikisource transcriptions keyed from named public-domain print editions
   axes: [slavic]
   wired: true    # First sync verified 2026-10-10: 12 docs / 429 passages / 60 skips (31 edition-tainted).
   sync_policy: manual

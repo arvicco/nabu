@@ -1,6 +1,7 @@
 latin-wordnet-circse:
   adapter: Nabu::Adapters::LatinWordnetCircse
   adopted: "2026-12-13"
+  text_quality: edited   # Latin WordNet revision with senses checked by hand against Princeton WordNet
   axes: [classical]
   wired: true    # first sync verified 2026-12-13. until the first sync is verified.
                  # EXPECT 1 dictionary doc → 15,295 entries (14,913 on a LiLa

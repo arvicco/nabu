@@ -3,6 +3,7 @@
 edrdg:
   adapter: Nabu::Adapters::Edrdg
   adopted: "2026-07-19"
+  text_quality: edited   # JMdict: born-digital Japanese-English dictionary maintained by the EDRDG editors
   group: signs  # P68-4: the sign-restore sweep (nabu enable signs && nabu sync signs)
   axes: [japonic]
   wired: true   # flipped 2026-07-20 (owner order, post-P34 gate: P32+P33 sources on)

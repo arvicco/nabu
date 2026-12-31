@@ -1,6 +1,7 @@
 hachidaishu:
   adapter: Nabu::Adapters::Hachidaishu
   adopted: "2026-12-24"
+  text_quality: edited   # Yamamoto and Hodoscek's dataset: poems segmented and annotated by hand
   cjk_index: true   # the CJK bigram substring lane, as for the held waka
   axes: [japonic]
   wired: true   # flipped 2026-12-24 after the verified first sync: LOADED

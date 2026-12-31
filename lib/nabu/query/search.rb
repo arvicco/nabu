@@ -18,6 +18,7 @@ require_relative "tibetan_romanization"
 require_relative "lect_filter"
 require_relative "stored_snippet"
 require_relative "term_frequency"
+require_relative "bm25_replay"
 require_relative "language_aliases"
 require_relative "consonant_exact"
 
@@ -317,6 +318,10 @@ module Nabu
       # The whole-window bound (WHOLE_WINDOW), settable: a fixture corpus
       # is far under it, so the filtered walk's own tests lower it.
       attr_writer :whole_window_cap
+
+      # A Query::Bm25Replay of the caller's (the tests' seam: a floor of 0
+      # scores every plain query here).
+      attr_writer :bm25_replay
 
       def whole_window_cap = @whole_window_cap || WHOLE_WINDOW
 
@@ -883,7 +888,7 @@ module Nabu
                                    meter: meter, meter_pattern: meter_pattern,
                                    script: script_code(script), within: within_spec(within),
                                    date_basis: Nabu::Query::DateBasis.parse(date_basis),
-                                   **lect_filter(lect), **(@tier_scope&.filters || {}))
+                                   **lect_filter(lect), **scope_filters)
                   .order(Sequel[:passages][:id])
                   .select(*catalog_columns)
         dataset = dataset.where(Sequel[:documents][:id] => place_document_set(place)) if place
@@ -1182,7 +1187,15 @@ module Nabu
           facets: facets, source: source, sources: sources, loans: loans,
           meter: meter, meter_pattern: meter_pattern,
           script: script_code(script), within: within_spec(within),
-          date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect), @tier_scope&.filters || {})
+          date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect), scope_filters)
+      end
+
+      # The tier's catalogue filter and the reader's text-quality
+      # restriction riding with it (TierScope::Scope#quality).
+      def scope_filters
+        return {} unless @tier_scope
+
+        @tier_scope.filters.merge(@tier_scope.quality_filters)
       end
 
       # The Buckwalter shelves: their search form is the Arabic the stored
@@ -1311,7 +1324,8 @@ module Nabu
                  cjk_merged_hits(cjk, variants, inner_limit: inner_limit, urn: urn,
                                                 index_match: index_match)
                elsif ranked
-                 (words_ranked_hits(variants, inner_limit: inner_limit, index_match: index_match) unless urn) ||
+                 (unseen_matches(variants, filters, index_match: index_match, limit: inner_limit) unless urn) ||
+                   (words_ranked_hits(variants, inner_limit: inner_limit, index_match: index_match) unless urn) ||
                    fts_hits_with_literal_fallback(variants, inner_limit: inner_limit, urn: urn,
                                                             ranked: true, index_match: index_match)
                else
@@ -1400,6 +1414,33 @@ module Nabu
         return [] if ids.empty?
 
         ranked_over(variants, ids, inner_limit).map { |id| { passage_id: id } }
+      end
+
+      # The ranked window when no match is seen: the query's matches, at
+      # most WHOLE_WINDOW of them, read in corpus order and every one left
+      # out by the catalog-side +filters+ — the window's first +limit+
+      # (as many as the ranked window would hold; none of them is shown,
+      # so their order is nobody's). nil when a match is seen, when there
+      # are more, or with no catalog-side filter: the window is ranked.
+      # bm25 counts the holders of every word of its MATCH: "of" (16
+      # million holders on the live index, 2026-12-30) was 2.1 s of the
+      # 2.9 s answer to "Of Mans First Disobedience" in the core library,
+      # whose 1,281 matches are all in the printed books.
+      def unseen_matches(variants, filters, index_match:, limit:)
+        return nil unless filters_active?(filters)
+
+        ids = match_ids(variants, index_match, limit: WHOLE_WINDOW + 1)
+        return nil if ids.size > WHOLE_WINDOW || seen_any?(ids, filters)
+
+        ids.first(limit).map { |id| { passage_id: id } }
+      end
+
+      # Does the catalog keep any of +ids+ under +filters+ (#visible_head's
+      # reading, ID_SLICE at a time)?
+      def seen_any?(ids, filters)
+        ids.each_slice(ID_SLICE).any? do |slice|
+          !id_probe(slice, **filters).get(Sequel[:passages][:id]).nil?
+        end
       end
 
       # +ids+ in the index's bm25 order for +variants+ alone, at most
@@ -1629,7 +1670,7 @@ module Nabu
 
       def filters_active?(filters)
         %i[lang license from to place source loans meter meter_pattern lect_pairs lect_target
-           script within date_basis exclude_sources only_sources].any? { |key| filters[key] } ||
+           script within date_basis exclude_sources only_sources exclude_quality].any? { |key| filters[key] } ||
           (filters[:facets] || {}).any? || Array(filters[:sources]).any?
       end
 
@@ -2172,6 +2213,11 @@ module Nabu
       # user expression — the user's own syntax stays intact inside its
       # parentheses, on the literal-fallback retry too.
       def fts_hits(match, inner_limit:, offset: 0, urn: nil, ranked: true, index_match: nil)
+        if ranked && urn.nil? && index_match.nil? && rowid_is_passage_id? &&
+           (ids = bm25_replay.ranked_ids(match, limit: inner_limit, offset: offset))
+          return ids.map { |id| { passage_id: id } }
+        end
+
         match = "(#{match}) AND #{index_match}" if index_match
         dataset = @fulltext[Store::Indexer::TABLE]
                   .where(Sequel.lit("passages_fts MATCH ?", match))
@@ -2182,6 +2228,13 @@ module Nabu
           .limit(inner_limit)
           .offset(offset)
           .all
+      end
+
+      # The index's bm25 order computed here for a query of common words
+      # and few matches (Query::Bm25Replay — the same order; nil leaves the
+      # rank to the index). One per searcher, sharing its word counts.
+      def bm25_replay
+        @bm25_replay ||= Bm25Replay.new(catalog: @catalog, fulltext: @fulltext, term_frequency: @term_frequency)
       end
 
       # -- the CJK bigram lane (P93-3) ------------------------------

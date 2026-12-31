@@ -64,6 +64,23 @@ module Nabu
     # under its upstream name (TOKEN_FEATURES — the transliteration
     # g_word/g_cons, lex, gloss, the morphology, the morpheme pairs).
     #
+    # == The lemma key
+    #
+    # Each token's "lemma" is its ETCBC lexeme (lex, given ONLY in the ETCBC
+    # transcription: ">LH" for ܐܠܗܐ) in Syriac script, through upstream's
+    # own letter correspondence (ETCBC_SYRIAC — g_cons beside g_cons_utf8,
+    # proven letter for letter against every word of the fixture), the "="
+    # homograph mark stripped (the bhsa coarseness); a lexeme holding a
+    # letter outside the table gets no lemma, never a guess. The default
+    # lemma spec reads it, so `search --lemma ܐܠܗ` finds the word. ETCBC's
+    # lexeme is the bare consonantal stem: ܐܠܗ, not the emphatic ܐܠܗܐ a
+    # dictionary heads (a lemma search for ܐܠܗܐ answers with the form-of
+    # line naming ܐܠܗ). The suffix pronouns are lexemes of their own (ls
+    # "sffx": H, HWN, K …) and collide with no free word's lexeme (censused
+    # over tf/0.92, 2026-12-30), so they keep their lemmas. Written here at
+    # parse time rather than registered in Nabu::LemmaKeys so the rule sits
+    # in this source's own code: an edit re-derives this source alone.
+    #
     # == Census (verified against otype.tf at the pin, 2026-11-02)
     #
     # 407,319 words / 31 books / 807 chapters / 18,132 verses. Expected
@@ -100,6 +117,34 @@ module Nabu
         g_word g_cons lex gloss sp vs vt ps gn nu st vo ls vpm
         g_lex g_emf emf g_nme nme g_pfm pfm g_pfx pfx g_vbe vbe g_vbs vbs
       ].freeze
+
+      # The ETCBC Syriac transcription, letter for letter, as upstream spells
+      # each word both ways (g_cons, g_cons_utf8; tf/0.92).
+      ETCBC_SYRIAC = {
+        ">" => "ܐ", "B" => "ܒ", "G" => "ܓ", "D" => "ܕ", "H" => "ܗ", "W" => "ܘ", "Z" => "ܙ", "X" => "ܚ",
+        "V" => "ܛ", "J" => "ܝ", "K" => "ܟ", "L" => "ܠ", "M" => "ܡ", "N" => "ܢ", "S" => "ܣ", "<" => "ܥ",
+        "P" => "ܦ", "Y" => "ܨ", "Q" => "ܩ", "R" => "ܪ", "C" => "ܫ", "T" => "ܬ"
+      }.freeze
+
+      # The "=" marks that number ETCBC homographs (<RD=).
+      HOMOGRAPH_MARK = /=+\z/
+
+      # +transcribed+ (an ETCBC Syriac transcription) in Syriac script; nil
+      # when it holds a letter outside the table (no guessed spelling).
+      def self.syriac_spelling(transcribed)
+        letters = transcribed.to_s.chars.map { |char| ETCBC_SYRIAC[char] }
+        letters.include?(nil) ? nil : letters.join
+      end
+
+      # A token's lemma key: its lexeme +lex+ in Syriac script, the
+      # homograph mark stripped; nil when there is nothing honest to write.
+      def self.syriac_lexeme(lex)
+        stem = lex.to_s.strip.sub(HOMOGRAPH_MARK, "")
+        return nil if stem.empty?
+
+        spelled = syriac_spelling(stem)
+        spelled && Nabu::Normalize.nfc(spelled)
+      end
 
       # The README's own text list ("## Texts"), grouped as it groups them.
       CORPORA = {
@@ -212,6 +257,8 @@ module Nabu
           value = corpus.value(name, slot)
           token[name] = value unless value.nil?
         end
+        lemma = self.class.syriac_lexeme(token["lex"])
+        token["lemma"] = lemma if lemma
         token
       end
 

@@ -1,6 +1,7 @@
 sii-clean:   # P122-3, 02-sources row 267
   adapter: Nabu::Adapters::SiiClean
   adopted: "2026-10-12"
+  text_quality: edited   # South Indian Inscriptions re-keyed as EpiDoc by the DHARMA project
   axes: [indic, epigraphy]
   wired: true    # first sync 2026-10-13 (589 docs); WIDENED sync verified 2026-10-21:
                  # 18,490 docs / 314,882 passages, 2,059 honest quarantines (the lane census exactly)

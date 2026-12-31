@@ -1,6 +1,7 @@
 agricola:
   adapter: Nabu::Adapters::Agricola
   adopted: "2026-12-23"
+  text_quality: edited   # Agricola's works annotated word by word by hand (University of Turku); text keyed in the VKS corpus
   # baltic: the desk that holds Finnish today, beside vks (which holds the
   # same text unannotated); the Uralic desk takes it when that axis is minted.
   axes: [baltic, uralic]

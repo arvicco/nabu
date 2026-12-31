@@ -1,6 +1,7 @@
 ntvmr:   # 02-sources row 437
   adapter: Nabu::Adapters::Ntvmr
   adopted: "2026-11-23"
+  text_quality: edited   # INTF published transcriptions of NT manuscripts behind the Editio Critica Maior
   axes: [biblical]
   wired: false   # the crawl is SUSPENDED by declaration (Ntvmr::TRANSCRIPT_CRAWL):
                  # robots.txt disallows /community/vmr/api/ — the Liste and transcript/get

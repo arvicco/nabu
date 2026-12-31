@@ -24,6 +24,40 @@ module MCP
       end
     end
 
+    # A lemmatizer's spellings (silver) can outnumber the verified ones —
+    # its errors among them (feruet is ferveo's, ferit ferio's). The
+    # spellings verified annotation attests come first, with their verified
+    # passages, then the others by their passages.
+    def test_the_verified_spellings_come_before_the_lemmatizers
+      with_corpus(seeder: :seed_tiers, tiers: { "auto" => "silver" }) do |tools|
+        body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
+        forms = body.fetch("forms")
+        assert_equal(%w[tulit latum feruet ferit], forms.map { |row| row.fetch("form") })
+        assert_equal([2, 1, nil, nil], forms.map { |row| row["gold_passages"] })
+        assert_equal [3, 1, 4, 3], forms.map { |row| row.fetch("passages") }, "every tier counted"
+        assert_match(/verified annotation/, body.fetch("forms_note"))
+      end
+    end
+
+    # A suppletive verb's stems all stand on the first page, whatever
+    # their rank among the commonest stem's endings: each stem the
+    # verified passages attest (by the spellings' first three letters)
+    # leads with its commonest spelling, the stems by their verified
+    # passages; then every verified spelling by its verified passages;
+    # then the lemmatizer's alone. A stem of a single verified passage
+    # does not lead.
+    def test_each_verified_stem_leads_with_its_commonest_spelling
+      with_corpus(seeder: :seed_paradigm, tiers: { "auto" => "silver" }) do |tools|
+        body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
+        forms = body.fetch("forms")
+        assert_equal(%w[fert latum tulit ferunt ferre ferat fx feruet], forms.map { |row| row.fetch("form") })
+        assert_equal([6, 2, 2, 5, 4, 3, 1, nil], forms.map { |row| row["gold_passages"] })
+        assert_equal([16, 2, 2, 5, 4, 3, 1, 7], forms.map { |row| row.fetch("passages") })
+        assert_equal [8, 7, 3], body.values_at("forms_total", "forms_gold", "forms_stems")
+        assert_match(/stem/, body.fetch("forms_note"))
+      end
+    end
+
     def test_the_dictionaries_holding_it_are_named_and_held_out_shelves_left_out
       with_corpus do |tools|
         body = payload(tools.call("nabu_lemma", { "lemma" => "fero", "language" => "lat" }))
@@ -125,16 +159,16 @@ module MCP
 
     def payload(result) = JSON.parse(result[:content].fetch(0).fetch(:text))
 
-    def with_corpus
+    def with_corpus(seeder: :seed, tiers: {})
       Dir.mktmpdir("nabu-lemma-page") do |root|
         catalog_path = File.join(root, "catalog.sqlite3")
         fulltext_path = File.join(root, "fulltext.sqlite3")
         catalog = Nabu::Store.connect(catalog_path)
         Nabu::Store.migrate!(catalog)
         Nabu::Store.setup!(catalog)
-        seed(catalog)
+        send(seeder, catalog)
         fulltext = Nabu::Store.connect_fulltext(fulltext_path)
-        Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext)
+        Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, lemma_tiers: tiers)
         Nabu::Query::LemmaFormIndex.ensure!(fulltext)
         Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: fulltext_path)
         yield Nabu::MCP::Tools.new(catalog: catalog, fulltext: fulltext, lects: LabelRegistry.lects), catalog
@@ -164,6 +198,34 @@ module MCP
       secret = Nabu::Store::Dictionary.create(source_id: closed.id, slug: "secret-lexicon", title: "Secret",
                                               language: "lat")
       entry(secret, "fero", "hidden")
+    end
+
+    # fero verified (gold) as tulit in three passages and latum in one, and
+    # proposed by a lemmatizer (silver) for feruet in four, ferit in three
+    # and tulit in one.
+    def seed_tiers(catalog)
+      open = Nabu::Store::Source.create(slug: "proiel", name: "PROIEL", adapter_class: "X", license_class: "open")
+      auto = Nabu::Store::Source.create(slug: "auto", name: "Auto", adapter_class: "X", license_class: "open")
+      verified = document(open, "urn:t:verified", catalog: catalog, from: 50, to: 90)
+      [%w[fero tulit], %w[fero tulit], %w[fero latum]].each_with_index { |pair, i| passage(verified, i + 1, [pair]) }
+      proposed = document(auto, "urn:a:proposed", catalog: catalog, from: 900, to: 950)
+      pairs = ([%w[fero feruet]] * 4) + ([%w[fero ferit]] * 3)
+      pairs.each_with_index { |pair, i| passage(proposed, i + 1, [pair]) }
+      passage(proposed, 8, [%w[fero tulit]])
+    end
+
+    # fero verified as fert, ferunt, ferre, ferat (the present stem),
+    # tulit and latum (the suppletive perfect and supine) and once as a
+    # stray fx; a lemmatizer adds feruet and ten more fert.
+    def seed_paradigm(catalog)
+      open = Nabu::Store::Source.create(slug: "proiel", name: "PROIEL", adapter_class: "X", license_class: "open")
+      auto = Nabu::Store::Source.create(slug: "auto", name: "Auto", adapter_class: "X", license_class: "open")
+      verified = document(open, "urn:t:verified", catalog: catalog, from: 50, to: 90)
+      counts = { "fert" => 6, "ferunt" => 5, "ferre" => 4, "ferat" => 3, "tulit" => 2, "latum" => 2, "fx" => 1 }
+      forms = counts.flat_map { |form, n| [form] * n }
+      forms.each_with_index { |form, i| passage(verified, i + 1, [["fero", form]]) }
+      proposed = document(auto, "urn:a:proposed", catalog: catalog, from: 900, to: 950)
+      (([%w[fero feruet]] * 7) + ([%w[fero fert]] * 10)).each_with_index { |pair, i| passage(proposed, i + 1, [pair]) }
     end
 
     def document(source, urn, catalog:, from:, to:)

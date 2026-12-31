@@ -44,6 +44,25 @@ module Nabu
     # f_xy by the share read; the answer names both numbers. A missing
     # lemma index or frequency table is a +status+, never a scan.
     #
+    # == A chapter is not a context: the long passage left out
+    #
+    # Some sources cut their text by chapter or page, and once their
+    # machine lemmas were indexed (the Latin projection, 2026-12-30: 81
+    # million rows over 2.9 million passages, Corpus Corporum's averaging
+    # 2,300 characters) a passage could hold two hundred lemmas — every
+    # frequent word of the language. Beside a common node those words then
+    # outranked its true company: res stood with quod, ipse, sed, possum at
+    # logDice 12.1 and publicus at row 105, though res publica is the
+    # noun's commonest phrase (Lewis and Short II.K); read over passages of
+    # at most 80 lemmas, publicus ranks first, with causa in the twenty. So
+    # a passage carrying more than LONG_PASSAGE distinct lemmas (of the
+    # tiers and languages read) is left out of "together" and of the
+    # node's count f_x (estimated from the share of the read passages
+    # kept); f_y stays the collocate's passages in the whole language, as
+    # the precompiled table counts them. The answer names how many of the
+    # passages read it left out. Measured beside it: λόγος keeps λέγω and
+    # ἔχω among its twenty, Ἀχιλλεύς ὠκύς.
+    #
     # == Opening the lines
     #
     # #lines lists the passages carrying both lemmas (the node's passages
@@ -57,6 +76,8 @@ module Nabu
       DEFAULT_LIMIT = 20
       # const: the default floor on passages together — a reading choice, not a corpus claim
       DEFAULT_MIN = 5
+      # const: the most lemmas a passage may carry and still count as a context — a long sentence, not a chapter
+      LONG_PASSAGE = 80
       # const: logDice's additive constant (Rychlý 2008), part of the measure's definition
       LOG_DICE_BASE = 14
       # const: the tiers a reading counts by default — equivalence keys are never attestation
@@ -68,10 +89,12 @@ module Nabu
       Row = Data.define(:lemma, :key, :together, :frequency, :log_dice)
 
       # +status+ :ok | :no_index (no lemma index) | :no_frequencies (the
-      # index predates its frequency table) | :unattested.
+      # index predates its frequency table) | :unattested. +left_out+: the
+      # passages read that carry more than +long_passage+ lemmas (class
+      # note), counted in none of the three numbers but f_y.
       Result = Data.define(:status, :node, :language, :tiers, :node_passages, :read_passages, :min, :rows,
-                           :seconds, :left, :right) do
-        def initialize(left: nil, right: nil, **) = super
+                           :seconds, :left, :right, :left_out, :long_passage) do
+        def initialize(left: nil, right: nil, left_out: 0, long_passage: nil, **) = super
         def sampled? = read_passages < node_passages
         def window? = !left.nil?
       end
@@ -83,10 +106,11 @@ module Nabu
       Line = Data.define(:urn, :language, :text, :source, :license_class)
       Lines = Data.define(:status, :node, :partner, :language, :total, :lines)
 
-      def initialize(catalog:, fulltext:, read_ceiling: READ_CEILING)
+      def initialize(catalog:, fulltext:, read_ceiling: READ_CEILING, long_passage: LONG_PASSAGE)
         @catalog = catalog
         @fulltext = fulltext
         @read_ceiling = read_ceiling
+        @long_passage = long_passage
       end
 
       # +left+/+right+ (words before and after; nil = the whole passage):
@@ -98,6 +122,7 @@ module Nabu
         started = clock
         @left = left
         @right = right
+        @left_out = 0
         tiers = tier ? [tier] : READ_TIERS
         empty = ->(status) { result(status, lemma, language, tiers, 0, 0, min, [], started) }
         return empty.call(:no_index) unless lemma_index?
@@ -110,7 +135,9 @@ module Nabu
 
         read = sample(ids, left ? [WINDOW_CEILING, @read_ceiling].min : @read_ceiling)
         together = left ? window_co_occurrences(read, keys, language) : co_occurrences(read, keys, languages, tiers)
-        rows = rank(together, keys, languages, tiers, node: ids.size, read: read.size, min: min).first(limit)
+        kept = read.size - @left_out
+        rows = rank(together, keys, languages, tiers, node: ids.size, read: read.size, kept: kept, min: min)
+               .first(limit)
         result(:ok, lemma, language, tiers, ids.size, read.size, min, spell(rows, languages), started)
       end
 
@@ -134,7 +161,8 @@ module Nabu
 
       def result(status, lemma, language, tiers, node, read, min, rows, started)
         Result.new(status: status, node: lemma, language: language, tiers: tiers, node_passages: node,
-                   read_passages: read, min: min, rows: rows, seconds: clock - started, left: @left, right: @right)
+                   read_passages: read, min: min, rows: rows, seconds: clock - started, left: @left, right: @right,
+                   left_out: @left_out, long_passage: (@long_passage unless @left))
       end
 
       def lemma_index?
@@ -210,10 +238,15 @@ module Nabu
       # { folded key => passages together } over the passages read: each
       # slice grouped on the passage index alone, language and tier kept
       # here (the planner note on #node_ids). One index row is one lemma in
-      # one passage, so a group's row count is its passages.
+      # one passage, so a group's row count is its passages. A passage
+      # carrying more than the cap of lemmas is left out (class note) and
+      # counted into @left_out.
       def co_occurrences(ids, keys, languages, tiers)
         counts = Hash.new(0)
         ids.each_slice(SLICE) do |slice|
+          slice = short_passages(slice, languages, tiers)
+          next if slice.empty?
+
           lemma_table.where(passage_id: slice)
                      .group(:lemma_folded, :language, :tier)
                      .select(:lemma_folded, :language, :tier, Sequel.function(:count).*.as(:together))
@@ -227,21 +260,40 @@ module Nabu
         counts
       end
 
+      # The passages of +slice+ carrying at most the cap of lemmas of the
+      # languages and tiers read (one grouped read on the passage index).
+      def short_passages(slice, languages, tiers)
+        sizes = Hash.new(0)
+        lemma_table.where(passage_id: slice).group(:passage_id, :language, :tier)
+                   .select(:passage_id, :language, :tier, Sequel.function(:count).*.as(:lemmas))
+                   .each do |row|
+                     next unless languages.include?(row[:language]) && tiers.include?(row[:tier])
+
+                     sizes[row[:passage_id]] += row[:lemmas]
+                   end
+        short = slice.select { |id| sizes[id] <= @long_passage }
+        @left_out += slice.size - short.size
+        short
+      end
+
       # A collocate is a word other than the node: a punctuation lemma (",",
       # "·") carries no letter or digit — the Indexer's running-word rule.
       def collocate?(key, keys)
         !keys.include?(key) && Store::Indexer::WORD_LEMMA.match?(key)
       end
 
-      def rank(together, _keys, languages, tiers, node:, read:, min:)
+      # f_xy scales by the share read; f_x is the node's passages kept
+      # (all of them, less the long ones' estimated share).
+      def rank(together, _keys, languages, tiers, node:, read:, kept:, min:)
         candidates = together.select { |_, count| count >= min }
         frequencies = frequencies(candidates.keys, languages, tiers)
         scale = node.to_f / read
+        counted = node * kept.to_f / read
         rows = candidates.map do |key, count|
           frequency = [frequencies.fetch(key, 0), count].max
-          estimate = [count * scale, node, frequency].min
+          estimate = [count * scale, counted, frequency].min
           Row.new(lemma: key, key: key, together: count, frequency: frequency,
-                  log_dice: LOG_DICE_BASE + Math.log2(2 * estimate / (node + frequency)))
+                  log_dice: LOG_DICE_BASE + Math.log2(2 * estimate / (counted + frequency)))
         end
         rows.sort_by { |row| [-row.log_dice, -row.together, row.key] }
       end

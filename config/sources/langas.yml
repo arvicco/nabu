@@ -1,6 +1,7 @@
 langas:
   adapter: Nabu::Adapters::Langas
   adopted: "2026-12-25"
+  text_quality: edited   # scholarly corpus: period spelling, normalised transliteration and translations per segment
   # americas: the first Classical Quechua, Old Guaraní and Tupi text held.
   axes: [americas]
   wired: true   # first sync verified 2026-12-25: 116 documents / 43,413 passages (1 quarantined)

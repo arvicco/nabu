@@ -32,7 +32,8 @@ module Nabu
 
       # The document filters nabu_concord shares with nabu_search — the
       # same argument schema, the same resolution helpers and refusals.
-      CONCORD_FILTER_ARGS = %i[source axis tier from to century date_basis place script kind facets lect loans].freeze
+      CONCORD_FILTER_ARGS = %i[source axis tier quality min_quality from to century date_basis place script kind facets
+                               lect loans].freeze
 
       # The filters the per-century view composes with (Query::Century).
       BY_CENTURY_FILTERS = %w[lang license from to century place].freeze
@@ -42,6 +43,8 @@ module Nabu
 
       BY_CENTURY_RATE_NOTES = {
         unbuilt: "no rate per million: the word counts per century are not built in this library yet",
+        earlier: "no rate per million: the word counts per century were made under the earlier dating rule " \
+                 "(every range in its earliest century) and are counted again with the next refresh",
         phrase: "no rate per million: it is given for one word or one prefix (word*), not a phrase",
         place: "no rate per million under a place filter: the words are not counted by place"
       }.freeze
@@ -350,8 +353,13 @@ module Nabu
       # count, most first; centuries in time order, the undated (nil) last.
       def concord_counts(page)
         counts = page.counts or return nil
-        centuries = counts[:century].sort_by { |index, _n| [index.nil? ? 1 : 0, index || 0] }.map do |index, n|
-          { century: index && Nabu::Timeline.century_label(index), passages: n }
+        # centuries in time order, then the lines of documents placed in no
+        # century (Store::CenturyPlacement::UNPLACED), then the undated
+        last = Store::CenturyPlacement::UNPLACED
+        rank = { nil => 2, last => 1 }
+        order = ->(index) { [rank.fetch(index, 0), index || 0] }
+        centuries = counts[:century].sort_by { |index, _n| order.call(index) }.map do |index, n|
+          { century: Query::LineCentury.label(index), passages: n }
         end
         { over: counts[:over], complete: page.complete, language: concord_by_count(counts[:language], :language),
           century: centuries, source: concord_by_count(counts[:source], :source) }
@@ -404,16 +412,27 @@ module Nabu
 
       def by_century_payload(result)
         rated = result.rate == :given
-        centuries = result.buckets.map do |bucket|
-          row = { century: bucket.label, documents: bucket.documents }
-          next row unless rated
+        row = lambda do |bucket, key|
+          cell = { key => bucket.label, documents: bucket.documents }
+          next cell unless rated
 
-          row.merge(words: bucket.words, century_words: bucket.denominator,
-                    per_million: bucket.per_million&.round(1))
+          cell.merge(words: bucket.words, century_words: bucket.denominator,
+                     per_million: bucket.per_million&.round(1))
         end
-        block = { centuries: centuries, total_documents: result.total_documents,
+        block = { centuries: result.buckets.map { |bucket| row.call(bucket, :century) },
+                  total_documents: result.total_documents,
                   multi_century: result.multi_century,
-                  dated: "a document counts in the century of its earliest year; undated documents are absent" }
+                  dated: "a document counts in the century of its earliest year, a range of two centuries " \
+                         "in the first; undated documents are absent" }
+        # not_placed: present when dated documents are counted in no
+        # century (Store::CenturyPlacement) — kept out of `centuries`,
+        # counted in total_documents.
+        if (unplaced = result.unplaced)
+          block[:not_placed] = row.call(unplaced, :row).merge(
+            why: "a range over two centuries; a fragment collection, testimonia or doubtful work dated only " \
+                 "by its author's era; or a document whose date is another text's"
+          )
+        end
         # reference_works_left_out: present when a language was given and
         # modern grammars, dictionaries or word lists about it, written in
         # another language, were left out (Query::ReferenceWorks).

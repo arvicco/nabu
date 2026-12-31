@@ -89,9 +89,11 @@ module Nabu
         "nabu_search" => {
           command: "search", positional: "query",
           options: [
-            option("similar_to", "--similar"), option("lemma"), option("morph"), option("gloss"), option("near"),
+            option("similar_to", "--similar"), option("lemma"), option("morph"), option("tokens"), option("gloss"),
+            option("near"),
             option("window", tool_default: SEARCH_CLI_WINDOW, cli_default: SEARCH_CLI_WINDOW),
-            option("lang"), option("license"), option("source"), option("axis"), option("tier"), option("from"),
+            option("lang"), option("license"), option("source"), option("axis"), option("tier"), option("quality"),
+            option("min_quality"), option("from"),
             option("to"), option("century"), option("date_basis"), option("place"), option("script"), option("kind"),
             option("facets", "--facet", kind: :facets), option("meter"), option("meter_pattern"),
             option("lect"), option("sort"),
@@ -125,7 +127,8 @@ module Nabu
           command: "concord", positional: "query",
           options: [
             option("lemma"), option("lang"), option("license"), option("source"), option("axis"), option("tier"),
-            option("from"), option("to"), option("century"), option("date_basis"), option("place"), option("script"),
+            option("quality"), option("min_quality"), option("from"), option("to"), option("century"),
+            option("date_basis"), option("place"), option("script"),
             option("kind"), option("facets", "--facet", kind: :facets), option("lect"), option("sort"),
             option("loans"), option("fold", kind: :flag), option("sense"), option("sample"), option("seed"),
             option("offset"),
@@ -249,9 +252,30 @@ module Nabu
         spec = SPECS[tool] or return nil
         arguments ||= {}
         return new(SENSE_SPEC, arguments, payload || {}).result("nabu_sense") if sense_desk?(tool, arguments)
+        return century_table(arguments, payload || {}) if century_table?(tool, arguments)
 
         new(spec, arguments, payload || {}).result(tool)
       end
+
+      # The concordance's table by century is the vocabulary command's:
+      # `nabu vocab --by-century WORD` with the filters it composes with
+      # (the arguments the tool accepts beside by_century), never the
+      # concordance's lines.
+      # const: the vocab command's filter arguments — code, not a corpus census
+      CENTURY_TABLE_ARGS = %w[query lang license from to century place tier].freeze
+
+      def self.century_table?(tool, arguments)
+        tool == "nabu_concord" && arguments.transform_keys(&:to_s)["by_century"] == true
+      end
+
+      def self.century_table(arguments, payload)
+        args = arguments.transform_keys(&:to_s).slice(*CENTURY_TABLE_ARGS).merge("by_century" => true)
+        table = new(SPECS.fetch("nabu_vocab"), args, payload).result("nabu_vocab")
+        lines = "The command line prints the lines themselves with its concordance command; this command gives " \
+                "the table by century."
+        Result.new(command: table.command, note: [table.note, lines].compact.join(" "))
+      end
+      private_class_method :century_table
 
       def self.sense_desk?(tool, arguments)
         tool == "nabu_search" && !(arguments["sense"] || arguments[:sense]).nil?
@@ -458,15 +482,9 @@ module Nabu
         end
       end
 
-      # The table by century is the vocabulary command's, not the
-      # concordance's.
-      def refine_concord(positional, options)
-        if @args["by_century"] == true
-          note("The command line gives the table by century, with words per million, from its vocabulary " \
-               "command rather than beside the lines; this command prints the lines.")
-        end
-        [positional, options]
-      end
+      # (The table by century is built as the vocabulary command's line:
+      # .century_table.)
+      def refine_concord(positional, options) = [positional, options]
 
       # The enumeration: a documents page names --documents (a source's
       # bare card is another answer); authors and works their own flag.

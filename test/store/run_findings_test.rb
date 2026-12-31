@@ -104,12 +104,14 @@ module Store
       assert_equal findings.items, RF.for_run(@ledger, run.id).items
     end
 
-    def test_a_rebuild_replay_records_no_findings
+    # A rebuild replay re-reads the whole source: what it set aside is
+    # named beside its own row, as a sync's is (`nabu changelog` prints it).
+    def test_a_rebuild_replay_records_its_findings_beside_its_row
       findings = list(["quarantined", "urn:x:a", "bad"])
       report = Nabu::Store::LoadReport.new(added: 0, updated: 0, skipped: 0, withdrawn: 0, errored: 1,
                                            findings: findings)
-      Nabu::Store::RunRecorder.record(source_slug: "test_adapter", kind: "rebuild") { report }
-      assert_equal 0, @ledger[:run_findings].count
+      run = Nabu::Store::RunRecorder.record(source_slug: "test_adapter", kind: "rebuild") { report }
+      assert_equal findings.items, RF.for_run(@ledger, run.id).items
     end
   end
 end

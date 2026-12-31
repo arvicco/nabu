@@ -1,6 +1,7 @@
 extrabiblical:   # 02-sources row 306
   adapter: Nabu::Adapters::Extrabiblical
   adopted: "2026-10-22"
+  text_quality: edited   # ETCBC linguistic database of extra-biblical Hebrew inscriptions and texts
   axes: [biblical, hebrew, epigraphy]
   wired: true    # first sync verified 2026-10-22: 13 documents / 1,800 passages, 10 tf/0.1 book nodes skipped by rule
   sync_policy: manual

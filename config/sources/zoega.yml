@@ -1,6 +1,7 @@
 zoega:   # P153, 02-sources row 323
   adapter: Nabu::Adapters::Zoega
   adopted: "2026-11-02"
+  text_quality: transcribed   # Silvennoinen's JSON edition of the 1910 dictionary; transcription provenance not stated upstream
   axes: [germanic]
   wired: true   # first sync 2026-11-02 exactly on census (29,951 entries, 0 errored, 1 rule skip); define abbadis green
                  # ~5 MB). EXPECT 1 dictionary doc → 29,951 non entries, 0 errored,

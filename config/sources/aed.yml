@@ -1,6 +1,7 @@
 aed:
   adapter: Nabu::Adapters::Aed
   adopted: "2026-07-18"
+  text_quality: edited   # Thesaurus Linguae Aegyptiae word list export: an editor-maintained lexical database
   axes: [egyptian]
   wired: true # flipped 2026-07-18 (owner order: all pre-P30 sources on, riding the P30 PR)
                    # checklist §6: bin/nabu sync aed — sparse clone, the

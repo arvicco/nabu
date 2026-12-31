@@ -1,6 +1,7 @@
 sarit:
   adapter: Nabu::Adapters::Sarit
   adopted: "2026-07-18"
+  text_quality: edited   # SARIT scholarly TEI editions of Sanskrit śāstra
   axes: [indic, buddhist]
   wired: true    # flipped 2026-07-18 (owner sign-off: synced 78 docs / 345,601 passages; the 5 named quarantines = the documented P26-2 floor)
                    # git clone — 170 MB TEI + 33 MB .git at HEAD 1eac9ee;

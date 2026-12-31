@@ -1,6 +1,7 @@
 evans-tcp:   # 02-sources row 370
   adapter: Nabu::Adapters::EvansTcp
   adopted: "2026-11-03"
+  text_quality: transcribed   # Text Creation Partnership hand-keyed transcriptions of Early American Imprints from page images
   axes: [germanic]   # the eebo-tcp precedent (the English line rides germanic)
   classes: [released, unedited]  # both of upstream's P4 classes; the class rides each
                      # document's metadata (tcp_class) — narrowing is an edit here
