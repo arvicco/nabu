@@ -607,9 +607,15 @@ module Nabu
       # term's posting count. Same MATCH and filter semantics as #run.
       # +cap+ (the one FTS count only): stop counting past +cap+ — a count
       # over it reads cap + 1 (a caller pricing a walk needs no more).
+      # +consonants+ (`search --count` without --fold): count as #run
+      # pages, under the consonant judge (Query::ConsonantExact) — the
+      # matches it sets aside are taken off the folded count, and when
+      # none stand the folded count is the answer; #consonant_note says
+      # which. Other callers count the fold (a concordance judges its own
+      # lines).
       def count(query, lang: nil, license: nil, from: nil, to: nil, place: nil, facets: nil, source: nil,
                 sources: nil, loans: nil, meter: nil, meter_pattern: nil, lect: nil, script: nil, within: nil,
-                date_basis: nil, scan_page: SCAN_MODE_PAGE, cap: nil)
+                date_basis: nil, scan_page: SCAN_MODE_PAGE, cap: nil, consonants: false)
         reset_notes
         refuse_pattern!(query)
         lang, lect = stage_language(lang, lect)
@@ -620,13 +626,68 @@ module Nabu
                                  source: source, sources: sources, loans: loans, meter: meter,
                                  meter_pattern: meter_pattern, lect: lect, script: script, within: within,
                                  date_basis: date_basis)
+        judge = consonants && cap.nil? ? ConsonantExact.for(query) : nil
+        judged_scope = judge && ConsonantExact.scope?(lang: lang, source: source, sources: sources)
         # Under a stage the count is a catalog walk already: the tier
         # rides it as a catalog filter, inside the walk's own ceiling.
         parts = @language_stage ? [[nil, filters]] : tier_parts(filters)
-        parts.sum do |segments, part|
-          within_rowids(segments) { count_part(variants, part, cap: cap, scan_page: scan_page) }
+        folded = 0
+        set_aside = 0
+        parts.each do |segments, part|
+          within_rowids(segments) do
+            folded += count_part(variants, part, cap: cap, scan_page: scan_page)
+            set_aside += set_aside_count(variants, part, judge, judged_scope: judged_scope) if judge
+          end
+        end
+        return folded unless judge&.any_set_aside?
+
+        stood = folded - set_aside
+        @consonant_note = judge.note(fallback: stood.zero?)
+        stood.zero? ? folded : stood
+      end
+
+      # How many of the matches under +filters+ the consonant judge sets
+      # aside: the matches in its languages and sources walked with their
+      # text (a scope of such text walks its own matches; elsewhere the
+      # walk is kept to them by the index's language and source columns —
+      # an index without them is not judged).
+      def set_aside_count(variants, filters, judge, judged_scope:)
+        index_match = index_match_filter(filters)
+        unless judged_scope
+          return 0 unless index_language_column? && index_source_column?
+
+          index_match = [index_match, judged_match].compact.join(" AND ")
+        end
+        filters = catalog_side_filters(filters)
+        seen = {}
+        walk_lanes(variants, nil).sum do |lane|
+          aside = 0
+          after = 0
+          loop do
+            hits = lane_posting_page(lane, after_rowid: after, page_size: SCAN_MODE_PAGE, index_match: index_match)
+            break if hits.empty?
+
+            ids = hits.map { |hit| hit.fetch(:passage_id) }.reject { |id| seen[id] }
+            ids.each { |id| seen[id] = true }
+            ids.each_slice(ID_SLICE) do |slice|
+              aside += catalog_rows(slice, **filters).count { |row| !judge.keep?(row) }
+            end
+            after = hits.last.fetch(:scan_rowid)
+            break if hits.size < SCAN_MODE_PAGE
+          end
+          aside
         end
       end
+      private :set_aside_count
+
+      # The MATCH conjunct naming the consonant judge's languages and
+      # sources (Query::ConsonantExact::LANGUAGES / SOURCES).
+      def judged_match
+        tokens = ConsonantExact::LANGUAGES.flat_map { |code| Nabu::Query::LanguageAliases.variants(code) }.uniq
+                                          .map { |code| %("#{Store::Indexer.language_token(code)}") }
+        "(language : (#{tokens.join(' OR ')}) OR #{source_column_filter(ConsonantExact::SOURCES)})"
+      end
+      private :judged_match
 
       # #count over one tier part (#tier_parts): the one FTS count, the
       # staged count or the counted walk, as the filters ask.

@@ -296,6 +296,8 @@ licence), and every screen prints the equivalent `nabu` command.
   A note counts the lines set aside by the form they hold; `--fold` brings
   them back, and when nothing holds the word as typed the folded lines are
   served, said so. Other languages keep the diacritic-blind fold.
+  `search --count` counts the same way: `search ḫlm --lang uga --count`
+  gives the passages that hold ḫlm, with the note of those set aside.
 - **A word typed in the Ugaritic alphabet is read.** `search 𐎁𐎓𐎍`,
   `concord 𐎁𐎓𐎍` and `define 𐎁𐎓𐎍` read it as bʿl, the transliteration
   the texts and glossaries are held in, and say so.

@@ -40,7 +40,8 @@ module Nabu
       Arabian — a hit stands only with the word's consonants as typed: ḫlm is
       not hlm or ḥlm, tn is not ṯn (case aside). The passages set aside are
       counted, by the form they hold, in a note; --fold includes them; with
-      none held as typed the folded hits are served, said so. Other languages
+      none held as typed the folded hits are served, said so; --count counts
+      the same way. Other languages
       keep the fold. A word typed in the Ugaritic alphabet (𐎁𐎓𐎍) is read as
       the transliteration the texts are held in (bʿl), in Ugaritic unless a
       language or source is named, said in a note.
@@ -1518,7 +1519,8 @@ module Nabu
                                           place: options[:place], date_basis: date_basis_filter, facets: facets,
                                           source: options[:source], sources: axis_slugs, loans: loans_filter,
                                           meter: options[:meter], meter_pattern: options[:meter_pattern],
-                                          lect: options[:lect], script: options[:script], within: within_filter)
+                                          lect: options[:lect], script: options[:script], within: within_filter,
+                                          consonants: !options[:fold])
           bounded ||= searcher.count_bounded
           counted
         end
@@ -1532,6 +1534,7 @@ module Nabu
             "(#{counted})#{facet_footer(facets, loans: loans_filter, axis: axis_names)}"
         say tier_parts_line(parts) if parts
         say "note: #{searcher.count_note}" if searcher.count_note
+        say "note: #{searcher.consonant_note}" if searcher.consonant_note
         say "note: #{searcher.place_note}" if searcher.place_note
         say "note: #{searcher.copies_note}" if searcher.copies_note
         say_lane_tier(searcher.tier_scope, registry, note: searcher.tier_note)
