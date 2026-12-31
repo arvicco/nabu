@@ -594,8 +594,11 @@ module Nabu
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
                                  source: source, sources: sources, scan: walk == :scan, sort: sort,
                                  exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES,
-                                 tier_scope: tier_scope, exact: exact, word: word, gold_only: gold_only,
+                                 tier_scope: held_out_scope(tier_scope, include_restricted),
+                                 exact: exact, word: word, gold_only: gold_only,
                                  loans: loans, within: within, fold: fold)
+        # (the scope leaves them out as the page is read; this keeps the
+        # rule on a lane that reads no catalogue)
         admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
         results = results.select(&admit) if admit
         ordered = precedence && (rank_note.nil? || searcher.phrase_lead)
@@ -704,7 +707,7 @@ module Nabu
         searcher = Query::Fuzzy.new(catalog: catalog, fulltext: fulltext)
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane = { lang: args["lang"], license: license, from: from, to: to, place: place, date_basis: date_basis,
-                 facets: facets.empty? ? nil : facets, source: source }
+                 facets: facets.empty? ? nil : facets, source: source, **held_out_licenses(include_restricted) }
         read = tier_lane_read(tier, Array(searcher.scope), sources)
         results = read[:sources] == [] ? [] : searcher.run(fragment, **lane, **read, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
@@ -758,7 +761,8 @@ module Nabu
         edition_scope = []
         edition_scope = editions.scope(lang: args["lang"], source: source, sources: edition_sources) unless
           edition_sources == []
-        filters = { lang: args["lang"], license: license, source: source, limit: limit + 1 }
+        filters = { lang: args["lang"], license: license, source: source, limit: limit + 1,
+                    **held_out_licenses(include_restricted) }
         lane_missing = nil
         begin
           results = lane_read[:sources] == [] ? [] : searcher.run(query, **filters, **lane_read)
@@ -846,7 +850,7 @@ module Nabu
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         searcher = Query::AnnotationSearch.new(catalog: catalog, fulltext: resolve(@fulltext))
         tier = lane_tier_scope(args, source, catalog, bounded: false)
-        lane = { lang: args["lang"], license: license, source: source }
+        lane = { lang: args["lang"], license: license, source: source, **held_out_licenses(include_restricted) }
         lane_slugs = Array(searcher.scope).map(&:first)
         read = tier_lane_read(tier, lane_slugs, sources)
         results = read[:sources] == [] ? [] : searcher.run(query, **lane, **read, limit: limit + 1)
@@ -888,7 +892,7 @@ module Nabu
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         searcher = Query::GlossSearch.new(catalog: catalog, fulltext: resolve(@fulltext))
         tier = lane_tier_scope(args, source, catalog, bounded: false)
-        lane = { lang: args["lang"], license: license, source: source }
+        lane = { lang: args["lang"], license: license, source: source, **held_out_licenses(include_restricted) }
         lane_slugs = Array(searcher.scope).map(&:first)
         read = tier_lane_read(tier, lane_slugs, sources)
         results = read[:sources] == [] ? [] : searcher.run(gloss, **lane, **read, limit: limit + 1)

@@ -1731,7 +1731,8 @@ module Nabu
 
       def filters_active?(filters)
         %i[lang license from to place source loans meter meter_pattern lect_pairs lect_target
-           script within date_basis exclude_sources only_sources exclude_quality].any? { |key| filters[key] } ||
+           script within date_basis exclude_sources only_sources exclude_quality
+           exclude_licenses].any? { |key| filters[key] } ||
           (filters[:facets] || {}).any? || Array(filters[:sources]).any?
       end
 

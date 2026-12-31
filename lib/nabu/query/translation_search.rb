@@ -82,8 +82,10 @@ module Nabu
       # +exclude_sources+ (slugs) leaves those sources out inside the MATCH
       # — `NOT source : (…)`: the index tier's core read of a lane holding
       # print sources (TierScope.scoped_read), the few left out rather than
-      # every other source named in an OR.
-      def run(query, lang: nil, license: nil, source: nil, sources: nil, limit: 20, exclude_sources: nil)
+      # every other source named in an OR. +exclude_licenses+: licence
+      # classes left out as the page is read.
+      def run(query, lang: nil, license: nil, source: nil, sources: nil, limit: 20, exclude_sources: nil,
+              exclude_licenses: nil)
         raise IndexMissing unless available?
 
         @incomplete_hint = nil
@@ -98,10 +100,12 @@ module Nabu
         end
         # the completed walk (CatalogJoin#walked_page): a page the licence
         # filter thins is read on until it fills or the matches run out
-        page = walked_page(limit: limit, window: limit * INNER_LIMIT_FACTOR, filtered: !license.nil?,
+        page = walked_page(limit: limit, window: limit * INNER_LIMIT_FACTOR,
+                           filtered: !license.nil? || Array(exclude_licenses).any?,
                            read: ->(size) { hits(match, size) },
                            keep: lambda { |slice|
-                             rows = catalog_rows(slice, lang: nil, license: license)
+                             rows = catalog_rows(slice, lang: nil, license: license,
+                                                        exclude_licenses: exclude_licenses)
                                     .to_h { |row| [row.fetch(:passage_id), row] }
                              slice.filter_map { |id| rows[id] }
                            })

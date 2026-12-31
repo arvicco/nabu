@@ -473,6 +473,11 @@ licence), and every screen prints the equivalent `nabu` command.
   `nabu_vocab` (a text's vocabulary and the dated library by century),
   `nabu_person` (the person card) and `nabu_kind` (the kinds of document
   held).
+- `nabu_search` leaves the restricted and private licence classes out as
+  it reads, not after: a page whose best hits are restricted fills with
+  the open hits behind them, on the text, scan, proximity, lemma,
+  fragment, translation, annotation and gloss-line lanes (an Old English
+  `cyning` asked for 20 hits had answered 5).
 - `nabu_search` and `nabu_concord` take `quality` and `min_quality`; a hit
   or line whose text is not edited carries `text_quality`, and
   `nabu_show` states every record's.
