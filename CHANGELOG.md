@@ -583,6 +583,13 @@ rows (`holdings.inside`, `passages_inside`).
   local zone and runs no commit hook; the refusal names each commit and
   prints the one rebase that mends the range (it keeps every author
   instant). Re-run `rake tools:hooks` to link the new hook.
+- **Whether a change dirties the stamps, in seconds.** `rake
+  stamps:digest_files` lists every file the derivation fingerprint
+  digests, by component; `rake "stamps:touched[BASE]"` names which files
+  changed since BASE fall inside it and in which component (adapters with
+  the sources that read them), from git alone, and exits 1 when the shared
+  core, a migration, the fold rules, the alignment table, the index core or
+  the fingerprint's own formula changed.
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
   `start`, `stop`, `price KIND SCOPE`, `roster`, `others`, `reconcile`)
   with a card per run under `local/runs/`; `runs start sync SLUG` for a

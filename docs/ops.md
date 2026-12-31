@@ -561,6 +561,30 @@ intended, re-run that source with `nabu sync <slug> --force`. If it's a
 restructure/rename, the attic + rename detection should have handled it —
 re-run without `--force` and check `nabu status` for retired counts.
 
+### Will this change dirty the stamps? (before a pick or a merge)
+
+The derivation fingerprint digests a fixed set of files; a change to one of
+them dirties stamps, and a change to the shared core prices the next
+incremental as a full replay. Two tasks answer from git and the
+fingerprint's own lists in seconds — no canonical tree, no database:
+
+```sh
+bundle exec rake stamps:digest_files            # every digested file, by component
+bundle exec rake "stamps:touched[<base>]"        # what changed since <base>, by component
+```
+
+`stamps:touched` reads every change since the base commit — committed on
+the branch, staged, unstaged, deleted, untracked — and names the component
+each digested file belongs to: shared core, migration, fold rules
+(`normalize.rb`), alignment table, index core, the fingerprint's own formula
+(`derivation_fingerprint.rb`, outside its own digest but able to move every
+stamp through its lists), builders, fold modules (with their languages),
+adapters (with the sources whose closure reads them), parser config data,
+registry entries. It **exits 1** when any of the first six changed: those
+move every stamp or re-derive the whole index. The others name what moves
+and exit 0. It says which component moved, not which stamp: the price is
+still the dry run's (`nabu rebuild --incremental --dry-run`).
+
 ### Derivation stamps read all-dirty after a fingerprint FORMULA change
 
 `rebuild --incremental --dry-run` showing every source dirty right after
@@ -772,6 +796,7 @@ On this box run them as `bundle exec rake …` (§2).
 | `rake boards:desk` | The owner's open actions, read live at the moment of the run: the mailbox's drafts (count, then subject, recipients and age each — JMAP, read-only, `Nabu::Ops::MailDrafts`); open pull requests on this repository and its sisters (`gh pr list`; a head branch that is a local branch of the sibling checkout is marked "made in this checkout"); the run requests (one line per asked card — name, title, estimate, limit, the answer to type — one per answered or running card, then the count ended since the last gate; read through `Nabu::Ops::RunApprovals`); the open decision items by number and title, headed "N open item(s) + M run request(s) asked"; each backup copy's age from the ledger. Every line carries its read time (UTC) and its source. | Network (mailbox, GitHub); read-only. A surface that cannot be read prints one "not readable — reason" line; no value is ever remembered or cached. Always exit 0 (a report, never a gate). Token: `email.download_token`, as `mail:fetch`; never printed. No boards = announced skip; `BOARDS_DIR` overrides. Design: `Nabu::Ops::DeskReport`. |
 | `rake "bless[<attestation>]"` (alias: `stamps:rebless`) | Rewrite EVERY source's derivation stamp to assert current code — WITHOUT re-deriving. Escape hatch for fingerprint-formula or output-identical code changes, so a multi-hour rebuild isn't triggered by bookkeeping. | **Owner-only, dangerous.** Valid ONLY when the catalog's derived rows already match what current code would produce: right after a verified full rebuild, or after individually re-syncing every source whose output actually changed. Misuse = stamps that lie = silent under-derivation. The attestation argument (`i-verified-current-full-rebuild`) is the claim you must be able to make truthfully; the task refuses anything else. |
 | `rake "stamps:rebless_by_proof[<attestation>,<sample>]"` | Rebless only the DIRTY sources whose code-only drift current code PROVES harmless: a deterministic stratified sample (default 20 per source) re-parsed without writing and byte-compared against the catalog; divergent sources stay dirty, named with the first diverging urn. For no-op refactors (pure moves) that dirty every stamp. | **Owner-only.** Attestation `i-verified-canonical-unchanged-since-stamping`: the proof covers code, not data, and a sample can miss a change aimed at a few documents. Never fetches. See §6 "Derivation stamps read all-dirty after a no-op refactor". |
+| `rake stamps:digest_files` / `rake "stamps:touched[<base>]"` | The files the derivation fingerprint digests, by component; and which files changed since a base commit fall inside it, by component (adapters with the sources reading them). From git and the fingerprint's own lists, in seconds. | Reads only. `touched` exits 1 when the shared core, a migration, the fold rules, the alignment table, the index core or the fingerprint's formula changed. See §6 "Will this change dirty the stamps?". |
 | `rake "stamps:rebless_by_diff[<base>]"` (`DRY_RUN=1` prints only) | Rebless only the sources whose drift is the fingerprint formula alone, proven exactly: the base commit's own code reproduces the stored stamp, and the running formula finds every file the source depends on (and the index code) byte-identical at the base and now. Parses nothing; the rest stay dirty, named with their blame. | Base defaults to the last completed full rebuild's recorded code revision. Base trees come from git objects, never the working tree. The real run refuses beside any other library writer and records a `stamp-diff` run in the history ledger. See §6 "… (by code diff)". |
 
 ### 8c. What is running — `nabu runs`

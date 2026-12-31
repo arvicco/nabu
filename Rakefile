@@ -446,6 +446,45 @@ end
 # canonical. Misuse = silent under-derivation (the refusal message and
 # Nabu::Ops::StampRebless spell it out; docs/ops.md "Derivation stamps").
 namespace :stamps do
+  # What the derivation fingerprint digests, and whether a branch touched
+  # it (Nabu::Ops::StampTouch): read from git and the fingerprint's own
+  # lists in seconds — no canonical tree, no database. `touched` exits 1
+  # when a whole-library component (shared core, migration, fold rules,
+  # alignment table, index core, the fingerprint's formula) changed since
+  # BASE; the dry run (`nabu rebuild --incremental --dry-run`) then prices
+  # what moved.
+  desc "List every file the derivation fingerprint digests, by component"
+  task :digest_files do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require_relative "lib/nabu/ops/stamp_touch"
+
+    files = Nabu::Ops::StampTouch.new(repo_dir: __dir__).digest_files
+    Nabu::Ops::StampTouch::ORDER.each do |component|
+      paths = files.fetch(component)
+      puts "#{Nabu::Ops::StampTouch.report_mark(component)} #{Nabu::Ops::StampTouch::LABELS.fetch(component)} " \
+           "(#{paths.size})"
+      paths.each { |path| puts "    #{path}" }
+    end
+  end
+
+  desc "Which files changed since BASE fall inside the derivation fingerprint (exit 1 on a whole-library one)"
+  task :touched, [:base] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require_relative "lib/nabu/ops/stamp_touch"
+
+    base = args[:base].to_s.strip
+    abort 'stamps:touched — name the base commit: rake "stamps:touched[BASE]"' if base.empty?
+    begin
+      report = Nabu::Ops::StampTouch.new(repo_dir: __dir__).touched(base)
+    rescue Nabu::Error => e
+      abort e.message
+    end
+    puts Nabu::Ops::StampTouch.render(report)
+    exit 1 if report.whole_library?
+  end
+
   desc "Rebless derivation stamps against current code (owner-only; requires attestation)"
   task :rebless, [:attestation] do |_task, args|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
