@@ -877,6 +877,7 @@ module Nabu
         groups = by_work_groups(catalog, copies, results, limit) if options[:by_work]
         results = groups ? groups.map(&:hit) : results.first(limit)
         results = searcher.with_snippets(results) if deferred
+        results = Nabu::Query::HeldTitles.retitle(catalog, results)
         print_search_results(results, facets: facets, query: query, loans: loans, axis: axis_names,
                                       incomplete: searcher.incomplete_hint, exact: options[:exact],
                                       word: options[:word], rank_note: searcher.rank_note,

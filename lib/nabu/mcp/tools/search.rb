@@ -1672,7 +1672,9 @@ module Nabu
                                       coverage: coverage_hint(catalog) }.merge(extra), left_out))
         end
 
-        shown = results.first(limit)
+        # The parallel corpus's file-id titles name the held editions
+        # (Query::HeldTitles).
+        shown = Query::HeldTitles.retitle(catalog, results.first(limit))
         sources = sources_by_urn(catalog, shown.map(&:urn))
         authors = Query::Show.authors_by_passage_urn(catalog, shown.map(&:urn))
         # The page's label facts in one keyed read set (Query::RecordLabels):

@@ -251,7 +251,7 @@ module Nabu
         result = segmented_show_result(show_query, result) if seg_note.nil?
       end
 
-      print_show(result, catalog: catalog)
+      print_show(held_titled(catalog, result), catalog: catalog)
       print_show_context(show_query, result) if options[:context]
       say seg_note if seg_note
       print_show_tokens(result) if options[:tokens]
@@ -411,6 +411,10 @@ module Nabu
       # +catalog+: given, a document or range card prints its work line in
       # the header, before the passage list (a passage card keeps it as the
       # footer #show prints).
+      # +result+ with the parallel corpus's file-id titles naming the held
+      # editions of its sides (Query::HeldTitles.card).
+      def held_titled(catalog, result) = Nabu::Query::HeldTitles.card(catalog, result)
+
       def print_show(result, catalog: nil)
         case result
         when Nabu::Query::Show::PassageResult then print_show_passage(result)
@@ -835,7 +839,7 @@ module Nabu
                              "`translations: true` set and the source resynced?)#{align_hint(urn, config)}"
         end
 
-        print_parallel(result)
+        print_parallel(held_titled(catalog, result))
         print_parallel_fallback(result) if lang.nil?
       ensure
         journal&.disconnect

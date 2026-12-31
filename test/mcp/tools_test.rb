@@ -3670,6 +3670,23 @@ module MCP
                    body["note"])
     end
 
+    # Query::HeldTitles on the assistants' cards: a parallel-corpus pair
+    # titled by file ids names the held Derge text of its Tōhoku side.
+    def test_show_names_the_held_edition_of_a_parallel_corpus_side
+      make_document(urn: "urn:nabu:derge-kangyur:toh12", title: "The Perfection of Wisdom in Eight Thousand Lines")
+      pair = make_document(urn: "urn:nabu:mitra-parallel:SA_K05_bsu049_u:BO_K04_D0012:sa-bo",
+                           title: "SA_K05_bsu049_u ∥ Tōhoku 12 — Sanskrit", language: "san")
+      pair.update(metadata_json: JSON.generate("direction" => "sa-bo", "side" => "root",
+                                               "parallel" => { "file" => "BO_K04_D0012",
+                                                               "tohoku" => { "number" => "12" } },
+                                               "root" => { "file" => "SA_K05_bsu049_u" }))
+      make_passage(pair, urn: "#{pair.urn}:2", text: "evaṃ mayā śrutam /", sequence: 0, language: "san")
+      body = payload(call("nabu_show", { "urn" => "#{pair.urn}:2" }))
+
+      assert_equal "SA_K05_bsu049_u ∥ Tōhoku 12: The Perfection of Wisdom in Eight Thousand Lines — Sanskrit",
+                   body["document_title"]
+    end
+
     def test_search_refuses_by_work_outside_plain_text
       seed_corpus
       assert_raises(Nabu::MCP::Tools::InvalidArguments) do

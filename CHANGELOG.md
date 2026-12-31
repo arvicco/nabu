@@ -233,6 +233,15 @@ licence), and every screen prints the equivalent `nabu` command.
   naming it and the `--source` that lists it ("Rollant" in Old French:
   17 hits left out). A record that names a different edition (Yvain,
   Alexis, the Quinze joies) is a second witness, and both stay.
+- **The parallel corpus names its texts.** MITRA-parallel's work pairs
+  were titled by DharmaNexus file ids only ("SA_K05_bsu049_u ∥ Tōhoku 12
+  — Sanskrit"). Search hits and `show` cards, `--parallel` included, on
+  the command line, for the assistant and on the server's Search and Read
+  screens, now give each side the library holds its
+  edition's title after the id: "Tōhoku 12: The Perfection of Wisdom in
+  Eight Thousand Lines (sher phyin brgyad stong pa)", "Taishō 237, fasc.
+  001: 金剛般若波羅蜜經". The Sanskrit and BDRC ids stay ids until the
+  corpus's own catalogues are read.
 
 ### Searching
 
