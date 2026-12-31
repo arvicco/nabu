@@ -242,6 +242,13 @@ licence), and every screen prints the equivalent `nabu` command.
   Eight Thousand Lines (sher phyin brgyad stong pa)", "Taishō 237, fasc.
   001: 金剛般若波羅蜜經". The Sanskrit and BDRC ids stay ids until the
   corpus's own catalogues are read.
+- **A lemma the filters leave out is no longer called "not a lemma".**
+  `search --lemma ꜥnḫ --lect egy:dem` came back empty and said "ꜥnḫ is
+  not a lemma here — it is a form of Ꜥnḫ.y", though 3,081 passages carry
+  the lemma ꜥnḫ: the hint for an inflected form also fired on a lemma
+  that is itself spelled so. Now an empty lemma search on a word that is
+  a lemma says the filters or the tier left out its passages, and names
+  the other lemmas the spelling belongs to (command line and assistant).
 
 ### Searching
 

@@ -99,6 +99,25 @@ module CLI
       end
     end
 
+    # A lemma the filters leave out is still a lemma: a miss under a filter
+    # never calls the typed word "not a lemma here" when it is one (the
+    # live fault: `search --lemma ꜥnḫ --lect egy:dem` answered "ꜥnḫ is not
+    # a lemma here — it is a form of Ꜥnḫ.y", though 3,081 passages carry
+    # the lemma ꜥnḫ).
+    def test_search_lemma_miss_under_a_filter_keeps_a_lemma_a_lemma
+      with_corpus do |config|
+        out, _err, status = with_config(config) { run_cli(%w[search --lemma amor --lang lat --license nc]) }
+        assert_nil status
+        assert_match(/^no matches/, out)
+        refute_match(/not a lemma here/, out)
+        assert_match(/^note: amor is a lemma; no passage carrying it is left under the filters or the tier read — /,
+                     out)
+        assert_match(/spelled so it is also a form of amo \(1 passage\)$/, out)
+        hits, = with_config(config) { run_cli(%w[search --lemma amor --lang lat]) }
+        assert_match(/^urn:t:lat:4 /, hits, "unfiltered, the lemma answers")
+      end
+    end
+
     # ཆོས and a Latin "Chos" (and an Old High German kiosan spelled chos)
     # share the folded key "chos": the card of the Tibetan-script lemma
     # keeps to Tibetan, its also-a-form-of line and its earliest passages
@@ -161,6 +180,8 @@ module CLI
       passage(doc, 1, [%w[fero tulit]])
       passage(doc, 2, [%w[fero fert], %w[tollo tulit]])
       passage(doc, 3, [%w[fero fert]])
+      passage(doc, 4, [%w[amor amor]])
+      passage(doc, 5, [%w[amo amor]])
       passage(document(silver, "urn:s:lat"), 1, [%w[fero tulit]])
       passage(document(silver, "urn:s:lat2"), 1, [%w[fert fert]])
       passage(document(gold, "urn:t:fin", language: "fin"), 1, [%w[tulla tulit]], language: "fin")

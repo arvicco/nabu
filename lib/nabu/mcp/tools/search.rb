@@ -1767,6 +1767,7 @@ module Nabu
         return nil unless found.found?
 
         candidates = found.others
+        return { rows: [], clause: Query::FormOf.filtered_lemma_clause(found) } if found.itself_a_lemma?
         return nil if candidates.empty?
 
         rows = candidates.map do |candidate|

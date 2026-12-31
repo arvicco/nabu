@@ -102,6 +102,11 @@ module Nabu
           candidates.reject { |candidate| folded.include?(candidate.key) }
         end
 
+        # Whether the typed word is itself one of the corpus lemmas: a
+        # lemma search that misses it missed by its filters or tier, never
+        # because the word is no lemma.
+        def itself_a_lemma? = others.size < candidates.size
+
         # "fero (695 passages), tollo (1)" — the unit on the first only.
         def listing(rows = others)
           rows.each_with_index.map do |candidate, index|
@@ -113,6 +118,15 @@ module Nabu
             "#{candidate.lemma} (#{FormOf.delimit(candidate.passages)}#{unit})"
           end.join(", ")
         end
+      end
+
+      # The line under a lemma search that came back empty although the
+      # typed word is a lemma (Result#itself_a_lemma?), with the other
+      # lemmas the spelling belongs to.
+      def self.filtered_lemma_clause(found)
+        others = found.others
+        "#{found.form} is a lemma; no passage carrying it is left under the filters or the tier read" \
+          "#{" — spelled so it is also a form of #{found.listing(others)}" unless others.empty?}"
       end
 
       def self.delimit(number) = number.to_s.reverse.scan(/\d{1,3}/).join(",").reverse

@@ -2931,6 +2931,7 @@ module Nabu
         return unless found.found?
 
         candidates = found.others
+        return say("note: #{Nabu::Query::FormOf.filtered_lemma_clause(found)}") if found.itself_a_lemma?
         return if candidates.empty?
 
         say "#{lemma} is not a lemma here — it is a form of #{found.listing(candidates)}: " \
