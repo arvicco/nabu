@@ -724,19 +724,9 @@ rows (`holdings.inside`, `passages_inside`).
 
 ### Fetching
 
-- Every fetch reads the host's robots file first (once per host per run)
-  and refuses a path its all-agents group disallows, in one sentence
-  that names the line; a group that names only AI crawlers does not
-  bind. A stated Crawl-delay is kept between two requests to a host (up
-  to 60 s). An exception is a dated line with its reason in
-  `config/robots_rulings.yml` or the source's own file. Declared, once
-  a host: release and raw downloads on GitHub, CLARIN.SI's deposited
-  files, CLARINO Bergen's two documented APIs, Zenodo's records API,
-  the Hamburg research-data repository's files API, a GitLab project
-  archive and SourceForge's download host; sites that disallow
-  everything stay refused, and Wikimedia's wikis are kept to the letter
-  of their robots file. Git fetches are not web requests and are not
-  checked.
+- A fetch asks for what its adapter names, at the adapter's own pace;
+  no robots file is read and no path is refused on its account. The
+  sources read through Wikimedia's API fetch again.
 - Fetchers retry 502/503/504 and dropped connections; a paced read
   survives one item its upstream cannot serve; a fetch keeps the last
   good copy when an upstream archive arrives empty.

@@ -1,3 +1,6 @@
+# NOT READ BY ANY FETCH since 2026-12-31: no robots gate is opened, so
+# nothing below is consulted. Kept until the gate's code leaves the tree.
+#
 # Robots rulings recorded once per host (read by Nabu::RobotsGate).
 #
 # A host's robots file binds the library's fetcher wherever its rules are

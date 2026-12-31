@@ -91,8 +91,6 @@ Tōhoku texts in place of file names. A dictionary citation of Gellius
 opens its chapter, and one of Josephus in Whiston's numbering is left
 unresolved, not sent to the wrong section.
 
-**Fetching.** Every fetch reads the host's robots file first and refuses
-a path it closes to all programs; the repository and download hosts that
-exist to serve deposited files are declared one by one, each with its
-reason. The sources read from Wikimedia's sites wait for a route by its
-dumps and are not refreshed meanwhile.
+**Fetching.** The sources read through Wikimedia's API, held back for
+a few days by a check of each host's robots file, fetch again; that
+check is gone, and a fetch keeps to the pace its adapter declares.

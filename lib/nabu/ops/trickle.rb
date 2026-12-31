@@ -227,9 +227,7 @@ module Nabu
                             pricer: load_pricer(config, slug), seed: PacedCrawl.census_seed(adapter, workdir, progress))
         %w[TERM INT].each { |signal| trap(signal) { runner.request_stop! } }
         hold = lambda do |&run|
-          FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) do
-            RobotsGate.during(slug: slug, ruling: entry.robots_ruling, say: progress) { run.call }
-          end
+          FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) { run.call }
         end
         crawl_then_load(runner, hold: hold,
                                 follow_up: ->(summary) { follow_up(config, cards, entry, approved, summary) })
