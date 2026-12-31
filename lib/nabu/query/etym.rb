@@ -161,14 +161,40 @@ module Nabu
 
       # The ids of the reflex rows whose folded word or romanization is one
       # of +variants+ (a subquery; each half read from its own index).
-      def reflexes_spelled(variants, mimated = [])
-        spelled = @catalog[:dictionary_reflexes].where(word_folded: variants).select(:id)
-                                                .union(@catalog[:dictionary_reflexes].where(roman_folded: variants)
-                                                                                     .select(:id), from_self: false)
+      def reflexes_spelled(variants, mimated = [], crossed: [], term: nil)
+        reflexes = @catalog[:dictionary_reflexes]
+        spelled = reflexes.where(word_folded: variants).select(:id)
+                          .union(reflexes.where(roman_folded: variants).select(:id), from_self: false)
+        unless crossed.empty?
+          own = crossed_languages(term)
+          spelled = spelled.union(reflexes.where(language: own, word_folded: crossed).select(:id), from_self: false)
+                           .union(reflexes.where(language: own, roman_folded: crossed).select(:id), from_self: false)
+        end
         return spelled if mimated.empty?
 
-        spelled.union(@catalog[:dictionary_reflexes].where(language: AKKADIAN, roman_folded: mimated).select(:id),
-                      from_self: false)
+        spelled.union(reflexes.where(language: AKKADIAN, roman_folded: mimated).select(:id), from_self: false)
+      end
+
+      # +variants+ split into those written in the script +term+ was typed
+      # in and those a script fold transliterated into another (ཆོས →
+      # chos). A transliterated spelling names the word of the languages
+      # whose fold made it, never a look-alike in another language written
+      # that way: Wylie chos is Tibetan chos, not a Kiranti chös- in the
+      # same Sino-Tibetan list. Typed in Latin letters, nothing is crossed.
+      def split_by_script(term, variants)
+        typed = Normalize.query_script(Normalize.nfc(term).downcase)
+        return [variants, []] if %i[latin unknown].include?(typed)
+
+        variants.partition { |form| [typed, :unknown].include?(Normalize.query_script(form)) }
+      end
+
+      # The codes of the languages whose script fold reads the script +term+
+      # is typed in (Tibetan → xct, bod, otb and their aliases bo, tib),
+      # under every code the language filter knows.
+      def crossed_languages(term)
+        typed = Normalize.query_script(Normalize.nfc(term).downcase)
+        Normalize::QUERY_NEUTRALIZATION_SCRIPTS.select { |_, scripts| scripts.include?(typed) }
+                                               .keys.flat_map { |code| LanguageAliases.variants(code) }.uniq
       end
 
       # The other spelling of each variant, with or without the final -m,
@@ -188,8 +214,14 @@ module Nabu
       def proto_rows_by_reflex(term, lang:, limit:)
         variants = Nabu::LemmaKeys.query_variants(term)
         mimated = mimation_variants(variants, lang)
+        variants, crossed = split_by_script(term, variants)
         spelled = Sequel.|({ Sequel[:dictionary_reflexes][:word_folded] => variants },
                            { Sequel[:dictionary_reflexes][:roman_folded] => variants })
+        unless crossed.empty?
+          spelled = Sequel.|(spelled, Sequel.&({ Sequel[:dictionary_reflexes][:language] => crossed_languages(term) },
+                                               Sequel.|({ Sequel[:dictionary_reflexes][:word_folded] => crossed },
+                                                        { Sequel[:dictionary_reflexes][:roman_folded] => crossed })))
+        end
         unless mimated.empty?
           spelled = Sequel.|(spelled, Sequel.&({ Sequel[:dictionary_reflexes][:language] => AKKADIAN },
                                                { Sequel[:dictionary_reflexes][:roman_folded] => mimated }))
@@ -204,7 +236,10 @@ module Nabu
         # out of the planner's reach through the join, and it walked every
         # entry of every dictionary: the matching reflex rows are named
         # first, from those indexes alone, and the join starts from them.
-        dataset = dataset.where(Sequel[:dictionary_reflexes][:id] => reflexes_spelled(variants, mimated)) unless lang
+        unless lang
+          dataset = dataset.where(Sequel[:dictionary_reflexes][:id] =>
+                                    reflexes_spelled(variants, mimated, crossed: crossed, term: term))
+        end
         rows = dataset.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id],
                              Sequel[:dictionary_reflexes][:seq])
                       .select(*entry_columns,

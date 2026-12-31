@@ -172,6 +172,29 @@ module Query
       assert_equal "urn:nabu:dict:aaa-loans:グト", urns.last, "the loan entry comes after the cognates"
     end
 
+    # A word typed in Tibetan script is folded to its Wylie spelling too
+    # (ཆོས → chos). That spelling names the Tibetan word only: a Kiranti
+    # chös- in a Sino-Tibetan list is a look-alike, not the word asked
+    # (the live StarLing Kiranti shelf, 2026-12-28) — while a Tibetan
+    # reflex the list writes in Wylie is still reached.
+    def test_a_transliterated_spelling_matches_only_its_own_language
+      kiranti = make_dictionary_entry(source_slug: "starling-kiret", language: "sit-kir-pro", headword: "chò")
+      @catalog[:dictionary_reflexes].insert(
+        dictionary_entry_id: kiranti, seq: 0, lang_code: "tdh", language: "tdh",
+        word: "chös-", word_folded: "chos", borrowed: false, uncertain: false
+      )
+      assert_empty etym("ཆོས"), "a Kiranti look-alike is not the Tibetan word"
+
+      tibetan = make_dictionary_entry(source_slug: "stedt", language: "sit-pro", headword: "dzyas")
+      @catalog[:dictionary_reflexes].insert(
+        dictionary_entry_id: tibetan, seq: 0, lang_code: "bo", language: "bo",
+        word: "chos", word_folded: "chos", borrowed: false, uncertain: false
+      )
+      assert_equal ["urn:nabu:dict:stedt:dzyas"], etym("ཆོས").map(&:urn)
+      assert_equal ["urn:nabu:dict:starling-kiret:chò", "urn:nabu:dict:stedt:dzyas"], etym("chos").map(&:urn).sort,
+                   "typed in Latin letters, every spelling chos is asked"
+    end
+
     # Migration 046's direction rule: an ETYMON row (the owning entry's
     # own ancestor/donor — an UP edge) must never read as a descendant.
     # The same row with no relation is an ordinary reflex edge.

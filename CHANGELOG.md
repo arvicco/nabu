@@ -326,6 +326,12 @@ licence), and every screen prints the equivalent `nabu` command.
   7.10, where the Latin edition lacks the section. No citation whose
   section number is below its chapter's is read as a section counted
   through the book.
+- **`etym` no longer answers a word with a look-alike in another
+  script.** A word typed in Tibetan, Devanagari or Cyrillic script is
+  also looked up in its transliteration, and that spelling now names the
+  word of its own language only: `etym ཆོས` no longer offers the Kiranti
+  chös- "hot" and the Nocte chŏs "fat". Typed in Latin letters, every
+  spelling is asked as before.
 - `nabu define` gains `--root ROOT` (Buckwalter, DMG or Arabic script),
   `--dictionary SLUG`, `--meaning WORD --lang L`, dictionary aliases
   ("L&S", "Monier-Williams"; "BDB" means the full lexicon), entries
