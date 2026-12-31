@@ -666,6 +666,9 @@ rows (`holdings.inside`, `passages_inside`).
   `config/certs/`, fetched from the certificate authority's own address
   and checked against the system roots; verification stays on. The suite
   turns red 30 days before a kept intermediate expires.
+- The BDCamões source fetches again: its licence-agreement download
+  raised an argument error when the shared redirect follower called it,
+  so no sync of the source could start.
 
 ### Install and packaging
 

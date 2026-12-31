@@ -136,10 +136,42 @@ module Nabu
         @zip_fetch_factory = zip_fetch_factory
       end
 
+      # The licence-agree arm as the connection RedirectFollow actually
+      # calls. The follower asks its connection in Faraday's BLOCK form
+      # (`http.get { |request| request.url(url); request.headers.update(h) }`
+      # — the url is set on the request so a signed query travels
+      # verbatim), while the shared agree arm takes the url positionally:
+      # called with the block alone it raised ArgumentError before any
+      # request left the machine, so no fetch of this source could run.
+      # This subclass reads the url and headers off a request-shaped
+      # recorder and runs the same dance. The block form's +on_data+
+      # (streaming) is not honoured: this source buffers its 3 MB zip,
+      # and ZipFetch's stream mode falls back to the buffered body anyway.
+      class AgreeFetch < Nabu::LicenseAgreeFetch
+        # What the follower's block writes to: the url, the headers and
+        # the options it sets (params encoder, on_data), kept to be read.
+        Recorder = Struct.new(:path, :headers, :options) do
+          def url(value) = (self.path = value)
+        end
+        Options = Struct.new(:params_encoder, :on_data)
+
+        def get(url = nil, params = nil, headers = {})
+          if block_given?
+            recorder = Recorder.new(url, {}.merge(headers), Options.new)
+            yield recorder
+            url = recorder.path
+            headers = recorder.headers
+          end
+          raise Error, "the licence-agree connection was called with no url" if url.to_s.empty?
+
+          super
+        end
+      end
+
       # The achemenet ZipFetch choreography whole, with the licence-agree
       # arm as the connection: the artifact "GET" is the agree dance.
       def fetch(workdir, progress: nil, force: false)
-        agree = Nabu::LicenseAgreeFetch.new(licence: DECLARED_LICENCE)
+        agree = AgreeFetch.new(licence: DECLARED_LICENCE)
         fetch = @zip_fetch_factory.call(url: ARTIFACT_URL, dir: workdir, http: agree,
                                         attic_dir: File.join(workdir, ATTIC_DIRNAME), progress: progress)
         begin
