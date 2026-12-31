@@ -1158,6 +1158,11 @@ end
 # loop-state phase's plan header, "ADOPTED <date>") fails, naming each
 # watched row checked before the adoption; a closed phase, no plan doc or
 # no watch list skips, said in one line.
+# And the watch-replies probe (Nabu::Ops::WatchRepliesCheck): every
+# still-watched thread's GitHub timeline (one read-only `gh api` call per
+# thread) - a comment, pull-request review or close by someone else after
+# the row's checked stamp, unanswered by a later post of ours, fails,
+# named with its link; an unreadable thread fails; no gh skips.
 # And the phase-register freshness probe (Nabu::Ops::PhaseRegisterCheck):
 # the register's newest `## P<N>` row must reach the highest phase merged
 # on the local main branch (git log, offline); no register file skips.
@@ -1229,6 +1234,13 @@ namespace :boards do
     # may be no older than the open phase's adoption date.
     sweep = Nabu::Ops::WatchSweepCheck.new(boards_dir: dir).run
     sweep.findings.each { |finding| puts "STALE  watch sweep #{finding}" }
+
+    # And no reply sits unread: each watched thread's timeline (comments,
+    # pull-request reviews, closes) read through gh, held against its row's
+    # checked stamp and our own later posts.
+    require_relative "lib/nabu/ops/watch_replies_check"
+    replies = Nabu::Ops::WatchRepliesCheck.new(boards_dir: dir).run
+    replies.findings.each { |finding| puts "STALE  watch replies #{finding}" }
 
     phases = Nabu::Ops::PhaseRegisterCheck.new(
       register_path: File.join(dir, Nabu::Ops::PhaseRegisterCheck::FILE), repo: __dir__
@@ -1348,6 +1360,7 @@ namespace :boards do
     failures << "#{report.findings.size} stale register header(s)" unless report.clean?
     failures << "#{watch.findings.size} stale GH watch row(s)" unless watch.clean?
     failures << "GH watch list not swept since the phase's adoption" unless sweep.clean?
+    failures << "#{replies.findings.size} unread GH reply(ies) or unreadable thread(s)" unless replies.clean?
     failures << "phase register behind the merged phases" unless phases.clean?
     failures << "#{incidents.findings.size} status-less incident row(s)" unless incidents.clean?
     failures << "#{decisions.findings.size} parked ruled decision row(s)" unless decisions.clean?
@@ -1369,6 +1382,11 @@ namespace :boards do
     else
       puts "boards:check — #{watch.rows} GH watch row(s) checked within " \
            "#{Nabu::Ops::WatchListCheck::MAX_AGE_DAYS} days"
+    end
+    if replies.skipped
+      puts "boards:check — watch replies probe skipped (#{replies.reason})"
+    else
+      puts "boards:check — #{replies.threads} watched GH thread(s) read: no reply after its checked stamp unread"
     end
     if sweep.skipped
       puts "boards:check — watch sweep probe skipped (#{sweep.reason})"

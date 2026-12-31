@@ -590,6 +590,13 @@ rows (`holdings.inside`, `passages_inside`).
   the sources that read them), from git alone, and exits 1 when the shared
   core, a migration, the fold rules, the alignment table, the index core or
   the fingerprint's own formula changed.
+- **`rake boards:check` fails on an unread reply on a watched GitHub
+  thread.** Each still-watched thread's timeline is read through `gh api`
+  (read-only, one call per thread); a comment, a pull-request review or a
+  close by someone else after the row's checked stamp, with no post of
+  ours after it, fails the check, named with its link. Reviews count, not
+  only comments. A row's checked stamp may now carry the sweep's UTC time
+  (`checked 2026-12-27T13:05Z`).
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
   `start`, `stop`, `price KIND SCOPE`, `roster`, `others`, `reconcile`)
   with a card per run under `local/runs/`; `runs start sync SLUG` for a

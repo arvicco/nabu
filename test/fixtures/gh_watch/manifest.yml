@@ -1,0 +1,18 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml.
+#
+# Not a corpus source: the recorded shape of one GitHub issue timeline,
+# read by Nabu::Ops::WatchRepliesCheck (`rake boards:check`). Recorded
+# with `gh api --paginate --slurp` and trimmed (README.md), so it is never
+# byte-comparable with a fresh fetch — and the thread grows.
+source: gh_watch
+adapter_test: test/ops/watch_replies_check_test.rb
+retrieved: 2026-12-31
+files:
+  - path: agora_pull_291_timeline.json
+    url: https://api.github.com/repos/alexsosn/Agora/issues/291/timeline?per_page=100
+    whole: false
+    refetchable: false
+    provenance: local-trim
+    reason: an authenticated gh api read, trimmed by hand (bodies cut, one commit kept, identities reduced); the live thread keeps growing
+    trim: 10 of 18 events — the comments, both reviews, one mention, one subscription, one commit

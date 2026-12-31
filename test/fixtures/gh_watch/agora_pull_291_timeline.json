@@ -1,0 +1,234 @@
+[
+  [
+    {
+      "event": "committed",
+      "sha": "e256bd5305d533cf967fc45180680a0e77a3ae56",
+      "node_id": "C_kwDOUIBwYdoAKGUyNTZiZDUzMDVkNTMzY2Y5NjdmYzQ1MTgwNjgwYTBlNzdhM2FlNTY",
+      "url": "https://api.github.com/repos/alexsosn/Agora/git/commits/e256bd5305d533cf967fc45180680a0e77a3ae56",
+      "html_url": "https://github.com/alexsosn/Agora/commit/e256bd5305d533cf967fc45180680a0e77a3ae56",
+      "author": {
+        "date": "2026-10-20T00:07:32Z"
+      },
+      "committer": {
+        "date": "2026-10-20T00:07:32Z"
+      },
+      "message": "Add nabu: read-only MCP over a locally built library of ancient-text corpora",
+      "parents": [
+        {
+          "sha": "2c94c7c024bd88b7df403cbd4ab30074367cecc5",
+          "url": "https://api.github.com/repos/alexsosn/Agora/git/commits/2c94c7c024bd88b7df403cbd4ab30074367cecc5",
+          "html_url": "https://github.com/alexsosn/Agora/commit/2c94c7c024bd88b7df403cbd4ab30074367cecc5"
+        }
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/alexsosn/Agora/issues/comments/6528625047",
+      "html_url": "https://github.com/alexsosn/Agora/pull/291#issuecomment-6528625047",
+      "issue_url": "https://api.github.com/repos/alexsosn/Agora/issues/291",
+      "id": 6528625047,
+      "node_id": "IC_kwDOUIBwYc8AAAABhSLplw",
+      "user": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      },
+      "created_at": "2026-10-30T17:06:03Z",
+      "updated_at": "2026-10-30T17:06:03Z",
+      "body": "Small follow-up: the agent skill referenced in this listing now lives in its own repo at https://git …",
+      "author_association": "NONE",
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 5769000728,
+      "node_id": "PRR_kwDOUIBwYc8AAAABV9v3GA",
+      "user": {
+        "login": "alexsosn",
+        "id": 3265391,
+        "type": "User",
+        "site_admin": false
+      },
+      "body": "Independent adversarial review of PR #291 at `e256bd5305d533cf967fc45180680a0e77a3ae56` against the  …",
+      "commit_id": "e256bd5305d533cf967fc45180680a0e77a3ae56",
+      "state": "changes_requested",
+      "html_url": "https://github.com/alexsosn/Agora/pull/291#pullrequestreview-5769000728",
+      "pull_request_url": "https://api.github.com/repos/alexsosn/Agora/pulls/291",
+      "_links": {
+        "html": {
+          "href": "https://github.com/alexsosn/Agora/pull/291#pullrequestreview-5769000728"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/alexsosn/Agora/pulls/291"
+        }
+      },
+      "submitted_at": "2026-11-04T13:18:57Z",
+      "updated_at": "2026-11-04T13:18:57Z",
+      "author_association": "OWNER",
+      "event": "reviewed"
+    },
+    {
+      "url": "https://api.github.com/repos/alexsosn/Agora/issues/comments/6644783295",
+      "html_url": "https://github.com/alexsosn/Agora/pull/291#issuecomment-6644783295",
+      "issue_url": "https://api.github.com/repos/alexsosn/Agora/issues/291",
+      "id": 6644783295,
+      "node_id": "IC_kwDOUIBwYc8AAAABjA9Yvw",
+      "user": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      },
+      "created_at": "2026-11-04T23:18:16Z",
+      "updated_at": "2026-11-04T23:18:16Z",
+      "body": "Reworked per the review, following its prescribed order — research → plan (`research/pr-291-nabu-use …",
+      "author_association": "NONE",
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 6521272525,
+      "node_id": "PRR_kwDOUIBwYc8AAAABhLK4zQ",
+      "user": {
+        "login": "alexsosn",
+        "id": 3265391,
+        "type": "User",
+        "site_admin": false
+      },
+      "body": "Thank you for the rework, and sorry for the slow reply. The three blocking points from the previous  …",
+      "commit_id": "26547ca0cbf1d4c6cabc81a5c667b9101d6cb96c",
+      "state": "changes_requested",
+      "html_url": "https://github.com/alexsosn/Agora/pull/291#pullrequestreview-6521272525",
+      "pull_request_url": "https://api.github.com/repos/alexsosn/Agora/pulls/291",
+      "_links": {
+        "html": {
+          "href": "https://github.com/alexsosn/Agora/pull/291#pullrequestreview-6521272525"
+        },
+        "pull_request": {
+          "href": "https://api.github.com/repos/alexsosn/Agora/pulls/291"
+        }
+      },
+      "submitted_at": "2026-12-27T12:32:12Z",
+      "updated_at": "2026-12-27T12:32:12Z",
+      "author_association": "OWNER",
+      "event": "reviewed"
+    },
+    {
+      "url": "https://api.github.com/repos/alexsosn/Agora/issues/comments/8176659668",
+      "html_url": "https://github.com/alexsosn/Agora/pull/291#issuecomment-8176659668",
+      "issue_url": "https://api.github.com/repos/alexsosn/Agora/issues/291",
+      "id": 8176659668,
+      "node_id": "IC_kwDOUIBwYc8AAAAB513s1A",
+      "user": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      },
+      "created_at": "2026-12-29T06:24:37Z",
+      "updated_at": "2026-12-29T06:24:37Z",
+      "body": "Thank you for running Nabu itself against the CUC source, and for the token-level comparison: that i …",
+      "author_association": "NONE",
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/alexsosn/Agora/issues/comments/8179796250",
+      "html_url": "https://github.com/alexsosn/Agora/pull/291#issuecomment-8179796250",
+      "issue_url": "https://api.github.com/repos/alexsosn/Agora/issues/291",
+      "id": 8179796250,
+      "node_id": "IC_kwDOUIBwYc8AAAAB543JGg",
+      "user": {
+        "login": "alexsosn",
+        "id": 3265391,
+        "type": "User",
+        "site_admin": false
+      },
+      "created_at": "2026-12-29T08:42:03Z",
+      "updated_at": "2026-12-29T08:42:03Z",
+      "body": "@arvicco Thank you for addressing the review findings. There is also a broader architectural questio …",
+      "author_association": "OWNER",
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "alexsosn",
+        "id": 3265391,
+        "type": "User",
+        "site_admin": false
+      }
+    },
+    {
+      "id": 41091242487,
+      "node_id": "MEE_lADOUIBwYc8AAAABYasFuM8AAAAJkTqZ9w",
+      "url": "https://api.github.com/repos/alexsosn/Agora/issues/events/41091242487",
+      "actor": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      },
+      "event": "mentioned",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-29T08:42:05Z"
+    },
+    {
+      "id": 41091242603,
+      "node_id": "SE_lADOUIBwYc8AAAABYasFuM8AAAAJkTqaaw",
+      "url": "https://api.github.com/repos/alexsosn/Agora/issues/events/41091242603",
+      "actor": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      },
+      "event": "subscribed",
+      "commit_id": null,
+      "commit_url": null,
+      "created_at": "2026-12-29T08:42:05Z"
+    },
+    {
+      "url": "https://api.github.com/repos/alexsosn/Agora/issues/comments/8207234262",
+      "html_url": "https://github.com/alexsosn/Agora/pull/291#issuecomment-8207234262",
+      "issue_url": "https://api.github.com/repos/alexsosn/Agora/issues/291",
+      "id": 8207234262,
+      "node_id": "IC_kwDOUIBwYc8AAAAB6TB01g",
+      "user": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      },
+      "created_at": "2026-12-30T02:21:09Z",
+      "updated_at": "2026-12-30T02:21:09Z",
+      "body": "Thank you, this is the more interesting question.\n\nWhy the present representation. Nabu's first job  …",
+      "author_association": "NONE",
+      "minimized": null,
+      "event": "commented",
+      "actor": {
+        "login": "arvicco",
+        "id": 39557,
+        "type": "User",
+        "site_admin": false
+      }
+    }
+  ]
+]
