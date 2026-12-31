@@ -241,11 +241,11 @@ class RobotsGateTest < Minitest::Test
     end
   end
 
-  def test_the_shipped_host_rulings_file_is_empty
+  # The declarations themselves are held by test/robots_rulings_test.rb.
+  def test_the_shipped_host_rulings_file_is_the_projects_config
     path = Nabu::RobotsGate::HostRuling::PATH
     assert_equal File.expand_path("../config/robots_rulings.yml", __dir__), path
     assert_path_exists path
-    assert_empty Nabu::RobotsGate::HostRuling.load(path), "a host ruling records an owner's ruling; none is given"
   end
 
   # --- a direct request checked by hand ----------------------------------

@@ -1,0 +1,26 @@
+# robots.txt file for http://downloads.sourceforge.net and https://downloads.sourceforge.net
+# please contact staff@sourceforge.net with questions or concerns
+
+
+User-agent: Googlebot
+Disallow: *?ts=
+Disallow: *&ts=
+Disallow: /mirrorproblem
+
+User-agent: Bingbot
+Disallow: *?ts=
+Disallow: *&ts=
+Disallow: /mirrorproblem
+
+User-agent: Yandex
+Disallow: *?ts=
+Disallow: *&ts=
+Disallow: /mirrorproblem
+
+User-agent: DuckDuckBot
+Disallow: *?ts=
+Disallow: *&ts=
+Disallow: /mirrorproblem
+
+User-agent: *
+Disallow: /
