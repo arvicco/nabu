@@ -75,12 +75,10 @@ module Nabu
       # Shared with Ops::StampProof: a landed migration means nothing to rebless.
       def refuse_schema_drift!(db)
         applied = db.table_exists?(:schema_info) ? db[:schema_info].get(:version).to_i : 0
-        latest = DerivationFingerprint.migration_level
-        return if applied == latest
+        refusal = DerivationFingerprint.schema_refusal(applied)
+        return if refusal.nil?
 
-        raise Nabu::Error,
-              "catalog schema v#{applied} != code v#{latest} — a migration landed; " \
-              "there is nothing to rebless: full rebuild required"
+        raise Nabu::Error, "#{refusal} — there is nothing to rebless"
       end
 
       private

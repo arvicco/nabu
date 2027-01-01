@@ -66,7 +66,7 @@ class RebuildIncrementalTest < Minitest::Test
       assert_equal(%w[alpha beta lexica], stamps.map { |row| row[:slug] })
       stamps.each do |row|
         assert_match(/\A\h{64}\z/, row[:fingerprint])
-        assert_equal latest_migration, row[:migration_level]
+        assert_equal Nabu::DerivationFingerprint.stamp_migration_level, row[:migration_level]
         refute_nil row[:stamped_at]
       end
     end
@@ -993,10 +993,31 @@ class RebuildIncrementalTest < Minitest::Test
 
   def test_a_schema_behind_catalog_refuses_incremental_loudly
     full_rebuilder.run
-    with_db(write: true) { |db| db[:schema_info].update(version: latest_migration - 1) }
+    with_db(write: true) { |db| db[:schema_info].update(version: row_shaping_gap) }
 
     error = assert_raises(Nabu::Error) { incremental_rebuilder.run }
     assert_match(/full rebuild/, error.message)
+  end
+
+  # A migration that only adds builder tables is applied by the
+  # incremental run itself; no source stamp moves and nothing replays.
+  def test_a_pending_builder_table_migration_is_applied_without_a_replay
+    full_rebuilder.run
+    with_db(write: true) do |db|
+      require "sequel/extensions/migration"
+      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR, target: 82, allow_missing_migration_files: true)
+      refute db.table_exists?(:source_words)
+    end
+    assert_nil incremental_rebuilder.plan.refusal
+
+    result = incremental_rebuilder.run
+
+    assert_empty result.outcomes, "a builder-table migration replays no source"
+    assert_equal %w[alpha beta lexica], result.cleans.map(&:slug).sort
+    with_db do |db|
+      assert db.table_exists?(:source_words)
+      assert_equal latest_migration, db[:schema_info].get(:version)
+    end
   end
 
   def test_no_catalog_refuses_incremental
@@ -1069,7 +1090,7 @@ class RebuildIncrementalTest < Minitest::Test
 
   def test_incremental_plan_reports_the_schema_refusal
     full_rebuilder.run
-    with_db(write: true) { |db| db[:schema_info].update(version: latest_migration - 1) }
+    with_db(write: true) { |db| db[:schema_info].update(version: row_shaping_gap) }
 
     plan = incremental_rebuilder.plan
 
@@ -1346,6 +1367,9 @@ class RebuildIncrementalTest < Minitest::Test
   def catalog_path = config.catalog_path
 
   def latest_migration = Nabu::DerivationFingerprint.migration_level
+
+  # A schema level with a row-shaping migration still to apply.
+  def row_shaping_gap = Nabu::DerivationFingerprint.stamp_migration_level - 1
 
   def write_sources(yaml) = File.write(@sources_path, yaml)
 

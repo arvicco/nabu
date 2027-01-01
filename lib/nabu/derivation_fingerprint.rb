@@ -38,7 +38,8 @@ module Nabu
   #    turned the owner's incremental into a full 3.5 h rebuild. File digests
   #    are chosen over hand-bumped version constants: they cannot be
   #    forgotten.
-  # 4. schema — the latest migration number the running code carries.
+  # 4. schema — the highest migration the running code carries that can
+  #    change a source's rows (BUILDER_MIGRATIONS move no stamp).
   # 5. the entry's derivation-shaping registry flags (translations, classes,
   #    lemma_tier, fuzzy_index): they change derived rows with no byte or
   #    code change, so they are part of the stamp (stored as plain JSON,
@@ -372,6 +373,26 @@ module Nabu
 
     EXCLUDED_DIRS = (%w[adapters] + BUILDER_DIRS).freeze
     EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[normalize.rb hani.rb jpn.rb xct.rb] + ROWLESS.keys).freeze
+
+    # Migrations that only add builder or index tables (input 4): their
+    # tables are written by code outside every source stamp (the builders,
+    # the index), so landing one moves no source stamp; the incremental run
+    # applies it itself. Classified HERE, not by a marker in each migration:
+    # an applied migration's body is never edited, and the running formula
+    # must classify a base tree's migrations the same way as the working
+    # tree's (rebless_by_diff runs it over both). A migration not listed
+    # shapes rows — the default. { number => what it adds }.
+    BUILDER_MIGRATIONS = {
+      72 => "century_words (Store::CenturyWords)",
+      73 => "the prepared passage strata (Store::PassageStrata)",
+      74 => "century_term_words and its lists (Store::CenturyTermWords)",
+      75 => "han_keys (Store::HanKeys)",
+      76 => "sign_search and its stamps (Store::SignSearch)",
+      77 => "tier_runs and its stamps (Store::TierRuns)",
+      80 => "sign_list_entries (Store::SignLists)",
+      82 => "findspot_texts and its stamps (Store::FindspotTexts)",
+      83 => "source_words, word_copy_runs, their stamps and century_term_words.source_id (Store::SourceWords)"
+    }.freeze
 
     # Config DATA read at parse time (input 5's second half): project-root-
     # relative files under config/ that shape a source's derived rows with
@@ -734,7 +755,7 @@ module Nabu
         ),
         parser_digest: parser_digest(entry),
         fold_digest: self.class.fold_digest(languages),
-        migration_level: self.class.migration_level,
+        migration_level: self.class.stamp_migration_level,
         config_json: self.class.config_json(entry, data: config_data(entry))
       )
     end
@@ -1027,11 +1048,31 @@ module Nabu
         Digest::SHA256.file(path).hexdigest
       end
 
-      # The latest migration number the running code carries (the catalog's
-      # applied schema_info version must equal it for --incremental to run).
-      def migration_level
-        Dir[File.join(Store::MIGRATIONS_DIR, "*.rb")]
-          .map { |file| File.basename(file).to_i }.max
+      # The latest migration number the running code carries: the schema
+      # the catalog must reach (#schema_refusal) and the sentinels' level.
+      def migration_level = migration_numbers.max
+
+      # Input 4, the stamp's level: the highest migration that can change
+      # a source's rows (every migration not in BUILDER_MIGRATIONS).
+      def stamp_migration_level = stamp_migration_level_of(migration_numbers)
+
+      def stamp_migration_level_of(numbers) = (numbers - BUILDER_MIGRATIONS.keys).max
+
+      # Why a catalog at schema +applied+ cannot be brought to the code's
+      # schema by an incremental run, or nil when it can: it is current, or
+      # every migration still to apply only adds builder tables (the run
+      # applies them; no source stamp moves).
+      def schema_refusal(applied)
+        latest = migration_level
+        pending = migration_numbers.select { |number| number > applied }
+        return nil if applied == latest
+        return nil if applied < latest && (pending - BUILDER_MIGRATIONS.keys).empty?
+
+        "catalog schema v#{applied} != code v#{latest} — a migration landed; full rebuild required"
+      end
+
+      def migration_numbers
+        Dir[File.join(Store::MIGRATIONS_DIR, "*.rb")].map { |file| File.basename(file).to_i }
       end
 
       # The entry's derivation-shaping flags, canonically ordered, plus —

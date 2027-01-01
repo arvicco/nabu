@@ -211,9 +211,12 @@ module Nabu
         return Verdict.new(slug: slug, state: :unstamped, detail: "no stamp — replays honestly") if stamp.nil?
         return Verdict.new(slug: slug, state: :dirty, detail: "weak canonical identity — never skipped") if now.weak?
         return Verdict.new(slug: slug, state: :clean, detail: nil) if stamp[:fingerprint] == now.combined
-        if stamp[:migration_level] != now.migration_level
-          return Verdict.new(slug: slug, state: :dirty, detail: "migration level moved since stamping")
-        end
+        # The migration level is not compared here: a formula change may
+        # move the stamp's level (builder-table migrations left it) with
+        # no migration landed. (a) proves the stored level the base's own,
+        # and (b) compares the running formula's level over the base tree
+        # and the working tree, so a row-shaping migration landed since
+        # the base still holds the source back.
         if stamp[:canonical_identity] != now.canonical_identity
           return Verdict.new(slug: slug, state: :dirty, detail: "canonical bytes changed since stamping")
         end

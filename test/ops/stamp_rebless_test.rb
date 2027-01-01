@@ -100,7 +100,7 @@ class StampReblessTest < Minitest::Test
   def test_refuses_on_schema_drift
     full_rebuild
     with_db(write: true) do |db|
-      db[:schema_info].update(version: Nabu::DerivationFingerprint.migration_level - 1)
+      db[:schema_info].update(version: Nabu::DerivationFingerprint.stamp_migration_level - 1)
     end
 
     error = assert_raises(Nabu::Error) do

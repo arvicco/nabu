@@ -214,6 +214,36 @@ class DerivationFingerprintTest < Minitest::Test
     assert_equal expected, Nabu::DerivationFingerprint.migration_level
   end
 
+  # The stamp carries the highest migration that can change a source's
+  # rows: a migration that only adds builder or index tables (whose code
+  # is outside every source stamp) moves no stamp.
+  def test_the_stamp_level_skips_builder_table_migrations
+    fp = Nabu::DerivationFingerprint
+    numbers = Dir[File.join(Nabu::Store::MIGRATIONS_DIR, "*.rb")].map { |file| File.basename(file).to_i }
+    assert_equal (numbers - fp::BUILDER_MIGRATIONS.keys).max, fp.stamp_migration_level
+    assert_operator fp.stamp_migration_level, :<, fp.migration_level, "083 only adds builder tables"
+    assert_equal fp.stamp_migration_level, computer.for_source(entry).migration_level
+    fp::BUILDER_MIGRATIONS.each do |number, reason|
+      assert_includes numbers, number, "BUILDER_MIGRATIONS names a missing migration #{number}"
+      refute_empty reason
+    end
+    # A migration nobody classified shapes rows (the default).
+    assert_equal 900, fp.stamp_migration_level_of([71, 72, 900])
+    assert_equal 71, fp.stamp_migration_level_of([71, 72, 83])
+  end
+
+  # Whether a catalog at +applied+ may be brought to the code's schema by
+  # an incremental run: only while every pending migration adds builder
+  # tables alone.
+  def test_pending_builder_migrations_do_not_refuse
+    fp = Nabu::DerivationFingerprint
+    latest = fp.migration_level
+    assert_nil fp.schema_refusal(latest)
+    assert_nil fp.schema_refusal(82), "083 adds builder tables only"
+    assert_match(/full rebuild required/, fp.schema_refusal(70))
+    assert_match(/full rebuild required/, fp.schema_refusal(latest + 1))
+  end
+
   def test_registry_flags_move_the_fingerprint
     write_tree("corpus", "one.txt" => "Iliad\nμῆνιν\n")
     plain = computer.for_source(entry)

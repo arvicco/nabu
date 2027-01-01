@@ -35,6 +35,14 @@ probe_config = Struct.new(:alignments_path).new(File.join(tree, "config", "align
 computer = fingerprint_class.new(config: probe_config)
 input = JSON.parse($stdin.read)
 
+# The stamp's migration level: code before the builder-table carve
+# stamped the latest migration of all.
+stamp_level = if fingerprint_class.respond_to?(:stamp_migration_level)
+                fingerprint_class.stamp_migration_level
+              else
+                fingerprint_class.migration_level
+              end
+
 sources = input.fetch("sources").to_h do |slug, facts|
   entry = registry[slug] or next [slug, { "error" => "no registry row at this tree" }]
 
@@ -42,7 +50,7 @@ sources = input.fetch("sources").to_h do |slug, facts|
     canonical_identity: facts.fetch("canonical_identity"),
     parser_digest: computer.send(:parser_digest, entry),
     fold_digest: fingerprint_class.fold_digest(facts["languages"]),
-    migration_level: fingerprint_class.migration_level,
+    migration_level: stamp_level,
     config_json: fingerprint_class.config_json(entry, data: computer.config_data(entry))
   )
   [slug, { "parser_digest" => fingerprint.parser_digest, "fold_digest" => fingerprint.fold_digest,

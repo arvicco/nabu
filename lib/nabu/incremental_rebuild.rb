@@ -158,6 +158,12 @@ module Nabu
       @open_runs = []
 
       db = Store.connect(db_path)
+      # Pending migrations that only add builder tables (the refusal above
+      # lets nothing else through): applied here, moving no source stamp.
+      if applied_migration_level(db) < DerivationFingerprint.migration_level
+        progress&.note("applying builder-table migrations (no source replays for them)")
+        Store.migrate!(db)
+      end
       Store.setup!(db)
       ledger = Store::Ledger.open!(history_path)
       # Machine-visible from the first act (Store::RebuildRuns): the row
@@ -507,11 +513,8 @@ module Nabu
       return "no catalog at #{db_path} — full rebuild required (`nabu rebuild`)" unless File.exist?(db_path)
 
       with_readonly_catalog do |db|
-        applied = applied_migration_level(db)
-        latest = DerivationFingerprint.migration_level
-        if applied != latest
-          next "catalog schema v#{applied} != code v#{latest} — a migration landed; full rebuild required"
-        end
+        schema = DerivationFingerprint.schema_refusal(applied_migration_level(db))
+        next schema if schema
 
         orphans = orphan_slugs(db)
         next nil if orphans.empty?
