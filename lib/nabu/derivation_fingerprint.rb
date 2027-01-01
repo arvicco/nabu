@@ -367,8 +367,7 @@ module Nabu
       "fetch/license_agree_fetch.rb" => "fetch transport (a licence form's agreement)",
       "url_download.rb" => "fetch transport", "redirect_follow.rb" => "fetch transport",
       "paced_crawl.rb" => "the paced crawl engine (fetch)",
-      "manual_drop.rb" => "the manual-acquisition card a fetch prints",
-      "robots_gate.rb" => "a no-op a fetch still calls"
+      "manual_drop.rb" => "the manual-acquisition card a fetch prints"
     }.freeze
 
     EXCLUDED_DIRS = (%w[adapters] + BUILDER_DIRS).freeze
