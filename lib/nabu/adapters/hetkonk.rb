@@ -37,8 +37,9 @@ module Nabu
     # Each answer closes with upstream's own count — "(Oben 687 Tafeln,
     # 792 Fragmente)" for span VIII (cult inventories, 2027-01-01) — and a
     # fetch is all-or-nothing: every span must answer 200 and its rows must
-    # match its count line (lead rows = Tafeln, all rows = Fragmente) before
-    # anything is written. The largest span (X, Festrituale: 7,567 tablets,
+    # agree with its count line (lead rows ~ Tafeln, all rows ~ Fragmente,
+    # within the reader's DRIFT: upstream's own count runs a few rows off)
+    # before anything is written. The largest span (X, Festrituale: 7,567 tablets,
     # 9,156 fragments, 8.9 MB) took 115 s to answer on 2027-01-01, so a
     # request may run READ_TIMEOUT. A held span the new fetch would shrink
     # by more than the mass-deletion threshold trips the breaker (force

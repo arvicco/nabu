@@ -53,6 +53,26 @@ module Store
       assert_equal "T.I *: Fundort bestimmt durch Join", member.findspot
     end
 
+    # Upstream's count line is not an exact row count: on 2027-01-01 span I
+    # answered 2,116 lead / 2,929 rows under "(Oben 2114 Tafeln, 2926
+    # Fragmente)" and span X 7,571 / 9,160 under "(Oben 7567 Tafeln, 9156
+    # Fragmente)". A few rows either way is upstream's own drift; a short
+    # answer is a truncation.
+    def test_completeness_tolerates_upstreams_own_drift_and_refuses_a_short_answer
+      page = lambda do |leads, rows, tablets, fragments|
+        records = Array.new(rows) do |i|
+          RECORDS::Record.new(inventory: i.to_s, publication: nil, cth: nil, findspot: ".", script: "k.A.",
+                              lead: i < leads ? nil : "0")
+        end
+        RECORDS::Page.new(records: records, tablets: tablets, fragments: fragments)
+      end
+      assert RECORDS.complete?(page.call(2116, 2929, 2114, 2926))
+      assert RECORDS.complete?(page.call(7571, 9160, 7567, 9156))
+      assert RECORDS.complete?(page.call(687, 792, 687, 792))
+      refute RECORDS.complete?(page.call(2000, 2800, 2114, 2926)), "a truncated answer"
+      refute RECORDS.complete?(page.call(12, 31, 687, 792))
+    end
+
     def test_script_classes_band_on_the_registry_grid_and_the_rest_band_nothing
       record = ->(script) { RECORDS::Record.new(inventory: "x", publication: nil, cth: nil, findspot: ".", script: script, lead: nil) }
       assert_equal [-1650, -1500], RECORDS.band(record.call("ah."))

@@ -25,7 +25,12 @@ module Nabu
       # inventory in the second cell, "+Bo 4615" / "(+)Bo 8300") with its own
       # publication, findspot and script date. The answer closes with
       # upstream's own count, "(Oben 687 Tafeln, 792 Fragmente)": lead rows,
-      # and lead + member rows — the fetch's completeness check.
+      # and lead + member rows — the fetch's completeness check. The count
+      # is not an exact row count (2027-01-01: span I 2,116 / 2,929 rows
+      # under "2114 Tafeln, 2926 Fragmente", span X 7,571 / 9,160 under
+      # "7567 Tafeln, 9156 Fragmente"; span VIII exact), so the check allows
+      # DRIFT either way and refuses anything shorter: an answer cut off in
+      # transfer loses its closing count line or most of its rows.
       #
       # == The script date (upstream's Datierung field — a dating of the TABLET)
       #
@@ -80,6 +85,9 @@ module Nabu
                  "Sivas", "Tall Huwera", "Tarsus", "Tell Afis", "Tell Kazel", "Terqa", "Tikunani",
                  "Ugarit", "Uşaklı/Kuşaklı", "Yalburt", "Yassıhüyük"].freeze
         HATTUSA = "Ḫattuša"
+        # census: upstream's count line off by at most 0.06% of the rows
+        # (span X, 4 of 7,571 leads), 2027-01-01; a truncation is far larger.
+        DRIFT = 0.01
         KUSAKLI = "Kuşaklı"
         OLD = [-1650, -1500].freeze
         MIDDLE = [-1500, -1350].freeze
@@ -109,11 +117,13 @@ module Nabu
           Page.new(records: records, tablets: Integer(counts[1]), fragments: Integer(counts[2]))
         end
 
-        # The page's rows agree with its own count line.
+        # The page's rows agree with its own count line within DRIFT.
         def complete?(page)
-          page.records.count { |record| record.lead.nil? } == page.tablets &&
-            page.records.size == page.fragments
+          near?(page.records.count { |record| record.lead.nil? }, page.tablets) &&
+            near?(page.records.size, page.fragments)
         end
+
+        def near?(rows, stated) = (rows - stated).abs <= stated * DRIFT
 
         def page_paths(dir)
           return [] unless File.directory?(dir)
