@@ -216,7 +216,7 @@ module Nabu
           # feedback): each trusted source leaves a durable stage line as
           # it happens, not only the end-of-run summary.
           progress&.stage("#{entry.slug} — trusted (re-stamped, no replay)")
-          Store::DerivationStamp.stamp!(db, slug: entry.slug, fingerprint: fingerprint)
+          Ops::StampRebless.restamp!(db, slug: entry.slug, fingerprint: fingerprint)
           record_ingest_identity(db, entry, fingerprint)
           trusted << Trusted.new(slug: entry.slug, stamp_short: fingerprint.short)
           next

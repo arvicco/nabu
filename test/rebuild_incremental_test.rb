@@ -538,6 +538,7 @@ class RebuildIncrementalTest < Minitest::Test
     full_rebuilder.run
     before_passages = raw_rows(:passages)
     before_fts = fts_snapshot
+    derived = with_db { |db| db[:derivation_stamps].to_hash(:slug, :stamped_at) }
 
     result = with_changed_shared_core do
       incremental_rebuilder(trust_derivations: true, code_voucher: voucher(true)).run
@@ -547,6 +548,11 @@ class RebuildIncrementalTest < Minitest::Test
     assert_equal %w[alpha beta lexica], result.trusted.map(&:slug).sort
     assert_equal before_passages, raw_rows(:passages), "trust must not touch a row"
     assert_equal before_fts, fts_snapshot, "trust must not touch the index"
+    stamped = with_db { |db| db[:derivation_stamps].to_hash(:slug, :stamped_at) }
+    %w[alpha beta lexica].each do |slug|
+      assert_equal derived.fetch(slug), stamped.fetch(slug),
+                   "a trusted re-stamp is no replay: #{slug}'s stamped_at stays"
+    end
 
     # The re-minted stamps hold: a PLAIN incremental inside the same
     # diversion sweeps clean — the ~16 h wall is paid off in stamps alone.

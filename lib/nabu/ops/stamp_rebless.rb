@@ -31,6 +31,19 @@ module Nabu
         @registry = registry
       end
 
+      # Rewrite +slug+'s stamp WITHOUT a replay (every rebless flavour, and
+      # the incremental's trusted re-stamp): the fingerprint moves, the
+      # row's stamped_at does not. stamped_at means when the source's rows
+      # were last DERIVED — the prepared sample strata key a source's
+      # freshness on it and the trust horizon reads its eldest value — so a
+      # re-stamp that moved it read as a replay that never happened (every
+      # re-stamped source's samples fell back to the slow live read). A
+      # source with no row yet is stamped now.
+      def self.restamp!(db, slug:, fingerprint:)
+        kept = Store::DerivationStamp.fetch(db, slug)&.fetch(:stamped_at, nil)
+        Store::DerivationStamp.stamp!(db, slug: slug, fingerprint: fingerprint, now: kept || Time.now)
+      end
+
       # Rewrite every replayable source's stamp; print each rewrite to +out+.
       # Raises Nabu::Error on a missing/refused attestation, a missing
       # catalog, or catalog/code schema drift (a landed migration means the
@@ -50,7 +63,7 @@ module Nabu
         old_stamp = Store::DerivationStamp.fetch(db, entry.slug)
         languages = Store::DerivationStamp.derived_languages(db, entry.slug)
         fingerprint = fingerprints.for_source(entry, languages: languages)
-        Store::DerivationStamp.stamp!(db, slug: entry.slug, fingerprint: fingerprint)
+        self.class.restamp!(db, slug: entry.slug, fingerprint: fingerprint)
         old_short = old_stamp ? old_stamp[:fingerprint][0, 12] : "(unstamped)"
         if fingerprint.weak?
           out.puts "  cleared #{entry.slug} #{old_short} -> (weak identity — never skipped)"

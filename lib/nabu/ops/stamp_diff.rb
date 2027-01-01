@@ -262,8 +262,8 @@ module Nabu
             result.of(:rebless).each do |verdict|
               entry = @registry[verdict.slug]
               languages = Store::DerivationStamp.derived_languages(db, verdict.slug)
-              Store::DerivationStamp.stamp!(db, slug: verdict.slug,
-                                                fingerprint: write_computer.for_source(entry, languages: languages))
+              StampRebless.restamp!(db, slug: verdict.slug,
+                                        fingerprint: write_computer.for_source(entry, languages: languages))
               written << verdict.slug
             end
           end

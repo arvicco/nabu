@@ -84,11 +84,13 @@ module Ops
     end
 
     def test_a_formula_only_drift_is_reblessed_and_everything_else_is_named
+      derived = stamp(REBLESSED)[:stamped_at]
       result = instrument.run(base: repo[:formula], out: StringIO.new)
 
       assert_equal :rebless, verdict(result, REBLESSED).state
       assert_equal [REBLESSED], result.written
       assert_equal current(REBLESSED).combined, stamp(REBLESSED)[:fingerprint], "the running code's own stamp"
+      assert_equal derived, stamp(REBLESSED)[:stamped_at], "a re-stamp by proof is not a replay: stamped_at stays"
       assert_match(/moved since the base: parser/, verdict(result, CODE_MOVED).detail)
       assert_match(/not the base's/, verdict(result, FOREIGN_STAMP).detail)
       assert_match(/canonical bytes changed/, verdict(result, CANONICAL_MOVED).detail)
