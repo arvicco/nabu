@@ -979,7 +979,7 @@ module Nabu
       # The register file, rendered from every card (RunRequests#render);
       # the one line saying where, or why not. Never raises: a failed
       # render is a warning and the write that asked for it stands
-      # (boards:check catches a stale register).
+      # (boards:check re-renders a stale register).
       def render_register
         path = register_file
         return "register not rendered: no `#{SETTING.join('.')}` in the settings overlay" if path.nil?

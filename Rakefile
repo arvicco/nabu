@@ -1194,10 +1194,11 @@ end
 # one NOTE line. No board skips.
 # And the run-requests probe (Nabu::Ops::RunRequestsCheck): the register
 # file the settings overlay names (boards.run_requests) differing from a
-# fresh render (stale or hand-edited), an asked request filed before the
-# gate mark, or an older run record left (local/config/run_approvals/, or a
-# card not in format 3) fails, named. No register path set skips the
-# register finding, said in one NOTE line.
+# fresh render (stale or hand-edited) is re-rendered by the check, said in
+# one NOTE line (it fails only when the render cannot be written); an
+# asked request filed before the gate mark, or an older run record left
+# (local/config/run_approvals/, or a card not in format 3) fails, named.
+# No register path set skips the register finding, said in one NOTE line.
 # And the lect-ladder probe (Nabu::Ops::LectLadders, `rake lects:ladders`):
 # a historic stage the outside list names that the registry lacks, on the
 # ladder of a language with held text, fails, named; the other missing

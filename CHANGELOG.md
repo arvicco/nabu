@@ -745,6 +745,9 @@ rows (`holdings.inside`, `passages_inside`).
   `nabu runs price crawl SLUG` says so. An unpriced crawl still asks; its
   request's `--what` (the source's name and the price's basis) and
   `--follows` ("load SLUG") are written by the tool when not given.
+- `rake boards:check` re-renders a stale run-requests register itself
+  and says so in a NOTE, instead of failing; a request asked past its
+  gate is still a finding.
 - `nabu backup` (verified, hard-linked generations, seven kept;
   `--status`).
 - `nabu reconstruct` moves a library to another machine:

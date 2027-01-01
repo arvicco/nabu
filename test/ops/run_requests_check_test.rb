@@ -29,16 +29,41 @@ class RunRequestsCheckTest < Minitest::Test
     C.new(local_dir: @local, register: register, today: -> { Date.new(2026, 12, 23) }).run
   end
 
-  def test_a_fresh_render_is_clean_and_an_edited_one_is_stale
+  # The register is the tool's render: a stale, hand-edited or missing
+  # one is re-rendered by the check itself (nothing is lost — every line
+  # comes from the cards) and said in a NOTE, never a failure.
+  def test_a_stale_or_missing_register_is_re_rendered_by_the_check_and_noted
     S.ask!(gateway, kind: "load", scope: "skvr")
     report = check
     assert report.clean?, report.findings.join("\n")
+    assert_empty report.notes
     File.write(@register, File.read(@register).sub("Rendered 2026-12-23", "Rendered 2026-12-24"))
     assert check.clean?, "the Rendered date line is ignored"
-    File.write(@register, "#{File.read(@register)}\nA line typed by hand.\n")
-    assert_equal ["register stale or hand-edited: #{@register} — bin/nabu requests render"], check.findings
+    fresh = File.read(@register)
+    File.write(@register, "#{fresh}\nA line typed by hand.\n")
+    report = check
+    assert report.clean?, report.findings.join("\n")
+    assert_equal 1, report.notes.size
+    head = "run requests register: stale or hand-edited — re-rendered by the check (bin/nabu requests render): " \
+           "register rendered: #{@register} "
+    assert report.notes.first.start_with?(head), report.notes.first
+    refute_includes File.read(@register), "A line typed by hand."
+    assert_empty check.notes, "the next check finds it fresh"
     FileUtils.rm(@register)
-    assert_equal 1, check.findings.size, "a missing register is stale too"
+    report = check
+    assert report.clean?, "a missing register is rendered too"
+    assert File.file?(@register)
+  end
+
+  # A render that cannot be written stays a finding.
+  def test_a_register_the_check_cannot_write_stays_a_finding
+    S.ask!(gateway, kind: "load", scope: "skvr")
+    blocked = File.join(@tmp, "a-file", "run-requests.md")
+    File.write(File.join(@tmp, "a-file"), "not a directory")
+    report = check(register: blocked)
+    assert_equal 1, report.findings.size
+    head = "register stale or hand-edited: #{blocked} — bin/nabu requests render (the check could not re-render it: "
+    assert report.findings.first.start_with?(head), report.findings.first
   end
 
   # A long job the loop started unasked since the gate draws on the phase

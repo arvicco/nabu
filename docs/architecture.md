@@ -5547,9 +5547,12 @@ prints the same text in the terminal (heading marks dropped; `--json`,
 `bin/nabu requests render` renders now, and `bin/nabu requests board PATH`
 sets the one settings key (a text edit: every other line of the overlay
 kept byte for byte, its mode kept, nothing of it printed — the overlay
-holds a secret). `rake boards:check` (`Nabu::Ops::RunRequestsCheck`) fails
-on a register that differs from a fresh render (stale or hand-edited; the
-"Rendered" date line ignored), an asked card filed before the gate mark,
+holds a secret). `rake boards:check` (`Nabu::Ops::RunRequestsCheck`)
+re-renders a register that differs from a fresh render (stale or
+hand-edited; the "Rendered" date line ignored) through `render!` and says
+so in a NOTE — the register is the cards' render, so nothing is lost —
+failing only when that render cannot be written; it fails on an asked
+card filed before the gate mark,
 and any record in an older shape (the old folder present, or a card not
 in format 3); no key = the register finding skipped, said in a note. The
 desk report (`rake boards:desk`) has a `requests` section read through
