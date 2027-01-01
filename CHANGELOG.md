@@ -285,6 +285,15 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Searching
 
+- **Korean and Middle Korean: tone dots and mixed script.** A Middle
+  Korean print's side-dot tone marks no longer have to be typed:
+  `search 나랏말ᄊᆞ미` finds the Hunmin chŏngŭm ŏnhae's 나랏〮말〯ᄊᆞ미〮,
+  and the dotted spelling still finds it. Where the text joins a hangul
+  particle to the hanja (國之語音이), the two are separate words, so
+  `search 國之語音` finds the passage and `search '"國之語音이"'` still
+  finds the phrase as printed. Applies to text in `ko`, `okm` and `oko`;
+  Literary Chinese is unchanged. Takes effect for each source when it is
+  next parsed.
 - **The print tier on every lane.** `search --count`, `--scan`, `--near`,
   `--lemma`, `--fuzzy`, `--similar`, the translation, annotation and gloss
   lanes, the term-less browse, `concord` and `vocab --by-century` read the

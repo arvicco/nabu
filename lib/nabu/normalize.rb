@@ -242,6 +242,29 @@ module Nabu
     OLD_UYGHUR_FOLD = ->(str) { str.tr("ı", "i") }
     private_constant :OLD_UYGHUR_FOLD
 
+    # ko/kor/okm/oko: the Korean fold, two rules.
+    # - The side-dot tone marks (bangjeom) U+302E and U+302F, which the
+    #   Middle Korean prints set after a syllable to mark its pitch
+    #   (나랏〮말〯ᄊᆞ미〮), are dropped — the Greek accent's place. They are
+    #   SPACING marks (Mc), so the generic Mn strip never reached them and
+    #   a quotation typed without them (as running text usually quotes)
+    #   missed the print. 1→0 deletion, fold_with_map-safe.
+    # - A word boundary stands between a run of Han and a following run of
+    #   Hangul, and the reverse: the mixed script writes the particle onto
+    #   the hanja (國之語音이, 信心檀越이), and the index's tokenizer read the
+    #   whole as one word, so the Chinese phrase alone was never found. Each
+    #   run is its own index word; a phrase typed as printed ("國之語音이")
+    #   folds the same way and matches as two adjacent words. This rule
+    #   reads across characters, so the per-character folds
+    #   (.fold_with_map, Query::FoldMap) apply it afterwards through
+    #   .word_boundaries_with_map (WORD_BOUNDARIES).
+    # Keyed by language: the hanja text the Korean shelves file as
+    # Literary Chinese (lzh) keeps its runs and any dot untouched.
+    KOREAN_TONE_MARKS = "〮〯"
+    KOREAN_SCRIPT_BOUNDARY = /(?<=\p{Han})(?=\p{Hangul})|(?<=\p{Hangul})(?=\p{Han})/
+    KOREAN_FOLD = ->(str) { str.delete(KOREAN_TONE_MARKS).gsub(KOREAN_SCRIPT_BOUNDARY, " ") }
+    private_constant :KOREAN_FOLD
+
     LANGUAGE_FOLDS = {
       "grc" => ->(str) { str.tr("ς", "σ") },
       "lzh" => HAN_FOLD,
@@ -286,8 +309,17 @@ module Nabu
       "xct" => TIBETAN_CASE_FOLD,
       "bod" => TIBETAN_CASE_FOLD,
       "otb" => TIBETAN_CASE_FOLD,
-      "oui" => OLD_UYGHUR_FOLD
+      "oui" => OLD_UYGHUR_FOLD,
+      "ko" => KOREAN_FOLD,
+      "kor" => KOREAN_FOLD,
+      "okm" => KOREAN_FOLD,
+      "oko" => KOREAN_FOLD
     }.freeze
+
+    # The word boundaries a language's fold inserts between characters —
+    # the part of a LANGUAGE_FOLDS rule that reads across characters, which
+    # the per-character folds apply after folding (.word_boundaries_with_map).
+    WORD_BOUNDARIES = %w[ko kor okm oko].to_h { |code| [code, KOREAN_SCRIPT_BOUNDARY] }.freeze
 
     # == Query-side fold scopes (P79-1) — which QUERY scripts a rule may see
     #
@@ -325,7 +357,8 @@ module Nabu
       "egy" => %i[latin],
       "xct" => %i[tibetan latin], "bod" => %i[tibetan latin],
       "otb" => %i[tibetan latin],
-      "oui" => %i[latin]
+      "oui" => %i[latin],
+      "ko" => %i[han], "kor" => %i[han], "okm" => %i[han], "oko" => %i[han]
     }.freeze
 
     # The script inventory queries classify against: every script a fold
@@ -746,7 +779,29 @@ module Nabu
           map << source_map[i]
         end
       end
-      [folded, map]
+      word_boundaries_with_map(folded, map, language: language)
+    end
+
+    # +folded+ (a per-character fold) and its +map+ with the language's
+    # WORD_BOUNDARIES inserted: each inserted space maps to the source
+    # character after it. Unchanged when the language has none.
+    def self.word_boundaries_with_map(folded, map, language:)
+      boundary = WORD_BOUNDARIES[primary_subtag(language)]
+      return [folded, map] unless boundary && folded.match?(boundary)
+
+      cuts = folded.enum_for(:scan, boundary).map { Regexp.last_match.begin(0) }
+      out = +""
+      out_map = []
+      folded.each_char.with_index do |char, i|
+        if cuts.first == i
+          cuts.shift
+          out << " "
+          out_map << map[i]
+        end
+        out << char
+        out_map << map[i]
+      end
+      [out, out_map]
     end
 
     # [neutralized-or-downcased string, output-char → source-char index map].

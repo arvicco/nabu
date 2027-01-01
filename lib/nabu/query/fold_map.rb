@@ -43,9 +43,12 @@ module Nabu
           char = code.chr(Encoding::UTF_8)
           [char, fold_char(char, extra)]
         end
-        return translated(source, codes, pieces) if pieces.each_value.all? { |piece| piece.length <= 1 }
-
-        spelled(source, pieces)
+        folded, map = if pieces.each_value.all? { |piece| piece.length <= 1 }
+                        translated(source, codes, pieces)
+                      else
+                        spelled(source, pieces)
+                      end
+        Nabu::Normalize.word_boundaries_with_map(folded, map, language: language)
       end
 
       # The common case — every character folds to one character or to
