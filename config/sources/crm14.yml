@@ -1,0 +1,27 @@
+crm14:   # 02-sources row 1038
+  adapter: Nabu::Adapters::Crm14
+  adopted: "2027-01-01"
+  text_quality: edited   # the corpus builders' transcription from photographs of the originals or from charter editions, every word lemmatized and tagged by hand
+  # germanic: the Germanic desk's Middle Dutch — the whole 14th-century charter record of
+  # the Dutch-speaking area, after the 13th-century Gysseling corpus.
+  axes: [germanic]
+  wired: false   # first crawl pending: the listing (4 POSTs of 1,000 rows, numFound 3,856) +
+                 # one doc-content POST per charter (3,856, one charter a second page) =
+                 # 3,861 requests at 1 s apart plus the answer (1.2–1.4 s): about 2.7 h, four
+                 # slices of 1,000. Expect 3,856 documents, one passage per sentence, 1,160,588
+                 # tokens, nothing skipped by rule. Show urn:nabu:crm14:p048p-1380-01, probe
+                 # nabu search "scepenen in den hof van halen" --source crm14 and
+                 # nabu search --lemma schepen --source crm14, then flip.
+  sync_policy: manual   # a paced crawl; the listing is a held snapshot (dated manifest
+                        # .crm14-census.json), re-censused only by deleting that manifest
+  index_policy: deferred   # paced-crawl citizen: charters load per slice, the index runs once per wave
+  # CRM14 — the Corpus Van Reenen–Mulder of 14th-century Middle Dutch charters (Pieter van
+  # Reenen and Maaike Mulder, VU Amsterdam / Meertens Instituut; served on
+  # middelnederlands.nl by the Instituut voor de Nederlandse Taal and the Meertens
+  # Instituut): 3,856 dated and localized charters, 1300–1401, every word with its
+  # hand lemma, word class and features. Read through the search application's own
+  # JSON calls (the listing and doc-content). New family crm14-mtas-json. Document =
+  # charter (urn:nabu:crm14:p048p-1380-01, the Kloeke code and charter number), passage
+  # = the corpus's own sentence (…:s1). No licence stated upstream → research_private.
+  tier: core
+  tier_reason: "record: the 14th-century Middle Dutch charters"

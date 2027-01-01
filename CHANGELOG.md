@@ -677,6 +677,16 @@ dictionary prints (`define jang` reaches Platts's four جنگ entries),
 with its grammar, etymology and the word's origin as the dictionary
 marks it. Platts, Steingass and Molesworth are held non-commercially and
 unaltered under the site's CC BY-NC-ND 2.0 licence.
+The 14th-century Middle Dutch charters (`crm14`, not yet fetched): the
+Corpus Van Reenen–Mulder of Pieter van Reenen and Maaike Mulder, 3,856
+dated and localized charters of 1300–1401 from the whole Dutch-speaking
+area, every word with its hand lemma and word class, read from
+middelnederlands.nl. Each charter is one document
+(`urn:nabu:crm14:p048p-1380-01`, its Kloeke code and number), divided
+into the corpus's own sentences in the original spelling; each is dated
+by its year and placed at its town with the corpus's coordinates, and
+`search --lemma` reaches its words. Upstream states no licence; the
+source is held for private research.
 
 Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage

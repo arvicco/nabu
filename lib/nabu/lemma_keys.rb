@@ -44,6 +44,11 @@ module Nabu
   #   its homograph numbers ("primus_1", "ocus_2"); the number is stripped
   #   (the dss rule).
   #
+  # - crm14: "lemma" — the corpus's hand lemma of every word of the
+  #   14th-century Middle Dutch charters. The charters' own punctuation
+  #   tokens (the virgula "/", the point) carry themselves as lemma
+  #   upstream, tagged code "Punc(…)"; they mint no key.
+  #
   # NOT here (measured 2026-10-11 against the live catalog): peshitta and
   # cuc carry no lexeme layer at all — peshitta's "etcbc" is the surface
   # word's transliteration, cuc tokens carry signs only — so neither has a
@@ -71,6 +76,7 @@ module Nabu
       "bhsa" => Spec.new(keys: %w[lex_utf8].freeze),
       "bomm" => Spec.new(keys: %w[lemma].freeze, reject: "@", strip: /\d+\z/),
       "dss" => Spec.new(keys: %w[lex lex_utf8_etcbc].freeze, reject: "#", strip: /_\d+\z/),
+      "crm14" => Spec.new(keys: %w[lemma].freeze, skip: ->(token) { token["code"].to_s.start_with?("Punc") }),
       "etcbc-syrnt" => Spec.new(keys: %w[lexeme].freeze),
       "gloss-vibe" => Spec.new(keys: %w[lemma].freeze, strip: /_\d+\z/),
       "extrabiblical" => Spec.new(keys: %w[lex_utf8].freeze,

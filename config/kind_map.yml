@@ -7976,6 +7976,10 @@ sources:
     #                   annuities and gifts (470 deeds, 1300–1357); the bare head, the
     #                   koenigsfelden charter precedent
     source_kind: legal
+  crm14:              # every document is a charter (the corpus's type "oorkonde" on all 3,856) —
+    #                   sales, rents, settlements, the acts of aldermen and lords; the
+    #                   antwerp-deeds precedent
+    source_kind: legal
   middle-dutch-witnesses:   # the corpus's three works (metadata "work"); every witness carries one
     metadata: work
     map:

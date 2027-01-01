@@ -111,6 +111,9 @@ module Nabu
           #                                    are medieval; the imprint rides "imprint" — no place)
           "pmh" => :structured, # the volume's title-page year, class "edition" (the laws and
           #                       charters are 7th–13th-century; the imprint rides "imprint")
+          "crm14" => :structured, # each charter's year (upstream's year field, a one-year
+          #                         envelope); place = the title's place label with the record's
+          #                         coordinates ("geo") and the Kloeke code
           "antwerp-deeds" => :structured, # each deed's day, month and year from upstream's file name
           #                                 (new style; the year alone where the day is XX);
           #                                 orig_place Antwerp, the aldermen's town

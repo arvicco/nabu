@@ -258,6 +258,13 @@ class DerivabilityWritersTest < Minitest::Test
   # with its dated .coptot-census.json manifest, and the transcript TEI
   # under transcripts/<docID>.xml (tmp+rename); its .coptot-crawl.json
   # ledger is written by the paced-crawl engine — the same crawl law kind.
+  # The crm14 adapter writes canonical/crm14/ inside Adapter#fetch: the
+  # listing pages (listing/<start>.json, written only after the whole
+  # listing passed its truncation defense) with the dated
+  # .crm14-census.json manifest, and each charter's doc-content pages under
+  # charters/<uniqueID>/ (a .tmp directory renamed into place); its
+  # .crm14-crawl.json ledger is written by the paced-crawl engine — the
+  # same crawl law kind.
   # The igntp adapter writes canonical/igntp/ inside Adapter#fetch, through
   # the shared IgntpDeposits base (igntp_deposits.rb, which the eData-deposit
   # sources share): each deposit zip's transcription members under their
@@ -653,7 +660,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
     nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb nabu/adapters/newar_wikisource.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
-    nabu/adapters/coptot.rb
+    nabu/adapters/coptot.rb nabu/adapters/crm14.rb
     nabu/adapters/arak29_bible.rb nabu/adapters/comma.rb
     nabu/adapters/nrich_geumseokmun.rb nabu/adapters/hawramani_lexicon.rb
     nabu/adapters/e_rara.rb nabu/adapters/rea.rb nabu/adapters/igntp.rb nabu/adapters/igntp_deposits.rb

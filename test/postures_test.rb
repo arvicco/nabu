@@ -240,6 +240,7 @@ class PosturesTest < Minitest::Test
     assert_equal 551, lect.size,
     assert_equal 550, lect.size,
     assert_equal 554, lect.size,
+    assert_equal 550, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -793,6 +794,7 @@ class PosturesTest < Minitest::Test
                  "five Digital Dictionaries of South Asia shelves ADDED — platts pending on an Urdu " \
                  "anchor, steingass/molesworth/gundert codemap (fas → fa, mar → mr, mal → ml), " \
                  "paia-sadda-mahannavo identity pra: 549→554"
+                 "crm14 ADDED — identity dum (the 14th-century Middle Dutch charters): 549→550"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1199,5 +1201,7 @@ class PosturesTest < Minitest::Test
     # paia-sadda-mahannavo joins identity (bare pra, no dialect per entry)
     # 340→341; platts joins pending (no Urdu anchor in the registry) 2→3.
     assert_equal({ "dates" => 84, "codemap" => 126, "identity" => 341, "pending" => 3 }, by_posture)
+    # crm14 joins identity (bare dum, the 14th-century Middle Dutch charters): 340→341.
+    assert_equal({ "dates" => 84, "codemap" => 123, "identity" => 341, "pending" => 2 }, by_posture)
   end
 end
