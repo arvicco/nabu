@@ -1,9 +1,6 @@
 sources:
   gloss-vibe:
-    kind: {posture: pending, note: "candidate: a kind_map source_kind scholarly/commentary — the
-        glosses are a running commentary on Bede's De temporum ratione (the wurzburg-glosses and
-        stgall-priscian fold on the same desk); the Bede text itself is computus, a
-        scholarly treatise — one source-wide fold, not yet written"}
+    # kind: machine-postured — kind_map.yml source_kind scholarly/commentary.
     lect: {posture: dates, note: "passage language from each unit's own label: lat for the Bede
         text (714 lines) and the Latin glosses (94; '#la', '#Numeral'), obt for the Old Breton
         parallel glosses of Angers 477 (8; '#obt', '#la #obt'), sga for the 8 Vienna Irish glosses

@@ -1,9 +1,6 @@
 sources:
   middle-turkic:
-    kind: {posture: pending, note: "candidate: a config/kind_map.yml metadata fold on the manuscript
-        summary — the twelve Karaim Bible manuscripts scripture, K1057 (the Falnama) divination,
-        ONUk (the Oguzname in couplets) literary/narrative; held back because kind_map.yml is
-        digested by the builders"}
+    # kind: machine-postured — kind_map.yml metadata fold on the manuscript summary.
     lect: {posture: pending, note: "candidate: kdr:mid, Middle Karaim, for the twelve Karaim
         manuscripts (1648 to the early twentieth century) — the stage the database and the field
         name, not yet minted in nabu-lects (the registry's kdr note records it as a future stage);
