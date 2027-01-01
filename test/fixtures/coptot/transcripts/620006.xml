@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-model href="TEI-NTMSS.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="document" n="sa 6">sa 6</title>
+<respStmt xml:id="VMRCRE"><resp>edition metadata assembled by</resp><name type="org">VMRCRE (Virtual Manuscript Room Collaborative Research Environment), transcript/get</name></respStmt>
+      </titleStmt>
+      <!-- VMRCRE-generated: publicationStmt -->
+      <publicationStmt>
+        <publisher><name type="org">The Institut für neutestamentliche Textforschung</name></publisher>
+        <availability><p>
+<![CDATA[
+(C) 2027 Niedersächsische Akademie der Wissenschaften zu Göttingen<br/>Digitale Gesamtedition und Übersetzung des koptisch-sahidischen Alten Testaments
+]]>
+</p><p> <![CDATA[
+This work is licensed under a <a rel="license" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License<br/><span style="float:right;"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></span></a>
+]]>
+</p><p> <![CDATA[
+Transcribers: Chrysi Kotsifou; Revisors: Leila Hyde
+]]>
+</p></availability>
+      </publicationStmt>
+<!-- VMRCRE-generated: sourceDesc -->
+      <sourceDesc>
+        <msDesc>
+		<msIdentifier>
+            <country>Ireland</country>
+            <settlement>Dublin</settlement>
+            <repository>Chester Beatty Library</repository>
+            <idno>Ms. C (Copt. Ms. 815)</idno>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+</fileDesc>
+<!-- VMRCRE-generated: profileDesc -->
+    <profileDesc>
+      <langUsage>
+        <language ident="sa"></language>
+      </langUsage>
+      <handNotes>
+        <handNote>
+          <listWit>
+            <witness n="firsthand"></witness>
+<witness n="corrector"></witness>
+<witness n="corrector1"></witness>
+</listWit>
+        </handNote>
+      </handNotes>
+    </profileDesc>
+</teiHeader>
+<text xml:lang="sa"><body>
+
+<pb n="3r" type="folio"/><seg type="margin" subtype="pagetop" n="@P3-sa 6"><fw type="quireSig" n="1" rend="left"><w>ⲁ̄</w></fw></seg><seg type="margin" subtype="pagetop" n="@P3-sa 6"><fw type="pageNum" rend="right"><w><unclear reason="faded ink">ⲁ̄</unclear></w></fw></seg><cb n="1"/><lb rend="hang"/><div type="book" n="B25"><div type="chapter" n="B25K1"><ab n="B25K1V1"><seg type="margin" subtype="lineleft" n="@P3CL-sa 6"><fw type="Paragraph%20Marker"><pc>¶</pc></fw></seg> <w><hi rend="cap" height="2">ⲛ</hi>ⲁⲓ̈ⲁⲧ︤ϥ︥</w> <w>ⲙ̄ⲡ<unclear reason="faded ink">ⲣⲱ</unclear><lb break="no"/>ⲙⲉ</w> <w>ⲉⲧⲉⲙ̄<unclear reason="faded ink">ⲡ</unclear>ϥⲃⲱⲕ</w><lb/><w>ϩ︤ⲙ︥</w> <w>ⲡϣⲟϫⲛⲉ</w> <w>ⲛ̄ⲛ̄<lb break="no"/>ⲁⲥⲉⲃⲏⲥ</w><pc>·</pc> <w>ⲉⲙ̄ⲡ︤ϥ︥<lb break="no"/>ⲁϩⲉⲣⲁⲧ︤ϥ︥</w> <w>ϩⲓ</w> <w>ⲧⲉϩⲓⲏ</w><lb/><w>ⲛ̄ⲛ̄ⲣⲉϥⲣ︤ⲛ︥ⲟⲃⲉ</w><pc>·</pc><lb/><w>ⲉⲙ̄ⲡ︤ϥ︥ϩⲙⲟⲟⲥ</w> <w>ϩⲓ</w> <w>ⲧ̄<lb break="no"/>ⲕⲁⲑⲉⲇⲣⲁ</w> <w>ⲛ̄ⲛⲓⲗⲟⲓ<lb break="no"/>ⲙⲟⲥ</w><pc>·</pc></ab> <ab n="B25K1V2" part="I"><w>ⲁⲗⲗⲁ</w> <w>ⲉ<unclear reason="damage to page">ⲣ</unclear>ⲉ<lb break="no"/>ⲡⲉϥⲟⲩⲱ<unclear reason="damage to page">ϣ</unclear></w> <w>ϣ<unclear reason="faded ink">ⲟ</unclear><lb break="no"/>ⲟⲡ</w> <w>ϩ︤ⲙ︥</w> <w>ⲡ<unclear reason="damage to page">ⲛⲟⲙⲟⲥ</unclear></w> <w>ⲙ̄<lb break="no"/>ⲡϫⲟⲉⲓⲥ</w><pc>·</pc> <w>ⲁⲩⲱ</w> <w><unclear reason="damage to page">ϥⲛ</unclear>ⲁ<lb break="no"/>ⲙⲉⲗⲉⲧⲁ</w> <w>ⲙ̄ⲡⲉϥⲛⲟ<lb break="no"/>ⲙⲟⲥ</w> <w>ⲙ̄ⲡⲉϩⲟⲟⲩ</w></ab></div> </div>
+<pb n="3v" type="folio"/><seg type="margin" subtype="pagetop" n="@P3-sa 6"><fw type="pageNum" rend="left"><w>ⲃ̄</w></fw></seg><cb n="1"/><lb/><div type="book" n="B25"><div type="chapter" n="B25K1"><ab n="B25K1V2" part="F"><w>ⲙ︤ⲛ︥</w> <w>ⲧⲉⲩϣⲏ</w><pc>·</pc><lb/></ab> <ab n="B25K1V3"><w>ϥⲛⲁⲣⲑⲉ</w> <w>ⲙ̄ⲡϣⲏ⳯</w><lb/><w>ⲉⲧⲣⲏⲧ</w> <w>ϩⲓϫ︤ⲛ︥</w> <w>ⲙ̄<lb break="no"/>ⲙⲁ</w> <w>ⲛϩⲁⲧⲉ</w> <w>ⲛ︤ⲙ︥ⲙⲟ<lb break="no"/>ⲟⲩ</w><pc>·</pc> <space unit="char" extent="2"/><w>ⲡⲁⲓ̈</w> <w>ⲉⲧⲛⲁϯ</w><lb/><w>ⲙ̄ⲡⲉϥⲕⲁⲣⲡⲟⲥ</w><lb/><w>ϩ︤ⲙ︥</w> <w>ⲡⲉϥⲟⲩⲟⲓ̈ϣ</w><pc>·</pc><lb/><w>ⲛ̄ⲛⲉϥϭⲱⲃⲉ</w> <w>ⲛⲁ<lb break="no"/>ⲥⲣⲟϥⲣⲉϥ</w> <w>ⲁⲛ</w><pc>·</pc><lb/><w>ϩⲱⲃ</w> <w>ⲛⲓⲙ</w> <w>ⲉⲧ︤ϥ︥ⲛⲁ<lb break="no"/>ⲁⲩ</w> <w><unclear reason="damage to page">ⲛⲁ</unclear>ⲥⲟⲟⲩⲧ︤ⲛ︥</w><pc>·</pc><lb/></ab> <ab n="B25K1V4" part="I"><w>ⲛ̄ⲧⲁ<unclear reason="damage to page">ⲓ̈</unclear></w> <w>ⲁⲛ</w> <w>ⲧⲉ</w> <w>ⲑⲉ</w> <w>ⲛ̄<lb break="no"/><unclear reason="damage to page">ⲛ̄</unclear>ⲁⲥⲉⲃⲏⲥ</w> <w>ⲛ̄ⲧⲁⲓ̈</w><lb/><w>ⲁⲛ</w> <w>ⲧⲉ</w> <w>ⲑⲉ</w><pc>·</pc> <w>ⲁⲗⲗⲁ</w></ab></div> </div>
+<pb n="4r" type="folio"/><seg type="margin" subtype="pagetop" n="@P4-sa 6"><fw type="pageNum" rend="right"><w>ⲅ̄</w></fw></seg><cb n="1"/><lb/><div type="book" n="B25"><div type="chapter" n="B25K1"><ab n="B25K1V4" part="F"><w>ⲉⲩⲛⲁⲣⲑⲉ</w> <w>ⲙ̄<lb break="no"/>ⲡϣⲟⲉⲓϣ</w> <w>ⲛ̄ϣⲁ<lb break="no"/>ⲣⲉⲡⲧⲏⲩ</w> <w>ⲑⲗⲟϥ</w><lb/><w>ⲉⲃⲟⲗ</w> <w>ϩⲓϫⲉⲛ</w> <w>ⲡϩⲟ</w><lb/><w>ⲙ̄ⲡⲕⲁϩ</w><pc>·</pc></ab> <ab n="B25K1V5"><w>ⲉⲧⲃⲉ</w><lb/><w>ⲡⲁⲓ̈</w> <w>ⲙ︤ⲛ︥</w> <w>ⲁⲥⲉⲃⲏⲥ</w><lb/><w>ⲛⲁⲧⲱⲟⲩⲛ</w> <w>ϩ︤ⲛ︥</w><lb/><w>ⲧⲉⲕⲣⲓⲥⲓⲥ</w><pc>·</pc> <w>ⲟⲩ<lb break="no"/>ⲇⲉ</w> <w>ⲣⲉϥⲉⲣⲛⲟⲃⲉ</w><lb/><w>ϩ︤ⲛ︥</w> <w>ⲧⲥⲩⲛⲁⲅⲱ<lb break="no"/>ⲅⲏ</w> <w>ⲛ̄ⲛ̄ⲇⲓⲕⲁⲓⲟⲥ</w><pc>·</pc><lb/></ab> <ab n="B25K1V6" part="I"><w>ϫⲉ</w> <w>ⲡϫⲟⲉⲓⲥ</w> <w part="I">ⲥⲟ<lb break="no"/></w></ab></div> </div>
+</body></text></TEI>
