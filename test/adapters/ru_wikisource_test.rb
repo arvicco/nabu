@@ -187,5 +187,19 @@ module Adapters
       assert_equal [1238, 1246], band.call("c 1238 по 1246 г").values_at("not_before", "not_after")
       assert_nil band.call("")
     end
+
+    # A manuscript-age page often states its date under ДАТАПУБЛИКАЦИИ and
+    # leaves ДАТАСОЗДАНИЯ empty (the Tale of Dracula: "1480-е годы (XV век)").
+    # Before print, that date is the text's; a decade bands its ten years.
+    def test_composition_band_reads_a_manuscript_age_publication_date
+      adapter = conformance_adapter
+      band = lambda do |made, published|
+        adapter.composition_band("{{Отексте\n| ДАТАСОЗДАНИЯ = #{made}\n| ДАТАПУБЛИКАЦИИ = #{published}\n}}")
+      end
+      assert_equal [1480, 1489], band.call("", "1480-е годы (XV век)").values_at("not_before", "not_after")
+      assert_equal [1113, 1113], band.call("", "1113").values_at("not_before", "not_after")
+      assert_nil band.call("", "1997"), "a print-age publication date is the edition's, never the text's"
+      assert_equal [1201, 1300], band.call("XIII век", "1997").values_at("not_before", "not_after")
+    end
   end
 end
