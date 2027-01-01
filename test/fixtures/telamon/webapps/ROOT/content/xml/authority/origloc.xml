@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml"
+	schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Title</title>
+            </titleStmt>
+            <publicationStmt>
+                <p>Publication Information</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Information about the source</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <listPlace>
+                <place sameAs="#BonaMansio"><placeName xml:lang="en">Mansio Lissae</placeName>
+                    <placeName xml:lang="bg">Мансио Лисе</placeName>
+                </place>
+                <place xml:id="Discoduraterae">
+                    <placeName xml:lang="grc">Δισκοδουρατέραι</placeName>
+                    <placeName xml:lang="en">Discoduraterae</placeName>
+                    <placeName xml:lang="bg">Дискодуратере</placeName>
+                    <idno type="pleiades">https://pleiades.stoa.org/places/216803</idno>
+                </place>
+                <place xml:id="Phil">
+                    <placeName xml:lang="grc">Φιλιππόπολις</placeName>
+                    <placeName xml:lang="en">Philippopolis</placeName>
+                    <placeName xml:lang="bg">Филипопол</placeName>
+                    <idno type="pleiades">https://pleiades.stoa.org/places/216927</idno>
+                </place>
+            </listPlace>
+        </body>
+        </text>
+</TEI>

@@ -486,6 +486,9 @@ module Nabu
           #                         placeholder gives way to the editor's prose, basis "prose");
           #                         place = the origin place + its Pleiades id (authority list),
           #                         the findspot's GeoNames URL beside
+          "telamon" => :structured, # the origDate envelope (notBefore/notAfter, @when, atLeast/atMost;
+          #                           raw = the English seg); place = the origin place and the findspot,
+          #                           GeoNames + Pleiades from the upstream authority lists
           "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
           #                         each text (one-year envelope; a differing tree-ID year rides
           #                         id_year)

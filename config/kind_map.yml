@@ -1438,6 +1438,38 @@ sources:
       "drawing": "a drawing, not a text — no genre (2)"
       "doodles": "doodles, not a text — no genre (2)"
       "decorative pattern (geometric)": "an ornament, not a text — no genre (2)"
+  telamon:            # Telamon's msContents summary, the English seg (full stop dropped, case-folded);
+    #                   folded at the census pin (172 records, dry parse 2027-01-01): dedicatory 92,
+    #                   honorific 42, funerary/epitaph 29, boundary/milestone 5, boundary 2, no summary 2. The
+    #                   " - prose"/" - verse" tail is the editors' form note beside the genre.
+    facet: genre
+    map:
+      "private dedicatory inscription - prose": dedicatory
+      "private dedicatory inscription": dedicatory
+      "private dedicatory inscription - verse": dedicatory
+      "public dedicatory inscription - prose": dedicatory  # a city's dedication, still an offering
+      "dedicatory inscription": dedicatory
+      "dedicatory inscription - prose": dedicatory
+      "funerary inscription - prose": funerary/epitaph
+      "funerary inscription - verse": funerary/epitaph  # the iospe metrical-epitaph fold
+      "honorary inscription for emperor - prose": honorific
+      "honorary inscription for an emperor - prose": honorific
+      "honorary inscription for emperors - prose": honorific
+      "honorary inscription for an emperor": honorific
+      "honorary inscription for the emperor - prose": honorific
+      "honorary inscription emperor - prose": honorific
+      "honorary inscription for private person - prose": honorific
+      "honorary inscription for private persons - prose": honorific
+      "honorary inscription for private person": honorific
+      "honorary inscription for private person - verse": honorific
+      "honorary inscription for local magistrate - prose": honorific
+      "honorary inscription for a local magistrate - prose": honorific
+      "honorary inscription for local magistrate": honorific
+      "honorary inscription for local magistrates and priests - prose": honorific
+      "honorary inscription for province governor": honorific
+      "honorary inscription": honorific
+      "milestone inscription": boundary/milestone
+      "boundary marker": boundary  # horoi (the aio fold)
   isicily:
     facet: genre
     map:

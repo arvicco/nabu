@@ -639,6 +639,15 @@ Latin and Old Breton glosses of three other manuscripts on the same
 words; its Old Irish glosses, already held from CorPH, are not loaded
 again, and each chapter names the CorPH sentence that holds them.
 
+`telamon`, the ancient Greek inscriptions of Bulgaria as Sofia
+University's Telamon project re-encoded them from Mihailov's IGBulg:
+172 inscriptions of Roman Thrace and Moesia — dedications, honours for
+emperors and magistrates, epitaphs, milestones — line by line with the
+restorations in square brackets as printed, every word lemmatized,
+Bulgarian and English translations as sibling documents
+(`urn:nabu:telamon:igbulg-1008-en`), the findspot linked to GeoNames
+and Pleiades; non-commercial use (CC BY-NC 4.0).
+
 Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage
 minted for it — Proto-Indo-Aryan, Proto-Anatolian, Proto-Nuristani,
