@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- <?xml-model href="https://distantreading.github.io/Schema/eltec-1.rng" ?> -->
+<?xml-model href="../../../../../level1/Schemas/eltec-1.rng" type="application/xml"
+            schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="../../../../../level1/Schemas/eltec-1.rng" type="application/xml"
+           schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="SRP1888a" xml:lang="sr-Cyrl"> <!-- ijekavski -->
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Венеција : успомене с пута : ELTeC-plus издање</title>
+                <!-- ovo više nije ELTeC izdanje -->
+                <author ref="viaf:69734774">Цар, Марко (1859-1953)</author>
+                <respStmt>
+                    <resp>Сканирање</resp>
+                    <name>Центар за дигиталну хуманистику Филозофског факултета Универзитета у Источном Сарајеву</name>
+                </respStmt>
+                <respStmt>
+                    <resp>OCR и корекција текста</resp>
+                    <name>Јелена Марковић</name>
+					<name>Срђан Шућур</name>
+					<name>Радославка Сударушић</name>
+					<name>Мирјана Лукић</name>
+					<name>Борјан Митровић</name>
+					<name>Душан Пејић</name>
+                    <name>Цветана Крстев</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Кодирање за ELTeC</resp>
+                    <name>Цветана Крстев</name>
+                </respStmt>
+            </titleStmt>
+            <extent>
+                <measure unit="words">24914</measure>
+                <measure unit="pages">104</measure>
+            </extent>
+            <publicationStmt>
+                <p>Укључено у ELTeC корпус <date>2025-01-15</date></p>
+            </publicationStmt>
+            <sourceDesc>
+                <bibl type="firstEdition">
+                    <author>Цар, Марко</author>
+                    <title>Венеција : Успомене с пута у Италију</title>
+                    <pubPlace>Задар</pubPlace>
+                    <publisher>Печатњом И. Водицке</publisher>
+                    <date>1888</date>
+                    <idno type="wiki">https://sr.wikipedia.org/sr-ec/Марко_Цар</idno>
+                    <idno type="COBISS-SR.ID">46825479</idno>
+                </bibl>
+                <bibl type="printSource">
+                    <author>Цар, Марко</author>
+                    <title>Венеција : Успомене с пута</title>
+                    <pubPlace>Нови Сад</pubPlace>
+                    <publisher>Српска књижара и штампарија Браће М. Поповића</publisher>
+                    <date>1891</date>
+                    <idno type="COBISS-SR.ID">30265863</idno>
+                </bibl>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc n="eltec-1">
+            <p/>
+        </encodingDesc>
+        
+        <profileDesc>
+            <langUsage>
+                <language ident="sr-Cyrl" usage="100">српски</language> <!-- ијекавица -->
+            </langUsage>
+            <textDesc>
+                <authorGender xmlns="http://distantreading.net/eltec/ns" key="M"></authorGender>
+                <size xmlns="http://distantreading.net/eltec/ns" key="short"></size>
+                <reprintCount xmlns="http://distantreading.net/eltec/ns" key="low"></reprintCount>
+                <!-- izdanja: 1888, 1891, 2024 [0 u 1970-2010] -->
+                <timeSlot xmlns="http://distantreading.net/eltec/ns" key="T3"></timeSlot>
+            </textDesc>
+        </profileDesc>
+        <revisionDesc>
+            <change when="20250115"/>
+        </revisionDesc>
+    </teiHeader>
+<text>
+<front>
+<div type="titlepage">
+<p>ПРИЈАТЕЉУ</p>
+<p>САВИ БЈЕЛАНОВИЋУ</p>
+<p>УРЕДНИКУ „СРПСКОГА ГЛАСА“</p>
+<p>ПИСАЦ</p>
+<quote xml:lang="IT">
+<l>Nè che poco io ti dia da imputar sono,</l>
+<l>Se tutto quel che ho, tutto ti dono.</l>
+</quote>
+<p>Tasso.</p>
+</div>
+</front>
+<body>
+<div type="chapter" xml:id="SRP1888a_C1">
+<pb n="3"/>
+<head>I.</head>
+<head>Из Трста у Млетке. — Опћи поглед на варош — Венеција и Далмација.</head>
+<p><hi>На пароброду, 16 јулија 1887.</hi></p>
+<p>Има ево пет сати како смо у путу. Кренули смо из Трста јутрос пред само подне, и ма да је пароброд, на ком се возимо, прилично брз, ипак смо тек сада почели назирати у даљини нејасне облике млетачког острвља. Наш је пароброд намијењен искључивом саобраћају између Трста и Млетака, име му је „<foreign xml:lang="IT">Cattaro</foreign>“, а саградило га је отраг мало времена неко паробродарско друштво њемачко, ради утакмице са аустро-угарскијем Лојдом. Треба признати, пароброд је изнутра удешен да не може боље, путници налазе на њему сав могући <foreign xml:lang="EN"><hi>comfort</hi></foreign>, а, што је најглавније, оставља за собом сваког сахата по дванаест миља пута. „<foreign xml:lang="IT">Cattaro</foreign>“ је саграђен на два тавана: на доњему је прекрасан салон са кабинама за спавање, а на горњему је намјештен богати <foreign xml:lang="EN"><hi>buffet</hi></foreign> са пространом трпезаријом за путнике. По томе, изгледа ми овај пароброд као нека пловећа гостионица; французи би га одиста назвали „<foreign xml:lang="FR"><hi>un bateau restaurant</hi></foreign>“.</p>
+<p>Биће нас свега до шездесет путника; али бисмо имали гдје стати, да нас је двоструко. Док смо сјеђели за ручком, обазрео сам се на своје другове, да виђу у каквом сам друштву. Није ми, ваистину, требало дуго мозгати, ни оштра ока бити, а да се на <pb n="4"/> први мах увјерим, како су моји сапутници, обојега спола, већином израиљићани. Упознао сам их одма по оном њиховом особитом типу, што их свуда карактерише, па онда по оном сакатом изговарању некијех гласова, што је такођер особина јудејског соја.</p>
+</div>
+</body>
+</text>
+</TEI>

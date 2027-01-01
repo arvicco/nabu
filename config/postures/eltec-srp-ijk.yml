@@ -1,0 +1,14 @@
+sources:
+  eltec-srp-ijk:
+    # kind: machine-postured — kind_map.yml source_kind literary/narrative
+    # (ELTeC-plus admits short stories and travel sketches beside novels).
+    lect: {posture: identity, note: "srp → the sr anchor, the eltec-srp shape, declared coarse: the
+        ijekavian pronunciation of Bosnia, Herzegovina, Dalmatia and Montenegro (1867–1913) is a
+        reflex of Serbian, not a registry stage; none is claimed here"}
+    dating: {posture: dated, note: "the firstEdition bibl's typed dates (envelope) on every text,
+        else the year in the file id — :structured lane"}
+    places: {posture: named, note: "the firstEdition pubPlace (publication place: Сарајево, Мостар,
+        Нови Сад, Београд, Беч, Задар …) on 40 of 42 texts; declared coarse"}
+    script: {posture: implied, note: "Serbian Cyrillic on all 42 admitted texts (root xml:lang
+        sr-Cyrl; the one Latin-script text, Видаковић 1904, is among the excluded) — metadata script
+        per document"}

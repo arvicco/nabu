@@ -368,6 +368,8 @@ module Nabu
           #                                        translation's text (no class); no place claim
           "eltec-srp" => :structured, # P117-2: the firstEdition's typed years, place
           #                             = its pubPlace (publication place)
+          "eltec-srp-ijk" => :structured, # the eltec-srp shape: the firstEdition typed dates, else
+          #                                 the year in the file id (SRP1867a → 1867)
           "engishiki" => :structured, # each book's composition, the compilation ordered in Engi 5
           #                             (905) and presented in Enchō 5 (927), class composition;
           #                             no place

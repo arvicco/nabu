@@ -4010,6 +4010,12 @@ sources:
     #   textDesc size/canonicity/sex/time-slot keys), so the whole-source
     #   declaration is the honest grain, the canon/chronicle shape applied to a
     #   literary collection
+  eltec-srp-ijk:             # census 2027-01-01: 42 admitted texts, no genre field in the TEI
+    source_kind: literary/narrative
+    #   the eltec-srp whole-source shape one level up: ELTeC-plus ("no longer
+    #   an ELTeC edition", the headers say) admits short stories, novellas and
+    #   travel sketches ("Из Босне о Босни", "Ријеч двије са мога пута у
+    #   Цариград") beside novels, so the novel sub-class would overclaim
   theatre-classique:         # census 2026-10-28: 1,940 plays, 80 <genre> labels
     source_kind: literary/drama
     #   (the loop's call, the eltec-srp whole-source shape): Théâtre Classique

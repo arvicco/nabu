@@ -646,7 +646,12 @@ emperors and magistrates, epitaphs, milestones — line by line with the
 restorations in square brackets as printed, every word lemmatized,
 Bulgarian and English translations as sibling documents
 (`urn:nabu:telamon:igbulg-1008-en`), the findspot linked to GeoNames
-and Pleiades; non-commercial use (CC BY-NC 4.0).
+and Pleiades; non-commercial use (CC BY-NC 4.0). `eltec-srp-ijk`, the
+ijekavian companion of the Serbian ELTeC: 42 texts first printed
+1867–1913 in Bosnia, Herzegovina, Dalmatia and Vojvodina — Kočić,
+Ćorović, Milka Grgurova, Marko Car and others — novels, stories and
+travel sketches; four texts whose authors' death years are unknown are
+left out.
 
 Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage
