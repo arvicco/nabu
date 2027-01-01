@@ -919,6 +919,21 @@ module Nabu
         Digest::SHA256.hexdigest(tokens.join("\n"))
       end
 
+      # The project-relative paths (a trailing "/" names a directory) whose
+      # bytes a running rebuild reads when it STAMPS, not when it loads its
+      # code: #warm pins every source's parser digest (adapter closure,
+      # scoped and shared core, per-source rows) at run start, but the fold
+      # modules, the config data, the migrations, and the builder and index
+      # digests are read at verdict or stamp time. A commit to one of these
+      # mid-run mints a stamp naming bytes the run never read — the set the
+      # mid-rebuild commit hold guards (Ops::GitHooks), one source of truth.
+      def stamp_time_paths
+        lib = ->(abs) { "lib/nabu/#{abs.delete_prefix("#{LIB_DIR}#{File::SEPARATOR}")}" }
+        (["db/migrate/", lib.call(FOLD_RULES_PATH)] + FOLD_MODULE_PATHS.values.map(&lib) +
+          builder_files.map(&lib) + BUILDER_DIRS.map { |dir| "lib/nabu/#{dir}/" } + builder_config_files +
+          index_files.map(&lib) + CONFIG_DATA_READERS.values.flatten).uniq.sort
+      end
+
       # The project-relative config files the builder pass reads, sorted.
       def builder_config_files
         BUILDER_CONFIG_READERS.values.flatten.uniq.sort
