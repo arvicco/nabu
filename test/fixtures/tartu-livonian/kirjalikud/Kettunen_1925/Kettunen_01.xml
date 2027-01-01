@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="liivike_tekst.xsl"?>
+<liivike>
+  <info>
+    <keel>liivi</keel>
+    <keelejuht id="KS" sugu="M" synnikoht="N/A" vanus="54.0">Kōrli Stalte</keelejuht>
+    <kirjaviis>foneetiline transkriptsioon</kirjaviis>
+    <kyla latituud="57.682941" longituud="22.31768">Irē</kyla>
+    <lindistus aasta="1925"/>
+    <murre>idaliivi</murre>
+    <teos aasta="1925" koht="Tartu" pealkiri="Untersuchung über die Livische Sprache">Lauri Kettunen</teos>
+    <tyyp>kirjalik</tyyp>
+  </info>
+  <sisu id="Kettunen_01">
+    <lause id="l1" koneleja="KS">
+      <sone id="l1_s1" lk="25" lemma="Maḑa" tahendus="Madja" ingl="Madya" liik="H" vorm="sg.dat.">mad́àn</sone>
+      <sone id="l1_s2" lk="25" lemma="vȱlda" tahendus="olla" ingl="be" liik="Va" vorm="pers.ind.ipf.sg.3.">vo͕ʼĺ</sone>
+      <sone id="l1_s3" lk="25" lemma="jemā" tahendus="ema" ingl="mother" liik="S" vorm="sg.nom.">i̯emà</sone>
+      <sone id="l1_s4" lk="25" lemma="jarā" tahendus="ära" ingl="off" liik="Adva">i̯arà</sone>
+      <sone id="l1_s5" lk="25" lemma="kūolõ" tahendus="surra" ingl="die" liik="V" vorm="nud.sg.">kùo̯lə̑n</sone>
+      <sone id="l1_s6" lk="25" meta="vahemärk">.</sone>
+    </lause>
+    <lause id="l2" koneleja="KS">
+      <sone id="l2_s1" lk="25" lemma="ki’l" tahendus="küll" liik="Par">kül̄</sone>
+      <sone id="l2_s2" lk="25" lemma="tämā" tahendus="tema" ingl="s/he" liik="ProS" vorm="sg.gen.">täʼm</sone>
+      <sone id="l2_s3" lk="25" lemma="vȭrõz+jemā" tahendus="võõrasema" ingl="stepmother" liik="S" vorm="sg.nom.">vē̮rə̑z+i̯emà</sone>
+      <sone id="l2_s4" lk="25" lemma="i’z" tahendus="ei" ingl="not" liik="Mn" vorm="ipf.sg.3.">iz</sone>
+      <sone id="l2_s5" lk="25" meta="vahemärk">‿</sone>
+      <sone id="l2_s6" lk="25" lemma="vȱlda" tahendus="olla" ingl="be" liik="V" vorm="pers.ind.ipf.sg.3.neg.">ùo̯</sone>
+      <sone id="l2_s7" lk="25" lemma="seļļi" tahendus="selline" ingl="such" liik="ProA" vorm="sg.nom.">sel̀́ĺi</sone>
+      <sone id="l2_s8" lk="25" lemma="neka" tahendus="nagu" ingl="like" liik="Konj">nek̆kà</sone>
+      <sone id="l2_s9" lk="25" lemma="ne" tahendus="need" ingl="these" liik="ProS" vorm="pl.nom.">ne</sone>
+      <sone id="l2_s10" lk="25" lemma="mū" tahendus="muu, teine" ingl="other" liik="ProS" vorm="pl.nom.">mun̄t̀</sone>
+      <sone id="l2_s11" lk="25" lemma="vȭrõz+jemā" tahendus="võõrasema" ingl="stepmother" liik="S" vorm="pl.nom.">vē̮rə̑d+i̯emàᴅ</sone>
+      <sone id="l2_s12" lk="25" meta="vahemärk">,</sone>
+      <sone id="l2_s13" lk="25" lemma="kis" tahendus="kes" ingl="who" liik="Intr" vorm="pl.dat.">kīƞgadə̑n</sone>
+      <sone id="l2_s14" lk="25" lemma="mittõ" tahendus="mitte" ingl="not" liik="Mn">mit̀tə̑</sone>
+      <sone id="l2_s15" lk="25" lemma="ikš" tahendus="üks" ingl="one" liik="ProS" vorm="sg.nom.">ük̄š</sone>
+      <sone id="l2_s16" lk="25" lemma="ä’b" tahendus="ei" ingl="not" liik="Mn" vorm="pr.sg.3.">äb</sone>
+      <sone id="l2_s17" lk="25" meta="vahemärk">‿</sone>
+      <sone id="l2_s18" lk="25" lemma="joudõ" tahendus="jõuda" ingl="be able to" liik="V" vorm="pers.ind.sg.3.neg.">i̯ōda</sone>
+      <sone id="l2_s19" lk="25" lemma="mēļ" tahendus="meel" ingl="mind" liik="S" vorm="sg.gen.">mìe̯l</sone>
+      <sone id="l2_s20" lk="25" lemma="pierāst" tahendus="järgi" liik="Post">pⁱ̯eràst</sone>
+      <sone id="l2_s21" lk="25" lemma="tī’edõ" tahendus="teha" ingl="do" liik="V" vorm="inf.">tiʼedə̑</sone>
+      <sone id="l2_s22" lk="25" lemma="un" tahendus="ja" ingl="and" liik="Konj">un</sone>
+      <sone id="l2_s23" lk="25" lemma="kis" tahendus="kes" ingl="who" liik="Intr" vorm="sg.nom.">kis̀s</sone>
+      <sone id="l2_s24" lk="25" meta="vahemärk">‿</sone>
+      <sone id="l2_s25" lk="25" lemma="eņtš" tahendus="oma" ingl="own" liik="ProS" vorm="sg.gen.">en̄́tš</sone>
+      <sone id="l2_s26" lk="25" lemma="vȭrõz+läpš" tahendus="kasulaps" ingl="stepchild" liik="S" vorm="pl.part.">vē̮rə̑z+läp̄ši</sone>
+      <sone id="l2_s27" lk="25" lemma="ī’dtõ+kabāl" tahendus="alati" ingl="always" liik="Adv">ǖʼdə̑+kabàl</sone>
+      <sone id="l2_s28" lk="25" lemma="rīdļõ" tahendus="riielda" ingl="quarrel" liik="V" vorm="pers.ind.pr.pl.3.">rīd́lə̑bə̑d</sone>
+      <sone id="l2_s29" lk="25" meta="vahemärk">‿</sone>
+      <sone id="l2_s30" lk="25" lemma="un" tahendus="ja" ingl="and" liik="Konj">un</sone>
+      <sone id="l2_s31" lk="25" lemma="pieksõ" tahendus="peksta" ingl="beat" liik="V" vorm="pers.imp.pr.pl.3.">pi̯ek̆sàbə̑ᴅ</sone>
+      <sone id="l2_s32" lk="25" meta="vahemärk">.</sone>
+    </lause>
+    <lause id="l3" koneleja="KS">
+      <sone id="l3_s1" lk="25" lemma="seļļi" tahendus="selline" ingl="such" liik="ProA" vorm="sg.nom.">seĺ̀li</sone>
+      <sone id="l3_s2" lk="25" lemma="tämā" tahendus="tema" ingl="s/he" liik="ProS" vorm="sg.nom.">ta</sone>
+      <sone id="l3_s3" lk="25" lemma="i’z" tahendus="ei" ingl="not" liik="Mn" vorm="ipf.sg.3.">iz</sone>
+      <sone id="l3_s4" lk="25" meta="vahemärk">‿</sone>
+      <sone id="l3_s5" lk="25" lemma="vȱlda" tahendus="olla" ingl="be" liik="V" vorm="pers.ind.ipf.sg.3.">ùo̯</sone>
+      <sone id="l3_s6" lk="25" meta="vahemärk">.</sone>
+    </lause>
+  </sisu>
+</liivike>

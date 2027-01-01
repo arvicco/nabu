@@ -477,6 +477,9 @@ module Nabu
           "inel-nganasan" => :structured, # the inel-kamas shape (its coma says Year of recording)
           "inel-nenets" => :structured, # the inel-kamas shape (the same coma keys)
           "inel-selkup" => :structured, # the inel-kamas shape (the same coma keys)
+          "tartu-livonian" => :structured, # the year each Livonian text was written down or
+          #                                  recorded (<lindistus aasta>, "1888?" kept in raw; no
+          #                                  class); place = the village + its own WGS84 point
           "iospe" => :structured, # the origDate envelope (notBefore/notAfter; the template's 0001
           #                         placeholder gives way to the editor's prose, basis "prose");
           #                         place = the origin place + its Pleiades id (authority list),
