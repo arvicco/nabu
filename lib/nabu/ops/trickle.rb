@@ -6,6 +6,7 @@ require "time"
 
 require_relative "../errors"
 require_relative "../duration_format"
+require_relative "../eta"
 require_relative "../fetch_lock"
 require_relative "../index_watcher"
 require_relative "../paced_crawl"
@@ -200,11 +201,20 @@ module Nabu
       # spawn — the child has no terminal, so it never asks; its card and
       # its load follow-up carry this starter. Absent (a spawn that named
       # none) = the loop.
-      def self.child_main(slug, approval_id = nil, starter = nil)
+      #
+      # A crawl the loop started WITHOUT asking (the ask rule let it
+      # through) is handed its limit in the approval's place
+      # ("limit:SECONDS", TRANSIENT) and its price (+price_seconds+,
+      # +price_note+): a transient guard holds it to that limit — the same
+      # clean stop between requests a request's hours give, writing
+      # nothing and ringing no alarm — and its run card records the price.
+      def self.child_main(slug, approval_id = nil, starter = nil, price_seconds = nil, price_note = nil)
         Process.setsid # no controlling terminal: closing the starter's session sends nothing here
         $stdout.sync = true
         $stderr.sync = true
         approval_id = nil if approval_id.to_s.empty?
+        limit = transient_seconds(approval_id)
+        approval_id = nil if limit
         started_by = child_starter(starter)
         config = Nabu::Config.load
         entry = Nabu::SourceRegistry.load(config.sources_path)[slug] or raise Refused, "unknown source: #{slug}"
@@ -217,9 +227,15 @@ module Nabu
         # The card's one warning line goes to stderr — appended to the log.
         card = RunCards::Recorder.new(cards: cards, warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
         approved = { approval_id: approval_id, started_by: started_by }
+        guards = if limit
+                   transient_guard_factory(limit)
+                 elsif approval_id
+                   guard_factory(config, approval_id, paths.log)
+                 end
         runner = Runner.new(slug: slug, engines: engines, paths: paths, card: card, **approved,
-                            alarm: OwnerAlarm.for(config.local_dir),
-                            guard_factory: approval_id && guard_factory(config, approval_id, paths.log),
+                            alarm: OwnerAlarm.for(config.local_dir), guard_factory: guards,
+                            price_seconds: Float(price_seconds.to_s, exception: false),
+                            price_note: price_note.to_s.empty? ? nil : price_note,
                             positions: CrawlPositions.new(dir: paths.dir), loads: tracker(config, slug, engines, paths),
                             loader: lambda { |card_id:, unloaded:|
                               follow_up_load(config, cards, entry, approved, card_id, unloaded, signals: [])
@@ -253,6 +269,29 @@ module Nabu
         summary
       ensure
         follow_up.call(runner.summary) if !finished && runner.summary
+      end
+
+      # The approval argument of a crawl the loop started without asking:
+      # "limit:SECONDS" (LongRuns hands it the same way to its children).
+      TRANSIENT = "limit:"
+
+      # The seconds of a transient limit argument; nil for a request's id
+      # or none.
+      def self.transient_seconds(approval_id)
+        text = approval_id.to_s
+        return nil unless text.start_with?(TRANSIENT)
+
+        Float(text.delete_prefix(TRANSIENT), exception: false)
+      end
+
+      # Run id → the transient guard over +seconds+ (RunApprovals::Guard
+      # .transient: the hours stop only, over no card).
+      def self.transient_guard_factory(seconds, clock: RunApprovals::MONOTONIC)
+        lambda do |_run_id|
+          RunApprovals::Guard.transient(
+            allotted: RunApprovals::Budget.new(seconds: seconds, passages: nil, bytes: nil), clock: clock
+          )
+        end
       end
 
       def self.guard_factory(config, approval_id, log)
@@ -315,10 +354,22 @@ module Nabu
       # so the pidfile is right from the first instant).
       # +started_by+ rides as the third argument (the approval's place an
       # empty string when there is none).
-      def self.spawn_runner(slug:, log:, approval: nil, started_by: nil)
+      # A loop start made without asking rides its price after the
+      # starter (+price_seconds+, +price_note+), for the child's card.
+      def self.spawn_runner(slug:, log:, approval: nil, started_by: nil, price_seconds: nil, price_note: nil)
         script = "require 'nabu'; require 'nabu/ops/trickle'; Nabu::Ops::Trickle.child_main(*ARGV)"
-        args = started_by ? [slug, approval.to_s, started_by] : [slug, approval].compact
+        args = spawn_args(slug: slug, approval: approval, started_by: started_by, price_seconds: price_seconds,
+                          price_note: price_note)
         DetachedSpawn.spawn(script: script, args: args, log: log)
+      end
+
+      # The child's argument list: slug, approval (or transient limit),
+      # starter, then the price when there is one.
+      def self.spawn_args(slug:, approval:, started_by:, price_seconds: nil, price_note: nil)
+        return [slug, approval].compact unless started_by
+        return [slug, approval.to_s, started_by] if price_seconds.nil?
+
+        [slug, approval.to_s, started_by, price_seconds.to_f.to_s, price_note.to_s]
       end
 
       # The crawl child's starter as its spawn handed it: owner or loop; a
@@ -376,9 +427,11 @@ module Nabu
         # good with pages left (nil = none).
         def initialize(slug:, engines:, paths:, pid: Process.pid, now: NOW, clock: MONOTONIC, sleeper: SLEEP,
                        card: nil, approval_id: nil, guard_factory: nil, positions: nil, loads: nil, loader: nil,
-                       pricer: nil, seed: nil, started_by: nil, alarm: nil)
+                       pricer: nil, seed: nil, started_by: nil, alarm: nil, price_seconds: nil, price_note: nil)
           Trickle.check_lanes!(slug, engines)
           @slug = slug
+          @price_seconds = price_seconds
+          @price_note = price_note
           @started_by = started_by
           @alarm = alarm
           @seed = seed
@@ -425,12 +478,14 @@ module Nabu
           File.write(@paths.pid, "#{@pid}\n")
           @card&.start!(kind: "crawl", scope: @slug, pid: @pid, log: @paths.log,
                         started_by: @started_by || RunCards.started_by,
-                        heartbeat_every: @card_heartbeat, approval: @approval_id)
+                        heartbeat_every: @card_heartbeat, approval: @approval_id,
+                        price_seconds: @price_seconds, price_note: @price_note)
           @slices = 0
           @state = {}
           finished = false
           reason = begin
             @guard = @guard_factory&.call(@card&.id || "crawl-#{@slug}-#{@pid}")
+            unasked_line! if @guard&.transient?
             drive
           rescue RunApprovals::Refused => e
             "refused under approval #{@approval_id}: #{e.message}"
@@ -450,6 +505,14 @@ module Nabu
         private
 
         def stop_outcome = PacedCrawl::Outcome.halt(reason: STOP_REASON)
+
+        # The log's record of a start the loop made without asking: its
+        # price and the limit its transient guard stops it at.
+        def unasked_line!
+          price = @price_seconds ? "priced ~#{Nabu::Eta.format_seconds(@price_seconds)} (#{@price_note})" : "unpriced"
+          line("UNASKED #{@slug}: started by the loop without asking — #{price}; stopped cleanly at its limit, " \
+               "#{Nabu::Eta.format_seconds(@guard.allotted.seconds)}")
+        end
 
         # One request through the adapter's fetch_one: an answer (any
         # Outcome) resets the transient-failure streak, and every
@@ -912,7 +975,10 @@ module Nabu
         # under (the loop's start, Ops::LongRuns) — handed to the child.
         # +started_by+: the starter the child records (owner / loop) —
         # handed to it, since the detached child has no terminal to ask.
-        def start!(engines:, settle: SETTLE, approval: nil, started_by: nil)
+        # +price_seconds+/+price_note+: the price of a crawl the loop
+        # started without asking (its +approval+ then "limit:SECONDS"),
+        # handed on for the child's run card.
+        def start!(engines:, settle: SETTLE, approval: nil, started_by: nil, price_seconds: nil, price_note: nil)
           slug = @paths.slug
           Trickle.check_lanes!(slug, engines)
           pid = running_pid
@@ -928,6 +994,7 @@ module Nabu
           FileUtils.rm_f(@paths.stop)
           extra = approval ? { approval: approval } : {}
           extra[:started_by] = started_by if started_by
+          extra.merge!(price_seconds: price_seconds, price_note: price_note) if price_seconds
           pid = @spawner.call(slug: slug, log: @paths.log, **extra)
           File.write(@paths.pid, "#{pid}\n")
           settle!(pid, settle)

@@ -502,7 +502,7 @@ class LongRunsTest < Minitest::Test
 
   # The loop's crawl start over the box's own pricer (no ledger: a crawl is
   # priced from its lanes alone).
-  def loop_crawl_start_with(adapter)
+  def loop_crawl_start_with(adapter, pricer: nil, budget: Nabu::Ops::RunPricing::PHASE_BUDGET)
     @registry["alpha"] = Entry.new("alpha", true, adapter)
     spawned = []
     trickle = lambda do |slug|
@@ -510,11 +510,17 @@ class LongRunsTest < Minitest::Test
                                       alive: ->(pid) { pid == 888 }, spawner: ->(**args) { (spawned << args) && 888 },
                                       out: @out, sleeper: ->(_) {}, cards: cards)
     end
-    pricer = Nabu::Ops::RunPricing::Pricer.new(config: @config, registry: @registry, ledger: -> {})
-    [loop_control(trickle: trickle, pricer: pricer, budget: Nabu::Ops::RunPricing::PHASE_BUDGET), spawned]
+    pricer ||= Nabu::Ops::RunPricing::Pricer.new(config: @config, registry: @registry, ledger: -> {})
+    [loop_control(trickle: trickle, pricer: pricer, budget: budget), spawned]
   end
 
   ASK = L::Request.new(what: "the paced read of alpha", follows: "nothing")
+  UNPRICED_CRAWL = Nabu::Ops::RunPricing::Price.new(seconds: nil,
+                                                    note: "crawl: no lane's remaining is on record — asked whatever " \
+                                                          "its size")
+  # An unpriced crawl's request: the limit it asks is the caller's.
+  ASK_HOURS = L::Request.new(what: "the paced read of alpha", follows: "nothing",
+                             limits: Nabu::Ops::RunApprovals::Limits.new(hours: 3))
 
   # The incident's read: 135 pages at 3 s, never synced. The loop's start
   # fetches the list itself (one request), prices the read from it
@@ -529,26 +535,98 @@ class LongRunsTest < Minitest::Test
     assert_match(/alpha: crawl list fetched — list: 135 page\(s\)/, @out.string)
   end
 
-  # Over the line once its list is known: the request is filed with the
-  # price taken from the list, and the list is already held — a yes starts.
-  def test_a_crawl_over_the_line_is_asked_with_the_price_its_list_gives
+  # The owner's ruling of 2027-01-01: inside an adopted phase a paced
+  # crawl the loop starts runs without asking, whatever its price, held
+  # to 3× its price by a limit its runner enforces (a clean stop, resumed
+  # by the next slice) — with no phase allowance at all, since a crawl
+  # never draws on it. Its card records the start as the loop's, under no
+  # request, with its price.
+  def test_a_loop_crawl_priced_over_the_line_starts_unasked_under_its_limit
     adapter = FileListLanes.new(1_000)
-    control, spawned = loop_crawl_start_with(adapter)
-    assert_raises(L::Requested) { control.start!(kind: "crawl", scope: "alpha", request: ASK) }
+    control, spawned = loop_crawl_start_with(adapter, budget: 0)
+    control.start!(kind: "crawl", scope: "alpha")
+    assert_empty approvals.all, "nothing is asked"
+    assert_equal 1, spawned.size
+    child = spawned.first
+    assert_equal ["limit:9000", "loop", 3_000.0], child.values_at(:approval, :started_by, :price_seconds),
+                 "1,000 pages × 3 s = 50m; its limit 3× that, 2h30m"
+    assert_match(/pages 1,000 × 3 s declared delay \(the held list\)/, child[:price_note])
+    assert_empty adapter.asked, "no request is filed, so no wider sample is taken"
+    assert_match(/^price: ~50m \(crawl: pages 1,000 × 3 s declared delay \(the held list\)\)$/, @out.string)
+    assert_match(/^not asked — a paced crawl priced 50m is the loop's to start inside an adopted phase, held to 3× /,
+                 @out.string)
+    assert_match(/; it does not draw on the phase allowance \(.*\); stopped cleanly at its limit, 2h30m$/, @out.string)
+  end
+
+  # A paced crawl is fetch-only: a priced crawl the loop started unasked is
+  # never counted against the phase allowance the other long jobs share.
+  def test_a_loop_crawl_never_counts_against_the_phase_allowance
+    id = cards.start!(kind: "crawl", scope: "alpha", pid: 1, started_by: "loop", price_seconds: 7_200.0,
+                      price_note: "crawl: the pace")
+    assert cards.find(id)
+    assert_equal 0, Nabu::Ops::RunPricing.tally(cards: cards.all, since: nil)
+    sync = cards.start!(kind: "sync", scope: "beta", pid: 2, started_by: "loop", price_seconds: 2_400.0,
+                        price_note: "sync: the pace")
+    assert cards.find(sync)
+    assert_equal 2_400, Nabu::Ops::RunPricing.tally(cards: cards.all, since: nil)
+  end
+
+  # `runs price crawl SLUG` says the same truth the start acts on.
+  def test_the_crawl_quote_says_a_loop_start_runs_without_asking
+    adapter = FileListLanes.new(1_000)
+    control, = loop_crawl_start_with(adapter, budget: 0)
+    adapter.ensure_crawl_census!(File.join(@config.canonical_dir, "alpha"))
+    quote = control.quote(kind: "crawl", scope: "alpha")
+    refute quote[:decision].ask
+    assert_equal 9_000, quote[:limit]
+    assert_equal "a paced crawl priced 50m is the loop's to start inside an adopted phase, held to 3× its price " \
+                 "and resumed by its next slice; it does not draw on the phase allowance (it only fetches; the " \
+                 "overlap table admits it beside other work)", quote[:decision].why
+  end
+
+  # An UNPRICED crawl still asks (no price, no unasked start) — and the
+  # tool fills what the request needs that it can say itself: what the
+  # job is (the source's registry name and the price basis) and what
+  # follows (its load); the limit, with no price to take 3× of, is still
+  # the caller's.
+  def test_an_unpriced_crawl_still_asks_and_the_tool_fills_what_and_follows
+    adapter = FileListLanes.new(10)
+    control, spawned = loop_crawl_start_with(adapter, pricer: StubPricer.new(default: UNPRICED_CRAWL))
+    error = assert_raises(L::Refused) { control.start!(kind: "crawl", scope: "alpha") }
+    assert_match(/: to ask the owner, repeat the start with --hours N \(no price to take 3x of\): it files a run /,
+                 error.message)
+    refute_match(/--what|--follows/, error.message, "the tool says both itself for a paced crawl")
+    hours = L::Request.new(limits: Nabu::Ops::RunApprovals::Limits.new(hours: 3))
+    assert_raises(L::Requested) { control.start!(kind: "crawl", scope: "alpha", request: hours) }
     card = approvals.all.first
-    assert_in_delta 3_000.0, card.estimate_seconds, 0.001, "1,000 pages × 3 s"
-    assert_match(/pages 1,000 × 3 s declared delay \(the held list\)/, card.basis)
+    assert_equal "alpha: paced crawl — crawl: no lane's remaining is on record — asked whatever its size",
+                 card.what
+    assert_equal "load alpha", card.follows
+    assert_equal 10_800.0, card.limit_seconds
     assert_empty spawned
-    assert_equal 1, adapter.seeds
+  end
+
+  # The name the tool writes is the source's registered name (its
+  # adapter's manifest), when it declares one; the caller's words win.
+  def test_the_filled_what_names_the_source_by_its_registered_name
+    named = Class.new(FileListLanes) do
+      def self.manifest = Struct.new(:name).new("Alpha Pages")
+    end
+    control, = loop_crawl_start_with(named.new(10), pricer: StubPricer.new(default: UNPRICED_CRAWL))
+    hours = L::Request.new(follows: "a probe", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 3))
+    assert_raises(L::Requested) { control.start!(kind: "crawl", scope: "alpha", request: hours) }
+    card = approvals.all.first
+    assert_match(/\AAlpha Pages \(alpha\): paced crawl — crawl: no lane's remaining/, card.what)
+    assert_equal "a probe", card.follows
   end
 
   # Before a long read is asked, the wider sample (PacedCrawl::Sample) is
-  # taken and what stops is on the card; a crawl under the line is never
-  # sampled (nothing is asked).
+  # taken and what stops is on the card; a crawl the loop starts unasked
+  # is never sampled (nothing is asked).
   def test_a_crawl_asked_carries_the_wider_samples_stops_on_its_card
     adapter = FileListLanes.new(1_000)
-    control, = loop_crawl_start_with(adapter)
-    assert_raises(L::Requested) { control.start!(kind: "crawl", scope: "alpha", request: ASK) }
+    control, = loop_crawl_start_with(adapter, pricer: StubPricer.new(default: UNPRICED_CRAWL))
+    assert_raises(L::Requested) { control.start!(kind: "crawl", scope: "alpha", request: ASK_HOURS) }
     card = approvals.all.first
     assert_match(/\Aevery 25th of 1000 listed not yet held: 40 asked, 0 served, 0 parsed; 40 stop\(s\): 025 denied/,
                  card.sample)
@@ -1262,7 +1340,8 @@ class LongRunsTest < Minitest::Test
     assert_equal "#{NO_APPROVAL} — none is answered for load beta (bin/nabu requests lists them) — #{OVER_WHY}: " \
                  "#{ASK_WITH}", error.message
     @registry["alpha"] = Entry.new("alpha", true, ListLanes.new(%w[a b])) # a crawl's source is a paced one
-    error = assert_raises(L::Refused) { loop_control.start!(kind: "crawl", scope: "alpha") }
+    unpriced = StubPricer.new(default: UNPRICED_CRAWL) # a priced crawl would start unasked
+    error = assert_raises(L::Refused) { loop_control(pricer: unpriced).start!(kind: "crawl", scope: "alpha") }
     assert_match(/none is answered for crawl alpha/, error.message, "another kind needs its own request")
     assert_empty @spawned
   end
@@ -1353,16 +1432,20 @@ class LongRunsTest < Minitest::Test
                  approvals.find("beta").why_asked)
   end
 
-  # A crawl does not draw on the allowance: its runner holds no transient
-  # limit and its card carries no price for the tally, so a crawl priced
-  # over the line asks whatever the allowance has left.
-  def test_a_crawl_over_the_line_asks_even_inside_the_phase_allowance
+  # A crawl does not draw on the allowance: a loop crawl priced over the
+  # line starts unasked whatever the allowance has left, and a load priced
+  # over the line beside it still has the whole hour.
+  def test_a_crawl_over_the_line_starts_unasked_whatever_the_allowance_has_left
     forty = Nabu::Ops::RunPricing::Price.new(seconds: 40 * 60, note: "crawl: the pace", changes: {})
-    @registry["alpha"] = Entry.new("alpha", true, ListLanes.new(%w[a b])) # a crawl's source is a paced one
-    loop = loop_control(pricer: StubPricer.new(default: forty), budget: Nabu::Ops::RunPricing::PHASE_BUDGET)
-    error = assert_raises(L::Refused) { loop.start!(kind: "crawl", scope: "alpha") }
-    assert_match(/priced 40m, over the 30m line; a crawl does not draw on the phase allowance/, error.message)
-    assert_empty @spawned
+    control, spawned = loop_crawl_start_with(ListLanes.new(%w[a b]), pricer: StubPricer.new(default: forty), budget: 0)
+    control.start!(kind: "crawl", scope: "alpha")
+    assert_equal ["limit:7200", 2_400.0], spawned.first.values_at(:approval, :price_seconds)
+    assert_empty approvals.all
+    cards.start!(kind: "crawl", scope: "alpha", pid: 888, started_by: "loop", price_seconds: 2_400.0,
+                 price_note: "crawl: the pace")
+    allowance = Nabu::Ops::RunPricing::PHASE_BUDGET
+    loop_control(pricer: StubPricer.new(default: forty), budget: allowance).start!(kind: "load", scope: "beta")
+    assert_match(/inside the phase allowance \(40m of 1h\)/, @out.string, "the crawl's price counts for nothing")
   end
 
   def test_a_caller_s_hours_over_three_times_the_price_are_refused

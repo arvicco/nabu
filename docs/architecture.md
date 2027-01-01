@@ -5318,9 +5318,20 @@ how much of it is used. Let through, the run starts as the loop's own: its
 card carries the rule's price, and the child gets "limit:SECONDS" in place
 of a request id — a transient guard (`RunApprovals::Guard.transient`) that
 stops it cleanly at the limit exactly as a request's would and writes
-nothing; it shows under `bin/nabu runs`, not on the register. Asked, the
+nothing; it shows under `bin/nabu runs`, not on the register. A PRICED
+paced crawl the loop starts never asks, whatever its price (the owner's
+ruling of 2027-01-01, `Control#decide_now`): it is let through the same
+way — held to 3× its price by the transient guard its runner
+(`Trickle::Runner`) asks at every stop check, a clean stop between
+requests that the next start resumes from; its card records the loop,
+no request and the price, and its log an `UNASKED` line — and it is
+never counted in the tally (it only fetches; the overlap table admits it
+beside other work and still refuses a second fetcher on one source). An
+unpriced crawl asks. Asked, the
 start files a request with the caller's `--what` and `--follows`
-(required — the refusal names whichever is missing; `--queue-row`,
+(required — the refusal names whichever is missing; for a paced crawl
+the tool writes them itself when absent: the source's registered name
+and the price's basis, and "load SLUG"; `--queue-row`,
 `--decision`, `--basket LABEL` — the basket named `LABEL-DAY` — optional)
 and the rule's estimate, basis, changes, limit, its reason and
 `why_asked`, and raises `Requested`. THE LIMIT (`RunPricing.limit_for`) is
@@ -5363,7 +5374,10 @@ allowed:
   starter (`owner` / `loop`) rides its spawn arguments beside the approval
   (`Trickle.spawn_runner`); its card records that starter, and a spawn that
   names none, or anything but `owner`, is the loop (`Trickle.child_starter`
-  — never raised).
+  — never raised). A crawl the ask rule let through gets "limit:SECONDS"
+  in the approval's place and its price after the starter: a transient
+  guard (`Trickle.transient_guard_factory`) holds it, and its card carries
+  the price.
 - *The load a crawl runs for itself (`CrawlFollowUp`, at the end and
   between slices)*: runs in the crawl child with the crawl's starter and
   approval (both handed down), as the 2026-11-29 ruling grants — it needs no

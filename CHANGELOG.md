@@ -737,6 +737,14 @@ rows (`holdings.inside`, `passages_inside`).
   long first sync; `runs others` lists every other process that writes
   the library. Requested jobs are started or refused with
   `nabu yes NAME` / `nabu no NAME` and listed by `nabu requests`.
+- A priced paced crawl started by the loop (`NABU_RUN_BY=loop`) runs
+  without a run request, however long: the runner stops it cleanly at
+  3× its price, and the next start resumes it. Its run card records the
+  loop, no request and the price, and its log opens with an `UNASKED`
+  line. It draws nothing from the hour a phase allows other long jobs.
+  `nabu runs price crawl SLUG` says so. An unpriced crawl still asks; its
+  request's `--what` (the source's name and the price's basis) and
+  `--follows` ("load SLUG") are written by the tool when not given.
 - `nabu backup` (verified, hard-linked generations, seven kept;
   `--status`).
 - `nabu reconstruct` moves a library to another machine:

@@ -620,10 +620,13 @@ module Nabu
       # (run cards started by the loop under no request, priced over
       # +line+) since +since+ (nil = every card). A card the loop primed
       # whose process has not begun yet (still queued, no start time)
-      # counts too: a second start a moment later must see the first.
+      # counts too: a second start a moment later must see the first. A
+      # paced crawl never counts: it only fetches and draws on no
+      # allowance (the owner's ruling of 2027-01-01).
       def tally(cards:, since:, line: ASK_LINE)
         unasked = cards.select do |card|
-          card.started_by == "loop" && card.approval.nil? && card.price_seconds.to_f > line && counted?(card, since)
+          card.kind != "crawl" && card.started_by == "loop" && card.approval.nil? &&
+            card.price_seconds.to_f > line && counted?(card, since)
         end
         unasked.sum { |card| card.price_seconds.to_f }
       end

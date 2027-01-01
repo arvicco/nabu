@@ -102,7 +102,7 @@ module Nabu
 
       # The approval argument of a run the loop started without asking:
       # "limit:SECONDS" — the child holds it to a transient guard.
-      TRANSIENT = "limit:"
+      TRANSIENT = Trickle::TRANSIENT
 
       # The kinds `nabu runs start` starts.
       STARTABLE = %w[crawl load embed lemma reuse maintain sync index].freeze
@@ -1196,7 +1196,7 @@ module Nabu
           approval = grant.is_a?(Unasked) ? nil : grant
           unasked = grant if grant.is_a?(Unasked)
           case kind
-          when "crawl" then start_crawl(@registry[scope], approval: approval)
+          when "crawl" then start_crawl(@registry[scope], approval: approval, unasked: unasked)
           when "load" then start_load(@registry[scope], approval: approval, unasked: unasked)
           else start_command(kind, scope, approval: approval, unasked: unasked)
           end
@@ -1305,15 +1305,32 @@ module Nabu
         # built or spawned; there is no override. +started_by+: the starter
         # the crawl's card records (default: who is calling) — a crawl a
         # transfer paused and restarts keeps its own card's starter.
-        def start_crawl(entry, approval: nil, started_by: nil)
+        # +unasked+: the loop's start the ask rule let through — the child
+        # is handed its limit ("limit:SECONDS", a transient guard its
+        # runner stops cleanly at) and its price, for its card.
+        def start_crawl(entry, approval: nil, started_by: nil, unasked: nil)
           adapter, canonical = crawl_adapter!(entry)
           fit!(approval, price: crawl_price(entry.slug), kind: "crawl", scope: entry.slug) if approval
           engines = adapter.respond_to?(:paced_crawls) ? adapter.paced_crawls(canonical) : {}
           refuse_listless!(entry.slug, adapter, engines)
           trickle = @trickle.call(entry.slug)
-          trickle.start!(engines: engines, approval: approval&.id, started_by: started_by || @started_by)
+          handed = unasked ? unasked_crawl_args(unasked) : { approval: approval&.id }
+          pid = trickle.start!(engines: engines, started_by: started_by || @started_by, **handed)
+          unasked_crawl_report(unasked) if unasked
+          pid
         rescue Trickle::Refused => e
           raise Refused, e.message
+        end
+
+        def unasked_crawl_args(unasked)
+          { approval: "#{TRANSIENT}#{unasked.limit_seconds.round}", price_seconds: unasked.price.seconds,
+            price_note: unasked.price.note }
+        end
+
+        def unasked_crawl_report(unasked)
+          @out.puts("price: #{unasked.price.render}")
+          @out.puts("not asked — #{unasked.decision.why}; stopped cleanly at its limit, " \
+                    "#{Nabu::Eta.format_seconds(unasked.limit_seconds)}")
         end
 
         # The loop's crawl start is rehearsed up to its first request
@@ -1490,7 +1507,8 @@ module Nabu
         # nil for the owner. For the loop: the answered (or running)
         # request of exactly this kind and scope, else the ASK RULE
         # (RunPricing): the job priced now — under the line (or inside
-        # the phase allowance) an Unasked grant, the run started as the
+        # the phase allowance; or any priced paced crawl, #decide_now) an
+        # Unasked grant, the run started as the
         # loop's own under a transient guard at its limit; over it, a run
         # request filed (Requested) or — without what the request needs —
         # the refusal that says what is missing. Several requests in force
@@ -1509,6 +1527,7 @@ module Nabu
             return Unasked.new(price: price, limit_seconds: limit, decision: decision)
           end
 
+          request = crawl_request(scope, request, price) if kind == "crawl"
           missing!(kind, scope, request, price, decision)
           limit, reason = limit_now(kind, scope, price, request)
           sample = sample_crawl(scope) if kind == "crawl" && fresh_request?(kind, scope)
@@ -1576,19 +1595,39 @@ module Nabu
           RunPricing.tally(cards: @cards.all, since: @approvals.gate_mark&.fetch("at", nil))
         end
 
-        # The ask rule's verdict for +kind+. A crawl does not draw on the
-        # phase allowance: its runner holds no transient limit and its
-        # card carries no price the tally could count, so a crawl priced
-        # over the line asks whatever the allowance has left.
+        # The ask rule's verdict for +kind+. A PRICED paced crawl the loop
+        # starts never asks, whatever its price (the owner's ruling of
+        # 2027-01-01): its runner holds it to 3× its price (a transient
+        # guard, a clean stop between requests, resumed by the next
+        # slice), and it does not draw on the phase allowance — it only
+        # fetches, and the overlap table admits it beside other work. An
+        # unpriced crawl asks, as every unpriced job does.
         def decide_now(kind, price)
           return RunPricing.decide(price: price, tally: tally_now, budget: @budget) unless kind == "crawl"
+          return RunPricing.decide(price: price, tally: 0, budget: 0) unless price.priced?
 
-          decision = RunPricing.decide(price: price, tally: 0, budget: 0)
-          return decision unless decision.ask && price.priced? && @budget.positive?
+          RunPricing::Decision.new(ask: false, price: price, tally: 0, budget: 0, why: crawl_why(price))
+        end
 
-          decision.with(why: "priced #{RunPricing.span(price.seconds)}, over the " \
-                             "#{RunPricing.span(RunPricing::ASK_LINE)} line; a crawl does not draw on the phase " \
-                             "allowance (its runner holds no limit)")
+        def crawl_why(price)
+          "a paced crawl priced #{RunPricing.span(price.seconds)} is the loop's to start inside an adopted phase, " \
+            "held to #{RunPricing::LIMIT_FACTOR}× its price and resumed by its next slice; it does not draw on the " \
+            "phase allowance (it only fetches; the overlap table admits it beside other work)"
+        end
+
+        # What a paced crawl's request says when the caller typed neither:
+        # the tool says both itself — the job (the source's registered
+        # name and the price's basis) and what follows it (its load).
+        def crawl_request(scope, request, price)
+          what = request.what.to_s.strip.empty? ? "#{crawl_label(scope)}: paced crawl — #{price.note}" : request.what
+          follows = request.follows.to_s.strip.empty? ? "load #{scope}" : request.follows
+          request.with(what: what, follows: follows)
+        end
+
+        def crawl_label(slug)
+          klass = @registry[slug].build_adapter.class
+          name = klass.respond_to?(:manifest) ? klass.manifest&.name.to_s.strip : ""
+          name.empty? ? slug : "#{name} (#{slug})"
         end
 
         def crawl_price(slug)

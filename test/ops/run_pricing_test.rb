@@ -184,11 +184,15 @@ class RunPricingTest < Minitest::Test
                  decision.why)
   end
 
-  Card = Struct.new(:started_by, :approval, :price_seconds, :started_at, keyword_init: true)
+  Card = Struct.new(:started_by, :approval, :price_seconds, :started_at, :kind, keyword_init: true) do
+    def initialize(kind: "load", **rest) = super
+  end
 
   def test_the_tally_counts_the_loop_s_unasked_over_the_line_starts_since_the_gate
     gate = at("2026-12-23 00:00:00")
     cards = [
+      # A paced crawl draws on no allowance (the owner's ruling of 2027-01-01).
+      Card.new(kind: "crawl", started_by: "loop", approval: nil, price_seconds: 9000, started_at: gate + 60),
       Card.new(started_by: "loop", approval: nil, price_seconds: 2520, started_at: gate + 60),
       Card.new(started_by: "loop", approval: nil, price_seconds: 600, started_at: gate + 60), # under the line
       Card.new(started_by: "loop", approval: "20261223-load-x", price_seconds: 4000, started_at: gate + 60), # asked
@@ -197,8 +201,9 @@ class RunPricingTest < Minitest::Test
     ]
     assert_equal 2520, P.tally(cards: cards, since: gate)
     assert_equal 6520, P.tally(cards: cards, since: nil)
-    primed = Struct.new(:started_by, :approval, :price_seconds, :started_at, :queued?, keyword_init: true)
-    cards << primed.new(started_by: "loop", approval: nil, price_seconds: 2400, started_at: nil, queued?: true)
+    primed = Struct.new(:started_by, :approval, :price_seconds, :started_at, :queued?, :kind, keyword_init: true)
+    cards << primed.new(started_by: "loop", approval: nil, price_seconds: 2400, started_at: nil, queued?: true,
+                        kind: "load")
     assert_equal 4920, P.tally(cards: cards, since: gate), "primed by the loop, its process not begun yet: counted"
   end
 
