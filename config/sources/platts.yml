@@ -1,0 +1,19 @@
+platts:
+  adapter: Nabu::Adapters::Platts
+  adopted: "2027-01-02"
+  text_quality: transcribed   # the printed dictionary (1884) keyed for the Digital Dictionaries of South Asia
+  axes: [indic]
+  wired: false   # EXPECT (probes of the page query, 2027-01-01): print pages 1–1254 carry entries,
+                 # 1255 is the first empty page; ~45 entries a page → roughly 55,000 entries, 1
+                 # skipped by rule (the closing empty page). 1,255 requests at 1 a second: ~21
+                 # minutes the first time, resumable (a held page is never asked again). Eyeball
+                 # `nabu define جنگ` (four homographs: bell, war, emotion, pot-herb), `nabu define
+                 # jangam` and `nabu define yauvan`, then flip.
+  # John T. Platts, A Dictionary of Urdu, Classical Hindi, and English (London,
+  # 1884), from the Digital Dictionaries of South Asia (University of Chicago),
+  # read print page by print page (cgi-bin/app/platts_query.py?page=n). Licence
+  # on the dictionary's page: "This work is licensed under a Creative Commons
+  # License." (CC BY-NC-ND 2.0) → nc; held unaltered (the canonical tree is the
+  # served pages). Urdu headwords in Perso-Arabic script with Devanagari and
+  # transliteration; language urd. Upstream data last updated June 2024 → manual.
+  sync_policy: manual

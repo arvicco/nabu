@@ -664,6 +664,19 @@ ijekavian companion of the Serbian ELTeC: 42 texts first printed
 Ćorović, Milka Grgurova, Marko Car and others — novels, stories and
 travel sketches; four texts whose authors' death years are unknown are
 left out.
+Five dictionaries of the Digital Dictionaries of South Asia (University
+of Chicago) are ready to fetch, each read from the site's print pages so
+that every printed entry is kept, homographs included: Platts's Urdu,
+Classical Hindi and English dictionary of 1884 (`platts`), Steingass's
+Persian–English dictionary of 1892 (`steingass`), Molesworth's Marathi
+and English dictionary of 1857 (`molesworth`), Sheth's Prakrit–Hindi
+Pāia-sadda-mahaṇṇavo of 1923–1928 (`paia-sadda-mahannavo`) and
+Gundert's Malayalam and English dictionary of 1872 (`gundert`). Each
+headword is found in its own script and by the transliteration the
+dictionary prints (`define jang` reaches Platts's four جنگ entries),
+with its grammar, etymology and the word's origin as the dictionary
+marks it. Platts, Steingass and Molesworth are held non-commercially and
+unaltered under the site's CC BY-NC-ND 2.0 licence.
 
 Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage

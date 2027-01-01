@@ -459,6 +459,11 @@ class DerivabilityWritersTest < Minitest::Test
   # chapter, each .part then rename, rewritten only when the answer
   # changed) inside Adapter#fetch, never deleting — the hrcak_marulana_fetch
   # law kind.
+  # adapters/dsal_fetch writes canonical/<slug>/ for the Digital
+  # Dictionaries of South Asia shelves (platts, steingass, molesworth,
+  # paia-sadda-mahannavo, gundert: one file per print page under pages/,
+  # .part then rename, rewritten only when the answer changed) inside
+  # Adapter#fetch, never deleting — the middle_turkic_fetch law kind.
   # adapters/openampd and adapters/cab_manuscripts each write their
   # collection listing (map/, tmp then rename) and the fetched documents
   # into their own canonical dir inside Adapter#fetch, on the paced-crawl
@@ -618,7 +623,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/fetch/statutes_realm_fetch.rb
     nabu/adapters/hrcak_marulana_fetch.rb
     nabu/fetch/hab_edoc_fetch.rb nabu/adapters/glossga_fetch.rb
-    nabu/adapters/middle_turkic_fetch.rb
+    nabu/adapters/middle_turkic_fetch.rb nabu/adapters/dsal_fetch.rb
     nabu/adapters/openampd.rb nabu/adapters/cab_manuscripts.rb nabu/adapters/digital_mishnah_tosefta.rb
     nabu/adapters/ecg.rb nabu/adapters/nytud_uralic.rb
     nabu/adapters/corpus_coranicum_clone.rb

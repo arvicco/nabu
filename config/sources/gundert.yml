@@ -1,0 +1,18 @@
+gundert:
+  adapter: Nabu::Adapters::Gundert
+  adopted: "2027-01-02"
+  text_quality: transcribed   # the printed dictionary (1872) keyed for the Digital Dictionaries of South Asia
+  axes: [indic]
+  wired: false   # EXPECT (probes of the page query, 2027-01-01): print pages 1–1082 carry entries,
+                 # 1083 is the first empty page; ~10 entries a page (long articles, derivatives run
+                 # on inside them) → roughly 11,000 entries, 1 skipped by rule (the closing empty
+                 # page). 1,083 requests at 1 a second: ~18 minutes the first time, resumable.
+                 # Eyeball `nabu define അംശം` (four senses), `nabu define amsam` and `nabu define
+                 # hyas`, then flip.
+  # Hermann Gundert, A Malayalam and English Dictionary (Mangalore, 1872), from
+  # the Digital Dictionaries of South Asia (University of Chicago), read print
+  # page by print page (cgi-bin/app/gundert_query.py?page=n). The dictionary's
+  # page states no licence (read 2027-01-01); an 1872 print in the public
+  # domain, acquired and credited → attribution. Malayalam headwords with
+  # Gundert's printed transliteration; language mal. → manual.
+  sync_policy: manual

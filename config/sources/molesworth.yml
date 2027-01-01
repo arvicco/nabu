@@ -1,0 +1,17 @@
+molesworth:
+  adapter: Nabu::Adapters::Molesworth
+  adopted: "2027-01-02"
+  text_quality: transcribed   # the printed dictionary (1857) keyed for the Digital Dictionaries of South Asia
+  axes: [indic]
+  wired: false   # EXPECT (probes of the page query, 2027-01-01): print pages 1–920 carry entries,
+                 # 921 is the first empty page; 50–70 entries a page → roughly 50,000–60,000
+                 # entries, 1 skipped by rule (the closing empty page). 921 requests at 1 a second:
+                 # ~16 minutes the first time, resumable. Eyeball `nabu define अईन`, `nabu define
+                 # autya` (two senses) and `nabu define padadosa`, then flip.
+  # J. T. Molesworth, A Dictionary, Marathi and English, 2nd ed. (Bombay, 1857),
+  # from the Digital Dictionaries of South Asia (University of Chicago), read
+  # print page by print page (cgi-bin/app/molesworth_query.py?page=n). Licence
+  # on the dictionary's page: "This work is licensed under a Creative Commons
+  # License." (CC BY-NC-ND 2.0) → nc; held unaltered. Marathi headwords in
+  # Devanagari with DSAL's transliteration; language mar. → manual.
+  sync_policy: manual

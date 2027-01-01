@@ -1,0 +1,25 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Print pages of the Digital Dictionaries of South Asia's gundert dictionary;
+# trimmed pages drop whole entry divs, so adapter_test is null.
+source: gundert
+adapter_test:
+retrieved: 2027-01-01
+files:
+  - path: pages/0001.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/gundert_query.py?page=1
+    whole: false
+    trim: 13 entries → 6 (the first six entries (a … aṃśakam))
+  - path: pages/1000.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/gundert_query.py?page=1000
+    whole: true
+    trim: none
+  - path: pages/1082.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/gundert_query.py?page=1082
+    whole: false
+    trim: 15 entries → 4 (the first three entries (hōmam, hyaḥ, hradam) and the last (ṟa))
+  - path: pages/1083.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/gundert_query.py?page=1083
+    whole: true
+    trim: none (the rejected grain — the first page without entries)

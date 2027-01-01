@@ -920,6 +920,33 @@ sources:
       #                         Pond. · Mod. · Gram. · Tinn. · Jaina · Tj. · Chr. · Madr. · Astron. …
       loan_source: loan_source  # the donor language an etymology names: Sanskrit (unlabelled in the
       #                         Lexicon) · Urdu · Telugu · Arabic · English · Hindustani · Prakrit · Persian …
+  platts:                     # census 2027-01-01 over the fixture pages (not yet fetched); the DSAL
+    entry_fields: #             print pages, one entry per printed article
+      romanization: { facet: romanization, keys: romanization }  # Platts's transliteration(s)
+      #                         (jang, jangam, yoṅ/joṅ): a word typed in Latin letters reaches the Urdu headword
+      pos: word_class         # the grammar's first label, named: noun · adjective · verb · adverb ·
+      #                         participle · pronominal adverb · proper noun …
+      loan_source: loan_source  # the origin letter of the borrowed strata: Persian · Arabic · Sanskrit · Turkish
+  steingass:                  # census 2027-01-01 over the fixture pages (not yet fetched)
+    entry_fields:
+      romanization: { facet: romanization, keys: romanization }  # Steingass's transliteration(s)
+      #                         (hastī, hasak, hask): a word typed in Latin letters reaches the Persian headword
+      loan_source: loan_source  # the preface's capital initials: Arabic · Turkish · Greek · Hindi · Mongolian · Russian
+  molesworth:                 # census 2027-01-01 over the fixture pages (not yet fetched)
+    entry_fields:
+      romanization: { facet: romanization, keys: romanization }  # DSAL's transliteration of the
+      #                         Devanagari headword(s) (aīna, padadōṣa)
+      pos: word_class         # the italic grammar, named: noun · adjective · adverb · verb …
+  paia-sadda-mahannavo:       # census 2027-01-01 over the fixture pages (not yet fetched)
+    entry_fields:
+      romanization: { facet: romanization, keys: romanization }  # DSAL's transliteration of the
+      #                         Prakrit headword (siṃha, hōrā)
+      pos: word_class         # the print's category, named: noun · adjective · indeclinable · verb
+  gundert:                    # census 2027-01-01 over the fixture pages (not yet fetched)
+    entry_fields:
+      romanization: { facet: romanization, keys: romanization }  # Gundert's printed transliteration
+      #                         (amšam, hyas) and DSAL's (aṃśam, hyaḥ)
+      loan_source: loan_source  # "S." — the print's mark of a Sanskrit word
   edrdg:                  # JMdict sense labels, deduped per entry (JMdict_e 2026-07-19 build)
     entry_fields:
       field: domain           # <field> 34,235 tags as the DTD expands them: computing 10,750 ·

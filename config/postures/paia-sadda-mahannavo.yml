@@ -1,0 +1,14 @@
+sources:
+  paia-sadda-mahannavo:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Pāia-sadda-mahaṇṇavo is the general dictionary of the
+        Prakrits"}
+    lect: {posture: identity, note: "pra, the bare Prakrit anchor: Sheth's wordlist gathers
+        Māhārāṣṭrī, Śaurasenī, Ardhamāgadhī, Apabhraṃśa and dēśya words in one alphabet and
+        marks no dialect per entry (its sigla name the works cited, never a stage), so no pra
+        stage is the honest claim"}
+    dating: {posture: undatable, note: "a dictionary shelf — the dictionary dates no word; its
+        sigla name works with no year, and the 1923–1928 print dates the dictionary"}
+    places: {posture: unplaced, note: "no entry names a place as its provenance"}
+    script: {posture: implied, note: "Devanagari headwords and Hindi definitions, with DSAL's
+        transliteration as an annotation"}

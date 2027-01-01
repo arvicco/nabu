@@ -1,0 +1,18 @@
+paia-sadda-mahannavo:
+  adapter: Nabu::Adapters::PaiaSaddaMahannavo
+  adopted: "2027-01-02"
+  text_quality: transcribed   # the printed dictionary (1923-1928) keyed for the Digital Dictionaries of South Asia
+  axes: [indic]
+  wired: false   # EXPECT (probes of the page query, 2027-01-01): print pages 1–952 carry entries,
+                 # 953 is the first empty page; ~40 entries a page → roughly 38,000 entries, 1
+                 # skipped by rule (the closing empty page). 953 requests at 1 a second: ~16
+                 # minutes the first time, resumable. Eyeball `nabu define सिंह`, `nabu define
+                 # sikka` and `nabu define hora`, then flip.
+  # Hargovind Das T. Sheth, Pāia-sadda-mahaṇṇavo, the Prakrit–Hindi dictionary
+  # (Calcutta, 1923–1928), from the Digital Dictionaries of South Asia
+  # (University of Chicago), read print page by print page
+  # (cgi-bin/app/sheth_query.py?page=n). The dictionary's page states no
+  # licence (read 2027-01-01); a pre-1930 print, acquired and credited →
+  # attribution. Prakrit headwords in Devanagari with DSAL's transliteration,
+  # Hindi definitions; language pra. → manual.
+  sync_policy: manual

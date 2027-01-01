@@ -1251,7 +1251,8 @@ class SourceRegistryTest < Minitest::Test
     assert_includes registry["cdli"].axes, "iranian", "CDLI catalogs Old Persian (peo) Achaemenid trilinguals"
     assert_includes registry["oracc"].axes, "cuneiform", "still whole-source on the tablet desk"
     assert_equal %w[bartholomae cab-corpus cab-manuscripts cdli ganjoor iedc openampd oracc parsipy-stems
-                    perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-kho
+                    perseus-farsilit shkz skjaervo-khotanese steingass wiktionary-fa wiktionary-ira-pro
+                    wiktionary-kho
                     wiktionary-peo wiktionary-sog wiktionary-xbc wiktionary-xpr wiktionary-xsc-pro
                     wiktionary-xsc-sak-pro wiktionary-xsc-sar-pro wiktionary-xsc-skw-pro],
                  registry.public_axis_members("iranian"),
