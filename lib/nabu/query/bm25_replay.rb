@@ -118,7 +118,8 @@ module Nabu
         TOKEN = /\G\s*(?:(?<open>\()|(?<close>\))|"(?<string>(?:[^"]|"")*)"|(?<bare>[^\s()"]+))/
         # An FTS5 bareword (non-ASCII characters, ASCII letters, digits, _).
         BAREWORD = /\A(?:[A-Za-z0-9_]|(?=[^\p{ASCII}])[\p{L}\p{M}\p{N}])+\z/
-        # The FTS5 bareword operators (uppercase only); only OR is taken.
+        # const: the FTS5 bareword operators (uppercase only), as the FTS5
+        # query syntax defines them; only OR is taken.
         OPERATORS = %w[AND OR NOT NEAR].freeze
 
         module_function
