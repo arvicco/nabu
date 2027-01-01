@@ -23,9 +23,11 @@ images over IIIF and an HTML rendering; the adapter takes the TEI only
 (the others are renderings of the same edition, never requested). Inside
 the TEI: the teiHeader, a `<facsimile>` of eight surfaces (line zones of
 the page images — not text, not taken), and the body's 13 chapter
-`<div>`s. Document = chapter; passages = the Bede lines (leaf `<ab>`),
-the glosses (`<gloss xml:id>`) and the parallel glosses of the three
-other witnesses (`<rdg xml:id>`). Rejected by rule, with real specimens
+`<div>`s. Document = chapter, with the Bede lines (leaf `<ab>`) and the
+glosses (`<gloss xml:id>`) as passages; the parallel glosses of the
+three other witnesses (`<rdg xml:id>`) form a second document per
+chapter (`VII-parallel`), because the file's witness list dates none of
+those manuscripts and the chapter's date is the Vienna codex's. Rejected by rule, with real specimens
 in this slice: the Old Irish glosses corph already holds (17 here, each
 with its `<ref type="CorPH">`, and BVi.01c16.12, which is S0058-12
 without a reference), the signes de renvoi (19), the scribal corrections

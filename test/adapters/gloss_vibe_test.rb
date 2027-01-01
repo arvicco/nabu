@@ -41,8 +41,12 @@ module Adapters
 
     # -- discover ---------------------------------------------------------------
 
-    def test_discover_yields_one_document_per_chapter
-      assert_equal %w[VII VIII].map { |ch| "#{PREFIX}#{ch}" }, conformance_adapter.discover(FIXTURES).map(&:id)
+    # A chapter is the Vienna codex's document; the parallel glosses of the
+    # other manuscripts on it form a sibling document, because the file
+    # dates only the Vienna codex.
+    def test_discover_yields_a_chapter_and_its_parallel_glosses
+      assert_equal %w[VII VII-parallel VIII VIII-parallel].map { |ch| "#{PREFIX}#{ch}" },
+                   conformance_adapter.discover(FIXTURES).map(&:id)
     end
 
     def test_discover_yields_nothing_without_the_file
@@ -61,14 +65,17 @@ module Adapters
       refute meta.key?("place")
       assert_equal({ "not_before" => 767, "not_after" => 833, "raw" => "Late 8th to early 9th century." },
                    meta["date"])
+      assert_match(/the Vienna codex's alone/, meta["date_scope"])
       assert_equal ["fol. 1r"], meta["folios"]
       assert_equal %w[296 297 298 299], meta["edition_pages"]
     end
 
     def test_the_passage_census_of_the_two_chapters
-      passages = %w[VII VIII].flat_map { |ch| parse(ch).passages }
+      passages = %w[VII VII-parallel VIII VIII-parallel].flat_map { |ch| parse(ch).passages }
       assert_equal 225, passages.size
       assert_equal({ "lat" => 221, "obt" => 3, "sga" => 1 }, passages.map(&:language).tally)
+      assert_equal(45, %w[VII-parallel VIII-parallel].sum { |ch| parse(ch).passages.size })
+      assert(%w[VII VIII].all? { |ch| parse(ch).passages.none? { |p| p.annotations.key?("witness") } })
     end
 
     # -- Bede lines ---------------------------------------------------------------
@@ -138,8 +145,24 @@ module Adapters
 
     # -- parallel glosses of the other witnesses ----------------------------------
 
+    # The file's witness list names the three manuscripts and dates none of
+    # them, so their glosses carry no date — never the Vienna codex's.
+    def test_the_parallel_glosses_carry_no_date_and_say_why
+      document = parse("VII-parallel")
+      assert_equal "Vienna Bede, c. VII. De Nocte — parallel glosses of other manuscripts", document.title
+      meta = document.metadata
+      refute meta.key?("date"), "the file dates no parallel witness"
+      assert_match(/states no date for/, meta["date_scope"])
+      assert_equal "#{PREFIX}VII", meta["parallel_to_document"]
+      assert_equal ["Angers, Bibliothèque National, ms 477",
+                    "Karlsruhe, Badische Landesbibliothek, Aug. perg. ms 167 (olim Codex Augiensis CLXVII)",
+                    "St. Gallen, Stiftsbibliothek, ms 251"], meta["manuscripts"]
+      refute meta.key?("manuscript")
+      refute meta.key?("repository")
+    end
+
     def test_an_angers_old_breton_reading_names_the_held_irish_gloss_it_parallels
-      reading = passage("VII", "Ang.50a03")
+      reading = passage("VII-parallel", "Ang.50a03")
       assert_equal "obt", reading.language
       assert_equal "cenitguelhumni", reading.text
       notes = reading.annotations
@@ -152,7 +175,7 @@ module Adapters
     end
 
     def test_a_latin_reading
-      reading = passage("VII", "Ang.50a02c")
+      reading = passage("VII-parallel", "Ang.50a02c")
       assert_equal "lat", reading.language
       assert_equal "fit lumen ineis in hoc tempore.", reading.text
       assert_equal "light is caused in them at this time", reading.annotations["translation"]
@@ -176,7 +199,7 @@ module Adapters
         Nabu::Store::Loader.new(db: catalog, source: source).load_from(conformance_adapter, workdir: FIXTURES,
                                                                                             full: true)
       end
-      assert_equal [2, 225], [catalog[:documents].count, catalog[:passages].count]
+      assert_equal [4, 225], [catalog[:documents].count, catalog[:passages].count]
       assert_equal [1], catalog[:documents].select_map(:revision).uniq
     end
 
@@ -189,7 +212,7 @@ module Adapters
         adapter = Nabu::Adapters::GlossVibe.new
         report = adapter.fetch(workdir)
         assert_equal Digest::SHA256.hexdigest(body), report.sha
-        assert_equal 2, adapter.discover(workdir).count
+        assert_equal 4, adapter.discover(workdir).count
       end
     end
 

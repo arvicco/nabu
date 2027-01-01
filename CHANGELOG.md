@@ -261,7 +261,13 @@ licence), and every screen prints the equivalent `nabu` command.
   fortune-telling book (Uppsala Middle Turkic manuscripts), copied
   "Around 1362", showed an exact 1362; its `show` card now marks the
   year circa, as it marks JSul.III.01's "mid-19th century" and the
-  Makhzan and DIO dates their sources write "c." or "um".
+  Makhzan and DIO dates their sources write "c." or "um". In the Vienna
+  Bede (Gloss-ViBe) a parallel gloss from the Angers, Karlsruhe or St
+  Gallen manuscript showed the Vienna codex's date, 767–833; the file
+  dates none of those manuscripts, so each chapter's parallel glosses
+  are now a document of their own, undated and saying why
+  (`urn:nabu:gloss-vibe:VII-parallel:Ang.50a03`, formerly
+  `…:VII:Ang.50a03`).
 
 ### Searching
 

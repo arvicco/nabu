@@ -29,10 +29,14 @@ module Nabu
     # 13 chapter <div>s. The GAMS object's other datastreams (the page
     # images over IIIF, the HTML view) are renderings, never requested.
     #
-    #   chapter (<div type="chapter">)    THE DOCUMENT — 13
+    #   chapter (<div type="chapter">)    THE DOCUMENT — 13, the Vienna codex's
+    #                                     text and glosses (urn:…:VII)
+    #   its parallel glosses              a second document per chapter — 13
+    #                                     (urn:…:VII-parallel)
     #   Bede line (leaf <ab>)             a passage, cited l<n> in the chapter
     #   gloss (<gloss xml:id>)            a passage, cited by upstream's id
-    #   parallel gloss (<rdg xml:id>)     a passage, cited by upstream's id
+    #   parallel gloss (<rdg xml:id>)     a passage of the chapter's parallel
+    #                                     document, cited by upstream's id
     #   gloss word (<w>)                  annotations "tokens"
     #
     # == The Irish glosses are held already (the twin decision)
@@ -98,7 +102,10 @@ module Nabu
     # carries "folio", "column" and "edition_page" (Jones's CCSL edition)
     # where the file has them. Date — the manuscript's, upstream's "Late
     # 8th to early 9th century." → 767–833 (the pomic reading of the same
-    # phrase). Place — none: upstream's origPlace is "Unknown, but
+    # phrase), on the chapter documents only: the file's witness list
+    # names Angers, Karlsruhe and St Gallen and dates none of them, so the
+    # parallel documents carry no date (their "date_scope" says why)
+    # rather than the Vienna codex's. Place — none: upstream's origPlace is "Unknown, but
     # 'somehow connected with the Karlsruhe Bede'"; Vienna is the holding
     # library ("repository"). Language — lat for the Bede text and the
     # Latin glosses (the numeral glosses too), obt for the Old Breton
@@ -106,7 +113,8 @@ module Nabu
     #
     # == Counts (dry parse of the full file, 2026-12-31)
     #
-    # 13 documents / 942 passages: 714 Bede lines; 102 Vienna glosses (94
+    # 26 documents (13 chapters, 13 parallel documents) / 942 passages
+    # (re-counted 2027-01-01): 714 Bede lines; 102 Vienna glosses (94
     # Latin, 8 Irish); 126 parallel glosses (118 Latin, 8 Old Breton —
     # Angers 74, Karlsruhe 36, St Gallen 16). Held and left: 72 Vienna
     # Irish glosses (corph 0058) and 21 Karlsruhe Irish readings (corph
@@ -141,6 +149,11 @@ module Nabu
       # Vienna Irish glosses the file gives no CorPH reference for, found
       # in corph 0058 by comparison (the class comment).
       HELD_UNREFERENCED = { "BVi.01c16.12" => "S0058-12" }.freeze
+      # A chapter's parallel glosses (the other manuscripts' readings) are
+      # their own document, <chapter id>-parallel: the file dates only the
+      # Vienna codex.
+      PARALLEL_SUFFIX = "-parallel"
+      PARALLEL_TITLE = " — parallel glosses of other manuscripts"
 
       # A gloss's or reading's language label → the passage language (an
       # Irish-labelled unit not held in corph reads sga).
@@ -278,20 +291,47 @@ module Nabu
 
         def chapter(div)
           id = div.attribute_with_ns("id", XML_NS)&.value or raise Nabu::ParseError, "#{@path}: chapter without id"
-          @current = { title: Normalize.nfc("Vienna Bede, c. #{squash(div['n'])}"), units: [], lines: 0,
-                       metadata: chapter_metadata(div) }
+          title = "Vienna Bede, c. #{squash(div['n'])}"
+          @current = { title: Normalize.nfc(title), units: [], lines: 0, metadata: chapter_metadata(div, id) }
+          @parallel = { title: Normalize.nfc("#{title}#{PARALLEL_TITLE}"), units: [],
+                        metadata: parallel_metadata(div, id) }
           @chapters[id] = @current
           walk(div)
           finish_chapter
-          @current = nil
+          finish_parallel(id)
+          @current = @parallel = nil
         end
 
-        def chapter_metadata(div)
+        def chapter_metadata(div, id)
           {
             "chapter" => squash(div["n"]), "work" => WORK, "manuscript" => MANUSCRIPT, "repository" => REPOSITORY,
-            "date" => DATE.dup, "script" => "Latn", "edition" => EDITION,
+            "date" => DATE.dup,
+            "date_scope" => "the Vienna codex's alone: the parallel glosses of other manuscripts on this " \
+                            "chapter are #{URN_PREFIX}#{id}#{PARALLEL_SUFFIX}, undated in the file",
+            "script" => "Latn", "edition" => EDITION,
             "held_elsewhere" => [], "corrections" => [], "not_taken" => Hash.new(0)
           }
+        end
+
+        def parallel_metadata(div, id)
+          {
+            "chapter" => squash(div["n"]), "work" => WORK, "parallel_to_document" => "#{URN_PREFIX}#{id}",
+            "date_scope" => "none: the file's witness list (Angers, Karlsruhe, St Gallen) states no date for " \
+                            "these manuscripts, and the Vienna codex's date is not theirs",
+            "script" => "Latn", "edition" => EDITION
+          }
+        end
+
+        # The chapter's parallel glosses as their own document, the
+        # manuscripts they come from in the witness list's order; no
+        # document when the chapter has none.
+        def finish_parallel(id)
+          return if @parallel[:units].empty?
+
+          named = @parallel[:units].map { |unit| unit[:annotations]["witness_id"] }.uniq
+          @parallel[:metadata]["manuscripts"] = @witnesses.filter_map { |wit, name| name if named.include?(wit) }
+          @parallel[:metadata] = deep_nfc(@parallel[:metadata])
+          @chapters["#{id}#{PARALLEL_SUFFIX}"] = @parallel
         end
 
         def finish_chapter
@@ -397,7 +437,7 @@ module Nabu
             text = squash(read(rdg))
             next @current[:metadata]["not_taken"]["empty"] += 1 if text.empty?
 
-            push(id, language, text, reading_notes(node, rdg, id, held))
+            push(id, language, text, reading_notes(node, rdg, id, held), into: @parallel)
           end
         end
 
@@ -440,9 +480,9 @@ module Nabu
             "edition_page" => @state["edition_page"] }.compact
         end
 
-        def push(id, language, text, annotations)
-          @current[:units] << { id: id, language: language, text: Normalize.nfc(text),
-                                annotations: deep_nfc(annotations) }
+        def push(id, language, text, annotations, into: @current)
+          into[:units] << { id: id, language: language, text: Normalize.nfc(text),
+                            annotations: deep_nfc(annotations) }
         end
 
         # -- text (the CelticLeiden policy) ---------------------------------
