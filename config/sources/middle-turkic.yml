@@ -1,0 +1,26 @@
+middle-turkic:
+  adapter: Nabu::Adapters::MiddleTurkic
+  adopted: "2027-01-01"
+  text_quality: edited   # the editors' digital editions: line-by-line Latin transcription of each manuscript
+  axes: [turkic, biblical]
+  wired: false   # until the first real sync is verified.
+                 # EXPECT (census of the site, 2027-01-01): 14 documents (2 Khwarezmian Turkic + 12
+                 # Middle Karaim manuscripts — upstream's own lists); 2,291 transcription
+                 # fragments asked (every chapter and unchaptered book of the pages' book
+                 # selectors), 2,307 requests with the 2 lists and 14 pages; one passage per
+                 # folio side of a chapter; fragments answering "Transcription Is Not Available!" are skipped by rule.
+                 # Crawl at 1 request a second: ~45–60 minutes the first time, resumable.
+  # A database of Middle Turkic documents (László Károly and Michał Németh, eds; Department of
+  # Linguistics and Philology, Uppsala University; https://middleturkic.lingfil.uu.se/):
+  # EpiDoc digital editions of Middle Turkic manuscripts. Two Khwarezmian Turkic (K1057, the
+  # fortune-telling book copied around 1362; ONUk, the lost Uzunköprü Oguzname) and twelve
+  # Middle Karaim manuscripts, the KaraimBIBLE project's Bible translations in Hebrew script
+  # (JSul.III.02, Crimea 1648–1687, to 19th/20th-century copies from Halych, Lutsk, Crimea and
+  # Lithuania). Read from the site's own pages: the manuscript pages (description) and the
+  # per-chapter transcription fragments (/mstranscript), 1 request a second. Document =
+  # manuscript; passage = one folio side of one chapter. Licence: "available under the terms and
+  # conditions of the Creative Commons Attribution 4.0 International license" (home page; every
+  # manuscript page's Licensing field) → attribution.
+  sync_policy: manual
+  tier: core
+  tier_reason: "older work: Khwarezmian Turkic and Karaim Bible manuscripts, 1362 to the early twentieth century, in their editors' transcription"

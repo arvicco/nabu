@@ -596,6 +596,16 @@ document (`urn:nabu:coptot:sa-6:ps.1.1`), dated by the room's catalogue
 and tagged with its dialect; the room's editorial reading texts are left
 out, since the Sahidic one is already held through Coptic Scriptorium.
 
+The Uppsala database of Middle Turkic documents (`middle-turkic`;
+László Károly and Michał Németh, eds; CC BY 4.0) brings the first
+Khwarezmian Turkic and Karaim texts: the fortune-telling book K1057
+(copied around 1362) and the Uzunköprü Oguzname, and twelve Karaim Bible
+manuscripts in Hebrew script, from the Crimean JSul.III.02 (1648–1687)
+to 19th- and early 20th-century copies from Halych, Lutsk, Crimea and
+Lithuania — in the editors' Latin transcription, folio by folio, with
+the Hebrew verse cues as written. Each manuscript is dated and placed
+from its own description.
+
 Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage
 minted for it — Proto-Indo-Aryan, Proto-Anatolian, Proto-Nuristani,

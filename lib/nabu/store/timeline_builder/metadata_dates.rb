@@ -577,6 +577,9 @@ module Nabu
           #                                          when both are filled, else the wording's years
           #                                          (no class — the copying or printing date);
           #                                          orig_place the editors' origin (41 of 48 dated)
+          "middle-turkic" => :structured, # each manuscript's Date of Copying, the main hand's
+          #                                 (a year, an A.D. year, a range, a century band; no class —
+          #                                 the copying date); orig_place its Place of Copying
           "mhdbdb" => :structured, # the project's own composition dates (the header's
           #                          "Entstanden …" note, else its working table's "Datum
           #                          von/bis"), else the edition's imprint year (class edition);
