@@ -490,6 +490,7 @@ module Nabu
           "irt" => :structured, # the ircyr shape (the same EFES dialect); the papyri.info ostraka
           #                       add Pleiades + GeoNames keyword refs
           "itant" => :structured,
+          "coptot" => :structured, # each manuscript's date from the room's own list (century or year)
           "it-wikisource" => :structured, # each censused work's composition date (class
           #                                 composition, the basis in raw); place = the
           #                                 attributed place of composition, named
