@@ -1,0 +1,26 @@
+hetkonk:   # 02-sources row 1038
+  adapter: Nabu::Adapters::Hetkonk
+  adopted: "2027-01-01"
+  kind: module   # machinery-only — a catalogue of tablets, zero document rows
+  function: "catalogue of Hittite tablets — script dates and findspots"   # the site's holdings cell (no numbers)
+  axes: [hittite, cuneiform]
+  wired: false
+  sync_policy: manual
+  # The Konkordanz der hethitischen Keilschrifttafeln (S. Košak,
+  # Hethitologie-Portal Mainz, hethiter.net/: hetkonk): every Hittite
+  # tablet fragment with its inventory number, publication, CTH number,
+  # findspot and script date (ah./mh./jh./sjh.). No export file: the
+  # query form answers one CTH span per POST, thirteen spans in all, at
+  # 2 s between requests, each answer held verbatim at span-NN.html and
+  # checked against its own "(Oben n Tafeln, m Fragmente)" line before
+  # anything is written. The timeline's Konkordanz lane
+  # (Store::TimelineBuilder::HetkonkDates) joins the held tlhdig and
+  # hittite-glossed manuscripts by publication siglum (or inventory
+  # number) and mints one attributed-class row each: the script date on
+  # the nabu-lects Hittite grid and the findspot site. Measured on the
+  # spans for CTH 501-530 and 591-724 (2027-01-01): 3,977 of 4,148 held
+  # tlhdig files key onto a Konkordanz row (95.9%). LICENSE: every page
+  # "licensed under a Creative Commons Attribution-ShareAlike 4.0
+  # International License" → attribution. EXPECTED FIRST SYNC: 13
+  # requests, about 30 MB, about 5 minutes (span X alone answered 8.9 MB
+  # in 115 s); no documents.

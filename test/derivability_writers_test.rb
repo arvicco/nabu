@@ -191,7 +191,10 @@ class DerivabilityWritersTest < Minitest::Test
   # ndl-kotenseki crawl law kind. The itkc-catalog module writes
   # canonical/itkc-catalog/ (the OpenAPI 서지 response pages under
   # <section>/<start>.xml, tmp+rename, stale pages renamed into .attic/)
-  # inside Adapter#fetch — the same crawl law kind. The P164
+  # inside Adapter#fetch — the same crawl law kind. The hetkonk module
+  # writes canonical/hetkonk/ (one query answer per CTH span at
+  # span-NN.html, tmp+rename, stale spans renamed into .attic/) inside
+  # Adapter#fetch — the same crawl law kind. The P164
   # mnc_wikisource adapter writes canonical/mnc-wikisource/ (one api.php
   # page envelope per member under pages/<pageid>.json, tmp+rename, and
   # its .wiki-fetch.json pin) and shiratori_shm writes ONE NDL book
@@ -655,7 +658,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/hittite_glossed.rb nabu/adapters/ndl_kotenseki.rb
     nabu/adapters/aclt.rb
     nabu/adapters/mdz_protestant.rb nabu/adapters/vakk.rb nabu/adapters/korpus16.rb
-    nabu/adapters/damos.rb nabu/adapters/itkc_catalog.rb
+    nabu/adapters/damos.rb nabu/adapters/itkc_catalog.rb nabu/adapters/hetkonk.rb
     nabu/adapters/aclt.rb nabu/adapters/ia_scan_shelf.rb
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
     nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb nabu/adapters/newar_wikisource.rb
