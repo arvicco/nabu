@@ -6,6 +6,7 @@ diplomatarium-norvegicum:   # 02-sources row 1038
   # letters; romance: the Latin ones (the papal and chancery letters), the
   # sdhk charter precedent.
   axes: [germanic, romance]
+  index_policy: deferred   # paced-crawl citizen: letters load per slice, the index runs once per wave
   wired: false
                  # EXPECT (census of the 23 volume lists, 2027-01-01): 19,113 documents —
                  # the lists' own "Det er funnet" totals, 1,123 (I) … 555 (XXIII); ids
