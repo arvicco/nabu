@@ -23,6 +23,9 @@ module Adapters
   #   editio princeps (wikitext + rendering trimmed).
   # - Хвала о церкве (Аввакум) — ADMITTED: a web-sourced page whose
   #   statement names no edition ("unstated"-class, verbatim).
+  # - Сказание о Дракуле воеводе/Ефросин (ДО) — ADMITTED as a censused
+  #   pre-modern work; its АВТОР "~предположительно Фёдор Курицын" carries
+  #   the template's no-link marker and the page's hedge.
   class RuWikisourceTest < Minitest::Test
     include AdapterConformance
     include StoreTestDB
@@ -147,8 +150,23 @@ module Adapters
       assert_nil doc(34_424).metadata["author"], "НЕТ_АВТОРА — no author slot, no key"
     end
 
+    # The Отексте header's "~" asks the template not to link the name (the
+    # page renders "авторъ предположительно Фёдор Курицын"); it is markup,
+    # never part of the name. "предположительно" (presumably) is the page's
+    # own hedge: it stays on the author line and rides "attribution".
+    def test_the_unlinked_marker_drops_and_a_presumed_author_keeps_its_hedge
+      dracula = doc(2786)
+      assert_equal "Фёдор Курицын (предположительно)", dracula.metadata["author"]
+      assert_equal "presumed (the page: «предположительно»)", dracula.metadata["attribution"]
+      assert_nil doc(293_263).metadata["attribution"], "a plain author carries no attribution hedge"
+      # Послание Марку Ивановичу (Азанчеев), its header line verbatim: the
+      # marker alone, no hedge.
+      assert_equal "Ермолай Азанчеев",
+                   conformance_adapter.header_author("{{Отексте\n| АВТОР                 = ~Ермолай Азанчеев\n}}")
+    end
+
     def test_discovery_census
-      assert_equal %w[urn:nabu:ru-wikisource:293263 urn:nabu:ru-wikisource:34424],
+      assert_equal %w[urn:nabu:ru-wikisource:2786 urn:nabu:ru-wikisource:293263 urn:nabu:ru-wikisource:34424],
                    conformance_adapter.discover(FIXTURES).map(&:id).sort
       skips = conformance_adapter.discovery_skips(FIXTURES)
       assert_equal 5, skips.skipped_by_rule
@@ -162,7 +180,7 @@ module Adapters
       source = Nabu::Store::Source.create(slug: "ru-wikisource", name: "Russian Wikisource",
                                           adapter_class: "Nabu::Adapters::RuWikisource", license_class: "attribution")
       load = -> { Nabu::Store::Loader.new(db: catalog, source: source).load_from(conformance_adapter, workdir: FIXTURES, full: true) }
-      assert_equal 2, load.call.added
+      assert_equal 3, load.call.added
       counts = [catalog[:documents].count, catalog[:passages].count]
       revisions = catalog[:documents].select_hash(:urn, :revision)
       load.call

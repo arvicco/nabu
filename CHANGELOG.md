@@ -253,6 +253,11 @@ licence), and every screen prints the equivalent `nabu` command.
   that is itself spelled so. Now an empty lemma search on a word that is
   a lemma says the filters or the tier left out its passages, and names
   the other lemmas the spelling belongs to (command line and assistant).
+- **Sources loaded on 2027-01-01 read as their pages say.** The Tale of
+  Dracula (Russian Wikisource) named its author "~предположительно Фёдор
+  Курицын", the wiki template's no-link mark included; it now reads
+  "Фёдор Курицын (предположительно)", the page's hedge kept after the
+  name and in the document's `attribution`.
 
 ### Searching
 

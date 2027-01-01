@@ -188,6 +188,26 @@ module Nabu
 
       ROMAN = { "I" => 1, "V" => 5, "X" => 10, "L" => 50 }.freeze
 
+      # Отексте's АВТОР may open with "~", the template's ask not to link
+      # the name (the page renders the name bare) — markup, never the name.
+      # Census 2026-12-31 over the 72 cone pages: two carry it, "~Ермолай
+      # Азанчеев" and "~предположительно Фёдор Курицын" (the Tale of
+      # Dracula); the second also states the page's hedge, "предположительно"
+      # (presumably), which stays on the author line after the name — as
+      # the cs pages' "(sporné)" does — and rides "attribution".
+      UNLINKED_MARK = "~"
+      AUTHOR_HEDGE = /\A(предположительно|приписывается|возможно)\s+/i
+
+      # The header's author with the no-link marker dropped and a stated
+      # hedge moved after the name: "Фёдор Курицын (предположительно)".
+      def header_author(wikitext)
+        name = raw_author(wikitext) or return nil
+        return nil if name.empty?
+
+        hedge = name[AUTHOR_HEDGE, 1] or return name
+        "#{name.sub(AUTHOR_HEDGE, '')} (#{hedge.downcase})"
+      end
+
       private
 
       def century_of(raw)
@@ -204,7 +224,18 @@ module Nabu
       end
 
       def extra_metadata(envelope)
-        { "era_band" => composition_band(envelope.fetch("wikitext")) }.compact
+        wikitext = envelope.fetch("wikitext")
+        { "era_band" => composition_band(wikitext), "attribution" => attribution(wikitext) }.compact
+      end
+
+      # The hedge a page states before the name, in its own word.
+      def attribution(wikitext)
+        hedge = raw_author(wikitext)&.match(AUTHOR_HEDGE)&.[](1) or return nil
+        "presumed (the page: «#{hedge.downcase}»)"
+      end
+
+      def raw_author(wikitext)
+        name_text(last_header_field(wikitext, AUTHOR_FIELDS.first))&.delete_prefix(UNLINKED_MARK)&.strip
       end
     end
   end
