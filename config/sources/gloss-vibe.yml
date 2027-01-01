@@ -1,0 +1,24 @@
+gloss-vibe:
+  adapter: Nabu::Adapters::GlossVibe
+  adopted: "2027-01-01"
+  text_quality: edited   # a digital edition transcribed from the facsimile by its editor, every gloss word lemmatized and translated
+  axes: [celtic]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual
+  # Gloss-ViBe (Bernhard Bauer, University of Graz, GAMS o:glossvibe.bvi,
+  # 2023): the Vienna Bede — Vienna, ÖNB Cod. 15298, four folios of Bede's
+  # De temporum ratione (c. VII–XXII) in an Insular hand of the late 8th to
+  # early 9th century — its Bede text line by line, its Latin and Old Irish
+  # glosses, and the parallel glosses of Angers 477 (Latin, Old Breton),
+  # Karlsruhe Aug. perg. 167 and St Gallen 251 on the same words. The Old
+  # Irish glosses corph already holds (corph 0058, and the Karlsruhe Irish
+  # as corph 0022) are left and named on each chapter; only what is new is
+  # taken. Document = chapter, passages = Bede lines, glosses and parallel
+  # glosses. FETCH: one FileFetch of the TEI (1.35 MB). EXPECT at first
+  # sync (dry parse of the file, 2026-12-31): 13 documents / 942 passages
+  # (lat 926 · obt 8 · sga 8), 678 tokens; 72 Irish glosses and 21 Irish
+  # readings held elsewhere, 130 marks, corrections and numbers not taken.
+  # Licence: the file's own <licence n="text"> "Creative Commons BY 4.0" →
+  # attribution.
+  tier: core
+  tier_reason: "older work: an Insular manuscript of Bede with its glosses, late 8th to early 9th century, transcribed by hand"

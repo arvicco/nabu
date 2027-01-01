@@ -828,6 +828,9 @@ module Nabu
           "wurzburg-glosses" => :structured, # the codex, upstream's "about the 8th century"
           #                                    (700–800) on every column; orig_place "Ireland (?)"
           #                                    hedged, Würzburg rides "repository" only
+          "gloss-vibe" => :structured, # the Vienna Bede codex, upstream's "Late 8th to early 9th
+          #                              century." (767–833) on every chapter; no place (origin
+          #                              unknown upstream), Vienna rides "repository" only
           "early-irish-glossaries" => :structured, # the glossaries' composition, upstream's
           #                                          "compiled from the seventh or eighth century
           #                                          onwards" (600–, class composition)

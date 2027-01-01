@@ -1,0 +1,16 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The single fixture is a trim (chapters VII and VIII of 13, the header and
+# the first facsimile surface; bytes verbatim) of the 1.35 MB TEI, so
+# whole: false — a raw GET of the URL returns the FULL file and is fetched
+# for URL-liveness only, never byte-compared. Re-apply the README trim
+# after any refresh.
+source: gloss-vibe
+adapter_test:
+retrieved: '2026-12-31'
+files:
+- path: glossvibe.bvi.xml
+  url: https://gams.uni-graz.at/o:glossvibe.bvi/TEI_SOURCE
+  whole: false
+  trim: lines 1-984, 3414-6499 and 15799-15802 of 15,802 (header, first facsimile surface, chapters VII-VIII whole), bytes verbatim (1,349,189 B -> 310,996 B)
