@@ -48,6 +48,16 @@ module Nabu
   #   14th-century Middle Dutch charters. The charters' own punctuation
   #   tokens (the virgula "/", the point) carry themselves as lemma
   #   upstream, tagged code "Punc(…)"; they mint no key.
+  # - rea: "lemma" — the Referenzkorpus Altdeutsch leaves an ambiguous
+  #   token's analysis open, its lemma, part of speech and inflection each
+  #   a list of the readings joined by ¦ and aligned ("edere¦esse" with
+  #   pos "VVFIN¦VAFIN" for a Latin est; "herza¦herza¦herza" with three
+  #   inflections): the token mints the joined lemma as typed AND each
+  #   reading once, so `search --lemma esse` and `--lemma edere` both reach
+  #   it and the lemma tables count it under each (measured 2027-01-01:
+  #   9,921 joined lemmas, some 62,000 attestations, goh and lat). Only
+  #   here: elsewhere the mark is no list of readings (EEBO-TCP's "cor¦pus",
+  #   one word split).
   #
   # NOT here (measured 2026-10-11 against the live catalog): peshitta and
   # cuc carry no lexeme layer at all — peshitta's "etcbc" is the surface
@@ -58,9 +68,10 @@ module Nabu
   # equivalence-tier discipline. Everything else keeps the default.
   module LemmaKeys
     # +skip+ (nil, or a predicate over the token): a token it accepts mints
-    # no key at all.
-    Spec = Data.define(:keys, :reject, :strip, :skip) do
-      def initialize(keys:, reject: nil, strip: nil, skip: nil)
+    # no key at all. +join+ (nil, or the mark joining a token's readings):
+    # a joined lemma mints itself and each reading.
+    Spec = Data.define(:keys, :reject, :strip, :skip, :join) do
+      def initialize(keys:, reject: nil, strip: nil, skip: nil, join: nil)
         super
       end
     end
@@ -79,6 +90,7 @@ module Nabu
       "crm14" => Spec.new(keys: %w[lemma].freeze, skip: ->(token) { token["code"].to_s.start_with?("Punc") }),
       "etcbc-syrnt" => Spec.new(keys: %w[lexeme].freeze),
       "gloss-vibe" => Spec.new(keys: %w[lemma].freeze, strip: /_\d+\z/),
+      "rea" => Spec.new(keys: %w[lemma].freeze, join: "¦"),
       "extrabiblical" => Spec.new(keys: %w[lex_utf8].freeze,
                                   skip: ->(token) { token["sp"] == "prps" && BOUND_PRONOUNS.include?(token["lex"]) })
     }.freeze
@@ -93,7 +105,7 @@ module Nabu
       return [] unless token.is_a?(Hash)
       return [] if spec.skip&.call(token)
 
-      spec.keys.filter_map do |key|
+      values = spec.keys.filter_map do |key|
         value = token[key]
         next unless value.is_a?(String)
 
@@ -104,6 +116,15 @@ module Nabu
         value = value.strip.sub(spec.strip, "") if spec.strip
         value.empty? ? nil : value
       end
+      spec.join ? values.flat_map { |value| [value, *readings(value, spec)] }.uniq : values
+    end
+
+    # The readings a joined lemma lists, each once, in order; none for a
+    # lemma that is not joined or a spec that joins nothing.
+    def readings(lemma, spec)
+      return [] unless spec.join && lemma.to_s.include?(spec.join)
+
+      lemma.split(spec.join).map(&:strip).reject(&:empty?).uniq
     end
 
     # The cheap substring probe the indexer runs before a JSON parse.

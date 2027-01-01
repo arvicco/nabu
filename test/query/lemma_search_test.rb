@@ -932,6 +932,22 @@ module Query
       rebuild!
     end
 
+    # ReA's joined lemma (Notker's Psalter 40.139.15, the Latin est read
+    # as edere or esse — the real catalogue token): each reading reaches
+    # the token, and so does the join as typed.
+    def test_each_reading_of_a_reas_joined_lemma_finds_the_token
+      source = Nabu::Store::Source.create(slug: "rea", name: "ReA", adapter_class: "TestAdapter", license_class: "nc")
+      doc = make_document(urn: "urn:nabu:rea:Z-Notker-Psalmen", source: source, title: "Notker", language: "goh")
+      make_passage(doc, urn: "urn:nabu:rea:Z-Notker-Psalmen:N_Ps_040.139.15", text: "est cor eorum", sequence: 0,
+                        language: "goh", tokens: [{ "form" => "est", "lemma" => "edere¦esse", "pos" => "VVFIN¦VAFIN",
+                                                    "lang" => "lat" }])
+      rebuild!
+
+      %w[esse edere edere¦esse].each do |typed|
+        assert_equal %w[urn:nabu:rea:Z-Notker-Psalmen:N_Ps_040.139.15], search(typed).map(&:urn), typed
+      end
+    end
+
     def test_a_tibetan_lemma_is_found_typed_with_or_without_its_tsheg
       seed_tibetan_going
 

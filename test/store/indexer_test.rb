@@ -577,6 +577,38 @@ module Store
       assert_equal "ܠܓܐܝܘܣ", lemmas.where(lemma_raw: "ܓܐܝܘܣ").get(:surface_forms)
     end
 
+    # The Referenzkorpus Altdeutsch leaves an ambiguous token's analysis
+    # open: its lemma, part of speech and inflection are lists of the
+    # readings joined by ¦ (Notker's Psalter 40.139.15 — the Latin est read
+    # as edere or esse, the Old High German mih as ih or wir; the real
+    # catalogue tokens, trimmed to form and lemma). Each reading is a key of
+    # its own, and the joined lemma stays a key as typed.
+    def test_a_reas_joined_lemma_keys_each_reading_and_the_whole
+      doc = make_document(urn: "urn:d:rea", source: make_slug_source("rea"))
+      make_passage(doc, urn: "urn:d:rea:1", text_normalized: "x", sequence: 0, language: "goh",
+                        annotations: { "tokens" => [
+                          { "form" => "est", "lemma" => "edere¦esse", "pos" => "VVFIN¦VAFIN" },
+                          { "form" => "mih", "lemma" => "ih¦wir", "pos" => "PPER" },
+                          { "form" => "herza", "lemma" => "herza¦herza¦herza", "pos" => "NA¦NA¦NA" }
+                        ] })
+      rebuild!
+
+      assert_equal %w[edere edere¦esse esse herza herza¦herza¦herza ih ih¦wir wir],
+                   lemmas.order(:lemma_raw).select_map(:lemma_raw)
+      assert_equal "est", lemmas.where(lemma_raw: "esse").get(:surface_forms)
+      assert_equal 1, lemmas.where(lemma_raw: "herza").get(:tokens), "one token, one reading however often listed"
+    end
+
+    # Elsewhere ¦ is no join: an unregistered source's lemma stays whole.
+    def test_a_broken_bar_elsewhere_keys_the_lemma_whole
+      doc = make_document(urn: "urn:d:other", source: make_slug_source("eebo-tcp"))
+      make_passage(doc, urn: "urn:d:other:1", text_normalized: "x", sequence: 0, language: "lat",
+                        annotations: { "tokens" => [{ "form" => "corpus", "lemma" => "cor¦pus" }] })
+      rebuild!
+
+      assert_equal %w[cor¦pus], lemmas.select_map(:lemma_raw)
+    end
+
     # The Classical Tibetan Corpus writes its lemmas with the closing tsheg
     # (mila:011a: སོང་བ་ under འགྲོ་); the key is the citation form without
     # it, the raw lemma stays verbatim (LemmaKeys.fold).

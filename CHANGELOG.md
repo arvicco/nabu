@@ -397,11 +397,19 @@ licence), and every screen prints the equivalent `nabu` command.
   word of its own language only: `etym ཆོས` no longer offers the Kiranti
   chös- "hot" and the Nocte chŏs "fat". Typed in Latin letters, every
   spelling is asked as before.
-- **A joined lemma is no longer offered as a word's lemma.** The
-  Referenzkorpus Altdeutsch annotates some tokens with several lemmas
-  joined by ¦; `lemma est --lang lat` listed "edere¦esse" and
-  "wesan¦sin" among the lemmas est is a form of. They are now set aside
-  and named in the "set aside as noise" line.
+- **Each reading of a joined lemma is a lemma of its own.** The
+  Referenzkorpus Altdeutsch leaves an ambiguous word's analysis open:
+  its lemma, part of speech and inflection list the readings joined by
+  ¦ (a Latin est is "edere¦esse", VVFIN¦VAFIN). `lemma est --lang lat`
+  used to list "edere¦esse" as a lemma. The lemma index now keys each
+  reading as well as the whole, so `search --lemma esse` and `search
+  --lemma edere` both find the word, `lemma est` answers edere and esse,
+  and the lemma counts hold the word under each reading (some 62,000
+  words of Old High German and Latin); `search --lemma "edere¦esse"`
+  still finds it as typed. A join whose readings the index does not key
+  is still set aside and named in the "set aside as noise" line. The
+  ReA words reach the index at its next refresh (`nabu index refresh
+  rea --whole-slice`).
 - **`define`'s form tables go stale less often, and say why.** Each
   precompiled form table (Sanskrit, Latin, Tibetan verbs, Greek) now
   goes stale only when the code that shapes its own rows changes — the

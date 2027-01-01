@@ -56,6 +56,25 @@ class LemmaKeysTest < Minitest::Test
     assert_equal %w[אב], Nabu::LemmaKeys.lemmas({ "lemma" => "אב" }, Nabu::LemmaKeys::DEFAULT)
   end
 
+  # -- the Referenzkorpus Altdeutsch's open readings ------------------------------
+
+  # ReA lists an ambiguous token's readings joined by ¦, its lemma aligned
+  # with its part of speech and inflection (Notker's Psalter 40.139.15:
+  # the Latin est, lemma edere¦esse, pos VVFIN¦VAFIN; Íro, io¦er¦er¦er).
+  # The joined lemma comes first (what the token carries), then each
+  # reading once.
+  def test_rea_reads_each_joined_reading
+    spec = Nabu::LemmaKeys.spec_for("rea")
+    est = { "form" => "est", "lemma" => "edere¦esse", "pos" => "VVFIN¦VAFIN", "lang" => "lat" }
+    assert_equal %w[edere¦esse edere esse], Nabu::LemmaKeys.lemmas(est, spec)
+    assert_equal %w[io¦er¦er¦er io er], Nabu::LemmaKeys.lemmas({ "form" => "Íro", "lemma" => "io¦er¦er¦er" }, spec)
+    assert_equal %w[herza], Nabu::LemmaKeys.lemmas({ "form" => "herza", "lemma" => "herza" }, spec)
+    assert_equal %w[edere esse], Nabu::LemmaKeys.readings("edere¦esse", spec)
+    assert_empty Nabu::LemmaKeys.readings("herza", spec)
+    assert_equal %w[cor¦pus], Nabu::LemmaKeys.lemmas({ "lemma" => "cor¦pus" }, Nabu::LemmaKeys::DEFAULT),
+                 "elsewhere the mark is no join of readings (EEBO-TCP's cor¦pus, un¦tus split one word)"
+  end
+
   # -- the query side ----------------------------------------------------------
 
   def test_query_variants_lead_with_the_typed_forms_generic_fold

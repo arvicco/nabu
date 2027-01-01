@@ -104,6 +104,17 @@ module Query
       end
     end
 
+    # Where the index keys each reading of a ReA joined lemma (LemmaKeys:
+    # mih, lemma ih¦wir, in Notker's Psalter), the readings answer as
+    # lemmas of their own and the joined form is not named as set aside.
+    def test_a_joined_lemma_whose_readings_are_keyed_answers_by_its_readings
+      with_corpus do |catalog, fulltext|
+        result = form_of(catalog, fulltext).run("mih", language: "goh")
+        assert_equal %w[ih wir], result.candidates.map(&:lemma)
+        assert_nil(result.notes.find { |line| line.start_with?("set aside") })
+      end
+    end
+
     def test_without_a_language_the_lemmas_are_grouped_by_language
       with_corpus do |catalog, fulltext|
         groups = form_of(catalog, fulltext).run("tulit").by_language
@@ -288,6 +299,9 @@ module Query
       # ReA's joined lemma: one token annotated with two lemmas at once.
       (1..2).each { |n| passage(document(gold, "urn:t:sum#{n}"), 1, [%w[sum est]]) }
       passage(document(gold, "urn:t:rea"), 1, [%w[edere¦esse est]])
+      # ReA's own source: its joined readings are keyed one by one.
+      rea = Nabu::Store::Source.create(slug: "rea", name: "ReA", adapter_class: "X", license_class: "nc")
+      passage(document(rea, "urn:t:rea-goh", language: "goh"), 1, [%w[ih¦wir mih]], language: "goh")
     end
 
     def document(source, urn, language: "lat")
