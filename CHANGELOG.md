@@ -575,6 +575,12 @@ keeps one entry per spelling (107,450 entries; homographs beyond the one
 kept are absent), its Tamil headwords also reached by the Lexicon's own
 transliteration (`define kōṇ`).
 
+Four Old Italian works from Italian Wikisource (`it-wikisource`, built,
+not yet loaded): Boccaccio's Decameron in Massera's edition of 1927,
+Marco Polo's Milione in its Tuscan version, Petrarch's Canzoniere and
+the poems of Giacomo da Lentini — 744 pages, each dated by its work's
+composition and staged as Old Italian.
+
 The Cherokee New Testament of 1860 in Sequoyah's syllabary (`cherokee-nt`,
 27 books, 7,957 verses from getBible) is the first Cherokee text and
 the first syllabary in the library. A syllabary word is found whichever

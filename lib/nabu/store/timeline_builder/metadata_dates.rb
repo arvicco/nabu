@@ -490,6 +490,9 @@ module Nabu
           "irt" => :structured, # the ircyr shape (the same EFES dialect); the papyri.info ostraka
           #                       add Pleiades + GeoNames keyword refs
           "itant" => :structured,
+          "it-wikisource" => :structured, # each censused work's composition date (class
+          #                                 composition, the basis in raw); place = the
+          #                                 attributed place of composition, named
           "itkc" => :structured,
           "jaschke-1881" => :structured, # P152: the 1881 London edition year on every page
           #                                (the reference-shelf mold; the imprint rides
