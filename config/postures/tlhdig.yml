@@ -1,12 +1,14 @@
 sources:
   tlhdig:
     lect: {posture: identity, note: the cuneiform micro-shelves (hit/xhu/xlu…) — no minted stages}
-    dating: {posture: undatable, note: "the AOxml header's only dates are editorial workflow stamps
-        (creation-date, annot/kor/val editor dates, 2016–2025) — the corpus edition's history, never
-        a dating of the tablet; no script/period field is carried (censused 2026-10-22)"}
-    places: {posture: unplaced, note: "no findspot field in the asset — the AOxml header carries the
-        docID (publication siglum) and workflow stamps only. The series sigla imply a site (KBo/KUB
-        Boğazköy, HKM Maşat, Or. Ortaköy …) but that is an inference over the publication, not an
-        upstream place claim; a siglum→site fold through nabu-places is a recorded future look
-        (censused 2026-10-22)"}
+    dating: {posture: pending, note: "candidate: the hetkonk module (Košak's Konkordanz) through the
+        timeline's Konkordanz lane — each manuscript's script date (ah./mh./jh./sjh.) keyed on its
+        publication siglum, banded on the nabu-lects Hittite grid, class attributed, axis_source
+        tlhdig-hetkonk; 3,977 of 4,148 files in CTH 501–530 and 591–724 key onto a Konkordanz row
+        (measured 2027-01-01). The asset itself dates nothing: the AOxml header's only dates are
+        editorial workflow stamps (2016–2025), no script/period field (censused 2026-10-22)"}
+    places: {posture: pending, note: "candidate: the same Konkordanz lane — the fragment's findspot
+        (Fundort) as place_name, the capital's excavation areas folded to Ḫattuša. The asset
+        itself carries no findspot field — the AOxml header holds the docID (publication siglum)
+        and workflow stamps only (censused 2026-10-22)"}
     script: {posture: implied}

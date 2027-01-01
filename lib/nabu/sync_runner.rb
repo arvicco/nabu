@@ -585,6 +585,7 @@ module Nabu
       # row unstamped, which the next sync's dark probe reads.
       Store::RunRecorder.stamp_lanes!([run])
       refresh_itkc_author_dates(entry)
+      refresh_hetkonk_dates(entry)
       refresh_date_census(entry)
       refresh_dictionary_stats(entry, combined_report)
       refresh_derge_titles(entry)
@@ -882,6 +883,15 @@ module Nabu
                                                               slug: entry.slug)
     end
 
+    # The Konkordanz join (script dates and findspots of the held Hittite
+    # manuscripts) re-derives after a sync of tlhdig, hittite-glossed or
+    # the hetkonk module — not load-gated, like the ITKC join (the module
+    # mints no documents; its fetch alone changes every row).
+    def refresh_hetkonk_dates(entry)
+      Store::TimelineBuilder::HetkonkDates.refresh_source!(catalog: @db, canonical_dir: @config.canonical_dir,
+                                                           slug: entry.slug)
+    end
+
     # The chronological census rollup (`list --by-date`) re-derives the
     # synced source's rows once every date lane above has run — plus the
     # rows of any source whose dates a cross-source lane derives from this
@@ -900,6 +910,7 @@ module Nabu
       phi = Nabu::PhiConcordance.default
       slugs |= phi.targets if phi && phi.witness == slug
       slugs |= timeline::ItkcAuthorDates::TARGETS.keys if slug == timeline::ItkcAuthorDates::CATALOG_SLUG
+      slugs |= timeline::HetkonkDates::TARGETS.keys if slug == timeline::HetkonkDates::MODULE_SLUG
       slugs
     end
 

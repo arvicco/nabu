@@ -732,6 +732,21 @@ another language", and `nabu language --list` now lists a language
 held only that way; the assistant's `language` tool carries the same
 rows (`holdings.inside`, `passages_inside`).
 
+Hittite tablets dated and placed. A new feature module, `hetkonk`,
+holds Silvin Košak's Konkordanz der hethitischen Keilschrifttafeln
+(Hethitologie-Portal Mainz, CC BY-SA 4.0): every Hittite tablet
+fragment with its publication, CTH number, findspot and script date.
+The timeline joins it to the held manuscripts of `tlhdig` and
+`hittite-glossed` by publication siglum, so a manuscript shows its
+script date as a band (Old Script ca. 1650–1500, Middle 1500–1350, New
+and late New 1350–1180 BCE, labelled "attributed" and naming the
+Konkordanz entry) and its findspot (the areas of Boğazköy as Ḫattuša;
+Kayalıpınar, Kuşaklı and the other sites as named). `--from`/`--to`
+and `--place` then reach these texts. A script date dates the
+copy, not the language, so no Old/Middle/New Hittite stage is drawn
+from it. The rows appear after `nabu sync hetkonk` and the next
+builder pass.
+
 ### Running a library
 
 - An edit to a file that cannot shape a stored row no longer marks the

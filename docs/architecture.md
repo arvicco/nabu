@@ -2864,8 +2864,12 @@ local-dates shelf, §16, never an upstream claim; `"attributed"` is a
 third-party reference work's date of the object — the Gregory–Aland
 reference table `config/gregory_aland_dates.yml`, Wikipedia's lists of
 New Testament manuscripts under CC BY-SA, dating the IGNTP and CNTR
-witnesses, the list named in `date_raw` — never the holding source's
-claim nor the library's; `"lifetime"` is an author's life span — the
+witnesses, the list named in `date_raw`; and Košak's Konkordanz der
+hethitischen Keilschrifttafeln (the `hetkonk` module, CC BY-SA), dating
+the tlhdig and hittite-glossed manuscripts by their fragment's script
+class on the nabu-lects Hittite grid and placing them by its findspot
+(the timeline's `HetkonkDates` lane, axis_source `<slug>-hetkonk`) —
+never the holding source's claim nor the library's; `"lifetime"` is an author's life span — the
 birth-to-death band a reference or the source states (MQDQ's life dates
 through the PHI concordance, the ITKC 서지 records, the Ganjoor poets'
 list, ADL's and DiCCAS' author years, Corpus Corporum's author bands,
