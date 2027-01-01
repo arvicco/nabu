@@ -362,18 +362,18 @@ With none set the `ALARM` line says nothing rang.
 ## The pace
 
 The runner never chooses a pace. Every request waits the lane's
-declared delay — the adapter's reading of the upstream's robots rule —
+declared delay — the pace the adapter commits to for that host —
 including across slice boundaries, and each run opens with one full
 delay before its first request so a quick restart never arrives early.
 A lane declaring no delay is refused.
 
 ## Worked example — the wellcome first drain
 
-The wellcome zip lane asks one bnumber per 30 seconds
-(`iiif.wellcomecollection.org/robots.txt`: `Crawl-delay: 30`). With
-~30,124 bnumbers remaining, a full drain is
+The wellcome zip lane asks one bnumber a second (the text host,
+api.wellcomecollection.org, states no rate, so the fetcher's own pace
+applies). With ~30,124 bnumbers remaining, a full drain is
 
-    30,124 × 30 s ≈ 903,700 s ≈ 10.5 days
+    30,124 × 1 s ≈ 30,124 s ≈ 8.4 hours
 
 of continuous crawling, landing roughly 9 GB of zips under
 `canonical/wellcome/zips/`. Fire it once, check `trickle:status` when

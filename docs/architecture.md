@@ -4871,7 +4871,7 @@ derivability writer census as a canonical/ crawl-ledger writer.
 **The trickle runner** (`Nabu::Ops::Trickle`, `rake trickle:start|stop|status`;
 runbook `docs/manual/trickle-runner.md`). A rail slice is a phase's capped
 allotment; a source whose cone is days of requests at its committed pace
-(wellcome: ~30k bnumbers at one request per 30 s) also gets an owner-fired
+(wellcome: ~30k bnumbers at one request a second) also gets an owner-fired
 STANDING crawl that runs outside phase work. `trickle:start[SLUG]` refuses a
 source its adapter declares suspended (a `Schedule`'s `suspended:` — the
 declaration the roster reads, through the same `PacedCrawl.suspension`,
