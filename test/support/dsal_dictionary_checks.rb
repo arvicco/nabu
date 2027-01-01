@@ -100,7 +100,10 @@ module DsalDictionaryChecks
   def test_fetch_crawls_the_pages_and_stops_at_the_first_empty_page_past_the_last
     held = Dir[File.join(dsal_fixtures, "pages", "*.html")].to_h { |path| [File.basename(path, ".html").to_i, path] }
     full = held.keys.max_by { |number| number == dsal_empty_page ? -1 : number }
-    stub_request(:get, %r{\Ahttps://dsal\.uchicago\.edu/cgi-bin/app/#{dsal_adapter_class.dictionary}_query\.py}o)
+    # Built per test, never /o: the module serves five dictionaries, and a
+    # once-only interpolation would pin the first one's script name for all.
+    script = Regexp.escape("#{dsal_adapter_class.dictionary}_query.py")
+    stub_request(:get, %r{\Ahttps://dsal\.uchicago\.edu/cgi-bin/app/#{script}})
       .to_return do |request|
         number = request.uri.query[/page=(\d+)/, 1].to_i
         path = number > 3 ? held.fetch(dsal_empty_page) : held.fetch(number, held[full])
