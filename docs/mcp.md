@@ -231,11 +231,15 @@ equivalence rows. Optional `loans` (with `query`, `lemma` or `near`, and on
 Optional `within`, the string `"LAT,LON,KM"` (`"59.86,17.64,50"`), keeps the
 documents whose find-location — the coordinates a source asserts (rundata)
 — lies within the radius; documents without coordinates fall out.
-Optional `fold` (a text query, not lemma/near/count/total): where a
-transliteration's marks are consonants (Ugaritic, Phoenician and the
-like) a hit keeps the word's consonants as typed — ḫlm is not hlm or ḥlm,
-the others counted in the note — and `fold: true` lets them go. Each is
-the CLI's flag of the same name, written in the record's `command`.
+Optional `fold` (a text query — page, `scan`, `count` or `total` — not
+lemma/near): where a transliteration's marks are consonants (Ugaritic,
+Phoenician and the like) a hit keeps the word's consonants as typed — ḫlm
+is not hlm or ḥlm, the others counted in the note — and `fold: true` lets
+them go. `count` and `total` count under the same rule as the page, as
+`search --count` does: the passages that keep the consonants, the like
+words named in the count's note; when none keeps them the fold is
+counted, said so. Each is the CLI's flag of the same name, written in the
+record's `command`.
 
 Five further lanes search the SHAPE of the text, each the CLI's flag of
 the same name over the same query class and composing with the

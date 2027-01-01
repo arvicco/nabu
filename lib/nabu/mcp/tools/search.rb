@@ -263,7 +263,8 @@ module Nabu
           fold: { type: "boolean", default: false,
                   description: "Fold the marks that are consonants in Ugaritic and like transliterations: " \
                                "ḫlm then also finds hlm and ḥlm (by default a hit keeps the consonants as " \
-                               "typed, the others counted in the note). Text query only." },
+                               "typed, the others counted in the note; count and total count the same way). " \
+                               "Text query only." },
           **SHAPE_SEARCH_SCHEMA,
           lect: { type: "string",
                   description: "Lect filter (nabu-lects module; query, lemma or near): keep only " \
@@ -555,7 +556,7 @@ module Nabu
                                                                       with_total: with_total)
         loans = string_arg(args, "loans")
         within = search_within(args)
-        fold = search_fold(args, mode, near: near, walk: walk, with_total: with_total)
+        fold = search_fold(args, mode, near: near)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
         fulltext = search_index(mode) or return note(mode == :lemma ? LEMMA_REBUILDING_NOTE : REBUILDING_NOTE)
@@ -563,7 +564,7 @@ module Nabu
         filters = { lang: args["lang"], license: license, morph: morph, gloss: gloss, from: from, to: to,
                     place: place, kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern,
                     lect: lect, lects: lects, script: script, date_basis: date_basis, source: source,
-                    sources: sources, loans: loans, within: within, gold_only: gold_only }
+                    sources: sources, loans: loans, within: within, gold_only: gold_only, fold: fold }
         left_out = window_left_out(catalog, filters, include_restricted: include_restricted)
         if walk == :count
           return count_search(mode, term, catalog: catalog, fulltext: fulltext,
@@ -988,6 +989,7 @@ module Nabu
       # reveals what the page would withhold.
       def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:, left_out: nil,
                        tier_scope: nil)
+        @counted_consonants = nil
         parts = tier_parts(tier_scope, catalog) do |part|
           exact_total(mode, term, catalog: catalog, fulltext: fulltext, include_restricted: include_restricted,
                                   filters: filters, tier_scope: part)
@@ -1006,6 +1008,7 @@ module Nabu
                    "the filters, never sampled#{held_out}"
                end
         note += "; #{@counted_copies}" if @counted_copies
+        note += "; #{@counted_consonants}" if @counted_consonants
         counted_note = @counter.respond_to?(:tier_note) ? @counter.tier_note : nil
         payload = with_tier({ count: total, note: note },
                             lane_tier_record(tier_scope, catalog, short: false, source: nil, note: counted_note))
@@ -1032,14 +1035,39 @@ module Nabu
         @counted_stage = @counter.language_stage
         @counted_copies = @counter.respond_to?(:copies_note) ? @counter.copies_note : nil
         @counted_floor = @counter.respond_to?(:count_note) ? @counter.count_note : nil
+        return total if mode == :lemma
+
         # The lemma count holds the classes out itself (layer rows by their
-        # own class, LemmaSearch#count); the text count subtracts them here.
-        if mode != :lemma && !include_restricted && filters[:license].nil?
-          total -= EXCLUDED_LICENSE_CLASSES.sum do |klass|
+        # own class, LemmaSearch#count); the text count subtracts them here,
+        # tally by tally under the consonant judge (Query::Search#count).
+        tally = @counter.consonant_tally
+        held = []
+        if !include_restricted && filters[:license].nil?
+          held = EXCLUDED_LICENSE_CLASSES.map do |klass|
             search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters.merge(license: klass))
+            @counter.consonant_tally
           end
         end
-        total
+        counted_consonants(tally, held)
+      end
+
+      # The text count's total under the consonant judge, as `search
+      # --count` gives it: the matches that keep the consonants as typed,
+      # the fold when none does; @counted_consonants is the note. A like
+      # word set aside in a held-out class is not named by its forms — the
+      # count never says what it holds out.
+      def counted_consonants(tally, held)
+        whole = held.reduce(tally) { |sum, part| sum - part }
+        note = if held.any? { |part| part.set_aside.positive? } && whole.set_aside.positive?
+                 "the consonants as typed: passages holding only a like word under the fold set aside — " \
+                   "fold: true includes them"
+               else
+                 whole.note
+               end
+        # Over the core and the print tier, the first part that sets a
+        # like word aside names it.
+        @counted_consonants ||= note
+        whole.total
       end
 
       # offset/total (the paging pair): [offset, total wanted?]. Offset
@@ -1156,7 +1184,7 @@ module Nabu
         @counter.tier_scope = @total_tier
         @counter.count(term, **filters.slice(:lang, :license, :from, :to, :place, :meter, :meter_pattern,
                                              :lect, :script, :date_basis, :source, :sources, :loans, :within),
-                             facets: facets.empty? ? nil : facets)
+                             facets: facets.empty? ? nil : facets, consonants: filters[:fold] != true)
       end
 
       # [term, :text | :lemma], enforcing the XOR.
@@ -1409,13 +1437,13 @@ module Nabu
         [exact, word, gold_only]
       end
 
-      # The consonant fold (the CLI's --fold): a text query's page or scan
-      # only, as Query::Search takes it.
-      def search_fold(args, mode, near:, walk:, with_total:)
+      # The consonant fold (the CLI's --fold): a text query's page, scan,
+      # count or total, as Query::Search takes it.
+      def search_fold(args, mode, near:)
         return false unless args["fold"] == true
-        return true if mode == :text && near.nil? && walk != :count && !with_total
+        return true if mode == :text && near.nil?
 
-        raise InvalidArguments, "fold reads the consonants of a text query's hits — not lemma, near, count or total"
+        raise InvalidArguments, "fold reads the consonants of a text query's hits — not lemma or near"
       end
 
       # The geo-radius filter "LAT,LON,KM" as three numbers, or nil — the

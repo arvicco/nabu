@@ -639,12 +639,34 @@ module Nabu
             set_aside += set_aside_count(variants, part, judge, judged_scope: judged_scope) if judge
           end
         end
+        @consonant_tally = ConsonantTally.new(folded: folded, set_aside: set_aside, judge: judge)
         return folded unless judge&.any_set_aside?
 
-        stood = folded - set_aside
-        @consonant_note = judge.note(fallback: stood.zero?)
-        stood.zero? ? folded : stood
+        @consonant_note = @consonant_tally.note
+        @consonant_tally.total
       end
+
+      # A count's two numbers under the consonant judge (#count with
+      # +consonants+): every folded match and the matches set aside. A
+      # caller summing counts (the assistant's count, which subtracts the
+      # restricted classes one count at a time) sums the tallies (#+) and
+      # takes the total and the note of the sum, so the fold is the
+      # fallback only when nothing stands in the whole.
+      ConsonantTally = Data.define(:folded, :set_aside, :judge) do
+        def stood = folded - set_aside
+
+        # The fold when the judge set some aside and none stood.
+        def total = set_aside.positive? && stood.zero? ? folded : stood
+
+        def -(other) = with(folded: folded - other.folded, set_aside: set_aside - other.set_aside)
+
+        # The judge's line, when something is set aside; its passages and
+        # forms are those the judge read (the whole count's).
+        def note = (judge.note(fallback: stood.zero?) if set_aside.positive? && judge)
+      end
+
+      # The tally of the last #count (nil before one).
+      attr_reader :consonant_tally
 
       # How many of the matches under +filters+ the consonant judge sets
       # aside: the matches in its languages and sources walked with their
@@ -1210,6 +1232,7 @@ module Nabu
       def reset_notes
         @consonant = nil
         @consonant_note = nil
+        @consonant_tally = nil
         @script_note = nil
         @incomplete_hint = nil
         @rank_note = nil

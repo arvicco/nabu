@@ -360,7 +360,10 @@ licence), and every screen prints the equivalent `nabu` command.
   them back, and when nothing holds the word as typed the folded lines are
   served, said so. Other languages keep the diacritic-blind fold.
   `search --count` counts the same way: `search ḫlm --lang uga --count`
-  gives the passages that hold ḫlm, with the note of those set aside.
+  gives the passages that hold ḫlm, with the note of those set aside —
+  and so do the assistant's `nabu_search` with `count` or `total` and the
+  number of matches on the server's Search screen, which counted the
+  folded lines; `fold: true` counts them back there too.
 - **A word typed in the Ugaritic alphabet is read.** `search 𐎁𐎓𐎍`,
   `concord 𐎁𐎓𐎍` and `define 𐎁𐎓𐎍` read it as bʿl, the transliteration
   the texts and glossaries are held in, and say so.
