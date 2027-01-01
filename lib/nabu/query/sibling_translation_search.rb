@@ -155,7 +155,9 @@ module Nabu
         end
       end
 
-      def run(query, lang: nil, license: nil, source: nil, sources: nil, limit: 20)
+      # +exclude_licenses+: licence classes of the originals left out as
+      # the page is read.
+      def run(query, lang: nil, license: nil, source: nil, sources: nil, limit: 20, exclude_licenses: nil)
         @incomplete_hint = nil
         @rank_note = nil
         match = expression(query)
@@ -182,7 +184,8 @@ module Nabu
                            },
                            keep: lambda { |slice|
                              slice.each_slice(limit * PAIR_CHUNK_FACTOR).with_object([]) do |chunk, kept|
-                               kept.concat(pair(chunk, lang: lang, license: license))
+                               kept.concat(pair(chunk, lang: lang, license: license,
+                                                       exclude_licenses: exclude_licenses))
                                break kept if kept.size >= limit
                              end
                            })
@@ -273,7 +276,7 @@ module Nabu
       # Each translation line → its original passage, in window order. A
       # line in the original's language, one whose work has no edition in
       # it, or one whose citation the original lacks drops out.
-      def pair(ids, lang:, license:)
+      def pair(ids, lang:, license:, exclude_licenses: nil)
         lines = translation_lines(ids)
         originals = {}
         wanted = ids.filter_map do |id|
@@ -285,7 +288,7 @@ module Nabu
 
           [line, edition, "#{edition.fetch(:urn)}:#{anchor(line)}"]
         end
-        rows = original_rows(wanted.map(&:last), license)
+        rows = original_rows(wanted.map(&:last), license, exclude_licenses)
         wanted.filter_map do |line, edition, urn|
           row = rows[urn] or next
           { line: line, edition: edition, original: row }
@@ -356,10 +359,10 @@ module Nabu
 
       # The original passages by urn (one unique-index probe), visible and
       # under --license.
-      def original_rows(urns, license)
+      def original_rows(urns, license, exclude_licenses = nil)
         return {} if urns.empty?
 
-        visible_passages(lang: nil, license: license)
+        visible_passages(lang: nil, license: license, exclude_licenses: exclude_licenses)
           .where(Sequel[:passages][:urn] => urns.uniq)
           .select(*catalog_columns, Sequel[:passages][:sequence], Sequel[:passages][:document_id])
           .to_hash(:urn)

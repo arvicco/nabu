@@ -28,3 +28,33 @@ files:
     reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
     whole: true
     trim: none
+  - path: github-robots.txt
+    refetchable: false
+    provenance: raw-get
+    reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
+    whole: true
+    trim: none
+  - path: clarino-robots.txt
+    refetchable: false
+    provenance: raw-get
+    reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
+    whole: true
+    trim: none
+  - path: fdr-hamburg-robots.txt
+    refetchable: false
+    provenance: raw-get
+    reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
+    whole: true
+    trim: none
+  - path: gitlab-rlp-robots.txt
+    refetchable: false
+    provenance: raw-get
+    reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
+    whole: true
+    trim: none
+  - path: sourceforge-downloads-robots.txt
+    refetchable: false
+    provenance: raw-get
+    reason: a dated reading of a living file the robots tests pin line by line — kept, never re-adopted
+    whole: true
+    trim: none

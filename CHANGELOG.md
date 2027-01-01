@@ -136,7 +136,9 @@ licence), and every screen prints the equivalent `nabu` command.
   withheld with a line saying why. The concordance's lines and its tally
   of the lines read follow the same rule: a line of such a document shows
   "not placed in a century" instead of a century, so one answer never
-  places a document both nowhere and in its first century.
+  places a document both nowhere and in its first century. In
+  `nabu server` the row closes the tables by century on the Statistics,
+  Vocabulary and Search screens alike.
 - **Restored text is shown as restored.** An editor's restorations print
   in Leiden brackets wherever a passage is read — `show`, search hits,
   concordance lines and the assistant tools: letters supplied where the
@@ -220,6 +222,33 @@ licence), and every screen prints the equivalent `nabu` command.
   "Of Mans First Disobedience" --tier print` in 1.5 s (3.0 s), "the
   quality of mercy is not strained" in 1.7 s of ranking where it took
   5.9 s. The order is the index's, score for score.
+- **A text held twice answers a search once.** The Classical Tibetan
+  treebank re-holds four SOAS Tibetan texts at sentence grain, and seven
+  texts of the parsed Old and Middle French corpus stand on the same
+  print edition as the BFM's (Roland, Marie de France's lais, Clari,
+  Aucassin et Nicolette, the Agnes and Eustace lives, Commynes): both
+  holdings answered every search. Now, on the command line and for the
+  assistant, a document its own record declares the same edition as
+  another gives way on a page where that one has hits, with a note
+  naming it and the `--source` that lists it ("Rollant" in Old French:
+  17 hits left out). A record that names a different edition (Yvain,
+  Alexis, the Quinze joies) is a second witness, and both stay.
+- **The parallel corpus names its texts.** MITRA-parallel's work pairs
+  were titled by DharmaNexus file ids only ("SA_K05_bsu049_u ∥ Tōhoku 12
+  — Sanskrit"). Search hits and `show` cards, `--parallel` included, on
+  the command line, for the assistant and on the server's Search and Read
+  screens, now give each side the library holds its
+  edition's title after the id: "Tōhoku 12: The Perfection of Wisdom in
+  Eight Thousand Lines (sher phyin brgyad stong pa)", "Taishō 237, fasc.
+  001: 金剛般若波羅蜜經". The Sanskrit and BDRC ids stay ids until the
+  corpus's own catalogues are read.
+- **A lemma the filters leave out is no longer called "not a lemma".**
+  `search --lemma ꜥnḫ --lect egy:dem` came back empty and said "ꜥnḫ is
+  not a lemma here — it is a form of Ꜥnḫ.y", though 3,081 passages carry
+  the lemma ꜥnḫ: the hint for an inflected form also fired on a lemma
+  that is itself spelled so. Now an empty lemma search on a word that is
+  a lemma says the filters or the tier left out its passages, and names
+  the other lemmas the spelling belongs to (command line and assistant).
 
 ### Searching
 
@@ -247,7 +276,8 @@ licence), and every screen prints the equivalent `nabu` command.
   `--by-work`, `--gloss`, `--loans CODE`, `--date-basis attributed`,
   `--translations` (also searches translations held as sibling editions
   and returns the original passage), `--signset`, and `--save NAME` with
-  `nabu rerun NAME` for saved result sets.
+  `nabu rerun NAME` for saved result sets (a query that starts with "-",
+  typed after `--`, is rerun and cited after `--` too).
 - **The token query.** `search --tokens PATTERN --lang L` (or `--source`)
   asks the annotated texts word by word in the bracket notation of CQP and
   Sketch Engine: `--tokens '[pos="ADP"] [case="dat" & number="pl"]' --lang
@@ -296,6 +326,8 @@ licence), and every screen prints the equivalent `nabu` command.
   A note counts the lines set aside by the form they hold; `--fold` brings
   them back, and when nothing holds the word as typed the folded lines are
   served, said so. Other languages keep the diacritic-blind fold.
+  `search --count` counts the same way: `search ḫlm --lang uga --count`
+  gives the passages that hold ḫlm, with the note of those set aside.
 - **A word typed in the Ugaritic alphabet is read.** `search 𐎁𐎓𐎍`,
   `concord 𐎁𐎓𐎍` and `define 𐎁𐎓𐎍` read it as bʿl, the transliteration
   the texts and glossaries are held in, and say so.
@@ -318,6 +350,33 @@ licence), and every screen prints the equivalent `nabu` command.
   the held texts, oldest first, with a coverage line (LSJ and Lewis &
   Short attach citations to senses; on a sample, 87% of LSJ's citations
   and 63% of Lewis & Short's resolve).
+- **Josephus and Gellius citations no longer open the wrong passage.**
+  LSJ cites Josephus by Whiston's chapter and section ("J. AJ 8.13.2")
+  while the held editions number Niese's sections through the book, so
+  such a citation now stays unresolved instead of opening section 2 of
+  book 8. Lewis & Short's "Gell. 7, 17, 10" opens chapter 7.17, not
+  7.10, where the Latin edition lacks the section. No citation whose
+  section number is below its chapter's is read as a section counted
+  through the book.
+- **`etym` no longer answers a word with a look-alike in another
+  script.** A word typed in Tibetan, Devanagari or Cyrillic script is
+  also looked up in its transliteration, and that spelling now names the
+  word of its own language only: `etym ཆོས` no longer offers the Kiranti
+  chös- "hot" and the Nocte chŏs "fat". Typed in Latin letters, every
+  spelling is asked as before.
+- **A joined lemma is no longer offered as a word's lemma.** The
+  Referenzkorpus Altdeutsch annotates some tokens with several lemmas
+  joined by ¦; `lemma est --lang lat` listed "edere¦esse" and
+  "wesan¦sin" among the lemmas est is a form of. They are now set aside
+  and named in the "set aside as noise" line.
+- **`define`'s form tables go stale less often, and say why.** Each
+  precompiled form table (Sanskrit, Latin, Tibetan verbs, Greek) now
+  goes stale only when the code that shapes its own rows changes — the
+  fold rules, the table's build, or its own resolver — not when the
+  lookup code beside it does, nor another table's resolver. A stale
+  table's note names what moved ("is stale (normalize.rb moved since
+  it was built)"). Tables built before this change read as stale once;
+  `bundle exec rake builders:form_tables` rebuilds them (about 25 s).
 - `nabu define` gains `--root ROOT` (Buckwalter, DMG or Arabic script),
   `--dictionary SLUG`, `--meaning WORD --lang L`, dictionary aliases
   ("L&S", "Monier-Williams"; "BDB" means the full lexicon), entries
@@ -443,6 +502,17 @@ licence), and every screen prints the equivalent `nabu` command.
   `nabu_vocab` (a text's vocabulary and the dated library by century),
   `nabu_person` (the person card) and `nabu_kind` (the kinds of document
   held).
+- `nabu_search` leaves the restricted and private licence classes out as
+  it reads, not after: a page whose best hits are restricted fills with
+  the open hits behind them, on the text, scan, proximity, lemma,
+  fragment, translation, annotation and gloss-line lanes (an Old English
+  `cyning` asked for 20 hits had answered 5).
+- `etym` and `nabu_etym` read the list of languages the crosswalk covers
+  only on a total miss: a word the dictionary shelf answers no longer
+  walks every reflex row first (seconds on a first read).
+- The server's search route takes the exact and whole-word filters:
+  it asked for a total beside them, which the tool refuses, so every
+  such query failed.
 - `nabu_search` and `nabu_concord` take `quality` and `min_quality`; a hit
   or line whose text is not edited carries `text_quality`, and
   `nabu_show` states every record's.
@@ -558,6 +628,15 @@ rows (`holdings.inside`, `passages_inside`).
   where the run dropped its rows (the index re-derived whole, or a
   replayed source carrying that language) and says the others are kept.
   An absent or empty shelf costs one line.
+- **A rebuild refused for disk says when readers are the cause.** When
+  `nabu server` or `nabu mcp` processes hold the old catalog and
+  full-text files open, so that deleting them would free too little, the
+  refusal names each process (pid, command, how much it holds), says how
+  much space is available once they stop, and gives the one command that
+  frees it: `nabu rebuild --stop-readers`, which stops the library's own
+  readers and then rebuilds. At a terminal a plain `nabu rebuild` asks
+  once and takes one key. Any other process holding the files is only
+  named, with `kill PID` as the remedy.
 - **A rebuild's replay is in the changelog.** `nabu changelog SOURCE`
   lists each replay of the source by a rebuild ("rebuild replay: 9079
   re-read, 27 quarantined") beside its syncs, with what it quarantined
@@ -576,6 +655,27 @@ rows (`holdings.inside`, `passages_inside`).
   depends on is byte-identical since that commit. It parses nothing and
   names every source it leaves dirty. `DRY_RUN=1` prints the table and
   writes nothing.
+- **A push carrying a local time-zone offset is refused.** The git hook
+  pack (`rake tools:hooks`) gains a pre-push check: every commit being
+  pushed must carry `+0000` on its author and committer dates. A
+  cherry-pick, a rebase or a merge that git concludes itself stamps the
+  local zone and runs no commit hook; the refusal names each commit and
+  prints the one rebase that mends the range (it keeps every author
+  instant). Re-run `rake tools:hooks` to link the new hook.
+- **Whether a change dirties the stamps, in seconds.** `rake
+  stamps:digest_files` lists every file the derivation fingerprint
+  digests, by component; `rake "stamps:touched[BASE]"` names which files
+  changed since BASE fall inside it and in which component (adapters with
+  the sources that read them), from git alone, and exits 1 when the shared
+  core, a migration, the fold rules, the alignment table, the index core or
+  the fingerprint's own formula changed.
+- **`rake boards:check` fails on an unread reply on a watched GitHub
+  thread.** Each still-watched thread's timeline is read through `gh api`
+  (read-only, one call per thread); a comment, a pull-request review or a
+  close by someone else after the row's checked stamp, with no post of
+  ours after it, fails the check, named with its link. Reviews count, not
+  only comments. A row's checked stamp may now carry the sweep's UTC time
+  (`checked 2026-12-27T13:05Z`).
 - Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
   `start`, `stop`, `price KIND SCOPE`, `roster`, `others`, `reconcile`)
   with a card per run under `local/runs/`; `runs start sync SLUG` for a
@@ -620,19 +720,13 @@ rows (`holdings.inside`, `passages_inside`).
   document dates carry their class (composition, artifact, edition); the
   lemma table's language list is read from the built table; the dataset
   index dates each dataset from its own first commit.
-  reports success, and fails when the image serves other tools than the
-  bundle and the catalogue entry declare.
 
 
 ### Fetching
 
-- Every fetch reads the host's robots file first (once per host per run)
-  and refuses a path its all-agents group disallows, in one sentence
-  that names the line; a group that names only AI crawlers does not
-  bind. A stated Crawl-delay is kept between two requests to a host (up
-  to 60 s). An exception is a dated line with its reason in
-  `config/robots_rulings.yml` or the source's own file; none is
-  declared. Git fetches are not web requests and are not checked.
+- A fetch asks for what its adapter names, at the adapter's own pace;
+  no robots file is read and no path is refused on its account. The
+  sources read through Wikimedia's API fetch again.
 - Fetchers retry 502/503/504 and dropped connections; a paced read
   survives one item its upstream cannot serve; a fetch keeps the last
   good copy when an upstream archive arrives empty.
@@ -641,6 +735,9 @@ rows (`holdings.inside`, `passages_inside`).
   `config/certs/`, fetched from the certificate authority's own address
   and checked against the system roots; verification stays on. The suite
   turns red 30 days before a kept intermediate expires.
+- The BDCamões source fetches again: its licence-agreement download
+  raised an argument error when the shared redirect follower called it,
+  so no sync of the source could start.
 
 ### Install and packaging
 
@@ -654,7 +751,8 @@ rows (`holdings.inside`, `passages_inside`).
   published demo image and needs Docker. The registry listing offers it
   beside the container.
 - The demo image publish proves an anonymous pull of both tags before
-  it reports success.
+  it reports success, and fails when the image serves other tools than
+  the bundle and the catalogue entry declare.
 - The demo's listing texts (the registry entry, the bundle, Docker's
   catalogue file, the agent install guide) describe the tools it serves
   now: lemma profiles, collocates, keywords, frequency lists, browsing and

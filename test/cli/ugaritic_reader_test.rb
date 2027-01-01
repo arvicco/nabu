@@ -105,6 +105,27 @@ class UgariticReaderCliTest < Minitest::Test
     end
   end
 
+  def test_a_count_keeps_the_consonants_the_search_keeps
+    with_library do
+      out, _err, status = run_cli(%w[search ḫlm --lang uga --count])
+      assert_nil status
+      assert_match(/^1 passage matches\b/, out, "the count stands with the page: ḫlm alone")
+      assert_match(/3 passages .*\(ḥlm 2, hlm 1\) set aside — --fold includes them/, out)
+
+      whole, = run_cli(%w[search ḫlm --count])
+      assert_match(/^1 passage matches\b/, whole, "a count over the whole library sets the like words aside too")
+      assert_match(/set aside — --fold includes them/, whole)
+
+      folded, = run_cli(%w[search ḫlm --lang uga --count --fold])
+      assert_match(/^4 passages match\b/, folded)
+      refute_match(/set aside/, folded)
+
+      fallback, = run_cli(%w[search ḫkm --lang uga --count])
+      assert_match(/^1 passage matches\b/, fallback, "none stand: the fold is counted, said so")
+      assert_match(/no passage read holds ḫkm with these consonants; shown under the fold/, fallback)
+    end
+  end
+
   def test_a_word_in_the_ugaritic_alphabet_is_read_as_the_transliteration
     with_library do
       out, _err, status = run_cli(%w[search 𐎁𐎓𐎍])

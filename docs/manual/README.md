@@ -152,4 +152,5 @@ class):
   signs, what is withheld and why, reporting a fault.
 - [git-hooks.md](git-hooks.md) — the local git hook pack
   (`rake tools:hooks`): conflict markers, the mid-rebuild hold, and
-  commit-message hygiene; no network, symlinks only.
+  commit-message hygiene, UTC dates on every pushed commit; no network,
+  symlinks only.

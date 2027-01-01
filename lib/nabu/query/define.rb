@@ -300,6 +300,20 @@ module Nabu
       WORK_TOKEN = /\A\p{L}+\.+(?=\d)/
       # A Bekker page and column followed by the line ("1104a.3").
       BEKKER_COLUMN = /\A(\d+[ab])\.\d+\z/
+      # Works the dictionaries cite by book, chapter and the section INSIDE
+      # the chapter, where the continuous-section fallback (book.section,
+      # #citation_forms) names another place. Keyed by CTS work prefix:
+      # - :chapter — the held editions number chapters, so the chapter is
+      #   the place (Gellius, Noctes Atticae: "Gell. 7, 17, 10"; the Latin
+      #   edition numbers book.chapter.section, the English book.chapter);
+      # - :none — the held editions number something else, so no fallback
+      #   names the place (Josephus: LSJ cites Whiston's chapter and
+      #   section, "J. AJ 8.13.2"; the editions number Niese's sections
+      #   through the book, so "8.2" is another passage).
+      WITHIN_CHAPTER = {
+        "urn:cts:latinLit:phi1254.phi001" => :chapter,
+        "urn:cts:greekLit:tlg0526." => :none
+      }.freeze
       # One lemma-bank record as a reader line: "αὐτοκράτωρ, noun,
       # masculine — <its address>" (the CLI and the assistant's tool).
       def self.lemma_bank_line(record)
@@ -1238,8 +1252,10 @@ module Nabu
                  else
                    shelf.resolver(LIGRE_LANGUAGE).tap do |table|
                      state = table ? :fresh : shelf.status(LIGRE_LANGUAGE)
-                     @hints << FormTables.unbuilt_skip_hint(LIGRE_LANGUAGE, state) unless %i[fresh
-                                                                                             no_source].include?(state)
+                     unless %i[fresh no_source].include?(state)
+                       @hints << FormTables.unbuilt_skip_hint(LIGRE_LANGUAGE, state,
+                                                              moved: shelf.moved(LIGRE_LANGUAGE))
+                     end
                    end
                  end
       end
@@ -1264,7 +1280,7 @@ module Nabu
         return table if table
 
         loaded = shelf.fallback(lane)
-        @hints << FormTables.fallback_hint(lane, shelf.status(lane)) if loaded
+        @hints << FormTables.fallback_hint(lane, shelf.status(lane), moved: shelf.moved(lane)) if loaded
         loaded
       end
 
@@ -1475,9 +1491,9 @@ module Nabu
         continued = continuation(citation, previous)
         stripped = citation.sub(WORK_TOKEN, "")
         stripped = nil if stripped == citation || stripped.empty?
-        forms = citation_forms(citation) + ["#{citation}.1"]
+        forms = citation_forms(citation, work) + ["#{citation}.1"]
         forms += [continued, "#{continued}.1"] if continued
-        forms += citation_forms(stripped) + ["#{stripped}.1"] if stripped
+        forms += citation_forms(stripped, work) + ["#{stripped}.1"] if stripped
         forms += [citation, continued, stripped].compact.filter_map { |form| form[BEKKER_COLUMN, 1] }
         forms.uniq
       end
@@ -1513,11 +1529,32 @@ module Nabu
       # book.section, so 1.2.4 falls back to 1.4 (first, last). Tried only
       # when the full form matches nothing, so a genuinely 3-level edition
       # always wins with the exact citation.
-      def citation_forms(citation)
+      #
+      # Not every three-part citation counts its sections through the book.
+      # A section number below its chapter's cannot be continuous (every
+      # chapter holds at least one section), so 1.9.2 gets no 1.2. And the
+      # works in WITHIN_CHAPTER count the section inside its chapter: their
+      # fallback is the chapter itself where the held editions number
+      # chapters (Gellius), or none where they number something else
+      # (Josephus).
+      def citation_forms(citation, work = nil)
         parts = citation.split(".")
         return [citation] if parts.length < 3
 
+        within = WITHIN_CHAPTER.find { |prefix, _| work&.start_with?(prefix) }&.last
+        return [citation, parts[0..-2].join(".")] if within == :chapter
+        return [citation] if within == :none || continuous_impossible?(parts)
+
         [citation, "#{parts.first}.#{parts.last}"]
+      end
+
+      # A chapter and section the continuous-section reading cannot hold:
+      # the section number (last) below the chapter number (second last).
+      def continuous_impossible?(parts)
+        chapter, section = parts.last(2)
+        return false unless chapter.match?(/\A\d+\z/) && section.match?(/\A\d+\z/)
+
+        section.to_i < chapter.to_i
       end
 
       # Live editions of +work+, original language first (translations are a

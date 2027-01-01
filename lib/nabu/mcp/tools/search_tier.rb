@@ -26,6 +26,27 @@ module Nabu
         bounded ? Query::TierScope.bounded(scope, Store::TierRuns.snapshot(catalog), print_slugs) : scope
       end
 
+      # +scope+ carrying the licence classes this surface leaves out unless
+      # asked (EXCLUDED_LICENSE_CLASSES), beside the text-quality
+      # restriction: every catalogue read of a lane that honours the
+      # scope leaves them out as it reads, so a page whose best hits are
+      # restricted fills with the hits behind them. +scope+ unchanged
+      # under include_restricted; a library with no scope reads with one
+      # over the whole library. A count keeps its own scope: it takes the
+      # classes off itself.
+      def held_out_scope(scope, include_restricted)
+        return scope if include_restricted
+
+        scope ||= Query::TierScope.build("all", [])
+        scope.with(quality: scope.quality_filters.merge(exclude_licenses: EXCLUDED_LICENSE_CLASSES))
+      end
+
+      # The licence classes a scoped lane's run leaves out
+      # ({ exclude_licenses: classes }, {} under include_restricted).
+      def held_out_licenses(include_restricted)
+        include_restricted ? {} : { exclude_licenses: EXCLUDED_LICENSE_CLASSES }
+      end
+
       # The catalogue filter for the reader's `quality` / `min_quality`
       # (Nabu::TextQuality.filter over the registry's labels); {} when
       # neither is given. An unknown value is an argument error.

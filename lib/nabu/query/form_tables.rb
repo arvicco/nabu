@@ -38,13 +38,16 @@ module Nabu
     # their own derived file beside the catalog (no migration, nothing in
     # the fulltext file the index rebuild drops) and carry their own
     # identity: per lane, the meta row records the derivation VERSION, a
-    # digest of the code that shapes the rows (this file, the three
-    # resolvers and the fold rules in normalize.rb) and the source file's size and
-    # modification time. A reader compares that identity against the live
-    # one (a stat and a few small-file digests) and uses a lane only when
-    # it matches; an absent, unbuilt or stale lane answers nil and the
-    # caller falls back to today's whole-file path, saying so. Nothing is
-    # ever served from a table that no longer describes its source.
+    # named digest of each code file that shapes that lane's rows (the
+    # build and row layout in form_table_rows.rb, the fold rules in
+    # normalize.rb with its script modules, and the lane's own resolver —
+    # never this file, whose lookups and hints shape no row) and the
+    # source file's size and modification time. A reader compares that
+    # identity against the live one (a stat and a few small-file digests)
+    # and uses a lane only when it matches; an absent, unbuilt or stale
+    # lane answers nil and the caller falls back to today's whole-file
+    # path, saying so and naming what moved (#moved). Nothing is ever
+    # served from a table that no longer describes its source.
     #
     # The identity covers its own inputs, so the file needs no place in the
     # derivation fingerprint: it shapes no catalog or fulltext row, and the
@@ -66,30 +69,21 @@ module Nabu
       FILENAME = Nabu::Config::FORM_TABLES_DB_FILENAME
       META = :form_tables_meta
       # const: bump when the table SHAPE or the row derivation changes
-      # without a change to a digested code file.
-      VERSION = "v1"
+      # without a change to a digested code file. v2: the identity names a
+      # digest per code file, each lane only the files that shape its rows.
+      VERSION = "v2"
 
-      # The code whose change re-shapes the rows (digested into the identity).
-      CODE_FILES = [
-        __FILE__,
-        File.expand_path("../form_lemma.rb", __dir__),
-        File.expand_path("../verb_lemma.rb", __dir__),
-        File.expand_path("../lila.rb", __dir__),
-        File.expand_path("../ligre.rb", __dir__),
-        File.expand_path("../normalize.rb", __dir__)
-      ].freeze
-
-      # Captures the LiLa index the resolver builds (lila.rb exposes no
-      # reader, and it sits in the shared derivation core, so it is read
-      # through a subclass rather than edited).
-      class LilaIndex < Nabu::Lila
-        attr_reader :index
-      end
-
-      # The same capture for the Greek lemma bank (Nabu::Ligre).
-      class LigreIndex < Nabu::Ligre
-        attr_reader :index
-      end
+      # const: a file list by design, not a census of the library.
+      # The code whose change re-shapes every lane's rows (digested into
+      # each lane's identity): the build and row layout (form_table_rows.rb,
+      # never this file — the lookups, hints and build driver here shape no
+      # row), and the house fold with the script modules it requires.
+      SHARED_CODE = %w[query/form_table_rows.rb normalize.rb deva.rb cyrl.rb hani.rb jpn.rb xct.rb].freeze
+      # The resolver whose index a lane writes out: its change re-shapes
+      # that lane alone.
+      LANE_CODE = { "san" => "form_lemma.rb", "xct" => "verb_lemma.rb", "lat" => "lila.rb",
+                    "grc" => "ligre.rb" }.freeze
+      LIB_DIR = File.expand_path("..", __dir__)
 
       # One lane: its key, table, human name, the canonical file it reads
       # and how to tell the reader what the fallback costs.
@@ -113,6 +107,7 @@ module Nabu
       Shelf = Data.define(:path, :canonical_dir) do
         def resolver(lane) = FormTables.resolver(lane, path: path, canonical_dir: canonical_dir)
         def status(lane) = FormTables.status(lane, path: path, canonical_dir: canonical_dir)
+        def moved(lane) = FormTables.moved(lane, path: path, canonical_dir: canonical_dir)
 
         def fallback(lane)
           source = FormTables.source_path(lane, canonical_dir) or return nil
@@ -126,8 +121,6 @@ module Nabu
       end
 
       BUILD_COMMAND = "bundle exec rake builders:form_tables"
-      # const: a write-batch size (statement bound), not a corpus claim
-      BATCH_SIZE = 5_000
 
       module_function
 
@@ -159,16 +152,43 @@ module Nabu
 
       # -- identity -----------------------------------------------------------
 
-      def code_digest
-        Digest::SHA256.hexdigest(CODE_FILES.map { |path| Digest::SHA256.file(path).hexdigest }.join("\n"))
+      # The code files whose change re-shapes +lane+'s rows.
+      def code_files(lane)
+        (SHARED_CODE + [LANE_CODE.fetch(lane)]).map { |rel| File.join(LIB_DIR, rel) }
       end
 
-      # The live identity of a lane built from +source+ (nil without one).
-      def identity(source, code: code_digest)
+      # "form_table_rows.rb=1a2b3c4d5e6f,normalize.rb=…": a short digest per
+      # code file, named, so a stale lane can say which file moved.
+      def code_token(lane)
+        code_files(lane).map { |path| "#{File.basename(path)}=#{Digest::SHA256.file(path).hexdigest[0, 12]}" }
+                        .join(",")
+      end
+
+      # The live identity of +lane+ built from +source+ (nil without one).
+      def identity(source, lane:, code: code_token(lane))
         return nil if source.nil?
 
         stat = File.stat(source)
         "#{VERSION}|#{code}|#{File.basename(source)}:#{stat.size}:#{stat.mtime.to_i}.#{stat.mtime.nsec}"
+      end
+
+      # What moved since +lane+ was built: the code files whose digest
+      # differs, then "its source file" when the source did; "the table's
+      # format" when it was built under another VERSION. [] when fresh,
+      # unbuilt or without a source.
+      def moved(lane, path:, canonical_dir:)
+        source = source_path(lane, canonical_dir) or return []
+        stored = stored_meta(path, lane) or return []
+        built_version, built_code, built_source = stored[:identity].split("|", 3)
+        live_version, live_code, live_source = identity(source, lane: lane).split("|", 3)
+        return ["the table's format"] unless built_version == live_version
+
+        built = built_code.split(",").to_h { |part| part.split("=", 2) }
+        files = live_code.split(",").filter_map do |part|
+          name, digest = part.split("=", 2)
+          name unless built[name] == digest
+        end
+        files + (built_source == live_source ? [] : ["its source file"])
       end
 
       # -- status / readers ----------------------------------------------------
@@ -184,7 +204,7 @@ module Nabu
         stored = stored_meta(path, lane)
         return :unbuilt if stored.nil?
 
-        stored[:identity] == identity(source) ? :fresh : :stale
+        stored[:identity] == identity(source, lane: lane) ? :fresh : :stale
       end
 
       # A resolver over the lane's table when it is fresh, else nil.
@@ -201,19 +221,25 @@ module Nabu
 
       # The honest line a caller prints when a lane was not usable and the
       # whole-file fallback ran instead.
-      def fallback_hint(lane, state)
+      # +moved+ (#moved) names what moved when the lane is stale.
+      def fallback_hint(lane, state, moved: [])
         spec = LANES.fetch(lane)
-        why = state == :stale ? "is stale (its source or code moved since it was built)" : "is not built"
-        "the #{spec.name} #{why} — this lookup #{spec.fallback}; `#{BUILD_COMMAND}` builds it"
+        "the #{spec.name} #{state_words(state, moved)} — this lookup #{spec.fallback}; `#{BUILD_COMMAND}` builds it"
       end
 
       # The line for a lane whose whole-file read is too slow for a card and
       # is skipped instead (the Greek lane): what was not consulted and how
       # to build it.
-      def unbuilt_skip_hint(lane, state)
+      def unbuilt_skip_hint(lane, state, moved: [])
         spec = LANES.fetch(lane)
-        why = state == :stale ? "is stale (its source or code moved since it was built)" : "is not built"
-        "the #{spec.name} #{why} — this lookup did not consult it; `#{BUILD_COMMAND}` builds it"
+        "the #{spec.name} #{state_words(state, moved)} — this lookup did not consult it; `#{BUILD_COMMAND}` builds it"
+      end
+
+      def state_words(state, moved)
+        return "is not built" unless state == :stale
+
+        what = moved.empty? ? "its source or code" : moved.join(", ")
+        "is stale (#{what} moved since it was built)"
       end
 
       def stored_meta(path, lane)
@@ -351,160 +377,8 @@ module Nabu
         meta = stored_meta(path, lane) or return {}
         { keys: meta[:keys], postings: meta[:postings] }
       end
-
-      # Parse the source once, write the lane into a side table, then swap
-      # it in with its meta row in one transaction — a reader sees the old
-      # lane or the new one, never a half-written table.
-      def build_lane!(path, lane, source)
-        live = identity(source)
-        rows = case lane
-               when "san" then san_rows(source)
-               when "xct" then xct_rows(source)
-               when "grc" then grc_rows(source)
-               else lat_rows(source)
-               end
-        table = LANES.fetch(lane).table
-        side = :"#{table}_building"
-        keys = 0
-        postings = 0
-        FileUtils.mkdir_p(File.dirname(path))
-        with_db(path) do |db|
-          create_meta(db)
-          db.drop_table?(side)
-          create_lane_table(db, side, lane)
-          db.transaction do
-            pending = []
-            rows.each do |key, entries|
-              keys += 1
-              postings += entries.size
-              entries.each { |entry| pending << row_hash(lane, key, entry) }
-              next if pending.size < BATCH_SIZE
-
-              db[side].multi_insert(pending)
-              pending = []
-            end
-            db[side].multi_insert(pending) unless pending.empty?
-          end
-          # Built beside the live table first; a source that yields no key
-          # where the lane held rows keeps the lane and fails (the builders'
-          # law, Store::BuilderWrite). This file is the form tables' own,
-          # not the catalogue, so the catalogue's write window does not
-          # apply.
-          if keys.zero? && db.table_exists?(table) && !db[table].empty?
-            db.drop_table?(side)
-            Store::BuilderWrite.empty_build!("form tables (#{lane})", reason: "#{File.basename(source)} yields no key")
-          end
-          db.transaction do
-            db.drop_table?(table)
-            db.rename_table(side, table)
-            db.add_index(table, :key, name: :"#{table}_key")
-            db[META].where(lane: lane).delete
-            db[META].insert(lane: lane, identity: live, source: File.basename(source), keys: keys,
-                            postings: postings, built_at: Time.now.utc.iso8601)
-          end
-        end
-        { keys: keys, postings: postings }
-      end
-
-      def drop_lane!(path, lane)
-        with_db(path) do |db|
-          db.drop_table?(LANES.fetch(lane).table)
-          db[META].where(lane: lane).delete if db.table_exists?(META)
-        end
-      end
-
-      # folded form => [[lemma, lemma_id, pos, count], ...]
-      def san_rows(source)
-        FormLemma.build_index(source).lazy.map do |key, grouped|
-          [key, grouped.map { |(lemma, lemma_id, pos), count| [lemma, lemma_id, pos, count] }]
-        end
-      end
-
-      # folded stem => [[lemma, tense, analysis_source], ...]
-      def xct_rows(source)
-        VerbLemma.build_index(source).lazy.map { |key, triples| [key, triples.keys] }
-      end
-
-      # folded form => [Lila::Record, ...] (deduplicated by IRI per key).
-      def lat_rows(source)
-        index = File.open(source, "r:UTF-8") { |io| LilaIndex.from_lines(io) }.index
-        index.lazy.map { |key, records| [key, records.uniq(&:lila_id)] }
-      end
-
-      # folded form => [Ligre::Record, ...] (live lemmas, deduplicated by IRI).
-      def grc_rows(source)
-        index = File.open(source, "r:UTF-8") { |io| LigreIndex.from_lines(io) }.index
-        index.lazy.map { |key, records| [key, records.uniq(&:ligre_id)] }
-      end
-
-      def create_meta(db)
-        db.create_table?(META) do
-          String :lane, primary_key: true
-          String :identity, null: false
-          String :source, null: false
-          Integer :keys, null: false
-          Integer :postings, null: false
-          String :built_at, null: false
-        end
-      end
-
-      def create_lane_table(db, table, lane)
-        case lane
-        when "san"
-          db.create_table(table) do
-            String :key, null: false
-            String :lemma
-            String :lemma_id
-            String :pos
-            Integer :count, null: false
-          end
-        when "xct"
-          db.create_table(table) do
-            String :key, null: false
-            String :lemma, null: false
-            String :tense, null: false
-            String :analysis_source
-          end
-        when "grc"
-          db.create_table(table) do
-            String :key, null: false
-            String :ligre_id, null: false
-            String :form, null: false
-            String :pos
-            String :gender
-            String :variants, null: false # JSON array, file order
-            String :lemma_variants, null: false # JSON array of IRIs
-          end
-        else
-          db.create_table(table) do
-            String :key, null: false
-            String :lila_id, null: false
-            String :form
-            String :pos
-            String :variants, null: false # JSON array, file order
-            Integer :hypolemma, null: false
-          end
-        end
-      end
-
-      # One table row: a Lila::Record (lat), a Ligre::Record (grc), [lemma,
-      # lemma_id, pos, count] (san) or [lemma, tense, analysis_source] (xct).
-      def row_hash(lane, key, entry)
-        case lane
-        when "lat"
-          { key: key, lila_id: entry.lila_id, form: entry.form, pos: entry.pos,
-            variants: JSON.generate(entry.variants), hypolemma: entry.hypolemma ? 1 : 0 }
-        when "xct"
-          lemma, tense, source = entry
-          { key: key, lemma: lemma, tense: tense, analysis_source: source }
-        when "grc"
-          { key: key, ligre_id: entry.ligre_id, form: entry.form, pos: entry.pos, gender: entry.gender,
-            variants: JSON.generate(entry.variants), lemma_variants: JSON.generate(entry.lemma_variants) }
-        else
-          lemma, lemma_id, pos, count = entry
-          { key: key, lemma: lemma, lemma_id: lemma_id, pos: pos, count: count }
-        end
-      end
     end
   end
 end
+
+require_relative "form_table_rows"

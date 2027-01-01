@@ -211,6 +211,61 @@ class RebuildPreflightTest < Minitest::Test
     assert_match(/inside the margin/, P.render(tight).join("\n"))
   end
 
+  # The library's own reader servers pinning the dropped files: the
+  # verdict names them from the process table (pid, command, bytes
+  # held), says what is available once they stop, and gives the one
+  # command that frees it.
+  def test_a_shortfall_from_pinned_readers_names_them_and_the_command_that_frees_it
+    write_bytes(catalog, 8_000)
+    write_bytes(fulltext, 2_000)
+    ps = "4683 ruby /lib/x/bin/nabu mcp\n23722 ruby bin/nabu server --port 8790\n"
+
+    report = preflight(free: 0, ps_text: ps,
+                       holders: [[4683, "ruby", catalog], [4683, "ruby", fulltext], [23_722, "ruby", catalog]]).report
+
+    assert report.disk.short?
+    blocker = report.blockers.grep(/\Adisk:/).first
+    assert_match(/9\.8 KB of the dropped files stay pinned by pid 4683 \(`nabu mcp`, holds 9\.8 KB\) and /, blocker)
+    assert_match(/pid 23722 \(`nabu server --port 8790`, holds 7\.8 KB\)/, blocker)
+    assert_match(/with them stopped 9\.8 KB is available at the drop/, blocker)
+    assert_match(/run `nabu rebuild --stop-readers`/, blocker, "the library's own readers: the rebuild stops them")
+    assert_equal [4683, 23_722], report.readers_to_stop.map(&:pid)
+    assert_match(/verdict: BLOCKED — disk: .*--stop-readers/, P.render(report).last)
+  end
+
+  # A holder that is not one of the library's own reader servers is
+  # only named, with a plain kill as the remedy; the rebuild never offers
+  # to stop it.
+  def test_a_foreign_holder_is_named_with_a_kill_and_never_offered_for_stopping
+    write_bytes(catalog, 8_000)
+
+    report = preflight(free: 0, ps_text: "555 /usr/bin/python3 browse.py\n",
+                       holders: [[555, "python3", catalog]]).report
+
+    blocker = report.blockers.grep(/\Adisk:/).first
+    assert_match(%r{pinned by pid 555 \(`/usr/bin/python3 browse\.py`, holds 7\.8 KB\)}, blocker)
+    assert_match(/run `kill 555`/, blocker)
+    refute_match(/--stop-readers/, blocker)
+    assert_empty report.readers_to_stop
+  end
+
+  # Readers are offered for stopping only when stopping them is what
+  # clears the run: not when a writer blocks it anyway, and not when a
+  # foreign holder would still pin too much.
+  def test_readers_are_offered_for_stopping_only_when_that_alone_clears_the_run
+    write_bytes(catalog, 8_000)
+    write_bytes(fulltext, 2_000)
+    mixed = preflight(free: 0, ps_text: "7 ruby bin/nabu mcp\n555 python3 x.py\n",
+                      holders: [[7, "ruby", fulltext], [555, "python3", catalog]]).report
+    assert_empty mixed.readers_to_stop, "the foreign holder still pins the catalog"
+    assert_match(/run `kill 7 555`/, mixed.blockers.join)
+
+    writer = preflight(free: 0, ps_text: "7 ruby bin/nabu mcp\n8 ruby bin/nabu sync pap\n",
+                       holders: [[7, "ruby", catalog]]).report
+    assert writer.blocked?
+    assert_empty writer.readers_to_stop, "a running sync blocks the rebuild whatever the readers do"
+  end
+
   # A fresh box (a clone with a received copy, no db/ yet) drops nothing,
   # so "what it replaces" is zero and any disk passed. The need comes from
   # the carried record's figure of the reference box's databases.

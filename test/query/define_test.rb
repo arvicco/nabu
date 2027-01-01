@@ -243,6 +243,56 @@ module Query
       assert_equal "urn:cts:greekLit:tlg0016.tlg001.perseus-grc2:7.134", cite.resolved_urn
     end
 
+    # Appends one citation row (the live shelf's shape) to +headword+'s entry.
+    def cite(headword, work:, citation:, label:)
+      entry = @catalog[:dictionary_entries].where(headword: headword).get(:id)
+      seq = @catalog[:dictionary_citations].where(dictionary_entry_id: entry).max(:seq).to_i + 1
+      @catalog[:dictionary_citations].insert(dictionary_entry_id: entry, seq: seq, label: label,
+                                             urn_raw: "#{work}:#{citation.tr('.', ':')}",
+                                             cts_work: work, citation: citation)
+    end
+
+    # Gellius is cited by book, chapter and the section INSIDE the chapter
+    # ("Gell. 7, 17, 10"); the continuous-section fallback read 7.10 —
+    # another chapter. Where the Latin edition lacks the section, the
+    # chapter the English translation holds (7.17) is the place.
+    def test_gellius_falls_back_to_its_chapter_never_to_book_and_section
+      work = "urn:cts:latinLit:phi1254.phi001"
+      lat = make_document(urn: "#{work}.perseus-lat2", language: "lat")
+      make_passage(lat, urn: "#{work}.perseus-lat2:7.17.1")
+      eng = make_document(urn: "#{work}.perseus-eng1", language: "eng")
+      make_passage(eng, urn: "#{work}.perseus-eng1:7.10")
+      make_passage(eng, urn: "#{work}.perseus-eng1:7.17", sequence: 1)
+      cite("μῆνις", work: work, citation: "7.17.10", label: "Gell. 7, 17, 10")
+      resolved = define("μῆνις").first.citations.find { |c| c.label == "Gell. 7, 17, 10" }
+      assert_equal "#{work}.perseus-eng1:7.17", resolved.resolved_urn
+    end
+
+    # LSJ cites Josephus by Whiston's book, chapter and section ("J. AJ
+    # 8.13.2"); the held editions number Niese's sections through the book,
+    # so 8.2 (and 8.13) are other places. Unresolved is the honest answer.
+    def test_a_josephus_whiston_citation_never_resolves_to_a_niese_section
+      work = "urn:cts:greekLit:tlg0526.tlg001"
+      grc = make_document(urn: "#{work}.perseus-grc2", language: "grc")
+      make_passage(grc, urn: "#{work}.perseus-grc2:8.2")
+      make_passage(grc, urn: "#{work}.perseus-grc2:8.13", sequence: 1)
+      cite("μῆνις", work: work, citation: "8.13.2", label: "J. AJ 8.13.2")
+      resolved = define("μῆνις").first.citations.find { |c| c.label == "J. AJ 8.13.2" }
+      assert_nil resolved.resolved_urn
+      assert_equal :passage_not_found, resolved.miss
+    end
+
+    # A section number smaller than its chapter's cannot be a continuous
+    # section (every chapter holds at least one): no book.section fallback.
+    def test_a_section_below_its_chapter_is_not_read_as_a_continuous_section
+      work = "urn:cts:latinLit:phi0474.phi055"
+      off = make_document(urn: "#{work}.perseus-lat1", language: "lat")
+      make_passage(off, urn: "#{work}.perseus-lat1:1.2")
+      cite("μῆνις", work: work, citation: "1.9.2", label: "Cic. Off. 1, 9, 2")
+      resolved = define("μῆνις").first.citations.find { |c| c.label == "Cic. Off. 1, 9, 2" }
+      assert_nil resolved.resolved_urn
+    end
+
     # Lewis & Short writes a work-name token into some references
     # ("Orat::3:36:145" for de Oratore 3, 36, 145): the token is dropped.
     def test_a_work_name_token_inside_the_reference_is_dropped
@@ -1106,6 +1156,23 @@ module Query
         lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("αὐτοκράτωρ")
         assert_equal ["αὐτοκράτωρ"], lookup.lemma_bank.map(&:form)
         assert_empty lookup.hints
+      end
+    end
+
+    # A stale table says which file moved since it was built, so the
+    # reader knows whether a merge or a sync made it so.
+    def test_a_stale_table_names_what_moved
+      make_lat_entry("eclipsans")
+      with_form_table_shelf(built: true) do |shelf|
+        Nabu::Query::FormTables.with_db(shelf.path) do |db|
+          db[Nabu::Query::FormTables::META].each do |row|
+            db[Nabu::Query::FormTables::META].where(lane: row[:lane])
+                                             .update(identity: row[:identity].sub(/(?<=lila\.rb=)\h+/, "0" * 12))
+          end
+        end
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("eclypsans")
+        assert_equal ["eclypsans → eclipsans"], lookup.entries.map(&:via_lila)
+        assert_includes lookup.hints, Nabu::Query::FormTables.fallback_hint("lat", :stale, moved: ["lila.rb"])
       end
     end
 

@@ -147,22 +147,60 @@ class FormTablesTest < Minitest::Test
     assert_equal :fresh, status("san")
   end
 
-  def test_a_code_change_makes_every_lane_stale
-    build!
-    source = TABLES.source_path("san", @canonical)
-    refute_equal TABLES.identity(source, code: "a"), TABLES.identity(source, code: "b"),
-                 "the code digest is part of the identity"
-    assert_includes TABLES::CODE_FILES, File.expand_path("../../lib/nabu/normalize.rb", __dir__),
-                    "the fold rules are digested"
-    # A lane built by other code: its stored identity carries another digest.
+  LIB = File.expand_path("../../lib/nabu", __dir__)
+
+  # A lane built by other code than +file+'s: its stored identity carries
+  # another digest for that file.
+  def rewrite_stored_digest!(file)
     TABLES.with_db(@path) do |db|
       db[TABLES::META].each do |row|
-        db[TABLES::META].where(lane: row[:lane])
-                        .update(identity: row[:identity].sub(TABLES.code_digest, "another-code"))
+        moved = row[:identity].sub(/(?<=\b#{Regexp.escape(file)}=)\h+/, "0" * 12)
+        db[TABLES::META].where(lane: row[:lane]).update(identity: moved)
       end
     end
-    assert_equal :stale, status("san")
-    assert_equal :stale, status("lat")
+  end
+
+  def test_a_change_to_the_shared_fold_code_makes_every_lane_stale
+    build!
+    source = TABLES.source_path("san", @canonical)
+    refute_equal TABLES.identity(source, lane: "san", code: "a"), TABLES.identity(source, lane: "san", code: "b"),
+                 "the code digest is part of the identity"
+    %w[normalize.rb xct.rb deva.rb cyrl.rb].each do |file|
+      assert_includes TABLES.code_files("san"), File.join(LIB, file), "the fold rules are digested (#{file})"
+    end
+    rewrite_stored_digest!("normalize.rb")
+    TABLES::LANES.each_key { |lane| assert_equal :stale, status(lane), lane }
+  end
+
+  # Each lane digests only the code that shapes its rows: the reader's
+  # own code (this module's lookups, hints, build driver) and another
+  # lane's resolver stale nothing; a lane's own resolver stales it alone.
+  def test_a_lane_is_stale_only_when_the_code_shaping_its_rows_moves
+    TABLES::LANES.each_key do |lane|
+      refute_includes TABLES.code_files(lane), File.join(LIB, "query", "form_tables.rb"),
+                      "the reader's own file shapes no row (#{lane})"
+      assert_includes TABLES.code_files(lane), File.join(LIB, "query", "form_table_rows.rb")
+    end
+    refute_includes TABLES.code_files("lat"), File.join(LIB, "verb_lemma.rb")
+    build!
+    rewrite_stored_digest!("verb_lemma.rb")
+    assert_equal :stale, status("xct")
+    %w[san lat grc].each { |lane| assert_equal :fresh, status(lane), lane }
+  end
+
+  # A stale lane says what moved, so the hint can name it.
+  def test_a_stale_lane_names_what_moved
+    build!
+    assert_empty TABLES.moved("san", path: @path, canonical_dir: @canonical)
+    rewrite_stored_digest!("normalize.rb")
+    assert_equal ["normalize.rb"], TABLES.moved("san", path: @path, canonical_dir: @canonical)
+    source = File.join(@canonical, "nabu-data", "san", "form-lemma", "form-lemma.csv")
+    File.write(source, File.read(source).lines.first(10).join)
+    assert_equal ["normalize.rb", "its source file"], TABLES.moved("san", path: @path, canonical_dir: @canonical)
+    TABLES.with_db(@path) { |db| db[TABLES::META].where(lane: "lat").update(identity: "v1|abc|lemmaBank.ttl:1:1") }
+    assert_equal ["the table's format"], TABLES.moved("lat", path: @path, canonical_dir: @canonical)
+    hint = TABLES.fallback_hint("san", :stale, moved: ["normalize.rb"])
+    assert_match(/Sanskrit form→lemma table is stale \(normalize\.rb moved since it was built\)/, hint)
   end
 
   def test_ensure_keeps_fresh_lanes_and_force_rebuilds_them

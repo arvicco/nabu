@@ -235,8 +235,11 @@ module Nabu
 
         defaults = ENDPOINT_DEFAULTS.fetch(name, {})
         # A count is its own total: the page's default total does not ride beside it;
-        # a token query's page answers "count" for its total instead.
-        defaults = defaults.except("total") if arguments["count"] == true || arguments.key?("tokens")
+        # a token query's page answers "count" for its total instead; the exact
+        # and whole-word filters refuse a total, so none is asked beside them.
+        totalless = arguments["count"] == true || arguments.key?("tokens") ||
+                    arguments["exact"] == true || arguments["word"] == true
+        defaults = defaults.except("total") if totalless
         arguments = defaults.merge(arguments)
         json(200, envelope(run_tool(tool, arguments)))
       rescue MCP::Tools::InvalidArguments => e

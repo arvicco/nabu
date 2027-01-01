@@ -138,6 +138,20 @@ class SavedSetCliTest < Minitest::Test
     end
   end
 
+  # A query that starts with "-" was typed after "--"; the rerun and the
+  # printed command line keep it there, or the query is read as an option.
+  def test_a_query_that_starts_with_a_dash_reruns_as_typed
+    with_library do
+      out, err, status = run_cli(["search", "--lang", "lat", "--save", "dash", "--", "-omnis"])
+      assert_nil status, err
+      assert_match(/^cite: Nabu result set "dash": nabu search --lang lat -- -omnis\b/, out)
+      rerun, err, status = run_cli(%w[rerun dash])
+      assert_nil status, err
+      assert_match(/^rerun "dash": nabu search --lang lat -- -omnis$/, rerun)
+      assert_match(/^unchanged:/, rerun)
+    end
+  end
+
   def test_concord_saves_its_total_of_matching_passages
     with_library do
       out, err, status = run_cli(%w[concord principio --limit 1 --save prin])

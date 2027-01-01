@@ -93,7 +93,9 @@ module Nabu
         entries = Query::Define.new(catalog: catalog, fulltext: resolve(@fulltext), scan_anchors: @scan_anchors)
                                .run(lemma, lang: string_arg(args, "lang"), limit: limit + 1)
         entries = entries.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
-        render_etym_fallback(entries, lemma: lemma, limit: limit, shelves: query.crosswalk_shelves)
+        # Named only on a total miss (the read walks every reflex row).
+        shelves = entries.empty? ? query.crosswalk_shelves : []
+        render_etym_fallback(entries, lemma: lemma, limit: limit, shelves: shelves)
       end
 
       # -- etym internals -----------------------------------------------------------

@@ -148,6 +148,8 @@ module Nabu
         return urn_not_found(urn) if result.nil?
         return withheld(urn, result.license_class) if withhold?(result.license_class, include_restricted)
 
+        result = Query::HeldTitles.card(catalog, result)
+
         payload = case result
                   when Query::Show::PassageResult then passage_payload(result)
                   when Query::Show::DocumentResult then document_payload(result, bound)
@@ -651,6 +653,8 @@ module Nabu
         # pair cross-source at folio grain — the CLI's show --parallel parity.
         result = parallel_query(catalog, labels).run(urn, lang: lang)
         return urn_not_found(urn) if result.nil?
+
+        result = Query::HeldTitles.card(catalog, result)
 
         left_license = document_license(catalog, result.left.urn)
         return withheld(result.left.urn, left_license) if withhold?(left_license, include_restricted)

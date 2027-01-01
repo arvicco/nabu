@@ -561,6 +561,30 @@ intended, re-run that source with `nabu sync <slug> --force`. If it's a
 restructure/rename, the attic + rename detection should have handled it —
 re-run without `--force` and check `nabu status` for retired counts.
 
+### Will this change dirty the stamps? (before a pick or a merge)
+
+The derivation fingerprint digests a fixed set of files; a change to one of
+them dirties stamps, and a change to the shared core prices the next
+incremental as a full replay. Two tasks answer from git and the
+fingerprint's own lists in seconds — no canonical tree, no database:
+
+```sh
+bundle exec rake stamps:digest_files            # every digested file, by component
+bundle exec rake "stamps:touched[<base>]"        # what changed since <base>, by component
+```
+
+`stamps:touched` reads every change since the base commit — committed on
+the branch, staged, unstaged, deleted, untracked — and names the component
+each digested file belongs to: shared core, migration, fold rules
+(`normalize.rb`), alignment table, index core, the fingerprint's own formula
+(`derivation_fingerprint.rb`, outside its own digest but able to move every
+stamp through its lists), builders, fold modules (with their languages),
+adapters (with the sources whose closure reads them), parser config data,
+registry entries. It **exits 1** when any of the first six changed: those
+move every stamp or re-derive the whole index. The others name what moves
+and exit 0. It says which component moved, not which stamp: the price is
+still the dry run's (`nabu rebuild --incremental --dry-run`).
+
 ### Derivation stamps read all-dirty after a fingerprint FORMULA change
 
 `rebuild --incremental --dry-run` showing every source dirty right after
@@ -768,10 +792,11 @@ On this box run them as `bundle exec rake …` (§2).
 | `rake "mail:draft_attach[DRAFT_ID,PATH]"` / `rake "mail:draft_attach[DRAFT_ID,PATH,anywhere]"` | Attaches one local file to a saved draft (a message in the mailbox whose JMAP role is `drafts`). JMAP cannot edit a message in place, so: the session, one request with `Mailbox/query` + `Email/get` of the draft, the file's blob upload, then ONE `Email/set` that creates the draft's copy (header fields, recipients, keywords, mailbox, thread references, every body part reusing its blob) with the file as an attachment part AND destroys the original — never two copies side by side — with an `Email/get` of the copy in the same request. Prints `DRAFT_ID → NEW_ID`, then the recipients, subject and attachment list (name · type · bytes) as read back from the server. | Network; changes the mailbox but NEVER sends (no submission method or capability is ever named; a test inspects every request). Refused before any change: a message outside the `drafts`-role mailbox, an unknown id, a file of the same name already attached, a PATH outside `.docs/artifacts/` unless the third argument is `anywhere` (symlinks resolved first), a missing, empty or over-20-MB file. Token: `email.drafts_token` in `local/config/settings.yml`, else `email.download_token`; it needs Fastmail's Email scope with write access (not read-only) — submission stays off; a read-only or forbidden token is named plainly with the scope to grant. If the server refuses the copy but removes the original anyway, the original is re-imported from its own raw blob; if the original will not go, the copy is taken out again. Exit 1 on any refusal. Responses are spec-shaped fixtures (`test/fixtures/jmap_drafts`). Design: `Nabu::Ops::MailDraftAttach`. |
 | `rake builders:kinds` | The kind axis alone: after a change to `config/kind_map.yml` or `config/kind_classes.yml`, re-projects every document's kind and the kind statistics from the live catalogue, without the whole builder pass. | About a minute on the full library (2.9 million documents). Applies pending migrations first. No source is re-parsed and no stamp moves. |
 | `rake lects:ladders` / `rake "lects:ladders[PATH]"` | The ladder audit: every language the lect registry holds (each non-family anchor, with its descent chain of `parent:` anchors), read against the historic stages an outside list names for it — Glottolog 5.4's tree (a pinned extract, `config/glottolog/languoids.csv`, CC BY 4.0; a languoid is a stage when its name carries a period word or a date), ISO 639-3's historical class as corroboration only, and the declared table `config/lect_ladders.yml` (stages neither list carries, each with its basis; `not_stages:` for regional names that read like periods; `same_as:` for stages the registry mints under another name). Prints the missing stages grouped by Glottolog family — FAIL on the ladder of a language with held text (any catalog code resolving to its anchor), note otherwise — and the registry languages the extract cannot place. `PATH` also writes the report to a file. | Read-only, seconds. `LECTS`, `CATALOG`, `ISO_TABLE` override the paths; no catalog = held text unknown, no failures. `rake "lects:ladders_pin[languoid.csv]"` re-pins the extract from a downloaded full table (README beside the extract). Design: `Nabu::Ops::LectLadders`. |
-| `rake boards:check` | The gate's board probes over the local, gitignored boards (`.docs/`): register numbering, watch-list staleness, the watch list swept since the open phase's adoption (its newest checked date no older than the adoption date in the phase's plan header; the stale rows named), phase-register freshness, incident and decision rows, acquisition duties, source readiness, rule liveness, lect ladders (a missing historic stage on a held language's ladder), proof cadence, backup age, run requests (a stale or hand-edited register, a request asked past its gate, an older-shape record); notes for embed staleness and ladder stages missing on languages without held text. | Stale = exit 1. No boards (a public clone, a worktree) = announced skip; `BOARDS_DIR` overrides. |
+| `rake boards:check` | The gate's board probes over the local, gitignored boards (`.docs/`): register numbering, watch-list staleness, the watch list swept since the open phase's adoption (its newest checked date no older than the adoption date in the phase's plan header; the stale rows named), no reply unread on a watched thread (each still-watched thread's GitHub timeline read through `gh api`, one read-only call per thread: a comment, a pull-request review or a close by someone else after the row's checked stamp and not followed by a post of ours fails, named with its link; a thread gh cannot read fails; the stamp may carry the sweep's UTC time, `checked 2026-12-27T13:05Z`, and with a date alone a reply of that same day counts as unread), phase-register freshness, incident and decision rows, acquisition duties, source readiness, rule liveness, lect ladders (a missing historic stage on a held language's ladder), proof cadence, backup age, run requests (a stale or hand-edited register, a request asked past its gate, an older-shape record); notes for embed staleness and ladder stages missing on languages without held text. | Stale = exit 1. No boards (a public clone, a worktree) = announced skip; `BOARDS_DIR` overrides. The replies probe needs the GitHub client signed in; without it, it skips in one line. |
 | `rake boards:desk` | The owner's open actions, read live at the moment of the run: the mailbox's drafts (count, then subject, recipients and age each — JMAP, read-only, `Nabu::Ops::MailDrafts`); open pull requests on this repository and its sisters (`gh pr list`; a head branch that is a local branch of the sibling checkout is marked "made in this checkout"); the run requests (one line per asked card — name, title, estimate, limit, the answer to type — one per answered or running card, then the count ended since the last gate; read through `Nabu::Ops::RunApprovals`); the open decision items by number and title, headed "N open item(s) + M run request(s) asked"; each backup copy's age from the ledger. Every line carries its read time (UTC) and its source. | Network (mailbox, GitHub); read-only. A surface that cannot be read prints one "not readable — reason" line; no value is ever remembered or cached. Always exit 0 (a report, never a gate). Token: `email.download_token`, as `mail:fetch`; never printed. No boards = announced skip; `BOARDS_DIR` overrides. Design: `Nabu::Ops::DeskReport`. |
 | `rake "bless[<attestation>]"` (alias: `stamps:rebless`) | Rewrite EVERY source's derivation stamp to assert current code — WITHOUT re-deriving. Escape hatch for fingerprint-formula or output-identical code changes, so a multi-hour rebuild isn't triggered by bookkeeping. | **Owner-only, dangerous.** Valid ONLY when the catalog's derived rows already match what current code would produce: right after a verified full rebuild, or after individually re-syncing every source whose output actually changed. Misuse = stamps that lie = silent under-derivation. The attestation argument (`i-verified-current-full-rebuild`) is the claim you must be able to make truthfully; the task refuses anything else. |
 | `rake "stamps:rebless_by_proof[<attestation>,<sample>]"` | Rebless only the DIRTY sources whose code-only drift current code PROVES harmless: a deterministic stratified sample (default 20 per source) re-parsed without writing and byte-compared against the catalog; divergent sources stay dirty, named with the first diverging urn. For no-op refactors (pure moves) that dirty every stamp. | **Owner-only.** Attestation `i-verified-canonical-unchanged-since-stamping`: the proof covers code, not data, and a sample can miss a change aimed at a few documents. Never fetches. See §6 "Derivation stamps read all-dirty after a no-op refactor". |
+| `rake stamps:digest_files` / `rake "stamps:touched[<base>]"` | The files the derivation fingerprint digests, by component; and which files changed since a base commit fall inside it, by component (adapters with the sources reading them). From git and the fingerprint's own lists, in seconds. | Reads only. `touched` exits 1 when the shared core, a migration, the fold rules, the alignment table, the index core or the fingerprint's formula changed. See §6 "Will this change dirty the stamps?". |
 | `rake "stamps:rebless_by_diff[<base>]"` (`DRY_RUN=1` prints only) | Rebless only the sources whose drift is the fingerprint formula alone, proven exactly: the base commit's own code reproduces the stored stamp, and the running formula finds every file the source depends on (and the index code) byte-identical at the base and now. Parses nothing; the rest stay dirty, named with their blame. | Base defaults to the last completed full rebuild's recorded code revision. Base trees come from git objects, never the working tree. The real run refuses beside any other library writer and records a `stamp-diff` run in the history ledger. See §6 "… (by code diff)". |
 
 ### 8c. What is running — `nabu runs`
@@ -1360,6 +1385,32 @@ margin) and gets it from free space plus the freed files. A dropped file a
 process still holds open (a `nabu mcp` reader) frees nothing until it lets
 go — when the run depends on those bytes the preflight probes the holders
 and names them. Only a shortfall before the margin refuses.
+
+**Readers pinning the old files.** The usual holders are the library's
+own reader servers, `nabu server` and `nabu mcp`, which keep the catalog
+and the fulltext files open for as long as they run. When they are why
+the disk is short, the refusal says so in its verdict and gives the one
+command that frees it (one line, wrapped here):
+
+```
+verdict: BLOCKED — disk: the fresh build needs ≈ 297.5 GB (what it replaces) but only
+163.8 GB is available at the drop — 136.9 GB of the dropped files stay pinned by
+pid 4683 (`nabu mcp`, holds 136.9 GB) and pid 23722 (`nabu server --port 8790`,
+holds 136.9 GB); with them stopped 300.7 GB is available at the drop:
+run `nabu rebuild --stop-readers`
+```
+
+`bin/nabu rebuild --stop-readers` sends each of those readers one TERM,
+waits up to 20 seconds for it to exit, reads the preflight again and
+runs on that reading. At a terminal, a plain `bin/nabu rebuild` asks
+the same question once and takes a single key (`y` stops them; any other
+key refuses as before); a piped or scheduled run never asks. Only
+processes whose command line is `nabu server` or `nabu mcp` are ever
+stopped, and only when stopping them alone clears the run (no writer
+blocks it, and no other process still pins the files). Any other holder
+is named with a plain `kill PID…` as the remedy and is never signalled
+by the rebuild. Restart the readers after the rebuild; until then they
+would serve the deleted files.
 
 **The optional safety net.** `bundle exec rake "db:snapshot[/path/to/empty/dir]"`
 before step 2 keeps a VACUUM INTO copy of the derived dbs (it costs their

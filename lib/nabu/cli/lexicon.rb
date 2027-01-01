@@ -535,7 +535,9 @@ module Nabu
         entries = Nabu::Query::Define.new(catalog: catalog, fulltext: fulltext,
                                           scan_anchors: Nabu::Query::ScanAnchors.load_default(config: config))
                                      .run(lemma, lang: options[:lang], limit: options[:limit].to_i)
-        print_etym_fallback(lemma, entries, shelves: query.crosswalk_shelves)
+        # The crosswalk's languages are named only on a total miss; reading
+        # them walks every reflex row, so a shelf answer does not.
+        print_etym_fallback(lemma, entries, shelves: entries.empty? ? query.crosswalk_shelves : [])
       else
         print_etym_results(results)
         print_etym_descent(catalog, fulltext, results) if options[:descent] || options[:entry] || options[:expand]

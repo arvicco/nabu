@@ -120,7 +120,8 @@ Beside the box, choose *the words* or *every form of a lemma* (pietas
 finds pietatis and pietate in the annotated texts), and *the passages*,
 *how many* (every match counted) or *how many, by century*: the dated
 documents holding the words, century by century, and for one word the
-rate per million words of each century, drawn as a bar. A click on a
+rate per million words of each century, drawn as a bar, closed by the
+row of documents placed in no century. A click on a
 hit's language, date, kind or place keeps only the hits that share it;
 the small arrow beside the language and the place opens its card.
 

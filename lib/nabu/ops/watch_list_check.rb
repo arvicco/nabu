@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "date"
+require "time"
 
 module Nabu
   module Ops
@@ -29,7 +30,10 @@ module Nabu
       SECTION = /^##\s+GH watch list\b/
       SECTION_END = /^\#{1,2}\s/
       ROW = %r{^\s*[-*]\s+(?<id>[^·]+?)\s*·\s*(?<thread>[\w.-]+/[\w.-]+#\d+[^·]*?)\s*(?:·\s*(?<rest>.*))?$}
-      CHECKED = /\bchecked\s+(?<date>\d{4}-\d{2}-\d{2})\b\s*(?:·\s*)?(?<state>.*)$/
+      # The checked stamp: a date, or a date and a UTC time
+      # ("checked 2026-12-27T13:05Z") when a reply landed the same day.
+      CHECKED = /\bchecked\s+(?<date>\d{4}-\d{2}-\d{2})(?:T(?<time>\d{2}:\d{2}(?::\d{2})?)Z)?\b
+                   \s*(?:·\s*)?(?<state>.*)$/x
       RETIRED = /\A(?:CLOSED|DORMANT)\b/i
 
       Report = Data.define(:skipped, :rows, :findings) do
@@ -51,9 +55,10 @@ module Nabu
       end
 
       # One watch row: its board file, id, thread, checked date (nil when
-      # unreadable) and state; #retired? when its state opens CLOSED or
+      # unreadable), checked_at (the UTC instant when the stamp carries a
+      # time, else nil) and state; #retired? when its state opens CLOSED or
       # DORMANT.
-      Row = Data.define(:file, :id, :thread, :checked, :state) do
+      Row = Data.define(:file, :id, :thread, :checked, :checked_at, :state) do
         def retired? = state.match?(RETIRED)
       end
 
@@ -90,8 +95,16 @@ module Nabu
         return nil unless match
 
         checked = match[:rest].to_s.match(CHECKED)
-        Row.new(file: file, id: match[:id], thread: match[:thread],
-                checked: checked && safe_date(checked[:date]), state: checked ? checked[:state].strip : "")
+        date = checked && safe_date(checked[:date])
+        Row.new(file: file, id: match[:id], thread: match[:thread], checked: date,
+                checked_at: date && checked[:time] && safe_time(checked[:date], checked[:time]),
+                state: checked ? checked[:state].strip : "")
+      end
+
+      def safe_time(date, time)
+        Time.iso8601("#{date}T#{time.length == 5 ? "#{time}:00" : time}Z")
+      rescue ArgumentError
+        nil
       end
 
       def safe_date(text)

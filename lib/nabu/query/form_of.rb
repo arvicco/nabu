@@ -102,6 +102,11 @@ module Nabu
           candidates.reject { |candidate| folded.include?(candidate.key) }
         end
 
+        # Whether the typed word is itself one of the corpus lemmas: a
+        # lemma search that misses it missed by its filters or tier, never
+        # because the word is no lemma.
+        def itself_a_lemma? = others.size < candidates.size
+
         # "fero (695 passages), tollo (1)" — the unit on the first only.
         def listing(rows = others)
           rows.each_with_index.map do |candidate, index|
@@ -115,6 +120,15 @@ module Nabu
         end
       end
 
+      # The line under a lemma search that came back empty although the
+      # typed word is a lemma (Result#itself_a_lemma?), with the other
+      # lemmas the spelling belongs to.
+      def self.filtered_lemma_clause(found)
+        others = found.others
+        "#{found.form} is a lemma; no passage carrying it is left under the filters or the tier read" \
+          "#{" — spelled so it is also a form of #{found.listing(others)}" unless others.empty?}"
+      end
+
       def self.delimit(number) = number.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
 
       # const: render ceiling on candidate lemmas — a UX bound (an
@@ -125,6 +139,10 @@ module Nabu
       # A lemma that is a word carries a letter; a lemmatizer's mark for an
       # unknown token ("[!]") does not and is never listed.
       WORD = /\p{L}/
+      # The mark joining several lemmas on one token (the Referenzkorpus
+      # Altdeutsch's "edere¦esse", "wesan¦sin"): no lemma a reader can look
+      # up, so never offered as one; named among what is set aside.
+      JOINED = "¦"
       # const: a ruled threshold, not a census — under a language, a lemma
       # with less than this share of its attestations there is a stray of
       # another language (#drop_noise)
@@ -183,6 +201,7 @@ module Nabu
       # a key only a script's transcode made (ཆོས → "chos") admits only the
       # lemmas attested in that script's languages, and counts only those.
       def corpus_candidates(form, language)
+        @joined = []
         scoped = scoped_pairs(form, language)
         return [] if scoped.empty?
 
@@ -190,6 +209,7 @@ module Nabu
           [lemma, group.sum { |entry| entry[1] }, group.map(&:last).reduce { |a, b| a && b && (a | b) }]
         end
         merged.select! { |lemma, _, _| lemma.match?(WORD) }
+        @joined, merged = merged.partition { |lemma, _, _| lemma.include?(JOINED) }
         rows = rollup_rows(merged.map(&:first), language && LanguageAliases.variants(language))
         by_lemma = rows.group_by { |row| row[:lemma] }
         slugs = source_slugs(rows)
@@ -261,10 +281,15 @@ module Nabu
       end
 
       def noise_note(language)
-        return nil if @set_aside.nil? || @set_aside.empty?
+        set_aside = @set_aside.to_a
+        joined = @joined.to_a.first(MAX_CANDIDATES).map do |lemma, passages, _|
+          "#{display_lemma(lemma)} (several lemmas joined, #{FormOf.delimit(passages)} " \
+            "#{passages == 1 ? 'passage' : 'passages'})"
+        end
+        return nil if set_aside.empty? && joined.empty?
 
         languages = language && LanguageAliases.variants(language)
-        named = @set_aside.map do |candidate, reason|
+        named = set_aside.map do |candidate, reason|
           kind, head = reason
           attested = candidate.gold + candidate.silver
           why = case kind
@@ -275,7 +300,7 @@ module Nabu
                 end
           "#{display_lemma(candidate.key)} (#{why})"
         end
-        "set aside as noise: #{named.join(', ')}"
+        "set aside as noise: #{(named + joined).join(', ')}"
       end
 
       # [[lemma, passages, scope-or-nil]] off the form index, per key scope.

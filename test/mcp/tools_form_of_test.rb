@@ -27,6 +27,20 @@ module MCP
       end
     end
 
+    # A lemma the filters leave out is still a lemma: the note never calls
+    # it "not a lemma here", and no form_of rows offer other lemmas instead.
+    def test_a_filtered_miss_on_a_lemma_keeps_it_a_lemma
+      with_corpus do |catalog, fulltext|
+        body = payload(search(catalog, fulltext, "lemma" => "amor", "lang" => "lat", "license" => "nc"))
+        assert_empty body.fetch("matches")
+        refute body.key?("form_of")
+        refute_match(/not a lemma here/, body.fetch("note"))
+        assert_match(/amor is a lemma; no passage carrying it is left under the filters or the tier read/,
+                     body.fetch("note"))
+        assert_match(/spelled so it is also a form of amo \(1 passage\)/, body.fetch("note"))
+      end
+    end
+
     def test_a_plain_miss_carries_no_form_of_key
       with_corpus do |catalog, fulltext|
         body = payload(search(catalog, fulltext, "lemma" => "nusquamque", "lang" => "lat"))
@@ -72,6 +86,8 @@ module MCP
       doc = document(gold, "urn:t:lat")
       passage(doc, 1, [%w[fero tulit]])
       passage(doc, 2, [%w[tollo tulit]])
+      passage(doc, 3, [%w[amor amor]])
+      passage(doc, 4, [%w[amo amor]])
       passage(document(silver, "urn:s:lat"), 1, [%w[fero tulit]])
     end
 

@@ -158,7 +158,12 @@ printing its price: the time summed from earlier runs, the disk space it
 needs against what is free, and any other process writing to the
 library. A disk shortfall or a running writer refuses before anything is
 deleted; `bin/nabu rebuild --dry-run` prints the price and changes
-nothing. `bin/nabu rebuild --incremental` keeps the database and redoes
+nothing. A running `nabu server` or `nabu mcp` keeps the old files on
+the disk until it exits; when that is what makes the disk short, the
+refusal names those processes, and `bin/nabu rebuild --stop-readers`
+stops them before it starts (at a terminal the rebuild asks once,
+answered with one key). Restart them after the rebuild.
+`bin/nabu rebuild --incremental` keeps the database and redoes
 only the sources that changed; `--incremental --dry-run` lists them, one
 `clean` or `dirty` line per source. A change to the shared parsing code
 marks every source dirty, which makes the incremental as long as a full

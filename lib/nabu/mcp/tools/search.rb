@@ -594,10 +594,17 @@ module Nabu
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
                                  source: source, sources: sources, scan: walk == :scan, sort: sort,
                                  exclude: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES,
-                                 tier_scope: tier_scope, exact: exact, word: word, gold_only: gold_only,
+                                 tier_scope: held_out_scope(tier_scope, include_restricted),
+                                 exact: exact, word: word, gold_only: gold_only,
                                  loans: loans, within: within, fold: fold)
+        # (the scope leaves them out as the page is read; this keeps the
+        # rule on a lane that reads no catalogue)
         admit = ->(result) { !EXCLUDED_LICENSE_CLASSES.include?(result.license_class) } unless include_restricted
         results = results.select(&admit) if admit
+        # A document declared the same text as one answering on the page
+        # gives way to it (Query::DeclaredTwins; the CLI's plain path).
+        twins = (Query::DeclaredTwins.fold(catalog, results) if plain)
+        results = twins.results if twins
         ordered = precedence && (rank_note.nil? || searcher.phrase_lead)
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
                                                          fulltext: fulltext, limit: offset + limit,
@@ -621,6 +628,7 @@ module Nabu
                                       meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
                                       place_note: place_note, groups: groups, precedence: moved,
                                       date_note: date_note, form_of: form_of, left_out: left_out,
+                                      twin_note: twins && Query::DeclaredTwins.note(twins.folds),
                                       tier: tier_record(tier_scope, searcher, short: results.size < limit,
                                                                               source: source, catalog: catalog,
                                                                               probe: lane_probe(mode, term, near,
@@ -704,7 +712,7 @@ module Nabu
         searcher = Query::Fuzzy.new(catalog: catalog, fulltext: fulltext)
         tier = lane_tier_scope(args, source, catalog, bounded: false)
         lane = { lang: args["lang"], license: license, from: from, to: to, place: place, date_basis: date_basis,
-                 facets: facets.empty? ? nil : facets, source: source }
+                 facets: facets.empty? ? nil : facets, source: source, **held_out_licenses(include_restricted) }
         read = tier_lane_read(tier, Array(searcher.scope), sources)
         results = read[:sources] == [] ? [] : searcher.run(fragment, **lane, **read, limit: limit + 1)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
@@ -758,7 +766,8 @@ module Nabu
         edition_scope = []
         edition_scope = editions.scope(lang: args["lang"], source: source, sources: edition_sources) unless
           edition_sources == []
-        filters = { lang: args["lang"], license: license, source: source, limit: limit + 1 }
+        filters = { lang: args["lang"], license: license, source: source, limit: limit + 1,
+                    **held_out_licenses(include_restricted) }
         lane_missing = nil
         begin
           results = lane_read[:sources] == [] ? [] : searcher.run(query, **filters, **lane_read)
@@ -846,7 +855,7 @@ module Nabu
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         searcher = Query::AnnotationSearch.new(catalog: catalog, fulltext: resolve(@fulltext))
         tier = lane_tier_scope(args, source, catalog, bounded: false)
-        lane = { lang: args["lang"], license: license, source: source }
+        lane = { lang: args["lang"], license: license, source: source, **held_out_licenses(include_restricted) }
         lane_slugs = Array(searcher.scope).map(&:first)
         read = tier_lane_read(tier, lane_slugs, sources)
         results = read[:sources] == [] ? [] : searcher.run(query, **lane, **read, limit: limit + 1)
@@ -888,7 +897,7 @@ module Nabu
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         searcher = Query::GlossSearch.new(catalog: catalog, fulltext: resolve(@fulltext))
         tier = lane_tier_scope(args, source, catalog, bounded: false)
-        lane = { lang: args["lang"], license: license, source: source }
+        lane = { lang: args["lang"], license: license, source: source, **held_out_licenses(include_restricted) }
         lane_slugs = Array(searcher.scope).map(&:first)
         read = tier_lane_read(tier, lane_slugs, sources)
         results = read[:sources] == [] ? [] : searcher.run(gloss, **lane, **read, limit: limit + 1)
@@ -1637,7 +1646,7 @@ module Nabu
 
       def render_search(results, limit:, catalog:, incomplete: nil, rank_note: nil, meter_note: nil,
                         word_grain: nil, word_grain_note: nil, place_note: nil, groups: nil, precedence: false,
-                        date_note: nil, form_of: nil, left_out: nil, tier: nil)
+                        date_note: nil, form_of: nil, left_out: nil, tier: nil, twin_note: nil)
         # P54-4, present-only keys (additive to the frozen shape): word_grain
         # marks a page the Tibetan word-grain filter actually thinned
         # (filtered-out hits are simply absent); word_grain_note mirrors the
@@ -1663,7 +1672,9 @@ module Nabu
                                       coverage: coverage_hint(catalog) }.merge(extra), left_out))
         end
 
-        shown = results.first(limit)
+        # The parallel corpus's file-id titles name the held editions
+        # (Query::HeldTitles).
+        shown = Query::HeldTitles.retitle(catalog, results.first(limit))
         sources = sources_by_urn(catalog, shown.map(&:urn))
         authors = Query::Show.authors_by_passage_urn(catalog, shown.map(&:urn))
         # The page's label facts in one keyed read set (Query::RecordLabels):
@@ -1686,6 +1697,7 @@ module Nabu
         note = "#{note} — #{date_note}" if date_note
         note = "#{note} — #{incomplete}" if incomplete
         note = "#{note} — #{Query::Precedence::SEARCH_NOTE}" if precedence
+        note = "#{note} — #{twin_note}" if twin_note
         note = "#{note} — #{BY_WORK_NOTE}" if groups
         tier_clauses.each { |clause| note = "#{note} — #{clause}" }
         folded = groups.to_a.to_h { |group| [group.hit.urn, group.others.map(&:urn)] }
@@ -1755,6 +1767,7 @@ module Nabu
         return nil unless found.found?
 
         candidates = found.others
+        return { rows: [], clause: Query::FormOf.filtered_lemma_clause(found) } if found.itself_a_lemma?
         return nil if candidates.empty?
 
         rows = candidates.map do |candidate|

@@ -10,3 +10,8 @@
 # seam feeds the sync's mid-rebuild admission (CLI#running_rebuild), so a
 # real rebuild running on the box never refuses the suite's CLI syncs.
 Nabu::CLI.rebuild_preflight_seams = { ps_output: -> { "" }, holders: ->(_paths) { [] } }.freeze
+# The rebuild's stop of the library's own readers never signals a real
+# process and never waits on a terminal key inside the suite.
+Nabu::CLI.reader_stop_seams = {
+  ask: ->(_question) { false }, kill: ->(_signal, _pid) {}, alive: ->(_pid) { false }, sleeper: ->(_seconds) {}
+}.freeze

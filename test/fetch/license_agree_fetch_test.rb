@@ -71,9 +71,9 @@ class LicenseAgreeFetchTest < Minitest::Test
   end
 
   def test_get_matches_the_faraday_connection_signature_zip_fetch_calls
-    # RedirectFollow.attempt calls http.get(url, nil, headers) — the shim
-    # must accept exactly that shape so the ZipFetch choreography rides
-    # unchanged.
+    # The positional shape get(url, nil, headers). RedirectFollow itself
+    # calls its connection in Faraday's block form; the bdcamoes adapter's
+    # AgreeFetch subclass carries that form (pinned in bdcamoes_test).
     stub_agree_page
     stub_zip_post
     response = fetch.get(URL, nil, { "If-Modified-Since" => "yesterday" })

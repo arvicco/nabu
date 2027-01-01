@@ -169,10 +169,52 @@ module Adapters
       })
       Dir.mktmpdir { |dir| adapter.fetch(dir) }
       assert_equal Nabu::Adapters::BdCamoes::ARTIFACT_URL, captured[:url]
-      assert_instance_of Nabu::LicenseAgreeFetch, captured[:http],
-                         "the artifact GET is the agree dance — ZipFetch rides it as its connection"
+      assert_kind_of Nabu::LicenseAgreeFetch, captured[:http],
+                     "the artifact GET is the agree dance — ZipFetch rides it as its connection"
       assert_equal "CC-BY", captured[:http].licence,
                    "the declared grant is the form's recorded licence value, never a guess"
+    end
+
+    # The whole real fetch path, no rig: the agree arm rides the REAL
+    # ZipFetch and the real RedirectFollow, which calls its connection
+    # in the block form (`http.get { |request| request.url(url) … }`).
+    # The agree arm alone takes the url positionally, so this path
+    # raised ArgumentError before any request left the machine.
+    def test_fetch_runs_the_agree_dance_through_the_real_redirect_follower
+      url = Nabu::Adapters::BdCamoes::ARTIFACT_URL
+      page = File.binread(File.join(FIXTURES, "fetch", "licence-agree-page.html"))
+      stub_request(:get, url).to_return(
+        status: 200, body: page,
+        headers: { "Content-Type" => "text/html; charset=utf-8",
+                   "Set-Cookie" => "repository-csrftoken=COOKIETOKEN; Path=/" }
+      )
+      stub_request(:post, url).to_return(status: 200, body: fixture_archive,
+                                         headers: { "Content-Type" => "application/zip" })
+      report = Dir.mktmpdir do |dir|
+        workdir = File.join(dir, "bdcamoes")
+        result = Nabu::Adapters::BdCamoes.new.fetch(workdir)
+        assert_equal 3, Dir[File.join(workdir, "**", "*.xml")].size, "the archive's three works land"
+        result
+      end
+      assert_match(/\A\h{64}\z/, report.sha)
+      assert_requested(:post, url) do |req|
+        URI.decode_www_form(req.body).to_h["licence"] == "CC-BY" &&
+          req.headers["Cookie"].include?("repository-csrftoken=COOKIETOKEN")
+      end
+    end
+
+    # The upstream layout (README: BDCamões_Part_I/resource/*.xml plus
+    # license.pdf) zipped from the checked-in real fixture files.
+    def fixture_archive
+      Dir.mktmpdir("bdcamoes-upstream") do |staging|
+        top = File.join(staging, "BDCamões_Part_I")
+        FileUtils.mkdir_p(top)
+        FileUtils.cp_r(File.join(FIXTURES, "resource"), top)
+        FileUtils.cp(File.join(FIXTURES, "license.pdf"), top)
+        zip = File.join(staging, "archive.zip")
+        Nabu::Shell.run("zip", "-q", "-r", zip, "BDCamões_Part_I", chdir: staging)
+        File.binread(zip)
+      end
     end
 
     def test_probe_is_liveness_only_against_the_record_page

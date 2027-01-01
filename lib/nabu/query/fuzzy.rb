@@ -124,10 +124,12 @@ module Nabu
       # passage's stored loan-code counts, and +date_basis+ (P122-1) on the
       # class of the document's primary dated row, and +exclude_sources+
       # (slugs left out on the catalogue side — the index tier's core read
-      # of a lane holding print sources, TierScope.scoped_read). Raises
+      # of a lane holding print sources, TierScope.scoped_read), and
+      # +exclude_licenses+ (licence classes left out as the page is read).
+      # Raises
       # QueryTooShort below the trigram floor.
       def run(fragment, lang: nil, license: nil, limit: 20, from: nil, to: nil, place: nil, facets: nil,
-              source: nil, sources: nil, loans: nil, date_basis: nil, exclude_sources: nil)
+              source: nil, sources: nil, loans: nil, date_basis: nil, exclude_sources: nil, exclude_licenses: nil)
         @incomplete_hint = nil
         @pattern_note = nil
         pattern = Pattern.fragment(fragment)
@@ -136,7 +138,7 @@ module Nabu
         variants = query_variants(pattern.core)
         filters = { lang: lang, license: license, from: from, to: to, place: place, facets: facets,
                     source: source, sources: sources, loans: loans, date_basis: date_basis,
-                    exclude_sources: exclude_sources }
+                    exclude_sources: exclude_sources, exclude_licenses: exclude_licenses }
         # the completed walk (CatalogJoin#walked_page): a window the
         # filters thin is read on until the page fills or the candidates
         # run out; the fragment's own check counts as a filter

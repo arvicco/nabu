@@ -119,5 +119,19 @@ module Ops
       refute_predicate report, :clean?
       assert_match(/b\.md/, report.findings.first)
     end
+
+    # A reply can land the same day as the sweep: the stamp may carry the
+    # sweep's UTC time, and the row stays a readable, fresh row.
+    def test_a_checked_stamp_with_a_utc_time_reads_as_its_date_and_instant
+      report = check("register.md" => register(row("w-1", "2026-11-05T13:05Z")))
+      assert_predicate report, :clean?
+      Dir.mktmpdir do |dir|
+        File.write(File.join(dir, "register.md"), register(row("w-1", "2026-11-05T13:05Z", "OPEN, asked")))
+        row = Nabu::Ops::WatchListCheck.new(boards_dir: dir, today: TODAY).rows.first
+        assert_equal Date.new(2026, 11, 5), row.checked
+        assert_equal Time.utc(2026, 11, 5, 13, 5), row.checked_at
+        assert_equal "OPEN, asked", row.state
+      end
+    end
   end
 end

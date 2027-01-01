@@ -218,6 +218,23 @@ module UI
       ], tools.calls
     end
 
+    # The exact and whole-word filters refuse a total (as the command line
+    # refuses the pair), so the page's default total does not ride beside
+    # them; a total the caller asks for is passed on and refused honestly.
+    def test_the_search_page_asks_no_default_total_beside_exact_or_word
+      tools = RecordingTools.new
+      server = app(tools: tools)
+      server.call(post("/api/search", { "query" => "geardagum", "exact" => true }))
+      server.call(post("/api/search", { "query" => "geardagum", "word" => true }))
+      server.call(post("/api/search", { "query" => "geardagum", "word" => true, "total" => true }))
+
+      assert_equal [
+        ["nabu_search", { "query" => "geardagum", "exact" => true }],
+        ["nabu_search", { "query" => "geardagum", "word" => true }],
+        ["nabu_search", { "query" => "geardagum", "word" => true, "total" => true }]
+      ], tools.calls
+    end
+
     # The browse routes: a source's documents, and an author's works
     # through the same list tool; a search page pages on and carries its
     # total unless asked not to.

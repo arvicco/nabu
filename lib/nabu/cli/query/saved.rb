@@ -203,8 +203,8 @@ module Nabu
 
       def rerun_report(record)
         config = Nabu::Config.load
-        argv = [record.command, *record.arguments,
-                *saved_set_flags(record.command, record.options.to_h).flatten]
+        argv = Nabu::Query::SavedSet.argv(record.command, record.arguments,
+                                          saved_set_flags(record.command, record.options.to_h))
         output, error, status = rerun_capture(argv)
         unless status.nil? || status.zero?
           raise Thor::Error, "rerun: #{record.command_line} failed on today's library: #{error.strip}"

@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 544, lect.size,
+    assert_equal 545, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -778,7 +778,8 @@ class PosturesTest < Minitest::Test
                  "kabc-bj ADDED — codemap (lzh → zho/lit; the hyangga staged oko by passage): 540→541; " \
                  "madras-lexicon ADDED — identity ta (the Tamil Lexicon, Tamil script): 541→542; " \
                  "antwerp-deeds ADDED — identity dum (the Antwerp aldermen's deeds): 542→543; " \
-                 "middle-dutch-witnesses ADDED — dates (dum and nl by each witness's date): 543→544"
+                 "middle-dutch-witnesses ADDED — dates (dum and nl by each witness's date): 543→544; " \
+                 "ccmh ADDED — identity chu (its source-wide chu/cro override removed): 544→545"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1167,6 +1168,7 @@ class PosturesTest < Minitest::Test
     # madras-lexicon joins identity (bare ta, the Tamil Lexicon in Tamil script): 335→336.
     # antwerp-deeds joins identity (bare dum, the Antwerp aldermen's deeds): 335→336.
     # middle-dutch-witnesses joins dates (dum by 1500, nl staged by its band after): 81→82.
-    assert_equal({ "dates" => 82, "codemap" => 123, "identity" => 338, "pending" => 1 }, by_posture)
+    # ccmh joins identity (chu; its source-wide chu/cro override removed): 338→339.
+    assert_equal({ "dates" => 82, "codemap" => 123, "identity" => 339, "pending" => 1 }, by_posture)
   end
 end
