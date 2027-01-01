@@ -28,11 +28,11 @@ module Adapters
 
     # -- registry ---------------------------------------------------------------
 
-    def test_registry_row_is_the_unwired_attribution_source_on_the_celtic_desk
+    def test_registry_row_is_the_wired_attribution_source_on_the_celtic_desk
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["gloss-vibe"]
       refute_nil entry, "gloss-vibe must be registered in config/sources/"
-      refute entry.wired, "unwired until the first real sync is verified"
+      assert entry.wired, "wired since its first sync of 2027-01-01"
       assert_includes entry.axes, "celtic"
       manifest = entry.adapter_class.manifest
       assert_equal "attribution", manifest.license_class, "the file's CC BY 4.0 → attribution"

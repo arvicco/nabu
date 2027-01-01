@@ -9,7 +9,7 @@ language_codes: 373
 languages: 293
 registry_rows: 861
 corpus_sources: 818
-live_sources: 796
+live_sources: 801
 local_shelves: 5
 feature_modules: 38
 top_languages:
@@ -139,11 +139,11 @@ redistributable_pct: 86
 tiers:
   core:
     label: the core library (everything outside early-modern print)
-    sources: 775
-    documents: 3837646
-    documents_display: '3,837,646'
-    passages: 119564206
-    passages_display: '119,564,206'
+    sources: 780
+    documents: 3838825
+    documents_display: '3,838,825'
+    passages: 119660734
+    passages_display: '119,660,734'
     slugs: []
   print:
     label: printed books of 1500–1800
@@ -174,10 +174,10 @@ tiers:
     - pleias-french-books
     - theatre-classique
     - wellcome
-core_documents: 3837646
-core_documents_display: '3,837,646'
-core_passages: 119564206
-core_passages_display: '119,564,206'
+core_documents: 3838825
+core_documents_display: '3,838,825'
+core_passages: 119660734
+core_passages_display: '119,660,734'
 print_documents: 215567
 print_documents_display: '215,567'
 print_passages: 47208330

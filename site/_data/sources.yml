@@ -2651,6 +2651,18 @@ sources:
     holdings: 1,421 documents / 968,578 passages
     tier: core
     canonical_display: 3.6 GB
+  gloss-vibe:
+    name: Gloss-ViBe — the Vienna Bede (Bernhard Bauer, Graz GAMS)
+    license_class: attribution
+    documents: 13
+    documents_display: '13'
+    passages: 942
+    passages_display: '942'
+    entries: 0
+    entries_display: '0'
+    holdings: 13 documents / 942 passages
+    tier: core
+    canonical_display: 1 MB
   glossga:
     name: Glossarium Græco-Arabicum (BBAW) — the Greek–Arabic translation glossary
     license_class: attribution
@@ -3345,6 +3357,19 @@ sources:
     holdings: 5 documents / 2,536 passages
     tier: core
     canonical_display: 71 MB
+  it-wikisource:
+    name: Italian Wikisource — four Old Italian works (Boccaccio's Decameron · Marco
+      Polo's Milione · Petrarch's Canzoniere · Giacomo da Lentini)
+    license_class: attribution
+    documents: 744
+    documents_display: '744'
+    passages: 2936
+    passages_display: '2,936'
+    entries: 0
+    entries_display: '0'
+    holdings: 744 documents / 2,936 passages
+    tier: core
+    canonical_display: 13 MB
   itant:
     name: Corpus ItAnt — Languages and Cultures of Ancient Italy (PRIN 2017, CNR-ILC/UniFI)
     license_class: nc
@@ -4356,6 +4381,19 @@ sources:
     holdings: 48 documents / 28,643 passages
     tier: core
     canonical_display: 8 MB
+  middle-turkic:
+    name: A database of Middle Turkic documents (Uppsala) — Khwarezmian Turkic and
+      Middle Karaim manuscripts
+    license_class: attribution
+    documents: 14
+    documents_display: '14'
+    passages: 6931
+    passages_display: '6,931'
+    entries: 0
+    entries_display: '0'
+    holdings: 14 documents / 6,931 passages
+    tier: core
+    canonical_display: 34 MB
   mitra-parallel:
     name: MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra,
       v3)
@@ -4927,6 +4965,19 @@ sources:
     holdings: 153 documents / 36,143 passages
     tier: core
     canonical_display: 140 MB
+  or-wikisource:
+    name: Odia Wikisource — the pre-modern works (Sāraḷā Dāsa's Mahābhārata · the
+      Pañcasakhā · Upendra Bhañja and the Middle Odia kāvya)
+    license_class: attribution
+    documents: 207
+    documents_display: '207'
+    passages: 79345
+    passages_display: '79,345'
+    entries: 0
+    entries_display: '0'
+    holdings: 207 documents / 79,345 passages
+    tier: core
+    canonical_display: 28 MB
   oracc:
     name: ORACC — Open Richly Annotated Cuneiform Corpus
     license_class: open
@@ -6395,6 +6446,19 @@ sources:
     holdings: 114 documents / 6,236 passages
     tier: core
     canonical_display: 1 MB
+  tartu-livonian:
+    name: Tartu Ülikooli liivi keele korpus — the University of Tartu Livonian corpus
+      (Norvik, Tuisk 2024)
+    license_class: attribution
+    documents: 201
+    documents_display: '201'
+    passages: 6374
+    passages_display: '6,374'
+    entries: 0
+    entries_display: '0'
+    holdings: 201 documents / 6,374 passages
+    tier: core
+    canonical_display: 12 MB
   te-wikisource:
     name: Telugu Wikisource — the classical cone (kāvya, prabandha, śataka; prints
       to 1930)
@@ -9873,6 +9937,7 @@ shelves:
     - cao
     - bomm
     - ca-wikisource
+    - it-wikisource
     - htromance-french
     - htromance-latin
     - htromance-spain
@@ -9924,11 +9989,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 87084
-    documents_display: '87,084'
-    passages: 17552694
-    passages_display: '17,552,694'
-    size_display: 87,084 / 17,552,694
+    documents: 87828
+    documents_display: '87,828'
+    passages: 17555630
+    passages_display: '17,555,630'
+    size_display: 87,828 / 17,555,630
   papyri:
     sources:
     - papyri-ddbdp
@@ -10000,6 +10065,7 @@ shelves:
   celtic:
     sources:
     - corph
+    - gloss-vibe
     - pomic
     - riig
     - ogham
@@ -10015,11 +10081,11 @@ shelves:
     - celt
     - rhyddiaith
     - bardic
-    documents: 8458
-    documents_display: '8,458'
-    passages: 800289
-    passages_display: '800,289'
-    size_display: 8,458 / 800,289
+    documents: 8471
+    documents_display: '8,471'
+    passages: 801231
+    passages_display: '801,231'
+    size_display: 8,471 / 801,231
   coptic:
     sources:
     - coptic-scriptorium
@@ -10071,15 +10137,16 @@ shelves:
     - prakrit-texts
     - pramana-jaina
     - newar-wikisource
+    - or-wikisource
     - pracalit-htr-gt
     - shabados
     - gu-wikisource
     - te-wikisource
-    documents: 32949
-    documents_display: '32,949'
-    passages: 2435648
-    passages_display: '2,435,648'
-    size_display: 32,949 / 2,435,648
+    documents: 33156
+    documents_display: '33,156'
+    passages: 2514993
+    passages_display: '2,514,993'
+    size_display: 33,156 / 2,514,993
   treebanks:
     sources:
     - proiel
@@ -10208,12 +10275,13 @@ shelves:
     - makhzan
     - ottoman-ocr
     - belgu
+    - middle-turkic
     - zkt-wikisource
-    documents: 730
-    documents_display: '730'
-    passages: 36327
-    passages_display: '36,327'
-    size_display: 730 / 36,327
+    documents: 744
+    documents_display: '744'
+    passages: 43258
+    passages_display: '43,258'
+    size_display: 744 / 43,258
   egyptian:
     sources:
     - aes
@@ -10373,6 +10441,7 @@ shelves:
     - giellalt-corpus
     - agricola
     - liv4ever
+    - tartu-livonian
     - hgds
     - omagyar
     - nytud-uralic
@@ -10383,11 +10452,11 @@ shelves:
     - inel-selkup
     - mordvin-folk-poetry
     - erzya-nt-1821
-    documents: 230402
-    documents_display: '230,402'
-    passages: 6652051
-    passages_display: '6,652,051'
-    size_display: 230,402 / 6,652,051
+    documents: 230603
+    documents_display: '230,603'
+    passages: 6658425
+    passages_display: '6,658,425'
+    size_display: 230,603 / 6,658,425
   chinese:
     sources:
     - kanripo
@@ -10585,15 +10654,15 @@ desks:
     canonical_display: 33 GB
     sync_display: 15 h 5 min
   romance:
-    sources: 78
-    documents: 280992
-    documents_display: '280,992'
-    passages: 18400408
-    passages_display: '18,400,408'
+    sources: 79
+    documents: 281736
+    documents_display: '281,736'
+    passages: 18403344
+    passages_display: '18,403,344'
     entries: 440671
     entries_display: '440,671'
     canonical_display: 22 GB
-    sync_display: 17 h 2 min
+    sync_display: 17 h 18 min
   epigraphy:
     sources: 67
     documents: 1089548
@@ -10625,11 +10694,11 @@ desks:
     canonical_display: 40 GB
     sync_display: 9 h 23 min
   celtic:
-    sources: 40
-    documents: 9102
-    documents_display: '9,102'
-    passages: 1232596
-    passages_display: '1,232,596'
+    sources: 41
+    documents: 9115
+    documents_display: '9,115'
+    passages: 1233538
+    passages_display: '1,233,538'
     entries: 584889
     entries_display: '584,889'
     canonical_display: 4.9 GB
@@ -10655,15 +10724,15 @@ desks:
     canonical_display: 2.3 GB
     sync_display: 17 min
   biblical:
-    sources: 51
-    documents: 11621
-    documents_display: '11,621'
-    passages: 2970907
-    passages_display: '2,970,907'
+    sources: 52
+    documents: 11635
+    documents_display: '11,635'
+    passages: 2977838
+    passages_display: '2,977,838'
     entries: 72169
     entries_display: '72,169'
     canonical_display: 10 GB
-    sync_display: 1 h 51 min
+    sync_display: 3 h 4 min
   hebrew:
     sources: 37
     documents: 42282
@@ -10745,15 +10814,15 @@ desks:
     canonical_display: 21 GB
     sync_display: 1 h 42 min
   indic:
-    sources: 60
-    documents: 81226
-    documents_display: '81,226'
-    passages: 9864960
-    passages_display: '9,864,960'
+    sources: 61
+    documents: 81433
+    documents_display: '81,433'
+    passages: 9944305
+    passages_display: '9,944,305'
     entries: 1328163
     entries_display: '1,328,163'
-    canonical_display: 9.5 GB
-    sync_display: 2 h 36 min
+    canonical_display: 9.6 GB
+    sync_display: 2 h 50 min
   buddhist:
     sources: 22
     documents: 49529
@@ -10815,15 +10884,15 @@ desks:
     canonical_display: 26 GB
     sync_display: 1 h 44 min
   turkic:
-    sources: 15
-    documents: 827
-    documents_display: '827'
-    passages: 453771
-    passages_display: '453,771'
+    sources: 16
+    documents: 841
+    documents_display: '841'
+    passages: 460702
+    passages_display: '460,702'
     entries: 442366
     entries_display: '442,366'
-    canonical_display: 4.0 GB
-    sync_display: 24 min
+    canonical_display: 4.1 GB
+    sync_display: 1 h 38 min
   mongolic:
     sources: 12
     documents: 46
@@ -10855,21 +10924,21 @@ desks:
     canonical_display: 77 MB
     sync_display: 12 min
   baltic:
-    sources: 18
-    documents: 205104
-    documents_display: '205,104'
-    passages: 4801567
-    passages_display: '4,801,567'
+    sources: 19
+    documents: 205305
+    documents_display: '205,305'
+    passages: 4807941
+    passages_display: '4,807,941'
     entries: 723480
     entries_display: '723,480'
     canonical_display: 7.3 GB
     sync_display: 1 h 55 min
   uralic:
-    sources: 60
-    documents: 230545
-    documents_display: '230,545'
-    passages: 7082516
-    passages_display: '7,082,516'
+    sources: 61
+    documents: 230746
+    documents_display: '230,746'
+    passages: 7088890
+    passages_display: '7,088,890'
     entries: 840571
     entries_display: '840,571'
     canonical_display: 9.4 GB

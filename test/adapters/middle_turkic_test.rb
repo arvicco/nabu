@@ -206,11 +206,11 @@ module Adapters
       assert_includes manifest.license, "Károly and Michał Németh"
     end
 
-    def test_registry_row_is_unwired_until_the_first_sync
+    def test_registry_row_is_wired
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["middle-turkic"]
       refute_nil entry
-      refute entry.wired, "wired: false until the first real sync is verified"
+      assert entry.wired, "wired since its first sync of 2027-01-01"
       assert_equal ADAPTER, entry.adapter_class
     end
 

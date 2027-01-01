@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "bardic br-wikisource celt corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gpc gutorglyn kw-wikisource lexlep lexlep-characters lexlep-words llyfr-ancr manx-texts ogham pomic rhyddiaith riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-gau wiktionary-cel-pro wiktionary-cnx wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-ghc wiktionary-gv wiktionary-kw wiktionary-oco wiktionary-pgl wiktionary-recon wiktionary-xce wiktionary-xlp wiktionary-xpi wurzburg-glosses"
+  sources: "bardic br-wikisource celt corph cy-wikisource early-irish-glossaries en-wikisource-macbain fr-wikisource-catholicon gloss-vibe gpc gutorglyn kw-wikisource lexlep lexlep-characters lexlep-words llyfr-ancr manx-texts ogham pomic rhyddiaith riig stgall-priscian transcriboquest-2025 ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-gau wiktionary-cel-pro wiktionary-cnx wiktionary-cy wiktionary-ga wiktionary-gd wiktionary-ghc wiktionary-gv wiktionary-kw wiktionary-oco wiktionary-pgl wiktionary-recon wiktionary-xce wiktionary-xlp wiktionary-xpi wurzburg-glosses"
 ---
 
 # The Celticist — the `celtic` desk
@@ -31,6 +31,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `early-irish-glossaries` | Early Irish Glossaries Database — XML archive (Russell, Moran, Arbuthnot; Zenodo 8262354) | attribution |
 | `en-wikisource-macbain` | English Wikisource — MacBain's Etymological Dictionary of the Gaelic Language (1911) | attribution |
 | `fr-wikisource-catholicon` | French Wikisource — Lagadeuc's Catholicon (1499), Le Men's edition (1867) | attribution |
+| `gloss-vibe` | Gloss-ViBe — the Vienna Bede (Bernhard Bauer, Graz GAMS) | attribution |
 | `gpc` | GPC — Geiriadur Prifysgol Cymru (open subset) | attribution |
 | `gutorglyn` | Gwaith Guto'r Glyn — the poems of Guto'r Glyn, edited text, paraphrase and translation | research_private |
 | `kw-wikisource` | Multilingual Wikisource — the traditional Cornish texts (the Ordinalia, Pascon agan Arluth, Beunans Meriasek, Tregear, the Creacon, the Vocabularium Cornicum, Late Cornish) | attribution |

@@ -28,11 +28,11 @@ module Adapters
 
     # -- registry ---------------------------------------------------------------
 
-    def test_registry_row_is_the_unwired_frozen_attribution_source
+    def test_registry_row_is_the_wired_frozen_attribution_source
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["tartu-livonian"]
       refute_nil entry, "tartu-livonian must be registered in config/sources/"
-      refute entry.wired, "unwired until the first real sync is verified"
+      assert entry.wired, "wired since its first sync of 2027-01-01"
       assert_equal "frozen", entry.sync_policy
       assert_includes entry.axes, "uralic"
       manifest = entry.adapter_class.manifest
