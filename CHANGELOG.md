@@ -606,6 +606,17 @@ Lithuania — in the editors' Latin transcription, folio by folio, with
 the Hebrew verse cues as written. Each manuscript is dated and placed
 from its own description.
 
+Two sources are built and wait for their first sync. `tartu-livonian`,
+the University of Tartu Livonian corpus: Livonian folk texts written
+down 1888–1943 in the editors' phonetic transcription and recordings of
+the last speakers (2000, 2010), East, West and Salaca Livonian, every
+word with its Livonian lemma and Estonian and English meaning (201
+texts). `gloss-vibe`, the Vienna Bede: Bede's De temporum ratione as
+written in a manuscript of about 800, with its Latin glosses and the
+Latin and Old Breton glosses of three other manuscripts on the same
+words; its Old Irish glosses, already held from CorPH, are not loaded
+again, and each chapter names the CorPH sentence that holds them.
+
 Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage
 minted for it — Proto-Indo-Aryan, Proto-Anatolian, Proto-Nuristani,
