@@ -41,7 +41,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 Each field's desk, the languages it holds most of, its main holdings,
 and one command to try first (read from the live catalogue on
-31 December 2026; a desk whose shelves are not synchronized on the
+1 January 2027; a desk whose shelves are not synchronized on the
 machine that publishes this site shows a dash).
 
 | Desk | Languages | Main holdings | Try |

@@ -26,6 +26,7 @@ latin-romance:
   - cao
   - bomm
   - ca-wikisource
+  - it-wikisource
   - htromance-french
   - htromance-latin
   - htromance-spain
@@ -84,7 +85,7 @@ armenian-inscriptions: [armepic, calfa-inscriptions]
 georgian-inscriptions: [ecg]
 classical-armenian: [arak29-bible, matenagirk]
 inscriptions-of-italy: [edr]
-celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries, llyfr-ancr, gutorglyn, celt, rhyddiaith, bardic]
+celtic: [corph, gloss-vibe, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries, llyfr-ancr, gutorglyn, celt, rhyddiaith, bardic]
 coptic: [coptic-scriptorium, kyprianos, paths-colophons, sheneset]
 sanskrit: [gretil, vedaweb, ambuda]
 indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]
@@ -102,6 +103,7 @@ south-asia:
   - prakrit-texts
   - pramana-jaina
   - newar-wikisource
+  - or-wikisource
   - pracalit-htr-gt
   - shabados
   - gu-wikisource
@@ -134,7 +136,7 @@ hebrew-aramaic: [oshb, bhsa, dss, extrabiblical, etcbc-targum, sefaria, iip, dtu
 elephantine: [elephantine]
 arabic-persian: [openiti, ganjoor, diccas, corpus-coranicum, quranic-corpus, corpus-coranicum-manuscripts, corpus-coranicum-variants, tanzil]
 iranian-silk-road: [iedc, skjaervo-khotanese, shkz, perseus-farsilit, cab-corpus, cab-manuscripts, openampd]
-turkic-mongolic: [atmo, altaica-shm, mnc-wikisource, shiratori-shm, mongolic-pd, tr-wikisource, turkic-pd, makhzan, ottoman-ocr, belgu, zkt-wikisource]
+turkic-mongolic: [atmo, altaica-shm, mnc-wikisource, shiratori-shm, mongolic-pd, tr-wikisource, turkic-pd, makhzan, ottoman-ocr, belgu, middle-turkic, zkt-wikisource]
 egyptian: [aes, tla-hf, pnm, drat, meroitic-griffith]
 ethiopic: [betamasaheft-works, traces, theot, betamasaheft-manuscripts]
 pre-roman-italy: [ceipom, itant, open-etruscan, tir, lexlep, isicily, etrulab]
@@ -191,6 +193,7 @@ uralic:
   - giellalt-corpus
   - agricola
   - liv4ever
+  - tartu-livonian
   - hgds
   - omagyar
   - nytud-uralic

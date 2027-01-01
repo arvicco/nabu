@@ -73,7 +73,7 @@ module Nabu
           return
         end
 
-        fresh = RunRequests.new.render(cards, gate: gate, today: @today.call)
+        fresh = @gateway.register_text(cards, gate, today: @today.call)
         written = File.file?(@register) ? File.read(@register, encoding: Encoding::UTF_8) : nil
         return if written && undated(written) == undated(fresh)
 

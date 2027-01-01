@@ -1,0 +1,57 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# Envelopes are the adapter's own on-disk shape around api.php captures —
+# no per-file raw GET URL exists for the envelope form.
+source: it-wikisource
+adapter_test:
+retrieved: "2027-01-01"
+files:
+  - path: pages/1721.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/11397.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/2278.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/60611.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/1713.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/1715.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/525667.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none

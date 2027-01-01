@@ -748,7 +748,8 @@ module Nabu
         # The crawl lanes' last slices, from the crawl ledgers; a lane with
         # no slice on record is counted from its held list, read offline
         # (+listed+: the remaining is the list's ids neither held nor
-        # ledgered). A lane holding no list whose adapter fetches one at
+        # ledgered) — as is a lane whose last slice ran over an empty
+        # census. A lane holding no list whose adapter fetches one at
         # crawl start is +unlisted+ (the start fetches it, then prices it).
         def default_lanes(slug)
           entry = @registry[slug] or return []
@@ -758,7 +759,9 @@ module Nabu
           seeds = Nabu::PacedCrawl.seeds_census?(adapter)
           adapter.paced_crawls(File.join(@config.canonical_dir, slug)).map do |name, engine|
             slice = engine.last_slice
-            slice = {} unless slice.is_a?(Hash)
+            # A slice over an empty census (run before the list was held)
+            # counted no cone: its zero remaining is no record.
+            slice = {} unless slice.is_a?(Hash) && slice["census"] != 0
             lane = { name: name.to_s, remaining: slice.dig("remaining", "after"), elapsed: slice["elapsed"],
                      requests: slice["requests"], delay: engine.spec.delay, answer: engine.spec.answer_seconds }
             lane[:remaining].nil? ? lane.merge(listed_remaining(engine, seeds)) : lane

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madras-lexicon madurai mahan-kosh mitra-parallel mw nabu-data newar-wikisource osbct pali-canon-lemmas paramara polyglotta-tlb pracalit-htr-gt prakrit-lexicons prakrit-texts pramana-jaina pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex tamilex-lexicon te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dra-sdo-pro wiktionary-dv wiktionary-inc-pro wiktionary-kn wiktionary-ml wiktionary-new wiktionary-oty wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madras-lexicon madurai mahan-kosh mitra-parallel mw nabu-data newar-wikisource or-wikisource osbct pali-canon-lemmas paramara polyglotta-tlb pracalit-htr-gt prakrit-lexicons prakrit-texts pramana-jaina pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex tamilex-lexicon te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dra-sdo-pro wiktionary-dv wiktionary-inc-pro wiktionary-kn wiktionary-ml wiktionary-new wiktionary-oty wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -46,6 +46,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `mw` | Monier-Williams — A Sanskrit-English Dictionary (Cologne CDSL) | nc |
 | `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | attribution |
 | `newar-wikisource` | Multilingual Wikisource — Newar manuscripts (Wikisource Loves Manuscript in Nepal) | attribution |
+| `or-wikisource` | Odia Wikisource — the pre-modern works (Sāraḷā Dāsa's Mahābhārata · the Pañcasakhā · Upendra Bhañja and the Middle Odia kāvya) | attribution |
 | `osbct` | Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus (IEBH / BTHAR) | nc |
 | `pali-canon-lemmas` | Pāli canon lemmatized — DPD lemmas on the SuttaCentral Mahāsaṅgīti (module) | nc |
 | `paramara` | Paramāra epigraphy — the Siddham network's Zenodo community (PennGlobal PMR texts) | attribution |

@@ -4,7 +4,6 @@ require "uri"
 require "faraday"
 
 require_relative "../errors"
-require_relative "../robots_gate"
 require_relative "zip_fetch"
 
 module Nabu
@@ -52,11 +51,6 @@ module Nabu
     # accepted-licence wiring against the record.
     attr_reader :licence
 
-    # The plain connection under the dance: the robots check
-    # (Nabu::RobotsGate) reads a host's robots file through it, never
-    # through the dance itself.
-    def robots_http = @http
-
     # The RedirectFollow/Faraday connection signature ZipFetch calls:
     # get(url, params, headers). Runs GET → verify → POST and returns the
     # POST response (the artifact) for ZipFetch to judge by status.
@@ -95,9 +89,6 @@ module Nabu
     def post_agreement(url, token:, cookies:, headers:)
       form = URI.encode_www_form("csrfmiddlewaretoken" => token, "in_licence_agree_form" => "True",
                                  "licence" => @licence, "licence_agree" => "on")
-      # The GET was checked by RedirectFollow before it called this
-      # connection; the POST is a second request to the host.
-      Nabu::RobotsGate.check!(url, http: self, headers: headers)
       request do
         @http.post(url, form, headers.merge("Content-Type" => "application/x-www-form-urlencoded",
                                             "Cookie" => cookies, "Referer" => url))

@@ -63,24 +63,34 @@ module Ops
       202 ruby bin/nabu rebuild --incremental
       303 ruby bin/nabu rebuild --dry-run
       404 ruby bin/nabu sync perseus --parse-only
+      505 git commit -m Hold commits while nabu rebuild runs
+      606 /bin/zsh -c git commit -m "nabu rebuild --incremental, held"
+      707 /usr/bin/ruby /repo/bin/nabu rebuild
+      808 bundle exec nabu rebuild --incremental
     PS
 
-    def test_rebuild_processes_skip_dry_runs_and_other_commands
-      assert_equal [[202, "ruby bin/nabu rebuild --incremental"]], H.rebuild_processes(PS)
+    # The process, never the text: a commit whose message names the
+    # command (its own git and shell processes carry the words) is no
+    # rebuild; dry runs and other commands are none either.
+    def test_rebuild_processes_are_nabu_rebuild_invocations_only
+      assert_equal [202, 707, 808], H.rebuild_processes(PS).map(&:first)
     end
 
-    def hold(staged, cwd: "/repo")
+    # The hold set is the fingerprint's own stamp-time list.
+    HOLD = Nabu::DerivationFingerprint.stamp_time_paths
+
+    def hold(staged, cwd: "/repo", hold_paths: -> { HOLD })
       Dir.mktmpdir do |dir|
         top = File.join(dir, "repo")
         FileUtils.mkdir_p(File.join(top, "sub"))
         where = cwd && File.join(dir, cwd.delete_prefix("/"))
         FileUtils.mkdir_p(where) if where
         return H.rebuild_hold(staged: staged, processes: H.rebuild_processes(PS),
-                              toplevel: top, cwd_of: ->(_pid) { where })
+                              toplevel: top, cwd_of: ->(_pid) { where }, hold_paths: hold_paths)
       end
     end
 
-    def test_a_shared_core_commit_during_a_rebuild_of_this_checkout_is_held
+    def test_a_stamp_time_file_commit_during_a_rebuild_of_this_checkout_is_held
       message = hold(["docs/a.md", "lib/nabu/store/indexer.rb"])
       assert_match(/HOLD/, message)
       assert_match(/pid 202/, message)
@@ -89,13 +99,31 @@ module Ops
       assert_match(/stamp/, message, "the refusal says WHY")
     end
 
-    def test_adapters_and_migrations_are_core_too
-      refute_nil hold(["lib/nabu/adapters/perseus.rb"])
-      refute_nil hold(["db/migrate/048_x.rb"])
+    def test_migrations_fold_modules_builders_and_config_data_are_held
+      ["db/migrate/048_x.rb", "lib/nabu/jpn.rb", "lib/nabu/store/timeline_builder/cdli_dates.rb",
+       "config/kind_map.yml", "config/mw_sigla.yml", "lib/nabu/normalize.rb"].each do |path|
+        refute_nil hold([path]), path
+      end
     end
 
-    def test_non_core_commits_pass_during_a_rebuild
-      assert_nil hold(["docs/a.md", "test/foo_test.rb", "config/kind_map.yml"])
+    # The run pinned every source's code identity at its start
+    # (DerivationFingerprint#warm): a commit to the shared core or an
+    # adapter stales no stamp the run mints, so it is not held.
+    def test_code_pinned_at_run_start_is_not_held
+      assert_nil hold(["lib/nabu/adapters/perseus.rb", "lib/nabu/store/loader.rb", "lib/nabu/cli.rb",
+                       "docs/a.md", "test/foo_test.rb"])
+    end
+
+    # When the fingerprint cannot be read (a broken checkout), every
+    # lib/nabu and db/migrate path holds, as before.
+    def test_an_unreadable_hold_set_holds_broadly
+      refute_nil hold(["lib/nabu/adapters/perseus.rb"], hold_paths: -> {})
+      assert_nil hold(["docs/a.md"], hold_paths: -> {})
+    end
+
+    def test_the_hook_reads_the_hold_set_from_the_checkout
+      assert_equal HOLD, H.stamp_time_paths(ROOT)
+      assert_nil H.stamp_time_paths("/nonexistent-checkout")
     end
 
     def test_a_rebuild_of_another_checkout_does_not_hold_this_one
@@ -106,8 +134,11 @@ module Ops
       refute_nil hold(["lib/nabu/store/indexer.rb"], cwd: nil)
     end
 
+    # The hold set is read only while a rebuild runs: every other commit
+    # pays nothing for it.
     def test_no_rebuild_no_hold
-      assert_nil H.rebuild_hold(staged: ["lib/nabu/cli.rb"], processes: [], toplevel: "/r", cwd_of: ->(_) {})
+      assert_nil H.rebuild_hold(staged: ["lib/nabu/jpn.rb"], processes: [], toplevel: "/r", cwd_of: ->(_) {},
+                                hold_paths: -> { raise "read only while a rebuild runs" })
     end
 
     # -- (b2) exit-code discipline in staged shell content ----------------------
@@ -557,9 +588,12 @@ module Ops
         FileUtils.mkdir_p(File.join(repo, "lib/nabu/store"))
         File.write(File.join(repo, "lib/nabu/store/x.rb"), "# x\n")
         git!(repo, "add", "-A")
-        # A stand-in process whose command line reads as a rebuild, running
-        # from the scratch checkout.
-        pid = Process.spawn("ruby", "-e", "sleep 30", "--", "nabu", "rebuild", chdir: repo)
+        # A stand-in process that IS `ruby bin/nabu rebuild`, running from
+        # the scratch checkout (whose lib/ holds no fingerprint: the broad
+        # fallback holds).
+        FileUtils.mkdir_p(File.join(repo, "bin"))
+        File.write(File.join(repo, "bin", "nabu"), "sleep 30\n")
+        pid = Process.spawn("ruby", "bin/nabu", "rebuild", chdir: repo)
         begin
           ok, out = git!(repo, "commit", "-q", "-m", "Touch the core")
           refute ok, "a core commit under a live rebuild must hold"

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: uralic
   origin: generated
-  sources: "agricola digar-corpora erab erzya-nt-1821 giellalt-corpus giellalt-dicts hgds inel-enets inel-kamas inel-nenets inel-nganasan inel-selkup liv4ever mordvin-folk-poetry nytud-uralic omagyar paasonen-mw skvr ud uralex vakk vks vnsk westoldturkic wiktionary-chm-pro wiktionary-et wiktionary-hu wiktionary-izh wiktionary-kca-pro wiktionary-koi wiktionary-kpv wiktionary-krl wiktionary-lud wiktionary-mdf wiktionary-mhr wiktionary-mns-cen wiktionary-mns-nor wiktionary-mns-pro wiktionary-mrj wiktionary-myv wiktionary-nio wiktionary-olo wiktionary-se wiktionary-sel-pro wiktionary-sjd wiktionary-sje wiktionary-sju wiktionary-sma wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-mdv-pro wiktionary-urj-pro wiktionary-vep wiktionary-vot wiktionary-vro wiktionary-yrk-tun"
+  sources: "agricola digar-corpora erab erzya-nt-1821 giellalt-corpus giellalt-dicts hgds inel-enets inel-kamas inel-nenets inel-nganasan inel-selkup liv4ever mordvin-folk-poetry nytud-uralic omagyar paasonen-mw skvr tartu-livonian ud uralex vakk vks vnsk westoldturkic wiktionary-chm-pro wiktionary-et wiktionary-hu wiktionary-izh wiktionary-kca-pro wiktionary-koi wiktionary-kpv wiktionary-krl wiktionary-lud wiktionary-mdf wiktionary-mhr wiktionary-mns-cen wiktionary-mns-nor wiktionary-mns-pro wiktionary-mrj wiktionary-myv wiktionary-nio wiktionary-olo wiktionary-se wiktionary-sel-pro wiktionary-sjd wiktionary-sje wiktionary-sju wiktionary-sma wiktionary-smi-pro wiktionary-smj wiktionary-smn wiktionary-sms wiktionary-udm wiktionary-urj-fin-pro wiktionary-urj-mdv-pro wiktionary-urj-pro wiktionary-vep wiktionary-vot wiktionary-vro wiktionary-yrk-tun"
 ---
 
 # The Uralicist — the `uralic` desk
@@ -41,6 +41,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `omagyar` | Ómagyar korpusz — the Old Hungarian minor texts, medieval letters and Middle Hungarian New Testaments (MGTSZ, Research Institute for Linguistics) | attribution |
 | `paasonen-mw` | H. Paasonens Mordwinisches Wörterbuch (EMERALD XML) | attribution |
 | `skvr` | SKVR — Suomen Kansan Vanhat Runot (the Old Poems of the Finnish People) | attribution |
+| `tartu-livonian` | Tartu Ülikooli liivi keele korpus — the University of Tartu Livonian corpus (Norvik, Tuisk 2024) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |
 | `uralex` | UraLex — Uralic basic vocabulary with cognate and loanword information (lexibank/uralex CLDF v2.0) | attribution |
 | `vakk` | VAKK — Vana kirjakeele korpus, the Corpus of Old Written Estonian (University of Tartu) | nc |

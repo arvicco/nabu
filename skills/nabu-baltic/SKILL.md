@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: baltic
   origin: generated
-  sources: "agricola digar-corpora erab giellalt-dicts liv4ever senie skvr vakk vks vnsk wiktionary-et wiktionary-izh wiktionary-krl wiktionary-lud wiktionary-olo wiktionary-vep wiktionary-vot wiktionary-vro"
+  sources: "agricola digar-corpora erab giellalt-dicts liv4ever senie skvr tartu-livonian vakk vks vnsk wiktionary-et wiktionary-izh wiktionary-krl wiktionary-lud wiktionary-olo wiktionary-vep wiktionary-vot wiktionary-vro"
 ---
 
 # The Balticist — the `baltic` desk
@@ -30,6 +30,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `liv4ever` | liv4ever — the Livonian parallel corpus (tartuNLP) | nc |
 | `senie` | SENIE — the Corpus of Early Written Latvian (AiLab IMCS UL / Latvian Language Institute, University of Latvia) | attribution |
 | `skvr` | SKVR — Suomen Kansan Vanhat Runot (the Old Poems of the Finnish People) | attribution |
+| `tartu-livonian` | Tartu Ülikooli liivi keele korpus — the University of Tartu Livonian corpus (Norvik, Tuisk 2024) | attribution |
 | `vakk` | VAKK — Vana kirjakeele korpus, the Corpus of Old Written Estonian (University of Tartu) | nc |
 | `vks` | VKS — Vanhan kirjasuomen korpus, the Corpus of Old Literary Finnish (Kotus, via Kielipankki Korp) | attribution |
 | `vnsk` | VNSK — Varhaisnykysuomen korpus, the Corpus of Early Modern Finnish (Kotus, via Kielipankki Korp) | attribution |

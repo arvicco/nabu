@@ -13,12 +13,12 @@ module Nabu
     #   pre-commit  (a) conflict markers in STAGED content (the three
     #                   marker strings, line-anchored — a lone `=======`
     #                   survives a sweep that only looks for `<<<<<<<`);
-    #               (b) the mid-rebuild hold: a commit touching the shared
-    #                   derivation core (lib/nabu/**, db/migrate/**) while a
-    #                   `nabu rebuild` runs FROM THIS CHECKOUT is refused —
-    #                   the run stamps derivation fingerprints from the bytes
-    #                   on disk hours after it loaded its code, so a mid-run
-    #                   commit stales (or falsifies) every stamp it mints;
+    #               (b) the mid-rebuild hold: a commit touching a file the
+    #                   run reads at STAMP time (the fingerprint's own
+    #                   stamp_time_paths: migrations, fold modules, config
+    #                   data, builder and index code) while a `nabu rebuild`
+    #                   runs FROM THIS CHECKOUT is refused — the stamp would
+    #                   name bytes the run never read;
     #               (d) the committer-timezone guard: a non-UTC offset
     #                   stamps the committer's timezone into public history
     #                   (owner rule 2026-11-03) — refused with the TZ=UTC
@@ -66,14 +66,19 @@ module Nabu
       MARKER_EXEMPT = %r{\A(?:test/fixtures/|local/)}
       MARKER_LINE = /\A(?:<{7}(?:\s|\z)|={7}\s*\z|>{7}(?:\s|\z))/
 
-      # The shared derivation core a live rebuild digests at stamp time
-      # (DerivationFingerprint): every lib/nabu file, adapters included —
-      # a mid-run adapter commit mints a stamp naming code the run never
-      # loaded — plus the schema.
-      HOLD_PATHS = %r{\A(?:lib/nabu/|db/migrate/)}
+      # What a live rebuild holds: the files it reads at STAMP time, read
+      # from the checkout's own DerivationFingerprint.stamp_time_paths (one
+      # source of truth — the code identity of every source is pinned at
+      # run start, so the shared core and the adapters are not among them).
+      # When the fingerprint cannot be read, every lib/nabu and db/migrate
+      # path holds (this broad fallback).
+      FALLBACK_HOLD = %r{\A(?:lib/nabu/|db/migrate/)}
 
-      # A running full or incremental rebuild; a dry run reads only.
-      REBUILD_COMMAND = %r{(?:\A|[\s/])nabu\s+rebuild\b}
+      # A running full or incremental rebuild, matched on the PROCESS: the
+      # command's words up to `nabu rebuild` are an interpreter and its
+      # options (ruby, bundle exec, env settings), so a commit or a shell
+      # whose arguments merely name the command is none. A dry run reads only.
+      LAUNCHER = %r{\A(?:(?:.*/)?(?:ruby[\d.]*|bundle|env)|exec|-\S*|\w+=\S*)\z}
       DRY_RUN = /--dry-run\b/
 
       # [pattern, reason]. Attribution: the project's commits carry no AI
@@ -262,7 +267,7 @@ module Nabu
         rows = ps_output.each_line.map do |line|
           pid, command = line.strip.split(/\s+/, 2)
           next unless command && pid.to_i.positive?
-          next unless command.match?(REBUILD_COMMAND) && !command.match?(DRY_RUN)
+          next unless rebuild_command?(command) && !command.match?(DRY_RUN)
           next if pid.to_i == Process.pid
 
           [pid.to_i, command]
@@ -275,28 +280,54 @@ module Nabu
       # conservatively); a rebuild running from ANOTHER checkout (the main
       # tree, while this commit lands in a lane worktree) cannot be staled
       # by bytes it never reads.
-      def rebuild_hold(staged:, processes:, toplevel:, cwd_of:)
-        core = staged.grep(HOLD_PATHS)
-        return nil if core.empty?
-
+      def rebuild_hold(staged:, processes:, toplevel:, cwd_of:, hold_paths: -> { stamp_time_paths(toplevel) })
         holders = processes.select do |pid, _command|
           cwd = cwd_of.call(pid)
           cwd.nil? || same_tree?(cwd, toplevel)
         end
         return nil if holders.empty?
 
+        core = held(staged, hold_paths.call)
+        return nil if core.empty?
+
         pid, command = holders.first
         shown = core.first(5)
         shown << "+#{core.size - 5} more" if core.size > 5
         <<~MSG
           pre-commit: HOLD — a rebuild is running from this checkout (pid #{pid}: #{command[0, 80]}).
-            Staged shared-core paths: #{shown.join(', ')}
-            Why: the rebuild stamps derivation fingerprints from the bytes on disk at
-            mint time, hours after it loaded its code — a commit now stales (or
-            falsifies) every stamp it mints, and the next incremental replays the
-            whole library. Leave the work staged; commit once pid #{pid} exits.
+            Staged paths the run reads at stamp time: #{shown.join(', ')}
+            Why: the rebuild reads these when it stamps, hours after it loaded its
+            code — a commit now makes a stamp name bytes the run never read.
+            Leave the work staged; commit once pid #{pid} exits.
             #{OVERRIDE}
         MSG
+      end
+
+      # Is +command+ `nabu rebuild`, launched directly or through its
+      # interpreter? (Words before it: LAUNCHER only.)
+      def rebuild_command?(command)
+        words = command.split
+        at = words.each_index.find { |index| File.basename(words[index]) == "nabu" && words[index + 1] == "rebuild" }
+        !at.nil? && words.first(at).all? { |word| word.match?(LAUNCHER) }
+      end
+
+      # The staged paths a rebuild holds: those +paths+ (repo-relative;
+      # a trailing "/" a directory) names, or FALLBACK_HOLD's when nil.
+      def held(staged, paths)
+        return staged.grep(FALLBACK_HOLD) if paths.nil?
+
+        staged.select { |path| paths.any? { |hold| hold.end_with?("/") ? path.start_with?(hold) : path == hold } }
+      end
+
+      # The checkout's own stamp-time list (DerivationFingerprint), or nil
+      # when it cannot be read. Loaded only while a rebuild runs.
+      def stamp_time_paths(toplevel)
+        lib = File.join(toplevel, "lib", "nabu")
+        require File.join(lib, "errors")
+        require File.join(lib, "derivation_fingerprint")
+        Nabu::DerivationFingerprint.stamp_time_paths
+      rescue LoadError, NameError, SystemCallError
+        nil
       end
 
       def same_tree?(cwd, toplevel)

@@ -151,9 +151,30 @@ module Nabu
       # explicit years span min..max; a century ("XIII век", "12 век")
       # bands its hundred years. Nothing stated → no band.
       def composition_band(wikitext)
-        raw = header_field(wikitext, "ДАТАСОЗДАНИЯ")
+        stated_band(wikitext, "ДАТАСОЗДАНИЯ") || manuscript_age_band(wikitext)
+      end
+
+      # const: the last year a page's ДАТАПУБЛИКАЦИИ is read as the text's own
+      # date. Printing in Muscovy begins in 1564 and such pages are keyed from
+      # manuscripts well after it; a later "publication" is an edition's.
+      LAST_MANUSCRIPT_AGE_YEAR = 1700
+
+      # A page that leaves ДАТАСОЗДАНИЯ empty and states a manuscript-age date
+      # under ДАТАПУБЛИКАЦИИ ("1480-е годы (XV век)") is dated by it.
+      def manuscript_age_band(wikitext)
+        band = stated_band(wikitext, "ДАТАПУБЛИКАЦИИ")
+        band if band && band["not_after"] <= LAST_MANUSCRIPT_AGE_YEAR
+      end
+
+      def stated_band(wikitext, field)
+        raw = header_field(wikitext, field)
         raw = display_text(raw) if raw
         return nil if raw.nil? || raw.empty?
+
+        if (decade = raw[/(?<!\d)(\d{3,4})-е\b/, 1])
+          first = Integer(decade, 10)
+          return { "not_before" => first, "not_after" => first + 9, "raw" => Nabu::Normalize.nfc(raw) }
+        end
 
         years = raw.scan(YEAR).flatten.map { |year| Integer(year, 10) }
         unless years.empty?

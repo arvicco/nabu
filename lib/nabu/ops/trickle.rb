@@ -52,7 +52,7 @@ module Nabu
     # (`bin/nabu sync <slug> --parse-only` while a trickle runs: it holds
     # the source's FetchLock for its whole life, so a fetching sync of the
     # same source fails fast instead of doubling the request rate against
-    # upstream's robots rule, while --parse-only never takes that lock). A
+    # upstream's declared pace, while --parse-only never takes that lock). A
     # carded run that ends while its source's unloaded backlog stands (the
     # disk holds more than is loaded, whatever this run added) writes a
     # QUEUED load card

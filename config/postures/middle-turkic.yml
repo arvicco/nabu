@@ -1,0 +1,26 @@
+sources:
+  middle-turkic:
+    kind: {posture: pending, note: "candidate: a config/kind_map.yml metadata fold on the manuscript
+        summary — the twelve Karaim Bible manuscripts scripture, K1057 (the Falnama) divination,
+        ONUk (the Oguzname in couplets) literary/narrative; held back because kind_map.yml is
+        digested by the builders"}
+    lect: {posture: pending, note: "candidate: kdr:mid, Middle Karaim, for the twelve Karaim
+        manuscripts (1648 to the early twentieth century) — the stage the database and the field
+        name, not yet minted in nabu-lects (the registry's kdr note records it as a future stage);
+        until it merges the passages carry the bare kdr anchor from upstream's own ISO code. The two
+        Khwarezmian manuscripts are zkh, upstream's ISO code on an existing anchor; the variety label
+        (Eastern, North-Western, South-Western Karaim) rides as metadata variety; passages wholly in
+        Hebrew letters are heb"}
+    dating: {posture: partial, note: "13 of 14 manuscripts dated from the Description tab's Date of
+        Copying, the main hand's (no folio qualifier, else the widest folio range): years (1814,
+        1841), an A.D. year (ADub.III.73: 5480 A.M. / 1720 A.D.), a range (JSul.III.02: after 1648,
+        before 1687), around 1362 (K1057), century bands (18th century; mid-19th; second half of the
+        19th; 19th/20th) — :structured lane, no class (the copying date). ONUk's date of copying is
+        Unknown upstream and is not dated"}
+    places: {posture: named, note: "the Place of Copying of the same main hand as orig_place
+        (Crimea, Halych, Lutsk, Kukizów, Gözleve (Eupatoria), Panevėžys (?)); K1057 and ONUk say
+        Unknown and name none. The present repository and its city ride as repository/settlement"}
+    script: {posture: mixed, note: "the editors' Latin transcription of Arabic-script (K1057, ONUk)
+        and Hebrew-script (the Karaim) manuscripts; the Hebrew headings, incipits, colophons and
+        verse cues stay in Hebrew letters inside the passages; the manuscript's own script rides as
+        ms_script / ms_script_type"}

@@ -222,6 +222,10 @@ licence), and every screen prints the equivalent `nabu` command.
   "Of Mans First Disobedience" --tier print` in 1.5 s (3.0 s), "the
   quality of mercy is not strained" in 1.7 s of ranking where it took
   5.9 s. The order is the index's, score for score.
+  A word with a spelling variant (v/u, j/i) or an apostrophe no longer
+  sends the search back to the slow rank: "Voi ch'ascoltate in rime
+  sparse il suono" answers in 1.0 s (5.7 s), "Gloria in excelsis Deo et
+  in terra pax hominibus bonae voluntatis" in 1.3 s (11.8 s).
 - **A text held twice answers a search once.** The Classical Tibetan
   treebank re-holds four SOAS Tibetan texts at sentence grain, and seven
   texts of the parsed Old and Middle French corpus stand on the same
@@ -575,11 +579,46 @@ keeps one entry per spelling (107,450 entries; homographs beyond the one
 kept are absent), its Tamil headwords also reached by the Lexicon's own
 transliteration (`define kōṇ`).
 
+Four Old Italian works from Italian Wikisource (`it-wikisource`): Boccaccio's Decameron in Massera's edition of 1927,
+Marco Polo's Milione in its Tuscan version, Petrarch's Canzoniere and
+the poems of Giacomo da Lentini — 744 pages, each dated by its work's
+composition.
+
 The Cherokee New Testament of 1860 in Sequoyah's syllabary (`cherokee-nt`,
 27 books, 7,957 verses from getBible) is the first Cherokee text and
 the first syllabary in the library. A syllabary word is found whichever
 case it is typed in (the old Cherokee letters, which Unicode now treats
 as capitals, or the small letters).
+
+The Coptic Old Testament in its manuscripts (`coptot`, not yet fetched):
+the Göttingen Academy's Digital Edition of the Coptic Old Testament
+transcribes each witness page by page and verse by verse — the Sahidic
+codices and fragments above all, with Bohairic, Akhmimic, Lycopolitan,
+Mesokemic and Fayyumic ones — under CC BY-SA 4.0. Each manuscript is one
+document (`urn:nabu:coptot:sa-6:ps.1.1`), dated by the room's catalogue
+and tagged with its dialect; the room's editorial reading texts are left
+out, since the Sahidic one is already held through Coptic Scriptorium.
+
+The Uppsala database of Middle Turkic documents (`middle-turkic`;
+László Károly and Michał Németh, eds; CC BY 4.0) brings the first
+Khwarezmian Turkic and Karaim texts: the fortune-telling book K1057
+(copied around 1362) and the Uzunköprü Oguzname, and twelve Karaim Bible
+manuscripts in Hebrew script, from the Crimean JSul.III.02 (1648–1687)
+to 19th- and early 20th-century copies from Halych, Lutsk, Crimea and
+Lithuania — in the editors' Latin transcription, folio by folio, with
+the Hebrew verse cues as written. Each manuscript is dated and placed
+from its own description.
+
+`tartu-livonian`,
+the University of Tartu Livonian corpus: Livonian folk texts written
+down 1888–1943 in the editors' phonetic transcription and recordings of
+the last speakers (2000, 2010), East, West and Salaca Livonian, every
+word with its Livonian lemma and Estonian and English meaning (201
+texts). `gloss-vibe`, the Vienna Bede: Bede's De temporum ratione as
+written in a manuscript of about 800, with its Latin glosses and the
+Latin and Old Breton glosses of three other manuscripts on the same
+words; its Old Irish glosses, already held from CorPH, are not loaded
+again, and each chapter names the CorPH sentence that holds them.
 
 Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage
@@ -613,6 +652,22 @@ held only that way; the assistant's `language` tool carries the same
 rows (`holdings.inside`, `passages_inside`).
 
 ### Running a library
+
+- An edit to a file that cannot shape a stored row no longer marks the
+  library for replay. The code a source's stamp depends on is computed
+  from what the rebuild and that source's adapter actually reach (116
+  shared files, down from 288), a per-source registry row (lemma keys,
+  translation keys) counts for its source alone, and a migration that
+  only adds a builder table moves no stamp. `rake stamps:rebless_by_diff`
+  re-stamps every source whose row-shaping code is unchanged, keeps each
+  stamp's time, and re-stamps the index and builder marks by the same
+  proof.
+- The hold on commits during a rebuild covers only the files the rebuild
+  reads when it stamps, and it looks for the rebuild's process, not for
+  the word in a commit message.
+- The Münster New Testament manuscript room is no longer suspended: its
+  crawl runs at the host's 10 s pace. A crawl whose last slice counted
+  an empty list is priced from the list.
 
 - **A rebuild projects the machine-made lemmas itself.** `nabu rebuild`
   ends by projecting every language on the local-lemmas shelf (today

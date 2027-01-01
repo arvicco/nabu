@@ -1,0 +1,25 @@
+tartu-livonian:
+  adapter: Nabu::Adapters::TartuLivonian
+  adopted: "2027-01-01"
+  text_quality: edited   # published collections in their editors' phonetic transcription and transcribed recordings, every word annotated by hand
+  # uralic + baltic: the Livonian of the Courland coast and the Salaca valley
+  # (the liv4ever desk placement).
+  axes: [baltic, uralic]
+  wired: true
+  sync_policy: frozen   # a DataDOI dataset version is immutable; a new version is a re-pin
+  # The University of Tartu Livonian corpus (Miina Norvik, Tuuli Tuisk,
+  # 2024; DataDOI doi:10.23673/RE-473): Livonian texts from Setälä's
+  # "Näytteitä liivin kielestä" (1953; written down 1888 and 1912),
+  # Kettunen's "Untersuchung über die livische Sprache" (1925; recorded
+  # 1920–1925) and Mägiste's "Liiviläisiä tekstejä" (1964; recorded 1943),
+  # and three transcribed recordings of 2000 and 2010 — East, West and
+  # Salaca Livonian, every word with lemma, Estonian and English meaning,
+  # part of speech and form. Document = text, passage = sentence, the words
+  # ride as tokens. FETCH: one ZipFetch of morf_liv_korpus.zip (1.6 MB),
+  # sha256-pinned. EXPECT at first sync (dry parse of the pin, 2026-12-31):
+  # 201 documents / 6,374 passages (liv 6,117 · und 257 editors' apparatus
+  # lines), 119,279 tokens; 36 blank upstream sentences named on their
+  # documents; 0 skipped by rule. Licence: the dataset record's "CC BY 4.0"
+  # → attribution.
+  tier: core
+  tier_reason: "record: Livonian folk texts written down 1888–1943 and recordings of the last speakers, 2000–2010"

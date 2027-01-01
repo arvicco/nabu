@@ -12,9 +12,12 @@ module Nabu
     # The components, each read from DerivationFingerprint (never a copy
     # of its lists):
     #
-    #   shared_core          every lib/nabu file the formula does not exclude
-    #                        — moves every source's parser digest
+    #   shared_core          the lib/nabu files the full rebuild's code reaches
+    #                        (the derivation graph) — moves every source's
+    #                        parser digest
     #   migration            db/migrate/ — the schema level of every stamp
+    #                        (a BUILDER_MIGRATIONS one adds builder tables
+    #                        only and is in no stamp)
     #   fold_rules           normalize.rb — every source's fold digest
     #   alignments           the alignment table — inside the shared core
     #   index                the fulltext-index core — re-derives the index
@@ -27,6 +30,8 @@ module Nabu
     #   fold_module          hani/jpn/xct — the sources of the languages named
     #   adapter              lib/nabu/adapters — the sources whose closure
     #                        reads it
+    #   source_core          a core file only some adapters reach — the
+    #                        sources whose closure reaches it
     #   config_data          config files a parser reads — those sources
     #   registry_entry       config/sources/<slug>.yml — that source's flags
     #
@@ -42,7 +47,7 @@ module Nabu
       end
 
       WHOLE = %i[shared_core migration fold_rules alignments index fingerprint_formula].freeze
-      ORDER = (WHOLE + %i[builders fold_module adapter config_data registry_entry]).freeze
+      ORDER = (WHOLE + %i[builders fold_module adapter source_core source_row config_data registry_entry]).freeze
       LABELS = {
         shared_core: "shared core — every source's stamp", migration: "migration — every source's stamp",
         fold_rules: "fold rules — every source's stamp", alignments: "alignment table — every source's stamp",
@@ -50,6 +55,8 @@ module Nabu
         fingerprint_formula: "the fingerprint's own formula — may move every stamp",
         builders: "builders — the builder pass re-runs; no source stamp",
         fold_module: "fold module — the sources of its languages", adapter: "adapter — the sources reading it",
+        source_core: "core file some adapters reach — the sources reading it",
+        source_row: "per-source table rows only — those sources",
         config_data: "parser config data — the sources reading it",
         registry_entry: "registry entry — that source's flags"
       }.freeze
@@ -73,8 +80,9 @@ module Nabu
       def digest_files
         lib = ->(abs) { "#{LIB}#{abs.delete_prefix("#{F::LIB_DIR}/")}" }
         {
-          shared_core: Dir[File.join(F::LIB_DIR, "**", "*.rb")].reject { |abs| excluded?(abs) }.map(&lib),
-          migration: Dir[File.join(Store::MIGRATIONS_DIR, "*.rb")].map { |abs| relative(abs) },
+          shared_core: formula.shared_core_files.map(&lib),
+          migration: Dir[File.join(Store::MIGRATIONS_DIR, "*.rb")].reject { |abs| builder_migration?(abs) }
+                                                                  .map { |abs| relative(abs) },
           fold_rules: [lib.call(F::FOLD_RULES_PATH)],
           alignments: [@alignments],
           index: F.index_files.map(&lib),
@@ -82,6 +90,7 @@ module Nabu
           builders: F.builder_files.map(&lib) + F.builder_config_files,
           fold_module: F::FOLD_MODULE_PATHS.values.map(&lib),
           adapter: Dir[File.join(F::ADAPTERS_DIR, "*.rb")].map(&lib),
+          source_core: formula.source_core_files.map(&lib),
           config_data: F::CONFIG_DATA_READERS.values.flatten,
           registry_entry: Dir[File.join(F::PROJECT_DIR, SOURCES_DIR, "*.yml")].map { |abs| relative(abs) }
         }.transform_values { |paths| paths.uniq.sort }
@@ -96,12 +105,13 @@ module Nabu
         if rel == fingerprint_rel then add.call(:fingerprint_formula)
         elsif abs == F::FOLD_RULES_PATH then add.call(:fold_rules)
         elsif (name = F::FOLD_MODULE_PATHS.key(abs)) then add.call(:fold_module, fold_languages(name))
-        elsif abs&.end_with?(".rb") && !excluded?(abs) then add.call(:shared_core)
+        elsif abs && formula.shared_core_files.include?(abs) then add.call(:shared_core)
+        elsif abs && formula.source_core_files.include?(abs) then add.call(:source_core, adapter_detail(rel))
         end
         add.call(:index) if abs && index_paths.include?(abs)
         add.call(:builders) if builder_path?(abs, rel)
         add.call(:adapter, adapter_detail(rel)) if abs && File.dirname(abs) == F::ADAPTERS_DIR && rel.end_with?(".rb")
-        add.call(:migration) if File.dirname(rel) == "db/migrate" && rel.end_with?(".rb")
+        add.call(:migration) if File.dirname(rel) == "db/migrate" && rel.end_with?(".rb") && !builder_migration?(rel)
         add.call(:alignments) if rel == @alignments
         readers = F::CONFIG_DATA_READERS.select { |_, files| files.include?(rel) }.keys
         add.call(:config_data, "read by #{readers.join(', ')}") unless readers.empty?
@@ -115,12 +125,29 @@ module Nabu
         sha = git("rev-parse", "--verify", "--quiet", "#{base}^{commit}").strip
         changed = (git("diff", "--name-only", "--no-renames", sha).split("\n") +
                    git("ls-files", "--others", "--exclude-standard").split("\n")).uniq.sort
-        touches = changed.flat_map { |rel| classify(rel) }
+        touches = changed.flat_map { |rel| row_only(sha, rel) || classify(rel) }
         inside = touches.map(&:path).uniq
         Report.new(base: sha, touches: touches.sort_by { |t| [ORDER.index(t.component), t.path] },
                    outside: changed - inside)
       rescue Shell::Error => e
         raise Nabu::Error, "stamps:touched: #{base} is not a commit in #{@repo} (#{e.message.lines.first&.strip})"
+      end
+
+      # A PER_SOURCE_TABLES file whose change since +sha+ is in its rows
+      # (and comments) only: one :source_row touch naming the sources whose
+      # row moved, never the whole-library index. nil otherwise.
+      def row_only(sha, rel)
+        table = rel.start_with?(LIB) ? F::PER_SOURCE_TABLES[rel.delete_prefix(LIB)] : nil
+        return nil unless table && File.file?(File.join(@repo, rel))
+
+        before = F.split_table(git("show", "#{sha}:#{rel}"), table)
+        after = F.split_table(File.read(File.join(@repo, rel)), table)
+        return nil unless before.first == after.first
+
+        slugs = (before.last.keys | after.last.keys).reject { |slug| before.last[slug] == after.last[slug] }.sort
+        [touch(rel, :source_row, slugs.empty? ? "comments only" : slugs.join(", "))]
+      rescue Shell::Error, Nabu::Error
+        nil
       end
 
       # The report as printed lines.
@@ -152,9 +179,11 @@ module Nabu
         Touch.new(path: rel, component: component, whole_library: WHOLE.include?(component), detail: detail)
       end
 
-      # The formula's own predicate (an instance method reading only its
-      # constants), so the shared core is exactly what the formula digests.
-      def excluded?(abs) = F.allocate.send(:excluded?, abs)
+      # The running formula (no config: only its file sets are read), so
+      # every component is exactly what the formula digests.
+      def formula
+        @formula ||= F.new(config: nil)
+      end
 
       def fingerprint_rel = "#{LIB}derivation_fingerprint.rb"
 
@@ -187,13 +216,17 @@ module Nabu
           config = Config.load
           registry = SourceRegistry.load(config.sources_path)
           fingerprint = F.new(config: config)
-          closures = registry.each_source.to_h { |entry| [entry.slug, fingerprint.parser_files(entry)] }
+          closures = registry.each_source.to_h do |entry|
+            [entry.slug, fingerprint.parser_files(entry) + fingerprint.scoped_core_files(entry)]
+          end
           lambda do |rel|
             abs = File.join(F::PROJECT_DIR, rel)
             closures.select { |_, files| files.include?(abs) }.keys.sort
           end
         end
       end
+
+      def builder_migration?(path) = F::BUILDER_MIGRATIONS.key?(File.basename(path).to_i)
 
       def relative(abs) = abs.delete_prefix("#{F::PROJECT_DIR}/")
 

@@ -66,6 +66,30 @@ class StampReblessTest < Minitest::Test
     assert_equal %w[alpha gamma], result.cleans.map(&:slug).sort
   end
 
+  # A re-stamp by proof derives nothing, so it must not read as a replay:
+  # stamped_at means "when this source's rows were last derived", and the
+  # prepared sample strata key a source's freshness on it — a moved
+  # stamped_at sent every re-stamped source's samples to the slow live read
+  # until the strata were rebuilt.
+  def test_a_rebless_keeps_each_rows_stamped_at
+    full_rebuild
+    derived = Time.local(2026, 12, 30, 1, 2, 3)
+    with_db(write: true) do |db|
+      db[:derivation_stamps].where(slug: %w[alpha gamma])
+                            .update(fold_digest: "f" * 64, fingerprint: "0" * 64, stamped_at: derived)
+    end
+    strata_before = with_db { |db| Nabu::Store::PassageStrata.send(:source_stamps, db) }
+
+    rebless.run(attestation: Nabu::Ops::StampRebless::ATTESTATION, out: StringIO.new)
+
+    stamps = stamp_rows.select { |row| %w[alpha gamma].include?(row[:slug]) }
+    assert_equal 2, stamps.size
+    refute(stamps.any? { |row| row[:fingerprint] == "0" * 64 }, "the stamps were rewritten")
+    stamps.each { |row| assert_equal derived, row[:stamped_at], "#{row[:slug]} keeps its derivation time" }
+    assert_equal strata_before, with_db { |db| Nabu::Store::PassageStrata.send(:source_stamps, db) },
+                 "a re-stamp must not read as a replay to the prepared strata"
+  end
+
   def test_refuses_without_a_catalog
     error = assert_raises(Nabu::Error) do
       rebless.run(attestation: Nabu::Ops::StampRebless::ATTESTATION, out: StringIO.new)
@@ -76,7 +100,7 @@ class StampReblessTest < Minitest::Test
   def test_refuses_on_schema_drift
     full_rebuild
     with_db(write: true) do |db|
-      db[:schema_info].update(version: Nabu::DerivationFingerprint.migration_level - 1)
+      db[:schema_info].update(version: Nabu::DerivationFingerprint.stamp_migration_level - 1)
     end
 
     error = assert_raises(Nabu::Error) do

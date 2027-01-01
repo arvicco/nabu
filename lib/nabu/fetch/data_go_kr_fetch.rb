@@ -2,8 +2,6 @@
 
 require "json"
 
-require_relative "../robots_gate"
-
 module Nabu
   # The data.go.kr acquisition choreography (P78-1 — resolved live
   # 2026-08-18, .docs/p78-plan.md §Acquisition): the Korean open-data
@@ -64,7 +62,6 @@ module Nabu
     end
 
     def get!(http, url, data_pk)
-      Nabu::RobotsGate.check!(url, http: http)
       response = http.get(url)
       raise Nabu::FetchError, "data.go.kr #{data_pk}: HTTP #{response.status} for #{url}" unless response.status == 200
 

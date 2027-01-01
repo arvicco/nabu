@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="liivike_tekst.xsl"?>
+<liivike>
+  <info>
+    <intervjueerija haridus="kõrg" id="TT" sugu="N" synniaasta="1979" synnikoht="N/A" vanus="31">Tuuli Tuisk</intervjueerija>
+    <intervjueerija haridus="kõrg" id="TV" sugu="M" synniaasta="1938" synnikoht="N/A" vanus="72">Tiit-Rein Viitso</intervjueerija>
+    <intervjueerija haridus="kõrg" id="VE" sugu="M" synniaasta="1974" synnikoht="Riia" vanus="36">Valts Ernštreits</intervjueerija>
+    <keel>liivi</keel>
+    <keelejuht haridus="N/A" id="GK" sugu="N" synniaasta="1910" synnikoht="Vaid" vanus="100">Grizelda Kristiņ</keelejuht>
+    <kirjaviis>foneetiline transkriptsioon</kirjaviis>
+    <kyla latituud="57.726657" longituud="22.45184">Vaid</kyla>
+    <lindistus aasta="2010" fail="N/A" lindistaja="Tiit-Rein Viitso, Valts Ernštreits, Tuuli Tuisk">SU0271-07</lindistus>
+    <litereering aasta="2011" litereerija="Ulla Fraser"/>
+    <murre>idaliivi</murre>
+    <muu>pikkus 12:30:00, üle vaadanud Tuuli Tuisk (2011).</muu>
+    <tyyp>suuline</tyyp>
+  </info>
+  <sisu id="SU0271-07_LIIVI_Grizelda_Kristin">
+    <lause id="l1" koneleja="GK">
+      <sone id="l1_s1" lemma="u’m" tahendus="olla" ingl="be" liik="Va" vorm="pers.ind.pr.sg.3.">um</sone>
+      <sone id="l1_s2" lemma="ju" tahendus="ju" liik="ModAdv">ju</sone>
+      <sone id="l1_s3" lemma="pǟgiņ" tahendus="palju" ingl="much" liik="Adv">pǟgiņ</sone>
+      <sone id="l1_s4" lemma="järā" tahendus="ära" liik="Adva" ingl="away">järā</sone>
+      <sone id="l1_s5" lemma="u’nnõ" tahendus="ununema" liik="V" vorm="nud.sg." ingl="fall into oblivion">unnõn</sone>
+      <sone id="l1_s6" lemma="ka" tahendus="ka" ingl="also" liik="ModAdv">ka</sone>
+      <sone id="l1_s7" lemma="ku" tahendus="kuidas" ingl="how" liik="Intr">ku</sone>
+      <sone id="l1_s8" lemma="se" tahendus="see" liik="ProS" ingl="this" vorm="sg.nom.">se</sone>
+      <sone id="l1_s9" lemma="vanāst" tahendus="vana" liik="A" vorm="sg.el." ingl="old">vanāst</sone>
+      <sone id="l1_s10" lemma="āiga" tahendus="aeg" ingl="time" liik="S" vorm="sg.el.">āigast</sone>
+      <sone id="l1_s11" lemma="vȯ’ļ" tahendus="olla" ingl="be" liik="V" vorm="pers.ind.ipf.sg.3.">vȯļ</sone>
+      <sone id="l1_s12" meta="vahemärk">/</sone>
+    </lause>
+    <lause id="l2" koneleja="TV">
+      <sone id="l2_s1" meta="intervjueerija">nu</sone>
+      <sone id="l2_s2" meta="intervjueerija">nä</sone>
+      <sone id="l2_s3" meta="intervjueerija">nä</sone>
+      <sone id="l2_s4" meta="vahemärk">/</sone>
+      <sone id="l2_s5" meta="kommentaar">ohkab</sone>
+      <sone id="l2_s6" meta="vahemärk">/</sone>
+    </lause>
+    <lause id="l3" koneleja="GK">
+      <sone id="l3_s1" lemma="ja" tahendus="ja" liik="Konj" ingl="and">ja</sone>
+      <sone id="l3_s2" lemma="tēg" tahendus="teie" ingl="you" liik="ProS" vorm="pl.nom.">tēg</sone>
+      <sone id="l3_s3" lemma="tǭ’dõ" tahendus="tahta" ingl="want" liik="V" vorm="pers.ind.pr.pl.2.">tōtõ</sone>
+      <sone id="l3_s4" lemma="ve’l" tahendus="veel" ingl="more" liik="Adv">vēl</sone>
+      <sone id="l3_s5" lemma="jūodõ" tahendus="juua" ingl="drink" liik="V" vorm="inf.">jūodõ</sone>
+      <sone id="l3_s6" lemma="si’z" tahendus="siis" ingl="then" liik="ModAdv">siz</sone>
+      <sone id="l3_s7" meta="kommentaar">takerdub</sone>
+      <sone lk="" keel="eesti" id="l3_s8" meta="vahemärk">(</sone>
+      <sone id="l3_s9" kommentaar="??">lididziņa</sone>
+      <sone lk="" keel="eesti" id="l3_s10" meta="vahemärk">)</sone>
+      <sone id="l3_s11" meta="vahemärk">/</sone>
+    </lause>
+  </sisu>
+</liivike>

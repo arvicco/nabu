@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-model href="TEI-NTMSS.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="document" n="Ethiopic basetext">Ethiopic basetext</title>
+<respStmt xml:id="VMRCRE"><resp>edition metadata assembled by</resp><name type="org">VMRCRE (Virtual Manuscript Room Collaborative Research Environment), transcript/get</name></respStmt>
+      </titleStmt>
+      <!-- VMRCRE-generated: publicationStmt -->
+      <publicationStmt>
+        <publisher><name type="org">The Institut für neutestamentliche Textforschung</name></publisher>
+        <availability><p>
+<![CDATA[
+(C) 2027 Niedersächsische Akademie der Wissenschaften zu Göttingen<br/>Digitale Gesamtedition und Übersetzung des koptisch-sahidischen Alten Testaments
+]]>
+</p><p> <![CDATA[
+This work is licensed under a <a rel="license" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License<br/><span style="float:right;"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></span></a>
+]]>
+</p><p> <![CDATA[
+
+]]>
+</p></availability>
+      </publicationStmt>
+</fileDesc>
+<!-- VMRCRE-generated: profileDesc -->
+    <profileDesc>
+      <langUsage>
+        <language ident="eth"></language>
+      </langUsage>
+      <handNotes>
+        <handNote>
+          <listWit>
+            <witness n="firsthand"></witness>
+</listWit>
+        </handNote>
+      </handNotes>
+    </profileDesc>
+</teiHeader>
+<text xml:lang="eth"><body>
+<pb n="1038001000" type="none"/><cb n="1"/><lb/><div type="book" n="B38"><div type="chapter" n="B38K1"/><div type="incipit" n="B38incipit"><w>ዘአብድዩ</w> <w>ነቢይ</w><lb/><ab n="B38KInscriptioV1"><w>ዘርእየ</w> <w>አብድዩ</w> <w>ከመዝ</w> <w>ይቤ</w> <w>እግዚአብሔር</w> <w>በእንተ</w> <w>ኢዶምያስ</w> <w>ሰሚዐ</w> <w>ሰማዕኩ</w> <w>እምኀበ</w> <w>እግዚ</w> <w>አብሔር</w><lb/><w>ወፈነወ</w> <w>ማዕገተ</w> <w>ላዕለ</w> <w>(አ)ሕዝብ</w> <w>ተንሥኡ</w> <w>ወንትነሣእ</w> <w>ላዕሌሃ</w> <w>ወንትቃተላ</w><lb/></ab> <ab n="B38KInscriptioV2"><w>ናሁ</w> <w>ውሑደ</w> <w>ረሰይኩከ</w> <w>ውስተ</w> <w>አሕዛብ</w> <w>ወክቡር</w> <w>አንተ</w> <w>ፈድፋደ</w><lb/></ab> <ab n="B38KInscriptioV3"><w>ወተዘሀረት</w> <w>ልብከ</w> <w>እስ{(መ</w> <w>)}ዐበይከ</w> <w>ዘይነብር</w> <w>ውስተ</w> <w>ግበበ</w> <w>ኰኵሕ</w> <w>ወአንኀ</w> <w>ቤቶ</w><lb/><w>ወይቤ</w> <w>በልቡ</w> <w>መኑ</w> <w>ያወርደኒ</w> <w>ውስተ</w> <w>ምድር</w><lb/></ab> <ab n="B38KInscriptioV4"><w>እመሂ</w> <w>ሰረርከ</w> <w>ከመ</w> <w>ንስር</w> <w>ወአንበርከ</w> <w>እጐሊከ</w> <w>ማእከለ</w> <w>ከዋክብት</w> <w>እምህየ[ኒ]</w> <w>አጸድፈከ</w> <w>ይቤ</w> <w>እግዚአብሔር</w><lb/></ab> <ab n="B38KInscriptioV5"><w>እመኒ</w> <w>ሰረቅት</w> <w>ቦኡ</w> <w>ላዕሌከ</w> <w>እመኒ</w> <w>ጕሕልያ</w> <w>በሌሊት</w> <w>አይቴኑ</w> <w>ወረውከ</w> <w>እምኢሰረቁኑ</w> <w>ዘይአክሎሙ</w><lb/><w>ወሶበሂ</w> <w>ቀሣም</w> <w>ቦኡ</w> <w>ላዕሌከ</w> <w>እምኢያትረፉሁ</w> <w>ለከ</w> <w>ትቅራመ</w><lb/></ab> <ab n="B38KInscriptioV6"><w>እፎኑ</w> <w>ፈተንዎ</w> <w>ለኤሳው</w> <w>ወነሥእዎ</w> <w>ዘየኀብእ</w><lb/></ab> <ab n="B38KInscriptioV7"><w>ወሰደዱከ</w> <w>እስከ</w> <w>ወሰንከ</w> <w>ወተቃተሉከ</w> <w>ዕደው</w> <w>እለ</w> <w>ተመሐልከ</w> <w>ወፀብኡከ</w> <w>ስንአከ</w><lb/><w>ወሞኡከ</w> <w>ወዐገቱከ</w> <w>እምታሕቴከ</w> <w>እለ</w> <w>ኢምሕኩከ</w><lb/></ab> <ab n="B38KInscriptioV8"><w>ይእተ</w> <w>አሚረ</w> <w>ይቤ</w> <w>እግዚአብሔር</w> <w>አጠፍኦሙ</w> <w>ለጠቢባን</w> <w>እምነ</w> <w>ኢዶምያስ</w><lb/><w>(ወእስ)ዕር</w> <w>ምክረ</w> <w>እምብሔረ</w> <w>ኤሳው</w><lb/></ab> <ab n="B38KInscriptioV9"><w>ወይደነግፁ</w> <w>መስተቃትላኒከ</w> <w>ለቴማን</w> <w>ከመ</w> <w>ይጠፍእ</w> <w>ሰብእ</w> <w>እምደወለ</w> <w>ኤሳው</w><lb/></ab> <ab n="B38KInscriptioV10"><w>በእንተ</w> <w>ኀጢአተ</w> <w>ቀትሉ</w> <w>ዘምስለ</w> <w>ያዕቆብ</w> <w>እኁሁ</w><lb/><w>ወይደፍነከ</w> <w>ኀፍረት</w> <w>ወትደመሰስ</w> <w>ለዐለመ</w> <w>ዓለም</w><lb/></ab> <ab n="B38KInscriptioV11"><w>እስመ</w> <w>ተቃወመከ</w> <w>ፍጽመ</w> <w>አመ</w> <w>ይፄውዎሙ</w> <w>ለካልእ</w> <w>ሕዝብ</w> <w>ኀየሉ</w><lb/><w>ወቦኡ</w> <w>ፀር</w> <w>ውስተ</w> <w>አናቅጺሁ</w> <w>ወተካፈልዋ</w> <w>ለኢየሩሳሌም</w><lb/><w>ወአንተሂ</w> <w>ከመ</w> <w>አሐዱ</w> <w>እምኔሆሙ</w><lb/></ab> <ab n="B38KInscriptioV12"><w>ወኢመሐኮ</w> <w>ለእኁከ</w> <w>ይእተ</w> <w>አሚረ</w> <w>በዕለተ</w> <w>ፀር</w> <w>ወ‹ኢ›ተፈሣሕከ</w> <w>ላዕለ</w> <w>ደቂቀ</w> <w>ይሁዳ</w> <w>አመ</w> <w>አጥፍእዎሙ<lb break="no"/>ወኢታዕቢ</w> <w>አፋከ</w> <w>በዕለተ</w> <w>ምንዳቤ</w><lb/></ab> <ab n="B38KInscriptioV13"><w>ወኢበእከ</w> <w>አናቅጸ</w> <w>ሕዝብየ</w> <w>አመ</w> <w>ሐጸሮሙ</w> <w>‹ወ›ኢምሕኮ</w> <w>አንተኒ</w> <w>ተዐይኒሆሙ</w> <w>አመ</w> <w>ሠረ‹ው›ዎሙ</w><lb/><w>ወኢወሰከ</w> <w>ዲበ</w> <w>ሰራዊቶሙ</w> <w>አመ</w> <w>አኅለቅዎሙ</w><lb/></ab> <ab n="B38KInscriptioV14"><w>ወኢተቀ(በ)ልካሆሙ</w> <w>ለእለ</w> <w>አምሰጡ</w> <w>ታጠፍኦሙ</w> <w>ወኢዐገትኮሙ</w><lb/><w>ለእለ</w> <w>ድኅኑ</w> <w>ታመነድቦሙ</w> <w>‹በ›ዕለተ</w> <w>ተኀስሩ</w><lb/></ab> <ab n="B38KInscriptioV15"><w>እስመ</w> <w>አልጸቀት</w> <w>ዕለተ</w> <w>እግዚአብሔር</w> <w>ላዕለ</w> <w>ኵሉ</w> <w>አሕዛብ</w><lb/><w>ወበከመ</w> <w>ገበርከ</w> <w>ከማሁ</w> <w>ይከውን</w> <w>ፍዳከ</w> <w>ዘእፈድየከ</w> <w>ዲበ</w> <w>ርእስከ</w><lb/></ab> <ab n="B38KInscriptioV16"><w>ወበከመ</w> <w>ሰቲይከ</w> <w>በደብረ</w> <w>መቅደስየ</w> <w>ከማሁ</w> <w>ይሰትዩ</w> <w>ኵሉ</w> <w>አሕዛብ</w> <w>ይሰትዩ</w> <w>ወይነ</w><lb/><w>ወይወርዱ</w> <w>ወይከውኑ</w> <w>ከመ</w> <w>ዘኢተፈጥሩ</w><lb/></ab> <ab n="B38KInscriptioV17"><w>ወይከውን</w> <w>መድኀኒተ</w> <w>በደብረ</w> <w>ጽዮን</w><lb/><w>ወይከውን</w> <w>ቅዱሰ</w> <w>ወይወርስዎሙ</w> <w>ቤተ</w> <w>ያዕቆብ</w> <w>ለእለ</w> <w>ወረስዎሙ</w><lb/></ab> <ab n="B38KInscriptioV18"><w>ወይከውን</w> <w>እሳተ</w> <w>ቤተ</w> <w>ያዕቆብ</w> <w>ወቤተ</w> <w>ዮሴፍ</w> <w>ነበልባለ</w> <w>ወቤተ</w> <w>ኤሳው</w> <w>ብርዕ</w><lb/><w>ወይነድዱ</w> <w>ወይበልዕዎሙ</w> <w>ወአልቦ</w> <w>ዘይሰውድ</w> <w>በቤተ</w> <w>ኤሳው</w> <w>እስመ</w> <w>እግዚአብሔር</w> <w>ነበበ</w><lb/></ab> <ab n="B38KInscriptioV19"><w>ወይወርስዎ</w> <w>ሰብአ</w> <w>ናጌብ</w> <w>ለደብረ</w> <w>ኤሳው</w> <w>ወእለ</w> <w>ሴፌለ</w> <w>በኢሎፍሊ</w><lb/><w>ወይወርስዎ</w> <w>ለደብረ</w> <w>ኤፍሬሞ</w> <w>ወአሕቃላተ</w> <w>ሰማርያ</w> <w>ወብንያም</w> <w>ወገላአድ</w> <w>ወበሐውርቲሆሙ</w><lb/></ab> <ab n="B38KInscriptioV20"><w>ወዘቲ</w> <w>ቀዳሚ{..}ቶ‹ሙ›</w> <w>‹ለ›ደቂቀ</w> <w>እስራኤል</w> <w>በምድረ</w> <w>ከናአን</w> <w>ከመ</w> <w>ሰረጵጣ</w> <w>በሐውርተ</w> <w>እስራኤል</w><lb/><w>እስከ</w> <w>ኤፍራታ</w> <w>ወይወርሱ</w> <w>አህጉረ</w> <w>ናጌብ</w><lb/></ab> <ab n="B38KInscriptioV21"><w>ወእለ</w> <w>ድኅኑ</w> <w>የዐርጉ</w> <w>እምደብረ</w> <w>ጽዮን</w><lb/><w>ከመ</w> <w>ይት‹በ›ቀ{.}ልዎ</w> <w>ለደብረ</w> <w>ኤሳው</w> <w>ወይከውን</w> <w>መንግሥተ</w> <w>እግዚአብሔር</w><lb/></ab></div></div></body></text></TEI>

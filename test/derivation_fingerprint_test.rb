@@ -3,6 +3,7 @@
 require "test_helper"
 require "tmpdir"
 require "fileutils"
+require "prism"
 
 # Nabu::DerivationFingerprint (P36-1): the honest per-source identity behind
 # `rebuild --incremental`. Four inputs (canonical bytes, parser/pipeline code,
@@ -213,6 +214,36 @@ class DerivationFingerprintTest < Minitest::Test
     assert_equal expected, Nabu::DerivationFingerprint.migration_level
   end
 
+  # The stamp carries the highest migration that can change a source's
+  # rows: a migration that only adds builder or index tables (whose code
+  # is outside every source stamp) moves no stamp.
+  def test_the_stamp_level_skips_builder_table_migrations
+    fp = Nabu::DerivationFingerprint
+    numbers = Dir[File.join(Nabu::Store::MIGRATIONS_DIR, "*.rb")].map { |file| File.basename(file).to_i }
+    assert_equal (numbers - fp::BUILDER_MIGRATIONS.keys).max, fp.stamp_migration_level
+    assert_operator fp.stamp_migration_level, :<, fp.migration_level, "083 only adds builder tables"
+    assert_equal fp.stamp_migration_level, computer.for_source(entry).migration_level
+    fp::BUILDER_MIGRATIONS.each do |number, reason|
+      assert_includes numbers, number, "BUILDER_MIGRATIONS names a missing migration #{number}"
+      refute_empty reason
+    end
+    # A migration nobody classified shapes rows (the default).
+    assert_equal 900, fp.stamp_migration_level_of([71, 72, 900])
+    assert_equal 71, fp.stamp_migration_level_of([71, 72, 83])
+  end
+
+  # Whether a catalog at +applied+ may be brought to the code's schema by
+  # an incremental run: only while every pending migration adds builder
+  # tables alone.
+  def test_pending_builder_migrations_do_not_refuse
+    fp = Nabu::DerivationFingerprint
+    latest = fp.migration_level
+    assert_nil fp.schema_refusal(latest)
+    assert_nil fp.schema_refusal(82), "083 adds builder tables only"
+    assert_match(/full rebuild required/, fp.schema_refusal(70))
+    assert_match(/full rebuild required/, fp.schema_refusal(latest + 1))
+  end
+
   def test_registry_flags_move_the_fingerprint
     write_tree("corpus", "one.txt" => "Iliad\nμῆνιν\n")
     plain = computer.for_source(entry)
@@ -368,10 +399,9 @@ class DerivationFingerprintTest < Minitest::Test
   # It stays out only while every file that loads it is out of the core
   # too (fetch code), and while no file of the core names it.
   def test_the_dropped_wire_rule_is_out_of_the_shared_core
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "dropped_wire.rb"
+    assert_in_no_digest "dropped_wire.rb"
     lib = Nabu::DerivationFingerprint::LIB_DIR
-    fingerprint = Nabu::DerivationFingerprint.new(config: nil)
-    core = Dir[File.join(lib, "**", "*.rb")].reject { |file| fingerprint.send(:excluded?, file) }
+    core = computer.shared_core_files
     refute(core.any? { |file| file.end_with?("/dropped_wire.rb") })
     naming = (core - [File.join(lib, "derivation_fingerprint.rb")]).select do |file|
       File.read(file).lines.grep_v(/\A\s*#/).join.match?(/DroppedWire|dropped_wire/)
@@ -386,8 +416,7 @@ class DerivationFingerprintTest < Minitest::Test
     # catalog and writes CSV datasets into an external clone — so a
     # data_build packet must not dirty every source's fingerprint. The
     # purity scan below is what keeps this exclusion honest.
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_DIRS, "data_build"
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "data_build.rb"
+    assert_in_no_digest "data_build.rb", *lib_files("data_build")
   end
 
   # Files (relative to lib/) allowed to name DataBuild or require a
@@ -430,13 +459,9 @@ class DerivationFingerprintTest < Minitest::Test
   # the split would silently move ~13k lines INTO the shared core and dirty
   # every source's stamp on every CLI edit.
   def test_cli_and_its_area_files_left_the_shared_core
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "cli.rb"
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_DIRS, "cli"
-    area_files = Dir[File.join(Nabu::DerivationFingerprint::LIB_DIR, "cli", "**", "*.rb")]
+    area_files = lib_files("cli")
     refute_empty area_files
-    area_files.each do |file|
-      assert computer.send(:excluded?, file), "#{file} must stay outside the shared derivation core"
-    end
+    assert_in_no_digest "cli.rb", *area_files
   end
 
   # -- the research exporter exclusion (P121-1, the data_build posture) ----
@@ -468,8 +493,7 @@ class DerivationFingerprintTest < Minitest::Test
   end
 
   def test_export_left_the_shared_core_and_nothing_derived_consumes_it
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_DIRS, "export"
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "export.rb"
+    assert_in_no_digest "export.rb", *lib_files("export")
     lib = File.expand_path(File.join("..", "lib"), __dir__)
     offenders = Dir[File.join(lib, "**", "*.rb")].select do |file|
       rel = file.delete_prefix("#{lib}#{File::SEPARATOR}")
@@ -701,10 +725,8 @@ class DerivationFingerprintTest < Minitest::Test
   # the classification, the gateway, the read union and the mine verbs
   # live entirely on the links side.
   def test_the_links_stamp_machinery_is_excluded_from_the_shared_core
-    %w[link_stamps.rb store/source_content_identity.rb mined_layers.rb store/mined_links.rb
-       store/link_layers.rb links_mine_commands.rb].each do |rel|
-      assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel
-    end
+    assert_in_no_digest(*%w[link_stamps.rb store/source_content_identity.rb mined_layers.rb store/mined_links.rb
+                            store/link_layers.rb links_mine_commands.rb])
   end
 
   # -- reader-side and bookkeeping files out of the core -------------------
@@ -732,14 +754,14 @@ class DerivationFingerprintTest < Minitest::Test
   # in a search's source filter; no parser, loader, indexer or model
   # names them, so no derived row can depend on them.
   def test_the_render_time_label_and_the_tier_list_are_out_of_the_core
-    %w[text_quality.rb tier_list.rb].each { |rel| assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel }
+    assert_in_no_digest "text_quality.rb", "tier_list.rb"
     assert_empty core_code_naming(/\b(TextQuality|TierList)\b|require_relative\s+["'][^"']*(text_quality|tier_list)/)
   end
 
   # The reader's screens (`nabu server`) read the catalogue through the
   # assistant tools (mcp/, out on the same footing) and write no row.
   def test_the_screens_are_out_of_the_core
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_DIRS, "ui"
+    assert_in_no_digest(*lib_files("ui"))
     assert_empty core_code_naming(%r{\bUI::|require_relative\s+["'][^"']*\bui/})
   end
 
@@ -748,9 +770,7 @@ class DerivationFingerprintTest < Minitest::Test
   # scrub tool); no core code calls them (store.rb's manifest only
   # requires the scan).
   def test_the_inspected_text_detector_is_out_of_the_core
-    %w[inspected_text.rb store/inspected_text_scan.rb].each do |rel|
-      assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel
-    end
+    assert_in_no_digest "inspected_text.rb", "store/inspected_text_scan.rb"
     assert_empty core_code_naming(/\bInspectedText(Scan)?\b/)
   end
 
@@ -760,8 +780,8 @@ class DerivationFingerprintTest < Minitest::Test
   # Its findings table (store/run_findings.rb) stays IN: the loaders run
   # its collector while they load.
   def test_the_run_recorder_is_out_of_the_core_and_its_collector_in
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/run_recorder.rb"
-    refute_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/run_findings.rb"
+    assert_in_no_digest "store/run_recorder.rb"
+    assert_includes computer.shared_core_files, File.join(Nabu::DerivationFingerprint::LIB_DIR, "store/run_findings.rb")
     code = File.read(File.join(Nabu::DerivationFingerprint::LIB_DIR, "store/run_recorder.rb"))
                .lines.grep_v(/\A\s*#/).join
     refute_match(/\b(Loader|DictionaryLoader|Indexer|Document|Passage|Source|Store\.connect)\b/, code)
@@ -775,7 +795,7 @@ class DerivationFingerprintTest < Minitest::Test
   # siblings. Outside adapters/, no closure reaches it.
   def test_the_wiktextract_family_list_is_in_no_shelf_closure
     rel = "fetch/wiktextract_family.rb"
-    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, rel
+    assert_in_no_digest rel
     files = computer.parser_files(entry(adapter: "Nabu::Adapters::WiktionaryLa"))
     assert_includes files, adapter_path("wiktextract.rb")
     refute(files.any? { |file| file.end_with?("/#{rel}") })
@@ -792,6 +812,225 @@ class DerivationFingerprintTest < Minitest::Test
     yield
   ensure
     singleton.define_method(:index_file_digest, original)
+  end
+
+  # -- the derivation graph: the shared and scoped cores are computed ------
+
+  # The shared core is what the full rebuild's own code reaches: the
+  # loaders, the models, the store and what the adapter base class names
+  # are in it; the operator's and the reader's code is in no digest.
+  def test_the_shared_core_is_what_the_full_rebuild_reaches
+    lib = Nabu::DerivationFingerprint::LIB_DIR
+    shared = computer.shared_core_files
+    %w[rebuild.rb store.rb store/loader.rb store/dictionary_loader.rb store/content_hash.rb store/passage.rb
+       model/passage.rb adapter.rb shell.rb zip_reader.rb].each do |rel|
+      assert_includes shared, File.join(lib, rel), "#{rel} shapes every source's rows"
+    end
+    assert_in_no_digest(*%w[incremental_rebuild.rb reader_commands.rb query/search.rb mcp/server.rb
+                            store/stage_timings.rb eta.rb rebuild_profile.rb catalog_write_lock.rb
+                            store/derivation_stamp.rb backup/generations.rb tool_bootstrap.rb public_hygiene.rb])
+    refute(shared.any? { |file| file.start_with?(File.join(lib, "adapters") + File::SEPARATOR) },
+           "adapter files are each source's own closure, never the shared core")
+  end
+
+  # A core file only some adapters reach joins THOSE sources' parser
+  # digests: a crosswalk edit dirties the inscription shelves that read
+  # it, not Perseus.
+  def test_a_scoped_core_file_moves_only_the_sources_that_reach_it
+    edh = entry(slug: "edh", adapter: "Nabu::Adapters::Edh")
+    perseus = entry(slug: "perseus", adapter: "Nabu::Adapters::Perseus")
+    crosswalk = File.join(Nabu::DerivationFingerprint::LIB_DIR, "crosswalks", "tm_pleiades_crosswalk.rb")
+    assert_includes computer.scoped_core_files(edh), crosswalk
+    refute_includes computer.shared_core_files, crosswalk
+    before = [computer.for_source(edh).parser_digest, computer.for_source(perseus).parser_digest]
+
+    after = with_changed_code_file("tm_pleiades_crosswalk.rb") do
+      fresh = computer(fresh: true)
+      [fresh.for_source(edh).parser_digest, fresh.for_source(perseus).parser_digest]
+    end
+
+    refute_equal before[0], after[0], "the reader of the crosswalk must move"
+    assert_equal before[1], after[1], "a source that never reaches it must not"
+  end
+
+  # Derivation code that reaches into reader code makes that code row-
+  # shaping for its sources: the Monier-Williams crosswalk folds
+  # headwords through Query::Define at parse time, and the Sefaria
+  # lexicons mend glosses through Query::GlossMend — both were outside
+  # every digest while query/ was excluded whole.
+  def test_reader_code_a_parser_calls_is_in_its_scoped_core
+    lib = Nabu::DerivationFingerprint::LIB_DIR
+    assert_includes computer.scoped_core_files(entry(slug: "mvp", adapter: "Nabu::Adapters::Mvp")),
+                    File.join(lib, "query", "define.rb")
+    assert_includes computer.scoped_core_files(entry(slug: "jastrow", adapter: "Nabu::Adapters::Jastrow")),
+                    File.join(lib, "query", "gloss_mend.rb")
+  end
+
+  # A per-source row in an index file's registry counts per source: a
+  # new source's row (with its line in the file's header census) leaves
+  # the index digest and every other source as they were.
+  def test_a_new_row_in_a_per_source_table_moves_only_its_source
+    path = File.join(Nabu::DerivationFingerprint::LIB_DIR, "lemma_keys.rb")
+    text = File.read(path)
+    added = text.sub("    REGISTRY = {\n", "    REGISTRY = {\n      \"newcomer\" => Spec.new(keys: %w[lemma]),\n")
+                .sub("  module LemmaKeys\n", "  # - newcomer: \"lemma\".\n  module LemmaKeys\n")
+    refute_equal text, added
+    before_text, before_rows = Nabu::DerivationFingerprint.split_table(text, "REGISTRY")
+    after_text, after_rows = Nabu::DerivationFingerprint.split_table(added, "REGISTRY")
+    assert_equal before_text, after_text, "the index digest reads the file without its rows and comments"
+    assert_equal ["newcomer"], after_rows.keys - before_rows.keys
+    assert_equal before_rows, after_rows.except("newcomer")
+    refute_equal text.gsub(/^\s*#.*\n/, ""), before_text, "the rows themselves are cut out"
+  end
+
+  def test_a_changed_row_moves_its_source_and_neither_the_index_nor_another_source
+    bhsa = entry(slug: "bhsa", adapter: "Nabu::Adapters::Bhsa")
+    perseus = entry(slug: "perseus", adapter: "Nabu::Adapters::Perseus")
+    before = [computer.for_source(bhsa).parser_digest, computer.for_source(perseus).parser_digest,
+              Nabu::DerivationFingerprint.index_core_digest]
+    singleton = Nabu::DerivationFingerprint.singleton_class
+    original = Nabu::DerivationFingerprint.method(:per_source_table)
+    singleton.define_method(:per_source_table) do |path|
+      text, rows = original.call(path)
+      path.end_with?("/lemma_keys.rb") ? [text, rows.merge("bhsa" => "a changed row")] : [text, rows]
+    end
+    fresh = computer(fresh: true)
+    after = [fresh.for_source(bhsa).parser_digest, fresh.for_source(perseus).parser_digest,
+             Nabu::DerivationFingerprint.index_core_digest]
+    refute_equal before[0], after[0], "the row's source moves"
+    assert_equal before[1..], after[1..], "the index and every other source stay"
+  ensure
+    singleton&.define_method(:per_source_table, original) if original
+  end
+
+  # ROWLESS is the short explicit list of files the derivation path names
+  # that cannot shape a row. Each entry says why, exists, and is reached
+  # (an entry nothing reaches is dead weight: the graph already leaves
+  # the file out).
+  def test_every_rowless_entry_is_reached_and_says_why
+    lib = Nabu::DerivationFingerprint::LIB_DIR
+    reached = computer.send(:reached, [File.join(lib, Nabu::DerivationFingerprint::DERIVATION_ROOT)] +
+                                      Dir[File.join(lib, "adapters", "*.rb")])
+    Nabu::DerivationFingerprint::ROWLESS.each do |rel, reason|
+      path = File.join(lib, rel)
+      assert File.file?(path), "ROWLESS names a missing file: #{rel}"
+      refute_empty reason.to_s.strip, "#{rel} must say why it shapes no row"
+      assert_includes reached, path, "#{rel} is reached by nothing: drop it from ROWLESS"
+    end
+    assert_empty Nabu::DerivationFingerprint::PARSE_READ_TRANSPORT - Nabu::DerivationFingerprint::ROWLESS.keys
+  end
+
+  # The guard behind ROWLESS: no adapter's parse side (nor the base
+  # class's, adapter.rb) (the Loader-facing
+  # methods and every method they call by name in the same file) names a
+  # constant a ROWLESS file defines — except the pinned named limit,
+  # PARSE_READ_TRANSPORT, which may only shrink. What it cannot see: a
+  # reach through core code (rebuild.rb naming a ROWLESS file is judged
+  # by the reason written beside it), and a call the name-based call
+  # graph cannot follow (a method reached through an object or a block).
+  PARSE_SIDE = %w[discover discover_with_attic parse discovery_skips rule_skipped_urns materialized_paths].freeze
+  # Verified false positives, as [adapter file, ROWLESS file] pairs.
+  PARSE_SIDE_EXEMPT = {
+    %w[adapters/polyglotta_tlb.rb redirect_follow.rb] =>
+      "discovery_skips builds the crawl engine for its ledger view; the fetch lambda in it runs only in fetch",
+    %w[adapters/inel_corpus.rb version.rb] =>
+      "self.class::VERSION is each INEL corpus's own constant; read lexically it names Nabu::VERSION"
+  }.freeze
+
+  def test_no_parse_side_reads_a_rowless_file_beyond_the_named_limit
+    lib = Nabu::DerivationFingerprint::LIB_DIR
+    graph = computer.send(:code_graph)
+    rowless = Nabu::DerivationFingerprint.rowless_paths
+    hits = Hash.new { |hash, key| hash[key] = [] }
+    [File.join(lib, "adapter.rb"), *Dir[File.join(lib, "adapters", "*.rb")]].each do |file|
+      ParseSide.new(file).references.each do |chain, path|
+        graph.resolve(chain, path).flat_map { |fqn| graph.bodies_of(fqn) }.each do |target|
+          pair = [file, target].map { |path| path.delete_prefix("#{lib}/") }
+          hits[pair.last] << pair.first if rowless.include?(target) && !PARSE_SIDE_EXEMPT.key?(pair)
+        end
+      end
+    end
+    offenders = hits.except(*Nabu::DerivationFingerprint::PARSE_READ_TRANSPORT)
+    assert_empty offenders, "an adapter's parse side reads a ROWLESS file — it shapes rows:\n" \
+                            "#{offenders.map { |rel, files| "#{rel} <= #{files.uniq.join(', ')}" }.join("\n")}"
+    assert_empty Nabu::DerivationFingerprint::PARSE_READ_TRANSPORT - hits.keys,
+                 "a PARSE_READ_TRANSPORT entry no parse side reads any more: drop it from the named limit"
+  end
+
+  # The parse side of one adapter file: the constants (with the lexical
+  # scopes they are written in) named inside PARSE_SIDE methods and every
+  # method they call by bare name, transitively, within the file.
+  class ParseSide < Prism::Visitor
+    def initialize(file)
+      super()
+      @file = file
+      @chain = []
+      @method = nil
+      @calls = Hash.new { |hash, key| hash[key] = [] }
+      @constants = Hash.new { |hash, key| hash[key] = [] }
+    end
+
+    def references
+      Prism.parse(File.read(@file)).value.accept(self)
+      reached = PARSE_SIDE.dup
+      queue = reached.dup
+      until queue.empty?
+        @calls[queue.shift].each do |name|
+          next if reached.include?(name)
+
+          reached << name
+          queue << name
+        end
+      end
+      reached.flat_map { |name| @constants[name] }.uniq
+    end
+
+    def visit_module_node(node) = scope(node) { super }
+    def visit_class_node(node) = scope(node) { super }
+
+    def visit_def_node(node)
+      outer = @method
+      @method = node.name.to_s
+      super
+      @method = outer
+    end
+
+    def visit_call_node(node)
+      @calls[@method] << node.name.to_s if node.receiver.nil? || node.receiver.is_a?(Prism::SelfNode)
+      super
+    end
+
+    def visit_constant_read_node(node)
+      @constants[@method] << [@chain.dup, node.name.to_s]
+    end
+
+    def visit_constant_path_node(node)
+      @constants[@method] << [@chain.dup, path(node)]
+    end
+
+    private
+
+    def scope(node)
+      @chain.unshift([@chain.first, node.constant_path.slice].compact.join("::"))
+      yield
+      @chain.shift
+    end
+
+    def path(node)
+      case node
+      when Prism::ConstantReadNode then node.name.to_s
+      when Prism::ConstantPathNode
+        return node.name.to_s if self_receiver?(node.parent)
+
+        node.parent.nil? ? "::#{node.name}" : "#{path(node.parent)}::#{node.name}"
+      else "?"
+      end
+    end
+
+    def self_receiver?(node)
+      node.is_a?(Prism::SelfNode) ||
+        (node.is_a?(Prism::CallNode) && node.name == :class && node.receiver.is_a?(Prism::SelfNode))
+    end
   end
 
   # -- P89-1c: nested helper classes never glue closures -------------------
@@ -863,11 +1102,24 @@ class DerivationFingerprintTest < Minitest::Test
     )
   end
 
+  # Each of +rels+ (relative to lib/nabu/, or absolute) is in no digest:
+  # neither the shared core nor any source's scoped core.
+  def assert_in_no_digest(*rels)
+    lib = Nabu::DerivationFingerprint::LIB_DIR
+    digested = computer.shared_core_files + computer.source_core_files
+    rels.each do |rel|
+      path = rel.start_with?("/") ? rel : File.join(lib, rel)
+      refute_includes digested, path, "#{path.delete_prefix("#{lib}/")} must be in no digest"
+    end
+  end
+
+  def lib_files(dir) = Dir[File.join(Nabu::DerivationFingerprint::LIB_DIR, dir, "**", "*.rb")]
+
   # The shared-core files (relative to lib/nabu/) whose CODE lines match
   # +pattern+.
   def core_code_naming(pattern)
     lib = Nabu::DerivationFingerprint::LIB_DIR
-    core = Dir[File.join(lib, "**", "*.rb")].reject { |file| computer.send(:excluded?, file) }
+    core = computer.shared_core_files
     naming = core.select { |file| File.read(file).lines.grep_v(/\A\s*#/).join.match?(pattern) }
     naming.map { |file| file.delete_prefix("#{lib}/") }
   end

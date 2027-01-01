@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba bomm ca-wikisource cantigas cantus cao capitularia castilian-htr ciham-fabliaux ciham-liber cometa comma corpus-corporum corpus-thomisticum cremma-medieval cremma-medii-aevi croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-ndp e-rara formulae-open freem gallicorpora-incunabula gallicorpora-manuscripts geste gregobase hab-edoc hrcak-marulana htromance-french htromance-italian htromance-latin htromance-spain iforal josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books pmh saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-mxi wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba bomm ca-wikisource cantigas cantus cao capitularia castilian-htr ciham-fabliaux ciham-liber cometa comma corpus-corporum corpus-thomisticum cremma-medieval cremma-medii-aevi croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-ndp e-rara formulae-open freem gallicorpora-incunabula gallicorpora-manuscripts geste gregobase hab-edoc hrcak-marulana htromance-french htromance-italian htromance-latin htromance-spain iforal it-wikisource josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books pmh saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-mxi wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -69,6 +69,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `htromance-latin` | HTRomance — medieval Latin manuscript transcriptions, 9th–16th c. | attribution |
 | `htromance-spain` | HTRomance — medieval Iberian manuscript transcriptions (Castilian, Catalan, Navarrese), 13th–16th c. | attribution |
 | `iforal` | iForal — Portuguese royal charters (forais) in Latin and Portuguese, 1217–1491, line transcriptions | attribution |
+| `it-wikisource` | Italian Wikisource — four Old Italian works (Boccaccio's Decameron · Marco Polo's Milione · Petrarch's Canzoniere · Giacomo da Lentini) | attribution |
 | `josephus-latin` | The Latin Josephus — Antiquitates, Bellum, Contra Apionem, De excidio (latinjosephus.org v3.0) | attribution |
 | `koenigsfelden` | Königsfelden — charters and cartularies of the abbey and bailiwick, 1270–1659 (PAGE ground truth) | attribution |
 | `littre` | Littré, Dictionnaire de la langue française (1863–1877) — oeuvres/littre TEI | attribution |

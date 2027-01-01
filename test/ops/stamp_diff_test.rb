@@ -27,6 +27,12 @@ module Ops
     FOREIGN_STAMP = "bhsa" # a stamp the base code did not mint
     CANONICAL_MOVED = "dss" # canonical bytes changed since stamping
     SLUGS = [REBLESSED, CODE_MOVED, FOREIGN_STAMP, CANONICAL_MOVED].freeze
+    FORMULA = "lib/nabu/derivation_fingerprint.rb"
+    ROWLESS_ANCHOR = "      \"store/derivation_stamp.rb\" => \"the stamp table's read/write seam\",\n"
+    ETA_ROW = "      \"eta.rb\" => \"renders an estimate\",\n"
+    # The last commit whose stamps the live library carried before the
+    # derivation graph replaced the hand-kept core list.
+    LEGACY = "57bb94b5b"
 
     class << self
       def repo = (@repo ||= build_repo)
@@ -38,12 +44,35 @@ module Ops
         Minitest.after_run { FileUtils.remove_entry(dir) }
         Nabu::StampDiffRepo.copy(ROOT, dir)
         git(dir, "init", "-q")
-        edit(dir, "lib/nabu/derivation_fingerprint.rb", "      store/run_recorder.rb\n",
-             "      store/run_recorder.rb store/loader.rb\n")
+        edit(dir, FORMULA, ROWLESS_ANCHOR, "#{ROWLESS_ANCHOR}      \"store/loader.rb\" => \"a base-side carve\",\n")
         File.write(File.join(dir, "lib/nabu/adapters/perseus_latin.rb"), "# a base-side edit\n", mode: "a")
         formula = commit(dir, "formula base")
         File.write(File.join(dir, "lib/nabu/store/indexer.rb"), "# an index-side edit\n", mode: "a")
-        { dir: dir, formula: formula, index: commit(dir, "index base") }
+        index = commit(dir, "index base")
+        # Bases whose formula digested MORE than the running one (the shape
+        # of every narrowing): eta.rb was in the shared core at the base.
+        [FORMULA, "lib/nabu/adapters/perseus_latin.rb", "lib/nabu/store/indexer.rb"].each do |rel|
+          FileUtils.cp(File.join(ROOT, rel), File.join(dir, rel))
+        end
+        edit(dir, FORMULA, ETA_ROW, "")
+        narrowed = commit(dir, "narrowed base")
+        File.write(File.join(dir, "lib/nabu/store/content_hash.rb"), "# a row-shaping edit\n", mode: "a")
+        core_moved = commit(dir, "narrowed base, a shared-core file differs")
+        FileUtils.cp(File.join(ROOT, "lib/nabu/store/content_hash.rb"),
+                     File.join(dir, "lib/nabu/store/content_hash.rb"))
+        { dir: dir, formula: formula, index: index, narrowed: narrowed, core_moved: core_moved,
+          legacy: legacy_commit(dir) }
+      end
+
+      # The formula before the derivation graph (every lib/nabu file in the
+      # shared core unless listed; every migration in the stamp level) over
+      # this tree — nil when this clone lacks that commit.
+      def legacy_commit(dir)
+        text = Nabu::Shell.run("git", "-C", ROOT, "show", "#{LEGACY}:#{FORMULA}")
+        File.write(File.join(dir, FORMULA), text)
+        commit(dir, "legacy formula base")
+      rescue Nabu::Shell::Error
+        nil
       end
 
       def edit(dir, rel, from, to)
@@ -84,11 +113,13 @@ module Ops
     end
 
     def test_a_formula_only_drift_is_reblessed_and_everything_else_is_named
+      derived = stamp(REBLESSED)[:stamped_at]
       result = instrument.run(base: repo[:formula], out: StringIO.new)
 
       assert_equal :rebless, verdict(result, REBLESSED).state
       assert_equal [REBLESSED], result.written
       assert_equal current(REBLESSED).combined, stamp(REBLESSED)[:fingerprint], "the running code's own stamp"
+      assert_equal derived, stamp(REBLESSED)[:stamped_at], "a re-stamp by proof is not a replay: stamped_at stays"
       assert_match(/moved since the base: parser/, verdict(result, CODE_MOVED).detail)
       assert_match(/not the base's/, verdict(result, FOREIGN_STAMP).detail)
       assert_match(/canonical bytes changed/, verdict(result, CANONICAL_MOVED).detail)
@@ -98,6 +129,53 @@ module Ops
       row = @ledger[:rebuild_runs].order(:id).last
       assert_equal "stamp-diff", row[:mode]
       refute_nil row[:completed_at]
+    end
+
+    # The hard constraint of every formula narrowing: stamps the broader
+    # base formula minted re-stamp by diff while every file their sources
+    # read is byte-identical, and stay due the moment one differs.
+    def test_a_narrowed_formula_reblesses_and_a_moved_core_file_does_not
+      mint_base_stamps(repo[:narrowed])
+      result = instrument.run(base: repo[:narrowed], dry_run: true, out: StringIO.new)
+      assert_equal :rebless, verdict(result, REBLESSED).state, verdict(result, REBLESSED).detail
+
+      mint_base_stamps(repo[:core_moved])
+      result = instrument.run(base: repo[:core_moved], dry_run: true, out: StringIO.new)
+      assert_equal :dirty, verdict(result, REBLESSED).state
+      assert_match(/moved since the base: parser/, verdict(result, REBLESSED).detail)
+    end
+
+    # The live case: stamps the pre-graph formula minted (its broad core,
+    # its stamp level counting every migration) re-stamp by diff.
+    def test_stamps_of_the_pre_graph_formula_are_reblessed
+      skip "this clone lacks #{LEGACY}" unless repo[:legacy]
+
+      mint_base_stamps(repo[:legacy])
+      result = instrument.run(base: repo[:legacy], dry_run: true, out: StringIO.new)
+      assert_equal :rebless, verdict(result, REBLESSED).state, verdict(result, REBLESSED).detail
+      assert_equal :rebless, verdict(result, CODE_MOVED).state, verdict(result, CODE_MOVED).detail
+    end
+
+    # The sentinels by the same proof: the pre-graph formula digested the
+    # per-source tables whole, so its index digest differs from the running
+    # one over the very same index code — the sentinel re-stamps rather
+    # than re-deriving the index. A sentinel another code minted stays.
+    def test_a_sentinel_the_formula_alone_moved_is_restamped
+      skip "this clone lacks #{LEGACY}" unless repo[:legacy]
+
+      mint_base_stamps(repo[:legacy])
+      base = instrument.base_digests(base: repo[:legacy])
+      refute_equal base.index, Nabu::DerivationFingerprint.index_core_digest, "the per-source tables are cut out now"
+      Nabu::Store::DerivationStamp.stamp_index!(@catalog, digest: base.index, migration_level: 1)
+      Nabu::Store::DerivationStamp.stamp_builders!(@catalog, digest: "a" * 64, migration_level: 1)
+
+      out = StringIO.new
+      result = instrument.run(base: repo[:legacy], out: out)
+
+      assert_equal [:index], result.sentinels.keys
+      assert_equal Nabu::DerivationFingerprint.index_core_digest, Nabu::Store::DerivationStamp.index_digest(@catalog)
+      assert_equal "a" * 64, Nabu::Store::DerivationStamp.builders_digest(@catalog), "not the base's own: left"
+      assert_match(/re-stamped the index sentinel/, out.string)
     end
 
     def test_a_dry_run_prints_the_verdicts_and_writes_nothing
@@ -156,7 +234,7 @@ module Ops
       assert_equal before, @catalog[:derivation_stamps].order(:slug).all
       assert_equal 0, @ledger[:rebuild_runs].count
       refute File.exist?(File.join(@config.db_dir, Nabu::CanonicalIdentityCache::FILENAME)), "no memo written"
-      assert_equal repo[:index], instrument.head
+      assert_equal repo[:legacy] || repo[:core_moved], instrument.head, "the last commit the repository holds"
     end
 
     # `rake rebuild:verify`'s use for the two sentinels: the builders and

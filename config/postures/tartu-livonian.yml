@@ -1,0 +1,26 @@
+sources:
+  tartu-livonian:
+    kind: {posture: pending, note: "candidate: a kind_map fold over the genre facet — Setälä's own
+        section titles, the sub-folders Satuja 'tales' (70 texts) → literary/narrative/tale,
+        Tarinoita 'stories' (15) → literary/narrative, Tapojen_kuvauksia 'descriptions of
+        customs' (7) → ritual — the facet rides verbatim; Kettunen's and Mägiste's texts and the
+        recordings carry no genre label (the text_type facet, written/oral, is not a kind)"}
+    lect: {posture: identity, note: "bare liv on every Livonian sentence — the registry's Livonian
+        anchor; Glottolog (livv1244), ISO 639-3 (no historical Livonian code) and the field
+        name no historic stages of Livonian, so the anchor is its whole ladder. The corpus's
+        own dialect label (<murre>: idaliivi 152 texts, Īra 31, lääneliivi 18) rides as the
+        dialect facet (East, Salaca, West Livonian); the registry draws no Livonian varieties.
+        The editors' apparatus lines (no Livonian word; 257) read und"}
+    dating: {posture: dated, note: "the year each text was written down or recorded (<lindistus
+        aasta>): 1888? (60) and 1888 (28), 1912 (4 incl. one '?'), 1920 (15), 1921 (28), 1923 (10),
+        1925 (5), 1943 (48), 2000 (2), 2010 (1) — one-year envelopes on the :structured lane,
+        class-less (when the text was taken down, not composed); the collection's publication
+        year (1925, 1953, 1964) rides in metadata"}
+    places: {posture: named, note: "the village of each text (<kyla>: Kuoštrõg 40, Irē 42,
+        Kūolka 32, Īra 31, Sīkrõg 13, Mustānum 12, Pizā 12, Vaid 8, Lūž 6, Pitrõg 3, Ūžkilā 2),
+        spelled in modern Livonian orthography by the corpus editors, with upstream's own
+        latitude/longitude as 'lat, lon'; a '?' on a doubtful village kept verbatim; no
+        gazetteer ids"}
+    script: {posture: implied, note: "Latin script: the collections' Finno-Ugric phonetic
+        transcriptions kept as printed (combining diacritics, superscripts, ‿ and | marks);
+        the recordings in modern Livonian orthography"}

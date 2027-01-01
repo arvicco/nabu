@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-model href="TEI-NTMSS.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="document" n="ac 201">ac 201</title>
+<respStmt xml:id="VMRCRE"><resp>edition metadata assembled by</resp><name type="org">VMRCRE (Virtual Manuscript Room Collaborative Research Environment), transcript/get</name></respStmt>
+      </titleStmt>
+      <!-- VMRCRE-generated: publicationStmt -->
+      <publicationStmt>
+        <publisher><name type="org">The Institut für neutestamentliche Textforschung</name></publisher>
+        <availability><p>
+<![CDATA[
+(C) 2027 Niedersächsische Akademie der Wissenschaften zu Göttingen<br/>Digitale Gesamtedition und Übersetzung des koptisch-sahidischen Alten Testaments
+]]>
+</p><p> <![CDATA[
+This work is licensed under a <a rel="license" target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License<br/><span style="float:right;"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></span></a>
+]]>
+</p><p> <![CDATA[
+Transcribers: Tom Eddy Heuer; Revisors: Malte Rosenau
+]]>
+</p></availability>
+      </publicationStmt>
+<!-- VMRCRE-generated: sourceDesc -->
+      <sourceDesc>
+        <msDesc>
+		<msIdentifier>
+            <country>France</country>
+            <settlement>Paris</settlement>
+            <repository>Bibliothèque nationale de France</repository>
+            <idno>Copte 157</idno>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+<!-- VMRCRE-generated: sourceDesc -->
+      <sourceDesc>
+        <msDesc>
+		<msIdentifier>
+            <country>Austria</country>
+            <settlement>Vienna</settlement>
+            <repository>Österreichische Nationalbibliothek</repository>
+            <idno>K 11000</idno>
+          </msIdentifier>
+        </msDesc>
+      </sourceDesc>
+</fileDesc>
+<!-- VMRCRE-generated: profileDesc -->
+    <profileDesc>
+      <langUsage>
+        <language ident="ach"></language>
+      </langUsage>
+      <handNotes>
+        <handNote>
+          <listWit>
+            <witness n="firsthand"></witness>
+<witness n="corrector"></witness>
+</listWit>
+        </handNote>
+      </handNotes>
+    </profileDesc>
+</teiHeader>
+<text xml:lang="ach"><body>
+
+
+<pb n="10" type="page"/><seg type="margin" subtype="pagetop" n="@P1-ac 201"><fw type="pageNum" rend="right"><w><supplied source="transcriber" reason="lacuna">ⲁ</supplied></w></fw></seg>
+<cb n="1"/>
+<lb/><div type="book" n="Hos"><div type="chapter" n="Hos.1"><ab n="Hos.1.1"><w>ⲡϣ<supplied source="transcriber" reason="lacuna">ⲉϫⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙⲡϫⲁⲉⲓⲥ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲉ</supplied>
+<lb break="no"/>ⲧⲁϩ<supplied source="transcriber" reason="lacuna">ⳉⲱⲡⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ϣⲁⲱⲥⲏⲉ</supplied></w>
+<lb/><w>ⲡϣⲏ<supplied source="transcriber" reason="lacuna">ⲣⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙⲃⲉⲏⲣⲓ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⳉⲛ</supplied></w>
+<lb/><w>ⲛ̄<supplied source="transcriber" reason="lacuna">ϩ</supplied>ⲟ<unclear>ⲟ</unclear><supplied source="transcriber" reason="lacuna">ⲩⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛⲟⲩⲍⲓⲟⲩ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙⲛ̄</supplied></w>
+<lb/><w>ⲓⲱⲛ<supplied source="transcriber" reason="lacuna">ⲁⲑⲁⲙ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙⲛⲁⲭⲁⲍ</supplied></w>
+<lb/><w>ⲙⲛ̄<supplied source="transcriber" reason="lacuna">ⲉⲍⲉⲕⲓⲁⲥ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛⲣⲣⲁⲓ̈</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛ</supplied>
+<lb break="no"/>ⲓ̈ⲟⲩⲇⲁ</w> <w><unclear>ⲁ</unclear><supplied source="transcriber" reason="lacuna">ⲟⲩ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⳉⲛⲛϩⲟⲟⲩⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛ</supplied>
+<lb break="no"/>ⲓⲉⲣⲟⲃⲟ<supplied source="transcriber" reason="lacuna">ⲁⲙ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲡϣⲏⲣⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛ</supplied>
+<lb break="no"/>ⲓ̈ⲱⲁⲥ</w> <w>ⲡⲣ<supplied source="transcriber" reason="lacuna">ⲣⲟ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙ̄ⲡⲓⲥⲏⲗ</supplied></w></ab> <ab n="Hos.1.2"><w><supplied source="transcriber" reason="lacuna">ⲧⲁⲣ</supplied>
+<lb break="no"/>ⲭⲏ</w> <w>ⲙⲡϣ<supplied source="transcriber" reason="lacuna">ⲉϫⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙⲡϫⲁⲉⲓⲥ</supplied></w>
+<lb/><w>ⳉⲛⲱⲥⲏ<supplied source="transcriber" reason="lacuna">ⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲡⲁϫⲉⲡϫⲁⲉⲓⲥ</supplied></w>
+<lb/><w>ⲛⲱⲥⲏ<supplied source="transcriber" reason="lacuna">ⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ϫⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲃⲱⲕ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲕϫⲓ</supplied></w>
+<lb/><w>ⲛ[ⲉ]ⲕ</w> <w>ⲛ<supplied source="transcriber" reason="lacuna">ⲟⲩⲥϩⲓⲙⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛ</supplied>
+<lb break="no"/>ⲡⲟⲣ<unclear>ⲛ</unclear><supplied source="transcriber" reason="lacuna">ⲓⲁ</supplied></w>
+<lb/><w>ⳉⲛ<gap reason="lacuna" unit="char" extent="unspecified"/></w> <w><supplied source="transcriber" reason="lacuna">ⳉⲛⲟⲩ</supplied>
+<lb break="no"/>ⲡⲟⲣⲛ<supplied source="transcriber" reason="lacuna">ⲓⲁ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ϥⲛⲁⲣⲡⲟⲣ</supplied>
+<lb break="no"/>ⲛⲉⲩⲉ</w> <w><supplied source="transcriber" reason="lacuna">ⲛϭⲓⲡⲕⲁϩ</supplied></w></ab> <ab n="Hos.1.3" part="I"><w><supplied source="transcriber" reason="lacuna">ⲁⲟⲩ</supplied></w>
+<lb/><w>ⲁϥⲃⲱ<supplied source="transcriber" reason="lacuna">ⲕ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲁϥϫⲓ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛⲅⲟⲙⲉⲣ</supplied></w></ab></div> </div>
+
+<pb n="20" type="page"/><seg type="margin" subtype="pagetop" n="@P2-ac 201"><fw type="pageNum" rend="left"><w><supplied source="transcriber" reason="lacuna">ⲃ</supplied></w></fw></seg>
+<cb n="1"/>
+<lb/><div type="book" n="Hos"><div type="chapter" n="Hos.1"><ab n="Hos.1.3" part="F"><w><supplied source="transcriber" reason="lacuna">ⲧϣⲉⲉⲣⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛⲇⲉⲃⲏⲗⲁⲓⲙ</supplied></w> <w>ⲁⲥ
+<lb break="no"/><supplied source="transcriber" reason="lacuna">ⲟⲩⲟⲩ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲁⲥⲙⲓⲥⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛⲉϥ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛ</supplied>ⲟⲩ
+<lb break="no"/><supplied source="transcriber" reason="lacuna">ϣⲏⲣⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲁⲟⲩ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲡⲁϫⲉⲡϫⲁ</supplied></w></ab> <ab n="Hos.1.4"><w><unclear>ⲉ</unclear>ⲓⲥ</w>
+<lb/><w><supplied source="transcriber" reason="lacuna">ⲛⲉϥ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ϫⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙⲟⲩⲧ</supplied><unclear>ⲉ</unclear></w> <w><unclear>ⲁⲡϥ</unclear>ⲣⲉ̄</w>
+<lb/><w><supplied source="transcriber" reason="lacuna">ϫⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲓ̈ⲉⲥⲣⲁⲏⲗ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲁⲃ</supplied><unclear>ⲁⲗ</unclear></w> <w>ϫⲉ</w>
+<lb/><w><supplied source="transcriber" reason="lacuna">ϯⲛⲁϫⲓⲕⲃⲁ</supplied></w> <w>ⲛⲡ
+<lb break="no"/><supplied source="transcriber" reason="lacuna">ⲥⲛⲁϥ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙⲡⲓ̈</supplied>ⲉⲥⲣⲁⲏⲗ</w>
+<lb/><w><supplied source="transcriber" reason="lacuna">ⲁϫⲛⲡⲏⲓ̈</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛⲓ̈ⲟ</supplied>ⲩⲇⲁ</w> <w>ⲁⲟⲩ</w>
+<lb/><w><supplied source="transcriber" reason="lacuna">ϯⲛⲁϥⲱⲧⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲛⲧ</supplied><unclear>ⲙ</unclear>ⲛⲧⲣⲣⲟ</w> <w>ⲛ
+<lb break="no"/><supplied source="transcriber" reason="lacuna">ⲡⲏⲓ̈</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙⲡⲓⲏⲗ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲁⲃ</supplied><unclear>ⲁ</unclear>ⲗ</w> <w>ⳉⲛⲡ<unclear>ⲕⲁϩ</unclear></w>
+<lb/></ab> <ab n="Hos.1.5"><w><supplied source="transcriber" reason="lacuna">ⲁⲟⲩ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲥⲛⲁⳉⲱⲡⲉ</supplied></w> <w>ⳉⲛⲫⲟ
+<lb break="no"/><supplied source="transcriber" reason="lacuna">ⲟⲩⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲉⲧⲙⲙⲟ</supplied></w> <w>ⲡⲁϫⲉ</w> <w>ⲡϫⲁ
+<lb break="no"/><supplied source="transcriber" reason="lacuna">ⲉⲓⲥ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ϯⲛⲁⳉⲁⲣⳉⲣⲉ</supplied></w> <w><unclear>ⲛ̄ⲧⲡ</unclear>
+<lb break="no"/><supplied source="transcriber" reason="lacuna">ⲓⲧⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲙⲡⲓⲏⲗ</supplied></w> <w>ⳉⲛ̄ⲡⲓⲁⲓⲉ</w>
+<lb/><w><supplied source="transcriber" reason="lacuna">ⲙⲡⲓ̈ⲉⲥⲣⲁⲏⲗ<pc>·</pc></supplied></w>  </ab> <ab n="Hos.1.6" part="I"><w><supplied source="transcriber" reason="lacuna">ⲁⲥⲟ</supplied><unclear>ⲩ</unclear></w> <w><unclear>ⲛ̄</unclear>ⲕⲉ
+<lb break="no"/><supplied source="transcriber" reason="lacuna">ⲥⲁⲡ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲁⲟⲩ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲁⲥⲧⳉⲡ</supplied><unclear>ⲟ</unclear></w> <w>ⲛⲟ<unclear>ⲩϣ</unclear>ⲉ
+<lb break="no"/><supplied source="transcriber" reason="lacuna">ⲉⲣⲉ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ⲁⲥϫⲟⲟⲩ</supplied></w> <w><unclear>ϫⲉ</unclear></w> <w><unclear>ⲙⲟⲩⲧⲉ</unclear></w>
+<lb/><w><supplied source="transcriber" reason="lacuna">ⲁⲡⲥⲣⲉⲛ</supplied></w> <w><supplied source="transcriber" reason="lacuna">ϫⲉ</supplied></w> <w part="I"><supplied source="transcriber" reason="lacuna">ⲧⲉ</supplied>ⲧⲉⲙⲡⲟⲩ
+<lb break="no"/></w></ab></div> </div>
+
+</body></text></TEI>

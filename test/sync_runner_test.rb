@@ -2735,33 +2735,6 @@ class SyncRunnerTest < Minitest::Test
     assert_equal 0, CredentialedSource.fetches
   end
 
-  # --- no robots gate at the fetch seam -----------------------------------
-
-  # A source whose fetch records the robots gate open around it.
-  class RobotsSeenSource < CountingSource
-    def self.slug = "robots-src"
-
-    class << self
-      attr_accessor :gate
-    end
-
-    def fetch(workdir, **)
-      self.class.gate = Nabu::RobotsGate.current
-      super
-    end
-  end
-
-  def test_the_fetch_runs_with_no_robots_gate_open
-    reg = registry(Nabu::SourceRegistry::Entry.new(
-                     slug: "robots-src", adapter_class_name: RobotsSeenSource.name, wired: true,
-                     sync_policy: "manual", kind: "source"
-                   ))
-    RobotsSeenSource.reset!
-    RobotsSeenSource.gate = :unset
-    make_runner(reg).sync("robots-src")
-    assert_nil RobotsSeenSource.gate, "a sync opens no robots gate around its fetch"
-  end
-
   # --- reference edges (P19-4) ---------------------------------------------
 
   def test_sync_refreshes_reference_edges_for_a_reference_edges_source

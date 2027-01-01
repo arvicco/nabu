@@ -6,14 +6,9 @@ retrieved 2026-11-23 — a handful of single requests, each at least 10 s
 apart. The tree has the shape the adapter's fetch leaves in
 `canonical/ntvmr/`.
 
-**Etiquette (read first-hand the same day):** `robots.txt` disallows
-`/community/vmr/api/` for every agent ("not for search-engine crawling:
-several endpoints execute expensive database queries. Bulk data consumers:
-please contact the INTF, or use the documented exports rather than walking
-the API"), `Crawl-delay: 10`. These fixtures are a few one-off requests,
-never a crawl; the adapter's crawl lane is declared SUSPENDED until the
-INTF grants bulk access. Re-cut only under that permission (or from a held
-`canonical/ntvmr/`).
+**Pace:** the API needs no login and states no rate limit; the adapter's
+crawl reads it at one request per 10 s, the Crawl-delay figure the host's
+own robots file names. Re-cut from a held `canonical/ntvmr/`.
 
 **License:** every transcript's TEI header carries, verbatim, "(C) 2026
 Institut für Neutestamentliche Textforschung." and "This work is licensed

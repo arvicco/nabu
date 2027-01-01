@@ -120,6 +120,7 @@ georges: Karl Ernst Georges' Ausführliches lateinisch-deutsches Handwörterbuch
 geste: Geste is a corpus of Old French chansons de geste — the heroic epics of Charlemagne's barons and of the feuding Lorraine lineages, composed in assonanced laisses between the late twelfth and the thirteenth century.
 giellalt-dicts: Bilingual dictionaries from the GiellaLT language-technology infrastructure at UiT The Arctic University of Norway.
 ginza: The Ginzā Rabbā, "the Great Treasure", is the holy book of the Mandaeans, written in Classical Mandaic, an Eastern Aramaic language.
+gloss-vibe: A manuscript of Bede's treatise on time-reckoning, De temporum ratione, written in an Insular hand of the late eighth or early ninth century and now in the Austrian National Library in Vienna (Cod.
 glossga: The Glossarium Græco-Arabicum is the working file of a lexical project on the medieval Arabic translations from Greek. Word by word, it records how the translators of the eighth to tenth centuries turned Greek into Arabic.
 gra: Hermann Grassmann, the mathematician and linguist of Grassmann's law, published this complete dictionary of the Ṛgveda, the Wörterbuch zum Rig-Veda, in Leipzig between 1873 and 1875.
 gretil-legacy: The older, pre-TEI e-texts of GRETIL (the Göttingen Register of Electronic Texts in Indian Languages) beyond Sanskrit, in GRETIL's romanization.
@@ -153,6 +154,7 @@ iospe: IOSPE³, Ancient Inscriptions of the Northern Black Sea, is the third edi
 ipchg: 'The Indiana Parsed Corpus of Historical High German (Christopher Sapp and colleagues, Indiana University): one prose text per dialect region per half-century from 1050 to 1950, 145 texts in all.'
 ircyr: 'The Inscriptions of Roman Cyrenaica: the Greek and Latin inscriptions of eastern Libya — Cyrene, Apollonia, Ptolemais, Teucheira, Berenice and their territories — edited by Joyce Reynolds with Charlotte Roueché and Gabriel Bodard and published at King''s College London in 2020.'
 irt: 'The Inscriptions of Roman Tripolitania: the inscriptions of western Libya — Lepcis Magna, Oea, Sabratha and the desert forts — first published by Joyce Reynolds and J. B. Ward-Perkins in 1952 and enlarged in 2021 by Gabriel Bodard, Charlotte Roueché, Caroline Barron and Irene Vagionakis.'
+it-wikisource: 'Four works of the first two centuries of Italian literature, as the volunteers of Italian Wikisource keyed them by hand: Boccaccio''s Decameron (written 1349–1353; the edition of A. F. Massera, Bari: Laterza 1927, proofread twice against its scans)…'
 jaschke-1881: Heinrich August Jäschke's A Tibetan-English Dictionary, with special reference to the prevailing dialects (London, 1881), the classic nineteenth-century dictionary of Tibetan by the Moravian missionary-scholar who worked for years in Lahul and Ladakh.
 jastrow: Marcus Jastrow's Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature (London and New York, 1903) is the standard English dictionary of rabbinic literature.
 jenner-khmer: 'Philip N. Jenner''s dictionaries of Pre-Angkorian and Angkorian Khmer (Pacific Linguistics, Canberra, 2009): the vocabulary of the Old Khmer inscriptions from the 7th to the 14th century.'
@@ -208,6 +210,7 @@ memo: 'The MeMo corpus (Measuring Modernity, University of Copenhagen, version 1
 meroitic-griffith: Meroitic, the language of the Kushite kingdom of Meroë, in 396 inscriptions as F. Ll. Griffith published them between 1911 and 1925.
 mhdbdb: 'The text corpus of the Mittelhochdeutsche Begriffsdatenbank (Middle High German Conceptual Database) at the University of Salzburg, founded in the 1970s and now published as TEI: 658 Middle High German texts in their standard editions…'
 middle-dutch-witnesses: 'Every surviving manuscript and early print of two Middle Dutch texts, transcribed letter for letter: the Dietsche Catoen (the Distichs of Cato in Dutch verse, nineteen witnesses from about 1290 to the censored prints of later centuries) and Karel ende Elegast (fourteen witnesses)…'
+middle-turkic: Fourteen Middle Turkic manuscripts in the digital editions of the Uppsala database edited by László Károly and Michał Németh.
 mnc-wikisource: Manchu texts of the Qing period as transcribed by volunteers on Multilingual Wikisource, in Unicode Manchu script or in Möllendorff's romanization.
 mongolic-pd: The public-domain reference canon for Manchu, Classical Mongolian and Written Oirat, as Internet Archive scans.
 mordvin-folk-poetry: Mordvin folk poetry — songs, ballads and laments in eight volumes (1938–81)
@@ -236,6 +239,7 @@ omagyar: The Old Hungarian minor texts, letters and five early New Testaments (O
 omoro-soshi: 'The Omoro Sōshi, the Ryukyu Kingdom''s sacred songs: 22 books compiled 1531–1623 and surviving in the copy of 1710. Each song is given in the manuscript''s kana with its tune, occasion and a kanji-kana reading. Licence: CC BY-SA.'
 openampd: 'The Open Archive of Middle Persian Documents (UC Berkeley, Adam Benkato and collaborators): 152 Pahlavi documents of the 3rd to 8th centuries CE.'
 opengnt: 'The Open Greek New Testament (Eliran Wong) — a tagged NA28-equivalent Greek NT: 27 books whose every word carries lemma, Robinson morphology, extended Strong''s and Louw-Nida numbers, with NA28-versus-majority variant notes on the disputed words.'
+or-wikisource: 'The pre-modern literature of Odisha as volunteers have keyed it on Odia Wikisource: Sāraḷā Dāsa''s 15th-century Mahābhārata (its Ādi Parba, with the variant readings of a critical edition), the devotional epics and songs of the 16th-century Pañcasakhā — Jagannātha Dāsa''s Bhāgabata…'
 osbct: The Sixth Buddhist Council (Chaṭṭha Saṅgāyana) recension of the Pāḷi Tipiṭaka, in the romanised edition published by the Ministry of Religious Affairs, Yangon (Pāḷi Series, 2008, from the Myanmar-script edition of 2001)…
 ottoman-ocr: 'Fifty-nine Ottoman Turkish books in Arabic script, read by machine from nineteenth- and early twentieth-century printings: Evliyâ Çelebi''s Seyâhatnâme in eight volumes, the chronicles of Peçevî, Selânikî, Solakzâde, Hoca Sadeddin and Lütfi Paşa, Kâtib Çelebi''s naval history, the Kanunname of Mehmed II…'
 paasonen-mw: Paasonen's Mordvin dialect dictionary — Erzya and Moksha (Finno-Ugrian Society, 1990–96)
@@ -299,6 +303,7 @@ syriac-htr-gt: 'Two Syriac New Testament manuscripts transcribed line by line, a
 syriac-verbs: 'Sims-Williams and Karim''s paradigms of 467 Classical Syriac verbs through 61 cells, in Thackston''s transcription and IPA. Licence: CC BY-SA 4.0.'
 tamilex-lexicon: The dictionary in progress of the TAMILEX project at Universität Hamburg, whose critical editions of the classical Tamil corpus the library also holds.
 tanzil: The Tanzil Quran Text is the Arabic text of the Qurʾān in the Uthmani orthography, published by the Tanzil Project (tanzil.net). Its specialists produce, verify and continuously monitor it, and it is the most widely reused digital Quran text.
+tartu-livonian: 'Livonian as its last village speakers told it: folk tales, stories, descriptions of customs and accounts of life on the Courland coast and in the Salaca valley, written down from Livonian fishermen and farmers by the Finnish and Estonian linguists who came to record the language…'
 te-wikisource: Classical Telugu poetry as transcribed on Telugu Wikisource from scans of the Madras and Andhra prints of 1891–1930.
 theatre-classique: Théâtre Classique, Paul Fièvre's digital library of French theatre (theatre-classique.fr), edited in TEI from the original printed editions.
 theot: THEOT, the Textual History of the Ethiopic Old Testament, is a collaborative project directed by Steve Delamarter and Curt Niccum that studies how the Gǝʿǝz (Classical Ethiopic) Old Testament changed in transmission from the 14th to the 20th century.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="liivike_tekst.xsl"?>
+<liivike>
+  <info>
+    <keel>liivi</keel>
+    <keelejuht id="UG" sugu="M" synnikoht="N/A" vanus="N/A">Ulrik Grīnpōvik</keelejuht>
+    <kirjaviis>foneetiline transkriptsioon</kirjaviis>
+    <kyla latituud="57.59892" longituud="21.97341">Pizā</kyla>
+    <lindistus aasta="1888?"/>
+    <murre>lääneliivi</murre>
+    <teos aasta="1953" koht="Helsinki" pealkiri="Näytteitä liivin kielestä">Eemil Nestor Setälä</teos>
+    <tyyp>kirjalik</tyyp>
+  </info>
+  <sisu id="Tarinoita_19">
+    <lause id="l1" koneleja="UG">
+      <sone id="l1_s1" lk="393" meta="number">19</sone>
+      <sone id="l1_s2" lk="393" meta="vahemärk">.</sone>
+    </lause>
+    <lause id="l2" koneleja="UG">
+      <sone id="l2_s1" lk="393" lemma="Pizā" tahendus="Pizā" liik="H" vorm="sg.nom.">Piza</sone>
+      <sone id="l2_s2" lk="393" meta="vahemärk">,</sone>
+      <sone id="l2_s3" lk="393" lemma="Ulrik" tahendus="Ulrik" liik="H" vorm="sg.nom.">Ulrik</sone>
+      <sone id="l2_s4" lk="393" lemma="Grīnpǟvik" tahendus="Grīnpǟvik" liik="H" vorm="sg.nom.">Grīnpå̄viḱ</sone>
+      <sone id="l2_s5" lk="393" meta="vahemärk">.</sone>
+    </lause>
+  </sisu>
+</liivike>

@@ -12,7 +12,10 @@ module Query
     include StoreTestDB
 
     # The opening of Paradise Lost (1667), lines repeated and cut so that
-    # lengths, repeated words and equal scores all occur.
+    # lengths, repeated words and equal scores all occur; then the opening
+    # sonnet of Petrarch's Canzoniere, the Aeneid and the Vulgate's John,
+    # in both the v and the u spelling (the search ORs a query's spelling
+    # variants), and one line holding both spellings.
     LINES = [
       "Of Mans First Disobedience, and the Fruit",
       "Of that Forbidden Tree, whose mortal tast",
@@ -26,7 +29,16 @@ module Query
       "Rose out of Chaos: Or if Sion Hill",
       "Of Mans First Disobedience, and the Fruit",
       "the fruit of the tree of the fruit of the world of the first man and of the first woe",
-      "Of Mans First Disobedience"
+      "Of Mans First Disobedience",
+      "Voi ch'ascoltate in rime sparse il suono",
+      "di quei sospiri ond'io nudriva 'l core",
+      "uoi ch'ascoltate in rime sparse il suono di quei sospiri",
+      "Arma virumque cano, Troiae qui primus ab oris",
+      "arma uirumque cano troiae qui primus ab oris",
+      "In principio erat Verbum, et Verbum erat apud Deum",
+      "in principio erat uerbum et uerbum erat apud deum",
+      "et Verbum caro factum est, in principio erat uerbum",
+      "in the fruit of the tree"
     ].freeze
 
     def setup
@@ -62,6 +74,27 @@ module Query
     QUERIES = ["of", "the fruit", "Of Mans First Disobedience", "of the", "of of", "first man",
                "heav", "sing", "fruit of the tree"].freeze
 
+    # The search's MATCH for a query with spelling variants: each variant
+    # in parentheses, ORed (Search#match_expression), and its literal retry
+    # with every token quoted — "ch'ascoltate" a phrase of two tokens.
+    VARIANT_QUERIES = [
+      "(arma virumque cano) OR (arma uirumque cano)",
+      "(in principio erat verbum) OR (in principio erat uerbum)",
+      "(voi in il) OR (uoi in il)",
+      '("voi" "ch\'ascoltate" "in" "rime" "sparse" "il" "suono") OR ' \
+      '("uoi" "ch\'ascoltate" "in" "rime" "sparse" "il" "suono")',
+      "(the fruit) OR (the phruit)", # a variant that occurs nowhere
+      "(verbum erat) OR (uerbum erat)", # both spellings in one row
+      "(of) OR (oreb)", # a very common word ORed with a rare one
+      "((voi in il) OR (uoi in il)) OR (arma cano)", # groups inside groups
+      "(verbum erat) OR (uerbum) OR (fruit the)", # three branches
+      "of OR the fruit", # OR binds looser than the implicit AND
+      "the fruit OR in",
+      '"of the" OR "in the"', # phrases of two tokens
+      '"erat verbum" OR "erat uerbum"',
+      '"of the" OR "of of"' # a phrase that occurs nowhere
+    ].freeze
+
     def test_the_order_is_the_index_bm25_order
       QUERIES.each do |query|
         [1, 3, 20].each do |limit|
@@ -69,6 +102,21 @@ module Query
                        "#{query.inspect}, limit #{limit}"
         end
         assert_equal index_order(query, limit: 3, offset: 2), replay.ranked_ids(query, limit: 3, offset: 2)
+      end
+    end
+
+    # A spelling-variant query: each phrase scored with its own holders and
+    # its hits in the row counted only where its branch of the OR matches
+    # the row — FTS5's bm25 over the expression's phrases.
+    def test_the_order_of_a_variant_query_is_the_index_bm25_order
+      VARIANT_QUERIES.each do |query|
+        refute_empty index_order(query, limit: 20), query
+        [1, 3, 20].each do |limit|
+          assert_equal index_order(query, limit: limit), replay.ranked_ids(query, limit: limit),
+                       "#{query.inspect}, limit #{limit}"
+        end
+        assert_equal index_order(query, limit: 3, offset: 2), replay.ranked_ids(query, limit: 3, offset: 2),
+                     "#{query.inspect}, offset 2"
       end
     end
 
@@ -84,7 +132,7 @@ module Query
         begin
           forked = Nabu::Query::Bm25Replay.new(catalog: @catalog, fulltext: disk, floor: 0,
                                                counting: { workers: 2, share_floor: 0, shares: 2 })
-          QUERIES.each do |query|
+          (QUERIES + VARIANT_QUERIES).each do |query|
             assert_equal index_order(query, limit: 20), forked.ranked_ids(query, limit: 20), query
           end
         ensure
@@ -94,8 +142,15 @@ module Query
     end
 
     def test_queries_it_does_not_take_are_left_to_the_index
-      assert_nil replay.ranked_ids('"of mans"', limit: 5), "a quoted phrase"
-      assert_nil replay.ranked_ids("of OR mans", limit: 5), "an operator"
+      assert_nil replay.ranked_ids("of NOT mans", limit: 5), "a NOT"
+      assert_nil replay.ranked_ids("of AND mans", limit: 5), "an AND"
+      assert_nil replay.ranked_ids("NEAR(of mans)", limit: 5), "a NEAR"
+      assert_nil replay.ranked_ids("(of OR mans", limit: 5), "an unclosed group"
+      assert_nil replay.ranked_ids("of OR", limit: 5), "an OR with nothing after it"
+      assert_nil replay.ranked_ids('"of mans', limit: 5), "an unclosed string"
+      assert_nil replay.ranked_ids('"" of', limit: 5), "an empty phrase"
+      assert_nil replay.ranked_ids("^of", limit: 5), "a first-token anchor"
+      assert_nil replay.ranked_ids("(voi OR uoi) in il", limit: 5), "a group beside a phrase (FTS5 refuses it)"
       assert_nil replay.ranked_ids("fruit*", limit: 5), "a prefix"
       assert_nil replay.ranked_ids("text_normalized : fruit", limit: 5), "a column filter"
       assert_nil replay.ranked_ids("heav'nly", limit: 5), "a word the index reads as two"

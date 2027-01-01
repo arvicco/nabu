@@ -477,6 +477,9 @@ module Nabu
           "inel-nganasan" => :structured, # the inel-kamas shape (its coma says Year of recording)
           "inel-nenets" => :structured, # the inel-kamas shape (the same coma keys)
           "inel-selkup" => :structured, # the inel-kamas shape (the same coma keys)
+          "tartu-livonian" => :structured, # the year each Livonian text was written down or
+          #                                  recorded (<lindistus aasta>, "1888?" kept in raw; no
+          #                                  class); place = the village + its own WGS84 point
           "iospe" => :structured, # the origDate envelope (notBefore/notAfter; the template's 0001
           #                         placeholder gives way to the editor's prose, basis "prose");
           #                         place = the origin place + its Pleiades id (authority list),
@@ -490,6 +493,10 @@ module Nabu
           "irt" => :structured, # the ircyr shape (the same EFES dialect); the papyri.info ostraka
           #                       add Pleiades + GeoNames keyword refs
           "itant" => :structured,
+          "coptot" => :structured, # each manuscript's date from the room's own list (century or year)
+          "it-wikisource" => :structured, # each censused work's composition date (class
+          #                                 composition, the basis in raw); place = the
+          #                                 attributed place of composition, named
           "itkc" => :structured,
           "jaschke-1881" => :structured, # P152: the 1881 London edition year on every page
           #                                (the reference-shelf mold; the imprint rides
@@ -574,6 +581,9 @@ module Nabu
           #                                          when both are filled, else the wording's years
           #                                          (no class — the copying or printing date);
           #                                          orig_place the editors' origin (41 of 48 dated)
+          "middle-turkic" => :structured, # each manuscript's Date of Copying, the main hand's
+          #                                 (a year, an A.D. year, a range, a century band; no class —
+          #                                 the copying date); orig_place its Place of Copying
           "mhdbdb" => :structured, # the project's own composition dates (the header's
           #                          "Entstanden …" note, else its working table's "Datum
           #                          von/bis"), else the edition's imprint year (class edition);
@@ -818,6 +828,9 @@ module Nabu
           "wurzburg-glosses" => :structured, # the codex, upstream's "about the 8th century"
           #                                    (700–800) on every column; orig_place "Ireland (?)"
           #                                    hedged, Würzburg rides "repository" only
+          "gloss-vibe" => :structured, # the Vienna Bede codex, upstream's "Late 8th to early 9th
+          #                              century." (767–833) on every chapter; no place (origin
+          #                              unknown upstream), Vienna rides "repository" only
           "early-irish-glossaries" => :structured, # the glossaries' composition, upstream's
           #                                          "compiled from the seventh or eighth century
           #                                          onwards" (600–, class composition)

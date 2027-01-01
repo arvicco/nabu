@@ -50,10 +50,10 @@ class HawramaniLexiconTest < Minitest::Test
     assert_equal :dictionary, ADAPTER.content_kind
   end
 
-  def test_the_lane_paces_one_request_in_five_seconds
+  def test_the_lane_paces_at_the_house_second
     spec = ADAPTER::ENTRY_CRAWL
-    assert_in_delta 5.0, spec.delay, 0.001
-    assert_equal 720, spec.slice, "a slice is one hour at that pace"
+    assert_in_delta 1.0, spec.delay, 0.001, "the host states no rate: the house pace"
+    assert_equal 720, spec.slice
     assert_equal %w[denied no-entry timeout-stuck server-error], spec.class_names
     refute_predicate spec.schedule, :suspended?
   end

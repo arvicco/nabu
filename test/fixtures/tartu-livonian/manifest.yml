@@ -1,0 +1,36 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Six members of morf_liv_korpus.zip (DataDOI doi:10.23673/RE-473, sha256
+# c2807fce8fea61932bb3b84ff48aa67ed43cf360d576f24a66de4e23257afed2), cut
+# at <lause> boundaries. A raw GET of the url returns the whole zip, not
+# the member, so the entries are whole: false — fetched for URL-liveness
+# only, never byte-compared.
+source: tartu-livonian
+adapter_test:
+retrieved: '2026-12-31'
+files:
+- path: kirjalikud/Kettunen_1925/Kettunen_01.xml
+  url: https://datadoi.ee/api/access/datafile/7822
+  whole: false
+  trim: zip member liivike/kirjalikud/Kettunen_1925/Kettunen_01.xml, first 3 of 23 sentences, bytes verbatim
+- path: kirjalikud/Kettunen_1925/Kettunen_45.xml
+  url: https://datadoi.ee/api/access/datafile/7822
+  whole: false
+  trim: zip member liivike/kirjalikud/Kettunen_1925/Kettunen_45.xml, first 5 of 12 sentences (l4 blank), bytes verbatim
+- path: kirjalikud/Magiste_1964/Magiste_01.xml
+  url: https://datadoi.ee/api/access/datafile/7822
+  whole: false
+  trim: whole zip member liivike/kirjalikud/Magiste_1964/Magiste_01.xml (3 sentences), uncut
+- path: kirjalikud/Setala_1953/Tarinoita/Tarinoita_02.xml
+  url: https://datadoi.ee/api/access/datafile/7822
+  whole: false
+  trim: whole zip member liivike/kirjalikud/Setala_1953/Tarinoita/Tarinoita_02.xml (6 sentences), uncut
+- path: kirjalikud/Setala_1953/Tarinoita/Tarinoita_19.xml
+  url: https://datadoi.ee/api/access/datafile/7822
+  whole: false
+  trim: zip member liivike/kirjalikud/Setala_1953/Tarinoita/Tarinoita_19.xml, first 2 of 19 sentences, bytes verbatim
+- path: suulised/SU0271-07_LIIVI_Grizelda_Kristin.xml
+  url: https://datadoi.ee/api/access/datafile/7822
+  whole: false
+  trim: zip member liivike/suulised/SU0271-07_LIIVI_Grizelda_Kristin.xml, first 3 of 76 sentences, bytes verbatim

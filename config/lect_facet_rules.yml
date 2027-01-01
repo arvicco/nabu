@@ -403,6 +403,26 @@ rules:
       "Sahidic": "cop/sah"
       "Lycopolitan": "cop/lyc"
 
+  # ── coptot: every transcript header of the Göttingen Coptic Old Testament
+  # room names its dialect in langUsage/language@ident (sa, bo, ach, ly,
+  # mae, fa — the room's own sigla families); the adapter surfaces it as the
+  # `dialect` facet. "Mesokemic" is Kasser's M (the registry's cop/oxy, the
+  # kyprianos "Middle Egyptian" claim under its other name). pbo 2, the
+  # 4th-century proto-Bohairic Genesis, is headed bo and stages on Bohairic
+  # with the rest. Tier certain: upstream's per-file dialect claim.
+  - id: coptot-dialect
+    tier: certain
+    sources: [coptot]
+    code: cop
+    facet: dialect
+    map:
+      "Sahidic": "cop/sah"
+      "Bohairic": "cop/boh"
+      "Akhmimic": "cop/akh"
+      "Lycopolitan": "cop/lyc"
+      "Mesokemic": "cop/oxy"
+      "Fayyumic": "cop/fay"
+
   # ── Owner-ruled 2026-08-09 + P66-1: the Avestan stage split. The adapter
   # derives avestan-stage per page from its verse anchors (the Gathic
   # chapter set Y 28-41, 43-51, 53 = the Gathas + Yasna Haptaŋhāiti — the

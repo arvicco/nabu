@@ -9,7 +9,7 @@ description: >-
 
 The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-Williams, the Vedic UD treebank, and SuttaCentral's canon.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 31 December 2026)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 1 January 2027)</span>: MITRA-parallel (`mitra-parallel`) · Project Madurai (`madurai`) · Digital Corpus of Sanskrit (`dcs`) · GRETIL (`gretil`) · SuttaCentral (`suttacentral`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -60,7 +60,7 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 64 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 31 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 1 January 2027)</span> |
 |---|---|---|---|---|
 | `ambuda` | Ambuda — the online Sanskrit library (TEI export) | texts | attribution | 342 docs / 111,972 passages |
 | `ap90` | Apte | dictionary | nc | 34,882 entries |
@@ -85,7 +85,7 @@ A source wears every desk it serves — these 64 answer this desk. Holdings are 
 | `mw` | Monier-Williams | dictionary | nc | 193,890 entries |
 | `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | feature module | attribution | the library's own published datasets, read back (form-to-lemma tables) |
 | `newar-wikisource` | Multilingual Wikisource | texts | attribution | 37 docs / 1,632 passages |
-| `or-wikisource` | Odia Wikisource | texts | attribution | not yet synchronized |
+| `or-wikisource` | Odia Wikisource | texts | attribution | 207 docs / 79,345 passages |
 | `osbct` | Sixth Buddhist Council Tipiṭaka | texts | nc | 118 docs / 89,512 passages |
 | `pali-canon-lemmas` | Pāli canon lemmatized | feature module | nc | lemma layer — DPD lemmas and gold judgments on the SuttaCentral Pāli canon |
 | `paramara` | Paramāra epigraphy | texts | attribution | 114 docs / 2,373 passages |
@@ -127,9 +127,9 @@ A source wears every desk it serves — these 64 answer this desk. Holdings are 
 | `wiktionary-ta` | Wiktionary Tamil | dictionary | attribution | 13,855 entries |
 | `wiktionary-te` | Wiktionary Telugu | dictionary | attribution | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 31 December 2026)</span>: `san` 982,846 · `pli` 123,912 · `ta` 107,450 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,987 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 … and 42 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 1 January 2027)</span>: `san` 982,846 · `pli` 123,912 · `ta` 107,450 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 21,987 · `tam` 14,610 · `mal` 11,505 · `pra` 8,667 · `lzh` 6,740 … and 43 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 31 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 1 January 2027): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 39 more (`nabu axis indic` lists all).
 
 ## Terminal setup
 

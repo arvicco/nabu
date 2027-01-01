@@ -135,11 +135,11 @@ suspended, complete, then by name; each row cut to the terminal width
 
 ```
 paced crawls: 4 declared — 1 running, 1 stopped, 1 complete, 1 suspended
-  source    state        held  remaining  unloaded  approval  last event
-  wellcome  running    22,240      7,699         6  none      2026-12-06 beat
-  e-rara    stopped !   3,485     19,280     5,683  none      2026-11-29 failed
-  ntvmr     suspended       ?          ?         —  none      —
-  damos     complete    5,890          0         0  none      2026-11-13 exhausted
+  source         state        held  remaining  unloaded  approval  last event
+  wellcome       running    22,240      7,699         6  none      2026-12-06 beat
+  e-rara         stopped !   3,485     19,280     5,683  none      2026-11-29 failed
+  ndl-kotenseki  suspended       ?          ?         —  none      —
+  damos          complete    5,890          0         0  none      2026-11-13 exhausted
 ! the last load or slice failed
 detail: bin/nabu runs roster --detail (commands and reasons) · bin/nabu runs roster SLUG
 ```
@@ -161,15 +161,15 @@ roster wellcome` shows one source lane by lane, `--json` one object per
 source):
 
 ```
-paced crawls: 9 declared — 1 running, 1 stopped, 5 complete, 2 suspended
+paced crawls: 9 declared — 1 running, 1 stopped, 1 idle, 5 complete, 1 suspended
   wellcome             running (pid 12345)  held 22,240, remaining 7,699 (as logged) approval: none
       stop: bin/nabu runs stop 20261206T090000Z-crawl-wellcome · last 2026-12-06 10:33 UTC: BEAT wellcome/zips #2: 10 request(s) this slice, +6 held this slice, held 22240, remaining 7699
   e-rara               stopped              held 3,485, remaining 19,280         approval: none
       start: bin/nabu runs start crawl e-rara · stopped: clean stop at 927158: HTTP 503 — reduce on trouble — upstream asked the crawl to stop
   damos                complete             held 5,890, remaining 0              approval: none
       no start: the crawl ledger marks every lane's cone exhausted (last slice 2026-11-13) — nothing left to fetch · last 2026-11-13 18:30 UTC: slice items: cone_exhausted, +0 held, held 5890
-  ntvmr                suspended            held unknown, remaining unknown      approval: none
-      no start: suspended by declaration: robots.txt disallows … — no start applies until the declaration is lifted
+  ndl-kotenseki        suspended            held unknown, remaining unknown      approval: none
+      no start: suspended by declaration: await upstream OCR serving — no start applies until the declaration is lifted
 ```
 
 The states: `running (pid N)`; `stopped` with the runner's own reason

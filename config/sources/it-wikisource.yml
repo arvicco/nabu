@@ -1,0 +1,19 @@
+it-wikisource:
+  adapter: Nabu::Adapters::ItWikisource
+  adopted: "2027-01-01"
+  text_quality: transcribed   # Italian Wikisource: keyed by hand; the Decameron proofread twice against Massera's 1927 scans, the rest proofread once without a scan
+  axes: [romance]
+  wired: true
+  sync_policy: manual
+  # Four Old Italian works on the Italian Wikisource, census 2027-01-01
+  # read first-hand on the API: Boccaccio's Decameron (Massera, Laterza,
+  # Bari 1927; proofread 100% against the scans), Marco Polo's Milione in
+  # its Tuscan version, Petrarch's Canzoniere and Giacomo da Lentini's
+  # poems (the three last proofread 75%, the edition not named on the
+  # wiki). Cone: the four works' title prefixes = 761 pages: 744
+  # ADMITTED, 17 SKIPPED BY RULE (the four roots' contents pages, the ten
+  # Decameron day pages, Massera's note and two indexes). Language ita;
+  # composition dates c. 1230–1374, staged it:old by the date band.
+  # Texts PD; layer CC BY-SA 4.0 → attribution.
+  tier: core
+  tier_reason: "older work: Old Italian works of c. 1230–1374 keyed by hand"

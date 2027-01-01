@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="liivike_tekst.xsl"?>
+<liivike>
+  <info>
+    <keel>liivi</keel>
+    <keelejuht id="GD" sugu="M" synnikoht="N/A" vanus="63.0">Gothard Demberg</keelejuht>
+    <kirjaviis>foneetiline transkriptsioon</kirjaviis>
+    <kyla latituud="57.682941" longituud="22.31768">Irē</kyla>
+    <lindistus aasta="1943"/>
+    <murre>idaliivi</murre>
+    <teos aasta="1964" koht="Helsinki" pealkiri="Liiviläisiä tekstejä">Julius Mägiste</teos>
+    <tyyp>kirjalik</tyyp>
+  </info>
+  <sisu id="Magiste_01">
+    <lause id="l1" koneleja="GD">
+      <sone id="l1_s1" meta="number">I</sone>
+      <sone id="l1_s2" meta="vahemärk">.</sone>
+      <sone id="l1_s3" meta="kommentaar">Gotthard</sone>
+      <sone id="l1_s4" meta="kommentaar">Demberg</sone>
+      <sone id="l1_s5" meta="vahemärk">,</sone>
+      <sone id="l1_s6" meta="number">63-vuotias</sone>
+      <sone id="l1_s7" meta="vahemärk">,</sone>
+      <sone id="l1_s8" meta="kommentaar">Ire</sone>
+      <sone id="l1_s9" meta="number">26</sone>
+      <sone id="l1_s10" meta="vahemärk">.</sone>
+      <sone id="l1_s11" meta="number">9</sone>
+      <sone id="l1_s12" meta="vahemärk">.</sone>
+      <sone id="l1_s13" meta="number">1943</sone>
+      <sone id="l1_s14" meta="vahemärk">.</sone>
+    </lause>
+    <lause id="l2" koneleja="GD">
+      <sone id="l2_s1" meta="number">1</sone>
+      <sone id="l2_s2" meta="vahemärk">.</sone>
+      <sone id="l2_s3" meta="muukeelne">Liiviläisten</sone>
+      <sone id="l2_s4" meta="muukeelne">Seuran</sone>
+      <sone id="l2_s5" meta="muukeelne">loppunäytös</sone>
+    </lause>
+    <lause id="l3" koneleja="GD">
+      <sone id="l3_s1" lemma="ku" tahendus="kui" ingl="when" liik="Konj">ku</sone>
+      <sone id="l3_s2" lemma="pu’nni" tahendus="punane" ingl="red" liik="A" vorm="pl.nom.">puʼnnist</sone>
+      <sone id="l3_s3" lemma="tūlda" tahendus="tulla" ingl="come" liik="V" vorm="pers.ind.ipf.pl.3.">tu̕lt̀</sone>
+      <sone id="l3_s4" lemma="si’zzõl" tahendus="sisse" ingl="in" liik="Adva">siʼzzə̑l</sone>
+      <sone id="l3_s5" meta="vahemärk">,</sone>
+      <sone id="l3_s6" meta="vahemärk">,</sone>
+      <sone id="l3_s7" lemma="si’z" tahendus="siis" ingl="then" liik="ProAdv">siz</sone>
+      <sone id="l3_s8" meta="vahemärk">=</sone>
+      <sone id="l3_s9" lemma="ne" tahendus="nemad" ingl="they" liik="ProS" vorm="pl.nom.">ne</sone>
+      <sone id="l3_s10" lemma="tūlda" tahendus="tulla" ingl="come" liik="V" vorm="pers.ind.ipf.pl.3.">tu̕lt̀</sone>
+      <sone id="l3_s11" lemma="sǟ’l" tahendus="seal" ingl="there" liik="ProAdv">sǟʼl</sone>
+      <sone id="l3_s12" lemma="līvõz" tahendus="liivlane, liivi" ingl="Livonian" liik="S" vorm="pl.gen.">līvə̑t</sone>
+      <sone id="l3_s13" meta="vahemärk">=</sone>
+      <sone id="l3_s14" lemma="kuodā" tahendus="koda" ingl="house" liik="S" vorm="sg.in.">kuodàs̀</sone>
+      <sone id="l3_s15" meta="vahemärk">,</sone>
+      <sone id="l3_s16" lemma="ne" tahendus="nemad" ingl="they" liik="ProS" vorm="pl.nom.">ne</sone>
+      <sone id="l3_s17" lemma="ī’ž" tahendus="ise" ingl="self" liik="ProS" vorm="sg.gen.">en̄́t̕š</sone>
+      <sone id="l3_s18" lemma="kä’ds" tahendus="käes" ingl="in hand" liik="Post">käʼts</sone>
+      <sone id="l3_s19" meta="vahemärk">[</sone>
+      <sone id="l3_s20" meta="kommentaar">sic</sone>
+      <sone id="l3_s21" meta="vahemärk">]</sone>
+      <sone id="l3_s22" lemma="võttõ" tahendus="võtta" ingl="take" liik="V" vorm="pers.ind.ipf.pl.3.">vut̆tìst</sone>
+      <sone id="l3_s23" lemma="pǟl+vaņțlimi" tahendus="järelevaatamine" ingl="looking after" liik="S" vorm="sg.gen.">pǟl+vańt̕lə̑mə̑z</sone>
+      <sone id="l3_s24" meta="vahemärk">,</sone>
+      <sone id="l3_s25" lemma="si’z" tahendus="siis" ingl="then" liik="ProAdv">siz</sone>
+      <sone id="l3_s26" meta="vahemärk">=</sone>
+      <sone id="l3_s27" lemma="ne" tahendus="nemad" ingl="they" liik="ProS" vorm="pl.nom.">ne</sone>
+      <sone id="l3_s28" lemma="pe’rri" tahendus="viimaks" ingl="last" liik="Adv">peʼrrə̑</sone>
+      <sone id="l3_s29" lemma="nātsionālõ" tahendus="natsionaliseerida" ingl="nationalize" liik="V" vorm="pers.ind.ipf.pl.3.">nātsionālis</sone>
+      <sone id="l3_s30" meta="vahemärk">=</sone>
+      <sone id="l3_s31" lemma="se" tahendus="see" ingl="this" liik="ProS" vorm="sg.nom.">se</sone>
+      <sone id="l3_s32" lemma="kuodā" tahendus="koda" ingl="house" liik="S" vorm="sg.nom.">kuodà</sone>
+      <sone id="l3_s33" lemma="ja" tahendus="ja" ingl="and" liik="Konj">ja</sone>
+      <sone id="l3_s34" lemma="amā" tahendus="kõik" ingl="all" liik="ProS" vorm="pl.nom.">amàd</sone>
+      <sone id="l3_s35" meta="vahemärk">=</sone>
+      <sone id="l3_s36" lemma="rǭntõz" tahendus="raamat" ingl="book" liik="S" vorm="pl.nom.">rō̬nt̆tə̑ᴅ</sone>
+      <sone id="l3_s37" meta="vahemärk">.</sone>
+      <sone id="l3_s38" lemma="ī’t" tahendus="liit, ühendus" ingl="union" liik="S" vorm="sg.gen.">īʼt̀</sone>
+      <sone id="l3_s39" lemma="rǭntõz" tahendus="raamat" ingl="book" liik="S" vorm="pl.nom.">rōnt̆tə̑ᴅ</sone>
+      <sone id="l3_s40" lemma="ja" tahendus="ja" ingl="and" liik="Konj">ja</sone>
+      <sone id="l3_s41" lemma="protokol" tahendus="protokoll" ingl="transcript" liik="S" vorm="sg.gen.">prot̆tok̆kol̄</sone>
+      <sone id="l3_s42" lemma="rǭntõz" tahendus="raamat" ingl="book" liik="S" vorm="pl.nom.">rō̬nt̆tə̑ᴅ</sone>
+      <sone id="l3_s43" meta="vahemärk">,</sone>
+      <sone id="l3_s44" lemma="ī’t" tahendus="liit, ühendus" ingl="union" liik="S" vorm="sg.gen.">īt̀</sone>
+      <sone id="l3_s45" lemma="protokol" tahendus="protokoll" ingl="transcript" liik="S" vorm="sg.gen.">prot̆tok̆kol̄</sone>
+      <sone id="l3_s46" lemma="ja" tahendus="ja" ingl="and" liik="Konj">ja</sone>
+      <sone id="l3_s47" lemma="fond" tahendus="fond" ingl="fund" liik="S" vorm="sg.gen.">fon̄t</sone>
+      <sone id="l3_s48" meta="vahemärk">=</sone>
+      <sone id="l3_s49" lemma="protokol" tahendus="protokoll" ingl="transcript" liik="S" vorm="sg.gen.">prot̆tok̆kol̄</sone>
+      <sone id="l3_s50" lemma="rǭntõz" tahendus="raamat" ingl="book" liik="S" vorm="pl.nom.">rō̬nt̆tə̑ᴅ</sone>
+      <sone id="l3_s51" meta="vahemärk">,</sone>
+      <sone id="l3_s52" lemma="ne’i+ī’ž" tahendus="niisama, niisamuti, samuti" ingl="same way" liik="Adv">nei+īž</sone>
+      <sone id="l3_s53" lemma="ka" tahendus="ka" ingl="also" liik="ModAdv">ka</sone>
+      <sone id="l3_s54" lemma="fond" tahendus="fond" ingl="fund" liik="S" vorm="sg.gen.">fon̄d</sone>
+      <sone id="l3_s55" lemma="ja" tahendus="ja" ingl="and" liik="Konj">ja</sone>
+      <sone id="l3_s56" lemma="ī’t" tahendus="liit, ühendus" ingl="union" liik="S" vorm="sg.gen.">īʼt̀</sone>
+      <sone id="l3_s57" lemma="rǭ’" tahendus="raha" ingl="money" liik="S" vorm="pl.nom.">rō̬’ᴅ</sone>
+      <sone id="l3_s58" meta="vahemärk">,</sone>
+      <sone id="l3_s59" lemma="mis" tahendus="mis" ingl="what" liik="Intr">mis̀</sone>
+      <sone id="l3_s60" meta="vahemärk">=</sone>
+      <sone id="l3_s61" lemma="vȱlda" tahendus="olla" ingl="be" liik="V" vorm="pers.ind.ipf.pl.3.">vo̮ʼl̕t̆t̕ə̑</sone>
+      <sone id="l3_s62" lemma="ve’l" tahendus="veel" ingl="still" liik="Adv">veʼl</sone>
+      <sone id="l3_s63" lemma="kassõ" tahendus="kassa" liik="S" vorm="sg.in." ingl="till">kas̀sə̑s̀</sone>
+      <sone id="l3_s64" meta="vahemärk">,</sone>
+      <sone id="l3_s65" lemma="võttõ" tahendus="võtta" ingl="take" liik="V" vorm="pers.ind.ipf.pl.3.">vut̆tìst</sone>
+      <sone id="l3_s66" lemma="järā" tahendus="ära" ingl="away" liik="Adva">je̮rā</sone>
+      <sone id="l3_s67" meta="vahemärk">.</sone>
+      <sone id="l3_s68" lemma="no" tahendus="no" ingl="well" liik="Par">no</sone>
+      <sone id="l3_s69" meta="vahemärk">=</sone>
+      <sone id="l3_s70" lemma="si’z" tahendus="siis" ingl="then" liik="ProAdv">sis</sone>
+      <sone id="l3_s71" lemma="sāina" tahendus="sein" ingl="wall" liik="S" vorm="sg.gen.">sàina</sone>
+      <sone id="l3_s72" lemma="bīlda" tahendus="pilt" ingl="picture" liik="S" vorm="pl.nom.">bīldaᴅ</sone>
+      <sone id="l3_s73" lemma="kuodā" tahendus="koda" ingl="house" liik="S" vorm="sg.in.">kuodàs̀</sone>
+      <sone id="l3_s74" lemma="mis" tahendus="mis" ingl="what" liik="Intr">mis̀</sone>
+      <sone id="l3_s75" meta="vahemärk">=</sone>
+      <sone id="l3_s76" lemma="vȱlda" tahendus="olla" ingl="be" liik="Va" vorm="pers.ind.ipf.pl.3.">vo̮ʼl̕t̆t̕ə̑</sone>
+      <sone id="l3_s77" lemma="Sūomõ" tahendus="Soome" ingl="Finland" liik="H" vorm="sg.el.">sùomə̑st</sone>
+      <sone id="l3_s78" lemma="andõ" tahendus="anda" ingl="give" liik="V" vorm="tud.">an̄t̆tə̑t̀</sone>
+      <sone id="l3_s79" lemma="Kalavala" tahendus="Kalevala" ingl="Kalevala" liik="H" vorm="sg.gen.">kalàvala</sone>
+      <sone id="l3_s80" lemma="sāina" tahendus="sein" ingl="wall" liik="S" vorm="sg.gen.">sàina</sone>
+      <sone id="l3_s81" lemma="bīlda" tahendus="pilt" ingl="picture" liik="S" vorm="pl.nom.">bīldaᴅ</sone>
+      <sone id="l3_s82" lemma="rikkõ" tahendus="rikkuda" ingl="spoil" liik="V" vorm="pers.ind.ipf.pl.3.">rik̆kìst</sone>
+      <sone id="l3_s83" meta="vahemärk">=</sone>
+      <sone id="l3_s84" lemma="jarā" tahendus="ära" ingl="away" liik="Adva">je̮rà</sone>
+      <sone id="l3_s85" meta="vahemärk">.</sone>
+      <sone id="l3_s86" lemma="ja" tahendus="ja" ingl="and" liik="Konj">ja</sone>
+      <sone id="l3_s87" lemma="pānda" tahendus="panna" ingl="put" liik="V" vorm="ips.ind.ipf.sg.3.">paʼń</sone>
+      <sone id="l3_s88" lemma="mū" tahendus="muu" ingl="else" liik="ProS" vorm="pl.part.">mūd̕i</sone>
+      <sone id="l3_s89" lemma="līvõz" tahendus="liivlane, liivi" ingl="Livonian" liik="S" vorm="sg.gen.">līvə̑</sone>
+      <sone id="l3_s90" lemma="ī’t" tahendus="liit, ühendus" ingl="union" liik="S" vorm="sg.dat.">ī’t̆tə̑n</sone>
+      <sone id="l3_s91" lemma="jarā" tahendus="ära" ingl="away" liik="Adva">je̮rà</sone>
+      <sone id="l3_s92" meta="vahemärk">=</sone>
+      <sone id="l3_s93" lemma="võttõ" tahendus="võtta" ingl="take" liik="V" vorm="inf.">vut̀tə̑</sone>
+      <sone id="l3_s94" meta="vahemärk">[</sone>
+      <sone id="l3_s95" meta="vahemärk">!]</sone>
+      <sone id="l3_s96" meta="vahemärk">.</sone>
+      <sone id="l3_s97" lemma="plagā" tahendus="lipp" ingl="flag" liik="S" vorm="pl.nom.">plagùᴅ</sone>
+      <sone id="l3_s98" lemma="eitõ" tahendus="heita" ingl="throw" liik="V" vorm="pers.ind.ipf.sg.3.">eìt</sone>
+      <sone id="l3_s99" lemma="amā" tahendus="kõik" ingl="all" liik="ProS" vorm="pl.nom.">amàᴅ</sone>
+      <sone id="l3_s100" lemma="ne" tahendus="need" ingl="these" liik="ProS" vorm="pl.nom.">ne</sone>
+      <sone id="l3_s101" lemma="sūr" tahendus="suur" ingl="big" liik="A" vorm="pl.nom.">sūrᴅ</sone>
+      <sone id="l3_s102" lemma="Leț+mǭ" tahendus="Läti" ingl="Latvia" liik="H" vorm="sg.gen.">let̄̕+mō̬</sone>
+      <sone id="l3_s103" lemma="plagā" tahendus="lipp" ingl="flag" liik="S" vorm="pl.nom.">flagàᴅ</sone>
+      <sone id="l3_s104" meta="vahemärk">,</sone>
+      <sone id="l3_s105" lemma="ne" tahendus="need" ingl="these" liik="ProS" vorm="pl.nom.">ne</sone>
+      <sone id="l3_s106" lemma="artõ" tahendus="lammutada, lõhkuda" ingl="break" liik="V" vorm="pers.ind.ipf.pl.3.">aʼrt̆tist</sone>
+      <sone id="l3_s107" lemma="jarā" tahendus="ära" ingl="away" liik="Adva">je̮rà</sone>
+      <sone id="l3_s108" lemma="ja" tahendus="ja" ingl="and" liik="Konj">ja</sone>
+      <sone id="l3_s109" lemma="pānda" tahendus="heita" ingl="put" liik="V" vorm="pers.ind.ipf.pl.3.">pa’ńt̀̕</sone>
+      <sone id="l3_s110" lemma="sǟ’l" tahendus="seal" ingl="there" liik="ProAdv">sǟl</sone>
+      <sone id="l3_s111" meta="vahemärk">=</sone>
+      <sone id="l3_s112" lemma="līvõz" tahendus="liivlane, liivi" ingl="Livonian" liik="S" vorm="sg.gen.">līvə̑</sone>
+      <sone id="l3_s113" lemma="kuodā" tahendus="koda" ingl="house" liik="S" vorm="sg.in.">kuodàs̀</sone>
+      <sone id="l3_s114" lemma="dekorātsiji" tahendus="dekoratsioon" ingl="decoration" liik="S" vorm="pl.tr.">dek̆korāt̀̕sijidə̑ks</sone>
+      <sone id="l3_s115" meta="vahemärk">.</sone>
+      <sone id="l3_s116" lemma="si’z" tahendus="siis" ingl="then" liik="ProAdv">siz</sone>
+      <sone id="l3_s117" lemma="vȱlda" tahendus="olla" ingl="be" liik="Va" vorm="pers.knd.pr.sg.3.">vo̮̕lks</sone>
+      <sone id="l3_s118" lemma="i’l" tahendus="üle" ingl="over" liik="Pre">iʼl̕</sone>
+      <sone id="l3_s119" lemma="ne" tahendus="need" ingl="these" liik="ProS" vorm="pl.nom.">ne</sone>
+      <sone id="l3_s120" lemma="pu’nni" tahendus="punane" ingl="red" liik="A" vorm="pl.nom.">puʼnnist</sone>
+      <sone id="l3_s121" lemma="amā" tahendus="kõik" ingl="everything" liik="ProS" vorm="sg.gen.">amà</sone>
+      <sone id="l3_s122" meta="vahemärk">.</sone>
+    </lause>
+  </sisu>
+</liivike>
