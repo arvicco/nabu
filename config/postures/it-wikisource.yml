@@ -4,8 +4,9 @@ sources:
         (novella, travel account, lyric poetry); its fold in config/kind_map.yml is a builder-config
         edit left to the loop's next builder window"}
     lect: {posture: dates, note: "it:old (Old Italian, band 960–1400) by the date band: every
-        censused work carries its composition date (c. 1230–1374), all inside the band, so the rule
-        stages every document there. Giacomo da Lentini's Sicilian reaches us in the Tuscanized form
+        censused work carries its composition date (c. 1230–1374), all inside the band, so date-band
+        inference (lect infer-dates, run by every rebuild; a sync does not run it) stages every
+        document there — 744 of 744 in the dry run of 2027-01-01. Giacomo da Lentini's Sicilian reaches us in the Tuscanized form
         of the Tuscan copyists and is declared coarse on Italian, never a Sicilian claim"}
     dating: {posture: dated, note: "every censused work carries its composition date (class
         composition, the basis in raw): Lentini 1230–1250 (the Notary's documented years), the
