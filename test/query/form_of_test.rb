@@ -222,6 +222,13 @@ module Query
                                           published: FakeShelf.new(resolver: nil, state: :unbuilt))
                                      .run("ἔλεγε", language: "grc")
         assert_match(/published Ancient Greek form–lemma table is unbuilt/, unbuilt.notes.join)
+
+        stale = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext,
+                                        published: FakeShelf.new(resolver: nil, state: :stale,
+                                                                 moved: ["normalize.rb"]))
+                                   .run("ἔλεγε", language: "grc")
+        assert_match(/published Ancient Greek form–lemma table is stale \(normalize\.rb moved since it was built\)/,
+                     stale.notes.join, "a stale table names what moved")
       end
     end
 
@@ -229,10 +236,11 @@ module Query
       def lookup(_form) = rows
     end
 
-    FakeShelf = Struct.new(:resolver_value, :state) do
-      def initialize(resolver:, state: :fresh) = super(resolver, state)
+    FakeShelf = Struct.new(:resolver_value, :state, :moved_files) do
+      def initialize(resolver:, state: :fresh, moved: []) = super(resolver, state, moved)
       def resolver(_lane) = resolver_value
       def status(_lane) = state
+      def moved(_lane) = moved_files
     end
 
     private

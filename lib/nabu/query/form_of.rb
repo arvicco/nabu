@@ -401,7 +401,8 @@ module Nabu
           if resolver.nil?
             state = @published.status(lane)
             if language && state != :no_source
-              notes << "the published #{PUBLISHED_NAMES.fetch(lane)} form–lemma table is #{state} — " \
+              what = state == :stale ? FormTables.state_words(state, @published.moved(lane)) : "is #{state}"
+              notes << "the published #{PUBLISHED_NAMES.fetch(lane)} form–lemma table #{what} — " \
                        "`#{FormTables::BUILD_COMMAND}` builds it"
             end
             next []

@@ -414,13 +414,15 @@ licence), and every screen prints the equivalent `nabu` command.
   ReA words reach the index at its next refresh (`nabu index refresh
   rea --whole-slice`).
 - **`define`'s form tables go stale less often, and say why.** Each
-  precompiled form table (Sanskrit, Latin, Tibetan verbs, Greek) now
-  goes stale only when the code that shapes its own rows changes — the
-  fold rules, the table's build, or its own resolver — not when the
-  lookup code beside it does, nor another table's resolver. A stale
-  table's note names what moved ("is stale (normalize.rb moved since
-  it was built)"). Tables built before this change read as stale once;
-  `bundle exec rake builders:form_tables` rebuilds them (about 25 s).
+  precompiled form table (Sanskrit, Latin, Tibetan verbs, Greek, and the
+  published Greek, Old Norse and Old Irish form–lemma tables `lemma`
+  reads) now goes stale only when the code that shapes its own rows
+  changes — the fold rules, the table's build, or its own resolver —
+  not when the lookup code beside it does, nor another table's
+  resolver. A stale table's note names what moved ("is stale
+  (normalize.rb moved since it was built)"). Tables built before this
+  change read as stale once; `bundle exec rake builders:form_tables`
+  rebuilds them.
 - `nabu define` gains `--root ROOT` (Buckwalter, DMG or Arabic script),
   `--dictionary SLUG`, `--meaning WORD --lang L`, dictionary aliases
   ("L&S", "Monier-Williams"; "BDB" means the full lexicon), entries

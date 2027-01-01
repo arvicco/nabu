@@ -79,6 +79,40 @@ module Query
       assert_equal "noun", resolver("grc").lemma_class("φιλοσοφία")
     end
 
+    PUBLISHED = Nabu::Query::PublishedFormLemma
+    LIB = File.expand_path("../../lib/nabu", __dir__)
+
+    # A lane built by other code than +file+'s: its stored identity carries
+    # another digest for that file.
+    def rewrite_stored_digest!(file)
+      Nabu::Query::FormTables.with_db(@path) do |db|
+        db[Nabu::Query::FormTables::META].each do |row|
+          moved = row[:identity].sub(/(?<=\b#{Regexp.escape(file)}=)\h+/, "0" * 12)
+          db[Nabu::Query::FormTables::META].where(lane: row[:lane]).update(identity: moved)
+        end
+      end
+    end
+
+    def status(lane) = PUBLISHED.status(lane, path: @path, canonical_dir: @canonical)
+
+    # The lanes digest only the code that shapes their rows (the row
+    # build and the fold rules), never the reader's lookups and hints: an
+    # edit to those stales no lane; a fold edit stales every lane, and
+    # says so.
+    def test_a_lane_is_stale_only_when_the_code_shaping_its_rows_moves
+      refute_includes PUBLISHED.code_files, File.join(LIB, "query", "published_form_lemma.rb"),
+                      "the reader's own file shapes no row"
+      assert_includes PUBLISHED.code_files, File.join(LIB, "query", "published_form_lemma_rows.rb")
+      assert_includes PUBLISHED.code_files, File.join(LIB, "normalize.rb")
+      build!
+      PUBLISHED::LANES.each_key { |lane| assert_equal :fresh, status(lane), lane }
+      assert_empty PUBLISHED.moved("grc", path: @path, canonical_dir: @canonical)
+
+      rewrite_stored_digest!("normalize.rb")
+      PUBLISHED::LANES.each_key { |lane| assert_equal :stale, status(lane), lane }
+      assert_equal ["normalize.rb"], PUBLISHED.moved("grc", path: @path, canonical_dir: @canonical)
+    end
+
     def test_the_lanes_for_a_language
       assert_equal %w[grc], Nabu::Query::PublishedFormLemma.lanes_for("grc")
       assert_empty Nabu::Query::PublishedFormLemma.lanes_for("lat")
