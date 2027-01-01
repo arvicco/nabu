@@ -2,6 +2,7 @@
 
 require "digest"
 require "json"
+require "prism"
 
 require_relative "normalize"
 require_relative "canonical_identity_cache"
@@ -21,8 +22,11 @@ module Nabu
   #    names the bytes on disk, so the identity is WEAK (nil) and the source
   #    is never skipped. Over-rebuilding is safe; under-rebuilding is the sin.
   # 2. parser/pipeline code — a digest of the adapter's file closure within
-  #    lib/nabu/adapters/ (constant-reference BFS, see #parser_files) plus the
-  #    shared derivation core (loaders, indexers, models, script helpers).
+  #    lib/nabu/adapters/ (constant-reference BFS, see #parser_files), the
+  #    core files that closure alone reaches (#scoped_core_files), its own
+  #    rows in the per-source tables (PER_SOURCE_TABLES) and the shared
+  #    core the full rebuild reaches (#shared_core_files; the derivation
+  #    graph, note above ROWLESS).
   # 3. fold rules — LANGUAGE-SCOPED since P39-1: a token list of
   #    lib/nabu/normalize.rb (the wiring — NFC, diacritic folds,
   #    LANGUAGE_FOLDS, search_form; global on purpose, rare changes) PLUS the
@@ -213,119 +217,161 @@ module Nabu
       store/meaning_index.rb
     ].freeze
 
+    # Per-source tables inside index files: a Hash constant keyed by
+    # source slug, one row per source (a lemma-key spec, the translation or
+    # annotation keys a source carries, its token-gloss field). A row shapes
+    # ONLY its source's index rows, so it counts per source: the index
+    # digest reads each such file with its rows, the blank lines among
+    # them and every comment line cut out, and each
+    # source's parser digest carries its own row — or the row's absence —
+    # per table. Adding or changing one source's row dirties that source
+    # (its replay refreshes its index slice) and leaves every other source
+    # and the index clean; the table's shared code (a Spec, a pattern a row
+    # names, the lookup) stays in the index digest. { file => constant }.
+    PER_SOURCE_TABLES = {
+      "lemma_keys.rb" => "REGISTRY", "translation_keys.rb" => "REGISTRY",
+      "annotation_keys.rb" => "REGISTRY", "query/token_glosses.rb" => "FIELDS"
+    }.freeze
+
     # The lemma-layer registry (Store::LemmaLayers), whose required read
     # seams the index digest covers (#lemma_layer_seams).
     LAYER_REGISTRY = "store/lemma_layers.rb"
 
-    # The shared derivation core is EVERYTHING under lib/nabu/ except
-    # adapters/ (covered per-source by the closure), normalize.rb (input 3),
-    # hani.rb/jpn.rb (the fold-table modules — covered per-source by the
-    # language-scoped fold digest, FOLD_MODULE_PATHS above; P39-1), the
-    # corpus builders (covered by the builders digest, BUILDER_DIRS/FILES
-    # above; P89-1), and this exclusion list of provably read-only /
-    # non-derivation code. The failure modes are asymmetric: forgetting to
-    # exclude a file only over-rebuilds (safe); an include-list that missed
-    # one would silently under-rebuild (the sin). When in doubt, a file
-    # stays IN.
+    # THE CORE CODE A SOURCE'S ROWS DEPEND ON (input 2's second half) is
+    # computed, not listed. The derivation graph: every lib/nabu/ file is
+    # parsed (Prism) for the constants its code names and the files it
+    # require_relative's; a name is resolved the way Ruby resolves it (the
+    # lexical scopes it is written in, then the top level), and an edge
+    # runs to every file that gives that constant a body (see CodeGraph).
     #
-    # data_build (the dir + its data_build.rb manifest) is out per owner
-    # ruling D50-b: producer-only code — reads the catalog, writes CSV
-    # datasets to the external nabu-data clone, influences nothing Nabu
-    # stores — guarded by the purity test (no derivation code may reference
-    # DataBuild; derivation_fingerprint_test). The research exporter (export
-    # dir + export.rb, P121-1) is out on the same footing: it reads the
-    # catalog and links journal and writes files under exports/, with its
-    # own purity scan in the same test. The CLI's area files (cli/, carved
-    # out of cli.rb) are out on cli.rb's own footing: the operator surface
-    # drives derivation but is not derivation code. The scansion lane
-    # (P152: scansion/ + scansion.rb, and its campaign meter_scan.rb) is
-    # out on the mined-layers footing: a HEAVY producer run only by `nabu
-    # scan-meter --run`, writing the local-meter shelf, never a db/ row —
-    # what reaches db/ is the shelf's projection (store/silver_meter.rb,
-    # a builder file above), which reads shelf records, not scanner code.
-    # The reuse-postings engine (the census, its local/reuse/ gateway, the
-    # fork pool, the postings producer and its bulk first-found writer) is
-    # out on the same footing: heavy producer code run only by `nabu reuse
-    # build` / `parallels --batch --engine postings`, writing local/ and
-    # the mined-links layer, never a db/ row. The fetch transport
-    # (fetch/, url_download.rb, redirect_follow.rb, the paced engine and
-    # dropped_wire.rb — the one rule for a dropped wire, which decides only
-    # whether a fetch asks again) brings canonical bytes, which the
-    # canonical identity covers; it shapes no parsed row
-    # (derivation_fingerprint_test pins that no core file names the rule).
+    # - The SHARED core is what the full rebuild's own code reaches:
+    #   the graph walked from DERIVATION_ROOT (rebuild.rb — the reference
+    #   derivation every stamp promises to equal). Moves every source.
+    # - A source's SCOPED core is what its adapter closure reaches beyond
+    #   the shared core (a crosswalk, a person reader, a fetch file whose
+    #   layout constants discovery reads): it joins that source's parser
+    #   digest only, so an edit to it dirties the sources that read it.
+    # - A file nothing on the derivation path names is in no digest, by
+    #   construction: the CLI, the reader's screens, the assistant tools,
+    #   the exporters, the operator machinery — unless derivation code
+    #   reaches into them, when they are in (adapters/mvp_crosswalk.rb
+    #   calls Query::Define at parse time, so query/define.rb and what it
+    #   reaches shape that source's rows and are in its scoped core).
     #
-    # This file itself is out: it computes stamps and derives no row. Every
-    # edit to its lists that changes what is digested (a file carved out, a
-    # file let back in) changes the token list and so moves the digest by
-    # itself, and a formula change moves the stamps it computes; digesting
-    # its own bytes on top only made every list edit — a builder file named,
-    # a reason written down — dirty every source in the library (the
-    # December 2026 specimen: one builder-side entry priced the next
-    # incremental as a full replay).
+    # The walk passes THROUGH the carved files (adapters/, the builders,
+    # the index core, the fold modules, normalize.rb — each covered by its
+    # own digest) so what they reach stays covered as it was, and STOPS at
+    # the ROWLESS files below: code the derivation path names that cannot
+    # change a derived row (it times, locks, records, gates a fetch, or
+    # computes a stamp). A ROWLESS file is in no digest and what only it
+    # reaches is not reached. Every entry names why; derivation_fingerprint_
+    # test fails on an entry nothing reaches (dead), and on a ROWLESS file
+    # an adapter's parse side reads (outside the named limit below).
     #
-    # The text-quality label (text_quality.rb) and the tier list
-    # (tier_list.rb) are reader-side: the label is read from the registry
-    # at render time and in a search's source filter, the tier list by the
-    # search lanes; no parser, loader, indexer or model names either
-    # (derivation_fingerprint_test pins it). The registry's text_quality
-    # key never enters a stamp (it is not a derivation-shaping flag of
-    # #config_json), so a label changes no stamp and no row.
-    #
-    # The reader's screens (ui/, `nabu server`) are out on mcp/'s footing:
-    # they read the catalogue through the assistant tools and write only
-    # the saved-set shelf under local/ through its gateway, never a db/
-    # row; no core file names Nabu::UI or requires a ui/ path (pinned).
-    #
-    # The inspected-text detector (inspected_text.rb) and its catalogue
-    # scan (store/inspected_text_scan.rb) check rows already derived — the
-    # adapter conformance invariant, the rebuild verify pass, the scrub
-    # tool; no parser, loader or indexer calls them, so a sharper pattern
-    # changes what a check reports, never a row (pinned: no core code
-    # names either constant).
-    #
-    # The run recorder (store/run_recorder.rb) is out on the footing of
-    # store/rebuild_runs.rb and sync_runner.rb: it writes run rows and
-    # their findings to the history ledger (db/history.sqlite3), never a
-    # catalogue row, and the load it wraps is the caller's block — the
-    # rebuild and sync drivers call it, no loader does. Its findings table
-    # (store/run_findings.rb) stays IN: both loaders run its collector
-    # while they load.
-    #
-    # The wiktextract family's code list (fetch/wiktextract_family.rb) is
-    # fetch-side: it decides only which split files the hub's fetch
-    # writes, and each shelf parses its own split file, which the shelf's
-    # canonical identity covers. Out of the core, and outside adapters/
-    # so no shelf's closure reaches it: a code added for a new shelf
-    # dirties no held shelf (pinned in derivation_fingerprint_test).
-    EXCLUDED_DIRS = (%w[adapters mcp query health ops data_build export cli scansion ui] + BUILDER_DIRS).freeze
-    EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[
-      store/fts_structure.rb store/lane_coverage.rb store/rebuild_runs.rb
-      index_watcher.rb index_preflight.rb process_probe.rb store/index_cost_classes.rb
-      cli.rb display.rb status_report.rb progress_reporter.rb version.rb
-      backup.rb review_hook.rb verify.rb fixture_sentinel.rb
-      batch_cognates.rb batch_formulas.rb batch_parallels.rb
-      link_stamps.rb store/source_content_identity.rb
-      mined_layers.rb store/mined_links.rb store/link_layers.rb links_mine_commands.rb
-      batch_parallels_postings.rb reuse_census.rb reuse_pool.rb store/reuse_postings.rb store/fts5_tokens.rb
-      store/links_journal_first_found.rb
-      scansion.rb meter_scan.rb
-      suttacentral_parallels.rb library_references.rb corph_dil_references.rb
-      ccl_etymologies.rb
-      fetch/git_fetch.rb fetch/zip_fetch.rb fetch/file_fetch.rb fetch/lfs_fetch.rb fetch/wiki_fetch.rb
-      fetch/kanripo_fetch.rb fetch/sefaria_fetch.rb fetch/local_fetch.rb url_download.rb
-      redirect_follow.rb dropped_wire.rb paced_crawl.rb paced_crawl_chain.rb
-      sync_runner.rb source_registry.rb axis_registry.rb config.rb
-      ingest.rb language_shelf.rb library_shelf.rb source_shelf.rb
-      note_shelf.rb
-      data_build.rb export.rb
-      normalize.rb
-      hani.rb jpn.rb xct.rb
-      derivation_fingerprint.rb
-      text_quality.rb tier_list.rb
-      inspected_text.rb store/inspected_text_scan.rb
-      store/run_recorder.rb
-      fetch/wiktextract_family.rb
-    ]).freeze
+    # Over-reaching only over-rebuilds (a comment-free constant that names
+    # the wrong file); under-reaching is the sin, and the graph cannot see
+    # a file reached only by a name computed at run time (const_get on a
+    # built string, send) — the one dynamic lookup on the derivation path,
+    # the adapter class named by the registry, is the adapter closure's own
+    # root. A constant written behind a dynamic receiver (klass::NAME)
+    # reaches every file that defines a constant of that name.
+    DERIVATION_ROOT = "rebuild.rb"
+
+    # Named limit: fetch files whose layout constants (the state file's
+    # name, the attic manifest, a pages directory) or pointer predicate
+    # (LfsFetch.pointer?) the parse side reads, kept ROWLESS as they were
+    # before the graph existed. Their edits move no stamp although a
+    # renamed layout constant changes what discovery finds; moving those
+    # constants into a digested layout file is the mend, and it edits the
+    # adapters that name them. Pinned so the list can only shrink.
+    PARSE_READ_TRANSPORT = %w[
+      fetch/file_fetch.rb fetch/git_fetch.rb fetch/lfs_fetch.rb fetch/local_fetch.rb
+      fetch/wiki_fetch.rb fetch/zip_fetch.rb paced_crawl.rb
+    ].freeze
+
+    ROWLESS = {
+      # -- the stamp's own machinery: computes stamps, derives no row
+      "derivation_fingerprint.rb" =>
+        "computes stamps; a list or formula edit moves the stamps it computes by itself",
+      "canonical_identity_cache.rb" => "memo of the canonical identity a stamp records; answers equal the hash",
+      "git_identity_cache.rb" => "memo of a git tree's identity tokens; answers equal the git calls",
+      "store/derivation_stamp.rb" => "the stamp table's read/write seam",
+      # -- the history ledger and run bookkeeping (db/history.sqlite3)
+      "store/rebuild_runs.rb" => "rebuild run rows in the history ledger",
+      "store/run_recorder.rb" => "run rows and findings in the history ledger; the load is the caller's block",
+      "store/stage_timings.rb" => "stage timings in the history ledger",
+      "store/backup_runs.rb" => "a history-ledger table model",
+      "store/probe.rb" => "a history-ledger table model",
+      "store/pin.rb" => "a history-ledger table model",
+      "store/grant_ack.rb" => "a history-ledger table model",
+      "health/quarantine_baseline.rb" => "records the quarantine count a run saw, in the history ledger",
+      # -- timing, progress, locks
+      "rebuild_profile.rb" => "times the blocks it yields to and returns their result",
+      "eta.rb" => "renders an estimate",
+      "duration_format.rb" => "formats a duration",
+      "byte_progress.rb" => "reports download progress",
+      "catalog_write_lock.rb" => "the catalogue write window's lock",
+      "ops/rebuild_preflight.rb" => "store.rb names its open-file helper for a lock diagnostic",
+      # -- index-side gauges and checks over rows already derived
+      "index_preflight.rb" => "sizes an index write before it runs",
+      "process_probe.rb" => "reads the process table",
+      "store/index_cost_classes.rb" => "classifies index stages by cost",
+      "store/fts_structure.rb" => "reads the index's segment structure",
+      "store/lane_coverage.rb" => "reports which search lanes a source fills",
+      "store/inspected_text_scan.rb" => "checks rows already derived for inspect-shaped text",
+      "export/passage_strata_check.rb" =>
+        "reopens Store::PassageStrata with the exporter's freshness check; reads the strata",
+      # -- the links side: producers and stamps of the links journal and the
+      #    mined layer, never a catalogue row (the links stage has its own stamps)
+      "link_stamps.rb" => "the links stage's per-scope stamps",
+      "mined_layers.rb" => "the mined-links layer's classification and gateway",
+      "store/source_content_identity.rb" => "a source's content identity for the links stamps",
+      "store/links_journal_first_found.rb" => "the links journal's first-found writer",
+      "store/reuse_postings.rb" => "the reuse-postings producer",
+      "reuse_pool.rb" => "the reuse producer's fork pool",
+      "store/fts5_tokens.rb" => "the reuse census's token reader",
+      "batch_cognates.rb" => "a links producer", "batch_formulas.rb" => "a links producer",
+      "batch_parallels.rb" => "a links producer", "batch_parallels_postings.rb" => "a links producer",
+      "library_references.rb" => "a references producer (links journal)",
+      "suttacentral_parallels.rb" => "a references producer (links journal)",
+      "corph_dil_references.rb" => "a references producer (links journal)",
+      "ccl_etymologies.rb" => "a references producer (links journal)",
+      "scansion.rb" => "the meter scanner: writes the local-meter shelf, whose projection is a builder",
+      # -- shelves and paths: the adapters read only their SLUG; the bytes
+      #    they read are canonical (the shelf's canonical identity)
+      "language_shelf.rb" => "the local-language shelf's write gateway",
+      "source_shelf.rb" => "the local-source shelf's write gateway",
+      "config.rb" => "instance paths; the files it locates are canonical or config data the stamp carries",
+      "version.rb" => "the version string a fetch sends as its User-Agent",
+      # -- reader-side labels reached only through reader code
+      "text_quality.rb" => "a render-time label (reached through query/record_labels)",
+      "ops/doc_commands.rb" => "reached only through a constant written behind a dynamic receiver",
+      # -- builder-side: shape the century builders' whole-table rows, never a
+      #    source's; not yet in the builders digest (query/ was wholly
+      #    excluded before the graph) — joining BUILDER_FILES re-runs the
+      #    builder pass once
+      "query/date_basis.rb" => "builder-side (century words): no source's row",
+      "query/fork_map.rb" => "builder-side (century term words): no source's row",
+      # -- fetch transport: brings canonical bytes, which the canonical
+      #    identity covers (PARSE_READ_TRANSPORT names the ones parse reads)
+      "fetch/file_fetch.rb" => "fetch transport", "fetch/git_fetch.rb" => "fetch transport",
+      "fetch/lfs_fetch.rb" => "fetch transport", "fetch/local_fetch.rb" => "fetch transport",
+      "fetch/wiki_fetch.rb" => "fetch transport", "fetch/zip_fetch.rb" => "fetch transport",
+      "fetch/kanripo_fetch.rb" => "fetch transport", "fetch/sefaria_fetch.rb" => "fetch transport",
+      "fetch/git_edit_keeper.rb" => "keeps local edits across a fetch (the attic, canonical)",
+      "fetch/wiktextract_family.rb" => "which split files the hub's fetch writes",
+      "fetch/data_go_kr_fetch.rb" => "fetch transport", "fetch/derom_fetch.rb" => "fetch transport",
+      "fetch/iness_fetch.rb" => "fetch transport", "fetch/titus_fetch.rb" => "fetch transport",
+      "fetch/hf_rows_fetch.rb" => "fetch transport", "fetch/remote_zip.rb" => "fetch transport",
+      "fetch/license_agree_fetch.rb" => "fetch transport (a licence form's agreement)",
+      "url_download.rb" => "fetch transport", "redirect_follow.rb" => "fetch transport",
+      "paced_crawl.rb" => "the paced crawl engine (fetch)",
+      "manual_drop.rb" => "the manual-acquisition card a fetch prints",
+      "robots_gate.rb" => "a fetch-time gate: allows or refuses a request"
+    }.freeze
+
+    EXCLUDED_DIRS = (%w[adapters] + BUILDER_DIRS).freeze
+    EXCLUDED_FILES = (BUILDER_FILES + INDEX_FILES + %w[normalize.rb hani.rb jpn.rb xct.rb] + ROWLESS.keys).freeze
 
     # Config DATA read at parse time (input 5's second half): project-root-
     # relative files under config/ that shape a source's derived rows with
@@ -451,6 +497,202 @@ module Nabu
       end
     end
 
+    # The derivation graph over lib/nabu/ (class note above the ROWLESS
+    # list): per file, the constants its code names (each with the lexical
+    # scopes it is written in) and the files it require_relative's; per
+    # constant, the files that give it a body. A module or class whose body
+    # is only nested modules and classes (a namespace wrapper) gives its
+    # constant no body, so `Store::Loader` reaches store/loader.rb and not
+    # every file that opens `module Store`. Comments and strings name
+    # nothing. Parsed with Prism; one graph per lib dir and file census,
+    # each file's facts memoized by its path, size and mtime.
+    class CodeGraph
+      Facts = Data.define(:opens, :bodies, :uses, :requires)
+
+      @graphs = {}
+      @facts = {}
+
+      class << self
+        # The graph of +lib_dir+ as its files stand now.
+        def for(lib_dir)
+          files = Dir[File.join(lib_dir, "**", "*.rb")]
+          census = files.map { |file| stat_key(file) }
+          cached = @graphs[lib_dir]
+          return cached if cached&.census == census
+
+          @graphs[lib_dir] = new(files.zip(census).to_h { |file, key| [file, facts(file, key)] }, census)
+        end
+
+        private
+
+        def stat_key(file)
+          stat = File.stat(file)
+          [file, stat.size, stat.mtime.to_r]
+        end
+
+        def facts(file, key)
+          cached = @facts[file]
+          return cached.last if cached&.first == key
+
+          @facts[file] = [key, Scan.new(file).facts]
+          @facts[file].last
+        end
+      end
+
+      attr_reader :census
+
+      def initialize(facts, census)
+        @facts = facts
+        @census = census
+        @bodies = Hash.new { |hash, key| hash[key] = [] }
+        facts.each { |file, fact| fact.bodies.each { |fqn| @bodies[fqn] << file } }
+        @known = facts.values.flat_map { |fact| fact.opens + fact.bodies }.to_h { |fqn| [fqn, true] }
+        @refs = {}
+        @reach = {}
+      end
+
+      # Every file reachable from +starts+ (the starts included), never
+      # walking on from a file in +stop+ (a Set of paths: it is listed, its
+      # edges are not followed).
+      def reach(starts, stop)
+        @reach[[starts, stop]] ||= begin
+          seen = {}
+          queue = starts.dup
+          until queue.empty?
+            file = queue.shift
+            next if seen[file]
+
+            seen[file] = true
+            queue.concat(refs(file).reject { |ref| seen[ref] }) unless stop.include?(file)
+          end
+          seen.keys
+        end
+      end
+
+      # The files +file+'s code reaches in one step.
+      def refs(file)
+        @refs[file] ||= begin
+          fact = @facts.fetch(file, nil)
+          if fact.nil?
+            []
+          else
+            named = fact.uses.flat_map { |chain, path| resolve(chain, path).flat_map { |fqn| @bodies.fetch(fqn, []) } }
+            (named + fact.requires.select { |path| @facts.key?(path) }).uniq - [file]
+          end
+        end
+      end
+
+      # The files that give constant +fqn+ a body.
+      def bodies_of(fqn) = @bodies.fetch(fqn, [])
+
+      # Ruby's lookup, minus ancestors: the first segment in the innermost
+      # lexical scope that knows it, then each further segment inside it. A
+      # name behind a dynamic receiver ("?::NAME") is every constant of
+      # that name. Returns the constants (qualified names) +path+ names.
+      def resolve(chain, path)
+        segments = path.delete_prefix("::").split("::")
+        if segments.first == "?"
+          return @known.keys.select do |fqn|
+            fqn == segments.last || fqn.end_with?("::#{segments.last}")
+          end
+        end
+
+        scopes = path.start_with?("::") ? [nil] : chain + [nil]
+        fqn = scopes.map { |scope| [scope, segments.first].compact.join("::") }.find { |name| @known[name] }
+        return [] unless fqn
+
+        segments.drop(1).each do |segment|
+          nested = "#{fqn}::#{segment}"
+          return [fqn] unless @known[nested]
+
+          fqn = nested
+        end
+        [fqn]
+      end
+
+      # One file's facts, read from its syntax tree.
+      class Scan
+        def initialize(file)
+          @file = file
+          @opens = []
+          @bodies = []
+          @uses = []
+          @requires = []
+        end
+
+        def facts
+          walk(Prism.parse(File.read(@file)).value, [])
+          Facts.new(opens: @opens.uniq, bodies: @bodies.uniq, uses: @uses.uniq, requires: @requires.uniq)
+        end
+
+        private
+
+        def walk(node, chain)
+          case node
+          when Prism::ModuleNode, Prism::ClassNode then return definition(node, chain)
+          when Prism::ConstantWriteNode then @bodies << qualify(chain, node.name.to_s)
+          when Prism::ConstantReadNode then return @uses << [chain, node.name.to_s]
+          when Prism::ConstantPathNode
+            @uses << [chain, path(node)]
+            return if node.parent.nil? || path(node.parent) != "?"
+          when Prism::SymbolNode
+            @uses << [chain, node.unescaped] if node.unescaped.match?(/\A[A-Z]\w*\z/)
+          when Prism::CallNode then required(node)
+          end
+          node.compact_child_nodes.each { |child| walk(child, chain) }
+        end
+
+        def definition(node, chain)
+          name = path(node.constant_path)
+          fqn = name.start_with?("::") ? name.delete_prefix("::") : qualify(chain, name)
+          @opens << fqn
+          walk(node.superclass, chain) if node.is_a?(Prism::ClassNode) && node.superclass
+          statements = case node.body
+                       when Prism::StatementsNode then node.body.body
+                       when nil then []
+                       else [node.body]
+                       end
+          @bodies << fqn unless statements.all? { |statement| wrapper_statement?(statement) }
+          inner = [fqn] + chain
+          statements.each { |statement| walk(statement, inner) }
+        end
+
+        def wrapper_statement?(node)
+          node.is_a?(Prism::ModuleNode) || node.is_a?(Prism::ClassNode) ||
+            (node.is_a?(Prism::CallNode) && node.receiver.nil? && %i[require require_relative].include?(node.name))
+        end
+
+        def required(node)
+          return unless node.name == :require_relative && node.receiver.nil?
+
+          argument = node.arguments&.arguments&.first
+          return unless argument.is_a?(Prism::StringNode)
+
+          @requires << File.expand_path("#{argument.unescaped.delete_suffix('.rb')}.rb", File.dirname(@file))
+        end
+
+        def qualify(chain, name) = [chain.first, name].compact.join("::")
+
+        # "A::B", "::A" (top level), the bare name behind self / self.class
+        # (the writer's own scope), or "?::B" behind any other receiver.
+        def path(node)
+          case node
+          when Prism::ConstantReadNode then node.name.to_s
+          when Prism::ConstantPathNode
+            return node.name.to_s if self_receiver?(node.parent)
+
+            node.parent.nil? ? "::#{node.name}" : "#{path(node.parent)}::#{node.name}"
+          else "?"
+          end
+        end
+
+        def self_receiver?(node)
+          node.is_a?(Prism::SelfNode) ||
+            (node.is_a?(Prism::CallNode) && node.name == :class && node.receiver.is_a?(Prism::SelfNode))
+        end
+      end
+    end
+
     # +identity_cache+ (a CanonicalIdentityCache, or nil — the default: no
     # memo) serves PLAIN-tree canonical identities whose file census proves
     # them unchanged; +repo_cache+ (a GitIdentityCache, or nil) serves an
@@ -497,14 +739,37 @@ module Nabu
       )
     end
 
-    # The config-data files +entry+'s parser closure reads (CONFIG_DATA_READERS)
-    # as { project-relative path => sha256 }, sorted — {} for the many
-    # sources that read none.
+    # The config-data files +entry+'s parser closure and scoped core read
+    # (CONFIG_DATA_READERS) as { project-relative path => sha256 }, sorted —
+    # {} for the many sources that read none.
     def config_data(entry)
-      code = parser_files(entry).map { |file| code_lines(file) }.join("\n")
+      code = (parser_files(entry) + scoped_core_files(entry)).map { |file| code_lines(file) }.join("\n")
       CONFIG_DATA_READERS.select { |reader, _| code.match?(/\b#{reader}\b/) }
                          .values.flatten.uniq.sort
                          .to_h { |rel| [rel, self.class.config_data_file_digest(File.join(PROJECT_DIR, rel))] }
+    end
+
+    # The shared core (class note above ROWLESS): the files DERIVATION_ROOT
+    # reaches, outside the carved and ROWLESS files. Sorted absolute paths.
+    def shared_core_files
+      @shared_core_files ||= reached([File.join(LIB_DIR, DERIVATION_ROOT)]).reject { |file| excluded?(file) }.sort
+    end
+
+    # +entry+'s scoped core: the core files its adapter closure reaches
+    # beyond the shared core. Part of its parser digest only.
+    def scoped_core_files(entry)
+      closure = parser_files(entry)
+      return [] if closure.empty?
+
+      (@scoped_core_files ||= {})[closure] ||=
+        (reached(closure).reject { |file| excluded?(file) } - shared_core_files).sort
+    end
+
+    # Every file some source's scoped core may hold: what the adapter
+    # files reach beyond the shared core (stamps:digest_files' listing).
+    def source_core_files
+      @source_core_files ||=
+        (reached(Dir[File.join(ADAPTERS_DIR, "*.rb")]).reject { |file| excluded?(file) } - shared_core_files).sort
     end
 
     # Snapshot of the identity memos' counters (hit/miss/racy/bypass) —
@@ -600,6 +865,11 @@ module Nabu
               .filter_map { |token| token.split(":", 2) if token.include?(":") }.to_h
       end
 
+      # The ROWLESS files as absolute paths — where the graph walk stops.
+      def rowless_paths
+        @rowless_paths ||= Set.new(ROWLESS.keys.map { |rel| File.join(LIB_DIR, rel) }).freeze
+      end
+
       # Seam (tests divert one file to simulate a fold-table change).
       def fold_file_digest(path)
         Digest::SHA256.file(path).hexdigest
@@ -680,7 +950,75 @@ module Nabu
 
       # Seam (tests divert one file to simulate an index-code change).
       def index_file_digest(path)
-        Digest::SHA256.file(path).hexdigest
+        rel = path.delete_prefix("#{LIB_DIR}#{File::SEPARATOR}")
+        return Digest::SHA256.file(path).hexdigest unless PER_SOURCE_TABLES.key?(rel)
+
+        Digest::SHA256.hexdigest(per_source_table(path).first)
+      end
+
+      # +slug+'s row in each PER_SOURCE_TABLES file, as "file[slug]:sha"
+      # ("absent" when the table has no row for it) — parser digest tokens.
+      def per_source_row_tokens(slug)
+        PER_SOURCE_TABLES.keys.map do |rel|
+          row = per_source_table(File.join(LIB_DIR, rel)).last[slug]
+          "#{rel}[#{slug}]:#{row ? Digest::SHA256.hexdigest(row) : 'absent'}"
+        end
+      end
+
+      # [the file's text with the table's rows cut out, { slug => row text }]
+      # for a PER_SOURCE_TABLES +path+ (class note there), memoized by the
+      # file's size and mtime.
+      def per_source_table(path)
+        stat = File.stat(path)
+        key = [stat.size, stat.mtime.to_r]
+        @per_source_tables ||= {}
+        cached = @per_source_tables[path]
+        return cached.last if cached&.first == key
+
+        constant = PER_SOURCE_TABLES.fetch(path.delete_prefix("#{LIB_DIR}#{File::SEPARATOR}"))
+        @per_source_tables[path] = [key, split_table(File.read(path), constant)]
+        @per_source_tables[path].last
+      end
+
+      # The pure split behind #per_source_table: +text+'s Hash constant
+      # +constant+ (wherever it is written) and its string-keyed rows.
+      def split_table(text, constant)
+        hash = table_node(Prism.parse(text).value, constant)
+        raise Nabu::Error, "per-source table #{constant} not found" unless hash
+
+        lines = text.lines
+        cut = []
+        rows = {}
+        hash.elements.each do |element|
+          next unless element.is_a?(Prism::AssocNode) && element.key.is_a?(Prism::StringNode)
+
+          rows[element.key.unescaped] = element.slice
+          first = element.location.start_line
+          first -= 1 while first > hash.location.start_line + 1 && lines[first - 2].match?(/\A\s*#/)
+          cut.concat((first..element.location.end_line).to_a)
+        end
+        inner = ((hash.location.start_line + 1)...hash.location.end_line)
+        cut.concat(inner.select { |number| lines[number - 1].strip.empty? })
+        # Comment lines shape nothing: a row's documentation in the
+        # file's header (the census of which source carries which key)
+        # moves no digest either.
+        cut.concat((1..lines.size).select { |number| lines[number - 1].match?(/\A\s*#/) })
+        cut = cut.to_set
+        [lines.each_with_index.reject { |_, index| cut.include?(index + 1) }.map(&:first).join, rows]
+      end
+
+      def table_node(node, constant)
+        if node.is_a?(Prism::ConstantWriteNode) && node.name.to_s == constant
+          value = node.value
+          value = value.receiver while value.is_a?(Prism::CallNode) && value.name == :freeze && value.receiver
+          return value if value.is_a?(Prism::HashNode)
+        end
+
+        node.compact_child_nodes.each do |child|
+          found = table_node(child, constant)
+          return found if found
+        end
+        nil
       end
 
       # Seam behind the per-instance token memo (tests divert one adapter
@@ -851,7 +1189,8 @@ module Nabu
     private
 
     def parser_digest(entry)
-      tokens = parser_files(entry).map { |file| file_token(file) }
+      tokens = (parser_files(entry) + scoped_core_files(entry)).map { |file| file_token(file) }
+      tokens += ((@row_tokens ||= {})[entry.slug] ||= self.class.per_source_row_tokens(entry.slug))
       Digest::SHA256.hexdigest((tokens + [shared_core_digest]).join("\n"))
     end
 
@@ -904,13 +1243,12 @@ module Nabu
         "#{file.delete_prefix("#{LIB_DIR}#{File::SEPARATOR}")}:#{self.class.code_file_digest(file)}"
     end
 
-    # Everything under lib/nabu/ that shapes derived rows (class doc), plus
-    # the alignment registry file — config whose content the Indexer derives
+    # The shared core (class note above ROWLESS), plus the alignment
+    # registry file — config whose content the Indexer derives
     # alignment_refs from.
     def shared_core_digest
       @shared_core_digest ||= begin
-        files = Dir[File.join(LIB_DIR, "**", "*.rb")].reject { |file| excluded?(file) }.sort
-        tokens = files.map { |file| file_token(file) }
+        tokens = shared_core_files.map { |file| file_token(file) }
         if File.exist?(@config.alignments_path.to_s)
           tokens << "alignments:#{Digest::SHA256.file(@config.alignments_path).hexdigest}"
         end
@@ -918,6 +1256,13 @@ module Nabu
       end
     end
 
+    def reached(starts) = code_graph.reach(starts, self.class.rowless_paths)
+
+    def code_graph
+      @code_graph ||= CodeGraph.for(LIB_DIR)
+    end
+
+    # Carved (covered by a digest of its own) or ROWLESS.
     def excluded?(file)
       rel = file.delete_prefix("#{LIB_DIR}#{File::SEPARATOR}")
       EXCLUDED_DIRS.any? { |dir| rel.start_with?("#{dir}#{File::SEPARATOR}") } ||

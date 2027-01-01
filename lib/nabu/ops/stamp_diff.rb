@@ -71,7 +71,10 @@ module Nabu
       Verdict = Data.define(:slug, :state, :detail)
 
       # +written+: the slugs whose stamps were rewritten (none on a dry run).
-      Result = Data.define(:base, :verdicts, :index_gate, :written, :dry_run) do
+      # +sentinels+: { :index / :builders => the digest to re-stamp } for the
+      # sentinel rows proven the base's own whose code is byte-identical at
+      # the base and now (a formula change that moved the digest's value).
+      Result = Data.define(:base, :verdicts, :index_gate, :written, :dry_run, :sentinels) do
         def of(state) = verdicts.select { |verdict| verdict.state == state }
       end
 
@@ -185,7 +188,8 @@ module Nabu
           list = swept.map do |row|
             row[:verdict] || judge(row, old["sources"][row[:entry].slug], new["sources"][row[:entry].slug], index_gate)
           end
-          Result.new(base: sha, verdicts: list, index_gate: index_gate, written: [], dry_run: dry_run)
+          Result.new(base: sha, verdicts: list, index_gate: index_gate, written: [], dry_run: dry_run,
+                     sentinels: sentinel_verdicts(db, old, new))
         end
       end
 
@@ -215,6 +219,25 @@ module Nabu
         end
 
         nil
+      end
+
+      # The sentinel rows (the fulltext index, the corpus builders) by the
+      # same proof as a source: the stored digest is the base code's own
+      # over the base tree, and the running formula gives the same digest
+      # over the base tree as over the working tree (the code it covers is
+      # byte-identical). Then only the formula moved the digest's value, and
+      # the sentinel re-stamps instead of re-deriving the index (hours) or
+      # re-running the builders. Already current, or unproven: left alone.
+      def sentinel_verdicts(db, old, new)
+        {
+          index: [Store::DerivationStamp.index_digest(db), DerivationFingerprint.index_core_digest, "index"],
+          builders: [Store::DerivationStamp.builders_digest(db), DerivationFingerprint.builders_digest, "builders"]
+        }.each_with_object({}) do |(name, (stored, current, key)), proven|
+          next if stored.nil? || stored == current
+          next unless stored == old[key] && new[key] == current
+
+          proven[name] = current
+        end
       end
 
       def judge(row, old, new, index_gate)
@@ -266,6 +289,7 @@ module Nabu
                                         fingerprint: write_computer.for_source(entry, languages: languages))
               written << verdict.slug
             end
+            restamp_sentinels(db, result.sentinels)
           end
         end
         Store::RebuildRuns.complete!(ledger, run_id) if ledger
@@ -276,6 +300,21 @@ module Nabu
       rescue Nabu::Error, Sequel::Error => e
         Store::RebuildRuns.fail!(ledger, run_id, e) if ledger
         raise
+      end
+
+      # Each proven sentinel takes the running digest; its stamped_at (when
+      # the index or the builders last ran) stays.
+      def restamp_sentinels(db, sentinels)
+        level = DerivationFingerprint.migration_level
+        sentinels.each do |name, digest|
+          slug = name == :index ? Store::DerivationStamp::INDEX_SLUG : Store::DerivationStamp::BUILDERS_SLUG
+          kept = Store::DerivationStamp.fetch(db, slug)&.fetch(:stamped_at, nil) || Time.now
+          if name == :index
+            Store::DerivationStamp.stamp_index!(db, digest: digest, migration_level: level, now: kept)
+          else
+            Store::DerivationStamp.stamp_builders!(db, digest: digest, migration_level: level, now: kept)
+          end
+        end
       end
 
       # The verdicts' own computer would do; a fresh one keeps the write
@@ -403,6 +442,10 @@ module Nabu
         end
         gate = result.index_gate ? "index code unchanged since the base" : "index code MOVED — no source reblessed"
         out.puts "  index gate: #{gate}"
+        result.sentinels.each_key do |name|
+          out.puts "  #{result.dry_run ? 'would re-stamp' : 're-stamped'} the #{name} sentinel " \
+                   "(the formula moved its digest; the code it covers is unchanged since the base)"
+        end
         out.puts tally(result)
       end
 

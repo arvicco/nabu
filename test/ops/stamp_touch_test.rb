@@ -25,7 +25,7 @@ module Ops
     # A shared-core file picked from the formula's own reading, so the test
     # follows the lists instead of restating them.
     def a_core_file
-      abs = Dir[File.join(F::LIB_DIR, "store", "*.rb")].find { |file| !F.allocate.send(:excluded?, file) }
+      abs = F.new(config: nil).shared_core_files.find { |file| file.include?("/store/") }
       "lib/nabu/#{abs.delete_prefix("#{F::LIB_DIR}/")}"
     end
 
@@ -46,6 +46,19 @@ module Ops
     def test_files_outside_the_digest_are_not_touches
       %w[lib/nabu/ops/stamp_touch.rb lib/nabu/cli.rb lib/nabu/mcp/server.rb Rakefile docs/ops.md
          test/ops/stamp_touch_test.rb lib/nabu/text_quality.rb].each do |rel|
+        assert_empty touch_for(rel), rel
+      end
+    end
+
+    # A core file only some adapters reach names those sources, and is
+    # not whole-library; a file nothing on the derivation path names
+    # (incremental_rebuild.rb, eta.rb) is no touch at all.
+    def test_a_scoped_core_file_names_its_sources_and_is_not_whole_library
+      touch = touch_for("lib/nabu/crosswalks/tm_pleiades_crosswalk.rb", sources_for: ->(_rel) { %w[edh] }).first
+      assert_equal :source_core, touch.component
+      assert_match(/edh/, touch.detail)
+      refute touch.whole_library
+      %w[lib/nabu/incremental_rebuild.rb lib/nabu/eta.rb lib/nabu/store/stage_timings.rb].each do |rel|
         assert_empty touch_for(rel), rel
       end
     end
@@ -111,6 +124,30 @@ module Ops
         assert_equal ["lib/nabu/ops/tool.rb"], report.outside
         assert report.whole_library?
         assert_match(/index/, T.render(report).join("\n"))
+      end
+    end
+
+    # A row added to a per-source table (and its header comment) is that
+    # source's business, not the whole index's; a change to the table's
+    # shared code stays whole-library.
+    def test_a_per_source_row_is_not_whole_library
+      Dir.mktmpdir("stamp-touch") do |repo|
+        git!(repo, "init", "-q", "-b", "main")
+        rel = "lib/nabu/lemma_keys.rb"
+        text = File.read(File.join(F::LIB_DIR, "lemma_keys.rb"))
+        write(repo, rel, text)
+        git!(repo, "add", ".")
+        git!(repo, "commit", "-q", "-m", "Base")
+        write(repo, rel, text.sub("    REGISTRY = {\n", "    # the newcomer's lemmas\n    REGISTRY = {\n      " \
+                                                        "\"newcomer\" => Spec.new(keys: %w[lemma].freeze),\n"))
+        report = T.new(repo_dir: repo).touched("HEAD")
+        assert_equal [:source_row], report.touches.map(&:component)
+        assert_equal "newcomer", report.touches.first.detail
+        refute report.whole_library?
+
+        write(repo, rel,
+              text.sub("DEFAULT = Spec.new(keys: %w[lemma]", "DEFAULT = Spec.new(keys: %w[lex]"))
+        assert T.new(repo_dir: repo).touched("HEAD").whole_library?, "the table's shared code moves the index"
       end
     end
 
