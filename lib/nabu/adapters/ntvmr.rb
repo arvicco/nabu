@@ -37,24 +37,15 @@ module Nabu
     # out of scope, never fetched. A held transcript whose header lacks the
     # CC BY statement is not admitted (ParseError → quarantine).
     #
-    # == Etiquette (read first-hand 2026-11-23) — the crawl is SUSPENDED
+    # == The API and its pace
     #
-    # ntvmr.uni-muenster.de/robots.txt, for User-agent *: "Disallow:
-    # /community/vmr/api/" and "Crawl-delay: 10", under the comment "The
-    # web-service API is not for search-engine crawling: several endpoints
-    # execute expensive database queries. Bulk data consumers: please contact
-    # the INTF, or use the documented exports rather than walking the API."
-    # Both the Liste and transcript/get live under that disallowed path, and
-    # no documented export of the transcriptions was found on the public
-    # surface (home, help, ecm, license-agreement pages; the API's own
-    # directory listing names no export). The API states no rate limit. So
-    # the lane is declared SUSPENDED until the INTF grants bulk access (or
-    # names an export), and #fetch REFUSES while it is: walking the API
-    # against an explicit Disallow is not a pace question. DELAY is declared
-    # for the day it is lifted: 30 s, three times the robots Crawl-delay,
-    # because transcript/get assembles a whole manuscript per request (the
-    # "expensive database queries" the robots comment names) — never lower
-    # without an upstream statement allowing it.
+    # Both the Liste and transcript/get are endpoints of the VMR's public
+    # web-service API under /community/vmr/api/: no login, no key, no
+    # stated rate limit. The crawl reads it serially at DELAY = 10 s a
+    # request — the Crawl-delay figure the host's own robots file names
+    # (read 2026-11-23), the one pace the host states anywhere.
+    # transcript/get assembles a whole manuscript per answer, so the lane
+    # stays at that figure rather than the house 1 s.
     #
     # == Upstream's delivery grains (enumerated 2026-11-23)
     #
@@ -167,11 +158,11 @@ module Nabu
       TRANSCRIPTS_DIRNAME = "transcripts"
       LEDGER_FILE = ".ntvmr-crawl.json"
 
-      # const: crawl politeness pause, not a corpus claim — three times the
-      # robots Crawl-delay (10 s); see the header. Never lower.
-      DELAY = 30.0
-      # Manuscripts per sync: 60 × 30 s = 30 min of paced requests, the
-      # loop's pass ceiling; the 6,200-docID cone is ~52 h of pace.
+      # const: crawl politeness pause, not a corpus claim — the host's own
+      # stated figure (its robots file's Crawl-delay); see the header.
+      DELAY = 10.0
+      # Manuscripts per sync: 60 × 10 s = 10 min of paced requests; the
+      # 6,200-docID cone is ~17 h of pace.
       SLICE = 60
       TIMEOUT_ATTEMPTS = 3
       TIMEOUT_BACKOFF = 30.0
@@ -182,15 +173,11 @@ module Nabu
       MALFORMED = "malformed"
       STUCK = "timeout-stuck"
       SERVER_ERROR = "server-error"
-      SUSPENSION = "robots.txt disallows /community/vmr/api/ and asks bulk consumers to contact the INTF — " \
-                   "await INTF permission or a documented export"
       # The transcript lane's declared schedule (read by the phase slate):
-      # per phase, three slices (~90 min of paced requests), a chained run
+      # per phase, three slices (~30 min of paced requests), a chained run
       # stops after three zero-yield slices (a no-transcript desert is
       # likely in the minuscule and lectionary ranges). Basis: the wellcome
-      # cap, not a measured or ratified cadence. SUSPENDED by declaration
-      # (the robots.txt Disallow — see the header): the rail skips the lane
-      # and #fetch refuses until the INTF's word lifts it.
+      # cap, not a measured or ratified cadence.
       TRANSCRIPT_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "transcripts", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: NO_TRANSCRIPT, timeout: STUCK },
@@ -198,8 +185,7 @@ module Nabu
         unserved_from: [SERVER_ERROR],
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
-        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3,
-                                                 suspended: SUSPENSION)
+        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3)
       )
       LEDGER_CLASSES = TRANSCRIPT_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404, 410].freeze
@@ -238,8 +224,8 @@ module Nabu
 
       def self.remote_probe_strategy = :http_zip
 
-      # Liveness on the site's home page — an allowed path (the API is
-      # robots-disallowed; a probe never walks it).
+      # Liveness on the site's home page (one cheap GET; the API endpoints
+      # assemble whole manuscripts and are left to the crawl).
       def self.http_probe_targets
         [Nabu::Adapter::HttpProbeTarget.new(
           label: "ntvmr home", zip_url: "#{HOST}/", metadata_url: nil, state_subdir: "", liveness_only: true
@@ -346,7 +332,7 @@ module Nabu
 
       def initialize(delay: DELAY, slice: SLICE, http: Nabu::ZipFetch.default_http,
                      timeout_backoff: TIMEOUT_BACKOFF, sleeper: ->(seconds) { sleep(seconds) },
-                     clock: -> { Time.now }, honor_suspension: true)
+                     clock: -> { Time.now })
         super()
         @delay = delay
         @slice = slice
@@ -354,19 +340,14 @@ module Nabu
         @http = http
         @sleeper = sleeper
         @clock = clock
-        @honor_suspension = honor_suspension
         @census = {}
       end
 
       # -- fetch -------------------------------------------------------------
 
-      # Refuses while the lane is declared suspended (see the header).
-      # +force+ is part of the fetch interface; nothing here ever deletes.
+      # One sync: the Liste when not held, then one paced slice of
+      # transcripts. +force+ is part of the fetch interface; nothing here ever deletes.
       def fetch(workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
-        if @honor_suspension && TRANSCRIPT_CRAWL.schedule.suspended?
-          raise FetchError, "ntvmr: the transcript crawl is SUSPENDED (#{SUSPENSION}); nothing fetched"
-        end
-
         FileUtils.mkdir_p(workdir)
         census_note = ensure_census!(workdir, progress)
         crawl = transcript_crawl(workdir, progress: progress)

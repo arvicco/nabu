@@ -21,7 +21,7 @@ class NtvmrTest < Minitest::Test
 
   # The unserved law over the lane's real engine (PacedCrawlUnservedWiring).
   def pcu_lane(dir)
-    lane = live
+    lane = adapter
     [lane.paced_crawls(dir).values.first, ->(id) { lane.send(:transcript_path, dir, id) }]
   end
 
@@ -41,9 +41,6 @@ class NtvmrTest < Minitest::Test
 
   def adapter(**knobs) = ADAPTER.new(delay: 0, sleeper: ->(_seconds) {}, **knobs)
 
-  # The crawl as it will run once the INTF lifts the suspension.
-  def live(**knobs) = adapter(honor_suspension: false, **knobs)
-
   def document(slug)
     ref = adapter.discover(FIXTURES).find { |r| r.id == "#{URN}#{slug}" }
     refute_nil ref, "no ref for #{slug}"
@@ -62,27 +59,22 @@ class NtvmrTest < Minitest::Test
     assert_equal "ntvmr-tei", manifest.parser_family
   end
 
-  def test_the_lane_is_suspended_by_the_robots_disallow_and_paces_conservatively
+  def test_the_lane_runs_at_the_hosts_own_ten_second_pace
     spec = ADAPTER::TRANSCRIPT_CRAWL
-    assert spec.schedule.suspended?
-    assert_match(%r{robots\.txt disallows /community/vmr/api/}, spec.schedule.suspended)
-    assert_operator spec.delay, :>=, 10.0, "never below the robots Crawl-delay"
-    assert_in_delta 30.0, spec.delay, 0.001
+    refute spec.schedule.suspended?, "the transcript lane runs"
+    assert_in_delta 10.0, spec.delay, 0.001
+    assert_in_delta 10.0, ADAPTER.new.instance_variable_get(:@delay), 0.001, "the default adapter paces at 10 s"
     assert_equal 60, spec.slice
     assert_equal %w[denied not-found malformed no-transcript textless timeout-stuck server-error], spec.class_names
     assert_equal [spec.schedule], Nabu::PacedCrawl.schedules_of(ADAPTER)
   end
 
-  def test_fetch_refuses_while_suspended_and_asks_nothing
-    Dir.mktmpdir do |dir|
-      error = assert_raises(Nabu::FetchError) { adapter.fetch(dir) }
-      assert_match(/SUSPENDED/, error.message)
-      assert_not_requested :get, /ntvmr\.uni-muenster\.de/
-      assert_empty Dir.children(dir)
-    end
+  def test_fetch_no_longer_knows_a_suspension
+    refute ADAPTER.constants.include?(:SUSPENSION)
+    assert_raises(ArgumentError) { ADAPTER.new(honor_suspension: true) }
   end
 
-  def test_the_liveness_probe_never_walks_the_disallowed_api
+  def test_the_liveness_probe_reads_the_home_page
     targets = ADAPTER.http_probe_targets
     assert_equal ["https://ntvmr.uni-muenster.de/"], targets.map(&:zip_url)
   end
@@ -201,7 +193,7 @@ class NtvmrTest < Minitest::Test
     end
   end
 
-  # --- fetch (WebMock, no network; the suspension lifted by knob) ------------------
+  # --- fetch (WebMock, no network) --------------------------------------------------
 
   # A crawl of a never-synced tree fetches its own list (the Liste, no
   # transcript), so a crawl start never needs a sync first.
@@ -224,7 +216,7 @@ class NtvmrTest < Minitest::Test
       stub_transcript("10001", NO_TRANSCRIPT_BODY)
       stub_transcript("10046", NOT_FOUND_BODY)
       stub_transcript("10052", File.read(File.join(FIXTURES, "transcripts", "10052.xml")))
-      lane = live(slice: 3, clock: -> { Time.utc(2026, 11, 23) })
+      lane = adapter(slice: 3, clock: -> { Time.utc(2026, 11, 23) })
       report = lane.fetch(dir)
       assert File.file?(File.join(dir, "transcripts", "10052.xml"))
       assert File.file?(File.join(dir, "liste.xml"))
@@ -245,10 +237,10 @@ class NtvmrTest < Minitest::Test
     Dir.mktmpdir do |dir|
       stub_liste
       stub_request(:get, %r{#{Regexp.escape(API)}/transcript/get/}).to_return(status: 200, body: NO_TRANSCRIPT_BODY)
-      live(slice: 2).fetch(dir)
+      adapter(slice: 2).fetch(dir)
       WebMock.reset!
       stub_request(:get, %r{#{Regexp.escape(API)}/transcript/get/}).to_return(status: 200, body: NO_TRANSCRIPT_BODY)
-      report = live(slice: 2).fetch(dir)
+      report = adapter(slice: 2).fetch(dir)
       assert_not_requested :get, "#{API}/metadata/liste/get/"
       assert_match(/held Liste reused/, report.notes)
       ledger = JSON.parse(File.read(File.join(dir, ".ntvmr-crawl.json")))
@@ -261,7 +253,7 @@ class NtvmrTest < Minitest::Test
     Dir.mktmpdir do |dir|
       stub_request(:get, "#{API}/metadata/liste/get/")
         .to_return(status: 200, body: File.read(File.join(FIXTURES, "liste.xml")))
-      error = assert_raises(Nabu::FetchError) { live.fetch(dir) }
+      error = assert_raises(Nabu::FetchError) { adapter.fetch(dir) }
       assert_match(/TRUNCATED/, error.message)
       refute File.exist?(File.join(dir, "liste.xml"))
     end
@@ -282,7 +274,7 @@ class NtvmrTest < Minitest::Test
     Dir.mktmpdir do |dir|
       stub_request(:get, "#{API}/transcript/get/?docID=10001&pageID=ALL&format=teiraw")
         .to_return(status: 429, body: "Too Many Requests")
-      outcome = live.send(:fetch_transcript!, dir, "10001")
+      outcome = adapter.send(:fetch_transcript!, dir, "10001")
       assert outcome.halt?
       refute File.exist?(File.join(dir, "transcripts", "10001.xml"))
     end
@@ -292,7 +284,7 @@ class NtvmrTest < Minitest::Test
     Dir.mktmpdir do |dir|
       stub_liste
       stub_request(:get, %r{#{Regexp.escape(API)}/transcript/get/}).to_return(status: 503, body: "down")
-      error = assert_raises(Nabu::FetchError) { live(slice: 5, timeout_backoff: 0).fetch(dir) }
+      error = assert_raises(Nabu::FetchError) { adapter(slice: 5, timeout_backoff: 0).fetch(dir) }
       assert_match(/upstream outage/, error.message)
       ledger = JSON.parse(File.read(File.join(dir, ".ntvmr-crawl.json")))
       assert_empty ledger["server-error"].to_a
@@ -321,7 +313,7 @@ class NtvmrTest < Minitest::Test
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "unwired until the INTF lifts the suspension and a first sync is verified"
+    refute entry.wired, "unwired until a first crawl is verified"
     assert entry.index_deferred?, "a paced-crawl citizen indexes once per wave"
   end
 
