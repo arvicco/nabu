@@ -3,7 +3,7 @@ it-wikisource:
   adopted: "2027-01-01"
   text_quality: transcribed   # Italian Wikisource: keyed by hand; the Decameron proofread twice against Massera's 1927 scans, the rest proofread once without a scan
   axes: [romance]
-  wired: false
+  wired: true
   sync_policy: manual
   # Four Old Italian works on the Italian Wikisource, census 2027-01-01
   # read first-hand on the API: Boccaccio's Decameron (Massera, Laterza,

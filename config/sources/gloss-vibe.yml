@@ -3,7 +3,7 @@ gloss-vibe:
   adopted: "2027-01-01"
   text_quality: edited   # a digital edition transcribed from the facsimile by its editor, every gloss word lemmatized and translated
   axes: [celtic]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual
   # Gloss-ViBe (Bernhard Bauer, University of Graz, GAMS o:glossvibe.bvi,
   # 2023): the Vienna Bede — Vienna, ÖNB Cod. 15298, four folios of Bede's

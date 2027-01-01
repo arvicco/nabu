@@ -4,7 +4,7 @@ or-wikisource:
   text_quality: transcribed   # texts keyed by hand by Odia Wikisource volunteers
   # indic: the first Odia text held.
   axes: [indic]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual
   # The pre-modern works on the Odia Wikisource, census 2026-12-28 read
   # first-hand on the API: 76 works by twelve poets whose working lives

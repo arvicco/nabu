@@ -3442,6 +3442,15 @@ Bitig — every published edition of each find side by side, runic text
 and transcription, each credited to its editor (573 finds / 4,857
 lines). Translations are not taken.
 
+**`middle-turkic`** — the Uppsala database of Middle Turkic documents
+(László Károly and Michał Németh, eds): the Khwarezmian Turkic
+fortune-telling book K1057, copied around 1362, and the Oguzname, and
+twelve Karaim Bible texts in Hebrew script, from the Crimean Former
+Prophets of 1648–1687 to copies of the 19th century from Halych, Lutsk,
+Lithuania and Gözleve, in the editors' Latin transcription, folio by
+folio (CC BY 4.0). They are the library's first Khwarezmian Turkic and
+Karaim texts.
+
 **`rkts-kanjur`** — the Lhasa and Lithang editions of the Tibetan
 Kanjur as e-texts (rKTs, University of Vienna; keyed by Adarsha), in
 EWTS romanization, each text cited by folio and line and tied to its
@@ -3661,6 +3670,12 @@ sentences each tagged, parsed into a phrase-structure tree and set beside
 the editor's English translation; no licence stated, kept for private
 research and credited.
 
+**`gloss-vibe`** — the Vienna Bede (Bernhard Bauer, Graz): Bede's De
+temporum ratione as a manuscript of about 800 writes it, with its Latin
+glosses and the Latin and Old Breton glosses that three other manuscripts
+carry on the same words. Its Old Irish glosses are held from CorPH and
+are not loaded twice; eight that CorPH lacks are (CC BY 4.0).
+
 **The Latin Church Fathers.** **`csel`** — the Corpus Scriptorum
 Ecclesiasticorum Latinorum of the Vienna Academy (1866–1934) as Open Greek
 and Latin's EpiDoc: 271 editions of 264 works by 67 authors, Tertullian
@@ -3829,6 +3844,15 @@ Komi, Udmurt, Erzya, Moksha, Meadow and Hill Mari and the North, South,
 Lule, Inari, Skolt and Kildin Saami languages, modern lexicography from
 UiT The Arctic University of Norway and the language communities (CC BY
 4.0).
+
+**Livonian folk texts.** **`tartu-livonian`** — the University of Tartu
+Livonian corpus: the folk tales, legends and descriptions of customs that
+E. N. Setälä (1888, 1912), Lauri Kettunen (1920–1925) and Julius Mägiste
+(1943) wrote down from East, West and Salaca Livonian speakers, in the
+editors' phonetic transcription, and three recordings of the last
+speakers (2000, 2010); 201 texts, every word with its lemma and its
+Estonian and English meaning, each text dated by the year it was taken
+down and placed at its village (CC BY 4.0).
 
 **Mordvin.** **`paasonen-mw`** — Heikki Paasonen's dialect dictionary of
 Erzya and Moksha from his fieldwork of 1889–1912 in some 220 villages
@@ -4279,6 +4303,14 @@ manuscript with its own shelfmark, century and work. CC BY 4.0.
 CC BY 4.0. **`castilian-htr`** — the Castilian Regimiento de los
 príncipes in ten manuscripts and an incunable, with pages of twenty
 other Castilian books of 1300–1500. CC BY-NC-SA.
+
+**`it-wikisource`** — four works of the first two centuries of Italian
+literature as Italian Wikisource holds them: Boccaccio's Decameron in
+Massera's edition of 1927, proofread twice against its scans; Marco
+Polo's Milione in its Tuscan version; Petrarch's Canzoniere; and the
+poems of Giacomo da Lentini. Each work is dated by its composition
+(c. 1230–1374). The last three were keyed from editions the wiki does
+not name and proofread once (CC BY-SA).
 
 **Vedic prose, sentence by sentence.** **`vedic-prose-corpus`** — the
 Vedic Prose Corpus of Oliver Hellwig, Sven Sellmer and Kyoko Amano: the

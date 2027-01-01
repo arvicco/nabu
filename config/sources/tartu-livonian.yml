@@ -5,7 +5,7 @@ tartu-livonian:
   # uralic + baltic: the Livonian of the Courland coast and the Salaca valley
   # (the liv4ever desk placement).
   axes: [baltic, uralic]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: frozen   # a DataDOI dataset version is immutable; a new version is a re-pin
   # The University of Tartu Livonian corpus (Miina Norvik, Tuuli Tuisk,
   # 2024; DataDOI doi:10.23673/RE-473): Livonian texts from Setälä's

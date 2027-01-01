@@ -575,11 +575,10 @@ keeps one entry per spelling (107,450 entries; homographs beyond the one
 kept are absent), its Tamil headwords also reached by the Lexicon's own
 transliteration (`define kōṇ`).
 
-Four Old Italian works from Italian Wikisource (`it-wikisource`, built,
-not yet loaded): Boccaccio's Decameron in Massera's edition of 1927,
+Four Old Italian works from Italian Wikisource (`it-wikisource`): Boccaccio's Decameron in Massera's edition of 1927,
 Marco Polo's Milione in its Tuscan version, Petrarch's Canzoniere and
 the poems of Giacomo da Lentini — 744 pages, each dated by its work's
-composition and staged as Old Italian.
+composition.
 
 The Cherokee New Testament of 1860 in Sequoyah's syllabary (`cherokee-nt`,
 27 books, 7,957 verses from getBible) is the first Cherokee text and
@@ -606,7 +605,7 @@ Lithuania — in the editors' Latin transcription, folio by folio, with
 the Hebrew verse cues as written. Each manuscript is dated and placed
 from its own description.
 
-Two sources are built and wait for their first sync. `tartu-livonian`,
+`tartu-livonian`,
 the University of Tartu Livonian corpus: Livonian folk texts written
 down 1888–1943 in the editors' phonetic transcription and recordings of
 the last speakers (2000, 2010), East, West and Salaca Livonian, every
@@ -649,6 +648,22 @@ held only that way; the assistant's `language` tool carries the same
 rows (`holdings.inside`, `passages_inside`).
 
 ### Running a library
+
+- An edit to a file that cannot shape a stored row no longer marks the
+  library for replay. The code a source's stamp depends on is computed
+  from what the rebuild and that source's adapter actually reach (116
+  shared files, down from 288), a per-source registry row (lemma keys,
+  translation keys) counts for its source alone, and a migration that
+  only adds a builder table moves no stamp. `rake stamps:rebless_by_diff`
+  re-stamps every source whose row-shaping code is unchanged, keeps each
+  stamp's time, and re-stamps the index and builder marks by the same
+  proof.
+- The hold on commits during a rebuild covers only the files the rebuild
+  reads when it stamps, and it looks for the rebuild's process, not for
+  the word in a commit message.
+- The Münster New Testament manuscript room is no longer suspended: its
+  crawl runs at the host's 10 s pace. A crawl whose last slice counted
+  an empty list is priced from the list.
 
 - **A rebuild projects the machine-made lemmas itself.** `nabu rebuild`
   ends by projecting every language on the local-lemmas shelf (today

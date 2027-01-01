@@ -3,7 +3,7 @@ middle-turkic:
   adopted: "2027-01-01"
   text_quality: edited   # the editors' digital editions: line-by-line Latin transcription of each manuscript
   axes: [turkic, biblical]
-  wired: false   # until the first real sync is verified.
+  wired: true
                  # EXPECT (census of the site, 2027-01-01): 14 documents (2 Khwarezmian Turkic + 12
                  # Middle Karaim manuscripts — upstream's own lists); 2,291 transcription
                  # fragments asked (every chapter and unchaptered book of the pages' book
