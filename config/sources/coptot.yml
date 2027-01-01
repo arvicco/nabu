@@ -1,0 +1,27 @@
+coptot:   # 02-sources row 1033
+  adapter: Nabu::Adapters::Coptot
+  adopted: "2027-01-01"
+  text_quality: edited   # the Academy project's published transcriptions, each with its transcribers and revisors
+  axes: [biblical]
+  wired: false   # first crawl pending: the Liste (one GET, 278,500 B, count=1680) + one
+                 # transcript/get per record in scope — 1,634 GETs at 1 s apart plus the
+                 # answer (about 80 min, five slices of 400). Expect documents = the
+                 # published transcriptions among the 1,634 (unknown until asked; sa 6,
+                 # pbo 2, ac 201 probed with text); every other record ledgered
+                 # no-transcript. Show urn:nabu:coptot:sa-6:ps.1.1, probe nabu search with
+                 # a word of it --source coptot; the timeline SHAPES row must land before the flip
+  sync_policy: manual   # a paced crawl; the Liste is a held snapshot (dated manifest
+                        # .coptot-census.json), re-censused only by deleting liste.xml
+  index_policy: deferred   # paced-crawl citizen: manuscripts load per slice, the index runs once per wave
+  # CoptOT — the Göttingen Academy's Digital Edition of the Coptic Old
+  # Testament (coptot.manuscriptroom.com): the room's Liste (1,680 records —
+  # Sahidic sa, Bohairic bo, Akhmimic ac, Lycopolitan ly, Mesokemic mae,
+  # Fayyumic fa sigla, the White Monastery leaves, uncatalogued fragments)
+  # and the published transcriptions (transcript/get, TEI, CC BY-SA 4.0 in
+  # every header). New family coptot-tei (the ntvmr-tei encoding with the
+  # room's LXXNU book numbers). Document = manuscript (urn:nabu:coptot:sa-6),
+  # passage = verse (…:ps.1.1). The room's editorial base texts are rejected
+  # by rule (the Sahidic reading text is held through coptic-scriptorium's
+  # sahidic.ot). Dated by the Liste's date field; lect by the header's dialect.
+  tier: core
+  tier_reason: "older work: Coptic Old Testament manuscript transcriptions"

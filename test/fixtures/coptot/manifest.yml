@@ -1,0 +1,33 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Trimmed files are fetched for URL-liveness only; adapter_test stays null
+# (a count-based test against an untrimmed answer would false-fail).
+source: coptot
+adapter_test: null
+retrieved: "2027-01-01"
+files:
+  - path: liste.xml
+    url: https://coptot.manuscriptroom.com/community/vmr/api/metadata/liste/get/
+    whole: false
+    trim: 24 of the 1,680 <manuscript/> elements, byte-identical in upstream order, root count="1680" verbatim
+  - path: transcripts/620006.xml
+    url: https://coptot.manuscriptroom.com/community/vmr/api/transcript/get/?docID=620006&pageID=ALL&format=teiraw
+    whole: false
+    trim: the byte-identical prefix up to the fourth line-initial <pb (3 of 298 pages), then the open elements closed
+  - path: transcripts/610002.xml
+    url: https://coptot.manuscriptroom.com/community/vmr/api/transcript/get/?docID=610002&pageID=ALL&format=teiraw
+    whole: false
+    trim: the byte-identical prefix up to the seventh line-initial <pb (6 of 19 pages), then the open elements closed
+  - path: transcripts/633201.xml
+    url: https://coptot.manuscriptroom.com/community/vmr/api/transcript/get/?docID=633201&pageID=ALL&format=teiraw
+    whole: false
+    trim: the byte-identical prefix up to the third line-initial <pb (2 of 337 pages), then the open elements closed
+  - path: transcripts/608001.xml
+    url: https://coptot.manuscriptroom.com/community/vmr/api/transcript/get/?docID=608001&pageID=ALL&format=teiraw
+    whole: true
+    trim: none (the no-transcript error answer — the rejected-grain specimen)
+  - path: transcripts/1820025.xml
+    url: https://coptot.manuscriptroom.com/community/vmr/api/transcript/get/?docID=1820025&pageID=ALL&format=teiraw
+    whole: true
+    trim: none (the Ethiopic base text — a base-text record, rejected by rule)

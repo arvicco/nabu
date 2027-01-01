@@ -581,6 +581,15 @@ the first syllabary in the library. A syllabary word is found whichever
 case it is typed in (the old Cherokee letters, which Unicode now treats
 as capitals, or the small letters).
 
+The Coptic Old Testament in its manuscripts (`coptot`, not yet fetched):
+the Göttingen Academy's Digital Edition of the Coptic Old Testament
+transcribes each witness page by page and verse by verse — the Sahidic
+codices and fragments above all, with Bohairic, Akhmimic, Lycopolitan,
+Mesokemic and Fayyumic ones — under CC BY-SA 4.0. Each manuscript is one
+document (`urn:nabu:coptot:sa-6:ps.1.1`), dated by the room's catalogue
+and tagged with its dialect; the room's editorial reading texts are left
+out, since the Sahidic one is already held through Coptic Scriptorium.
+
 Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage
 minted for it — Proto-Indo-Aryan, Proto-Anatolian, Proto-Nuristani,

@@ -1,0 +1,20 @@
+sources:
+  coptot:   # 02-sources row 1033
+    # lect: machine-postured by the coptot-dialect rule (config/lect_facet_rules.yml).
+    kind: {posture: pending, note: "candidate: a kind_map row source_kind scripture — every
+        document is a witness of the Old Testament, every passage one of its verses (the
+        ntvmr/igntp-coptic witness fold); the row waits on a builder-config window"}
+    dating: {posture: dated, note: "the room Liste's orig field → the envelope of every century
+        or year it names, :structured, no class (the manuscript's own date): Roman centuries
+        (VI/VII, VII-VIII, XII(?), XIa, Coptic letters typed for Roman ones — Ⲭ/ⲬⲒ), years
+        (848, 1273 AD, 982/992, '992 or 982', 927/928-939/940; a Martyrs'-era 'AM' year beside
+        its AD year is dropped), ordinal centuries ('13th/14th century'); a '?' rides
+        date_uncertain. Census 2027-01-01: 296 of the 1,634 records crawled carry a date, 293
+        read to an envelope (from the 4th century to 1788). 'Before N'
+        readings and unreadable numerals (IIX-XI) mint no envelope, the raw rides liste_date"}
+    places: {posture: unplaced, note: "the Liste carries no place field; the transcript TEI's
+        msIdentifier (country, settlement, repository, idno — every one the header lists) is
+        the PRESENT holding, which rides metadata holdings only — the ntvmr origin-axis stance"}
+    script: {posture: implied, note: "Coptic as the room transcribes it: the manuscripts'
+        spelling, supralinear strokes and abbreviation marks as combining characters, nomina
+        sacra as written, restorations read through, lacunae as […], punctuation as written"}

@@ -80,7 +80,13 @@ module TimelineRegistrationGuard
   # registered — the defect this guard exists for, held visible (and the
   # suite green) until the SHAPES row lands; the ledger test then demands
   # the row's deletion. Never a home for a source that is not a defect.
-  PENDING = {}.freeze
+  PENDING = {
+    # Built 2027-01-01 with a structured "date" hash (the room Liste's
+    # century/year field) on every manuscript; the SHAPES row ("coptot" =>
+    # :structured, the ntvmr shape) is a builder-file change held for a
+    # window that may dirty the builders digest. Unwired until it lands.
+    "coptot" => "SHAPES row coptot => :structured pending (the ntvmr shape); source unwired until then"
+  }.freeze
 
   module_function
 
