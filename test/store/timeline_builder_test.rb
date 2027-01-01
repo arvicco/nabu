@@ -958,6 +958,22 @@ module Store
       assert_equal "composition", timeline_for("urn:nabu:corpus-corporum:work")[:date_class]
     end
 
+    # A structured date its adapter flags "circa" (a page's "Around 1362",
+    # Makhzan's "c. 1500", DIO's "um …") keeps its year and wears the
+    # circa precision, so the card says the year is approximate; an
+    # unflagged year stays unmarked.
+    def test_metadata_dates_a_structured_circa_wears_the_circa_precision
+      seed_metadata_doc("middle-turkic", "urn:nabu:middle-turkic:K1057",
+                        { "date" => { "not_before" => 1362, "not_after" => 1362, "raw" => "Around 1362",
+                                      "circa" => true } })
+      seed_metadata_doc("middle-turkic", "urn:nabu:middle-turkic:JSul.I.04",
+                        { "date" => { "not_before" => 1814, "not_after" => 1814, "raw" => "1814" } })
+      build!
+      assert_equal [1362, 1362, "circa"],
+                   timeline_for("urn:nabu:middle-turkic:K1057").values_at(:not_before, :not_after, :precision)
+      assert_nil timeline_for("urn:nabu:middle-turkic:JSul.I.04")[:precision]
+    end
+
     # P109-4: the eebo imprint place — the document IS the early-modern
     # print, so its imprint place is a real place claim, cleaned of the
     # ESTC transcription furniture; sine-loco marks mint nothing.

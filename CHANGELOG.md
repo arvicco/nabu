@@ -257,7 +257,11 @@ licence), and every screen prints the equivalent `nabu` command.
   Dracula (Russian Wikisource) named its author "~предположительно Фёдор
   Курицын", the wiki template's no-link mark included; it now reads
   "Фёдор Курицын (предположительно)", the page's hedge kept after the
-  name and in the document's `attribution`.
+  name and in the document's `attribution`. The Khwarezmian Turkic
+  fortune-telling book (Uppsala Middle Turkic manuscripts), copied
+  "Around 1362", showed an exact 1362; its `show` card now marks the
+  year circa, as it marks JSul.III.01's "mid-19th century" and the
+  Makhzan and DIO dates their sources write "c." or "um".
 
 ### Searching
 

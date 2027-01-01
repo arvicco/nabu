@@ -582,8 +582,9 @@ module Nabu
           #                                          (no class — the copying or printing date);
           #                                          orig_place the editors' origin (41 of 48 dated)
           "middle-turkic" => :structured, # each manuscript's Date of Copying, the main hand's
-          #                                 (a year, an A.D. year, a range, a century band; no class —
-          #                                 the copying date); orig_place its Place of Copying
+          #                                 (a year, an A.D. year, a range, a century band; "Around"
+          #                                 and "mid-" flagged circa; no class — the copying date);
+          #                                 orig_place its Place of Copying
           "mhdbdb" => :structured, # the project's own composition dates (the header's
           #                          "Entstanden …" note, else its working table's "Datum
           #                          von/bis"), else the edition's imprint year (class edition);
@@ -1830,12 +1831,15 @@ module Nabu
         # value, or none, stays class-less.
         STRUCTURED_CLASSES = %w[composition edition lifetime].freeze
 
+        # An adapter's "circa" => true (upstream's "Around 1362", "c. 1500",
+        # "um …") keeps its bounds and wears the circa precision, the
+        # approximation word the certainty gloss grades.
         def structured(meta)
           date = meta["date"]
           return [nil, nil, nil] unless date.is_a?(Hash)
 
           klass = STRUCTURED_CLASSES.include?(date["class"]) ? date["class"] : nil
-          [date["not_before"], date["not_after"], date["raw"], nil, klass]
+          [date["not_before"], date["not_after"], date["raw"], (date["circa"] == true ? "circa" : nil), klass]
         end
 
         # iedc (P107-2): date_iso is "YYYY", "YYYY-MM" or "YYYY-MM-DD" —

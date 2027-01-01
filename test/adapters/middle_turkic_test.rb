@@ -158,7 +158,8 @@ module Adapters
 
     def test_k1057_dates_around_1362_and_names_no_place_of_copying
       meta = doc("K1057").metadata
-      assert_equal({ "not_before" => 1362, "not_after" => 1362, "raw" => "Around 1362" }, meta.fetch("date"))
+      assert_equal({ "not_before" => 1362, "not_after" => 1362, "raw" => "Around 1362", "circa" => true },
+                   meta.fetch("date"), "the page's \"Around\" rides as circa, never an exact year")
       refute meta.key?("orig_place"), "upstream: Place of Copying Unknown"
       assert_equal "Istanbul, Türkiye", meta.fetch("settlement")
       assert_equal "Arabic", meta.fetch("ms_script")
@@ -174,12 +175,14 @@ module Adapters
 
     def test_the_date_ladder_reads_every_form_upstream_uses
       {
-        "5480 A.M. / 1720 A.D." => [1720, 1720], "1814" => [1814, 1814], "Around 1362" => [1362, 1362],
+        "5480 A.M. / 1720 A.D." => [1720, 1720], "1814" => [1814, 1814], "Around 1362" => [1362, 1362, true],
         "After 1648, before 1687" => [1648, 1687], "18th century" => [1701, 1800],
-        "mid-19th century" => [1826, 1875], "Second half of the 19th century" => [1851, 1900],
+        "mid-19th century" => [1826, 1875, true], "Second half of the 19th century" => [1851, 1900],
         "19th/20th century" => [1801, 2000], "19th century" => [1801, 1900]
-      }.each do |raw, (from, to)|
-        assert_equal({ "not_before" => from, "not_after" => to, "raw" => raw }, ADAPTER.date_of(raw), raw)
+      }.each do |raw, (from, to, circa)|
+        expected = { "not_before" => from, "not_after" => to, "raw" => raw }
+        expected["circa"] = true if circa
+        assert_equal(expected, ADAPTER.date_of(raw), raw)
       end
       assert_nil ADAPTER.date_of("Unknown")
     end

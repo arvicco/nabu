@@ -84,7 +84,8 @@ module Nabu
     # a year, a "5480 A.M. / 1720 A.D." pair, an "After 1648, before 1687"
     # range, "Around 1362", or a century expression (18th century,
     # mid-19th century, second half of the 19th century, 19th/20th
-    # century) → :structured bounds with the raw text; "Unknown" (ONUk)
+    # century) → :structured bounds with the raw text, "Around" and "mid-"
+    # flagged circa (the card says the year is approximate); "Unknown" (ONUk)
     # dates nothing. Place: the Place of Copying of the same hand
     # (orig_place; "Unknown" names nothing); the present repository and its
     # city ride as repository / settlement.
@@ -239,8 +240,17 @@ module Nabu
                  end
         return nil unless bounds
 
-        { "not_before" => bounds[0], "not_after" => bounds[1], "raw" => text }
+        date = { "not_before" => bounds[0], "not_after" => bounds[1], "raw" => text }
+        date["circa"] = true if text.match?(CIRCA)
+        date
       end
+
+      # The page's own approximation words: "Around 1362" (K1057), "mid-19th
+      # century" (JSul.III.01) — the bounds stay, flagged circa (the makhzan
+      # "c. 1500" and DIO "um …" convention). A stated range ("After 1648,
+      # before 1687", "Second half of …", "19th/20th century", a century)
+      # is already its width and stays unflagged.
+      CIRCA = /\A(?:Around |c\. ?|mid-)/i
 
       private
 
