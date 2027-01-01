@@ -7,6 +7,15 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2027-01-01 (thirty-first cut)** — the scripts table's
+  cher row (the Cherokee syllabary, ISO 15924 Cher), which the byte
+  check mirrors as `\p{Cherokee}`; codemap.yml unchanged. 562 anchors,
+  308 stages, 77 varieties, 429 codemap rows (commit e2c0547, the merge
+  of the cher mint). Copied verbatim from the upstream file at that
+  commit. `lects.yml` 731,146 B, sha256
+  `707f3c57c2a42135fa8b374b9496f59875f7b059316e4847d73155437d1664cf`;
+  `codemap.yml` 29,901 B, sha256
+  `b34c3860a9cd8212d3260ad371c43bf6c1596ca1ed7e9e86c1defb19182e8d47`.
 - **Retrieved 2026-12-28 (thirtieth cut)** — the third 2026-12-28 entry:
   Classical Telugu becomes the register variety te/cls (it was the banded
   stage te:cls, which overlapped both te:old and te:mid); new stages

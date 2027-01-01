@@ -488,6 +488,24 @@ tang:
     carries it; character readings follow the reconstruction the source
     names.
 
+cher:
+  name: Cherokee
+  context: >-
+    The syllabary Sequoyah completed about 1821: each character writes a
+    syllable (or the lone vowel or s), 86 as first printed and 85 in use
+    since. Many letter shapes were taken from Latin and Greek print, but
+    their values are unrelated to those letters. The Cherokee Nation
+    adopted it within a few years; type was cast for it in 1827, the
+    bilingual Cherokee Phoenix appeared from 1828, and missionary
+    presses followed with scripture, the whole New Testament being
+    printed in 1860. Unicode encodes it since 3.0 (U+13A0–13FF); since
+    8.0 those letters are the capitals and a set of small letters
+    stands beside them (U+AB70–ABBF, U+13F8–13FD).
+  desk: >-
+    The Cherokee New Testament (cherokee-nt) is held in the syllabary as
+    keyed, in the original block's letters only; no romanization is
+    added.
+
 roro:
   name: Rongorongo
   context: >-

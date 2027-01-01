@@ -15,5 +15,5 @@ sources:
     script: {posture: qualified, note: "the Cherokee syllabary (ISO 15924 Cher) as printed,
         uncased: every letter in U+13A0–U+13F4 (Unicode 8's capitals), none from the
         Supplement's small letters; metadata script Cher on every document. The registry's
-        scripts table has no cher row yet, so the byte check (ScriptCheck) classifies the
-        text nil until that row and its mirror land"}
+        scripts table carries the row (cher), and the byte check (ScriptCheck, \\p{Cherokee})
+        classifies the held text cher"}

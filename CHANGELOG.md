@@ -498,6 +498,9 @@ licence), and every screen prints the equivalent `nabu` command.
 - `nabu char … --as component|sense|cantonese|korean|vietnamese|middle-chinese|old-chinese`;
   sign lookups take `--as` qualifiers; the Han card is compact by
   default, `--long` for all of it.
+- The Cherokee syllabary is a script of its own: a character's card
+  carries its script note, and the text of the Cherokee New Testament
+  (1860) is checked as Cherokee (it had no script before).
 
 ### What the library says it holds
 

@@ -68,6 +68,15 @@ class ScriptCheckTest < Minitest::Test
     end
   end
 
+  # The Cherokee syllabary in both its Unicode blocks: the 1860 New
+  # Testament's letters (U+13A0–13F4, the capitals since Unicode 8) and
+  # the small letters of the Supplement (U+AB70–ABBF, U+13F8–13FD).
+  def test_the_cherokee_syllabary_classifies_in_both_blocks
+    assert_equal({ "cher" => 4 }, Nabu::ScriptCheck.classify("ᎠᏍᎦᏯ"), "the capitals")
+    assert_equal({ "cher" => 3 }, Nabu::ScriptCheck.classify("ꭰꮝꮸ"), "the small letters")
+    assert_equal "cher", Nabu::ScriptCheck.dominant_tag("ᏥᏌ ᎦᎶᏁᏛ, 1:1")
+  end
+
   def test_dominant_names_the_majority_script
     tag, share = Nabu::ScriptCheck.dominant(%w[ཀཁག ka])
     assert_equal "tibt", tag

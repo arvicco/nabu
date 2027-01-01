@@ -13251,3 +13251,14 @@ scripts:
                 exists for the consumer's ARTIFACT field (the rap anchor's
                 note carries the language-attribution caveat). Consumer:
                 the CEIPP corpus codes (granted 2026-11-18)"}
+  cher: {name: Cherokee,                             iso15924: Cher,
+         note: "the syllabary Sequoyah completed in 1821: 86 characters
+                as first printed, 85 in use since (one fell out of
+                use), each a syllable, with
+                letter shapes partly modelled on Latin print and
+                unrelated in value. Adopted by the Cherokee Nation
+                within a few years; printed from 1828 (the Cherokee
+                Phoenix) and in the New Testament of 1860. ISO 15924
+                Cher (code 445); Unicode Cherokee (U+13A0–13FF) since
+                3.0, with a lowercase set (U+AB70–ABBF and U+13F8–13FD)
+                since 8.0 — the older letters are now the capitals."}
