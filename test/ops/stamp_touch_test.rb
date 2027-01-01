@@ -37,6 +37,7 @@ module Ops
       assert_equal [:fold_rules], components("lib/nabu/normalize.rb")
       assert_equal [:fold_module], components("lib/nabu/hani.rb")
       assert_equal [:migration], components("db/migrate/999_anything.rb")
+      assert_empty components("db/migrate/083_create_source_words.rb"), "a builder-table migration moves no stamp"
       assert_equal [:config_data], components("config/mw_sigla.yml")
       assert_equal [:alignments], components("config/alignments.yml")
       assert_equal [:registry_entry], components("config/sources/perseus.yml")

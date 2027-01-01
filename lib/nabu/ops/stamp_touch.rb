@@ -16,6 +16,8 @@ module Nabu
     #                        (the derivation graph) — moves every source's
     #                        parser digest
     #   migration            db/migrate/ — the schema level of every stamp
+    #                        (a BUILDER_MIGRATIONS one adds builder tables
+    #                        only and is in no stamp)
     #   fold_rules           normalize.rb — every source's fold digest
     #   alignments           the alignment table — inside the shared core
     #   index                the fulltext-index core — re-derives the index
@@ -79,7 +81,8 @@ module Nabu
         lib = ->(abs) { "#{LIB}#{abs.delete_prefix("#{F::LIB_DIR}/")}" }
         {
           shared_core: formula.shared_core_files.map(&lib),
-          migration: Dir[File.join(Store::MIGRATIONS_DIR, "*.rb")].map { |abs| relative(abs) },
+          migration: Dir[File.join(Store::MIGRATIONS_DIR, "*.rb")].reject { |abs| builder_migration?(abs) }
+                                                                  .map { |abs| relative(abs) },
           fold_rules: [lib.call(F::FOLD_RULES_PATH)],
           alignments: [@alignments],
           index: F.index_files.map(&lib),
@@ -108,7 +111,7 @@ module Nabu
         add.call(:index) if abs && index_paths.include?(abs)
         add.call(:builders) if builder_path?(abs, rel)
         add.call(:adapter, adapter_detail(rel)) if abs && File.dirname(abs) == F::ADAPTERS_DIR && rel.end_with?(".rb")
-        add.call(:migration) if File.dirname(rel) == "db/migrate" && rel.end_with?(".rb")
+        add.call(:migration) if File.dirname(rel) == "db/migrate" && rel.end_with?(".rb") && !builder_migration?(rel)
         add.call(:alignments) if rel == @alignments
         readers = F::CONFIG_DATA_READERS.select { |_, files| files.include?(rel) }.keys
         add.call(:config_data, "read by #{readers.join(', ')}") unless readers.empty?
@@ -222,6 +225,8 @@ module Nabu
           end
         end
       end
+
+      def builder_migration?(path) = F::BUILDER_MIGRATIONS.key?(File.basename(path).to_i)
 
       def relative(abs) = abs.delete_prefix("#{F::PROJECT_DIR}/")
 
