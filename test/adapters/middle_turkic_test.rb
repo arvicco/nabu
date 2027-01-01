@@ -43,7 +43,7 @@ module Adapters
 
     def test_discovers_one_document_per_manuscript_page_with_a_transcription
       ids = conformance_adapter.discover(FIXTURES).map(&:id)
-      assert_equal %W[#{URN}:K1057 #{URN}:JSul.III.02 #{URN}:JSul.III.65], ids
+      assert_equal %W[#{URN}:K1057 #{URN}:ONUk #{URN}:JSul.I.04 #{URN}:JSul.III.02 #{URN}:JSul.III.65], ids
     end
 
     def test_a_fragment_without_a_transcription_is_skipped_by_rule
@@ -86,6 +86,33 @@ module Adapters
     def test_karaim_passages_cite_book_chapter_and_folio
       urns = doc("JSul.III.65").passages.map { |p| p.urn.delete_prefix("#{URN}:JSul.III.65:") }
       assert_equal %w[17.1.5r 17.1.5v 17.1.6r 17.1.5v-2 17.2.5v 17.2.7r 17.2.7v 17.2.9r], urns
+    end
+
+    # JSul.I.04 (the Lutsk Job of 1814) prints each folio as one running row
+    # of numbered verses — <tr><td colspan="2">[1] …</td></tr> — with no
+    # line-index cell.
+    def test_a_folio_printed_as_one_unnumbered_row_is_kept
+      job = doc("JSul.I.04")
+      assert_equal "kdr", job.language
+      assert_equal %w[1r 1v 2r 2v 3r 3v 4r 4v 5r 5v].map { |folio| "#{URN}:JSul.I.04:18.1.#{folio}" },
+                   job.passages.map(&:urn)
+      first = passage("JSul.I.04", "18.1.1r")
+      assert first.text.start_with?("[1] Kiši edi jerinde ʿUcnun Ijov aty anyn da edi ol kiši ol tügel")
+      assert first.text.end_with?("[2] Da tuvduruldular anar jedi er ulanlar da üč qyzlar.")
+      assert_equal 1, first.annotations.fetch("lines")
+      assert_match(/only the Karaim text/, first.annotations.fetch("notes").first)
+    end
+
+    # ONUk and ADub.III.73 put the folio label inside the facsimile link:
+    # <h5><a class="open-image" data-facs="ONUk.1v.jpg">1v</a></h5>.
+    def test_a_folio_label_inside_the_facsimile_link_opens_its_page
+      onuk = doc("ONUk")
+      assert_equal %W[#{URN}:ONUk:1.1r #{URN}:ONUk:1.1v], onuk.passages.map(&:urn)
+      first = passage("ONUk", "1.1r")
+      assert first.text.start_with?("qara ḫān ulusnï tüzätti bilib ḫudānï unutub yaman iš qïlïb")
+      refute_match(/1v\z/, first.text, "the next folio's label never joins the last line")
+      assert_equal "zkh", onuk.language
+      refute onuk.metadata.key?("date"), "ONUk's Date of Copying is Unknown"
     end
 
     def test_a_chapter_opening_mid_page_continues_the_previous_folio
@@ -193,11 +220,11 @@ module Adapters
                                           adapter_class: "Nabu::Adapters::MiddleTurkic",
                                           license_class: "attribution")
       first = Nabu::Store::Loader.new(db: db, source: source).load_from(conformance_adapter, workdir: FIXTURES)
-      assert_equal 3, first.added
+      assert_equal 5, first.added
       passages = db[:passages].count
-      assert_equal 14, passages
+      assert_equal 26, passages
       second = Nabu::Store::Loader.new(db: db, source: source).load_from(conformance_adapter, workdir: FIXTURES)
-      assert_equal 3, second.skipped
+      assert_equal 5, second.skipped
       assert_equal passages, db[:passages].count
       assert_equal [1], db[:passages].distinct.select_map(:revision)
     ensure

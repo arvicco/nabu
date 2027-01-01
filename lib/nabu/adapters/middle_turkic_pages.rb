@@ -102,6 +102,11 @@ module Nabu
         # The edge mark of a right-to-left run (a control character no
         # edition text carries); removed before a line is kept.
         EDGE = "\u0001"
+        # A folio label is the heading's own text and inline markup (the
+        # facsimile link <a class="open-image">1v</a> on ONUk and
+        # ADub.III.73); table markup left open inside it is content, and a
+        # footnote marker on the label (JSul.IV.02A, folio 5r) is a note.
+        BLOCK = %w[tr td th table tbody thead div p sup].freeze
 
         attr_reader :heading, :pages
 
@@ -161,12 +166,13 @@ module Nabu
             @heading = MiddleTurkicPages.squeeze(node.text)
             return
           end
-          folio = MiddleTurkicPages.squeeze(node.children.select(&:text?).map(&:text).join)
+          label, rows = node.children.partition { |child| child.text? || !BLOCK.include?(child.name) }
+          folio = MiddleTurkicPages.squeeze(label.map(&:text).join)
           unless folio.empty?
             close_page
             @folio = folio
           end
-          node.element_children.each { |child| visit(child) }
+          rows.each { |child| visit(child) }
         end
 
         def cell(node)
@@ -181,9 +187,20 @@ module Nabu
           end
         end
 
+        # A boxed-table row is a line; so is a row of the outer table that
+        # carries neither a line-index cell nor a folio heading — JSul.I.04
+        # prints each folio as one running row of numbered verses
+        # (<tr><td colspan="2">[1] …</td></tr>).
         def row(node)
-          open_line(nil) if inner_table_cell?(node)
+          open_line(nil) if inner_table_cell?(node) || unindexed?(node)
           node.children.each { |child| visit(child) }
+        end
+
+        def unindexed?(node)
+          cells = node.element_children.select { |child| child.name == "td" }
+          return false if cells.empty?
+
+          cells.none? { |cell| cell["class"].to_s.split.intersect?(%w[index pt-3]) } && node.at_css("h5").nil?
         end
 
         def inner_table_cell?(node)

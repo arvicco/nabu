@@ -19,6 +19,10 @@ The tree has the layout the fetch writes into `canonical/middle-turkic/`:
 | `transcripts/middle-karaim/JSul.III.65/017.001.html` | `…msName=JSul.III.65&msBook=17&msChapter=1` | verbatim (Esther 1) |
 | `transcripts/middle-karaim/JSul.III.65/017.002.html` | `…msName=JSul.III.65&msBook=17&msChapter=2` | verbatim (Esther 2; opens mid-page with no folio heading) |
 | `transcripts/middle-karaim/JSul.III.02/008.001.html` | `…msName=JSul.III.02&msBook=8&msChapter=1` | verbatim (Ruth 1) |
+| `pages/khwarezmian-turkic/ONUk.html` | `/manuscripts/khwarezmian-turkic/ONUk` | verbatim (copied from the first sync's canonical tree, 2027-01-01) |
+| `pages/middle-karaim/JSul.I.04.html` | `/manuscripts/middle-karaim/JSul.I.04` | verbatim (the same) |
+| `transcripts/khwarezmian-turkic/ONUk/001.000.html` | `…msName=ONUk&msBook=1` | cut before folio 2r (folios 1r–1v kept), the closing markup and XML Source box kept |
+| `transcripts/middle-karaim/JSul.I.04/018.001.html` | `…msName=JSul.I.04&msBook=18&msChapter=1` | verbatim (Job 1) |
 | `transcripts/middle-karaim/JSul.III.65/017.000.html` | `…msName=JSul.III.65&msBook=17` (the book asked without a chapter) | verbatim — the REJECTED grain |
 
 ## Delivery grains upstream serves
@@ -48,3 +52,7 @@ The tree has the layout the fetch writes into `canonical/middle-turkic/`:
   lines on from the page (Esther 2 opens at line "…13" of the page Esther 1
   ended on).
 - A folio label can repeat inside one chapter (Esther 1: 5r, 5v, 6r, 5v).
+- ONUk (and ADub.III.73) put the folio label inside the facsimile link,
+  `<h5><a class="open-image" data-facs="ONUk.1v.jpg">1v</a></h5>`.
+- JSul.I.04 (the Lutsk Job of 1814) has no line-index cells: each folio is
+  one running row of numbered verses, `<tr><td colspan="2">[1] …</td></tr>`.
