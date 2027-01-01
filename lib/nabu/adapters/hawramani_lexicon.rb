@@ -31,10 +31,7 @@ module Nabu
     # presentation © 2026 Hawramani.com. All texts belong to the public
     # domain." The Terms of Use page (a stock template naming "Lisaan.net")
     # grants no further licence and restricts nothing about the texts; the
-    # About page states none. robots.txt (read 2026-12-13) disallows only
-    # /wp-admin/, the login and register pages, trackbacks, feeds, embeds,
-    # the search (/?s=) and author pages — the entry posts and the
-    # dictionary index pages are open. The texts are taken as the footer
+    # About page states none. The texts are taken as the footer
     # states them, class open, credited to the site; the CONTEMPORARY
     # components the site also carries are not public domain whatever the
     # footer says, and are excluded by rule (COMPONENTS, below).
@@ -91,7 +88,7 @@ module Nabu
     # paced GET per post in the census order (the components in COMPONENTS
     # order, each index's own order, a post shared with an earlier
     # component asked once), SLICE posts a sync, held = entries/<post>.
-    # Paced at DELAY = 5 s (robots.txt names no delay). Ledgered in
+    # Paced at DELAY = 1 s (the site states no rate). Ledgered in
     # .hawramani-lexicon-crawl.json and never re-asked: 403/404/410
     # ("denied"), a timeout after the retries ("timeout-stuck"; the 37 of
     # the first read are re-asked once, STUCK_RELEASE). A 5xx, or a 200
@@ -148,10 +145,10 @@ module Nabu
       ENTRY_EXT = ".html.gz"
       LEDGER_FILE = ".hawramani-lexicon-crawl.json"
 
-      # const: crawl politeness pause, not a corpus claim — robots.txt names
-      # no delay; one request every five seconds, the house pace.
-      DELAY = 5.0
-      # 720 posts a slice, one hour paced.
+      # const: crawl politeness pause, not a corpus claim — the site states
+      # no rate; one request a second, the house pace.
+      DELAY = 1.0
+      # 720 posts a slice, twelve minutes paced.
       SLICE = 720
       TIMEOUT_ATTEMPTS = 3
       TIMEOUT_BACKOFF = 5.0

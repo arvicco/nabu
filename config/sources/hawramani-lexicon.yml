@@ -16,12 +16,11 @@ hawramani-lexicon:
   # once (entries/<post>.html.gz, gzipped) however many admitted
   # components share it. Document = one component dictionary (a shelf
   # named by its code), entry = one component entry on a post (entry_id =
-  # the post id). Paced at one request in five seconds, 720 posts a sync,
+  # the post id). Paced at one request a second, 720 posts a sync,
   # resumable via .hawramani-lexicon-crawl.json.
   # LICENCE: every page's footer, verbatim (read 2026-12-13): "Software and
   # presentation © 2026 Hawramani.com. All texts belong to the public
-  # domain." → open, credited. robots.txt disallows only /wp-admin/, login,
-  # feeds, embeds, the search and author pages.
+  # domain." → open, credited.
   # COMPONENTS (the dictionary listing, 51 works, 2026-12-13; entries = the
   # headword links of the component's index page where it was read at the
   # census, "-" where it was not):
@@ -76,7 +75,7 @@ hawramani-lexicon:
   # EXPECT (census 2026-12-13): the 25 admitted index pages read list
   # 124,925 headword links over 64,553 distinct posts; the 15 unread ones
   # are small and share root spellings — the first census's union is the
-  # crawl's universe, about 65,000 posts (≈ 90 hours at 5 s). Upstream's
+  # crawl's universe, about 65,000 posts. Upstream's
   # own figure, "229437 entries taken from 47 dictionaries", is the home
   # page's (stale: the listing has 51); the post sitemaps list 147,474
   # posts, empty and excluded-only ones included.
