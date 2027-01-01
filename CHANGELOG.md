@@ -267,7 +267,11 @@ licence), and every screen prints the equivalent `nabu` command.
   dates none of those manuscripts, so each chapter's parallel glosses
   are now a document of their own, undated and saying why
   (`urn:nabu:gloss-vibe:VII-parallel:Ang.50a03`, formerly
-  `…:VII:Ang.50a03`).
+  `…:VII:Ang.50a03`). The Czech hymn "Hospodine, pomiluj ny!" was dated
+  1959, the print year of the hymnal the page was keyed from, and
+  Dalimil's chronicle 1877, its edition's year; they now carry their
+  composition dates, labelled so (the 10th–11th century; the early 14th
+  century), and the edition year dates only the later Czech works.
 
 ### Searching
 

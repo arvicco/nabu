@@ -278,7 +278,9 @@ module Nabu
           #                                      1225–1274, class composition (the site has no
           #                                      chronology); other hands undated; no place claim
           "croala" => :year_range,
-          "cs-wikisource" => :edition_year_text,
+          "cs-wikisource" => :structured, # a pre-1500 work's census composition date (class
+          #                                 composition); else the ZDROJ/VYDÁNO edition year
+          #                                 (EDITION_FALLBACK, class edition)
           "csel" => :edition_year_text, # the Perseus family: the CSEL volume's imprint year (class
           #                               edition); the asset dates no work and no author
           "ctilc" => :structured,
@@ -1168,10 +1170,13 @@ module Nabu
         # biblStruct print year for the works the TLG canon dates "Varia" /
         # "Incertum" (487 of 6,626). dfhg: Müller's printed volume year for
         # the 22 historians no volume span dates (volume 5; volume 2's whole
-        # histories; census 2026-12-13).
+        # histories; census 2026-12-13). cs-wikisource: the Textinfo
+        # ZDROJ/VYDÁNO print year for every page no census row dates (all but
+        # the hymn and Dalimil; 2027-01-01).
         EDITION_FALLBACK = {
           "cllg-freed" => %w[edition_year].freeze,
           "cllg-sc" => %w[edition_year].freeze,
+          "cs-wikisource" => %w[source_date].freeze,
           "dfhg" => %w[edition_year].freeze,
           "formulae-open" => %w[source_date].freeze,
           "pta" => %w[edition_year source_date].freeze

@@ -29,9 +29,10 @@ module Nabu
     #   load waiting on the fetch that renders it.
     #
     # The Textinfo ZDROJ/VYDÁNO statement rides verbatim (base_edition)
-    # and, as "source_date", feeds the edition-year date lane
-    # (MetadataDates :edition_year_text — date_class "edition", never a
-    # composition claim). Language ces — declared coarse: Old Czech
+    # and, as "source_date", feeds the edition-year fallback of the date
+    # lane (MetadataDates :structured + EDITION_FALLBACK — date_class
+    # "edition", never a composition claim); a pre-1500 work's census row
+    # (COMPOSITION) dates it first, as "date", class composition. Language ces — declared coarse: Old Czech
     # (Dalimil) through Early Modern Czech (Komenský); the stage claims
     # need a cs anchor + stages that nabu-lects does not yet carry.
     class CsWikisource < SlavicWikisourceHtml
@@ -61,12 +62,30 @@ module Nabu
       # Textinfo's AUTOR and TITUL — the parent work of a ČÁST page.
       AUTHOR_FIELDS = %w[AUTOR].freeze
       WORK_FIELD = "TITUL"
+      # census: the works composed before SlavicWikisourceHtml::PRE_MODERN_BEFORE
+      # the cone holds (2027-01-01: the hymn, 1 page; Dalimil, 112 pages —
+      # the Kralice Bible, Komenský and Harant are 1579–1663). The Czech
+      # pages state no composition date — Textinfo has no such field and the
+      # categories name none — only their edition (ZDROJ/VYDÁNO: the hymn
+      # the 1959 Český kancionál, Dalimil Jireček's 1877 print), so each
+      # row carries the work's composition date, labelled composition, and
+      # the edition year stays the fallback of every other page. Keyed on
+      # the title's root (a part page takes its work's date).
+      COMPOSITION = {
+        "Hospodine, pomiluj ny!" => {
+          "not_before" => 901, "not_after" => 1100,
+          "raw" => "the 10th–11th century — the oldest Czech sacred song, first written down in 1397 " \
+                   "(keyed here from the 1959 Český kancionál)"
+        },
+        "Rýmovaná kronika česká tak řečeného Dalimila" => {
+          "not_before" => 1301, "not_after" => 1325,
+          "raw" => "the early 14th century — the chronicle's account ends in 1314 (keyed here from " \
+                   "Jireček's 1877 edition)"
+        }
+      }.freeze
       # Pre-modern works whose pages state no composition date (the
       # edition rule's exception, SlavicWikisourceHtml::PRE_MODERN_BEFORE).
-      PRE_MODERN_WORKS = {
-        "Hospodine, pomiluj ny!" => "the oldest Czech sacred song, of the 10th–11th century (first written " \
-                                    "down in 1397); keyed here from the 1959 Český kancionál"
-      }.freeze
+      PRE_MODERN_WORKS = COMPOSITION.transform_values { |date| date.fetch("raw") }.freeze
       EXCLUDED_TITLES = {
         "Bible kralická (1918)" => "the edition root: the title leaf plus a section transclusion " \
                                    "({{#lst:}}) of the moderní-pravopis deuterocanon, which is held " \
@@ -96,7 +115,11 @@ module Nabu
           value = display_text(value) if value
           value unless value.nil? || value.empty?
         end.join(" · ")
-        statement.empty? ? {} : { "source_date" => Nabu::Normalize.nfc(statement) }
+        composed = COMPOSITION[envelope.fetch("title").split("/").first]
+        {
+          "date" => composed&.merge("class" => "composition"),
+          "source_date" => (Nabu::Normalize.nfc(statement) unless statement.empty?)
+        }.compact
       end
     end
   end
