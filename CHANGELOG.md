@@ -222,6 +222,10 @@ licence), and every screen prints the equivalent `nabu` command.
   "Of Mans First Disobedience" --tier print` in 1.5 s (3.0 s), "the
   quality of mercy is not strained" in 1.7 s of ranking where it took
   5.9 s. The order is the index's, score for score.
+  A word with a spelling variant (v/u, j/i) or an apostrophe no longer
+  sends the search back to the slow rank: "Voi ch'ascoltate in rime
+  sparse il suono" answers in 1.0 s (5.7 s), "Gloria in excelsis Deo et
+  in terra pax hominibus bonae voluntatis" in 1.3 s (11.8 s).
 - **A text held twice answers a search once.** The Classical Tibetan
   treebank re-holds four SOAS Tibetan texts at sentence grain, and seven
   texts of the parsed Old and Middle French corpus stand on the same
