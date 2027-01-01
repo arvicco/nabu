@@ -603,6 +603,19 @@ Marco Polo's Milione in its Tuscan version, Petrarch's Canzoniere and
 the poems of Giacomo da Lentini — 744 pages, each dated by its work's
 composition.
 
+Italian Wikisource (`it-wikisource`) widens to every text the wiki files
+under the 12th to 15th centuries, about 7,100 pages after the next sync
+(it stays at 744 until then): the Ritmo cassinese and the first
+vernacular verse, the Sicilian and Tuscan lyric (Guinizelli, Cavalcanti,
+Dante's Rime and Vita nuova, Guittone, Angiolieri), the Novellino,
+Sacchetti, Villani and Compagni, the Fioretti, Bernardino's sermons,
+Pulci and Boiardo, the medieval volgarizzamenti, and the Friulian
+accounts and letters of Cividale and Udine (language `fur`). Each page
+is dated by its header's year or century (or a translation's year) and
+states its proofreading level and whether a scan stands behind it.
+Modern translations, the editors' prefaces and notes, and the Commedia
+(held from UD_Italian-Old) are left out.
+
 The Cherokee New Testament of 1860 in Sequoyah's syllabary (`cherokee-nt`,
 27 books, 7,957 verses from getBible) is the first Cherokee text and
 the first syllabary in the library. A syllabary word is found whichever

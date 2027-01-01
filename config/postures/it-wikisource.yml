@@ -16,4 +16,27 @@ sources:
         gazetteer ref: Genoa (the Milione's prologue), Florence (the Decameron), the court of
         Frederick II (Lentini); the Canzoniere carries none (written across Avignon, Vaucluse,
         Milan, Padua and Arquà)"}
+    kind: {posture: unclassified, note: "the header's own genre label (Argomento: sonetti, canzoni,
+        ballate, novelle, lettere…; the four censused works' novella, travel account, lyric poetry)
+        rides the genre facet; its fold in config/kind_map.yml is a builder-config edit left to the
+        loop's next builder window"}
+    lect: {posture: dates, note: "it:old (Old Italian, band 960–1400) by the date band: every ita page
+        carries its composition date (the header's year or century, a volgarizzamento's translation
+        year, or the century category it is filed under), so the rule stages the pages of the 12th–14th
+        centuries there; the 15th-century pages stay on the bare code (the Italian ladder has no
+        rung after it:old). Lentini's Sicilian reaches us in the Tuscanized form of the Tuscan copyists
+        and is declared coarse on Italian. The pages whose header names another language ride their
+        bare codes — fur (the Friulian records of Cividale and Udine), lmo (Bonvesin da la Riva), lij
+        (Old Genoese), pro (Old Occitan) — pending the aggregated nabu-lects mint of the fur, lmo and
+        lij anchors with their old stages (fur:old, lmo:old, lij:old); pro is a registry anchor already"}
+    dating: {posture: dated, note: "every admitted page carries a composition date (class composition,
+        the basis in raw and in date_basis): the four censused works their researched windows
+        (Lentini 1230–1250, the Milione 1298–1320, the Canzoniere 1336–1374, the Decameron 1349–1353);
+        every other page its header's Anno di pubblicazione (a year, a range, or a century banded to
+        its hundred years), a volgarizzamento its Anno di traduzione, a page with neither the century
+        category it is filed under — :structured lane"}
+    places: {posture: named, note: "the attributed place of composition for the four censused works,
+        named, no gazetteer ref: Genoa (the Milione's prologue), Florence (the Decameron), the court of
+        Frederick II (Lentini); the Canzoniere carries none (written across Avignon, Vaucluse, Milan,
+        Padua and Arquà). The headers of the other pages state no place, and none is guessed"}
     script: {posture: implied, note: "Latn throughout, the editions' spelling verbatim"}

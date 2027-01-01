@@ -510,9 +510,11 @@ module Nabu
           #                       add Pleiades + GeoNames keyword refs
           "itant" => :structured,
           "coptot" => :structured, # each manuscript's date from the room's own list (century or year)
-          "it-wikisource" => :structured, # each censused work's composition date (class
-          #                                 composition, the basis in raw); place = the
-          #                                 attributed place of composition, named
+          "it-wikisource" => :structured, # each page's composition date (class composition,
+          #                                 the basis in raw): a censused work's window, else
+          #                                 the header's year/century/translation year, else
+          #                                 the century category; place = the censused
+          #                                 works' attributed place, named
           "itkc" => :structured,
           "jaschke-1881" => :structured, # P152: the 1881 London edition year on every page
           #                                (the reference-shelf mold; the imprint rides

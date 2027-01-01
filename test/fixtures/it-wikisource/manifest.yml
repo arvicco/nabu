@@ -55,3 +55,101 @@ files:
     copied: "2027-01-01"
     whole: true
     trim: none
+  - path: pages/6741.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/35425.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/797266.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/1896.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/10389.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/345733.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/662271.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/469900.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/469910.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/11642.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/11644.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/68103.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/1352.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
+  - path: pages/122359.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none
