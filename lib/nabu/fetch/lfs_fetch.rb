@@ -4,8 +4,6 @@ require "digest"
 require "fileutils"
 require "json"
 
-require_relative "../robots_gate"
-
 module Nabu
   # Git LFS materialization for GitFetch-managed repos (P31-2, the cdli
   # data repo). HONEST DESIGN NOTE: `git lfs` is a separate binary this
@@ -140,7 +138,6 @@ module Nabu
 
     def fetch_payload(pointer)
       href = batch_download_href(pointer)
-      Nabu::RobotsGate.check!(href, http: @http)
       response = @http.get(href)
       raise Error, "LFS download HTTP #{response.status} for oid #{pointer[:oid][0, 12]}…" unless
         response.status == 200
@@ -152,7 +149,6 @@ module Nabu
 
     # The standard Batch API exchange (class note).
     def batch_download_href(pointer)
-      Nabu::RobotsGate.check!(batch_url, http: @http)
       response = @http.post(batch_url) do |request|
         request.headers["Accept"] = BATCH_MEDIA_TYPE
         request.headers["Content-Type"] = BATCH_MEDIA_TYPE

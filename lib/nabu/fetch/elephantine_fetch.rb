@@ -7,7 +7,6 @@ require "time"
 require "faraday"
 
 require_relative "../redirect_follow"
-require_relative "../robots_gate"
 require_relative "zip_fetch"
 require_relative "../version"
 
@@ -202,7 +201,6 @@ module Nabu
       @progress&.call("Elephantine objects listing (POST showresults=15000)…\n")
       pause
       url = "#{@base_url}/objects/index.php"
-      Nabu::RobotsGate.check!(url, http: @http, headers: { "User-Agent" => USER_AGENT })
       response = @http.post(url, "showresults=15000",
                             { "User-Agent" => USER_AGENT,
                               "Content-Type" => "application/x-www-form-urlencoded" })

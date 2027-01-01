@@ -5,8 +5,6 @@ require "fileutils"
 require "json"
 require "faraday"
 
-require_relative "../robots_gate"
-
 module Nabu
   module Adapters
     # The paced per-find LIDO harvest for RuneS-DB (P160): one GET of
@@ -136,7 +134,6 @@ module Nabu
           attempt += 1
           pause
           headers = { "User-Agent" => USER_AGENT }
-          Nabu::RobotsGate.check!(url, http: @http, headers: headers)
           response = begin
             @http.get(url, nil, headers)
           rescue Faraday::Error => e

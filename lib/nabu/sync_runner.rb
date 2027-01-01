@@ -1347,8 +1347,6 @@ module Nabu
       # P78-r3: the fetch announces with the last sync's fetch estimate and
       # records its own wall time — the downloads themselves narrate via
       # fetch_line, but the estimate says how long the whole phase ran last.
-      # No robots gate is opened here (ruled 2026-12-31): a fetch asks for
-      # what its adapter names, at the adapter's own pace.
       timed_stage(slug, "fetch", "fetch: #{slug}", progress) do
         FetchLock.hold(canonical_dir: @config.canonical_dir, slug: slug) do
           adapter.fetch(workdir, progress: progress&.method(:fetch_line), force: force)

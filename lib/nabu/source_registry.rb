@@ -4,7 +4,6 @@ require "yaml"
 require "date"
 
 require_relative "credentials"
-require_relative "robots_gate"
 require_relative "text_quality"
 require_relative "adapters/load"
 
@@ -89,26 +88,6 @@ module Nabu
             "(#{Credentials::NAME_SHAPE.inspect}), got #{value.inspect}"
     end
     private_class_method :credentials!
-
-    # The robots seam (Nabu::RobotsGate): `robots_ruling:` records an
-    # owner's ruling that this source's fetch may read paths its host's
-    # robots file disallows for all agents — a mapping with the ruling's
-    # `reason:` and its `date:` ("YYYY-MM-DD"), both required. Absent (every
-    # row today) = the robots rules bind the fetch.
-    def self.robots_ruling!(slug, config)
-      value = config.fetch("robots_ruling", nil)
-      return nil if value.nil?
-
-      reason = value["reason"] if value.is_a?(Hash)
-      date = value["date"].is_a?(Date) ? value["date"].iso8601 : value["date"] if value.is_a?(Hash)
-      if reason.is_a?(String) && !reason.strip.empty? && date.is_a?(String) && date.match?(/\A\d{4}-\d{2}-\d{2}\z/)
-        return RobotsGate::Ruling.new(reason: reason.strip, date: date)
-      end
-
-      raise ValidationError, "source #{slug.inspect}: robots_ruling must be a mapping with a reason and a " \
-                             "\"YYYY-MM-DD\" date (the owner's ruling it records), got #{value.inspect}"
-    end
-    private_class_method :robots_ruling!
 
     # The public-availability posture (P44-r3a). `public` (the default, absent
     # on every ordinary row) means the source is part of the library as a
@@ -315,7 +294,7 @@ module Nabu
                         :classes, :edition_refs, :siblings, :sibling_namespaces, :axes,
                         :grant_required, :grant, :availability, :quickstart, :multilingual,
                         :group, :requires, :adopted, :credentials, :index_policy,
-                        :tier, :tier_reason, :robots_ruling, :text_quality) do
+                        :tier, :tier_reason, :text_quality) do
       def initialize(slug:, adapter_class_name:, wired:, sync_policy:, kind: DEFAULT_KIND,
                      translations: false, license_watch: nil, fuzzy_index: false, cjk_index: false,
                      embed_index: false,
@@ -325,7 +304,7 @@ module Nabu
                      quickstart: DEFAULT_QUICKSTART, multilingual: DEFAULT_MULTILINGUAL,
                      group: nil, requires: [], adopted: nil, credentials: nil,
                      index_policy: DEFAULT_INDEX_POLICY, tier: DEFAULT_TIER, tier_reason: nil,
-                     robots_ruling: nil, text_quality: nil)
+                     text_quality: nil)
         super
       end
 
@@ -559,7 +538,6 @@ module Nabu
         requires: requires!(slug, config),
         credentials: credentials!(slug, config),
         index_policy: index_policy!(slug, config),
-        robots_ruling: robots_ruling!(slug, config),
         text_quality: text_quality!(slug, config),
         **tier!(slug, config)
       )

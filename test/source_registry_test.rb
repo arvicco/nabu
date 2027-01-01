@@ -1629,47 +1629,6 @@ class SourceRegistryTest < Minitest::Test
     assert_match(/"src": credentials must be a credential name/, error.message)
   end
 
-  # `robots_ruling:` — the one way an owner's ruling lets a source's fetch
-  # read past its host's robots rules: a reason and a date, both required.
-  def test_robots_ruling_absent_by_default
-    entry = load_registry(<<~YAML)["src"]
-      src:
-        adapter: FakeAdapter
-        wired: true
-    YAML
-    assert_nil entry.robots_ruling
-  end
-
-  def test_parses_a_robots_ruling
-    entry = load_registry(<<~YAML)["src"]
-      src:
-        adapter: FakeAdapter
-        wired: true
-        robots_ruling:
-          reason: "the site's API policy invites programs like this one"
-          date: "2027-01-02"
-    YAML
-    assert_equal Nabu::RobotsGate::Ruling.new(reason: "the site's API policy invites programs like this one",
-                                              date: "2027-01-02"), entry.robots_ruling
-  end
-
-  def test_a_robots_ruling_without_a_reason_or_a_date_is_an_error
-    [{ "date" => "2027-01-02" }, { "reason" => "because" }, { "reason" => " ", "date" => "2027-01-02" },
-     { "reason" => "because", "date" => "soon" }, "yes"].each do |value|
-      error = assert_raises(Nabu::ValidationError) do
-        load_registry({ "src" => { "adapter" => "FakeAdapter", "wired" => true,
-                                   "robots_ruling" => value } }.to_yaml)
-      end
-      assert_match(/"src": robots_ruling must be a mapping with a reason and a "YYYY-MM-DD" date/, error.message)
-    end
-  end
-
-  def test_no_shipped_source_declares_a_robots_ruling
-    registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__))
-    ruled = registry.each_source.filter_map { |entry| entry.slug if entry.robots_ruling }
-    assert_empty ruled, "a robots_ruling records an owner's ruling; none has been given"
-  end
-
   def test_grant_required_without_a_block_is_an_error
     error = assert_raises(Nabu::ValidationError) do
       load_registry(<<~YAML)

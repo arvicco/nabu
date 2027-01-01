@@ -368,7 +368,7 @@ module Nabu
       "url_download.rb" => "fetch transport", "redirect_follow.rb" => "fetch transport",
       "paced_crawl.rb" => "the paced crawl engine (fetch)",
       "manual_drop.rb" => "the manual-acquisition card a fetch prints",
-      "robots_gate.rb" => "a fetch-time gate: allows or refuses a request"
+      "robots_gate.rb" => "a no-op a fetch still calls"
     }.freeze
 
     EXCLUDED_DIRS = (%w[adapters] + BUILDER_DIRS).freeze
