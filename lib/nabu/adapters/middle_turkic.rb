@@ -120,6 +120,18 @@ module Nabu
 
       def self.manifest = MANIFEST
 
+      def self.remote_probe_strategy = :http_zip
+
+      # Liveness only: the crawl keeps no state file — its state is the held
+      # pages and fragments themselves; the two set lists answer for the site.
+      def self.http_probe_targets
+        MiddleTurkicFetch::SETS.map do |set|
+          Nabu::Adapter::HttpProbeTarget.new(label: "Middle Turkic #{set} list",
+                                             zip_url: MiddleTurkicFetch.list_url(set),
+                                             metadata_url: nil, state_subdir: "", liveness_only: true)
+        end
+      end
+
       # const: the requests of a whole first read (2 lists, 14 manuscript
       # pages, one fragment a chapter; counted 2027-01-01), for the price
       # a run is started under.
@@ -329,7 +341,7 @@ module Nabu
 
       def strays(workdir)
         known = %r{\A(?:#{MiddleTurkicFetch::LISTS_DIR}/[\w-]+\.html|#{MiddleTurkicFetch::PAGES_DIR}/[\w-]+/[^/]+\.html|
-                    #{MiddleTurkicFetch::TRANSCRIPTS_DIR}/[\w-]+/[^/]+/\d{3}\.\d{3}\.html|README\.md)\z}x
+                    #{MiddleTurkicFetch::TRANSCRIPTS_DIR}/[\w-]+/[^/]+/\d{3}\.\d{3}\.html|README\.md|manifest\.yml)\z}x
         files = Dir.glob(File.join(workdir, "**", "*")).select { |path| File.file?(path) }
         files.map { |path| relative(workdir, path) }.reject { |path| path.start_with?(".") || path.match?(known) }
       end

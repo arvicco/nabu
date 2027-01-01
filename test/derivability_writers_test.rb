@@ -454,6 +454,11 @@ class DerivabilityWritersTest < Minitest::Test
   # .glossga-staging/ then renamed into place, and its .glossga-fetch.json
   # pin) inside Adapter#fetch, atticking the vanished — the hf_rows_fetch
   # law kind.
+  # adapters/middle_turkic_fetch writes canonical/middle-turkic/ (the two
+  # set lists, one page per manuscript and one transcription fragment per
+  # chapter, each .part then rename, rewritten only when the answer
+  # changed) inside Adapter#fetch, never deleting — the hrcak_marulana_fetch
+  # law kind.
   # adapters/openampd and adapters/cab_manuscripts each write their
   # collection listing (map/, tmp then rename) and the fetched documents
   # into their own canonical dir inside Adapter#fetch, on the paced-crawl
@@ -609,6 +614,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/fetch/statutes_realm_fetch.rb
     nabu/adapters/hrcak_marulana_fetch.rb
     nabu/fetch/hab_edoc_fetch.rb nabu/adapters/glossga_fetch.rb
+    nabu/adapters/middle_turkic_fetch.rb
     nabu/adapters/openampd.rb nabu/adapters/cab_manuscripts.rb nabu/adapters/digital_mishnah_tosefta.rb
     nabu/adapters/ecg.rb nabu/adapters/nytud_uralic.rb
     nabu/adapters/corpus_coranicum_clone.rb

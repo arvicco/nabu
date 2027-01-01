@@ -1,0 +1,75 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Raw GETs of the Uppsala Middle Turkic site (the ONUk and JSul.I.04 files
+# are the same GETs, copied from the first sync's canonical tree). Some
+# entries are trimmed or carry a daily access date, so adapter_test stays
+# null.
+source: middle-turkic
+adapter_test:
+retrieved: '2027-01-01'
+files:
+- path: lists/khwarezmian-turkic.html
+  url: https://middleturkic.lingfil.uu.se/manuscripts/khwarezmian-turkic
+  whole: true
+  trim: none
+- path: lists/middle-karaim.html
+  url: https://middleturkic.lingfil.uu.se/manuscripts/middle-karaim
+  whole: true
+  trim: none
+- path: pages/khwarezmian-turkic/K1057.html
+  url: https://middleturkic.lingfil.uu.se/manuscripts/khwarezmian-turkic/K1057
+  whole: false
+  trim: verbatim, but the Citation field carries the day of access ("Accessed <date>"),
+    so a fresh GET differs by that line — liveness only
+- path: pages/khwarezmian-turkic/ONUk.html
+  url: https://middleturkic.lingfil.uu.se/manuscripts/khwarezmian-turkic/ONUk
+  whole: false
+  trim: verbatim, but the Citation field carries the day of access ("Accessed <date>"),
+    so a fresh GET differs by that line — liveness only
+- path: pages/middle-karaim/JSul.I.04.html
+  url: https://middleturkic.lingfil.uu.se/manuscripts/middle-karaim/JSul.I.04
+  whole: false
+  trim: verbatim, but the Citation field carries the day of access ("Accessed <date>"),
+    so a fresh GET differs by that line — liveness only
+- path: pages/middle-karaim/JSul.III.02.html
+  url: https://middleturkic.lingfil.uu.se/manuscripts/middle-karaim/JSul.III.02
+  whole: false
+  trim: verbatim, but the Citation field carries the day of access ("Accessed <date>"),
+    so a fresh GET differs by that line — liveness only
+- path: pages/middle-karaim/JSul.III.65.html
+  url: https://middleturkic.lingfil.uu.se/manuscripts/middle-karaim/JSul.III.65
+  whole: false
+  trim: verbatim, but the Citation field carries the day of access ("Accessed <date>"),
+    so a fresh GET differs by that line — liveness only
+- path: transcripts/khwarezmian-turkic/K1057/001.000.html
+  url: https://middleturkic.lingfil.uu.se/mstranscript?msNav=khwarezmian%20turkic&msName=K1057&msBook=1
+  whole: false
+  trim: cut before the folio 73r heading (folios 71v-72v kept), the closing table
+    markup and the XML Source box kept
+- path: transcripts/khwarezmian-turkic/ONUk/001.000.html
+  url: https://middleturkic.lingfil.uu.se/mstranscript?msNav=khwarezmian%20turkic&msName=ONUk&msBook=1
+  whole: false
+  trim: cut before the folio 2r heading (folios 1r-1v kept), the closing table markup
+    and the XML Source box kept
+- path: transcripts/middle-karaim/JSul.I.04/018.001.html
+  url: https://middleturkic.lingfil.uu.se/mstranscript?msNav=middle%20karaim&msName=JSul.I.04&msBook=18&msChapter=1
+  whole: true
+  trim: none
+- path: transcripts/middle-karaim/JSul.III.02/008.001.html
+  url: https://middleturkic.lingfil.uu.se/mstranscript?msNav=middle%20karaim&msName=JSul.III.02&msBook=8&msChapter=1
+  whole: true
+  trim: none
+- path: transcripts/middle-karaim/JSul.III.65/017.000.html
+  url: https://middleturkic.lingfil.uu.se/mstranscript?msNav=middle%20karaim&msName=JSul.III.65&msBook=17
+  whole: true
+  trim: 'none (the rejected grain: the book asked without a chapter answers Transcription
+    Is Not Available!)'
+- path: transcripts/middle-karaim/JSul.III.65/017.001.html
+  url: https://middleturkic.lingfil.uu.se/mstranscript?msNav=middle%20karaim&msName=JSul.III.65&msBook=17&msChapter=1
+  whole: true
+  trim: none
+- path: transcripts/middle-karaim/JSul.III.65/017.002.html
+  url: https://middleturkic.lingfil.uu.se/mstranscript?msNav=middle%20karaim&msName=JSul.III.65&msBook=17&msChapter=2
+  whole: true
+  trim: none
