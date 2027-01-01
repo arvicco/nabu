@@ -8275,3 +8275,9 @@ sources:
     map:
       "life": hagiography/vita                 # 1 — the Kyunyŏ-jŏn: the life of the Hwaŏm master
       #                                          Kyunyŏ, his birth omens, miracles and death
+  diplomatarium-norvegicum:   # the printed Diplomatarium Norvegicum I–XXIII: the charters of medieval
+    #                           Norway — grants, sales, pledges, wills, verdicts, witness statements,
+    #                           privileges — with the missives and papal letters filed alike; no
+    #                           per-letter type field upstream. Instruments of law dominate, so the
+    #                           whole-source claim is the legal head (the sdhk precedent)
+    source_kind: legal

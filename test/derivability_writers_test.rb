@@ -561,7 +561,11 @@ class DerivabilityWritersTest < Minitest::Test
   # the gutorglyn law kind. adapters/pramana_jaina writes canonical/
   # pramana-jaina/pages/<path>.md (one Markdown page each, tmp+rename,
   # never deleted) inside its paced crawl and its crawl-list hook — the
-  # gutorglyn law kind.
+  # gutorglyn law kind. adapters/diplomatarium_norvegicum writes canonical/
+  # diplomatarium-norvegicum/map/volume-NN.html (the volume lists, replaced
+  # whole) and letters/<VV>/<id>.html (tmp+rename, never deleted) inside
+  # Adapter#fetch, its paced crawl and its crawl-list hook — the gutorglyn
+  # law kind.
   # the corpus_thomisticum law kind. adapters/ebl writes canonical/ebl/
   # refresh/batches/skip-<NNNNNN>.json (one retrieve-all answer each,
   # byte-verbatim, tmp+rename, never deleted) inside its paced crawl and
@@ -580,7 +584,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb nabu/adapters/ebl.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
     nabu/adapters/rhyddiaith.rb nabu/adapters/bardic.rb nabu/adapters/pramana_jaina.rb
-    nabu/adapters/corpus_thomisticum.rb
+    nabu/adapters/corpus_thomisticum.rb nabu/adapters/diplomatarium_norvegicum.rb
     nabu/adapters/celt.rb nabu/dpd_forms_build.rb
     nabu/cli/query/concord.rb
     nabu/ops/windows_gems.rb

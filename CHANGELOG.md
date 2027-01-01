@@ -628,6 +628,18 @@ Lithuania — in the editors' Latin transcription, folio by folio, with
 the Hebrew verse cues as written. Each manuscript is dated and placed
 from its own description.
 
+Diplomatarium Norvegicum (`diplomatarium-norvegicum`; the printed
+volumes I–XXIII, Christiania/Oslo 1847–2011, as keyed by the
+Dokumentasjonsprosjektet at the University of Oslo) brings the charters
+and letters of medieval Norway, 991–1590: 19,113 letters in Latin, Old
+and Middle Norwegian, Danish, Swedish, Middle Low German and German,
+each cited as the series cites it (DN III 710), dated and placed from
+its printed date and place of issue. For volumes I–XX the editors'
+summaries, witness notes, dorse notes and footnotes come with each
+letter; for the later volumes, whose editors died less than seventy
+years ago or are living, only the letter, its date and place are taken.
+It is read at one request a second, about five and a half hours.
+
 `tartu-livonian`,
 the University of Tartu Livonian corpus: Livonian folk texts written
 down 1888–1943 in the editors' phonetic transcription and recordings of

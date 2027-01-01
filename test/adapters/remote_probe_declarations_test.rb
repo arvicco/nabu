@@ -147,6 +147,7 @@ module Adapters
       { Nabu::Adapters::Kitab => Nabu::Adapters::Kitab::CONTENTS_API,
         Nabu::Adapters::BurmanConcordance => Nabu::Adapters::BurmanConcordance::CSV_URL,
         Nabu::Adapters::Sefaria => Nabu::Adapters::Sefaria::INDEX_URL,
+        Nabu::Adapters::DiplomatariumNorvegicum => Nabu::Adapters::DiplomatariumNorvegicum::FORM_URL,
         Nabu::Adapters::Trismegistos => Nabu::Adapters::Trismegistos.manifest.upstream_url }.each do |klass, url|
         assert_equal :http_zip, klass.remote_probe_strategy, klass.name
         target = klass.http_probe_targets.first

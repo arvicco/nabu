@@ -1,0 +1,23 @@
+sources:
+  diplomatarium-norvegicum:
+    # kind machine-postured — kind_map.yml source_kind legal.
+    lect: {posture: pending, note: "candidate: da:early, Early Modern Danish (ældre nydansk,
+        1525–1700), for the Nordic-vernacular letters dated wholly after 1525 — the written
+        Norwegian of the Reformation era is the Danish norm (the registry's no:mid note), and the
+        registry's Danish ladder has only da:old (1100–1525), bare da being the modern open end.
+        Until the mint merges those letters carry bare da. The rest stage by the registry's date
+        bands: the Nordic vernacular to 1525 on no (no:old, no:mid), lat (lat:med, lat:ren), gml,
+        de (de:early), enm/en. Upstream states no language: the adapter reads each letter's
+        family off its function words and declares it coarse — Danish and Swedish letters before
+        1526 are not told apart from the Norwegian ones and sit under no"}
+    dating: {posture: dated, note: "each letter's printed date line (Dato): the years it names give
+        the envelope, the editors' supplied figures read as figures ('[14]94' → 1494, '13[64-80]'
+        → 1364–1380, '148..' → the decade, '[15. h.å.]' → the century), no class (the act's own
+        date); the line rides raw. 19,111 of the 19,113 listed date lines name a year
+        (census 2027-01-01). :structured"}
+    places: {posture: named, note: "the printed place of issue (Sted) verbatim, its full stop off;
+        a place the editors supplied in brackets is unwrapped and flagged place_inferred; 'uden
+        Sted' / 'uten sted' names none (723 of 19,113 listed lines name no place, census
+        2027-01-01). No gazetteer refs in the asset"}
+    script: {posture: implied, note: "Latin script as printed: þ ð æ ø œ and the editors' brackets,
+        italic expansions (kept as plain text) and line-end hyphens kept"}

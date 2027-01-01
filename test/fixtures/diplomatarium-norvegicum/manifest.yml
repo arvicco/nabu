@@ -1,0 +1,64 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md. The letter pages are whole; the volume
+# lists are trimmed to the fixture letters' rows, so the adapter test is not
+# re-run against fresh copies.
+source: diplomatarium-norvegicum
+adapter_test: null
+retrieved: "2027-01-01"
+files:
+  - path: letters/01/50.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=50&s=n
+    whole: true
+    trim: none
+  - path: letters/02/1229.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=1229&s=n
+    whole: true
+    trim: none
+  - path: letters/03/3000.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=3000&s=n
+    whole: true
+    trim: none
+  - path: letters/05/5000.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=5000&s=n
+    whole: true
+    trim: none
+  - path: letters/15/13176.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=13176&s=n
+    whole: true
+    trim: none
+  - path: letters/16/13703.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=13703&s=n
+    whole: true
+    trim: none
+  - path: letters/23/19097.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_vise_tekst.cgi?b=19097&s=n
+    whole: true
+    trim: none
+  - path: map/volume-01.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_soek.cgi?s=n&BIND=1&konkordanse_streng=hurtigliste&med_sted=on&med_dato=on&sort_bindnr=1&sort_brevnr=2
+    whole: false
+    trim: "the 1,123 letter rows cut to letters 1 and 50 (ids 1, 50); head, count line and tail intact"
+  - path: map/volume-02.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_soek.cgi?s=n&BIND=2&konkordanse_streng=hurtigliste&med_sted=on&med_dato=on&sort_bindnr=1&sort_brevnr=2
+    whole: false
+    trim: "the 1,164 letter rows cut to letter 105 (id 1229)"
+  - path: map/volume-03.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_soek.cgi?s=n&BIND=3&konkordanse_streng=hurtigliste&med_sted=on&med_dato=on&sort_bindnr=1&sort_brevnr=2
+    whole: false
+    trim: "the 1,182 letter rows cut to letter 710 (id 3000)"
+  - path: map/volume-05.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_soek.cgi?s=n&BIND=5&konkordanse_streng=hurtigliste&med_sted=on&med_dato=on&sort_bindnr=1&sort_brevnr=2
+    whole: false
+    trim: "the 1,136 letter rows cut to letter 383 (id 5000)"
+  - path: map/volume-16.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_soek.cgi?s=n&BIND=16&konkordanse_streng=hurtigliste&med_sted=on&med_dato=on&sort_bindnr=1&sort_brevnr=2
+    whole: false
+    trim: "the 661 letter rows cut to letter 185 (id 13703)"
+  - path: map/volume-23.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_soek.cgi?s=n&BIND=23&konkordanse_streng=hurtigliste&med_sted=on&med_dato=on&sort_bindnr=1&sort_brevnr=2
+    whole: false
+    trim: "the 555 letter rows cut to letter 538 (id 19097)"
+  - path: map/volume-24.html
+    url: https://www.dokpro.uio.no/cgi-bin/middelalder/diplom_soek.cgi?s=n&BIND=24&konkordanse_streng=hurtigliste&med_sted=on&med_dato=on&sort_bindnr=1&sort_brevnr=2
+    whole: true
+    trim: none

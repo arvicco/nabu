@@ -1,0 +1,28 @@
+diplomatarium-norvegicum:   # 02-sources row 1038
+  adapter: Nabu::Adapters::DiplomatariumNorvegicum
+  adopted: "2027-01-01"
+  text_quality: transcribed   # keyed by hand from the printed volumes; upstream says the text is not yet proofread against the print
+  # germanic: the Old and Middle Norwegian, Danish, Swedish and Low German
+  # letters; romance: the Latin ones (the papal and chancery letters), the
+  # sdhk charter precedent.
+  axes: [germanic, romance]
+  wired: false
+                 # EXPECT (census of the 23 volume lists, 2027-01-01): 19,113 documents —
+                 # the lists' own "Det er funnet" totals, 1,123 (I) … 555 (XXIII); ids
+                 # 1–19,114 less the one empty id 13176. One passage per printed page of
+                 # a letter's text. 24 + 19,113 = 19,137 requests at 1 a second:
+                 # about 5.3 hours, resumable, one-hour slices.
+  # Diplomatarium Norvegicum I–XXIII (Christiania/Oslo 1847–2011): the
+  # charters and letters of medieval Norway and of its dealings abroad, 991–1590,
+  # as keyed from the print by the Dokumentasjonsprosjektet, University of Oslo
+  # (https://www.dokpro.uio.no/dipl_norv/diplom_felt.html). Read from the site's
+  # own pages: the quick list per volume (the census) and one page per letter,
+  # 1 request a second. Document = letter (urn:nabu:diplomatarium-norvegicum:
+  # <volume>:<number>); passage = the letter's text on one printed page. Date and
+  # place of issue per letter. The volume editors' regests and notes ride the
+  # metadata for volumes I–XX (editors dead over seventy years) and are left out
+  # for XXI–XXIII. No licence or terms stated; pre-modern text, acquired and
+  # credited → attribution.
+  sync_policy: manual
+  tier: core
+  tier_reason: "older work: medieval charters and letters 991–1590, almost all before 1500"

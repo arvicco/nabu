@@ -334,6 +334,12 @@ module Nabu
           #                              A./M./E. and n.H./n.V./n.D. century fractions, vor/nach/
           #                              "o. früher" open ends); place = Epigraf's location string
           "diorisis" => :signed_year_key,
+          "diplomatarium-norvegicum" => :structured, # each letter's printed date line (the editors'
+          #                                           supplied figures and decades read as years,
+          #                                           every year it names widening the envelope),
+          #                                           no class — the act's own date; place = the
+          #                                           place of issue (an editor-supplied place
+          #                                           flagged place_inferred)
           "disco" => :author_century_band,
           "divinum-officium" => :place_only, # no dating (undatable); the local-calendar proper's
           #                                    jurisdiction (Rome, Passau, Utrecht …) is the "place"

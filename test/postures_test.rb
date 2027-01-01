@@ -238,6 +238,7 @@ class PosturesTest < Minitest::Test
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
     assert_equal 551, lect.size,
+    assert_equal 550, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -786,6 +787,8 @@ class PosturesTest < Minitest::Test
                  "gloss-vibe ADDED — dates (the Vienna Bede: lat, obt, sga by the codex date): 548→549; " \
                  "telamon ADDED — dates (the Greek inscriptions of Bulgaria, grc staged by date): 549→550; " \
                  "eltec-srp-ijk ADDED — identity srp (the ijekavian ELTeC-plus prose, the eltec-srp shape): 550→551"
+                 "diplomatarium-norvegicum ADDED — pending on the da:early (Early Modern Danish) " \
+                 "nabu-lects mint: 549→550"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1184,5 +1187,8 @@ class PosturesTest < Minitest::Test
     # dated): 84→85.
     # eltec-srp-ijk joins identity (bare srp, the eltec-srp shape): 340→341.
     assert_equal({ "dates" => 85, "codemap" => 123, "identity" => 341, "pending" => 2 }, by_posture)
+    # diplomatarium-norvegicum joins pending (its post-1525 Danish letters on the
+    # da:early Early Modern Danish mint; the rest stage by date band): 2→3.
+    assert_equal({ "dates" => 84, "codemap" => 123, "identity" => 340, "pending" => 3 }, by_posture)
   end
 end
