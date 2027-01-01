@@ -41,6 +41,27 @@ class RunRequestsCheckTest < Minitest::Test
     assert_equal 1, check.findings.size, "a missing register is stale too"
   end
 
+  # A long job the loop started unasked since the gate draws on the phase
+  # allowance, and the register says how much: the check renders it the
+  # same way, so the register just written is clean.
+  def test_a_register_rendered_with_allowance_used_is_clean
+    require "json"
+    require "nabu/ops/run_cards"
+    runs = Nabu::Ops::RunCards.dir(@local)
+    FileUtils.mkdir_p(runs)
+    card = { "id" => "20261223T060000Z-sync-x-queued", "kind" => "sync", "scope" => "x", "pid" => 1,
+             "state" => "finished", "queued_at" => "2026-12-23T06:00:00Z", "queued_by" => "loop",
+             "started_at" => "2026-12-23T06:00:00Z", "heartbeat_at" => "2026-12-23T06:40:00Z",
+             "finished_at" => "2026-12-23T06:40:00Z", "log" => "x.log", "price_seconds" => 2400.0,
+             "price_note" => "a test price", "started_by" => "loop", "exit_status" => 0, "result" => "done",
+             "heartbeat_every" => 60, "format" => 1 }
+    File.write(File.join(runs, "#{card['id']}.json"), JSON.generate(card))
+    S.ask!(gateway, kind: "load", scope: "skvr")
+    assert_includes File.read(@register), "40m used"
+    report = check
+    assert report.clean?, report.findings.join("\n")
+  end
+
   def test_an_asked_request_past_its_gate_is_named
     S.ask!(gateway, kind: "load", scope: "skvr")
     @now += 3600

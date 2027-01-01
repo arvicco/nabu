@@ -967,6 +967,15 @@ module Nabu
         raise Error, "run request #{path}: #{e.class}: #{e.message}"
       end
 
+      # The register's text for +cards+ under the gate +mark+, with the
+      # phase allowance used since it: what the register file holds and
+      # what the board check compares it with.
+      def register_text(cards, mark, today:)
+        require_relative "run_requests"
+        RunRequests.new(used_seconds: allowance_used(mark)).render(cards, gate: mark, today: today)
+      end
+      public :register_text
+
       # The register file, rendered from every card (RunRequests#render);
       # the one line saying where, or why not. Never raises: a failed
       # render is a warning and the write that asked for it stands
@@ -978,7 +987,7 @@ module Nabu
         require_relative "run_requests"
         cards = all
         mark = gate_mark
-        text = RunRequests.new(used_seconds: allowance_used(mark)).render(cards, gate: mark, today: now.to_date)
+        text = register_text(cards, mark, today: now.to_date)
         FileUtils.mkdir_p(File.dirname(path))
         tmp = "#{path}.#{Process.pid}.tmp"
         File.write(tmp, text)
