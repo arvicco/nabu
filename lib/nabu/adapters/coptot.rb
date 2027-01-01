@@ -610,7 +610,7 @@ module Nabu
       # The header's langUsage ident, read from the file's head (the header
       # precedes the body; 16 KB covers every fixture header twice over).
       def header_language(path)
-        head = File.open(path, "rb") { |file| file.read(16_384) }.to_s.force_encoding(Encoding::UTF_8).scrub
+        head = SourceRead.binary_file(path) { |io| io.read(16_384) }.to_s.force_encoding(Encoding::UTF_8).scrub("")
         head[HEADER_LANGUAGE, 1]
       end
 
