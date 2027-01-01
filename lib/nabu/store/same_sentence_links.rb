@@ -96,6 +96,19 @@ module Nabu
     # source that holds a sentence twice its rival holds once keeps one
     # counted copy.
     #
+    # A source the config lists under +editions+ holds one text in several
+    # collections of its own (ud's treebanks: UD_Ancient_Greek-Perseus and
+    # UD_Ancient_Greek-PROIEL both hold Herodotus). Its copies are counted
+    # per EDITION — the document urn less its last segment, the treebank
+    # and not its split file — each edition ranked after the one before
+    # it inside the source (slug order of the urn), so the rule above
+    # reads max(copies per edition): a sentence in both treebanks is one.
+    # An unlisted source's copies count together whatever their documents
+    # (a Bible's parallel verses in two books are two sentences). Only a
+    # cross-source group is read, so a text held twice in one source and
+    # nowhere else stays counted twice (deliberate coarseness: no such
+    # gold text is known).
+    #
     # == Cost
     #
     # One keyset-paged pass over the gold rows of passage_lemmas (passage_id
@@ -139,6 +152,22 @@ module Nabu
         Array(YAML.safe_load_file(path)&.fetch("precedence", nil)).map(&:to_s)
       end
 
+      # The sources counted per edition (an unordered slug list).
+      def load_editions(path = CONFIG_PATH)
+        return [] unless File.file?(path)
+
+        Array(YAML.safe_load_file(path)&.fetch("editions", nil)).map(&:to_s)
+      end
+
+      # A copy's edition: its document urn less the last segment when its
+      # source is counted per edition, else nil (the source's copies count
+      # together).
+      def edition(source, document, editions)
+        return nil unless editions.include?(source)
+
+        document.to_s.sub(/:[^:]*\z/, "")
+      end
+
       # The group key text of a stored search form.
       def key_text(folded)
         folded.to_s.gsub(KEY_STRIP, " ").split.join(" ")
@@ -164,19 +193,20 @@ module Nabu
       # index that was read and holds no cross-source copy is a legitimate
       # empty table; no index to read (no file, no lemma table) where links
       # were built keeps them and fails.
-      def rebuild!(catalog:, fulltext_path:, precedence: nil, identity: nil)
+      def rebuild!(catalog:, fulltext_path:, precedence: nil, identity: nil, editions: nil)
         started = clock
         return empty_summary(started) unless available?(catalog)
 
         ranks = rank_table(catalog, precedence || load_precedence)
         identity ||= SentenceIdentity.load_table
+        editions ||= load_editions
         catalog.synchronize do
           read = false
           rows = []
           if attachable?(fulltext_path)
             with_keys(catalog, fulltext_path) do
               read = lemma_table?(catalog)
-              rows = link_rows(catalog, ranks, identity)
+              rows = link_rows(catalog, ranks, identity, editions)
             end
           end
           write_links!(catalog, rows, allow_empty: read)
@@ -293,7 +323,7 @@ module Nabu
       end
 
       # Every member of a cross-source group, group by group, decided.
-      def link_rows(catalog, ranks, identity)
+      def link_rows(catalog, ranks, identity, editions)
         groups = catalog[KEYS_TABLE].group(:language, :group_key)
                                     .having(Sequel.function(:count, :source_id).distinct > 1)
                                     .select(:language, :group_key)
@@ -302,9 +332,9 @@ module Nabu
                                      .order(Sequel[KEYS_TABLE][:language], Sequel[KEYS_TABLE][:group_key],
                                             Sequel[KEYS_TABLE][:passage_id])
                                      .all
-        tokens = identity_tokens(catalog, members.map { |row| row[:passage_id] }, identity)
+        facts = copy_facts(catalog, members.map { |row| row[:passage_id] }, identity, editions)
         members.chunk_while { |a, b| a.values_at(:language, :group_key) == b.values_at(:language, :group_key) }
-               .flat_map { |group| decide(group, ranks, tokens) }
+               .flat_map { |group| decide(group, ranks, facts) }
       end
 
       # The decided rows replace the old ones in one transaction.
@@ -316,9 +346,11 @@ module Nabu
         end
       end
 
-      # passage id => its identity tokens (SentenceIdentity), read a page at
-      # a time; one document's metadata is parsed once.
-      def identity_tokens(catalog, ids, identity)
+      # passage id => [its identity tokens (SentenceIdentity), its edition],
+      # read a page at a time; one document's metadata is parsed once. The
+      # published tables' re-decision over the stored links reads them
+      # through this too.
+      def copy_facts(catalog, ids, identity, editions)
         metadata = {}
         ids.each_slice(PAGE).with_object({}) do |slice, out|
           identity_facts(catalog, slice).each do |row|
@@ -326,7 +358,7 @@ module Nabu
             copy = SentenceIdentity::Copy.new(source: row[:source], document: row[:document], title: row[:title],
                                               metadata: parsed, passage: row[:passage],
                                               div_title: row[:div_title], newdoc_id: row[:newdoc_id])
-            out[row[:id]] = SentenceIdentity.tokens(copy, identity)
+            out[row[:id]] = [SentenceIdentity.tokens(copy, identity), edition(row[:source], row[:document], editions)]
           end
         end
       end
@@ -363,12 +395,20 @@ module Nabu
       # One key group's rows, component by component: the copies that are
       # one text (SentenceIdentity) decide together, a lone copy stands
       # apart.
-      def decide(group, ranks, tokens)
-        lists = group.map { |row| tokens.fetch(row[:passage_id], []) }
+      def decide(group, ranks, facts)
+        components(group, facts).flat_map do |component, exemplar|
+          decide_component(component, ranks, exemplar: exemplar)
+        end
+      end
+
+      # One key group's components (SentenceIdentity): [rows, exemplar?]
+      # each, every row carrying its +:edition+. +facts+ as copy_facts.
+      def components(group, facts)
+        lists = group.map { |row| facts.fetch(row[:passage_id], [[], nil])[0] }
         roots = SentenceIdentity.components(lists)
-        group.each_index.group_by { |index| roots[index] }.values.flat_map do |indexes|
-          exemplar = SentenceIdentity.exemplar?(indexes.map { |index| lists[index] })
-          decide_component(indexes.map { |index| group[index] }, ranks, exemplar: exemplar)
+        group.each_index.group_by { |index| roots[index] }.values.map do |indexes|
+          rows = indexes.map { |index| group[index].merge(edition: facts.dig(group[index][:passage_id], 1)) }
+          [rows, SentenceIdentity.exemplar?(indexes.map { |index| lists[index] })]
         end
       end
 
@@ -376,16 +416,26 @@ module Nabu
       # enough — or is one tablet's line (+exemplar+, the floor waived:
       # class note); then copies counted per the precedence rule.
       def decide_component(component, ranks, exemplar: false)
-        by_source = component.group_by { |row| row[:source_id] }.sort_by { |source_id, _| ranks.fetch(source_id) }
-        linked = by_source.size > 1 && (exemplar || component.first[:words] >= MIN_WORDS)
+        linked = component.map { |row| row[:source_id] }.uniq.size > 1 &&
+                 (exemplar || component.first[:words] >= MIN_WORDS)
+        count_copies(component, ranks, linked: linked).map do |row, counted|
+          [row[:passage_id], row[:source_id], row[:language], row[:group_key], row[:words],
+           row[:gold_lemmas], linked, counted]
+        end
+      end
+
+      # The precedence rule over one component: [row, counted?] per row,
+      # holder by holder (a source, or a source's edition) in rank order.
+      # A holder's copies are discounted up to the largest copy count a
+      # higher holder already counted; an unlinked component counts all.
+      def count_copies(component, ranks, linked: true)
+        holders = component.group_by { |row| [row[:source_id], row[:edition].to_s] }
+                           .sort_by { |(source_id, edition), _| [ranks.fetch(source_id), edition] }
         counted_so_far = 0
-        by_source.flat_map do |_source_id, copies|
+        holders.flat_map do |_holder, copies|
           discount = linked ? [copies.size, counted_so_far].min : 0
           counted_so_far = [counted_so_far, copies.size].max
-          copies.each_with_index.map do |row, index|
-            [row[:passage_id], row[:source_id], row[:language], row[:group_key], row[:words],
-             row[:gold_lemmas], linked, index >= discount]
-          end
+          copies.each_with_index.map { |row, index| [row, index >= discount] }
         end
       end
 
@@ -440,7 +490,7 @@ module Nabu
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
       private_class_method :rank_table, :with_keys, :fill_keys!, :gold_page, :key_rows, :write_links!,
-                           :identity_tokens, :identity_facts, :parse_metadata, :decide, :decide_component,
+                           :identity_facts, :parse_metadata, :decide, :decide_component,
                            :summarize, :bucket, :tally_report, :report_row, :empty_summary, :attachable?,
                            :lemma_table?, :clock
     end

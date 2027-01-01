@@ -113,6 +113,16 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Reader faults mended
 
+- **A sentence held in two treebanks of one source is counted once.**
+  Herodotus is in both of Universal Dependencies' Greek treebanks
+  (UD_Ancient_Greek-Perseus and UD_Ancient_Greek-PROIEL), and the
+  library-wide gold totals and the published gold-lemma tables counted
+  each such sentence twice — about 810 sentences and 10,500 gold lemma
+  rows; Gudea's cylinders, edited in two Oracc projects, added 27 lines.
+  `config/same_sentence.yml` now lists the sources that hold one text in
+  several collections of their own (`editions:`), and their copies are
+  counted per collection. The totals move when `rake
+  builders:same_sentence` runs.
 - **A widely dated text is no longer counted early.** The counts by
   century (`vocab --by-century`, the concordance's `by_century`, the
   server's *By century* table) placed a document dated to a range in

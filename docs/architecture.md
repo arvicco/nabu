@@ -689,6 +689,12 @@ same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemm
    -- sources below, slug order); the top source's copies count, a lower source's copies are
    -- discounted up to the largest copy count already counted (lowest
    -- passage ids first), so a component counts max(copies per source).
+   -- A source listed under the config's `editions` (ud, oracc) holds one
+   -- text in several collections of its own and counts per EDITION (the
+   -- document urn less its last segment: ud's treebank, Oracc's project),
+   -- each edition a holder of its own — Herodotus in both of ud's Greek
+   -- treebanks counts once; an unlisted source's copies count together
+   -- (a Bible's parallel verses stay two sentences).
    -- words / gold_lemmas are the copy's key length and gold
    -- passage_lemmas rows at build time. Cost: one keyset-paged pass over
    -- the gold passage_lemmas rows (passage_id index), a primary-key hop
