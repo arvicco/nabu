@@ -120,6 +120,13 @@ module Nabu
 
       def self.manifest = MANIFEST
 
+      # const: the requests of a whole first read (2 lists, 14 manuscript
+      # pages, one fragment a chapter; counted 2027-01-01), for the price
+      # a run is started under.
+      FETCH_REQUESTS = 2307
+
+      def self.fetch_declaration = { requests: FETCH_REQUESTS, delay: MiddleTurkicFetch::DELAY }
+
       # The search derivation (conventions §9).
       def self.search_source(text) = text.gsub("-\n", "").tr("\n", " ")
 
