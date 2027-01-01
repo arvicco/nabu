@@ -40,11 +40,6 @@ module Nabu
   #                                          English; adapter dry parse 2026-12-13,
   #                                          pre-sync — "No translation available."
   #                                          mints nothing)
-  #   gloss-vibe             219 / 942      translation (Bauer's English of the
-  #                                          glosses and parallel glosses; adapter
-  #                                          dry parse 2026-12-31, pre-sync — the
-  #                                          Bede lines carry none; "???" mints
-  #                                          nothing)
   #   tr-wikisource          212 / 214      translation (modern Turkish of the
   #                                          Orkhon lines; adapter dry parse
   #                                          2026-11-27, pre-sync — the 2
@@ -175,7 +170,6 @@ module Nabu
       "tr-wikisource" => [Spec.new(key: "translation")],
       "ud" => [CONLLU_TRANSLATIONS],
       "wurzburg-glosses" => [Spec.new(key: "translation")],
-      "gloss-vibe" => [Spec.new(key: "translation")],
       "corpus-masoreticum" => [Spec.new(key: "translation_de")]
     }.freeze
 
