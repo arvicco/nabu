@@ -282,10 +282,12 @@ module Nabu
         end
       end
 
+      # One batch, read to the end of the API's continuation (a batch past
+      # the result-size cap answers in parts; Nabu::WikiFetch.continued_query).
       def query_pages(titles)
-        payload = get_json("action" => "query", "format" => "json", "prop" => "revisions",
-                           "rvprop" => "content|ids|timestamp", "rvslots" => "main",
-                           "titles" => titles.join("|"))
+        payload = Nabu::WikiFetch.continued_query("action" => "query", "format" => "json", "prop" => "revisions",
+                                                  "rvprop" => "content|ids|timestamp", "rvslots" => "main",
+                                                  "titles" => titles.join("|")) { |params| get_json(params) }
         pages = (payload.dig("query", "pages") || {}).values.to_h { |page| [page["title"], page] }
         (payload.dig("query", "normalized") || []).each do |row|
           pages[row["from"]] = pages[row["to"]] if pages.key?(row["to"])

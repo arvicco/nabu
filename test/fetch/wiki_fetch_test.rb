@@ -99,6 +99,78 @@ class WikiFetchTest < Minitest::Test
     end
   end
 
+  # --- the API's continuation on a batch read -------------------------------
+
+  CONTINUATION = File.expand_path("../fixtures/wiki-fetch/continuation", __dir__)
+
+  def continuation_pair
+    %w[batch-1 batch-2].map { |name| JSON.parse(File.read(File.join(CONTINUATION, "#{name}.json"))) }
+  end
+
+  # The real tr.wikisource pair: the first answer holds both revisions and
+  # one page's category; the second, asked with the whole `continue`
+  # object, holds the other page's category. The merged answer holds
+  # everything once, and the second request carried the marker back.
+  def test_continued_query_follows_the_apis_continuation_to_the_end
+    first, second = continuation_pair
+    asked = []
+    payload = Nabu::WikiFetch.continued_query("action" => "query", "titles" => "x") do |params|
+      asked << params
+      asked.size == 1 ? first : second
+    end
+    pages = payload.dig("query", "pages")
+    assert_equal %w[5093 5338], pages.keys.sort
+    assert_equal({ "5093" => 176_222, "5338" => 102_344 },
+                 pages.transform_values { |page| page.dig("revisions", 0, "revid") })
+    assert_equal(["Kategori:Anlam ayrımı sayfaları"], pages["5338"]["categories"].map { |c| c["title"] })
+    assert_equal(["Kategori:Orhun Abideleri"], pages["5093"]["categories"].map { |c| c["title"] })
+    assert_equal 2, asked.size
+    assert_equal({ "action" => "query", "titles" => "x", "clcontinue" => "5338|Anlam_ayrımı_sayfaları",
+                   "continue" => "||revisions" }, asked.last)
+  end
+
+  def test_continued_query_keeps_the_normalization_rows_of_every_answer
+    answers = [
+      { "continue" => { "rvcontinue" => "2|22", "continue" => "||" },
+        "query" => { "normalized" => [{ "from" => "a", "to" => "A" }],
+                     "pages" => { "1" => { "pageid" => 1, "title" => "A" } } } },
+      { "query" => { "normalized" => [{ "from" => "a", "to" => "A" }],
+                     "pages" => { "1" => { "pageid" => 1, "title" => "A", "revisions" => [{ "revid" => 22 }] } } } }
+    ]
+    payload = Nabu::WikiFetch.continued_query({}) { |_params| answers.shift }
+    assert_equal [{ "from" => "a", "to" => "A" }], payload.dig("query", "normalized")
+    assert_equal 22, payload.dig("query", "pages", "1", "revisions", 0, "revid")
+  end
+
+  def test_a_continuation_the_api_repeats_raises_instead_of_looping
+    looping = { "continue" => { "rvcontinue" => "1|1", "continue" => "||" }, "query" => { "pages" => {} } }
+    error = assert_raises(Nabu::FetchError) { Nabu::WikiFetch.continued_query({}) { |_params| looping } }
+    assert_match(/continuation/, error.message)
+  end
+
+  # A content batch past the API's result-size cap comes back with its
+  # later pages revision-less and an rvcontinue token: every page is
+  # still written.
+  def test_a_content_batch_follows_rvcontinue
+    Dir.mktmpdir do |dir|
+      stub_members([member(1, "A", 11), member(2, "B", 22)].to_h)
+      first = { "continue" => { "rvcontinue" => "2|22", "continue" => "||" },
+                "query" => { "pages" => [content_page(1, "A", 11, "a"),
+                                         ["2", { "pageid" => 2, "ns" => 0, "title" => "B" }]].to_h } }
+      second = { "query" => { "pages" => [["1", { "pageid" => 1, "ns" => 0, "title" => "A" }],
+                                          content_page(2, "B", 22, "b")].to_h } }
+      stub_request(:get, API)
+        .with(query: hash_including("prop" => "revisions"))
+        .to_return({ status: 200, body: JSON.generate(first) }, { status: 200, body: JSON.generate(second) })
+
+      result = Nabu::WikiFetch.sync!(api_url: API, categories: ["Inscription"], dir: dir,
+                                     attic_dir: File.join(dir, ".attic"), http: http, delay: 0)
+      assert_equal 2, result.fetched
+      assert File.file?(File.join(dir, "pages", "Inscription", "B.json"))
+      assert_requested :get, API, query: hash_including("rvcontinue" => "2|22"), times: 1
+    end
+  end
+
   # --- revid-driven change detection ---------------------------------------
 
   def test_unchanged_pages_are_not_refetched

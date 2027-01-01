@@ -304,10 +304,12 @@ module Nabu
         revids
       end
 
+      # One batch, read to the end of the API's continuation (a batch past
+      # the result-size cap answers in parts; Nabu::WikiFetch.continued_query).
       def pages_payload(batch)
-        payload = get_json("action" => "query", "format" => "json", "prop" => "revisions",
-                           "rvprop" => "content|ids|timestamp", "rvslots" => "main",
-                           "titles" => batch.join("|"))
+        payload = Nabu::WikiFetch.continued_query("action" => "query", "format" => "json", "prop" => "revisions",
+                                                  "rvprop" => "content|ids|timestamp", "rvslots" => "main",
+                                                  "titles" => batch.join("|")) { |params| get_json(params) }
         (payload.dig("query", "pages") || {}).values.reject { |page| page.key?("missing") }
       end
 

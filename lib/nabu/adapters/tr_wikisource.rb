@@ -319,10 +319,15 @@ module Nabu
         end
       end
 
+      # One batch, read to the end of the API's continuation (revisions past
+      # the result-size cap, categories past cllimit; Nabu::WikiFetch.continued_query).
       def pages_payload(batch)
-        payload = get_json("action" => "query", "format" => "json", "prop" => "revisions|categories",
-                           "rvprop" => "content|ids|timestamp", "rvslots" => "main", "cllimit" => "500",
-                           "titles" => batch.join("|"))
+        payload = Nabu::WikiFetch.continued_query("action" => "query", "format" => "json",
+                                                  "prop" => "revisions|categories",
+                                                  "rvprop" => "content|ids|timestamp", "rvslots" => "main",
+                                                  "cllimit" => "500", "titles" => batch.join("|")) do |params|
+          get_json(params)
+        end
         (payload.dig("query", "pages") || {}).values.reject { |page| page.key?("missing") }
       end
 

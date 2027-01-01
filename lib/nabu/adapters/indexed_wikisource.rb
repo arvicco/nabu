@@ -415,9 +415,9 @@ module Nabu
       def fetch_indexes(names)
         found = {}
         title_batches(names.map { |name| "#{self.class::INDEX_NS}:#{name}" }).each do |batch|
-          payload = get_json("action" => "query", "format" => "json", "prop" => "revisions",
-                             "rvprop" => "content|ids", "rvslots" => "main", "redirects" => "1",
-                             "titles" => batch.join("|"))
+          payload = Nabu::WikiFetch.continued_query("action" => "query", "format" => "json", "prop" => "revisions",
+                                                    "rvprop" => "content|ids", "rvslots" => "main", "redirects" => "1",
+                                                    "titles" => batch.join("|")) { |params| get_json(params) }
           resolve = resolution_map(payload)
           pages = (payload.dig("query", "pages") || {}).values.to_h { |page| [page["title"], page] }
           batch.each do |requested|

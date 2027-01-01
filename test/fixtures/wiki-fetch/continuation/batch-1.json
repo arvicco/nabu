@@ -1,0 +1,54 @@
+{
+ "continue": {
+  "clcontinue": "5338|Anlam_ayrımı_sayfaları",
+  "continue": "||revisions"
+ },
+ "query": {
+  "pages": {
+   "5338": {
+    "pageid": 5338,
+    "ns": 0,
+    "title": "Orhun Yazıtları",
+    "revisions": [
+     {
+      "revid": 102344,
+      "parentid": 77823,
+      "timestamp": "2021-02-07T21:02:58Z",
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "*": "{{Vikipedi|Orhun Yazıtları}}\n\n*[[Orhun Abideleri (Bilge Kağan)]]\n*[[Orhun Abideleri (Kül Tigin)]]\n*[[Orhun Abideleri (Tonyukuk)]]\n\n{{anlam ayrımı}}"
+       }
+      }
+     }
+    ]
+   },
+   "5093": {
+    "pageid": 5093,
+    "ns": 0,
+    "title": "Orhun Yazıtları (Kül Tigin)",
+    "revisions": [
+     {
+      "revid": 176222,
+      "parentid": 176186,
+      "timestamp": "2026-12-23T18:10:54Z",
+      "slots": {
+       "main": {
+        "contentmodel": "wikitext",
+        "contentformat": "text/x-wiki",
+        "*": "{{eser başlığı\n | başlık      = Orhun Yazıtları (Kül Tigin)\n | önceki      =\n | sonraki     =\n | bölüm       =\n | eser sahibi = \n | notlar      =\n | vikipedi    = Kül Tigin Yazıtı\n}}\n\n== Güney Yüzü ==\n\n{|  class=\"wikitable\"\n|+ '''Kül Tigin "
+       }
+      }
+     }
+    ],
+    "categories": [
+     {
+      "ns": 14,
+      "title": "Kategori:Orhun Abideleri"
+     }
+    ]
+   }
+  }
+ }
+}

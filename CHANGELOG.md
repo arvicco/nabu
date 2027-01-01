@@ -948,6 +948,10 @@ builder pass.
 - A fetch asks for what its adapter names, at the adapter's own pace;
   no robots file is read and no path is refused on its account. The
   sources read through Wikimedia's API fetch again.
+- Every Wikisource reader now reads a batch of pages to the end of the
+  API's continuation: a batch past the API's size limit, or a page
+  with more categories than one answer holds, no longer loses its
+  later pages. No held source had lost any.
 - Fetchers retry 502/503/504 and dropped connections; a paced read
   survives one item its upstream cannot serve; a fetch keeps the last
   good copy when an upstream archive arrives empty.
