@@ -9,7 +9,7 @@ description: >-
 
 The Uralic family whole, Finnic and Saami to Hungarian, Mordvin, Permic, Ob-Ugric and Samoyedic. It holds the Old Hungarian codices (the Old Hungarian Concordance and the Ómagyar Korpusz), Old Literary Finnish (VKS, 1543–1810; Agricola's works; the Finnish of 1810–1880), VAKK's Old Written Estonian and the Estonian books of DIGAR in uncorrected OCR; the Finnic folk poetry (SKVR's Finnish and Karelian runosongs, ERAB's Estonian runosongs); Livonian and the GiellaLT corpora and dictionaries of the Saami, Finnic, Permic, Mari and Mordvin languages; Paasonen's Mordvin texts, the Erzya folk poetry and the Erzya New Testament of 1821; the Budapest old fieldwork texts in Udmurt, Khanty and Nenets; the INEL corpora of Kamas, Enets, Nganasan, Nenets and Selkup; the Uralic Universal Dependencies treebanks and Wiktionary shelves; and the comparative layer (UraLex's basic-vocabulary cognate sets; the Proto-Uralic, Proto-Finnic and Proto-Saami Wiktionary shelves; the West Old Turkic loans into Hungarian). Where a language has little written history, modern fieldwork documentation is in scope, its recording period stated.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 31 December 2026)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT corpora (`giellalt-corpus`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (`digar-corpora`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 1 January 2027)</span>: ERAB (`erab`) · SKVR (`skvr`) · GiellaLT corpora (`giellalt-corpus`) · GiellaLT dictionaries (`giellalt-dicts`) · DIGAR corpus of freely usable publications (`digar-corpora`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -36,9 +36,9 @@ nabu search WORD --axis uralic   # a query scoped to this desk's shelves
 
 ## The shelves
 
-A source wears every desk it serves — these 60 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 61 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 31 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 1 January 2027)</span> |
 |---|---|---|---|---|
 | `agricola` | The Morpho-Syntactic Database of Mikael Agricola's Works | texts | research_private | 73 docs / 24,834 passages |
 | `digar-corpora` | DIGAR corpus of freely usable publications | texts | attribution | 2,877 docs / 580,254 passages |
@@ -58,6 +58,7 @@ A source wears every desk it serves — these 60 answer this desk. Holdings are 
 | `omagyar` | Ómagyar korpusz | texts | attribution | 434 docs / 48,304 passages |
 | `paasonen-mw` | H. Paasonens Mordwinisches Wörterbuch | dictionary | attribution | 44,101 entries |
 | `skvr` | SKVR — Suomen Kansan Vanhat Runot (the Old Poems of the Finnish People) | texts | attribution | 89,014 docs / 1,416,734 passages |
+| `tartu-livonian` | Tartu Ülikooli liivi keele korpus | texts | attribution | 201 docs / 6,374 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `uralex` | UraLex — Uralic basic vocabulary with cognate and loanword information (lexibank/uralex CLDF v2.0) | dictionary | attribution | 3,792 entries |
 | `vakk` | VAKK — Vana kirjakeele korpus, the Corpus of Old Written Estonian (University of Tartu) | texts | nc | 3,052 docs / 148,875 passages |
@@ -101,9 +102,9 @@ A source wears every desk it serves — these 60 answer this desk. Holdings are 
 | `wiktionary-vro` | Wiktionary Võro | dictionary | attribution | 614 entries |
 | `wiktionary-yrk-tun` | Wiktionary Tundra Nenets | dictionary | attribution | 520 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 31 December 2026)</span>: `sme` 141,425 · `et` 100,530 · `rus` 98,788 · `mdf` 67,986 · `fi` 63,715 · `fin` 62,006 · `nob` 58,670 · `hun` 47,030 · `myv` 41,798 · `kpv` 40,668 … and 48 more (`nabu axis uralic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 1 January 2027)</span>: `sme` 141,425 · `et` 100,530 · `rus` 98,788 · `mdf` 67,986 · `fi` 63,715 · `fin` 62,006 · `nob` 58,670 · `hun` 47,030 · `myv` 41,798 · `kpv` 40,668 … and 48 more (`nabu axis uralic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 31 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 30 more (`nabu axis uralic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 1 January 2027): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 30 more (`nabu axis uralic` lists all).
 
 ---
 

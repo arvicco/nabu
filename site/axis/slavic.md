@@ -9,7 +9,7 @@ description: >-
 
 Old Church Slavonic and its daughters: the OCS/Old Russian treebanks, the gospel and monument corpora, Freising, the Slovenian historical lane with PriLit's earliest narrative prose (1643–1866), Balkan damaskini, and the Church Slavonic dictionary shelves.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 31 December 2026)</span>: Serbian Wikisource (`sr-wikisource`) · IMP (`imp`) · eLektire (`elektire`) · KDSP (`kdsp`) · ELTeC-srp (`eltec-srp`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 1 January 2027)</span>: Serbian Wikisource (`sr-wikisource`) · IMP (`imp`) · eLektire (`elektire`) · KDSP (`kdsp`) · ELTeC-srp (`eltec-srp`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -62,14 +62,14 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 31 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 1 January 2027)</span> |
 |---|---|---|---|---|
 | `archiv-slav-phil` | Archiv für slavische Philologie, Bd. 1–35 | texts | open | 33 docs / 22,348 passages |
 | `bg-wikisource` | Bulgarian Wikisource | texts | attribution | 26 docs / 220 passages |
 | `birchbark` | Birchbark letters | texts | attribution | 1,254 docs / 1,254 passages |
 | `ccmh` | CCMH — Corpus Cyrillo-Methodianum Helsingiense (Kielipankki) | texts | attribution | 19 docs / 28,786 passages |
 | `comenius` | Comenius — TEI editions of J. A. Komenský's Czech writings (DJAK 3, LINDAT) | texts | attribution | 12 docs / 1,384 passages |
-| `cs-wikisource` | Czech Wikisource | texts | attribution | 330 docs / 4,748 passages |
+| `cs-wikisource` | Czech Wikisource | texts | attribution | 331 docs / 4,749 passages |
 | `damaskini` | Damaskini — Annotated Corpus of Pre-Standardized Balkan Slavic Literature 1.1 (CLARIN.SI) | texts | attribution | 46 docs / 12,072 passages |
 | `elektire` | eLektire — the Croatian school canon (CARNET / Bulaja naklada) | texts | open | 205 docs / 375,300 passages |
 | `elizabeth-bible` | The Elizabeth Bible | texts | open | 76 docs / 36,000 passages |
@@ -94,7 +94,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `prilit` | PriLit — older Slovenian narrative prose (ZRC SAZU/JSI, CLARIN.SI) | texts | attribution | 43 docs / 8,526 passages |
 | `proiel` | PROIEL Treebank | treebank | nc | 12 docs / 51,621 passages |
 | `pvl-collation` | The Primary Chronicle | texts | nc | 13 docs / 76,923 passages |
-| `ru-wikisource` | Russian Wikisource | texts | attribution | 12 docs / 429 passages |
+| `ru-wikisource` | Russian Wikisource | texts | attribution | 18 docs / 1,091 passages |
 | `scat` | SCAT — St. Petersburg Corpus of Hagiographic Texts (Saint Petersburg State University) | texts | attribution | 24 docs / 2,446 passages |
 | `scripta-bulgarica` | Scripta Bulgarica — Old/Middle Bulgarian written monuments (BAS) | texts | nc | 124 docs / 4,491 passages |
 | `senie` | SENIE — the Corpus of Early Written Latvian (AiLab IMCS UL / Latvian Language Institute, University of Latvia) | texts | attribution | 183 docs / 48,995 passages |
@@ -120,9 +120,9 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 31 December 2026)</span>: `sl` 142,058 · `srp` 75,110 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,201 · `hrv` 2,324 · `pl` 2,091 … and 24 more (`nabu axis slavic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 1 January 2027)</span>: `sl` 142,058 · `srp` 75,110 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,207 · `hrv` 2,324 · `pl` 2,091 … and 24 more (`nabu axis slavic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 31 December 2026): `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 · `frm` 4 … and 36 more (`nabu axis slavic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 1 January 2027): `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 · `frm` 4 … and 36 more (`nabu axis slavic` lists all).
 
 ## Terminal setup
 

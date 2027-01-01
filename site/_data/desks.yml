@@ -7,7 +7,7 @@
 - slug: romance
   persona: The Romanist
   blurb: the Latin-to-vernacular continuum, charter Latin to Roland to the troubadours
-  members: 78
+  members: 79
 - slug: epigraphy
   persona: The Papyrologist-Epigraphist
   blurb: reads what survives on stone, sherd, papyrus and tablet, lacunae and all
@@ -24,7 +24,7 @@
 - slug: celtic
   persona: The Celticist
   blurb: from Lepontic stones to the Old Irish glossators
-  members: 41
+  members: 42
 - slug: italic
   persona: The Italicist
   blurb: the languages of pre-Roman Italy, Oscan to Etruscan to Raetic
@@ -36,7 +36,7 @@
 - slug: biblical
   persona: The Biblical scholar
   blurb: one text across Hebrew, Greek, Latin, Syriac, Coptic and English witnesses
-  members: 53
+  members: 55
 - slug: hebrew
   persona: The Hebraist
   blurb: Masoretic vowels, Qumran consonants, the Aramaic of the Targums
@@ -102,7 +102,7 @@
 - slug: turkic
   persona: The Turkologist
   blurb: the runiform steppe to the Chagatai chancery, one literary continuum
-  members: 15
+  members: 16
 - slug: mongolic
   persona: The Mongolist
   blurb: the Secret History's empire in its own words, hanzi transcription beside
@@ -121,12 +121,12 @@
 - slug: baltic
   persona: The Balticist
   blurb: the Lutheran-print littoral, Mancelius' Latvian to Agricola's Finnish
-  members: 18
+  members: 19
 - slug: uralic
   persona: The Uralicist
   blurb: the Old Hungarian codices and Agricola's Finnish to the Samoyed field notebooks,
     one family across nine branches
-  members: 60
+  members: 61
 - slug: pacific
   persona: The Pacific philologist
   blurb: the Polynesian languages in their first prints, the Māori press to the mission

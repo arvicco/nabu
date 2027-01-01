@@ -9,7 +9,7 @@ description: >-
 
 The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Greek NT, Vulgate and WEB, Peshitta and the Syriac corpus, Coptic Scriptorium, the Targums, and the OSHB-BHSA bridging module. The hebrew and syriac language desks coexist with this hat by design.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 31 December 2026)</span>: Sefaria (`sefaria`) · Biblia Medieval (`biblia-medieval`) · Digital Syriac Corpus (`syriac-corpus`) · IGNTP (`igntp`) · typikon.info Bible layer (`typikon-bible`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 1 January 2027)</span>: Sefaria (`sefaria`) · Biblia Medieval (`biblia-medieval`) · Digital Syriac Corpus (`syriac-corpus`) · IGNTP (`igntp`) · typikon.info Bible layer (`typikon-bible`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -62,9 +62,9 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 55 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 31 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 1 January 2027)</span> |
 |---|---|---|---|---|
 | `abbott-smith` | Abbott-Smith, A Manual Greek Lexicon of the New Testament | dictionary | open | 5,896 entries |
 | `arak29-bible` | Classical Armenian Bible | texts | nc | 75 docs / 35,347 passages |
@@ -78,6 +78,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | texts | attribution | 189 docs / 42,228 passages |
 | `compaul` | COMPAUL — the Old Latin witnesses of Romans, 1–2 Corinthians and Galatians | texts | attribution | 112 docs / 19,208 passages |
 | `coptic-scriptorium` | Coptic Scriptorium corpora | texts | nc | 503 docs / 74,829 passages |
+| `coptot` | CoptOT — the Göttingen Coptic Old Testament: published Coptic OT manuscript transcriptions | texts | attribution | not yet synchronized |
 | `corpus-masoreticum` | Masorah notes of Corpus Masoreticum | texts | attribution | 18 docs / 26,969 passages |
 | `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0.6) | texts | nc | 1,001 docs / 52,895 passages |
 | `dtucph-sp` | The CACCHT Samaritan Pentateuch | texts | nc | 5 docs / 5,841 passages |
@@ -97,6 +98,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `levita-animadversions` | Elias Levita, Animadversions on Radak's Sefer HaShorashim | dictionary | open | 501 entries |
 | `macula-greek` | MACULA Greek Linguistic Datasets | texts | attribution | 27 docs / 7,939 passages |
 | `mam` | Miqra according to the Masorah | texts | attribution | 39 docs / 23,211 passages |
+| `middle-turkic` | A database of Middle Turkic documents | texts | attribution | 14 docs / 6,931 passages |
 | `ntvmr` | NTVMR — the INTF New Testament Virtual Manuscript Room: published Greek NT manuscript transcriptions | texts | attribution | not yet synchronized |
 | `ocp` | Online Critical Pseudepigrapha | texts | attribution | 144 docs / 15,202 passages |
 | `opengnt` | Open Greek New Testament | texts | attribution | 27 docs / 7,941 passages |
@@ -120,9 +122,9 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `vulgate` | Biblia Sacra Vulgata Clementina | texts | open | 73 docs / 35,809 passages |
 | `wulfila` | Project Wulfila | texts | nc | 21 docs / 4,340 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 31 December 2026)</span>: `hbo` 56,169 · `grc` 18,018 · `gez` 3,999 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 764 · `osp` 456 · `lat` 222 · `chu` 153 … and 15 more (`nabu axis biblical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 1 January 2027)</span>: `hbo` 56,169 · `grc` 18,018 · `gez` 3,999 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 764 · `osp` 456 · `lat` 222 · `chu` 153 … and 17 more (`nabu axis biblical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 31 December 2026): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 … and 35 more (`nabu axis biblical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 1 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 … and 35 more (`nabu axis biblical` lists all).
 
 ## Terminal setup
 

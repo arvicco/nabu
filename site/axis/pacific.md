@@ -9,7 +9,7 @@ description: >-
 
 The languages of the Pacific in their own historical texts, opening on the Niupepa collection: the Māori-language newspapers of 1842–1932 at the page grain, with the island print shelves joining as their packets land.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 31 December 2026)</span>: eBible.org Pacific Bibles (`ebible-pacific`) · Niupepa (`niupepa`) · Wiktionary Proto-Malayo-Polynesian (`wiktionary-poz-pro`) · Wiktionary Proto-Austronesian (`wiktionary-map-pro`) · CEIPP rongorongo corpus (`ceipp-rongorongo`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 1 January 2027)</span>: eBible.org Pacific Bibles (`ebible-pacific`) · Niupepa (`niupepa`) · Wiktionary Proto-Malayo-Polynesian (`wiktionary-poz-pro`) · Wiktionary Proto-Austronesian (`wiktionary-map-pro`) · CEIPP rongorongo corpus (`ceipp-rongorongo`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -34,7 +34,7 @@ nabu search WORD --axis pacific   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these twelve answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 31 December 2026)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 1 January 2027)</span> |
 |---|---|---|---|---|
 | `ceipp-rongorongo` | CEIPP rongorongo corpus | texts | nc | 25 docs / 314 passages |
 | `ebible-pacific` | eBible.org Pacific Bibles | texts | open | 100 docs / 48,762 passages |
@@ -49,7 +49,7 @@ A source wears every desk it serves — these twelve answer this desk. Holdings 
 | `wiktionary-poz-pro` | Wiktionary Proto-Malayo-Polynesian | dictionary | attribution | 741 entries |
 | `wiktionary-pqe-pro` | Wiktionary Proto-Eastern Malayo-Polynesian | dictionary | attribution | 19 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 31 December 2026)</span>: `mri` 1,465 · `poz-pro` 741 · `map-pro` 363 · `poz-oce-pro` 275 · `poz-pol-pro` 191 · `poz-mic-pro` 97 · `haw` 66 · `pon` 28 · `rap` 25 · `pqe-pro` 19 … and 4 more (`nabu axis pacific` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 1 January 2027)</span>: `mri` 1,465 · `poz-pro` 741 · `map-pro` 363 · `poz-oce-pro` 275 · `poz-pol-pro` 191 · `poz-mic-pro` 97 · `haw` 66 · `pon` 28 · `rap` 25 · `pqe-pro` 19 … and 4 more (`nabu axis pacific` lists all).
 
 ---
 
