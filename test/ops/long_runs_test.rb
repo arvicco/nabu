@@ -634,6 +634,23 @@ class LongRunsTest < Minitest::Test
     refute after[:decision].ask
   end
 
+  # A slice recorded over an EMPTY census (run before the list was held)
+  # counted no cone: its "0 remaining" is no price — the quote reads the
+  # list, or says a start fetches it first.
+  def test_a_slice_over_an_empty_census_is_no_remaining_on_record
+    adapter = FileListLanes.new(135)
+    control, = loop_crawl_start_with(adapter)
+    dir = File.join(@config.canonical_dir, "alpha")
+    FileUtils.mkdir_p(dir)
+    adapter.paced_crawls(dir)["pages"].slice!
+    before = control.quote(kind: "crawl", scope: "alpha")
+    assert_nil before[:price].seconds, before[:price].note
+    assert_match(/its list is not held/, before[:price].note)
+    adapter.ensure_crawl_census!(dir)
+    after = control.quote(kind: "crawl", scope: "alpha")
+    assert_in_delta 405.0, after[:price].seconds, 0.001, "135 pages × 3 s, not the empty slice's 0"
+  end
+
   # The owner's yes to a crawl of a never-synced source starts it at once:
   # the start does not refuse for want of a list the runner fetches.
   def test_a_yes_to_a_crawl_of_a_never_synced_source_starts_it
