@@ -5294,31 +5294,89 @@ anchors:
                 Proverbs, created 1648–1687 — Németh 2016) and the
                 first West Karaim text of 1671; open — Northwest
                 (Trakai) Karaim is still spoken"
+    stages:
+      mid: {name: Middle Karaim, band: [1648, 1917], ord: 20,
+            band_note: "the written record to the end of the Middle
+                        Turkic frame, approximate: from the oldest known
+                        Karaim manuscript (JSul.III.02, written after
+                        1648 and before 1687 — Németh 2016) to the
+                        October revolution of 1917, which the Uppsala
+                        Middle Turkic database states as the close of
+                        Middle Turkic in the territories under Russian
+                        control; Németh's Middle Western Karaim stops
+                        earlier, before 1800, so the upper seam is the
+                        database's and stays approximate. The only stage
+                        on kdr, so no sibling band to meet",
+            note: "the Karaim of the manuscript age, written in Hebrew
+                   script — above all the Bible translations of a common
+                   tradition shared by the Crimean, Galician–Volhynian
+                   (Halych, Lutsk, Kukizów) and Lithuanian (Trakai,
+                   Panevėžys) communities, with the piyyut
+                   interpretations, letters and community records
+                   (Németh, Middle Western Karaim: A Critical Edition and
+                   Linguistic Analysis of Pre-19th-Century Karaim
+                   Interpretations of Hebrew piyyutim, 2020; the
+                   KaraimBIBLE project, ERC grant 802645). Attestation:
+                   the Crimean Former Prophets, Ruth, Esther and
+                   Proverbs of 1648–1687 (JSul.III.02), the first West
+                   Karaim text of 1671, the Torah and Haftarot of 1720
+                   copied in Kukizów or Halych (ADub.III.73), the Lutsk
+                   Job of 1814 (JSul.I.04), the 19th-c. Halych copies
+                   of Jeshua Josef Mordkowicz, the 19th/20th-c.
+                   Lithuanian copies of Zevulun ben Chanania Rojecki, and
+                   the Tanakh printed in Gözleve (Eupatoria) in 1841.
+                   No ISO 639-3 code, no Glottocode (Glottolog's
+                   kara1464 carries no historic stage), no Wiktionary
+                   code. The bare kdr anchor keeps the modern language
+                   (the Latin- and Cyrillic-script Karaim of the 20th c.
+                   and the living Trakai variety). Corpus: the Uppsala
+                   database of Middle Turkic documents (Károly & Németh,
+                   eds.), 12 Karaim Bible texts — eleven manuscripts
+                   and the printed Gözleve Tanakh (counted 2027-01-01)"}
+    varieties:
+      east: {name: Eastern (Crimean) Karaim, kind: dialect,
+             note: "the Karaim of the Crimean communities (Gözleve/
+                    Eupatoria, Chufut-Kale), largely assimilated to
+                    Crimean Tatar in the 19th–20th c.; the Uppsala
+                    database's label 'Eastern Karaim' (JSul.III.02,
+                    JSul.IV.02A)"}
+      nw:   {name: North-Western (Trakai) Karaim, kind: dialect,
+             note: "the Karaim of Trakai, Vilnius and Panevėžys, the one
+                    variety still spoken; the Uppsala database's label
+                    'North-Western Karaim' (ADub.III.73, F305-01,
+                    F305-07, F305-90). No IANA variant subtag exists for
+                    any Karaim variety, so the three tags are the
+                    registry's own short names"}
+      sw:   {name: South-Western (Halych–Lutsk) Karaim, kind: dialect,
+             note: "the Karaim of Halych and Lutsk (Galicia–Volhynia),
+                    whose last fluent speaker died in 2003; the Uppsala
+                    database's label 'South-Western Karaim'
+                    (ADub.III.83, ADub.III.84, JSul.I.04, JSul.III.01,
+                    JSul.III.65, TKow.02)"}
     note: "the Kipchak Turkic language of the Karaite Jews of Crimea,
            Lithuania and Galicia–Volhynia, written in Hebrew script
            until the 20th c. (Latin and Cyrillic after). Three
-           varieties: Northwest (Trakai/Vilnius, the only living
-           one), Southwest (Halych/Lutsk, last fluent speaker d.
-           2003) and East (Crimean, largely assimilated to Crimean
-           Tatar) —
-           deliberately not minted as varieties until a consumer
-           tags them. Its literature is above all Bible translation
-           in a common tradition shared across the communities,
-           plus the piyyut interpretations, letters and community
-           records (Németh, Middle Western Karaim, 2020; Csató &
-           Nathan, Spoken Karaim, 2002). The field's Middle vs Modern
-           Karaim divide (the pre-19th-c. sources vs the 19th–20th-c.
-           language) is real but its close is drawn differently
+           varieties, minted as kdr/nw Northwest (Trakai/Vilnius, the
+           only living one), kdr/sw Southwest (Halych/Lutsk, last
+           fluent speaker d. 2003) and kdr/east East (Crimean,
+           largely assimilated to Crimean Tatar). Its literature is
+           above all Bible translation in a common tradition shared
+           across the communities, plus the piyyut interpretations,
+           letters and community records (Németh, Middle Western
+           Karaim, 2020; Csató & Nathan, Spoken Karaim, 2002). The
+           field's Middle vs Modern Karaim divide (the pre-19th-c.
+           sources vs the 19th–20th-c. language) is drawn differently
            across the literature (Németh's Middle Western Karaim
            edition stops before 1800; the Uppsala Middle Turkic
-           database's frame runs to 1917), so no stage is minted —
-           the bare anchor is the honest claim, a future kdr:mid
-           the shape if a dated grid settles. Consumers: the
-           Uppsala database of Middle Turkic manuscripts (Károly &
-           Németh, eds.; the KaraimBIBLE project's contribution),
-           whose Middle Karaim manuscripts (12 at survey, e.g.
-           ADub.III.73, the 1720 Torah and Haftarah) are not yet
-           ingested (2026-11-27)"
+           database's frame runs to 1917); the stage kdr:mid takes
+           the wider, dated frame of the database that labels the
+           manuscripts, and the bare anchor keeps the modern
+           language. Consumers: the Uppsala database of Middle Turkic
+           manuscripts (Károly & Németh, eds.; the KaraimBIBLE
+           project's contribution), whose 12 Karaim Bible texts of
+           1648–c. 1900 (eleven manuscripts and one print) are each
+           labelled Middle Karaim with a variety (counted
+           2027-01-01)"
 
   # ── Mongolic and Tungusic (ISO 639-5 families, one anchor each) ───────────
 

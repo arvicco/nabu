@@ -674,7 +674,9 @@ manuscripts in Hebrew script, from the Crimean JSul.III.02 (1648–1687)
 to 19th- and early 20th-century copies from Halych, Lutsk, Crimea and
 Lithuania — in the editors' Latin transcription, folio by folio, with
 the Hebrew verse cues as written. Each manuscript is dated and placed
-from its own description.
+from its own description, and each Karaim one is tagged Middle Karaim
+with the variety its page names (Eastern, North-Western or
+South-Western Karaim).
 
 Diplomatarium Norvegicum (`diplomatarium-norvegicum`; the printed
 volumes I–XXIII, Christiania/Oslo 1847–2011, as keyed by the

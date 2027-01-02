@@ -83,11 +83,12 @@ stages:
             varhaisnykysuomi, 1810-1880"
   - name: Middle Karaim
     of: [kdr]
-    basis: "the registry's kdr note records the field's Middle vs Modern
-            Karaim divide and leaves kdr:mid unminted; the Uppsala
+    basis: "the field's Middle vs Modern Karaim divide; the Uppsala
             database of Middle Turkic files its twelve Karaim Bible
             manuscripts (1648 to the early 20th c.) as Middle Karaim;
-            Németh, Middle Western Karaim (2020)"
+            Németh, Middle Western Karaim (2020). Minted as kdr:mid
+            [1648, 1917] on 2027-01-01; the row stays as the ladder's
+            record"
 
   # A modern rung: the ladder runs to the living language.
   - name: Nobiin

@@ -1,13 +1,12 @@
 sources:
   middle-turkic:
     # kind: machine-postured — kind_map.yml metadata fold on the manuscript summary.
-    lect: {posture: pending, note: "candidate: kdr:mid, Middle Karaim, for the twelve Karaim
-        manuscripts (1648 to the early twentieth century) — the stage the database and the field
-        name, not yet minted in nabu-lects (the registry's kdr note records it as a future stage);
-        until it merges the passages carry the bare kdr anchor from upstream's own ISO code. The two
-        Khwarezmian manuscripts are zkh, upstream's ISO code on an existing anchor; the variety label
-        (Eastern, North-Western, South-Western Karaim) rides as metadata variety; passages wholly in
-        Hebrew letters are heb"}
+    # lect: machine-postured by the middle-turkic-karaim-variety rule
+    # (config/lect_facet_rules.yml): each of the twelve Karaim manuscripts is
+    # staged on kdr:mid Middle Karaim with the variety its own page names
+    # (Eastern → kdr:mid/east, North-Western → kdr:mid/nw, South-Western →
+    # kdr:mid/sw). The two Khwarezmian manuscripts stay zkh, upstream's ISO
+    # code on an existing anchor; passages wholly in Hebrew letters are heb.
     dating: {posture: partial, note: "13 of 14 manuscripts dated from the Description tab's Date of
         Copying, the main hand's (no folio qualifier, else the widest folio range): years (1814,
         1841), an A.D. year (ADub.III.73: 5480 A.M. / 1720 A.D.), a range (JSul.III.02: after 1648,

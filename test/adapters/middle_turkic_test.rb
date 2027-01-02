@@ -173,6 +173,15 @@ module Adapters
       assert_equal "South-Western Karaim", meta.fetch("variety")
     end
 
+    # The Karaim variety label rides as the dialect facet the
+    # middle-turkic-karaim-variety lect rule reads (kdr:mid/east, /nw, /sw);
+    # a Khwarezmian page's Language field names the language, no variety.
+    def test_the_karaim_variety_label_rides_as_the_dialect_facet
+      assert_equal({ "values" => ["Eastern Karaim"] }, doc("JSul.III.02").metadata.dig("facets", "dialect"))
+      assert_equal({ "values" => ["South-Western Karaim"] }, doc("JSul.III.65").metadata.dig("facets", "dialect"))
+      refute doc("K1057").metadata.key?("facets"), "Khwarezmian Turkic is the language, not a Karaim variety"
+    end
+
     def test_the_date_ladder_reads_every_form_upstream_uses
       {
         "5480 A.M. / 1720 A.D." => [1720, 1720], "1814" => [1814, 1814], "Around 1362" => [1362, 1362, true],

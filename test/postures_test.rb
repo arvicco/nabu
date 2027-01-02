@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 558, lect.size,
+    assert_equal 557, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -1197,6 +1197,9 @@ class PosturesTest < Minitest::Test
     # 340→341; platts joins pending (no Urdu anchor in the registry) 2→3.
     # crm14 joins identity (bare dum, the 14th-century Middle Dutch charters).
     # Together: dates 85, codemap 126, identity 343, pending 4.
-    assert_equal({ "dates" => 85, "codemap" => 126, "identity" => 343, "pending" => 4 }, by_posture)
+    # middle-turkic leaves pending for its middle-turkic-karaim-variety rule
+    # (machine-postured; the kdr:mid stage and the kdr/east, kdr/nw, kdr/sw
+    # varieties are minted): 4→3, 558→557.
+    assert_equal({ "dates" => 85, "codemap" => 126, "identity" => 343, "pending" => 3 }, by_posture)
   end
 end

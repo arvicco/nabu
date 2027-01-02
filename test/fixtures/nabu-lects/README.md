@@ -7,6 +7,16 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2027-01-02 (thirty-second cut)** — the Karaim ladder and
+  varieties: stage kdr:mid Middle Karaim [1648, 1917] and varieties
+  kdr/east, kdr/nw, kdr/sw (the Uppsala Middle Turkic database's labels),
+  which the middle-turkic-karaim-variety rule targets; codemap.yml
+  unchanged. 562 anchors, 309 stages, 80 varieties, 429 codemap rows
+  (commit 516db85). Copied verbatim from canonical/nabu-lects (`main`).
+  `lects.yml` 735,031 B, sha256
+  `84fc9c4be094bee0125a6c2c2baf07ca3da9176c0bd69717e827374f98685aa8`;
+  `codemap.yml` 29,901 B, sha256
+  `b34c3860a9cd8212d3260ad371c43bf6c1596ca1ed7e9e86c1defb19182e8d47`.
 - **Retrieved 2027-01-01 (thirty-first cut)** — the scripts table's
   cher row (the Cherokee syllabary, ISO 15924 Cher), which the byte
   check mirrors as `\p{Cherokee}`; codemap.yml unchanged. 562 anchors,
