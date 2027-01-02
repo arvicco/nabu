@@ -154,7 +154,10 @@ module Nabu
     # ANALYZE reads what the projection wrote); the :closing group runs
     # after the run's own last stage and before the run row completes, so
     # a failing verification is the run's failure.
-    def run(progress: nil, tail: [])
+    # +code_digest+: the content digest of the derivation code this run
+    # starts on (the caller reads it — Ops::StampTouch#content_digest),
+    # recorded on the run row for a later resume to be judged by.
+    def run(progress: nil, tail: [], code_digest: nil)
       # P70 fail-fast: a malformed hand edit to config/lect_rulings.yml must
       # refuse HERE — before the db drop and the hours of replay the late
       # lect-journal stage would otherwise waste.
@@ -166,7 +169,8 @@ module Nabu
       # The run is machine-visible from its first act (Store::RebuildRuns):
       # a ledger row at START, completed_at stamped as the LAST act below —
       # a killed run leaves a row that says so.
-      run_id = Store::RebuildRuns.start!(ledger, mode: "full", planned_stages: stage_names(tail))
+      run_id = Store::RebuildRuns.start!(ledger, mode: "full", planned_stages: stage_names(tail),
+                                                 code_digest: code_digest)
       # P36-0: the always-on stage profiler. Cheap (a monotonic sample per stage
       # boundary; per document for parse/insert), so it runs on every rebuild.
       # Since P78-r1 its facts persist to the LEDGER (stage_timings —
@@ -240,11 +244,13 @@ module Nabu
     # order under the same run row; the fulltext index is built afresh
     # only when its stage never returned. The replay rows the first
     # process left failed are reopened and close with the run.
-    def resume(progress: nil, tail: [])
+    # +code_digest+: the derivation code's content digest now, compared
+    # with the one the run started on (nil: judged by the commit).
+    def resume(progress: nil, tail: [], code_digest: nil)
       LectRulings.validate!(@config.lect_rulings_paths)
       @current_stage = nil
       ledger = Store::Ledger.open!(history_path)
-      resumable = Store::RebuildRuns.resumable(ledger)
+      resumable = Store::RebuildRuns.resumable(ledger, code_digest: code_digest)
       raise Nabu::Error, "rebuild --resume: #{resumable.refusal}" if resumable.refusal
       raise Nabu::Error, "rebuild --resume: no catalog at #{db_path} — run `nabu rebuild`" unless File.file?(db_path)
 

@@ -68,6 +68,16 @@ class RebuildPreflightTest < Minitest::Test
     assert_equal 2 + corpus_count - 5, forecast.unpriced.size, "the backup with no target costs nothing"
   end
 
+  # The verify stage says what it is priced from.
+  def test_the_verify_stage_says_what_prices_it
+    line = ->(report) { P.render(report).grep(/^\s+verify\s/).first }
+    assert_match(/verify\s+unpriced: no rebuild has run it as a stage yet and `rake rebuild:verify` by hand/,
+                 line.call(preflight.report))
+    record("corpus", "verify", 2_700, at: T0)
+    assert_match(/verify\s+~45m \(the last rebuild's verify stage, #{T0.strftime('%Y-%m-%d')}\)/,
+                 line.call(preflight.report))
+  end
+
   # The backup stage is said plainly: nothing to copy to costs nothing; a
   # box whose backup never ran makes a first copy, unpriced.
   def test_the_backup_stage_says_when_it_costs_nothing_and_when_it_is_a_first_copy

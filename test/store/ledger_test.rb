@@ -289,7 +289,9 @@ module Store
       # + 018 run_findings (what a sync found, by name, beside its row)
       # + 019 stage_timings.written (the documents a load wrote)
       # + 020 rebuild_runs' progress (done stages, replay rows, verdict)
-      assert_equal 20, db[:schema_info].get(:version)
+      # + 021 rebuild_runs.code_digest (what a resume is judged by)
+      assert_equal 21, db[:schema_info].get(:version)
+      assert_includes db[:rebuild_runs].columns, :code_digest
       assert_includes db[:rebuild_runs].columns, :done_stages
       assert_includes db[:stage_timings].columns, :written
       assert db.table_exists?(:run_findings)

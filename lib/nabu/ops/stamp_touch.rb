@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "digest"
+
 module Nabu
   module Ops
     # `rake stamps:digest_files` and `rake "stamps:touched[BASE]"` — the
@@ -94,6 +96,18 @@ module Nabu
           config_data: F::CONFIG_DATA_READERS.values.flatten,
           registry_entry: Dir[File.join(F::PROJECT_DIR, SOURCES_DIR, "*.yml")].map { |abs| relative(abs) }
         }.transform_values { |paths| paths.uniq.sort }
+      end
+
+      # One digest over the content of every file the formula digests, as
+      # on disk now (committed or not): a full rebuild records it at its
+      # start, and its resume compares (Store::RebuildRuns.resumable).
+      def content_digest
+        digest = Digest::SHA256.new
+        digest_files.values.flatten.uniq.sort.each do |rel|
+          path = File.join(F::PROJECT_DIR, rel)
+          digest << rel << "\0" << (File.file?(path) ? File.binread(path) : "absent") << "\0"
+        end
+        digest.hexdigest
       end
 
       # The Touches of one repo-relative path ([] when outside the digest).

@@ -54,11 +54,17 @@ module Nabu
       module_function
 
       # Open the run's row; returns its id (nil on a pre-014 ledger).
-      def start!(ledger, mode:, planned_stages:, git_sha: code_revision, pid: Process.pid, at: Time.now)
+      # +code_digest+: the content digest of the derivation code the run
+      # starts on (Ops::StampTouch#content_digest; ledger 021), what a
+      # resume is judged by.
+      def start!(ledger, mode:, planned_stages:, git_sha: code_revision, pid: Process.pid, at: Time.now,
+                 code_digest: nil)
         return nil unless table?(ledger)
 
-        ledger[TABLE].insert(mode: mode, started_at: at.utc.iso8601, git_sha: git_sha, pid: pid,
-                             planned_stages: JSON.generate(Array(planned_stages)))
+        row = { mode: mode, started_at: at.utc.iso8601, git_sha: git_sha, pid: pid,
+                planned_stages: JSON.generate(Array(planned_stages)) }
+        row[:code_digest] = code_digest if code_digest && ledger[TABLE].columns.include?(:code_digest)
+        ledger[TABLE].insert(row)
       end
 
       # Narrow the planned set once it is known (the incremental sweep).
@@ -126,7 +132,10 @@ module Nabu
 
       # The latest full run, when a resume can continue it; else the
       # one-line reason it cannot.
-      def resumable(ledger, code_revision: self.code_revision)
+      # +code_digest+: the derivation code's content digest now. When the
+      # row recorded one, the resume is judged by it alone (a commit
+      # outside the digest resumes); else by the commit.
+      def resumable(ledger, code_revision: self.code_revision, code_digest: nil)
         refuse = ->(reason) { Resumable.new(id: nil, done: [], refusal: reason) }
         return refuse.call("the ledger has no rebuild record") unless progress?(ledger)
 
@@ -141,6 +150,12 @@ module Nabu
         unless done.include?(LOADS_DONE)
           return refuse.call("the latest full rebuild stopped before every source was loaded — a half-replayed " \
                              "source cannot be continued; run `nabu rebuild`")
+        end
+        if code_digest && row[:code_digest]
+          return Resumable.new(id: row[:id], done: done, refusal: nil) if code_digest == row[:code_digest]
+
+          return refuse.call("the derivation code changed since the run started (a file the stamps digest " \
+                             "differs) — put it back to resume, or run `nabu rebuild` to build on the new code")
         end
         if code_revision && row[:git_sha] && code_revision != row[:git_sha]
           return refuse.call("the code moved since it started (#{row[:git_sha].to_s[0, 10]} → " \

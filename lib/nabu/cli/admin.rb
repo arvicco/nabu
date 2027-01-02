@@ -729,7 +729,8 @@ module Nabu
           announcing = announce_silver_next(narrated_fulltext(reporter, config), silver)
           tail = rebuild_tail(config, registry, silver, reporter: reporter, log: log,
                                                         etas: silver_etas(preflight.forecast))
-          rebuilder.run(progress: priced_loads(announcing, preflight.forecast.load_etas), tail: tail)
+          rebuilder.run(progress: priced_loads(announcing, preflight.forecast.load_etas), tail: tail,
+                        code_digest: derivation_code_digest)
         end
         finish_progress
         log.close_stage
@@ -738,6 +739,10 @@ module Nabu
         log.line(outcome)
         print_result(result)
         print_profile(result.profile) if options[:profile]
+      rescue Nabu::Error => e
+        # A stage's own failure (a failed check, a backup copy): its one
+        # line, never a backtrace; the log's last line says what is left.
+        raise Thor::Error, e.message
       ensure
         finish_rebuild_card(card, outcome)
         restart_readers(config, log, !outcome.nil?)
@@ -749,8 +754,11 @@ module Nabu
       # and card, the same tail; nothing dropped, no census (the one taken
       # before the first process's drop is the verification's baseline).
       def resume_full_rebuild(config, registry, rebuilder)
-        refusal = resume_refusal(config)
+        digest = derivation_code_digest
+        refusal = resume_refusal(config, digest)
         raise Thor::Error, "rebuild --resume: #{refusal}" if refusal
+
+        say_changed_outside(config)
 
         silver = Nabu::Ops::SilverLemmaStages.languages(config)
         log = Nabu::Ops::RunLog.open(kind: "rebuild")
@@ -764,7 +772,7 @@ module Nabu
                                                 arm_kill: false, log: log, quiet_every: REBUILD_QUIET_TICK) do
           reporter = beating(log.tee(progress_reporter), card)
           tail = rebuild_tail(config, registry, silver, reporter: reporter, log: log)
-          rebuilder.resume(progress: narrated_fulltext(reporter, config), tail: tail)
+          rebuilder.resume(progress: narrated_fulltext(reporter, config), tail: tail, code_digest: digest)
         end
         finish_progress
         log.close_stage
@@ -781,11 +789,45 @@ module Nabu
 
       # Why the latest full run cannot be resumed, read before any log or
       # card is opened; nil when it can.
-      def resume_refusal(config)
+      def resume_refusal(config, digest)
         return "no rebuild on record (no ledger at #{config.history_path})" unless File.file?(config.history_path)
 
         ledger = Nabu::Store.connect(config.history_path, readonly: true)
-        Nabu::Store::RebuildRuns.resumable(ledger).refusal
+        Nabu::Store::RebuildRuns.resumable(ledger, code_digest: digest).refusal
+      ensure
+        ledger&.disconnect
+      end
+
+      # The content digest of the derivation code on disk now
+      # (Ops::StampTouch#content_digest — committed or not); nil when it
+      # cannot be read (the resume then falls back to the commit).
+      def derivation_code_digest
+        seam = self.class.rebuild_tail_seams[:code_digest]
+        return seam.call if seam
+
+        require_relative "../ops/stamp_touch"
+        Nabu::Ops::StampTouch.new(repo_dir: Nabu::DerivationFingerprint::PROJECT_DIR).content_digest.freeze
+      rescue Nabu::Error, SystemCallError
+        nil
+      end
+
+      # A resume on code changed outside the digest since the run's commit
+      # (the tail, the command, documentation) is allowed; it is named.
+      def say_changed_outside(config)
+        ledger = Nabu::Store.connect(config.history_path, readonly: true)
+        sha = ledger[Nabu::Store::RebuildRuns::TABLE].where(mode: "full").order(Sequel.desc(:id)).get(:git_sha)
+        return if sha.nil?
+
+        seam = self.class.rebuild_tail_seams[:changed_outside]
+        outside = if seam
+                    seam.call(sha)
+                  else
+                    require_relative "../ops/stamp_touch"
+                    Nabu::Ops::StampTouch.new(repo_dir: Nabu::DerivationFingerprint::PROJECT_DIR).touched(sha).outside
+                  end
+        say "resuming on changed code outside the digest: #{outside.size} file(s)" if outside.any?
+      rescue Nabu::Error, Sequel::DatabaseError
+        nil
       ensure
         ledger&.disconnect
       end
@@ -852,12 +894,22 @@ module Nabu
         log.close
       end
 
+      # The planned stages a resume would run: the planned set less the
+      # done ones, in order.
+      def stages_left(ledger, id)
+        planned = JSON.parse(ledger[Nabu::Store::RebuildRuns::TABLE].where(id: id).get(:planned_stages).to_s)
+        planned - Nabu::Store::RebuildRuns.done_stages(ledger, id)
+      rescue JSON::ParserError
+        []
+      end
+
       def incomplete_line(config, message)
         ledger = Nabu::Store.connect(config.history_path, readonly: true) if File.file?(config.history_path)
         resumable = ledger && Nabu::Store::RebuildRuns.resumable(ledger)
         if resumable && resumable.refusal.nil?
+          left = stages_left(ledger, resumable.id)
           return "rebuild did NOT complete (#{message}) — every stage before it is built; " \
-                 "`bin/nabu rebuild --resume` runs the rest"
+                 "`bin/nabu rebuild --resume` runs the rest#{": #{left.join(', ')} only" if left.any?}"
         end
 
         "rebuild did NOT complete (#{message}) — the ledger's rebuild run row stays open; " \

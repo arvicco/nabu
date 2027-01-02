@@ -140,6 +140,22 @@ module Store
                    RebuildRuns.resumable(@ledger, code_revision: "abc123").refusal)
     end
 
+    # With the derivation code's content digest on the row, a resume is
+    # judged by it and not by the commit: a commit outside the digest
+    # resumes; a change inside it refuses, saying what to do.
+    def test_resumable_judges_by_the_derivation_digest_when_the_row_has_one
+      id = RebuildRuns.start!(@ledger, mode: "full", planned_stages: [], git_sha: "abc123", pid: dead_pid,
+                                       code_digest: "d1")
+      RebuildRuns.done!(@ledger, id, RebuildRuns::LOADS_DONE)
+      RebuildRuns.fail!(@ledger, id, RuntimeError.new("boom"), stage: "verify")
+
+      assert_nil RebuildRuns.resumable(@ledger, code_revision: "def456", code_digest: "d1").refusal,
+                 "a new commit outside the digest resumes"
+      refusal = RebuildRuns.resumable(@ledger, code_revision: "abc123", code_digest: "d2").refusal
+      assert_match(/the derivation code changed since the run started .* — put it back to resume, or run /,
+                   refusal)
+    end
+
     def test_resume_takes_the_row_over_and_keeps_what_is_done
       id = start!(pid: dead_pid)
       RebuildRuns.done!(@ledger, id, RebuildRuns::LOADS_DONE)

@@ -921,7 +921,10 @@ builder pass.
   nabu rebuild --resume runs the rest`, and `nabu rebuild --resume`
   runs only the stages not yet done, under the same run record, without
   dropping anything. A run that stopped during its loads, or whose code
-  has moved since, is refused with its reason.
+  has moved since, is refused with its reason. "Moved" is judged by the
+  content of the code the stamps digest, not by the commit: a fix to the
+  tail, the command or the documentation resumes (one line names the
+  files changed outside the digest).
 - **One command for the prepared tables a load leaves behind.** `rake
   builders:behind` names the passage strata, century terms, tier runs
   and findspot texts that a sync left behind, with what each lags, and

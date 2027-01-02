@@ -167,7 +167,12 @@ module Nabu
         end
         verdict = verdict_line(report)
         keep_verdict(run_id, verdict)
-        raise Nabu::Error, "verify: #{failed_checks(report)}" if report.failed?
+        if report.failed?
+          report.checks.select { |check| check.status == :fail }.each do |check|
+            @out.call("  verify FAILED — #{check.name}: #{check.detail}")
+          end
+          raise Nabu::Error, "verify: #{failed_checks(report)}"
+        end
 
         report
       end

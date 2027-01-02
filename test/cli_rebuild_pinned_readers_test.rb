@@ -59,9 +59,9 @@ class CLIRebuildPinnedReadersTest < Minitest::Test
     original = Nabu::Store::Indexer.method(:rebuild!)
     with_pinned_library do |config|
       Nabu::Store::Indexer.define_singleton_method(:rebuild!) { |*, **| raise Nabu::Error, "index boom" }
-      out, = with_config(config) do
-        capture_io { assert_raises(Nabu::Error) { Nabu::CLI.start(%w[rebuild]) } }
-      end
+      out, err, status = with_config(config) { run_cli(%w[rebuild]) }
+      assert_equal 1, status
+      assert_match(/index boom/, err, "one line, no backtrace")
 
       assert_match(/the readers started again serve a partial catalogue and index as the run left it /, out)
       assert_match(/\(it stopped in fulltext_index\)/, out)

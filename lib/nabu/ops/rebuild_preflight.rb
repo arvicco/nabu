@@ -347,6 +347,20 @@ module Nabu
                   corpus: true, note: note)
       end
 
+      # The verification stage, with what prices it: the last rebuild's
+      # own verify stage, or nothing yet (`rake rebuild:verify` by hand
+      # records no time; this run's stage prices the next).
+      def verify_row
+        row = Store::StageTimings.last(@ledger, kind: "rebuild", scope: "corpus", stage: "verify")
+        note = if row then "the last rebuild's verify stage, #{row[:finished_at].to_s[0, 10]}"
+               else
+                 "unpriced: no rebuild has run it as a stage yet and `rake rebuild:verify` by hand records no " \
+                   "time — this run's stage prices the next"
+               end
+        Stage.new(scope: "corpus", stage: "verify", seconds: row && row[:seconds].to_f,
+                  finished_at: row && row[:finished_at], corpus: true, note: note)
+      end
+
       def backup_on_record?
         Store::BackupRuns.table?(@ledger) && !@ledger[Store::BackupRuns::TABLE].where(verified: true).empty?
       rescue Sequel::DatabaseError
@@ -355,6 +369,7 @@ module Nabu
 
       def stage_row(scope, stage, corpus:)
         return backup_row if corpus && stage == "backup"
+        return verify_row if corpus && stage == "verify"
 
         row = Store::StageTimings.last(@ledger, kind: "rebuild", scope: scope, stage: stage)
         return sync_estimate(scope) if row.nil? && !corpus
@@ -749,7 +764,7 @@ module Nabu
         end
 
         def stage_line(stage)
-          return format("      %-34<l>s %<t>s", l: stage.label, t: backup_price(stage)) if stage.note
+          return format("      %-34<l>s %<t>s", l: stage.label, t: noted_price(stage)) if stage.note
 
           price = if stage.estimated? then "~#{fmt(stage.seconds)} (sync row)"
                   elsif stage.full_sync? then "~#{fmt(stage.seconds)} (full sync load #{day(stage.finished_at)})"
@@ -761,7 +776,7 @@ module Nabu
           format("      %-34<l>s %<t>s", l: stage.label, t: price)
         end
 
-        def backup_price(stage)
+        def noted_price(stage)
           return stage.note if stage.note.include?("costs nothing") || !stage.priced?
 
           "~#{fmt(stage.seconds)} (#{stage.note})"

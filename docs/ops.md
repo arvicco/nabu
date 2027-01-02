@@ -1306,9 +1306,19 @@ owner-fired. Three commands, in order, each with what to expect:
      --resume runs the rest`: `bin/nabu rebuild --resume` drops nothing,
      skips the stages already done (the fulltext index is rebuilt only
      when its own stage never returned), reopens the replays' run rows
-     and completes the same run row. A run that stopped during its loads,
-     or whose code moved since it started, is refused with that reason —
-     re-running step 2 (drop-first) starts clean.
+     and completes the same run row. The log's last line lists the
+     stages a resume would run (`… runs the rest: verify, backup only`);
+     a failed verification names each failed check just above it. A
+     resume is judged by the content of the derivation code (every file
+     the stamps digest, committed or not — its digest is recorded when the
+     run starts), not by the commit: a fix outside the digest (the tail,
+     the command, documentation) resumes, with one line `resuming on
+     changed code outside the digest: N file(s)`; a change inside it
+     refuses (`put it back to resume, or run nabu rebuild to build on the
+     new code`). A run that stopped during its loads is refused too —
+     re-running step 2 (drop-first) starts clean. The plan prices the
+     verify stage from the last rebuild's own verify stage, and says so;
+     before any rebuild has run it, it is unpriced and says why.
 
    **The run's last stages** (in the priced plan, in this order, after
    the links stage): one stage per lane of the lemma shelf (above); `form

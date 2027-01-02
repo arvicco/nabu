@@ -57,6 +57,28 @@ class CLIRebuildSilverLemmasTest < Minitest::Test
     end
   end
 
+  # A full run that failed in its projection (a malformed shard), then the
+  # shelf mended; the derivation digest reads +digests+ in turn (the run,
+  # then the resume) and +outside+ is what changed outside it.
+  def with_failed_projection(digests:, outside:)
+    original = Nabu::CLI.rebuild_tail_seams
+    queue = digests.dup
+    Nabu::CLI.rebuild_tail_seams = original.merge(code_digest: -> { queue.shift },
+                                                  changed_outside: ->(_sha) { outside })
+    with_library(shelf: false) do |config|
+      lane = File.join(Nabu::LemmaShelf.dir(config), "grc")
+      FileUtils.mkdir_p(lane)
+      File.write(File.join(lane, "shard-000001.jsonl"), "{not json\n")
+      _out, _err, status = with_config(config) { run_cli(%w[rebuild]) }
+      assert_equal 1, status
+      FileUtils.rm_rf(lane)
+      shelve(config)
+      yield config
+    end
+  ensure
+    Nabu::CLI.rebuild_tail_seams = original
+  end
+
   def shelve(config)
     records = [[PASSAGE, "corpus", %w[μῆνιν μῆνις NOUN]], [OTHER, "other", %w[θεά θεά NOUN]]].map do |urn, slug, token|
       Nabu::LemmaShelf::Record.new(urn: urn, language: "grc", source: slug, model: "stanza", model_version: "1.14.0",
@@ -168,7 +190,9 @@ class CLIRebuildSilverLemmasTest < Minitest::Test
       run = latest_run(config)
       assert_nil run[:completed_at], "the run row reads incomplete"
       assert_match(/\Afailed in silver_lemmas_grc: /, run[:notes])
-      assert_match(%r{every stage before it is built; `bin/nabu rebuild --resume` runs the rest\n\z}, log)
+      assert_match(%r{every stage before it is built; `bin/nabu rebuild --resume` runs the rest: silver_lemmas_grc, },
+                   log)
+      assert_match(/, verify, backup only\n\z/, log)
       card = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir)).all.first
       assert_equal ["finished", 1], [card.state, card.exit_status]
     end
@@ -204,6 +228,48 @@ class CLIRebuildSilverLemmasTest < Minitest::Test
       refute_nil run[:completed_at]
       assert_match(/\Averified: /, run[:verdict])
     end
+  end
+
+  # A resume is judged by the derivation code's content, not the commit:
+  # a change outside the digest (the tail, the command) resumes and is
+  # named in one line; a change inside it refuses, saying what to do.
+  def test_a_resume_on_code_changed_outside_the_digest_runs_and_says_so
+    with_failed_projection(digests: %w[d1 d1], outside: ["lib/nabu/ops/rebuild_tail.rb"]) do |config|
+      out, err, status = with_config(config) { run_cli(%w[rebuild --resume]) }
+      assert_nil status, err
+      assert_match(/^resuming on changed code outside the digest: 1 file\(s\)$/, out)
+      assert_match(/rebuild --resume COMPLETED/, out)
+    end
+  end
+
+  def test_a_resume_on_changed_derivation_code_refuses_and_says_what_to_do
+    with_failed_projection(digests: %w[d1 d2], outside: []) do |config|
+      _out, err, status = with_config(config) { run_cli(%w[rebuild --resume]) }
+      assert_equal 1, status
+      assert_match(/rebuild --resume: the derivation code changed since the run started .* — put it back to /, err)
+      assert_match(/or run `nabu rebuild` to build on the new code/, err)
+    end
+  end
+
+  # A failed verification ends the log by naming the check that failed
+  # and that a resume re-runs only the verification and the backup.
+  def test_a_failed_verify_names_its_check_and_what_a_resume_reruns
+    verify = Nabu::Ops::RebuildVerify
+    report = verify::Report.new(checks: [verify::Check.new(name: "counts", status: :fail, detail: "1 source lost")],
+                                census_path: nil, seconds: 0.0)
+    original = verify.instance_method(:run!)
+    verify.define_method(:run!) { report }
+    with_library do |config|
+      out, _err, status = with_config(config) { run_cli(%w[rebuild]) }
+      assert_equal 1, status
+      last = log_of(out).lines.last(3).join
+      assert_match(/verify FAILED — counts: 1 source lost\n/, last)
+      assert_match(/rebuild did NOT complete \(verify: 1 check\(s\) failed — counts .*\) — every stage before it /,
+                   last)
+      assert_match(%r{`bin/nabu rebuild --resume` runs the rest: verify, backup only\n\z}, last)
+    end
+  ensure
+    verify.define_method(:run!, original)
   end
 
   def test_resume_refuses_when_there_is_nothing_to_resume
