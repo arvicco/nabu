@@ -111,7 +111,7 @@ A source wears every desk it serves — these 88 answer this desk. Holdings are 
 | `dbnl` | DBNL — Digitale Bibliotheek voor de Nederlandse Letteren, public-domain collection (KB) | texts | attribution | 3,653 docs / 950,870 passages |
 | `delpher-newspapers` | Delpher open newspaper archive 1618–1879 | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 8,559 docs / 68,690 passages |
 | `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | inscriptions | attribution | 978 docs / 2,699 passages |
-| `diplomatarium-norvegicum` | Diplomatarium Norvegicum — the medieval Norwegian charters and letters, volumes I–XXIII | texts | attribution | not yet synchronized |
+| `diplomatarium-norvegicum` | Diplomatarium Norvegicum — the medieval Norwegian charters and letters, volumes I–XXIII | texts | attribution | 15,359 docs / 25,401 passages |
 | `doec` | DOEC — Dictionary of Old English Corpus in Electronic Form (2000) | texts | research_private | 3,037 docs / 202,251 passages |
 | `dta` | Deutsches Textarchiv | texts | attribution | 5,478 docs / 729,090 passages |
 | `ecco-tcp` | ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 3,101 docs / 2,698,257 passages |
@@ -186,7 +186,7 @@ A source wears every desk it serves — these 88 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `en` 605,342 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `en` 605,344 · `ang` 180,057 · `ita` 168,454 · `lat` 159,001 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 65,656 · `sv` 57,060 · `da` 49,165 … and 59 more (`nabu axis germanic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 2 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 

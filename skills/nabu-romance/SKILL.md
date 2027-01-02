@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba bomm ca-wikisource cantigas cantus cao capitularia castilian-htr ciham-fabliaux ciham-liber cometa comma corpus-corporum corpus-thomisticum cremma-medieval cremma-medii-aevi croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-ndp e-rara formulae-open freem gallicorpora-incunabula gallicorpora-manuscripts geste gregobase hab-edoc hrcak-marulana htromance-french htromance-italian htromance-latin htromance-spain iforal it-wikisource josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books pmh saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-mxi wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "alim analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba bomm ca-wikisource cantigas cantus cao capitularia castilian-htr ciham-fabliaux ciham-liber cometa comma corpus-corporum corpus-thomisticum cremma-medieval cremma-medii-aevi croala ctilc cv-sardinian derom digiliblt digiliblt-tei diplomatarium-norvegicum disco divinum-officium ducange e-ndp e-rara formulae-open freem gallicorpora-incunabula gallicorpora-manuscripts geste gregobase hab-edoc hrcak-marulana htromance-french htromance-italian htromance-latin htromance-spain iforal it-wikisource josephus-latin koenigsfelden littre llct1 lo-congres mazarinades mcvf-ppchf meloniromance memis nb-no noscemus openmgh osta pleias-french-books pmh saenkoromance salom sdhk socinian-letters theatre-classique transcriboquest-2025 typikon-bible ud wellcome wiktionary-ca wiktionary-eu wiktionary-frm wiktionary-fro wiktionary-mxi wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -51,6 +51,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `derom` | DÉRom — Dictionnaire Étymologique Roman (ATILF/Ortolang) | nc |
 | `digiliblt` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CIRCSE CoNLL-U) | attribution |
 | `digiliblt-tei` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CapiTainS TEI, texts not in the lemmatized lane) | nc |
+| `diplomatarium-norvegicum` | Diplomatarium Norvegicum — the medieval Norwegian charters and letters, volumes I–XXIII | attribution |
 | `disco` | DISCO — Diachronic Spanish Sonnet Corpus (Ruiz Fabo et al., v5.0) | attribution |
 | `divinum-officium` | Divinum Officium — the Tridentine Latin Office and Mass (Breviarium and Missale Romanum) | open |
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis (École nationale des chartes TEI) | nc |

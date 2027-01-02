@@ -92,7 +92,7 @@ A source wears every desk it serves — these 80 answer this desk. Holdings are 
 | `derom` | DÉRom | dictionary | nc | 233 entries |
 | `digiliblt` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CIRCSE CoNLL-U) | texts | attribution | 372 docs / 459,451 passages |
 | `digiliblt-tei` | digilibLT | texts | nc | 19 docs / 2,524 passages |
-| `diplomatarium-norvegicum` | Diplomatarium Norvegicum — the medieval Norwegian charters and letters, volumes I–XXIII | texts | attribution | not yet synchronized |
+| `diplomatarium-norvegicum` | Diplomatarium Norvegicum — the medieval Norwegian charters and letters, volumes I–XXIII | texts | attribution | 15,359 docs / 25,401 passages |
 | `disco` | DISCO — Diachronic Spanish Sonnet Corpus (Ruiz Fabo et al., v5.0) | texts | attribution | 1,215 docs / 4,527 passages |
 | `divinum-officium` | Divinum Officium — the Tridentine Latin Office and Mass (Breviarium and Missale Romanum) | texts | open | 4,003 docs / 26,381 passages |
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis | dictionary | nc | 114,611 entries |
@@ -145,7 +145,7 @@ A source wears every desk it serves — these 80 answer this desk. Holdings are 
 | `wiktionary-osp` | Wiktionary Old Spanish | dictionary | attribution | 1,501 entries |
 | `wiktionary-pro` | Wiktionary Old Occitan | dictionary | attribution | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `lat` 332,367 · `cat` 200,466 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `lat` 335,317 · `cat` 200,466 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `no` 8,380 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 … and 57 more (`nabu axis romance` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 2 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 

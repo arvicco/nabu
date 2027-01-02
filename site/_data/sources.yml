@@ -1857,6 +1857,19 @@ sources:
     holdings: 767 documents / 516,505 passages
     tier: core
     canonical_display: 2.3 GB
+  diplomatarium-norvegicum:
+    name: Diplomatarium Norvegicum — the medieval Norwegian charters and letters,
+      volumes I–XXIII
+    license_class: attribution
+    documents: 15359
+    documents_display: '15,359'
+    passages: 25401
+    passages_display: '25,401'
+    entries: 0
+    entries_display: '0'
+    holdings: 15,359 documents / 25,401 passages
+    tier: core
+    canonical_display: 89 MB
   disco:
     name: DISCO — Diachronic Spanish Sonnet Corpus (Ruiz Fabo et al., v5.0)
     license_class: attribution
@@ -4747,7 +4760,7 @@ sources:
     entries_display: '0'
     holdings: 533 documents / 355,410 passages
     tier: core
-    canonical_display: 176 MB
+    canonical_display: 179 MB
   nysvenska:
     name: Early Modern Swedish — Språkbanken Text's historical corpora (Vasa letters,
       chronicles, Bellman, the 1734 law)
@@ -10690,6 +10703,7 @@ shelves:
     - koenigsfelden
     - menotec
     - menota
+    - diplomatarium-norvegicum
     - fornsvenska
     - helipad
     - rem
@@ -10730,11 +10744,11 @@ shelves:
     - oic-htr
     - lnb-newspapers
     - rune-poems
-    documents: 140706
-    documents_display: '140,706'
-    passages: 8930434
-    passages_display: '8,930,434'
-    size_display: 140,706 / 8,930,434
+    documents: 156065
+    documents_display: '156,065'
+    passages: 8955835
+    passages_display: '8,955,835'
+    size_display: 156,065 / 8,955,835
   africa:
     sources:
     - africa-pd
@@ -10789,11 +10803,11 @@ desks:
     canonical_display: 33 GB
     sync_display: 15 h 5 min
   romance:
-    sources: 79
-    documents: 281736
-    documents_display: '281,736'
-    passages: 18403344
-    passages_display: '18,403,344'
+    sources: 80
+    documents: 297095
+    documents_display: '297,095'
+    passages: 18428745
+    passages_display: '18,428,745'
     entries: 440671
     entries_display: '440,671'
     canonical_display: 22 GB
@@ -10819,15 +10833,15 @@ desks:
     canonical_display: 7.3 GB
     sync_display: 6 h 31 min
   germanic:
-    sources: 87
-    documents: 253153
-    documents_display: '253,153'
-    passages: 46729343
-    passages_display: '46,729,343'
+    sources: 88
+    documents: 268512
+    documents_display: '268,512'
+    passages: 46754744
+    passages_display: '46,754,744'
     entries: 1527663
     entries_display: '1,527,663'
     canonical_display: 41 GB
-    sync_display: 9 h 23 min
+    sync_display: 9 h 24 min
   celtic:
     sources: 41
     documents: 9128
