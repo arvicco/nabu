@@ -191,8 +191,10 @@ module Nabu
         # P121-2: the lemma attestation rollups LAST — they read the
         # timeline just re-projected (and the live fulltext index), so the
         # `lemma` / `language --curve/--mixing` desks follow every refresh.
+        # Its lemma rollup reads in pieces, one durable line each.
         timer.stage("lemma rollups")
-        lemma_rollups = Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+        lemma_rollups = Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path,
+                                                    progress: progress && ->(line) { progress.note(line) })
         # The words of the dated library per century (Store::CenturyWords),
         # off the same live index and the timeline just re-projected.
         timer.stage("century words")

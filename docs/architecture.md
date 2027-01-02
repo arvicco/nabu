@@ -532,7 +532,15 @@ language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- date_class (artifact | attributed | composition | lifetime | edition | silver — a silver
    -- estimate dates only documents no upstream row dates). The lemma rows join the
    -- fulltext file's passage_lemmas to the catalog through a scoped
-   -- ATTACH — one grouped INSERT-SELECT, no per-row Ruby. Built
+   -- ATTACH — grouped INSERT-SELECTs, no per-row Ruby. A wholesale build
+   -- reads in PIECES (runs of whole sources, or one big source's document
+   -- ranges; about 4 million lemma rows each, driven in passage order)
+   -- into a connection-scoped shadow table outside the write window,
+   -- printing one line a piece, then swaps the shadow in with one
+   -- transaction in the window; a stop before the swap leaves the last
+   -- build's rows, and a source written meanwhile is read again inside
+   -- the swap. The one-statement form read in lemma order and ran past
+   -- 54 minutes on the library of 2027-01-02. Built
    -- wholesale behind the index in both rebuild flavors and last in
    -- `builders:refresh`, per source after every sync, lemma rows again
    -- after `lemma-enrich --index-only` and after the rebuild's own
