@@ -95,6 +95,18 @@ class EdhTest < Minitest::Test
     assert_equal({ "ancient" => "Cumae, bei", "pleiades" => "432808" }, place)
   end
 
+  # EDH's dump escapes the dash between the ancient and the modern findspot
+  # twice (`&amp;ndash;` — 67,822 titles, counted 2027-01-02): the title
+  # reads the dash, never the entity's name.
+  def test_the_title_decodes_the_double_escaped_dash
+    adapter = conformance_adapter
+    titles = %w[urn:nabu:edh:hd000001 urn:nabu:edh:hd000082].map do |urn|
+      adapter.parse(adapter.discover(FIXTURES).find { |r| r.id == urn }).title
+    end
+    assert_equal ["Epitaph from Cumae, bei – Cuma, bei (Latium et Campania (Regio I))",
+                  "Honorific inscription from Roma – Roma (Roma)"], titles
+  end
+
   def test_workdir_without_the_csvs_yields_nothing
     Dir.mktmpdir do |dir| # the attic-overlay shape: XML trees, no CSV sidecars
       FileUtils.mkdir_p(File.join(dir, "epidoc", "HD000001-HD010000"))

@@ -113,6 +113,11 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Reader faults mended
 
+- **EDH titles read the dash.** EDH's dump escapes the dash between an
+  inscription's ancient and modern findspot twice, and titles and hit
+  lines printed `Epitaph from Cumae, bei &ndash; Cuma, bei (…)`. The
+  title now reads `Cumae, bei – Cuma, bei` (about 68,000 titles; at
+  the next re-parse of `edh`).
 - **An approximate date reads as approximate.** A date its source gives
   as approximate — a manuscript's "Around 1362", a catalogue's
   "c. 1500", "um 600" — printed as an exact year on the hit line
