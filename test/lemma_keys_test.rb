@@ -75,6 +75,21 @@ class LemmaKeysTest < Minitest::Test
                  "elsewhere the mark is no join of readings (EEBO-TCP's cor¦pus, un¦tus split one word)"
   end
 
+  # -- a homograph number --------------------------------------------------------
+
+  # PROIEL and TOROT number a homograph's lemma (Cicero's De officiis 1.2:
+  # voles, lemma volo#1): the token mints the numbered lemma as written AND
+  # the bare one, so a reader finds it typed either way.
+  def test_a_numbered_lemma_mints_itself_and_its_bare_form
+    spec = Nabu::LemmaKeys::DEFAULT
+    assert_equal %w[volo#1 volo], Nabu::LemmaKeys.lemmas({ "form" => "voles", "lemma" => "volo#1" }, spec)
+    assert_equal %w[ꙗко#1 ꙗко], Nabu::LemmaKeys.lemmas({ "form" => "ꙗко", "lemma" => "ꙗко#1" }, spec)
+    assert_equal %w[volo], Nabu::LemmaKeys.lemmas({ "lemma" => "volo" }, spec)
+    assert_equal %w[#1], Nabu::LemmaKeys.lemmas({ "lemma" => "#1" }, spec), "a number alone is no homograph"
+    assert_equal "volo", Nabu::LemmaKeys.bare("volo#1")
+    assert_nil Nabu::LemmaKeys.bare("volo")
+  end
+
   # -- the query side ----------------------------------------------------------
 
   def test_query_variants_lead_with_the_typed_forms_generic_fold

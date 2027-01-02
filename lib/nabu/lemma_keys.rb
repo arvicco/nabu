@@ -59,6 +59,9 @@ module Nabu
   #   here: elsewhere the mark is no list of readings (EEBO-TCP's "cor¦pus",
   #   one word split).
   #
+  # Every source, registered or not: a lemma ending in a homograph number
+  # after "#" (PROIEL/TOROT's volo#1) mints its bare form too (#bare).
+  #
   # NOT here (measured 2026-10-11 against the live catalog): peshitta and
   # cuc carry no lexeme layer at all — peshitta's "etcbc" is the surface
   # word's transliteration, cuc tokens carry signs only — so neither has a
@@ -116,7 +119,22 @@ module Nabu
         value = value.strip.sub(spec.strip, "") if spec.strip
         value.empty? ? nil : value
       end
-      spec.join ? values.flat_map { |value| [value, *readings(value, spec)] }.uniq : values
+      values = values.flat_map { |value| [value, *readings(value, spec)] }.uniq if spec.join
+      values.flat_map { |value| [value, bare(value)].compact }.uniq
+    end
+
+    # A lemma's homograph number, as PROIEL and TOROT write it (volo#1,
+    # εἰμί#1, ꙗко#1 — measured 2027-01-02: `search --lemma εἰμί --source
+    # proiel` found nothing, the key was εἰμί#1).
+    HOMOGRAPH_NUMBER = /(?<=[^#\s])#\d+\z/
+
+    # +lemma+ without its homograph number; nil for a lemma that carries
+    # none. Every lemma reading mints this bare form beside the numbered
+    # one, so `search --lemma volo` and `--lemma volo#1` both reach the
+    # token (the lemma tables count it under each, the joined-lemma rule).
+    def bare(lemma)
+      stripped = lemma.to_s.sub(HOMOGRAPH_NUMBER, "")
+      stripped == lemma.to_s ? nil : stripped
     end
 
     # The readings a joined lemma lists, each once, in order; none for a

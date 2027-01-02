@@ -444,6 +444,12 @@ licence), and every screen prints the equivalent `nabu` command.
   is still set aside and named in the "set aside as noise" line. The
   ReA words reach the index at its next refresh (`nabu index refresh
   rea --whole-slice`).
+- **A lemma with a homograph number is found by its bare form.** PROIEL
+  and TOROT number a homograph's lemma (volo#1, εἰμί#1, ꙗко#1), and
+  `search --lemma εἰμί --source proiel` found nothing. The lemma index
+  now keys the numbered lemma and the bare one, so `search --lemma εἰμί`
+  and `search --lemma εἰμί#1` both find the word; the lemma counts hold
+  it under each. Takes effect at the next rebuild of the index.
 - **`define`'s form tables go stale less often, and say why.** Each
   precompiled form table (Sanskrit, Latin, Tibetan verbs, Greek, and the
   published Greek, Old Norse and Old Irish form–lemma tables `lemma`
