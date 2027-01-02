@@ -148,14 +148,32 @@ module Store
     # process; an offset-carrying stamp of the earlier code reads stale.
     def test_the_stamps_read_current_under_any_time_zone
       document(@p, "urn:p:a", ["α"])
+      current = -> { Nabu::Store::SourceWords.current_source_ids(@catalog).include?(@p.id) }
+      with_zone("UTC") do
+        index!
+        build!
+        assert current.call, "built and read under UTC"
+      end
+      with_zone("Europe/Paris") do
+        assert current.call, "built under UTC, read in Paris"
+        build!
+        assert current.call, "built and read in Paris"
+      end
+      with_zone("UTC") { assert current.call, "built in Paris, read under UTC" }
+    end
+
+    # A stamp of the earlier code (Time#to_s, with the writer's offset)
+    # reads current under the zone that wrote it, stale under another.
+    def test_an_earlier_stamp_reads_as_it_did_until_rebuilt
+      document(@p, "urn:p:a", ["α"])
       with_zone("Europe/Paris") do
         index!
         build!
+        at = @catalog[:source_aggregates].where(source_id: @p.id).get(:last_index_refresh_at)
+        @catalog[Nabu::Store::SourceWords::STAMPS_TABLE].where(source_id: @p.id).update(refreshed_at: at.to_s)
         assert_includes Nabu::Store::SourceWords.current_source_ids(@catalog), @p.id
       end
-      with_zone("UTC") { assert_includes Nabu::Store::SourceWords.current_source_ids(@catalog), @p.id }
-      @catalog[Nabu::Store::SourceWords::STAMPS_TABLE].update(refreshed_at: "2026-12-30 11:08:29 +0100")
-      assert_empty Nabu::Store::SourceWords.current_source_ids(@catalog)
+      with_zone("UTC") { refute_includes Nabu::Store::SourceWords.current_source_ids(@catalog), @p.id }
     end
 
     def with_zone(zone)

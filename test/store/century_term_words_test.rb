@@ -178,22 +178,41 @@ module Store
     end
 
     # The stamps read the same under any time zone of the reading process:
-    # a build under +0100 reads current under UTC too (the index refresh
+    # a build in Paris reads current under UTC too (the index refresh
     # time is compared as the wall clock the catalogue stores, no offset).
     # A stamp written by the earlier code (a local time with its offset)
     # reads stale until the next build.
     def test_the_stamps_read_current_under_any_time_zone
+      current = -> { Nabu::Store::CenturyTermWords.current?(@catalog) }
+      with_zone("UTC") do
+        corpus
+        index!
+        build!
+        assert current.call, "built and read under UTC"
+      end
+      with_zone("Europe/Paris") do
+        assert current.call, "built under UTC, read in Paris"
+        build!
+        assert current.call, "built and read in Paris"
+      end
+      with_zone("UTC") { assert current.call, "built in Paris, read under UTC" }
+      with_zone("America/New_York") { assert current.call }
+    end
+
+    # A table stamped by the earlier code (the refresh time as Time#to_s,
+    # with the writing process's offset) reads as it always did: current
+    # under the zone that wrote it, stale under another, until rebuilt.
+    def test_an_earlier_stamp_reads_as_it_did_until_rebuilt
+      table = @catalog[Nabu::Store::CenturyTermWords::SOURCES_TABLE]
       with_zone("Europe/Paris") do
         corpus
         index!
         build!
-        assert Nabu::Store::CenturyTermWords.current?(@catalog)
+        times = @catalog[:source_aggregates].select_hash(:source_id, :last_index_refresh_at)
+        times.each { |id, at| table.where(source_id: id).update(refreshed_at: at.to_s) }
+        assert Nabu::Store::CenturyTermWords.current?(@catalog), "current under the zone that wrote it"
       end
-      with_zone("UTC") { assert Nabu::Store::CenturyTermWords.current?(@catalog), "the same stamps under UTC" }
-      with_zone("America/New_York") { assert Nabu::Store::CenturyTermWords.current?(@catalog) }
-
-      @catalog[Nabu::Store::CenturyTermWords::SOURCES_TABLE].update(refreshed_at: "2026-12-30 11:08:29 +0100")
-      refute Nabu::Store::CenturyTermWords.current?(@catalog), "an offset-carrying stamp reads stale until rebuilt"
+      with_zone("UTC") { refute Nabu::Store::CenturyTermWords.current?(@catalog), "stale under another" }
     end
 
     def with_zone(zone)

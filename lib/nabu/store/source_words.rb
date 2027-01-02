@@ -123,7 +123,11 @@ module Nabu
                                                                       fts_member_count])
         stamps.each_with_object(Set.new) do |(id, (refreshed, members)), current|
           behind, at, count = now[id]
-          current << id if behind == false && wall_clock(at) == refreshed.to_s && count == members
+          # the zone-free wall clock, or — a stamp of the earlier code —
+          # Time#to_s in this process's zone (current as it always was
+          # under the box's own zone, until the next build)
+          same = [wall_clock(at), at.to_s].include?(refreshed.to_s)
+          current << id if behind == false && same && count == members
         end
       end
 
@@ -457,8 +461,8 @@ module Nabu
       # The index refresh time as the wall clock the catalogue stores, no
       # zone (CenturyTermWords#wall_clock): the column is a zone-free local
       # time read in the reading process's zone, so an offset in the stamp
-      # would compare differently under TZ=UTC. A stamp written with an
-      # offset by earlier code reads stale until the next build.
+      # would compare differently under TZ=UTC. A stamp written by earlier
+      # code is still accepted in that code's form (#current_source_ids).
       def wall_clock(value)
         value.respond_to?(:strftime) ? value.strftime("%Y-%m-%dT%H:%M:%S.%N") : value.to_s
       end

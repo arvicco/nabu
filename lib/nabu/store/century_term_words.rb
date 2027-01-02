@@ -235,9 +235,10 @@ module Nabu
         return nil if stamps.empty?
 
         now = source_states(catalog)
+        legacy = legacy_times(catalog)
         (now.keys | stamps.keys).each_with_object({}) do |id, stale|
           stamp = stamps[id]
-          next if stamp && now[id] == stamp
+          next if stamp && same_state?(now[id], stamp, legacy[id])
 
           stale[id] = stamp ? stamp_languages(stamp.last) : []
         end
@@ -268,12 +269,31 @@ module Nabu
         end
       end
 
+      # A stamp matches the state written now (the zone-free wall clock),
+      # or — a stamp of the earlier code — the refresh time as this
+      # process's Time#to_s, so such a table reads as it always did under
+      # the box's own zone until its next build (and stale under another).
+      def same_state?(now, stamp, legacy)
+        return false if now.nil?
+        return true if now == stamp
+
+        !legacy.nil? && stamp.first == legacy && now.drop(1) == stamp.drop(1)
+      end
+
+      # { source_id => the index refresh time as Time#to_s } (the earlier
+      # stamps' form).
+      def legacy_times(catalog)
+        catalog[SourceAggregates::TABLE].exclude(last_index_refresh_at: nil)
+                                        .select_map(%i[source_id last_index_refresh_at])
+                                        .to_h { |id, at| [id, at.to_s] }
+      end
+
       # The index refresh time as the wall clock the catalogue stores, with
       # no zone: the column holds a zone-free local time, which Sequel reads
       # in the reading process's zone, so an offset in the stamp would make
       # the same row compare differently under TZ=UTC (PassageStrata#moment
-      # keeps the same form). A stamp written with an offset by earlier code
-      # never equals it: such a table reads stale until its next build.
+      # keeps the same form). A stamp written by earlier code is read by
+      # #same_state?.
       def wall_clock(value)
         value.respond_to?(:strftime) ? value.strftime("%Y-%m-%dT%H:%M:%S.%N") : value.to_s
       end
@@ -583,7 +603,7 @@ module Nabu
       private_class_method :missing, :with_fulltext, :sample_terms, :count_terms, :shares,
                            :count_share, :with_dates, :drop_dates, :count_term, :per_document, :scope_rows,
                            :write!, :clock, :century_words_digests, :source_states, :stamp_languages,
-                           :documents_languages, :wall_clock
+                           :documents_languages, :wall_clock, :same_state?, :legacy_times
     end
   end
 end
