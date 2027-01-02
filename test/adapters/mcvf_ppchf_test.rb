@@ -138,6 +138,23 @@ class McvfPpchfTest < Minitest::Test
     assert_equal "Paris 1527", document(BAYART).metadata["base_edition"]
   end
 
+  # The sources page says Aucassin's print edition "is also the basis for
+  # BFM's online edition, aucassin", an id the record links: the document
+  # declares itself the same text as the held BFM text. A record that says
+  # nothing of the kind declares nothing.
+  def test_a_record_on_the_bfm_print_edition_declares_the_same_text
+    assert_equal "urn:nabu:bfm:aucassin", document(AUCASSIN).metadata["same_text"]
+    assert_nil document(LEGER).metadata["same_text"]
+    assert_nil document(BAYART).metadata["same_text"]
+    adapter = Nabu::Adapters::McvfPpchf.new
+    note = "The print edition is also the basis for BFM's online edition, roland."
+    assert_nil adapter.send(:same_text, { "notes" => note, "bfm_catalog" => ["other"] }),
+               "an id the record does not link declares nothing"
+    assert_nil adapter.send(:same_text, { "notes" => "The MCVF uses a different edition than BFM's online " \
+                                                     "edition, YvainKu.", "bfm_catalog" => ["YvainKu"] }),
+               "a different edition is a second witness"
+  end
+
   def test_file_name_fields_ride_every_document
     metadata = document(AUCASSIN).metadata
     assert_equal "data/MCVF_2.0_2021/parsed-files/122x-aucassin-mcvf-m.psd", metadata["file"]
