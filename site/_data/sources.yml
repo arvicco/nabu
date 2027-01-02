@@ -1861,15 +1861,15 @@ sources:
     name: Diplomatarium Norvegicum — the medieval Norwegian charters and letters,
       volumes I–XXIII
     license_class: attribution
-    documents: 15359
-    documents_display: '15,359'
-    passages: 25401
-    passages_display: '25,401'
+    documents: 18982
+    documents_display: '18,982'
+    passages: 31768
+    passages_display: '31,768'
     entries: 0
     entries_display: '0'
-    holdings: 15,359 documents / 25,401 passages
+    holdings: 18,982 documents / 31,768 passages
     tier: core
-    canonical_display: 101 MB
+    canonical_display: 110 MB
   disco:
     name: DISCO — Diachronic Spanish Sonnet Corpus (Ruiz Fabo et al., v5.0)
     license_class: attribution
@@ -4760,7 +4760,7 @@ sources:
     entries_display: '0'
     holdings: 533 documents / 355,410 passages
     tier: core
-    canonical_display: 189 MB
+    canonical_display: 191 MB
   nysvenska:
     name: Early Modern Swedish — Språkbanken Text's historical corpora (Vasa letters,
       chronicles, Bellman, the 1734 law)
@@ -10744,11 +10744,11 @@ shelves:
     - oic-htr
     - lnb-newspapers
     - rune-poems
-    documents: 156065
-    documents_display: '156,065'
-    passages: 8955835
-    passages_display: '8,955,835'
-    size_display: 156,065 / 8,955,835
+    documents: 159688
+    documents_display: '159,688'
+    passages: 8962202
+    passages_display: '8,962,202'
+    size_display: 159,688 / 8,962,202
   africa:
     sources:
     - africa-pd
@@ -10804,10 +10804,10 @@ desks:
     sync_display: 15 h 5 min
   romance:
     sources: 80
-    documents: 303447
-    documents_display: '303,447'
-    passages: 18507252
-    passages_display: '18,507,252'
+    documents: 307070
+    documents_display: '307,070'
+    passages: 18513619
+    passages_display: '18,513,619'
     entries: 440671
     entries_display: '440,671'
     canonical_display: 22 GB
@@ -10834,10 +10834,10 @@ desks:
     sync_display: 6 h 31 min
   germanic:
     sources: 88
-    documents: 268512
-    documents_display: '268,512'
-    passages: 46754744
-    passages_display: '46,754,744'
+    documents: 272135
+    documents_display: '272,135'
+    passages: 46761111
+    passages_display: '46,761,111'
     entries: 1527663
     entries_display: '1,527,663'
     canonical_display: 41 GB

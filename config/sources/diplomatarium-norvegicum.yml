@@ -7,7 +7,8 @@ diplomatarium-norvegicum:   # 02-sources row 1040
   # sdhk charter precedent.
   axes: [germanic, romance]
   index_policy: deferred   # paced-crawl citizen: letters load per slice, the index runs once per wave
-  wired: true   # first load 2027-01-02 on 15,359 of 19,113 letters while the crawl ran on
+  wired: true   # crawled and loaded 2027-01-02: 18,982 letters; 69 list numbers hold no
+                 # letter and 66 letters have a summary and no text (set aside by rule)
                  # EXPECT (census of the 23 volume lists, 2027-01-01): 19,113 documents —
                  # the lists' own "Det er funnet" totals, 1,123 (I) … 555 (XXIII); ids
                  # 1–19,114 less the one empty id 13176. One passage per printed page of

@@ -1121,9 +1121,8 @@ and placed by the register's own fields.
 I–XXIII: the medieval letters of Norway from 1050 to 1590 — deeds, court
 records, royal and papal letters — in Old and Middle Norwegian, Latin,
 Danish, Swedish and Low German, one document a letter with its printed
-date, place and summary, keyed by hand from the print. 19,113 letters in
-all; a paced crawl that had brought 15,359 of them (25,401 passages) on
-2027-01-02. A charter of 1431 from Arneberg in Romedal is found by
+date, place and summary, keyed by hand from the print. 18,982 letters and 31,768 passages: the 23 volumes list 19,113, of
+which 69 numbers hold no letter and 66 give a summary with no text. A charter of 1431 from Arneberg in Romedal is found by
 `search Arnaberghom`.
 
 `farpahc` adds the first Faroese: three Bible translations (Matthew
