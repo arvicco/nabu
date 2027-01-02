@@ -562,7 +562,9 @@ module Nabu
       # (fulltext) to the fresh timeline (catalog), so they ride directly
       # behind the index — wholesale drop-and-reproject, the desk surfaces
       # of `lemma` and `language --curve/--mixing`.
+      # Its price scales with the lemma index it reads (its own rows).
       plan.stage("lemma rollups", key: :lemma_rollups) do
+        stage_rows[:lemma_rollups] = Store::LemmaRollup.input_rows(db, fulltext_path)
         Store::LemmaRollup.rebuild!(catalog: db, fulltext_path: fulltext_path,
                                     progress: ->(line) { progress&.note(line) })
       end
@@ -678,6 +680,12 @@ module Nabu
       @open_runs ||= []
     end
 
+    # { stage => its own work size } a step sets before it returns (the
+    # stage flusher records it in place of the indexed passage count).
+    def stage_rows
+      @stage_rows ||= {}
+    end
+
     # P84-1: the local-lemmas shelf when it exists on this box — an absent
     # shelf projects nothing, honestly (the silver-lemma pass is skipped).
     def lemma_shelf
@@ -769,8 +777,13 @@ module Nabu
         if scope == RebuildProfile::CORPUS
           next unless RebuildProfile::CORPUS_STAGE_LABELS.key?(stage)
 
-          flushed << Store::StageTimings.record!(ledger, kind: "rebuild", scope: "corpus",
-                                                         stage: stage.to_s, seconds: seconds)
+          # A stage whose work size is its own input (the lemma rollup's:
+          # the lemma index's rows) keeps it; the others take the indexed
+          # passage count at the run's end.
+          own = stage_rows.delete(stage)
+          row = Store::StageTimings.record!(ledger, kind: "rebuild", scope: "corpus",
+                                                    stage: stage.to_s, seconds: seconds, rows: own)
+          flushed << row if own.nil?
         elsif stage == :load
           report = result.respond_to?(:report) ? result.report : nil
           Store::StageTimings.record!(ledger, kind: "rebuild", scope: scope.to_s, stage: "load",

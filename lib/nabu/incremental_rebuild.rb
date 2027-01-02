@@ -411,7 +411,8 @@ module Nabu
       # re-derivation.
       if builders_ran || index_dirty || redone_stages.any?
         progress&.stage("lemma rollups")
-        ledgered_stage(ledger, "lemma_rollups") do
+        rollup_rows = Store::LemmaRollup.input_rows(db, fulltext_path)
+        ledgered_stage(ledger, "lemma_rollups", rows_of: ->(_) { rollup_rows }) do
           Store::LemmaRollup.rebuild!(catalog: db, fulltext_path: fulltext_path,
                                       progress: ->(line) { progress&.note(line) })
         end

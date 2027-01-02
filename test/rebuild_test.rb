@@ -680,8 +680,11 @@ class RebuildTest < Minitest::Test
       corpus = ledger[:stage_timings].where(kind: "rebuild", scope: "corpus").select_map(:stage)
       own = Nabu::RebuildProfile::CORPUS_STAGE_LABELS.keys - Nabu::RebuildProfile::TAIL_STAGES
       assert_empty own.map(&:to_s) - corpus, "every labelled corpus stage ran and recorded"
-      rows = ledger[:stage_timings].where(kind: "rebuild", scope: "corpus").select_map(:rows).uniq
+      corpus_rows = ledger[:stage_timings].where(kind: "rebuild", scope: "corpus")
+      rows = corpus_rows.exclude(stage: "lemma_rollups").select_map(:rows).uniq
       assert_equal [result.indexed], rows, "corpus rows carry the indexed passage count"
+      rollup = corpus_rows.where(stage: "lemma_rollups").get(:rows)
+      assert_equal 0, rollup, "the lemma rollup is sized by the lemma index it reads (no lemmas in this library)"
       stamp = Nabu::Store::StageTimings.last(ledger, kind: "rebuild", scope: "hexameter", stage: "stamp")
       refute_nil stamp, "the per-source stamp (the tree hash) records"
       assert_nil stamp[:rows], "no work-size denominator in hand for a tree hash"
