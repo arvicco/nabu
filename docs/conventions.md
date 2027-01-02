@@ -53,11 +53,17 @@ stays hbo/arc only.
 
 **The per-source exception (owner ruling 2026-11-28).** A source whose
 licence forbids any change to the text is stored byte-verbatim whatever its
-language (`Normalize::NFC_EXEMPT_SOURCES`, currently `tanzil` — the Tanzil
-Quran Text's "CHANGING IT IS NOT ALLOWED"). It names a source, never a
-language: the rest of the Arabic library keeps NFC. The source is read off
+language (`Normalize::NFC_EXEMPT_SOURCES`: `tanzil` — the Tanzil Quran
+Text's "CHANGING IT IS NOT ALLOWED" — and `madras-lexicon`, the Madras Tamil
+Lexicon, CC BY-NC-ND and held unaltered, whose transliteration writes
+combining marks NFC would compose). It names a source, never a language:
+the rest of the Arabic and Tamil library keeps NFC. The source is read off
 the passage's `urn:nabu:<slug>:` namespace (`Normalize.nfc_exempt_passage?`);
-search is unaffected, as for hbo/arc (architecture §3).
+a dictionary entry, which has no URN, is named by its parser
+(`DictionaryEntry`'s `source:`), and its display text (headword, gloss,
+body) is then kept byte for byte while what the parser reads out of it
+(senses, reflexes, cross-references, annotations, the keys) stays NFC.
+Search is unaffected, as for hbo/arc (architecture §3).
 
 Related traps worth knowing:
 
@@ -486,8 +492,63 @@ canonical text remains the permanent asset.
 **The generic fold (every language, the conservative baseline):** NFC →
 downcase → NFD → strip every nonspacing mark (`\p{Mn}`) → NFC. This is what
 makes "μηνιν" find "μῆνιν": polytonic accents, breathings, iota *subscript*
-(U+0345 is Mn), dialytika, Latin accents, Cyrillic titla, and IAST dots and
-macrons all fall to the same strip.
+(U+0345 is Mn), dialytika, Latin accents, Cyrillic titla, IAST dots and
+macrons, and Hebrew and Arabic points all fall to the same strip.
+
+**Except the marks of the Brahmic scripts** (`Normalize::LETTER_MARK_SCRIPTS`:
+Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada,
+Malayalam, Sinhala, Thai, Lao, Tibetan, Burmese, Khmer and the rest of the
+family). There a nonspacing mark is a letter: a dependent vowel sign (Tamil
+ீ U+0BC0, Devanagari ु U+0941), a virama (Tamil ் U+0BCD), an anusvara, a
+nukta, a Tibetan subjoined consonant, a Thai tone mark. Stripping them
+merged distinct words — Tamil நீதி "justice" and நதி "river" were one key,
+and 691 headword keys of the Madras Tamil Lexicon collided so — and the
+fold now passes them by (`Normalize::STRIPPED_MARK`: every `\p{Mn}` but a
+mark of those scripts). A mark of Script *Inherited* written over such a
+letter — the Vedic accents U+0951/U+0952 and U+1CD0… — is still stripped: an
+accent there, as in Greek. The transcoded languages (`san`, `xct`, `bod`,
+`otb`; the script-neutralization table below) fold as before: their
+transcode is stripped of every mark (`Normalize.fold_all_marks`), so a mark
+the transcoder leaves (the Tibetan emphasis mark U+0F37, the Devanagari
+nukta) still falls away there. What a reader sees after the rebuild: a word
+typed as the text spells it is found as before; a word typed without its
+vowel signs or virama no longer reaches the marked spelling (நதி does not
+find நீதி). The kana voicing marks (U+3099/U+309A, Script Inherited) stay
+stripped: classical kana writes no voicing marks, so か finds が.
+
+The index's tokenizer counted every combining mark, spacing or not, as a
+word break (`unicode61`, default categories `L* N* Co`): a Brahmic word was
+cut at each vowel sign (நீதி indexed as the two pieces ந த). It now counts
+them as word characters (`categories 'L* N* Co M*'`,
+`Store::Fts5Tokens::MAIN_TOKENIZE`), so a Brahmic word is one token. Every
+other script's marks are folded away before the tokenizer sees the text, so
+Latin, Greek, Hebrew, Arabic, Sanskrit and Tibetan tokenize exactly as
+before (pinned per script in `test/store/fts5_tokens_test.rb`). The lanes
+with their own tokenizers (the trigram and CJK lanes, the annotation,
+gloss, gloss-line, meaning, translation and clarify indexes) are unchanged.
+
+**The fold version (`Normalize::FOLD_VERSION`, now 2).** These rules —
+the Brahmic marks kept, the Quechua kept letters below, the tokenizer —
+change index forms, dictionary and lemma keys, so they reach a library only
+when a full rebuild rewrites it, and until then the old rules must fold
+whatever reads or writes it. Each database file records the fold version it
+was built with (`Store::FoldVersion`: the file's `PRAGMA user_version`,
+written when the file is created — a full rebuild creates the catalog and
+the index afresh; a file with tables and no record is version 1). The
+library openers (the command line's, the assistant's and the server's)
+adopt the version of the store they open, and the readers `Query::Search`,
+`Query::LemmaSearch` and `Query::Define` fold each call by the version of
+the store they read, so a library built before the change answers exactly
+as it did (version 1 is kept as a frozen copy behind
+`Normalize.legacy_fold?`: the plain `\p{Mn}` strip, no kept letters, the
+old tokenizer). A sync into such a library adopts its version too: the rows
+it writes are folded by the old rules, beside the rows they join, and the
+index it refreshes keeps its own tokenizer (`Indexer.create_table_sql`
+gives the DDL of the file's version). An incremental rebuild replays into
+the same files and keeps their version; only a full rebuild moves a library
+to the new rules. A change to the fold rules that moves an index form bumps
+`FOLD_VERSION` and keeps the previous rules behind `legacy_fold?`
+(`test/store/fold_version_test.rb` pins old-store and new-store answers).
 
 **Per-language extras, applied on top:**
 
@@ -508,6 +569,7 @@ macrons all fall to the same strip.
 | `jpn` (its own table) | Japanese kyūjitai↔shinjitai reform fold: old-form, new-form and merged spellings collapse to one skeleton so a query matches MODERN READING HABITS (國/国 → 國, 學/学 → 學, and the admitted merges 辨/瓣/辯 → 弁); `search --exact` opts out to glyph-literal | The Japanese reform fold (P38-4 + P38-r1), a GENERATED lib file `Nabu::Jpn` (`rake fold:jpn` regenerates from `canonical/unihan/Unihan_OtherMappings.txt` + `canonical/edrdg/kanjidic2/kanjidic2.xml.gz`, read-only; provenance header carries Unihan 17.0.0 / KANJIDIC2 2026-202 and per-lane counts) in **two lanes**. **Lane 1 (jinmeiyō):** HELD unihan **kJinmeiyoKanji** pointers — Unicode's 2010 name-kanji list, where a jinmeiyō kyūjitai of a jōyō character points at that shinjitai (`U+OLD kJinmeiyoKanji 2010:U+NEW`) — the authoritative 1:1 reform pairs (173). **Lane 2 (kanjidic2-jōyō, P38-r1):** KANJIDIC2 `<variant jis208/jis213>` cross-references mined under the owner's ruled policy — **fold only pairs whose target (new form) is jōyō-listed**, jōyō = KANJIDIC2 `<grade>` 1–6/8 **∩** Unihan **kJoyoKanji** (intersection, the strict reading). This lands the high-frequency non-name reform pairs lane 1 cannot reach — 學/学, 體/体, 醫/医, 觀/観. Variant kuten decode through the held JIS X 0213 table (`Nabu::Adapters::Jis0213`); **jis212 is REFUSED** — JIS X 0212 is a different standard the 0213 table does not cover (decoding 學's jis212 1-33-55 through it misreads 宋). **Merges are ADMITTED** (owner ruling 2026-07-21, superseding the P38-4 refuse-mold): when a jōyō new form has ≥2 old claimants they all fold onto its skeleton (辨/瓣/辯 → 弁); a NAMED, editable census of the flagship distinct-word merges (弁, 缶, 欠, 芸…) documents each lexical collapse. Still refused (censused): a non-jōyō old variant-linked to **2+ distinct jōyō** forms (碕 → 崎/埼, one-to-many ambiguity — never pick arbitrarily), NFC-identity drops, and jinmeiyō-lane conflicts (lane 1 wins). **Composition (compose, not fight):** a 1:1 pair folds onto the more-complex member's `Hani.fold` skeleton — the traditional the lzh/och lane stores (觀→観 onto 觀; a Chinese *simplification* like 弃 for 棄 folds the rare glyph onto the common one, never the reverse); a merge folds onto the shinjitai's skeleton (the olds are distinct Chinese words the lzh lane keeps apart, so `Hani.fold(辨) ≠ Hani.fold(瓣)` — the Chinese lane is untouched). jpn passages apply ONLY this fold, never the whole Han table; the query union ORs both lanes. **The exact-match escape hatch:** `search --exact` runs the folded search for candidates then keeps only passages whose stored text carries the query glyph-literally (NFC-normalized, no case/diacritic/reform fold) — so 弁 tells apart from 辨/瓣/辯 when needed. Census: **744 fold entries** (173 jinmeiyō + 341 kanjidic 1:1 + 79 merges over 185 olds), 2 one-to-many refused, 0 jinmeiyō conflicts, 57 NFC-identity dropped; the SEMANTIC `NEW`/`OLD` cross-reference (`Jpn.old_form`/`new_form`, the char card) stays the 173 authoritative jinmeiyō pairs only, since a kanjidic `<variant>` link is not a reliable "old form". Per-codepoint 1→1 (`String#tr`), `fold_with_map`-safe. Rebuild-storm caveat: aozora is `wired: false`, so today the fold change is **vacuous** (no jpn passage exists to re-derive); the owner schedules the re-derive once jpn is synced. |
 | `oui` | dotless ı→`i` | The Old Uyghur transliteration fold. Wilkens's *Handwörterbuch des Altuigurischen* (`wilkens-oui`) romanizes the back high unrounded vowel with Turkish dotless ı (U+0131, in 15,401 of its 49,619 headwords), the kaikki extract's romanizations with ï (U+00EF) — the same word under two keys (*Adıg* / *adïġ*, *yarın* / *yarïn*). ï already falls to the generic `\p{Mn}` strip; ı is a base letter with **no decomposition**, so the rule folds it to `i`. Measured: 51 more of the extract's 879 romanizations then meet a Wilkens headword (328 → 379). Keyed `oui` only — in Turkish and every other language ı/i are distinct letters, so `tur`/`otk` text is untouched; query-side scoped to Latin-script queries (`QUERY_FOLD_SCRIPTS`), where the union carries the folded variant beside the generic form. Capital İ needs nothing (downcase yields i + U+0307, a mark the strip takes). Per-codepoint 1→1, `fold_with_map`-safe; the regression pins the offending bytes from both sources (`test/fixtures/wilkens-oui/`, folio 8 + kaikki lines 389–390). |
 | `ko`, `kor`, `okm`, `oko` (one shared rule) | the side-dot tone marks U+302E/U+302F dropped; a word boundary (space) between a run of Han and a run of Hangul, both ways | The Korean fold. The Middle Korean prints set a side dot after a syllable to mark its pitch (나랏〮말〯ᄊᆞ미〮); the dots are spacing marks (Mc), which the generic `\p{Mn}` strip never reaches, so a quotation typed without them (as running text usually quotes) missed the print — the rule drops them as the strip drops Greek accents, and the dotted query still matches. The mixed script writes the particle onto the hanja (國之語音이, 信心檀越이), and the tokenizer read the whole as one word, so the Chinese phrase alone was never found; each run is now its own index word, and a phrase typed as printed (`"國之語音이"`) folds the same way and matches as two adjacent words. The boundary reads across characters, so the per-character folds (`fold_with_map`, `Query::FoldMap`) insert it afterwards (`Normalize::WORD_BOUNDARIES`). Keyed by language: hanja text filed as Literary Chinese (`lzh`) keeps its runs. Query-side scoped to Han-bucket queries (Han, kana, Hangul). |
+| `qwc`, `que` (kept letters, `Normalize::KEPT_LETTERS`) | ĉ and ŝ kept apart from c and s, written in the index form as ƈ (U+0188) and ʂ (U+0282) | The LANGAS editors' normalised transliteration of colonial Quechua (the Huarochirí manuscript among its records) writes ĉ for the second affricate and ŝ for the second sibilant (yaĉanman, ñiŝqap), against c (names and Spanish loans only), ç and s. The generic strip took the circumflex before any language rule could run, so the transliteration's words met the colonial spellings of other words: `search pacha --source langas` read pacha as the transliteration's paĉa, folded paca, and took in the colonial vocabularies' "Paca" and "paça". A kept letter is passed by the strip — and, since the index's tokenizer itself folds every precomposed Latin letter to its base (ĉ to c), written in the index form as an **index letter**: a letter with no decomposition that the tokenizer leaves whole, one character for one (the KWIC map stays exact), chosen by sound and absent from these languages' text. The reader never sees it: snippets show the stored text, and a query typed with ĉ folds to the same letter. ç is not kept (the colonial spelling of s, folded with c as everywhere). Query side: the kept variant joins the union for Latin queries; a search confined to the Quechua shelves (`--source langas`, `--lang qwc`) drops the variants that lost a typed ĉ or ŝ, so `paĉa` meets neither paca nor paça; the colonial-spelling reading tries s and ss as ŝ as well (ñiscap → ñiŝqap). |
 | everything else (`got`, unknown) | none — generic fold only | See below. |
 
 **Script neutralization (P27-2, `Normalize::SCRIPT_NEUTRALIZATIONS`) — the
@@ -818,7 +880,9 @@ The axioms:
   rule akk-period, approximation)` — and a certain value gets no ink.
   MCP payloads merge a `certainty` object only below certain
   (`{"tier": …, "upstream": …, "carrier": …}` — the empty-hash idiom,
-  so existing payloads stay byte-identical). The tier is a render-time
+  so existing payloads stay byte-identical). A date's carrier follows
+  its word (`Certainty.date_carrier`): HGV's grades ride `hgv-precision`,
+  any source's `circa` the neutral `date-approximation`. The tier is a render-time
   gloss, never a storage substitution: what the source said is always
   recoverable beside what the house concluded.
 - **Leiden is its own answer.** In-text brackets and underdots ARE the

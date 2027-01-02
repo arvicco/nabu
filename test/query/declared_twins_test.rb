@@ -5,18 +5,15 @@ require "test_helper"
 module Query
   # Nabu::Query::DeclaredTwins: a document that its own record declares to
   # be the same text as another held document gives way on a page where
-  # that document answers too. The metadata is the live catalogue's
-  # (classical-tibetan's "same_text"; mcvf-ppchf's sources-page Notes and
-  # BFM catalogue ids, 2026-12-31). A second edition the record calls
-  # different is a second witness and keeps its hits.
+  # that document answers too. The declaration is the adapters' own
+  # "same_text" (classical-tibetan's; mcvf-ppchf's, read from its
+  # sources-page Notes). A document that declares nothing — a second
+  # edition, a second witness — keeps its hits.
   class DeclaredTwinsTest < Minitest::Test
     include StoreTestDB
 
     TWINS = Nabu::Query::DeclaredTwins
     Hit = Struct.new(:urn)
-
-    ROLAND_NOTE = "The print edition is also the basis for BFM's online edition, roland."
-    YVAIN_NOTE = "The MCVF uses a different edition than BFM's online edition, YvainKu."
 
     def setup
       @catalog = store_test_db
@@ -57,9 +54,9 @@ module Query
       add("bfm", "urn:nabu:bfm:roland", "urn:nabu:bfm:roland:1")
       add("bfm", "urn:nabu:bfm:YvainKu", "urn:nabu:bfm:YvainKu:1")
       add("mcvf-ppchf", "urn:nabu:mcvf-ppchf:1100-roland-mcvf-v", "urn:nabu:mcvf-ppchf:1100-roland-mcvf-v:1",
-          metadata: { "notes" => ROLAND_NOTE, "bfm_catalog" => ["roland"] })
+          metadata: { "same_text" => "urn:nabu:bfm:roland", "bfm_catalog" => ["roland"] })
       add("mcvf-ppchf", "urn:nabu:mcvf-ppchf:1177-yvain-mcvf-r", "urn:nabu:mcvf-ppchf:1177-yvain-mcvf-r:1",
-          metadata: { "notes" => YVAIN_NOTE, "bfm_catalog" => ["YvainKu"] })
+          metadata: { "bfm_catalog" => ["YvainKu"] })
 
       page = TWINS.fold(@catalog, hits("urn:nabu:mcvf-ppchf:1100-roland-mcvf-v:1", "urn:nabu:bfm:roland:1",
                                        "urn:nabu:mcvf-ppchf:1177-yvain-mcvf-r:1", "urn:nabu:bfm:YvainKu:1"))
@@ -68,16 +65,6 @@ module Query
                    page.results.map(&:urn), "a different edition is a second witness and keeps its hit"
       assert_equal([["urn:nabu:mcvf-ppchf:1100-roland-mcvf-v", "urn:nabu:bfm:roland"]],
                    page.folds.map { |fold| [fold.document, fold.same_as] })
-    end
-
-    def test_a_print_edition_note_naming_an_id_the_record_does_not_link_declares_nothing
-      add("bfm", "urn:nabu:bfm:roland", "urn:nabu:bfm:roland:1")
-      add("mcvf-ppchf", "urn:nabu:mcvf-ppchf:1100-roland-mcvf-v", "urn:nabu:mcvf-ppchf:1100-roland-mcvf-v:1",
-          metadata: { "notes" => ROLAND_NOTE, "bfm_catalog" => ["other"] })
-
-      page = TWINS.fold(@catalog, hits("urn:nabu:mcvf-ppchf:1100-roland-mcvf-v:1", "urn:nabu:bfm:roland:1"))
-
-      assert_equal 2, page.results.size
     end
 
     def test_the_command_line_page_names_what_it_left_out

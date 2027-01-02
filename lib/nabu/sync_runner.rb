@@ -593,12 +593,14 @@ module Nabu
       Store::RunRecorder.stamp_lanes!([run])
       refresh_itkc_author_dates(entry)
       refresh_hetkonk_dates(entry)
+      refresh_date_stages(entry, load_report)
       refresh_date_census(entry)
       refresh_dictionary_stats(entry, combined_report)
       refresh_derge_titles(entry)
       refresh_aes_titles(entry)
       refresh_form_tables(entry)
       refresh_lemma_rollups(entry, adapter, combined_report, indexed)
+      refresh_prepared_tables(entry, combined_report)
       Outcome.new(slug: entry.slug, fetch_report: fetch_report, load_report: load_report,
                   breaker: nil, indexed: indexed,
                   warnings: warnings, discovery: discovery,
@@ -831,6 +833,20 @@ module Nabu
     # (dates, passages, languages) — so the lemma/curve/mixing desks never
     # lag a sync (the P47-r3 lesson). Per-source drop-and-reproject, run
     # after the catalog lanes re-projected this source's timeline rows.
+    # The prepared reader tables a changing load leaves behind: the cheap
+    # ones refreshed here (Ops::BuilderRefresh.refresh_cheap! — seconds),
+    # the costly ones left marked behind, which `nabu status` and `nabu
+    # health` name with `rake builders:behind`. A failure warns and never
+    # fails the sync.
+    def refresh_prepared_tables(entry, report)
+      return unless Store::PassageStrata.changes?(report)
+
+      Ops::BuilderRefresh.refresh_cheap!(catalog: @db, fulltext_path: @config.fulltext_path)
+    rescue Nabu::Error, Sequel::Error, SystemCallError => e
+      warn "warning: prepared tables not refreshed after #{entry.slug}: #{e.message} " \
+           "(bundle exec rake builders:behind refreshes them)"
+    end
+
     def refresh_lemma_rollups(entry, adapter, combined_report, indexed)
       return if index_inert?(adapter)
 
@@ -906,6 +922,34 @@ module Nabu
     # load-gated, like the ITKC join (a catalog module mints no documents);
     # a per-source drop-and-reproject, a no-op until a rebuild first fills
     # the rollup.
+    # Date-band staging for the synced source's own documents — what
+    # `lect infer-dates --source <slug>` does, after the timeline lanes
+    # above projected the dates: a first load is staged at once instead of
+    # waiting for a rebuild. One source's dated documents (a grouped read
+    # and a journal insert), then the source's lect slice re-read through
+    # the journal. A failure never fails the sync: the documents stay bare
+    # and the warning names the command that stages them.
+    def refresh_date_stages(entry, load_report)
+      return if load_report.nil?
+
+      registry = Nabu::Lects.load_default(config: @config, overlay: {})
+      return if registry.nil?
+
+      journal = open_lect_journal
+      begin
+        LectDates.new(registry: registry).apply!(catalog: @db, journal: journal, source: entry.slug)
+      ensure
+        journal.disconnect
+      end
+      Store::LectFacets.refresh_source!(catalog: @db, registry: Nabu::Lects.load_default(config: @config),
+                                        slug: entry.slug)
+    rescue Nabu::Error, Sequel::Error, SystemCallError => e
+      warn "warning: date staging of #{entry.slug} skipped: #{e.message} " \
+           "(nabu lect infer-dates --source #{entry.slug} stages its dated documents)"
+    end
+
+    def open_lect_journal = Store::LectJournal.open!(@config.lects_journal_path)
+
     def refresh_date_census(entry)
       Store::DateCensus.refresh_sources!(catalog: @db, slugs: date_census_slugs(entry.slug))
     end

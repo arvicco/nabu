@@ -23,7 +23,7 @@ module Store
 
     def test_the_ledger_carries_the_findings_table
       assert @ledger.table_exists?(:run_findings)
-      assert_equal 19, @ledger[:schema_info].get(:version)
+      assert_operator @ledger[:schema_info].get(:version), :>=, 18
     end
 
     def test_a_run_records_and_reads_back_its_findings

@@ -3,7 +3,7 @@
 Everything derived is rebuildable; everything permanent lives in the
 permanent folders. This page is the whole restore doctrine.
 
-## What is permanent — the three-folder contract (P71)
+## What is permanent — the three-folder contract
 
 - **`canonical/`** — the universal library asset: every fetched
   source and every module's reference data (the attic included).
@@ -42,7 +42,7 @@ your instance's refinements win without forking the project files).
 Outside the contract, named: files sitting in `incoming/<slug>/` that
 you have not yet ingested (re-acquire them by hand — each manual-drop
 registration prints its acquisition card at sync). The repo itself (code,
-docs, site) is backed by its git remote. A pre-P71 box whose files
+docs, site) is backed by its git remote. A pre-2026-08-11 box whose files
 still sit at the legacy locations (rulings in config/, shelves under
 canonical/, the ledger under db/) keeps working — every read warns
 until `nabu migrate-local` moves them home, and `nabu backup` REFUSES

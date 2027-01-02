@@ -187,6 +187,31 @@ class DictionaryEntryTest < Minitest::Test
     end
   end
 
+  # --- the per-SOURCE NFC exemption (Normalize::NFC_EXEMPT_SOURCES) -----------------
+
+  # The Madras Tamil Lexicon's transliteration line "- kōṇ," exactly as the
+  # copy writes it (docs/கோண்): a precomposed ō, then n + U+0323 — bytes NFC
+  # would compose to ṇ. An entry has no URN, so its parser names the source.
+  KON = "- kōṇ,"
+
+  def test_an_exempt_source_keeps_its_display_text_byte_verbatim
+    refute KON.unicode_normalized?(:nfc), "the exemplar must exercise the exemption"
+    e = entry(language: "ta", body: KON, gloss: KON, source: "madras-lexicon")
+    assert_equal KON.bytes, e.body.bytes
+    assert_equal KON.bytes, e.gloss.bytes
+    assert_equal "madras-lexicon", e.source
+    assert_equal KON.bytes, e.with(annotations: { "pos" => "noun" }).body.bytes, "with keeps the exemption"
+    assert_equal entry(language: "ta"), entry(language: "ta", source: "madras-lexicon"), "the source is not a member"
+  end
+
+  def test_a_source_off_the_list_still_rejects_non_nfc_text
+    assert_raises(Nabu::ValidationError) { entry(language: "ta", body: KON) }
+    assert_raises(Nabu::ValidationError) { entry(language: "ta", body: KON, source: "tamilex") }
+    assert_raises(Nabu::ValidationError) do
+      entry(language: "ta", headword_folded: KON, source: "madras-lexicon")
+    end
+  end
+
   # --- senses: absent when not held ----------------------------------------------
 
   # A citation with no sense and an entry with no senses serialise exactly

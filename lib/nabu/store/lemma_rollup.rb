@@ -1,7 +1,10 @@
 # frozen_string_literal: true
 
+require_relative "../eta"
+require_relative "builder_write"
 require_relative "indexer"
 require_relative "silver_lemma_indexer"
+require_relative "source_aggregates"
 require_relative "lect_facets"
 require_relative "../lects"
 
@@ -130,7 +133,86 @@ module Nabu
       # The alias the same-sentence link table joins under.
       LINK_ALIAS = :ssl
 
+      # == The wholesale lemma rollup in pieces
+      #
+      # MEASURED 2027-01-02: the wholesale rollup ran as ONE INSERT-SELECT
+      # in the catalogue's write window for 54 minutes without finishing
+      # (about 198 million lemma index rows), printed nothing and could not
+      # be stopped short of KILL. Its plan drove from passage_lemmas in
+      # LEMMA order (SQLite scans the postings index, whose first column
+      # leads the GROUP BY) and hopped to passages and back to the lemma
+      # row by key at random across two files of 206 and 82 GB: 1.86
+      # million rows of one lemma range read in 141 s, 76 µs a row, I/O
+      # bound. The per-source plan (the sync's: documents → passages →
+      # passage_lemmas by the passage_id index) reads in passage order:
+      # perseus-latin's 5.43 million rows in 10 s, 1.9 µs a row.
+      #
+      # So the wholesale build reads in PIECES of that plan, each one
+      # statement into a connection-scoped (temp) shadow table, outside the
+      # write window: a piece is a run of whole sources (at most
+      # .piece_rows estimated lemma rows and .piece_passages passages), or
+      # a document range of one source too big for one piece. Every
+      # grouping key carries the source, and the pieces of one source
+      # partition its documents, so summing a source's piece rows key by
+      # key gives the one statement's row exactly — documents counted
+      # distinct included. One line per piece goes to +progress+. Only the
+      # SWAP takes the write window: one transaction clears lemma_rollup
+      # and copies the shadow in (about 40 s for 7 million rows, measured
+      # on a copy of the live table's shape). A stop before the swap (a
+      # TERM is delivered as soon as a statement returns) leaves the table
+      # as the last build wrote it, and the shadow goes with the
+      # connection; a stop inside the swap rolls it back. Readers never see
+      # a half-written table.
+      #
+      # A source written while the pieces are read (its source_aggregates
+      # row moved: a load, an index refresh) is read again inside the
+      # swap's transaction, where no one else writes, so a sync's own
+      # per-source refresh that landed meanwhile is never overwritten by
+      # older rows. The document dates of the build are those read at its
+      # start (as before); a written source's are read again with it.
+
+      # const: estimated lemma index rows one piece reads at most (about 8 s at the measured 1.9 µs a row)
+      PIECE_ROWS = 4_000_000
+      # const: passages one piece walks at most (a source without lemma rows still costs a key seek a passage)
+      PIECE_PASSAGES = 4_000_000
+      # const: documents per source read to estimate its lemma rows per passage
+      SAMPLE_DOCUMENTS = 16
+
+      SHADOW_TABLE = :rollup_lemma_shadow
+      PARTS_TABLE = :rollup_lemma_parts
+      # The count columns a source's pieces sum; every other column is a key.
+      SUMMED = %i[occurrences documents occurrences_once documents_once].freeze
+
+      # One piece of the wholesale build: +sources+ (ids) read whole, or one
+      # source's documents +range+ (part +part+ of +parts+).
+      Piece = Data.define(:sources, :range, :part, :parts, :label, :estimate)
+
+      class << self
+        # The piece bounds (tests shrink them to cut a fixture finely).
+        attr_writer :piece_rows, :piece_passages
+
+        def piece_rows = @piece_rows || PIECE_ROWS
+
+        def piece_passages = @piece_passages || PIECE_PASSAGES
+      end
+
       module_function
+
+      # The lemma rollup's input size: the lemma index's row count (its
+      # highest rowid — instant, and within a fraction of a percent of the
+      # gold and silver rows the rollup reads), nil without an index.
+      def input_rows(catalog, fulltext_path)
+        return nil unless attachable?(fulltext_path)
+
+        catalog.synchronize do
+          catalog.run(Sequel.lit("ATTACH DATABASE ? AS #{FULLTEXT_ALIAS}", fulltext_path.to_s))
+          begin
+            lemma_source?(catalog) ? catalog[Sequel[FULLTEXT_ALIAS][Indexer::LEMMA_TABLE]].max(:rowid).to_i : nil
+          ensure
+            catalog.run("DETACH DATABASE #{FULLTEXT_ALIAS}")
+          end
+        end
+      end
 
       # Feature detection: a catalog predating migration 038 has none of the
       # tables — every builder entry point is then a clean no-op.
@@ -159,7 +241,7 @@ module Nabu
           progress&.call("date curve")
           curve = replace!(catalog, CURVE_TABLE, curve_dataset(catalog, nil))
           progress&.call("lemma rollup")
-          lemmas = replace_lemmas!(catalog, fulltext_path, nil)
+          lemmas = replace_lemmas!(catalog, fulltext_path, nil, progress: progress)
           progress&.call("lemma denominators")
           denominators = replace_denominators!(catalog, nil)
           Summary.new(lemma_rows: lemmas, curve_rows: curve, mix_rows: mix, seconds: clock - started, links: links,
@@ -189,12 +271,12 @@ module Nabu
 
       # Re-derive lemma_rollup alone (the standalone silver projection moves
       # only lemma rows) and the denominators that sum it. Returns the
-      # lemma row count.
-      def refresh_lemmas!(catalog:, fulltext_path:)
+      # lemma row count. +progress+ as rebuild!'s (one line a piece).
+      def refresh_lemmas!(catalog:, fulltext_path:, progress: nil)
         return 0 unless available?(catalog)
 
         with_dates(catalog) do
-          replace_lemmas!(catalog, fulltext_path, nil).tap { replace_denominators!(catalog, nil) }
+          replace_lemmas!(catalog, fulltext_path, nil, progress: progress).tap { replace_denominators!(catalog, nil) }
         end
       end
 
@@ -320,23 +402,28 @@ module Nabu
                   Sequel.function(:count).*.as(:passages))
       end
 
-      # Wholesale: drive from passage_lemmas and hop to passages by primary
-      # key (CROSS JOIN pins SQLite's join order — the cross-file planner has
-      # no statistics at build time). Per source: drive from the source's
-      # documents → passages → passage_lemmas by its passage_id index (a
-      # retired v1 table refuses — require_v2_attached_lemmas!).
-      def lemma_dataset(catalog, source_id)
+      # Per source (+source_id+ one id or a list; +documents+ an id range
+      # narrowing it): drive from the sources' documents → passages →
+      # passage_lemmas by its passage_id index, in passage order (a retired
+      # v1 table refuses — require_v2_attached_lemmas!). The wholesale build
+      # reads in such pieces (the class note). nil: the whole library in
+      # one statement driven from passage_lemmas (CROSS JOIN pins SQLite's
+      # join order), kept as the reference the pieces are tested against —
+      # never run on the library (it reads in lemma order: the class note).
+      def lemma_dataset(catalog, source_id, documents: nil)
         lemmas = Sequel[:pl]
+        range = documents
         documents = Sequel[:documents]
         passages = Sequel[:passages]
         ds = if source_id
                require_v2_attached_lemmas!(catalog)
                passage_key = { lemmas[:passage_id] => passages[:id] }
-               catalog[:documents].where(documents[:source_id] => source_id)
-                                  .cross_join(:passages)
-                                  .where(passages[:document_id] => documents[:id])
-                                  .cross_join(Sequel.as(Sequel[FULLTEXT_ALIAS][:passage_lemmas], :pl))
-                                  .where(passage_key)
+               scope = catalog[:documents].where(documents[:source_id] => source_id)
+               scope = scope.where(documents[:id] => range) if range
+               scope.cross_join(:passages)
+                    .where(passages[:document_id] => documents[:id])
+                    .cross_join(Sequel.as(Sequel[FULLTEXT_ALIAS][:passage_lemmas], :pl))
+                    .where(passage_key)
              else
                catalog.from(Sequel.as(Sequel[FULLTEXT_ALIAS][:passage_lemmas], :pl))
                       .cross_join(:passages)
@@ -475,7 +562,13 @@ module Nabu
           String :anchor, null: false
           String :stage, null: false
         end
-        return unless catalog.table_exists?(:document_facets)
+        catalog[STAGES_TABLE].import(%i[document_id anchor stage], staged_rows(catalog, source_id))
+      end
+
+      # [document_id, anchor, stage] of every staged document (of one
+      # source when +source_id+ is given).
+      def staged_rows(catalog, source_id)
+        return [] unless catalog.table_exists?(:document_facets)
 
         facets = catalog[:document_facets].where(facet: LectFacets::FACET).where(Sequel.like(:value, "%:%"))
         facets = facets.where(document_id: catalog[:documents].where(source_id: source_id).select(:id)) if source_id
@@ -484,8 +577,19 @@ module Nabu
           match = Nabu::Lects.parse_id(value)
           [document_id, match[:anchor], "#{match[:anchor]}:#{match[:stage]}"] if match && match[:stage]
         end
-        staged.uniq!(&:first)
-        catalog[STAGES_TABLE].import(%i[document_id anchor stage], staged)
+        staged.uniq(&:first)
+      end
+
+      # Read one source's document dates and stages again into the build's
+      # working tables (a source written while the pieces were read).
+      def reread_context!(catalog, source_id)
+        documents = catalog[:documents].where(source_id: source_id).select(:id)
+        catalog[DATES_TABLE].where(document_id: documents).delete
+        catalog[DATES_TABLE].import(%i[document_id century basis], document_dates(catalog, documents: documents))
+        return unless catalog.table_exists?(STAGES_TABLE)
+
+        catalog[STAGES_TABLE].where(document_id: documents).delete
+        catalog[STAGES_TABLE].import(%i[document_id anchor stage], staged_rows(catalog, source_id))
       end
 
       # One table's rows (one source's when +source_id+ is given) replaced
@@ -509,12 +613,13 @@ module Nabu
       # inside a transaction, so it brackets replace!. No index file, or one
       # without the lemma table, writes nothing through the same guarded
       # replace (a built rollup is kept, and the build fails).
-      def replace_lemmas!(catalog, fulltext_path, source_id)
+      def replace_lemmas!(catalog, fulltext_path, source_id, progress: nil)
         return replace!(catalog, LEMMA_TABLE, nil, source_id: source_id) unless attachable?(fulltext_path)
 
         catalog.run(Sequel.lit("ATTACH DATABASE ? AS #{FULLTEXT_ALIAS}", fulltext_path.to_s))
         begin
           return replace!(catalog, LEMMA_TABLE, nil, source_id: source_id) unless lemma_source?(catalog)
+          return replace_in_pieces!(catalog, progress) if source_id.nil?
 
           replace!(catalog, LEMMA_TABLE, lemma_dataset(catalog, source_id), source_id: source_id,
                                                                             columns: lemma_columns(catalog))
@@ -522,6 +627,207 @@ module Nabu
           catalog.run("DETACH DATABASE #{FULLTEXT_ALIAS}")
         end
       end
+
+      # -- the wholesale build in pieces (the class note) ---------------------
+
+      # Read every piece into the shadow, then swap it in. Returns the row
+      # count written. Runs on the pinned connection, fulltext attached.
+      def replace_in_pieces!(catalog, progress)
+        columns = lemma_columns(catalog)
+        started = clock
+        [SHADOW_TABLE, PARTS_TABLE].each do |table|
+          catalog.drop_table?(table)
+          catalog.run("CREATE TEMP TABLE #{table} AS SELECT #{columns.join(', ')} FROM #{LEMMA_TABLE} WHERE 0")
+        end
+        tokens = source_tokens(catalog)
+        pieces = plan_pieces(catalog)
+        estimate = pieces.sum(&:estimate)
+        read = 0
+        pieces.each_with_index do |piece, index|
+          read += read_piece!(catalog, piece, columns)
+          progress&.call("lemma rollup: piece #{index + 1}/#{pieces.size} · #{piece.label} · " \
+                         "#{commas(read)} lemma rows read of ~#{commas(estimate)} · " \
+                         "#{Eta.format_seconds(clock - started)} elapsed")
+        end
+        swap!(catalog, columns, tokens, progress)
+      ensure
+        catalog.drop_table?(SHADOW_TABLE)
+        catalog.drop_table?(PARTS_TABLE)
+      end
+
+      # One piece into the parts table; a piece that ends its sources (a run
+      # of whole sources, or a source's last range) sums them into the
+      # shadow. Returns the lemma rows the piece read.
+      def read_piece!(catalog, piece, columns)
+        before = catalog[PARTS_TABLE].sum(:occurrences).to_i
+        catalog[PARTS_TABLE].import(columns, lemma_dataset(catalog, piece.sources, documents: piece.range))
+        read = catalog[PARTS_TABLE].sum(:occurrences).to_i - before
+        flush_parts!(catalog, columns) if piece.part == piece.parts
+        read
+      end
+
+      # The parts summed key by key into the shadow (a source's pieces
+      # partition its documents: distinct document counts add up).
+      def flush_parts!(catalog, columns)
+        keys = columns - SUMMED - [:tokens]
+        sums = columns.map do |column|
+          next Sequel[column] if keys.include?(column)
+          next complete_sum(Sequel[:tokens]).as(:tokens) if column == :tokens
+
+          Sequel.function(:sum, column).as(column)
+        end
+        catalog[SHADOW_TABLE].import(columns, catalog[PARTS_TABLE].group(*keys).select(*sums))
+        catalog[PARTS_TABLE].delete
+      end
+
+      # The swap: in one transaction in the write window, the sources
+      # written since the pieces began are read again, then lemma_rollup is
+      # cleared and the shadow copied in (in key order, the unique index's).
+      def swap!(catalog, columns, tokens, progress)
+        progress&.call("lemma rollup: swapping the new rows in")
+        BuilderWrite.replace!(catalog, builder: "lemma rollups (#{LEMMA_TABLE})", rows: -> { catalog[LEMMA_TABLE] }) do
+          now = source_tokens(catalog)
+          moved = (now.keys | tokens.keys).reject { |id| now[id] == tokens[id] }
+          reread!(catalog, moved, columns, progress) unless moved.empty?
+          catalog[LEMMA_TABLE].delete
+          key = COLUMNS.fetch(LEMMA_TABLE).take(8) & columns
+          catalog[LEMMA_TABLE].import(columns, catalog[SHADOW_TABLE].select(*columns).order(*key))
+          catalog[LEMMA_TABLE].count
+        end
+      end
+
+      # The written sources' rows read again, whole, into the shadow.
+      def reread!(catalog, ids, columns, progress)
+        slugs = catalog[:sources].where(id: ids).order(:slug).select_map(:slug)
+        progress&.call("lemma rollup: #{ids.size} source#{'s' unless ids.size == 1} written during the build " \
+                       "read again (#{slugs.join(', ')})")
+        ids.each do |id|
+          reread_context!(catalog, id)
+          catalog[SHADOW_TABLE].where(source_id: id).delete
+          read_piece!(catalog, Piece.new(sources: [id], range: nil, part: 1, parts: 1, label: "", estimate: 0),
+                      columns)
+        end
+      end
+
+      # { source_id => its source_aggregates row } — what a load or an index
+      # refresh of the source moves; {} on a catalog without the table.
+      def source_tokens(catalog)
+        return {} unless SourceAggregates.available?(catalog)
+
+        catalog[SourceAggregates::TABLE].to_hash(:source_id, %i[updated_at documents_count passages_count
+                                                                fts_member_count fts_behind last_index_refresh_at])
+      end
+
+      # The pieces, in source order: runs of whole sources within both
+      # bounds, and each source past a bound cut into document ranges of
+      # about equal passages.
+      def plan_pieces(catalog)
+        slugs = catalog[:sources].select_hash(:id, :slug)
+        sizes = source_sizes(catalog)
+        pieces = []
+        run = []
+        flush = lambda do
+          next if run.empty?
+
+          pieces << whole_piece(run, slugs)
+          run = []
+        end
+        sizes.each do |id, passages, estimate|
+          parts = [(estimate.to_f / piece_rows).ceil, (passages.to_f / piece_passages).ceil].max
+          if parts > 1
+            flush.call
+            pieces.concat(split_pieces(catalog, id, slugs[id], parts, estimate))
+            next
+          end
+          flush.call if run.any? && (run.sum { |row| row[1] } + passages > piece_passages ||
+                                     run.sum { |row| row[2] } + estimate > piece_rows)
+          run << [id, passages, estimate]
+        end
+        flush.call
+        pieces
+      end
+
+      def whole_piece(run, slugs)
+        names = run.map { |id, _, _| slugs[id] }
+        label = names.size == 1 ? names.first : "#{names.size} sources (#{names.first} … #{names.last})"
+        Piece.new(sources: run.map(&:first), range: nil, part: 1, parts: 1, label: label,
+                  estimate: run.sum { |row| row[2] })
+      end
+
+      # One source's documents cut into +parts+ id ranges of about equal
+      # passages (at most one range a document).
+      def split_pieces(catalog, id, slug, parts, estimate)
+        counts = catalog[:passages].where(document_id: catalog[:documents].where(source_id: id).select(:id))
+                                   .group_and_count(:document_id).order(:document_id)
+                                   .map { |row| row.values_at(:document_id, :count) }
+        total = counts.sum(&:last).to_f
+        parts = [parts, counts.size].min
+        ranges = []
+        first = nil
+        seen = 0
+        counts.each do |document_id, count|
+          first ||= document_id
+          seen += count
+          next unless seen >= total * (ranges.size + 1) / parts || document_id == counts.last.first
+
+          ranges << (first..document_id)
+          first = nil
+        end
+        ranges.each_with_index.map do |range, index|
+          Piece.new(sources: [id], range: range, part: index + 1, parts: ranges.size,
+                    label: "#{slug} (documents #{range.first}–#{range.last}, part #{index + 1} of #{ranges.size})",
+                    estimate: index.zero? ? estimate : 0)
+        end
+      end
+
+      # [[source_id, live passages, estimated lemma rows]] for every source
+      # holding documents: passages from source_aggregates (counted where
+      # the table is absent), lemma rows the larger of the last build's
+      # denominators and a sample of the source's documents scaled.
+      def source_sizes(catalog)
+        holding = catalog[:documents].group_and_count(:source_id).order(:source_id)
+                                     .map { |row| row.values_at(:source_id, :count) }
+        passages = if SourceAggregates.available?(catalog)
+                     catalog[SourceAggregates::TABLE].select_hash(:source_id, :passages_count)
+                   else
+                     {}
+                   end
+        last = last_build_rows(catalog)
+        holding.map do |id, documents|
+          count = passages[id] || catalog[:passages].where(document_id: catalog[:documents].where(source_id: id)
+                                                                                           .select(:id)).count
+          [id, count, [last.fetch(id, 0), sampled_rows(catalog, id, documents, count)].max]
+        end
+      end
+
+      def last_build_rows(catalog)
+        return {} unless catalog.table_exists?(DENOMINATOR_TABLE)
+
+        catalog[DENOMINATOR_TABLE].group(:source_id)
+                                  .select_hash(:source_id, Sequel.function(:sum, :attestations).as(:rows))
+                                  .transform_values(&:to_i)
+      end
+
+      # A source's lemma rows estimated from SAMPLE_DOCUMENTS of its
+      # documents spread over its ids: their lemma rows per passage times
+      # the source's passages.
+      def sampled_rows(catalog, id, documents, passages)
+        return 0 if passages.zero?
+
+        ids = catalog[:documents].where(source_id: id).order(:id).select_map(:id)
+        step = [documents / SAMPLE_DOCUMENTS, 1].max
+        sample = ids.each_slice(step).map(&:first).take(SAMPLE_DOCUMENTS)
+        sampled = catalog[:passages].where(document_id: sample)
+        read = sampled.count
+        return 0 if read.zero?
+
+        rows = sampled.join(Sequel.as(Sequel[FULLTEXT_ALIAS][Indexer::LEMMA_TABLE], :pl),
+                            Sequel[:pl][:passage_id] => Sequel[:passages][:id])
+                      .where(Sequel[:pl][:tier] => GRADES).count
+        (rows.to_f * passages / read).round
+      end
+
+      def commas(count) = count.to_i.to_s.gsub(/\B(?=(\d{3})+\z)/, ",")
 
       def attachable?(path)
         !path.nil? && File.file?(path.to_s)
@@ -547,7 +853,10 @@ module Nabu
                            :curve_dataset, :lemma_dataset, :lemma_columns, :live_passages, :with_dates, :replace!,
                            :replace_lemmas!, :attachable?, :lemma_source?, :require_v2_attached_lemmas!, :clock,
                            :replace_denominators!, :stage_expression, :staged?, :stage_documents!,
-                           :complete_sum, :tokened?, :lemma_tokens?, :layered?, :lemma_layers?
+                           :complete_sum, :tokened?, :lemma_tokens?, :layered?, :lemma_layers?, :staged_rows,
+                           :reread_context!, :replace_in_pieces!, :read_piece!, :flush_parts!, :swap!, :reread!,
+                           :source_tokens, :plan_pieces, :whole_piece, :split_pieces, :source_sizes,
+                           :last_build_rows, :sampled_rows, :commas
     end
   end
 end

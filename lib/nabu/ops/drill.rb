@@ -2,6 +2,7 @@
 
 require "fileutils"
 require "tmpdir"
+require_relative "rebuild_tail"
 
 module Nabu
   module Ops
@@ -104,6 +105,7 @@ module Nabu
           lines << "  rebuild    quarantined #{rebuild_quarantined} document(s)" \
                    "#{" · #{rebuild_collided} URN COLLISION(S) — minting defect" if rebuild_collided.positive?}"
           lines.concat(quarantine_lines(capped))
+          lines << "  tail       form tables · replay findings · embed census — left out: #{RebuildTail::DRILL_LEFT_OUT}"
           lines << "  state      library state #{library_state.label}" if library_state
           lines << "  verify     #{verify_clean ? 'clean' : 'FAILED'}"
           lines.concat(verify_issue_lines(capped))
@@ -441,9 +443,13 @@ module Nabu
       end
 
       # Through the rebuild command's own entry (Ops::RebuildEntry), so the
-      # drill rehearses the rebuild `nabu rebuild` runs.
+      # drill rehearses the rebuild `nabu rebuild` runs — with the tail
+      # stages a throwaway restore can run (RebuildTail :drill; what it
+      # leaves out, and why, is a line of the report).
       def rebuild_restored(restored)
-        RebuildEntry.rebuilder(config: restored, registry: SourceRegistry.load(restored.sources_path)).run
+        registry = SourceRegistry.load(restored.sources_path)
+        tail = RebuildTail.new(config: restored, registry: registry, out: ->(_line) {}).stages(mode: :drill)
+        RebuildEntry.rebuilder(config: restored, registry: registry).run(tail: tail)
       end
 
       def verify_restored(restored)

@@ -14,7 +14,7 @@ author_name: "Ar Vicco"
 # Restrained defaults: no theme, hand-rolled layout and CSS only.
 # Two plugins, both in the github-pages whitelist, so
 # actions/jekyll-build-pages honors them too: jekyll-feed (Atom feed for
-# /news/, P19-3) and jekyll-sitemap (sitemap.xml over the HTML pages; the
+# /news/) and jekyll-sitemap (sitemap.xml over the HTML pages; the
 # hand-written robots.txt points crawlers at it).
 theme: null
 plugins:

@@ -3,8 +3,8 @@
 as_of: 2 January 2027
 classes:
 - head: literary
-  documents: 1012424
-  documents_display: '1,012,424'
+  documents: 1012425
+  documents_display: '1,012,425'
   sources: 164
 - head: administrative
   documents: 539961
@@ -27,9 +27,9 @@ classes:
   documents_display: '197,368'
   sources: 24
 - head: legal
-  documents: 89447
-  documents_display: '89,447'
-  sources: 99
+  documents: 108429
+  documents_display: '108,429'
+  sources: 100
 - head: periodical
   documents: 71423
   documents_display: '71,423'
@@ -43,9 +43,9 @@ classes:
   documents_display: '54,788'
   sources: 74
 - head: scripture
-  documents: 53375
-  documents_display: '53,375'
-  sources: 108
+  documents: 53908
+  documents_display: '53,908'
+  sources: 109
 - head: magic
   documents: 40413
   documents_display: '40,413'
@@ -125,7 +125,7 @@ classes:
 unclassified_sources: 132
 unknown_documents: 50720
 unknown_documents_display: '50,720'
-unmapped_documents: 16998
-unmapped_documents_display: '16,998'
-unclassified_documents: 768414
-unclassified_documents_display: '768,414'
+unmapped_documents: 22164
+unmapped_documents_display: '22,164'
+unclassified_documents: 769600
+unclassified_documents_display: '769,600'

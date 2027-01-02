@@ -15,3 +15,6 @@ Nabu::CLI.rebuild_preflight_seams = { ps_output: -> { "" }, holders: ->(_paths) 
 Nabu::CLI.reader_stop_seams = {
   ask: ->(_question) { false }, kill: ->(_signal, _pid) {}, alive: ->(_pid) { false }, sleeper: ->(_seconds) {}
 }.freeze
+# The rebuild's own verification stage (Ops::RebuildTail) never reads the
+# box's real open-file table inside the suite.
+Nabu::CLI.rebuild_tail_seams = { verify: { deleted_holders: -> { [] } } }.freeze

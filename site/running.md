@@ -160,9 +160,9 @@ library. A disk shortfall or a running writer refuses before anything is
 deleted; `bin/nabu rebuild --dry-run` prints the price and changes
 nothing. A running `nabu server` or `nabu mcp` keeps the old files on
 the disk until it exits; when that is what makes the disk short, the
-refusal names those processes, and `bin/nabu rebuild --stop-readers`
-stops them before it starts (at a terminal the rebuild asks once,
-answered with one key). Restart them after the rebuild.
+rebuild stops them before it starts and starts each `nabu server` again
+at its end, on the same port (a `nabu mcp` started by an assistant comes
+back at the assistant's next call); `--keep-readers` refuses instead.
 `bin/nabu rebuild --incremental` keeps the database and redoes
 only the sources that changed; `--incremental --dry-run` lists them, one
 `clean` or `dirty` line per source. A change to the shared parsing code
@@ -266,7 +266,8 @@ render a full census under `--dry-run` before anything is written,
 re-runs supersede only their own rows, and a hand ruling is never
 overwritten by a rule. `lect check-dates` audits both directions:
 dated documents a source holds that `infer-dates` would stage but was
-never run over (a sync does not run it), named with the command that
+never run over (a sync runs it for its own source; one whose staging
+failed warned and left it), named with the command that
 compiles them, and assignments whose document dates contradict the
 assigned stage's band. The resolved lect is materialized as an ordinary
 document facet, so `show` prints it, `search --lect` filters by it,

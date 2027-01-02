@@ -1,4 +1,4 @@
-# The silver-lemma tools — one-command bootstrap (P84-1)
+# The silver-lemma tools — one-command bootstrap
 
 `nabu lemma-enrich` runs a local CPU lemmatizer (Stanza) inside a
 Python venv. The venv is a **tool, not data**: re-creatable from the
@@ -22,7 +22,7 @@ board. This is an owner-run network step — everything after it runs
 offline.
 
 (The Latin default package resolves to `ittb_nocharlm`, the
-trial-verified model: P79-4 measured 72 passages/s single-process,
+trial-verified model: its trial of 2026-08-19 measured 72 passages/s single-process,
 ~99% folded-lemma accuracy in-domain, 75–89% cross-domain.)
 
 ## Verify
@@ -33,7 +33,7 @@ bin/nabu lemma-enrich lat --dry-run       # census + ETA, runs nothing
 bin/nabu lemma-enrich lat --spot-check 200  # gold protocol, writes nothing
 ```
 
-The spot-check should land in the P79-4 bands (~99% in-domain `ud`;
+The spot-check should land in that trial's bands (~99% in-domain `ud`;
 75–89% cross-domain). A fall below them means the model or the venv
 changed — investigate before firing a campaign.
 

@@ -131,6 +131,11 @@ module Nabu
     #   record, entities decoded, whitespace folded, NFC; the BFM catalogue
     #   ids the Notes link (catalog.bfm-corpus.org/<id>) → bfm_catalog —
     #   the record says whether that BFM text is the same edition or not.
+    #   When it is the same ("The print edition is also the basis for BFM's
+    #   online edition, <id>", the id among the links), the document
+    #   declares "same_text" urn:nabu:bfm:<id>: a second holding of one
+    #   edition, which gives way on a page of hits where the BFM text
+    #   answers (Query::DeclaredTwins).
     # - Place: no record carries a place of writing.
     #
     # == License
@@ -173,6 +178,11 @@ module Nabu
                  "Base manuscript" => "base_manuscript", "Base edition" => "base_edition",
                  "Date of manuscript" => "date_manuscript", "Notes" => "notes" }.freeze
       BFM_CATALOG = %r{catalog\.bfm-corpus\.org/([A-Za-z0-9_]+)}
+      # The Notes sentence that names the BFM text built on the same print
+      # edition ("The print edition is also the basis for BFM's online
+      # edition, aucassin."); "uses a different edition than BFM's online
+      # edition" names a second witness and declares nothing.
+      SAME_PRINT_EDITION = /The print edition is also the basis for BFM's online edition,\s*([A-Za-z0-9_]+)/
 
       LICENSE_STATEMENT = "The files in this repository are distributed under Creative Commons License " \
                           "Attribution-NonCommercial-ShareAlike 4.0 International CC BY-NC-SA 4.0"
@@ -407,7 +417,17 @@ module Nabu
         FIELDS.each { |label, key| metadata[key] = record[label] if record[label] && !record[label].empty? }
         metadata.merge!(word_count(record["Number of words"]))
         metadata["bfm_catalog"] = record["_bfm_catalog"] if record["_bfm_catalog"]&.any?
+        same = same_text(metadata)
+        metadata["same_text"] = same if same
         metadata
+      end
+
+      # The held BFM text this record names as built on the same print
+      # edition — only an id the record's own BFM links carry (class notes,
+      # Query::DeclaredTwins) — or nil.
+      def same_text(metadata)
+        id = metadata["notes"].to_s[SAME_PRINT_EDITION, 1]
+        "#{BFM_URN_PREFIX}#{id}" if id && Array(metadata["bfm_catalog"]).include?(id)
       end
 
       def word_count(raw)

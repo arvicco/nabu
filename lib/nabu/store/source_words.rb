@@ -123,7 +123,11 @@ module Nabu
                                                                       fts_member_count])
         stamps.each_with_object(Set.new) do |(id, (refreshed, members)), current|
           behind, at, count = now[id]
-          current << id if behind == false && at.to_s == refreshed.to_s && count == members
+          # the zone-free wall clock, or — a stamp of the earlier code —
+          # Time#to_s in this process's zone (current as it always was
+          # under the box's own zone, until the next build)
+          same = [wall_clock(at), at.to_s].include?(refreshed.to_s)
+          current << id if behind == false && same && count == members
         end
       end
 
@@ -451,7 +455,16 @@ module Nabu
       def stamps(catalog, high_water)
         catalog[SourceAggregates::TABLE].where(fts_behind: false)
                                         .select_map(%i[source_id last_index_refresh_at fts_member_count])
-                                        .map { |id, at, members| [id, at&.to_s, members, high_water] }
+                                        .map { |id, at, members| [id, at && wall_clock(at), members, high_water] }
+      end
+
+      # The index refresh time as the wall clock the catalogue stores, no
+      # zone (CenturyTermWords#wall_clock): the column is a zone-free local
+      # time read in the reading process's zone, so an offset in the stamp
+      # would compare differently under TZ=UTC. A stamp written by earlier
+      # code is still accepted in that code's form (#current_source_ids).
+      def wall_clock(value)
+        value.respond_to?(:strftime) ? value.strftime("%Y-%m-%dT%H:%M:%S.%N") : value.to_s
       end
 
       # One transaction in the catalogue's write window (BuilderWrite).
@@ -479,7 +492,8 @@ module Nabu
 
       private_class_method :missing, :with_fulltext, :count, :source_languages, :count_run, :range_size,
                            :language_size, :tail, :tokens, :copy_runs, :work_copies, :copy_documents,
-                           :document_tokens, :ranks, :sentence_copies, :islands, :stamps, :write!, :summary, :clock
+                           :document_tokens, :ranks, :sentence_copies, :islands, :stamps, :write!, :summary, :clock,
+                           :wall_clock
     end
   end
 end

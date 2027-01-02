@@ -94,6 +94,10 @@ module Nabu
       #   c elsewhere    → k or q   cuna → kuna, carca → karqa (k 7,207,
       #                             q 6,507 times; c only in names/loans)
       #   ç, z           → s        cauçay → kawsay
+      #   s, ss          → ŝ or s   ñiscap → ñiŝqap, causascan → kawsaŝqan
+      #                             (ŝ, the second sibilant, is a letter of
+      #                             its own inside the index: Normalize::
+      #                             KEPT_LETTERS)
       #   x              → ŝ        the transliteration's second sibilant
       #   hu, gu + vowel → w        huaca → waka, huañu → wañu (w 1,787)
       #   u after a vowel, before a consonant → w   ñaupa → ñawpa
@@ -106,6 +110,7 @@ module Nabu
         [/c(?=[eiéí])/, %w[s]],
         [/c/, %w[k q]],
         [/[çz]/, %w[s]],
+        [/ss?/, %w[ŝ s]],
         [/x/, %w[ŝ]],
         [/[hg]u(?=[aeiouáéíóú])/, %w[w]],
         [/(?<=[aeiouáéíóú])u(?![aeiouáéíóú])/, %w[w]],

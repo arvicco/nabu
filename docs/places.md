@@ -55,7 +55,7 @@ maintained original, in the docs/languages.md mold.
    records it under the `np:` namespace with a REQUIRED evidence trail;
    minted records derive into the index like any gazetteer's rows.
 
-A sixth rule joined with the uncertainty doctrine (P76): a decision's
+A sixth rule joined with the uncertainty doctrine: a decision's
 `certainty: low` and the cataloguer's trailing `?` are **rendered, never
 dropped** — the three-tier vocabulary and the render axiom live in
 [conventions §12](conventions.md#12-uncertainty--three-tiers-rendered-never-stored-p76-r-6),
@@ -101,7 +101,7 @@ off the same `document_axes` row. The health invariants hold the layer:
 and `registry_orphan_names` (era-bound census discipline on the
 registry itself).
 
-## The mining loop (P96–P97) — the documented script
+## The mining loop — the documented script
 
 Text-mined place candidates for metadata-less corpora, the Han lane
 first (kanripo × chgis is the flagship). Candidates are **review

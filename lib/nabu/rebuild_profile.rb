@@ -47,7 +47,8 @@ module Nabu
     # the grand total (they double-count against :load).
     COMPONENT_STAGES = %i[parse insert].freeze
 
-    # Human-facing order + labels for the corpus stages in the table.
+    # Human-facing labels for the corpus stages in the table, in the order
+    # a full rebuild runs them (the preflight prints its plan in this order).
     # EVERY corpus stage measured anywhere (rebuild.rb + indexer.rb) must
     # have an entry — a stage missing here silently vanishes from
     # corpus_stages, grand_total, and the P78-r1 durable timings (which is
@@ -59,6 +60,7 @@ module Nabu
       place_index: "place index",         # the place_index producers' dumps
       person_index: "person index",       # the person_index producers' slices
       deferred_indexes: "deferred indexes", # the catalog's secondary indexes, built once
+      honkoku_ndl_catalog: "honkoku ndl catalog", # the honkoku <- NDL catalog-record join
       timeline: "timeline",
       silver_dates: "silver dates",       # the armed silver-date projection
       silver_meter: "silver meter",       # the armed silver-meter projection
@@ -78,7 +80,6 @@ module Nabu
       derge_titles: "derge titles", # P106-5: the 84000→Derge title crosswalk
       aes_titles: "aes titles", # the AES <- AED per-text header titles
       works: "works", # the work registry: one work across its holdings
-      honkoku_ndl_catalog: "honkoku ndl catalog", # the honkoku <- NDL catalog-record join
       artifact_scripts: "artifact scripts", # P61-3: the artifact-script lane
       stats: "source stats",
       fts_lemma: "fts+lemma reindex",
@@ -103,9 +104,21 @@ module Nabu
       findspot_texts: "findspot texts",   # the distinct findspot texts of id-less documents (place card)
       source_words: "source words",       # each source's words and the copies (word commands)
       links: "links re-mine",             # P70-3b: the re-derived links instrument
+      # (the lemma shelf's lanes run here, one stage each — Ops::SilverLemmaStages)
+      form_tables: "form tables", # define's form tables + the lemma form index (the tail)
       analyze: "analyze", # P42-4: the bounded post-rebuild ANALYZE (catalog + index)
-      lects_checkpoint: "lects wal checkpoint" # the re-minted lect journal's WAL folded back
+      lects_checkpoint: "lects wal checkpoint", # the re-minted lect journal's WAL folded back
+      replay_findings: "replay findings", # what the replays quarantined, named in the ledger (the tail)
+      embed_census: "embed census",       # the per-source vector coverage re-counted (the tail)
+      library_state: "library state",     # the citable library state recorded (the tail)
+      verify: "verify",                   # the rebuild's proof against its census (the tail)
+      backup: "backup"                    # the permanent set copied to the backup volume (the tail)
     }.freeze
+
+    # The labelled stages the caller's tail runs (Rebuild#run +tail+,
+    # Ops::RebuildTail), not the rebuild itself: a bare Rebuild#run
+    # records none of them.
+    TAIL_STAGES = %i[form_tables replay_findings embed_census library_state verify backup].freeze
 
     # +on_measure+ (the machine-visible runs packet): a callable invoked
     # the moment each #measure'd stage RETURNS, with (scope, stage,

@@ -12,6 +12,7 @@ require_relative "../ops/run_log"
 require_relative "../ops/run_approvals"
 require_relative "../ops/run_cards"
 require_relative "../ops/silver_lemma_stages"
+require_relative "../ops/rebuild_tail"
 
 module Nabu
   class CLI < Thor
@@ -32,11 +33,22 @@ module Nabu
       attr_writer :reader_stop_seams
 
       def reader_stop_seams = @reader_stop_seams || {}
+
+      # Ops::RebuildTail collaborators for the rebuild's own verification
+      # and backup stages: { verify: {RebuildVerify keywords}, backup:
+      # {Backup keywords} }. Empty in production; the suite fixes the
+      # deleted-file probe.
+      attr_writer :rebuild_tail_seams
+
+      def rebuild_tail_seams = @rebuild_tail_seams || {}
     end
 
     # The full rebuild's quiet tick (IndexWatcher +quiet_every+): a named
     # line a minute while one long statement holds the writer silent.
     REBUILD_QUIET_TICK = 60
+
+    # The first line of a resumed run's log.
+    RESUME_HEAD = "rebuild --resume — the latest full rebuild's remaining stages; nothing is dropped"
 
     # A one-time instance migration: hidden from `nabu help` (every box has
     # run it), still callable — the legacy-config refusals name it as the fix.
@@ -92,10 +104,15 @@ module Nabu
     option :deadline, type: :numeric, banner: "MINUTES",
                       desc: "Arm the index watcher's kill at MINUTES (default: heartbeats only — " \
                             "a rebuild is never killed on a backward-looking estimate)"
-    option :stop_readers, type: :boolean, default: false,
-                          desc: "When the library's own reader servers (nabu server, nabu mcp) pin the " \
-                                "files the rebuild drops and the disk is short for that alone, stop them " \
-                                "first without asking (at a terminal the rebuild otherwise asks once)"
+    option :keep_readers, type: :boolean, default: false,
+                          desc: "Do not stop the library's own reader servers (nabu server, nabu mcp) when they pin " \
+                                "the files the rebuild drops and the disk is short for that alone — refuse " \
+                                "instead. By default the rebuild stops them, and starts the servers again at its end"
+    option :stop_readers, type: :boolean, default: false, hide: true,
+                          desc: "Kept for old scripts: stopping the pinning readers is the default now"
+    option :resume, type: :boolean, default: false,
+                    desc: "Continue the latest full rebuild that stopped after its loads: nothing is dropped, " \
+                          "the stages it finished are skipped, the rest run under the same run row"
     def rebuild
       config = Nabu::Config.load
       parse_workers = rebuild_parse_workers(config)
@@ -114,6 +131,8 @@ module Nabu
 
       rebuilder = Nabu::Ops::RebuildEntry.rebuilder(config: config, registry: registry,
                                                     full_links: options[:full_links], parse_workers: parse_workers)
+      return resume_full_rebuild(config, registry, rebuilder) if options[:resume]
+
       plan = rebuilder.plan
       # The local-lemmas shelf's lanes: each projected as a stage at the
       # run's end (rebuild_silver_lemmas), priced in the preflight.
@@ -129,7 +148,7 @@ module Nabu
         say silver_plan_line(config, silver)
       else
         preflight = stop_pinning_readers(preflight) { rebuild_preflight(config, plan, silver: silver) }
-        run_full_rebuild(config, rebuilder, preflight, silver)
+        run_full_rebuild(config, registry, rebuilder, preflight, silver)
       end
     rescue Nabu::CatalogBusyError => e
       raise Thor::Error, e.message
@@ -269,10 +288,10 @@ module Nabu
         config.vectors_path if settle_vectors # the store's first use: moves a db/ store home when nothing holds it
         openers = {
           catalog: Nabu::ReadonlyOpener.new(config.catalog_path) do
-            Nabu::Store.connect(config.catalog_path, readonly: true)
+            Nabu::Store::FoldVersion.adopt!(Nabu::Store.connect(config.catalog_path, readonly: true))
           end,
           fulltext: Nabu::ReadonlyOpener.new(config.fulltext_path) do
-            Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+            Nabu::Store::FoldVersion.adopt!(Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true))
           end,
           # The history ledger, read-only (P14-12): nabu_status surfaces the
           # cached upstream-drift verdicts from source_probes. MCP reads the raw
@@ -466,10 +485,10 @@ module Nabu
       def server_desk(config)
         openers = {
           catalog: Nabu::ReadonlyOpener.new(config.catalog_path) do
-            Nabu::Store.connect(config.catalog_path, readonly: true)
+            Nabu::Store::FoldVersion.adopt!(Nabu::Store.connect(config.catalog_path, readonly: true))
           end,
           fulltext: Nabu::ReadonlyOpener.new(config.fulltext_path) do
-            Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+            Nabu::Store::FoldVersion.adopt!(Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true))
           end
         }
         Nabu::ReadonlyOpener.watch(openers.values)
@@ -610,7 +629,7 @@ module Nabu
                                         # fresh-box estimate when no db exists).
                                         record_path: File.join(File.dirname(config.db_dir),
                                                                Nabu::Ops::RebuildPreflight::RECORD_FILE),
-                                        silver_languages: silver,
+                                        silver_languages: silver, backup_target: config.backup_target,
                                         **self.class.rebuild_preflight_seams).report
       ensure
         ledger&.disconnect
@@ -618,36 +637,75 @@ module Nabu
 
       # The library's own reader servers pinning the files the drop would
       # free, when their exit alone clears the run (Report#readers_to_stop):
-      # stopped on --stop-readers, or on a "y" to one question at a
-      # terminal; then the preflight is read again (the block) and that
-      # reading governs. With no flag and no terminal nothing is stopped —
-      # the refusal names the readers and the command. A foreign holder is
-      # never stopped (the preflight offers only the library's readers).
+      # stopped by default (--keep-readers refuses instead), each one's
+      # command line, working directory and port read first so the run
+      # can start it again at its end (#restart_readers); then the
+      # preflight is read again (the block) and that reading governs. A
+      # foreign holder is never stopped (the preflight offers only the
+      # library's readers).
       def stop_pinning_readers(preflight)
         readers = preflight.readers_to_stop
-        return preflight if readers.empty?
+        return preflight if readers.empty? || options[:keep_readers]
 
         seams = self.class.reader_stop_seams
-        names = readers.map(&:label).join(" and ")
-        unless options[:stop_readers]
-          ask = seams.fetch(:ask) { Nabu::Ops::ReaderStop.method(:ask_one_key) }
-          return preflight unless ask.call("The disk is short only because #{names} pin the files the " \
-                                           "rebuild drops. Stop them now and rebuild?")
-        end
-        result = Nabu::Ops::ReaderStop.stop!(readers.map(&:pid), **seams.except(:ask))
-        result.stopped.each { |pid| say "stopped pid #{pid} — restart it after the rebuild" }
+        pids = readers.map(&:pid)
+        @stopped_readers = Nabu::Ops::ReaderStop.capture(pids, **seams.slice(:args, :cwd, :port))
+        result = Nabu::Ops::ReaderStop.stop!(pids, **seams.slice(:kill, :alive, :sleeper, :wait))
+        result.stopped.each { |pid| say "stopped pid #{pid} — the rebuild starts it again at its end" }
         result.survivors.each { |pid| say "pid #{pid} did not exit within #{Nabu::Ops::ReaderStop::WAIT}s", :yellow }
         result.refused.each { |pid| say "pid #{pid} could not be signalled (another user's process)", :yellow }
+        @stopped_readers = @stopped_readers.select { |reader| result.stopped.include?(reader.pid) }
         yield
+      end
+
+      # The run's last act, whether it completed or not: the readers it
+      # stopped are started again (Ops::ReaderStop.restart! — never
+      # raises), one line each, and after an unfinished run what they
+      # serve.
+      def restart_readers(config, log, completed)
+        readers = @stopped_readers || []
+        return if readers.empty?
+
+        @stopped_readers = nil
+        out = lambda do |line|
+          log&.line(line)
+          say line
+        end
+        out.call(serving_line(config)) unless completed
+        target = log ? File.join(File.dirname(log.path), "readers-restarted.log") : File::NULL
+        spawn = self.class.reader_stop_seams[:spawn]
+        lines = if spawn
+                  Nabu::Ops::ReaderStop.restart!(readers, log: target, spawn: spawn)
+                else
+                  Nabu::Ops::ReaderStop.restart!(readers, log: target)
+                end
+        lines.each { |line| out.call(line) }
+      end
+
+      # What a reader started after an unfinished run serves.
+      def serving_line(config)
+        ledger = Nabu::Store.connect(config.history_path, readonly: true)
+        row = ledger[Nabu::Store::RebuildRuns::TABLE].where(mode: "full").order(Sequel.desc(:id)).first
+        stage = row && row[:notes].to_s[/\Afailed in (\S+):/, 1]
+        done = row ? Nabu::Store::RebuildRuns.done_stages(ledger, row[:id]) : []
+        what = done.include?("fulltext_index") ? "the rebuilt catalogue and index" : "a partial catalogue and index"
+        "the readers started again serve #{what} as the run left it#{" (it stopped in #{stage})" if stage}"
+      rescue Sequel::DatabaseError
+        "the readers started again serve the library as the unfinished run left it"
+      ensure
+        ledger&.disconnect
       end
 
       # The real full run: its own flushed log first (Ops::RunLog — the
       # path is the first line printed), the preflight announced (the
       # terminal gets the heaviest stages, the log every stage), a blocker
       # refusing BEFORE the drop, then the supervised run with every stage
-      # and watcher line teed into the log. A run that does not complete
-      # says so as the log's last line; the restart path is a clean re-run.
-      def run_full_rebuild(config, rebuilder, preflight, silver = [])
+      # and watcher line teed into the log. The run ends with its tail
+      # (Ops::RebuildTail — the lemma shelf's lanes, the form tables, the
+      # planner statistics after them, the verification, the backup), so
+      # nothing is left to run after it. A run that does not complete says
+      # so as the log's last line, with `--resume` when its loads finished.
+      def run_full_rebuild(config, registry, rebuilder, preflight, silver = [])
         log = Nabu::Ops::RunLog.open(kind: "rebuild")
         outcome = nil
         say "rebuild log → #{log.path}  (follow it with: tail -f #{log.path})"
@@ -669,35 +727,197 @@ module Nabu
                                                 log: log, quiet_every: REBUILD_QUIET_TICK) do
           reporter = beating(log.tee(progress_reporter), card)
           announcing = announce_silver_next(narrated_fulltext(reporter, config), silver)
-          run = rebuilder.run(progress: priced_loads(announcing, preflight.forecast.load_etas))
-          # The rebuild's last stages: the shelf's lanes projected into the
-          # index it just built (after the lemma rollups, which each
-          # projection re-derives for its own sources).
-          rebuild_silver_lemmas(config, silver, reporter: reporter, log: log, kind: "rebuild",
-                                                etas: silver_etas(preflight.forecast))
-          run
+          tail = rebuild_tail(config, registry, silver, reporter: reporter, log: log,
+                                                        etas: silver_etas(preflight.forecast))
+          rebuilder.run(progress: priced_loads(announcing, preflight.forecast.load_etas), tail: tail,
+                        code_digest: derivation_code_digest)
         end
         finish_progress
         log.close_stage
-        projected = silver.empty? ? "" : ", silver lemmas projected (#{silver.join(', ')})"
         outcome = "rebuild COMPLETED — #{result.outcomes.size} source(s) replayed, #{result.skips.size} skipped, " \
-                  "indexed #{result.indexed} passages#{projected}; next: bundle exec rake rebuild:verify"
+                  "indexed #{result.indexed} passages#{tail_words(config, silver)} — nothing is left to run"
         log.line(outcome)
         print_result(result)
         print_profile(result.profile) if options[:profile]
-        build_form_tables(config)
-        record_library_state(config, trigger: "rebuild")
+      rescue Nabu::Error => e
+        # A stage's own failure (a failed check, a backup copy): its one
+        # line, never a backtrace; the log's last line says what is left.
+        raise Thor::Error, e.message
       ensure
         finish_rebuild_card(card, outcome)
-        if log
-          unless outcome
-            log.close_stage
-            log.line("rebuild did NOT complete (#{$ERROR_INFO&.message || 'interrupted'}) — the ledger's " \
-                     "rebuild run row stays open; there is no resume: re-run `bin/nabu rebuild` (drop-first, " \
-                     "so the re-run starts clean)")
-          end
-          log.close
+        restart_readers(config, log, !outcome.nil?)
+        close_rebuild_log(config, log, outcome)
+      end
+
+      # `nabu rebuild --resume` (Rebuild#resume): the latest full run that
+      # stopped after its loads, continued under its own row — its own log
+      # and card, the same tail; nothing dropped, no census (the one taken
+      # before the first process's drop is the verification's baseline).
+      def resume_full_rebuild(config, registry, rebuilder)
+        digest = derivation_code_digest
+        refusal = resume_refusal(config, digest)
+        raise Thor::Error, "rebuild --resume: #{refusal}" if refusal
+
+        say_changed_outside(config)
+
+        silver = Nabu::Ops::SilverLemmaStages.languages(config)
+        log = Nabu::Ops::RunLog.open(kind: "rebuild")
+        outcome = nil
+        say "rebuild --resume log → #{log.path}  (follow it with: tail -f #{log.path})"
+        log.line(RESUME_HEAD)
+        Nabu::Store.assert_writable!(config.catalog_path) if File.file?(config.catalog_path)
+        card = start_rebuild_card(config, log: log)
+        result = supervised_index_write(config, label: "rebuild --resume",
+                                                estimate: watcher_estimate(config, kind: "rebuild"),
+                                                arm_kill: false, log: log, quiet_every: REBUILD_QUIET_TICK) do
+          reporter = beating(log.tee(progress_reporter), card)
+          tail = rebuild_tail(config, registry, silver, reporter: reporter, log: log)
+          rebuilder.resume(progress: narrated_fulltext(reporter, config), tail: tail, code_digest: digest)
         end
+        finish_progress
+        log.close_stage
+        outcome = "rebuild --resume COMPLETED — the full rebuild's remaining stages ran, indexed " \
+                  "#{result.indexed} passages#{tail_words(config, silver)} — nothing is left to run"
+        log.line(outcome)
+        say outcome
+      rescue Nabu::Error => e
+        raise Thor::Error, e.message
+      ensure
+        finish_rebuild_card(card, outcome)
+        close_rebuild_log(config, log, outcome)
+      end
+
+      # Why the latest full run cannot be resumed, read before any log or
+      # card is opened; nil when it can.
+      def resume_refusal(config, digest)
+        return "no rebuild on record (no ledger at #{config.history_path})" unless File.file?(config.history_path)
+
+        ledger = Nabu::Store.connect(config.history_path, readonly: true)
+        Nabu::Store::RebuildRuns.resumable(ledger, code_digest: digest).refusal
+      ensure
+        ledger&.disconnect
+      end
+
+      # The content digest of the derivation code on disk now
+      # (Ops::StampTouch#content_digest — committed or not); nil when it
+      # cannot be read (the resume then falls back to the commit).
+      def derivation_code_digest
+        seam = self.class.rebuild_tail_seams[:code_digest]
+        return seam.call if seam
+
+        require_relative "../ops/stamp_touch"
+        Nabu::Ops::StampTouch.new(repo_dir: Nabu::DerivationFingerprint::PROJECT_DIR).content_digest.freeze
+      rescue Nabu::Error, SystemCallError
+        nil
+      end
+
+      # A resume on code changed outside the digest since the run's commit
+      # (the tail, the command, documentation) is allowed; it is named.
+      def say_changed_outside(config)
+        ledger = Nabu::Store.connect(config.history_path, readonly: true)
+        sha = ledger[Nabu::Store::RebuildRuns::TABLE].where(mode: "full").order(Sequel.desc(:id)).get(:git_sha)
+        return if sha.nil?
+
+        seam = self.class.rebuild_tail_seams[:changed_outside]
+        outside = if seam
+                    seam.call(sha)
+                  else
+                    require_relative "../ops/stamp_touch"
+                    Nabu::Ops::StampTouch.new(repo_dir: Nabu::DerivationFingerprint::PROJECT_DIR).touched(sha).outside
+                  end
+        say "resuming on changed code outside the digest: #{outside.size} file(s)" if outside.any?
+      rescue Nabu::Error, Sequel::DatabaseError
+        nil
+      ensure
+        ledger&.disconnect
+      end
+
+      # The tail of a full run (Ops::RebuildTail): one projection stage per
+      # lane of the lemma shelf, then the form tables, and the closing
+      # stages. Each stage's lines go to the run log and the terminal.
+      def rebuild_tail(config, registry, silver, reporter:, log:, etas: {})
+        out = lambda do |line|
+          log&.line(line)
+          say line
+        end
+        lanes = silver_tail(config, silver, reporter: reporter, out: out, etas: etas)
+        seams = self.class.rebuild_tail_seams
+        Nabu::Ops::RebuildTail.new(config: config, registry: registry, out: out,
+                                   verify_seams: seams.fetch(:verify, {}), backup_seams: seams.fetch(:backup, {}))
+                              .stages(lanes: lanes)
+      end
+
+      # One Rebuild::TailStage per lane of the shelf: the pass
+      # `lemma-enrich LANG --index-only` runs, announced with its price,
+      # timed into the ledger by the pass itself.
+      def silver_tail(config, languages, reporter:, out:, etas:)
+        return [].tap { out.call(Nabu::Ops::SilverLemmaStages.nothing_line(config)) } if languages.empty?
+
+        shelf = Nabu::Ops::SilverLemmaStages.shelf(config)
+        languages.map do |language|
+          work = ->(_context) { project_silver_tail(config, shelf, language, reporter, out, etas[language]) }
+          Nabu::Rebuild::TailStage.new(key: Nabu::Ops::SilverLemmaStages.stage(language).to_sym,
+                                       group: :projection, work: work)
+        end
+      end
+
+      def project_silver_tail(config, shelf, language, reporter, out, eta)
+        ledger = Nabu::Store::Ledger.open!(config.history_path)
+        project_silver_lane(config, shelf, language, ledger: ledger, reporter: reporter, out: out,
+                                                     kind: "rebuild", eta: eta)
+      ensure
+        ledger&.disconnect
+      end
+
+      # The outcome line's words for the tail: the lanes projected and the
+      # verification's verdict (kept on the run row).
+      def tail_words(config, silver)
+        projected = silver.empty? ? "" : ", silver lemmas projected (#{silver.join(', ')})"
+        ledger = Nabu::Store.connect(config.history_path, readonly: true)
+        verdict = ledger[Nabu::Store::RebuildRuns::TABLE].order(Sequel.desc(:id)).get(:verdict)
+        "#{projected}#{", #{verdict}" if verdict}"
+      rescue Sequel::DatabaseError
+        projected
+      ensure
+        ledger&.disconnect
+      end
+
+      # The run log's last line when the run did not complete: where it
+      # stopped, and `--resume` when its loads had finished.
+      def close_rebuild_log(config, log, outcome)
+        return unless log
+
+        unless outcome
+          log.close_stage
+          log.line(incomplete_line(config, $ERROR_INFO&.message || "interrupted"))
+        end
+        log.close
+      end
+
+      # The planned stages a resume would run: the planned set less the
+      # done ones, in order.
+      def stages_left(ledger, id)
+        planned = JSON.parse(ledger[Nabu::Store::RebuildRuns::TABLE].where(id: id).get(:planned_stages).to_s)
+        planned - Nabu::Store::RebuildRuns.done_stages(ledger, id)
+      rescue JSON::ParserError
+        []
+      end
+
+      def incomplete_line(config, message)
+        ledger = Nabu::Store.connect(config.history_path, readonly: true) if File.file?(config.history_path)
+        resumable = ledger && Nabu::Store::RebuildRuns.resumable(ledger)
+        if resumable && resumable.refusal.nil?
+          left = stages_left(ledger, resumable.id)
+          return "rebuild did NOT complete (#{message}) — every stage before it is built; " \
+                 "`bin/nabu rebuild --resume` runs the rest#{": #{left.join(', ')} only" if left.any?}"
+        end
+
+        "rebuild did NOT complete (#{message}) — the ledger's rebuild run row stays open; " \
+          "#{resumable&.refusal || 'no resume is possible'}"
+      rescue Sequel::DatabaseError
+        "rebuild did NOT complete (#{message}) — re-run `bin/nabu rebuild`"
+      ensure
+        ledger&.disconnect
       end
 
       # The indexer announces the shelf mid-run and projects nothing; the
@@ -771,7 +991,9 @@ module Nabu
       ensure
         # Whatever stopped the pass (an error, an interrupt), the run row
         # must not read complete.
-        Nabu::Ops::SilverLemmaStages.fail!(ledger, $ERROR_INFO || Nabu::Error.new("interrupted")) unless done
+        unless done
+          Nabu::Ops::SilverLemmaStages.fail!(ledger, $ERROR_INFO || Nabu::Error.new("interrupted"), language: language)
+        end
       end
 
       # The run-card gateway over this instance's local/runs/.
@@ -1078,14 +1300,19 @@ module Nabu
                                                 estimate: watcher_estimate(config, kind: "rebuild"),
                                                 arm_kill: false) do
           reporter = beating(progress_reporter, card)
-          run = incremental.run(progress: reporter)
-          incremental_silver_lemmas(config, run, reporter)
-          run
+          # The run's own tail: the owed lanes of the lemma shelf and the
+          # form tables before its planner statistics, the library state
+          # as its last stage.
+          lanes = Nabu::Rebuild::TailStage.new(
+            key: :silver_lemmas, group: :projection,
+            work: ->(context) { incremental_silver_lemmas(config, context.outcomes.map(&:slug), reporter) }
+          )
+          tail = Nabu::Ops::RebuildTail.new(config: config, registry: registry, out: ->(line) { say line })
+                                       .stages(lanes: [lanes], mode: :incremental)
+          incremental.run(progress: reporter, tail: tail)
         end
         finish_progress
         print_incremental_result(result)
-        build_form_tables(config)
-        record_library_state(config, trigger: "rebuild --incremental")
         outcome = "rebuild --incremental COMPLETED"
       rescue Nabu::Error => e
         raise Thor::Error, e.message
@@ -1097,17 +1324,24 @@ module Nabu
       # rows unless the run dropped them (Ops::SilverLemmaStages#owed: a
       # whole-index re-derivation, or a replayed source carrying the
       # lane's language) — those lanes are projected again as the run's
-      # last stages; the others are said to be kept.
-      def incremental_silver_lemmas(config, run, reporter)
+      # last stages; the others are said to be kept. nil when no lane was
+      # projected (the run's planner statistics then need not follow it).
+      def incremental_silver_lemmas(config, replayed, reporter)
         languages = Nabu::Ops::SilverLemmaStages.languages(config)
-        return rebuild_silver_lemmas(config, [], reporter: reporter, kind: "incremental") if languages.empty?
+        if languages.empty?
+          rebuild_silver_lemmas(config, [], reporter: reporter, kind: "incremental")
+          return nil
+        end
 
-        owed = silver_owed(config, languages, run.outcomes.map(&:slug))
+        owed = silver_owed(config, languages, replayed)
         (languages - owed.map(&:language)).each do |language|
           say "#{Nabu::Ops::SilverLemmaStages.label(language)}: kept — the run dropped none of its rows"
         end
         owed.each { |item| say "#{Nabu::Ops::SilverLemmaStages.label(item.language)}: projected again — #{item.reason}" }
-        rebuild_silver_lemmas(config, owed.map(&:language), reporter: reporter, kind: "incremental") if owed.any?
+        return nil if owed.empty?
+
+        rebuild_silver_lemmas(config, owed.map(&:language), reporter: reporter, kind: "incremental")
+        owed
       end
 
       def silver_owed(config, languages, replayed)
@@ -1118,15 +1352,6 @@ module Nabu
       ensure
         catalog&.disconnect
         fulltext&.disconnect
-      end
-
-      # Both rebuild flavors close with define's precompiled form tables
-      # (Ops::RebuildEntry.form_tables!): stale lanes rebuilt, fresh kept —
-      # and the lemma surface-form table's form index the index rebuild
-      # re-created bare (Ops::RebuildEntry.lemma_form_index!).
-      def build_form_tables(config)
-        say "  #{Nabu::Query::FormTables.summary_line(Nabu::Ops::RebuildEntry.form_tables!(config: config))}"
-        say "  lemma form index: #{Nabu::Ops::RebuildEntry.lemma_form_index!(config: config)}"
       end
 
       # --dry-run --incremental: the owner's planning view — one clean/dirty
@@ -1467,6 +1692,7 @@ module Nabu
         ).run
         seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
         print_local_health(report, all: options[:all], seconds: seconds)
+        announce_prepared_tables(catalog, config)
         print_focus_note(view, view.registry_hidden_slugs)
         # The ONE loud summary (P98-1): the quiet path said its
         # verdict inside print_local_health; the loud path raises it instead,

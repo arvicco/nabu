@@ -60,7 +60,9 @@ module Query
       assert_includes COLONIAL.quechua_candidates("machoncuna"), "machunkuna"
       assert_includes COLONIAL.quechua_candidates("ñaupa"), "nawpa"
       assert_includes COLONIAL.quechua_candidates("quillcacta"), "qillqakta"
-      assert_includes COLONIAL.quechua_candidates("yachanman"), "yacanman", "ch → ĉ, folded as the index folds it"
+      assert_includes COLONIAL.quechua_candidates("yachanman"), "yaƈanman",
+                      "ch → ĉ, written as its index letter ƈ, as the index folds Quechua"
+      refute_includes COLONIAL.quechua_candidates("yachanman"), "yacanman", "ĉ is never folded to c"
       assert_includes COLONIAL.quechua_candidates("yndio"), "indio"
       assert_includes COLONIAL.quechua_candidates("huaca"), "waka"
       assert_includes COLONIAL.quechua_candidates("cauçay"), "kawsay"
@@ -143,6 +145,26 @@ module Query
       assert_empty search("machoncuna ñaupa pacha"), "never unscoped"
     end
 
+    # The transliteration's ĉ and ŝ are letters of their own inside the
+    # index (Normalize::KEPT_LETTERS): pacha read as paĉa no longer meets
+    # the colonial vocabularies' "Paça" and "paça" (folded paca), and a
+    # query spelt with ĉ finds only ĉ. The two entries are held LANGAS
+    # passages verbatim (urn:nabu:langas:57:3352, urn:nabu:langas:104:2814).
+    def test_the_transliterations_c_circumflex_is_kept_apart_from_c_and_c_cedilla
+      seed
+      add("langas", "urn:nabu:langas:57", "qwc", "+ Paça.", "3352")
+      add("langas", "urn:nabu:langas:104", "qwc", "Passa,o paça", "2814")
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext)
+      assert_equal %w[urn:nabu:langas:59:2], search("pacha", source: "langas").map(&:urn)
+      assert_equal %w[urn:nabu:langas:59:2], search("yaĉanman", source: "langas").map(&:urn)
+      assert_equal %w[urn:nabu:langas:59:2], search("kawsaŝqankunapaŝ", lang: "qwc").map(&:urn)
+      assert_empty search("paĉa", source: "langas"), "ĉ meets neither c nor ç"
+      assert_equal %w[urn:nabu:langas:59:2], search("ñiscap", source: "langas").map(&:urn),
+                   "the colonial s is read as the transliteration's ŝ"
+      assert_equal %w[urn:nabu:langas:104:2814 urn:nabu:langas:57:3352],
+                   search("paça", source: "langas").map(&:urn).sort, "ç is still folded with c"
+    end
+
     private
 
     def search(query, **)
@@ -157,7 +179,8 @@ module Query
     end
 
     def add(slug, doc_urn, language, text, suffix)
-      source = Nabu::Store::Source.create(slug: slug, name: slug, adapter_class: "TestAdapter", license_class: "open")
+      source = Nabu::Store::Source.find(slug: slug) ||
+               Nabu::Store::Source.create(slug: slug, name: slug, adapter_class: "TestAdapter", license_class: "open")
       document = Nabu::Store::Document.create(source_id: source.id, urn: doc_urn, title: slug, language: language,
                                               content_sha256: "x", revision: 1, withdrawn: false)
       Nabu::Store::Passage.create(

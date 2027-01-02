@@ -72,13 +72,18 @@ module Nabu
     # == Text
     #
     # The body is the file from the headword down, each line as upstream
-    # writes it (CRs dropped). NFC: the transliteration is written with
-    # combining marks (a + U+0304) in 91,028 files; the entry model stores
-    # every non-exempt language NFC, which composes them (canonically the
-    # same text; nothing else is touched — the copy's U+009D for ñ, its
-    # "<</>" and its typos stay).
+    # writes it (CRs dropped), byte for byte: the copy is stored unaltered
+    # (the source is on Normalize::NFC_EXEMPT_SOURCES). Its transliteration
+    # writes combining marks (n + U+0323 beside a precomposed ō, "kōṇ") in
+    # 91,028 of the 107,450 files — NFC would compose them; the Tamil text
+    # of every file is NFC already (census of the same commit). What the
+    # parser reads out of the copy (the romanization, etymology and other
+    # annotations, senses, reflexes, cross-references, the keys) is NFC,
+    # as the entry model requires of readings. Nothing else is touched — the
+    # copy's U+009D for ñ, its "<</>" and its typos stay.
     class MadrasLexiconParser
       LANGUAGE = "ta"
+      SOURCE = "madras-lexicon"
       TITLE_LINE = "## சென்னைப் பல்கலைக்கழகத் தமிழ்ப் பேரகராதி"
       SEPARATOR = "--"
       SIGN = "<</>"
@@ -173,9 +178,9 @@ module Nabu
         Nabu::DictionaryEntry.new(
           entry_id: nfc(name), key_raw: nfc(key_raw), language: LANGUAGE,
           headword: headword, headword_folded: headword_key(headword, roman),
-          gloss: senses.first&.gloss, body: nfc(lines[1..].join("\n").rstrip),
+          gloss: senses.first&.gloss, body: verbatim(lines[1..].join("\n").rstrip),
           senses: senses, reflexes: state[:reflexes], crossrefs: state[:crossrefs].uniq,
-          annotations: annotations
+          annotations: annotations, source: SOURCE
         )
       end
 
@@ -336,6 +341,9 @@ module Nabu
       end
 
       def nfc(text) = Normalize.nfc(text)
+
+      # The copy's bytes as written (the source's NFC exemption).
+      def verbatim(text) = SourceRead.nfc(text, language: LANGUAGE, source: SOURCE)
 
       def squish(value)
         return nil if value.nil?

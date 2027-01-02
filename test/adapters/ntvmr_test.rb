@@ -308,12 +308,12 @@ class NtvmrTest < Minitest::Test
     assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
   end
 
-  def test_registry_resolves_ntvmr_unwired_and_deferred
+  def test_registry_resolves_ntvmr_wired_and_deferred
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "unwired until a first crawl is verified"
+    assert entry.wired, "wired since its first load of 2027-01-02"
     assert entry.index_deferred?, "a paced-crawl citizen indexes once per wave"
   end
 

@@ -60,4 +60,32 @@ class ReaderStopTest < Minitest::Test
     refute R.ask_one_key("Stop them?", input: StringIO.new("y"), output: StringIO.new),
            "no terminal: nothing is asked, the answer is no"
   end
+
+  # What a stopped reader needs to start again: its words, its port
+  # pinned, no browser; a stdio `nabu mcp` is its client's to start.
+  def test_capture_reads_each_readers_command_line_directory_and_port
+    lines = { 1 => "ruby bin/nabu server --bind 0.0.0.0", 2 => "ruby bin/nabu mcp",
+              3 => "ruby bin/nabu mcp --http", 4 => "" }
+    readers = R.capture([1, 2, 3, 4], args: lines.method(:fetch), cwd: ->(_pid) { "/lib" },
+                                      port: ->(pid) { { 1 => 8790, 3 => 8799 }[pid] })
+    assert_equal [1, 2, 3], readers.map(&:pid), "an unreadable command line is left out"
+    server, stdio, http = readers
+    assert_equal %w[ruby bin/nabu server --bind 0.0.0.0 --port 8790 --no-browser], server.argv
+    assert_equal "http://0.0.0.0:8790/", server.address
+    assert_equal :server, server.kind
+    assert_equal :client_mcp, stdio.kind
+    assert_equal :server, http.kind, "an HTTP mcp server is started by a person: the rebuild restarts it"
+    assert_equal %w[ruby bin/nabu mcp --http --port 8799], http.argv
+  end
+
+  def test_restart_starts_servers_names_client_readers_and_never_raises
+    server = R::Reader.new(pid: 1, argv: %w[ruby bin/nabu server --no-browser], cwd: "/lib", kind: :server,
+                           address: "http://127.0.0.1:8790/")
+    stdio = R::Reader.new(pid: 2, argv: %w[ruby bin/nabu mcp], cwd: "/lib", kind: :client_mcp, address: nil)
+    lines = R.restart!([server, stdio], log: File::NULL, spawn: ->(_argv, _cwd, _log) { 77 })
+    assert_equal "restarted `bin/nabu server` (was pid 1, now pid 77) — http://127.0.0.1:8790/", lines.first
+    assert_match(/not restarted: it comes back at the client's next call/, lines.last)
+    failed = R.restart!([server], log: File::NULL, spawn: ->(*) { raise Errno::EACCES, "ruby" })
+    assert_match(/could not restart pid 1 .* — start it by hand/, failed.first)
+  end
 end

@@ -834,6 +834,36 @@ class SyncRunnerTest < Minitest::Test
     assert_equal 0, report.lect_staging.unstaged
   end
 
+  # A source's first load stages its dated documents by date band at once
+  # (lect infer-dates --source, run by the sync for its own slug): a Greek
+  # text dated 250–100 BCE sits inside Koine's band only, so it reads
+  # grc:koi before any rebuild.
+  def test_sync_stages_its_own_dated_documents_by_date_band
+    FileUtils.cp_r(Nabu::TestSupport.fixtures("nabu-lects"), File.join(@canonical, "nabu-lects"))
+    date = { "not_before" => -250, "not_after" => -100, "raw" => "250–100 BCE", "class" => "composition" }
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2], doc_metadata: { "date" => date })
+    runner = make_runner(registry(entry("cllg-freed", BreakerAdapter, wired: true)))
+    report = runner.sync("cllg-freed", parse_only: true)
+
+    assert_equal %w[grc:koi grc:koi], @db[:document_facets].where(facet: "lect").select_map(:value)
+    assert_equal 0, report.lect_staging.unstaged
+  end
+
+  # The date staging never fails the sync it rides: a journal that cannot
+  # be opened leaves the documents loaded, bare, and says so.
+  def test_a_failed_date_staging_warns_and_the_sync_stands
+    FileUtils.cp_r(Nabu::TestSupport.fixtures("nabu-lects"), File.join(@canonical, "nabu-lects"))
+    date = { "not_before" => -250, "not_after" => -100, "raw" => "250–100 BCE", "class" => "composition" }
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1], doc_metadata: { "date" => date })
+    runner = make_runner(registry(entry("cllg-freed", BreakerAdapter, wired: true)))
+    def runner.open_lect_journal = raise(Sequel::DatabaseError, "journal locked")
+    report = nil
+    _out, err = capture_io { report = runner.sync("cllg-freed", parse_only: true) }
+
+    assert_equal 1, report.load_report.added
+    assert_match(/date staging of cllg-freed skipped: .*journal locked.*lect infer-dates --source cllg-freed/, err)
+  end
+
   # The inline-entity slice follows a changed load the same way: a source
   # off the shipped config/entity_index.yml roster drops any stale slice.
   def test_sync_refreshes_the_entity_index_slice
@@ -970,9 +1000,10 @@ class SyncRunnerTest < Minitest::Test
                  "once projected, the class place reads lit — no standing cost"
   end
 
-  # A load that changed a source drops its findspot-texts stamp (the place
-  # card then walks that source live); a no-op load keeps it.
-  def test_a_changing_load_drops_the_sources_findspot_texts_stamp
+  # A load that changed a source drops its findspot-texts stamp, and the
+  # sync's end refreshes the table (seconds), so the source reads current
+  # again; a no-op load keeps the stamp and refreshes nothing.
+  def test_a_changing_load_leaves_the_findspot_texts_current
     BreakerAdapter.reset!(urns: %w[urn:cts:test:w1], doc_metadata: { "findspot" => "Sparta" })
     runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
     runner.sync("breaker", parse_only: true)
@@ -983,7 +1014,9 @@ class SyncRunnerTest < Minitest::Test
 
     BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2], doc_metadata: { "findspot" => "Sparta" })
     runner.sync("breaker", parse_only: true)
-    assert_equal 0, @db[:findspot_texts_stamps].where(key: key).count
+    source = @db[:sources].where(slug: "breaker").get(:id)
+    assert_includes Nabu::Store::FindspotTexts.stamped(@db), source, "refreshed at the sync's end"
+    assert_equal "2", @db[:findspot_texts_stamps].where(key: key).get(:value), "stamped with the new count"
   end
 
   def write_kind_map(sources)

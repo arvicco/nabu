@@ -41,6 +41,37 @@ class SameSentenceRefreshTest < Minitest::Test
     assert_equal "estimate: ~27m (last run 27m)", R.estimate_line(@ledger)
   end
 
+  # The pass grows with the lemma index, not with the calendar: a run that
+  # recorded its input size is scaled to today's.
+  def test_a_run_that_recorded_its_input_size_is_scaled_to_todays
+    clock = [0.0, 600.0].each
+    R.timed(ledger: @ledger, clock: -> { clock.next }, rows: 100_000_000) { :summary }
+
+    assert_equal "estimate: ~20m (last run 10m over 100,000,000 rows; scaled for 200,000,000)",
+                 R.estimate_line(@ledger, rows: 200_000_000)
+  end
+
+  # A last run with no input size on record (every run before the size was
+  # recorded) does not price a grown index: the declared pace over the
+  # lemma rows does, and the line names both.
+  def test_a_last_run_without_its_input_size_yields_to_the_pace_over_the_lemma_rows
+    record(R::STAGE, 1014.0)
+    line = R.estimate_line(@ledger, rows: 198_201_492)
+    seconds = 198_201_492 * R::SECONDS_PER_ROW
+
+    pace = format("%g", R::SECONDS_PER_ROW * 1e6)
+    assert_equal "estimate: ~#{Nabu::Eta.format_seconds(seconds)} (198,201,492 lemma index rows × the declared " \
+                 "pace of #{pace} µs a row; the last run, 16m54s, recorded no input size)",
+                 line
+  end
+
+  def test_with_no_history_the_lemma_rows_price_the_first_run
+    line = R.estimate_line(@ledger, rows: 1_000_000)
+
+    assert_match(/\Aestimate: ~\d+s \(1,000,000 lemma index rows × the declared pace of [\d.]+ µs a row; /, line)
+    assert line.end_with?("; no run on record)"), line
+  end
+
   def test_a_nil_result_records_nothing
     clock = [0.0, 1.0].each
     assert_nil R.timed(ledger: @ledger, clock: -> { clock.next }) { nil }

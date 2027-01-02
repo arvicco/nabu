@@ -364,4 +364,146 @@ class BuilderRefreshTest < Minitest::Test
     assert_match(/left stale, the catalogue stayed locked: seal/,
                  Nabu::Ops::BuilderRefresh.failures(summary.with(passage_strata: strata)).last)
   end
+
+  # A full rebuild leaves no builder to run after it: every `rake
+  # builders:` task is covered by rebuild stages, or named outside the
+  # rebuild with its reason. A new builders: task in neither fails here.
+  def test_every_builders_task_is_a_rebuild_stage_or_named_outside_it
+    tasks = builders_tasks
+    refute_empty tasks
+    coverage = Nabu::Ops::BuilderRefresh::REBUILD_COVERAGE
+    outside = Nabu::Ops::BuilderRefresh::OUTSIDE_REBUILD
+    uncovered = tasks - coverage.keys - outside.keys
+    assert_empty uncovered, "builders: task(s) no rebuild stage covers — add the stage, or name the task in " \
+                            "OUTSIDE_REBUILD with its reason: #{uncovered.join(', ')}"
+    assert_empty (coverage.keys | outside.keys) - tasks, "an entry names a builders: task that no longer exists"
+    stages = Nabu::RebuildProfile::CORPUS_STAGE_LABELS.keys.map(&:to_s) + [Nabu::Rebuild::INDEX_STAGE.to_s]
+    coverage.each do |task, covered_by|
+      refute_empty covered_by, task
+      assert_empty covered_by - stages, "builders:#{task} names stages the full rebuild does not run"
+    end
+    outside.each_value { |reason| refute_empty reason.to_s.strip }
+    assert_empty Nabu::Ops::BuilderRefresh::STAGES.map { |label| label.tr(" ", "_") } - stages -
+                 %w[lemma_totals],
+                 "every builders:refresh stage is a stage of the full rebuild (lemma totals: inside the index)"
+  end
+
+  # The prepared reader tables a sync leaves behind are named, each with
+  # what it lags, and one call refreshes exactly those (`rake
+  # builders:behind`): no builder name to remember after a load.
+  def test_behind_names_the_prepared_tables_a_load_left_behind_and_refreshes_them
+    Nabu::Store::PassageStrata.rebuild!(catalog: @catalog)
+    Nabu::Store::FindspotTexts.rebuild!(catalog: @catalog)
+    # (no index file here: the century terms and the tier runs stay unbuilt)
+    baseline = Nabu::Ops::BuilderRefresh.behind(catalog: @catalog).map(&:table)
+    refute_includes baseline, "passage strata"
+    refute_includes baseline, "findspot texts"
+
+    Nabu::Store::PassageStrata.source_changed!(@catalog, @source.id)
+    Nabu::Store::FindspotTexts.source_changed!(@catalog, @source.id)
+    behind = Nabu::Ops::BuilderRefresh.behind(catalog: @catalog).reject { |item| baseline.include?(item.table) }
+    assert_equal ["passage strata", "findspot texts"], behind.map(&:table)
+    assert_match(/1 source changed since the build: seal/, behind.first.detail)
+
+    refreshed = Nabu::Ops::BuilderRefresh.refresh_behind!(catalog: @catalog, behind: behind,
+                                                          fulltext_path: File.join(Dir.tmpdir, "absent.sqlite3"))
+    assert_equal ["passage strata", "findspot texts"], refreshed.map(&:first)
+    assert_equal baseline, Nabu::Ops::BuilderRefresh.behind(catalog: @catalog).map(&:table)
+  end
+
+  # The end of a changing sync: the seconds-cheap tables are refreshed,
+  # the costly ones stay behind and the status line names them.
+  def test_a_sync_refreshes_the_cheap_tables_and_the_status_line_names_the_costly_ones
+    Nabu::Store::PassageStrata.rebuild!(catalog: @catalog)
+    Nabu::Store::FindspotTexts.rebuild!(catalog: @catalog)
+    assert_nil Nabu::Ops::BuilderRefresh.behind_line(@catalog)
+
+    Nabu::Store::PassageStrata.source_changed!(@catalog, @source.id)
+    Nabu::Store::FindspotTexts.source_changed!(@catalog, @source.id)
+    done = Nabu::Ops::BuilderRefresh.refresh_cheap!(catalog: @catalog,
+                                                    fulltext_path: File.join(Dir.tmpdir, "absent.sqlite3"))
+    assert_includes done, "findspot texts"
+    assert_equal "prepared tables behind the library: passage strata (1 source) — `bundle exec rake " \
+                 "builders:behind` refreshes them (readers meanwhile read those sources live, slower)",
+                 Nabu::Ops::BuilderRefresh.behind_line(@catalog)
+  end
+
+  # The century terms are stamped with each source's century words, so
+  # the words are named behind whenever the terms are, and always
+  # re-counted first.
+  def test_century_words_read_behind_and_run_before_the_century_terms
+    behind = Nabu::Ops::BuilderRefresh.behind(catalog: @catalog)
+    words = behind.find { |item| item.table == "century words" }
+    refute_nil words, "an unbuilt century words table is behind"
+    assert_equal "not built", words.detail
+
+    order = []
+    words_rebuild = Nabu::Store::CenturyWords.method(:rebuild!)
+    terms_rebuild = Nabu::Store::CenturyTermWords.method(:rebuild!)
+    Nabu::Store::CenturyWords.define_singleton_method(:rebuild!) { |**| order << "century words" }
+    Nabu::Store::CenturyTermWords.define_singleton_method(:rebuild!) { |**| order << "century terms" }
+    terms_only = [Nabu::Ops::BuilderRefresh::Behind.new(table: "century terms", detail: "1 source changed")]
+    refreshed = Nabu::Ops::BuilderRefresh.refresh_behind!(catalog: @catalog, behind: terms_only, fulltext_path: nil)
+    assert_equal ["century words", "century terms"], order, "the words first, though only the terms read behind"
+    assert_equal ["century words", "century terms"], refreshed.map(&:first)
+  ensure
+    Nabu::Store::CenturyWords.define_singleton_method(:rebuild!, words_rebuild) if words_rebuild
+    Nabu::Store::CenturyTermWords.define_singleton_method(:rebuild!, terms_rebuild) if terms_rebuild
+  end
+
+  # The form tables' own staleness test joins the behind check, and the
+  # refresh rebuilds them.
+  def test_stale_form_tables_read_behind_and_the_refresh_rebuilds_them
+    Dir.mktmpdir do |dir|
+      lila = File.join(dir, "lila", "rdf", "lemmaBank.ttl")
+      FileUtils.mkdir_p(File.dirname(lila))
+      FileUtils.cp(File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl"), lila)
+      config = hybrid_config(dir)
+      forms = Nabu::Ops::BuilderRefresh.behind(catalog: @catalog, config: config).find { |i| i.table == "form tables" }
+      refute_nil forms
+      assert_match(/\blat unbuilt\b/, forms.detail)
+      assert_match(/form tables \(lat unbuilt\)/, Nabu::Ops::BuilderRefresh.behind_line(@catalog, config: config))
+
+      Nabu::Ops::BuilderRefresh.refresh_behind!(catalog: @catalog, behind: [forms], fulltext_path: nil, config: config)
+      assert_nil(Nabu::Ops::BuilderRefresh.behind(catalog: @catalog, config: config)
+                                          .find { |item| item.table == "form tables" })
+    end
+  end
+
+  def test_an_unbuilt_table_reads_behind
+    behind = Nabu::Ops::BuilderRefresh.behind(catalog: @catalog)
+    assert_includes behind.map(&:table), "passage strata"
+    assert_includes behind.map(&:table), "tier runs"
+  end
+
+  private
+
+  # The task names declared inside the Rakefile's `namespace :builders`.
+  def builders_tasks
+    require "prism"
+    root = Prism.parse(File.read(File.expand_path("../../Rakefile", __dir__))).value
+    namespace = find_call(root) { |call| call.name == :namespace && symbol_arg(call) == :builders }
+    calls = []
+    collect = lambda do |node|
+      calls << symbol_arg(node).to_s if node.is_a?(Prism::CallNode) && node.name == :task && node.receiver.nil?
+      node.compact_child_nodes.each { |child| collect.call(child) }
+    end
+    collect.call(namespace.block)
+    calls
+  end
+
+  def find_call(node, &match)
+    return node if node.is_a?(Prism::CallNode) && match.call(node)
+
+    node.compact_child_nodes.each do |child|
+      found = find_call(child, &match)
+      return found if found
+    end
+    nil
+  end
+
+  def symbol_arg(call)
+    arg = call.arguments&.arguments&.first
+    arg.is_a?(Prism::SymbolNode) ? arg.unescaped.to_sym : nil
+  end
 end

@@ -121,7 +121,7 @@ module Nabu
       def initialize(catalog:, fulltext:, ledger:, db_dir:, local_dir:, cjk_slugs: [], fuzzy_slugs: [],
                      stamps_plan: nil, stamp_proof: nil, quick: false, full_integrity: false, sample: 8, seed: 1,
                      deleted_holders: nil, trickle_dir: nil, alive: ProcessProbe.method(:alive?), out: $stdout,
-                     clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
+                     clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }, run: nil)
         @catalog = catalog
         @fulltext = fulltext
         @ledger = ledger
@@ -141,12 +141,15 @@ module Nabu
         @alive = alive
         @out = out
         @clock = clock
+        # A rebuild verifying itself as its last stage hands its own row in
+        # (Ops::RebuildTail), read as complete now; else the latest full run.
+        @run = run
       end
 
       def run!
         started = @clock.call
         @out.puts("rebuild:verify — read-only; the latest full rebuild against the census captured before it")
-        run = latest_full_run
+        run = @run || latest_full_run
         census_path, census = run && RebuildCensus.latest_before(@local_dir, run.started_at)
         @out.puts("  census: #{census_path || 'none captured before this rebuild (rake rebuild:census)'}")
         checks = []
@@ -237,13 +240,22 @@ module Nabu
                   end
           return Check.new(name: "run", status: :fail,
                            detail: "the full rebuild started #{day(run.started_at)} never completed (#{state}) — " \
-                                   "re-run `bin/nabu rebuild`; there is no resume")
+                                   "#{way_on}")
         end
 
         Check.new(name: "run", status: :pass,
                   detail: "full rebuild completed #{day(run.completed_at)} in " \
                           "#{Eta.format_seconds(run.completed_at - run.started_at)} wall " \
                           "(code #{run.git_sha.to_s[0, 10]})")
+      end
+
+      # The way on from an unfinished run: a resume when its loads had
+      # finished (Store::RebuildRuns.resumable), else the drop-first run.
+      def way_on
+        resumable = Store::RebuildRuns.resumable(@ledger, code_revision: nil)
+        return "`bin/nabu rebuild --resume` runs the rest" if resumable.refusal.nil?
+
+        "re-run `bin/nabu rebuild`; there is no resume"
       end
 
       # -- counts -------------------------------------------------------------

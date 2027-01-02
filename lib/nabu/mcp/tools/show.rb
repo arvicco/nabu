@@ -407,7 +407,9 @@ module Nabu
                   place_ref: line.place_ref, date_raw: line.date_raw,
                   axis_source: line.axis_source, date_class: line.date_class,
                   date_class_label: line.date_class && Nabu::Query::DateBasis.label(line.date_class) }.compact
-        block.merge!(Nabu::Certainty.payload(:hgv_precision, line.precision)) if line.precision
+        if line.precision
+          block.merge!(Nabu::Certainty.payload(Nabu::Certainty.date_carrier(line.precision), line.precision))
+        end
         # A role place (Nabu::PlaceRoles) names its role beside the verbatim
         # place: it is not where the text was written or found.
         if (role = line.place_role)

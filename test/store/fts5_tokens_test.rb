@@ -15,8 +15,43 @@ class Fts5TokensTest < Minitest::Test
   end
 
   def test_the_tokenizer_spec_is_passages_fts_verbatim
-    assert_includes Nabu::Store::Indexer::CREATE_TABLE,
-                    "tokenize = '#{Nabu::Store::Fts5Tokens::MAIN_TOKENIZE}'"
+    tokens = Nabu::Store::Fts5Tokens
+    assert_includes Nabu::Store::Indexer::CREATE_TABLE, "tokenize = #{tokens.quoted(tokens::MAIN_TOKENIZE)}"
+    old = Nabu::Store.connect_fulltext("sqlite::memory:")
+    Nabu::Store::FoldVersion.record!(old, Nabu::Normalize::LEGACY_FOLD_VERSION)
+    assert_includes Nabu::Store::Indexer.create_table_sql(old), "tokenize = #{tokens.quoted(tokens::LEGACY_TOKENIZE)}",
+                    "an index in an old-version file keeps the old tokenizer"
+    assert_equal tokens::LEGACY_TOKENIZE, Nabu::Normalize.with_fold_version(1) { tokens.main_tokenize }
+  ensure
+    old&.disconnect
+  end
+
+  # From fold version 2 the combining marks are word characters: a
+  # Brahmic word, its vowel signs and virama kept by the fold, is one
+  # token. The old tokenizer cut நீதி at each sign.
+  def test_a_brahmic_word_is_one_token_under_the_new_tokenizer
+    legacy = Nabu::Store::Fts5Tokens.new(tokenize: Nabu::Store::Fts5Tokens::LEGACY_TOKENIZE)
+    assert_equal [%w[நீதி], %w[नमस्ते], %w[ไม่]], @tokens.streams(%w[நீதி नमस्ते ไม่])
+    assert_equal %w[ந த], legacy.streams(%w[நீதி]).first
+  ensure
+    legacy&.close
+  end
+
+  # Every other script's marks are folded away before the tokenizer sees
+  # the text, so its index form tokenizes exactly as before — one real
+  # word per script, through the fold of its language.
+  def test_other_scripts_tokenize_as_before
+    legacy = Nabu::Store::Fts5Tokens.new(tokenize: Nabu::Store::Fts5Tokens::LEGACY_TOKENIZE)
+    { "lat" => "Arma virumque canō, Trōiae", "grc" => "μῆνιν ἄειδε θεὰ Πηληϊάδεω", "hbo" => "בְּרֵאשִׁ֖ית בָּרָ֣א",
+      "ara" => "قُلْ هُوَ ٱللَّهُ أَحَدٌ", "san" => "धर्मक्षेत्रे कुरुक्षेत्रे",
+      "xct" => "བྱང་ཆུབ་སེམས་དཔའ" }.each do |language, text|
+      folded = Nabu::Normalize.search_form(text, language: language)
+      assert_equal legacy.streams([folded]), @tokens.streams([folded]), language
+      assert_equal Nabu::Normalize.with_fold_version(1) { Nabu::Normalize.search_form(text, language: language) },
+                   folded, "#{language}: the index form itself is unchanged"
+    end
+  ensure
+    legacy&.close
   end
 
   def test_streams_fold_like_unicode61_not_like_the_ruby_regex

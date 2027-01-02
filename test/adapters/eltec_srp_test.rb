@@ -37,7 +37,20 @@ module Adapters
       assert_equal 1, skips.skipped_by_rule
       assert skips.clean?
       assert_match(/SRP19190_IsidoraS_Djakon\.xml: Секулић, Исидора d\. 1958/, skips.notes.first)
-      assert_equal 1955, Nabu::Adapters::EltecSrp::AUTHOR_DEATH_CUTOFF
+      assert_equal 1956, Nabu::Adapters::EltecSrp::AUTHOR_DEATH_CUTOFF
+    end
+
+    # Life + 70 as of 1 January 2027: an author who died in 1956 is free
+    # (Ранковић, Драгутин Ј. (1882-1956), SRP19023 Славко); 1957 is not.
+    def test_an_author_dead_seventy_years_before_this_year_is_admitted
+      Dir.mktmpdir do |dir|
+        FileUtils.mkdir_p(File.join(dir, "level1"))
+        source = File.read(File.join(FIXTURES, "level1", "SRP19190_IsidoraS_Djakon.xml"))
+        File.write(File.join(dir, "level1", "SRP19190_IsidoraS_Djakon.xml"), source.sub("(1877-1958)", "(1877-1956)"))
+        assert_equal ["#{URN}:srp19190"], conformance_adapter.discover(dir).map(&:id)
+        File.write(File.join(dir, "level1", "SRP19190_IsidoraS_Djakon.xml"), source.sub("(1877-1958)", "(1877-1957)"))
+        assert_empty conformance_adapter.discover(dir).map(&:id)
+      end
     end
 
     def test_an_unrecorded_death_year_is_admitted_on_the_collection_statement

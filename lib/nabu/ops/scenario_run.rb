@@ -30,6 +30,9 @@ module Nabu
     #
     #   command:            1-based index into `commands` (default 1)
     #   must_include:       a string or list; each must appear in the scope
+    #   must_include_raw:   a string or list; each must appear in the output
+    #                       byte for byte, neither side normalized (a spelling
+    #                       stored as the source writes it)
     #   must_not_include:   a string or list; none may appear anywhere
     #   matches:            a regex or list; each must match in the scope
     #   first_line_matches: a regex the first non-blank line must match
@@ -147,7 +150,8 @@ module Nabu
       # the scenario's own scratch (#with_save_area), where `rerun` reads it
       # back; the reader's real save area is never written.
       SAVE_FLAG = /\A--save(?:=|\z)/
-      EXPECT_KEYS = %w[command must_include must_not_include matches first_line_matches first_hits first_entries
+      EXPECT_KEYS = %w[command must_include must_include_raw must_not_include matches first_line_matches first_hits
+                       first_entries
                        first_lines address column_matches exit max_seconds fails_as same_files_as].freeze
       HIT_LINE = /\Aurn:/
       # The local front end (`nabu server`). A command whose program is curl
@@ -664,6 +668,10 @@ module Nabu
         messages = []
         list(check["must_include"]).each do |text|
           messages << "#{text.inspect} not found#{scope_label(check)}" unless scope.include?(nfc(text))
+        end
+        raw = outcome.output.to_s.dup.force_encoding(Encoding::UTF_8).scrub("�")
+        list(check["must_include_raw"]).each do |text|
+          messages << "#{text.inspect} not found byte for byte" unless raw.include?(text.to_s)
         end
         list(check["must_not_include"]).each do |text|
           messages << "#{text.inspect} present" if output.include?(nfc(text))

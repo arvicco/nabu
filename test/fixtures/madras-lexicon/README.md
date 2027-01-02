@@ -63,3 +63,13 @@ mint (dry parse 2026-12-30: 107,450 entries, 1 skipped by rule).
 - `docs/தீவகம்1` — one of the 14 file names with a homograph digit.
 - `docs/ஆறு` — the homograph-loss specimen above.
 - `README.md` — the copier's README, the rejected grain.
+
+## `fold-pair/` — the search-fold collision (retrieved with the tree above)
+
+Two more entry files of the same commit, byte-verbatim, kept apart from
+the specimen tree so its counts stay as they are: `fold-pair/docs/நீதி`
+("Equity, justice") and `fold-pair/docs/நதி` ("Bowing, salutation").
+The library-wide search fold once stripped the long ī sign U+0BC0, so the
+two shared one headword key; test/store/fold_version_test.rb pins that a
+library built before the change still answers as it did and a rebuilt
+one keeps the two apart.

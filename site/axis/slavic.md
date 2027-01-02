@@ -73,7 +73,7 @@ A source wears every desk it serves — these 54 answer this desk. Holdings are 
 | `damaskini` | Damaskini — Annotated Corpus of Pre-Standardized Balkan Slavic Literature 1.1 (CLARIN.SI) | texts | attribution | 46 docs / 12,072 passages |
 | `elektire` | eLektire — the Croatian school canon (CARNET / Bulaja naklada) | texts | open | 205 docs / 375,300 passages |
 | `elizabeth-bible` | The Elizabeth Bible | texts | open | 76 docs / 36,000 passages |
-| `eltec-srp` | ELTeC-srp — the Serbian novel collection of the European Literary Text Collection | texts | attribution | 96 docs / 150,794 passages |
+| `eltec-srp` | ELTeC-srp — the Serbian novel collection of the European Literary Text Collection | texts | attribution | 97 docs / 151,628 passages |
 | `eltec-srp-ijk` | srpELTeC-ijk | texts | open | 42 docs / 7,089 passages |
 | `freising` | Freising Manuscripts / Brižinski spomeniki | texts | research_private | 27 docs / 2,037 passages |
 | `gams-zrcalo` | Zrcalo člověčaskago spasenja | texts | attribution | 1 docs / 199 passages |
@@ -121,7 +121,7 @@ A source wears every desk it serves — these 54 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `sl` 142,058 · `srp` 75,152 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,207 · `hrv` 2,324 · `pl` 2,091 … and 24 more (`nabu axis slavic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `sl` 142,058 · `srp` 75,153 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,207 · `hrv` 2,324 · `pl` 2,091 … and 24 more (`nabu axis slavic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 2 January 2027): `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 · `frm` 4 … and 36 more (`nabu axis slavic` lists all).
 

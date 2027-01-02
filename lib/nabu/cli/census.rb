@@ -61,6 +61,7 @@ module Nabu
       announce_run_health(ledger)
       announce_backup_health(ledger, config)
       db = open_catalog(config)
+      announce_prepared_tables(db, config)
       # `status SOURCE` is the detail block — UNSCOPED (explicit naming is
       # explicit intent; any source, focused or not). The bare/--long/--axis
       # tables scope to the focus profile (P40-f).

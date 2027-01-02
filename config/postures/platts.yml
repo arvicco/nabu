@@ -2,10 +2,16 @@ sources:
   platts:
     kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
         axis folds documents only; Platts is a general dictionary of Urdu and Hindi"}
-    lect: {posture: pending, note: "candidate: an Urdu anchor ur (with the Hindustani/Hindi
-        ladder it belongs to) — the registry holds no Urdu or Hindi node and no codemap row for
-        urd; the shelf's entries carry bare urd until the mint lands. Platts's origin letters
-        (A, H, P, S, T) mark each word's stratum, not the lect, and ride the origin annotation"}
+    lect: {posture: codemap, note: "urd → ur, the Urdu anchor, through the registry's codemap row
+        (nabu-lects, with the Hindustani anchors inc-hnd, hi, ur, dcc); the registry's ur note names
+        Platts as the anchor's consumer and its hi note says the dictionary is held as Urdu, though
+        it gives each entry's Devanagari spelling. The entries stay on bare ur, not ur:cls
+        (Classical Urdu, 1700–1900): the dictionary's span is Urdū and 'Classical Hindī' together
+        and no entry carries a per-word period or register claim — Platts's origin letters (A, H,
+        P, S, T) mark each word's stratum, not its lect, and ride the origin annotation; the
+        Dakhini-labelled words stay on ur as usage marks, as the registry's dcc note records.
+        Declared coarse: the ur:cls staging per entry that the registry's note allows waits for
+        an entry-level claim the asset does not make"}
     dating: {posture: undatable, note: "a dictionary shelf — Platts dates no word; the 1884 print
         dates the dictionary, not its words"}
     places: {posture: unplaced, note: "no entry names a place as its provenance; the Dakhini and

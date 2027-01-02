@@ -1,15 +1,20 @@
 sources:
   diplomatarium-norvegicum:
     # kind machine-postured — kind_map.yml source_kind legal.
-    lect: {posture: pending, note: "candidate: da:early, Early Modern Danish (ældre nydansk,
-        1525–1700), for the Nordic-vernacular letters dated wholly after 1525 — the written
-        Norwegian of the Reformation era is the Danish norm (the registry's no:mid note), and the
-        registry's Danish ladder has only da:old (1100–1525), bare da being the modern open end.
-        Until the mint merges those letters carry bare da. The rest stage by the registry's date
-        bands: the Nordic vernacular to 1525 on no (no:old, no:mid), lat (lat:med, lat:ren), gml,
-        de (de:early), enm/en. Upstream states no language: the adapter reads each letter's
-        family off its function words and declares it coarse — Danish and Swedish letters before
-        1526 are not told apart from the Norwegian ones and sit under no"}
+    lect: {posture: dates, note: "the date-band inference stages each letter from its own printed
+        date onto the registry's bands (the dta/korba shape: no facet rule, the declaration stays).
+        Upstream states no language: the adapter reads each letter's family off its function words,
+        the Nordic vernacular going to no when dated to 1525 or undated and to da when dated wholly
+        after 1525 — the written Norwegian of the Reformation era is the Danish norm (the registry's
+        no:mid and da notes). So no lands on no:old (1050–1350) or no:mid (1350–1525), da on
+        da:early (Early Modern Danish, 1525–1700; layer suggest 2027-01-02: all 2,730 da letters
+        assignable), lat on lat:med / lat:ren / lat:new, de on de:early, en on en:early; gml has no
+        stages and und (149 letters whose family the adapter cannot read) stays und. A letter whose
+        date spans two bands (e.g. 1340–1360) or is undated stays on its bare anchor, honestly.
+        Declared coarse: Danish and Swedish letters before 1526 are not told apart from the
+        Norwegian ones and sit under no (no:old/no:mid by date) — the function-word reading does
+        not separate the East Norse chancery forms from the Norwegian, and no per-letter language
+        is guessed"}
     dating: {posture: dated, note: "each letter's printed date line (Dato): the years it names give
         the envelope, the editors' supplied figures read as figures ('[14]94' → 1494, '13[64-80]'
         → 1364–1380, '148..' → the decade, '[15. h.å.]' → the century), no class (the act's own

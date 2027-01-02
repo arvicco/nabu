@@ -1117,6 +1117,14 @@ works, Dalin, Bellman) — and `sdhk`, the medieval charters of Sweden in
 Latin, Swedish, German and Norwegian, one document per charter, dated
 and placed by the register's own fields.
 
+`diplomatarium-norvegicum` is the Diplomatarium Norvegicum, volumes
+I–XXIII: the medieval letters of Norway from 1050 to 1590 — deeds, court
+records, royal and papal letters — in Old and Middle Norwegian, Latin,
+Danish, Swedish and Low German, one document a letter with its printed
+date, place and summary, keyed by hand from the print. 18,982 letters and 31,768 passages: the 23 volumes list 19,113, of
+which 69 numbers hold no letter and 66 give a summary with no text. A charter of 1431 from Arneberg in Romedal is found by
+`search Arnaberghom`.
+
 `farpahc` adds the first Faroese: three Bible translations (Matthew
 1823, Acts and John from the 1937 New Testament) as parsed trees.
 
@@ -2988,7 +2996,13 @@ nomina sacra contracted, lacunae marked, every hand of correction
 kept. All 189 join the NT alignment hub beside the held editions.
 CC BY-SA 4.0; credit Alan Bunning and the CNTR.
 
-**`igntp`** — the
+**`ntvmr`** — the New Testament Virtual Manuscript Room of the Institut
+für Neutestamentliche Textforschung, Münster: the published transcriptions
+of Greek New Testament manuscripts behind the Editio Critica Maior, one
+document a manuscript by its Gregory–Aland number, each verse a passage
+as the scribe wrote it, dated by the Liste. A paced crawl that is still
+running: 533 manuscripts and 355,410 passages on 2027-01-02, from P52's
+John 18 to the great majuscules. **`igntp`** — the
 International Greek New Testament Project's transcriptions of every
 Greek manuscript of the Epistle to the Ephesians, made for the
 *Editio Critica Maior* (2017–2022) and deposited at the University of
@@ -4342,13 +4356,17 @@ CC BY 4.0. **`castilian-htr`** — the Castilian Regimiento de los
 príncipes in ten manuscripts and an incunable, with pages of twenty
 other Castilian books of 1300–1500. CC BY-NC-SA.
 
-**`it-wikisource`** — four works of the first two centuries of Italian
-literature as Italian Wikisource holds them: Boccaccio's Decameron in
-Massera's edition of 1927, proofread twice against its scans; Marco
-Polo's Milione in its Tuscan version; Petrarch's Canzoniere; and the
-poems of Giacomo da Lentini. Each work is dated by its composition
-(c. 1230–1374). The last three were keyed from editions the wiki does
-not name and proofread once (CC BY-SA).
+**`it-wikisource`** — the texts of the twelfth to fifteenth centuries
+as Italian Wikisource holds them: 7,096 pages, 81,443 passages. Boccaccio's
+Decameron in Massera's edition of 1927, proofread twice against its
+scans; Marco Polo's Milione in its Tuscan version; Petrarch's Canzoniere;
+the poets of the Sicilian school and the Tuscans after them (Giacomo da
+Lentini, Cecco Angiolieri, Dante's lyrics, Cavalcanti), the chroniclers
+and the laude; and texts in Friulian, Lombard, Ligurian and Old Occitan
+under their own codes. Each page is dated by its work's composition and
+staged by that date. Dante's Commedia, held from a treebank, and works
+held in critical editions by other sources are left out by rule, as are
+modern translations, introductions and contents pages (CC BY-SA).
 
 **Vedic prose, sentence by sentence.** **`vedic-prose-corpus`** — the
 Vedic Prose Corpus of Oliver Hellwig, Sven Sellmer and Kyoko Amano: the

@@ -1857,6 +1857,19 @@ sources:
     holdings: 767 documents / 516,505 passages
     tier: core
     canonical_display: 2.3 GB
+  diplomatarium-norvegicum:
+    name: Diplomatarium Norvegicum — the medieval Norwegian charters and letters,
+      volumes I–XXIII
+    license_class: attribution
+    documents: 18982
+    documents_display: '18,982'
+    passages: 31768
+    passages_display: '31,768'
+    entries: 0
+    entries_display: '0'
+    holdings: 18,982 documents / 31,768 passages
+    tier: core
+    canonical_display: 110 MB
   disco:
     name: DISCO — Diachronic Spanish Sonnet Corpus (Ruiz Fabo et al., v5.0)
     license_class: attribution
@@ -2234,13 +2247,13 @@ sources:
   eltec-srp:
     name: ELTeC-srp — the Serbian novel collection of the European Literary Text Collection
     license_class: attribution
-    documents: 96
-    documents_display: '96'
-    passages: 150794
-    passages_display: '150,794'
+    documents: 97
+    documents_display: '97'
+    passages: 151628
+    passages_display: '151,628'
     entries: 0
     entries_display: '0'
-    holdings: 96 documents / 150,794 passages
+    holdings: 97 documents / 151,628 passages
     tier: core
     canonical_display: 62 MB
   eltec-srp-ijk:
@@ -3410,18 +3423,18 @@ sources:
     tier: core
     canonical_display: 71 MB
   it-wikisource:
-    name: Italian Wikisource — four Old Italian works (Boccaccio's Decameron · Marco
-      Polo's Milione · Petrarch's Canzoniere · Giacomo da Lentini)
+    name: Italian Wikisource — Italian texts of the 12th–15th centuries (Boccaccio
+      · Dante · Petrarch · the Duecento poets · the Friulian records)
     license_class: attribution
-    documents: 744
-    documents_display: '744'
-    passages: 2936
-    passages_display: '2,936'
+    documents: 7096
+    documents_display: '7,096'
+    passages: 81443
+    passages_display: '81,443'
     entries: 0
     entries_display: '0'
-    holdings: 744 documents / 2,936 passages
+    holdings: 7,096 documents / 81,443 passages
     tier: core
-    canonical_display: 13 MB
+    canonical_display: 204 MB
   itant:
     name: Corpus ItAnt — Languages and Cultures of Ancient Italy (PRIN 2017, CNR-ILC/UniFI)
     license_class: nc
@@ -4735,6 +4748,19 @@ sources:
     holdings: 12,479 documents / 248,490 passages
     tier: core
     canonical_display: 494 MB
+  ntvmr:
+    name: 'NTVMR — the INTF New Testament Virtual Manuscript Room: published Greek
+      NT manuscript transcriptions'
+    license_class: attribution
+    documents: 533
+    documents_display: '533'
+    passages: 355410
+    passages_display: '355,410'
+    entries: 0
+    entries_display: '0'
+    holdings: 533 documents / 355,410 passages
+    tier: core
+    canonical_display: 191 MB
   nysvenska:
     name: Early Modern Swedish — Språkbanken Text's historical corpora (Vasa letters,
       chronicles, Bellman, the 1734 law)
@@ -10106,11 +10132,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 87828
-    documents_display: '87,828'
-    passages: 17555630
-    passages_display: '17,555,630'
-    size_display: 87,828 / 17,555,630
+    documents: 94180
+    documents_display: '94,180'
+    passages: 17634137
+    passages_display: '17,634,137'
+    size_display: 94,180 / 17,634,137
   papyri:
     sources:
     - papyri-ddbdp
@@ -10460,16 +10486,17 @@ shelves:
     - eng-web
     - ebible-pacific
     - igntp
+    - ntvmr
     - ocp
     - rp-byzantine
     - tischendorf
     - compaul
     - igntp-coptic
-    documents: 1629
-    documents_display: '1,629'
-    passages: 377811
-    passages_display: '377,811'
-    size_display: 1,629 / 377,811
+    documents: 2162
+    documents_display: '2,162'
+    passages: 733221
+    passages_display: '733,221'
+    size_display: 2,162 / 733,221
   old-english:
     sources:
     - aspr
@@ -10536,11 +10563,11 @@ shelves:
     - korpus16
     - birchbark
     - lupac-nt-1440
-    documents: 16020
-    documents_display: '16,020'
-    passages: 2428955
-    passages_display: '2,428,955'
-    size_display: 16,020 / 2,428,955
+    documents: 16021
+    documents_display: '16,021'
+    passages: 2429789
+    passages_display: '2,429,789'
+    size_display: 16,021 / 2,429,789
   baltic-basque:
     sources:
     - senie
@@ -10676,6 +10703,7 @@ shelves:
     - koenigsfelden
     - menotec
     - menota
+    - diplomatarium-norvegicum
     - fornsvenska
     - helipad
     - rem
@@ -10716,11 +10744,11 @@ shelves:
     - oic-htr
     - lnb-newspapers
     - rune-poems
-    documents: 140706
-    documents_display: '140,706'
-    passages: 8930434
-    passages_display: '8,930,434'
-    size_display: 140,706 / 8,930,434
+    documents: 159688
+    documents_display: '159,688'
+    passages: 8962202
+    passages_display: '8,962,202'
+    size_display: 159,688 / 8,962,202
   africa:
     sources:
     - africa-pd
@@ -10775,15 +10803,15 @@ desks:
     canonical_display: 33 GB
     sync_display: 15 h 5 min
   romance:
-    sources: 79
-    documents: 281736
-    documents_display: '281,736'
-    passages: 18403344
-    passages_display: '18,403,344'
+    sources: 80
+    documents: 307070
+    documents_display: '307,070'
+    passages: 18513619
+    passages_display: '18,513,619'
     entries: 440671
     entries_display: '440,671'
     canonical_display: 22 GB
-    sync_display: 17 h 18 min
+    sync_display: 19 h 46 min
   epigraphy:
     sources: 68
     documents: 1089841
@@ -10796,24 +10824,24 @@ desks:
     sync_display: 4 h 11 min
   slavic:
     sources: 54
-    documents: 16835
-    documents_display: '16,835'
-    passages: 3110682
-    passages_display: '3,110,682'
+    documents: 16836
+    documents_display: '16,836'
+    passages: 3111516
+    passages_display: '3,111,516'
     entries: 267716
     entries_display: '267,716'
     canonical_display: 7.3 GB
     sync_display: 6 h 31 min
   germanic:
-    sources: 87
-    documents: 253153
-    documents_display: '253,153'
-    passages: 46729343
-    passages_display: '46,729,343'
+    sources: 88
+    documents: 272135
+    documents_display: '272,135'
+    passages: 46761111
+    passages_display: '46,761,111'
     entries: 1527663
     entries_display: '1,527,663'
     canonical_display: 41 GB
-    sync_display: 9 h 23 min
+    sync_display: 9 h 24 min
   celtic:
     sources: 41
     documents: 9128
@@ -10845,15 +10873,15 @@ desks:
     canonical_display: 2.3 GB
     sync_display: 17 min
   biblical:
-    sources: 53
-    documents: 11866
-    documents_display: '11,866'
-    passages: 3018330
-    passages_display: '3,018,330'
+    sources: 54
+    documents: 12399
+    documents_display: '12,399'
+    passages: 3373740
+    passages_display: '3,373,740'
     entries: 72169
     entries_display: '72,169'
     canonical_display: 10 GB
-    sync_display: 3 h 5 min
+    sync_display: 3 h 6 min
   hebrew:
     sources: 37
     documents: 42282
@@ -11084,5 +11112,5 @@ desks:
     entries_display: '0'
 disk:
   canonical_display: 225 GB
-  derived_display: 304 GB
+  derived_display: 305 GB
   starter_display: 779 MB

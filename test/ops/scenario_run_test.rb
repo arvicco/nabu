@@ -71,6 +71,25 @@ class ScenarioRunTest < Minitest::Test
     end
   end
 
+  # must_include_raw compares bytes as printed: a decomposed spelling is not
+  # found in composed output, which must_include (NFC on both sides) cannot tell.
+  def test_raw_include_tells_a_decomposed_spelling_from_a_composed_one
+    decomposed = "tamil\u0331"
+    composed = "tami\u1E3B"
+    scenario = { "id" => 44, "task" => "as the source writes it", "commands" => ["define x"], "result" => "wrong",
+                 "expect" => [{ "must_include_raw" => [decomposed] }] }
+    run_set([scenario], { "define x" => ["- #{decomposed},\n", 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 44)
+    end
+    run_set([scenario], { "define x" => ["- #{composed},\n", 1.0] }) do |report, _|
+      assert_equal "wrong", verdict(report, 44)
+    end
+    loose = scenario.merge("expect" => [{ "must_include" => [decomposed] }])
+    run_set([loose], { "define x" => ["- #{composed},\n", 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 44)
+    end
+  end
+
   def test_include_exclude_and_first_line_checks
     scenario = { "id" => 43, "task" => "μῆνις", "commands" => ["define μῆνις --lang grc --limit 2"],
                  "result" => "wrong",

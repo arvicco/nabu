@@ -130,11 +130,28 @@ module Nabu
         extraction = extract(source, path: path, urn: urn)
         build_document(
           extraction, urn: urn, language: language,
-                      title: title || extraction.header[:title], csv: csv, persons: persons, path: path
+                      title: title || decode_entities(extraction.header[:title]), csv: csv, persons: persons,
+                      path: path
         )
       end
 
+      # The entities EDH's dump escapes twice (`&amp;ndash;` reads "&ndash;"
+      # after the XML parse): census of the epidoc tree 2027-01-02 —
+      # ndash 67,822 (every one in a <title>, the dash between the ancient
+      # and the modern findspot), lt 6,284, gt 6,295, quot 2,174, apos
+      # 1,291, amp 13 (those in editions and commentary, never the title).
+      # const: EDH's double-escaped entity names, a census of the dump
+      DOUBLE_ESCAPED = { "ndash" => "–", "lt" => "<", "gt" => ">", "quot" => '"', "apos" => "'",
+                         "amp" => "&" }.freeze
+      private_constant :DOUBLE_ESCAPED
+
       private
+
+      # The header title with EDH's double-escaped entities read; an
+      # unknown name stays as written.
+      def decode_entities(text)
+        text&.gsub(/&([a-z]+);/) { DOUBLE_ESCAPED.fetch(Regexp.last_match(1), Regexp.last_match(0)) }
+      end
 
       def extraction_class = Extraction
 

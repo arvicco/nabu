@@ -92,7 +92,7 @@ A source wears every desk it serves — these 80 answer this desk. Holdings are 
 | `derom` | DÉRom | dictionary | nc | 233 entries |
 | `digiliblt` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CIRCSE CoNLL-U) | texts | attribution | 372 docs / 459,451 passages |
 | `digiliblt-tei` | digilibLT | texts | nc | 19 docs / 2,524 passages |
-| `diplomatarium-norvegicum` | Diplomatarium Norvegicum — the medieval Norwegian charters and letters, volumes I–XXIII | texts | attribution | not yet synchronized |
+| `diplomatarium-norvegicum` | Diplomatarium Norvegicum — the medieval Norwegian charters and letters, volumes I–XXIII | texts | attribution | 18,982 docs / 31,768 passages |
 | `disco` | DISCO — Diachronic Spanish Sonnet Corpus (Ruiz Fabo et al., v5.0) | texts | attribution | 1,215 docs / 4,527 passages |
 | `divinum-officium` | Divinum Officium — the Tridentine Latin Office and Mass (Breviarium and Missale Romanum) | texts | open | 4,003 docs / 26,381 passages |
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis | dictionary | nc | 114,611 entries |
@@ -111,7 +111,7 @@ A source wears every desk it serves — these 80 answer this desk. Holdings are 
 | `htromance-latin` | HTRomance | texts | attribution | 27 docs / 8,812 passages |
 | `htromance-spain` | HTRomance | texts | attribution | 15 docs / 4,499 passages |
 | `iforal` | iForal — Portuguese royal charters (forais) in Latin and Portuguese, 1217–1491, line transcriptions | texts | attribution | 67 docs / 8,009 passages |
-| `it-wikisource` | Italian Wikisource | texts | attribution | 744 docs / 2,936 passages |
+| `it-wikisource` | Italian Wikisource | texts | attribution | 7,096 docs / 81,443 passages |
 | `josephus-latin` | The Latin Josephus | texts | attribution | 35 docs / 3,526 passages |
 | `koenigsfelden` | Königsfelden | texts | attribution | 1,099 docs / 59,414 passages |
 | `littre` | Littré, Dictionnaire de la langue française | dictionary | attribution | 78,483 entries |
@@ -145,7 +145,7 @@ A source wears every desk it serves — these 80 answer this desk. Holdings are 
 | `wiktionary-osp` | Wiktionary Old Spanish | dictionary | attribution | 1,501 entries |
 | `wiktionary-pro` | Wiktionary Old Occitan | dictionary | attribution | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `lat` 332,367 · `cat` 200,466 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 · `osp` 2,700 … and 56 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `lat` 336,134 · `cat` 200,466 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `no` 9,492 · `ita` 8,216 · `oci` 7,530 · `frm` 5,066 … and 60 more (`nabu axis romance` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 2 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 

@@ -932,6 +932,22 @@ module Query
       rebuild!
     end
 
+    # PROIEL's numbered homograph (Cicero, De officiis 1.2: voles, lemma
+    # volo#1 — the real fixture token): the bare lemma reaches the token,
+    # and so does the number as typed.
+    def test_a_numbered_lemma_is_found_by_its_bare_form
+      source = Nabu::Store::Source.create(slug: "proiel", name: "PROIEL", adapter_class: "TestAdapter",
+                                          license_class: "attribution")
+      doc = make_document(urn: "urn:nabu:proiel:cic-off", source: source, title: "De officiis", language: "lat")
+      make_passage(doc, urn: "urn:nabu:proiel:cic-off:1.2", text: "voles", sequence: 0, language: "lat",
+                        tokens: [{ "form" => "voles", "lemma" => "volo#1" }])
+      rebuild!
+
+      %w[volo volo#1].each do |typed|
+        assert_equal %w[urn:nabu:proiel:cic-off:1.2], search(typed).map(&:urn), typed
+      end
+    end
+
     # ReA's joined lemma (Notker's Psalter 40.139.15, the Latin est read
     # as edere or esse — the real catalogue token): each reading reaches
     # the token, and so does the join as typed.

@@ -86,6 +86,22 @@ module Nabu
         settle(runs, finished_at: clock.call, status: "failed", notes: "#{POST_LOAD_FAILURE}#{error.message}")
       end
 
+      # Take back the rebuild replay rows +ids+ a failed or killed run left
+      # closed "failed after the load" or "abandoned" (`nabu rebuild
+      # --resume`): they read running again, their load counts standing,
+      # and close with the resumed run. Returns the rows found.
+      # The rows carry this process's pid, so the dead-row sweep reads
+      # them as live.
+      def self.reopen(ids, pid: Process.pid)
+        rows = Run.where(id: Array(ids), kind: "rebuild").order(:id).all
+        return rows if rows.empty?
+
+        fields = { status: "running", finished_at: nil, notes: nil }
+        fields[:pid] = pid if Run.columns.include?(:pid)
+        Run.where(id: rows.map(&:id)).update(fields)
+        rows.each(&:refresh)
+      end
+
       # The terminal status of a row nobody closed: its process died (killed,
       # crashed, the machine slept through it) and the row stayed "running".
       ABANDONED = "abandoned"

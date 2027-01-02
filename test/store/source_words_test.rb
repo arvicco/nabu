@@ -144,6 +144,46 @@ module Store
                    @catalog[:word_copy_runs].select_map(%i[lo hi source_id primary_source_id passages words])
     end
 
+    # The stamps read the same under any time zone of the reading
+    # process; an offset-carrying stamp of the earlier code reads stale.
+    def test_the_stamps_read_current_under_any_time_zone
+      document(@p, "urn:p:a", ["α"])
+      current = -> { Nabu::Store::SourceWords.current_source_ids(@catalog).include?(@p.id) }
+      with_zone("UTC") do
+        index!
+        build!
+        assert current.call, "built and read under UTC"
+      end
+      with_zone("Europe/Paris") do
+        assert current.call, "built under UTC, read in Paris"
+        build!
+        assert current.call, "built and read in Paris"
+      end
+      with_zone("UTC") { assert current.call, "built in Paris, read under UTC" }
+    end
+
+    # A stamp of the earlier code (Time#to_s, with the writer's offset)
+    # reads current under the zone that wrote it, stale under another.
+    def test_an_earlier_stamp_reads_as_it_did_until_rebuilt
+      document(@p, "urn:p:a", ["α"])
+      with_zone("Europe/Paris") do
+        index!
+        build!
+        at = @catalog[:source_aggregates].where(source_id: @p.id).get(:last_index_refresh_at)
+        @catalog[Nabu::Store::SourceWords::STAMPS_TABLE].where(source_id: @p.id).update(refreshed_at: at.to_s)
+        assert_includes Nabu::Store::SourceWords.current_source_ids(@catalog), @p.id
+      end
+      with_zone("UTC") { refute_includes Nabu::Store::SourceWords.current_source_ids(@catalog), @p.id }
+    end
+
+    def with_zone(zone)
+      original = ENV.fetch("TZ", nil)
+      ENV["TZ"] = zone
+      yield
+    ensure
+      ENV["TZ"] = original
+    end
+
     # A source whose index moved since the build is no longer current.
     def test_a_moved_source_is_no_longer_current
       document(@p, "urn:p:a", ["α"])

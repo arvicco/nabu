@@ -312,7 +312,157 @@ module Store
       Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path,
                                         progress: ->(stage) { stages << stage })
       assert_equal ["same-sentence links", "document dates", "language mix", "date curve", "lemma rollup",
-                    "lemma denominators"], stages
+                    "lemma denominators"], stages.grep_v(/\Alemma rollup: /)
+    end
+
+    # -- the wholesale lemma rollup in pieces ------------------------------------
+
+    # seed, plus a third source of several documents (so a piece can cut
+    # inside a source) and a copy held in two sources (so the count-once
+    # columns differ from the every-copy ones).
+    def seed_pieces
+      seed
+      many = source("manifold")
+      4.times do |index|
+        doc = document(many, "urn:m:doc#{index}")
+        date(doc, 100 * index, (100 * index) + 50)
+        passage(doc, 1, lemmas: %w[hostis urbem et])
+        passage(doc, 2, lemmas: %W[urbem lemma#{index}])
+      end
+      sentence = %w[hostis urbem cepit et incendit]
+      passage(document(@gold, "urn:nabu:proiel:caes-gal"), 1, lemmas: sentence)
+      passage(document(source("ud"), "urn:nabu:ud:greek-proiel:grc_proiel-ud-train"), 1, lemmas: sentence)
+      index!
+    end
+
+    def sorted(table) = @catalog[table].order(*@catalog[table].columns).all
+
+    def with_pieces(rows:, passages:)
+      Nabu::Store::LemmaRollup.piece_rows = rows
+      Nabu::Store::LemmaRollup.piece_passages = passages
+      yield
+    ensure
+      Nabu::Store::LemmaRollup.piece_rows = nil
+      Nabu::Store::LemmaRollup.piece_passages = nil
+    end
+
+    # The rows the one INSERT-SELECT over the whole library wrote before the
+    # build was cut into pieces — the reference every cut must reproduce.
+    def one_statement_rows
+      rollup = Nabu::Store::LemmaRollup
+      @catalog.synchronize do
+        rollup.send(:with_dates, @catalog) do
+          @catalog.run(Sequel.lit("ATTACH DATABASE ? AS #{rollup::FULLTEXT_ALIAS}", @fulltext_path))
+          begin
+            columns = rollup.send(:lemma_columns, @catalog)
+            @catalog.from(rollup.send(:lemma_dataset, @catalog, nil))
+                    .select(*columns).all.map { |row| columns.map { |column| row[column] } }.sort_by(&:inspect)
+          ensure
+            @catalog.run("DETACH DATABASE #{rollup::FULLTEXT_ALIAS}")
+          end
+        end
+      end
+    end
+
+    def rollup_tuples
+      columns = Nabu::Store::LemmaRollup.send(:lemma_columns, @catalog)
+      @catalog[:lemma_rollup].all.map { |row| columns.map { |column| row[column] } }.sort_by(&:inspect)
+    end
+
+    # Cut into one piece per document, into pieces of several whole
+    # sources, or left whole: the same rows as the one statement, count-once
+    # and tokens columns included.
+    def test_every_cut_of_the_lemma_rollup_writes_the_one_statements_rows
+      seed_pieces
+      build! # the same-sentence links the count-once columns read
+      reference = one_statement_rows
+      refute_empty reference
+      assert(reference.any? { |row| row[8] != row[10] }, "the fixture carries a discounted copy")
+      [[1, 1], [1_000, 1_000], [1_000_000, 1_000_000]].each do |rows, passages|
+        with_pieces(rows: rows, passages: passages) { build! }
+        assert_equal reference, rollup_tuples, "pieces of at most #{rows} rows / #{passages} passages"
+      end
+    end
+
+    # Each piece prints one line: which piece of how many, what it read,
+    # the lemma rows read so far against the estimate, the time elapsed.
+    def test_each_piece_of_the_lemma_rollup_prints_a_progress_line
+      seed_pieces
+      lines = []
+      with_pieces(rows: 1, passages: 1) do
+        Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path,
+                                          progress: ->(line) { lines << line })
+      end
+      pieces = lines.grep(/\Alemma rollup: piece /)
+      assert_operator pieces.size, :>=, 7, lines.inspect
+      assert_match(%r{\Alemma rollup: piece 1/#{pieces.size} · proiel \(documents \d+–\d+, part 1 of \d+\) · },
+                   pieces.first)
+      assert_match(/· [\d,]+ lemma rows read of ~[\d,]+ · \d+s elapsed\z/, pieces.last)
+      assert_includes lines, "lemma rollup: swapping the new rows in"
+      read = pieces.last[/· ([\d,]+) lemma rows read/, 1].delete(",").to_i
+      assert_equal @catalog[:lemma_rollup].sum(:occurrences), read
+    end
+
+    # A stop between pieces (a TERM is delivered when a statement returns)
+    # leaves the table exactly as the last build wrote it; the working
+    # tables go with the stop and the index file is detached.
+    def test_a_stop_between_pieces_leaves_the_old_rollup_in_place
+      seed_pieces
+      build!
+      before = sorted(:lemma_rollup)
+      passage(document(@silver, "urn:s:late"), 1, lemmas: %w[novum])
+      index!
+      seen = 0
+      stop = lambda do |line|
+        seen += 1 if line.start_with?("lemma rollup: piece ")
+        raise SignalException, "TERM" if seen == 3
+      end
+      with_pieces(rows: 1, passages: 1) do
+        assert_raises(SignalException) do
+          Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path, progress: stop)
+        end
+      end
+      assert_equal before, sorted(:lemma_rollup)
+      temp = @catalog.fetch("SELECT name FROM sqlite_temp_master WHERE type = 'table'").map(:name)
+      assert_empty temp
+      assert_equal ["main"], @catalog.fetch("PRAGMA database_list").map(:name) - ["temp"]
+    end
+
+    # A source written while the pieces are read (its aggregates row moved:
+    # a sync's load or index refresh) is read again inside the swap's write
+    # window, so the swap never writes rows older than the source's own
+    # refresh.
+    def test_a_source_written_during_the_pieces_is_read_again_at_the_swap
+      seed_pieces
+      @catalog[:source_aggregates].insert(source_id: @silver.id, documents_count: 1, passages_count: 1,
+                                          updated_at: Time.utc(2027, 1, 1))
+      written = false
+      write = lambda do |line|
+        next if written || !line.start_with?("lemma rollup: piece ")
+
+        written = true
+        passage(document(@silver, "urn:s:late"), 1, lemmas: %w[tectum])
+        index!
+        @catalog[:source_aggregates].where(source_id: @silver.id)
+                                    .update(documents_count: 2, passages_count: 2, updated_at: Time.utc(2027, 1, 2))
+      end
+      lines = []
+      with_pieces(rows: 1_000, passages: 1_000) do
+        Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path,
+                                          progress: ->(line) { lines << line.tap { write.call(line) } })
+      end
+      assert_equal 1, @catalog[:lemma_rollup].where(lemma: "tectum", source_id: @silver.id).count
+      assert_includes lines, "lemma rollup: 1 source written during the build read again (silvery)"
+      assert_equal one_statement_rows, rollup_tuples
+    end
+
+    def test_the_input_size_is_the_lemma_index_row_count
+      seed
+      rows = Nabu::Store.connect_fulltext(@fulltext_path).then do |fulltext|
+        fulltext[:passage_lemmas].count.tap { fulltext.disconnect }
+      end
+      assert_equal rows, Nabu::Store::LemmaRollup.input_rows(@catalog, @fulltext_path)
+      assert_nil Nabu::Store::LemmaRollup.input_rows(@catalog, File.join(@dir, "absent.sqlite3"))
     end
 
     def test_refresh_source_matches_the_wholesale_build

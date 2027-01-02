@@ -1200,6 +1200,9 @@ class PosturesTest < Minitest::Test
     # middle-turkic leaves pending for its middle-turkic-karaim-variety rule
     # (machine-postured; the kdr:mid stage and the kdr/east, kdr/nw, kdr/sw
     # varieties are minted): 4→3, 558→557.
-    assert_equal({ "dates" => 85, "codemap" => 126, "identity" => 343, "pending" => 3 }, by_posture)
+    # The Danish and Hindustani nabu-lects mints reach canonical: diplomatarium-norvegicum
+    # leaves pending for dates (da:early now banded, its da letters stage by date) 85→86,
+    # platts leaves pending for codemap (urd → ur) 126→127: pending 3→1.
+    assert_equal({ "dates" => 86, "codemap" => 127, "identity" => 343, "pending" => 1 }, by_posture)
   end
 end

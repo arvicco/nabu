@@ -227,11 +227,19 @@ module Nabu
   # validated byte-verbatim exactly as Passage text is; headword_folded is
   # a SEARCH form and keeps the NFC contract for every language — the
   # exemption never widens to the lookup key.
+  #
+  # The per-SOURCE exemption (Normalize::NFC_EXEMPT_SOURCES) reaches an
+  # entry the same way: an entry carries no URN naming its source, so the
+  # parser of an exempt source names it (+source:+, its slug — not a
+  # member, never stored; .with keeps it). Only the display text is
+  # verbatim: senses, reflexes and cross-references are the parser's
+  # readings of the entry and keep the NFC contract, as the key does.
   DictionaryEntry = Data.define(:entry_id, :key_raw, :language, :headword,
                                 :headword_folded, :gloss, :body, :citations, :reflexes, :crossrefs,
                                 :annotations, :senses) do
     def initialize(entry_id:, key_raw:, language:, headword:, headword_folded:, body:,
-                   gloss: nil, citations: [], reflexes: [], crossrefs: [], annotations: {}, senses: [])
+                   gloss: nil, citations: [], reflexes: [], crossrefs: [], annotations: {}, senses: [],
+                   source: nil)
       unless citations.is_a?(Array) && citations.all?(Nabu::DictionaryCitation)
         raise ValidationError, "citations must be an Array of Nabu::DictionaryCitation"
       end
@@ -249,7 +257,8 @@ module Nabu
       end
 
       language = Model::Validation.language!(language)
-      display_text = if Normalize.nfc_exempt?(language)
+      @source = source
+      display_text = if Normalize.nfc_exempt?(language) || Normalize.nfc_exempt_source?(source)
                        Model::Validation.method(:verbatim_text!)
                      else
                        Model::Validation.method(:nfc_text!)
@@ -269,6 +278,13 @@ module Nabu
         senses: senses.freeze
       )
     end
+
+    # The source slug the parser named (+source:+), or nil.
+    attr_reader :source
+
+    # Data#with re-validates through #initialize: the source rides along,
+    # so a verbatim entry stays valid when a field is replaced.
+    def with(**changes) = self.class.new(**to_h, senses: senses, **changes, source: @source)
 
     # Absent when not held: an entry without senses serialises exactly as
     # before senses existed (no empty key).

@@ -30,7 +30,7 @@ What each command does and its exit contract:
   against the catalog. Read-only, no network. **Exit 0** clean; **exit 1** on any
   mismatch / missing / unparseable document, with the offending URNs listed.
 - **`nabu enable <axis|source…>` / `nabu disable <…>`** — the local enablement
-  config (`local/config/profile.yml`, P44-r3b/P71). `enable` adds axes/sources to the set
+  config (`local/config/profile.yml`). `enable` adds axes/sources to the set
   active on this box; that set governs BOTH what `sync` acquires AND the default
   row set of `list` / `status` / `health` and the MCP `nabu_status` sources
   array. Enabling a grant-gated (`availability: blocked`) source by slug runs
@@ -77,7 +77,7 @@ What each command does and its exit contract:
   *moved*/*behind*/*license changed* are reported but stay exit 0. (ORACC's
   standalone `metadata.json` currently serves an empty body over HTTP, so its
   license row reads *unchecked* until upstream serves it — the drift check via
-  the zip `Last-Modified` is unaffected.) Drift vocabulary (P15-7): *current* /
+  the zip `Last-Modified` is unaffected.) Drift vocabulary: *current* /
   *behind* / *unpinned* (synced before the pins ledger existed — see backfill
   below) / *never-synced* (genuinely untouched: no pin, no run, no canonical
   tree) / *frozen* (a frozen-policy source — no drift is expected, matching
@@ -87,7 +87,7 @@ What each command does and its exit contract:
   `nabu status` (below) — so between probe runs you can still see, offline,
   whether an upstream had moved.
 
-  **`license_watch` (P16-5):** a source with `license_watch: <url>` in
+  **`license_watch`:** a source with `license_watch: <url>` in
   `config/sources/` has its license checked against THAT url instead of
   the strategy default — the escape hatch for upstreams whose terms live in
   a README or a repository record page (kielipankki `README.txt`, clarin.si
@@ -97,13 +97,13 @@ What each command does and its exit contract:
   sha256-hashes the body, and compares against a baseline on a ledger pin
   keyed by the watched url: first sight records it (*baseline recorded*), a
   match reads *license: ok*, a mismatch reads *license: CHANGED* naming the
-  url. A fetch failure reads unchecked (silent per the P16-0 rule), never an
+  url. A fetch failure reads unchecked (silent per the 2026-07-13 rule), never an
   error. Candidate urls for the currently-unwatchable sources sit as
   comments in `sources.yml`; flipping one on is an OWNER decision (verify
   the url serves the terms directly first). Non-configured sources are
   untouched.
 - **`nabu health --backfill-pins`** — one-shot pin recovery, **no network**.
-  Sources fetched before the pins ledger existed (P7) have a canonical clone
+  Sources fetched before the pins ledger existed have a canonical clone
   but no ledger pin, so drift reads *unpinned*. This records the pin from what
   is already on disk: for a git source, `git -C canonical/<slug> rev-parse
   HEAD`; for a non-git ZipFetch/FileFetch source, the `sha256` in its
@@ -113,7 +113,7 @@ What each command does and its exit contract:
   *current* / *behind* against a real pin instead of *unpinned* — or you can
   just let the next `nabu sync` record the pin.
 - **`nabu status`** — per-source row: on/off, sync policy, an **`up=` upstream
-  column** (P14-12), live doc/passage (or dictionary-entry) counts, and the last
+  column**, live doc/passage (or dictionary-entry) counts, and the last
   run. The `up=` column is read from the probe cache, never a live network call:
   - `up=ok(2d)` — current as of a probe 2 days ago (quiet; the age is always shown);
   - `up=BEHIND(2d)` — upstream moved past our sync pin (**loud** — a sync is due);
@@ -140,7 +140,7 @@ What each command does and its exit contract:
 - **`nabu backup`** — file-level rsync of the permanent set — canonical/
   (attic included), config/, local/ (shelves, instance config, the history
   ledger), and `.docs/` (owner ruling 2026-08-11) — to a mounted external volume. **Nothing
-  under db/ ever ships**: `nabu rebuild` re-derives it (the P77-r12
+  under db/ ever ships**: `nabu rebuild` re-derives it (the backup
   contract, §9). The semantic vectors, which no rebuild makes, live in
   local/ (`local/vectors.sqlite3`) and ride the local/ section; a box
   still holding the old `db/vectors.sqlite3` has it moved home first (a
@@ -150,14 +150,14 @@ What each command does and its exit contract:
   `nabu backup --status` reads the record. **Exit 1** if the target volume is
   not mounted (the mount-point guard, §9), the volume lacks room, any rsync
   section fails, the copy does not verify, or the
-  ledger still sits at the pre-P71 db/ home (run `nabu migrate-local`). Full
+  ledger still sits at the pre-2026-08-11 db/ home (run `nabu migrate-local`). Full
   detail — the external-volume workflow, the guard, restore, the drill — is §9;
   moving the library to another machine on a carried drive is §9b.
 
 ### What `nabu sync <source>` actually does
 
 One sync is four steps, in order, each honest about what it touched —
-and since P78-r1/r2/r3 every long stage NARRATES: the run opens with
+and since 2026-08-19 every long stage NARRATES: the run opens with
 `<slug>: last sync took 5m48s` (from the ledger's runs history), each
 multi-second stage announces with the estimate its last run earned
 (`~6m (last run 5m48s over 1,234,567 rows)`, scaled when the row count
@@ -183,7 +183,7 @@ source's **second** sync — the price of never guessing:
    records, owner notes — and a reference-bearing shelf re-derives its
    reference edges into the links journal. (The date/place axes and the
    facet table regenerate at `nabu rebuild`.)
-4. **Index maintenance — incremental per source (P26-5).** The sync
+4. **Index maintenance — incremental per source.** The sync
    refreshes only THIS source's slice of the fulltext index: its rows
    are deleted from the search/lemma/trigram tables and re-inserted from
    the catalog (so a document withdrawn upstream leaves the index here),
@@ -229,7 +229,7 @@ source's canonical tree first (a deliberate refetch-from-zero),
 (scripted syncs of grant-gated sources), and `--force` overrides the
 mass-deletion breaker — after you have READ what it would withdraw.
 
-Since P78-r4 a zip source survives hostile member names: when `unzip`
+Since 2026-08-19 a zip source survives hostile member names: when `unzip`
 dies on a member whose filename bytes the filesystem cannot hold (a
 live case: a CP949-named stray in an upstream dump), the fetch falls
 back to the in-process zip reader, lands every extractable member
@@ -276,7 +276,7 @@ grant-acknowledged. Note what is NOT in that list doing double duty:
 a module is excluded **by kind** (it mints no catalog rows and its
 derived features re-run at rebuild), never by keeping `wired` false —
 the retired "PERMANENTLY false for modules" convention conflated
-channel verification with cadence and is gone (P77-r20). A module
+channel verification with cadence and is gone. A module
 whose first fetch landed is `wired: true` like any other verified
 channel; you sync it by name only when its upstream versions (rare —
 most instrument upstreams are frozen deposits), and its derived edges
@@ -589,7 +589,7 @@ still the dry run's (`nabu rebuild --incremental --dry-run`).
 
 `rebuild --incremental --dry-run` showing every source dirty right after
 pulling a code change that only reworked how `Nabu::DerivationFingerprint`
-*spells* its digests (P39-1's language-scoped fold tokens were exactly this)
+*spells* its digests (the language-scoped fold tokens of 2026-07-22 were exactly this)
 does not mean the corpus needs re-deriving — the stored stamps are just
 written in the old spelling. **Owner-only** escape hatch:
 
@@ -857,7 +857,7 @@ the cost of their own passages.
 
 ---
 
-## 9. Backup & the restore drill (P7-2)
+## 9. Backup & the restore drill
 
 The attic (architecture §8) protects the corpus against *upstream* deletion.
 It does **nothing** for *local* disk loss — a dead SSD takes canonical/, the
@@ -868,20 +868,20 @@ disk that a bare `rsync` (or Finder drag) could restore. (Moving a
 working library to another machine is a different job with its own
 commands: §9b.)
 
-### What gets backed up (the P71 three-folder contract)
+### What gets backed up (the three-folder contract)
 
 | Section | Source | Why it is in the set |
 |---|---|---|
 | `canonical/` | the universal asset | The fetched corpus — **including every `.attic/`** |
 | `config/` | the project definition | Registries, rules, postures — what the corpus *is* |
-| `local/` | THE INSTANCE | Owner shelves (`local/shelves/` — language, library, source, notes, lemmas, places), instance config (`local/config/` — rulings, grants, run requests, profile, settings), the ledger (`local/history.sqlite3` — the **only** copy of runs/pins/baselines/revisions/probes, the grant/creep historical mirrors, the `stage_timings` ETA history, P78-r1, and the backup record itself), the semantic vectors (`local/vectors.sqlite3`), the mined link layers (`local/mined-links.sqlite3`), the silver lemma cache, the reuse postings, run cards, standing proofs, crawl state. Every run names each of these homes with its size (`Backup::InstanceHomes`) |
+| `local/` | THE INSTANCE | Owner shelves (`local/shelves/` — language, library, source, notes, lemmas, places), instance config (`local/config/` — rulings, grants, run requests, profile, settings), the ledger (`local/history.sqlite3` — the **only** copy of runs/pins/baselines/revisions/probes, the grant/creep historical mirrors, the `stage_timings` ETA history, 2026-08-19, and the backup record itself), the semantic vectors (`local/vectors.sqlite3`), the mined link layers (`local/mined-links.sqlite3`), the silver lemma cache, the reuse postings, run cards, standing proofs, crawl state. Every run names each of these homes with its size (`Backup::InstanceHomes`) |
 | `.docs/` | the steering record | Owner working material with no other copy (owner ruling 2026-08-11) — non-contract, backed up by default |
 
 **Nothing under `db/` is ever backed up** (owner ruling 2026-08-16, closing the
 derived-db "convenience tier"): every derived store re-mints via `nabu rebuild` from
 the three folders. The tier existed as a restore-time shortcut and hauled
 ~120 GB of derived db into every backup and every drill workspace — the cost
-that drained the boot disk on 2026-08-15. A pre-P71 box whose ledger still sits
+that drained the boot disk on 2026-08-15. A pre-2026-08-11 box whose ledger still sits
 at `db/history.sqlite3` (non-derivable history, no other copy) is **refused up
 front** — silently omitting the only copy would be the disaster — and told to
 `nabu migrate-local` first: the ledger is a local artifact and rides inside the
@@ -894,7 +894,7 @@ the documents that exist **nowhere else** (upstream scrapped them; the clone is
 `--depth 1`). File-level rsync copies the attic for free. So: file-level, or the
 backup is a lie.
 
-**WAL sidecars (P17-7).** The ledger runs `journal_mode=WAL` (architecture §5),
+**WAL sidecars.** The ledger runs `journal_mode=WAL` (architecture §5),
 so while a connection is open a `history.sqlite3-wal` beside it holds recently
 committed transactions the main file does not yet contain (plus a `-shm`
 index). The `local/` **directory copy** carries live sidecars for free, and
@@ -970,7 +970,7 @@ rebuild's own preflight (§9a) already blocks on a disk shortfall.
 
 The destination is a path **under a mounted external volume**, wired in
 the instance overlay `local/config/settings.yml` (box-specific values
-never live in the repo — P71):
+never live in the repo):
 
 ```yaml
 backup:
@@ -1117,8 +1117,8 @@ counts against the source of truth (the live catalog). It only **reads** the
 live corpus — backup is read-only on its sources — and writes exclusively under
 a tmp workspace, so it is safe to run against the live install any time.
 
-**Every drill is the derivability law's proof (P71-8; sole mode since
-P77-r12 — the backup carries no `db/` to restore).** The restore is exactly the
+**Every drill is the derivability law's proof (sole mode since
+2026-08-18 — the backup carries no `db/` to restore).** The restore is exactly the
 three permanent folders; the rebuild re-mints every derived store from scratch;
 and the report asserts the law oracles: the re-derived lect journal and
 re-mined links match the live instruments, and the grant/creep gates answer
@@ -1143,7 +1143,7 @@ A non-zero exit (`NOT RESTORABLE`) means the backup would not restore cleanly �
 investigate before trusting it. Run the drill after any change to the backup set,
 the loader, or the rebuild path.
 
-**Harness discipline (P77-r12/r14, after the 2026-08-15 boot-disk drain).** The
+**Harness discipline (after the 2026-08-15 boot-disk drain).** The
 drill's footprint is ~2× the permanent folders plus a rebuilt `db/` — a space
 guard measures that against the workspace volume and refuses up front, with the
 numbers (naming any leftover drill workspaces it finds), before a byte lands. A
@@ -1152,7 +1152,7 @@ run); a designed refusal prints its message plainly, never a crash banner.
 Every run logs to its own timestamped file under `~/Library/Logs/nabu/` (no
 shell redirect needed; two same-day runs can never clobber each other's
 evidence), and prints both the log and workspace paths first. **The drill
-cleans its own mess (P77-r14):** at run start it sweeps every prior
+cleans its own mess:** at run start it sweeps every prior
 `nabu-drill*` workspace — the small evidence files are salvaged to
 `~/Library/Logs/nabu/salvage-<workspace>/`, the ~290 GB bulk dies. A **crash**
 removes the workspace — an aborted run proves nothing and keeps nothing; the
@@ -1265,12 +1265,12 @@ owner-fired. Three commands, in order, each with what to expect:
    clarify, translations, token-gloss, annotations, gloss-lines and
    meaning lanes). The same lines name the incremental rebuild's whole
    index re-derive; a sync's first build of the index stays one line.
-   **The silver lemmas are the run's last stages.** The indexer only
+   **The silver lemmas are the first of the run's last stages.** The indexer only
    announces the local-lemmas shelf (`silver lemmas: shelf present, NOT
    projected …`); the line right after it says the rebuild projects the
    shelf itself (`note silver lemmas: this rebuild projects the shelf
    itself once the index and the lemma rollups are built — lat, syc,
-   xct`). After the lemma rollups and every other stage, each language
+   xct`). After the lemma rollups and the links stage, each language
    on the shelf is a stage of its own (`stage silver lemmas lat —
    projecting the local-lemmas shelf into the index`), run through the
    pass `nabu lemma-enrich LANG --index-only` runs: the shelf
@@ -1299,10 +1299,51 @@ owner-fired. Three commands, in order, each with what to expect:
      disk shortfall. Stop the writer, or free the space, and re-run step 2.
    - A run that dies (crash, kill, power) leaves its ledger row open:
      `nabu status` / `nabu index doctor` print the `⚠ rebuild … never
-     completed` line and the log's last line says so. There is no resume —
-     the rebuild is drop-first, so re-running step 2 starts clean.
+     completed` line and the log's last line says so. Every stage that
+     returned is recorded on the run's row (`done_stages`). A run that
+     stopped AFTER its loads reads `⚠ rebuild (full) started … stopped
+     in <stage> (<reason>); every stage before it is built — nabu rebuild
+     --resume runs the rest`: `bin/nabu rebuild --resume` drops nothing,
+     skips the stages already done (the fulltext index is rebuilt only
+     when its own stage never returned), reopens the replays' run rows
+     and completes the same run row. The log's last line lists the
+     stages a resume would run (`… runs the rest: verify, backup only`);
+     a failed verification names each failed check just above it. A
+     resume is judged by the content of the derivation code (every file
+     the stamps digest, committed or not — its digest is recorded when the
+     run starts), not by the commit: a fix outside the digest (the tail,
+     the command, documentation) resumes, with one line `resuming on
+     changed code outside the digest: N file(s)`; a change inside it
+     refuses (`put it back to resume, or run nabu rebuild to build on the
+     new code`). A run that stopped during its loads is refused too —
+     re-running step 2 (drop-first) starts clean. The plan prices the
+     verify stage from the last rebuild's own verify stage, and says so;
+     before any rebuild has run it, it is unpriced and says why.
 
-3. **Prove it landed.**
+   **The run's last stages** (in the priced plan, in this order, after
+   the links stage): one stage per lane of the lemma shelf (above); `form
+   tables` (define's form tables, fresh lanes kept, and the lemma form
+   index); `analyze` (the planner statistics, after the projection);
+   `lects wal checkpoint`; `replay findings` (older replays' quarantines
+   named from the catalogue's journal); `embed census` (the per-source
+   vector coverage — the vectors outlive the rebuild, the count does
+   not); `library state`; `verify` (step 3, run by the rebuild itself:
+   its lines land in the log, its one-line verdict on the run's row and
+   in the COMPLETED line; a FAIL fails the run and `--resume` repeats
+   only the verification); `backup` (`nabu backup` to the configured
+   `backup: target:`; with no target, or the volume not mounted, one
+   line says so, nothing is measured or copied and the run stands —
+   `nabu status` keeps its overdue line). The plan says which of these
+   applies on the backup's own line: `no backup target configured — one
+   line, costs nothing`, `the backup volume is not mounted — one line,
+   costs nothing`, or `first copy, unpriced` on a box whose backup has
+   never run (a first copy of canonical/ can take hours). The log's last line then reads `rebuild COMPLETED — … verified:
+   N pass, … — nothing is left to run`. Every `rake builders:` task's work
+   is one of the run's stages (the suite pins the list), so no builder
+   is run by hand after a full rebuild.
+
+3. **Prove it landed** — done by the rebuild itself as its `verify`
+   stage; by hand, when wanted:
    `bundle exec rake rebuild:verify`
    EXPECT: one labeled line per check and
    `SUMMARY rebuild:verify — 10 pass, 0 warn, 0 fail, 0 skip in <elapsed>`; exit 0.
@@ -1369,9 +1410,28 @@ owner-fired. Three commands, in order, each with what to expect:
    and untracked, keyed relative to `canonical/` — the same memos
    `rebuild --incremental --dry-run` refreshes).
 
-Afterwards, outside the proof: `bundle exec rake aggregates:embed_census`
-re-fills the per-source vector coverage (it reads NULL after a rebuild —
-vectors outlive rebuilds and are censused explicitly).
+The per-source vector coverage (`bundle exec rake aggregates:embed_census`)
+is re-filled by the rebuild's `embed census` stage; the task stays for a
+census between rebuilds (after an embedding campaign).
+
+**After syncs.** A sync refreshes its own source's lemma rollup and
+century words, and a sync whose load changed anything ends by
+refreshing the prepared tables that cost seconds (the findspot texts,
+the tier runs, the lemma totals; a failure is one warning, never a
+failed sync). The costly ones — the passage strata (about 15 minutes),
+the century terms — stay marked behind for that source (readers read it
+live, slower), and `nabu status` and `nabu health` print one line naming
+each with its count of sources and `rake builders:behind`. `bundle exec rake
+builders:behind` names every prepared reader table behind the library —
+passage strata, century words and century terms, tier runs, findspot
+texts, form tables — with what it lags, and refreshes exactly those;
+`builders:behind[report]` only names them. The century terms are stamped
+with each source's century words, so whenever either is behind both are
+re-counted, the words first, and a line after the refresh says whether
+the terms now answer for every source. The form tables are behind when
+their own test reads a lane stale or unbuilt (a shared fold code change,
+a new source file); until they are rebuilt `define` builds its form
+index in memory on every call.
 
 **Full or incremental.** The full rebuild above is the reference: it
 drops the catalog and the fulltext family and replays every source.
@@ -1399,28 +1459,40 @@ and names them. Only a shortfall before the margin refuses.
 **Readers pinning the old files.** The usual holders are the library's
 own reader servers, `nabu server` and `nabu mcp`, which keep the catalog
 and the fulltext files open for as long as they run. When they are why
-the disk is short, the refusal says so in its verdict and gives the one
-command that frees it (one line, wrapped here):
+the disk is short, the rebuild stops them itself; under `--keep-readers`
+(and in a dry run) it refuses instead, saying so in its verdict (one
+line, wrapped here):
 
 ```
 verdict: BLOCKED — disk: the fresh build needs ≈ 297.5 GB (what it replaces) but only
 163.8 GB is available at the drop — 136.9 GB of the dropped files stay pinned by
 pid 4683 (`nabu mcp`, holds 136.9 GB) and pid 23722 (`nabu server --port 8790`,
 holds 136.9 GB); with them stopped 300.7 GB is available at the drop:
-run `nabu rebuild --stop-readers`
+a plain `nabu rebuild` stops them itself and starts the servers again at
+its end (--keep-readers refuses instead)
 ```
 
-`bin/nabu rebuild --stop-readers` sends each of those readers one TERM,
-waits up to 20 seconds for it to exit, reads the preflight again and
-runs on that reading. At a terminal, a plain `bin/nabu rebuild` asks
-the same question once and takes a single key (`y` stops them; any other
-key refuses as before); a piped or scheduled run never asks. Only
+A plain `bin/nabu rebuild` first reads each reader's command line,
+working directory and listening port, then sends each one TERM, waits
+up to 20 seconds for it to exit, reads the preflight again and runs on
+that reading. Its last act — after a completed run, and after a failed
+or interrupted one — starts each `nabu server` (and each `nabu mcp
+--http`) again, detached, on the port it had, without opening a browser
+(one line each: ``restarted `bin/nabu server` (was pid 23722, now pid …)
+— http://127.0.0.1:8790/``; its output goes to `readers-restarted.log`
+beside the run log). After an unfinished run one line says what the
+restarted readers serve (`the rebuilt catalogue and index` or `a partial
+catalogue and index`, and the stage the run stopped in). A stdio `nabu
+mcp` is its client's to start: it is named as coming back at the
+client's next call. A server that cannot be started is one plain line
+and never fails the rebuild. `--keep-readers` stops nothing and refuses
+as before (the old `--stop-readers` is still accepted and changes
+nothing). Only
 processes whose command line is `nabu server` or `nabu mcp` are ever
 stopped, and only when stopping them alone clears the run (no writer
 blocks it, and no other process still pins the files). Any other holder
 is named with a plain `kill PID…` as the remedy and is never signalled
-by the rebuild. Restart the readers after the rebuild; until then they
-would serve the deleted files.
+by the rebuild.
 
 **The optional safety net.** `bundle exec rake "db:snapshot[/path/to/empty/dir]"`
 before step 2 keeps a VACUUM INTO copy of the derived dbs (it costs their
@@ -1612,7 +1684,7 @@ bin/nabu reconstruct receive
 
 ---
 
-## 10. Reads during a sync/rebuild (WAL, P17-7)
+## 10. Reads during a sync/rebuild (WAL)
 
 Reading the corpus while a sync, rebuild, or batch producer writes is
 **supported and safe**. Every nabu SQLite file runs `journal_mode=WAL`
@@ -1657,12 +1729,12 @@ Ground rules:
   them. Never delete or separate a `-wal` from its db by hand — backup handles
   the pair (§9).
 
-### Query-planner hygiene — the post-load ANALYZE (P42-4)
+### Query-planner hygiene — the post-load ANALYZE
 
 The live catalog had **never been ANALYZEd** (found 2026-07-20): SQLite's
 planner was picking index-vs-scan strategies off its hard-coded default row
 estimates rather than the real distribution of a 62.8M-passage corpus. Since
-P42-4 every write path refreshes `sqlite_stat1` so the planner works from
+2026-07-23 every write path refreshes `sqlite_stat1` so the planner works from
 truth:
 
 - **`nabu rebuild`** (full) always ANALYZEs the fresh catalog **and** the
@@ -1700,7 +1772,7 @@ FTS5 virtual tables run their own MATCH strategy and gain little from ANALYZE,
 but the bounded pass over them is cheap and harmless.) So the ruling is
 **yes** — analyze the index db alongside the catalog.
 
-### The join-free probe pattern (P41-r2/P42-1)
+### The join-free probe pattern
 
 A refreshed planner is only half the job; the query has to give it a shape it
 can walk. The measured lesson: **probing through a join defeats an index
@@ -1711,11 +1783,11 @@ join-free**: reduce the constraint to an **id-set** first (the candidate
 `document_id`s for a source, prefiltered `withdrawn: false`), then filter the
 big table by set membership on its own indexed column, and re-apply full
 visibility at render. `Query::Random` (the `--random` sampler) and the
-`ReflexViews`/`LemmaFrequencies` closures (P42-1, which read the indexed
+`ReflexViews`/`LemmaFrequencies` closures (which read the indexed
 `passage_lemmas` slice directly rather than re-aggregating per query) are the
 worked instances.
 
-## 11. The postcondition checker & the post-sync review hook (P18-7)
+## 11. The postcondition checker & the post-sync review hook
 
 Every silent failure this section exists for actually happened: a rebuild
 crash left a half-loaded catalog nobody surfaced; a failed Coptic sync left
@@ -1793,7 +1865,7 @@ deliberate choice: syncs in this library are owner-fired, and the visible
 `--review CMD` keeps the subprocess boundary explicit with no standing config
 to rot.
 
-## 12. The release rail (P19-3)
+## 12. The release rail
 
 Releases are cut by the owner (or the orchestrator at an owner-approved
 gate); contributors never tag. The rail exists so a tagged version is
@@ -2030,7 +2102,7 @@ push. The suite (`test/site/axis_pages_test.rb`,
 registry, so this is a green-gate precondition, not a
 discretionary step.
 
-## 13. Ingesting your own material (P19-5)
+## 13. Ingesting your own material
 
 `nabu ingest FILE... [--collection NAME]` is the front door for local
 acquisitions — scanned grammars, offprints, notes — onto the
@@ -2042,7 +2114,7 @@ put), derives metadata candidates mechanically (PDF Info metadata and a
 first-page text sample via mutool where installed, filename heuristics
 otherwise), has you confirm them, appends one entry to the collection's
 `manifest.yml`, then runs the shelf's ordinary sync and prints the minted
-urns plus a `try:` epilogue. Arguments may also be http(s) urls (P20-0):
+urns plus a `try:` epilogue. Arguments may also be http(s) urls:
 the file is downloaded first (redirects followed — archive.org's mirror
 hop included) and then treated exactly like a local file, with the url
 you gave recorded in the entry's `source_url:` lane; a failed download
@@ -2065,7 +2137,7 @@ Operational notes:
   `research_private` (MCP-excluded, never served, never redistributed).
   Silence in the manifest MEANS that class; pass `--license-class open`
   (or answer the prompt) only for genuinely open items.
-- **Atomic, all-or-nothing (P20-1).** Everything fallible — downloads,
+- **Atomic, all-or-nothing.** Everything fallible — downloads,
   existence and no-executables checks (mode `+x` is refused; shelf
   material never runs), categorization, and validation of every field
   against the manifest's own rules (language tags included) — happens
@@ -2084,7 +2156,7 @@ Operational notes:
   and syncs the dossier shelf — a scaffold, not an editor; edit
   `local/shelves/local-language/<code>.md` directly afterwards and re-sync.
 
-## 14. Annotating the corpus (P24-1)
+## 14. Annotating the corpus
 
 `nabu note URN [TEXT]` is the owner's annotation lane — scholia of one's
 own, keyed by ANY urn the corpus knows (a document, a passage, a range, a
@@ -2121,7 +2193,7 @@ Operational notes:
   naming file + entry; the gateway refuses to append into one until it is
   fixed.
 
-## 15. Source dossiers — the local-source shelf (P24-0)
+## 15. Source dossiers — the local-source shelf
 
 One Markdown dossier per REGISTERED SOURCE under `local/shelves/local-source/`
 (architecture §16, shelf three): the shelf's `description` (1–3 sentences,
@@ -2153,7 +2225,7 @@ The workflow:
    1 lists the findings; the fixes are the seed command, a description
    edit, or a library.md row.
 
-## 16. Terminal display — mark policies & the `--display` modes (P27-0)
+## 16. Terminal display — mark policies & the `--display` modes
 
 The full reference is **[docs/display.md](display.md)** (what nabu strips
 and why, plus the terminal-side setup — iTerm2's RTL toggle, fonts — that no
@@ -2175,19 +2247,19 @@ CLI can do for you). The operating summary:
   defines (consonantal Hebrew). Any applied transform is announced in a
   one-line footer (`display: cantillation stripped (--display full shows
   all marks)`); silence means the bytes are untouched.
-- **Edition-level reading** (P27-1): `--display reading` additionally
+- **Edition-level reading**: `--display reading` additionally
   simplifies per-SOURCE editorial apparatus on the `show` family —
   `sources:` in `config/display.yml` (Leiden `[…]` lacunae → `…`, SBLGNT
   apparatus sigla stripped, oshb ketiv/qere via `qere_display:
   qere|ketiv|both`) — and `--display diplomatic` shows the edition marks
   byte-honest; see docs/display.md §1a.
 
-- **P27-2 additions**: `--display translit` romanizes (san→IAST,
+- **2026-07-18 additions**: `--display translit` romanizes (san→IAST,
   hbo/arc→SBL-style, chu/orv/bul→scholarly Latin); `--display mono` =
   default without per-token language coloring (`nabu show` colors
   code-switched tokens by their stored `lang` tag on a TTY; `NO_COLOR`
   honored); `pgl` letter-spaces Ogham with U+1680. Search-side, the
   cross-script fold (conventions §9) makes `धर्मन्`≡`dharman` and
-  `vъsta`≡`въста` ONE query — **an index built before P27-2 misses
+  `vъsta`≡`въста` ONE query — **an index built before 2026-07-18 misses
   cross-script hits until one `nabu rebuild` (or per-source resyncs of
   the san/chu/orv/bul shelves) re-derives it.**

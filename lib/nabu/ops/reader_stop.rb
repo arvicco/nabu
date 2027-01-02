@@ -31,7 +31,96 @@ module Nabu
         def all_stopped? = survivors.empty? && refused.empty?
       end
 
+      # A stopped reader as it must be started again: +argv+ (its command
+      # line, word by word, with the port it listened on pinned and the
+      # browser left closed), +cwd+ (its working directory), +kind+
+      # (:server — `nabu server`, `nabu mcp --http` — restarted by the
+      # rebuild; :client_mcp — a stdio `nabu mcp` its client spawned,
+      # which comes back at the client's next call), +address+ (what it
+      # served, nil when unknown). The restart inherits the rebuild's own
+      # environment: the same user, checkout and settings file.
+      Reader = Data.define(:pid, :argv, :cwd, :kind, :address)
+
+      SERVER = %r{(?:\A|[\s/])nabu\s+server\b}
+      HTTP_MCP = %r{(?:\A|[\s/])nabu\s+mcp\b.*--http\b}
+
       module_function
+
+      # Read each reader's command line, working directory and listening
+      # port BEFORE it is stopped. The probes are seams (the real ones
+      # read `ps` and `lsof`); a reader whose command line cannot be read
+      # is left out (it is stopped, and reported not restartable).
+      def capture(pids, args: method(:ps_args), cwd: method(:lsof_cwd), port: method(:lsof_port))
+        pids.filter_map do |pid|
+          line = args.call(pid).to_s.strip
+          next if line.empty?
+
+          kind = line.match?(SERVER) || line.match?(HTTP_MCP) ? :server : :client_mcp
+          listening = port.call(pid)
+          argv = restart_argv(line.split(/\s+/), listening, server: line.match?(SERVER))
+          host = line[/--bind[= ](\S+)/, 1] || "127.0.0.1"
+          Reader.new(pid: pid, argv: argv, cwd: cwd.call(pid), kind: kind,
+                     address: listening && "http://#{host}:#{listening}/")
+        end
+      end
+
+      # The words to start it again: the port it had pinned (a server that
+      # picked a free one gets the same back), and `nabu server` without
+      # opening a browser.
+      def restart_argv(words, port, server:)
+        argv = words.dup
+        argv += ["--port", port.to_s] if port && argv.none? { |word| word.start_with?("--port") }
+        argv << "--no-browser" if server && !argv.include?("--no-browser")
+        argv
+      end
+
+      # Start every stopped :server reader again, detached (its own
+      # process group, its output to +log+), and say one line each; a
+      # client-spawned `nabu mcp` is named as coming back by itself. Never
+      # raises: a reader that cannot be started is one plain line.
+      def restart!(readers, log:, spawn: method(:spawn_detached))
+        readers.map do |reader|
+          if reader.kind == :client_mcp
+            next "pid #{reader.pid} (`nabu mcp`, started by its client) — not restarted: it comes back at " \
+                 "the client's next call"
+          end
+
+          pid = spawn.call(reader.argv, reader.cwd, log)
+          "restarted `#{reader.argv.drop_while { |word| !word.end_with?('nabu') }.first(2).join(' ')}` " \
+            "(was pid #{reader.pid}, now pid #{pid})#{" — #{reader.address}" if reader.address}"
+        rescue SystemCallError, ArgumentError => e
+          "could not restart pid #{reader.pid} (`#{reader.argv.join(' ')}`): #{e.message} — start it by hand"
+        end
+      end
+
+      def spawn_detached(argv, cwd, log)
+        pid = Process.spawn(*argv, chdir: cwd || Dir.pwd, pgroup: true, in: File::NULL,
+                                   out: [log, "a"], err: [log, "a"])
+        Process.detach(pid)
+        pid
+      end
+
+      def ps_args(pid)
+        Shell.run("ps", "-o", "args=", "-p", pid.to_s).strip
+      rescue Shell::Error
+        nil
+      end
+
+      def lsof_cwd(pid)
+        Shell.run("lsof", "-a", "-p", pid.to_s, "-d", "cwd", "-Fn").lines.find { |l| l.start_with?("n") }&.then do |l|
+          l[1..].strip
+        end
+      rescue Shell::Error
+        nil
+      end
+
+      def lsof_port(pid)
+        line = Shell.run("lsof", "-a", "-p", pid.to_s, "-iTCP", "-sTCP:LISTEN", "-P", "-n", "-Fn")
+                    .lines.find { |l| l.start_with?("n") }
+        line && line[/:(\d+)\s*\z/, 1]&.to_i
+      rescue Shell::Error
+        nil
+      end
 
       def stop!(pids, kill: Process.method(:kill), alive: ProcessProbe.method(:alive?),
                 sleeper: ->(seconds) { Kernel.sleep(seconds) }, wait: WAIT)

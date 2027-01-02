@@ -141,7 +141,7 @@ egyptian: [aes, tla-hf, pnm, drat, meroitic-griffith]
 ethiopic: [betamasaheft-works, traces, theot, betamasaheft-manuscripts]
 pre-roman-italy: [ceipom, itant, open-etruscan, tir, lexlep, isicily, etrulab]
 aegean: [damos, sigla, linear-a-accounting, ig-cyprus]
-biblical-editions: [vulgate, sblgnt, stepbible-tagnt, opengnt, macula-greek, cntr, eng-web, ebible-pacific, igntp, ocp, rp-byzantine, tischendorf, compaul, igntp-coptic]
+biblical-editions: [vulgate, sblgnt, stepbible-tagnt, opengnt, macula-greek, cntr, eng-web, ebible-pacific, igntp, ntvmr, ocp, rp-byzantine, tischendorf, compaul, igntp-coptic]
 old-english: [aspr, perseus-anglit, doec]
 middle-early-modern-english: [cme, eebo-tcp, evans-tcp, ecco-tcp, emmo, stationers-register, statutes-realm, blbooks, helsinki]
 slavic:
@@ -252,6 +252,7 @@ germanic:
   - koenigsfelden
   - menotec
   - menota
+  - diplomatarium-norvegicum
   - fornsvenska
   - helipad
   - rem

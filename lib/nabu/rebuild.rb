@@ -146,18 +146,31 @@ module Nabu
     # before the rebuild survive it by construction. +progress+ (a
     # Nabu::ProgressReporter or nil) is threaded into each source's loader for
     # live per-document ticks; the runner stays print-free.
-    def run(progress: nil)
+    #
+    # +tail+ (TailStage list): the stages a caller adds on the built
+    # library — the CLI's lemma-shelf projection, the form tables, the
+    # verification, the backup (Ops::RebuildTail). The :projection group
+    # runs after the links stage and BEFORE the planner statistics (so
+    # ANALYZE reads what the projection wrote); the :closing group runs
+    # after the run's own last stage and before the run row completes, so
+    # a failing verification is the run's failure.
+    # +code_digest+: the content digest of the derivation code this run
+    # starts on (the caller reads it — Ops::StampTouch#content_digest),
+    # recorded on the run row for a later resume to be judged by.
+    def run(progress: nil, tail: [], code_digest: nil)
       # P70 fail-fast: a malformed hand edit to config/lect_rulings.yml must
       # refuse HERE — before the db drop and the hours of replay the late
       # lect-journal stage would otherwise waste.
       LectRulings.validate!(@config.lect_rulings_paths)
       @open_runs = []
+      @current_stage = nil
       db_existed = File.exist?(db_path)
       ledger = Store::Ledger.open_with_lift!(history_path: history_path, catalog_path: db_path)
       # The run is machine-visible from its first act (Store::RebuildRuns):
       # a ledger row at START, completed_at stamped as the LAST act below —
       # a killed run leaves a row that says so.
-      run_id = Store::RebuildRuns.start!(ledger, mode: "full", planned_stages: planned_stages)
+      run_id = Store::RebuildRuns.start!(ledger, mode: "full", planned_stages: stage_names(tail),
+                                                 code_digest: code_digest)
       # P36-0: the always-on stage profiler. Cheap (a monotonic sample per stage
       # boundary; per document for parse/insert), so it runs on every rebuild.
       # Since P78-r1 its facts persist to the LEDGER (stage_timings —
@@ -182,6 +195,7 @@ module Nabu
       # minted hours into the run must describe the code the run loaded, not
       # whatever sits on disk by then (DerivationFingerprint#warm). The
       # links producers' code identity is pinned for the same reason.
+      @current_stage = "code_identities"
       profile.measure(scope: RebuildProfile::CORPUS, stage: :code_identities) do
         warm_link_code
         @registry.each_source { |entry| fingerprints.warm(entry) }
@@ -191,6 +205,7 @@ module Nabu
       # recreating the lying stamp.
       @registry.each_source do |entry|
         if replayable?(entry)
+          @current_stage = "load:#{entry.slug}"
           progress&.stage(entry.slug, eta: load_eta(ledger, entry.slug))
           # The :load roll-up is the authoritative per-source number (parse +
           # insert + adapter build + run-recorder); parse/insert split rides
@@ -201,128 +216,302 @@ module Nabu
           # The stamp hashes the source's canonical tree (the full rebuild
           # never reads the identity memo) — its own per-source stage.
           profile.measure(scope: entry.slug, stage: :stamp) { stamp!(db, entry) }
+          Store::RebuildRuns.done!(ledger, run_id, @current_stage)
         else
           skips << Skip.new(slug: entry.slug, reason: :no_canonical)
         end
       end
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :enrichments) { replay_enrichments(db) }
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :place_index) { replay_place_index(db) }
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :person_index) { replay_person_index(db) }
+      # Every source is back: from here on a failed stage leaves a library
+      # whose done stages stand, and `nabu rebuild --resume` runs the rest.
+      Store::RebuildRuns.replay_runs!(ledger, run_id, open_runs.map(&:id))
+      Store::RebuildRuns.done!(ledger, run_id, Store::RebuildRuns::LOADS_DONE)
+      values = run_stages(db, fulltext, ledger, run_id, profile, flushed, progress, tail,
+                          done: [], outcomes: outcomes)
+      result(values, profile, db_existed: db_existed, outcomes: outcomes, skips: skips)
+    rescue StandardError => e
+      fail_run(ledger, run_id, e)
+      raise
+    ensure
+      db&.disconnect
+      fulltext&.disconnect
+      ledger&.disconnect
+    end
+
+    # `nabu rebuild --resume`: continue the latest full run that failed
+    # AFTER its loads (Store::RebuildRuns.resumable — else a Nabu::Error
+    # with the one-line reason). Nothing is dropped: the catalog the run
+    # built stays, the stages it finished are skipped, the rest run in
+    # order under the same run row; the fulltext index is built afresh
+    # only when its stage never returned. The replay rows the first
+    # process left failed are reopened and close with the run.
+    # +code_digest+: the derivation code's content digest now, compared
+    # with the one the run started on (nil: judged by the commit).
+    def resume(progress: nil, tail: [], code_digest: nil)
+      LectRulings.validate!(@config.lect_rulings_paths)
+      @current_stage = nil
+      ledger = Store::Ledger.open!(history_path)
+      resumable = Store::RebuildRuns.resumable(ledger, code_digest: code_digest)
+      raise Nabu::Error, "rebuild --resume: #{resumable.refusal}" if resumable.refusal
+      raise Nabu::Error, "rebuild --resume: no catalog at #{db_path} — run `nabu rebuild`" unless File.file?(db_path)
+
+      run_id = resumable.id
+      Store::RebuildRuns.resume!(ledger, run_id)
+      @open_runs = Store::RunRecorder.reopen(Store::RebuildRuns.replay_runs(ledger, run_id))
+      flushed = []
+      profile = RebuildProfile.new(on_measure: stage_flusher(ledger, flushed))
+      db = Store.connect_catalog(db_path, rebuild: true)
+      Store.drop_fulltext_files!(fulltext_path) unless resumable.done.include?(INDEX_STAGE.to_s)
+      fulltext = Store.connect_fulltext(fulltext_path, rebuild: true)
+      warm_link_code
+      values = run_stages(db, fulltext, ledger, run_id, profile, flushed, progress, tail,
+                          done: resumable.done, outcomes: [])
+      result(values, profile, db_existed: true, outcomes: [], skips: [])
+    rescue StandardError => e
+      fail_run(ledger, run_id, e)
+      raise
+    ensure
+      db&.disconnect
+      fulltext&.disconnect
+      ledger&.disconnect
+    end
+
+    # The done-stage name of the fulltext index (its sub-stages are timed
+    # by the indexer itself).
+    INDEX_STAGE = :fulltext_index
+
+    # One stage of the run after the loads: +key+ names it in the ledger
+    # (done_stages, stage_timings), +label+ announces it (nil: silent),
+    # +eta+ the ledger stage its estimate reads (:index: the indexer's
+    # sub-stages summed), +measure+ whether the profile times it, +work+
+    # the block (its value is kept under +key+).
+    Step = Data.define(:key, :label, :eta, :measure, :work)
+
+    # A stage a caller adds on the built library (#run's +tail+). +group+
+    # :projection runs after the links stage and before the planner
+    # statistics; :closing after the run's own last stage. +label+ nil:
+    # the work announces itself. +work+ is called with a TailContext.
+    TailStage = Data.define(:key, :label, :group, :work) do
+      def initialize(key:, work:, label: nil, group: :closing) = super
+    end
+
+    # What a tail stage is handed: the progress reporter, the replayed
+    # sources' outcomes (empty on a resume) and the run row's id.
+    TailContext = Data.define(:progress, :outcomes, :run_id)
+
+    # The ordered stages after the loads — declared once, run by #run and
+    # by #resume (which skips the done ones).
+    class StagePlan
+      def initialize
+        @steps = []
+      end
+
+      # An announced stage; +label+ is the literal the progress line and
+      # the stage guide read.
+      def stage(label, key:, eta: nil, measure: true, &work)
+        @steps << Step.new(key: key, label: label, eta: eta, measure: measure, work: work)
+      end
+
+      # A timed stage with no announcement of its own.
+      def quiet(key, measure: true, &work)
+        @steps << Step.new(key: key, label: nil, eta: nil, measure: measure, work: work)
+      end
+
+      def add(step) = @steps << step
+
+      def steps = @steps.dup
+    end
+
+    # The stage names a full run plans, in run order: every replayable
+    # source's load, the loads marker, then every stage after the loads
+    # (the caller's tail included).
+    def stage_names(tail = [])
+      loads = @registry.each_source.select { |entry| replayable?(entry) }.map { |entry| "load:#{entry.slug}" }
+      loads + [Store::RebuildRuns::LOADS_DONE] + corpus_plan(nil, nil, nil, {}, tail, nil).steps.map { _1.key.to_s }
+    end
+
+    private
+
+    def result(values, profile, db_existed:, outcomes:, skips:)
+      Result.new(db_path: db_path, db_existed: db_existed, outcomes: outcomes, skips: skips,
+                 indexed: values[:indexed], axes: values[:timeline], facets: values[:facets], profile: profile,
+                 analyzed: values[:analyze], link_failures: values[:links]&.failures || [], links: values[:links])
+    end
+
+    # Run every step of the corpus plan not in +done+, in order: each
+    # announced, timed, its value kept, and recorded done as it returns.
+    # Then the run closes: the replay rows succeed and the row completes.
+    def run_stages(db, fulltext, ledger, run_id, profile, flushed, progress, tail, done:, outcomes:)
+      @profile = profile
+      values = {}
+      context = TailContext.new(progress: progress, outcomes: outcomes, run_id: run_id)
+      corpus_plan(db, fulltext, progress, values, tail, context).steps.each do |step|
+        next if done.include?(step.key.to_s)
+
+        @current_stage = step.key.to_s
+        label = step.label
+        progress&.stage(label, eta: stage_eta(ledger, step.eta)) if label
+        values[step.key] = if step.measure
+                             profile.measure(scope: RebuildProfile::CORPUS, stage: step.key) { step.work.call }
+                           else
+                             step.work.call
+                           end
+        # The corpus stages' work-size denominator (the indexed passage
+        # count) is stamped as soon as it is known, so a run that fails
+        # later leaves it on the rows a resume reads.
+        Store::StageTimings.denominate!(ledger, flushed, rows: values[:indexed]) if values[:indexed]
+        Store::RebuildRuns.done!(ledger, run_id, step.key)
+      end
+      values[:indexed] ||= indexed_before(ledger)
+      # P78-r1: the profiler's facts OUTLIVE the run — each stage already
+      # flushed to the ledger's stage_timings as it returned (stage_flusher);
+      # what remains is the corpus stages' work-size denominator, known once
+      # the index stage returned. The ledger lies outside db/ (operational
+      # history, never dropped here), so the derivability law holds: db/
+      # stays f(canonical) and the timings survive it by construction.
+      Store::StageTimings.denominate!(ledger, flushed, rows: values[:indexed])
+      # Every stage returned: NOW the replay rows close "succeeded".
+      # The corpus lane stages ran for every replayed source: stamp the
+      # lanes-ran marker so the next no-op sync reads its lanes lit.
+      Store::RunRecorder.stamp_lanes!(open_runs)
+      Store::RunRecorder.finish(open_runs)
+      # The LAST act: the run row reads completed.
+      @current_stage = nil
+      Store::RebuildRuns.complete!(ledger, run_id)
+      values
+    end
+
+    # A stage raised: the replay rows still open close "failed after the
+    # load" (a signal-kill rescues nothing and leaves them open — also
+    # true), and the run row records the error and the stage while staying
+    # incomplete.
+    def fail_run(ledger, run_id, error)
+      return unless ledger
+
+      Store::RunRecorder.fail_open(open_runs, error)
+      Store::RebuildRuns.fail!(ledger, run_id, error, stage: @current_stage)
+    end
+
+    # The indexed passage count a resume did not re-derive: the index
+    # stage's own ledger row.
+    def indexed_before(ledger)
+      Store::StageTimings.last(ledger, kind: "rebuild", scope: "corpus", stage: "fts_lemma")&.dig(:rows)
+    end
+
+    def stage_eta(ledger, eta)
+      case eta
+      when nil then nil
+      when :index then index_eta(ledger)
+      else corpus_eta(ledger, eta)
+      end
+    end
+
+    # Every stage after the loads, in run order. +values+ collects each
+    # stage's value. Called with nil handles only to name the stages
+    # (#stage_names): no block runs then.
+    def corpus_plan(db, fulltext, progress, values, tail, context)
+      plan = StagePlan.new
+      plan.quiet(:enrichments) { replay_enrichments(db) }
+      plan.quiet(:place_index) { replay_place_index(db) }
+      plan.quiet(:person_index) { replay_person_index(db) }
       # P36-2: the bulk insert is done — build the deferred secondary indexes in
       # one pass BEFORE the query-side stages (timeline/facets/indexer). Their
       # passages.document_id joins never waited on this step: the unique
       # (document_id, sequence) index serves them and is never deferred.
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :deferred_indexes) { Store.create_deferred_indexes!(db) }
+      plan.quiet(:deferred_indexes) { Store.create_deferred_indexes!(db) }
       # The honkoku <- ndl-kotenseki catalog join writes each NDL-held
       # material's NDL record onto its honkoku row BEFORE the builders,
       # which project it (facet map + MetadataDates); absent census = the
       # honest no-op.
-      progress&.stage("honkoku ndl catalog")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :honkoku_ndl_catalog) do
+      plan.stage("honkoku ndl catalog", key: :honkoku_ndl_catalog) do
         HonkokuNdlCatalog.new(catalog: db, canonical_dir: @config.canonical_dir).run
       end
       # The timeline (P15-2) is f(canonical): rebuild it from canonical
       # into the fresh catalog AFTER every source is back (it joins by urn), so
       # `nabu rebuild` regenerates document_axes and the invariant holds.
-      progress&.stage("timeline", eta: corpus_eta(ledger, "timeline"))
-      axes = profile.measure(scope: RebuildProfile::CORPUS, stage: :timeline) do
+      plan.stage("timeline", key: :timeline, eta: "timeline") do
         Store::TimelineBuilder.rebuild!(catalog: db, canonical_dir: @config.canonical_dir)
       end
       # P122-1: the silver-date lane rides directly behind the timeline
       # (which just dropped every axis row) — re-projected from the
       # local-dates shelf only when the owner armed it (`nabu silver-dates
       # --project`); db/ stays f(canonical, config, local).
-      progress&.stage("silver dates")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :silver_dates) do
+      plan.stage("silver dates", key: :silver_dates) do
         Store::SilverDates.replay!(catalog: db, shelf: DateShelf.present(@config))
       end
       # P152: the armed silver-meter lane re-projects from the local-meter
       # shelf into the enrichments table the gold producers just re-derived
       # (it skips every gold-covered passage, so it must follow them).
-      progress&.stage("silver meter")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :silver_meter) do
+      plan.stage("silver meter", key: :silver_meter) do
         Store::SilverMeter.replay!(catalog: db, shelf: MeterShelf.present(@config))
       end
       # P63-7: the nabu-places registry projection re-runs AFTER the lanes
       # rebuilt document_axes (NULL-only, adapter-asserted wins) — db/ stays
       # a pure function of canonical/ incl. the registry under it. A missing
       # registry is the honest no-op.
-      progress&.stage("place apply")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :place_apply) do
+      plan.stage("place apply", key: :place_apply) do
         Nabu::PlaceApply.run(catalog: db, canonical_dir: @config.canonical_dir)
       end
       # The facet table (P17-2) projects from the documents just replayed
       # (their metadata_json is f(canonical)), so it regenerates here too.
-      progress&.stage("facets", eta: corpus_eta(ledger, "facets"))
-      facets = profile.measure(scope: RebuildProfile::CORPUS, stage: :facets) do
+      plan.stage("facets", key: :facets, eta: "facets") do
         Store::FacetBuilder.rebuild!(catalog: db, facet_map: Nabu::FacetMap.load_default(config: @config))
       end
       # The kind axis (P99-2, owner-ruled 2026-09-13) projects FROM the facet rows just
       # re-minted, so it rides directly behind FacetBuilder; nil config
       # files = lane off, zero rows.
-      progress&.stage("kind axis")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :kind_axis) do
+      plan.stage("kind axis", key: :kind_axis) do
         Store::KindBuilder.rebuild!(catalog: db, kinds: Nabu::Kinds.load_default(config: @config),
                                     progress: progress, canonical_dir: @config.canonical_dir)
       end
       # The passage-grain facet lane projects the replayed passages'
       # annotations under facet_map.yml's passage_fields (the same config
       # as the document lane above).
-      progress&.stage("passage facets")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :passage_facets) do
+      plan.stage("passage facets", key: :passage_facets) do
         Store::PassageFacetBuilder.rebuild!(catalog: db, facet_map: Nabu::FacetMap.load_default(config: @config))
       end
       # The inline-entity index projects the same replayed annotations
       # (the "entities" layer) over config/entity_index.yml's roster.
-      progress&.stage("entity index")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :entity_index) do
+      plan.stage("entity index", key: :entity_index) do
         Store::EntityIndex.rebuild!(catalog: db, sources: Store::EntityIndex.load_default(config: @config))
       end
       # The loans posting projects the same replayed annotations (the
       # "loans" layer) over Store::LoanIndex's roster.
-      progress&.stage("loan index")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :loan_index) do
-        Store::LoanIndex.rebuild!(catalog: db)
-      end
+      plan.stage("loan index", key: :loan_index) { Store::LoanIndex.rebuild!(catalog: db) }
       # The dictionary-entry grain of the same config (entry_fields),
       # projected from the replayed entries' annotations.
-      progress&.stage("entry facets")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :entry_facets) do
+      plan.stage("entry facets", key: :entry_facets) do
         Store::EntryFacetBuilder.rebuild!(catalog: db, facet_map: Nabu::FacetMap.load_default(config: @config))
       end
       # The AED hieroglyph postings (P103-2): f(canonical/aed) — an
       # absent cone yields the honest empty table.
-      progress&.stage("hiero postings")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :hiero_postings) do
-        Store::HieroPostingsBuilder.rebuild!(catalog: db, canonical_dir: @config.canonical_dir,
-                                             progress: progress)
+      plan.stage("hiero postings", key: :hiero_postings) do
+        Store::HieroPostingsBuilder.rebuild!(catalog: db, canonical_dir: @config.canonical_dir, progress: progress)
       end
       # The OSL 00etc sign concordances: f(canonical/osl) — an absent
       # cone yields the honest empty table.
-      progress&.stage("sign concordances")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :sign_concordances) do
+      plan.stage("sign concordances", key: :sign_concordances) do
         Store::SignConcordances.rebuild!(catalog: db, canonical_dir: @config.canonical_dir)
       end
       # The Han dictionary keys: f(canonical/unihan) — an absent cone
       # yields the honest empty table.
-      progress&.stage("han keys")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :han_keys) do
+      plan.stage("han keys", key: :han_keys) do
         Store::HanKeys.rebuild!(catalog: db, canonical_dir: @config.canonical_dir)
       end
       # P89-1 (owner ruling option c): the corpus builders just ran against the current
       # code — mint their sentinel so an incremental run can skip them
       # honestly until a builder file actually changes.
-      Store::DerivationStamp.stamp_builders!(
-        db, digest: DerivationFingerprint.builders_digest,
-            migration_level: DerivationFingerprint.migration_level
-      )
+      plan.quiet(:builders_sentinel, measure: false) do
+        Store::DerivationStamp.stamp_builders!(
+          db, digest: DerivationFingerprint.builders_digest,
+              migration_level: DerivationFingerprint.migration_level
+        )
+      end
       # P70 (the derivability contract): the lect JOURNAL is derived — re-mint
       # it wholesale from the two-folder truth (config/lect_rulings.yml owner
       # rows + the compiled rules + infer-dates) BEFORE the facet reads it.
       # db/lects.sqlite3 thereby needs no backup: losing it loses nothing
       # this stage cannot restore.
-      progress&.stage("lect journal", eta: corpus_eta(ledger, "lect_journal"))
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :lect_journal) do
+      plan.stage("lect journal", key: :lect_journal, eta: "lect_journal") do
         journal = Store::LectJournal.open!(@config.lects_journal_path)
         begin
           Store::LectJournal.rederive!(journal, catalog: db, config: @config)
@@ -334,64 +523,143 @@ module Nabu
       # rulings, source overrides, codemap defaults — into one indexed axis.
       # Feature-detected: no nabu-lects module -> zero rows, clean skip (the
       # registry carries the journal overlay via load_default's :auto).
-      progress&.stage("lect facets", eta: corpus_eta(ledger, "lect_facets"))
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :lect_facets) do
+      plan.stage("lect facets", key: :lect_facets, eta: "lect_facets") do
         Store::LectFacets.rebuild!(catalog: db, registry: Nabu::Lects.load_default(config: @config),
                                    progress: progress)
       end
       # P106-1: the dictionary-group census — per-dictionary resolved-lect
       # + entry-count rows the define/card/site surfaces read (few hundred
       # rows, seconds to derive; same feature-detect as the lect facet).
-      progress&.stage("dictionary stats")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :dictionary_stats) do
+      plan.stage("dictionary stats", key: :dictionary_stats) do
         Store::DictionaryStats.rebuild!(catalog: db, lects: Nabu::Lects.load_default(config: @config),
                                         shelf_dates: Nabu::LectShelfDates.load_default(config: @config))
       end
       # P106-5: the 84000→Derge title crosswalk — refills the derge
       # shelves' NULL titles from canonical/e84000 headers (seconds;
       # absent tree = clean no-op).
-      progress&.stage("derge titles")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :derge_titles) do
+      plan.stage("derge titles", key: :derge_titles) do
         E84000DergeTitles.new(catalog: db, canonical_dir: @config.canonical_dir).run
       end
       # The AES <- AED title join: refills the aes shelf's NULL titles
       # from canonical/aed per-text headers (absent tree = clean no-op).
-      progress&.stage("aes titles")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :aes_titles) do
+      plan.stage("aes titles", key: :aes_titles) do
         AesAedTitles.new(catalog: db, canonical_dir: @config.canonical_dir).run
       end
       # The work registry: f(documents, config/works.yml), behind the title
       # crosswalks so a work's title can read the refilled ones.
-      progress&.stage("works")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :works) do
-        Store::WorkRegistry.rebuild!(catalog: db)
-      end
+      plan.stage("works", key: :works) { Store::WorkRegistry.rebuild!(catalog: db) }
       # P61-3: the artifact-script lane — pure function of stored codes +
       # config/artifact_scripts.yml, re-derived wholesale like the stats.
-      progress&.stage("artifact scripts", eta: corpus_eta(ledger, "artifact_scripts"))
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :artifact_scripts) do
+      plan.stage("artifact scripts", key: :artifact_scripts, eta: "artifact_scripts") do
         Store::ArtifactScripts.derive!(db, config_path: @config.artifact_scripts_path,
                                            registry: Nabu::Lects.load_default(config: @config))
       end
       # P42-0: the write-time census. The loader hooks maintained it through
       # the replay; the wholesale derivation here is the rebuildability
       # invariant made explicit — stats are exactly f(loaded catalog).
-      progress&.stage("source stats", eta: corpus_eta(ledger, "stats"))
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :stats) do
+      plan.stage("source stats", key: :stats, eta: "stats") do
         Store::SourceStats.derive!(db, note: "derived (rebuild)")
       end
       # Reindex ONCE after all sources are back — the index is corpus-wide.
-      progress&.stage("fulltext index", eta: index_eta(ledger))
-      # The alignment registry (config, not derived) rides in so alignment_refs
-      # regenerates with the re-minted passage ids (architecture §10). The
-      # profile threads in so the index's own sub-stages (fts+lemma / trigram /
-      # alignment / reflex) are timed as corpus stages.
+      plan.stage("fulltext index", key: INDEX_STAGE, eta: :index, measure: false) do
+        values[:indexed] = reindex!(db, fulltext, progress)
+      end
+      # P121-2: the lemma attestation rollups join the fresh passage_lemmas
+      # (fulltext) to the fresh timeline (catalog), so they ride directly
+      # behind the index — wholesale drop-and-reproject, the desk surfaces
+      # of `lemma` and `language --curve/--mixing`.
+      # Its price scales with the lemma index it reads (its own rows).
+      plan.stage("lemma rollups", key: :lemma_rollups) do
+        stage_rows[:lemma_rollups] = Store::LemmaRollup.input_rows(db, fulltext_path)
+        Store::LemmaRollup.rebuild!(catalog: db, fulltext_path: fulltext_path,
+                                    progress: ->(line) { progress&.note(line) })
+      end
+      # The words of the dated library per century (Store::CenturyWords):
+      # the index's size record joined to the timeline just settled — the
+      # denominator of `vocab --by-century`'s rate per million.
+      plan.stage("century words", key: :century_words) do
+        Store::CenturyWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
+      end
+      # The prepared strata of the live passages (Store::PassageStrata):
+      # each passage's sample keys over the timeline just settled — what
+      # `export passages --stratum` draws from without a full scan.
+      plan.stage("passage strata", key: :passage_strata) { Store::PassageStrata.rebuild!(catalog: db) }
+      # The frequent terms' diachrony counted ahead (Store::CenturyTermWords),
+      # stamped with the century words just derived.
+      plan.stage("century terms", key: :century_terms) do
+        Store::CenturyTermWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
+      end
+      # The sign search index (Store::SignSearch): the replayed shelves and
+      # the held sign lists, each glyph weighed by the postings just built.
+      plan.stage("sign search", key: :sign_search) do
+        Store::SignSearch.rebuild!(catalog: db, canonical_dir: @config.canonical_dir, fulltext_path: fulltext_path)
+      end
+      # Each source's runs of passage ids (Store::TierRuns): what the
+      # search lanes bound their index reads with to read one tier.
+      plan.stage("tier runs", key: :tier_runs) { Store::TierRuns.rebuild!(catalog: db) }
+      # The distinct findspot texts of the id-less documents
+      # (Store::FindspotTexts): what the place card's unlinked tail reads.
+      plan.stage("findspot texts", key: :findspot_texts) { Store::FindspotTexts.rebuild!(catalog: db) }
+      # Each source's words per language and the copy runs the word
+      # commands leave out (Store::SourceWords), off the tier runs just
+      # built and the index.
+      plan.stage("source words", key: :source_words) do
+        Store::SourceWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
+      end
+      # P70-3b (the derivability contract): the links instrument is DERIVED —
+      # every slug-scoped reference producer (the sync-time lane replayed
+      # over the re-minted catalog) re-runs, and every CHEAP batch scope
+      # recorded in config/link_scopes.yml is re-mined or — its stamp
+      # unchanged — carried (LinkStamps). db/links.sqlite3 thereby needs no
+      # backup. Heavy scopes (the cost law) are mined layers under local/,
+      # outside this stage entirely.
+      plan.stage("links", key: :links, eta: "links") { rederive_links!(db, fulltext, progress: progress) }
+      # The caller's projections onto the built index (the lemma shelf's
+      # lanes, the form tables) — BEFORE the planner statistics read it.
+      add_tail(plan, tail, :projection, context)
+      # P42-4: the fresh catalog+index have no planner statistics yet — ANALYZE
+      # both so the very first query off a rebuilt db plans against real row
+      # distributions (ops §10), the projections above included.
+      plan.stage("analyze", key: :analyze, eta: "analyze") do
+        Store::AnalyzeReport.new(scope: "catalog + index", seconds: Store.analyze!(db) + Store.analyze!(fulltext))
+      end
+      # The lect journal was re-minted wholesale above while the registry's
+      # read-only overlay connections stayed open, so no last close folds
+      # its WAL back (a full live rebuild left 125 MB of it). Fold it now.
+      plan.stage("lects wal checkpoint", key: :lects_checkpoint) do
+        Store::IndexMaintenance.checkpoint_aux!({ "lects" => @config.lects_journal_path }, progress: progress)
+      end
+      # The caller's closing stages (the verification, the backup): the
+      # run completes only once they return.
+      add_tail(plan, tail, :closing, context)
+      plan
+    end
+
+    # A tail stage is timed and ledgered like the run's own when the
+    # profile knows its key; the others (the lemma-shelf lanes) record
+    # their own timings.
+    def add_tail(plan, tail, group, context)
+      tail.select { |stage| stage.group == group }.each do |stage|
+        plan.add(Step.new(key: stage.key.to_sym, label: stage.label, eta: stage.key.to_s,
+                          measure: RebuildProfile::CORPUS_STAGE_LABELS.key?(stage.key.to_sym),
+                          work: -> { stage.work.call(context) }))
+      end
+    end
+
+    # The index stage's work: the whole fulltext index over the built
+    # catalog, then its accounting and its sentinel. Returns the indexed
+    # passage count. The alignment registry (config, not derived) rides
+    # in so alignment_refs regenerates with the re-minted passage ids
+    # (architecture §10); the profile threads in so the index's own
+    # sub-stages (fts+lemma / trigram / alignment / reflex) are timed as
+    # corpus stages.
+    def reindex!(db, fulltext, progress)
       indexed = Store::Indexer.rebuild!(catalog: db, fulltext: fulltext,
                                         alignments: AlignmentRegistry.load(@config.alignments_path),
                                         fuzzy_slugs: @registry.fuzzy_slugs,
                                         cjk_slugs: @registry.cjk_slugs,
                                         lemma_tiers: @registry.lemma_tiers,
-                                        profile: profile,
+                                        profile: @profile,
                                         sign_list: Nabu::SignList.load_default(config: @config),
                                         progress: progress,
                                         lemma_shelf: lemma_shelf,
@@ -409,123 +677,19 @@ module Nabu
         db, digest: DerivationFingerprint.index_core_digest,
             migration_level: DerivationFingerprint.migration_level
       )
-      # P121-2: the lemma attestation rollups join the fresh passage_lemmas
-      # (fulltext) to the fresh timeline (catalog), so they ride directly
-      # behind the index — wholesale drop-and-reproject, the desk surfaces
-      # of `lemma` and `language --curve/--mixing`.
-      progress&.stage("lemma rollups")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :lemma_rollups) do
-        Store::LemmaRollup.rebuild!(catalog: db, fulltext_path: fulltext_path)
-      end
-      # The words of the dated library per century (Store::CenturyWords):
-      # the index's size record joined to the timeline just settled — the
-      # denominator of `vocab --by-century`'s rate per million.
-      progress&.stage("century words")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :century_words) do
-        Store::CenturyWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
-      end
-      # The prepared strata of the live passages (Store::PassageStrata):
-      # each passage's sample keys over the timeline just settled — what
-      # `export passages --stratum` draws from without a full scan.
-      progress&.stage("passage strata")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :passage_strata) do
-        Store::PassageStrata.rebuild!(catalog: db)
-      end
-      # The frequent terms' diachrony counted ahead (Store::CenturyTermWords),
-      # stamped with the century words just derived.
-      progress&.stage("century terms")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :century_terms) do
-        Store::CenturyTermWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
-      end
-      # The sign search index (Store::SignSearch): the replayed shelves and
-      # the held sign lists, each glyph weighed by the postings just built.
-      progress&.stage("sign search")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :sign_search) do
-        Store::SignSearch.rebuild!(catalog: db, canonical_dir: @config.canonical_dir, fulltext_path: fulltext_path)
-      end
-      # Each source's runs of passage ids (Store::TierRuns): what the
-      # search lanes bound their index reads with to read one tier.
-      progress&.stage("tier runs")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :tier_runs) do
-        Store::TierRuns.rebuild!(catalog: db)
-      end
-      # The distinct findspot texts of the id-less documents
-      # (Store::FindspotTexts): what the place card's unlinked tail reads.
-      progress&.stage("findspot texts")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :findspot_texts) do
-        Store::FindspotTexts.rebuild!(catalog: db)
-      end
-      # Each source's words per language and the copy runs the word
-      # commands leave out (Store::SourceWords), off the tier runs just
-      # built and the index.
-      progress&.stage("source words")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :source_words) do
-        Store::SourceWords.rebuild!(catalog: db, fulltext_path: fulltext_path)
-      end
-      # P70-3b (the derivability contract): the links instrument is DERIVED —
-      # every slug-scoped reference producer (the sync-time lane replayed
-      # over the re-minted catalog) re-runs, and every CHEAP batch scope
-      # recorded in config/link_scopes.yml is re-mined or — its stamp
-      # unchanged — carried (LinkStamps). db/links.sqlite3 thereby needs no
-      # backup. Heavy scopes (the cost law) are mined layers under local/,
-      # outside this stage entirely.
-      progress&.stage("links", eta: corpus_eta(ledger, "links"))
-      links = profile.measure(scope: RebuildProfile::CORPUS, stage: :links) do
-        rederive_links!(db, fulltext, progress: progress)
-      end
-      # P42-4: the fresh catalog+index have no planner statistics yet — ANALYZE
-      # both so the very first query off a rebuilt db plans against real row
-      # distributions (ops §10). A corpus stage in the always-on profile.
-      progress&.stage("analyze", eta: corpus_eta(ledger, "analyze"))
-      analyzed = profile.measure(scope: RebuildProfile::CORPUS, stage: :analyze) do
-        Store::AnalyzeReport.new(scope: "catalog + index",
-                                 seconds: Store.analyze!(db) + Store.analyze!(fulltext))
-      end
-      # The lect journal was re-minted wholesale above while the registry's
-      # read-only overlay connections stayed open, so no last close folds
-      # its WAL back (a full live rebuild left 125 MB of it). Fold it now.
-      progress&.stage("lects wal checkpoint")
-      profile.measure(scope: RebuildProfile::CORPUS, stage: :lects_checkpoint) do
-        Store::IndexMaintenance.checkpoint_aux!({ "lects" => @config.lects_journal_path }, progress: progress)
-      end
-      # P78-r1: the profiler's facts OUTLIVE the run — each stage already
-      # flushed to the ledger's stage_timings as it returned (stage_flusher);
-      # what remains is the corpus stages' work-size denominator, known only
-      # now. The ledger lies outside db/ (operational history, never dropped
-      # here), so the derivability law holds: db/ stays f(canonical) and the
-      # timings survive it by construction.
-      Store::StageTimings.denominate!(ledger, flushed, rows: indexed)
-      # Every stage returned: NOW the replay rows close "succeeded".
-      # The corpus lane stages ran for every replayed source: stamp the
-      # lanes-ran marker so the next no-op sync reads its lanes lit.
-      Store::RunRecorder.stamp_lanes!(open_runs)
-      Store::RunRecorder.finish(open_runs)
-      # The LAST act: the run row reads completed.
-      Store::RebuildRuns.complete!(ledger, run_id)
-      Result.new(db_path: db_path, db_existed: db_existed, outcomes: outcomes,
-                 skips: skips, indexed: indexed, axes: axes, facets: facets, profile: profile,
-                 analyzed: analyzed, link_failures: links.failures, links: links)
-    rescue StandardError => e
-      # A stage raised: the replay rows still open close "failed after the
-      # load" (a signal-kill rescues nothing and leaves them open — also true),
-      # and the run row records the error while staying incomplete.
-      if ledger
-        Store::RunRecorder.fail_open(open_runs, e)
-        Store::RebuildRuns.fail!(ledger, run_id, e)
-      end
-      raise
-    ensure
-      db&.disconnect
-      fulltext&.disconnect
-      ledger&.disconnect
+      indexed
     end
-
-    private
 
     # The replay run rows this run has opened and not yet closed (#replay
     # appends; #run finishes or fails them all at its end).
     def open_runs
       @open_runs ||= []
+    end
+
+    # { stage => its own work size } a step sets before it returns (the
+    # stage flusher records it in place of the indexed passage count).
+    def stage_rows
+      @stage_rows ||= {}
     end
 
     # P84-1: the local-lemmas shelf when it exists on this box — an absent
@@ -619,8 +783,13 @@ module Nabu
         if scope == RebuildProfile::CORPUS
           next unless RebuildProfile::CORPUS_STAGE_LABELS.key?(stage)
 
-          flushed << Store::StageTimings.record!(ledger, kind: "rebuild", scope: "corpus",
-                                                         stage: stage.to_s, seconds: seconds)
+          # A stage whose work size is its own input (the lemma rollup's:
+          # the lemma index's rows) keeps it; the others take the indexed
+          # passage count at the run's end.
+          own = stage_rows.delete(stage)
+          row = Store::StageTimings.record!(ledger, kind: "rebuild", scope: "corpus",
+                                                    stage: stage.to_s, seconds: seconds, rows: own)
+          flushed << row if own.nil?
         elsif stage == :load
           report = result.respond_to?(:report) ? result.report : nil
           Store::StageTimings.record!(ledger, kind: "rebuild", scope: scope.to_s, stage: "load",
@@ -631,13 +800,6 @@ module Nabu
           Store::StageTimings.record!(ledger, kind: "rebuild", scope: scope.to_s, stage: "stamp", seconds: seconds)
         end
       end
-    end
-
-    # The run row's planned stage set: every replayable source's load, then
-    # the corpus stages the profile knows (the full rebuild runs them all).
-    def planned_stages
-      loads = @registry.each_source.select { |entry| replayable?(entry) }.map { |entry| "load:#{entry.slug}" }
-      loads + RebuildProfile::CORPUS_STAGE_LABELS.keys.map(&:to_s)
     end
 
     # P104-4: the rebuild half of the secondary dictionary lane — the
@@ -808,7 +970,9 @@ module Nabu
       db = Store.connect_catalog(db_path, rebuild: true)
       Store.migrate!(db)
       Store.setup!(db)
-      db
+      # The new file carries the current fold version (Store::FoldVersion);
+      # every row the rebuild writes is folded by it.
+      Store::FoldVersion.adopt!(db)
     end
 
     def workdir_for(slug) = @config.source_workdir(slug)

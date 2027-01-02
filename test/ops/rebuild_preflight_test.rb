@@ -65,7 +65,36 @@ class RebuildPreflightTest < Minitest::Test
     assert_in_delta 3_720.0 + 9_999, forecast.total, 0.001, "600 + 120 + 3000, plus cdli's sync-row estimate"
     refute_includes forecast.unpriced.map(&:label), "load cdli"
     assert_equal([["load cdli", :sync]], forecast.estimated.map { |stage| [stage.label, stage.basis] })
-    assert_equal 2 + corpus_count - 4, forecast.unpriced.size
+    assert_equal 2 + corpus_count - 5, forecast.unpriced.size, "the backup with no target costs nothing"
+  end
+
+  # The verify stage says what it is priced from.
+  def test_the_verify_stage_says_what_prices_it
+    line = ->(report) { P.render(report).grep(/^\s+verify\s/).first }
+    assert_match(/verify\s+unpriced: no rebuild has run it as a stage yet and `rake rebuild:verify` by hand/,
+                 line.call(preflight.report))
+    record("corpus", "verify", 2_700, at: T0)
+    assert_match(/verify\s+~45m \(the last rebuild's verify stage, #{T0.strftime('%Y-%m-%d')}\)/,
+                 line.call(preflight.report))
+  end
+
+  # The backup stage is said plainly: nothing to copy to costs nothing; a
+  # box whose backup never ran makes a first copy, unpriced.
+  def test_the_backup_stage_says_when_it_costs_nothing_and_when_it_is_a_first_copy
+    line = ->(report) { P.render(report).grep(/^\s+backup\s/).first }
+    assert_match(/backup\s+no backup target configured — one line, costs nothing/, line.call(preflight.report))
+
+    target = "/Volumes/NabuBackup/nabu"
+    unmounted = P.new(db_dir: @db_dir, catalog_path: catalog, fulltext_path: fulltext, canonical_dir: @canonical,
+                      slugs: [], ledger: @ledger, free_bytes: ->(_dir) { 10_000_000 }, holders: ->(_paths) { [] },
+                      ps_output: -> { "" }, backup_target: target, backup_mounted: ->(_target) { false })
+    assert_match(/backup\s+the backup volume is not mounted — one line, costs nothing/, line.call(unmounted.report))
+
+    mounted = P.new(db_dir: @db_dir, catalog_path: catalog, fulltext_path: fulltext, canonical_dir: @canonical,
+                    slugs: [], ledger: @ledger, free_bytes: ->(_dir) { 10_000_000 }, holders: ->(_paths) { [] },
+                    ps_output: -> { "" }, backup_target: target, backup_mounted: ->(_target) { true })
+    assert_match(/backup\s+first copy, unpriced/, line.call(mounted.report))
+    refute mounted.forecast.stages.find { |stage| stage.stage == "backup" }.priced?
   end
 
   # A source added since the last full rebuild has no rebuild row: its
@@ -228,9 +257,10 @@ class RebuildPreflightTest < Minitest::Test
     assert_match(/9\.8 KB of the dropped files stay pinned by pid 4683 \(`nabu mcp`, holds 9\.8 KB\) and /, blocker)
     assert_match(/pid 23722 \(`nabu server --port 8790`, holds 7\.8 KB\)/, blocker)
     assert_match(/with them stopped 9\.8 KB is available at the drop/, blocker)
-    assert_match(/run `nabu rebuild --stop-readers`/, blocker, "the library's own readers: the rebuild stops them")
+    assert_match(/a plain `nabu rebuild` stops them itself and starts the servers again at its end/, blocker,
+                 "the library's own readers: the rebuild stops them")
     assert_equal [4683, 23_722], report.readers_to_stop.map(&:pid)
-    assert_match(/verdict: BLOCKED — disk: .*--stop-readers/, P.render(report).last)
+    assert_match(/verdict: BLOCKED — disk: .*--keep-readers refuses instead/, P.render(report).last)
   end
 
   # A holder that is not one of the library's own reader servers is
@@ -245,7 +275,7 @@ class RebuildPreflightTest < Minitest::Test
     blocker = report.blockers.grep(/\Adisk:/).first
     assert_match(%r{pinned by pid 555 \(`/usr/bin/python3 browse\.py`, holds 7\.8 KB\)}, blocker)
     assert_match(/run `kill 555`/, blocker)
-    refute_match(/--stop-readers/, blocker)
+    refute_match(/--keep-readers/, blocker)
     assert_empty report.readers_to_stop
   end
 

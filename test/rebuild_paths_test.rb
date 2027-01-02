@@ -15,21 +15,25 @@ require "test_helper"
 # A new lane added to Rebuild#run alone fails here until every path is
 # wired (or the exemption is argued in writing).
 #
-# The stage list is read from the SOURCE: Rebuild#run announces each
-# corpus stage (`progress&.stage("<name>")`) and calls each post-load
-# replay (`replay_<lane>(db`). Reading the source rather than extracting
-# the list into a constant keeps rebuild.rb untouched — it sits in the
-# derivation fingerprint's shared core, where any edit dirties every
-# source stamp.
+# The stage list is read from the SOURCE: Rebuild's stage plan
+# (Rebuild#corpus_plan) declares each corpus stage (`plan.stage("<name>"`)
+# and calls each post-load replay (`replay_<lane>(db`); the full run's
+# tail (Ops::RebuildTail#stages) declares the stages it runs on the built
+# library (`tail.stage("<name>"`). The incremental path runs the tail's
+# incremental part (the `mode == :incremental` block), read with it.
+# Reading the source rather than extracting the list into a constant
+# keeps rebuild.rb untouched — it sits in the derivation fingerprint's
+# shared core, where any edit dirties every source stamp.
 class RebuildPathsTest < Minitest::Test
   LIB = File.expand_path("../lib/nabu", __dir__)
   FULL = File.join(LIB, "rebuild.rb")
+  TAIL = File.join(LIB, "ops", "rebuild_tail.rb")
   PATHS = {
     incremental: File.join(LIB, "incremental_rebuild.rb"),
     refresh: File.join(LIB, "ops", "builder_refresh.rb")
   }.freeze
 
-  ANNOUNCED = /progress&\.stage\("([^"#]+)"/
+  ANNOUNCED = /(?:progress&|plan|tail)\.stage\("([^"#]+)"/
   REPLAY_CALL = /(?:^\s+|\{ )(replay_\w+)\(db\b/ # bare, or inside a profiled block
 
   # A stage a path runs without announcing it, recognized by its call.
@@ -39,8 +43,21 @@ class RebuildPathsTest < Minitest::Test
 
   # Stages a path deliberately does not run (stage => reason).
   EXEMPT = {
-    incremental: {},
+    incremental: {
+      "replay findings" => "names older replays' quarantines from a freshly rebuilt catalogue's journal; an " \
+                           "incremental replay records its own findings as it loads",
+      "embed census" => "the vector coverage is kept per source by every load; only the full rebuild drops " \
+                        "the catalogue it lives in",
+      "verify" => "rake rebuild:verify proves a FULL run against the census taken before it",
+      "backup" => "follows a verified full run; the incremental changes nothing the backup copies"
+    },
     refresh: {
+      "replay findings" => "a rebuild-replay record; a builder pass replays nothing",
+      "embed census" => "the vector coverage is kept per source by every load; a builder pass drops nothing",
+      "library state" => "recorded by the syncs and rebuilds that move the library; a builder pass changes " \
+                         "no document",
+      "verify" => "rake rebuild:verify proves a FULL run against the census taken before it",
+      "backup" => "follows a verified full run; a builder pass changes nothing the backup copies",
       "hiero postings" => "f(canonical/aed) alone — no builder-side input; the aed post-sync " \
                           "hook (SyncRunner) re-derives it whenever its only input changes",
       "sign concordances" => "f(canonical/osl) alone — no builder-side input; the osl post-sync " \
@@ -75,7 +92,10 @@ class RebuildPathsTest < Minitest::Test
   def full_stages
     @full_stages ||= begin
       source = File.read(FULL)
-      body = source[/^    def run\(.*?^    private$/m] or flunk "Rebuild#run not found in #{FULL}"
+      run = source[/^    def run\(.*?^    end$/m] or flunk "Rebuild#run not found in #{FULL}"
+      plan = source[/^    def corpus_plan\(.*?^    end$/m] or flunk "Rebuild#corpus_plan not found in #{FULL}"
+      tail = File.read(TAIL)[/^      def stages\(.*?^      end$/m] or flunk "RebuildTail#stages not found"
+      body = run + plan + tail
       announced = body.scan(ANNOUNCED).flatten.map { |name| name.split(" — ").first }
       (announced + body.scan(REPLAY_CALL).flatten).uniq
     end
@@ -88,12 +108,19 @@ class RebuildPathsTest < Minitest::Test
 
   def uncovered(path)
     source = File.read(PATHS.fetch(path))
+    if path == :incremental
+      tail = File.read(TAIL)
+      # the stages every mode runs (before the first mode branch), and the incremental branch
+      source += tail[/^      def stages\(.*?^        if mode ==/m].to_s
+      source += tail[/^\s+if mode == :incremental$.*?^\s+end$/m].to_s
+    end
     full_stages.reject { |stage| covers?(source, stage) }
   end
 
   def test_the_full_rebuild_stage_list_reads_whole
     assert_operator full_stages.size, :>=, 20, "the stage scan lost Rebuild#run: #{full_stages.inspect}"
-    ["timeline", "facets", "lect facets", "fulltext index", "analyze", "replay_person_index"].each do |stage|
+    ["timeline", "facets", "lect facets", "fulltext index", "analyze", "replay_person_index", "hiero postings",
+     "form tables", "verify", "backup"].each do |stage|
       assert_includes full_stages, stage
     end
   end
