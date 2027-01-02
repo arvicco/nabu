@@ -5,9 +5,12 @@ sources:
         package); documents claim bare ces → cs via codemap. Deliberately coarse:
         the cone mixes Dalimil's Old Czech with Kralice/Komenský Middle Czech and
         per-work edition layers — per-work staging a recorded future look"}
-    dating: {posture: partial, note: "P116-3: the Textinfo VYDÁNO/ZDROJ edition
-        statement → MetadataDates :edition_year_text (date_class edition, never
-        composition); the 1613 print's Roman-numeral year (M.DC.XIII) mints nothing —
-        declared"}
+    dating: {posture: partial, note: "the two pre-1500 works (the hymn Hospodine,
+        pomiluj ny!, 10th–11th century; Dalimil's chronicle, early 14th century) are
+        dated by the adapter's COMPOSITION census rows as date_class composition — the
+        pages state no composition date; every other page by its Textinfo VYDÁNO/ZDROJ
+        edition statement (MetadataDates :structured + EDITION_FALLBACK, date_class
+        edition, never composition); the 1613 print's Roman-numeral year (M.DC.XIII)
+        mints nothing — declared"}
     places: {posture: unplaced, note: "edition imprint places only — declared"}
     script: {posture: implied}

@@ -1016,6 +1016,64 @@ class TrickleTest < Minitest::Test
     assert_equal "20261129-crawl-alpha", spawned.first[:approval]
   end
 
+  # A crawl the loop starts unasked (the ask rule let it through): the
+  # child is handed its limit in the approval's place ("limit:SECONDS")
+  # and its price, which its run card records.
+  def test_the_unasked_start_hands_the_limit_and_the_price_to_the_child
+    spawned = []
+    ctl = T::Control.new(paths: @paths, canonical_dir: File.join(@tmp, "canonical"),
+                         alive: ->(pid) { pid == 777 }, spawner: lambda { |**args|
+                           spawned << args
+                           777
+                         }, out: StringIO.new, sleeper: ->(_) {}, cards: run_cards)
+    ctl.start!(engines: { "books" => engine(universe: %w[a]) }, settle: 0, approval: "limit:9000", started_by: "loop",
+               price_seconds: 3_000.0, price_note: "crawl: books 1,000 × 3 s declared delay")
+    assert_equal({ slug: "alpha", log: @paths.log, approval: "limit:9000", started_by: "loop", price_seconds: 3_000.0,
+                   price_note: "crawl: books 1,000 × 3 s declared delay" }, spawned.first)
+  end
+
+  # The spawn's argument list carries the price after the starter; the
+  # child reads the limit back as a transient guard (no request: nothing
+  # written, no alarm) and the price for its card.
+  def test_the_child_s_arguments_carry_the_limit_and_the_price
+    assert_equal ["alpha", "limit:9000", "loop", "3000.0", "crawl: the pace"],
+                 T.spawn_args(slug: "alpha", approval: "limit:9000", started_by: "loop", price_seconds: 3_000.0,
+                              price_note: "crawl: the pace")
+    assert_equal ["alpha", "", "owner"], T.spawn_args(slug: "alpha", approval: nil, started_by: "owner")
+    assert_equal %w[alpha x], T.spawn_args(slug: "alpha", approval: "x", started_by: nil)
+    assert_equal 9_000.0, T.transient_seconds("limit:9000")
+    assert_nil T.transient_seconds("20261129-crawl-alpha")
+    assert_nil T.transient_seconds(nil)
+  end
+
+  # The crawl runner honours a wall-clock limit with no request behind
+  # it: the transient guard is asked at every stop check, the request in
+  # flight finishes, the next is not made — a clean stop the next start
+  # resumes from (the ledger keeps what was fetched). Its card reads
+  # stopped, started by the loop under no request, with its price.
+  def test_an_unasked_crawl_stops_cleanly_at_its_transient_limit_and_its_card_carries_the_price
+    clock = [0.0]
+    cards = run_cards
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
+    eng = engine(universe: %w[a b c d e f], hook: ->(asked) { clock[0] = 9_000.0 if asked == "b" })
+    summary = T::Runner.new(slug: "alpha", engines: { "books" => eng }, paths: @paths, pid: 4242, card: recorder,
+                            guard_factory: T.transient_guard_factory(9_000.0, clock: -> { clock.first }),
+                            started_by: "loop", price_seconds: 3_000.0, price_note: "crawl: the pace").run!
+    reason = "limit reached — hours: this run's 2h30m under the loop's own limit (3x its price) is spent"
+    assert_equal reason, summary.stop_reason
+    assert_equal %w[a b], @held.keys, "the request in flight finished; the limit stopped the next one"
+    crawl = cards.all.find { |card| card.kind == "crawl" }
+    assert_equal ["stopped", 0, "loop", nil, 3_000.0, "crawl: the pace"],
+                 [crawl.state, crawl.exit_status, crawl.started_by, crawl.approval, crawl.price_seconds,
+                  crawl.price_note]
+    assert_includes log_lines.join("\n"), "UNASKED alpha: started by the loop without asking — priced ~50m " \
+                                          "(crawl: the pace); stopped cleanly at its limit, 2h30m"
+    refute Dir.exist?(File.join(@tmp, "local", "config", "run_requests")), "a transient guard writes nothing"
+    resumed = engine(universe: %w[a b c d e f])
+    T::Runner.new(slug: "alpha", engines: { "books" => resumed }, paths: @paths, pid: 4242).run!
+    assert_equal %w[a b c d e f], @held.keys, "the next start resumes where the limit stopped it"
+  end
+
   # The detached child has no terminal: its starter rides the spawn's
   # arguments (the approval's place empty when there is none), and a
   # spawn that names none, or names anything but the owner, is the loop.

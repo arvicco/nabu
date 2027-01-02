@@ -223,14 +223,16 @@ module Nabu
 
       # -- fetch internals -----------------------------------------------------------
 
-      # One api.php revisions request for a ≤50-title batch; every answered
-      # title's envelope is written tmp+rename. Unanswered titles cost
-      # nothing local (retention by construction).
+      # One api.php revisions read for a ≤50-title batch, followed to the
+      # end of the API's continuation (Nabu::WikiFetch.continued_query);
+      # every answered title's envelope is written tmp+rename. Unanswered
+      # titles cost nothing local (retention by construction).
       def fetch_batch!(workdir, wiki, batch)
-        response = get_json(WIKIS.fetch(wiki),
-                            "action" => "query", "format" => "json", "prop" => "revisions",
-                            "rvprop" => "content|ids|timestamp", "rvslots" => "main",
-                            "titles" => batch.map(&:title).join("|"))
+        response = Nabu::WikiFetch.continued_query("action" => "query", "format" => "json", "prop" => "revisions",
+                                                   "rvprop" => "content|ids|timestamp", "rvslots" => "main",
+                                                   "titles" => batch.map(&:title).join("|")) do |params|
+          get_json(WIKIS.fetch(wiki), params)
+        end
         by_title = batch.to_h { |page| [page.title, page] }
         written = 0
         (response.dig("query", "pages") || {}).each_value do |page|

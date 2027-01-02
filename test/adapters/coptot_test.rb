@@ -295,12 +295,12 @@ class CoptotTest < Minitest::Test
     assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
   end
 
-  def test_registry_resolves_coptot_unwired_and_deferred
+  def test_registry_resolves_coptot_wired_and_deferred
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "unwired until the first crawl is loaded and verified"
+    assert entry.wired, "wired since its first crawl of 2027-01-01"
     assert entry.index_deferred?, "a paced-crawl citizen indexes once per wave"
   end
 

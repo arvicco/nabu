@@ -82,8 +82,8 @@ module Nabu
     # heb:sec and Law French xno:law: 307 → 308 stages, 76 → 77 varieties).
     module RegistryCensus
       ANCHORS = 562
-      STAGES = 308
-      VARIETIES = 77
+      STAGES = 309
+      VARIETIES = 80
       CODEMAP_ROWS = 429
 
       # The one-line census rendering shared by status/list surfaces.

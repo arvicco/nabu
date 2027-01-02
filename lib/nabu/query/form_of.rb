@@ -141,7 +141,9 @@ module Nabu
       WORD = /\p{L}/
       # The mark joining several lemmas on one token (the Referenzkorpus
       # Altdeutsch's "edere¦esse", "wesan¦sin"): no lemma a reader can look
-      # up, so never offered as one; named among what is set aside.
+      # up, so never offered as one. Where the index keys each reading
+      # (Nabu::LemmaKeys, ReA) the readings answer as candidates; a join
+      # whose readings are not keys is named among what is set aside.
       JOINED = "¦"
       # const: a ruled threshold, not a census — under a language, a lemma
       # with less than this share of its attestations there is a stray of
@@ -210,6 +212,7 @@ module Nabu
         end
         merged.select! { |lemma, _, _| lemma.match?(WORD) }
         @joined, merged = merged.partition { |lemma, _, _| lemma.include?(JOINED) }
+        @joined = answered_joins(@joined, merged)
         rows = rollup_rows(merged.map(&:first), language && LanguageAliases.variants(language))
         by_lemma = rows.group_by { |row| row[:lemma] }
         slugs = source_slugs(rows)
@@ -240,6 +243,18 @@ module Nabu
           scope = kept.find { |entry| entry.first == candidate.key }.last
           languages = (candidate.languages if scope)
           candidate.with(lemma: display_lemma(candidate.key, languages: languages))
+        end
+      end
+
+      # The joined lemmas still to name as set aside: those whose readings
+      # the index does not key (Nabu::LemmaKeys: ReA's readings are keys of
+      # their own, so each answers as a candidate and the join needs no
+      # word); a source whose ¦ the index keeps whole stays named.
+      def answered_joins(joined, merged)
+        keys = merged.map(&:first)
+        joined.reject do |lemma, _, _|
+          readings = lemma.split(JOINED).reject(&:empty?)
+          !readings.empty? && (readings - keys).empty?
         end
       end
 
@@ -386,7 +401,8 @@ module Nabu
           if resolver.nil?
             state = @published.status(lane)
             if language && state != :no_source
-              notes << "the published #{PUBLISHED_NAMES.fetch(lane)} form–lemma table is #{state} — " \
+              what = state == :stale ? FormTables.state_words(state, @published.moved(lane)) : "is #{state}"
+              notes << "the published #{PUBLISHED_NAMES.fetch(lane)} form–lemma table #{what} — " \
                        "`#{FormTables::BUILD_COMMAND}` builds it"
             end
             next []

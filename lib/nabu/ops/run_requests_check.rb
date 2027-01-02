@@ -14,7 +14,12 @@ module Nabu
     #   register stale or hand-edited   the register file the settings
     #                                   overlay names differs from a fresh
     #                                   render (the "Rendered" date line
-    #                                   ignored)
+    #                                   ignored) AND the check could not
+    #                                   re-render it — a re-render it
+    #                                   could make is made here (the
+    #                                   register is the cards' render, so
+    #                                   nothing is lost) and said in a
+    #                                   NOTE, never a failure
     #   asked past its gate             an asked card filed before the gate
     #                                   mark: the loop forgot `requests gate`
     #   old-shape record                local/config/run_approvals/ still
@@ -23,7 +28,8 @@ module Nabu
     #
     # With no register path in the settings overlay (a public clone has no
     # overlay) the register finding is skipped, said in one note. Read
-    # through the gateway (RunApprovals#all) and the renderer, nothing else.
+    # through the gateway (RunApprovals#all) and the renderer; the one
+    # write is the register's re-render, through RunApprovals#render!.
     class RunRequestsCheck
       Report = Data.define(:findings, :notes) do
         def clean? = findings.empty?
@@ -73,11 +79,32 @@ module Nabu
           return
         end
 
+        return if fresh?(cards, gate)
+
+        line = rerender
+        if fresh?(cards, gate)
+          notes << "run requests register: stale or hand-edited — re-rendered by the check " \
+                   "(bin/nabu requests render): #{line}"
+          return
+        end
+
+        findings << "register stale or hand-edited: #{@register} — bin/nabu requests render " \
+                    "(the check could not re-render it: #{line})"
+      end
+
+      def fresh?(cards, gate)
         fresh = @gateway.register_text(cards, gate, today: @today.call)
         written = File.file?(@register) ? File.read(@register, encoding: Encoding::UTF_8) : nil
-        return if written && undated(written) == undated(fresh)
+        !written.nil? && undated(written) == undated(fresh)
+      end
 
-        findings << "register stale or hand-edited: #{@register} — bin/nabu requests render"
+      # The re-render `bin/nabu requests render` makes, through the one
+      # writer (RunApprovals#render!, under its lock): the register holds
+      # nothing the cards do not, so nothing is lost. Its one line.
+      def rerender
+        RunApprovals.new(dir: @gateway.dir, register: @register).render!
+      rescue RunApprovals::Error => e
+        e.message
       end
 
       def undated(text) = text.gsub(RENDERED, "")

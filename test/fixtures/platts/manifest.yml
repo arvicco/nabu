@@ -1,0 +1,25 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Print pages of the Digital Dictionaries of South Asia's platts dictionary;
+# trimmed pages drop whole entry divs, so adapter_test is null.
+source: platts
+adapter_test:
+retrieved: 2027-01-01
+files:
+  - path: pages/0001.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/platts_query.py?page=1
+    whole: true
+    trim: none
+  - path: pages/0392.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/platts_query.py?page=392
+    whole: false
+    trim: 41 entries → 7 (the first six entries (the four jang homographs, jangāl, jangāh) and the last (janwāsat))
+  - path: pages/1254.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/platts_query.py?page=1254
+    whole: false
+    trim: 39 entries → 4 (the first three entries (yoṅ, yauna, yauvana) and the last (ye-ī, with its two equivalent headwords))
+  - path: pages/1255.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/platts_query.py?page=1255
+    whole: true
+    trim: none (the rejected grain — the first page without entries)

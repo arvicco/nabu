@@ -1,0 +1,15 @@
+sources:
+  steingass:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Steingass is a general dictionary of Persian with its Arabic
+        element"}
+    lect: {posture: codemap, note: "fas → fa (the registry's codemap row): Steingass covers
+        literary Persian from the classical poets to the 19th-century usage (its preface names
+        the Muntakhab, the Bahar-i Ajam and modern plays) in one wordlist with no period per
+        entry, so the bare anchor, not fa:cls, is the honest claim; the origin initials (A, T,
+        G, H …) mark a word's source language, not the lect"}
+    dating: {posture: undatable, note: "a dictionary shelf — Steingass dates no word; the 1892
+        print dates the dictionary, not its words"}
+    places: {posture: unplaced, note: "no entry names a place as its provenance"}
+    script: {posture: implied, note: "Arabic-script headwords (some keyed by DSAL as
+        presentation forms with joiners), with Steingass's transliteration as an annotation"}

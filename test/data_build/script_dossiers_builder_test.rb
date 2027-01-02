@@ -36,7 +36,8 @@ class ScriptDossiersBuilderTest < Minitest::Test
     refute_includes armn, "desk", "an absent desk lane emits NO row — never a placeholder"
 
     assert_equal rows.size, result.resources.first.rows
-    assert_equal 40, result.evaluation.fetch("scripts") # census: +hani/mong/tang (2026-11-02), +roro (2026-11-21)
+    # census: +hani/mong/tang (2026-11-02), +roro (2026-11-21), +cher (2027-01-01)
+    assert_equal 41, result.evaluation.fetch("scripts")
   end
 
   def test_recipe_carries_the_published_slice_digest_and_is_deterministic

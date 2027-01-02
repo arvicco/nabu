@@ -54,6 +54,10 @@ module Nabu
       WORK_ROLES = %w[edition excerpt].freeze
       # const: the classes that date a work across its editions.
       WORK_CLASSES = [DateBasis::COMPOSITION, DateBasis::LIFETIME].freeze
+      # const: the timeline's precision word for a date its source gives as
+      # approximate ("Around 1362", "c. 1500") — the hit prints it "ca.",
+      # the house form the language card's circa bands already use.
+      CIRCA = "circa"
 
       # +qualities+: { source slug => text-quality label } (the registry's,
       # TierList#text_qualities, handed in — this layer reads no registry
@@ -312,7 +316,9 @@ module Nabu
       # work registry) carries one (work_rows): the date is the work's
       # (`by_work` true) and the print year rides as `edition`. A
       # translation is never dated by its work. `basis_label` is what a
-      # reader is shown for the class (DateBasis.label).
+      # reader is shown for the class (DateBasis.label). A row whose source
+      # gives the date as approximate (precision "circa") prints its span
+      # "ca. 1362 CE" and carries `circa` true.
       # The documents the count by century places in none, read once.
       def unplaced_ids = @unplaced_ids ||= Store::CenturyPlacement.unplaced_ids(@catalog)
 
@@ -324,7 +330,9 @@ module Nabu
         editions = edition_spans(primary.reject { |_, row| row[:date_class] == DateBasis::EDITION }.keys)
         primary.to_h do |id, row|
           klass = row[:date_class] || DateBasis::ARTIFACT
-          date = { span: Timeline.format_span(row[:not_before], row[:not_after]), basis: klass,
+          circa = row[:precision] == CIRCA
+          span = Timeline.format_span(row[:not_before], row[:not_after])
+          date = { span: circa && span ? "ca. #{span}" : span, basis: klass,
                    basis_label: DateBasis.label(klass),
                    century: LineCentury.label(LineCentury.of(row[:not_before], row[:not_after],
                                                              document_id: id, unplaced: unplaced_ids)) }
@@ -332,6 +340,7 @@ module Nabu
           date[:not_after] = row[:not_after] if row[:not_after]
           date[:edition] = editions[id] if editions[id]
           date[:by_work] = true if by_work.key?(id)
+          date[:circa] = true if circa
           [id, date]
         end
       end
@@ -355,7 +364,7 @@ module Nabu
                        .exclude(Sequel[:them][:document_id] => Sequel[:mine][:document_id])
                        .exclude(axes[:not_before] => nil, axes[:not_after] => nil)
                        .select(Sequel[:mine][:document_id], axes[:id], axes[:not_before], axes[:not_after],
-                               axes[:date_class], axes[:axis_source]).all
+                               axes[:date_class], axes[:axis_source], axes[:precision]).all
         rows.group_by { |row| row[:document_id] }.transform_values do |own|
           own.min_by { |row| [DateBasis.rank(row), row[:not_before] || row[:not_after], row[:id]] }
         end

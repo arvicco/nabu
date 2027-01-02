@@ -1,0 +1,14 @@
+sources:
+  gundert:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Gundert is the general dictionary of Malayalam"}
+    lect: {posture: codemap, note: "mal → ml (the registry's codemap row): Gundert's wordlist
+        runs from the old literature (the Rāmacaritam, the Keralōlpatti) to the colloquial of
+        the 1860s in one alphabet with no period per entry, so the bare anchor is the honest
+        claim; his source sigla name works, never a stage"}
+    dating: {posture: undatable, note: "a dictionary shelf — Gundert dates no word; the 1872
+        print dates the dictionary, not its words"}
+    places: {posture: unplaced, note: "the regional labels (No. for North Malabar, So. for the
+        south, loc.) are usage marks of a word, kept in the body"}
+    script: {posture: implied, note: "Malayalam headwords, with Gundert's printed
+        transliteration and DSAL's kept as annotations"}

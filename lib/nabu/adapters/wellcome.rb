@@ -58,11 +58,12 @@ module Nabu
     #
     # == The paced, resumable crawl (the ndl-kotenseki mould)
     #
-    # ETIQUETTE: iiif.wellcomecollection.org/robots.txt says "Crawl-delay:
-    # 30 / Request-rate: 1/30s"; the api host serves no robots.txt, but the
-    # text zips are the same digitisation service, so the crawl honours ONE
-    # request per DELAY (30 s) there too. Never lower. The census GET goes
-    # to data.wellcomecollection.org (the S3 snapshot) and is not paced.
+    # ETIQUETTE: the text zips come from api.wellcomecollection.org, which
+    # states no rate, so the crawl keeps the fetcher's house pace of ONE
+    # request per DELAY (1 s). (The 30 s once set here was copied from the
+    # robots file of the IIIF host, a sibling that addresses indexing
+    # crawlers, not this API.) The census GET goes to
+    # data.wellcomecollection.org (the S3 snapshot) and is not paced.
     #
     # Per sync: up to SLICE bnumbers of the cone order that are neither
     # held (zips/<bnumber>.zip on disk is done) nor ledgered. Every
@@ -143,15 +144,13 @@ module Nabu
       MANIFEST_URL = "https://iiif.wellcomecollection.org/presentation/v3/%s"
       URN_PREFIX = "urn:nabu:wellcome:"
 
-      # The etiquette: one request per 30 s on the text host (the IIIF
-      # host's robots Request-rate, honoured on its sibling). Never lower.
-      DELAY = 30.0
-      # Bnumbers per sync — one slice of the multi-phase crawl: 60 × 30 s
-      # = 30 min of paced requests (+ the ~530 MB census download on the
-      # first run and at each refresh), the loop's pass ceiling — chain
-      # slices like the NDL crawl rather than widening one. The whole
-      # cone (31,883 bnumbers) is ~11 days of pace (8.3 before the
-      # deferred tail) — a multi-phase crawl by construction.
+      # The etiquette: one request a second on the text host, which states
+      # no rate (the house pace; never faster).
+      DELAY = 1.0
+      # Bnumbers per sync — one slice of the crawl: 60 × 1 s = a minute of
+      # paced requests (+ the ~530 MB census download on the first run and
+      # at each refresh) — chain slices like the NDL crawl. The whole cone
+      # (31,883 bnumbers) is about nine hours of pace.
       SLICE = 60
       # Days before the held catalogue snapshot is re-checked (a
       # conditional GET on its ETag).
@@ -164,7 +163,7 @@ module Nabu
       LEDGER_CLASSES = ["missing", "denied", "empty", "malformed", STUCK].freeze
       # The zip lane's declared schedule (read by the phase slate): chained
       # like the NDL book crawl — one cadence per phase, three slices a
-      # phase (~90 min of paced requests), and a chained run stops after
+      # phase (about three minutes of paced requests), and a chained run stops after
       # three consecutive zero-yield slices (the deferred ProQuest tail is
       # a 404 desert by design; the phase that reaches it re-samples first).
       # Basis: cap copied from the NDL book lane's default; not a measured

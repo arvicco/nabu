@@ -1,0 +1,15 @@
+sources:
+  crm14:   # 02-sources row 1038
+    # kind: machine-postured — kind_map.yml's source_kind legal (every document is a charter).
+    lect: {posture: identity, note: "dum — Middle Dutch, the registry anchor; every charter is dated
+        1300–1401, inside its band (1050–1500); the registry names no stage inside Middle Dutch,
+        so the bare code is the claim"}
+    dating: {posture: dated, note: "3,856 of 3,856: the record's year field (1300–1401), a one-year
+        envelope, :structured, no class — the charter's own date; the title repeats it"}
+    places: {posture: named, note: "the title's place label (the town, or 'X of omgeving' for a
+        charter placed in a town's surroundings) with the record's coordinates and the Kloeke code
+        as upstream gives it (P048p); one charter's title gives the code alone (E109P) and takes
+        the label the census gives that code (Amsterdam), declared place_from_kloeke"}
+    script: {posture: implied, note: "Latin script as the corpus transcribes it: the original
+        spelling, '_' marking an abbreviation (l_ren, en_), the charters' own punctuation tokens
+        (/ and .) as written"}

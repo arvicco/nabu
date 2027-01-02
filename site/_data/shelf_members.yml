@@ -80,13 +80,13 @@ latin-romance:
   - comma
 papyri: [papyri-ddbdp, papygreek, pathyris-topography]
 latin-inscriptions: [edh, edcs, edb, irt, usep, ashli, latinnow]
-greek-inscriptions: [aio, ircyr, iospe]
+greek-inscriptions: [aio, ircyr, iospe, telamon]
 armenian-inscriptions: [armepic, calfa-inscriptions]
 georgian-inscriptions: [ecg]
 classical-armenian: [arak29-bible, matenagirk]
 inscriptions-of-italy: [edr]
 celtic: [corph, gloss-vibe, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, kw-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries, llyfr-ancr, gutorglyn, celt, rhyddiaith, bardic]
-coptic: [coptic-scriptorium, kyprianos, paths-colophons, sheneset]
+coptic: [coptic-scriptorium, coptot, kyprianos, paths-colophons, sheneset]
 sanskrit: [gretil, vedaweb, ambuda]
 indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]
 south-asia:
@@ -175,6 +175,7 @@ slavic:
   - elektire
   - sr-wikisource
   - eltec-srp
+  - eltec-srp-ijk
   - hrcak-marulana
   - vuk-danicic
   - slavistics-pd
@@ -260,6 +261,7 @@ germanic:
   - dta
   - corpus-oudnederlands
   - corpus-gysseling
+  - crm14
   - corpus-oudfries
   - ppchy
   - pcmep

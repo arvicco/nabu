@@ -13,6 +13,7 @@
 | `dprr` | [person authority for the elite of the Roman Republic](https://romanrepublic.ac.uk/) | CC BY-NC 4.0 |
 | `edubba-overlay` | [didactic overlay — course keywords and chapters on the sign cards](https://github.com/arvicco/nabu-edubba) | CC BY-SA 4.0 |
 | `gretil-lemmas` | [lemma layer — automatic lemmas on the GRETIL Sanskrit texts](https://github.com/OliverHellwig/sanskrit) | non-commercial |
+| `hetkonk` | [catalogue of Hittite tablets — script dates and findspots](https://hethport.net/hetkonk/) | attribution |
 | `hypotactic` | [Greek metrical scansion annotated onto held verse](https://github.com/Urdatorn/hypotactic) | CC BY 4.0 |
 | `itkc-catalog` | [Korean classics catalogue — author lifespans and print years](https://db.itkc.or.kr/etc/openAPI?type=page1) | ITKC OpenAPI |
 | `jsesh-signs` | [hieroglyph sign data — variants, values and tags on the sign card](https://github.com/rosmord/jsesh) | CC BY 4.0 |

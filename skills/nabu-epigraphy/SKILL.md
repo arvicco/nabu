@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine etrulab extrabiblical ig-cyprus iip iospe ircyr irt isicily itant kyprianos latinnow lexlep lexlep-characters lexlep-words linear-a-accounting memis meroitic-griffith nabu-places neopunic-jongeling nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp papyri-wl paramara pathyris-topography pgp-geniza pleiades riig rundata rune-poems runesdb siddham sigla sii-clean tir tir-characters tir-words tlhdig trismegistos trismegistos-geo ucd usep wiktionary-mul wiktionary-obm wiktionary-phn wiktionary-sem-amm wiktionary-xib wiktionary-xls wiktionary-xpg wiktionary-xpu"
+  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc ecg edb edcs edh edr elephantine etrulab extrabiblical ig-cyprus iip iospe ircyr irt isicily itant kyprianos latinnow lexlep lexlep-characters lexlep-words linear-a-accounting memis meroitic-griffith nabu-places neopunic-jongeling nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp papyri-wl paramara pathyris-topography pgp-geniza pleiades riig rundata rune-poems runesdb siddham sigla sii-clean telamon tir tir-characters tir-words tlhdig trismegistos trismegistos-geo ucd usep wiktionary-mul wiktionary-obm wiktionary-phn wiktionary-sem-amm wiktionary-xib wiktionary-xls wiktionary-xpg wiktionary-xpu"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -81,6 +81,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `siddham` | Siddham Epigraphic Archive — texts in EpiDoc (Gupta-age Sanskrit epigraphy) | attribution |
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | nc |
 | `sii-clean` | South Indian Inscriptions — DHARMA editions and conversions | attribution |
+| `telamon` | Telamon — the ancient Greek inscriptions of Bulgaria (IGBulg, ed. G. Mihailov; re-encoded by the Telamon project, Sofia University) | nc |
 | `tir` | Thesaurus Inscriptionum Raeticarum (TIR) — Raetic corpus of record (Univ. Vienna) | nc |
 | `tir-characters` | Thesaurus Inscriptionum Raeticarum — Character pages: the letters of the Raetic alphabets (Univ. Vienna) | nc |
 | `tir-words` | Thesaurus Inscriptionum Raeticarum — Raetic words and morphemes (Univ. Vienna) | nc |

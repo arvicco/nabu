@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml"
+	schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Title</title>
+            </titleStmt>
+            <publicationStmt>
+                <p>Publication Information</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Information about the source</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <listPlace>
+                <place xml:id="Pl">
+                    <placeName xml:lang="en">Plovdiv</placeName>
+                    <placeName xml:lang="bg">Пловдив</placeName>
+                    <idno type="geonames">http://www.geonames.org/728193/plovdiv.html</idno>
+                    <idno type="pleiades">https://pleiades.stoa.org/places/216927</idno>
+                </place>
+                <place sameAs="Hrabrino">
+                    <placeName xml:lang="en">Sveti Spas</placeName>
+                    <placeName xml:lang="bg">Свети Спас</placeName>
+                    <idno type="geonames">https://www.geonames.org/730405</idno>
+                    <idno type="pleiades"></idno>
+                </place>
+                <place xml:id="Gost">
+                    <placeName xml:lang="en">Gostilica</placeName>
+                    <placeName xml:lang="bg">Гостилица</placeName>
+                    <idno type="geonames">http://www.geonames.org/732874/gostilica.html</idno>
+                    <idno type="pleiades"></idno>
+                </place>
+                <place xml:id="Batkun">
+                    <placeName xml:lang="en">Batkun</placeName>
+                    <placeName xml:lang="bg">Баткун</placeName>
+                    <idno type="pleiades"></idno>
+                    <idno type="geonames">http://www.geonames.org/733420/batkun.html</idno>
+                </place>
+                <place xml:id="Pazardzhik">
+                    <placeName xml:lang="en">Pazardzhik</placeName>
+                    <placeName xml:lang="bg">Пазарджик</placeName>
+                    <idno type="geonames">https://www.geonames.org/728378/pazardzhik.html</idno>
+                </place>
+            </listPlace>
+        </body>
+    </text>
+</TEI>
+

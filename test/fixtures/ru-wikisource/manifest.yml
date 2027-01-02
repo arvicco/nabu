@@ -55,3 +55,10 @@ files:
     copied: "2026-10-10"
     whole: true
     trim: none
+  - path: pages/2786.json
+    refetchable: false
+    provenance: local-trim
+    reason: api.php capture (revisions + action=parse) wrapped in the adapter envelope — re-cut per README
+    copied: "2027-01-01"
+    whole: true
+    trim: none

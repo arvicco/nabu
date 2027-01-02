@@ -1,0 +1,17 @@
+sources:
+  telamon:
+    # kind: machine-postured — the telamon summary fold in kind_map.yml
+    # (facet genre).
+    lect: {posture: dates, note: "grc on every edition (172 records, 909 lines) by the edition's
+        own xml:lang; staged by date like every Greek epigraphic source — the 50 dated records
+        fall 99–400 CE (Koine); the 122 undated stay bare grc (the Bulgarian and English
+        translation siblings are bul/eng)"}
+    dating: {posture: dated, note: "origDate notBefore/notAfter, @when or atLeast/atMost on 49
+        records, one more read from its English prose (basis prose) — 50 of 172 dated; the rest
+        leave the template's origDate empty — :structured lane"}
+    places: {posture: linked, note: "the findspot by name on every record, its GeoNames URL (164)
+        and Pleiades id (79) from the upstream authority list findsp.xml; the ancient origin
+        place (Philippopolis, Augusta Traiana …) by name through origloc.xml where the record
+        points at it"}
+    script: {posture: implied, note: "Greek in the Greek alphabet, as edited (no transliteration
+        layer)"}

@@ -90,6 +90,27 @@ class PublishedCopiesTest < Minitest::Test
     assert_equal({ "grc" => LEMMAS }, result.occurrences_by_language)
   end
 
+  # Herodotus 1.170 in proiel and in both of ud's Greek treebanks: ud
+  # holds one text twice, so the published ranking restores ONE ud copy,
+  # never both.
+  def test_one_text_in_two_treebanks_of_one_source_is_restored_once
+    text = "Ἴωνες μέν νυν οὐκ ἐπείθοντο."
+    passage(document(@proiel, "urn:nabu:proiel:hdt"), 1, text, id: 64_893)
+    copies = [passage(document(@ud, "urn:nabu:ud:ancient-greek-perseus:grc_perseus-ud-train"), 1, text,
+                      id: "tlg0016.tlg001.perseus-grc1.1.tb.xml@525"),
+              passage(Nabu::Store::Document.first(urn: "urn:nabu:ud:greek-proiel:grc_proiel-ud-train"), 2,
+                      text.delete("."), id: 64_893)]
+    @fulltext.disconnect
+    index!
+    Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path, precedence: PRECEDENCE)
+    @fulltext = Nabu::Store.connect_fulltext(@fulltext_path, readonly: true)
+
+    counted = @catalog[:same_sentence_links].where(counted: true).select_map(:passage_id)
+    assert_empty copies.map(&:id) & counted, "the library counts Herodotus 1.170 under proiel's copy alone"
+    assert_equal 2, restoration.passages,
+                 "the published slice restores John 1.1 and ONE ud copy of Herodotus 1.170"
+  end
+
   def test_no_restoration_where_the_primary_copy_is_publishable
     @proiel.update(license_class: "open")
     assert_predicate restoration, :empty?

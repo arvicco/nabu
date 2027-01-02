@@ -1,13 +1,10 @@
 # frozen_string_literal: true
 
-require "csv"
 require "digest"
-require "fileutils"
-require "time"
 
-require_relative "../normalize"
 require_relative "form_tables"
 require_relative "language_aliases"
+require_relative "published_form_lemma_rows"
 
 module Nabu
   module Query
@@ -39,45 +36,27 @@ module Nabu
     # == Identity
     #
     # As in Query::FormTables (whose meta table and file it shares): a
-    # lane's meta row records this file's VERSION, a digest of the code
-    # that shapes its rows (this file and the fold rules) and the source
-    # file's size and modification time; a reader uses a lane only when
-    # that identity is the live one. A lane not fresh answers nil and the
-    # lookup says the table is not built. Its own file, so building these
-    # lanes never stales the three lanes Query::FormTables keeps.
+    # lane's meta row records this file's VERSION, a named digest of each
+    # code file that shapes its rows (the row build in
+    # published_form_lemma_rows.rb and the fold rules — never this file's
+    # lookups) and the source file's size and modification time; a reader
+    # uses a lane only when that identity is the live one. A lane not
+    # fresh answers nil and the lookup says the table is not built, or
+    # stale and what moved (#moved). Its own rows, so building these lanes
+    # never stales the lanes Query::FormTables keeps.
     module PublishedFormLemma
       # const: bump when the table SHAPE or the row derivation changes
-      # without a change to a digested code file.
-      VERSION = "v1"
+      # without a change to a digested code file. v2: the identity names a
+      # digest per code file, and only the files that shape the rows.
+      VERSION = "v2"
 
-      CODE_FILES = [__FILE__, File.expand_path("../normalize.rb", __dir__)].freeze
-
-      # The AGDT positional tag's first letter (the word class), named; a
-      # letter not listed here is shown as the table writes it.
-      AGDT_CLASSES = {
-        "n" => "noun", "v" => "verb", "t" => "participle", "a" => "adjective", "d" => "adverb",
-        "l" => "article", "g" => "particle", "c" => "conjunction", "r" => "preposition", "p" => "pronoun",
-        "m" => "numeral", "i" => "interjection", "e" => "exclamation", "u" => "punctuation"
-      }.freeze
-
-      # One lane: its language, table, the canonical file, the columns read
-      # and the grain column whose values each carry the word once more.
-      Lane = Data.define(:key, :table, :file, :form, :lemma, :pos, :count, :grain, :name)
-
-      LANES = {
-        "grc" => Lane.new(key: "grc", table: :grc_published_form_lemma,
-                          file: File.join("grc", "form-lemma", "form-lemma.csv"),
-                          form: "Form", lemma: "Lemma", pos: "Postag", count: "Count", grain: nil,
-                          name: "nabu-data form–lemma (grc, GLAUx)"),
-        "non" => Lane.new(key: "non", table: :non_published_form_lemma,
-                          file: File.join("non", "form-lemma", "form-lemma.csv"),
-                          form: "Form", lemma: "Lemma", pos: "Msa", count: "Count", grain: "Level",
-                          name: "nabu-data form–lemma (non, Menota)"),
-        "sga" => Lane.new(key: "sga", table: :sga_published_form_lemma,
-                          file: File.join("sga", "form-lemma", "form-lemma.csv"),
-                          form: "Form", lemma: "Lemma", pos: "Part_Of_Speech", count: "Count", grain: "Edition",
-                          name: "nabu-data form–lemma (sga, St Gall glosses)")
-      }.freeze
+      # const: a file list by design, not a census of the library.
+      # The code whose change re-shapes the lanes' rows: the row build
+      # (published_form_lemma_rows.rb — never this file, whose lookups and
+      # lane choice shape no row) and the house fold with its script
+      # modules, as Query::FormTables digests them.
+      CODE = (%w[query/published_form_lemma_rows.rb] +
+              (FormTables::SHARED_CODE - %w[query/form_table_rows.rb])).freeze
 
       SLUG = "nabu-data"
       # The FormTables meta rows of these lanes carry this prefix, so they
@@ -91,6 +70,7 @@ module Nabu
       Shelf = Data.define(:path, :canonical_dir) do
         def resolver(lane) = PublishedFormLemma.resolver(lane, path: path, canonical_dir: canonical_dir)
         def status(lane) = PublishedFormLemma.status(lane, path: path, canonical_dir: canonical_dir)
+        def moved(lane) = PublishedFormLemma.moved(lane, path: path, canonical_dir: canonical_dir)
       end
 
       module_function
@@ -113,17 +93,38 @@ module Nabu
         File.file?(path) ? path : nil
       end
 
-      def fold(text, lane) = Nabu::Normalize.search_form(text.to_s, language: lane)
+      # The code files whose change re-shapes the lanes' rows.
+      def code_files = CODE.map { |rel| File.join(FormTables::LIB_DIR, rel) }
 
-      def code_digest
-        Digest::SHA256.hexdigest(CODE_FILES.map { |path| Digest::SHA256.file(path).hexdigest }.join("\n"))
+      # "published_form_lemma_rows.rb=1a2b3c4d5e6f,normalize.rb=…": a short
+      # digest per code file, named, so a stale lane can say which moved.
+      def code_token
+        code_files.map { |path| "#{File.basename(path)}=#{Digest::SHA256.file(path).hexdigest[0, 12]}" }.join(",")
       end
 
-      def identity(source)
+      def identity(source, code: code_token)
         return nil if source.nil?
 
         stat = File.stat(source)
-        "#{VERSION}|#{code_digest}|#{File.basename(source)}:#{stat.size}:#{stat.mtime.to_i}.#{stat.mtime.nsec}"
+        "#{VERSION}|#{code}|#{File.basename(source)}:#{stat.size}:#{stat.mtime.to_i}.#{stat.mtime.nsec}"
+      end
+
+      # What moved since +lane+ was built (FormTables#moved's words): the
+      # code files whose digest differs, "its source file", or "the
+      # table's format" when it was built under another VERSION.
+      def moved(lane, path:, canonical_dir:)
+        source = source_path(lane, canonical_dir) or return []
+        stored = stored_meta(path, lane) or return []
+        built_version, built_code, built_source = stored[:identity].split("|", 3)
+        live_version, live_code, live_source = identity(source).split("|", 3)
+        return ["the table's format"] unless built_version == live_version
+
+        built = built_code.split(",").to_h { |part| part.split("=", 2) }
+        files = live_code.split(",").filter_map do |part|
+          name, digest = part.split("=", 2)
+          name unless built[name] == digest
+        end
+        files + (built_source == live_source ? [] : ["its source file"])
       end
 
       # :fresh, :stale, :unbuilt or :no_source (FormTables#status's states).
@@ -192,73 +193,6 @@ module Nabu
           built = build_lane!(path, lane, source)
           [lane, built.merge(state: :built, seconds: FormTables::MONOTONIC.call - started)]
         end
-      end
-
-      # folded form => { [lemma, pos] => count }
-      def index(source, lane)
-        spec = LANES.fetch(lane)
-        tally = Hash.new { |hash, key| hash[key] = Hash.new { |grains, pair| grains[pair] = Hash.new(0) } }
-        CSV.foreach(source, headers: true, encoding: "UTF-8") do |row|
-          form = row[spec.form].to_s
-          lemma = row[spec.lemma].to_s
-          next if form.empty? || lemma.empty?
-
-          key = fold(form, lane)
-          next if key.empty?
-
-          tally[key][[lemma, word_class(row[spec.pos], lane)]][spec.grain && row[spec.grain]] += row[spec.count].to_i
-        end
-        tally.transform_values { |pairs| pairs.transform_values { |grains| grains.values.max } }
-      end
-
-      def word_class(tag, lane)
-        tag = tag.to_s.strip
-        return nil if tag.empty?
-
-        case lane
-        when "grc" then AGDT_CLASSES.fetch(tag[0], tag[0])
-        when "non" then tag.split(/\s+/).first
-        else tag
-        end
-      end
-
-      def build_lane!(path, lane, source)
-        spec = LANES.fetch(lane)
-        rows = index(source, lane)
-        postings = rows.sum { |_, pairs| pairs.size }
-        FileUtils.mkdir_p(File.dirname(path))
-        FormTables.with_db(path) do |db|
-          FormTables.create_meta(db)
-          side = :"#{spec.table}_building"
-          db.drop_table?(side)
-          db.create_table(side) do
-            String :key, null: false
-            String :lemma, null: false
-            String :pos
-            Integer :count, null: false
-          end
-          db.transaction do
-            rows.each_slice(FormTables::BATCH_SIZE) do |slice|
-              db[side].multi_insert(slice.flat_map do |key, pairs|
-                pairs.map { |(lemma, pos), count| { key: key, lemma: lemma, pos: pos, count: count } }
-              end)
-            end
-          end
-          if rows.empty? && db.table_exists?(spec.table) && !db[spec.table].empty?
-            db.drop_table?(side)
-            Store::BuilderWrite.empty_build!("form tables (#{lane})", reason: "#{File.basename(source)} yields no key")
-          end
-          db.transaction do
-            db.drop_table?(spec.table)
-            db.rename_table(side, spec.table)
-            db.add_index(spec.table, :key, name: :"#{spec.table}_key")
-            db[FormTables::META].where(lane: META_PREFIX + lane).delete
-            db[FormTables::META].insert(lane: META_PREFIX + lane, identity: identity(source),
-                                        source: File.basename(source), keys: rows.size, postings: postings,
-                                        built_at: Time.now.utc.iso8601)
-          end
-        end
-        { keys: rows.size, postings: postings }
       end
     end
   end

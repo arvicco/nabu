@@ -542,6 +542,36 @@ class RunsCommandTest < Minitest::Test
                                     "plain:\n  adapter: TestAdapter\n")
   end
 
+  # `runs price crawl SLUG`: a priced paced crawl — however long — is a
+  # loop start that runs without asking, held to 3× its price; an
+  # unpriced one still asks, and the tool writes what and follows.
+  def test_runs_price_of_a_paced_crawl_says_a_loop_start_runs_without_asking
+    with_cards_env do |config, cards|
+      with_roster_sources(config)
+      with_control_seams([], pricer: FixedPricer.new(18_000)) do
+        out, err, status = with_config(config) { run_cli(%w[runs price crawl quiet]) }
+        assert_nil status, err
+        lines = out.lines(chomp: true)
+        assert_equal "limit: 15h — 3× the estimate of 5h; the run is stopped cleanly there", lines[2]
+        assert_equal "a loop start: runs without asking — a paced crawl priced 5h is the loop's to start inside an " \
+                     "adopted phase, held to 3× its price and resumed by its next slice; it does not draw on the " \
+                     "phase allowance (it only fetches; the overlap table admits it beside other work)", lines[3]
+      end
+      unpriced = Class.new(FixedPricer) do
+        def price(kind:, scope:, passages: nil) # rubocop:disable Lint/UnusedMethodArgument
+          Nabu::Ops::RunPricing::Price.new(seconds: nil, note: "crawl: no lane's remaining is on record")
+        end
+      end
+      with_control_seams([], pricer: unpriced.new(0)) do
+        out, = with_config(config) { run_cli(%w[runs price crawl quiet]) }
+        assert_match(/^a loop start: ASKS — crawl: no lane's remaining is on record \(it files a run request; --hours/,
+                     out)
+        assert_match(/the tool writes what the job is and what follows it\)$/, out)
+      end
+      assert_empty cards.all
+    end
+  end
+
   def test_runs_roster_lists_every_paced_source_live_first_with_its_command
     with_cards_env do |config, cards|
       with_roster_sources(config)

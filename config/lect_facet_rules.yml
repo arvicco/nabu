@@ -423,6 +423,29 @@ rules:
       "Mesokemic": "cop/oxy"
       "Fayyumic": "cop/fay"
 
+  # ── middle-turkic: the Uppsala database of Middle Turkic documents files
+  # its twelve Karaim Bible texts (1648 to c. 1900, in Hebrew script) under
+  # Middle Karaim, and each manuscript's own page names its variety in the
+  # Language field (Eastern, North-Western, South-Western Karaim); the
+  # adapter surfaces that label as the `dialect` facet. The stage kdr:mid
+  # [1648, 1917] is the database's own frame (its 1917 close of Middle
+  # Turkic), so the rule stages and places each text in one step, the
+  # variety inside the stage (kdr:mid/east) — a map rule rather than a
+  # compose rule because the date band alone does not stage every text (a
+  # "19th/20th century" copy runs past 1917). The two Khwarezmian Turkic
+  # texts are zkh and never candidates of this kdr rule; their passages
+  # written wholly in Hebrew letters are heb. Tier certain: upstream's
+  # per-manuscript label.
+  - id: middle-turkic-karaim-variety
+    tier: certain
+    sources: [middle-turkic]
+    code: kdr
+    facet: dialect
+    map:
+      "Eastern Karaim": "kdr:mid/east"
+      "North-Western Karaim": "kdr:mid/nw"
+      "South-Western Karaim": "kdr:mid/sw"
+
   # ── Owner-ruled 2026-08-09 + P66-1: the Avestan stage split. The adapter
   # derives avestan-stage per page from its verse anchors (the Gathic
   # chapter set Y 28-41, 43-51, 53 = the Gathas + Yasna Haptaŋhāiti — the

@@ -191,7 +191,10 @@ class DerivabilityWritersTest < Minitest::Test
   # ndl-kotenseki crawl law kind. The itkc-catalog module writes
   # canonical/itkc-catalog/ (the OpenAPI 서지 response pages under
   # <section>/<start>.xml, tmp+rename, stale pages renamed into .attic/)
-  # inside Adapter#fetch — the same crawl law kind. The P164
+  # inside Adapter#fetch — the same crawl law kind. The hetkonk module
+  # writes canonical/hetkonk/ (one query answer per CTH span at
+  # span-NN.html, tmp+rename, stale spans renamed into .attic/) inside
+  # Adapter#fetch — the same crawl law kind. The P164
   # mnc_wikisource adapter writes canonical/mnc-wikisource/ (one api.php
   # page envelope per member under pages/<pageid>.json, tmp+rename, and
   # its .wiki-fetch.json pin) and shiratori_shm writes ONE NDL book
@@ -258,6 +261,13 @@ class DerivabilityWritersTest < Minitest::Test
   # with its dated .coptot-census.json manifest, and the transcript TEI
   # under transcripts/<docID>.xml (tmp+rename); its .coptot-crawl.json
   # ledger is written by the paced-crawl engine — the same crawl law kind.
+  # The crm14 adapter writes canonical/crm14/ inside Adapter#fetch: the
+  # listing pages (listing/<start>.json, written only after the whole
+  # listing passed its truncation defense) with the dated
+  # .crm14-census.json manifest, and each charter's doc-content pages under
+  # charters/<uniqueID>/ (a .tmp directory renamed into place); its
+  # .crm14-crawl.json ledger is written by the paced-crawl engine — the
+  # same crawl law kind.
   # The igntp adapter writes canonical/igntp/ inside Adapter#fetch, through
   # the shared IgntpDeposits base (igntp_deposits.rb, which the eData-deposit
   # sources share): each deposit zip's transcription members under their
@@ -459,6 +469,11 @@ class DerivabilityWritersTest < Minitest::Test
   # chapter, each .part then rename, rewritten only when the answer
   # changed) inside Adapter#fetch, never deleting — the hrcak_marulana_fetch
   # law kind.
+  # adapters/dsal_fetch writes canonical/<slug>/ for the Digital
+  # Dictionaries of South Asia shelves (platts, steingass, molesworth,
+  # paia-sadda-mahannavo, gundert: one file per print page under pages/,
+  # .part then rename, rewritten only when the answer changed) inside
+  # Adapter#fetch, never deleting — the middle_turkic_fetch law kind.
   # adapters/openampd and adapters/cab_manuscripts each write their
   # collection listing (map/, tmp then rename) and the fetched documents
   # into their own canonical dir inside Adapter#fetch, on the paced-crawl
@@ -561,7 +576,11 @@ class DerivabilityWritersTest < Minitest::Test
   # the gutorglyn law kind. adapters/pramana_jaina writes canonical/
   # pramana-jaina/pages/<path>.md (one Markdown page each, tmp+rename,
   # never deleted) inside its paced crawl and its crawl-list hook — the
-  # gutorglyn law kind.
+  # gutorglyn law kind. adapters/diplomatarium_norvegicum writes canonical/
+  # diplomatarium-norvegicum/map/volume-NN.html (the volume lists, replaced
+  # whole) and letters/<VV>/<id>.html (tmp+rename, never deleted) inside
+  # Adapter#fetch, its paced crawl and its crawl-list hook — the gutorglyn
+  # law kind.
   # the corpus_thomisticum law kind. adapters/ebl writes canonical/ebl/
   # refresh/batches/skip-<NNNNNN>.json (one retrieve-all answer each,
   # byte-verbatim, tmp+rename, never deleted) inside its paced crawl and
@@ -580,7 +599,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/langas.rb nabu/adapters/polyglotta_tlb.rb nabu/adapters/ebl.rb
     nabu/adapters/gutorglyn.rb nabu/adapters/proofread_index_dictionary.rb nabu/fetch/alim_fetch.rb
     nabu/adapters/rhyddiaith.rb nabu/adapters/bardic.rb nabu/adapters/pramana_jaina.rb
-    nabu/adapters/corpus_thomisticum.rb
+    nabu/adapters/corpus_thomisticum.rb nabu/adapters/diplomatarium_norvegicum.rb
     nabu/adapters/celt.rb nabu/dpd_forms_build.rb
     nabu/cli/query/concord.rb
     nabu/ops/windows_gems.rb
@@ -614,7 +633,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/fetch/statutes_realm_fetch.rb
     nabu/adapters/hrcak_marulana_fetch.rb
     nabu/fetch/hab_edoc_fetch.rb nabu/adapters/glossga_fetch.rb
-    nabu/adapters/middle_turkic_fetch.rb
+    nabu/adapters/middle_turkic_fetch.rb nabu/adapters/dsal_fetch.rb
     nabu/adapters/openampd.rb nabu/adapters/cab_manuscripts.rb nabu/adapters/digital_mishnah_tosefta.rb
     nabu/adapters/ecg.rb nabu/adapters/nytud_uralic.rb
     nabu/adapters/corpus_coranicum_clone.rb
@@ -639,12 +658,12 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/hittite_glossed.rb nabu/adapters/ndl_kotenseki.rb
     nabu/adapters/aclt.rb
     nabu/adapters/mdz_protestant.rb nabu/adapters/vakk.rb nabu/adapters/korpus16.rb
-    nabu/adapters/damos.rb nabu/adapters/itkc_catalog.rb
+    nabu/adapters/damos.rb nabu/adapters/itkc_catalog.rb nabu/adapters/hetkonk.rb
     nabu/adapters/aclt.rb nabu/adapters/ia_scan_shelf.rb
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
     nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb nabu/adapters/newar_wikisource.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
-    nabu/adapters/coptot.rb
+    nabu/adapters/coptot.rb nabu/adapters/crm14.rb
     nabu/adapters/arak29_bible.rb nabu/adapters/comma.rb
     nabu/adapters/nrich_geumseokmun.rb nabu/adapters/hawramani_lexicon.rb
     nabu/adapters/e_rara.rb nabu/adapters/rea.rb nabu/adapters/igntp.rb nabu/adapters/igntp_deposits.rb

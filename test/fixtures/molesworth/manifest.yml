@@ -1,0 +1,25 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Print pages of the Digital Dictionaries of South Asia's molesworth dictionary;
+# trimmed pages drop whole entry divs, so adapter_test is null.
+source: molesworth
+adapter_test:
+retrieved: 2027-01-01
+files:
+  - path: pages/0001.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py?page=1
+    whole: false
+    trim: 33 entries → 9 (the first nine entries (a … aūta))
+  - path: pages/0919.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py?page=919
+    whole: false
+    trim: 71 entries → 6 (the first five entries (padadōṣa … pāta) and the last (lēbhaḷa))
+  - path: pages/0920.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py?page=920
+    whole: false
+    trim: 54 entries → 4 (the first three entries (vāḍhaāviñja, vāḍhāviñja, vātōnmāna) and the last (sudāmadēva))
+  - path: pages/0921.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/molesworth_query.py?page=921
+    whole: true
+    trim: none (the rejected grain — the first page without entries)

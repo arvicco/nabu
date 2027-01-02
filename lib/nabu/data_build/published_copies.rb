@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "json"
-
 require_relative "../errors"
 require_relative "../config"
 require_relative "../store"
@@ -35,9 +33,10 @@ module Nabu
     # published number.
     #
     # The re-decision runs over the stored link rows themselves (every
-    # member of a cross-source group is stored), with the same identity
-    # components (Store::SentenceIdentity) and the same max-copies-per-
-    # source rule; only the ranking differs. Ranking publishable sources
+    # member of a cross-source group is stored), with the link build's own
+    # identity components and copy rule (Store::SameSentenceLinks.components
+    # and .count_copies — max copies per source, or per edition where the
+    # config counts a source by edition); only the ranking differs. Ranking publishable sources
     # first can only lower what a publishable copy's predecessors held, so
     # it restores copies and never discounts one the library counts.
     #
@@ -75,11 +74,12 @@ module Nabu
 
       # +fulltext+ is a callable returning the fulltext connection, asked
       # only when a copy is restored.
-      def restoration(catalog:, fulltext:, precedence: nil, identity: nil)
+      def restoration(catalog:, fulltext:, precedence: nil, identity: nil, editions: nil)
         return EMPTY unless Store::SameSentenceLinks.available?(catalog)
 
         restored = restored_passages(catalog, precedence || Store::SameSentenceLinks.load_precedence,
-                                     identity || Store::SentenceIdentity.load_table)
+                                     identity || Store::SentenceIdentity.load_table,
+                                     editions || Store::SameSentenceLinks.load_editions)
         return EMPTY if restored.empty?
 
         Restoration.new(cells: cells(catalog, fulltext.call, restored), passages: restored.size)
@@ -95,7 +95,7 @@ module Nabu
 
       # -- which copies the published ranking counts --------------------------
 
-      def restored_passages(catalog, precedence, identity)
+      def restored_passages(catalog, precedence, identity, editions)
         classes = catalog[:sources].select_hash(:id, :license_class)
         ranks = published_ranks(catalog, precedence, classes)
         table = Store::SameSentenceLinks::TABLE
@@ -106,9 +106,9 @@ module Nabu
                                 .all
         return [] if members.empty?
 
-        tokens = identity_tokens(catalog, members.map { |row| row[:passage_id] }, identity)
+        facts = Store::SameSentenceLinks.copy_facts(catalog, members.map { |row| row[:passage_id] }, identity, editions)
         members.chunk_while { |a, b| a.values_at(:language, :group_key) == b.values_at(:language, :group_key) }
-               .flat_map { |group| restored_in(group, ranks, tokens) }
+               .flat_map { |group| restored_in(group, ranks, facts) }
                .select { |row| RollupSlice.publishable?(classes[row[:source_id]]) }
                .map { |row| row[:passage_id] }
       end
@@ -124,67 +124,15 @@ module Nabu
         ordered.each_with_index.to_h { |(id, _slug), rank| [id, rank] }
       end
 
-      # One key group's discounted copies the published ranking counts.
-      def restored_in(group, ranks, tokens)
-        lists = group.map { |row| tokens.fetch(row[:passage_id], []) }
-        roots = Store::SentenceIdentity.components(lists)
-        group.each_index.group_by { |index| roots[index] }.values.flat_map do |indexes|
-          component = indexes.map { |index| group[index] }
-          component.first[:linked] ? recounted(component, ranks) : []
-        end
-      end
+      # One key group's discounted copies the published ranking counts:
+      # the link's rule under the published ranking.
+      def restored_in(group, ranks, facts)
+        Store::SameSentenceLinks.components(group, facts).flat_map do |component, _exemplar|
+          next [] unless component.first[:linked]
 
-      # The link's rule (SameSentenceLinks.decide_component) under the
-      # published ranking: the discounted rows it counts.
-      def recounted(component, ranks)
-        by_source = component.group_by { |row| row[:source_id] }.sort_by { |source_id, _| ranks.fetch(source_id) }
-        counted_so_far = 0
-        by_source.flat_map do |_source_id, copies|
-          discount = [copies.size, counted_so_far].min
-          counted_so_far = [counted_so_far, copies.size].max
-          copies.each_with_index.filter_map { |row, index| row if index >= discount && !row[:counted] }
+          Store::SameSentenceLinks.count_copies(component, ranks)
+                                  .filter_map { |row, counted| row if counted && !row[:counted] }
         end
-      end
-
-      # passage id => identity tokens, read as the link build reads them
-      # (SameSentenceLinks.identity_facts).
-      def identity_tokens(catalog, ids, identity)
-        metadata = {}
-        ids.each_slice(PAGE).with_object({}) do |slice, out|
-          identity_facts(catalog, slice).each do |row|
-            parsed = metadata[row[:document_id]] ||= parse_metadata(row[:metadata_json])
-            copy = Store::SentenceIdentity::Copy.new(source: row[:source], document: row[:document],
-                                                     title: row[:title], metadata: parsed, passage: row[:passage],
-                                                     div_title: row[:div_title], newdoc_id: row[:newdoc_id])
-            out[row[:id]] = Store::SentenceIdentity.tokens(copy, identity)
-          end
-        end
-      end
-
-      def identity_facts(catalog, ids)
-        slug = Sequel[:sources][:slug]
-        annotation = lambda do |field|
-          Sequel.case([[{ slug => Store::SentenceIdentity::ANNOTATION_SOURCES },
-                        Sequel.function(:json_extract, Sequel[:passages][:annotations_json], "$.#{field}")]], nil)
-        end
-        metadata = Sequel.case([[{ slug => Store::SentenceIdentity::METADATA_SOURCES },
-                                 Sequel[:documents][:metadata_json]]], nil)
-        catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
-                          .join(:sources, id: Sequel[:documents][:source_id])
-                          .where(Sequel[:passages][:id] => ids)
-                          .select(Sequel[:passages][:id], Sequel[:passages][:urn].as(:passage),
-                                  Sequel[:documents][:id].as(:document_id), Sequel[:documents][:urn].as(:document),
-                                  Sequel[:documents][:title], slug.as(:source), metadata.as(:metadata_json),
-                                  annotation.call("div_title").as(:div_title),
-                                  annotation.call("newdoc_id").as(:newdoc_id))
-                          .all
-      end
-
-      def parse_metadata(json)
-        parsed = json.nil? ? {} : JSON.parse(json)
-        parsed.is_a?(Hash) ? parsed : {}
-      rescue JSON::ParserError
-        {}
       end
 
       # -- what the restored copies attest ---------------------------------------
@@ -276,9 +224,8 @@ module Nabu
         [language, lemma, century, basis, slug, license_class]
       end
 
-      private_class_method :restored_passages, :published_ranks, :restored_in, :recounted, :identity_tokens,
-                           :identity_facts, :parse_metadata, :cells, :live_passages, :document_facts,
-                           :discounted_among, :lemma_rows, :cell_key
+      private_class_method :restored_passages, :published_ranks, :restored_in, :cells, :live_passages,
+                           :document_facts, :discounted_among, :lemma_rows, :cell_key
     end
   end
 end

@@ -103,9 +103,16 @@ module Nabu
       never a kill. --deadline N adds a wall-clock kill (your choice);
       --deadline 0 disables every kill.
 
+      --document URN (repeatable; one source only) re-derives exactly the
+      named documents' rows in every lane, whatever the sidecar says —
+      for a lane that missed a change the main index already holds (a
+      passage restaged to another language before the cjk bigram lane
+      took a sync's delta). It costs the documents' own passages.
+
       Examples:
         nabu index refresh ndl-kotenseki
         nabu index refresh ndl-kotenseki wellcome pleias-french-books
+        nabu index refresh cbeta --document urn:nabu:cbeta:T49n2039
     HELP
     option :deadline, type: :numeric, banner: "MINUTES",
                       desc: "Wall-clock kill (default none: only a writer stalled 30m is killed; 0 = never kill)"
@@ -113,10 +120,20 @@ module Nabu
                          desc: "Run past the inline budget (~15m) off a terminal; at a terminal it runs anyway"
     option :whole_slice, type: :boolean, default: false,
                          desc: "Rewrite every row of each slice instead of the catalog-vs-sidecar diff"
+    option :document, type: :string, repeatable: true, banner: "URN",
+                      desc: "Re-derive exactly this document's rows in every lane (repeatable; one source)"
     def refresh(*slugs)
       raise Thor::Error, "index refresh: name at least one source" if slugs.empty?
 
       slugs = slugs.uniq
+      documents = Array(options[:document]).flatten
+      if documents.any? && slugs.size > 1
+        raise Thor::Error, "index refresh: --document names the documents of ONE source — name one slug"
+      end
+      if documents.any? && options[:whole_slice]
+        raise Thor::Error, "index refresh: --document and --whole-slice are two grains — choose one"
+      end
+
       config = Nabu::Config.load
       registry = Nabu::SourceRegistry.load(config.sources_path)
       unknown = slugs.find { |slug| registry[slug].nil? }
@@ -141,7 +158,7 @@ module Nabu
       # every named slice pending (a killed or crashed index step) — still
       # prints its price but is never refused for length: the one command
       # a failure line names must work as typed (IndexPreflight's heal note).
-      forecast = fts_forecast(config, slugs)
+      forecast = fts_forecast(config, slugs, documents: documents)
       space = -> { Nabu::Ops::SpaceForecast.check_shadow!(fulltext_path: config.fulltext_path) }
       priced = Nabu::IndexPreflight.gate!(history_path: config.history_path, slugs: slugs,
                                           accept_long: options[:accept_long], heal: heal?(config, slugs),
@@ -152,7 +169,7 @@ module Nabu
       card = Nabu::Ops::LongRuns::CommandCard.open(kind: "index", scope: scope, local_dir: config.local_dir,
                                                    **refresh_price(config, slugs, priced))
       result = if slugs.one?
-                 run_refresh(config, registry, slugs.first, priced: priced)
+                 run_refresh(config, registry, slugs.first, priced: priced, documents: documents)
                else
                  run_wave_refresh(config, registry, slugs, priced: priced)
                end
@@ -281,7 +298,7 @@ module Nabu
       # none without an index. The history ledger rides along so the
       # write-path classifier's ledger-priced rewrite-vs-shadow flip is
       # forecast as the run will decide it.
-      def fts_forecast(config, slugs)
+      def fts_forecast(config, slugs, documents: [])
         none = Nabu::Store::Indexer::FtsForecast.new(shadows: [], writes: {})
         return none unless File.exist?(config.fulltext_path)
 
@@ -289,7 +306,7 @@ module Nabu
         fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
         ledger = Nabu::Store.connect(config.history_path, readonly: true) if File.exist?(config.history_path)
         Nabu::Store::Indexer.fts_forecasts(catalog: catalog, fulltext: fulltext, slugs: slugs, ledger: ledger,
-                                           diff: !options[:whole_slice])
+                                           diff: !options[:whole_slice], documents: documents)
       ensure
         ledger&.disconnect
         fulltext&.disconnect
@@ -343,7 +360,7 @@ module Nabu
       # The refresh rides SyncRunner#index_entry (the sync path's own
       # reindex! wiring) and the main CLI's progress reporter, so the
       # stages read exactly as they do inside a sync.
-      def run_refresh(config, registry, slug, priced: [])
+      def run_refresh(config, registry, slug, priced: [], documents: [])
         Nabu::Store.assert_writable!(config.catalog_path)
         ledger = Nabu::Store::Ledger.open!(config.history_path)
         catalog = Nabu::Store.connect(config.catalog_path)
@@ -353,7 +370,8 @@ module Nabu
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         estimate = Nabu::IndexPreflight.refresh_estimate(ledger, scopes: [slug, "corpus"], priced: priced)
         indexed = supervise(config, label: "index refresh #{slug}", estimate: estimate, slug: slug) do |tee|
-          runner.index_entry(slug, progress: tee.call(narrator.progress_reporter), whole_slice: options[:whole_slice])
+          runner.index_entry(slug, progress: tee.call(narrator.progress_reporter), whole_slice: options[:whole_slice],
+                                   documents: documents)
         end
         narrator.finish_progress
         seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started

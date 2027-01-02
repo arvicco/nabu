@@ -1,18 +1,17 @@
 sources:
   gloss-vibe:
-    kind: {posture: pending, note: "candidate: a kind_map source_kind scholarly/commentary — the
-        glosses are a running commentary on Bede's De temporum ratione (the wurzburg-glosses and
-        stgall-priscian fold on the same desk); the Bede text itself is computus, a
-        scholarly treatise — one source-wide fold, not yet written"}
+    # kind: machine-postured — kind_map.yml source_kind scholarly/commentary.
     lect: {posture: dates, note: "passage language from each unit's own label: lat for the Bede
         text (714 lines) and the Latin glosses (94; '#la', '#Numeral'), obt for the Old Breton
         parallel glosses of Angers 477 (8; '#obt', '#la #obt'), sga for the 8 Vienna Irish glosses
         corph does not hold; the Irish corph holds is left. Every chapter dates 767–833, inside
         the registry's Medieval Latin band (lat:med, 600–1350) for the date-band grain; sga and
-        obt carry no stages and stay bare — the wurzburg-glosses shape"}
+        obt carry no stages and stay bare — the wurzburg-glosses shape; the parallel-gloss
+        documents are undated, so their Latin stays bare"}
     dating: {posture: dated, note: "the manuscript, upstream's origDate 'Late 8th to early 9th
         century.' → 767–833 on every chapter (:structured lane; the pomic reading of the same
-        phrase); the parallel witnesses carry no date in the file"}
+        phrase); the parallel witnesses carry no date in the file, so their glosses form their
+        own undated document per chapter (VII-parallel …)"}
     places: {posture: unplaced, note: "upstream's origPlace: 'Unknown, but \"somehow connected
         with the Karlsruhe Bede\" (Dillon 1956, 341)' — no place claim; Vienna (Österreichische
         Nationalbibliothek) is the holding library and rides 'repository' only"}

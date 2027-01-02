@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "adl antwerp-deeds aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar koenigsfelden leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb middle-dutch-witnesses nb-no nysvenska oedt oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata rune-poems runesdb saga-corpus sdhk sks stationers-register statutes-realm transcriboquest-2025 ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-gmq-pro wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl antwerp-deeds aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands crm14 dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar koenigsfelden leme lnb-newspapers luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb middle-dutch-witnesses nb-no nysvenska oedt oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata rune-poems runesdb saga-corpus sdhk sks stationers-register statutes-realm transcriboquest-2025 ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-gmq-pro wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -35,6 +35,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `corpus-gysseling` | Corpus Gysseling — 13th-c. Early Middle Dutch, lemma+POS (INT/IvdNT) | research_private |
 | `corpus-oudfries` | Corpus Oudfries — Old Frisian text witnesses c. 1200–1550, lemma+POS (INT/IvdNT) | research_private |
 | `corpus-oudnederlands` | Corpus Oudnederlands — Old Dutch word material 475–1200 (INT/IvdNT) | research_private |
+| `crm14` | CRM14 — Corpus Van Reenen–Mulder: 14th-century Middle Dutch charters, lemma + word class | research_private |
 | `dbnl` | DBNL — Digitale Bibliotheek voor de Nederlandse Letteren, public-domain collection (KB) | attribution |
 | `delpher-newspapers` | Delpher open newspaper archive 1618–1879 (KB, Nationale Bibliotheek van Nederland) | attribution |
 | `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | attribution |

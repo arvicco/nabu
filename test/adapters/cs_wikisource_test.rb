@@ -41,25 +41,34 @@ module Adapters
     end
 
     def test_discovery_census
-      assert_equal %w[urn:nabu:cs-wikisource:68927 urn:nabu:cs-wikisource:9925],
+      assert_equal %w[urn:nabu:cs-wikisource:41239 urn:nabu:cs-wikisource:68927 urn:nabu:cs-wikisource:9925],
                    conformance_adapter.discover(FIXTURES).map(&:id).sort
       notes = conformance_adapter.discovery_skips(FIXTURES).notes
       assert(notes.any? { |note| note.start_with?("1 versions/disambiguation shell") })
-      assert(notes.any? { |note| note.start_with?("1 page(s) whose rendering carries no text") },
-             "the medieval hymn, held past the edition rule, awaits its rendering")
       refute(notes.any? { |note| note.include?("EDITION_TAINT_POST_1930") })
     end
 
     # The hymn keys to the 1959 Český kancionál, but it was composed in the
     # 10th–11th century: a pre-modern text is held whatever its edition.
-    # The fixture carries no rendering (the old rule never fetched one), so
-    # until a fetch renders it the page reads :empty.
     def test_the_medieval_hymn_is_held_whatever_its_1959_edition
       hymn = envelope(41_239)
       assert_includes conformance_adapter.edition_years(hymn["title"], hymn["wikitext"]), 1959
       assert conformance_adapter.pre_modern?(hymn["title"], hymn["wikitext"])
-      assert_nil conformance_adapter.wikitext_class(hymn["title"], hymn["wikitext"])
-      assert_equal :empty, conformance_adapter.page_class(hymn)
+      assert_equal :text, conformance_adapter.page_class(hymn)
+      assert doc(41_239).passages.first.text.start_with?("Hospodine, pomiluj ny!")
+    end
+
+    # The Czech pages state no composition date (Textinfo has no such field,
+    # the categories name none): a pre-1500 work's date is its census row's,
+    # labelled composition, and the 1959 or 1877 print year never stands
+    # for the text. A later work keeps its edition year as the fallback.
+    def test_a_pre_modern_work_is_dated_by_its_census_row_as_composition
+      hymn = doc(41_239).metadata["date"]
+      assert_equal [901, 1100, "composition"], hymn.values_at("not_before", "not_after", "class")
+      assert_match(/10th–11th century/, hymn["raw"])
+      dalimil = doc(9925).metadata["date"]
+      assert_equal [1301, 1325, "composition"], dalimil.values_at("not_before", "not_after", "class")
+      refute doc(68_927).metadata.key?("date"), "the Kralice Bible (1579–1613) is not a pre-1500 work"
     end
 
     def test_dalimil_chapter_is_verse_with_its_edition_verbatim
@@ -72,12 +81,15 @@ module Adapters
     end
 
     def test_the_edition_statement_dates_the_edition_never_the_composition
-      shapes = Nabu::Store::TimelineBuilder::MetadataDates::SHAPES
-      assert_equal :edition_year_text, shapes["cs-wikisource"]
+      dates = Nabu::Store::TimelineBuilder::MetadataDates
+      assert_equal :structured, dates::SHAPES["cs-wikisource"]
+      assert_equal %w[source_date], dates::EDITION_FALLBACK["cs-wikisource"],
+                   "a work without a composition date falls back to its edition year"
       assert_equal %w[pl-wikisource ru-wikisource uk-wikisource].map { :era_band_key },
-                   shapes.values_at("pl-wikisource", "ru-wikisource", "uk-wikisource")
-      years = Nabu::Store::TimelineBuilder::MetadataDates.edition_year_text(doc(9925).metadata)
-      assert_equal [1877, 1877], years.first(2)
+                   dates::SHAPES.values_at("pl-wikisource", "ru-wikisource", "uk-wikisource")
+      assert_equal [1301, 1325], dates.structured(doc(9925).metadata).first(2)
+      years = dates.edition_year_text(doc(68_927).metadata)
+      assert_equal [1613, 1613], years.first(2)
       assert_equal "edition", years.last
     end
 
@@ -93,7 +105,7 @@ module Adapters
       source = Nabu::Store::Source.create(slug: "cs-wikisource", name: "Czech Wikisource",
                                           adapter_class: "Nabu::Adapters::CsWikisource", license_class: "attribution")
       load = -> { Nabu::Store::Loader.new(db: catalog, source: source).load_from(conformance_adapter, workdir: FIXTURES, full: true) }
-      assert_equal 2, load.call.added
+      assert_equal 3, load.call.added
       counts = [catalog[:documents].count, catalog[:passages].count]
       revisions = catalog[:documents].select_hash(:urn, :revision)
       load.call

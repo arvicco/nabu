@@ -84,20 +84,57 @@ The owner starts any crawl. The loop starts one under a run request
 the owner answered yes for exactly that source; holding none, the tool
 prices the crawl (each lane's remaining items × the pace of its last
 slice, else its declared delay — `bin/nabu runs price crawl wellcome`
-shows it): priced under half an hour it starts as the loop's own run;
-priced over it, its start files a **run request** (named by its job,
-`crawl-wellcome`) instead and starts nothing:
+shows it). A PRICED crawl the loop starts never asks, however long
+(the owner's ruling of 2027-01-01, for the loop inside an adopted
+phase): it starts at once as the loop's own run, held to a limit of 3×
+its price that the runner enforces itself — asked at every stop check,
+the request in flight finishes and the next is not made, so it stops
+cleanly and the next start resumes where it stopped. It does not draw
+on the phase allowance the other long jobs share (a crawl only
+fetches; the overlap table still refuses a second fetcher on one
+source).
 
 ```sh
-bin/nabu runs start crawl wellcome --what "the next 2,000 titles for the Latin desk" \
-  --follows "the crawl loads what it fetched by itself"
+NABU_RUN_BY=loop bin/nabu runs price crawl wellcome
+```
+
+EXPECT: the estimate and its basis, the limit (`limit: … — 3× the
+estimate of …; the run is stopped cleanly there`), then `a loop start:
+runs without asking — a paced crawl priced … is the loop's to start
+inside an adopted phase, held to 3× its price and resumed by its next
+slice; it does not draw on the phase allowance (it only fetches; the
+overlap table admits it beside other work)`.
+
+```sh
+NABU_RUN_BY=loop bin/nabu runs start crawl wellcome
+```
+
+EXPECT: the trickle's own start lines, then `price: ~… (crawl: …)` and
+`not asked — a paced crawl priced … ; stopped cleanly at its limit, …`.
+The run card reads started by the loop, under no request, with the
+price; the log opens with an `UNASKED wellcome: started by the loop
+without asking — priced ~… (…); stopped cleanly at its limit, …` line,
+and a crawl stopped there ends `stopped`, its SUMMARY naming the limit.
+The load of what it fetched stays a QUEUED card for the loop to start
+(an unasked crawl runs no load itself).
+
+A crawl with NO price (no lane's remaining on record) still asks: its
+start files a **run request** (named by its job, `crawl-wellcome`)
+instead and starts nothing. The limit it asks is the caller's (no price
+to take 3× of); what the job is and what follows it the tool writes
+itself when they are not given — the source's registered name and the
+price's basis, and `load wellcome`:
+
+```sh
+bin/nabu runs start crawl wellcome --hours 6
 ```
 
 EXPECT (exit nonzero; nothing started): one line beginning
 `runs start: not started — crawl wellcome is over the line; filed run
-request crawl-wellcome: estimate ~…`, then the limit (3× the estimate)
-and why it is asked, ending `the owner answers at a terminal: bin/nabu
-yes crawl-wellcome (or bin/nabu no crawl-wellcome)`.
+request crawl-wellcome: estimate …`, then the limit and why it is
+asked, ending `the owner answers at a terminal: bin/nabu yes
+crawl-wellcome (or bin/nabu no crawl-wellcome)`. `--what` and
+`--follows` given by the caller win over the tool's.
 
 The owner answers in two words, at a terminal: `bin/nabu yes
 crawl-wellcome` (or `bin/nabu yes crawl-wellcome --hours 48` for another
@@ -325,18 +362,18 @@ With none set the `ALARM` line says nothing rang.
 ## The pace
 
 The runner never chooses a pace. Every request waits the lane's
-declared delay — the adapter's reading of the upstream's robots rule —
+declared delay — the pace the adapter commits to for that host —
 including across slice boundaries, and each run opens with one full
 delay before its first request so a quick restart never arrives early.
 A lane declaring no delay is refused.
 
 ## Worked example — the wellcome first drain
 
-The wellcome zip lane asks one bnumber per 30 seconds
-(`iiif.wellcomecollection.org/robots.txt`: `Crawl-delay: 30`). With
-~30,124 bnumbers remaining, a full drain is
+The wellcome zip lane asks one bnumber a second (the text host,
+api.wellcomecollection.org, states no rate, so the fetcher's own pace
+applies). With ~30,124 bnumbers remaining, a full drain is
 
-    30,124 × 30 s ≈ 903,700 s ≈ 10.5 days
+    30,124 × 1 s ≈ 30,124 s ≈ 8.4 hours
 
 of continuous crawling, landing roughly 9 GB of zips under
 `canonical/wellcome/zips/`. Fire it once, check `trickle:status` when

@@ -1,0 +1,17 @@
+steingass:
+  adapter: Nabu::Adapters::Steingass
+  adopted: "2027-01-02"
+  text_quality: transcribed   # the printed dictionary (1892) keyed for the Digital Dictionaries of South Asia
+  axes: [iranian]
+  wired: true
+                 # 1540 is the first empty page; ~45 entries a page → roughly 65,000 entries, 1
+                 # skipped by rule (the closing empty page). 1,540 requests at 1 a second: ~26
+                 # minutes the first time, resumable. Eyeball `nabu define هشت` (eight), `nabu
+                 # define hastidan` and `nabu define yailaq`, then flip.
+  # F. Steingass, A Comprehensive Persian-English Dictionary (London, 1892),
+  # from the Digital Dictionaries of South Asia (University of Chicago), read
+  # print page by print page (cgi-bin/app/steingass_query.py?page=n). Licence on
+  # the dictionary's page: "This work is licensed under a Creative Commons
+  # License." (CC BY-NC-ND 2.0) → nc; held unaltered. Persian headwords in
+  # Arabic script with transliteration; language fas. → manual.
+  sync_policy: manual

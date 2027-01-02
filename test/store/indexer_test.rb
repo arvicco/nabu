@@ -577,6 +577,38 @@ module Store
       assert_equal "ܠܓܐܝܘܣ", lemmas.where(lemma_raw: "ܓܐܝܘܣ").get(:surface_forms)
     end
 
+    # The Referenzkorpus Altdeutsch leaves an ambiguous token's analysis
+    # open: its lemma, part of speech and inflection are lists of the
+    # readings joined by ¦ (Notker's Psalter 40.139.15 — the Latin est read
+    # as edere or esse, the Old High German mih as ih or wir; the real
+    # catalogue tokens, trimmed to form and lemma). Each reading is a key of
+    # its own, and the joined lemma stays a key as typed.
+    def test_a_reas_joined_lemma_keys_each_reading_and_the_whole
+      doc = make_document(urn: "urn:d:rea", source: make_slug_source("rea"))
+      make_passage(doc, urn: "urn:d:rea:1", text_normalized: "x", sequence: 0, language: "goh",
+                        annotations: { "tokens" => [
+                          { "form" => "est", "lemma" => "edere¦esse", "pos" => "VVFIN¦VAFIN" },
+                          { "form" => "mih", "lemma" => "ih¦wir", "pos" => "PPER" },
+                          { "form" => "herza", "lemma" => "herza¦herza¦herza", "pos" => "NA¦NA¦NA" }
+                        ] })
+      rebuild!
+
+      assert_equal %w[edere edere¦esse esse herza herza¦herza¦herza ih ih¦wir wir],
+                   lemmas.order(:lemma_raw).select_map(:lemma_raw)
+      assert_equal "est", lemmas.where(lemma_raw: "esse").get(:surface_forms)
+      assert_equal 1, lemmas.where(lemma_raw: "herza").get(:tokens), "one token, one reading however often listed"
+    end
+
+    # Elsewhere ¦ is no join: an unregistered source's lemma stays whole.
+    def test_a_broken_bar_elsewhere_keys_the_lemma_whole
+      doc = make_document(urn: "urn:d:other", source: make_slug_source("eebo-tcp"))
+      make_passage(doc, urn: "urn:d:other:1", text_normalized: "x", sequence: 0, language: "lat",
+                        annotations: { "tokens" => [{ "form" => "corpus", "lemma" => "cor¦pus" }] })
+      rebuild!
+
+      assert_equal %w[cor¦pus], lemmas.select_map(:lemma_raw)
+    end
+
     # The Classical Tibetan Corpus writes its lemmas with the closing tsheg
     # (mila:011a: སོང་བ་ under འགྲོ་); the key is the citation form without
     # it, the raw lemma stays verbatim (LemmaKeys.fold).
@@ -2408,11 +2440,14 @@ module Store
         Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: fresh, **options)
         assert_equal fts_rowids(fresh), fts_rowids(@fulltext),
                      "passages_fts must hold the identical rowid set at the delta grain"
-        # The cjk lane is REBUILD-CADENCE (2026-11-11 ruling): the delta
-        # deliberately leaves it as the pre-delta build made it — stale
-        # until the next rebuild, never rewritten inline.
-        assert_equal [passage_id_of("urn:d:s:3")], cjk_rowids(@fulltext),
-                     "the cjk lane keeps the pre-delta build's rows at the delta grain"
+        # The cjk lane writes a delta within its budget exactly
+        # (CJK_DELTA_ROW_BUDGET note): the withdrawn row leaves, the added
+        # and revised rows land — row-identical to the rebuild. (The
+        # whole-slice refresh keeps the rebuild cadence:
+        # test_cjk_refresh_never_touches_the_lane.)
+        assert_equal cjk_rowids(fresh), cjk_rowids(@fulltext),
+                     "the cjk lane is row-identical to a from-scratch rebuild at the delta grain"
+        assert_equal [passage_id_of("urn:d:s:2"), passage_id_of("urn:d:s:4")], cjk_rowids(@fulltext).sort
         %i[passage_lemmas passages_trigram passages_trigram_scope lemma_frequencies lemma_frequency_totals
            passage_chars reflex_roots reflex_root_stats].each do |table|
           assert_equal table_rows(fresh, table), table_rows(@fulltext, table),

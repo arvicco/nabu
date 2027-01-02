@@ -192,6 +192,17 @@ module Nabu
       `bin/nabu no NAME`. --hours may lower the limit, never raise it
       past #{Nabu::Ops::RunPricing::LIMIT_FACTOR}x the price.
 
+      A PRICED paced crawl the loop starts never asks, whatever its
+      price: it runs at once, held to #{Nabu::Ops::RunPricing::LIMIT_FACTOR}x its price (the runner stops
+      cleanly between requests; the next start resumes where it
+      stopped), its run card recording it as the loop's, under no
+      request, with its price. It does not draw on the phase allowance
+      for longer jobs (it only fetches; the overlap table still refuses a
+      second fetcher on one source). An unpriced crawl asks like any
+      unpriced job — the tool writes --what (the source's name and the
+      price's basis) and --follows ("load SLUG") when they are not given;
+      --hours is still the caller's.
+
       Examples:
         nabu runs start crawl wellcome
         nabu runs start load wellcome
@@ -667,12 +678,23 @@ module Nabu
         lines << "changes: #{changes_words(price.changes)}" if price.changes && !price.changes.empty?
         lines << (quote[:limit] ? "limit: #{span(quote[:limit])} — #{quote[:limit_reason]}" : "limit: given by --hours")
         lines << if decision.ask
-                   "a loop start: ASKS — #{decision.why} (it files a run request; --what and --follows required)"
+                   "a loop start: ASKS — #{decision.why} (it files a run request; #{ask_needs(kind, price)})"
                  else
                    "a loop start: runs without asking — #{decision.why}"
                  end
         lines.concat(quote[:rates].lines) if options[:rates]
         lines
+      end
+
+      # What a loop start's request needs typed: a paced crawl's what and
+      # follows the tool writes itself; a job with no price needs --hours.
+      def ask_needs(kind, price)
+        hours = price.priced? ? nil : "--hours N"
+        unless kind == "crawl"
+          return hours ? "--what, --follows and #{hours} required" : "--what and --follows required"
+        end
+
+        "#{hours || 'nothing more'} required — the tool writes what the job is and what follows it"
       end
 
       def changes_words(changes)

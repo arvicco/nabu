@@ -113,6 +113,24 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Reader faults mended
 
+- **An approximate date reads as approximate.** A date its source gives
+  as approximate — a manuscript's "Around 1362", a catalogue's
+  "c. 1500", "um 600" — printed as an exact year on the hit line
+  (`· 1362 CE (artifact)`), and the document card glossed it with the
+  papyri's certainty vocabulary (`(probable — hgv "circa")`). The hit
+  line now reads `ca. 1362 CE (artifact)` (the assistant's search and
+  label payloads carry the same span and `circa: true`), and the card
+  reads `date: ca. 1362 CE (the source's "Around 1362")`.
+- **A sentence held in two treebanks of one source is counted once.**
+  Herodotus is in both of Universal Dependencies' Greek treebanks
+  (UD_Ancient_Greek-Perseus and UD_Ancient_Greek-PROIEL), and the
+  library-wide gold totals and the published gold-lemma tables counted
+  each such sentence twice — about 810 sentences and 10,500 gold lemma
+  rows; Gudea's cylinders, edited in two Oracc projects, added 27 lines.
+  `config/same_sentence.yml` now lists the sources that hold one text in
+  several collections of their own (`editions:`), and their copies are
+  counted per collection. The totals move when `rake
+  builders:same_sentence` runs.
 - **A widely dated text is no longer counted early.** The counts by
   century (`vocab --by-century`, the concordance's `by_century`, the
   server's *By century* table) placed a document dated to a range in
@@ -139,6 +157,19 @@ licence), and every screen prints the equivalent `nabu` command.
   places a document both nowhere and in its first century. In
   `nabu server` the row closes the tables by century on the Statistics,
   Vocabulary and Search screens alike.
+  withheld with a line saying why.
+- **A re-read passage is found by its substrings at once.** In the
+  Chinese, Japanese and Korean shelves a search for part of a run of
+  characters reads the bigram index, which a sync left as the last
+  rebuild built it: a passage whose text or language a re-read changed
+  answered there under its old form until the next rebuild. A sync now
+  rewrites those rows in the bigram index too, up to 10,000 changed
+  passages a run (a larger change is left to the rebuild, with a line
+  saying so). The fourteen hyangga of the Samguk yusa, now Old Korean,
+  are found by `search 東京明期月良 --lang oko` and left out under
+  `--lang lzh`. `index refresh SLUG --document URN` re-derives the
+  named documents' rows in every index, for a row an index missed
+  before this change.
 - **Restored text is shown as restored.** An editor's restorations print
   in Leiden brackets wherever a passage is read — `show`, search hits,
   concordance lines and the assistant tools: letters supplied where the
@@ -253,9 +284,38 @@ licence), and every screen prints the equivalent `nabu` command.
   that is itself spelled so. Now an empty lemma search on a word that is
   a lemma says the filters or the tier left out its passages, and names
   the other lemmas the spelling belongs to (command line and assistant).
+- **Sources loaded on 2027-01-01 read as their pages say.** The Tale of
+  Dracula (Russian Wikisource) named its author "~предположительно Фёдор
+  Курицын", the wiki template's no-link mark included; it now reads
+  "предположительно Фёдор Курицын", the page's own words in the page's
+  order, less the mark, and the hedge is kept in the document's
+  `attribution`. The Khwarezmian Turkic
+  fortune-telling book (Uppsala Middle Turkic manuscripts), copied
+  "Around 1362", showed an exact 1362; its `show` card now marks the
+  year circa, as it marks JSul.III.01's "mid-19th century" and the
+  Makhzan and DIO dates their sources write "c." or "um". In the Vienna
+  Bede (Gloss-ViBe) a parallel gloss from the Angers, Karlsruhe or St
+  Gallen manuscript showed the Vienna codex's date, 767–833; the file
+  dates none of those manuscripts, so each chapter's parallel glosses
+  are now a document of their own, undated and saying why
+  (`urn:nabu:gloss-vibe:VII-parallel:Ang.50a03`, formerly
+  `…:VII:Ang.50a03`). The Czech hymn "Hospodine, pomiluj ny!" was dated
+  1959, the print year of the hymnal the page was keyed from, and
+  Dalimil's chronicle 1877, its edition's year; they now carry their
+  composition dates, labelled so (the 10th–11th century; the early 14th
+  century), and the edition year dates only the later Czech works.
 
 ### Searching
 
+- **Korean and Middle Korean: tone dots and mixed script.** A Middle
+  Korean print's side-dot tone marks no longer have to be typed:
+  `search 나랏말ᄊᆞ미` finds the Hunmin chŏngŭm ŏnhae's 나랏〮말〯ᄊᆞ미〮,
+  and the dotted spelling still finds it. Where the text joins a hangul
+  particle to the hanja (國之語音이), the two are separate words, so
+  `search 國之語音` finds the passage and `search '"國之語音이"'` still
+  finds the phrase as printed. Applies to text in `ko`, `okm` and `oko`;
+  Literary Chinese is unchanged. Takes effect for each source when it is
+  next parsed.
 - **The print tier on every lane.** `search --count`, `--scan`, `--near`,
   `--lemma`, `--fuzzy`, `--similar`, the translation, annotation and gloss
   lanes, the term-less browse, `concord` and `vocab --by-century` read the
@@ -331,7 +391,10 @@ licence), and every screen prints the equivalent `nabu` command.
   them back, and when nothing holds the word as typed the folded lines are
   served, said so. Other languages keep the diacritic-blind fold.
   `search --count` counts the same way: `search ḫlm --lang uga --count`
-  gives the passages that hold ḫlm, with the note of those set aside.
+  gives the passages that hold ḫlm, with the note of those set aside —
+  and so do the assistant's `nabu_search` with `count` or `total` and the
+  number of matches on the server's Search screen, which counted the
+  folded lines; `fold: true` counts them back there too.
 - **A word typed in the Ugaritic alphabet is read.** `search 𐎁𐎓𐎍`,
   `concord 𐎁𐎓𐎍` and `define 𐎁𐎓𐎍` read it as bʿl, the transliteration
   the texts and glossaries are held in, and say so.
@@ -368,19 +431,29 @@ licence), and every screen prints the equivalent `nabu` command.
   word of its own language only: `etym ཆོས` no longer offers the Kiranti
   chös- "hot" and the Nocte chŏs "fat". Typed in Latin letters, every
   spelling is asked as before.
-- **A joined lemma is no longer offered as a word's lemma.** The
-  Referenzkorpus Altdeutsch annotates some tokens with several lemmas
-  joined by ¦; `lemma est --lang lat` listed "edere¦esse" and
-  "wesan¦sin" among the lemmas est is a form of. They are now set aside
-  and named in the "set aside as noise" line.
+- **Each reading of a joined lemma is a lemma of its own.** The
+  Referenzkorpus Altdeutsch leaves an ambiguous word's analysis open:
+  its lemma, part of speech and inflection list the readings joined by
+  ¦ (a Latin est is "edere¦esse", VVFIN¦VAFIN). `lemma est --lang lat`
+  used to list "edere¦esse" as a lemma. The lemma index now keys each
+  reading as well as the whole, so `search --lemma esse` and `search
+  --lemma edere` both find the word, `lemma est` answers edere and esse,
+  and the lemma counts hold the word under each reading (some 62,000
+  words of Old High German and Latin); `search --lemma "edere¦esse"`
+  still finds it as typed. A join whose readings the index does not key
+  is still set aside and named in the "set aside as noise" line. The
+  ReA words reach the index at its next refresh (`nabu index refresh
+  rea --whole-slice`).
 - **`define`'s form tables go stale less often, and say why.** Each
-  precompiled form table (Sanskrit, Latin, Tibetan verbs, Greek) now
-  goes stale only when the code that shapes its own rows changes — the
-  fold rules, the table's build, or its own resolver — not when the
-  lookup code beside it does, nor another table's resolver. A stale
-  table's note names what moved ("is stale (normalize.rb moved since
-  it was built)"). Tables built before this change read as stale once;
-  `bundle exec rake builders:form_tables` rebuilds them (about 25 s).
+  precompiled form table (Sanskrit, Latin, Tibetan verbs, Greek, and the
+  published Greek, Old Norse and Old Irish form–lemma tables `lemma`
+  reads) now goes stale only when the code that shapes its own rows
+  changes — the fold rules, the table's build, or its own resolver —
+  not when the lookup code beside it does, nor another table's
+  resolver. A stale table's note names what moved ("is stale
+  (normalize.rb moved since it was built)"). Tables built before this
+  change read as stale once; `bundle exec rake builders:form_tables`
+  rebuilds them.
 - `nabu define` gains `--root ROOT` (Buckwalter, DMG or Arabic script),
   `--dictionary SLUG`, `--meaning WORD --lang L`, dictionary aliases
   ("L&S", "Monier-Williams"; "BDB" means the full lexicon), entries
@@ -447,6 +520,9 @@ licence), and every screen prints the equivalent `nabu` command.
 - `nabu char … --as component|sense|cantonese|korean|vietnamese|middle-chinese|old-chinese`;
   sign lookups take `--as` qualifiers; the Han card is compact by
   default, `--long` for all of it.
+- The Cherokee syllabary is a script of its own: a character's card
+  carries its script note, and the text of the Cherokee New Testament
+  (1860) is checked as Cherokee (it had no script before).
 
 ### What the library says it holds
 
@@ -584,6 +660,19 @@ Marco Polo's Milione in its Tuscan version, Petrarch's Canzoniere and
 the poems of Giacomo da Lentini — 744 pages, each dated by its work's
 composition.
 
+Italian Wikisource (`it-wikisource`) widens to every text the wiki files
+under the 12th to 15th centuries, about 7,100 pages after the next sync
+(it stays at 744 until then): the Ritmo cassinese and the first
+vernacular verse, the Sicilian and Tuscan lyric (Guinizelli, Cavalcanti,
+Dante's Rime and Vita nuova, Guittone, Angiolieri), the Novellino,
+Sacchetti, Villani and Compagni, the Fioretti, Bernardino's sermons,
+Pulci and Boiardo, the medieval volgarizzamenti, and the Friulian
+accounts and letters of Cividale and Udine (language `fur`). Each page
+is dated by its header's year or century (or a translation's year) and
+states its proofreading level and whether a scan stands behind it.
+Modern translations, the editors' prefaces and notes, and the Commedia
+(held from UD_Italian-Old) are left out.
+
 The Cherokee New Testament of 1860 in Sequoyah's syllabary (`cherokee-nt`,
 27 books, 7,957 verses from getBible) is the first Cherokee text and
 the first syllabary in the library. A syllabary word is found whichever
@@ -607,7 +696,21 @@ manuscripts in Hebrew script, from the Crimean JSul.III.02 (1648–1687)
 to 19th- and early 20th-century copies from Halych, Lutsk, Crimea and
 Lithuania — in the editors' Latin transcription, folio by folio, with
 the Hebrew verse cues as written. Each manuscript is dated and placed
-from its own description.
+from its own description, and each Karaim one is tagged Middle Karaim
+with the variety its page names (Eastern, North-Western or
+South-Western Karaim).
+
+Diplomatarium Norvegicum (`diplomatarium-norvegicum`; the printed
+volumes I–XXIII, Christiania/Oslo 1847–2011, as keyed by the
+Dokumentasjonsprosjektet at the University of Oslo) brings the charters
+and letters of medieval Norway, 991–1590: 19,113 letters in Latin, Old
+and Middle Norwegian, Danish, Swedish, Middle Low German and German,
+each cited as the series cites it (DN III 710), dated and placed from
+its printed date and place of issue. For volumes I–XX the editors'
+summaries, witness notes, dorse notes and footnotes come with each
+letter; for the later volumes, whose editors died less than seventy
+years ago or are living, only the letter, its date and place are taken.
+It is read at one request a second, about five and a half hours.
 
 `tartu-livonian`,
 the University of Tartu Livonian corpus: Livonian folk texts written
@@ -619,6 +722,43 @@ written in a manuscript of about 800, with its Latin glosses and the
 Latin and Old Breton glosses of three other manuscripts on the same
 words; its Old Irish glosses, already held from CorPH, are not loaded
 again, and each chapter names the CorPH sentence that holds them.
+
+`telamon`, the ancient Greek inscriptions of Bulgaria as Sofia
+University's Telamon project re-encoded them from Mihailov's IGBulg:
+172 inscriptions of Roman Thrace and Moesia — dedications, honours for
+emperors and magistrates, epitaphs, milestones — line by line with the
+restorations in square brackets as printed, every word lemmatized,
+Bulgarian and English translations as sibling documents
+(`urn:nabu:telamon:igbulg-1008-en`), the findspot linked to GeoNames
+and Pleiades; non-commercial use (CC BY-NC 4.0). `eltec-srp-ijk`, the
+ijekavian companion of the Serbian ELTeC: 42 texts first printed
+1867–1913 in Bosnia, Herzegovina, Dalmatia and Vojvodina — Kočić,
+Ćorović, Milka Grgurova, Marko Car and others — novels, stories and
+travel sketches; four texts whose authors' death years are unknown are
+left out.
+Five dictionaries of the Digital Dictionaries of South Asia (University
+of Chicago) are ready to fetch, each read from the site's print pages so
+that every printed entry is kept, homographs included: Platts's Urdu,
+Classical Hindi and English dictionary of 1884 (`platts`), Steingass's
+Persian–English dictionary of 1892 (`steingass`), Molesworth's Marathi
+and English dictionary of 1857 (`molesworth`), Sheth's Prakrit–Hindi
+Pāia-sadda-mahaṇṇavo of 1923–1928 (`paia-sadda-mahannavo`) and
+Gundert's Malayalam and English dictionary of 1872 (`gundert`). Each
+headword is found in its own script and by the transliteration the
+dictionary prints (`define jang` reaches Platts's four جنگ entries),
+with its grammar, etymology and the word's origin as the dictionary
+marks it. Platts, Steingass and Molesworth are held non-commercially and
+unaltered under the site's CC BY-NC-ND 2.0 licence.
+The 14th-century Middle Dutch charters (`crm14`, not yet fetched): the
+Corpus Van Reenen–Mulder of Pieter van Reenen and Maaike Mulder, 3,856
+dated and localized charters of 1300–1401 from the whole Dutch-speaking
+area, every word with its hand lemma and word class, read from
+middelnederlands.nl. Each charter is one document
+(`urn:nabu:crm14:p048p-1380-01`, its Kloeke code and number), divided
+into the corpus's own sentences in the original spelling; each is dated
+by its year and placed at its town with the corpus's coordinates, and
+`search --lemma` reaches its words. Upstream states no licence; the
+source is held for private research.
 
 Twenty-nine more Wiktionary reconstruction shelves come from the held
 Wiktionary extraction, 1,503 entries in all, each on the registry stage
@@ -650,6 +790,21 @@ songs, the Kyunyŏ-jŏn with its eleven — under "inside documents of
 another language", and `nabu language --list` now lists a language
 held only that way; the assistant's `language` tool carries the same
 rows (`holdings.inside`, `passages_inside`).
+
+Hittite tablets dated and placed. A new feature module, `hetkonk`,
+holds Silvin Košak's Konkordanz der hethitischen Keilschrifttafeln
+(Hethitologie-Portal Mainz, CC BY-SA 4.0): every Hittite tablet
+fragment with its publication, CTH number, findspot and script date.
+The timeline joins it to the held manuscripts of `tlhdig` and
+`hittite-glossed` by publication siglum, so a manuscript shows its
+script date as a band (Old Script ca. 1650–1500, Middle 1500–1350, New
+and late New 1350–1180 BCE, labelled "attributed" and naming the
+Konkordanz entry) and its findspot (the areas of Boğazköy as Ḫattuša;
+Kayalıpınar, Kuşaklı and the other sites as named). `--from`/`--to`
+and `--place` then reach these texts. A script date dates the
+copy, not the language, so no Old/Middle/New Hittite stage is drawn
+from it. The rows appear after `nabu sync hetkonk` and the next
+builder pass.
 
 ### Running a library
 
@@ -737,6 +892,17 @@ rows (`holdings.inside`, `passages_inside`).
   long first sync; `runs others` lists every other process that writes
   the library. Requested jobs are started or refused with
   `nabu yes NAME` / `nabu no NAME` and listed by `nabu requests`.
+- A priced paced crawl started by the loop (`NABU_RUN_BY=loop`) runs
+  without a run request, however long: the runner stops it cleanly at
+  3× its price, and the next start resumes it. Its run card records the
+  loop, no request and the price, and its log opens with an `UNASKED`
+  line. It draws nothing from the hour a phase allows other long jobs.
+  `nabu runs price crawl SLUG` says so. An unpriced crawl still asks; its
+  request's `--what` (the source's name and the price's basis) and
+  `--follows` ("load SLUG") are written by the tool when not given.
+- `rake boards:check` re-renders a stale run-requests register itself
+  and says so in a NOTE, instead of failing; a request asked past its
+  gate is still a finding.
 - `nabu backup` (verified, hard-linked generations, seven kept;
   `--status`).
 - `nabu reconstruct` moves a library to another machine:
@@ -782,6 +948,10 @@ rows (`holdings.inside`, `passages_inside`).
 - A fetch asks for what its adapter names, at the adapter's own pace;
   no robots file is read and no path is refused on its account. The
   sources read through Wikimedia's API fetch again.
+- Every Wikisource reader now reads a batch of pages to the end of the
+  API's continuation: a batch past the API's size limit, or a page
+  with more categories than one answer holds, no longer loses its
+  later pages. No held source had lost any.
 - Fetchers retry 502/503/504 and dropped connections; a paced read
   survives one item its upstream cannot serve; a fetch keeps the last
   good copy when an upstream archive arrives empty.

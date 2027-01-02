@@ -508,6 +508,43 @@ class LectRulesTest < Minitest::Test
     assert_operator ids.index("sefaria-arc-subshelf"), :<, ids.index("sefaria-arc-talmud")
   end
 
+  # The Uppsala Middle Turkic database files every Karaim Bible text as
+  # Middle Karaim and names its variety on the manuscript's own page; the
+  # rule transcribes that label onto the stage and the variety at once.
+  # A document in another language (the Khwarezmian zkh texts) never
+  # censuses, whatever its facet.
+  def test_the_middle_turkic_rule_stages_each_karaim_text_with_its_variety
+    rule = akk_rules.find("middle-turkic-karaim-variety") ||
+           flunk("the shipped rules file must carry middle-turkic-karaim-variety")
+    assert_equal [%w[middle-turkic], "kdr", "dialect", "certain"], [rule.sources, rule.code, rule.facet, rule.tier]
+    assert_equal({ "Eastern Karaim" => "kdr:mid/east", "North-Western Karaim" => "kdr:mid/nw",
+                   "South-Western Karaim" => "kdr:mid/sw" }, rule.map)
+    rule.map.each_value { |id| assert registry.lect(id), "#{id} is registry-valid" }
+    with_middle_turkic_setup do |catalog|
+      census = akk_rules.census(rule, catalog: catalog)
+      assert_equal({ ["Eastern Karaim", "kdr:mid/east"] => 1, ["North-Western Karaim", "kdr:mid/nw"] => 1,
+                     ["South-Western Karaim", "kdr:mid/sw"] => 1 }, census.matched)
+      assert_empty census.unmatched, "the zkh text is not a candidate of a kdr rule"
+    end
+  end
+
+  def with_middle_turkic_setup
+    catalog = Nabu::Store.connect("sqlite::memory:")
+    Nabu::Store.migrate!(catalog)
+    source = catalog[:sources].insert(slug: "middle-turkic", name: "MT", adapter_class: "X",
+                                      license_class: "attribution")
+    { "JSul.III.02" => ["kdr", "Eastern Karaim"], "ADub.III.73" => ["kdr", "North-Western Karaim"],
+      "JSul.III.65" => ["kdr", "South-Western Karaim"], "K1057" => ["zkh", "Khwarezmian Turkic"] }
+      .each do |stem, (language, label)|
+        doc = catalog[:documents].insert(source_id: source, urn: "urn:nabu:middle-turkic:#{stem}",
+                                         language: language, content_sha256: "x")
+        catalog[:document_facets].insert(document_id: doc, facet: "dialect", value: label)
+      end
+    yield catalog
+  ensure
+    catalog&.disconnect
+  end
+
   # Works staged onto Middle Tamil [700, 1600], work by work: the medieval
   # grammars and lexicon, and the 8th–9th-century Āḻvār hymns. The first
   # three Āḻvārs' Antātis and Tirumaḻicai's works (on the band's opening

@@ -1,0 +1,25 @@
+eltec-srp-ijk:   # 02-sources row 1039
+  adapter: Nabu::Adapters::EltecSrpIjk
+  adopted: "2027-01-01"
+  text_quality: corrected-ocr   # scanned by the national libraries, OCR corrected by the East Sarajevo centre
+  axes: [slavic]
+  wired: true
+                 # bin/nabu sync eltec-srp-ijk — a sparse clone of level1/ + html-ext/
+                 # + README.md (5 MB repository). EXPECT 42 docs / 7,089 passages,
+                 # 0 errored, 7 skipped by rule (4 texts whose author's death year
+                 # is not established; 3 html-ext viewer pages). Eyeball nabu show
+                 # urn:nabu:eltec-srp-ijk:srp1906c, probe nabu search "поздрављаш
+                 # старе људе", then flip.
+  # srpELTeC-ijk (jerteh/srpELTeC-ijk; Centre for Digital Humanities, Faculty
+  # of Philosophy, University of East Sarajevo, with JeRTeH; encoding Cvetana
+  # Krstev): Serbian prose of the ijekavian pronunciation, first editions
+  # 1867–1913, ELTeC-plus level-1 TEI (the eltec-tei family). 46 texts; no
+  # licence statement upstream, so admission rests on the authors' deaths
+  # alone (life + 70, cutoff 1956): 42 admitted, 4 left out whose author's
+  # death year is not established (Јово Х.Н. Бесаровић 1886, Љубица Поповић
+  # 1899, Олга Ракић 1899, Никола Видаковић 1904). Ivo Andrić's 1920 text is
+  # not in this repository (html-ext/ holds only a viewer page pointing at
+  # COST-ELTeC/ELTeC-srp-ext) and is not fetched.
+  sync_policy: manual
+  tier: core
+  tier_reason: "modern: Serbian prose from 1800 on"

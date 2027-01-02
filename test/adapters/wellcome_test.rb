@@ -313,17 +313,21 @@ module Adapters
 
     def test_the_lane_keeps_the_committed_etiquette
       lane = W::ZIP_CRAWL
-      assert_equal [".wellcome-crawl.json", 30.0, 60, 3, 30.0],
+      assert_equal [".wellcome-crawl.json", 1.0, 60, 3, 30.0],
                    [lane.ledger_file, lane.delay, lane.slice, lane.timeout_attempts, lane.timeout_backoff]
+      assert_equal "parked on the operator's word, 2026-12-07", lane.schedule.parked, "the park stands"
       assert_equal W::LEDGER_CLASSES.sort, lane.class_names.sort
       assert_equal %w[denied missing], lane.classes_for(:denied)
       assert_equal %w[empty malformed], lane.classes_for(:empty)
     end
 
-    def test_the_pace_is_thirty_seconds_and_the_slice_honest
-      assert_equal 30.0, W::DELAY, "the IIIF host's robots Request-rate 1/30s — never lower"
+    # The text host (api.wellcomecollection.org) states no rate; the house
+    # pace of one request a second applies (the 30 s once copied from the
+    # IIIF host's robots file addressed a sibling host, not this one).
+    def test_the_pace_is_one_second_and_the_slice_honest
+      assert_equal 1.0, W::DELAY, "one request a second, the fetcher's house pace"
       assert_equal 60, W::SLICE
-      assert_equal 0.5, W::SLICE * W::DELAY / 3600, "one slice is thirty minutes of pace — the pass ceiling"
+      assert_equal 1, W::SLICE * W::DELAY / 60, "one slice is a minute of pace"
     end
 
     # -- the census refresh ---------------------------------------------------

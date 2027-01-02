@@ -52,7 +52,8 @@ module Nabu
       "cprt" => /\p{Cypriot}/,
       "sinh" => /\p{Sinhala}/,
       "mong" => /\p{Mongolian}/,
-      "tang" => /\p{Tangut}/
+      "tang" => /\p{Tangut}/,
+      "cher" => /\p{Cherokee}/
     }.freeze
 
     # Registry scripts a byte check CANNOT mirror, with the reason stated —

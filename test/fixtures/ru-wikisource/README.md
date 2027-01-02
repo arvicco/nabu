@@ -33,6 +33,13 @@ real cases:
 - `pages/293263.json` — Хвала о церкве (Аввакум): ADMITTED, a
   web-sourced page naming no edition ("unstated"-class statement,
   ДАТАСОЗДАНИЯ 1670). Whole.
+- `pages/2786.json` — Сказание о Дракуле воеводе/Ефросин (ДО):
+  ADMITTED as a censused pre-modern work (retrieved 2026-12-31); its
+  АВТОР is "~предположительно Фёдор Курицын" — the template's no-link
+  marker and the page's own hedge. Wikitext TRIMMED to the header + the
+  first paragraph (29,891 → 1,954 bytes, line boundary); rendering
+  TRIMMED after the first text paragraph's </p>, the outer div closed
+  (42,005 → 8,241 bytes).
 
 Re-cut: fetch each title's current revision via api.php
 (prop=revisions, rvslots=main) and, for admitted pages, action=parse

@@ -1,0 +1,13 @@
+sources:
+  molesworth:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Molesworth is a general dictionary of Marathi"}
+    lect: {posture: codemap, note: "mar → mr (the registry's codemap row): the 1857 Marathi of
+        Molesworth's wordlist is modern Marathi with its literary vocabulary, the bare anchor;
+        mr:mid closes at 1800 and no entry is staged"}
+    dating: {posture: undatable, note: "a dictionary shelf — Molesworth dates no word; the 1857
+        print dates the dictionary, not its words"}
+    places: {posture: unplaced, note: "the regional marks (the Desh, the Konkan) are usage marks
+        of a word, kept in the body, never a document place"}
+    script: {posture: implied, note: "Devanagari headwords, with DSAL's transliteration as an
+        annotation"}

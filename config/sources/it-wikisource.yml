@@ -1,19 +1,28 @@
 it-wikisource:
   adapter: Nabu::Adapters::ItWikisource
   adopted: "2027-01-01"
-  text_quality: transcribed   # Italian Wikisource: keyed by hand; the Decameron proofread twice against Massera's 1927 scans, the rest proofread once without a scan
+  text_quality: transcribed   # Italian Wikisource: keyed by hand; each page states its proofreading level (25–100%), about half transcluded from the wiki's scans
   axes: [romance]
   wired: true
   sync_policy: manual
-  # Four Old Italian works on the Italian Wikisource, census 2027-01-01
-  # read first-hand on the API: Boccaccio's Decameron (Massera, Laterza,
-  # Bari 1927; proofread 100% against the scans), Marco Polo's Milione in
-  # its Tuscan version, Petrarch's Canzoniere and Giacomo da Lentini's
-  # poems (the three last proofread 75%, the edition not named on the
-  # wiki). Cone: the four works' title prefixes = 761 pages: 744
-  # ADMITTED, 17 SKIPPED BY RULE (the four roots' contents pages, the ten
-  # Decameron day pages, Massera's note and two indexes). Language ita;
-  # composition dates c. 1230–1374, staged it:old by the date band.
-  # Texts PD; layer CC BY-SA 4.0 → attribution.
+  # The Italian Wikisource's texts of the 12th–15th centuries, census
+  # 2027-01-01 read first-hand on the API. Cone: the four century
+  # categories (Testi del XII–XV secolo: 1,654 roots) + the subpage
+  # trees their contents pages link (about 7,155 subpages, the four
+  # hand-censused works' 757 among them: Boccaccio's Decameron, Marco
+  # Polo's Milione, Petrarch's Canzoniere, Giacomo da Lentini) = about
+  # 8,810 pages. EXPECT at the widened sync: about 7,100 ADMITTED (by
+  # the century the date opens in: XII 11, XIII 3,038, XIV 2,710, XV
+  # 1,277, + the Fioretti's 61 chapters), about 1,710 SKIPPED BY RULE
+  # (941 modern translations, 334 editors' apparatus, 252 held — the
+  # Commedia in three editions, held from UD_Italian-Old —, 164 contents
+  # pages, 14 excluded, 5 dated 1500, 2 modern-spelling versions).
+  # Before: 744 documents / 2,936 passages. Language ita; fur (Friulian
+  # records of Cividale and Udine, 29 pages), lmo (Bonvesin, 14), lij
+  # (Old Genoese, 94), pro (2) where the header names the text's own
+  # language. Dates class composition: the header's year or century,
+  # the translation year of a volgarizzamento, the century category as
+  # the last resort (date_basis says which). Texts PD; layer CC BY-SA
+  # 4.0 → attribution.
   tier: core
-  tier_reason: "older work: Old Italian works of c. 1230–1374 keyed by hand"
+  tier_reason: "older work: Italian texts of the 12th–15th centuries keyed by hand"

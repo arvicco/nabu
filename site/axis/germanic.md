@@ -91,9 +91,9 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 86 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 88 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 1 January 2027)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 2 January 2027)</span> |
 |---|---|---|---|---|
 | `adl` | Arkiv for Dansk Litteratur | texts | open | 161 docs / 520,701 passages |
 | `antwerp-deeds` | The Little Hands of Antwerp | texts | attribution | 469 docs / 470 passages |
@@ -107,9 +107,11 @@ A source wears every desk it serves — these 86 answer this desk. Holdings are 
 | `corpus-gysseling` | Corpus Gysseling — 13th-c. Early Middle Dutch, lemma+POS (INT/IvdNT) | texts | research_private | 2,226 docs / 207,793 passages |
 | `corpus-oudfries` | Corpus Oudfries — Old Frisian text witnesses c. 1200–1550, lemma+POS (INT/IvdNT) | texts | research_private | 177 docs / 14,136 passages |
 | `corpus-oudnederlands` | Corpus Oudnederlands — Old Dutch word material 475–1200 (INT/IvdNT) | texts | research_private | 89 docs / 5,745 passages |
+| `crm14` | CRM14 — Corpus Van Reenen–Mulder: 14th-century Middle Dutch charters, lemma + word class | texts | research_private | 3,856 docs / 28,011 passages |
 | `dbnl` | DBNL — Digitale Bibliotheek voor de Nederlandse Letteren, public-domain collection (KB) | texts | attribution | 3,653 docs / 950,870 passages |
 | `delpher-newspapers` | Delpher open newspaper archive 1618–1879 | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | attribution | 8,559 docs / 68,690 passages |
 | `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | inscriptions | attribution | 978 docs / 2,699 passages |
+| `diplomatarium-norvegicum` | Diplomatarium Norvegicum — the medieval Norwegian charters and letters, volumes I–XXIII | texts | attribution | not yet synchronized |
 | `doec` | DOEC — Dictionary of Old English Corpus in Electronic Form (2000) | texts | research_private | 3,037 docs / 202,251 passages |
 | `dta` | Deutsches Textarchiv | texts | attribution | 5,478 docs / 729,090 passages |
 | `ecco-tcp` | ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership | texts · [print tier]({{ '/library/' | relative_url }}#the-two-tiers) | open | 3,101 docs / 2,698,257 passages |
@@ -184,9 +186,9 @@ A source wears every desk it serves — these 86 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 1 January 2027)</span>: `en` 605,342 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `en` 605,342 · `ang` 180,057 · `ita` 168,454 · `lat` 156,051 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `de` 64,811 · `sv` 57,060 · `da` 46,435 … and 59 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 1 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 2 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 33 more (`nabu axis germanic` lists all).
 
 ## Terminal setup
 

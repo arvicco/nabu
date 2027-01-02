@@ -37,6 +37,22 @@ precedence:
   #            counted one, so the published Sumerian gold counts keep their lemma keys
   #            (MTAAC writes gig, iti where Oracc writes giŋ, itud)
 
+# Sources that hold one text more than once, in several collections of
+# their own: a copy's EDITION is then its document urn less the last
+# segment (the collection), and the copies of one edition count together,
+# apart from the source's other editions — so a sentence held once in
+# each of two editions is one sentence, not two. A source not listed
+# counts its copies together whatever their documents: the Bible sources'
+# books (a verse of Kings repeated in Chronicles), GLAUx's New Testament
+# books and the Vedic texts of the DCS hold real repeats, which must stay
+# counted.
+editions:
+  - ud      # urn:nabu:ud:<treebank>:<split file> — UD_Ancient_Greek-Perseus and UD_Ancient_Greek-PROIEL
+  #           both hold Herodotus; measured 2027-01-01, 810 linked Greek sentences were held in both
+  #           and counted twice. The train/dev/test files of one treebank stay one edition.
+  - oracc   # urn:nabu:oracc:<project>:<text> — a composite edited in two projects (Q000377, Gudea's
+  #           cylinders, in epsd2-royal and etcsri: 27 lines counted twice)
+
 # An identical text is necessary, never sufficient: two copies are the
 # same sentence only when they are the same TEXT — one work in one
 # witness (Store::SentenceIdentity: the rule, and the identities the held

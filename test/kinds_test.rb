@@ -1244,6 +1244,42 @@ class KindsTest < Minitest::Test
     assert_equal "tlg-concordance", shipped.walk_for("first1k-greek")
   end
 
+  # The six sources loaded on 2027-01-01, each folded onto the ruled taxonomy
+  # (the values are upstream's own, as the adapters carry them).
+  def test_shipped_folds_of_the_six_sources_loaded_on_new_years_day
+    shipped = shipped_kinds
+    assert_equal "scripture", shipped.source_kind("coptot")
+    assert_equal "scholarly/commentary", shipped.source_kind("gloss-vibe")
+    assert_equal %w[summary], shipped.metadata_for("middle-turkic")
+    assert_equal ["scripture"], shipped.normalize("middle-turkic", "A Karaim translation of the Torah and the Haftarah")
+    assert_equal ["scripture"], shipped.normalize("middle-turkic", "The Book of Job in Hebrew along with a " \
+                                                                   "parallel translation into Karaim")
+    assert_equal ["divination/oracle"], shipped.normalize("middle-turkic", "A fortune-telling book in " \
+                                                                           "Khwarezmian Turkic.")
+    assert_equal ["literary/narrative"], shipped.normalize("middle-turkic", "An Islamized version of the " \
+                                                                            "Oguzname written in verses.")
+    { "novella" => "literary/narrative/tale", "travel account" => "literary/diary/travelogue",
+      "lyric poetry" => "literary/poetry/lyric" }.each do |label, path|
+      assert_equal [path], shipped.normalize("it-wikisource", label), label
+    end
+    { "Satuja" => "literary/narrative/tale", "Tarinoita" => "literary/narrative",
+      "Tapojen_kuvauksia" => "ritual" }.each do |label, path|
+      assert_equal [path], shipped.normalize("tartu-livonian", label), label
+    end
+  end
+
+  # Every one of middle-turkic's twelve Karaim Bible summaries, the
+  # fortune-telling book and the Oguzname is folded — the fourteen documents
+  # the 2027-01-01 load holds, nothing unmapped.
+  def test_shipped_middle_turkic_fold_covers_every_held_summary
+    shipped = shipped_kinds
+    map = YAML.safe_load_file(File.expand_path("../config/kind_map.yml", __dir__))
+              .dig("sources", "middle-turkic", "map")
+    assert_equal 13, map.size, "twelve Bible texts over eleven summaries, K1057, ONUk"
+    map.each_key { |summary| refute_includes shipped.normalize("middle-turkic", summary), "unmapped" }
+    assert_equal(11, map.count { |_, path| path == "scripture" })
+  end
+
   def shipped_kinds
     Nabu::Kinds.load(
       classes_path: File.expand_path("../config/kind_classes.yml", __dir__),

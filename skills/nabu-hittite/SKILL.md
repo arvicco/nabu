@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hittite
   origin: generated
-  sources: "aclt hattic-slots hittite-glossed tlhdig ud wiktionary-hit wiktionary-ine-ana-pro wiktionary-xcr wiktionary-xht wiktionary-xlc wiktionary-xld wiktionary-xlu"
+  sources: "aclt hattic-slots hetkonk hittite-glossed tlhdig ud wiktionary-hit wiktionary-ine-ana-pro wiktionary-xcr wiktionary-xht wiktionary-xlc wiktionary-xld wiktionary-xlu"
 ---
 
 # The Hittitologist — the `hittite` desk
@@ -25,6 +25,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | --- | --- | --- |
 | `aclt` | ACLT — Annotated Corpus of Luwian Texts (Yakubovich) | research_private |
 | `hattic-slots` | Hattic slots of hattic-semitic (drellem2) — Hattic basic vocabulary cited to Schuster 1974 and Kammenhuber 1969 | attribution |
+| `hetkonk` | Konkordanz der hethitischen Keilschrifttafeln (S. Košak, Hethitologie-Portal Mainz) — script dates and findspots of the Hittite tablets | attribution |
 | `hittite-glossed` | Glossed Hittite Texts with German Translation (Zenodo) | open |
 | `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
 | `ud` | Universal Dependencies treebanks | nc |

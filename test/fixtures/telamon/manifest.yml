@@ -1,0 +1,51 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Files from github.com/DHLabUniSofia/Telamon-EFES at commit
+# 98580d9cde20df75a5bf748c434740305333ac74 (retrieved 2027-01-01): four
+# byte-identical whole records, two whole rejected-grain specimens, and two
+# trimmed authority lists. blob_sha = the git blob sha of each whole file at
+# that commit; url = the commit-pinned raw path.
+source: telamon
+adapter_test: null   # the trimmed authority lists disqualify a re-run against full upstream copies
+retrieved: '2027-01-01'
+commit: 98580d9cde20df75a5bf748c434740305333ac74
+files:
+- path: webapps/ROOT/content/xml/epidoc/II_0727.xml
+  url: https://raw.githubusercontent.com/DHLabUniSofia/Telamon-EFES/98580d9cde20df75a5bf748c434740305333ac74/webapps/ROOT/content/xml/epidoc/II_0727.xml
+  blob_sha: 48e3f363a2d4b269b8d3c0e2c51e44b03248e707
+  whole: true
+  trim: none (honours for Marcus Aurelius, dated 175-180 by titulature; an erased governor's name)
+- path: webapps/ROOT/content/xml/epidoc/III_1008_new.xml
+  url: https://raw.githubusercontent.com/DHLabUniSofia/Telamon-EFES/98580d9cde20df75a5bf748c434740305333ac74/webapps/ROOT/content/xml/epidoc/III_1008_new.xml
+  blob_sha: 3742133ce236cf34eefacefb218eb543825e62b5
+  whole: true
+  trim: none (a Philippopolis funerary altar; a bg/en seg-pair translation)
+- path: webapps/ROOT/content/xml/epidoc/III_1090_new.xml
+  url: https://raw.githubusercontent.com/DHLabUniSofia/Telamon-EFES/98580d9cde20df75a5bf748c434740305333ac74/webapps/ROOT/content/xml/epidoc/III_1090_new.xml
+  blob_sha: c29b84a1ede2ad68d97fc778d51f797b6619281d
+  whole: true
+  trim: none (a dedication to Zeus and Hera in two textparts, above and below the relief)
+- path: webapps/ROOT/content/xml/epidoc/III_1140.xml
+  url: https://raw.githubusercontent.com/DHLabUniSofia/Telamon-EFES/98580d9cde20df75a5bf748c434740305333ac74/webapps/ROOT/content/xml/epidoc/III_1140.xml
+  blob_sha: a455d29f0136310887b0fe1ee34aec55ca9d5230
+  whole: true
+  trim: none (the one record with two translation divs, each with its own xml:lang)
+- path: webapps/ROOT/content/xml/epidoc/III_1090.xml
+  url: https://raw.githubusercontent.com/DHLabUniSofia/Telamon-EFES/98580d9cde20df75a5bf748c434740305333ac74/webapps/ROOT/content/xml/epidoc/III_1090.xml
+  blob_sha: bdadaeca94571fa8f23459410f9a42682aa105ae
+  whole: true
+  trim: none (REJECTED grain — the 2018 draft its _new twin replaced, skipped by rule)
+- path: webapps/ROOT/content/xml/epidoc/II_727_test.xml
+  url: https://raw.githubusercontent.com/DHLabUniSofia/Telamon-EFES/98580d9cde20df75a5bf748c434740305333ac74/webapps/ROOT/content/xml/epidoc/II_727_test.xml
+  blob_sha: 5f1b6cfd31b15fd7ea317a358579631178dd5d82
+  whole: true
+  trim: none (REJECTED grain — an encoder's test copy of II_0727.xml, skipped by rule)
+- path: webapps/ROOT/content/xml/authority/findsp.xml
+  url: https://raw.githubusercontent.com/DHLabUniSofia/Telamon-EFES/98580d9cde20df75a5bf748c434740305333ac74/webapps/ROOT/content/xml/authority/findsp.xml
+  whole: false
+  trim: header and listPlace kept; only places Pl, Gost, Batkun, Pazardzhik (and the id-less Sveti Spas entry beside Pl) kept
+- path: webapps/ROOT/content/xml/authority/origloc.xml
+  url: https://raw.githubusercontent.com/DHLabUniSofia/Telamon-EFES/98580d9cde20df75a5bf748c434740305333ac74/webapps/ROOT/content/xml/authority/origloc.xml
+  whole: false
+  trim: header and listPlace kept; only places Discoduraterae and Phil kept

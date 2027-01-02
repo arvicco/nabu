@@ -1,0 +1,39 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is the answer to a POST of JSON to the search API (the
+# request bodies are in README.md) — not refetchable by a raw GET.
+source: crm14
+adapter_test: null
+retrieved: "2027-01-01"
+files:
+  - path: listing/0000.json
+    whole: false
+    trim: 3 of the 1,000 listing rows (0, 1, 435) in upstream order; numFound 3856 and the facet counts verbatim
+    refetchable: false
+    reason: the answer to a POST of the listing request (start 0) to https://www.middelnederlands.nl/zoeken/search/api/
+  - path: listing/1000.json
+    whole: false
+    trim: 2 of the 1,000 listing rows (909, 910) in upstream order; numFound 3856 and the facet counts verbatim
+    refetchable: false
+    reason: the answer to a POST of the listing request (start 1000) to https://www.middelnederlands.nl/zoeken/search/api/
+  - path: charters/56c6cb38-6098-4a6b-bc66-f05d90ad2495/0000.json
+    whole: true
+    trim: none
+    refetchable: false
+    reason: the answer to a POST of the doc-content request (start 0) to https://www.middelnederlands.nl/zoeken/search/api/
+  - path: charters/ae7b30d5-3a71-4d0b-94c6-4a669113e191/0000.json
+    whole: true
+    trim: none
+    refetchable: false
+    reason: the answer to a POST of the doc-content request (start 0) to https://www.middelnederlands.nl/zoeken/search/api/
+  - path: charters/fe5639b0-e2b1-4d5c-8689-033d20d314df/0000.json
+    whole: true
+    trim: none
+    refetchable: false
+    reason: the answer to a POST of the doc-content request (start 0) to https://www.middelnederlands.nl/zoeken/search/api/
+  - path: charters/fe5639b0-e2b1-4d5c-8689-033d20d314df/2000.json
+    whole: true
+    trim: none
+    refetchable: false
+    reason: the answer to a POST of the doc-content request (start 2000) to https://www.middelnederlands.nl/zoeken/search/api/

@@ -1,10 +1,7 @@
 sources:
   tartu-livonian:
-    kind: {posture: pending, note: "candidate: a kind_map fold over the genre facet — Setälä's own
-        section titles, the sub-folders Satuja 'tales' (70 texts) → literary/narrative/tale,
-        Tarinoita 'stories' (15) → literary/narrative, Tapojen_kuvauksia 'descriptions of
-        customs' (7) → ritual — the facet rides verbatim; Kettunen's and Mägiste's texts and the
-        recordings carry no genre label (the text_type facet, written/oral, is not a kind)"}
+    # kind: machine-postured — kind_map.yml genre facet fold (Setälä's section titles);
+    # Kettunen's and Mägiste's texts and the recordings carry no genre label.
     lect: {posture: identity, note: "bare liv on every Livonian sentence — the registry's Livonian
         anchor; Glottolog (livv1244), ISO 639-3 (no historical Livonian code) and the field
         name no historic stages of Livonian, so the anchor is its whole ladder. The corpus's

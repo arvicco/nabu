@@ -1181,6 +1181,15 @@ Old Dutch word material 475–1200, gold (89 / 5,745; `research_private`)
 (5,478 / 729,090; attribution) · `perseus-anglit` — Klaeber's Beowulf
 with its aligned English (2 / 86; attribution).
 
+**Middle Dutch charters of the fourteenth century.** `crm14` — the Corpus
+Van Reenen–Mulder: 3,856 charters of 1300–1400 from the whole Dutch-
+speaking area, each dated to its year and placed at its town, in the
+original spelling, every word with its lemma, word class and grammatical
+features, so `search --lemma schepen` reaches the aldermen of Halen in
+1380. It continues the Corpus Gysseling's thirteenth century. Upstream
+states no licence; the text is medieval and the annotation is modern
+work, so the source is held for private research and not redistributed.
+
 **Byzantine Greek.** `cgpg` — the Calfa/GREgORI Patrologia Graeca: 33
 Migne volumes in uncorrected OCR with machine lemmas (silver), the
 library's first middle and late Byzantine shelf — Photius, Leo VI,
@@ -1206,6 +1215,13 @@ Pleiades-linked findspot, and every record's IG/SEG concordance; the
 library's first Attic epigraphy (CC BY-SA 3.0, attribution) — wired
 2026-11-04: 4,002 documents / 67,429 passages, the full 3,466-record
 corpus with AIO's own Greek for 547 of them.
+
+**Greek inscriptions of Bulgaria.** `telamon` — the Telamon collection of
+Sofia University: 172 inscriptions of Thrace and Lower Moesia from the
+volumes of *Inscriptiones Graecae in Bulgaria repertae*, in EpiDoc with
+restorations marked, 121 of them with a Bulgarian or English translation
+held beside the Greek; fifty are dated (99–400 CE), nearly all placed at
+their findspot (CC BY-NC 4.0).
 
 **Slavic.** The Slovenian line: `kdsp` — longer narrative prose
 1836–1918 (262 / 290,394), `prilit` — the oldest narrative prose
@@ -1244,6 +1260,12 @@ Berneker, Leskien, Vondrák, Jagić (21 / 5,833) and `archiv-slav-phil`
 `korba` — the KorBa 17th–18th-century Polish subcorpus — and
 `elizabeth-bible` — the Synodal Church Slavonic Bible of 1757, 76 books
 in a modernized-spelling rendering — are registered but not yet wired.
+
+**Serbian prose in the ijekavian pronunciation.** `eltec-srp-ijk` — 42
+novels and story collections of 1867–1913 from the srpELTeC-ijk
+collection (Kočić, Ćorović, Ćipiko, Matavulj and others), the companion
+of `eltec-srp`; every author died by 1953. Four texts whose authors'
+death years could not be established are left out.
 
 **Sinitic.** `classical-modern` — the classical↔modern Chinese parallel
 corpus (14,608 / 1,944,934; the `cmn` lane of languages.md),
@@ -1308,6 +1330,13 @@ Corpus of Luwian Texts, gated (266 / 2,682;
 `research_private`), `seal` — Sources of Early Akkadian Literature,
 gated (408 / 14,953; `research_private`), and two Wiktionary extracts,
 `wiktionary-hit` (481 entries) and `wiktionary-akk` (1,348).
+
+**`hetkonk`** — Silvin Košak's *Konkordanz der hethitischen
+Keilschrifttafeln* (Hethitologie Portal Mainz): the catalogue of every
+Hittite tablet fragment with its script date and findspot. It holds no
+text; it gives 23,587 manuscripts of `tlhdig` and 7,052 of
+`hittite-glossed` an attributed date, banded on the Hittite periods, and
+their place of finding (CC BY-SA 4.0).
 
 **Turkic and Mongolic.** `atmo` — annotated Turki manuscripts from the
 Jarring collection (15 / 4,934), `westoldturkic` — the West Old Turkic
@@ -2990,6 +3019,15 @@ Paul in Sahidic and Lycopolitan manuscripts and lectionaries, transcribed
 for the *Editio Critica Maior*: 202 documents, 15,572 verse passages.
 CC BY 4.0; the Pauline files CC BY-SA.
 
+**`coptot`** — the Göttingen Academy's Digital Edition of the Coptic Old
+Testament, manuscript by manuscript: the Sahidic codices and fragments
+above all (the Chester Beatty Psalter, the leaves of the White Monastery
+codices), with Bohairic, Akhmimic, Lycopolitan, Mesokemic and Fayyumic
+witnesses, each read page by page and verse by verse with its damaged
+letters, restorations and correctors' readings; 231 manuscripts carry a
+published transcription today. Each is dated from the edition's own
+catalogue and tagged with its dialect (CC BY-SA 4.0).
+
 **`ocp`** — **144 editions / 15,202 passages**: the Online Critical
 Pseudepigrapha (Ian W. Scott, with Ken M. Penner) — the Jewish and
 early Christian writings outside the canon that are set in biblical
@@ -4425,6 +4463,22 @@ the literature. The Digital South Asia Library's text (University of
 Chicago) in Pitchaimuthu M's copy, which keeps one entry per spelling,
 so of several printed words spelt alike only one is here. CC BY-NC-ND
 2.0, held unaltered.
+
+**Five dictionaries of South Asia and Persia, read from the Digital
+Dictionaries of South Asia page by printed page.** **`platts`** — John T.
+Platts, *A Dictionary of Urdū, Classical Hindī, and English* (1884), the
+standard dictionary of the classical language, each headword in Perso-
+Arabic script, Devanagari where Platts gives it, and transliteration, with
+its etymology. **`steingass`** — F. Steingass, *A Comprehensive
+Persian–English Dictionary* (1892). **`molesworth`** — J. T. Molesworth,
+*A Dictionary, Marathi and English* (2nd ed., 1857). **`paia-sadda-mahannavo`**
+— Hargovind Das Sheth's *Pāia-sadda-mahaṇṇavo* (1923–1928), the
+Prakrit–Hindi dictionary with its citations of the Jain canon.
+**`gundert`** — Hermann Gundert, *A Malayalam and English Dictionary*
+(1872). Homographs stay separate entries, and an entry is found by its
+headword in its own script or in the dictionary's transliteration. The
+first three are CC BY-NC-ND as their pages state; the last two state no
+licence and are works of 1872 and 1923–1928.
 
 **Korean Buddhist writing and the songs of Kyunyŏ.** **`kabc-bj`** — the
 Korean Buddhist collected works (*Han'guk Pulgyo chŏnsŏ* 韓國佛敎全書,

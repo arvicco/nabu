@@ -51,6 +51,51 @@ module MCP
       assert_match(/read as bʿl/, alphabet.fetch("note"))
     end
 
+    # The count stands with the page, as `search --count` does: ḫlm alone,
+    # the like words set aside and named; fold: true counts them back.
+    def test_a_count_keeps_the_consonants_the_page_keeps
+      body = call("nabu_search", { "query" => "ḫlm", "source" => "cuc", "count" => true })
+      assert_equal 1, body.fetch("count")
+      assert_match(/2 passages .*\(hlm 1, ḥlm 1\) set aside/, body.fetch("note"))
+
+      whole = call("nabu_search", { "query" => "ḫlm", "count" => true })
+      assert_equal 1, whole.fetch("count"), "over the whole library the like words are set aside too"
+
+      folded = call("nabu_search", { "query" => "ḫlm", "source" => "cuc", "count" => true, "fold" => true })
+      assert_equal 3, folded.fetch("count")
+      refute_match(/set aside/, folded.fetch("note"))
+    end
+
+    # The total beside a page counts what the page reads.
+    def test_the_total_beside_a_page_keeps_the_consonants
+      body = call("nabu_search", { "query" => "ḫlm", "source" => "cuc", "total" => true })
+      assert_equal 1, body.fetch("matches").size
+      assert_equal 1, body.fetch("total")
+    end
+
+    # The server's Search screen asks its page with the total beside it
+    # (/api/search, the tool's total): the number it shows is the page's.
+    def test_the_search_screens_number_keeps_the_consonants
+      app = Nabu::UI::App.new(tools: @tools, port: 8790)
+      request = Nabu::MCP::HttpTransport::Request.new(
+        verb: "POST", path: "/api/search", body: JSON.generate({ "query" => "ḫlm", "source" => "cuc" }),
+        headers: { "host" => "127.0.0.1:8790", "content-type" => "application/json" }
+      )
+      data = JSON.parse(app.call(request).body).fetch("data")
+      assert_equal 1, data.fetch("matches").size
+      assert_equal 1, data.fetch("total")
+    end
+
+    # Nothing held as typed: the fold is counted, said so — as the page
+    # serves it.
+    def test_a_count_with_none_standing_counts_the_fold
+      page = call("nabu_search", { "query" => "qḏq", "source" => "cuc" })
+      assert_equal(["urn:nabu:cuc:ktu-1.2:IV.21"], page.fetch("matches").map { |hit| hit["urn"] })
+      body = call("nabu_search", { "query" => "qḏq", "source" => "cuc", "count" => true })
+      assert_equal 1, body.fetch("count")
+      assert_match(/no passage read holds qḏq with these consonants; shown under the fold/, body.fetch("note"))
+    end
+
     def test_concord_keeps_the_consonants
       body = call("nabu_concord", { "query" => "ḫlm", "source" => "cuc" })
       assert_equal(["urn:nabu:cuc:ktu-1.179:I.35"], body.fetch("rows").map { |row| row["urn"] })

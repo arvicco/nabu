@@ -1001,4 +1001,65 @@ class NormalizeTest < Minitest::Test
     refute Nabu::Normalize.nfc_exempt?("ara")
     refute Nabu::Normalize.nfc_exempt?("fas")
   end
+
+  # -- Korean (ko/okm/oko): the side-dot tone marks and the script boundary --
+
+  # The Hunmin chŏngŭm ŏnhae's opening as ko-wikisource-mk stores it (the
+  # 1459 print: hanja bare, the particle 이 joined to them, the side dots
+  # U+302E/U+302F after their syllables).
+  HUNMIN_OPENING = "世宗御製訓民正音\n國之語音이〮\n나랏〮말〯ᄊᆞ미〮\n異乎中國ᄒᆞ〮야〮"
+
+  # The side dots mark pitch as Greek accents do, but they are spacing
+  # marks (Mc), so the generic Mn strip kept them and the undotted
+  # quotation missed the print.
+  def test_korean_search_form_folds_the_side_dot_tone_marks_out
+    folded = form(HUNMIN_OPENING, "okm")
+    refute_match(/[〮〯]/, folded)
+    assert_includes folded.split, "나랏말ᄊᆞ미"
+    %w[ko oko kor okm-Hang].each { |code| assert_equal form("말〯ᄊᆞ미〮", "okm"), form("말〯ᄊᆞ미〮", code), code }
+    assert_equal "말ᄊᆞ미", form("말〯ᄊᆞ미〮", "okm")
+  end
+
+  # A run of hanja and the hangul the print joins to it index as two words,
+  # so the Chinese phrase is found by itself; the boundary cuts both ways.
+  def test_korean_search_form_puts_a_word_boundary_between_hanja_and_hangul
+    words = form(HUNMIN_OPENING, "okm").split
+    assert_includes words, "國之語音"
+    assert_includes words, "이"
+    assert_includes words, "異乎中國"
+    assert_equal "信心檀越 이 金銀七寶", form("信心檀越이 金銀七寶", "ko")
+    assert_equal "深妙 ᄒᆞᆫ 法 은", form("深妙ᄒᆞᆫ 法은〮", "okm")
+    assert_equal "ᄒᆞᆫ 法", form("ᄒᆞᆫ法", "okm")
+  end
+
+  # Keyed by language: Literary Chinese (the hanja of the Korean shelves is
+  # filed lzh) and every other language keep their joined runs and dots.
+  def test_the_korean_folds_leave_other_languages_untouched
+    assert_equal "國之語音이〮", form("國之語音이〮", "lzh")
+    assert_equal "國之語音이〮", form("國之語音이〮", "und")
+  end
+
+  # Both the dotted query (as the print writes it) and the undotted one reach
+  # the folded document; the phrase typed as printed crosses the boundary.
+  def test_query_forms_reach_the_korean_document_form
+    words = form(HUNMIN_OPENING, "okm").split
+    %w[나랏〮말〯ᄊᆞ미〮 나랏말ᄊᆞ미].each do |query|
+      assert(Nabu::Normalize.query_forms(query).any? { |variant| words.include?(variant) }, query)
+    end
+    assert_includes Nabu::Normalize.query_forms("國之語音"), "國之語音"
+    assert_includes Nabu::Normalize.query_forms("國之語音이"), "國之語音 이"
+    assert_includes Nabu::Normalize.query_forms('"國之語音이〮"'), '"國之語音 이"'
+    assert_includes form(HUNMIN_OPENING, "okm"), "國之語音 이", "the phrase's two words stand side by side"
+  end
+
+  def test_fold_with_map_equality_extends_to_korean
+    [HUNMIN_OPENING, "信心檀越이 金銀七寶", "深妙ᄒᆞᆫ 法은〮 權敎"].each do |text|
+      folded, map = Nabu::Normalize.fold_with_map(text, language: "okm")
+      assert_equal Nabu::Normalize.search_form(text, language: "okm"), folded
+      assert_equal folded.length, map.length
+    end
+    folded, map = Nabu::Normalize.fold_with_map(HUNMIN_OPENING, language: "okm")
+    assert_equal "이", Nabu::Normalize.nfc(HUNMIN_OPENING).chars[map[folded.index("이")]]
+    assert_equal "異", Nabu::Normalize.nfc(HUNMIN_OPENING).chars[map[folded.index("異")]]
+  end
 end

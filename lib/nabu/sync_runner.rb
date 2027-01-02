@@ -277,12 +277,19 @@ module Nabu
     # the source's live passage count. An unknown slug is a
     # ValidationError; an index-inert grain (no passages, no dictionary
     # entries) has no slice to refresh.
-    def index_entry(slug, progress: nil, whole_slice: false)
+    # +documents+ (document urns of this source): the document grain —
+    # an exact delta over their passages (Store::Indexer.document_delta),
+    # re-derived in every lane whatever the sidecar says.
+    def index_entry(slug, progress: nil, whole_slice: false, documents: nil)
       entry, adapter = indexable_entry(slug)
       # The standalone refresh writes the same window a sync's index slice
       # does, so it queues behind any concurrent writer the same way.
       catalog_write_window(slug, progress) do
-        indexed = reindex!(entry, adapter, progress, diff: !whole_slice, reflexes_changed: lane_reflexes?(entry))
+        delta = if documents&.any?
+                  Store::Indexer.document_delta(@db, @db[:sources].where(slug: slug).get(:id), documents)
+                end
+        indexed = reindex!(entry, adapter, progress, delta: delta, diff: !whole_slice && delta.nil?,
+                                                     reflexes_changed: lane_reflexes?(entry))
         refresh_lemma_rollups(entry, adapter, nil, indexed)
         indexed
       end
@@ -585,6 +592,7 @@ module Nabu
       # row unstamped, which the next sync's dark probe reads.
       Store::RunRecorder.stamp_lanes!([run])
       refresh_itkc_author_dates(entry)
+      refresh_hetkonk_dates(entry)
       refresh_date_census(entry)
       refresh_dictionary_stats(entry, combined_report)
       refresh_derge_titles(entry)
@@ -882,6 +890,15 @@ module Nabu
                                                               slug: entry.slug)
     end
 
+    # The Konkordanz join (script dates and findspots of the held Hittite
+    # manuscripts) re-derives after a sync of tlhdig, hittite-glossed or
+    # the hetkonk module — not load-gated, like the ITKC join (the module
+    # mints no documents; its fetch alone changes every row).
+    def refresh_hetkonk_dates(entry)
+      Store::TimelineBuilder::HetkonkDates.refresh_source!(catalog: @db, canonical_dir: @config.canonical_dir,
+                                                           slug: entry.slug)
+    end
+
     # The chronological census rollup (`list --by-date`) re-derives the
     # synced source's rows once every date lane above has run — plus the
     # rows of any source whose dates a cross-source lane derives from this
@@ -900,6 +917,7 @@ module Nabu
       phi = Nabu::PhiConcordance.default
       slugs |= phi.targets if phi && phi.witness == slug
       slugs |= timeline::ItkcAuthorDates::TARGETS.keys if slug == timeline::ItkcAuthorDates::CATALOG_SLUG
+      slugs |= timeline::HetkonkDates::TARGETS.keys if slug == timeline::HetkonkDates::MODULE_SLUG
       slugs
     end
 

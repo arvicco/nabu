@@ -3,7 +3,7 @@ coptot:   # 02-sources row 1033
   adopted: "2027-01-01"
   text_quality: edited   # the Academy project's published transcriptions, each with its transcribers and revisors
   axes: [biblical]
-  wired: false   # first crawl pending: the Liste (one GET, 278,500 B, count=1680) + one
+  wired: true
                  # transcript/get per record in scope — 1,634 GETs at 1 s apart plus the
                  # answer (about 80 min, five slices of 400). Expect documents = the
                  # published transcriptions among the 1,634 (unknown until asked; sa 6,

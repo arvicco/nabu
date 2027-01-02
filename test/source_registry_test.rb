@@ -220,7 +220,8 @@ class SourceRegistryTest < Minitest::Test
   def test_shipped_registry_defers_only_the_paced_crawl_index_citizens
     registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__))
     deferred = registry.each_source.select(&:index_deferred?).map(&:slug).sort
-    assert_equal %w[bardic bokselskap coptot corpus-thomisticum dicta-library e-rara ebl hawramani-lexicon
+    assert_equal %w[bardic bokselskap coptot corpus-thomisticum crm14 dicta-library diplomatarium-norvegicum
+                    e-rara ebl hawramani-lexicon
                     lnb-newspapers ndl-kotenseki niupepa nrich-geumseokmun ntvmr pleias-french-books rhyddiaith vnsk
                     wellcome], deferred
   end
@@ -1251,7 +1252,8 @@ class SourceRegistryTest < Minitest::Test
     assert_includes registry["cdli"].axes, "iranian", "CDLI catalogs Old Persian (peo) Achaemenid trilinguals"
     assert_includes registry["oracc"].axes, "cuneiform", "still whole-source on the tablet desk"
     assert_equal %w[bartholomae cab-corpus cab-manuscripts cdli ganjoor iedc openampd oracc parsipy-stems
-                    perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-kho
+                    perseus-farsilit shkz skjaervo-khotanese steingass wiktionary-fa wiktionary-ira-pro
+                    wiktionary-kho
                     wiktionary-peo wiktionary-sog wiktionary-xbc wiktionary-xpr wiktionary-xsc-pro
                     wiktionary-xsc-sak-pro wiktionary-xsc-sar-pro wiktionary-xsc-skw-pro],
                  registry.public_axis_members("iranian"),

@@ -1438,6 +1438,38 @@ sources:
       "drawing": "a drawing, not a text — no genre (2)"
       "doodles": "doodles, not a text — no genre (2)"
       "decorative pattern (geometric)": "an ornament, not a text — no genre (2)"
+  telamon:            # Telamon's msContents summary, the English seg (full stop dropped, case-folded);
+    #                   folded at the census pin (172 records, dry parse 2027-01-01): dedicatory 92,
+    #                   honorific 42, funerary/epitaph 29, boundary/milestone 5, boundary 2, no summary 2. The
+    #                   " - prose"/" - verse" tail is the editors' form note beside the genre.
+    facet: genre
+    map:
+      "private dedicatory inscription - prose": dedicatory
+      "private dedicatory inscription": dedicatory
+      "private dedicatory inscription - verse": dedicatory
+      "public dedicatory inscription - prose": dedicatory  # a city's dedication, still an offering
+      "dedicatory inscription": dedicatory
+      "dedicatory inscription - prose": dedicatory
+      "funerary inscription - prose": funerary/epitaph
+      "funerary inscription - verse": funerary/epitaph  # the iospe metrical-epitaph fold
+      "honorary inscription for emperor - prose": honorific
+      "honorary inscription for an emperor - prose": honorific
+      "honorary inscription for emperors - prose": honorific
+      "honorary inscription for an emperor": honorific
+      "honorary inscription for the emperor - prose": honorific
+      "honorary inscription emperor - prose": honorific
+      "honorary inscription for private person - prose": honorific
+      "honorary inscription for private persons - prose": honorific
+      "honorary inscription for private person": honorific
+      "honorary inscription for private person - verse": honorific
+      "honorary inscription for local magistrate - prose": honorific
+      "honorary inscription for a local magistrate - prose": honorific
+      "honorary inscription for local magistrate": honorific
+      "honorary inscription for local magistrates and priests - prose": honorific
+      "honorary inscription for province governor": honorific
+      "honorary inscription": honorific
+      "milestone inscription": boundary/milestone
+      "boundary marker": boundary  # horoi (the aio fold)
   isicily:
     facet: genre
     map:
@@ -3978,6 +4010,12 @@ sources:
     #   textDesc size/canonicity/sex/time-slot keys), so the whole-source
     #   declaration is the honest grain, the canon/chronicle shape applied to a
     #   literary collection
+  eltec-srp-ijk:             # census 2027-01-01: 42 admitted texts, no genre field in the TEI
+    source_kind: literary/narrative
+    #   the eltec-srp whole-source shape one level up: ELTeC-plus ("no longer
+    #   an ELTeC edition", the headers say) admits short stories, novellas and
+    #   travel sketches ("Из Босне о Босни", "Ријеч двије са мога пута у
+    #   Цариград") beside novels, so the novel sub-class would overclaim
   theatre-classique:         # census 2026-10-28: 1,940 plays, 80 <genre> labels
     source_kind: literary/drama
     #   (the loop's call, the eltec-srp whole-source shape): Théâtre Classique
@@ -7938,6 +7976,10 @@ sources:
     #                   annuities and gifts (470 deeds, 1300–1357); the bare head, the
     #                   koenigsfelden charter precedent
     source_kind: legal
+  crm14:              # every document is a charter (the corpus's type "oorkonde" on all 3,856) —
+    #                   sales, rents, settlements, the acts of aldermen and lords; the
+    #                   antwerp-deeds precedent
+    source_kind: legal
   middle-dutch-witnesses:   # the corpus's three works (metadata "work"); every witness carries one
     metadata: work
     map:
@@ -8237,3 +8279,61 @@ sources:
     map:
       "life": hagiography/vita                 # 1 — the Kyunyŏ-jŏn: the life of the Hwaŏm master
       #                                          Kyunyŏ, his birth omens, miracles and death
+  diplomatarium-norvegicum:   # the printed Diplomatarium Norvegicum I–XXIII: the charters of medieval
+    #                           Norway — grants, sales, pledges, wills, verdicts, witness statements,
+    #                           privileges — with the missives and papal letters filed alike; no
+    #                           per-letter type field upstream. Instruments of law dominate, so the
+    #                           whole-source claim is the legal head (the sdhk precedent)
+    source_kind: legal
+  coptot:             # census 2027-01-01: every document a witness of the Coptic Old Testament
+    # Each document is one manuscript's text of Old Testament books and each
+    # passage one of its verses (the ntvmr / igntp-coptic witness fold). A
+    # whole-source declaration, the parse-time mapping call.
+    source_kind: scripture
+  gloss-vibe:         # census 2027-01-01: the 13 glossed chapters of the Vienna Bede
+    # The glosses ARE a running commentary on Bede's De temporum ratione (the
+    # wurzburg-glosses / stgall-priscian fold on the same desk); the Bede text
+    # they annotate is computus, itself scholarly, so one fold covers both.
+    source_kind: scholarly/commentary
+  middle-turkic:      # the manuscript's own summary line (metadata summary); census 2027-01-01,
+    #                   all 14 documents: twelve Karaim Bible manuscripts over eleven summaries,
+    #                   the Khwarezmian fortune-telling book and the Oguzname
+    metadata: summary
+    map:
+      "A Karaim translation of the Torah and the Haftarah": scripture  # 2 — ADub.III.73, JSul.III.01
+      "A Karaim translation of the books of the latter prophets and the twelve minor prophets": scripture  # 1
+      "A Karaim translation of the books of the Writings (except I–II Chronicles)": scripture  # 1
+      "Translations of Biblical texts into North-Western Karaim": scripture  # 1 — F305-01
+      "Translations of Biblical texts into North-Western Karaim: Five Megillot (Song of Songs, Ruth, Lamentations, Ecclesiastes, Esther), the books of Daniel, Ezra, Nehemiah, and 1–2 Chronicles": scripture  # 1
+      "Translations of Biblical texts into North-Western Karaim: The Latter Prophets, The Twelve Minor Prophets, the Sifrei Emet (Psalms, Proverbs, Job), and the Five Megillot (Song of Songs, Ruth, Lamentations, Ecclesiastes, Esther)": scripture  # 1
+      "A Karaim translation of the Former Prophets, the Book of Ruth, the Book of Esther, and some passages of the Book of Proverbs": scripture  # 1
+      "Prayers (for Yom Teruah, Sukkot, Shemini Atzeret, Tenth of Tevet, Purim), Biblical texts (Book of Esther), blessings (marriage, after meal, and milah) in Hebrew and South-Western Karaim": scripture  # 1 —
+      #   JSul.III.65: a prayer book whose held text is the Book of Esther beside its prayers;
+      #   filed with the Bible translations (coarse by decision: no per-section fold)
+      "A Crimian Karaim translation of the Tanakh except the chronicles.": scripture  # 1
+      "A Karaim translation of the Biblical books of Joshua, Judges, 1–2 Samuel, 1–2 Kings, and 1–2 Chronicles": scripture  # 1
+      "The Book of Job in Hebrew along with a parallel translation into Karaim": scripture  # 1
+      "A fortune-telling book in Khwarezmian Turkic.": divination/oracle  # 1 — K1057, the Falnama:
+      #   answers read off by lot, the oracle-book form
+      "An Islamized version of the Oguzname written in verses.": literary/narrative  # 1 — ONUk: the
+      #   legend of Oghuz Khan retold in couplets
+  it-wikisource:      # the census's own per-work genre label (ItWikisource::WORKS), one per document
+    #                   via the genre facet; census 2027-01-01, 744 documents over four works
+    facet: genre
+    map:
+      "novella": literary/narrative/tale         # Boccaccio's Decameron: a hundred prose tales in a frame
+      "travel account": literary/diary/travelogue  # Marco Polo's Milione, the Tuscan version: the
+      #                                            journey to Cathay as dictated to Rustichello
+      "lyric poetry": literary/poetry/lyric      # Petrarch's Canzoniere and the poems of Giacomo da
+      #                                            Lentini, the Sicilian court's sonnets and canzoni
+  tartu-livonian:     # Setälä's own section titles, the sub-folder as the genre facet (the adapter's
+    #                   GENRE_DIRS); census 2027-01-01. Kettunen's and Mägiste's texts and the
+    #                   recordings carry no genre label and fold to nothing
+    facet: genre
+    map:
+      "Satuja": literary/narrative/tale          # 70 — 'tales': folktales as told to Setälä
+      "Tarinoita": literary/narrative            # 15 — 'stories': legends and local narratives,
+      #                                            not set apart as tales by the collector
+      "Tapojen_kuvauksia": ritual                # 7 — 'descriptions of customs': weddings, feasts and
+      #                                            usages told in prose; the nearest node is the head
+      #                                            ritual (the class list has no custom-description sub)

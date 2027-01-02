@@ -79,12 +79,15 @@ module Nabu
     #
     # Language from the Language field's ISO 639-3 code (zkh, kdr); the
     # Karaim variety label (Eastern, North-Western, South-Western Karaim)
-    # rides as "variety". Date: the Date of Copying, the main hand's
+    # rides as "variety" and as the dialect facet, which the lect rule
+    # middle-turkic-karaim-variety stages onto kdr:mid/east, kdr:mid/nw,
+    # kdr:mid/sw (config/lect_facet_rules.yml). Date: the Date of Copying, the main hand's
     # (the segment with no folio qualifier, else the widest folio range):
     # a year, a "5480 A.M. / 1720 A.D." pair, an "After 1648, before 1687"
     # range, "Around 1362", or a century expression (18th century,
     # mid-19th century, second half of the 19th century, 19th/20th
-    # century) → :structured bounds with the raw text; "Unknown" (ONUk)
+    # century) → :structured bounds with the raw text, "Around" and "mid-"
+    # flagged circa (the card says the year is approximate); "Unknown" (ONUk)
     # dates nothing. Place: the Place of Copying of the same hand
     # (orig_place; "Unknown" names nothing); the present repository and its
     # city ride as repository / settlement.
@@ -239,8 +242,17 @@ module Nabu
                  end
         return nil unless bounds
 
-        { "not_before" => bounds[0], "not_after" => bounds[1], "raw" => text }
+        date = { "not_before" => bounds[0], "not_after" => bounds[1], "raw" => text }
+        date["circa"] = true if text.match?(CIRCA)
+        date
       end
+
+      # The page's own approximation words: "Around 1362" (K1057), "mid-19th
+      # century" (JSul.III.01) — the bounds stay, flagged circa (the makhzan
+      # "c. 1500" and DIO "um …" convention). A stated range ("After 1648,
+      # before 1687", "Second half of …", "19th/20th century", a century)
+      # is already its width and stays unflagged.
+      CIRCA = /\A(?:Around |c\. ?|mid-)/i
 
       private
 
@@ -271,8 +283,19 @@ module Nabu
           "text_language" => description.field("Text Language"),
           "citation" => description.field("Citation"),
           "licensing" => description.field("Licensing"),
-          "transcription" => "the editors' Latin transcription; Hebrew-script headings, incipits and verse cues kept"
+          "transcription" => "the editors' Latin transcription; Hebrew-script headings, incipits and verse cues kept",
+          "facets" => karaim_variety_facet(description.field("Language"))
         }.reject { |_key, value| value.nil? || value == "" }
+      end
+
+      # The Karaim page's Language field is its variety (Eastern,
+      # North-Western, South-Western Karaim) — the dialect facet the
+      # middle-turkic-karaim-variety lect rule stages onto kdr:mid/east,
+      # /nw, /sw. A Khwarezmian page's field names the language: no facet.
+      def karaim_variety_facet(label)
+        return nil unless label.to_s.end_with?(" Karaim")
+
+        { "dialect" => { "values" => [label] } }
       end
 
       def fragments_dir(page_path, set, shelfmark)

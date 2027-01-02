@@ -6879,6 +6879,36 @@ class CLITest < Minitest::Test
     end
   end
 
+  # --document re-derives the named documents' rows in every lane (an
+  # exact delta over their passages), whatever the sidecar says: the
+  # repair for a lane written before it learned a change the main index
+  # already holds. One source only, never with --whole-slice.
+  def test_index_refresh_re_derives_named_documents
+    with_deferred_wave do |config|
+      out, err, status = with_config(config) do
+        run_cli(%w[index refresh pap --document urn:nabu:pap:a --deadline 30])
+      end
+      assert_nil status, err
+      assert_match(%r{index delta: pap — 1 changed / 0 removed rows}, err)
+      assert_match(/fts write path: pap — rewrite \(1 written, 1 deleted/, err)
+      assert_match(/index refresh: pap — indexed 2 passages/, out)
+
+      _out, err, status = with_config(config) { run_cli(%w[index refresh pap --document urn:nabu:lit:a]) }
+      assert_equal 1, status
+      assert_match(/index refresh: urn:nabu:lit:a is not a document of this source/, err)
+
+      _out, err, status = with_config(config) { run_cli(%w[index refresh pap lit --document urn:nabu:pap:a]) }
+      assert_equal 1, status
+      assert_match(/--document names the documents of ONE source/, err)
+
+      _out, err, status = with_config(config) do
+        run_cli(%w[index refresh pap --whole-slice --document urn:nabu:pap:a])
+      end
+      assert_equal 1, status
+      assert_match(/--document and --whole-slice/, err)
+    end
+  end
+
   def test_index_refresh_refuses_an_unknown_slug_naming_the_valid_set
     with_deferred_wave do |config|
       _out, err, status = with_config(config) { run_cli(%w[index refresh nope]) }
@@ -7423,6 +7453,25 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:a]) }
       assert_nil status
       assert_match(/date: 113 BCE \(uncertain — hgv "low"\) · Oxyrhynchus/, out)
+    end
+  end
+
+  # A date its source gives as approximate (the timeline's "circa": a
+  # manuscript page's "Around 1362") reads "ca." with the source's own
+  # words — never another family's vocabulary (the papyri's HGV grade).
+  def test_show_prints_a_circa_date_in_the_sources_own_words
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:a")
+      catalog[:document_axes].where(document_id: doc[:id]).delete
+      catalog[:document_axes].insert(document_id: doc[:id], not_before: 1362, not_after: 1362,
+                                     precision: "circa", date_raw: "Around 1362", axis_source: "middle-turkic")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:a]) }
+      assert_nil status
+      assert_match(/date: ca\. 1362 CE \(the source's "Around 1362"\)$/, out)
+      refute_match(/hgv/, out)
     end
   end
 

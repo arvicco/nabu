@@ -111,6 +111,9 @@ module Nabu
           #                                    are medieval; the imprint rides "imprint" — no place)
           "pmh" => :structured, # the volume's title-page year, class "edition" (the laws and
           #                       charters are 7th–13th-century; the imprint rides "imprint")
+          "crm14" => :structured, # each charter's year (upstream's year field, a one-year
+          #                         envelope); place = the title's place label with the record's
+          #                         coordinates ("geo") and the Kloeke code
           "antwerp-deeds" => :structured, # each deed's day, month and year from upstream's file name
           #                                 (new style; the year alone where the day is XX);
           #                                 orig_place Antwerp, the aldermen's town
@@ -278,7 +281,9 @@ module Nabu
           #                                      1225–1274, class composition (the site has no
           #                                      chronology); other hands undated; no place claim
           "croala" => :year_range,
-          "cs-wikisource" => :edition_year_text,
+          "cs-wikisource" => :structured, # a pre-1500 work's census composition date (class
+          #                                 composition); else the ZDROJ/VYDÁNO edition year
+          #                                 (EDITION_FALLBACK, class edition)
           "csel" => :edition_year_text, # the Perseus family: the CSEL volume's imprint year (class
           #                               edition); the asset dates no work and no author
           "ctilc" => :structured,
@@ -332,6 +337,12 @@ module Nabu
           #                              A./M./E. and n.H./n.V./n.D. century fractions, vor/nach/
           #                              "o. früher" open ends); place = Epigraf's location string
           "diorisis" => :signed_year_key,
+          "diplomatarium-norvegicum" => :structured, # each letter's printed date line (the editors'
+          #                                           supplied figures and decades read as years,
+          #                                           every year it names widening the envelope),
+          #                                           no class — the act's own date; place = the
+          #                                           place of issue (an editor-supplied place
+          #                                           flagged place_inferred)
           "disco" => :author_century_band,
           "divinum-officium" => :place_only, # no dating (undatable); the local-calendar proper's
           #                                    jurisdiction (Rome, Passau, Utrecht …) is the "place"
@@ -366,6 +377,8 @@ module Nabu
           #                                        translation's text (no class); no place claim
           "eltec-srp" => :structured, # P117-2: the firstEdition's typed years, place
           #                             = its pubPlace (publication place)
+          "eltec-srp-ijk" => :structured, # the eltec-srp shape: the firstEdition typed dates, else
+          #                                 the year in the file id (SRP1867a → 1867)
           "engishiki" => :structured, # each book's composition, the compilation ordered in Engi 5
           #                             (905) and presented in Enchō 5 (927), class composition;
           #                             no place
@@ -484,6 +497,9 @@ module Nabu
           #                         placeholder gives way to the editor's prose, basis "prose");
           #                         place = the origin place + its Pleiades id (authority list),
           #                         the findspot's GeoNames URL beside
+          "telamon" => :structured, # the origDate envelope (notBefore/notAfter, @when, atLeast/atMost;
+          #                           raw = the English seg); place = the origin place and the findspot,
+          #                           GeoNames + Pleiades from the upstream authority lists
           "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
           #                         each text (one-year envelope; a differing tree-ID year rides
           #                         id_year)
@@ -494,9 +510,11 @@ module Nabu
           #                       add Pleiades + GeoNames keyword refs
           "itant" => :structured,
           "coptot" => :structured, # each manuscript's date from the room's own list (century or year)
-          "it-wikisource" => :structured, # each censused work's composition date (class
-          #                                 composition, the basis in raw); place = the
-          #                                 attributed place of composition, named
+          "it-wikisource" => :structured, # each page's composition date (class composition,
+          #                                 the basis in raw): a censused work's window, else
+          #                                 the header's year/century/translation year, else
+          #                                 the century category; place = the censused
+          #                                 works' attributed place, named
           "itkc" => :structured,
           "jaschke-1881" => :structured, # P152: the 1881 London edition year on every page
           #                                (the reference-shelf mold; the imprint rides
@@ -582,8 +600,9 @@ module Nabu
           #                                          (no class — the copying or printing date);
           #                                          orig_place the editors' origin (41 of 48 dated)
           "middle-turkic" => :structured, # each manuscript's Date of Copying, the main hand's
-          #                                 (a year, an A.D. year, a range, a century band; no class —
-          #                                 the copying date); orig_place its Place of Copying
+          #                                 (a year, an A.D. year, a range, a century band; "Around"
+          #                                 and "mid-" flagged circa; no class — the copying date);
+          #                                 orig_place its Place of Copying
           "mhdbdb" => :structured, # the project's own composition dates (the header's
           #                          "Entstanden …" note, else its working table's "Datum
           #                          von/bis"), else the edition's imprint year (class edition);
@@ -1167,10 +1186,13 @@ module Nabu
         # biblStruct print year for the works the TLG canon dates "Varia" /
         # "Incertum" (487 of 6,626). dfhg: Müller's printed volume year for
         # the 22 historians no volume span dates (volume 5; volume 2's whole
-        # histories; census 2026-12-13).
+        # histories; census 2026-12-13). cs-wikisource: the Textinfo
+        # ZDROJ/VYDÁNO print year for every page no census row dates (all but
+        # the hymn and Dalimil; 2027-01-01).
         EDITION_FALLBACK = {
           "cllg-freed" => %w[edition_year].freeze,
           "cllg-sc" => %w[edition_year].freeze,
+          "cs-wikisource" => %w[source_date].freeze,
           "dfhg" => %w[edition_year].freeze,
           "formulae-open" => %w[source_date].freeze,
           "pta" => %w[edition_year source_date].freeze
@@ -1830,12 +1852,15 @@ module Nabu
         # value, or none, stays class-less.
         STRUCTURED_CLASSES = %w[composition edition lifetime].freeze
 
+        # An adapter's "circa" => true (upstream's "Around 1362", "c. 1500",
+        # "um …") keeps its bounds and wears the circa precision, the
+        # approximation word the certainty gloss grades.
         def structured(meta)
           date = meta["date"]
           return [nil, nil, nil] unless date.is_a?(Hash)
 
           klass = STRUCTURED_CLASSES.include?(date["class"]) ? date["class"] : nil
-          [date["not_before"], date["not_after"], date["raw"], nil, klass]
+          [date["not_before"], date["not_after"], date["raw"], (date["circa"] == true ? "circa" : nil), klass]
         end
 
         # iedc (P107-2): date_iso is "YYYY", "YYYY-MM" or "YYYY-MM-DD" —

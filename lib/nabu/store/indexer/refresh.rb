@@ -67,7 +67,8 @@ module Nabu
                           row_budget: IN_PLACE_ROW_BUDGET, rewrite_ceiling: REWRITE_CEILING,
                           consolidation_limit: GOVERNOR_LEVEL_LIMIT, plan: nil, fts_prebuilt: false,
                           diff: false, shadow_gate: nil, cjk_append: true,
-                          cjk_budget: CJK_APPEND_BUDGET_SECONDS, lemma_layers: nil)
+                          cjk_budget: CJK_APPEND_BUDGET_SECONDS, lemma_layers: nil,
+                          cjk_delta_budget: CJK_DELTA_ROW_BUDGET)
         unless incremental_ready?(fulltext)
           # The fallback is the WHOLE index (~4h on the live corpus) —
           # announced with the rebuild's measured corpus index stages,
@@ -179,6 +180,12 @@ module Nabu
           mark_slice_pending!(fulltext, slug, shape: "atomic") unless healing
           raise ShadowHeld.new(slug: slug, decision: cjk_plan, rows: cjk_plan.rows)
         end
+        # The cjk lane at the delta grain (CJK_DELTA_ROW_BUDGET note): an
+        # in-scope source's load delta lands in the lane in this run's
+        # unit; one past the budget is left to the rebuild, said so.
+        cjk_delta = (cjk_delta_decision(fulltext, slug, cjk_slugs, delta, budget: cjk_delta_budget) if
+          use_delta && cjk_append && cjk_plan.nil?)
+        progress&.stage(cjk_delta_over_line(slug, delta.size, cjk_delta_budget)) if cjk_delta == :over
         trigram_rows = trigram_write_rows(catalog, fulltext, slug, Array(fuzzy_slugs),
                                           use_delta ? delta.changed_ids : slice_ids, delta_grain: use_delta)
         trigram_shadow = trigram_rows > row_budget && trigram_touched?(fulltext, slug, Array(fuzzy_slugs))
@@ -338,11 +345,15 @@ module Nabu
                                                     reason: "#{slug}: heal over a pending marker of unrecorded shape")
                   end
                 end
-                # The cjk lane is REBUILD-CADENCE (2026-11-11 ruling): no
-                # slice or delta write here for a source IN its built scope —
-                # the lane catches up at the next rebuild (refresh_cjk_lane!).
-                # A flagged source ABSENT from the scope gets the one-time
+                # The cjk lane is REBUILD-CADENCE (2026-11-11 ruling) for
+                # slices: no whole-slice write here for a source IN its
+                # built scope — the lane catches up at the next rebuild
+                # (refresh_cjk_lane!). A delta within its budget writes
+                # exactly its own rows (CJK_DELTA_ROW_BUDGET note). A
+                # flagged source ABSENT from the scope gets the one-time
                 # arrival append after the finish stamp (CjkAppend note).
+                refresh_cjk_delta(catalog, fulltext, slug, delta, progress: progress, ledger: ledger) if
+                  cjk_delta == :write
                 # An over-budget trigram write rebuilds the lane file whole
                 # below, outside this unit (Lanes.build! refuses a transaction).
                 if trigram_shadow

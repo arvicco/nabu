@@ -127,14 +127,15 @@ module Nabu
       # grain, at least one bound, the least (rank, coalesce(not_before,
       # not_after), id): this module's rule, read off the document_id index
       # (one read, never a scan). Rows carry :document_id, :id, :not_before,
-      # :not_after, :date_class, :axis_source. {} on a catalog without the
+      # :not_after, :date_class, :axis_source, :precision. {} on a catalog without the
       # timeline.
       def primary_rows(catalog, document_ids)
         return {} if document_ids.empty? || !catalog.table_exists?(:document_axes)
 
         catalog[:document_axes].where(document_id: document_ids, passage_seq_from: nil)
                                .where(Sequel.|(Sequel.~(not_before: nil), Sequel.~(not_after: nil)))
-                               .select(:document_id, :id, :not_before, :not_after, :date_class, :axis_source)
+                               .select(:document_id, :id, :not_before, :not_after, :date_class, :axis_source,
+                                       :precision)
                                .all.group_by { |row| row[:document_id] }
                                    .transform_values do |rows|
                                      rows.min_by { |row| [rank(row), row[:not_before] || row[:not_after], row[:id]] }

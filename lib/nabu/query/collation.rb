@@ -92,7 +92,8 @@ module Nabu
         "Rejang" => /\p{Rejang}/, "Sundanese" => /\p{Sundanese}/,
         "Linear A" => /\p{Linear_A}/, "Linear B" => /\p{Linear_B}/,
         "Cypriot" => /\p{Cypriot}/, "Sinhala" => /\p{Sinhala}/,
-        "Mongolian" => /\p{Mongolian}/, "Tangut" => /\p{Tangut}/
+        "Mongolian" => /\p{Mongolian}/, "Tangut" => /\p{Tangut}/,
+        "Cherokee" => /\p{Cherokee}/
       }.freeze
       private_constant :SCRIPTS
 

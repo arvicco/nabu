@@ -1,0 +1,14 @@
+sources:
+  platts:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Platts is a general dictionary of Urdu and Hindi"}
+    lect: {posture: pending, note: "candidate: an Urdu anchor ur (with the Hindustani/Hindi
+        ladder it belongs to) — the registry holds no Urdu or Hindi node and no codemap row for
+        urd; the shelf's entries carry bare urd until the mint lands. Platts's origin letters
+        (A, H, P, S, T) mark each word's stratum, not the lect, and ride the origin annotation"}
+    dating: {posture: undatable, note: "a dictionary shelf — Platts dates no word; the 1884 print
+        dates the dictionary, not its words"}
+    places: {posture: unplaced, note: "no entry names a place as its provenance; the Dakhini and
+        regional labels are usage marks of a word, kept in the body"}
+    script: {posture: implied, note: "Perso-Arabic headwords, with the Devanagari spelling and
+        Platts's transliteration kept as annotations"}

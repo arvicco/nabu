@@ -1,0 +1,27 @@
+telamon:   # 02-sources row 1038
+  adapter: Nabu::Adapters::Telamon
+  adopted: "2027-01-01"
+  text_quality: edited   # the IGBulg edition (Mihailov) re-encoded in EpiDoc with revisions and translations
+  axes: [epigraphy, classical]
+  siblings: ["-bg", "-en"]  # record ids are igbulg-<nnnn>[bis] — never these tails
+  translations: true  # the -bg/-en translation siblings (Bulgarian on 61 records, English on 60)
+  wired: true
+                 # bin/nabu sync telamon — a sparse clone of
+                 # webapps/ROOT/content/xml/epidoc/ and the two place authority lists
+                 # (not the 290 MB EFES application). EXPECT 293 docs (172 records +
+                 # 121 translation siblings: bul 61 · eng 60) / 1,030 passages, 0
+                 # errored, 2 skipped by rule (III_1090.xml, superseded by its _new
+                 # revision; II_727_test.xml, a test copy). Eyeball nabu show
+                 # urn:nabu:telamon:igbulg-0727 and urn:nabu:telamon:igbulg-1008-en,
+                 # probe nabu search "Διὶ καὶ Ἥρᾳ", then flip.
+  # Telamon — the ancient Greek inscriptions of Bulgaria (IGBulg II, III, V,
+  # ed. Georgi Mihailov), re-encoded in EpiDoc by the Telamon project of Sofia
+  # University with revisions (Nikolay Sharankov and others), lemmatized inline,
+  # Bulgarian/English header; DHLabUniSofia/Telamon-EFES; telamon.uni-sofia.bg.
+  # Line passages; origDate (50 records dated), origin place and findspot →
+  # GeoNames/Pleiades through the upstream authority lists; summary genre.
+  # Licence: the records state none; the publication's footer states CC BY-NC
+  # 4.0 → nc (the repository LICENSE, Apache 2.0, is the EFES platform's).
+  sync_policy: manual
+  tier: core
+  tier_reason: "date line: every dated record is Roman-imperial (1st–4th c. CE; dry parse 2027-01-01), none from 1500 on"

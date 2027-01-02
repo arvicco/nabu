@@ -1,0 +1,11 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: hetkonk
+adapter_test: null
+retrieved: 2027-01-01
+files:
+  - path: span-07.html
+    refetchable: false
+    reason: the answer is a POST to https://hethport.net/hetkonk/hetkonk_abfrage.php (form body xcthspan=7, every other field empty, xsortix=0); a raw GET of the url answers the empty query
+    whole: false
+    trim: page head, table head and count line verbatim + 12 of 687 lead rows with their join-member rows verbatim (7/b, 460/c, 2661/c, 385/d, 459/e, 2151/g, 677/v, AnAr 10871, Bo 3896, Bo 4686, Kp 14/95, KuT 27)

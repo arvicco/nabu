@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 549, lect.size,
+    assert_equal 557, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -783,7 +783,15 @@ class PosturesTest < Minitest::Test
                  "it-wikisource ADDED — dates (Old Italian by the date band): 545→546; " \
                  "middle-turkic ADDED — pending on the kdr:mid (Middle Karaim) nabu-lects mint: 546→547; " \
                  "tartu-livonian ADDED — identity liv (the Tartu Livonian corpus): 547→548; " \
-                 "gloss-vibe ADDED — dates (the Vienna Bede: lat, obt, sga by the codex date): 548→549"
+                 "gloss-vibe ADDED — dates (the Vienna Bede: lat, obt, sga by the codex date): 548→549; " \
+                 "telamon ADDED — dates (the Greek inscriptions of Bulgaria, grc staged by date): 549→550; " \
+                 "eltec-srp-ijk ADDED — identity srp (the ijekavian ELTeC-plus prose, the eltec-srp shape): 550→551; " \
+                 "diplomatarium-norvegicum ADDED — pending on the da:early (Early Modern Danish) " \
+                 "nabu-lects mint: 551→552; " \
+                 "five Digital Dictionaries of South Asia shelves ADDED — platts pending on an Urdu " \
+                 "anchor, steingass/molesworth/gundert codemap (fas → fa, mar → mr, mal → ml), " \
+                 "paia-sadda-mahannavo identity pra: 552→557; " \
+                 "crm14 ADDED — identity dum (the 14th-century Middle Dutch charters): 557→558"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -1178,6 +1186,20 @@ class PosturesTest < Minitest::Test
     # Karaim mint; the two Khwarezmian ones are zkh by upstream's code): 1→2.
     # tartu-livonian joins identity (bare liv, the Tartu Livonian corpus): 339→340.
     # gloss-vibe joins dates (the Vienna Bede, every chapter 767–833): 83→84.
-    assert_equal({ "dates" => 84, "codemap" => 123, "identity" => 340, "pending" => 2 }, by_posture)
+    # telamon joins dates (the Greek inscriptions of Bulgaria, 99–400 CE where
+    # dated): 84→85.
+    # eltec-srp-ijk joins identity (bare srp, the eltec-srp shape): 340→341.
+    # diplomatarium-norvegicum joins pending (its post-1525 Danish letters on the
+    # da:early Early Modern Danish mint; the rest stage by date band): 2→3.
+    # The Digital Dictionaries of South Asia shelves: steingass, molesworth and
+    # gundert join codemap (fas → fa, mar → mr, mal → ml) 123→126;
+    # paia-sadda-mahannavo joins identity (bare pra, no dialect per entry)
+    # 340→341; platts joins pending (no Urdu anchor in the registry) 2→3.
+    # crm14 joins identity (bare dum, the 14th-century Middle Dutch charters).
+    # Together: dates 85, codemap 126, identity 343, pending 4.
+    # middle-turkic leaves pending for its middle-turkic-karaim-variety rule
+    # (machine-postured; the kdr:mid stage and the kdr/east, kdr/nw, kdr/sw
+    # varieties are minted): 4→3, 558→557.
+    assert_equal({ "dates" => 85, "codemap" => 126, "identity" => 343, "pending" => 3 }, by_posture)
   end
 end

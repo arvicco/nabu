@@ -93,6 +93,45 @@ module Nabu
                  fetched: fetch.fetched, cached: fetch.cached, member_count: fetch.member_count)
     end
 
+    # One api.php query read to the end of the API's own continuation: the
+    # block performs one GET for the params it is given and returns the
+    # parsed payload. Each answer's `continue` object is passed back whole
+    # (its `continue` marker names the modules already done) until an
+    # answer carries none. A batch whose content passes the API's
+    # result-size cap comes back with its later pages revision-less and an
+    # rvcontinue token; category and other list props split the same way
+    # (clcontinue …). Pages merge by their key: a field first seen later
+    # is added, list fields are joined; the normalized and redirects rows
+    # are kept once. Returns {"query" => {"pages" => …, "normalized" =>
+    # …, "redirects" => …}} (the two row lists only when answered), the
+    # shape a single answer has, so a caller reads it as it read one.
+    # A continuation the API hands back twice raises Nabu::FetchError (the
+    # sync's abort) rather than loop.
+    def self.continued_query(params)
+      pages = {}
+      rows = { "normalized" => [], "redirects" => [] }
+      seen = []
+      continue = {}
+      loop do
+        payload = yield(params.merge(continue))
+        query = payload["query"] || {}
+        (query["pages"] || {}).each { |key, page| pages[key] = merge_page(pages[key], page) }
+        rows.each_key { |name| rows[name] |= Array(query[name]) }
+        continue = payload["continue"] or break
+        raise Nabu::FetchError, "api.php repeated its continuation #{continue.inspect}" if seen.include?(continue)
+
+        seen << continue
+      end
+      { "query" => { "pages" => pages }.merge(rows.reject { |_name, list| list.empty? }) }
+    end
+
+    def self.merge_page(held, page)
+      return page if held.nil?
+
+      held.merge(page) { |_field, old, new| old.is_a?(Array) && new.is_a?(Array) ? old | new : old }
+    end
+    private_class_method :merge_page
+
     def initialize(api_url:, categories:, dir:, attic_dir:, http: ZipFetch.default_http,
                    delay: DELAY, progress: nil)
       @api_url = api_url
@@ -239,10 +278,10 @@ module Nabu
     end
 
     def crawl_batch!(category, titles)
-      response = get_json(
+      response = self.class.continued_query(
         "action" => "query", "format" => "json", "prop" => "revisions",
         "rvprop" => "content|ids|timestamp", "rvslots" => "main", "titles" => titles.join("|")
-      )
+      ) { |params| get_json(params) }
       pages = response.dig("query", "pages") || {}
       pages.each_value do |page|
         revision = page.dig("revisions", 0) or next

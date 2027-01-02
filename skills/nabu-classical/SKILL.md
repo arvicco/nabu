@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cag-tei capitularia cgpg ciham-liber cllg-freed cllg-sc comma corpus-corporum corpus-thomisticum cremma-medii-aevi croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt htromance-latin hypotactic ig-cyprus iospe ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek papyri-wl pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-grk-pro wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cag-tei capitularia cgpg ciham-liber cllg-freed cllg-sc comma corpus-corporum corpus-thomisticum cremma-medii-aevi croala csel damos dbbe dbbe-gold dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius etrulab first1k-greek formulae-open georges glaux glossga glt htromance-latin hypotactic ig-cyprus iospe ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila linear-a-accounting matenagirk mqdq noscemus openmgh papygreek papyri-wl pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations telamon ud usep vulgate wellcome wiktionary-grc wiktionary-grk-pro wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -89,6 +89,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | nc |
 | `stepbible-lexicons` | TBESH + TBESG — STEPBible brief lexicons of extended Strong numbers (Tyndale House) | attribution |
 | `suda-translations` | Suda On Line — English translations of the Suda | nc |
+| `telamon` | Telamon — the ancient Greek inscriptions of Bulgaria (IGBulg, ed. G. Mihailov; re-encoded by the Telamon project, Sofia University) | nc |
 | `ud` | Universal Dependencies treebanks | nc |
 | `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | nc |
 | `vulgate` | Biblia Sacra Vulgata Clementina (Tweedale/eBible.org, via open-bibles) | open |

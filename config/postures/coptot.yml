@@ -1,9 +1,8 @@
 sources:
   coptot:   # 02-sources row 1033
     # lect: machine-postured by the coptot-dialect rule (config/lect_facet_rules.yml).
-    kind: {posture: pending, note: "candidate: a kind_map row source_kind scripture — every
-        document is a witness of the Old Testament, every passage one of its verses (the
-        ntvmr/igntp-coptic witness fold); the row waits on a builder-config window"}
+    # kind: machine-postured — kind_map.yml source_kind scripture (the ntvmr/igntp-coptic
+    # witness fold).
     dating: {posture: dated, note: "the room Liste's orig field → the envelope of every century
         or year it names, :structured, no class (the manuscript's own date): Roman centuries
         (VI/VII, VII-VIII, XII(?), XIa, Coptic letters typed for Roman ones — Ⲭ/ⲬⲒ), years

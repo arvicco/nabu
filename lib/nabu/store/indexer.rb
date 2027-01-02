@@ -148,14 +148,16 @@ module Nabu
       TRIGRAM_SCOPE_TABLE = :passages_trigram_scope
       # P93-3: the CJK bigram lane — a CONTENTLESS second lane
       # over the cjk-flagged sources (sources.yml `cjk_index: true`).
-      # REBUILD-CADENCE since the 2026-11-11 maintenance ruling: written
-      # ONLY by rebuild_cjk!/refresh_cjk_lane! on the rebuild paths — a
-      # sync or source refresh NEVER touches it (its in-place slice
-      # rewrites were the 2026-11 multi-hour stall class), so between
-      # rebuilds it serves the last rebuild's rows, at most one
-      # rebuild-cadence stale. The one exception is a source flagged
-      # since the lane's build: the slice refresh appends that source
-      # alone, once (indexer/lanes.rb, CjkAppend note). Each
+      # REBUILD-CADENCE for slices since the 2026-11-11 maintenance
+      # ruling: rewritten whole ONLY by rebuild_cjk!/refresh_cjk_lane! on
+      # the rebuild paths — a sync or source refresh never rewrites a
+      # source's slice here (those in-place slice rewrites were the
+      # 2026-11 multi-hour stall class). Two narrow exceptions: a source
+      # flagged since the lane's build is appended alone, once
+      # (indexer/lanes.rb, CjkAppend note), and a load delta within
+      # CJK_DELTA_ROW_BUDGET writes exactly its own rows (lanes.rb, the
+      # delta-grain note) — so a revised or restaged passage answers
+      # under its current text and language at once. Each
       # Han/kana run of the folded text indexes as its overlapping
       # character pairs plus a trailing unigram (CjkBigrams — the mint
       # AND the query grammar), so a mid-run substring matches as a

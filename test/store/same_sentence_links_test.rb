@@ -79,8 +79,9 @@ module Store
       fulltext&.disconnect
     end
 
-    def build!(precedence: PRECEDENCE, identity: nil)
-      LINKS.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path, precedence: precedence, identity: identity)
+    def build!(precedence: PRECEDENCE, identity: nil, editions: nil)
+      LINKS.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path, precedence: precedence, identity: identity,
+                     editions: editions)
     end
 
     def links
@@ -183,6 +184,45 @@ module Store
       assert link(p)[:counted]
       refute link(g1)[:counted], "the lower passage id is the one matched to the primary"
       assert link(g2)[:counted]
+    end
+
+    # Herodotus 1.170 is in PROIEL, in both of ud's Greek treebanks
+    # (UD_Ancient_Greek-Perseus and UD_Ancient_Greek-PROIEL) and in GLAUx:
+    # ud holds one text twice, in two of its own treebanks, so its two
+    # copies are one sentence, not two. Real catalogue rows (2027-01-01).
+    def test_one_text_in_two_treebanks_of_one_source_counts_once
+      text = "Ἴωνες μέν νυν οὐκ ἐπείθοντο."
+      p = passage(document(@proiel, "urn:nabu:proiel:hdt"), 1, text, id: 64_893)
+      perseus = passage(document(@ud, "urn:nabu:ud:ancient-greek-perseus:grc_perseus-ud-train"), 1, text,
+                        id: "tlg0016.tlg001.perseus-grc1.1.tb.xml@525")
+      ud_proiel = passage(document(@ud, "urn:nabu:ud:greek-proiel:grc_proiel-ud-train"), 1, text.delete("."),
+                          id: 64_893)
+      g = passage(document(@glaux, "urn:nabu:glaux:0016-001"), 1, text, tier: "gold", id: 55_822)
+      index!
+      summary = build!
+
+      assert link(p)[:counted]
+      refute link(perseus)[:counted], "ud's Perseus treebank copy is the PROIEL sentence"
+      refute link(ud_proiel)[:counted], "so is ud's PROIEL treebank copy: one text held twice inside ud"
+      refute link(g)[:counted]
+      assert_equal 3, summary.discounted_sentences
+
+      @catalog[LINKS::TABLE].delete
+      build!(editions: [])
+      assert_equal 1, [perseus, ud_proiel].count { link(_1)[:counted] },
+                   "undeclared, a source's copies count per row (max copies per source)"
+    end
+
+    # Within one treebank a sentence repeated is two sentences: the
+    # declaration keys the treebank, never the split file.
+    def test_a_repeat_inside_one_treebank_stays_counted
+      text = "Ἴωνες μέν νυν οὐκ ἐπείθοντο."
+      passage(document(@proiel, "urn:nabu:proiel:hdt"), 1, text, id: 64_893)
+      train = passage(document(@ud, "urn:nabu:ud:greek-proiel:grc_proiel-ud-train"), 1, text, id: 64_893)
+      dev = passage(document(@ud, "urn:nabu:ud:greek-proiel:grc_proiel-ud-dev"), 1, text, id: 64_893)
+      index!
+      build!
+      assert_equal 1, [train, dev].count { link(_1)[:counted] }, "two splits of one treebank: max copies per source"
     end
 
     def test_only_gold_sentences_link
@@ -545,6 +585,15 @@ module Store
                       "GLAUx's PROIEL trees count under PROIEL"
       assert_operator precedence.index("perseus-latin-treebank"), :<, precedence.index("ud"),
                       "the Latin Dependency Treebank ranks above its UD conversion"
+    end
+
+    def test_the_default_editions_read_the_project_config
+      editions = LINKS.load_editions
+      assert_includes editions, "ud", "ud's treebanks are its editions"
+      refute_includes editions, "bhsa", "a Bible's books are one text whose parallels are real repeats"
+      assert_equal "urn:nabu:ud:greek-proiel",
+                   LINKS.edition("ud", "urn:nabu:ud:greek-proiel:grc_proiel-ud-dev", editions)
+      assert_nil LINKS.edition("bhsa", "urn:nabu:bhsa:1chr", editions)
     end
 
     # -- the measure -------------------------------------------------------------------

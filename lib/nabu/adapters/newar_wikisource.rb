@@ -685,8 +685,9 @@ module Nabu
       def wikitexts(api, titles)
         found = {}
         titles.each_slice(BATCH) do |batch|
-          payload = get_json(api, "action" => "query", "format" => "json", "prop" => "revisions",
-                                  "rvprop" => "content|ids", "rvslots" => "main", "titles" => batch.join("|"))
+          payload = Nabu::WikiFetch.continued_query("action" => "query", "format" => "json", "prop" => "revisions",
+                                                    "rvprop" => "content|ids", "rvslots" => "main",
+                                                    "titles" => batch.join("|")) { |params| get_json(api, params) }
           normalized = (payload.dig("query", "normalized") || []).to_h { |row| [row["to"], row["from"]] }
           (payload.dig("query", "pages") || {}).each_value do |page|
             revision = page.dig("revisions", 0) or next
@@ -707,23 +708,21 @@ module Nabu
       # Every Page: page "<file>/<n>" under the Index, content + level.
       def index_pages(index_title)
         prefix = "#{index_title.delete_prefix('Index:')}/"
-        pages = []
-        continue = {}
-        loop do
-          payload = get_json(API_URL, "action" => "query", "format" => "json", "generator" => "allpages",
-                                      "gapnamespace" => PAGE_NS.to_s, "gapprefix" => prefix, "gaplimit" => BATCH.to_s,
-                                      "prop" => "revisions|proofread", "rvprop" => "content|ids",
-                                      "rvslots" => "main", **continue)
-          (payload.dig("query", "pages") || {}).each_value do |page|
-            revision = page.dig("revisions", 0) or next
+        # The generator's batches and the revisions' result-size parts both
+        # ride the API's continuation, passed back whole (its `continue`
+        # marker included) and merged by page (Nabu::WikiFetch.continued_query).
+        payload = Nabu::WikiFetch.continued_query(
+          "action" => "query", "format" => "json", "generator" => "allpages",
+          "gapnamespace" => PAGE_NS.to_s, "gapprefix" => prefix, "gaplimit" => BATCH.to_s,
+          "prop" => "revisions|proofread", "rvprop" => "content|ids", "rvslots" => "main"
+        ) { |params| get_json(API_URL, params) }
+        pages = payload.dig("query", "pages").each_value.filter_map do |page|
+          revision = page.dig("revisions", 0) or next
 
-            pages << { "title" => page["title"], "pageid" => page["pageid"], "revid" => revision["revid"],
-                       "quality" => page.dig("proofread", "quality"),
-                       "wikitext" => revision.dig("slots", "main", "*").to_s }
-          end
-          continue = payload["continue"]&.except("continue") or break
+          { "title" => page["title"], "pageid" => page["pageid"], "revid" => revision["revid"],
+            "quality" => page.dig("proofread", "quality"), "wikitext" => revision.dig("slots", "main", "*").to_s }
         end
-        pages.uniq { |page| page["pageid"] }.sort_by { |page| page_number(page["title"]) }
+        pages.sort_by { |page| page_number(page["title"]) }
       end
 
       def write_tree!(workdir, members, envelopes, poems)

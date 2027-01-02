@@ -89,6 +89,13 @@ module Adapters
       assert_empty text.scan(/\p{Latin}/), "the Sequoyah transliteration is not in the getBible text"
     end
 
+    # The script posture's claim, checked on the bytes: the held text
+    # classifies as the registry's cher, whole.
+    def test_the_byte_check_classifies_the_text_cherokee
+      texts = documents.flat_map { |d| d.map(&:text) }
+      assert_equal ["cher", 1.0], Nabu::ScriptCheck.dominant(texts)
+    end
+
     # Square brackets are the print's supplied words; they stay as typeset.
     def test_supplied_words_keep_their_brackets
       assert_includes verse("john", "1.4").text, "[ᎧᏃᎮᏛ]"

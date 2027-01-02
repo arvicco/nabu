@@ -81,7 +81,7 @@ module Nabu
                             :iip_undated, :iip_invalid, :cdli_undated, :cdli_invalid,
                             :rundata_undated, :openiti_undated, :nikh_entries,
                             :tlg_concordance, :phi_concordance, :openmgh_charters, :ud_sentences, :itkc_authors,
-                            :litopys_annals, :passage_dates, :work_dates, :metadata_reversed_refused) do
+                            :hetkonk, :litopys_annals, :passage_dates, :work_dates, :metadata_reversed_refused) do
         def initialize(coptic: 0, coptic_invalid: 0, edh: 0, edh_undated: 0, edh_invalid: 0,
                        damaskini: 0, corph: 0, corph_undated: 0,
                        riig: 0, riig_undated: 0, riig_invalid: 0,
@@ -97,7 +97,7 @@ module Nabu
                        kanripo: 0, kanripo_undated: 0,
                        metadata_dates: {}, nikh_entries: {}, tlg_concordance: {}, phi_concordance: {},
                        openmgh_charters: {},
-                       ud_sentences: { documents: 0, runs: 0, undated: 0 }, itkc_authors: {},
+                       ud_sentences: { documents: 0, runs: 0, undated: 0 }, itkc_authors: {}, hetkonk: {},
                        litopys_annals: { annals: 0, carried: 0, unkeyed: 0, invalid: 0 },
                        passage_dates: {}, work_dates: {}, metadata_reversed_refused: {}, **)
           super
@@ -119,7 +119,9 @@ module Nabu
             # passage grain)
             ud_sentences[:documents] +
             # the ITKC author-era join (undated documents only, per target)
-            itkc_authors.values.sum { |counts| counts[:documents] }
+            itkc_authors.values.sum { |counts| counts[:documents] } +
+            # the Konkordanz join (script date and findspot, per target)
+            hetkonk.values.sum { |counts| counts[:documents] }
         end
       end
 
@@ -188,12 +190,15 @@ module Nabu
         # LAST: the author-era join fills only documents every lane above
         # left undated.
         itkc = ItkcAuthorDates.build(catalog: catalog, canonical_dir: canonical_dir)
+        # The Konkordanz join: the held Hittite manuscripts' script dates
+        # and findspots from Košak's catalogue (attributed class).
+        hetkonk = HetkonkDates.build(catalog: catalog, canonical_dir: canonical_dir)
         # The chronological census rollup (`list --by-date`) re-derives from
         # the axes just written, so no flavour of rebuild leaves it behind.
         DateCensus.rebuild!(catalog: catalog)
         Summary.new(hgv: hgv[:rows], goo300k: goo, imp: imp, ud_sentences: ud, litopys_annals: litopys,
                     metadata_dates: metadata, nikh_entries: nikh, tlg_concordance: tlg, phi_concordance: phi,
-                    openmgh_charters: charters, itkc_authors: itkc, passage_dates: passage_dates,
+                    openmgh_charters: charters, itkc_authors: itkc, hetkonk: hetkonk, passage_dates: passage_dates,
                     work_dates: work_dates, metadata_reversed_refused: MetadataDates.reversed_refused,
                     oracc: oracc[:documents], torot: torot[:documents],
                     coptic: coptic[:documents], edh: edh[:documents],
@@ -421,3 +426,4 @@ require_relative "timeline_builder/openiti_dates"
 require_relative "timeline_builder/ud_sentence_dates"
 require_relative "timeline_builder/litopys_annal_dates"
 require_relative "timeline_builder/itkc_author_dates"
+require_relative "timeline_builder/hetkonk_dates"

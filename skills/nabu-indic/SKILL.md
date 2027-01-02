@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource kannada-texts madras-lexicon madurai mahan-kosh mitra-parallel mw nabu-data newar-wikisource or-wikisource osbct pali-canon-lemmas paramara polyglotta-tlb pracalit-htr-gt prakrit-lexicons prakrit-texts pramana-jaina pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex tamilex-lexicon te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dra-sdo-pro wiktionary-dv wiktionary-inc-pro wiktionary-kn wiktionary-ml wiktionary-new wiktionary-oty wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gretil-lemmas gu-wikisource gundert kannada-texts madras-lexicon madurai mahan-kosh mitra-parallel molesworth mw nabu-data newar-wikisource or-wikisource osbct paia-sadda-mahannavo pali-canon-lemmas paramara platts polyglotta-tlb pracalit-htr-gt prakrit-lexicons prakrit-texts pramana-jaina pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex tamilex-lexicon te-wikisource tipitaka-lk ud vcp vedaweb vedic-prose-corpus wiktionary-dra-pro wiktionary-dra-sdo-pro wiktionary-dv wiktionary-inc-pro wiktionary-kn wiktionary-ml wiktionary-new wiktionary-oty wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -38,18 +38,22 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `gretil-legacy` | GRETIL legacy e-texts — Prakrit, New Indo-Aryan and Dravidian collections | nc |
 | `gretil-lemmas` | GRETIL lemmatized — Oliver Hellwig's automatic lemmas on the held GRETIL texts (module) | nc |
 | `gu-wikisource` | Gujarati Wikisource — the bhakti cone (Narsinh Mehta · Mirabai · Dayaram · Akho · Premanand; Bruhat Kavyadohan) | attribution |
+| `gundert` | Gundert, A Malayalam and English Dictionary (1872), from the Digital Dictionaries of South Asia | attribution |
 | `kannada-texts` | Kannada Digital Texts Project — Old and Middle Kannada classics in TEI (A. Ollett) | attribution |
 | `madras-lexicon` | Tamil Lexicon of the University of Madras (1924–1936), from a copy of the Digital South Asia Library's text | nc |
 | `madurai` | Project Madurai — classical Tamil e-texts | attribution |
 | `mahan-kosh` | Mahan Kosh (Bhai Kahan Singh Nabha, 1930) — the Gurmukhi text, Sikhi.io JSON packaging | attribution |
 | `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | nc |
+| `molesworth` | Molesworth, A Dictionary, Marathi and English (1857), from the Digital Dictionaries of South Asia | nc |
 | `mw` | Monier-Williams — A Sanskrit-English Dictionary (Cologne CDSL) | nc |
 | `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | attribution |
 | `newar-wikisource` | Multilingual Wikisource — Newar manuscripts (Wikisource Loves Manuscript in Nepal) | attribution |
 | `or-wikisource` | Odia Wikisource — the pre-modern works (Sāraḷā Dāsa's Mahābhārata · the Pañcasakhā · Upendra Bhañja and the Middle Odia kāvya) | attribution |
 | `osbct` | Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus (IEBH / BTHAR) | nc |
+| `paia-sadda-mahannavo` | Sheth, Pāia-sadda-mahaṇṇavo, a Prakrit–Hindi dictionary (1923–1928), from the Digital Dictionaries of South Asia | attribution |
 | `pali-canon-lemmas` | Pāli canon lemmatized — DPD lemmas on the SuttaCentral Mahāsaṅgīti (module) | nc |
 | `paramara` | Paramāra epigraphy — the Siddham network's Zenodo community (PennGlobal PMR texts) | attribution |
+| `platts` | Platts, A Dictionary of Urdū, Classical Hindī, and English (1884), from the Digital Dictionaries of South Asia | nc |
 | `polyglotta-tlb` | Thesaurus Literaturae Buddhicae — Bibliotheca Polyglotta (University of Oslo) | attribution |
 | `pracalit-htr-gt` | Pracalit HTR ground truth (O'Neill) — the Berlin Vetālapañcaviṃśati, Newar, 1675 | attribution |
 | `prakrit-lexicons` | Prakrit Lexicons (A. Ollett) — Bollée's Bṛhatkalpabhāṣya glossary and Trivikrama's dēśya words | attribution |

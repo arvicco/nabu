@@ -1,0 +1,25 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Print pages of the Digital Dictionaries of South Asia's sheth dictionary;
+# trimmed pages drop whole entry divs, so adapter_test is null.
+source: paia-sadda-mahannavo
+adapter_test:
+retrieved: 2027-01-01
+files:
+  - path: pages/0001.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/sheth_query.py?page=1
+    whole: false
+    trim: 22 entries → 5 (the first five entries (the a articles))
+  - path: pages/0900.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/sheth_query.py?page=900
+    whole: false
+    trim: 41 entries → 7 (the first seven entries (siṃha … sikka))
+  - path: pages/0952.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/sheth_query.py?page=952
+    whole: false
+    trim: 7 entries → 3 (the first two entries (hōrā, hōla) and the last (hrāsa))
+  - path: pages/0953.html
+    url: https://dsal.uchicago.edu/cgi-bin/app/sheth_query.py?page=953
+    whole: true
+    trim: none (the rejected grain — the first page without entries)
