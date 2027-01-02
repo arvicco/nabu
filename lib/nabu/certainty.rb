@@ -45,6 +45,7 @@ module Nabu
       places_certainty: ->(word) { { "high" => "certain", "low" => "probable" }[word] },
       cataloguer_query: ->(word) { "probable" if word == "?" },
       hgv_precision: ->(word) { PRECISION_GRADES[word] },
+      date_approximation: ->(word) { PRECISION_GRADES[word] },
       band_note: ->(word) { "probable" if word.to_s.match?(/approximate|conventional/i) },
       lect_tier: ->(word) { { "certain" => "certain", "approximation" => "probable" }[word] },
       lect_fold: ->(_word) { "probable" },
@@ -61,6 +62,7 @@ module Nabu
       places_certainty: ->(word) { %(registry "#{word}") },
       cataloguer_query: ->(_word) { %(cataloguer's "?") },
       hgv_precision: ->(word) { %(hgv "#{word}") },
+      date_approximation: ->(word) { String(word) },
       band_note: ->(word) { String(word) },
       lect_tier: ->(word) { String(word) },
       lect_fold: ->(word) { %(#{word} → und fold) },
@@ -69,7 +71,19 @@ module Nabu
       pleiades_association: ->(word) { %(pleiades "#{word}") }
     }.freeze
 
+    # The approximation word any source's date may carry ("Around 1362",
+    # "c. 1200" — the timeline's precision "circa"): a house word, not the
+    # papyri's HGV grade, so it rides its own neutral carrier.
+    CIRCA = "circa"
+
     module_function
+
+    # The carrier of a timeline precision word: :date_approximation for
+    # "circa", else :hgv_precision (the HGV/TEI @precision grades
+    # high/medium/low and the width words).
+    def date_carrier(precision)
+      precision == CIRCA ? :date_approximation : :hgv_precision
+    end
 
     # The house tier for (+carrier+, +upstream+): "certain"/"probable"/
     # "uncertain", or nil (no tier — width words, unmapped words). An

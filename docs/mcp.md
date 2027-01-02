@@ -458,6 +458,12 @@ classified on the kind axis (P99/P100) carries `kind` the same way: an array
 of `{value, raw}` rows — `value` the ruled class path (multi-label documents
 list several), `raw` the upstream vocabulary verbatim, absent when the
 mapping had none — and an unclassified document's payload is unchanged.
+A dated document's `timeline` block carries `certainty`
+(`{tier, upstream, carrier}`, only below certain) for its precision word:
+the papyri's graded `low`/`medium` ride `carrier: "hgv-precision"`; a
+circa date from any source (`upstream: "circa"`, "Around 1362") rides the
+neutral `carrier: "date-approximation"` (additive, 2027-01-02; it read
+`hgv-precision` before).
 
 `segmented: true` (P54-2) adds the Tibetan word-segmentation lane — the
 consumed-back nabu-data `xct/segmentation` dataset read through

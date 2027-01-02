@@ -96,4 +96,15 @@ class CertaintyTest < Minitest::Test
     assert_equal({ certainty: { tier: "probable", upstream: "?", carrier: "cataloguer-query" } },
                  Nabu::Certainty.payload(:cataloguer_query, "?"))
   end
+
+  # A date's precision word names its carrier: high/medium/low are the
+  # HGV (TEI @precision) grades; "circa" is any source's own approximation
+  # ("Around 1362", "c. 1200"), never the papyri's.
+  def test_a_dates_precision_word_names_its_carrier
+    assert_equal :hgv_precision, Nabu::Certainty.date_carrier("low")
+    assert_equal :hgv_precision, Nabu::Certainty.date_carrier("range")
+    assert_equal :date_approximation, Nabu::Certainty.date_carrier("circa")
+    assert_equal({ certainty: { tier: "probable", upstream: "circa", carrier: "date-approximation" } },
+                 Nabu::Certainty.payload(Nabu::Certainty.date_carrier("circa"), "circa"))
+  end
 end

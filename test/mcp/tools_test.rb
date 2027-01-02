@@ -1577,6 +1577,20 @@ module MCP
       assert docp.key?("timeline"), "the document header carries the block too"
     end
 
+    # A circa date from any source (middle-turkic's "Around 1362") carries
+    # a neutral carrier, never the papyri's HGV precision.
+    def test_show_tags_a_circa_date_with_a_neutral_carrier
+      doc = make_document(urn: "urn:t:circa")
+      make_passage(doc, urn: "urn:t:circa:1", text: "bitig", sequence: 0)
+      @catalog[:document_axes].insert(document_id: doc.id, not_before: 1362, not_after: 1362,
+                                      precision: "circa", axis_source: "middle-turkic")
+      rebuild!
+
+      block = payload(call("nabu_show", { "urn" => "urn:t:circa:1" })).fetch("timeline")
+      assert_equal({ "tier" => "probable", "upstream" => "circa", "carrier" => "date-approximation" },
+                   block.fetch("certainty"))
+    end
+
     def test_show_timeline_absent_on_undated_documents_and_silent_at_certain
       doc = make_document(urn: "urn:t:undated")
       make_passage(doc, urn: "urn:t:undated:1", text: "στρατηγος", sequence: 0)

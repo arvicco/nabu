@@ -588,6 +588,10 @@ licence), and every screen prints the equivalent `nabu` command.
   `nabu_vocab` (a text's vocabulary and the dated library by century),
   `nabu_person` (the person card) and `nabu_kind` (the kinds of document
   held).
+- `nabu_show`'s `timeline.certainty` names a circa date's carrier
+  `date-approximation` (it read `hgv-precision`, the papyri's grade,
+  for a circa date from any source); HGV's own low and medium grades
+  keep `hgv-precision`.
 - `nabu_search` leaves the restricted and private licence classes out as
   it reads, not after: a page whose best hits are restricted fills with
   the open hits behind them, on the text, scan, proximity, lemma,

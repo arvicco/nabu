@@ -818,7 +818,9 @@ The axioms:
   rule akk-period, approximation)` — and a certain value gets no ink.
   MCP payloads merge a `certainty` object only below certain
   (`{"tier": …, "upstream": …, "carrier": …}` — the empty-hash idiom,
-  so existing payloads stay byte-identical). The tier is a render-time
+  so existing payloads stay byte-identical). A date's carrier follows
+  its word (`Certainty.date_carrier`): HGV's grades ride `hgv-precision`,
+  any source's `circa` the neutral `date-approximation`. The tier is a render-time
   gloss, never a storage substitution: what the source said is always
   recoverable beside what the house concluded.
 - **Leiden is its own answer.** In-text brackets and underdots ARE the
