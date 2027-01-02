@@ -65,7 +65,26 @@ class RebuildPreflightTest < Minitest::Test
     assert_in_delta 3_720.0 + 9_999, forecast.total, 0.001, "600 + 120 + 3000, plus cdli's sync-row estimate"
     refute_includes forecast.unpriced.map(&:label), "load cdli"
     assert_equal([["load cdli", :sync]], forecast.estimated.map { |stage| [stage.label, stage.basis] })
-    assert_equal 2 + corpus_count - 4, forecast.unpriced.size
+    assert_equal 2 + corpus_count - 5, forecast.unpriced.size, "the backup with no target costs nothing"
+  end
+
+  # The backup stage is said plainly: nothing to copy to costs nothing; a
+  # box whose backup never ran makes a first copy, unpriced.
+  def test_the_backup_stage_says_when_it_costs_nothing_and_when_it_is_a_first_copy
+    line = ->(report) { P.render(report).grep(/^\s+backup\s/).first }
+    assert_match(/backup\s+no backup target configured — one line, costs nothing/, line.call(preflight.report))
+
+    target = "/Volumes/NabuBackup/nabu"
+    unmounted = P.new(db_dir: @db_dir, catalog_path: catalog, fulltext_path: fulltext, canonical_dir: @canonical,
+                      slugs: [], ledger: @ledger, free_bytes: ->(_dir) { 10_000_000 }, holders: ->(_paths) { [] },
+                      ps_output: -> { "" }, backup_target: target, backup_mounted: ->(_target) { false })
+    assert_match(/backup\s+the backup volume is not mounted — one line, costs nothing/, line.call(unmounted.report))
+
+    mounted = P.new(db_dir: @db_dir, catalog_path: catalog, fulltext_path: fulltext, canonical_dir: @canonical,
+                    slugs: [], ledger: @ledger, free_bytes: ->(_dir) { 10_000_000 }, holders: ->(_paths) { [] },
+                    ps_output: -> { "" }, backup_target: target, backup_mounted: ->(_target) { true })
+    assert_match(/backup\s+first copy, unpriced/, line.call(mounted.report))
+    refute mounted.forecast.stages.find { |stage| stage.stage == "backup" }.priced?
   end
 
   # A source added since the last full rebuild has no rebuild row: its

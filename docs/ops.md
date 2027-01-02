@@ -1322,8 +1322,12 @@ owner-fired. Three commands, in order, each with what to expect:
    in the COMPLETED line; a FAIL fails the run and `--resume` repeats
    only the verification); `backup` (`nabu backup` to the configured
    `backup: target:`; with no target, or the volume not mounted, one
-   line says so and the run stands — `nabu status` keeps its overdue
-   line). The log's last line then reads `rebuild COMPLETED — … verified:
+   line says so, nothing is measured or copied and the run stands —
+   `nabu status` keeps its overdue line). The plan says which of these
+   applies on the backup's own line: `no backup target configured — one
+   line, costs nothing`, `the backup volume is not mounted — one line,
+   costs nothing`, or `first copy, unpriced` on a box whose backup has
+   never run (a first copy of canonical/ can take hours). The log's last line then reads `rebuild COMPLETED — … verified:
    N pass, … — nothing is left to run`. Every `rake builders:` task's work
    is one of the run's stages (the suite pins the list), so no builder
    is run by hand after a full rebuild.

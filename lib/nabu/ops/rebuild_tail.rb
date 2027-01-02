@@ -180,6 +180,12 @@ module Nabu
           return nil
         end
 
+        unless @backup_seams[:allow_unmounted] || Backup::MountGuard.mounted?(@config.backup_target)
+          @out.call("  backup: not taken — the volume of #{@config.backup_target} is not mounted; `nabu status` " \
+                    "keeps saying a backup is owed until one is taken")
+          return nil
+        end
+
         result = with_ledger { |ledger| Backup.new(config: @config, ledger: ledger, **@backup_seams).run }
         unless result.ok?
           names = result.failed.map(&:name)

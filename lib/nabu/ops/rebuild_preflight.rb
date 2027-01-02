@@ -118,8 +118,13 @@ module Nabu
       # corpus stage the command runs after the rebuild proper; its
       # +basis+ is :standalone when a `lemma-enrich --index-only` run
       # prices it (no rebuild has projected that language yet).
-      Stage = Data.define(:scope, :stage, :seconds, :finished_at, :corpus, :basis, :rows) do
-        def initialize(scope:, stage:, seconds:, finished_at:, corpus:, basis: seconds && :rebuild, rows: nil) = super
+      # +note+: a plain word on the stage's price (the backup: a first
+      # copy, or no volume to copy to — then it costs nothing).
+      Stage = Data.define(:scope, :stage, :seconds, :finished_at, :corpus, :basis, :rows, :note) do
+        def initialize(scope:, stage:, seconds:, finished_at:, corpus:, basis: seconds && :rebuild, rows: nil,
+                       note: nil)
+          super
+        end
 
         def label
           return "load #{scope}" unless corpus
@@ -129,6 +134,9 @@ module Nabu
         end
 
         def priced? = !seconds.nil?
+        # A stage that will cost nothing this run (the backup with no
+        # volume to copy to): neither priced nor unpriced.
+        def free? = note.to_s.include?("costs nothing")
         def estimated? = basis == :sync
         def full_sync? = basis == :full_sync
         def standalone? = basis == :standalone
@@ -138,7 +146,7 @@ module Nabu
 
       Forecast = Data.define(:stages, :last_full) do
         def priced = stages.select(&:priced?)
-        def unpriced = stages.reject(&:priced?)
+        def unpriced = stages.reject { |stage| stage.priced? || stage.free? }
         def estimated = stages.select(&:estimated?)
         def from_full_sync = stages.select(&:full_sync?)
         def from_standalone = stages.select(&:standalone?)
@@ -273,8 +281,11 @@ module Nabu
                      free_bytes: method(:df_free_bytes), holders: RebuildPreflight.method(:lsof_holders),
                      ps_output: -> { GitHooks.ps_output }, own_pids: [Process.pid, Process.ppid],
                      live_runs: -> { [] }, record_path: nil, cwd_of: GitHooks.method(:process_cwd),
-                     silver_languages: [])
+                     silver_languages: [], backup_target: nil,
+                     backup_mounted: ->(target) { Backup::MountGuard.mounted?(target) })
         @silver_languages = silver_languages
+        @backup_target = backup_target
+        @backup_mounted = backup_mounted
         @cwd_of = cwd_of
         @record_path = record_path
         @live_runs = live_runs
@@ -321,7 +332,30 @@ module Nabu
                   basis: row && (rebuild ? :rebuild : :standalone))
       end
 
+      # The backup stage, said plainly: with no target or no mounted
+      # volume it is one line and costs nothing; a box whose backup never
+      # ran makes a first copy, unpriced.
+      def backup_row
+        row = Store::StageTimings.last(@ledger, kind: "rebuild", scope: "corpus", stage: "backup")
+        note = if @backup_target.nil? then "no backup target configured — one line, costs nothing"
+               elsif !@backup_mounted.call(@backup_target)
+                 "the backup volume is not mounted — one line, costs nothing"
+               elsif row.nil? && !backup_on_record? then "first copy, unpriced"
+               end
+        seconds = note&.include?("costs nothing") ? nil : row && row[:seconds].to_f
+        Stage.new(scope: "corpus", stage: "backup", seconds: seconds, finished_at: row && row[:finished_at],
+                  corpus: true, note: note)
+      end
+
+      def backup_on_record?
+        Store::BackupRuns.table?(@ledger) && !@ledger[Store::BackupRuns::TABLE].where(verified: true).empty?
+      rescue Sequel::DatabaseError
+        false
+      end
+
       def stage_row(scope, stage, corpus:)
+        return backup_row if corpus && stage == "backup"
+
         row = Store::StageTimings.last(@ledger, kind: "rebuild", scope: scope, stage: stage)
         return sync_estimate(scope) if row.nil? && !corpus
 
@@ -715,6 +749,8 @@ module Nabu
         end
 
         def stage_line(stage)
+          return format("      %-34<l>s %<t>s", l: stage.label, t: backup_price(stage)) if stage.note
+
           price = if stage.estimated? then "~#{fmt(stage.seconds)} (sync row)"
                   elsif stage.full_sync? then "~#{fmt(stage.seconds)} (full sync load #{day(stage.finished_at)})"
                   elsif stage.standalone?
@@ -723,6 +759,12 @@ module Nabu
                   else "unpriced"
                   end
           format("      %-34<l>s %<t>s", l: stage.label, t: price)
+        end
+
+        def backup_price(stage)
+          return stage.note if stage.note.include?("costs nothing") || !stage.priced?
+
+          "~#{fmt(stage.seconds)} (#{stage.note})"
         end
 
         def last_full_line(last)

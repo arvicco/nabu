@@ -629,7 +629,7 @@ module Nabu
                                         # fresh-box estimate when no db exists).
                                         record_path: File.join(File.dirname(config.db_dir),
                                                                Nabu::Ops::RebuildPreflight::RECORD_FILE),
-                                        silver_languages: silver,
+                                        silver_languages: silver, backup_target: config.backup_target,
                                         **self.class.rebuild_preflight_seams).report
       ensure
         ledger&.disconnect
