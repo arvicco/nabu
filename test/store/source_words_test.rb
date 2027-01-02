@@ -144,6 +144,28 @@ module Store
                    @catalog[:word_copy_runs].select_map(%i[lo hi source_id primary_source_id passages words])
     end
 
+    # The stamps read the same under any time zone of the reading
+    # process; an offset-carrying stamp of the earlier code reads stale.
+    def test_the_stamps_read_current_under_any_time_zone
+      document(@p, "urn:p:a", ["α"])
+      with_zone("Europe/Paris") do
+        index!
+        build!
+        assert_includes Nabu::Store::SourceWords.current_source_ids(@catalog), @p.id
+      end
+      with_zone("UTC") { assert_includes Nabu::Store::SourceWords.current_source_ids(@catalog), @p.id }
+      @catalog[Nabu::Store::SourceWords::STAMPS_TABLE].update(refreshed_at: "2026-12-30 11:08:29 +0100")
+      assert_empty Nabu::Store::SourceWords.current_source_ids(@catalog)
+    end
+
+    def with_zone(zone)
+      original = ENV.fetch("TZ", nil)
+      ENV["TZ"] = zone
+      yield
+    ensure
+      ENV["TZ"] = original
+    end
+
     # A source whose index moved since the build is no longer current.
     def test_a_moved_source_is_no_longer_current
       document(@p, "urn:p:a", ["α"])
