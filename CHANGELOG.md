@@ -826,6 +826,11 @@ builder pass.
 
 ### Running a library
 
+- A sync stages its own source's dated documents by date band (what
+  `lect infer-dates --source <slug>` does) once its dates are projected,
+  so a source's first load reads its stages at once, not after the next
+  rebuild. A failure there warns, names that command, and leaves the
+  sync standing.
 - An edit to a file that cannot shape a stored row no longer marks the
   library for replay. The code a source's stamp depends on is computed
   from what the rebuild and that source's adapter actually reach (116

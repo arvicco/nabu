@@ -61,7 +61,9 @@ The report's numbers drive the declarations: a lect rule in
 `config/lect_facet_rules.yml` or a posture row in
 `config/postures/` (`identity` — the bare language code is the
 claim — is an honest answer; so are `undatable` and `unplaced`).
-Dating lanes can be projected without a re-parse:
+Dating lanes can be projected without a re-parse (a sync stages its
+own dated documents by date band itself, as `lect infer-dates --source`
+does; a failure there warns and leaves the sync standing):
 
 ```
 nabu lect infer-dates --source <slug> --dry-run   # then without --dry-run

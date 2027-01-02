@@ -113,7 +113,8 @@ module Nabu
 
     # The forward audit: every document the inference would stage that
     # carries NO journal row for its code — date-band inference never ran
-    # over it (a sync does not run it; only infer-dates and the rebuild do).
+    # over it (a sync runs it for its own source, as infer-dates and the
+    # rebuild do; a sync whose staging failed warned and left it pending).
     # A row of any basis means the document was ruled, so it is not
     # pending. +journal+ nil (no journal yet) leaves every candidate pending.
     def uncompiled(catalog:, journal:, source: nil)

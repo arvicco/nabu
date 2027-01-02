@@ -266,7 +266,8 @@ render a full census under `--dry-run` before anything is written,
 re-runs supersede only their own rows, and a hand ruling is never
 overwritten by a rule. `lect check-dates` audits both directions:
 dated documents a source holds that `infer-dates` would stage but was
-never run over (a sync does not run it), named with the command that
+never run over (a sync runs it for its own source; one whose staging
+failed warned and left it), named with the command that
 compiles them, and assignments whose document dates contradict the
 assigned stage's band. The resolved lect is materialized as an ordinary
 document facet, so `show` prints it, `search --lect` filters by it,
