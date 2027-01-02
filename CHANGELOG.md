@@ -7,26 +7,19 @@ site's News; this file starts with the changes since 1.9.0
 
 ## Unreleased
 
-Changes merged since 1.9.0 (2026-11-25), as of 2026-12-30. Every count
-below is true of the tree on that date.
+Changes merged since 1.9.0 (2026-11-25), as of 2027-01-02. Every count
+below is true of the tree on the date given beside it.
 
-### At a glance
+### Highlights
 
-- **Nabu Server**, new: a local web front end with 16 screens in its
-  menu (Search, Read, Dictionary, Signs, Concordance, Descent, Lemma,
-  Witnesses, Places, People, Languages, Holdings, Statistics, Sign by
-  sign, Vocabulary, Saved sets), and the Kinds of text reached from
-  Holdings.
-- **The assistant (MCP) server** serves 24 tools (14 at 1.9.0).
-- **The registry** holds 856 rows (414 at 1.9.0): 432 sources and 10
-  feature modules were added.
-- **The index tiers.** The printed books of 1500–1800 form the print
-  tier; everything else is the core. Searches read the core by default
-  and take `--tier core|print|all`.
-- **Text quality.** Every source states how its text came to be —
-  edited, transcribed, corrected-ocr, machine-read, raw-ocr or
-  machine-translated; a hit whose text is not edited says so, and
-  `search`/`concord` take `--quality` and `--min-quality`.
+- **Sources:** the registry holds 871 rows (414 at 1.9.0): 446 sources and 11 feature modules added — among them `edcs`, `corpus-coranicum`, `lane-lexicon`, `ycoe`, `rea`, `iospe`, `diplomatarium-norvegicum`, `cherokee-nt`, `middle-turkic`, `coptot`, `platts`, `steingass` and 109 on the etymology and dictionary desk.
+- **Nabu Server** (`nabu server`), new: a local, read-only web front end with 16 screens, each printing the `nabu` command it ran.
+- **Reading the corpus:** the token query (`search --tokens`), collocates, keywords, frequency lists and counts by century with rates per million; attestations per dictionary sense; a concordance by word sense; `nabu cite`.
+- **Knowing what a hit is:** the print tier (books of 1500–1800, read only on `--tier print|all`) and a text-quality label on every source (`--quality`, `--min-quality`); restorations print in Leiden brackets; approximate dates read as approximate.
+- **The assistant (MCP) server** serves 24 tools (14 at 1.9.0); ten are new.
+- **Running a library:** tracked runs (`nabu runs`) with run requests (`nabu requests`, `yes`, `no`), backups in verified generations (`nabu backup`), a library carried to another machine on a drive (`nabu reconstruct receive`), and rebuilds that project the machine-made lemmas themselves.
+- **Install:** an offline Windows route (a gems zip on each release) and the demo as a one-file bundle for the Claude desktop app.
+- **Upgrading needs a full `nabu rebuild`:** 21 catalogue and 4 ledger migrations add derived tables only a rebuild fills, and the shared parsing core, the fold rules and the index core changed under every source (see *Upgrading* at the end).
 
 ### The local web front end
 
@@ -52,6 +45,7 @@ source, opens the screen that answers it and links the other readings
 
 Every card carries a label strip (language and lect, date, kind, place,
 licence), and every screen prints the equivalent `nabu` command.
+
 - **Nabu Server: Search and Concordance.** Both screens offer the part of
   the library (core, the printed books of 1500–1800, or everything), the
   text kept by quality (any, edited only, edited or hand-transcribed, no
@@ -128,7 +122,9 @@ licence), and every screen prints the equivalent `nabu` command.
   papyri's certainty vocabulary (`(probable — hgv "circa")`). The hit
   line now reads `ca. 1362 CE (artifact)` (the assistant's search and
   label payloads carry the same span and `circa: true`), and the card
-  reads `date: ca. 1362 CE (the source's "Around 1362")`.
+  reads `date: ca. 1362 CE (the source's "Around 1362")`; JSul.III.01's
+  "mid-19th century" and the Makhzan and DIO dates their sources write
+  "c." or "um" are marked circa the same way.
 - **A sentence held in two treebanks of one source is counted once.**
   Herodotus is in both of Universal Dependencies' Greek treebanks
   (UD_Ancient_Greek-Perseus and UD_Ancient_Greek-PROIEL), and the
@@ -165,7 +161,6 @@ licence), and every screen prints the equivalent `nabu` command.
   places a document both nowhere and in its first century. In
   `nabu server` the row closes the tables by century on the Statistics,
   Vocabulary and Search screens alike.
-  withheld with a line saying why.
 - **A re-read passage is found by its substrings at once.** In the
   Chinese, Japanese and Korean shelves a search for part of a run of
   characters reads the bigram index, which a sync left as the last
@@ -202,10 +197,6 @@ licence), and every screen prints the equivalent `nabu` command.
   list SOURCE --entries` and the list tool read each dictionary in the
   order of its pages, not its entry ids as strings: Lewis & Short opens
   A, a, ā, Aaron, where it opened A, a, abaculus, abjungo, Adria.
-- **The word list of a long text.** `nabu freq URN`, `nabu_freq` and the
-  Statistics screen gave an empty list for a text longer than the sample
-  (the Iliad's 15,687 passages: "holds nothing to count"); the sample is
-  now drawn from the text's own passages — καὶ, δὲ, τε lead the Iliad.
 - **The sign tool shows the signs.** `nabu_signs` and the `/api/signs`
   route give each line its signs as glyphs (`glyphs`: 𒉌 𒉡 𒀭 for
   i₃-nu an), as `nabu signs` prints them, beside the codepoints.
@@ -217,9 +208,6 @@ licence), and every screen prints the equivalent `nabu` command.
   reads `nc (the lemma row's; the passage is open)`, and the assistant's
   and the server's hit carry `passage_license_class` beside
   `license_class`.
-- **A concordance by sense counts like every concordance.** Its last line
-  reads "N lines of M matching passages citing the sense", the words of
-  the other concordance footers.
 - **A common sign's card answers in about half the time.** The corpus
   line of a cuneiform sign card (`nabu char 𒀭`, the sign tool, the Signs
   screen) counts its commonest spellings — d, an and der, 22 million
@@ -249,11 +237,6 @@ licence), and every screen prints the equivalent `nabu` command.
   the page is full; the undated count is the card's own, with the
   passages a reader may not see judged one by one. 0.75 s where it took
   2.2–2.7 s, with the same answer.
-- **A chapter is not a context for collocates.** `nabu collocates`
-  (`nabu_collocates`, the Statistics screen) leaves out a passage of
-  more than 80 lemmas, and says how many of those it read: with the
-  Latin machine lemmas of whole chapters indexed, res stood with quod,
-  ipse and sed and publicus fell to row 105; it now ranks first.
 - **Common words with few matches rank in a fraction of the time.** A
   search of plain words, one of them very common, with up to 5,000
   matches is ranked by computing the index's own relevance score for
@@ -292,16 +275,12 @@ licence), and every screen prints the equivalent `nabu` command.
   that is itself spelled so. Now an empty lemma search on a word that is
   a lemma says the filters or the tier left out its passages, and names
   the other lemmas the spelling belongs to (command line and assistant).
-- **Sources loaded on 2027-01-01 read as their pages say.** The Tale of
+- **Authors and dates read as the source writes them.** The Tale of
   Dracula (Russian Wikisource) named its author "~предположительно Фёдор
   Курицын", the wiki template's no-link mark included; it now reads
   "предположительно Фёдор Курицын", the page's own words in the page's
   order, less the mark, and the hedge is kept in the document's
-  `attribution`. The Khwarezmian Turkic
-  fortune-telling book (Uppsala Middle Turkic manuscripts), copied
-  "Around 1362", showed an exact 1362; its `show` card now marks the
-  year circa, as it marks JSul.III.01's "mid-19th century" and the
-  Makhzan and DIO dates their sources write "c." or "um". In the Vienna
+  `attribution`. In the Vienna
   Bede (Gloss-ViBe) a parallel gloss from the Angers, Karlsruhe or St
   Gallen manuscript showed the Vienna codex's date, 767–833; the file
   dates none of those manuscripts, so each chapter's parallel glosses
@@ -487,7 +466,12 @@ licence), and every screen prints the equivalent `nabu` command.
   --century N --against M` (G2; `--of` and `--against-of` compare one set
   of documents with another); `nabu freq` lists the most frequent word
   forms or lemmas of a language, a source or a document;
-  `nabu vocab --by-century`; `vocab` folds language aliases.
+  `nabu vocab --by-century`; `vocab` folds language aliases. A passage of
+  more than 80 lemmas is not a context for collocates: it is left out and
+  counted in a note (with the Latin machine lemmas of whole chapters, res
+  ranks publicus first). The word list of a text longer than the sample
+  draws the sample from the text's own passages (καὶ, δὲ, τε lead the
+  Iliad's 15,687 passages).
 - `nabu etym` draws a descent tree.
 - **A concordance by word sense.** `concord --sense ID|NAME` lists the
   lines of one dictionary sense where the corpus annotates token senses
@@ -495,14 +479,16 @@ licence), and every screen prints the equivalent `nabu` command.
   the token that cites the sense, cut where that token is written, with
   its lemma at the line's end. `--lemma FORM` keeps that word's tokens in
   the sense and names the other words the sense is cited through; a name
-  that names several senses is answered with their ids.
+  that names several senses is answered with their ids. Its last line
+  reads "N lines of M matching passages citing the sense", the words of
+  the other concordance footers.
 
 
 ### Reading, citing and comparing
 
 - New: `nabu cite URN` (plain text, BibTeX, CSL-JSON; names the Patristic
   Text Archive's printed editions and says "translated by" for a
-  translator) and `nabu entity NAME [--also NAME…]`.
+  translator); `nabu entity NAME` takes `--also NAME…`.
 - `nabu show URN --context N` (lines around a passage), `--roots` (Lane's
   entries for a word's root) and `--parallel` (SuttaCentral parallels);
   long upstream-address lists are capped, `--long` shows all.
@@ -608,9 +594,6 @@ licence), and every screen prints the equivalent `nabu` command.
 - `etym` and `nabu_etym` read the list of languages the crosswalk covers
   only on a total miss: a word the dictionary shelf answers no longer
   walks every reflex row first (seconds on a first read).
-- The server's search route takes the exact and whole-word filters:
-  it asked for a total beside them, which the tool refuses, so every
-  such query failed.
 - `nabu_search` and `nabu_concord` take `quality` and `min_quality`; a hit
   or line whose text is not edited carries `text_quality`, and
   `nabu_show` states every record's.
@@ -644,7 +627,8 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Sources added
 
-432 sources, counted under the first desk each serves: etymology and
+446 sources and 11 feature modules. The 432 sources registered by
+2026-12-30, counted under the first desk each serves: etymology and
 dictionaries 109 (many of them Wiktionary shelves of ancient and
 reconstructed languages), Classical 38, Germanic 35, Celtic 27,
 Romance 27, Indic 24, Epigraphy 21, Biblical 18, Baltic 13, Hebrew 11,
@@ -667,21 +651,18 @@ Dependencies for Ainu; Lupáč's Old Czech New Testament of 1440; the rune
 poems; the Raetic and Lepontic character pages; the medieval works of
 Catalan Wikisource; the Middle Dutch deeds of the aldermen of Antwerp,
 1300–1357; every manuscript and print of the Dietsche Catoen and Karel
-ende Elegast, verse by verse, with samples of Maerlant's Rijmbijbel; the Tamil Lexicon of the University of Madras
-(1924–1936), from a copy of the Digital South Asia Library's text that
+ende Elegast, verse by verse, with samples of Maerlant's Rijmbijbel;
+the Tamil Lexicon of the University of Madras (1924–1936), from a copy of the Digital South Asia Library's text that
 keeps one entry per spelling (107,450 entries; homographs beyond the one
 kept are absent), its Tamil headwords also reached by the Lexicon's own
 transliteration (`define kōṇ`).
 
-Four Old Italian works from Italian Wikisource (`it-wikisource`): Boccaccio's Decameron in Massera's edition of 1927,
-Marco Polo's Milione in its Tuscan version, Petrarch's Canzoniere and
-the poems of Giacomo da Lentini — 744 pages, each dated by its work's
-composition.
-
-Italian Wikisource (`it-wikisource`) widens to every text the wiki files
-under the 12th to 15th centuries, about 7,100 pages after the next sync
-(it stays at 744 until then): the Ritmo cassinese and the first
-vernacular verse, the Sicilian and Tuscan lyric (Guinizelli, Cavalcanti,
+Italian Wikisource (`it-wikisource`): every text the wiki files under
+the 12th to 15th centuries, about 7,100 pages after the next sync (744
+before it: Boccaccio's Decameron in Massera's edition of 1927, Marco
+Polo's Milione in its Tuscan version, Petrarch's Canzoniere and the
+poems of Giacomo da Lentini, each dated by its work's composition): the
+Ritmo cassinese and the first vernacular verse, the Sicilian and Tuscan lyric (Guinizelli, Cavalcanti,
 Dante's Rime and Vita nuova, Guittone, Angiolieri), the Novellino,
 Sacchetti, Villani and Compagni, the Fioretti, Bernardino's sermons,
 Pulci and Boiardo, the medieval volgarizzamenti, and the Friulian
@@ -735,7 +716,9 @@ the University of Tartu Livonian corpus: Livonian folk texts written
 down 1888–1943 in the editors' phonetic transcription and recordings of
 the last speakers (2000, 2010), East, West and Salaca Livonian, every
 word with its Livonian lemma and Estonian and English meaning (201
-texts). `gloss-vibe`, the Vienna Bede: Bede's De temporum ratione as
+texts).
+
+`gloss-vibe`, the Vienna Bede: Bede's De temporum ratione as
 written in a manuscript of about 800, with its Latin glosses and the
 Latin and Old Breton glosses of three other manuscripts on the same
 words; its Old Irish glosses, already held from CorPH, are not loaded
@@ -748,12 +731,15 @@ emperors and magistrates, epitaphs, milestones — line by line with the
 restorations in square brackets as printed, every word lemmatized,
 Bulgarian and English translations as sibling documents
 (`urn:nabu:telamon:igbulg-1008-en`), the findspot linked to GeoNames
-and Pleiades; non-commercial use (CC BY-NC 4.0). `eltec-srp-ijk`, the
+and Pleiades; non-commercial use (CC BY-NC 4.0).
+
+`eltec-srp-ijk`, the
 ijekavian companion of the Serbian ELTeC: 42 texts first printed
 1867–1913 in Bosnia, Herzegovina, Dalmatia and Vojvodina — Kočić,
 Ćorović, Milka Grgurova, Marko Car and others — novels, stories and
 travel sketches; four texts whose authors' death years are unknown are
 left out.
+
 Five dictionaries of the Digital Dictionaries of South Asia (University
 of Chicago) are ready to fetch, each read from the site's print pages so
 that every printed entry is kept, homographs included: Platts's Urdu,
@@ -767,6 +753,7 @@ dictionary prints (`define jang` reaches Platts's four جنگ entries),
 with its grammar, etymology and the word's origin as the dictionary
 marks it. Platts, Steingass and Molesworth are held non-commercially and
 unaltered under the site's CC BY-NC-ND 2.0 licence.
+
 The 14th-century Middle Dutch charters (`crm14`, not yet fetched): the
 Corpus Van Reenen–Mulder of Pieter van Reenen and Maaike Mulder, 3,856
 dated and localized charters of 1300–1401 from the whole Dutch-speaking
@@ -847,6 +834,20 @@ builder pass.
   crawl runs at the host's 10 s pace. A crawl whose last slice counted
   an empty list is priced from the list.
 
+- **Tracked runs.** Long jobs run as tracked runs: `nabu runs` (list,
+  `show ID`, `watch`, `start`, `stop`, `price KIND SCOPE`, `roster`,
+  `others`, `reconcile`) with a card per run under `local/runs/`; `runs
+  start sync SLUG` for a long first sync; `runs others` lists every other
+  process that writes the library. Requested jobs are started or refused
+  with `nabu yes NAME` / `nabu no NAME` and listed by `nabu requests`. A
+  priced paced crawl started unattended (`NABU_RUN_BY=loop`) runs without
+  a run request, however long: the runner stops it cleanly at 3× its
+  price, and the next start resumes it. Its run card records who started
+  it, no request and the price, and its log opens with an `UNASKED` line;
+  it draws nothing from the hour budget of other long jobs, and `nabu
+  runs price crawl SLUG` says so. An unpriced crawl still asks; its
+  request's `--what` (the source's name and the price's basis) and
+  `--follows` ("load SLUG") are written by the tool when not given.
 - **A rebuild projects the machine-made lemmas itself.** `nabu rebuild`
   ends by projecting every language on the local-lemmas shelf (today
   Latin, Classical Syriac and Classical Tibetan) into the index it has
@@ -860,7 +861,10 @@ builder pass.
   fails the run. `rebuild --incremental` projects a language again only
   where the run dropped its rows (the index re-derived whole, or a
   replayed source carrying that language) and says the others are kept.
-  An absent or empty shelf costs one line.
+  An absent or empty shelf costs one line. The two new lemma layers are
+  `nabu lemma-enrich syc` (Classical Syriac lemmas from SEDRA) and `nabu
+  lemma-enrich xct` (Classical Tibetan lemmas from ACTib), each with
+  `--index-only`.
 - **A rebuild refused for disk says when readers are the cause.** When
   `nabu server` or `nabu mcp` processes hold the old catalog and
   full-text files open, so that deleting them would free too little, the
@@ -877,59 +881,30 @@ builder pass.
   aside. `rake rebuild:replay_findings` names, from the catalogue's own
   journal, what the latest rebuild's replays quarantined before replays
   kept their findings (`DRY_RUN=1` writes nothing).
-- **An incremental rebuild is no longer priced as a full one after a
-  bookkeeping change.** The derivation fingerprint no longer counts its
-  own file, the reader-side and check code (the text-quality label, the
-  tier list, the `nabu server` screens, the inspected-text detector, the
-  run recorder), or the Wiktionary family's code list in what every
-  source depends on. `rake stamps:rebless_by_diff` rewrites the stamps
-  whose only drift is such a change. Per source, it proves that the stored
-  stamp is the last full rebuild's own and that every file the source
-  depends on is byte-identical since that commit. It parses nothing and
-  names every source it leaves dirty. `DRY_RUN=1` prints the table and
-  writes nothing.
-- **A push carrying a local time-zone offset is refused.** The git hook
-  pack (`rake tools:hooks`) gains a pre-push check: every commit being
-  pushed must carry `+0000` on its author and committer dates. A
-  cherry-pick, a rebase or a merge that git concludes itself stamps the
-  local zone and runs no commit hook; the refusal names each commit and
-  prints the one rebase that mends the range (it keeps every author
-  instant). Re-run `rake tools:hooks` to link the new hook.
-- **Whether a change dirties the stamps, in seconds.** `rake
-  stamps:digest_files` lists every file the derivation fingerprint
-  digests, by component; `rake "stamps:touched[BASE]"` names which files
-  changed since BASE fall inside it and in which component (adapters with
-  the sources that read them), from git alone, and exits 1 when the shared
-  core, a migration, the fold rules, the alignment table, the index core or
-  the fingerprint's own formula changed.
-- **`rake boards:check` fails on an unread reply on a watched GitHub
-  thread.** Each still-watched thread's timeline is read through `gh api`
-  (read-only, one call per thread); a comment, a pull-request review or a
-  close by someone else after the row's checked stamp, with no post of
-  ours after it, fails the check, named with its link. Reviews count, not
-  only comments. A row's checked stamp may now carry the sweep's UTC time
-  (`checked 2026-12-27T13:05Z`).
-- Long jobs run as tracked runs: `nabu runs` (list, `show ID`, `watch`,
-  `start`, `stop`, `price KIND SCOPE`, `roster`, `others`, `reconcile`)
-  with a card per run under `local/runs/`; `runs start sync SLUG` for a
-  long first sync; `runs others` lists every other process that writes
-  the library. Requested jobs are started or refused with
-  `nabu yes NAME` / `nabu no NAME` and listed by `nabu requests`.
-- A priced paced crawl started by the loop (`NABU_RUN_BY=loop`) runs
-  without a run request, however long: the runner stops it cleanly at
-  3× its price, and the next start resumes it. Its run card records the
-  loop, no request and the price, and its log opens with an `UNASKED`
-  line. It draws nothing from the hour a phase allows other long jobs.
-  `nabu runs price crawl SLUG` says so. An unpriced crawl still asks; its
-  request's `--what` (the source's name and the price's basis) and
-  `--follows` ("load SLUG") are written by the tool when not given.
-- `rake boards:check` re-renders a stale run-requests register itself
-  and says so in a NOTE, instead of failing; a request asked past its
-  gate is still a finding.
-- `nabu backup` (verified, hard-linked generations, seven kept;
+- **Fewer edits mark the library for replay.** The code a source's stamp
+  depends on is computed from what the rebuild and that source's adapter
+  actually reach (116 shared files, down from 288); a per-source registry
+  row (lemma keys, translation keys) counts for its source alone; a
+  migration that only adds a builder table moves no stamp; and the
+  derivation fingerprint no longer counts its own file, the reader-side
+  and check code (the text-quality label, the tier list, the `nabu
+  server` screens, the inspected-text detector, the run recorder), or the
+  Wiktionary family's code list in what every source depends on, so an
+  incremental rebuild is not priced as a full one after such a change.
+  `rake stamps:rebless_by_diff` re-stamps every source whose row-shaping
+  code is unchanged: per source, it proves that the stored stamp is the
+  last full rebuild's own and that every file the source depends on is
+  byte-identical since that commit, keeps each stamp's time, re-stamps
+  the index and builder marks by the same proof, parses nothing and names
+  every source it leaves dirty (`DRY_RUN=1` prints the table and writes
+  nothing). `rake rebuild:verify` no longer fails stamps that read dirty
+  only because code moved since the rebuild's commit: each is proven the
+  rebuild's own (that commit's code reproduces it) and counted in one
+  note, as are sources first loaded after the rebuild.
+- `nabu backup` keeps verified, hard-linked generations (seven kept;
   `--status`).
-- `nabu reconstruct` moves a library to another machine:
-  `backupset --scope X --export DEST`, `receive DEST`, `check`,
+- `nabu reconstruct` moves a library to another machine on a carried
+  drive: `backupset --scope X --export DEST`, `receive DEST`, `check`,
   `verify --against M`, `positions`, `--whole`; with no argument it finds
   the export on mounted drives.
 - Bare `nabu enable` (no names) shows the enabled set.
@@ -939,17 +914,13 @@ builder pass.
   in one line; a dictionary parse that would withdraw a large share of
   entries stops and waits. `nabu index refresh --whole-slice` keeps the
   old whole-slice refresh.
-- `rake rebuild:verify` no longer fails stamps that read dirty only
-  because code moved since the rebuild's commit: each is proven the
-  rebuild's own (that commit's code reproduces it) and counted in one
-  note, as are sources first loaded after the rebuild.
-- `nabu lemma-enrich syc` (Classical Syriac lemmas from SEDRA) and
-  `nabu lemma-enrich xct` (Classical Tibetan lemmas from ACTib), each
-  with `--index-only`.
 - Loading: a repeated passage id no longer costs a document where a
   reader opts into the numbering rule; a text that vanishes inside an
   edited upstream file is kept in the attic; a page that is not the item
   is recorded as not served, not refused for good.
+- The Münster New Testament manuscript room's crawl runs at the host's
+  10 s pace. A crawl whose last slice counted an empty list is priced
+  from the list.
 - New rake tasks: `windows:gems`, `scenarios:run`, `trickle:sample[SLUG]`,
   `mcp:parity`, `lects:ladders`, and builder refreshes (`builders:works`,
   `builders:kinds`, `builders:form_tables`, `builders:same_sentence`,
@@ -965,12 +936,38 @@ builder pass.
   lemma table's language list is read from the built table; the dataset
   index dates each dataset from its own first commit.
 
+### Developing Nabu
+
+- **Whether a change dirties the stamps, in seconds.** `rake
+  stamps:digest_files` lists every file the derivation fingerprint
+  digests, by component; `rake "stamps:touched[BASE]"` names which files
+  changed since BASE fall inside it and in which component (adapters with
+  the sources that read them), from git alone, and exits 1 when the shared
+  core, a migration, the fold rules, the alignment table, the index core or
+  the fingerprint's own formula changed.
+- The hold on commits during a rebuild covers only the files the rebuild
+  reads when it stamps, and it looks for the rebuild's process, not for
+  the word in a commit message.
+- **A push carrying a local time-zone offset is refused.** The git hook
+  pack (`rake tools:hooks`) gains a pre-push check: every commit being
+  pushed must carry `+0000` on its author and committer dates. A
+  cherry-pick, a rebase or a merge that git concludes itself stamps the
+  local zone and runs no commit hook; the refusal names each commit and
+  prints the one rebase that mends the range (it keeps every author
+  instant). Re-run `rake tools:hooks` to link the new hook.
+- `rake boards:check` fails on an unread reply on a watched GitHub
+  thread: each still-watched thread's timeline is read through `gh api`
+  (read-only, one call per thread); a comment, a pull-request review or a
+  close by someone else after the row's checked stamp, with no post of
+  ours after it, fails the check, named with its link. A row's checked
+  stamp may carry the sweep's UTC time (`checked 2026-12-27T13:05Z`). It
+  re-renders a stale run-requests register itself and says so in a NOTE,
+  instead of failing; a request asked past its gate is still a finding.
 
 ### Fetching
 
-- A fetch asks for what its adapter names, at the adapter's own pace;
-  no robots file is read and no path is refused on its account. The
-  sources read through Wikimedia's API fetch again.
+- A fetch asks for what its adapter names, at the adapter's own pace,
+  under its own User-Agent; the library reads no robots file.
 - Every Wikisource reader now reads a batch of pages to the end of the
   API's continuation: a batch past the API's size limit, or a page
   with more categories than one answer holds, no longer loses its
@@ -1019,25 +1016,45 @@ builder pass.
   `nabu_freq` and as the key on silver lemma hits and concordance rows;
   `tier` given gold or silver, and a hit's `tier` key, are accepted in
   this release only.
-- `runs requests`, `runs approvals`, `runs release` and `runs revoke`
-  answer in this release only, each printing its new form
-  (`nabu requests …`); `yes`, `no` and `requests show` accept a run
-  request's earlier number in this release only. `runs approve` is
-  removed.
 
 ### Upgrading
 
-Catalogue migrations 057–083 (061, 063, 066, 078, 079 and 081 are
-unused numbers) and history-ledger migrations 016–019 apply at the next
-write-path open. The ledger gains library states, backup runs, run
-findings and the documents each load wrote; the catalogue gains
-same-sentence links, works, the date class, place-card indexes, passage
-loans, the date census, licence overrides on source statistics, lemma
-rollup stages, denominators, token counts and their asserting source, a
-passages index, dictionary senses, words per century, sample strata,
-frequent-term counts, Han dictionary keys, the sign search index, the
-tier table, sign-list entries, the findspot texts of documents without a
-gazetteer id, and the running words per source. Most of the new derived
-tables and the lemma layers are filled by the next full rebuild;
-afterwards run `nabu lemma-enrich lat|syc|xct --index-only`. Run
-`bin/nabu migrate-local` once to move the vectors file into `local/`.
+From 1.9.0, in this order:
+
+1. **Stop the readers.** Stop any running `nabu mcp` or `nabu server`
+   process: a running server keeps the old tool list and holds the old
+   database files open.
+2. **Migrations apply by themselves.** Catalogue migrations 057–083
+   (061, 063, 066, 078, 079 and 081 are unused numbers) and
+   history-ledger migrations 016–019 apply at the next write-path open.
+   The ledger gains library states, backup runs, run findings and the
+   documents each load wrote; the catalogue gains same-sentence links,
+   works, the date class, place-card indexes, passage loans, the date
+   census, licence overrides on source statistics, lemma rollup stages,
+   denominators, token counts and their asserting source, a passages
+   index, dictionary senses, words per century, sample strata,
+   frequent-term counts, Han dictionary keys, the sign search index, the
+   tier table, sign-list entries, the findspot texts of documents without
+   a gazetteer id, and the running words per source.
+3. **Move the vectors file.** Run `bin/nabu migrate-local` once: the
+   semantic vectors move from `db/` into `local/`, where backups and a
+   carried drive take them.
+4. **Run a full rebuild** (`bin/nabu rebuild`; `--dry-run` prints the
+   priced plan first). It is required, not optional: the new derived
+   tables are filled only by a rebuild; the fold rules, the index core
+   and the shared parsing code changed, so every source's stamp reads
+   dirty and an incremental rebuild would replay the whole library
+   anyway; and the changes that reach a source at its next parse
+   (Leiden brackets, Korean tone dots, approximate dates, composition
+   dates, the print tier) reach the whole library only this way. The
+   rebuild also projects the machine-made lemmas of Latin, Classical
+   Syriac and Classical Tibetan itself; nothing is left to run by hand
+   after it.
+5. **Restart** `nabu mcp` and `nabu server` to get the new tools and
+   keys.
+
+No new external tool is needed: the `rake tools:*` tasks are unchanged
+since 1.9.0. Contributors re-run `rake tools:hooks` once to link the new
+pre-push hook. The one removed command and the renamed assistant
+argument are listed under *Removed, and old spellings kept for this
+release only* above.
