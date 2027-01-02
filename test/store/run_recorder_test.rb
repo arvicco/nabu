@@ -298,12 +298,6 @@ module Store
       assert Nabu::Store::RunRecorder.lanes_pending?(source_slug: "s", current: current)
     end
 
-    private
-
-    def load_report(added: 0, updated: 0)
-      Nabu::Store::LoadReport.new(added: added, updated: updated, skipped: 0, withdrawn: 0, errored: 0)
-    end
-
     # A resumed rebuild takes back the replay rows its first process
     # closed "failed after the load" (or the sweep closed "abandoned"):
     # they read running again and close with the resumed run.
@@ -322,6 +316,12 @@ module Store
       Nabu::Store::RunRecorder.finish(reopened)
       assert_equal "succeeded", run.refresh.status
       assert_equal 2, run.added, "the load's counts stand"
+    end
+
+    private
+
+    def load_report(added: 0, updated: 0)
+      Nabu::Store::LoadReport.new(added: added, updated: updated, skipped: 0, withdrawn: 0, errored: 0)
     end
   end
 end
