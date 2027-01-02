@@ -8,6 +8,10 @@ module Nabu
     # Oracc source holds one per project archive); --long lists them all.
     # const: a render cap, not a corpus census (the assistant's show tool cuts at the same count)
     SHOW_UPSTREAM_PINS_SHOWN = 10
+    # const: the timeline's precision word for a date its source gives as
+    # approximate ("Around 1362", "c. 1500", "um 600") — the card prints
+    # the span "ca." (the house form of the language card's circa bands).
+    CIRCA_PRECISION = "circa"
 
     desc "show URN", "Show a passage or document by urn (withdrawn items shown, flagged)"
     long_desc <<~HELP, wrap: false
@@ -719,6 +723,8 @@ module Nabu
         return if timeline.nil?
 
         span = Nabu::Timeline.format_span(timeline.not_before, timeline.not_after)
+        circa = span && timeline.precision == CIRCA_PRECISION
+        span = "ca. #{span}" if circa
         place = timeline.place_name ? " · #{timeline.place_name}#{place_query_gloss(timeline.place_name)}" : ""
         if span && timeline.date_class == Nabu::Store::SilverDates::DATE_CLASS
           # P122-1: an estimate is never dressed as an upstream date.
@@ -741,6 +747,10 @@ module Nabu
         elsif span && timeline.date_class == Nabu::Query::DateBasis::EDITION
           # A print edition's year, shown only when nothing dates the text.
           say "  date: #{span} [edition — the print, not the text]#{place}"
+        elsif circa
+          # An approximate date in the source's own words ("Around 1362").
+          own = timeline.date_raw.to_s.strip.empty? ? "" : %( (the source's "#{timeline.date_raw}"))
+          say "  date: #{span}#{own}#{place}"
         elsif span
           say "  date: #{span}#{precision_note(timeline.precision)}#{place}"
         elsif timeline.place_name
@@ -759,6 +769,9 @@ module Nabu
       # informative note ("(period)") — width, not doubt.
       def precision_note(precision)
         return "" if precision.to_s.strip.empty? || %w[exact range year].include?(precision)
+        # The span already reads "ca." — the approximation is any source's
+        # own word, never the papyri's HGV grade.
+        return "" if precision == CIRCA_PRECISION
 
         gloss = Nabu::Certainty.gloss(:hgv_precision, precision)
         return " (#{gloss})" if gloss

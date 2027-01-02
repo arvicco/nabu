@@ -7426,6 +7426,25 @@ class CLITest < Minitest::Test
     end
   end
 
+  # A date its source gives as approximate (the timeline's "circa": a
+  # manuscript page's "Around 1362") reads "ca." with the source's own
+  # words — never another family's vocabulary (the papyri's HGV grade).
+  def test_show_prints_a_circa_date_in_the_sources_own_words
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:a")
+      catalog[:document_axes].where(document_id: doc[:id]).delete
+      catalog[:document_axes].insert(document_id: doc[:id], not_before: 1362, not_after: 1362,
+                                     precision: "circa", date_raw: "Around 1362", axis_source: "middle-turkic")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:a]) }
+      assert_nil status
+      assert_match(/date: ca\. 1362 CE \(the source's "Around 1362"\)$/, out)
+      refute_match(/hgv/, out)
+    end
+  end
+
   # A role place (a letter's destination) prints with its role: never as
   # the place the text was written or found.
   def test_show_labels_a_role_place_with_its_role

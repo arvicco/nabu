@@ -136,6 +136,25 @@ module Query
       assert_equal "1920–1922 CE (edition's print year)", print
     end
 
+    # A date its source gives as approximate ("Around 1362" — the circa
+    # precision the timeline keeps) reads as approximate on the hit line,
+    # in the house's "ca." form; an exact date stays bare.
+    def test_a_circa_date_reads_as_approximate_on_the_hit_line
+      source = Nabu::Store::Source.create(slug: "middle-turkic", name: "Makhzan", adapter_class: "T",
+                                          license_class: "attribution", enabled: true)
+      book = document(source, "urn:nabu:middle-turkic:K1057", "zkh")
+      @catalog[:document_axes].insert(document_id: book.id, not_before: 1362, not_after: 1362, precision: "circa",
+                                      date_raw: "Around 1362", axis_source: "middle-turkic")
+      date = @labels.passages(["#{book.urn}:1"]).fetch("#{book.urn}:1").fetch(:date)
+
+      assert_equal "ca. 1362 CE", date.fetch(:span)
+      assert date.fetch(:circa)
+      assert_equal "ca. 1362 CE (artifact)", Nabu::Query::RecordLabels.line(names: {}, facts: { date: date })
+      exact = @labels.passages(["urn:nabu:oracc:letter:1"]).fetch("urn:nabu:oracc:letter:1").fetch(:date)
+      refute exact.key?(:circa)
+      refute_match(/ca\./, exact.fetch(:span))
+    end
+
     # A treebank's or a second edition's document dated only by its print
     # (or not at all) takes its work's own date from another edition of the
     # same work (the work registry) — the print year stays beside it as the

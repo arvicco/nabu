@@ -113,6 +113,14 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Reader faults mended
 
+- **An approximate date reads as approximate.** A date its source gives
+  as approximate — a manuscript's "Around 1362", a catalogue's
+  "c. 1500", "um 600" — printed as an exact year on the hit line
+  (`· 1362 CE (artifact)`), and the document card glossed it with the
+  papyri's certainty vocabulary (`(probable — hgv "circa")`). The hit
+  line now reads `ca. 1362 CE (artifact)` (the assistant's search and
+  label payloads carry the same span and `circa: true`), and the card
+  reads `date: ca. 1362 CE (the source's "Around 1362")`.
 - **A sentence held in two treebanks of one source is counted once.**
   Herodotus is in both of Universal Dependencies' Greek treebanks
   (UD_Ancient_Greek-Perseus and UD_Ancient_Greek-PROIEL), and the
