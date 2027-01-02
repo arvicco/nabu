@@ -162,7 +162,9 @@ module Nabu
       LectRulings.validate!(@config.lect_rulings_paths)
       @open_runs = []
 
-      db = Store.connect(db_path)
+      # The rows it replays join the rows it keeps: folded by the library's
+      # own version (Store::FoldVersion), as a sync's are.
+      db = Store::FoldVersion.adopt!(Store.connect(db_path))
       # Pending migrations that only add builder tables (the refusal above
       # lets nothing else through): applied here, moving no source stamp.
       if applied_migration_level(db) < DerivationFingerprint.migration_level

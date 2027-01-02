@@ -97,6 +97,25 @@ class RebuildEndToEndTest < Minitest::Test
     catalog.disconnect
   end
 
+  # An incremental rebuild writes into the library it finds: on one the
+  # previous code built (fold version 1) the rows it replays are folded by
+  # the old rules, beside the rows they join, as a sync's are — whatever
+  # fold the process started with.
+  def test_an_incremental_rebuild_of_an_old_library_folds_its_replays_the_old_way
+    rebuilder.run(tail: tail)
+    age_library_to_version_one
+    File.write(File.join(@canonical, "tamil", "niti.txt"), "Niti\n#{NITI_LINE}\n#{NITI_LINE}\n")
+
+    Nabu::IncrementalRebuild.new(config: config, registry: registry).run
+
+    catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+    assert_equal 1, FOLD.of(catalog), "the library stays the version it was"
+    niti = catalog[:passages].where(Sequel.like(:urn, "urn:nabu:test_adapter:niti:%")).select_map(:text_normalized)
+    assert_equal 2, niti.size
+    assert(niti.all? { |form| form.include?("நதி") }, "the replayed rows carry the old fold: #{niti.inspect}")
+    catalog.disconnect
+  end
+
   # A stage that raises stops the run; `rebuild --resume` runs the rest and
   # leaves the library an uninterrupted run leaves.
   RESUME_POINTS = %w[fulltext_index lemma_rollups form_tables analyze verify backup].freeze
