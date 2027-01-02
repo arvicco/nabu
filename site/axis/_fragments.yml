@@ -1,4 +1,4 @@
-# Per-axis curated fragments for the site/axis/<name>.md pages (P37-9).
+# Per-axis curated fragments for the site/axis/<name>.md pages.
 #
 # This file is HAND-EDITED and is READ, never written, by the generator
 # (`rake site:axes`, Nabu::Ops::AxisPages). The generator projects the
@@ -125,7 +125,7 @@ classical:
       with **Noto Sans Mono** at the same size as the ASCII font.
     - **Latin (lat):** nothing special — the terminal's default font suffices.
 
-# P46 refresh (owner report): the P45 wave LANDED — the stale "landing
+# 2026-07-26 refresh (owner report): the 2026-07-25 wave LANDED — the stale "landing
 # shelf by shelf" blurb replaced with the desk as it stands.
 romance:
   # Named by hand: by size alone the lead would open on the uncorrected
@@ -471,7 +471,7 @@ syriac:
       no dedicated Syriac font; use a Unicode font with Syriac coverage in the
       fallback cascade (Noto Sans Mono is the general recommendation).
 
-# P46-2 (2026-07-26): the desk minted with the Geʿez wave.
+# 2026-07-26: the desk minted with the Geʿez wave.
 ethiopic:
   blurb: |
     The desk opens with the **Beta maṣāḥǝft Works** transcriptions
@@ -725,7 +725,7 @@ buddhist:
       **Jigmo** for rare Ext-B+ Han, and keep iTerm2's "treat ambiguous-width
       as double-width" **off** to match nabu's narrow measurement.
 
-# P48-1: minted with the Derge canon (derge-kangyur + derge-tengyur). No
+# 2026-07-28: minted with the Derge canon (derge-kangyur + derge-tengyur). No
 # recipes yet — the desk is not yet wired, and recipes are live-verified
 # prose (they land with the owner's first sync).
 tibetan:

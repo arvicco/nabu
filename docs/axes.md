@@ -320,7 +320,7 @@ and the **desk card** (`nabu axis`), the reference page for one desk.
 
 - **`nabu enable <axis>`** (and `enable <source>`) — the first-time step:
   adds the desk's members (or one source) to `local/config/profile.yml`, this
-  box's enablement config (P44-r3b). Enablement governs what `sync` /
+  box's enablement config. Enablement governs what `sync` /
   `sync --all` acquires and the default row set of `list`/`status`/
   `health`; `search`/`show`/`export` always see everything held. A desk is
   workable only after `enable <axis>` → `sync <axis>` — every desk page

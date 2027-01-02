@@ -1,8 +1,8 @@
-# The semantic-search tools — one-command bootstrap (P93-4/-5)
+# The semantic-search tools — one-command bootstrap
 
 `nabu embed` and `search --similar` run on external tools: a Python
 venv with sentence-transformers, the pre-fetched
-`intfloat/multilingual-e5-base` model (the P79-5 trial model), and the
+`intfloat/multilingual-e5-base` model (the 2026-08-19 trial model), and the
 sqlite-vec loadable extension (the scan engine — NOT a gem: the
 rubygems arm64-darwin build is a 2024 alpha predating int8 support).
 All of it is a **tool, not data**: re-creatable from the network, lives

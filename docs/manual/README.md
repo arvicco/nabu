@@ -104,9 +104,9 @@ their fixtures sit under gitignored `local/fixtures/`, the suite skips
 when absent):
 
 - [corpus-oudnederlands.md](corpus-oudnederlands.md) — INT/IvdNT Corpus
-  Oudnederlands (Old Dutch 475–1200, TEI, gold lemma+POS; P84-7).
+  Oudnederlands (Old Dutch 475–1200, TEI, gold lemma+POS; 2026-08-28).
 - [corpus-gysseling.md](corpus-gysseling.md) — INT/IvdNT Corpus Gysseling
-  (13th-c. Early Middle Dutch, .fromdb, gold lemma+POS; P84-7).
+  (13th-c. Early Middle Dutch, .fromdb, gold lemma+POS; 2026-08-28).
 - [corpus-oudfries.md](corpus-oudfries.md) — INT/IvdNT Corpus Oudfries
   (Old Frisian text witnesses c. 1200–1550, TEI, lemma+POS+gloss).
 - [pcmep.md](pcmep.md) — the Parsed Corpus of Middle English Poetry
@@ -137,10 +137,10 @@ acquisition — kept here because it is the same "replayable human step"
 class):
 
 - [silver-lemma-venv.md](silver-lemma-venv.md) — the Python/Stanza
-  venv `nabu lemma-enrich` needs (P84-1); a tool, re-creatable from
+  venv `nabu lemma-enrich` needs; a tool, re-creatable from
   the network, never data.
 - [embed-venv.md](embed-venv.md) — the Python/sentence-transformers
-  venv `nabu embed` needs (P93-4); same class, same rules.
+  venv `nabu embed` needs; same class, same rules.
 - [trickle-runner.md](trickle-runner.md) — the standing paced crawl
   (`bin/nabu runs start crawl SLUG`, `runs roster`, `runs stop ID`;
   the `rake trickle:start|stop|status` aliases): one detached crawl of

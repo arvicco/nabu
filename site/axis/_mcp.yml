@@ -1,4 +1,4 @@
-# Per-axis MCP examples for the site/axis/<name>.md pages (P44-4).
+# Per-axis MCP examples for the site/axis/<name>.md pages.
 #
 # HAND-EDITED, READ-ONLY to the generator (`rake site:axes`,
 # Nabu::Ops::AxisPages#mcp_block) — the fragments precedent
@@ -7,7 +7,7 @@
 # from it, never invent their own.
 #
 # Every example is REAL and was LIVE-VERIFIED against this library on
-# 2026-07-24 (the P4-2 no-fiction guard): `ask` is the question a person
+# 2026-07-24 (the no-fiction guard): `ask` is the question a person
 # at the desk puts to their model, `call` is the MCP tool composition
 # that answered it, `answer` summarizes what actually came back — no
 # invented output, ever. Shape per axis: mcp: [{ask, call, answer}].

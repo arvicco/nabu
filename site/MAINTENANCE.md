@@ -131,7 +131,7 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    source's note in `site/_data/source_notes.yml` (then `rake
    site:sources`) updated immediately, not just at gates — same trigger rule as
    library.md §10 duty 4.
-5. **Dossier drift check** (P24-0): `bundle exec rake site:check` — the
+5. **Dossier drift check**: `bundle exec rake site:check` — the
    mechanical rider for duties 1–2 at the source grain: it flags
    presence/mention drift between the local/shelves/local-source dossier
    descriptions and docs/library.md (this site's library page is covered
@@ -153,7 +153,7 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    emit placeholders at all: a live source without a description, or a
    feature module without a `function:` phrase, fails `site:sources` and
    `site:axes` by name.
-6. **News entry** (P19-3; scope corrected 2026-11-23): a news post is
+6. **News entry** (scope corrected 2026-11-23): a news post is
    always the compression of EVERYTHING shipped since the PREVIOUS
    post — never a single window's summary. Posts land at
    `site/news/_posts/` (`YYYY-MM-DD-slug.md`) — what shipped, honest
@@ -162,7 +162,7 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    Atom feed (`/feed.xml`, jekyll-feed) carries it on deploy; nothing else
    to do. Gates that cut a tagged release follow the fuller checklist in
    docs/ops.md §12 (CITATION.cff version/date bump, GitHub release, DOI).
-7. **Per-axis pages** (P37-9): the `site/axis/<name>.md` desk pages and the
+7. **Per-axis pages**: the `site/axis/<name>.md` desk pages and the
    `/axis/` index are GENERATED — `bundle exec rake site:axes` reprojects
    them from the live registry (`config/axes.yml` + `config/sources/`),
    the curated `site/axis/_fragments.yml` (recipes, display notes, the
