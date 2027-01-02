@@ -113,6 +113,9 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Reader faults mended
 
+- **`eltec-srp` admits Драгутин Ранковић's Славко (1902).** Its author
+  died in 1956 and came out of copyright on 1 January 2027 (life + 70);
+  the source holds 97 of its 100 novels.
 - **EDH titles read the dash.** EDH's dump escapes the dash between an
   inscription's ancient and modern findspot twice, and titles and hit
   lines printed `Epitaph from Cumae, bei &ndash; Cuma, bei (…)`. The

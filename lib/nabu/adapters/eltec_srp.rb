@@ -36,13 +36,13 @@ module Nabu
     # == The admission rule (in-copyright works excluded by rule)
     #
     # The collection states "All texts included in this collection are in
-    # the public domain" — true of US publication-era reckoning, but four
-    # authors died less than 70 years ago, and the Serbian (and EU) term is
-    # life + 70: Ранковић (d. 1956), Поповић (1957), Секулић (1958),
-    # Ђуричић (1987). A work is admitted only when its author's death year
+    # the public domain" — true of US publication-era reckoning, but the
+    # Serbian (and EU) term is life + 70: three authors died less than 70
+    # years ago — Поповић (1957), Секулић (1958), Ђуричић (1987); Ранковић
+    # (d. 1956, SRP19023 Славко) came free on 1 January 2027. A work is admitted only when its author's death year
     # (the header's own "(birth-death)") is at or before
-    # AUTHOR_DEATH_CUTOFF — 1955, the last year whose authors' works are
-    # free on 1 January 2026; the constant is advanced deliberately each
+    # AUTHOR_DEATH_CUTOFF — 1956, the last year whose authors' works are
+    # free on 1 January 2027; the constant is advanced deliberately each
     # January (a code change, so derivation stays a function of the
     # permanent folders). An author whose death year upstream does not
     # record ("????", 13 texts by obscure authors published 1875–1920) is
@@ -90,8 +90,8 @@ module Nabu
       # The respStmt step that declares OCR + correction (class note).
       OCR_CORRECTION_RESP = "OCR и корекција текста"
 
-      # const: the life+70 boundary as of 1 January 2026 — advance each January, not a corpus claim
-      AUTHOR_DEATH_CUTOFF = 1955
+      # const: the life+70 boundary as of 1 January 2027 — advance each January, not a corpus claim
+      AUTHOR_DEATH_CUTOFF = 1956
 
       MANIFEST = Nabu::SourceManifest.new(
         id: "eltec-srp",
