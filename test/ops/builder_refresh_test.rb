@@ -428,6 +428,48 @@ class BuilderRefreshTest < Minitest::Test
                  Nabu::Ops::BuilderRefresh.behind_line(@catalog)
   end
 
+  # The century terms are stamped with each source's century words, so
+  # the words are named behind whenever the terms are, and always
+  # re-counted first.
+  def test_century_words_read_behind_and_run_before_the_century_terms
+    behind = Nabu::Ops::BuilderRefresh.behind(catalog: @catalog)
+    words = behind.find { |item| item.table == "century words" }
+    refute_nil words, "an unbuilt century words table is behind"
+    assert_equal "not built", words.detail
+
+    order = []
+    words_rebuild = Nabu::Store::CenturyWords.method(:rebuild!)
+    terms_rebuild = Nabu::Store::CenturyTermWords.method(:rebuild!)
+    Nabu::Store::CenturyWords.define_singleton_method(:rebuild!) { |**| order << "century words" }
+    Nabu::Store::CenturyTermWords.define_singleton_method(:rebuild!) { |**| order << "century terms" }
+    terms_only = [Nabu::Ops::BuilderRefresh::Behind.new(table: "century terms", detail: "1 source changed")]
+    refreshed = Nabu::Ops::BuilderRefresh.refresh_behind!(catalog: @catalog, behind: terms_only, fulltext_path: nil)
+    assert_equal ["century words", "century terms"], order, "the words first, though only the terms read behind"
+    assert_equal ["century words", "century terms"], refreshed.map(&:first)
+  ensure
+    Nabu::Store::CenturyWords.define_singleton_method(:rebuild!, words_rebuild) if words_rebuild
+    Nabu::Store::CenturyTermWords.define_singleton_method(:rebuild!, terms_rebuild) if terms_rebuild
+  end
+
+  # The form tables' own staleness test joins the behind check, and the
+  # refresh rebuilds them.
+  def test_stale_form_tables_read_behind_and_the_refresh_rebuilds_them
+    Dir.mktmpdir do |dir|
+      lila = File.join(dir, "lila", "rdf", "lemmaBank.ttl")
+      FileUtils.mkdir_p(File.dirname(lila))
+      FileUtils.cp(File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl"), lila)
+      config = hybrid_config(dir)
+      forms = Nabu::Ops::BuilderRefresh.behind(catalog: @catalog, config: config).find { |i| i.table == "form tables" }
+      refute_nil forms
+      assert_match(/\blat unbuilt\b/, forms.detail)
+      assert_match(/form tables \(lat unbuilt\)/, Nabu::Ops::BuilderRefresh.behind_line(@catalog, config: config))
+
+      Nabu::Ops::BuilderRefresh.refresh_behind!(catalog: @catalog, behind: [forms], fulltext_path: nil, config: config)
+      assert_nil(Nabu::Ops::BuilderRefresh.behind(catalog: @catalog, config: config)
+                                          .find { |item| item.table == "form tables" })
+    end
+  end
+
   def test_an_unbuilt_table_reads_behind
     behind = Nabu::Ops::BuilderRefresh.behind(catalog: @catalog)
     assert_includes behind.map(&:table), "passage strata"

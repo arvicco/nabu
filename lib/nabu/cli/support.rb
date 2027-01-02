@@ -111,8 +111,8 @@ module Nabu
       # The prepared reader tables a load left behind, one line, or
       # nothing (`nabu status`, `nabu health`; Ops::BuilderRefresh
       # .behind_line — stamps only, milliseconds).
-      def announce_prepared_tables(catalog)
-        line = Nabu::Ops::BuilderRefresh.behind_line(catalog)
+      def announce_prepared_tables(catalog, config = nil)
+        line = Nabu::Ops::BuilderRefresh.behind_line(catalog, config: config)
         say line if line
       end
 

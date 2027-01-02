@@ -2072,8 +2072,8 @@ namespace :builders do
   # nothing. A full rebuild rebuilds them all; this is the one command
   # after syncs, instead of a builder name per table. Timed into the
   # ledger like a builder stage.
-  desc "Refresh every prepared reader table a load left behind (passage strata, century terms, tier runs, " \
-       "findspot texts; [report] = name them only)"
+  desc "Refresh every prepared reader table a load left behind (passage strata, century words then terms, " \
+       "tier runs, findspot texts, form tables; [report] = name them only)"
   task :behind, [:mode] do |_task, args|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
@@ -2081,21 +2081,27 @@ namespace :builders do
     config = Nabu::Config.load
     catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # the house busy timeout
     Nabu::Store.migrate!(catalog) unless args[:mode] == "report"
-    behind = Nabu::Ops::BuilderRefresh.behind(catalog: catalog)
+    behind = Nabu::Ops::BuilderRefresh.behind(catalog: catalog, config: config)
     puts(behind.empty? ? "builders:behind — every prepared reader table is current" : "builders:behind:")
     behind.each { |item| puts "  #{item.table}: #{item.detail}" }
     next if behind.empty? || args[:mode] == "report"
 
     ledger = Nabu::Store::Ledger.open!(config.history_path)
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-    refreshed = Nabu::Ops::BuilderRefresh.refresh_behind!(catalog: catalog, behind: behind,
+    refreshed = Nabu::Ops::BuilderRefresh.refresh_behind!(catalog: catalog, behind: behind, config: config,
                                                           fulltext_path: config.fulltext_path)
     refreshed.each { |table, summary| puts "  refreshed #{table}#{' — its builder wrote nothing' if summary.nil?}" }
     Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
                                               scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "behind",
                                               seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started,
                                               rows: refreshed.size)
-    left = Nabu::Ops::BuilderRefresh.behind(catalog: catalog)
+    terms_left = Nabu::Ops::BuilderRefresh.century_terms_left(catalog)
+    puts(if terms_left.empty?
+           "  century terms answer for every source"
+         else
+           "  century terms still read #{terms_left.size} source(s) as changed: #{terms_left.first(8).join(', ')}"
+         end)
+    left = Nabu::Ops::BuilderRefresh.behind(catalog: catalog, config: config)
     abort "builders:behind: still behind — #{left.map { |item| "#{item.table} (#{item.detail})" }.join('; ')}" if
       left.any?
   ensure

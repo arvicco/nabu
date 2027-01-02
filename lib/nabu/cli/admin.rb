@@ -1692,7 +1692,7 @@ module Nabu
         ).run
         seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
         print_local_health(report, all: options[:all], seconds: seconds)
-        announce_prepared_tables(catalog)
+        announce_prepared_tables(catalog, config)
         print_focus_note(view, view.registry_hidden_slugs)
         # The ONE loud summary (P98-1): the quiet path said its
         # verdict inside print_local_health; the loud path raises it instead,

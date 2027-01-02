@@ -1423,9 +1423,15 @@ the century terms — stay marked behind for that source (readers read it
 live, slower), and `nabu status` and `nabu health` print one line naming
 each with its count of sources and `rake builders:behind`. `bundle exec rake
 builders:behind` names every prepared reader table behind the library —
-passage strata, century terms, tier runs, findspot texts — with what it
-lags, and refreshes exactly those; `builders:behind[report]` only names
-them.
+passage strata, century words and century terms, tier runs, findspot
+texts, form tables — with what it lags, and refreshes exactly those;
+`builders:behind[report]` only names them. The century terms are stamped
+with each source's century words, so whenever either is behind both are
+re-counted, the words first, and a line after the refresh says whether
+the terms now answer for every source. The form tables are behind when
+their own test reads a lane stale or unbuilt (a shared fold code change,
+a new source file); until they are rebuilt `define` builds its form
+index in memory on every call.
 
 **Full or incremental.** The full rebuild above is the reference: it
 drops the catalog and the fulltext family and replays every source.

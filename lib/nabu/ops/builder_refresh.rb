@@ -299,25 +299,59 @@ module Nabu
       # built. Each is read from the table's own stamps, in a few small
       # reads. The lemma rollups, the century words and the lemma totals
       # are kept current by every sync itself and never read behind here.
-      def behind(catalog:)
-        [strata_behind(catalog), century_terms_behind(catalog), tier_runs_behind(catalog),
-         findspot_behind(catalog)].compact
+      # +config+ (optional): where the form tables live, so their own
+      # staleness test is read too.
+      def behind(catalog:, config: nil)
+        terms = century_terms_behind(catalog)
+        [strata_behind(catalog), century_words_behind(catalog, terms), terms, tier_runs_behind(catalog),
+         findspot_behind(catalog), (form_tables_behind(config) if config)].compact
       end
 
       # Refresh the tables +behind+ names, each by its own refresh (the
       # changed sources only where the builder can; whole otherwise).
       # Returns [[table, report line]].
-      def refresh_behind!(catalog:, behind:, fulltext_path:, progress: nil)
-        behind.map do |item|
-          summary = case item.table
+      # The century words always run BEFORE the century terms (the terms'
+      # stamps name the words' digests), and whenever either is behind.
+      def refresh_behind!(catalog:, behind:, fulltext_path:, progress: nil, config: nil)
+        tables = century_pair(behind.map(&:table))
+        tables.map do |table|
+          summary = case table
                     when "passage strata" then Store::PassageStrata.refresh!(catalog: catalog, progress: progress)
+                    when "century words" then Store::CenturyWords.rebuild!(catalog: catalog,
+                                                                           fulltext_path: fulltext_path)
                     when "century terms"
                       Store::CenturyTermWords.rebuild!(catalog: catalog, fulltext_path: fulltext_path)
                     when "tier runs" then Store::TierRuns.refresh!(catalog: catalog)
                     when "findspot texts" then Store::FindspotTexts.refresh!(catalog: catalog)
+                    when "form tables" then config && form_tables!(config)
                     end
-          [item.table, summary]
+          [table, summary]
         end
+      end
+
+      # Either century table behind: both, the words right before the terms.
+      CENTURY = ["century words", "century terms"].freeze
+
+      def century_pair(tables)
+        return tables unless tables.intersect?(CENTURY)
+
+        at = tables.index { |table| CENTURY.include?(table) }
+        rest = tables - CENTURY
+        rest.insert([at, rest.size].min, *CENTURY)
+      end
+
+      # After a refresh: the sources the century terms still read as
+      # changed since their build ([] when the table answers for all).
+      def century_terms_left(catalog)
+        return [] unless Store::CenturyTermWords.available?(catalog)
+
+        slugs(catalog, (Store::CenturyTermWords.stale_sources(catalog) || {}).keys)
+      end
+
+      def form_tables!(config)
+        Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: config.canonical_dir)
+                         .merge(Query::PublishedFormLemma.ensure!(path: config.form_tables_path,
+                                                                  canonical_dir: config.canonical_dir))
       end
 
       # The one line `nabu status` and `nabu health` print when a prepared
@@ -326,10 +360,12 @@ module Nabu
       # century terms' per-source states) — milliseconds, never the full
       # checksum read #behind makes. An unbuilt table says nothing here
       # (the rebuild builds it; its readers say so themselves).
-      def behind_line(catalog)
+      def behind_line(catalog, config: nil)
         return nil if catalog.nil?
 
         parts = quick_behind(catalog)
+        forms = config && form_tables_behind(config)
+        parts << "form tables (#{forms.detail})" if forms
         return nil if parts.empty?
 
         "prepared tables behind the library: #{parts.join(' · ')} — `bundle exec rake builders:behind` " \
@@ -351,7 +387,12 @@ module Nabu
           parts << "#{label} (#{missing} source#{'s' unless missing == 1})" if missing.positive?
         end
         stale = Store::CenturyTermWords.available?(catalog) ? Store::CenturyTermWords.stale_sources(catalog) : nil
-        parts << "century terms (#{stale.size} source#{'s' unless stale.size == 1})" if stale&.any?
+        # the terms are stamped with the words: both are re-counted, words first
+        parts << "century words and terms (#{stale.size} source#{'s' unless stale.size == 1})" if stale&.any?
+        parts << "century words (not built)" if Store::CenturyWords.available?(catalog) &&
+                                                !Store::CenturyWords.built?(catalog) &&
+                                                Store::CenturyTermWords.available?(catalog) &&
+                                                !catalog[Store::CenturyTermWords::TABLE].empty?
         snapshot = Store::TierRuns.snapshot(catalog)
         if snapshot.usable? && catalog[:passages].max(:id).to_i > snapshot.high_water.to_i
           parts << "tier runs (passages past the mark)"
@@ -382,6 +423,38 @@ module Nabu
         return nil if state.stale.empty?
 
         Behind.new(table: "passage strata", detail: changed(state.stale.map(&:last)))
+      end
+
+      # The century words have no stamp of their own: they are behind when
+      # not built, counted under the earlier placement rule, or when the
+      # century terms read changed sources — the terms' stamps name each
+      # source's century-words digest, so a terms build alone cannot clear
+      # them until the words are current.
+      def century_words_behind(catalog, terms)
+        return nil unless Store::CenturyWords.available?(catalog)
+        return Behind.new(table: "century words", detail: "not built") unless Store::CenturyWords.built?(catalog)
+        unless Store::CenturyWords.placed?(catalog)
+          return Behind.new(table: "century words", detail: "counted under the earlier century rule")
+        end
+        return nil if terms.nil?
+
+        Behind.new(table: "century words", detail: "re-counted first: the century terms are stamped with them")
+      end
+
+      # The form tables' own test (Query::FormTables / PublishedFormLemma
+      # #status): a lane built from another source state or code, or not
+      # built where its source is held.
+      def form_tables_behind(config)
+        lanes = form_lane_states(config).reject { |_, state| %i[fresh no_source].include?(state) }
+        return nil if lanes.empty?
+
+        Behind.new(table: "form tables", detail: lanes.map { |lane, state| "#{lane} #{state}" }.join(", "))
+      end
+
+      def form_lane_states(config)
+        args = { path: config.form_tables_path, canonical_dir: config.canonical_dir }
+        Query::FormTables::LANES.keys.map { |lane| [lane, Query::FormTables.status(lane, **args)] } +
+          Query::PublishedFormLemma::LANES.keys.map { |lane| ["#{lane} (published)", Query::PublishedFormLemma.status(lane, **args)] }
       end
 
       def century_terms_behind(catalog)
