@@ -91,16 +91,26 @@ class MadrasLexiconTest < Minitest::Test
     assert_equal first, snapshot.call
   end
 
-  def test_entry_output_is_nfc_and_keeps_the_copy_line_for_line
+  # The copy is stored unaltered (the source is on the per-source NFC
+  # exemption list): its transliteration's combining marks keep their bytes.
+  # The offending bytes, docs/கோண் line 4: "kōṇ" written k, U+014D, n,
+  # U+0323 — NFC would compose n + U+0323 to U+1E47.
+  def test_entry_body_keeps_the_copy_byte_for_byte_and_the_readings_are_nfc
+    assert Nabu::Normalize.nfc_exempt_source?(adapter.manifest.id)
     parsed.each do |entry|
       assert entry.headword.unicode_normalized?(:nfc), entry.entry_id
-      assert entry.body.unicode_normalized?(:nfc), entry.entry_id
       assert entry.headword_folded.unicode_normalized?(:nfc), entry.entry_id
+      assert(entry.senses.all? { |sense| sense.gloss.nil? || sense.gloss.unicode_normalized?(:nfc) }, entry.entry_id)
     end
     kon = entry("கோண்")
-    assert_equal "கோண்\n--\n- kōṇ,\n- n. <</>ghōṇa.\n- Spout or projecting mouth of a vessel, lip;\n" \
+    assert_equal "கோண்\n--\n- kōṇ,\n- n. <</>ghōṇa.\n- Spout or projecting mouth of a vessel, lip;\n" \
                  "- பாத்திரத்தின் மூக்கு (யாழ். அக.)", kon.body,
-                 "the file from the headword down, the copy's own marks kept, the final CR dropped"
+                 "the file from the headword down, byte for byte, the final CR dropped"
+    raw = File.read(File.join(FIXTURES, "docs", "கோண்"), encoding: "UTF-8")
+    assert_includes raw, "- kōṇ,", "the fixture keeps the offending bytes"
+    refute kon.body.unicode_normalized?(:nfc)
+    assert_equal "kōṇ", kon.annotations["romanization"], "the mined romanization, a reading, is NFC"
+    assert_equal "ghōṇa", kon.reflexes.first.word, "the reflex, a reading, is NFC"
     assert_equal "ma\u009Dcikam", entry("மஞ்சிகம்").annotations["romanization"],
                  "the copy's U+009D for ñ is kept, never repaired"
   end

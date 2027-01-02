@@ -655,7 +655,9 @@ ende Elegast, verse by verse, with samples of Maerlant's Rijmbijbel;
 the Tamil Lexicon of the University of Madras (1924–1936), from a copy of the Digital South Asia Library's text that
 keeps one entry per spelling (107,450 entries; homographs beyond the one
 kept are absent), its Tamil headwords also reached by the Lexicon's own
-transliteration (`define kōṇ`).
+transliteration (`define kōṇ`). Its entries are stored unaltered: the
+transliteration keeps the combining marks the copy writes (from the
+next full rebuild; before it they were composed).
 
 Italian Wikisource (`it-wikisource`): every text the wiki files under
 the 12th to 15th centuries, about 7,100 pages after the next sync (744

@@ -500,14 +500,21 @@ module Nabu
     # a language exemption for Arabic). Keyed on the source slug; a passage
     # names its source by the urn:nabu:<slug>: namespace it carries (see
     # .nfc_exempt_passage?). Consulted where the language list is: Passage
-    # construction, SourceRead.nfc at the adapter boundary, and the
-    # conformance suite's NFC check. The search side is unaffected, exactly
-    # as for hbo/arc: search_form/query_forms fold through NFC + mark strip.
+    # construction, SourceRead.nfc at the adapter boundary, the dictionary
+    # entry model (DictionaryEntry's +source:+, which its parser names — an
+    # entry has no URN), and the conformance suite's NFC check. The search
+    # side is unaffected, exactly as for hbo/arc: search_form/query_forms
+    # fold through NFC + mark strip.
     #
-    #   tanzil — the Tanzil Quran Text (Uthmani 1.1): "Permission is granted
-    #            to copy and distribute verbatim copies of this text, but
-    #            CHANGING IT IS NOT ALLOWED."
-    NFC_EXEMPT_SOURCES = %w[tanzil].freeze
+    #   tanzil         — the Tanzil Quran Text (Uthmani 1.1): "Permission is
+    #                    granted to copy and distribute verbatim copies of
+    #                    this text, but CHANGING IT IS NOT ALLOWED."
+    #   madras-lexicon — the Madras Tamil Lexicon (CC BY-NC-ND 2.0, no
+    #                    derivatives), held unaltered (owner ruling
+    #                    2026-12-30): its transliteration writes combining
+    #                    marks (n + U+0323) that NFC would compose, in
+    #                    91,028 of its 107,450 entry files.
+    NFC_EXEMPT_SOURCES = %w[tanzil madras-lexicon].freeze
 
     # The urn:nabu: namespace — urn:nabu:<slug>:… names its source.
     NABU_URN_SOURCE = /\Aurn:nabu:([^:]+):/

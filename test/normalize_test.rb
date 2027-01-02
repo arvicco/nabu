@@ -353,7 +353,9 @@ class NormalizeTest < Minitest::Test
   # passages carry.
 
   def test_nfc_exempt_sources_names_the_verbatim_only_sources
-    assert_equal %w[tanzil], Nabu::Normalize::NFC_EXEMPT_SOURCES
+    assert_equal %w[tanzil madras-lexicon], Nabu::Normalize::NFC_EXEMPT_SOURCES
+    assert Nabu::Normalize.nfc_exempt_source?("madras-lexicon")
+    refute Nabu::Normalize.nfc_exempt?("ta"), "Tamil is not a language exemption"
     assert Nabu::Normalize.nfc_exempt_source?("tanzil")
     refute Nabu::Normalize.nfc_exempt_source?("openiti"), "the Arabic prose corpus keeps normalizing"
     refute Nabu::Normalize.nfc_exempt_source?("corpus-coranicum")
