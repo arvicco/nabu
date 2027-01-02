@@ -2066,6 +2066,43 @@ namespace :builders do
     ledger&.disconnect
   end
 
+  # The prepared reader tables a load left behind (Ops::BuilderRefresh
+  # .behind — passage strata, century terms, tier runs, findspot texts),
+  # each refreshed by its own refresh; `[report]` names them and changes
+  # nothing. A full rebuild rebuilds them all; this is the one command
+  # after syncs, instead of a builder name per table. Timed into the
+  # ledger like a builder stage.
+  desc "Refresh every prepared reader table a load left behind (passage strata, century terms, tier runs, " \
+       "findspot texts; [report] = name them only)"
+  task :behind, [:mode] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    $stdout.sync = true
+    config = Nabu::Config.load
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # the house busy timeout
+    Nabu::Store.migrate!(catalog) unless args[:mode] == "report"
+    behind = Nabu::Ops::BuilderRefresh.behind(catalog: catalog)
+    puts(behind.empty? ? "builders:behind — every prepared reader table is current" : "builders:behind:")
+    behind.each { |item| puts "  #{item.table}: #{item.detail}" }
+    next if behind.empty? || args[:mode] == "report"
+
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    refreshed = Nabu::Ops::BuilderRefresh.refresh_behind!(catalog: catalog, behind: behind,
+                                                          fulltext_path: config.fulltext_path)
+    refreshed.each { |table, summary| puts "  refreshed #{table}#{' — its builder wrote nothing' if summary.nil?}" }
+    Nabu::Store::StageTimings.record!(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                              scope: Nabu::Ops::BuilderRefresh::SCOPE, stage: "behind",
+                                              seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started,
+                                              rows: refreshed.size)
+    left = Nabu::Ops::BuilderRefresh.behind(catalog: catalog)
+    abort "builders:behind: still behind — #{left.map { |item| "#{item.table} (#{item.detail})" }.join('; ')}" if
+      left.any?
+  ensure
+    catalog&.disconnect
+    ledger&.disconnect
+  end
+
   # The gold and silver lemma totals alone (Store::LemmaFrequencies
   # totals): one row per language and tier, re-summed from the live index's
   # frequency table, which `vocab`, the language cards and the `list` census

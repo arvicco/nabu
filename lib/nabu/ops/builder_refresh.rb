@@ -57,6 +57,46 @@ module Nabu
       SCOPE = "corpus"
       TOTAL = "total"
 
+      # Every `rake builders:` task and the full-rebuild stages that do its
+      # work (RebuildProfile::CORPUS_STAGE_LABELS keys, or the fulltext
+      # index stage), so a full rebuild leaves none of them to run. A task
+      # no rebuild stage covers would be listed in OUTSIDE_REBUILD with its
+      # reason; the suite fails on a builders: task in neither.
+      REBUILD_COVERAGE = {
+        "refresh" => %w[honkoku_ndl_catalog timeline silver_dates silver_meter artifact_scripts place_apply
+                        facets kind_axis passage_facets entity_index loan_index entry_facets lect_facets
+                        dictionary_stats derge_titles aes_titles works fulltext_index lemma_rollups century_words
+                        century_terms passage_strata sign_search tier_runs findspot_texts source_words form_tables],
+        # the index derives the frequency table and its totals together
+        # (Store::LemmaFrequencies.rebuild!); each lemma-shelf lane moves
+        # them by its own delta
+        "lemma_totals" => %w[fulltext_index],
+        "century_words" => %w[century_words],
+        "century_terms" => %w[century_terms],
+        "source_words" => %w[source_words],
+        "passage_strata" => %w[passage_strata],
+        "sign_search" => %w[sign_search],
+        "tier_runs" => %w[tier_runs],
+        "findspot_texts" => %w[findspot_texts],
+        # the tables a load leaves behind, each rebuilt whole by the run
+        "behind" => %w[passage_strata century_terms tier_runs findspot_texts],
+        "form_tables" => %w[form_tables],
+        # Store::LemmaRollup.rebuild! re-derives the same-sentence links first
+        "same_sentence" => %w[lemma_rollups],
+        "works" => %w[works],
+        "kinds" => %w[kind_axis],
+        # Store::SourceStats.derive! fills the override passage counts
+        "override_passages" => %w[stats],
+        # the one-source slices: the whole-library stages re-derive every slice
+        "facets" => %w[facets],
+        "passage_dates" => %w[timeline],
+        "metadata_dates" => %w[timeline],
+        "entry_facets" => %w[entry_facets]
+      }.freeze
+
+      # `rake builders:` tasks no rebuild stage covers, each with its reason.
+      OUTSIDE_REBUILD = {}.freeze
+
       # Opens each stage on the progress reporter and times it, recording
       # it as it ends (so a killed refresh keeps the stages it finished),
       # and the whole pass at #finish!. A nil +ledger+ only times (the
@@ -247,6 +287,88 @@ module Nabu
                     sign_search: sign_search, tier_runs: tier_runs, lemma_totals: lemma_totals,
                     findspot_texts: findspot_texts, source_words: source_words)
       end
+
+      # A prepared reader table a load left behind: its builder +table+
+      # label and what it lags (#behind).
+      Behind = Data.define(:table, :detail)
+
+      # The prepared reader tables that do not describe the library as it
+      # stands — a load since the build changed a source they read (the
+      # sync drops that source's stamp; readers then read it live, slower),
+      # passages were filed past the tier runs' mark, or a table is not
+      # built. Each is read from the table's own stamps, in a few small
+      # reads. The lemma rollups, the century words and the lemma totals
+      # are kept current by every sync itself and never read behind here.
+      def behind(catalog:)
+        [strata_behind(catalog), century_terms_behind(catalog), tier_runs_behind(catalog),
+         findspot_behind(catalog)].compact
+      end
+
+      # Refresh the tables +behind+ names, each by its own refresh (the
+      # changed sources only where the builder can; whole otherwise).
+      # Returns [[table, report line]].
+      def refresh_behind!(catalog:, behind:, fulltext_path:, progress: nil)
+        behind.map do |item|
+          summary = case item.table
+                    when "passage strata" then Store::PassageStrata.refresh!(catalog: catalog, progress: progress)
+                    when "century terms"
+                      Store::CenturyTermWords.rebuild!(catalog: catalog, fulltext_path: fulltext_path)
+                    when "tier runs" then Store::TierRuns.refresh!(catalog: catalog)
+                    when "findspot texts" then Store::FindspotTexts.refresh!(catalog: catalog)
+                    end
+          [item.table, summary]
+        end
+      end
+
+      def strata_behind(catalog)
+        return Behind.new(table: "passage strata", detail: "no table (migrations pending)") unless
+          Store::PassageStrata.available?(catalog)
+
+        state = Store::PassageStrata.state(catalog)
+        return Behind.new(table: "passage strata", detail: state.reason) unless state.ready
+        return nil if state.stale.empty?
+
+        Behind.new(table: "passage strata", detail: changed(state.stale.map(&:last)))
+      end
+
+      def century_terms_behind(catalog)
+        return nil unless Store::CenturyTermWords.available?(catalog)
+
+        stale = Store::CenturyTermWords.stale_sources(catalog)
+        return Behind.new(table: "century terms", detail: "not built") if stale.nil?
+        return nil if stale.empty?
+
+        Behind.new(table: "century terms", detail: changed(slugs(catalog, stale.keys)))
+      end
+
+      def tier_runs_behind(catalog)
+        snapshot = Store::TierRuns.snapshot(catalog)
+        return Behind.new(table: "tier runs", detail: snapshot.reason) unless snapshot.usable?
+
+        high = catalog[:passages].max(:id).to_i
+        return nil if high <= snapshot.high_water.to_i
+
+        Behind.new(table: "tier runs", detail: "passages filed past the last build's mark " \
+                                               "(#{snapshot.high_water} → #{high})")
+      end
+
+      def findspot_behind(catalog)
+        return nil unless Store::FindspotTexts.available?(catalog)
+
+        stamped = Store::FindspotTexts.stamped(catalog)
+        return Behind.new(table: "findspot texts", detail: "not built by the current code") if stamped.nil?
+
+        ids = catalog[:sources].select_map(:id) - stamped
+        ids.empty? ? nil : Behind.new(table: "findspot texts", detail: changed(slugs(catalog, ids)))
+      end
+
+      def changed(names)
+        shown = names.first(8).join(", ")
+        more = names.size > 8 ? " … and #{names.size - 8} more" : ""
+        "#{names.size} source#{'s' unless names.size == 1} changed since the build: #{shown}#{more}"
+      end
+
+      def slugs(catalog, ids) = catalog[:sources].where(id: ids).order(:slug).select_map(:slug)
 
       # The totals of the live index's lemma-frequency table re-derived
       # (Store::LemmaFrequencies.rebuild_totals!): the row count, or nil
