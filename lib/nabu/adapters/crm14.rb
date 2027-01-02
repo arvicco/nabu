@@ -712,7 +712,8 @@ module Nabu
         expansion = values["t"].to_s
         token["expansion"] = Normalize.nfc(expansion) unless expansion.empty? || expansion == form.downcase
         %w[lemma pos code].each { |key| token[key] = Normalize.nfc(values[key]) if values[key] }
-        values.each { |key, value| token[key] = Normalize.nfc(value) if key.start_with?("feat.") }
+        # A feature upstream lists with no value (null) is left out.
+        values.each { |key, value| token[key] = Normalize.nfc(value.to_s) if key.start_with?("feat.") && !value.nil? }
         token
       end
 
