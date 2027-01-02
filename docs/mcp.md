@@ -170,7 +170,7 @@ Give **exactly one** of:
   whose index predates it the note says so and names
   `bundle exec rake index:lemma_form_index`.
 - `similar_to` — a passage urn: its **semantic** neighbours instead of a text
-  search (P93-5), read from the local vector store that `nabu embed` builds
+  search (2026-09-03), read from the local vector store that `nabu embed` builds
   ([embed.md](embed.md)) — other witnesses of a verse, passages saying the
   same thing. Same-language only (cross-language retrieval measured
   unreliable and is not served), banded `close`/`near`/`loose` rather than
@@ -199,7 +199,7 @@ comma-joined for a union) scope hits exactly like the CLI's
 text, lemma and `near` search and with the fuzzy/translations/annotations/
 gloss lanes (the sense lane takes `source` only; `similar_to` neither), and an
 unknown slug or axis is an `isError` naming the valid set, never an empty
-page. Optional `meter` / `meter_pattern` (P45-5, text search only — refused
+page. Optional `meter` / `meter_pattern` (2026-07-25, text search only — refused
 with `lemma`/`near`): restrict hits to metrically **scanned** passages — the
 pedecerto (Latin) / hypotactic (Greek) meter enrichment layer — matching the
 meter code/name (`H`, `P`, `dactylic hexameter`) and/or the exact foot
@@ -207,7 +207,7 @@ pattern (`DSDS`), case-insensitively. The response note names the source
 layer when the facet is active, and an empty layer or unknown code explains
 itself (known meters listed) rather than returning a silent zero.
 
-Optional `words` (P54-4, text search only — refused with `lemma`/`near`): the
+Optional `words` (2026-07-31, text search only — refused with `lemma`/`near`): the
 Tibetan word-grain filter. Tibetan is indexed at **syllable** grain (tsheg-
 delimited), so a multi-syllable query also lands on an accidental syllable run
 crossing a word boundary; `words: true` keeps only hits whose matched span
@@ -268,18 +268,18 @@ under them is read document-first (the lemma rollup names the sources
 holding the lemma, their documents are filtered, and only those documents'
 attestations are checked), so a dated lemma page is one bounded read:
 `from`/`to`/`century` — signed historical years over the
-document timeline; `date_basis` (P123-4, the CLI `--date-basis` parity) —
+document timeline; `date_basis` (2026-10-13, the CLI `--date-basis` parity) —
 a comma list of `artifact`/`composition`/`edition`/`silver`, keeping only
 documents whose primary dated row is of one of those classes (an unknown
-class is refused naming the known set); `place` — since P75 **identity-aware**: a namespaced ref
+class is refused naming the known set); `place` — since 2026-08-12 **identity-aware**: a namespaced ref
 (`tm:2810`, `cigs:GIR`) matches the document's `place_ref` identity claims
 in any spelling, a place NAME resolves through the derived place index and
 the registry's decisions (name-LIKE recall kept, one crosswalk hop), a LIKE
 pattern stays the name lane, and the response note names the lane that
-answered; `script` (P75) — an ISO 15924-style registry tag (`latn`,
+answered; `script` (2026-08-12) — an ISO 15924-style registry tag (`latn`,
 `xsux`) over the held text's `~script` lect axis or the artifact-script
-axis; `lect` (P57-4) — a nabu-lects id with prefix semantics (errors when
-the module is not synced); `kind` (P99/P100; tree deepened P101) — the ruled cross-corpus
+axis; `lect` (2026-08-04) — a nabu-lects id with prefix semantics (errors when
+the module is not synced); `kind` (2026-09-14; tree deepened 2026-09-18) — the ruled cross-corpus
 document-classification classes (`config/kind_classes.yml`), with **family**
 matching at any depth: a path prefix matches its whole family (`funerary` ⊇
 `funerary/epitaph`, `literary/narrative` ⊇ `literary/narrative/epic`), a
@@ -433,19 +433,19 @@ Read the corpus by urn — the pristine edition text behind a search hit:
   bounded by `max_passages` (default 50, cap 200) with a truncation note;
 - an inclusive **range** (`<document-urn>:1.1-1.10`) → a sequence-ordered slice;
 - a shortened **citation prefix** between document and passage grain
-  (`…:avest020:Y.19.1` over passages `Y.19.1.a/b`, P44) → everything below it,
+  (`…:avest020:Y.19.1` over passages `Y.19.1.a/b`, 2026-07-25) → everything below it,
   boundary-exact (`Y.19.1` never swallows `Y.19.10`), served through the range
   shape — term-less browsing without a search hit first;
 - `parallel: true` (with `parallel_lang`, default `eng`) → the same work's
   translation, aligned line by line / block by block (CTS editions and, since
-  P13-4, ORACC tablets ↔ their `-en` sibling documents; since P48-r2 also
+  2026-07-11, ORACC tablets ↔ their `-en` sibling documents; since 2026-07-28 also
   cross-source over a `kind=translation` link edge, paired at Degé
   folio/page grain — the Kangyur↔84000 crosswalk).
 
 Withdrawn and retired-upstream items appear, flagged. The owner's notes on the
-urn ride in `notes` by default (P24-1). Two additive keys appear only when the
-fact exists (P44-3): `meter` — a scanned passage's metrical code, foot pattern,
-and producer (the Pedecerto/Hypotactic enrichments, P44-6/7) — and `findspot` —
+urn ride in `notes` by default (2026-07-17). Two additive keys appear only when the
+fact exists (2026-07-25): `meter` — a scanned passage's metrical code, foot pattern,
+and producer (the Pedecerto/Hypotactic enrichments) — and `findspot` —
 an epigraphic document's parse-captured Pleiades id resolved through the local
 gazetteer dump (id, title, place types; absent dump, absent id, or unknown id
 all leave the payload unchanged, exactly the CLI's degradation). Since the
@@ -454,7 +454,7 @@ all leave the payload unchanged, exactly the CLI's degradation). Since the
 license verbatim from the Pleiades adapter manifest and the place's own
 upstream URI — exactly the envelope the `nabu_place` card carries for the
 same facts. A document
-classified on the kind axis (P99/P100) carries `kind` the same way: an array
+classified on the kind axis (2026-09-14) carries `kind` the same way: an array
 of `{value, raw}` rows — `value` the ruled class path (multi-label documents
 list several), `raw` the upstream vocabulary verbatim, absent when the
 mapping had none — and an unclassified document's payload is unchanged.
@@ -465,7 +465,7 @@ circa date from any source (`upstream: "circa"`, "Around 1362") rides the
 neutral `carrier: "date-approximation"` (additive, 2027-01-02; it read
 `hgv-precision` before).
 
-`segmented: true` (P54-2) adds the Tibetan word-segmentation lane — the
+`segmented: true` (2026-07-31) adds the Tibetan word-segmentation lane — the
 consumed-back nabu-data `xct/segmentation` dataset read through
 `Nabu::TibetanWords`. On a Tibetan-language row (xct/bod/otb) every passage
 record gains a present-only `segmented` key: the passage text with a space
@@ -523,7 +523,7 @@ work's `__cts__.xml` description of the edition, verbatim).
 
 ### `nabu_concord`
 
-KWIC concordance over the same search machinery (P8-3): one row per hit as
+KWIC concordance over the same search machinery (2026-07-08): one row per hit as
 left context / matched keyword / right context, located in the pristine
 edition text, in corpus order. Give exactly one of `query`/`lemma`; optional
 `lang`, `license`, `limit` (default 10, max 50), `width` (context characters
@@ -614,7 +614,7 @@ Contract additions (2026-12-26, all additive — no existing key changed):
 
 ### `nabu_align`
 
-Cross-source alignment (P11-3, architecture §10): one citation of a registered
+Cross-source alignment (2026-07-10, architecture §10): one citation of a registered
 work rendered across every witness `config/alignments.yml` names — the
 flagship is the five-way New Testament (grc/lat/got/xcl/chu, all PROIEL-family
 treebanks). `ref` is a citation in the work's scheme (`"MARK 2.3"`;
@@ -648,14 +648,14 @@ in a range-level `absent_witnesses` array (each `{label, reason}`, reason
 `not_attested` for a synced witness whose verses are all absent or
 `not_synced` for a registered-but-unsynced one) and **dropped** from the
 per-ref `witnesses` arrays — so a chapter with a not-yet-synced witness stays
-readable instead of repeating the same dash on every ref (P11-9). It is capped
+readable instead of repeating the same dash on every ref (2026-07-10). It is capped
 at 200 rendered refs (`total_refs`/`shown_refs`/`truncated`, with a note —
 narrow the range), mirroring `nabu_define`'s body cap. The CLI `nabu align
 "JON 1"` renders the same, compactly (the witness titles/licenses shown once as
 a legend, the all-absent witnesses summarized once, then one line per present
 witness per ref).
 
-`collate: true` (P15-4, design §2) returns a witness **diff** instead of a
+`collate: true` (2026-07-13, design §2) returns a witness **diff** instead of a
 listing (`type: "collation"`). Witnesses are grouped into `cells` by
 `(language, script)` — the collatable unit, because language alone lumps the
 Cyrillic Marianus with the Helsinki-ASCII CCMH codices (same `chu`, two
@@ -701,7 +701,7 @@ refused.
 
 ### `nabu_define`
 
-The dictionary shelf (P11-4, architecture §11): look a lemma up in the
+The dictionary shelf (2026-07-10, architecture §11): look a lemma up in the
 classical lexica the corpus holds — LSJ for Greek, Lewis & Short for Latin
 (CC BY-SA, Perseus). Diacritics optional (μηνις finds μῆνις); `lang`
 (grc|lat) picks a shelf. Each entry carries headword, dictionary, license
@@ -712,11 +712,11 @@ work is in-catalog (`Il. 1.1` → the actual Iliad line, one `nabu_show`
 away); unresolved citations keep their display text and a null urn. Lemma
 hits from `nabu_search` carry these glosses too. A leading asterisk
 (`*bogъ`; quote it in a shell — zsh globs a bare `*`) scopes to the
-reconstruction shelves (P14-1) and the comparative sets headed by a
+reconstruction shelves (2026-07-12) and the comparative sets headed by a
 reconstruction (the ACD's, under `map`; `lang: "map-pro"` reaches them), whose entries also carry their descendant
 `reflexes` (bounded, attested-first, honest totals — this conversational
 surface stays capped by design; the CLI `nabu define --long` is the
-unbounded, grouped-by-language expansion, P14-11); proto headwords fold
+unbounded, grouped-by-language expansion, 2026-07-12); proto headwords fold
 to ASCII (§9: ʰ→h, ʷ→w), so `*gwhew-` reaches `*gʷʰew-`. `facets` (the
 CLI `define --facet` parity) narrows to entries the dictionary-entry facet
 surface tags — an object of facet name → pattern (`{"domain":
@@ -783,7 +783,7 @@ unless `include_restricted`. A word too common to rank (in more than
 
 ### `nabu_etym`
 
-The reconstruction walk (P14-1, architecture §12): give an attested lemma
+The reconstruction walk (2026-07-12, architecture §12): give an attested lemma
 (богъ, guþ) and get every reconstruction whose Wiktionary descendants name
 it — Proto-Slavic / PIE / Proto-Germanic (kaikki.org extracts, CC-BY-SA +
 GFDL) — each with the reflex that matched (`matched_via`), its cognates
@@ -797,19 +797,19 @@ reconstruction-headword lookup, so the proto form itself resolves —
 superscripted (`bʰewgʰ`) or pure ASCII (`bhewgh`, the §9 fold ʰ→h/ʷ→w),
 root hyphen optional; a leading asterisk (quote it in a shell — zsh globs a
 bare `*`) forces the direct lookup. A lemma with **no crosswalk path at
-all** falls back once more (P24-2) — to the same lookup `nabu_define` runs:
+all** falls back once more (2026-07-17) — to the same lookup `nabu_define` runs:
 a prose etymological article (Vasmer's Russian dictionary carries no reflex
 edges) still answers, returned as `dictionary_entries` (the `nabu_define`
 payload shape) plus an explanatory note; a genuine total miss enumerates
 the crosswalk's live shelves, derived from the catalog, never a hardcoded
 roll call. Cognate lists are bounded (attested
 first, 20 shown) with honest totals — this conversational surface stays
-capped by design; the CLI `nabu etym --long` (P14-11) prints everything,
+capped by design; the CLI `nabu etym --long` (2026-07-12) prints everything,
 grouped by language.
 
 ### `nabu_parallels`
 
-Passage-anchored intertext (P15-1, architecture §13): give one passage `urn`
+Passage-anchored intertext (2026-07-13, architecture §13): give one passage `urn`
 and get the passages that **quote or echo** it — reception discovery, the
 inverse of `nabu_align` (which renders one verse across its registered
 translation witnesses; this one *discovers* quotation across the whole corpus
@@ -854,7 +854,7 @@ provenance; this is the per-hit explanation).
 
 ### `nabu_cognates`
 
-Cognates in parallel (P15-3, design §6): verses of a registered alignment work
+Cognates in parallel (2026-07-13, design §6): verses of a registered alignment work
 where witnesses in **two or more languages** use reflexes of the **same
 reconstruction root** — the alignment hub crossed with the Wiktionary
 reconstruction crosswalk, a join no other tool holds both halves of. Gothic
@@ -879,7 +879,7 @@ where the lect registry places it) and the root its shelf by name
 
 ### `nabu_links`
 
-The links journal reader (P16-1/P16-2, design §7, architecture §15):
+The links journal reader (2026-07-13, design §7, architecture §15):
 batch-mined cross-reference edges touching a urn, grouped by kind
 (`parallel`, `formula`, `cognate`, and `reuse` — the KITAB import's
 upstream-computed pairwise Arabic text-reuse alignments, whose `detail`
@@ -903,7 +903,7 @@ stance applies to counterparts.
 
 ### `nabu_place`
 
-The place desk (P44-2's `nabu place`, exposed P44-3; **v2 P66-2**): one
+The place desk (`nabu place`, exposed 2026-07-25; **v2 2026-08-10**): one
 ancient place — resolved through the **local** Pleiades gazetteer dump or
 the derived multi-gazetteer place index — plus the library's holdings at
 that place, per source. `query` is a Pleiades numeric id, a
@@ -916,7 +916,7 @@ card carries the gazetteer facts (title, place types, attested time-period
 vocabulary, representative point — display only, no maps, no coordinate
 math), a `ref` (the namespaced identity), `holdings`: per-source counts of
 live documents whose parsers captured that upstream-asserted id from their
-headers (isicily, edh, iip, itant) — and `axis_holdings` (P66-2): the
+headers (isicily, edh, iip, itant) — and `axis_holdings` (2026-08-10): the
 SEPARATE `place_ref` lane — adapter-asserted refs plus the nabu-places
 registry's applied decisions, both spellings read through the one
 PlaceRefs reader, one count per document, labeled apart because the
@@ -930,15 +930,15 @@ century of its earliest upstream date, and `undated` apart (the command
 prints the same line under the card). Degradation is the CLI's exactly: with the dump absent on
 this box, a numeric id still counts holdings (fact-less card, honest note),
 and a name lookup returns a graceful state note with the sync hint — never an
-error. Since P45-6 lookups read the derived catalog place index (instant;
+error. Since 2026-07-25 lookups read the derived catalog place index (instant;
 derived at every pleiades sync/rebuild); the in-memory dump load (~3 s /
-~3.9 GB peak on the real 42k-place dump, paid per call and released — the
-P44-2 v1 cost) survives only as the fallback while the index is not yet
+~3.9 GB peak on the real 42k-place dump, paid per call and released —
+the first version's cost) survives only as the fallback while the index is not yet
 derived.
 
 ### `nabu_char`
 
-The sign/character desk card (P65's `nabu char`, exposed P68-3): ONE glyph
+The sign/character desk card (`nabu char`, exposed 2026-08-10): ONE glyph
 or sign identity in, the full held identity out — the payloads ARE the
 frozen `nabu char --json` contracts (one serializer each,
 `Query::SignCard.json_payload` / `Query::HieroCard.json_payload`). Dispatch
@@ -947,7 +947,7 @@ renderings included) or sign name / spelled value / list number (SAR ·
 szesz · idx — a trailing x reads as ₓ · MZL535 · bare 852 matched across
 every held list) serves the Oracc Sign List card — name, @aka, print-list
 concordances grouped by list, values by %lang with deprecation, CDLI
-meaning glosses, Wiktionary senses (the wiktionary-sux shelf, P68),
+meaning glosses, Wiktionary senses (the wiktionary-sux shelf, 2026-08-10),
 variant forms, form-of parent, fulltext corpus counts; an ambiguous value
 lists **all** candidate signs (each naming the matching list token via the
 present-only `via` key), never one silently. An **Egyptian hieroglyph**
@@ -1002,7 +1002,7 @@ Under `as` `any` these searches answer only when no other lens did.
 
 ### `nabu_signs`
 
-The cuneiform sign desk (P53-2's `nabu signs`, exposed the same phase): ATF
+The cuneiform sign desk (`nabu signs`, exposed 2026-07-30): ATF
 transliteration resolved token by token through the **local** Oracc Sign List
 (the osl feature module, `nabu sync osl`) into sign identities — value → sign
 name → Unicode codepoint(s). Give exactly one of `urn` (a passage or document
@@ -1401,7 +1401,7 @@ Coverage of the corpus, and the tool to call to interpret an empty search
 *before* concluding a text is unattested: per-source document/passage counts and
 last-sync recency, passage counts by language and by license class, index
 state, and what is excluded by default. Each source also carries its
-`description` when the owner's local-source dossier has one (P24-0,
+`description` when the owner's local-source dossier has one (2026-07-17,
 architecture §16) — a 1–3 sentence account of what the shelf holds, served
 by default because the library's own metadata is useful context for
 deciding where to search. `source` (a slug) answers that source's row alone, the CLI's `nabu status SOURCE`, without the census. The counts are read from
@@ -1422,7 +1422,7 @@ the registry's code — the same table every `lang` filter expands through —
 and `languages_stored` names, for each folded row, the stored codes it sums.
 
 The `sources` array defaults to this box's **enabled set** — the sources
-active in `local/config/profile.yml` (the instance enablement config, P44-r3b/P71) — plus
+active in `local/config/profile.yml` (the instance enablement config) — plus
 the owner's own shelves, matching what `nabu list` / `nabu status` show on the
 CLI. Grant-gated private-research sources (`availability: blocked`) that were
 never enabled do not appear. This is a visibility default, not a data gate:
@@ -1658,7 +1658,7 @@ and, in urn mode, the text's `license_class` beside its `source`. The
 
 The standing table: every CLI capability a conversational user would reach
 for, the MCP tool that answers it, and the honest status. Statuses: **parity**
-(same capability, pinned by a test on the MCP surface), **added P44-3** (gap
+(same capability, pinned by a test on the MCP surface), **added 2026-07-25** (gap
 found by this audit, fixed additively — no frozen payload key changed),
 **documented gap** (deliberately not exposed, with the reason). Frozen-contract
 rule: existing payload keys/shapes never change or disappear; additions are
@@ -1763,18 +1763,18 @@ table below is the capability-level history.
 
 | Capability | CLI surface | MCP tool | Status |
 | --- | --- | --- | --- |
-| Term-less browse: whole document by urn | `nabu show <document-urn>` | `nabu_show` (document shape, bounded) | parity (pinned P8-1) |
-| Term-less browse: range slice | `nabu show <doc>:1.1-1.10` | `nabu_show` (range shape) | parity (pinned P8-1) |
-| Term-less browse: citation-prefix listing | `nabu show <doc>:Y.19.1` (shortened urn, P44) | `nabu_show` — the same `Query::Show` prefix walk, range shape, boundary-exact | parity (pinned P44-3) |
+| Term-less browse: whole document by urn | `nabu show <document-urn>` | `nabu_show` (document shape, bounded) | parity (pinned 2026-07-08) |
+| Term-less browse: range slice | `nabu show <doc>:1.1-1.10` | `nabu_show` (range shape) | parity (pinned 2026-07-08) |
+| Term-less browse: citation-prefix listing | `nabu show <doc>:Y.19.1` (shortened urn, 2026-07-25) | `nabu_show` — the same `Query::Show` prefix walk, range shape, boundary-exact | parity (pinned 2026-07-25) |
 | Term-less browse: a source's documents, the authors, the works | `nabu list SOURCE --documents`, `nabu list [SOURCE] --authors/--works [--author NAME]` | `nabu_list` — the same `Query::List#documents` and `Query::Browse`, paged by `limit`/`offset` with the exact `total` | **added 2026-12-27** (pinned both sides); a dictionary's entries in order (`--entries`) added 2026-12-29 (`browse: "entries"`) |
 | Random sampling | `nabu show --random [--source] [--lang]` | — | documented gap: the sampler is the owner's sync-time eyeball ritual, not a citation-anchored lookup; exposing it would also mean relaxing `nabu_show`'s frozen required-`urn` input contract |
-| Owner notes on a urn / dictionary entry | `nabu note --list`, `show`/`define` note lines | `nabu_show` / `nabu_define` — `notes` lane served by default, withheld with a withheld target | parity (pinned P24-1) |
-| Guarded (research_private) library pages | CLI shows everything (owner surface) | default-excluded everywhere, per-call `include_restricted` opt-in; open-override pages served | parity-by-design (pinned P13-11/P41) — the never-leak stance is the surface's contract, not a missing feature |
-| Links kinds parallel/formula/cognate | `nabu links <urn>` | `nabu_links` | parity (pinned P16-1/2) |
-| Links kind `reuse` (KITAB) with offset detail | `nabu links <urn>` | `nabu_links` — the kind vocabulary is open; reuse edges flow through with verbatim detail | parity (pinned P44-3) |
-| Credit lines (`sources.credit`, migration 020) | `show`/`search` credit line | `nabu_show` / `nabu_search` — additive `credit` key, only when the source carries one | parity (verified; pinned P43-2) |
-| The place desk | `nabu place NAME\|ID` (P44-2) | `nabu_place` | **added P44-3** — new tool, read-only, `Query::Place` unchanged; dump-absent degradation mirrors the CLI (id counts holdings, name lookup notes the sync hint) |
-| Findspot line | `nabu show` findspot (P44-2) | `nabu_show` — additive `findspot` key when the captured id resolves through the dump; carries the Pleiades `attribution` envelope since the 2026-10-22 bump | **added P44-3** (pinned, incl. the dump-absent byte-identical case; attribution pinned 2026-10-22) |
+| Owner notes on a urn / dictionary entry | `nabu note --list`, `show`/`define` note lines | `nabu_show` / `nabu_define` — `notes` lane served by default, withheld with a withheld target | parity (pinned 2026-07-17) |
+| Guarded (research_private) library pages | CLI shows everything (owner surface) | default-excluded everywhere, per-call `include_restricted` opt-in; open-override pages served | parity-by-design (pinned 2026-07-11/2026-07-23) — the never-leak stance is the surface's contract, not a missing feature |
+| Links kinds parallel/formula/cognate | `nabu links <urn>` | `nabu_links` | parity (pinned 2026-07-13) |
+| Links kind `reuse` (KITAB) with offset detail | `nabu links <urn>` | `nabu_links` — the kind vocabulary is open; reuse edges flow through with verbatim detail | parity (pinned 2026-07-25) |
+| Credit lines (`sources.credit`, migration 020) | `show`/`search` credit line | `nabu_show` / `nabu_search` — additive `credit` key, only when the source carries one | parity (verified; pinned 2026-07-24) |
+| The place desk | `nabu place NAME\|ID` (2026-07-25) | `nabu_place` | **added 2026-07-25** — new tool, read-only, `Query::Place` unchanged; dump-absent degradation mirrors the CLI (id counts holdings, name lookup notes the sync hint) |
+| Findspot line | `nabu show` findspot (2026-07-25) | `nabu_show` — additive `findspot` key when the captured id resolves through the dump; carries the Pleiades `attribution` envelope since the 2026-10-22 bump | **added 2026-07-25** (pinned, incl. the dump-absent byte-identical case; attribution pinned 2026-10-22) |
 | Fragment search | `search --fuzzy` | `nabu_search` `fuzzy: true` — `Query::Fuzzy`, the CLI's composition set (minus the CLI-only `--loans`; `source`/`axis` since 2026-11-10) | **added 2026-10-22** (pinned) |
 | Annotation-held translations search | `search --translations` | `nabu_search` `translations: true` — `Query::TranslationSearch`, lang/license/source/axis/limit | **added 2026-10-22** (pinned) |
 | Declared annotation-layer search | `search --annotations` (`Query::AnnotationSearch` — the `Nabu::AnnotationKeys` layers: standardized/regularized spellings, margin notes, footnotes, editors' notes) | `nabu_search` `annotations: true` — `Query::AnnotationSearch`, lang/license/source/axis/limit | **added 2026-11-07** (pinned) |
@@ -1792,33 +1792,33 @@ table below is the capability-level history.
 | Attestations per sense, dated, with coverage | `nabu define --senses` (alias `--attest`; `--long`: every passage) | `nabu_define` `attest: true`; `nabu_show` of an entry urn — `attestations`, the same `Query::SenseAttestations` | **added 2026-12-28** (pinned) |
 | Lookup by meaning | `nabu define --meaning WORD [--lang L]` | `nabu_define` `meaning` (+ `lang`) — the same `Query::MeaningLookup`, headwords only, restricted shelves held out unless `include_restricted` | **added 2026-12-21** (pinned) |
 | Token roots on a shown Quranic passage | `nabu show URN --roots` | — (a `nabu_show` flag would be a further schema bump; the stored tokens already carry `root`, and `nabu_define` `root` answers each) | **documented gap** — MCP exposure pending |
-| Meter line | `nabu show` meter (P44-6/7 enrichments) | `nabu_show` — additive `meter` key on scanned passages | **added P44-3** (pinned) |
-| Sign-coverage graded search (`search --signset "ŠEŠ, AK" --max-foreign N`, P77-r16) | CLI only | no `nabu_search` parameter yet | **documented gap** — MCP exposure pending |
-| The Han character card (`nabu char 棄 --json`, contract frozen P72-2; reading lane P77-r15) and the qualifiers (`--as`) | `nabu char` | `nabu_char` — the Han card under `kind: "han"`, the reading list under `kind: "han-reading"`, `as` the same words as `--as`, every answering lens under `groups` (one dispatch, `Query::SignLookup`); the sign searches (`--as component`, `sense`, the five Han readings by language) under `kind: "sign-search"` | parity |
+| Meter line | `nabu show` meter (the metrical enrichments) | `nabu_show` — additive `meter` key on scanned passages | **added 2026-07-25** (pinned) |
+| Sign-coverage graded search (`search --signset "ŠEŠ, AK" --max-foreign N`, 2026-08-18) | CLI only | no `nabu_search` parameter yet | **documented gap** — MCP exposure pending |
+| The Han character card (`nabu char 棄 --json`, contract frozen 2026-08-11; reading lane 2026-08-18) and the qualifiers (`--as`) | `nabu char` | `nabu_char` — the Han card under `kind: "han"`, the reading list under `kind: "han-reading"`, `as` the same words as `--as`, every answering lens under `groups` (one dispatch, `Query::SignLookup`); the sign searches (`--as component`, `sense`, the five Han readings by language) under `kind: "sign-search"` | parity |
 | Reading→character reverse lane (`nabu char wen`) | `nabu char` | `nabu_char` — the reading list under `kind: "han-reading"` (the row above) | parity |
-| Meter search facet | `search --meter CODE [--meter-pattern PATTERN]` (P45-5) | `nabu_search` `meter`/`meter_pattern` — text mode only, refusal parity with lemma/near; the honesty note (source layer named, empty layer explained) rides the free-text `note` | **added P45-5** (pinned; no frozen payload key changed) |
-| Tibetan word-grain search | `search --words` (P54-4) | `nabu_search` `words` — text mode only, refusal parity with lemma/near; present-only `word_grain` key when the filter ran, present-only `word_grain_note` when it degraded (non-Tibetan query / nabu-data not synced) | **added P54-4** (pinned; additive keys only, flag-off byte-identical) |
-| `--lang` on search/concordance | `search`/`concord` `--lang` | `nabu_search` / `nabu_concord` `lang` | parity (pinned P8) |
+| Meter search facet | `search --meter CODE [--meter-pattern PATTERN]` (2026-07-25) | `nabu_search` `meter`/`meter_pattern` — text mode only, refusal parity with lemma/near; the honesty note (source layer named, empty layer explained) rides the free-text `note` | **added 2026-07-25** (pinned; no frozen payload key changed) |
+| Tibetan word-grain search | `search --words` (2026-07-31) | `nabu_search` `words` — text mode only, refusal parity with lemma/near; present-only `word_grain` key when the filter ran, present-only `word_grain_note` when it degraded (non-Tibetan query / nabu-data not synced) | **added 2026-07-31** (pinned; additive keys only, flag-off byte-identical) |
+| `--lang` on search/concordance | `search`/`concord` `--lang` | `nabu_search` / `nabu_concord` `lang` | parity (pinned 2026-07-08) |
 | The concordance's total, sort, sample, filters and taking away | `concord --sort --sample --seed --out --format` and the document filters (`--from/--to/--century/--date-basis/--place/--kind/--type/--facet/--lect/--script/--loans`) | `nabu_concord` `total`/`total_bounded`, `sort`, `sample`/`seed`, `format` → `export`, `manifest`, and the filter arguments nabu_search declares (no `loans`/`type`: nabu_search has neither) | **added 2026-12-23** (pinned both sides) |
 | Source / axis scoping | `search --source SLUG`, `search --axis NAME[,NAME…]` (every search path; `nabu sense --source`) | `nabu_search` `source` / `axis` — the same `Query::SourceScope` resolution and refusals (unknown slug/axis → `isError` naming the valid set), threaded into text, lemma, `near`, and the fuzzy/translations/annotations/gloss lanes; the sense lane takes `source` only (the CLI's `nabu sense` has no `--axis`); refused with `similar_to` (the CLI's `--similar` composes with `--lang`/`--limit` only and refuses every other filter by name). `concord --source`/`--axis` and `nabu_concord` `source`/`axis` (2026-12-23) ride the same resolution | **added 2026-11-10** (pinned; concord 2026-12-23) |
 | Index tier | `search --tier core\|print\|all` (plain text search; core by default; `--source` reads its own tier; refused on the other lanes) | `nabu_search` `tier` (same values, default core) — the same `Query::TierScope` resolution; the record gains a present-only `tier` key and the note names the tier searched, "no matches in …", and the one-line pointer when the other tier also matches; refused on the other lanes | **added 2026-12-27** (pinned) |
 | Unknown arguments | Thor rejects an undeclared option | every tool refuses an argument its schema does not declare — one server-side check in `Tools#call` keyed off the schema's `properties`, an `isError` naming the unknown argument(s) and the valid ones (MCP transports do not enforce `additionalProperties`) | **added 2026-11-10** (pinned per tool) |
-| `--lang`/`langs` on intertext/cognates | `parallels --lang`, `cognates --langs` | `nabu_parallels` `lang`, `nabu_cognates` `langs` | parity (pinned P15) |
-| Shelf-language scoping | `define --lang`, `etym --lang` | `nabu_define` / `nabu_etym` `lang` (define's enum live-derived) | parity (pinned P35-6) |
-| `list SOURCE --lang` implying the mode (P44-r1) | `nabu list` | — | documented gap (subsumed by the list gap above; the filters themselves exist on every MCP tool that lists passages) |
-| Refusal parity | near × morph refused; morph without lemma refused; sort outside a lemma page refused (date/place × lemma/near composes since the 2026-12-23 bump) | same refusals, as `isError` the model can self-correct | parity (pinned P13-6/P14-8/P15-2; 2026-12-23) |
+| `--lang`/`langs` on intertext/cognates | `parallels --lang`, `cognates --langs` | `nabu_parallels` `lang`, `nabu_cognates` `langs` | parity (pinned 2026-07-13) |
+| Shelf-language scoping | `define --lang`, `etym --lang` | `nabu_define` / `nabu_etym` `lang` (define's enum live-derived) | parity (pinned 2026-07-20) |
+| `list SOURCE --lang` implying the mode (2026-07-25) | `nabu list` | — | documented gap (subsumed by the list gap above; the filters themselves exist on every MCP tool that lists passages) |
+| Refusal parity | near × morph refused; morph without lemma refused; sort outside a lemma page refused (date/place × lemma/near composes since the 2026-12-23 bump) | same refusals, as `isError` the model can self-correct | parity (pinned 2026-07-11/2026-07-12/2026-07-13; 2026-12-23) |
 | Lemma date order | `search --lemma FORM --sort date`, `lemma FORM --earliest N` | `nabu_search` `lemma` + `sort: "date"` — present-only `date` per match, the undated count and the silver caution in the `note` | **added 2026-12-23** (pinned) |
-| Availability semantics after the `wired:` rename (P44-r4) | registry `wired:` drives `list`/`status` visibility | `nabu_status` — sources default to the enabled set; the frozen payload key stays **`enabled`**, mirroring `wired`; no payload byte changed | parity (pinned P44-3: `enabled` key asserted, `"wired"` asserted absent) |
-| The sign desk | `nabu signs URN\|TEXT [--lang] [--dialect etcsl] [--json]` (P53-2) | `nabu_signs` — the same `Query::Signs`, the payload IS the CLI's frozen `--json` contract (one serializer); bounded lines with an honest note; lane-off (no canonical/osl) answers the sync-hint note like the CLI's refusal | **added P53-2** — new tool, read-only; urn mode passes the restricted-exclusion gate |
+| Availability semantics after the `wired:` rename (2026-07-25) | registry `wired:` drives `list`/`status` visibility | `nabu_status` — sources default to the enabled set; the frozen payload key stays **`enabled`**, mirroring `wired`; no payload byte changed | parity (pinned 2026-07-25: `enabled` key asserted, `"wired"` asserted absent) |
+| The sign desk | `nabu signs URN\|TEXT [--lang] [--dialect etcsl] [--json]` (2026-07-30) | `nabu_signs` — the same `Query::Signs`, the payload IS the CLI's frozen `--json` contract (one serializer); bounded lines with an honest note; lane-off (no canonical/osl) answers the sync-hint note like the CLI's refusal | **added 2026-07-30** — new tool, read-only; urn mode passes the restricted-exclusion gate |
 | Passages naming a person | `nabu entity NAME [--also NAME …] [--source] [--limit]` (the marked, lemma and form lanes; 2026-12-23) | `nabu_entity` — the same `Query::NameForms`; restricted classes withheld and counted; keys, substrings and `--type` stay CLI-only (the marked-name desk) | **added 2026-12-23** (pinned both sides) |
-| The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
+| The reference normalizer | `nabu clarify QUERY [--limit]` (2026-10-22; the local desk shows restricted material too) | `nabu_clarify` — `Query::Clarify` over the catalog urn indexes + the fulltext clarify lane | parity (MCP 2026-10-20, CLI 2026-10-22; pinned both sides) |
 | The lemma card with rates per million words | `nabu lemma FORM [--lang CODE]` (per-century and per-stage counts, rates and denominators) | `nabu_lemma` — the same `Query::LemmaProfile`, rows carry `words` + `per_million`; `--earliest` is the tool's `earliest` (also `nabu_search` `lemma` + `sort: "date"`); spellings, dictionaries and a form's lemma beside the card | **added 2026-12-23** — new tool, read-only, aggregate counts only (pinned both sides); **2026-12-27** — `earliest`, `forms`, `dictionaries`, `form_of` for the lemma page |
 | A lemma's collocates | `nabu collocates LEMMA --lang CODE [--with LEMMA] [--tier] [--min] [--limit] [--window N \| --left N --right N] [--words [--measure logdice\|ll\|mi] [--source] [--from] [--to] [--century] [--exact] [--seed]]` (2026-12-26; the window, word forms and measures 2026-12-28) | `nabu_collocates` — the same `Query::Collocates`; `with` lists the passages holding both, restricted classes left out unless `include_restricted` | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` ranks the same rows) |
 | A frequency list of words or lemmas | `nabu freq [URN] [--lang CODE] [--source SLUG] [--lemma] [--century N] [--tier] [--limit]` (2026-12-28) | `nabu_freq` — the same `Query::WordFreq` | **added 2026-12-28** — new tool, read-only; the command prints the tool's record |
 | Keywords of one subcorpus against another | `nabu keywords --lang CODE [--century N] [--source SLUG] --against N [--against-lang CODE] [--against-source SLUG] [--min-ratio] [--all-words]` (2026-12-26) | `nabu_keywords` — the same `Query::Keywords`; `reading` states every rule | **added 2026-12-26** — new tool, read-only (pinned both sides, the record's `command` lists the same rows) |
-| Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP P137, CLI 2026-10-22; pinned both sides) |
-| Tibetan word-segmented rendering | `nabu show <urn> --segmented` (P54-2) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added P54-2** (pinned, incl. the flag-off byte-identical case) |
-| Lect (nabu-lects) search filter | `search --lect LECT-ID` (P57-4) | `nabu_search` `lect` — query, lemma and near (since 2026-12-23); resolution-level filter (Nabu::Lects, prefix semantics), errors naming the module when nabu-lects is not synced | **added P57-4** (pinned; no frozen payload key changed) |
+| Parallels score decomposition | `nabu parallels URN --explain [--long]` (2026-10-22: shared rows printed, zero rows counted by status, listed with `--long`) | `nabu_parallels` `explain: true` — `Query::ParallelsExplain` | parity (MCP 2026-10-20, CLI 2026-10-22; pinned both sides) |
+| Tibetan word-segmented rendering | `nabu show <urn> --segmented` (2026-07-31) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added 2026-07-31** (pinned, incl. the flag-off byte-identical case) |
+| Lect (nabu-lects) search filter | `search --lect LECT-ID` (2026-08-04) | `nabu_search` `lect` — query, lemma and near (since 2026-12-23); resolution-level filter (Nabu::Lects, prefix semantics), errors naming the module when nabu-lects is not synced | **added 2026-08-04** (pinned; no frozen payload key changed) |
 | Facet filters by name | `search --facet NAME=PATTERN`, `define --facet NAME=PATTERN` (repeatable, AND) | `nabu_search` / `nabu_define` `facets` — an object of name → pattern; search: query, lemma and near (since 2026-12-23), composes with `kind` | **added** (pinned; additive param, no payload key changed) |
 | One word through its stages | `define` "the same word in its other stages" section (2026-12-23) | `nabu_define` present-only `stages` — the same `Query::WordStages` join, restricted classes held out unless `include_restricted`; left out under `dictionary` like the CLI | **added 2026-12-23** (additive key, pinned both sides) |
 | Entry facets / etymon ascent on the card | `define` "facets:" and "etymon:" lines, `etym` "etymon:" line | not served — `nabu_define` / `nabu_etym` payloads unchanged | **documented gap** — a payload key would change the frozen shape |
