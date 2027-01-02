@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "sequel"
+require_relative "store/fold_version"
 
 module Nabu
   # Persistence boundary for the derived catalog (architecture §5). Owns the
@@ -217,6 +218,7 @@ module Nabu
       db = Sequel.connect(sqlite_url(url), **opts)
       if (db.database_type == :sqlite) && !readonly
         db.run("PRAGMA page_size = #{Integer(page_size)}") # fresh files only (class doc)
+        FoldVersion.stamp_fresh!(db) # after page_size (the stamp writes page 1): a new file records its fold
         write_ahead_log!(db)
         rebuild_pragmas!(db) if rebuild
       end
@@ -442,6 +444,7 @@ module Nabu
                                            after_connect: with_live_pragmas(attach))
       if (db.database_type == :sqlite) && !readonly
         db.run("PRAGMA page_size = #{PAGE_SIZE}") # fresh files only (class doc)
+        FoldVersion.stamp_fresh!(db) # after page_size (the stamp writes page 1): a new index records its fold
         write_ahead_log!(db)
         db.run("PRAGMA synchronous = NORMAL")
         rebuild_pragmas!(db) if rebuild

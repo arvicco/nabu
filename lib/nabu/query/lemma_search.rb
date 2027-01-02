@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../store/fold_version"
+
 require "json"
 
 require_relative "../lemma_keys"
@@ -1406,3 +1408,8 @@ module Nabu
 end
 
 require_relative "lemma_search_early"
+
+# Every public reader method folds as the store it reads was built
+# (Store::FoldVersion: the old rules on a library the rebuild has not
+# rewritten yet). Prepended last, over the finished class.
+Nabu::Query::LemmaSearch.prepend(Nabu::Store::FoldVersion.scope(:@fulltext))

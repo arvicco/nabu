@@ -3,7 +3,8 @@
 #
 # The clone's layout sits one level down in TamilLexiconDictionary/ (the
 # copier's README.md is at the repository root). Every file is whole and
-# byte-verbatim; the trim is the choice of ten of the 107,450 entry files,
+# byte-verbatim; the trim is the choice of ten of the 107,450 entry files
+# (and, in fold-pair/, the two the search fold once merged),
 # so adapter_test is null.
 source: madras-lexicon
 adapter_test:
@@ -53,3 +54,11 @@ files:
     url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%B0%E0%AE%9C%E0%AE%B8%E0%AF%8D
     whole: true
     trim: none
+  - path: fold-pair/docs/நீதி
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%A8%E0%AF%80%E0%AE%A4%E0%AE%BF
+    whole: true
+    trim: none (the search-fold collision pair)
+  - path: fold-pair/docs/நதி
+    url: https://raw.githubusercontent.com/ThaniThamizhAkarathiKalanjiyam/TamilLexiconDictionary/00ad68c4a2f9cea3011ade8c471925d29fc04b0c/docs/%E0%AE%A8%E0%AE%A4%E0%AE%BF
+    whole: true
+    trim: none (the search-fold collision pair)

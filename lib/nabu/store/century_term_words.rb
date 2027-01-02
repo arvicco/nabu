@@ -381,7 +381,7 @@ module Nabu
       # tokens) are left out.
       def sample_terms(catalog, _fulltext_path, floor:, sample_step:)
         catalog.run("CREATE VIRTUAL TABLE temp.#{SAMPLE_TABLE} USING fts5(t, content = '', " \
-                    "tokenize = '#{Fts5Tokens::MAIN_TOKENIZE}')")
+                    "tokenize = #{Fts5Tokens.quoted(Fts5Tokens.main_tokenize)})")
         catalog.run("CREATE VIRTUAL TABLE temp.#{SAMPLE_VOCAB} USING fts5vocab(temp, #{SAMPLE_TABLE}, row)")
         top = catalog[:passages].max(:id).to_i
         (sample_step..top).step(sample_step).each_slice(SAMPLE_SLICE) do |ids|

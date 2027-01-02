@@ -39,6 +39,62 @@ module Nabu
       raise EncodingError, "input is not valid UTF-8: #{str.b.inspect} (#{e.message})"
     end
 
+    # == The fold version — the query folds the way its store was built
+    #
+    # The fold rules changed (version 2: the Brahmic marks kept, the
+    # Quechua kept letters, the index tokenizer counting marks as word
+    # characters). A library is folded once, when it is built: its index
+    # forms, dictionary and lemma keys and full-text tokenizer all carry
+    # the rules of the build that wrote them, and until a full rebuild
+    # rewrites them the OLD rules must fold every query that reads them —
+    # and every row a sync writes into them — or a word found before the
+    # change would be missed. So the rules are versioned: each store
+    # records the version it was built with (Store::FoldVersion, the
+    # database file's user_version; a store without the record is version
+    # 1), the library openers adopt it for the process (.fold_version=),
+    # and a reader may scope a version to a block (.with_fold_version).
+    # Version 1 is kept as a frozen copy (.legacy_fold?): the plain \p{Mn}
+    # strip, no kept letters, the old tokenizer. Outside any store (a bare
+    # call) the current version folds. Bump FOLD_VERSION with every change
+    # to the fold rules that moves an index form, and keep the rules of the
+    # version before it behind .legacy_fold? until no store holds it.
+    # const: the fold rules' version (a code fact, not a census)
+    FOLD_VERSION = 2
+    # const: the version a store without a recorded version was built with
+    LEGACY_FOLD_VERSION = 1
+    @fold_version = FOLD_VERSION
+
+    # The fold version in effect: a block's scope (.with_fold_version),
+    # else the process's (.fold_version=), else FOLD_VERSION.
+    def self.fold_version = Thread.current[:nabu_fold_version] || @fold_version
+
+    # Set the process's fold version (the library openers, from the store
+    # they open: Store::FoldVersion.adopt!).
+    def self.fold_version=(version)
+      @fold_version = checked_fold_version(version)
+    end
+
+    # Run the block under fold +version+ (this thread only), restoring the
+    # previous scope after.
+    def self.with_fold_version(version)
+      previous = Thread.current[:nabu_fold_version]
+      Thread.current[:nabu_fold_version] = checked_fold_version(version)
+      yield
+    ensure
+      Thread.current[:nabu_fold_version] = previous
+    end
+
+    # True when the legacy (version 1) rules are in effect.
+    def self.legacy_fold? = fold_version < FOLD_VERSION
+
+    def self.checked_fold_version(version)
+      return version if version.is_a?(Integer) && version.between?(LEGACY_FOLD_VERSION, FOLD_VERSION)
+
+      raise ArgumentError,
+            "unknown fold version #{version.inspect} (this code folds #{LEGACY_FOLD_VERSION}..#{FOLD_VERSION})"
+    end
+    private_class_method :checked_fold_version
+
     # The Brahmic scripts (the abugidas descended from Brahmi, South and
     # Southeast Asia, Tibet and the Indonesian islands), whose nonspacing
     # marks are letters — see .fold_diacritics. The whole family is listed,
@@ -88,8 +144,12 @@ module Nabu
     # perispomeni/breathings/iota-subscript are never removed). Our corpus is
     # stored NFC, so the tokenizer alone cannot deliver Greek diacritic-insensitive
     # search. Folding application-side is the reliable mechanism.
+    #
+    # Under the LEGACY fold version (see FOLD_VERSION) the strip takes every
+    # \p{Mn}, as it did before the exception.
     def self.fold_diacritics(str)
-      nfc(str).unicode_normalize(:nfd).gsub(STRIPPED_MARK, "").unicode_normalize(:nfc)
+      mark = legacy_fold? ? /\p{Mn}/ : STRIPPED_MARK
+      nfc(str).unicode_normalize(:nfd).gsub(mark, "").unicode_normalize(:nfc)
     end
 
     # The mark strip without the Brahmic exception: every \p{Mn} dropped.
@@ -627,7 +687,7 @@ module Nabu
       neutralizer = SCRIPT_NEUTRALIZATIONS[subtag]
       folded = if neutralizer
                  fold_all_marks(neutralizer.call(nfc(text).downcase).first)
-               elsif KEPT_LETTERS.key?(subtag)
+               elsif kept_letters(subtag).any?
                  kept_fold(nfc(text), subtag)
                else
                  generic_fold(nfc(text))
@@ -663,7 +723,7 @@ module Nabu
     # The characters the generic fold may change: ASCII capitals and every
     # non-ASCII character.
     FOLDABLE = /[A-Z]|[^\x00-\x7F]/
-    @generic_pieces = {}
+    @generic_pieces = Hash.new { |pieces, version| pieces[version] = {} }
 
     # fold_diacritics(src.downcase) for an NFC string +src+, read through
     # the per-character table.
@@ -676,14 +736,18 @@ module Nabu
 
     # One character's generic fold, computed once per process.
     def self.generic_piece(char)
-      @generic_pieces[char] ||= fold_diacritics(char.downcase)
+      @generic_pieces[fold_version][char] ||= fold_diacritics(char.downcase)
     end
+
+    # The kept letters of +subtag+ under the fold version in effect ({}
+    # under the legacy rules, which kept none).
+    def self.kept_letters(subtag) = legacy_fold? ? {} : KEPT_LETTERS.fetch(subtag, {})
 
     # The generic fold of the NFC string +src+ with the KEPT_LETTERS of
     # +subtag+ passed by: the text between them folded generically, each
     # kept letter (either case) written as its index letter.
     def self.kept_fold(src, subtag)
-      letters = KEPT_LETTERS.fetch(subtag)
+      letters = kept_letters(subtag)
       kept = letters.keys.join
       src.split(/([#{kept}#{kept.upcase}])/).map do |part|
         letters.fetch(part.downcase) { generic_fold(part) }
@@ -696,7 +760,7 @@ module Nabu
     # everything else takes the generic mark strip. +char+ is already
     # downcased.
     def self.mark_fold(char, subtag)
-      index_letter = KEPT_LETTERS[subtag]&.[](char)
+      index_letter = kept_letters(subtag)[char]
       return index_letter if index_letter
 
       SCRIPT_NEUTRALIZATIONS.key?(subtag) ? fold_all_marks(char) : fold_diacritics(char)
@@ -707,7 +771,7 @@ module Nabu
     # A search confined to such a language drops the fold variants that
     # lost them (Query::Search).
     def self.kept_index_letters(query, language:)
-      letters = KEPT_LETTERS.fetch(primary_subtag(language), {})
+      letters = kept_letters(primary_subtag(language))
       typed = nfc(query.to_s).downcase
       letters.filter_map { |letter, index_letter| index_letter if typed.include?(letter) }
     end
@@ -844,7 +908,7 @@ module Nabu
         neutralize = in_lang || QUERY_NEUTRALIZATION_SCRIPTS.fetch(key, []).include?(script)
         in_scope = in_lang || QUERY_FOLD_SCRIPTS.fetch(key, []).include?(script)
         folded = if neutralize then neutralized(src, key, generic)
-                 elsif in_scope && KEPT_LETTERS.key?(key) then kept_fold(src, key)
+                 elsif in_scope && kept_letters(key).any? then kept_fold(src, key)
                  else generic
                  end
         extra = (LANGUAGE_FOLDS[key] if in_scope)

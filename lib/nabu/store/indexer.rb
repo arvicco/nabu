@@ -5,6 +5,8 @@ require "json"
 require_relative "../normalize"
 require_relative "../lemma_keys"
 require_relative "../eta"
+require_relative "fts5_tokens"
+require_relative "fold_version"
 
 module Nabu
   module Store
@@ -647,16 +649,27 @@ module Nabu
       # Same arrival contract as the columns above: the shape appears at
       # the next FULL rebuild; a legacy contentful file keeps taking syncs
       # in its own shape, payload columns populated, until then.
-      CREATE_TABLE = <<~SQL
-        CREATE VIRTUAL TABLE passages_fts USING fts5(
+      #
+      # The tokenizer is the fold version's (Fts5Tokens.tokenize_for): from
+      # fold version 2 every combining mark is a word character, so a
+      # Brahmic word (its vowel signs and virama kept by the fold) is one
+      # token, not cut at each sign. An index keeps the tokenizer it was
+      # created with: .create_table_sql gives the DDL of the index file's
+      # own fold version, so an index rebuilt inside an old-version file
+      # (an index-only rebuild, an incremental) keeps the old tokenizer,
+      # and the query — tokenized by the table itself at MATCH — follows.
+      CREATE_TABLE_TEMPLATE = <<~SQL
+        CREATE VIRTUAL TABLE %<table>s USING fts5(
           text_normalized,
           language,
           source,
           content = '',
           contentless_delete = 1,
-          tokenize = 'unicode61 remove_diacritics 2'
+          tokenize = %<tokenize>s
         )
       SQL
+      CREATE_TABLE = format(CREATE_TABLE_TEMPLATE, table: "passages_fts",
+                                                   tokenize: Fts5Tokens.quoted(Fts5Tokens::MAIN_TOKENIZE))
 
       # The language sentinel-token prefix (CREATE_TABLE note): a leading
       # digit guarantees no natural-language token ever collides.
@@ -700,6 +713,13 @@ module Nabu
 
       # The lane DDL for +schema+ (the attached lane schema at a build; any
       # schema name SQLite knows).
+      # passages_fts's DDL (or +table+'s, the shadow build's) for the fold
+      # version +fulltext+ records (Store::FoldVersion).
+      def create_table_sql(fulltext, table: TABLE)
+        tokenize = Fts5Tokens.tokenize_for(FoldVersion.of(fulltext))
+        format(CREATE_TABLE_TEMPLATE, table: table, tokenize: Fts5Tokens.quoted(tokenize))
+      end
+
       def create_trigram_sql(schema) = format(CREATE_TRIGRAM_TABLE, schema: schema)
       def create_cjk_sql(schema) = format(CREATE_CJK_TABLE, schema: schema)
 
@@ -758,7 +778,11 @@ module Nabu
         fulltext.drop_table?(SHADOW_TABLE) # a killed shadow build's orphan
         StaleAggregates.drop!(fulltext) # every aggregate is fresh by construction
         fulltext.drop_table?(CENSUS_BASELINES_TABLE)
-        fulltext.run(CREATE_TABLE)
+        # The index is derived from the catalog's index forms, so it takes
+        # the catalog's fold version (Store::FoldVersion) — a lost index
+        # re-created beside an old catalog stays old with it.
+        FoldVersion.record!(fulltext, FoldVersion.of(catalog))
+        fulltext.run(create_table_sql(fulltext))
         create_row_shas_table(fulltext, indexed: false)
         create_lemma_table(fulltext)
         create_char_postings_table(fulltext)

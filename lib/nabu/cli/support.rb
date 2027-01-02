@@ -17,7 +17,8 @@ module Nabu
         return nil unless File.exist?(config.fulltext_path)
 
         db = Nabu::Store.connect_fulltext(config.fulltext_path)
-        return db if db.table_exists?(Nabu::Store::Indexer::TABLE)
+        # the query folds the way the index it reads was built (Store::FoldVersion)
+        return Nabu::Store::FoldVersion.adopt!(db) if db.table_exists?(Nabu::Store::Indexer::TABLE)
 
         db.disconnect
         nil
@@ -64,7 +65,7 @@ module Nabu
 
         db = Nabu::Store.connect(config.catalog_path)
         Nabu::Store.setup!(db)
-        db
+        Nabu::Store::FoldVersion.adopt!(db) # fold as the catalog was built (Store::FoldVersion)
       end
 
       # Open the catalog for writing, creating + migrating it if this is the
@@ -78,7 +79,9 @@ module Nabu
         db = Nabu::Store.connect_catalog(config.catalog_path) # a bare clone's first catalog: the catalog page size
         Nabu::Store.migrate!(db)
         Nabu::Store.setup!(db)
-        db
+        # a sync writes its rows in the fold the catalog was built with
+        # (Store::FoldVersion): a new catalog the current one
+        Nabu::Store::FoldVersion.adopt!(db)
       end
 
       # Open the history ledger for reading; nil when absent (fresh machine —

@@ -341,7 +341,7 @@ module Nabu
       # 12 MB, took 2.2 s read back whole).
       def tokenized(texts, terms)
         db = Store.connect("sqlite::memory:")
-        db.run("CREATE VIRTUAL TABLE tok USING fts5(t, tokenize = '#{Store::Fts5Tokens::MAIN_TOKENIZE}')")
+        db.run("CREATE VIRTUAL TABLE tok USING fts5(t, tokenize = #{Store::Fts5Tokens.quoted(Store::Fts5Tokens.main_tokenize)})")
         db.run("CREATE VIRTUAL TABLE tok_instance USING fts5vocab(tok, 'instance')")
         db.transaction do
           texts.each_slice(Store::Fts5Tokens::BATCH).with_index do |slice, round|

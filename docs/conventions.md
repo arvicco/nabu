@@ -516,13 +516,39 @@ vowel signs or virama no longer reaches the marked spelling (நதி does not
 find நீதி). The kana voicing marks (U+3099/U+309A, Script Inherited) stay
 stripped: classical kana writes no voicing marks, so か finds が.
 
-The index's tokenizer (`unicode61`, default categories `L* N* Co`) counts
-every combining mark, spacing or not, as a word break, so inside the
-full-text index a Brahmic word is still cut at its vowel signs (நீதி is
-indexed as the two pieces ந த); the same cut on the query side keeps the
-match, and the headword keys of the dictionaries, compared whole, are exact.
-Treating marks as word characters is a tokenizer change (`categories 'L* N*
-Co M*'`), made only with a full index rebuild.
+The index's tokenizer counted every combining mark, spacing or not, as a
+word break (`unicode61`, default categories `L* N* Co`): a Brahmic word was
+cut at each vowel sign (நீதி indexed as the two pieces ந த). It now counts
+them as word characters (`categories 'L* N* Co M*'`,
+`Store::Fts5Tokens::MAIN_TOKENIZE`), so a Brahmic word is one token. Every
+other script's marks are folded away before the tokenizer sees the text, so
+Latin, Greek, Hebrew, Arabic, Sanskrit and Tibetan tokenize exactly as
+before (pinned per script in `test/store/fts5_tokens_test.rb`). The lanes
+with their own tokenizers (the trigram and CJK lanes, the annotation,
+gloss, gloss-line, meaning, translation and clarify indexes) are unchanged.
+
+**The fold version (`Normalize::FOLD_VERSION`, now 2).** These rules —
+the Brahmic marks kept, the Quechua kept letters below, the tokenizer —
+change index forms, dictionary and lemma keys, so they reach a library only
+when a full rebuild rewrites it, and until then the old rules must fold
+whatever reads or writes it. Each database file records the fold version it
+was built with (`Store::FoldVersion`: the file's `PRAGMA user_version`,
+written when the file is created — a full rebuild creates the catalog and
+the index afresh; a file with tables and no record is version 1). The
+library openers (the command line's, the assistant's and the server's)
+adopt the version of the store they open, and the readers `Query::Search`,
+`Query::LemmaSearch` and `Query::Define` fold each call by the version of
+the store they read, so a library built before the change answers exactly
+as it did (version 1 is kept as a frozen copy behind
+`Normalize.legacy_fold?`: the plain `\p{Mn}` strip, no kept letters, the
+old tokenizer). A sync into such a library adopts its version too: the rows
+it writes are folded by the old rules, beside the rows they join, and the
+index it refreshes keeps its own tokenizer (`Indexer.create_table_sql`
+gives the DDL of the file's version). An incremental rebuild replays into
+the same files and keeps their version; only a full rebuild moves a library
+to the new rules. A change to the fold rules that moves an index form bumps
+`FOLD_VERSION` and keeps the previous rules behind `legacy_fold?`
+(`test/store/fold_version_test.rb` pins old-store and new-store answers).
 
 **Per-language extras, applied on top:**
 

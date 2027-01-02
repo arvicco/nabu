@@ -206,7 +206,7 @@ module Nabu
       # everyone else's recorded ones.
       def build_fts_shadow!(catalog:, fulltext:, source_id:, progress: nil, ledger: nil)
         fulltext.drop_table?(SHADOW_TABLE)
-        fulltext.run(CREATE_TABLE.sub("passages_fts", SHADOW_TABLE.to_s))
+        fulltext.run(create_table_sql(fulltext, table: SHADOW_TABLE.to_s))
         slugs = source_slugs(catalog)
         governor = FtsGovernor.new(fulltext: fulltext, table: SHADOW_TABLE, progress: progress, ledger: ledger)
         count = 0

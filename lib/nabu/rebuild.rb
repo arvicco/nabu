@@ -964,7 +964,9 @@ module Nabu
       db = Store.connect_catalog(db_path, rebuild: true)
       Store.migrate!(db)
       Store.setup!(db)
-      db
+      # The new file carries the current fold version (Store::FoldVersion);
+      # every row the rebuild writes is folded by it.
+      Store::FoldVersion.adopt!(db)
     end
 
     def workdir_for(slug) = @config.source_workdir(slug)

@@ -288,10 +288,10 @@ module Nabu
         config.vectors_path if settle_vectors # the store's first use: moves a db/ store home when nothing holds it
         openers = {
           catalog: Nabu::ReadonlyOpener.new(config.catalog_path) do
-            Nabu::Store.connect(config.catalog_path, readonly: true)
+            Nabu::Store::FoldVersion.adopt!(Nabu::Store.connect(config.catalog_path, readonly: true))
           end,
           fulltext: Nabu::ReadonlyOpener.new(config.fulltext_path) do
-            Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+            Nabu::Store::FoldVersion.adopt!(Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true))
           end,
           # The history ledger, read-only (P14-12): nabu_status surfaces the
           # cached upstream-drift verdicts from source_probes. MCP reads the raw
@@ -485,10 +485,10 @@ module Nabu
       def server_desk(config)
         openers = {
           catalog: Nabu::ReadonlyOpener.new(config.catalog_path) do
-            Nabu::Store.connect(config.catalog_path, readonly: true)
+            Nabu::Store::FoldVersion.adopt!(Nabu::Store.connect(config.catalog_path, readonly: true))
           end,
           fulltext: Nabu::ReadonlyOpener.new(config.fulltext_path) do
-            Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+            Nabu::Store::FoldVersion.adopt!(Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true))
           end
         }
         Nabu::ReadonlyOpener.watch(openers.values)

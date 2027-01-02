@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../errors"
+require_relative "../normalize"
 
 module Nabu
   module Store
@@ -35,8 +36,29 @@ module Nabu
     # 'delete-all' command between batches, so it never grows.
     class Fts5Tokens
       # passages_fts's tokenizer, verbatim (Indexer::CREATE_TABLE — pinned
-      # equal by fts5_tokens_test, so the two can never drift).
-      MAIN_TOKENIZE = "unicode61 remove_diacritics 2"
+      # equal by fts5_tokens_test, so the two can never drift), per fold
+      # version (Normalize::FOLD_VERSION). From version 2 the combining
+      # marks are word characters (categories L* N* Co M*; the default is
+      # L* N* Co): the fold keeps the Brahmic vowel signs and viramas, and
+      # the old categories cut a Tamil or Devanagari word at every one of
+      # them (நீதி indexed as ந and த). Every other script's marks are
+      # folded away before the tokenizer sees the text, so its tokens do
+      # not change. Version 1's tokenizer is kept for the indexes built
+      # with it.
+      MAIN_TOKENIZE = "unicode61 remove_diacritics 2 categories 'L* N* Co M*'"
+      LEGACY_TOKENIZE = "unicode61 remove_diacritics 2"
+
+      # The main index's tokenizer for fold +version+.
+      def self.tokenize_for(version)
+        version >= Normalize::FOLD_VERSION ? MAIN_TOKENIZE : LEGACY_TOKENIZE
+      end
+
+      # The tokenizer of the fold version in effect (the store a reader or
+      # builder opened — Store::FoldVersion).
+      def self.main_tokenize = tokenize_for(Normalize.fold_version)
+
+      # +tokenize+ as an SQL string literal.
+      def self.quoted(tokenize) = "'#{tokenize.gsub("'", "''")}'"
 
       # Texts per insert/read round (bounded memory per call).
       BATCH = 2_000
@@ -46,9 +68,9 @@ module Nabu
       # vocabulary cannot grow it without limit).
       FOLD_MEMO_LIMIT = 2_000_000
 
-      def initialize(tokenize: MAIN_TOKENIZE)
+      def initialize(tokenize: self.class.main_tokenize)
         @db = Store.connect("sqlite::memory:")
-        @db.run("CREATE VIRTUAL TABLE tok USING fts5(t, content = '', tokenize = '#{tokenize}')")
+        @db.run("CREATE VIRTUAL TABLE tok USING fts5(t, content = '', tokenize = #{self.class.quoted(tokenize)})")
         @db.run("CREATE VIRTUAL TABLE tok_instance USING fts5vocab(tok, 'instance')")
         @fold = {}
       end

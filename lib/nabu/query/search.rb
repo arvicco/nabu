@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../store/fold_version"
+
 require_relative "../lects"
 require_relative "../languages"
 require_relative "../normalize"
@@ -2595,3 +2597,8 @@ module Nabu
     end
   end
 end
+
+# Every public reader method folds as the store it reads was built
+# (Store::FoldVersion: the old rules on a library the rebuild has not
+# rewritten yet). Prepended last, over the finished class.
+Nabu::Query::Search.prepend(Nabu::Store::FoldVersion.scope(:@fulltext))

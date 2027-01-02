@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../store/fold_version"
+
 require "json"
 require_relative "../normalize"
 require_relative "../lemma_keys"
@@ -1583,3 +1585,8 @@ module Nabu
     end
   end
 end
+
+# Every public reader method folds as the store it reads was built
+# (Store::FoldVersion: the old rules on a library the rebuild has not
+# rewritten yet). Prepended last, over the finished class.
+Nabu::Query::Define.prepend(Nabu::Store::FoldVersion.scope(:@catalog))
