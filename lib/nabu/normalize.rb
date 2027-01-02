@@ -39,12 +39,47 @@ module Nabu
       raise EncodingError, "input is not valid UTF-8: #{str.b.inspect} (#{e.message})"
     end
 
+    # The Brahmic scripts (the abugidas descended from Brahmi, South and
+    # Southeast Asia, Tibet and the Indonesian islands), whose nonspacing
+    # marks are letters — see .fold_diacritics. The whole family is listed,
+    # held or not, so a script that arrives later folds right at once.
+    # census: 2027-01-02 — the Brahmic-derived scripts of Unicode 15.1.
+    LETTER_MARK_SCRIPTS = %w[
+      Devanagari Bengali Gurmukhi Gujarati Oriya Tamil Telugu Kannada Malayalam Sinhala
+      Thai Lao Tibetan Myanmar Khmer Tai_Tham Tai_Viet New_Tai_Lue Tai_Le Ahom
+      Balinese Javanese Sundanese Batak Buginese Makasar Rejang Lepcha Limbu Chakma Cham
+      Tagalog Hanunoo Buhid Tagbanwa Kawi Brahmi Kharoshthi Grantha Sharada Siddham Tirhuta
+      Modi Takri Dogra Kaithi Khojki Khudawadi Mahajani Newa Nandinagari Bhaiksuki Marchen
+      Zanabazar_Square Soyombo Masaram_Gondi Gunjala_Gondi Dives_Akuru Syloti_Nagri
+      Saurashtra Meetei_Mayek Phags_Pa
+    ].freeze
+    # A nonspacing mark the generic fold strips: any \p{Mn} but a letter of
+    # LETTER_MARK_SCRIPTS.
+    STRIPPED_MARK = /[\p{Mn}&&[^#{LETTER_MARK_SCRIPTS.map { |script| "\\p{#{script}}" }.join}]]/
+
     # Bare mark strip (the generic fold primitive). Decompose to NFD, drop
     # every nonspacing combining mark (\p{Mn} — Greek accents, breathings,
     # iota subscript, dialytika; Latin accents; Cyrillic titlo U+0483 and
-    # palatalization U+0484; IAST dots and macrons), recompose to NFC. The
-    # result keeps bare letters so a diacritic-insensitive query matches
-    # regardless of the marks the source carried.
+    # palatalization U+0484; IAST dots and macrons; Hebrew and Arabic
+    # points), recompose to NFC. The result keeps bare letters so a
+    # diacritic-insensitive query matches regardless of the marks the
+    # source carried.
+    #
+    # EXCEPT the marks of the Brahmic scripts (LETTER_MARK_SCRIPTS): there a
+    # nonspacing mark is a letter, not a diacritic — a dependent vowel sign
+    # (Tamil ீ U+0BC0, Devanagari ु U+0941), a virama (Tamil ் U+0BCD), an
+    # anusvara, a nukta, a Tibetan subjoined consonant, a Thai tone mark.
+    # Stripping them merged distinct words (Tamil நீதி "justice" and நதி
+    # "river" were one key; 691 headword keys of the Madras Tamil Lexicon
+    # collided so). Only marks whose Script property is one of those scripts
+    # are kept; a mark of Script Inherited written over such a letter (the
+    # Vedic accents U+0951/U+0952, U+1CD0…) is still stripped — an accent
+    # there, as in Greek. Sanskrit and the Tibetan languages are transcoded
+    # to IAST/EWTS first (SCRIPT_NEUTRALIZATIONS) and the transcode is then
+    # folded by .fold_all_marks, the strip without the exception, so their
+    # index forms are unchanged: a mark the transcoder does not map (the
+    # Tibetan emphasis marks U+0F35/U+0F37, the Devanagari nukta) still
+    # falls away there, as before.
     #
     # Why this lives in application code and not in the FTS5 tokenizer: the
     # index's `unicode61 remove_diacritics 2` provably does NOT fold precomposed
@@ -54,6 +89,13 @@ module Nabu
     # stored NFC, so the tokenizer alone cannot deliver Greek diacritic-insensitive
     # search. Folding application-side is the reliable mechanism.
     def self.fold_diacritics(str)
+      nfc(str).unicode_normalize(:nfd).gsub(STRIPPED_MARK, "").unicode_normalize(:nfc)
+    end
+
+    # The mark strip without the Brahmic exception: every \p{Mn} dropped.
+    # The fold of a transcoded (SCRIPT_NEUTRALIZATIONS) language's
+    # transcode, whose own script marks the transcoder already spelled out.
+    def self.fold_all_marks(str)
       nfc(str).unicode_normalize(:nfd).gsub(/\p{Mn}/, "").unicode_normalize(:nfc)
     end
 
@@ -321,6 +363,38 @@ module Nabu
     # the per-character folds apply after folding (.word_boundaries_with_map).
     WORD_BOUNDARIES = %w[ko kor okm oko].to_h { |code| [code, KOREAN_SCRIPT_BOUNDARY] }.freeze
 
+    # == Letters a language keeps apart from their bare base (the kept letters)
+    #
+    # The generic mark strip takes a letter's mark off before any language
+    # rule runs, so a language in which the marked letter is a letter of
+    # its own lists it here and the strip passes it by in .search_form,
+    # .query_forms (its variant, in the scripts of QUERY_FOLD_SCRIPTS) and
+    # the per-character folds. Kept as the letter itself it would still be
+    # lost: the index's tokenizer (unicode61 remove_diacritics 2) folds
+    # every precomposed Latin letter to its base (ĉ to c) whatever the
+    # index form says. So the index form writes a kept letter as its INDEX
+    # LETTER, a letter with no decomposition that the tokenizer leaves
+    # alone, one character for one (the KWIC map stays exact), chosen by
+    # sound and used for nothing else in these languages' text: ĉ as ƈ
+    # (U+0188), ŝ as ʂ (U+0282, the retroflex s the second sibilant is
+    # reconstructed as). The reader never sees it: snippets show the
+    # stored text, and a query typed with ĉ folds to the same index letter.
+    #   qwc/que  ĉ and ŝ: the LANGAS editors' normalised transliteration of
+    #            colonial Quechua writes ĉ for the second affricate and ŝ
+    #            for the second sibilant (yaĉanman, ñiŝqap — the
+    #            Huarochirí manuscript), against c (written only in names
+    #            and Spanish loans), ç and s. Folded to c and s, the
+    #            transliteration's words met the colonial spellings of other
+    #            words: `search pacha --source langas` read pacha as the
+    #            transliteration's paĉa, folded paca, and took in the "Paca"
+    #            and "paça" entries of the colonial vocabularies. ç is not
+    #            kept: it is the colonial spelling of s, folded with c as
+    #            everywhere.
+    # census: 2026-12-25 — the languages whose held text writes these
+    # letters as letters of their own (LANGAS, its Quechua records).
+    QUECHUA_INDEX_LETTERS = { "ĉ" => "ƈ", "ŝ" => "ʂ" }.freeze
+    KEPT_LETTERS = { "qwc" => QUECHUA_INDEX_LETTERS, "que" => QUECHUA_INDEX_LETTERS }.freeze
+
     # == Query-side fold scopes (P79-1) — which QUERY scripts a rule may see
     #
     # Index-side folding is language-scoped: search_form applies exactly ONE
@@ -358,7 +432,8 @@ module Nabu
       "xct" => %i[tibetan latin], "bod" => %i[tibetan latin],
       "otb" => %i[tibetan latin],
       "oui" => %i[latin],
-      "ko" => %i[han], "kor" => %i[han], "okm" => %i[han], "oko" => %i[han]
+      "ko" => %i[han], "kor" => %i[han], "okm" => %i[han], "oko" => %i[han],
+      "qwc" => %i[latin], "que" => %i[latin]
     }.freeze
 
     # The script inventory queries classify against: every script a fold
@@ -551,7 +626,9 @@ module Nabu
       subtag = primary_subtag(language)
       neutralizer = SCRIPT_NEUTRALIZATIONS[subtag]
       folded = if neutralizer
-                 fold_diacritics(neutralizer.call(nfc(text).downcase).first)
+                 fold_all_marks(neutralizer.call(nfc(text).downcase).first)
+               elsif KEPT_LETTERS.key?(subtag)
+                 kept_fold(nfc(text), subtag)
                else
                  generic_fold(nfc(text))
                end
@@ -600,6 +677,39 @@ module Nabu
     # One character's generic fold, computed once per process.
     def self.generic_piece(char)
       @generic_pieces[char] ||= fold_diacritics(char.downcase)
+    end
+
+    # The generic fold of the NFC string +src+ with the KEPT_LETTERS of
+    # +subtag+ passed by: the text between them folded generically, each
+    # kept letter (either case) written as its index letter.
+    def self.kept_fold(src, subtag)
+      letters = KEPT_LETTERS.fetch(subtag)
+      kept = letters.keys.join
+      src.split(/([#{kept}#{kept.upcase}])/).map do |part|
+        letters.fetch(part.downcase) { generic_fold(part) }
+      end.join
+    end
+
+    # One character's fold under the language +subtag+ (the per-character
+    # folds: .fold_with_map, Query::FoldMap): a kept letter becomes its
+    # index letter, a transcoded language's transcode loses every mark,
+    # everything else takes the generic mark strip. +char+ is already
+    # downcased.
+    def self.mark_fold(char, subtag)
+      index_letter = KEPT_LETTERS[subtag]&.[](char)
+      return index_letter if index_letter
+
+      SCRIPT_NEUTRALIZATIONS.key?(subtag) ? fold_all_marks(char) : fold_diacritics(char)
+    end
+
+    # The index letters of +language+'s kept letters that +query+ (as
+    # typed) carries — [] when it carries none or the language keeps none.
+    # A search confined to such a language drops the fold variants that
+    # lost them (Query::Search).
+    def self.kept_index_letters(query, language:)
+      letters = KEPT_LETTERS.fetch(primary_subtag(language), {})
+      typed = nfc(query.to_s).downcase
+      letters.filter_map { |letter, index_letter| index_letter if typed.include?(letter) }
     end
 
     def self.substituted_fold(src) = src.gsub(FOLDABLE) { |char| generic_piece(char) }
@@ -728,12 +838,16 @@ module Nabu
       generic = fold_diacritics(src)
       script = query_script(src)
       asserted = language && primary_subtag(language)
-      keys = LANGUAGE_FOLDS.keys | SCRIPT_NEUTRALIZATIONS.keys
+      keys = LANGUAGE_FOLDS.keys | SCRIPT_NEUTRALIZATIONS.keys | KEPT_LETTERS.keys
       variants = keys.map do |key|
         in_lang = key == asserted
         neutralize = in_lang || QUERY_NEUTRALIZATION_SCRIPTS.fetch(key, []).include?(script)
-        folded = neutralize ? neutralized(src, key, generic) : generic
-        extra = (LANGUAGE_FOLDS[key] if in_lang || QUERY_FOLD_SCRIPTS.fetch(key, []).include?(script))
+        in_scope = in_lang || QUERY_FOLD_SCRIPTS.fetch(key, []).include?(script)
+        folded = if neutralize then neutralized(src, key, generic)
+                 elsif in_scope && KEPT_LETTERS.key?(key) then kept_fold(src, key)
+                 else generic
+                 end
+        extra = (LANGUAGE_FOLDS[key] if in_scope)
         extra ? extra.call(folded) : folded
       end
       [generic, *variants].uniq
@@ -744,7 +858,7 @@ module Nabu
     # fold-only key (no neutralizer) rides the precomputed +generic+ form.
     def self.neutralized(src, key, generic)
       neutralizer = SCRIPT_NEUTRALIZATIONS[key]
-      neutralizer ? fold_diacritics(neutralizer.call(src).first) : generic
+      neutralizer ? fold_all_marks(neutralizer.call(src).first) : generic
     end
     private_class_method :neutralized
 
@@ -779,7 +893,7 @@ module Nabu
       folded = +""
       map = []
       neutral.each_char.with_index do |char, i|
-        piece = fold_diacritics(char)
+        piece = mark_fold(char, subtag)
         piece = extra.call(piece) if extra
         piece.each_char do |folded_char|
           folded << folded_char

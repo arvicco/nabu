@@ -486,9 +486,9 @@ class NormalizeTest < Minitest::Test
   end
 
   def test_every_language_fold_declares_a_query_script_scope
-    assert_equal Nabu::Normalize::LANGUAGE_FOLDS.keys.sort,
+    assert_equal (Nabu::Normalize::LANGUAGE_FOLDS.keys | Nabu::Normalize::KEPT_LETTERS.keys).sort,
                  Nabu::Normalize::QUERY_FOLD_SCRIPTS.keys.sort,
-                 "every LANGUAGE_FOLDS rule must declare which query scripts it may touch"
+                 "every LANGUAGE_FOLDS rule and KEPT_LETTERS entry must declare which query scripts it may touch"
   end
 
   def test_query_script_detects_the_dominant_script
@@ -1063,5 +1063,105 @@ class NormalizeTest < Minitest::Test
     folded, map = Nabu::Normalize.fold_with_map(HUNMIN_OPENING, language: "okm")
     assert_equal "이", Nabu::Normalize.nfc(HUNMIN_OPENING).chars[map[folded.index("이")]]
     assert_equal "異", Nabu::Normalize.nfc(HUNMIN_OPENING).chars[map[folded.index("異")]]
+  end
+
+  # -- Brahmic marks are letters (the Madras Tamil Lexicon collision) ---------
+
+  # The offending bytes: நீதி "justice" (U+0BA8 U+0BC0 U+0BA4 U+0BBF) and
+  # நதி "river" (U+0BA8 U+0BA4 U+0BBF) folded to one key — the long ī sign
+  # U+0BC0 and the virama U+0BCD are nonspacing marks (Mn), which the
+  # generic strip took. 691 headword keys of the Lexicon collided so.
+  def test_tamil_vowel_signs_and_the_virama_are_letters_not_diacritics
+    niti = "நீதி"
+    nati = "நதி"
+    refute_equal Nabu::Normalize.search_form(nati, language: "ta"), Nabu::Normalize.search_form(niti, language: "ta")
+    assert_equal niti, Nabu::Normalize.search_form(niti, language: "ta")
+    kon = "கோண்" # கோண், a Lexicon headword: the virama kept
+    assert_equal kon, Nabu::Normalize.search_form(kon, language: "ta")
+    assert_equal niti, Nabu::Normalize.query_forms(niti).first, "the query folds the same way"
+    assert_equal [niti, [0, 1, 2, 3]], Nabu::Normalize.fold_with_map(niti, language: "ta")
+  end
+
+  # The class, not two code points: every nonspacing mark of a Brahmic
+  # script survives the fold, in every such script.
+  def test_every_brahmic_nonspacing_mark_survives_the_generic_fold
+    scripts = Nabu::Normalize::LETTER_MARK_SCRIPTS.map { |script| /\p{#{script}}/ }
+    marks = (0x0900..0x1CFF).chain(0xA800..0xABFF, 0x11000..0x11DFF)
+                            .map { |code| code.chr(Encoding::UTF_8) }
+                            .select { |char| char.match?(/\p{Mn}/) && scripts.any? { |script| char.match?(script) } }
+    assert_operator marks.size, :>, 400
+    stripped = marks.reject { |mark| Nabu::Normalize.fold_diacritics(mark) == mark.unicode_normalize(:nfc) }
+    assert_empty(stripped.map { |mark| format("U+%04X", mark.ord) })
+  end
+
+  # A word per held script, its marks kept: Devanagari outside Sanskrit
+  # (Hindi, Newar), Bengali, Malayalam, Telugu (ై = U+0C46 U+0C56, both
+  # Mn), Kannada, Sinhala, Thai (a tone mark), Burmese, Khmer, and Tibetan
+  # outside the transcoded languages (a subjoined consonant).
+  def test_brahmic_words_keep_their_marks_in_every_script
+    { "hi" => "कुल", "new" => "भाषा", "bn" => "কিছু", "ml" => "മനുഷ്യൻ", "te" => "తైలం",
+      "kn" => "ಕನ್ನಡ", "si" => "සිංහල", "th" => "ไม่", "my" => "မြန်မာ", "km" => "ខ្មែរ",
+      "dz" => "རྫོང་ཁ" }.each do |language, word|
+      assert_equal word, Nabu::Normalize.search_form(word, language: language), language
+    end
+  end
+
+  # What the strip is for stays as it was: Hebrew and Arabic points, Greek
+  # accents, Latin accents, and a Vedic accent (Script Inherited) over a
+  # Devanagari letter.
+  def test_points_and_accents_are_still_stripped
+    assert_equal "בראשית", Nabu::Normalize.search_form("בְּרֵאשִׁית", language: "he")
+    assert_equal "كتب", Nabu::Normalize.search_form("كَتَبَ", language: "ara")
+    assert_equal "μηνισ", Nabu::Normalize.search_form("μῆνις", language: "grc")
+    assert_equal "cafe", Nabu::Normalize.search_form("café", language: "fr")
+    assert_equal "कुल", Nabu::Normalize.search_form("क॑ुल", language: "hi")
+  end
+
+  # The transcoded languages fold as before: Sanskrit and Classical Tibetan
+  # reach IAST/EWTS first, and a mark the transcoder leaves (the Tibetan
+  # emphasis mark U+0F37, the Devanagari nukta U+093C) still falls away.
+  def test_transcoded_languages_keep_their_index_forms
+    assert_equal "dharman", Nabu::Normalize.search_form("धर्मन्", language: "san")
+    assert_equal "bsgrubs", Nabu::Normalize.search_form("བསྒྲུབས", language: "xct")
+    assert_equal Nabu::Normalize.search_form("ཀ", language: "xct"),
+                 Nabu::Normalize.search_form("ཀ༷", language: "xct")
+    assert_equal Nabu::Normalize.search_form("क", language: "san"),
+                 Nabu::Normalize.search_form("क़", language: "san")
+    assert_includes Nabu::Normalize.query_forms("धर्मन्"), "dharman"
+  end
+
+  # -- the kept letters: LANGAS's ĉ and ŝ -------------------------------------
+
+  # The offending bytes: the transliteration's ĉ (U+0109) and ŝ (U+015D),
+  # precomposed or decomposed (c U+0302), folded to c and s — and the
+  # index's tokenizer folds the precomposed letters too, so the index form
+  # writes them as ƈ and ʂ.
+  def test_quechua_keeps_c_and_s_circumflex_apart_as_index_letters
+    assert_equal "yaƈanman", Nabu::Normalize.search_form("yaĉanman", language: "qwc")
+    assert_equal "yaƈanman", Nabu::Normalize.search_form("yaĉanman", language: "qwc")
+    assert_equal "niʂqap", Nabu::Normalize.search_form("ñiŝqap", language: "qwc")
+    assert_equal "ƈʂ", Nabu::Normalize.search_form("ĈŜ", language: "que")
+    assert_equal "+ paca.", Nabu::Normalize.search_form("+ Paça.", language: "qwc"), "ç is still folded with c"
+    assert_equal "cambro", Nabu::Normalize.search_form("ĉambro", language: "eo"), "other languages unchanged"
+    assert_equal %w[paca paƈa], Nabu::Normalize.query_forms("paĉa")
+    assert_equal %w[ƈ], Nabu::Normalize.kept_index_letters("Paĉa", language: "qwc")
+    assert_empty Nabu::Normalize.kept_index_letters("paĉa", language: "eo")
+  end
+
+  # The index's tokenizer must leave the index letters whole (it folds ĉ
+  # itself to c) — checked on the engine, not assumed.
+  def test_the_index_letters_survive_the_index_tokenizer
+    tokens = Nabu::Store::Fts5Tokens.new
+    assert_equal [%w[yacanman nisqap], %w[yaƈanman niʂqap]], tokens.streams(["yaĉanman ñiŝqap", "yaƈanman ñiʂqap"])
+  ensure
+    tokens&.close
+  end
+
+  def test_the_kept_letters_fold_per_character_as_the_whole_string
+    text = "Runa Indio ñiŝqap machunkuna ñawpa pacha qillqakta yaĉanman"
+    folded, map = Nabu::Normalize.fold_with_map(text, language: "qwc")
+    assert_equal Nabu::Normalize.search_form(text, language: "qwc"), folded
+    assert_equal "ĉ", text.chars[map[folded.index("ƈ")]]
+    assert_equal [folded, map], Nabu::Query::FoldMap.fold_with_map(text, language: "qwc")
   end
 end

@@ -41,7 +41,7 @@ module Nabu
         codes = source.unpack("U*")
         pieces = codes.uniq.to_h do |code|
           char = code.chr(Encoding::UTF_8)
-          [char, fold_char(char, extra)]
+          [char, fold_char(char, extra, subtag)]
         end
         folded, map = if pieces.each_value.all? { |piece| piece.length <= 1 }
                         translated(source, codes, pieces)
@@ -86,9 +86,9 @@ module Nabu
 
       # One source character's contribution: each character its downcase
       # produces, diacritic-folded and language-folded, joined.
-      def fold_char(char, extra)
+      def fold_char(char, extra, subtag)
         char.downcase.each_char.map do |produced|
-          piece = Nabu::Normalize.fold_diacritics(produced)
+          piece = Nabu::Normalize.mark_fold(produced, subtag)
           extra ? extra.call(piece) : piece
         end.join
       end

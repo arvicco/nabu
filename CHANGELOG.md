@@ -294,6 +294,30 @@ licence), and every screen prints the equivalent `nabu` command.
 
 ### Searching
 
+- **Vowel signs and viramas are letters.** The search fold stripped
+  every nonspacing mark, and in the Brahmic scripts (Devanagari outside
+  Sanskrit, Bengali, Tamil, Telugu, Kannada, Malayalam, Sinhala, Thai,
+  Burmese, Khmer, Tibetan outside the Tibetan shelves and the rest of
+  the family) those marks are dependent vowel signs, viramas, nasal
+  signs and tone marks: Tamil நீதி "justice" and நதி "river" were one
+  word, and 691 headwords of the Madras Tamil Lexicon shared a key with
+  another. The marks are now kept: `define நீதி --dictionary
+  madras-lexicon` gives the one entry "Equity, justice", where it also
+  gave நதி's "Bowing, salutation". A word typed as the text spells it is found as
+  before; a word typed without its vowel signs no longer reaches the
+  marked spelling. Sanskrit and Classical Tibetan, transcoded to IAST
+  and Wylie first, fold as before; Hebrew and Arabic points, Greek and
+  Latin accents and the Vedic accents are still folded away. Takes
+  effect at the next full rebuild.
+- **Quechua ĉ and ŝ are letters of their own.** In the LANGAS editors'
+  transliteration of colonial Quechua, ĉ and ŝ are letters of their
+  own; the index folded them to c and s, so `search pacha --source
+  langas` also found the colonial vocabularies' "Paca" and "paça", and a
+  query spelt with ĉ matched c and ç. Inside the index they are now
+  kept apart; a search confined to LANGAS or to `--lang qwc` with ĉ or
+  ŝ finds only ĉ or ŝ, and the colonial spelling's s and ss are also
+  read as ŝ (`search ñiscap --source langas` finds ñiŝqap). Takes
+  effect at the next full rebuild.
 - **Korean and Middle Korean: tone dots and mixed script.** A Middle
   Korean print's side-dot tone marks no longer have to be typed:
   `search 나랏말ᄊᆞ미` finds the Hunmin chŏngŭm ŏnhae's 나랏〮말〯ᄊᆞ미〮,

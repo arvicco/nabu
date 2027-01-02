@@ -1345,9 +1345,20 @@ module Nabu
         elsif lang.nil? && source.nil? && Array(sources).empty?
           variants |= ColonialSpelling.parra_held_forms(query, frequencies: frequencies)
         end
-        variants |= ColonialSpelling.quechua_forms(query, frequencies: frequencies) if
-          ColonialSpelling.quechua_scope?(**scope)
-        variants
+        return variants unless ColonialSpelling.quechua_scope?(**scope)
+
+        quechua_kept(variants, query) | ColonialSpelling.quechua_forms(query, frequencies: frequencies)
+      end
+
+      # A query typed with the transliteration's ĉ or ŝ, confined to the
+      # Quechua shelves, keeps only the fold variants that still write them
+      # (as their index letters, Normalize::KEPT_LETTERS): the generic
+      # variant, which folds ĉ to c, would take in every c and ç word.
+      def quechua_kept(variants, query)
+        letters = Nabu::Normalize.kept_index_letters(query, language: ColonialSpelling::QUECHUA_LANGUAGE)
+        return variants if letters.empty?
+
+        variants.select { |variant| letters.all? { |letter| variant.include?(letter) } }
       end
 
       # A Wylie query read as the Polyglotta's older Tibetan romanization
