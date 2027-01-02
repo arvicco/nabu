@@ -2,9 +2,9 @@ sources:
   hittite-glossed:
     kind: {posture: unclassified}
     lect: {posture: identity, note: hit only (per-token language tags do not exist in the CSV) — no minted stages}
-    dating: {posture: pending, note: "candidate: the hetkonk module (Košak's Konkordanz) through the
+    dating: {posture: partial, note: "6,400 of 7,099 manuscripts dated (first sync of 2027-01-02) by the hetkonk module (Košak's Konkordanz) through the
         timeline's Konkordanz lane — the manuscript's script date keyed on its publication siglum,
         class attributed, axis_source hittite-glossed-hetkonk. No date fields in the asset itself"}
-    places: {posture: pending, note: "candidate: the same Konkordanz lane — the fragment's findspot
+    places: {posture: named, note: "6,863 of 7,099 placed by the same Konkordanz lane — the fragment's findspot
         as place_name. No place fields in the asset itself"}
     script: {posture: implied}

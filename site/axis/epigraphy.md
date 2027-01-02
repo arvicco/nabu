@@ -9,7 +9,7 @@ description: >-
 
 Documentary corpora at the artifact grain: papyri, the Latin/Greek and Levantine and Sicilian inscription databases, the Continental Celtic, Italic and Tyrsenian editions, ogham stones, Hittite tablets — the shelves where fragment search and findspots earn their keep.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 1 January 2027)</span>: Papyri.info (`papyri-ddbdp`) · EDR (`edr`) · EDCS (`edcs`) · TLHdig (`tlhdig`) · EDH (`edh`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 2 January 2027)</span>: Papyri.info (`papyri-ddbdp`) · EDR (`edr`) · EDCS (`edcs`) · TLHdig (`tlhdig`) · EDH (`edh`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -76,9 +76,9 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 74 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 75 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 1 January 2027)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 2 January 2027)</span> |
 |---|---|---|---|---|
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | inscriptions | attribution | 4,002 docs / 67,429 passages |
 | `armepic` | ArmEpiC — Armenian Epigraphic Corpus, ArtsakhEpiC (EPFL DHLAB) | inscriptions | nc | 50 docs / 374 passages |
@@ -138,6 +138,7 @@ A source wears every desk it serves — these 74 answer this desk. Holdings are 
 | `siddham` | Siddham Epigraphic Archive | texts | attribution | 427 docs / 6,334 passages |
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | inscriptions | nc | 787 docs / 3,097 passages |
 | `sii-clean` | South Indian Inscriptions | texts | attribution | 18,857 docs / 318,813 passages |
+| `telamon` | Telamon — the ancient Greek inscriptions of Bulgaria (IGBulg, ed. G. Mihailov; re-encoded by the Telamon project, Sofia University) | texts | nc | 293 docs / 1,030 passages |
 | `tir` | Thesaurus Inscriptionum Raeticarum | inscriptions | nc | 389 docs / 434 passages |
 | `tir-characters` | Thesaurus Inscriptionum Raeticarum | feature module | nc | Raetic letters — names, sounds and alphabet order on the sign card |
 | `tir-words` | Thesaurus Inscriptionum Raeticarum | dictionary | nc | 165 entries |
@@ -155,7 +156,7 @@ A source wears every desk it serves — these 74 answer this desk. Holdings are 
 | `wiktionary-xpg` | Wiktionary Phrygian | dictionary | attribution | 117 entries |
 | `wiktionary-xpu` | Wiktionary Punic | dictionary | attribution | 119 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 1 January 2027)</span>: `lat` 770,568 · `grc` 141,818 · `mul` 46,936 · `xna` 36,758 · `eng` 34,915 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,753 · `xcl` 7,159 · `ett` 6,717 … and 123 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `lat` 770,568 · `grc` 141,990 · `mul` 46,936 · `xna` 36,758 · `eng` 34,975 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,753 · `xcl` 7,159 · `ett` 6,717 … and 123 more (`nabu axis epigraphy` lists all).
 
 ## Terminal setup
 

@@ -36,13 +36,13 @@ module Adapters
 
     # --- registry / module shape ----------------------------------------------
 
-    def test_registry_carries_the_module_row_manual_and_unwired
+    def test_registry_carries_the_module_row_manual_and_wired
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["hetkonk"]
       refute_nil entry, "hetkonk must be registered in config/sources/"
       assert entry.feature_module?
       assert_equal "manual", entry.sync_policy
-      refute entry.wired, "wired flips after the first real sync"
+      assert entry.wired, "wired since its first sync of 2027-01-02"
     end
 
     def test_manifest_records_the_licence_verbatim

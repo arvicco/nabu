@@ -5,7 +5,7 @@ crm14:   # 02-sources row 1038
   # germanic: the Germanic desk's Middle Dutch — the whole 14th-century charter record of
   # the Dutch-speaking area, after the 13th-century Gysseling corpus.
   axes: [germanic]
-  wired: false   # first crawl pending: the listing (4 POSTs of 1,000 rows, numFound 3,856) +
+  wired: true
                  # one doc-content POST per charter (3,856, one charter a second page) =
                  # 3,861 requests at 1 s apart plus the answer (1.2–1.4 s): about 2.7 h, four
                  # slices of 1,000. Expect 3,856 documents, one passage per sentence, 1,160,588

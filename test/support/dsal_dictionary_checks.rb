@@ -168,11 +168,11 @@ module DsalDictionaryChecks
     db&.disconnect
   end
 
-  def test_registry_row_is_unwired_and_manual
+  def test_registry_row_is_wired_and_manual
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[dsal_slug] or flunk "config/sources/ must register #{dsal_slug}"
     assert_equal dsal_adapter_class, entry.adapter_class
-    refute entry.wired, "wired only after the first real sync is verified"
+    assert entry.wired, "wired since its first sync of 2027-01-02"
     assert_equal "manual", entry.sync_policy
   end
 end

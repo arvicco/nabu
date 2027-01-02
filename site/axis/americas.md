@@ -9,7 +9,7 @@ description: >-
 
 The indigenous-Americas lane, colonial-era first: Ticha's Valley Zapotec TEI (Córdova's 1578 Arte, Agüero's 1666 Miscelaneo, the testaments and their period Spanish translations), the Royal Danish Library's Guaman Poma Nueva corónica (Spanish with Quechua and Aymara passages), and the UD Tupinambá and Old Guaraní treebanks of the Jesuit grammars and catechisms — the modern UD treebanks of American languages deliberately out.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 1 January 2027)</span>: LANGAS (`langas`) · The Cherokee New Testament (`cherokee-nt`) · Guaman Poma, Nueva corónica y buen gobierno (`guaman-poma`) · Wiktionary Classical Nahuatl (`wiktionary-nci`) · NorthPeruLex (`northperulex`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 2 January 2027)</span>: LANGAS (`langas`) · The Cherokee New Testament (`cherokee-nt`) · Guaman Poma, Nueva corónica y buen gobierno (`guaman-poma`) · Wiktionary Classical Nahuatl (`wiktionary-nci`) · NorthPeruLex (`northperulex`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -34,7 +34,7 @@ nabu search WORD --axis americas   # a query scoped to this desk's shelves
 
 A source wears every desk it serves — these twenty answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 1 January 2027)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 2 January 2027)</span> |
 |---|---|---|---|---|
 | `brinton` | Brinton's Library of Aboriginal American Literature | texts | open | 110 docs / 2,067 passages |
 | `cherokee-nt` | The Cherokee New Testament | texts | open | 27 docs / 7,957 passages |
@@ -57,9 +57,9 @@ A source wears every desk it serves — these twenty answer this desk. Holdings 
 | `wiktionary-tpw` | Wiktionary Old Tupi | dictionary | attribution | 1,563 entries |
 | `wiktionary-tup-gua-pro` | Wiktionary Proto-Tupi-Guarani | dictionary | attribution | 191 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 1 January 2027)</span>: `nci` 4,744 · `sai` 3,660 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,281 · `arn` 912 · `alg-pro` 309 · `ath-pro` 308 · `omq-mxt-pro` 245 · `hai` 204 … and 13 more (`nabu axis americas` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `nci` 4,744 · `sai` 3,660 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,281 · `arn` 912 · `alg-pro` 309 · `ath-pro` 308 · `omq-mxt-pro` 245 · `hai` 204 … and 13 more (`nabu axis americas` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 1 January 2027): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis americas` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 2 January 2027): `lat` 14 · `grc` 9 · `orv` 9 · `fi` 8 · `et` 6 … and 41 more (`nabu axis americas` lists all).
 
 ---
 

@@ -3,7 +3,7 @@ platts:
   adopted: "2027-01-02"
   text_quality: transcribed   # the printed dictionary (1884) keyed for the Digital Dictionaries of South Asia
   axes: [indic]
-  wired: false   # EXPECT (probes of the page query, 2027-01-01): print pages 1–1254 carry entries,
+  wired: true
                  # 1255 is the first empty page; ~45 entries a page → roughly 55,000 entries, 1
                  # skipped by rule (the closing empty page). 1,255 requests at 1 a second: ~21
                  # minutes the first time, resumable (a held page is never asked again). Eyeball

@@ -3,7 +3,7 @@ steingass:
   adopted: "2027-01-02"
   text_quality: transcribed   # the printed dictionary (1892) keyed for the Digital Dictionaries of South Asia
   axes: [iranian]
-  wired: false   # EXPECT (probes of the page query, 2027-01-01): print pages 1–1539 carry entries,
+  wired: true
                  # 1540 is the first empty page; ~45 entries a page → roughly 65,000 entries, 1
                  # skipped by rule (the closing empty page). 1,540 requests at 1 a second: ~26
                  # minutes the first time, resumable. Eyeball `nabu define هشت` (eight), `nabu

@@ -3,7 +3,7 @@ gundert:
   adopted: "2027-01-02"
   text_quality: transcribed   # the printed dictionary (1872) keyed for the Digital Dictionaries of South Asia
   axes: [indic]
-  wired: false   # EXPECT (probes of the page query, 2027-01-01): print pages 1–1082 carry entries,
+  wired: true
                  # 1083 is the first empty page; ~10 entries a page (long articles, derivatives run
                  # on inside them) → roughly 11,000 entries, 1 skipped by rule (the closing empty
                  # page). 1,083 requests at 1 a second: ~18 minutes the first time, resumable.

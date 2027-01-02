@@ -69,7 +69,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `htromance-latin` | HTRomance — medieval Latin manuscript transcriptions, 9th–16th c. | attribution |
 | `htromance-spain` | HTRomance — medieval Iberian manuscript transcriptions (Castilian, Catalan, Navarrese), 13th–16th c. | attribution |
 | `iforal` | iForal — Portuguese royal charters (forais) in Latin and Portuguese, 1217–1491, line transcriptions | attribution |
-| `it-wikisource` | Italian Wikisource — four Old Italian works (Boccaccio's Decameron · Marco Polo's Milione · Petrarch's Canzoniere · Giacomo da Lentini) | attribution |
+| `it-wikisource` | Italian Wikisource — Italian texts of the 12th–15th centuries (Boccaccio · Dante · Petrarch · the Duecento poets · the Friulian records) | attribution |
 | `josephus-latin` | The Latin Josephus — Antiquitates, Bellum, Contra Apionem, De excidio (latinjosephus.org v3.0) | attribution |
 | `koenigsfelden` | Königsfelden — charters and cartularies of the abbey and bailiwick, 1270–1659 (PAGE ground truth) | attribution |
 | `littre` | Littré, Dictionnaire de la langue française (1863–1877) — oeuvres/littre TEI | attribution |

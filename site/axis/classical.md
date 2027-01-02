@@ -70,9 +70,9 @@ With the [MCP server]({{ '/tools/#ask-your-model' | relative_url }}) connected, 
 
 ## The shelves
 
-A source wears every desk it serves — these 73 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 74 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 1 January 2027)</span> |
+| Source | Name | Holds | License | Holdings <span title="read live from the catalog">(as of 2 January 2027)</span> |
 |---|---|---|---|---|
 | `abbott-smith` | Abbott-Smith, A Manual Greek Lexicon of the New Testament | dictionary | open | 5,896 entries |
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | inscriptions | attribution | 4,002 docs / 67,429 passages |
@@ -140,6 +140,7 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | inscriptions | nc | 787 docs / 3,097 passages |
 | `stepbible-lexicons` | TBESH + TBESG | dictionary | attribution | 22,717 entries |
 | `suda-translations` | Suda On Line | texts | nc | 27 docs / 31,341 passages |
+| `telamon` | Telamon — the ancient Greek inscriptions of Bulgaria (IGBulg, ed. G. Mihailov; re-encoded by the Telamon project, Sofia University) | texts | nc | 293 docs / 1,030 passages |
 | `ud` | Universal Dependencies treebanks | treebank | nc | 143 docs / 430,465 passages |
 | `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | texts | nc | 3,993 docs / 11,205 passages |
 | `vulgate` | Biblia Sacra Vulgata Clementina | texts | open | 73 docs / 35,809 passages |
@@ -148,9 +149,9 @@ A source wears every desk it serves — these 73 answer this desk. Holdings are 
 | `wiktionary-grk-pro` | Wiktionary Proto-Hellenic | dictionary | attribution | 253 entries |
 | `wiktionary-la` | Wiktionary Latin | dictionary | attribution | 54,642 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 1 January 2027)</span>: `grc` 569,119 · `lat` 390,072 · `eng` 56,443 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `rus` 946 … and 37 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `grc` 569,291 · `lat` 390,072 · `eng` 56,503 · `fro` 24,248 · `hbo` 11,686 · `gmy` 5,890 · `fra` 4,657 · `deu` 2,953 · `ita` 1,921 · `rus` 946 … and 38 more (`nabu axis classical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 1 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 2 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `oge` 5 … and 34 more (`nabu axis classical` lists all).
 
 ## Terminal setup
 

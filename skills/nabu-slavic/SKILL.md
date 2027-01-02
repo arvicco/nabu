@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: slavic
   origin: generated
-  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys lupac-nt-1440 mdz-protestant mk-wikisource old-serbian-diac pl-wikisource ponomar prague-bible-1488 prilit proiel pvl-collation ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-orv wiktionary-pox wiktionary-sh wiktionary-zle-ort wiktionary-zlw-ocs wiktionary-zlw-opl wiktionary-zlw-osk wiktionary-zlw-slv"
+  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp eltec-srp-ijk freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys lupac-nt-1440 mdz-protestant mk-wikisource old-serbian-diac pl-wikisource ponomar prague-bible-1488 prilit proiel pvl-collation ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-orv wiktionary-pox wiktionary-sh wiktionary-zle-ort wiktionary-zlw-ocs wiktionary-zlw-opl wiktionary-zlw-osk wiktionary-zlw-slv"
 ---
 
 # The Slavicist — the `slavic` desk
@@ -33,6 +33,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `elektire` | eLektire — the Croatian school canon (CARNET / Bulaja naklada) | open |
 | `elizabeth-bible` | The Elizabeth Bible (1757) in Church Slavonic — modernized-spelling rendering, via getBible | open |
 | `eltec-srp` | ELTeC-srp — the Serbian novel collection of the European Literary Text Collection | attribution |
+| `eltec-srp-ijk` | srpELTeC-ijk — Serbian prose of the ijekavian pronunciation, 1867–1913 (ELTeC-plus; Centre for Digital Humanities, Faculty of Philosophy, University of East Sarajevo) | open |
 | `freising` | Freising Manuscripts / Brižinski spomeniki (eZISS, ZRC SAZU) | research_private |
 | `gams-zrcalo` | Zrcalo člověčaskago spasenja (1445) — GAMS digital edition (Kramarić & Schneider, Graz) | attribution |
 | `goo300k` | goo300k — reference corpus of historical Slovene (CLARIN.SI) | attribution |

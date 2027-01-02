@@ -4,7 +4,7 @@ hetkonk:   # 02-sources row 1038
   kind: module   # machinery-only — a catalogue of tablets, zero document rows
   function: "catalogue of Hittite tablets — script dates and findspots"   # the site's holdings cell (no numbers)
   axes: [hittite, cuneiform]
-  wired: false
+  wired: true
   sync_policy: manual
   # The Konkordanz der hethitischen Keilschrifttafeln (S. Košak,
   # Hethitologie-Portal Mainz, hethiter.net/: hetkonk): every Hittite

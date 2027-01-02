@@ -289,12 +289,12 @@ class Crm14Test < Minitest::Test
     assert_equal counts, [catalog[:documents].count, catalog[:passages].count]
   end
 
-  def test_registry_resolves_crm14_unwired_and_deferred
+  def test_registry_resolves_crm14_wired_and_deferred
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "unwired until the first crawl is loaded and verified"
+    assert entry.wired, "wired since its first crawl of 2027-01-02"
     assert entry.index_deferred?, "a paced-crawl citizen indexes once per wave"
   end
 

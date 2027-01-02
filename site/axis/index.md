@@ -41,7 +41,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 Each field's desk, the languages it holds most of, its main holdings,
 and one command to try first (read from the live catalogue on
-1 January 2027; a desk whose shelves are not synchronized on the
+2 January 2027; a desk whose shelves are not synchronized on the
 machine that publishes this site shows a dash).
 
 | Desk | Languages | Main holdings | Try |
@@ -62,7 +62,7 @@ machine that publishes this site shows a dash).
 | [Hittitologist]({{ '/axis/hittite/' | relative_url }}) | `hit`, `akk`, `xhu` | TLHdig · Glossed Hittite Texts with German Translation · ACLT | `nabu search --lemma kuiš --lang hit --axis hittite` |
 | [Assyriologist]({{ '/axis/cuneiform/' | relative_url }}) | `sux`, `akk`, `qpn` | ORACC · CDLI · eBL Fragmentarium | `nabu show --random --source oracc` |
 | [Egyptologist]({{ '/axis/egyptian/' | relative_url }}) | `egy`, `cop`, `ger` | AES · Coptic Scriptorium corpora · Elephantine | `nabu search ⲛⲟⲩⲧⲉ --lang cop --loans grc` |
-| [Iranologist]({{ '/axis/iranian/' | relative_url }}) | `sux`, `akk`, `fas` | ORACC · CDLI · Ganjoor | `nabu search mazda --lang ave` |
+| [Iranologist]({{ '/axis/iranian/' | relative_url }}) | `sux`, `fas`, `akk` | ORACC · CDLI · Ganjoor | `nabu search mazda --lang ave` |
 | [Indologist]({{ '/axis/indic/' | relative_url }}) | `san`, `pli`, `ta` | MITRA-parallel · Project Madurai · Digital Corpus of Sanskrit | `nabu define amsa` |
 | [Buddhologist]({{ '/axis/buddhist/' | relative_url }}) | `pli`, `xct`, `san` | CBETA · MITRA-parallel · rKTs Kanjur e-texts | `nabu search dharma --axis buddhist` |
 | [Tibetologist]({{ '/axis/tibetan/' | relative_url }}) | `bod`, `xct`, `san` | MITRA-parallel · rKTs Kanjur e-texts · Digital Derge Tengyur | `nabu list --axis tibetan` |
