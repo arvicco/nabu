@@ -76,6 +76,23 @@ class DrillTest < Minitest::Test
     end
   end
 
+  # The drill's rebuild runs the tail a throwaway restore can run, and its
+  # report names what it leaves out and why.
+  def test_drill_runs_the_rebuild_tail_and_names_what_it_leaves_out
+    Dir.mktmpdir("nabu-drill-work") do |workspace|
+      report = Nabu::Ops::Drill.new(config: live_config, workspace: workspace).run
+      rendered = report.render
+      assert_match(/^  tail       form tables · replay findings · embed census — left out: lemma-shelf lanes /,
+                   rendered)
+      assert_match(/backup \(it would copy the throwaway restore onto the real backup volume\)/, rendered)
+      ledger = Nabu::Store.connect(File.join(report.machine_root, "local", "history.sqlite3"), readonly: true)
+      done = Nabu::Store::RebuildRuns.done_stages(ledger, ledger[:rebuild_runs].max(:id))
+      assert_equal %w[form_tables analyze lects_checkpoint replay_findings embed_census], done.last(5)
+    ensure
+      ledger&.disconnect
+    end
+  end
+
   # Found on the first LIVE drill (2026-07-07): the real corpus carries 9,316
   # honest quarantines (text-less papyri stubs etc.), and a faithful restore
   # REPRODUCES them — the drill must not read that as "not restorable". The

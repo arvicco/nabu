@@ -70,6 +70,14 @@ module Nabu
         @backup_seams = backup_seams
       end
 
+      # What the restore drill's tail (+mode+ :drill) leaves out, and why —
+      # the line its report prints.
+      DRILL_LEFT_OUT = "lemma-shelf lanes (the projection pass lives in the nabu command; the drill checks the " \
+                       "three-folder law, not the silver layer) · verify (the drill runs its own integrity " \
+                       "check, golden queries and counts against the live library) · backup (it would copy " \
+                       "the throwaway restore onto the real backup volume) · library state (the drill records " \
+                       "its own, under its own trigger)"
+
       # The tail in run order; +lanes+: the lemma shelf's projection
       # stages, placed first in the projection group. +mode+ :incremental
       # (`rebuild --incremental`) keeps the form tables and the library
@@ -79,6 +87,11 @@ module Nabu
         tail = Stages.new
         lanes.each { |lane| tail.add(lane) }
         tail.stage("form tables", key: :form_tables, group: :projection) { form_tables }
+        if mode == :drill
+          tail.stage("replay findings", key: :replay_findings) { replay_findings }
+          tail.stage("embed census", key: :embed_census) { embed_census }
+          return tail.to_a
+        end
         if mode == :incremental
           tail.stage("library state", key: :library_state) { library_state(trigger: "rebuild --incremental") }
           return tail.to_a
