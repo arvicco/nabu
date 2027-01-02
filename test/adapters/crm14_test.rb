@@ -304,6 +304,14 @@ class Crm14Test < Minitest::Test
     refute spec.skip.call({ "form" => "Wij", "lemma" => "wij", "code" => "404" })
   end
 
+  # Upstream lists some features with a null value (seen in the full corpus,
+  # not in the fixture charters): the token leaves them out.
+  def test_a_feature_with_no_value_is_left_out
+    layers = [[0, "t0", "ende"], [0, "lemma", "en"], [0, "feat.getal", nil], [0, "feat.pos", "Conj"]]
+    token = adapter.send(:token_for, layers)
+    assert_equal({ "form" => "ende", "lemma" => "en", "feat.pos" => "Conj" }, token)
+  end
+
   private
 
   def staged
@@ -341,14 +349,6 @@ class Crm14Test < Minitest::Test
       payload["type"] == "documents" && payload.dig("settings", "start") == start
     end
     stub_request(:post, API).with(&matcher).to_return(status: 200, body: body)
-  end
-
-  # Upstream lists some features with a null value (seen in the full corpus,
-  # not in the fixture charters): the token leaves them out.
-  def test_a_feature_with_no_value_is_left_out
-    layers = [[0, "t0", "ende"], [0, "lemma", "en"], [0, "feat.getal", nil], [0, "feat.pos", "Conj"]]
-    token = adapter.send(:token_for, layers)
-    assert_equal({ "form" => "ende", "lemma" => "en", "feat.pos" => "Conj" }, token)
   end
 
   def stub_charter(id, start, body)
