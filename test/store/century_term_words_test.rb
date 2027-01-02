@@ -177,6 +177,33 @@ module Store
       assert_equal 1, stale.first.buckets[1].documents, "the withdrawn passage is gone from the answer"
     end
 
+    # The stamps read the same under any time zone of the reading process:
+    # a build under +0100 reads current under UTC too (the index refresh
+    # time is compared as the wall clock the catalogue stores, no offset).
+    # A stamp written by the earlier code (a local time with its offset)
+    # reads stale until the next build.
+    def test_the_stamps_read_current_under_any_time_zone
+      with_zone("Europe/Paris") do
+        corpus
+        index!
+        build!
+        assert Nabu::Store::CenturyTermWords.current?(@catalog)
+      end
+      with_zone("UTC") { assert Nabu::Store::CenturyTermWords.current?(@catalog), "the same stamps under UTC" }
+      with_zone("America/New_York") { assert Nabu::Store::CenturyTermWords.current?(@catalog) }
+
+      @catalog[Nabu::Store::CenturyTermWords::SOURCES_TABLE].update(refreshed_at: "2026-12-30 11:08:29 +0100")
+      refute Nabu::Store::CenturyTermWords.current?(@catalog), "an offset-carrying stamp reads stale until rebuilt"
+    end
+
+    def with_zone(zone)
+      original = ENV.fetch("TZ", nil)
+      ENV["TZ"] = zone
+      yield
+    ensure
+      ENV["TZ"] = original
+    end
+
     def test_a_date_change_stales_the_table
       corpus
       index!

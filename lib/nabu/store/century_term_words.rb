@@ -263,9 +263,19 @@ module Nabu
                                    .select_map(:id)
         holding.to_h do |id|
           behind, refreshed, members = aggregates[id]
-          state = behind == false ? [refreshed.to_s, members, digests.fetch(id, "")] : [nil, nil, nil]
+          state = behind == false ? [wall_clock(refreshed), members, digests.fetch(id, "")] : [nil, nil, nil]
           [id, state]
         end
+      end
+
+      # The index refresh time as the wall clock the catalogue stores, with
+      # no zone: the column holds a zone-free local time, which Sequel reads
+      # in the reading process's zone, so an offset in the stamp would make
+      # the same row compare differently under TZ=UTC (PassageStrata#moment
+      # keeps the same form). A stamp written with an offset by earlier code
+      # never equals it: such a table reads stale until its next build.
+      def wall_clock(value)
+        value.respond_to?(:strftime) ? value.strftime("%Y-%m-%dT%H:%M:%S.%N") : value.to_s
       end
 
       # { source_id => "digest|languages" }: a digest of the source's
@@ -573,7 +583,7 @@ module Nabu
       private_class_method :missing, :with_fulltext, :sample_terms, :count_terms, :shares,
                            :count_share, :with_dates, :drop_dates, :count_term, :per_document, :scope_rows,
                            :write!, :clock, :century_words_digests, :source_states, :stamp_languages,
-                           :documents_languages
+                           :documents_languages, :wall_clock
     end
   end
 end
