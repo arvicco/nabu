@@ -54,7 +54,7 @@ machine that publishes this site shows a dash).
 | [Celticist]({{ '/axis/celtic/' | relative_url }}) | `cy`, `gle`, `cym` | Welsh Prose 1300–1425 · Breton Wikisource · CELT | `nabu show urn:nabu:ogham:e-dev-001 --parallel` |
 | [Italicist]({{ '/axis/italic/' | relative_url }}) | `ett`, `eng`, `grc` | I.Sicily · OpenEtruscan · CEIPoM | `nabu search --lemma precor --axis italic` |
 | [Comparative Indo-Europeanist]({{ '/axis/etym/' | relative_url }}) | `xcl`, `hun`, `ine` | StarLing / Tower of Babel · Calfa · Wiktionary Hungarian | `nabu etym богъ --lang chu` |
-| [Biblical scholar]({{ '/axis/biblical/' | relative_url }}) | `hbo`, `grc`, `gez` | Sefaria · Biblia Medieval · Digital Syriac Corpus | `nabu align "MARK 2.3"` |
+| [Biblical scholar]({{ '/axis/biblical/' | relative_url }}) | `hbo`, `grc`, `gez` | Sefaria · NTVMR · Biblia Medieval | `nabu align "MARK 2.3"` |
 | [Hebraist]({{ '/axis/hebrew/' | relative_url }}) | `heb`, `hbo`, `grc` | Sefaria · Princeton Geniza Project · Dicta | `nabu show urn:nabu:oshb:gen:1.1` |
 | [Syriacist]({{ '/axis/syriac/' | relative_url }}) | `syc`, `gez`, `ara-Syrc` | Digital Syriac Corpus · Sedra · Peshitta OT incl. deuterocanon | `nabu align "GEN 1.1"` |
 | [Ethiopicist]({{ '/axis/ethiopic/' | relative_url }}) | `gez`, `syc`, `ara` | TraCES · Beta maṣāḥǝft Works · THEOT | `nabu show urn:nabu:betamasaheft-works:LIT2711Mark:1.1` |

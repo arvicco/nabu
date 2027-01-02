@@ -9,7 +9,7 @@ description: >-
 
 The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Greek NT, Vulgate and WEB, Peshitta and the Syriac corpus, Coptic Scriptorium, the Targums, and the OSHB-BHSA bridging module. The hebrew and syriac language desks coexist with this hat by design.
 
-**Main holdings** <span title="read live from the catalog">(largest first, as of 2 January 2027)</span>: Sefaria (`sefaria`) · Biblia Medieval (`biblia-medieval`) · Digital Syriac Corpus (`syriac-corpus`) · IGNTP (`igntp`) · typikon.info Bible layer (`typikon-bible`). The full table of sources is [below](#the-shelves).
+**Main holdings** <span title="read live from the catalog">(largest first, as of 2 January 2027)</span>: Sefaria (`sefaria`) · NTVMR (`ntvmr`) · Biblia Medieval (`biblia-medieval`) · Digital Syriac Corpus (`syriac-corpus`) · IGNTP (`igntp`). The full table of sources is [below](#the-shelves).
 
 New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the library in minutes.
 
@@ -99,7 +99,7 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `macula-greek` | MACULA Greek Linguistic Datasets | texts | attribution | 27 docs / 7,939 passages |
 | `mam` | Miqra according to the Masorah | texts | attribution | 39 docs / 23,211 passages |
 | `middle-turkic` | A database of Middle Turkic documents | texts | attribution | 14 docs / 6,931 passages |
-| `ntvmr` | NTVMR — the INTF New Testament Virtual Manuscript Room: published Greek NT manuscript transcriptions | texts | attribution | not yet synchronized |
+| `ntvmr` | NTVMR — the INTF New Testament Virtual Manuscript Room: published Greek NT manuscript transcriptions | texts | attribution | 533 docs / 355,410 passages |
 | `ocp` | Online Critical Pseudepigrapha | texts | attribution | 144 docs / 15,202 passages |
 | `opengnt` | Open Greek New Testament | texts | attribution | 27 docs / 7,941 passages |
 | `oshb` | Open Scriptures Hebrew Bible | texts | open | 39 docs / 23,213 passages |
@@ -122,7 +122,7 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `vulgate` | Biblia Sacra Vulgata Clementina | texts | open | 73 docs / 35,809 passages |
 | `wulfila` | Project Wulfila | texts | nc | 21 docs / 4,340 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `hbo` 56,169 · `grc` 18,018 · `gez` 3,999 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 995 · `osp` 456 · `lat` 222 · `chu` 153 … and 17 more (`nabu axis biblical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `hbo` 56,169 · `grc` 18,551 · `gez` 3,999 · `arc` 1,279 · `eng` 1,142 · `syc` 1,033 · `cop` 995 · `osp` 456 · `lat` 222 · `chu` 153 … and 17 more (`nabu axis biblical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 2 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `pro` 6 · `ota` 5 … and 35 more (`nabu axis biblical` lists all).
 

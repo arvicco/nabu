@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cherokee-nt cntr compaul coptic-scriptorium coptot corpus-masoreticum dss dtucph-sp ebible-pacific elizabeth-bible eng-web erzya-nt-1821 etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical field-hexapla hebrew-lexicon hexapla igntp igntp-coptic levita-animadversions macula-greek mam middle-turkic ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
+  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cherokee-nt cntr compaul coptic-scriptorium coptot corpus-masoreticum dss dtucph-sp ebible-pacific elizabeth-bible eng-web erzya-nt-1821 etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical field-hexapla hebrew-lexicon hexapla igntp igntp-coptic levita-animadversions macula-greek mam middle-turkic ntvmr ocp opengnt oshb peshitta rp-byzantine sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot tischendorf typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -56,6 +56,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `macula-greek` | MACULA Greek Linguistic Datasets — SBLGNT word-level TSV (Clear Bible / Biblica) | attribution |
 | `mam` | Miqra according to the Masorah (MAM) | attribution |
 | `middle-turkic` | A database of Middle Turkic documents (Uppsala) — Khwarezmian Turkic and Middle Karaim manuscripts | attribution |
+| `ntvmr` | NTVMR — the INTF New Testament Virtual Manuscript Room: published Greek NT manuscript transcriptions | attribution |
 | `ocp` | Online Critical Pseudepigrapha — critical editions with witness-tagged readings | attribution |
 | `opengnt` | Open Greek New Testament (OpenGNT, OGNT v3) | attribution |
 | `oshb` | Open Scriptures Hebrew Bible (Westminster Leningrad Codex + OSHM morphology) | open |

@@ -2234,13 +2234,13 @@ sources:
   eltec-srp:
     name: ELTeC-srp — the Serbian novel collection of the European Literary Text Collection
     license_class: attribution
-    documents: 96
-    documents_display: '96'
-    passages: 150794
-    passages_display: '150,794'
+    documents: 97
+    documents_display: '97'
+    passages: 151628
+    passages_display: '151,628'
     entries: 0
     entries_display: '0'
-    holdings: 96 documents / 150,794 passages
+    holdings: 97 documents / 151,628 passages
     tier: core
     canonical_display: 62 MB
   eltec-srp-ijk:
@@ -3410,8 +3410,8 @@ sources:
     tier: core
     canonical_display: 71 MB
   it-wikisource:
-    name: Italian Wikisource — four Old Italian works (Boccaccio's Decameron · Marco
-      Polo's Milione · Petrarch's Canzoniere · Giacomo da Lentini)
+    name: Italian Wikisource — Italian texts of the 12th–15th centuries (Boccaccio
+      · Dante · Petrarch · the Duecento poets · the Friulian records)
     license_class: attribution
     documents: 744
     documents_display: '744'
@@ -4735,6 +4735,19 @@ sources:
     holdings: 12,479 documents / 248,490 passages
     tier: core
     canonical_display: 494 MB
+  ntvmr:
+    name: 'NTVMR — the INTF New Testament Virtual Manuscript Room: published Greek
+      NT manuscript transcriptions'
+    license_class: attribution
+    documents: 533
+    documents_display: '533'
+    passages: 355410
+    passages_display: '355,410'
+    entries: 0
+    entries_display: '0'
+    holdings: 533 documents / 355,410 passages
+    tier: core
+    canonical_display: 176 MB
   nysvenska:
     name: Early Modern Swedish — Språkbanken Text's historical corpora (Vasa letters,
       chronicles, Bellman, the 1734 law)
@@ -10460,16 +10473,17 @@ shelves:
     - eng-web
     - ebible-pacific
     - igntp
+    - ntvmr
     - ocp
     - rp-byzantine
     - tischendorf
     - compaul
     - igntp-coptic
-    documents: 1629
-    documents_display: '1,629'
-    passages: 377811
-    passages_display: '377,811'
-    size_display: 1,629 / 377,811
+    documents: 2162
+    documents_display: '2,162'
+    passages: 733221
+    passages_display: '733,221'
+    size_display: 2,162 / 733,221
   old-english:
     sources:
     - aspr
@@ -10536,11 +10550,11 @@ shelves:
     - korpus16
     - birchbark
     - lupac-nt-1440
-    documents: 16020
-    documents_display: '16,020'
-    passages: 2428955
-    passages_display: '2,428,955'
-    size_display: 16,020 / 2,428,955
+    documents: 16021
+    documents_display: '16,021'
+    passages: 2429789
+    passages_display: '2,429,789'
+    size_display: 16,021 / 2,429,789
   baltic-basque:
     sources:
     - senie
@@ -10796,10 +10810,10 @@ desks:
     sync_display: 4 h 11 min
   slavic:
     sources: 54
-    documents: 16835
-    documents_display: '16,835'
-    passages: 3110682
-    passages_display: '3,110,682'
+    documents: 16836
+    documents_display: '16,836'
+    passages: 3111516
+    passages_display: '3,111,516'
     entries: 267716
     entries_display: '267,716'
     canonical_display: 7.3 GB
@@ -10845,15 +10859,15 @@ desks:
     canonical_display: 2.3 GB
     sync_display: 17 min
   biblical:
-    sources: 53
-    documents: 11866
-    documents_display: '11,866'
-    passages: 3018330
-    passages_display: '3,018,330'
+    sources: 54
+    documents: 12399
+    documents_display: '12,399'
+    passages: 3373740
+    passages_display: '3,373,740'
     entries: 72169
     entries_display: '72,169'
     canonical_display: 10 GB
-    sync_display: 3 h 5 min
+    sync_display: 3 h 6 min
   hebrew:
     sources: 37
     documents: 42282
@@ -11084,5 +11098,5 @@ desks:
     entries_display: '0'
 disk:
   canonical_display: 225 GB
-  derived_display: 304 GB
+  derived_display: 305 GB
   starter_display: 779 MB
