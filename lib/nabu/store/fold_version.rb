@@ -44,6 +44,24 @@ module Nabu
         db
       end
 
+      # The library's own tables: a catalog holds passages, an index
+      # passages_fts. Every other store opened through Store (the ledger,
+      # the journals, the shelves' stores) holds neither and folds nothing.
+      LIBRARY_TABLES = %w[passages passages_fts].freeze
+
+      # Called by Store.connect and Store.connect_fulltext on every open —
+      # the one place every process opens a store, so no caller can forget:
+      # when +db+ is a library catalog or index (it holds one of
+      # LIBRARY_TABLES), its fold version becomes the process's. A new,
+      # empty file adopts nothing here (its creator adopts it once it is
+      # built — Rebuild#fresh_db, the sync's opener). Returns +db+.
+      def adopt_library!(db)
+        return db unless db.database_type == :sqlite
+        return db unless db[:sqlite_master].where(type: "table", name: LIBRARY_TABLES).any?
+
+        adopt!(db)
+      end
+
       # Run the block under +db+'s fold version (a reader's scope).
       def with(db, &)
         return yield unless db

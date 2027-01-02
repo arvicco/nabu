@@ -2022,7 +2022,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     verbose = args[:verbose] == "verbose" || Rake::FileUtilsExt.verbose_flag == true
     narrator = verbose ? Nabu::Ops::StageGuide::Narrator.new(io: $stdout) : nil
     narrator&.intro(:builders_refresh)
@@ -2137,7 +2137,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     Nabu::Store.migrate!(catalog)
     ledger = Nabu::Store::Ledger.open!(config.history_path)
     last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
@@ -2163,7 +2163,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     Nabu::Store.migrate!(catalog)
     ledger = Nabu::Store::Ledger.open!(config.history_path)
     last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
@@ -2194,7 +2194,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     Nabu::Store.migrate!(catalog)
     ledger = Nabu::Store::Ledger.open!(config.history_path)
     last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
@@ -2369,7 +2369,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     unless args[:mode] == "report"
       # Pending migrations only (idempotent): 057 adds the link table and
       # the count-once columns — a table create and two O(1) ADD COLUMNs.
@@ -2415,7 +2415,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     Nabu::Store.migrate!(catalog)
     puts Nabu::Store::WorkRegistry.report_line(Nabu::Store::WorkRegistry.rebuild!(catalog: catalog))
   ensure
@@ -2432,7 +2432,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     Nabu::Store.migrate!(catalog)
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     result = Nabu::Store::KindBuilder.rebuild!(catalog: catalog, kinds: Nabu::Kinds.load_default(config: config),
@@ -2454,7 +2454,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     Nabu::Store.migrate!(catalog)
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     rows = Nabu::Store::SourceStats.fill_override_passages!(catalog)
@@ -2476,7 +2476,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     rows = Nabu::Store::FacetBuilder.refresh_source!(catalog: catalog, slug: args[:slug],
                                                      facet_map: Nabu::FacetMap.load_default(config: config))
     puts "builders:facets #{args[:slug]} — #{rows.inspect}"
@@ -2496,7 +2496,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     rows = Nabu::Store::TimelineBuilder::PassageDates.refresh_source!(catalog: catalog, slug: args[:slug])
     puts "builders:passage_dates #{args[:slug]} — #{rows} passage date rows"
   ensure
@@ -2514,7 +2514,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     dates = Nabu::Store::TimelineBuilder::MetadataDates
     rows = Nabu::Store::BuilderWrite.write!(catalog, builder: "timeline") do
       written = dates.refresh_source!(catalog: catalog, slug: args[:slug], canonical_dir: config.canonical_dir)
@@ -2537,7 +2537,7 @@ namespace :builders do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     config = Nabu::Config.load
-    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    catalog = Nabu::Store.connect(File.join(config.db_dir, "catalog.sqlite3")) # adopts the catalog's fold version
     rows = Nabu::Store::EntryFacetBuilder.refresh_source!(catalog: catalog, slug: args[:slug],
                                                           facet_map: Nabu::FacetMap.load_default(config: config))
     puts "builders:entry_facets #{args[:slug]} — #{rows} entry facet pairs"

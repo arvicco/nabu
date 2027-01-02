@@ -222,7 +222,7 @@ module Nabu
         write_ahead_log!(db)
         rebuild_pragmas!(db) if rebuild
       end
-      db
+      FoldVersion.adopt_library!(db) # a library catalog folds this process as it was built
     end
 
     # The catalog file's own connect: Store.connect with the catalog page
@@ -454,7 +454,7 @@ module Nabu
         # read-write connect, for every journaled writer that is gone.
         EngineIntents.replay!(db)
       end
-      db
+      FoldVersion.adopt_library!(db) # a library index folds this process as it was built
     end
 
     # The index-writer profile (INDEX_WRITER_CACHE_KIB note) — applied
