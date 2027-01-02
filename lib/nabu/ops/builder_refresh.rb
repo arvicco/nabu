@@ -320,6 +320,59 @@ module Nabu
         end
       end
 
+      # The one line `nabu status` and `nabu health` print when a prepared
+      # table is behind the library, or nil. Read from the stamps alone
+      # (a changed source's dropped stamp key, the tier runs' mark, the
+      # century terms' per-source states) — milliseconds, never the full
+      # checksum read #behind makes. An unbuilt table says nothing here
+      # (the rebuild builds it; its readers say so themselves).
+      def behind_line(catalog)
+        return nil if catalog.nil?
+
+        parts = quick_behind(catalog)
+        return nil if parts.empty?
+
+        "prepared tables behind the library: #{parts.join(' · ')} — `bundle exec rake builders:behind` " \
+          "refreshes them (readers meanwhile read those sources live, slower)"
+      rescue Sequel::DatabaseError
+        nil
+      end
+
+      def quick_behind(catalog)
+        sources = catalog[:sources].select_map(:id)
+        parts = []
+        { "passage strata" => [Store::PassageStrata, :STAMPS], "findspot texts" => [Store::FindspotTexts, :STAMPS] }
+          .each do |label, (builder, constant)|
+          table = builder.const_get(constant)
+          next unless builder.available?(catalog) && !catalog[table].empty?
+
+          keys = catalog[table].where(Sequel.like(:key, "source:%")).select_map(:key)
+          missing = sources.count { |id| !keys.include?("source:#{id}") }
+          parts << "#{label} (#{missing} source#{'s' unless missing == 1})" if missing.positive?
+        end
+        stale = Store::CenturyTermWords.available?(catalog) ? Store::CenturyTermWords.stale_sources(catalog) : nil
+        parts << "century terms (#{stale.size} source#{'s' unless stale.size == 1})" if stale&.any?
+        snapshot = Store::TierRuns.snapshot(catalog)
+        if snapshot.usable? && catalog[:passages].max(:id).to_i > snapshot.high_water.to_i
+          parts << "tier runs (passages past the mark)"
+        end
+        parts
+      end
+
+      # The end of a changing sync: the prepared tables whose refresh
+      # costs seconds are refreshed (findspot texts whole, the tier runs'
+      # new passages filed, the lemma totals re-summed); the costly ones
+      # (passage strata, century terms) stay marked behind for `rake
+      # builders:behind`. Returns the labels refreshed.
+      def refresh_cheap!(catalog:, fulltext_path:)
+        done = []
+        done << "findspot texts" if Store::FindspotTexts.available?(catalog) &&
+                                    Store::FindspotTexts.refresh!(catalog: catalog)
+        done << "tier runs" if Store::TierRuns.available?(catalog) && Store::TierRuns.refresh!(catalog: catalog)
+        done << "lemma totals" if lemma_totals!(fulltext_path)
+        done
+      end
+
       def strata_behind(catalog)
         return Behind.new(table: "passage strata", detail: "no table (migrations pending)") unless
           Store::PassageStrata.available?(catalog)

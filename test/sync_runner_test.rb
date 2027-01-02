@@ -1000,9 +1000,10 @@ class SyncRunnerTest < Minitest::Test
                  "once projected, the class place reads lit — no standing cost"
   end
 
-  # A load that changed a source drops its findspot-texts stamp (the place
-  # card then walks that source live); a no-op load keeps it.
-  def test_a_changing_load_drops_the_sources_findspot_texts_stamp
+  # A load that changed a source drops its findspot-texts stamp, and the
+  # sync's end refreshes the table (seconds), so the source reads current
+  # again; a no-op load keeps the stamp and refreshes nothing.
+  def test_a_changing_load_leaves_the_findspot_texts_current
     BreakerAdapter.reset!(urns: %w[urn:cts:test:w1], doc_metadata: { "findspot" => "Sparta" })
     runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
     runner.sync("breaker", parse_only: true)
@@ -1013,7 +1014,9 @@ class SyncRunnerTest < Minitest::Test
 
     BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2], doc_metadata: { "findspot" => "Sparta" })
     runner.sync("breaker", parse_only: true)
-    assert_equal 0, @db[:findspot_texts_stamps].where(key: key).count
+    source = @db[:sources].where(slug: "breaker").get(:id)
+    assert_includes Nabu::Store::FindspotTexts.stamped(@db), source, "refreshed at the sync's end"
+    assert_equal "2", @db[:findspot_texts_stamps].where(key: key).get(:value), "stamped with the new count"
   end
 
   def write_kind_map(sources)

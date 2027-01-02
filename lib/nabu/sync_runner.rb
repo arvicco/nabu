@@ -600,6 +600,7 @@ module Nabu
       refresh_aes_titles(entry)
       refresh_form_tables(entry)
       refresh_lemma_rollups(entry, adapter, combined_report, indexed)
+      refresh_prepared_tables(entry, combined_report)
       Outcome.new(slug: entry.slug, fetch_report: fetch_report, load_report: load_report,
                   breaker: nil, indexed: indexed,
                   warnings: warnings, discovery: discovery,
@@ -832,6 +833,20 @@ module Nabu
     # (dates, passages, languages) — so the lemma/curve/mixing desks never
     # lag a sync (the P47-r3 lesson). Per-source drop-and-reproject, run
     # after the catalog lanes re-projected this source's timeline rows.
+    # The prepared reader tables a changing load leaves behind: the cheap
+    # ones refreshed here (Ops::BuilderRefresh.refresh_cheap! — seconds),
+    # the costly ones left marked behind, which `nabu status` and `nabu
+    # health` name with `rake builders:behind`. A failure warns and never
+    # fails the sync.
+    def refresh_prepared_tables(entry, report)
+      return unless Store::PassageStrata.changes?(report)
+
+      Ops::BuilderRefresh.refresh_cheap!(catalog: @db, fulltext_path: @config.fulltext_path)
+    rescue Nabu::Error, Sequel::Error, SystemCallError => e
+      warn "warning: prepared tables not refreshed after #{entry.slug}: #{e.message} " \
+           "(bundle exec rake builders:behind refreshes them)"
+    end
+
     def refresh_lemma_rollups(entry, adapter, combined_report, indexed)
       return if index_inert?(adapter)
 

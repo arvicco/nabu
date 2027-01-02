@@ -411,6 +411,23 @@ class BuilderRefreshTest < Minitest::Test
     assert_equal baseline, Nabu::Ops::BuilderRefresh.behind(catalog: @catalog).map(&:table)
   end
 
+  # The end of a changing sync: the seconds-cheap tables are refreshed,
+  # the costly ones stay behind and the status line names them.
+  def test_a_sync_refreshes_the_cheap_tables_and_the_status_line_names_the_costly_ones
+    Nabu::Store::PassageStrata.rebuild!(catalog: @catalog)
+    Nabu::Store::FindspotTexts.rebuild!(catalog: @catalog)
+    assert_nil Nabu::Ops::BuilderRefresh.behind_line(@catalog)
+
+    Nabu::Store::PassageStrata.source_changed!(@catalog, @source.id)
+    Nabu::Store::FindspotTexts.source_changed!(@catalog, @source.id)
+    done = Nabu::Ops::BuilderRefresh.refresh_cheap!(catalog: @catalog,
+                                                    fulltext_path: File.join(Dir.tmpdir, "absent.sqlite3"))
+    assert_includes done, "findspot texts"
+    assert_equal "prepared tables behind the library: passage strata (1 source) — `bundle exec rake " \
+                 "builders:behind` refreshes them (readers meanwhile read those sources live, slower)",
+                 Nabu::Ops::BuilderRefresh.behind_line(@catalog)
+  end
+
   def test_an_unbuilt_table_reads_behind
     behind = Nabu::Ops::BuilderRefresh.behind(catalog: @catalog)
     assert_includes behind.map(&:table), "passage strata"

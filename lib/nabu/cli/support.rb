@@ -105,6 +105,14 @@ module Nabu
         Nabu::Store::RebuildRuns.health_lines(ledger).each { |line| say line }
       end
 
+      # The prepared reader tables a load left behind, one line, or
+      # nothing (`nabu status`, `nabu health`; Ops::BuilderRefresh
+      # .behind_line — stamps only, milliseconds).
+      def announce_prepared_tables(catalog)
+        line = Nabu::Ops::BuilderRefresh.behind_line(catalog)
+        say line if line
+      end
+
       # The backup lines `nabu status` and `nabu index doctor` share: the
       # age of each copy's last VERIFIED run (Store::BackupRuns), a ⚠ line
       # past its threshold. Only on a box that keeps backups (a target

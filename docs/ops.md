@@ -1401,8 +1401,13 @@ is re-filled by the rebuild's `embed census` stage; the task stays for a
 census between rebuilds (after an embedding campaign).
 
 **After syncs.** A sync refreshes its own source's lemma rollup and
-century words, and marks its source stale in the passage strata and the
-findspot texts (readers then read that source live). `bundle exec rake
+century words, and a sync whose load changed anything ends by
+refreshing the prepared tables that cost seconds (the findspot texts,
+the tier runs, the lemma totals; a failure is one warning, never a
+failed sync). The costly ones — the passage strata (about 15 minutes),
+the century terms — stay marked behind for that source (readers read it
+live, slower), and `nabu status` and `nabu health` print one line naming
+each with its count of sources and `rake builders:behind`. `bundle exec rake
 builders:behind` names every prepared reader table behind the library —
 passage strata, century terms, tier runs, findspot texts — with what it
 lags, and refreshes exactly those; `builders:behind[report]` only names
