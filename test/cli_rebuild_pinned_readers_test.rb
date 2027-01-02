@@ -5,62 +5,87 @@ require "tmpdir"
 require "fileutils"
 
 # `nabu rebuild` when the library's own reader servers pin the files it
-# drops: the refusal names them and the command that frees the disk; on
-# --stop-readers (or a "y" at a terminal) the rebuild stops them, reads
-# its preflight again and runs. The disk, the holders, the process table,
-# the signal and the process probe are all faked: no real process is
-# touched and no real disk is read.
+# drops: by default the rebuild reads each one's command line, working
+# directory and port, stops them, reads its preflight again, runs — and
+# starts the servers again as its last act, completed or not (a stdio
+# `nabu mcp` comes back at its client's next call and is only named).
+# --keep-readers refuses instead, naming them. The disk, the holders, the
+# process table, the signal, the probes and the spawn are all faked: no
+# real process is touched and no real disk is read.
 class CLIRebuildPinnedReadersTest < Minitest::Test
-  READERS = "4683 ruby bin/nabu mcp\n"
+  READERS = "4683 ruby bin/nabu mcp\n23722 ruby bin/nabu server\n"
 
   def setup
     @signals = []
     @stopped = false
+    @spawned = []
   end
 
-  def test_without_the_flag_and_no_terminal_the_refusal_names_the_readers_and_the_command
+  def test_keep_readers_refuses_and_names_the_readers
     with_pinned_library do |config|
-      out, err, status = with_config(config) { run_cli(%w[rebuild]) }
+      out, err, status = with_config(config) { run_cli(%w[rebuild --keep-readers]) }
 
       assert_equal 1, status
       assert_match(/pinned by pid 4683 \(`nabu mcp`, holds .*\); with them stopped .* is available at the drop: /,
                    out + err)
-      assert_match(/run `nabu rebuild --stop-readers`/, out + err)
-      assert_empty @signals, "nothing is stopped without the flag or a yes"
+      assert_match(/a plain `nabu rebuild` stops them itself .*--keep-readers refuses instead/, out + err)
+      assert_empty @signals, "nothing is stopped under --keep-readers"
+      assert_empty @spawned
     end
   end
 
-  def test_the_flag_stops_the_readers_reads_the_preflight_again_and_rebuilds
+  def test_by_default_the_readers_are_stopped_the_run_rebuilds_and_the_server_comes_back
     with_pinned_library do |config|
-      out, err, status = with_config(config) { run_cli(%w[rebuild --stop-readers]) }
+      out, err, status = with_config(config) { run_cli(%w[rebuild]) }
 
       assert_nil status, "the rebuild ran:\n#{err}"
-      assert_equal [["TERM", 4683]], @signals
-      assert_match(/stopped pid 4683 — restart it after the rebuild/, out)
+      assert_equal [["TERM", 4683], ["TERM", 23_722]], @signals
+      assert_match(/stopped pid 23722 — the rebuild starts it again at its end/, out)
       assert_match(/verdict: CLEAR/, out)
+      assert_equal 1, @spawned.size, "only the server is started again"
+      argv, cwd = @spawned.first
+      assert_equal %w[ruby bin/nabu server --port 8791 --no-browser], argv
+      assert_equal "/srv/library", cwd
+      assert_match(%r{restarted `bin/nabu server` \(was pid 23722, now pid 9999\) — http://127\.0\.0\.1:8791/}, out)
+      assert_match(/pid 4683 \(`nabu mcp`, started by its client\) — not restarted: it comes back at the client's next/,
+                   out)
+      log = File.read(out[/rebuild log → (\S+)/, 1])
+      assert_operator log.rindex("rebuild COMPLETED"), :<, log.rindex("restarted `bin/nabu server`"),
+                      "the restart is the run's last act"
     end
   end
 
-  def test_a_yes_at_the_terminal_stops_them_too
-    asked = []
-    ask = lambda do |question|
-      asked << question
-      true
-    end
-    with_pinned_library(ask: ask) do |config|
-      _out, err, status = with_config(config) { run_cli(%w[rebuild]) }
+  def test_a_failed_run_starts_the_server_again_and_says_what_it_serves
+    original = Nabu::Store::Indexer.method(:rebuild!)
+    with_pinned_library do |config|
+      Nabu::Store::Indexer.define_singleton_method(:rebuild!) { |*, **| raise Nabu::Error, "index boom" }
+      out, = with_config(config) do
+        capture_io { assert_raises(Nabu::Error) { Nabu::CLI.start(%w[rebuild]) } }
+      end
 
-      assert_nil status, "the rebuild ran:\n#{err}"
-      assert_match(/pid 4683 \(`nabu mcp`/, asked.first)
-      assert_equal [["TERM", 4683]], @signals
+      assert_match(/the readers started again serve a partial catalogue and index as the run left it /, out)
+      assert_match(/\(it stopped in fulltext_index\)/, out)
+      assert_equal 1, @spawned.size
+    end
+  ensure
+    Nabu::Store::Indexer.define_singleton_method(:rebuild!, original)
+  end
+
+  def test_a_server_that_cannot_be_started_is_one_line_and_never_fails_the_rebuild
+    spawn = ->(_argv, _cwd, _log) { raise Errno::ENOENT, "ruby" }
+    with_pinned_library(spawn: spawn) do |config|
+      out, err, status = with_config(config) { run_cli(%w[rebuild]) }
+
+      assert_nil status, err
+      assert_match(/could not restart pid 23722 .*No such file or directory.* — start it by hand/, out)
     end
   end
 
   def test_the_dry_run_names_the_remedy_and_stops_nothing
     with_pinned_library do |config|
-      out, = with_config(config) { run_cli(%w[rebuild --dry-run --stop-readers]) }
+      out, = with_config(config) { run_cli(%w[rebuild --dry-run]) }
 
-      assert_match(/verdict: BLOCKED — disk: .*run `nabu rebuild --stop-readers`/, out)
+      assert_match(/verdict: BLOCKED — disk: .*a plain `nabu rebuild` stops them itself/, out)
       assert_empty @signals
     end
   end
@@ -70,19 +95,27 @@ class CLIRebuildPinnedReadersTest < Minitest::Test
   # A library with a catalog (one parse-only sync), a disk with no free
   # space, and a `nabu mcp` reader holding the catalog until it is
   # signalled.
-  def with_pinned_library(ask: ->(_question) { false })
+  def with_pinned_library(spawn: nil)
     with_sync_env do |config|
       _out, err, status = with_config(config) { run_cli(%w[sync corpus --parse-only]) }
       assert_nil status, err
       holders = lambda do |paths|
-        @stopped ? [] : [[4683, "ruby", paths.find { |path| path == config.catalog_path }]]
+        catalog = paths.find { |path| path == config.catalog_path }
+        @stopped ? [] : [[4683, "ruby", catalog], [23_722, "ruby", catalog]]
       end
       with_seams(preflight: { ps_output: -> { READERS }, holders: holders, free_bytes: ->(_dir) { 0 } },
-                 stop: { ask: ask, kill: method(:fake_kill), alive: ->(_pid) { !@stopped },
-                         sleeper: ->(_seconds) {} }) do
+                 stop: { kill: method(:fake_kill), alive: ->(_pid) { !@stopped }, sleeper: ->(_seconds) {},
+                         args: ->(pid) { READERS.lines.find { |line| line.start_with?("#{pid} ") }.split(" ", 2).last },
+                         cwd: ->(_pid) { "/srv/library" }, port: ->(pid) { pid == 23_722 ? 8791 : nil },
+                         spawn: spawn || method(:fake_spawn) }) do
         yield config
       end
     end
+  end
+
+  def fake_spawn(argv, cwd, _log)
+    @spawned << [argv, cwd]
+    9999
   end
 
   def fake_kill(signal, pid)

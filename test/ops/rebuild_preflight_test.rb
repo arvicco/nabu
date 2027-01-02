@@ -228,9 +228,10 @@ class RebuildPreflightTest < Minitest::Test
     assert_match(/9\.8 KB of the dropped files stay pinned by pid 4683 \(`nabu mcp`, holds 9\.8 KB\) and /, blocker)
     assert_match(/pid 23722 \(`nabu server --port 8790`, holds 7\.8 KB\)/, blocker)
     assert_match(/with them stopped 9\.8 KB is available at the drop/, blocker)
-    assert_match(/run `nabu rebuild --stop-readers`/, blocker, "the library's own readers: the rebuild stops them")
+    assert_match(/a plain `nabu rebuild` stops them itself and starts the servers again at its end/, blocker,
+                 "the library's own readers: the rebuild stops them")
     assert_equal [4683, 23_722], report.readers_to_stop.map(&:pid)
-    assert_match(/verdict: BLOCKED — disk: .*--stop-readers/, P.render(report).last)
+    assert_match(/verdict: BLOCKED — disk: .*--keep-readers refuses instead/, P.render(report).last)
   end
 
   # A holder that is not one of the library's own reader servers is
@@ -245,7 +246,7 @@ class RebuildPreflightTest < Minitest::Test
     blocker = report.blockers.grep(/\Adisk:/).first
     assert_match(%r{pinned by pid 555 \(`/usr/bin/python3 browse\.py`, holds 7\.8 KB\)}, blocker)
     assert_match(/run `kill 555`/, blocker)
-    refute_match(/--stop-readers/, blocker)
+    refute_match(/--keep-readers/, blocker)
     assert_empty report.readers_to_stop
   end
 

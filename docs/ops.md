@@ -1434,28 +1434,40 @@ and names them. Only a shortfall before the margin refuses.
 **Readers pinning the old files.** The usual holders are the library's
 own reader servers, `nabu server` and `nabu mcp`, which keep the catalog
 and the fulltext files open for as long as they run. When they are why
-the disk is short, the refusal says so in its verdict and gives the one
-command that frees it (one line, wrapped here):
+the disk is short, the rebuild stops them itself; under `--keep-readers`
+(and in a dry run) it refuses instead, saying so in its verdict (one
+line, wrapped here):
 
 ```
 verdict: BLOCKED — disk: the fresh build needs ≈ 297.5 GB (what it replaces) but only
 163.8 GB is available at the drop — 136.9 GB of the dropped files stay pinned by
 pid 4683 (`nabu mcp`, holds 136.9 GB) and pid 23722 (`nabu server --port 8790`,
 holds 136.9 GB); with them stopped 300.7 GB is available at the drop:
-run `nabu rebuild --stop-readers`
+a plain `nabu rebuild` stops them itself and starts the servers again at
+its end (--keep-readers refuses instead)
 ```
 
-`bin/nabu rebuild --stop-readers` sends each of those readers one TERM,
-waits up to 20 seconds for it to exit, reads the preflight again and
-runs on that reading. At a terminal, a plain `bin/nabu rebuild` asks
-the same question once and takes a single key (`y` stops them; any other
-key refuses as before); a piped or scheduled run never asks. Only
+A plain `bin/nabu rebuild` first reads each reader's command line,
+working directory and listening port, then sends each one TERM, waits
+up to 20 seconds for it to exit, reads the preflight again and runs on
+that reading. Its last act — after a completed run, and after a failed
+or interrupted one — starts each `nabu server` (and each `nabu mcp
+--http`) again, detached, on the port it had, without opening a browser
+(one line each: ``restarted `bin/nabu server` (was pid 23722, now pid …)
+— http://127.0.0.1:8790/``; its output goes to `readers-restarted.log`
+beside the run log). After an unfinished run one line says what the
+restarted readers serve (`the rebuilt catalogue and index` or `a partial
+catalogue and index`, and the stage the run stopped in). A stdio `nabu
+mcp` is its client's to start: it is named as coming back at the
+client's next call. A server that cannot be started is one plain line
+and never fails the rebuild. `--keep-readers` stops nothing and refuses
+as before (the old `--stop-readers` is still accepted and changes
+nothing). Only
 processes whose command line is `nabu server` or `nabu mcp` are ever
 stopped, and only when stopping them alone clears the run (no writer
 blocks it, and no other process still pins the files). Any other holder
 is named with a plain `kill PID…` as the remedy and is never signalled
-by the rebuild. Restart the readers after the rebuild; until then they
-would serve the deleted files.
+by the rebuild.
 
 **The optional safety net.** `bundle exec rake "db:snapshot[/path/to/empty/dir]"`
 before step 2 keeps a VACUUM INTO copy of the derived dbs (it costs their

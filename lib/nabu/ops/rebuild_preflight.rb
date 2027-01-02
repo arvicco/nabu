@@ -101,9 +101,11 @@ module Nabu
       # catalog and the fulltext files open for as long as they run, and
       # that a rebuild may stop (Ops::ReaderStop) — never anything else.
       READER_COMMAND = %r{(?:\A|[\s/])nabu\s+(?:server|mcp)\b}
-      # The command `nabu rebuild` names when stopping the library's own
-      # readers is what frees the disk.
-      STOP_READERS = "nabu rebuild --stop-readers"
+      # What the refusal says when stopping the library's own readers is
+      # what frees the disk: the rebuild does it by default (a refusal of
+      # this kind is met only under --keep-readers or in a dry run).
+      STOP_READERS = "a plain `nabu rebuild` stops them itself and starts the servers again at its end " \
+                     "(--keep-readers refuses instead)"
 
       # +corpus+: a corpus stage (scope "corpus") vs a source's load — kept
       # as its own member so a source slugged "corpus" cannot pass for one.
@@ -248,10 +250,10 @@ module Nabu
           return "" if holders.empty?
 
           after = disk.available_without(holders.map(&:pid))
-          command = readers_to_stop.any? ? STOP_READERS : "kill #{holders.map(&:pid).join(' ')}"
+          remedy = readers_to_stop.any? ? STOP_READERS : "run `kill #{holders.map(&:pid).join(' ')}`"
           " — #{RebuildPreflight.human(disk.pinned_bytes)} of the dropped files stay pinned by " \
             "#{holders.map(&:label).join(' and ')}; with them stopped " \
-            "#{RebuildPreflight.human(after)} is available at the drop: run `#{command}`"
+            "#{RebuildPreflight.human(after)} is available at the drop: #{remedy}"
         end
       end
 

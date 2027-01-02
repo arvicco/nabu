@@ -899,11 +899,13 @@ builder pass.
   `nabu server` or `nabu mcp` processes hold the old catalog and
   full-text files open, so that deleting them would free too little, the
   refusal names each process (pid, command, how much it holds), says how
-  much space is available once they stop, and gives the one command that
-  frees it: `nabu rebuild --stop-readers`, which stops the library's own
-  readers and then rebuilds. At a terminal a plain `nabu rebuild` asks
-  once and takes one key. Any other process holding the files is only
-  named, with `kill PID` as the remedy.
+  much space is available once they stop. A plain `nabu rebuild` then
+  stops the library's own readers itself and, as its last act — also
+  after a failed run — starts each `nabu server` again on the port it
+  had, printing its address (a stdio `nabu mcp` comes back at its
+  client's next call); `--keep-readers` refuses instead. Any other
+  process holding the files is only named, with `kill PID` as the
+  remedy.
 - **A rebuild's replay is in the changelog.** `nabu changelog SOURCE`
   lists each replay of the source by a rebuild ("rebuild replay: 9079
   re-read, 27 quarantined") beside its syncs, with what it quarantined

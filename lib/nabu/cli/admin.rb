@@ -104,10 +104,12 @@ module Nabu
     option :deadline, type: :numeric, banner: "MINUTES",
                       desc: "Arm the index watcher's kill at MINUTES (default: heartbeats only — " \
                             "a rebuild is never killed on a backward-looking estimate)"
-    option :stop_readers, type: :boolean, default: false,
-                          desc: "When the library's own reader servers (nabu server, nabu mcp) pin the " \
-                                "files the rebuild drops and the disk is short for that alone, stop them " \
-                                "first without asking (at a terminal the rebuild otherwise asks once)"
+    option :keep_readers, type: :boolean, default: false,
+                          desc: "Do not stop the library's own reader servers (nabu server, nabu mcp) when they pin " \
+                                "the files the rebuild drops and the disk is short for that alone — refuse " \
+                                "instead. By default the rebuild stops them, and starts the servers again at its end"
+    option :stop_readers, type: :boolean, default: false, hide: true,
+                          desc: "Kept for old scripts: stopping the pinning readers is the default now"
     option :resume, type: :boolean, default: false,
                     desc: "Continue the latest full rebuild that stopped after its loads: nothing is dropped, " \
                           "the stages it finished are skipped, the rest run under the same run row"
@@ -635,27 +637,63 @@ module Nabu
 
       # The library's own reader servers pinning the files the drop would
       # free, when their exit alone clears the run (Report#readers_to_stop):
-      # stopped on --stop-readers, or on a "y" to one question at a
-      # terminal; then the preflight is read again (the block) and that
-      # reading governs. With no flag and no terminal nothing is stopped —
-      # the refusal names the readers and the command. A foreign holder is
-      # never stopped (the preflight offers only the library's readers).
+      # stopped by default (--keep-readers refuses instead), each one's
+      # command line, working directory and port read first so the run
+      # can start it again at its end (#restart_readers); then the
+      # preflight is read again (the block) and that reading governs. A
+      # foreign holder is never stopped (the preflight offers only the
+      # library's readers).
       def stop_pinning_readers(preflight)
         readers = preflight.readers_to_stop
-        return preflight if readers.empty?
+        return preflight if readers.empty? || options[:keep_readers]
 
         seams = self.class.reader_stop_seams
-        names = readers.map(&:label).join(" and ")
-        unless options[:stop_readers]
-          ask = seams.fetch(:ask) { Nabu::Ops::ReaderStop.method(:ask_one_key) }
-          return preflight unless ask.call("The disk is short only because #{names} pin the files the " \
-                                           "rebuild drops. Stop them now and rebuild?")
-        end
-        result = Nabu::Ops::ReaderStop.stop!(readers.map(&:pid), **seams.except(:ask))
-        result.stopped.each { |pid| say "stopped pid #{pid} — restart it after the rebuild" }
+        pids = readers.map(&:pid)
+        @stopped_readers = Nabu::Ops::ReaderStop.capture(pids, **seams.slice(:args, :cwd, :port))
+        result = Nabu::Ops::ReaderStop.stop!(pids, **seams.slice(:kill, :alive, :sleeper, :wait))
+        result.stopped.each { |pid| say "stopped pid #{pid} — the rebuild starts it again at its end" }
         result.survivors.each { |pid| say "pid #{pid} did not exit within #{Nabu::Ops::ReaderStop::WAIT}s", :yellow }
         result.refused.each { |pid| say "pid #{pid} could not be signalled (another user's process)", :yellow }
+        @stopped_readers = @stopped_readers.select { |reader| result.stopped.include?(reader.pid) }
         yield
+      end
+
+      # The run's last act, whether it completed or not: the readers it
+      # stopped are started again (Ops::ReaderStop.restart! — never
+      # raises), one line each, and after an unfinished run what they
+      # serve.
+      def restart_readers(config, log, completed)
+        readers = @stopped_readers || []
+        return if readers.empty?
+
+        @stopped_readers = nil
+        out = lambda do |line|
+          log&.line(line)
+          say line
+        end
+        out.call(serving_line(config)) unless completed
+        target = log ? File.join(File.dirname(log.path), "readers-restarted.log") : File::NULL
+        spawn = self.class.reader_stop_seams[:spawn]
+        lines = if spawn
+                  Nabu::Ops::ReaderStop.restart!(readers, log: target, spawn: spawn)
+                else
+                  Nabu::Ops::ReaderStop.restart!(readers, log: target)
+                end
+        lines.each { |line| out.call(line) }
+      end
+
+      # What a reader started after an unfinished run serves.
+      def serving_line(config)
+        ledger = Nabu::Store.connect(config.history_path, readonly: true)
+        row = ledger[Nabu::Store::RebuildRuns::TABLE].where(mode: "full").order(Sequel.desc(:id)).first
+        stage = row && row[:notes].to_s[/\Afailed in (\S+):/, 1]
+        done = row ? Nabu::Store::RebuildRuns.done_stages(ledger, row[:id]) : []
+        what = done.include?("fulltext_index") ? "the rebuilt catalogue and index" : "a partial catalogue and index"
+        "the readers started again serve #{what} as the run left it#{" (it stopped in #{stage})" if stage}"
+      rescue Sequel::DatabaseError
+        "the readers started again serve the library as the unfinished run left it"
+      ensure
+        ledger&.disconnect
       end
 
       # The real full run: its own flushed log first (Ops::RunLog — the
@@ -702,6 +740,7 @@ module Nabu
         print_profile(result.profile) if options[:profile]
       ensure
         finish_rebuild_card(card, outcome)
+        restart_readers(config, log, !outcome.nil?)
         close_rebuild_log(config, log, outcome)
       end
 
