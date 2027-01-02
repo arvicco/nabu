@@ -274,8 +274,9 @@ licence), and every screen prints the equivalent `nabu` command.
 - **Sources loaded on 2027-01-01 read as their pages say.** The Tale of
   Dracula (Russian Wikisource) named its author "~предположительно Фёдор
   Курицын", the wiki template's no-link mark included; it now reads
-  "Фёдор Курицын (предположительно)", the page's hedge kept after the
-  name and in the document's `attribution`. The Khwarezmian Turkic
+  "предположительно Фёдор Курицын", the page's own words in the page's
+  order, less the mark, and the hedge is kept in the document's
+  `attribution`. The Khwarezmian Turkic
   fortune-telling book (Uppsala Middle Turkic manuscripts), copied
   "Around 1362", showed an exact 1362; its `show` card now marks the
   year circa, as it marks JSul.III.01's "mid-19th century" and the

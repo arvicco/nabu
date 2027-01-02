@@ -193,19 +193,17 @@ module Nabu
       # Census 2026-12-31 over the 72 cone pages: two carry it, "~Ермолай
       # Азанчеев" and "~предположительно Фёдор Курицын" (the Tale of
       # Dracula); the second also states the page's hedge, "предположительно"
-      # (presumably), which stays on the author line after the name — as
-      # the cs pages' "(sporné)" does — and rides "attribution".
+      # (presumably), which stays on the author line where the page writes
+      # it, before the name (canonical: the wording and its order are
+      # upstream's), and rides "attribution".
       UNLINKED_MARK = "~"
       AUTHOR_HEDGE = /\A(предположительно|приписывается|возможно)\s+/i
 
-      # The header's author with the no-link marker dropped and a stated
-      # hedge moved after the name: "Фёдор Курицын (предположительно)".
+      # The header's author as the page writes it, less the no-link marker:
+      # "предположительно Фёдор Курицын".
       def header_author(wikitext)
         name = raw_author(wikitext) or return nil
-        return nil if name.empty?
-
-        hedge = name[AUTHOR_HEDGE, 1] or return name
-        "#{name.sub(AUTHOR_HEDGE, '')} (#{hedge.downcase})"
+        name.empty? ? nil : name
       end
 
       private

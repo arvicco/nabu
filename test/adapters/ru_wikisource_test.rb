@@ -153,10 +153,12 @@ module Adapters
     # The Отексте header's "~" asks the template not to link the name (the
     # page renders "авторъ предположительно Фёдор Курицын"); it is markup,
     # never part of the name. "предположительно" (presumably) is the page's
-    # own hedge: it stays on the author line and rides "attribution".
+    # own hedge: it stays on the author line where the page writes it,
+    # before the name (canonical: the wording and its order are upstream's),
+    # and rides "attribution".
     def test_the_unlinked_marker_drops_and_a_presumed_author_keeps_its_hedge
       dracula = doc(2786)
-      assert_equal "Фёдор Курицын (предположительно)", dracula.metadata["author"]
+      assert_equal "предположительно Фёдор Курицын", dracula.metadata["author"]
       assert_equal "presumed (the page: «предположительно»)", dracula.metadata["attribution"]
       assert_nil doc(293_263).metadata["attribution"], "a plain author carries no attribution hedge"
       # Послание Марку Ивановичу (Азанчеев), its header line verbatim: the
