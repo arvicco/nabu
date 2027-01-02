@@ -818,6 +818,14 @@ builder pass.
   so a source's first load reads its stages at once, not after the next
   rebuild. A failure there warns, names that command, and leaves the
   sync standing.
+- The whole-library lemma rollup (run by every rebuild, `rake
+  builders:refresh` and `rake builders:same_sentence`) reads in pieces of
+  about four million lemma rows in passage order, prints one line a piece,
+  and holds the catalogue's write window only for the closing swap of
+  about a minute; a stop before the swap leaves the last build's table.
+  It had become one statement reading in lemma order that ran past 54
+  minutes. `rake builders:same_sentence` prices itself from the lemma
+  index's row count and records it with its time.
 - An edit to a file that cannot shape a stored row no longer marks the
   library for replay. The code a source's stamp depends on is computed
   from what the rebuild and that source's adapter actually reach (116

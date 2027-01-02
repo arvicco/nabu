@@ -2338,13 +2338,16 @@ namespace :builders do
       # the count-once columns — a table create and two O(1) ADD COLUMNs.
       Nabu::Store.migrate!(catalog)
       # The price first (Ops::SameSentenceRefresh — the ledger's last run
-      # of this pass), and the run recorded so the next one is priced.
+      # of this pass scaled to the lemma index it will read), and the run
+      # recorded with that size so the next one is priced.
       ledger = Nabu::Store::Ledger.open!(config.history_path)
-      puts "builders:same_sentence #{Nabu::Ops::SameSentenceRefresh.estimate_line(ledger)}"
-      # Each stage is one long statement (the lemma rollup alone has taken
-      # 25 minutes): a forked ticker names it and ticks every minute.
+      rows = Nabu::Store::LemmaRollup.input_rows(catalog, config.fulltext_path)
+      puts "builders:same_sentence #{Nabu::Ops::SameSentenceRefresh.estimate_line(ledger, rows: rows)}"
+      # A stage is one statement, the lemma rollup one statement a piece
+      # (each piece names itself as it ends): a forked ticker prints each
+      # line and ticks every minute inside the longest.
       require "nabu/statement_ticker"
-      summary = Nabu::Ops::SameSentenceRefresh.timed(ledger: ledger) do
+      summary = Nabu::Ops::SameSentenceRefresh.timed(ledger: ledger, rows: rows) do
         built = Nabu::StatementTicker.watch do |ticker|
           Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path,
                                             progress: ticker.method(:stage))
