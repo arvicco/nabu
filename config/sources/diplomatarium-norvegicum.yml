@@ -1,4 +1,4 @@
-diplomatarium-norvegicum:   # 02-sources row 1038
+diplomatarium-norvegicum:   # 02-sources row 1040
   adapter: Nabu::Adapters::DiplomatariumNorvegicum
   adopted: "2027-01-01"
   text_quality: transcribed   # keyed by hand from the printed volumes; upstream says the text is not yet proofread against the print

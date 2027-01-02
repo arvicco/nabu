@@ -1,4 +1,4 @@
-hetkonk:   # 02-sources row 1038
+hetkonk:   # 02-sources row 1047
   adapter: Nabu::Adapters::Hetkonk
   adopted: "2027-01-01"
   kind: module   # machinery-only — a catalogue of tablets, zero document rows

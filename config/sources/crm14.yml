@@ -1,4 +1,4 @@
-crm14:   # 02-sources row 1038
+crm14:   # 02-sources row 1046
   adapter: Nabu::Adapters::Crm14
   adopted: "2027-01-01"
   text_quality: edited   # the corpus builders' transcription from photographs of the originals or from charter editions, every word lemmatized and tagged by hand
