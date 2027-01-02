@@ -80,5 +80,84 @@ module Store
     ensure
       bare&.disconnect
     end
+
+    # -- progress, reopen and resume --------------------------------------------
+
+    def test_each_returned_stage_is_recorded_in_order
+      id = start!
+      RebuildRuns.done!(@ledger, id, "load:alpha")
+      RebuildRuns.done!(@ledger, id, "loads")
+      RebuildRuns.done!(@ledger, id, "timeline")
+      assert_equal %w[load:alpha loads timeline], RebuildRuns.done_stages(@ledger, id)
+    end
+
+    def test_reopen_makes_a_completed_row_read_incomplete_with_its_reason
+      id = start!(pid: dead_pid)
+      RebuildRuns.complete!(@ledger, id)
+      RebuildRuns.reopen!(@ledger, id, RuntimeError.new("shelf boom"), stage: "silver_lemmas_lat")
+      row = @ledger[RebuildRuns::TABLE].where(id: id).first
+      assert_nil row[:completed_at]
+      assert_equal "failed in silver_lemmas_lat: shelf boom", row[:notes]
+    end
+
+    def test_a_run_that_failed_after_its_loads_says_it_can_be_resumed
+      id = start!(pid: dead_pid)
+      RebuildRuns.done!(@ledger, id, RebuildRuns::LOADS_DONE)
+      RebuildRuns.done!(@ledger, id, "timeline")
+      RebuildRuns.fail!(@ledger, id, RuntimeError.new("facets boom"), stage: "facets")
+      line = RebuildRuns.attention(@ledger)
+      assert_match(/⚠ rebuild \(full\) started 2026-11-12 01:02:03 UTC stopped in facets \(facets boom\); /, line)
+      assert_match(/every stage before it is built — `nabu rebuild --resume` runs the rest/, line)
+    end
+
+    def test_resumable_names_the_row_when_the_loads_finished_and_the_code_is_the_same
+      id = start!(pid: dead_pid)
+      RebuildRuns.done!(@ledger, id, RebuildRuns::LOADS_DONE)
+      RebuildRuns.fail!(@ledger, id, RuntimeError.new("verify failed"), stage: "verify")
+      resumable = RebuildRuns.resumable(@ledger, code_revision: "abc123")
+      assert_equal id, resumable.id
+      assert_nil resumable.refusal
+      assert_equal [RebuildRuns::LOADS_DONE], resumable.done
+    end
+
+    def test_resumable_refuses_with_one_line_reasons
+      assert_match(/no full rebuild on record/, RebuildRuns.resumable(@ledger, code_revision: "abc123").refusal)
+
+      RebuildRuns.complete!(@ledger, start!(pid: dead_pid))
+      assert_match(/completed — nothing to resume/, RebuildRuns.resumable(@ledger, code_revision: "abc123").refusal)
+
+      died_in_loads = start!(pid: dead_pid)
+      RebuildRuns.done!(@ledger, died_in_loads, "load:alpha")
+      assert_match(/stopped before every source was loaded/,
+                   RebuildRuns.resumable(@ledger, code_revision: "abc123").refusal)
+
+      RebuildRuns.done!(@ledger, died_in_loads, RebuildRuns::LOADS_DONE)
+      assert_match(/code moved since it started \(abc123 → def456\)/,
+                   RebuildRuns.resumable(@ledger, code_revision: "def456").refusal)
+
+      start!
+      assert_match(/still running \(pid #{Process.pid}\)/,
+                   RebuildRuns.resumable(@ledger, code_revision: "abc123").refusal)
+    end
+
+    def test_resume_takes_the_row_over_and_keeps_what_is_done
+      id = start!(pid: dead_pid)
+      RebuildRuns.done!(@ledger, id, RebuildRuns::LOADS_DONE)
+      RebuildRuns.fail!(@ledger, id, RuntimeError.new("boom"), stage: "verify")
+      RebuildRuns.resume!(@ledger, id, pid: Process.pid)
+      row = @ledger[RebuildRuns::TABLE].where(id: id).first
+      assert_equal Process.pid, row[:pid]
+      assert_nil row[:notes]
+      assert_equal [RebuildRuns::LOADS_DONE], RebuildRuns.done_stages(@ledger, id)
+      assert_match(/RUNNING since/, RebuildRuns.attention(@ledger))
+    end
+
+    def test_the_replay_rows_and_the_verdict_are_kept_on_the_row
+      id = start!
+      RebuildRuns.replay_runs!(@ledger, id, [4, 5])
+      RebuildRuns.verdict!(@ledger, id, "verified: 9 pass, 1 warn, 0 fail, 0 skip")
+      assert_equal [4, 5], RebuildRuns.replay_runs(@ledger, id)
+      assert_equal "verified: 9 pass, 1 warn, 0 fail, 0 skip", @ledger[RebuildRuns::TABLE].where(id: id).get(:verdict)
+    end
   end
 end

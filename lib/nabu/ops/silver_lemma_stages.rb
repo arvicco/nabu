@@ -115,12 +115,11 @@ module Nabu
       # A projection failed after the rebuild had stamped its row complete:
       # the row reads incomplete again, with the error — `nabu status` and
       # `nabu index doctor` then name the run that did not finish.
-      def fail!(ledger, error)
+      def fail!(ledger, error, language: nil)
         row = run_row(ledger)
         return if row.nil?
 
-        ledger[Store::RebuildRuns::TABLE].where(id: row[:id]).update(completed_at: nil)
-        Store::RebuildRuns.fail!(ledger, row[:id], error)
+        Store::RebuildRuns.reopen!(ledger, row[:id], error, stage: language && stage(language))
       end
 
       # The lanes an incremental run must re-project, with the reason:

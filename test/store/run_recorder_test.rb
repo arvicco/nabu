@@ -303,5 +303,25 @@ module Store
     def load_report(added: 0, updated: 0)
       Nabu::Store::LoadReport.new(added: added, updated: updated, skipped: 0, withdrawn: 0, errored: 0)
     end
+
+    # A resumed rebuild takes back the replay rows its first process
+    # closed "failed after the load" (or the sweep closed "abandoned"):
+    # they read running again and close with the resumed run.
+    def test_reopen_takes_back_the_replay_rows_a_failed_rebuild_left
+      run = Nabu::Store::RunRecorder.record_load(source_slug: "alpha", kind: "rebuild") { load_report(added: 2) }
+      Nabu::Store::RunRecorder.fail_open([run], RuntimeError.new("verify failed"))
+      assert_equal "failed", run.refresh.status
+
+      reopened = Nabu::Store::RunRecorder.reopen([run.id, 999_999])
+      assert_equal [run.id], reopened.map(&:id)
+      run.refresh
+      assert_equal "running", run.status
+      assert_nil run.finished_at
+      assert_nil run.notes
+
+      Nabu::Store::RunRecorder.finish(reopened)
+      assert_equal "succeeded", run.refresh.status
+      assert_equal 2, run.added, "the load's counts stand"
+    end
   end
 end
