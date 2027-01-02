@@ -42,7 +42,7 @@ module Adapters
 
     # Life + 70 as of 1 January 2027: an author who died in 1956 is free
     # (Ранковић, Драгутин Ј. (1882-1956), SRP19023 Славко); 1957 is not.
-    def test_an_author_dead_in_1956_is_admitted_in_2027
+    def test_an_author_dead_seventy_years_before_this_year_is_admitted
       Dir.mktmpdir do |dir|
         FileUtils.mkdir_p(File.join(dir, "level1"))
         source = File.read(File.join(FIXTURES, "level1", "SRP19190_IsidoraS_Djakon.xml"))
