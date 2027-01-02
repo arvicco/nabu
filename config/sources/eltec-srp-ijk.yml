@@ -3,7 +3,7 @@ eltec-srp-ijk:   # 02-sources row 1039
   adopted: "2027-01-01"
   text_quality: corrected-ocr   # scanned by the national libraries, OCR corrected by the East Sarajevo centre
   axes: [slavic]
-  wired: false   # first sync pending; expectation from the dry parse of commit 4bc4568b8c4d (2027-01-01):
+  wired: true
                  # bin/nabu sync eltec-srp-ijk — a sparse clone of level1/ + html-ext/
                  # + README.md (5 MB repository). EXPECT 42 docs / 7,089 passages,
                  # 0 errored, 7 skipped by rule (4 texts whose author's death year

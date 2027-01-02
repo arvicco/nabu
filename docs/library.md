@@ -1207,6 +1207,13 @@ library's first Attic epigraphy (CC BY-SA 3.0, attribution) — wired
 2026-11-04: 4,002 documents / 67,429 passages, the full 3,466-record
 corpus with AIO's own Greek for 547 of them.
 
+**Greek inscriptions of Bulgaria.** `telamon` — the Telamon collection of
+Sofia University: 172 inscriptions of Thrace and Lower Moesia from the
+volumes of *Inscriptiones Graecae in Bulgaria repertae*, in EpiDoc with
+restorations marked, 121 of them with a Bulgarian or English translation
+held beside the Greek; fifty are dated (99–400 CE), nearly all placed at
+their findspot (CC BY-NC 4.0).
+
 **Slavic.** The Slovenian line: `kdsp` — longer narrative prose
 1836–1918 (262 / 290,394), `prilit` — the oldest narrative prose
 (43 / 8,526), `sl-wikisource` — the Slovene Wikisource's year-dated
@@ -1244,6 +1251,12 @@ Berneker, Leskien, Vondrák, Jagić (21 / 5,833) and `archiv-slav-phil`
 `korba` — the KorBa 17th–18th-century Polish subcorpus — and
 `elizabeth-bible` — the Synodal Church Slavonic Bible of 1757, 76 books
 in a modernized-spelling rendering — are registered but not yet wired.
+
+**Serbian prose in the ijekavian pronunciation.** `eltec-srp-ijk` — 42
+novels and story collections of 1867–1913 from the srpELTeC-ijk
+collection (Kočić, Ćorović, Ćipiko, Matavulj and others), the companion
+of `eltec-srp`; every author died by 1953. Four texts whose authors'
+death years could not be established are left out.
 
 **Sinitic.** `classical-modern` — the classical↔modern Chinese parallel
 corpus (14,608 / 1,944,934; the `cmn` lane of languages.md),
@@ -2989,6 +3002,15 @@ read by Ambrosiaster, Augustine, Jerome, Pelagius and Marius Victorinus:
 Paul in Sahidic and Lycopolitan manuscripts and lectionaries, transcribed
 for the *Editio Critica Maior*: 202 documents, 15,572 verse passages.
 CC BY 4.0; the Pauline files CC BY-SA.
+
+**`coptot`** — the Göttingen Academy's Digital Edition of the Coptic Old
+Testament, manuscript by manuscript: the Sahidic codices and fragments
+above all (the Chester Beatty Psalter, the leaves of the White Monastery
+codices), with Bohairic, Akhmimic, Lycopolitan, Mesokemic and Fayyumic
+witnesses, each read page by page and verse by verse with its damaged
+letters, restorations and correctors' readings; 231 manuscripts carry a
+published transcription today. Each is dated from the edition's own
+catalogue and tagged with its dialect (CC BY-SA 4.0).
 
 **`ocp`** — **144 editions / 15,202 passages**: the Online Critical
 Pseudepigrapha (Ian W. Scott, with Ken M. Penner) — the Jewish and

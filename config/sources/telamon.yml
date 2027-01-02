@@ -5,7 +5,7 @@ telamon:   # 02-sources row 1038
   axes: [epigraphy, classical]
   siblings: ["-bg", "-en"]  # record ids are igbulg-<nnnn>[bis] — never these tails
   translations: true  # the -bg/-en translation siblings (Bulgarian on 61 records, English on 60)
-  wired: false   # first sync pending; expectation from the dry parse of commit 98580d9cde20 (2027-01-01):
+  wired: true
                  # bin/nabu sync telamon — a sparse clone of
                  # webapps/ROOT/content/xml/epidoc/ and the two place authority lists
                  # (not the 290 MB EFES application). EXPECT 293 docs (172 records +
