@@ -120,7 +120,7 @@ class CLIRebuildSilverLemmasTest < Minitest::Test
       assert_match(/Z  indexed 2 passages \(2 silver rows\)/, log, "the pass's own lines are in the log")
       assert_operator log.index("stage lemma rollups"), :<, log.index("stage silver lemmas grc"),
                       "the projection follows the rollups it re-derives"
-      assert_match(/rebuild COMPLETED — .*silver lemmas projected \(grc\); next: bundle exec rake rebuild:verify\n\z/,
+      assert_match(/rebuild COMPLETED — .*silver lemmas projected \(grc\), verified: .* — nothing is left to run\n\z/,
                    log)
 
       rows = ledger_rows(config, kind: "rebuild", stage: "silver_lemmas_grc")
@@ -166,10 +166,52 @@ class CLIRebuildSilverLemmasTest < Minitest::Test
       assert_match(/rebuild did NOT complete \(rebuild: the silver-lemma projection of grc failed/, log)
       refute_match(/rebuild COMPLETED/, log)
       run = latest_run(config)
-      assert_nil run[:completed_at], "the run row reads incomplete again"
-      assert_match(/\Afailed: /, run[:notes])
+      assert_nil run[:completed_at], "the run row reads incomplete"
+      assert_match(/\Afailed in silver_lemmas_grc: /, run[:notes])
+      assert_match(%r{every stage before it is built; `bin/nabu rebuild --resume` runs the rest\n\z}, log)
       card = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir)).all.first
       assert_equal ["finished", 1], [card.state, card.exit_status]
+    end
+  end
+
+  # The projection failed after the loads, so the run is resumed: the
+  # mended shelf is projected, the stages after it run, the same run row
+  # completes — and no stage before the failure runs again.
+  def test_a_failed_projection_is_resumed_from_where_it_stopped
+    with_library(shelf: false) do |config|
+      lane = File.join(Nabu::LemmaShelf.dir(config), "grc")
+      FileUtils.mkdir_p(lane)
+      File.write(File.join(lane, "shard-000001.jsonl"), "{not json\n")
+      _out, _err, status = with_config(config) { run_cli(%w[rebuild]) }
+      assert_equal 1, status
+      failed = latest_run(config)
+
+      FileUtils.rm_rf(lane)
+      shelve(config)
+      out, err, status = with_config(config) { run_cli(%w[rebuild --resume]) }
+      assert_nil status, err
+      assert_match(/rebuild --resume COMPLETED — .*silver lemmas projected \(grc\), verified: .* — nothing is left/,
+                   out)
+      assert_equal 2, silver_rows(config)
+      log = File.read(out[/rebuild --resume log → (\S+)/, 1])
+      log = log[log.rindex(Nabu::CLI::RESUME_HEAD)..]
+      refute_match(/stage timeline\b/, log, "a stage the first process finished is not run again")
+      refute_match(/stage fulltext index\b/, log)
+      assert_match(/stage silver lemmas grc/, log)
+      assert_match(/stage verify/, log)
+      run = latest_run(config)
+      assert_equal failed[:id], run[:id], "the same run row"
+      refute_nil run[:completed_at]
+      assert_match(/\Averified: /, run[:verdict])
+    end
+  end
+
+  def test_resume_refuses_when_there_is_nothing_to_resume
+    with_library do |config|
+      with_config(config) { run_cli(%w[rebuild]) }
+      _out, err, status = with_config(config) { run_cli(%w[rebuild --resume]) }
+      assert_equal 1, status
+      assert_match(/rebuild --resume: the latest full rebuild completed — nothing to resume/, err)
     end
   end
 

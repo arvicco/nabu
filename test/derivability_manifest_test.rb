@@ -145,15 +145,18 @@ class DerivabilityManifestTest < Minitest::Test
     rebuild_src = File.read(File.expand_path("../lib/nabu/rebuild.rb", __dir__))
     # Label-only matches: the announcements grew an eta argument (P78-r2),
     # and this pin cares that the stage EXISTS, not how it is called.
-    assert_includes rebuild_src, 'progress&.stage("links"'
-    assert_includes rebuild_src, 'progress&.stage("lect journal"'
+    assert_includes rebuild_src, 'plan.stage("links"'
+    assert_includes rebuild_src, 'plan.stage("lect journal"'
     # The catalog's "stage" is the replay itself + its derived lanes.
     assert_includes rebuild_src, "progress&.stage(entry.slug"
-    # The form tables close both flavors through the rebuild entry (kept
-    # out of rebuild.rb, whose every edit dirties each source stamp).
+    # The form tables are a tail stage of both flavors, through the
+    # rebuild entry (kept out of rebuild.rb, whose every edit dirties each
+    # source stamp).
+    tail_src = File.read(File.expand_path("../lib/nabu/ops/rebuild_tail.rb", __dir__))
+    assert_includes tail_src, 'tail.stage("form tables", key: :form_tables, group: :projection)'
+    assert_includes tail_src, "RebuildEntry.form_tables!(config: @config)"
     admin_src = File.read(File.expand_path("../lib/nabu/cli/admin.rb", __dir__))
-    assert_equal 2, admin_src.scan(/^\s+build_form_tables\(config\)$/).size
-    assert_includes admin_src, "Nabu::Ops::RebuildEntry.form_tables!(config: config)"
+    assert_equal 2, admin_src.scan("Nabu::Ops::RebuildTail.new(").size, "both flavors run the tail"
   end
 
   private

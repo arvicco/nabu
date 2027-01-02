@@ -873,6 +873,28 @@ builder pass.
   `nabu lemma-enrich syc` (Classical Syriac lemmas from SEDRA) and `nabu
   lemma-enrich xct` (Classical Tibetan lemmas from ACTib), each with
   `--index-only`.
+- **A full rebuild ends proven, with nothing left to run.** After the
+  links, `nabu rebuild` now projects the lemma shelf, builds define's
+  form tables and the lemma form index, gathers the planner statistics
+  (after the projection, so they describe it), records what older
+  replays quarantined, re-counts the vector coverage, records the
+  library state, runs the verification (`rake rebuild:verify`) as its
+  own stage — a failed check fails the run — and takes the backup when a
+  backup volume is configured and mounted (otherwise one line says why
+  not, and the run stands). Every stage is in the priced plan the
+  rebuild prints before it starts, in run order. The last line reads
+  `rebuild COMPLETED — … verified: N pass, … — nothing is left to run`.
+- **A rebuild that stops after its loads is resumed, not re-run.** Each
+  stage that returns is recorded; a run that fails in a later stage
+  says `stopped in STAGE (reason); every stage before it is built —
+  nabu rebuild --resume runs the rest`, and `nabu rebuild --resume`
+  runs only the stages not yet done, under the same run record, without
+  dropping anything. A run that stopped during its loads, or whose code
+  has moved since, is refused with its reason.
+- **One command for the prepared tables a load leaves behind.** `rake
+  builders:behind` names the passage strata, century terms, tier runs
+  and findspot texts that a sync left behind, with what each lags, and
+  refreshes exactly those (`[report]` names them only).
 - **A rebuild refused for disk says when readers are the cause.** When
   `nabu server` or `nabu mcp` processes hold the old catalog and
   full-text files open, so that deleting them would free too little, the

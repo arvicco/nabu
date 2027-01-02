@@ -3692,7 +3692,7 @@ class CLITest < Minitest::Test
   end
 
   # The real run opens its own flushed log first and tees every stage into it;
-  # the last line says it completed and names the verify step.
+  # the last line says it completed, verified, with nothing left to run.
   def test_rebuild_writes_a_run_log_with_its_stages
     with_rebuild_env do |config|
       out, _err, status = with_config(config) { run_cli(%w[rebuild]) }
@@ -3705,7 +3705,10 @@ class CLITest < Minitest::Test
       assert_match(/Z  stage corpus — first run — no estimate/, log)
       assert_match(/Z  done  corpus in /, log)
       assert_match(/Z  stage fulltext index/, log)
-      assert_match(/Z  rebuild COMPLETED — 1 source\(s\) replayed.*next: bundle exec rake rebuild:verify\n\z/, log)
+      assert_match(/Z  stage verify/, log)
+      assert_match(/Z  stage backup/, log)
+      assert_match(/Z  rebuild COMPLETED — 1 source\(s\) replayed.*, verified: \d+ pass, .* — nothing is left/, log)
+      assert log.end_with?("nothing is left to run\n"), "the completion is the log's last line"
 
       out, = with_config(config) { run_cli(%w[rebuild]) }
       log = File.read(out[/rebuild log → (\S+)/, 1])

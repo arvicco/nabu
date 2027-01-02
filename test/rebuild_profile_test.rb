@@ -129,6 +129,11 @@ class RebuildProfileTest < Minitest::Test
              File.read(File.join(lib, "store", "indexer.rb")) +
              Dir[File.join(lib, "store", "indexer", "*.rb")].map { |path| File.read(path) }.join
     measured = source.scan(/(?:CORPUS, stage: :|timed\(profile, :)(\w+)/).flatten.map(&:to_sym).uniq
+    # The full rebuild's stage plan: every timed plan.stage / plan.quiet.
+    planned = source.lines.reject { |line| line.include?("measure: false") }
+                          .flat_map { |line| line.scan(/plan\.(?:stage\(.*key: :|quiet\(:)(\w+)/) }
+    refute_empty planned
+    measured |= planned.flatten.map(&:to_sym)
     refute_empty measured
     unlabelled = measured - Nabu::RebuildProfile::CORPUS_STAGE_LABELS.keys
     assert_empty unlabelled,

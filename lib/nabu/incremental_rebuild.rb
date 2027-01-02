@@ -148,7 +148,12 @@ module Nabu
       @code_voucher = code_voucher || CodeVoucher.new
     end
 
-    def run(progress: nil)
+    # +tail+ (Rebuild::TailStage list, as the full run takes): the
+    # :projection group runs after the links stage and before the planner
+    # statistics (which then always run — a projection moved rows); the
+    # :closing group after the last own stage, before the row completes.
+    # A tail stage's work returns nil when it had nothing to do.
+    def run(progress: nil, tail: [])
       refusal = refusal_reason
       raise Nabu::Error, refusal if refusal
 
@@ -406,7 +411,10 @@ module Nabu
       # re-derivation.
       if builders_ran || index_dirty || redone_stages.any?
         progress&.stage("lemma rollups")
-        ledgered_stage(ledger, "lemma_rollups") { Store::LemmaRollup.rebuild!(catalog: db, fulltext_path: fulltext_path) }
+        ledgered_stage(ledger, "lemma_rollups") do
+          Store::LemmaRollup.rebuild!(catalog: db, fulltext_path: fulltext_path,
+                                      progress: ->(line) { progress&.note(line) })
+        end
         # The century word counts read the same two inputs (the index's
         # size record, the timeline), so they re-derive on the same trigger.
         progress&.stage("century words")
@@ -459,7 +467,11 @@ module Nabu
       # replays revised the catalog and (per source) the index, so the
       # sqlite_stat1 both carry may no longer match (ops §10). A clean-swept run
       # touched no rows, so the existing stats still describe them.
-      analyzed = ledgered_stage(ledger, "analyze") { analyze_after_incremental(db, fulltext) } if builders_ran
+      context = TailContext.new(progress: progress, outcomes: outcomes, run_id: run_id)
+      projected = run_tail(tail, :projection, ledger, context)
+      if builders_ran || projected.positive?
+        analyzed = ledgered_stage(ledger, "analyze") { analyze_after_incremental(db, fulltext) }
+      end
       # The journal re-minted above (every run) while the registry's
       # read-only overlay connections stayed open: fold its WAL back, as
       # the full rebuild's last stage does.
@@ -467,6 +479,7 @@ module Nabu
       ledgered_stage(ledger, "lects_checkpoint") do
         Store::IndexMaintenance.checkpoint_aux!({ "lects" => @config.lects_journal_path }, progress: progress)
       end
+      run_tail(tail, :closing, ledger, context)
       # Every stage returned: NOW the dirty replays' rows close "succeeded"
       # (Rebuild#replay leaves them open past the load).
       # The corpus lane stages ran for every replayed source: stamp the
@@ -840,6 +853,17 @@ module Nabu
     # nothing for a nil value (the stage found nothing to do). A raise
     # propagates and records nothing — a half-run stage would be a lie
     # (RebuildProfile#measure's rule). Recording never alters the value.
+    # The caller's tail stages of +group+, each announced (when labelled),
+    # timed into the ledger when it did work, and on failure named on the
+    # run row. Returns how many of them did work.
+    def run_tail(tail, group, ledger, context)
+      tail.select { |stage| stage.group == group }.count do |stage|
+        label = stage.label
+        context.progress&.stage(label) if label
+        !ledgered_stage(ledger, stage.key.to_s, skip_nil: true) { stage.work.call(context) }.nil?
+      end
+    end
+
     def ledgered_stage(ledger, stage, scope: "corpus", rows_of: nil, skip_nil: false)
       started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       result = yield

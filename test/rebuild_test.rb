@@ -678,8 +678,8 @@ class RebuildTest < Minitest::Test
 
     with_ledger do |ledger|
       corpus = ledger[:stage_timings].where(kind: "rebuild", scope: "corpus").select_map(:stage)
-      assert_empty Nabu::RebuildProfile::CORPUS_STAGE_LABELS.keys.map(&:to_s) - corpus,
-                   "every labelled corpus stage ran and recorded"
+      own = Nabu::RebuildProfile::CORPUS_STAGE_LABELS.keys - Nabu::RebuildProfile::TAIL_STAGES
+      assert_empty own.map(&:to_s) - corpus, "every labelled corpus stage ran and recorded"
       rows = ledger[:stage_timings].where(kind: "rebuild", scope: "corpus").select_map(:rows).uniq
       assert_equal [result.indexed], rows, "corpus rows carry the indexed passage count"
       stamp = Nabu::Store::StageTimings.last(ledger, kind: "rebuild", scope: "hexameter", stage: "stamp")
@@ -1014,7 +1014,9 @@ class RebuildTest < Minitest::Test
     assert_equal Process.pid, row[:pid]
     planned = JSON.parse(row[:planned_stages])
     assert_includes planned, "load:hexameter"
-    assert_includes planned, "fts_lemma"
+    assert_includes planned, "fulltext_index"
+    done = with_ledger { |ledger| Nabu::Store::RebuildRuns.done_stages(ledger, row[:id]) }
+    assert_equal planned, done, "every planned stage returned, in the planned order"
     assert_nil(with_ledger { |ledger| Nabu::Store::RebuildRuns.attention(ledger) })
   end
 
@@ -1060,7 +1062,124 @@ class RebuildTest < Minitest::Test
     end
 
     line = with_ledger { |ledger| Nabu::Store::RebuildRuns.attention(ledger) }
-    assert_match(/never completed \(failed: index boom\) — the index may be partial/, line)
+    assert_match(/stopped in fulltext_index \(index boom\); every stage before it is built — /, line)
+    assert_match(/`nabu rebuild --resume` runs the rest/, line)
+  end
+
+  def test_a_rebuild_that_dies_in_its_loads_is_not_resumable
+    write_sources(<<~YAML)
+      alpha:
+        adapter: TestAdapter
+    YAML
+    write_canonical("alpha", "a.txt" => ILIAD)
+
+    original = Nabu::Rebuild.instance_method(:replay)
+    Nabu::Rebuild.define_method(:replay) { |*| raise Nabu::Error, "parse boom" }
+    begin
+      assert_raises(Nabu::Error) { rebuilder.run }
+    ensure
+      Nabu::Rebuild.define_method(:replay, original)
+    end
+
+    line = with_ledger { |ledger| Nabu::Store::RebuildRuns.attention(ledger) }
+    assert_match(/never completed \(failed in load:alpha: parse boom\) — the index may be partial/, line)
+    error = assert_raises(Nabu::Error) { rebuilder.resume }
+    assert_match(/stopped before every source was loaded/, error.message)
+  end
+
+  # -- the tail and the resume ------------------------------------------------
+
+  # A tail stage that records when it ran and fails while +failing+ holds.
+  def tail_stage(key, group, trace, failing: nil)
+    Nabu::Rebuild::TailStage.new(key: key, group: group, work: lambda { |context|
+      trace << [key, context.outcomes.map(&:slug)]
+      raise Nabu::Error, "#{key} boom" if failing&.call
+    })
+  end
+
+  def test_the_tail_runs_its_projections_before_analyze_and_its_closing_stages_last
+    write_sources(<<~YAML)
+      alpha:
+        adapter: TestAdapter
+    YAML
+    write_canonical("alpha", "a.txt" => ILIAD)
+    trace = []
+    tail = [tail_stage(:verify, :closing, trace), tail_stage(:form_tables, :projection, trace)]
+
+    rebuilder.run(tail: tail)
+
+    assert_equal [[:form_tables, ["alpha"]], [:verify, ["alpha"]]], trace
+    row = with_ledger { |ledger| ledger[Nabu::Store::RebuildRuns::TABLE].order(:id).last }
+    done = with_ledger { |ledger| Nabu::Store::RebuildRuns.done_stages(ledger, row[:id]) }
+    assert_operator done.index("links"), :<, done.index("form_tables")
+    assert_operator done.index("form_tables"), :<, done.index("analyze"), "planner statistics follow the projection"
+    assert_equal "verify", done.last, "the closing stage is the run's last"
+    refute_nil row[:completed_at]
+    with_ledger do |ledger|
+      refute_nil Nabu::Store::StageTimings.last(ledger, kind: "rebuild", scope: "corpus", stage: "verify"),
+                 "a tail stage the profile knows is priced for the next run"
+    end
+  end
+
+  def test_a_failed_closing_stage_is_resumed_without_redoing_the_finished_stages
+    write_sources(<<~YAML)
+      alpha:
+        adapter: TestAdapter
+    YAML
+    write_canonical("alpha", "a.txt" => ILIAD)
+    trace = []
+    failing = true
+    tail = [tail_stage(:form_tables, :projection, trace), tail_stage(:verify, :closing, trace, failing: -> { failing })]
+
+    assert_raises(Nabu::Error) { rebuilder.run(tail: tail) }
+    row = with_ledger { |ledger| ledger[Nabu::Store::RebuildRuns::TABLE].order(:id).last }
+    assert_nil row[:completed_at]
+    assert_equal "failed in verify: verify boom", row[:notes]
+    replay = with_ledger { |ledger| ledger[:runs].where(kind: "rebuild", source_slug: "alpha").first }
+    assert_equal "failed", replay[:status]
+
+    failing = false
+    trace.clear
+    timeline = Nabu::Store::TimelineBuilder.method(:rebuild!)
+    Nabu::Store::TimelineBuilder.define_singleton_method(:rebuild!) { |*, **| flunk "a finished stage ran again" }
+    begin
+      result = rebuilder.resume(tail: tail)
+    ensure
+      Nabu::Store::TimelineBuilder.define_singleton_method(:rebuild!, timeline)
+    end
+
+    assert_equal [[:verify, []]], trace, "only the stage that failed runs again"
+    assert_equal 2, result.indexed, "the index the first process built is counted from its ledger row"
+    row = with_ledger { |ledger| ledger[Nabu::Store::RebuildRuns::TABLE].where(id: row[:id]).first }
+    refute_nil row[:completed_at], "the same run row completes"
+    assert_nil row[:notes]
+    replay = with_ledger { |ledger| ledger[:runs].where(kind: "rebuild", source_slug: "alpha").first }
+    assert_equal "succeeded", replay[:status], "the replay row closes with the resumed run"
+    with_db { |db| assert_equal 2, db[:passages].count }
+    assert_nil(with_ledger { |ledger| Nabu::Store::RebuildRuns.attention(ledger) })
+  end
+
+  def test_a_run_that_failed_in_its_index_resumes_with_a_fresh_index
+    write_sources(<<~YAML)
+      alpha:
+        adapter: TestAdapter
+    YAML
+    write_canonical("alpha", "a.txt" => ILIAD)
+
+    original = Nabu::Store::Indexer.method(:rebuild!)
+    Nabu::Store::Indexer.define_singleton_method(:rebuild!) { |*, **| raise Nabu::Error, "index boom" }
+    begin
+      assert_raises(Nabu::Error) { rebuilder.run }
+    ensure
+      Nabu::Store::Indexer.define_singleton_method(:rebuild!, original)
+    end
+
+    result = rebuilder.resume
+    assert_equal 2, result.indexed
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+    assert_operator fulltext[:passages_fts].count, :>, 0
+    fulltext.disconnect
+    assert_nil(with_ledger { |ledger| Nabu::Store::RebuildRuns.attention(ledger) })
   end
 
   # -- the ledger survives rebuild (P7-1) -----------------------------------

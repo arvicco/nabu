@@ -367,6 +367,24 @@ module Nabu
       stage :lects_checkpoint, "lects wal checkpoint",
             "Folds the freshly re-minted lect journal's write-ahead log back into its file, so the journal " \
             "does not carry a log as large as itself into the next run."
+
+      # The full rebuild's closing stages (Ops::RebuildTail).
+      stage :replay_findings, "replay findings",
+            "Names in the ledger the documents older replays quarantined without naming them, read from the " \
+            "catalogue's own journal, so every replay's record says which documents it lost."
+      stage :embed_census, "embed census",
+            "Re-counts, source by source, the passages that carry a semantic vector — the coverage `nabu status` " \
+            "and `search --similar` report; the vectors outlive the rebuild, the count in the catalogue does not."
+      stage :library_state, "library state",
+            "Records the citable state of the library just built — the identifier `nabu cite` and the reader " \
+            "pages quote, so a citation names the library it was read from."
+      stage :verify, "verify",
+            "Proves the rebuild against the census taken before it — counts per source, aggregates, the index " \
+            "against the catalogue, stamps, sizes, file integrity; a failed check fails the run, and " \
+            "`nabu rebuild --resume` repeats only what is left."
+      stage :backup, "backup",
+            "Copies the permanent folders (canonical/, config/, local/) to the configured backup volume as a " \
+            "verified generation; with no volume configured or mounted it says so and the library stands."
     end
   end
 end

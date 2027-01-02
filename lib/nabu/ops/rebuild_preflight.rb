@@ -300,7 +300,11 @@ module Nabu
         loads = @slugs.map { |slug| stage_row(slug, "load", corpus: false) }
         corpus = RebuildProfile::CORPUS_STAGE_LABELS.keys.map { |stage| stage_row("corpus", stage.to_s, corpus: true) }
         silver = @silver_languages.map { |language| silver_row(language) }
-        Forecast.new(stages: loads + corpus + silver, last_full: last_full)
+        # In run order: the shelf's lanes are projected right after the
+        # links stage, before the form tables and the planner statistics.
+        at = corpus.index { |stage| stage.stage == "links" }
+        corpus = at ? corpus.insert(at + 1, *silver) : corpus + silver
+        Forecast.new(stages: loads + corpus, last_full: last_full)
       end
 
       # A silver projection stage: its latest rebuild row, else the latest

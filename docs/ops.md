@@ -1265,12 +1265,12 @@ owner-fired. Three commands, in order, each with what to expect:
    clarify, translations, token-gloss, annotations, gloss-lines and
    meaning lanes). The same lines name the incremental rebuild's whole
    index re-derive; a sync's first build of the index stays one line.
-   **The silver lemmas are the run's last stages.** The indexer only
+   **The silver lemmas are the first of the run's last stages.** The indexer only
    announces the local-lemmas shelf (`silver lemmas: shelf present, NOT
    projected …`); the line right after it says the rebuild projects the
    shelf itself (`note silver lemmas: this rebuild projects the shelf
    itself once the index and the lemma rollups are built — lat, syc,
-   xct`). After the lemma rollups and every other stage, each language
+   xct`). After the lemma rollups and the links stage, each language
    on the shelf is a stage of its own (`stage silver lemmas lat —
    projecting the local-lemmas shelf into the index`), run through the
    pass `nabu lemma-enrich LANG --index-only` runs: the shelf
@@ -1299,10 +1299,37 @@ owner-fired. Three commands, in order, each with what to expect:
      disk shortfall. Stop the writer, or free the space, and re-run step 2.
    - A run that dies (crash, kill, power) leaves its ledger row open:
      `nabu status` / `nabu index doctor` print the `⚠ rebuild … never
-     completed` line and the log's last line says so. There is no resume —
-     the rebuild is drop-first, so re-running step 2 starts clean.
+     completed` line and the log's last line says so. Every stage that
+     returned is recorded on the run's row (`done_stages`). A run that
+     stopped AFTER its loads reads `⚠ rebuild (full) started … stopped
+     in <stage> (<reason>); every stage before it is built — nabu rebuild
+     --resume runs the rest`: `bin/nabu rebuild --resume` drops nothing,
+     skips the stages already done (the fulltext index is rebuilt only
+     when its own stage never returned), reopens the replays' run rows
+     and completes the same run row. A run that stopped during its loads,
+     or whose code moved since it started, is refused with that reason —
+     re-running step 2 (drop-first) starts clean.
 
-3. **Prove it landed.**
+   **The run's last stages** (in the priced plan, in this order, after
+   the links stage): one stage per lane of the lemma shelf (above); `form
+   tables` (define's form tables, fresh lanes kept, and the lemma form
+   index); `analyze` (the planner statistics, after the projection);
+   `lects wal checkpoint`; `replay findings` (older replays' quarantines
+   named from the catalogue's journal); `embed census` (the per-source
+   vector coverage — the vectors outlive the rebuild, the count does
+   not); `library state`; `verify` (step 3, run by the rebuild itself:
+   its lines land in the log, its one-line verdict on the run's row and
+   in the COMPLETED line; a FAIL fails the run and `--resume` repeats
+   only the verification); `backup` (`nabu backup` to the configured
+   `backup: target:`; with no target, or the volume not mounted, one
+   line says so and the run stands — `nabu status` keeps its overdue
+   line). The log's last line then reads `rebuild COMPLETED — … verified:
+   N pass, … — nothing is left to run`. Every `rake builders:` task's work
+   is one of the run's stages (the suite pins the list), so no builder
+   is run by hand after a full rebuild.
+
+3. **Prove it landed** — done by the rebuild itself as its `verify`
+   stage; by hand, when wanted:
    `bundle exec rake rebuild:verify`
    EXPECT: one labeled line per check and
    `SUMMARY rebuild:verify — 10 pass, 0 warn, 0 fail, 0 skip in <elapsed>`; exit 0.
@@ -1369,9 +1396,17 @@ owner-fired. Three commands, in order, each with what to expect:
    and untracked, keyed relative to `canonical/` — the same memos
    `rebuild --incremental --dry-run` refreshes).
 
-Afterwards, outside the proof: `bundle exec rake aggregates:embed_census`
-re-fills the per-source vector coverage (it reads NULL after a rebuild —
-vectors outlive rebuilds and are censused explicitly).
+The per-source vector coverage (`bundle exec rake aggregates:embed_census`)
+is re-filled by the rebuild's `embed census` stage; the task stays for a
+census between rebuilds (after an embedding campaign).
+
+**After syncs.** A sync refreshes its own source's lemma rollup and
+century words, and marks its source stale in the passage strata and the
+findspot texts (readers then read that source live). `bundle exec rake
+builders:behind` names every prepared reader table behind the library —
+passage strata, century terms, tier runs, findspot texts — with what it
+lags, and refreshes exactly those; `builders:behind[report]` only names
+them.
 
 **Full or incremental.** The full rebuild above is the reference: it
 drops the catalog and the fulltext family and replays every source.

@@ -17,7 +17,7 @@ class StageGuideTest < Minitest::Test
   # itself. (Sub-steps inside a registered stage — the indexer's merge
   # chunks, the links unit lines — are narrated by their parent stage.)
   GUARDED = %w[
-    rebuild.rb incremental_rebuild.rb ops/builder_refresh.rb sync_runner.rb store/lect_facets.rb
+    rebuild.rb incremental_rebuild.rb ops/builder_refresh.rb ops/rebuild_tail.rb sync_runner.rb store/lect_facets.rb
   ].freeze
 
   # Files whose stage labels may satisfy a registry entry (the reverse,
