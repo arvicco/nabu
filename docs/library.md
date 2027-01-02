@@ -4357,13 +4357,17 @@ CC BY 4.0. **`castilian-htr`** — the Castilian Regimiento de los
 príncipes in ten manuscripts and an incunable, with pages of twenty
 other Castilian books of 1300–1500. CC BY-NC-SA.
 
-**`it-wikisource`** — four works of the first two centuries of Italian
-literature as Italian Wikisource holds them: Boccaccio's Decameron in
-Massera's edition of 1927, proofread twice against its scans; Marco
-Polo's Milione in its Tuscan version; Petrarch's Canzoniere; and the
-poems of Giacomo da Lentini. Each work is dated by its composition
-(c. 1230–1374). The last three were keyed from editions the wiki does
-not name and proofread once (CC BY-SA).
+**`it-wikisource`** — the texts of the twelfth to fifteenth centuries
+as Italian Wikisource holds them: 7,096 pages, 81,443 passages. Boccaccio's
+Decameron in Massera's edition of 1927, proofread twice against its
+scans; Marco Polo's Milione in its Tuscan version; Petrarch's Canzoniere;
+the poets of the Sicilian school and the Tuscans after them (Giacomo da
+Lentini, Cecco Angiolieri, Dante's lyrics, Cavalcanti), the chroniclers
+and the laude; and texts in Friulian, Lombard, Ligurian and Old Occitan
+under their own codes. Each page is dated by its work's composition and
+staged by that date. Dante's Commedia, held from a treebank, and works
+held in critical editions by other sources are left out by rule, as are
+modern translations, introductions and contents pages (CC BY-SA).
 
 **Vedic prose, sentence by sentence.** **`vedic-prose-corpus`** — the
 Vedic Prose Corpus of Oliver Hellwig, Sven Sellmer and Kyoko Amano: the

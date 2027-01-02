@@ -111,7 +111,7 @@ A source wears every desk it serves — these 80 answer this desk. Holdings are 
 | `htromance-latin` | HTRomance | texts | attribution | 27 docs / 8,812 passages |
 | `htromance-spain` | HTRomance | texts | attribution | 15 docs / 4,499 passages |
 | `iforal` | iForal — Portuguese royal charters (forais) in Latin and Portuguese, 1217–1491, line transcriptions | texts | attribution | 67 docs / 8,009 passages |
-| `it-wikisource` | Italian Wikisource | texts | attribution | 744 docs / 2,936 passages |
+| `it-wikisource` | Italian Wikisource | texts | attribution | 7,096 docs / 81,443 passages |
 | `josephus-latin` | The Latin Josephus | texts | attribution | 35 docs / 3,526 passages |
 | `koenigsfelden` | Königsfelden | texts | attribution | 1,099 docs / 59,414 passages |
 | `littre` | Littré, Dictionnaire de la langue française | dictionary | attribution | 78,483 entries |
@@ -145,7 +145,7 @@ A source wears every desk it serves — these 80 answer this desk. Holdings are 
 | `wiktionary-osp` | Wiktionary Old Spanish | dictionary | attribution | 1,501 entries |
 | `wiktionary-pro` | Wiktionary Old Occitan | dictionary | attribution | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `lat` 335,317 · `cat` 200,466 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `no` 8,380 · `oci` 7,530 · `frm` 5,066 · `sv` 3,594 … and 57 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 2 January 2027)</span>: `lat` 335,317 · `cat` 200,466 · `fra` 94,480 · `fro` 33,849 · `eus` 18,747 · `eng` 9,848 · `no` 8,380 · `ita` 8,216 · `oci` 7,530 · `frm` 5,066 … and 60 more (`nabu axis romance` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 2 January 2027): `orv` 9 · `fi` 8 · `et` 6 · `ota` 5 · `lzh` 4 … and 35 more (`nabu axis romance` lists all).
 

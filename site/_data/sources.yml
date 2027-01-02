@@ -1869,7 +1869,7 @@ sources:
     entries_display: '0'
     holdings: 15,359 documents / 25,401 passages
     tier: core
-    canonical_display: 89 MB
+    canonical_display: 101 MB
   disco:
     name: DISCO — Diachronic Spanish Sonnet Corpus (Ruiz Fabo et al., v5.0)
     license_class: attribution
@@ -3426,15 +3426,15 @@ sources:
     name: Italian Wikisource — Italian texts of the 12th–15th centuries (Boccaccio
       · Dante · Petrarch · the Duecento poets · the Friulian records)
     license_class: attribution
-    documents: 744
-    documents_display: '744'
-    passages: 2936
-    passages_display: '2,936'
+    documents: 7096
+    documents_display: '7,096'
+    passages: 81443
+    passages_display: '81,443'
     entries: 0
     entries_display: '0'
-    holdings: 744 documents / 2,936 passages
+    holdings: 7,096 documents / 81,443 passages
     tier: core
-    canonical_display: 13 MB
+    canonical_display: 204 MB
   itant:
     name: Corpus ItAnt — Languages and Cultures of Ancient Italy (PRIN 2017, CNR-ILC/UniFI)
     license_class: nc
@@ -4760,7 +4760,7 @@ sources:
     entries_display: '0'
     holdings: 533 documents / 355,410 passages
     tier: core
-    canonical_display: 179 MB
+    canonical_display: 189 MB
   nysvenska:
     name: Early Modern Swedish — Språkbanken Text's historical corpora (Vasa letters,
       chronicles, Bellman, the 1734 law)
@@ -10132,11 +10132,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 87828
-    documents_display: '87,828'
-    passages: 17555630
-    passages_display: '17,555,630'
-    size_display: 87,828 / 17,555,630
+    documents: 94180
+    documents_display: '94,180'
+    passages: 17634137
+    passages_display: '17,634,137'
+    size_display: 94,180 / 17,634,137
   papyri:
     sources:
     - papyri-ddbdp
@@ -10804,14 +10804,14 @@ desks:
     sync_display: 15 h 5 min
   romance:
     sources: 80
-    documents: 297095
-    documents_display: '297,095'
-    passages: 18428745
-    passages_display: '18,428,745'
+    documents: 303447
+    documents_display: '303,447'
+    passages: 18507252
+    passages_display: '18,507,252'
     entries: 440671
     entries_display: '440,671'
     canonical_display: 22 GB
-    sync_display: 17 h 18 min
+    sync_display: 19 h 46 min
   epigraphy:
     sources: 68
     documents: 1089841
