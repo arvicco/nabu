@@ -3,11 +3,8 @@ ntvmr:   # 02-sources row 437
   adopted: "2026-11-23"
   text_quality: edited   # INTF published transcriptions of NT manuscripts behind the Editio Critica Maior
   axes: [biblical]
-  wired: false   # first crawl pending: the first sync = the Liste (one ~1 MB GET,
-                 # 7,772 records → 6,200 GA manuscripts + 1,572 non-GA records
-                 # skipped by rule) + SLICE 60 transcript GETs at one per 10 s
-                 # (~10 min). Eyeball nabu show on a held verse; probe nabu
-                 # search with a word from it; then flip.
+  wired: true   # first slices crawled and loaded 2027-01-02 (533 manuscripts, 355,410
+                 # passages; P52 shows John 18:31 dated 101–200 CE); the crawl goes on.
   sync_policy: manual   # a paced crawl; the Liste is a held snapshot (dated manifest
                         # .ntvmr-census.json), re-censused only by deleting liste.xml
   index_policy: deferred   # paced-crawl citizen: manuscripts load per slice, the index runs once per wave

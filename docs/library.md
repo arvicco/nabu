@@ -2988,7 +2988,13 @@ nomina sacra contracted, lacunae marked, every hand of correction
 kept. All 189 join the NT alignment hub beside the held editions.
 CC BY-SA 4.0; credit Alan Bunning and the CNTR.
 
-**`igntp`** — the
+**`ntvmr`** — the New Testament Virtual Manuscript Room of the Institut
+für Neutestamentliche Textforschung, Münster: the published transcriptions
+of Greek New Testament manuscripts behind the Editio Critica Maior, one
+document a manuscript by its Gregory–Aland number, each verse a passage
+as the scribe wrote it, dated by the Liste. A paced crawl that is still
+running: 533 manuscripts and 355,410 passages on 2027-01-02, from P52's
+John 18 to the great majuscules. **`igntp`** — the
 International Greek New Testament Project's transcriptions of every
 Greek manuscript of the Epistle to the Ephesians, made for the
 *Editio Critica Maior* (2017–2022) and deposited at the University of
